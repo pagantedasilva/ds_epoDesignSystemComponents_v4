@@ -1,11 +1,14 @@
 import React, { useCallback } from 'react';
 
 import { Button } from '../../../Components/Button';
+import { Link } from '../../../Components/Link';
+import { Breadcrumbs } from '../../../Components/Breadcrumbs';
 import { Drawer } from '../../../Components/Drawer';
+
 
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
-import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
+import { Settings } from '../../../Icons/Settings';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
@@ -42,21 +45,10 @@ const View = (args: any) => {
 	const SettingsMenuBreadcrumb = () => {
 		if (!menuState || menuState !== 'default') {
 			return (
-				<nav aria-label="Breadcrumb" className="breadcrumb">
-					<ul>
-
-						<li className="home">
-							<Button aria-label="Go back to settings menu" iconBefore="home" onClick={() => setMenuState('default')} />
-
-						</li>
-						<li className="seperator">
-							<KeyboardArrowRight />
-						</li>
-						<li>
-							<span className="text-primary">{`${menuState}`}</span>
-						</li>
-					</ul>
-				</nav>
+				<Breadcrumbs>
+					<Link><Settings size="small" onClick={() => setMenuState('default')} /></Link>
+					<span className="text-primary">{`${menuState}`}</span>
+				</Breadcrumbs>
 			);
 		}
 		return null;
@@ -68,24 +60,32 @@ const View = (args: any) => {
 			<Drawer
 				autoFocus={true}
 				className="drawer"
-				{...args}
 				showBackdrop={false}
 				anchor="right"
-				size="auto"
+				size="default"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
 					setMenuState('default');
 				}}
-				maintitle="Settings"
+				noLateralMargins
 			>
-				<div className="drawer-header">
-					{/* <SettingsMenuTitle /> */}
-					<SettingsMenuSearch menuState={menuState} />
-					<SettingsMenuBreadcrumb />
+				<div className="d-flex flex-column h-100">
+					<div className="mx-m mt-m mb-s">
+						<div className="drawer-header">
+							<h1 className="mt-0 mb-m">Settings</h1>
+							<SettingsMenuSearch menuState={menuState} />
+							<SettingsMenuBreadcrumb />
+						</div>
+					</div>
+					<div><hr role="presentation" className="border-light" /></div>
+					<div className="flex-grow-1 scrollable-y mt-s mb-s ml-m pr-m">
+						<MenuDisplay />
+					</div>
+					<div className="mx-m mt-s mb-m border-top border-light pt-m">
+						<Button theme="tertiary">Settings</Button>
+					</div>
 				</div>
-				<hr role="presentation" />
-				<MenuDisplay />
 			</Drawer >
 		</div>
 	);

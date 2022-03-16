@@ -278,8 +278,11 @@ export const ShortcutsPanel: React.FC<{
 	return (
 		<>
 			<Aside ref={selfRef}>
-				<div className="px-m py-m">
-					<StyledHeading className="h3 mb-s">Keyboard Shortcuts</StyledHeading>
+				{/* <div className="px-m py-m">
+				<StyledHeading className="h3 mb-s">Keyboard Shortcuts</StyledHeading> */}
+
+				<div className="pb-m pb-m pt-0">
+					<h2 className="h3 mb-m mt-0">Keyboard Shortcuts</h2>
 					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
 				</div>
 
