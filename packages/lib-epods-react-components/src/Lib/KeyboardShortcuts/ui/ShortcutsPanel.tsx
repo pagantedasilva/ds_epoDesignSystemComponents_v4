@@ -24,6 +24,7 @@ import { styled } from 'baseui';
 import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 import { StatefulPopover as CustomStatefulPopover } from '../../../Components/Popover';
+import { MoreVert } from '../../../Icons/MoreVert';
 import { StatefulMenu } from 'baseui/menu';
 import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
 import { focusRing } from '../../../Themes/base/focusRing';
@@ -41,20 +42,12 @@ const Aside = styled('aside', {
 const ShortcutsScrollableContainer = styled('div', {
 	overflowY: 'auto',
 	flex: '1 1 auto',
-	borderTop: '1px solid var(--epods--color-bluegrey-100)',
 });
 
 const ShortcutsActions = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	padding: 'var(--epods--space-inset-m)',
-	borderTop: '1px solid var(--epods--color-bluegrey-100)',
-});
-
-const GroupName = styled('h3', {
-	fontSize: 'var(--epods--font-size-p)',
-	lineHeight: 'var(--epods--line-height-p)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
 });
 
 type GroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
@@ -131,10 +124,12 @@ export const CustomStatelessAccordion: React.FC<{
 							/>
 						);
 					},
-					// style: {
-					// 	display: 'none',
-					// },
 				},
+				PanelContainer: {
+					style: ({ $theme }) => ({
+						borderWidth: '0',
+					})
+				}
 			}}
 		>
 			{children}
@@ -278,11 +273,8 @@ export const ShortcutsPanel: React.FC<{
 	return (
 		<>
 			<Aside ref={selfRef}>
-				{/* <div className="px-m py-m">
-				<StyledHeading className="h3 mb-s">Keyboard Shortcuts</StyledHeading> */}
-
-				<div className="pb-m pb-m pt-0">
-					<h2 className="h3 mb-m mt-0">Keyboard Shortcuts</h2>
+				<div className="pb-m pb-m pt-0 px-m">
+					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
 					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
 				</div>
 
@@ -562,7 +554,7 @@ export const ShortcutsPanel: React.FC<{
 						>
 							<div className="d-inline "> */}
 						<Button theme="tertiary" className="px-xs" tabIndex={0}>
-							<MIcon icon="more_vert" />
+							<MoreVert size="small" />
 						</Button>
 						{/* </div>
 						</StatefulTooltip> */}
