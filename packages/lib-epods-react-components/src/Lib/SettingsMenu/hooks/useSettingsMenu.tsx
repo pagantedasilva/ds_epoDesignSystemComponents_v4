@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Style } from '../../../Icons/Style';
 import { Keyboard } from '../../../Icons/Keyboard';
 import { Language } from '../../../Icons/Language';
@@ -12,7 +12,6 @@ import { useKeyboardShortcut } from '../../KeyboardShortcuts/hooks/useKeyboardSh
 import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
 import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { FormControl } from '../../../Components/Form-control';
 import { Input } from '../../../Components/Input';
 import Fuse from 'fuse.js';
 
@@ -58,14 +57,8 @@ const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
 };
 
 const useSettingsMenu = () => {
-	const [openDrawer, setOpenDrawer] = useState(false);
 	const [menuState, setMenuState] = useState('default');
 	const [query, setQuery] = useState('');
-	const ref = useRef(null);
-
-	useEffect(() => {
-		!openDrawer && ref.current.focus();
-	}, [openDrawer]);
 
 	const menuSettings = useMemo(
 		() => [
@@ -137,7 +130,6 @@ const useSettingsMenu = () => {
 		id: 'A0',
 		handler: () => {
 			setMenuState('default');
-			setOpenDrawer(true);
 		},
 	});
 
@@ -145,14 +137,12 @@ const useSettingsMenu = () => {
 		id: 'A1',
 		handler: () => {
 			setMenuState('Styling');
-			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A2',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
-			setOpenDrawer(true);
 		},
 	});
 
@@ -160,7 +150,6 @@ const useSettingsMenu = () => {
 		id: 'A3',
 		handler: () => {
 			setMenuState('Localisation and language');
-			setOpenDrawer(true);
 		},
 	});
 
@@ -168,14 +157,12 @@ const useSettingsMenu = () => {
 		id: 'A4',
 		handler: () => {
 			setMenuState('Customisation');
-			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A5',
 		handler: () => {
 			setMenuState('Search');
-			setOpenDrawer(true);
 		},
 	});
 
@@ -185,19 +172,20 @@ const useSettingsMenu = () => {
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		setQuery(currentTarget.value);
-		console.log(fuse.search(currentTarget.value));
 	}
 
-	const SettingsMenuSearch = ({ menuState }) => (
-		<Input
-			placeholder="Search in settings"
-			aria-label="Search in settings"
-			iconBefore="search"
-			onFocus={handleOnSearch}
-			clearable
-			className="mb-m"
-		/>
-	);
+	const SettingsMenuSearch = ({ menuState }) => {
+		if (menuState !== 'Keyboard shortcuts')
+			return (<Input
+				placeholder="Search in settings"
+				aria-label="Search in settings"
+				iconBefore="search"
+				onFocus={handleOnSearch}
+				clearable
+				className="mb-m"
+			/>);
+		return null;
+	};
 
 	const menuOutput = query ? fuse.search(query) : menuSettings;
 
@@ -212,14 +200,12 @@ const useSettingsMenu = () => {
 	};
 
 	return {
-		openDrawer,
-		setOpenDrawer,
 		menuState,
 		setMenuState,
 		menuSettings,
-		ref,
 		MenuDisplay,
 		SettingsMenuSearch,
 	};
 };
+
 export default useSettingsMenu;

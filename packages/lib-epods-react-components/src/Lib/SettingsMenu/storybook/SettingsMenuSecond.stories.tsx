@@ -5,12 +5,12 @@ import { Link } from '../../../Components/Link';
 import { Breadcrumbs } from '../../../Components/Breadcrumbs';
 import { Drawer } from '../../../Components/Drawer';
 
-
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
 import { Settings } from '../../../Icons/Settings';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
+import useDrawer from '../hooks/useDrawer';
 import { shortcuts } from '../keyboardShortcuts';
 
 export default {
@@ -19,14 +19,17 @@ export default {
 
 const View = (args: any) => {
 	const {
-		ref,
-		openDrawer,
-		setOpenDrawer,
 		menuState,
 		setMenuState,
 		MenuDisplay,
 		SettingsMenuSearch,
 	} = useSettingsMenu();
+
+	const {
+		ref,
+		openDrawer,
+		setOpenDrawer,
+	} = useDrawer();
 
 	const OpenDrawer = useCallback(() => {
 		return (
@@ -46,7 +49,7 @@ const View = (args: any) => {
 		if (!menuState || menuState !== 'default') {
 			return (
 				<Breadcrumbs>
-					<Link><Settings size="small" onClick={() => setMenuState('default')} /></Link>
+					<Link as="button"><Settings size="small" onClick={() => setMenuState('default')} /></Link>
 					<span className="text-primary">{`${menuState}`}</span>
 				</Breadcrumbs>
 			);
@@ -66,7 +69,7 @@ const View = (args: any) => {
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
-					setMenuState('default');
+					// setMenuState('default');
 				}}
 				noLateralMargins
 			>
