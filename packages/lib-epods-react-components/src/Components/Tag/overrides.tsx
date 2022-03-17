@@ -9,32 +9,17 @@ import * as meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any, size: TSize) => {
-	let determinatedSize: string;
-	switch (size) {
-		case 'mini':
-			determinatedSize = 'compact';
-			break;
-		case 'compact':
-			determinatedSize = 'compact';
-			break;
-		case 'default':
-			determinatedSize = 'default';
-			break;
-		case 'large':
-			determinatedSize = 'default';
-			break;
-		default:
-			determinatedSize = 'default';
-	}
+	const tagSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
+
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
 				if (props.theme === 'outline') {
 					return {
-						...tagDefaultStyles(props, determinatedSize),
+						...tagDefaultStyles(props, tagSize),
 						...tagOutlinedStyles(props, $theme),
 					};
-				} else return tagDefaultStyles(props, determinatedSize);
+				} else return tagDefaultStyles(props, tagSize);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -50,7 +35,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 		Action: {
 			style: ({ $variant, $theme, $isHovered, $isFocused }: any) => {
 				return {
-					...tagActionStyles(props, $variant, $theme, $isFocused, determinatedSize),
+					...tagActionStyles(props, $variant, $theme, $isFocused, tagSize),
 				};
 			},
 			props: {
@@ -100,7 +85,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 		Text: {
 			style: ({ $theme }: any) => {
 				return {
-					...tagTextStyles(props, $theme, determinatedSize),
+					...tagTextStyles(props, $theme, tagSize),
 				};
 			},
 		},
