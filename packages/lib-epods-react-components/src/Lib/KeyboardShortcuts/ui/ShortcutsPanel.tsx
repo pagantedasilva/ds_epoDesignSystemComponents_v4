@@ -275,7 +275,7 @@ export const ShortcutsPanel: React.FC<{
 			<Aside ref={selfRef}>
 				<div className="pb-m pb-m pt-0 px-m">
 					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
-					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
+					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
 				</div>
 
 				<ShortcutsScrollableContainer className="py-m">
@@ -289,11 +289,11 @@ export const ShortcutsPanel: React.FC<{
 												const itemState = state.shortcuts[item.id];
 												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
 												return (
-													<li key={id} className="pl-s d-block">
+													<li key={id} className="pl-s pb-s d-block">
 														<div className="d-flex align-items-center">
 															<StyledLabel
 																className={'flex-grow-1 line-clamp-2 mr-m'}
-																htmlFor={`shortcut-is-in-page-${id}`}
+																// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
 																title={name}
 															>
 																{/* @ts-ignore */}
@@ -302,7 +302,8 @@ export const ShortcutsPanel: React.FC<{
 															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
 															<InputCaptureKeyboardShortcut
 																state={state.shortcuts[item.id]}
-																aria-label="Shortcut"
+																aria-label="Record shortcut now"
+																aria-live="assertive"
 																className="mr-m"
 																isOverridable={isOverridable}
 																hasConflict={
@@ -377,7 +378,7 @@ export const ShortcutsPanel: React.FC<{
 																id={`shortcut-is-in-page-${id}`}
 																name={`${id}-isInPage`}
 																// @ts-ignore
-																aria-label={`Disable shortcut: ${name}`}
+																aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
 																disabled={isDesactivatable === false}
 																onChange={() => {
 																	const potencialConflict = getPotencialConflict(
@@ -553,7 +554,7 @@ export const ShortcutsPanel: React.FC<{
 							placement="left"
 						>
 							<div className="d-inline "> */}
-						<Button theme="tertiary" className="px-xs" tabIndex={0}>
+						<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
 							<MoreVert size="small" />
 						</Button>
 						{/* </div>

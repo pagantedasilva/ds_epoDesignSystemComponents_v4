@@ -37,7 +37,7 @@ const View = (args: any) => {
 				}}
 				ref={ref}
 			>
-				Open Drawer
+				Open Drawer (Alt + 0)
 			</Button>
 		);
 	}, [ref, setOpenDrawer]);
@@ -46,7 +46,7 @@ const View = (args: any) => {
 		if (!menuState || menuState !== 'default') {
 			return (
 				<Breadcrumbs>
-					<Link><Settings size="small" onClick={() => setMenuState('default')} /></Link>
+					<Link aria-label="Settings main page" title="Settings main page"><span className="sr-only">Settings main page</span><Settings size="small" onClick={() => setMenuState('default')} /></Link>
 					<span className="text-primary">{`${menuState}`}</span>
 				</Breadcrumbs>
 			);
@@ -83,7 +83,7 @@ const View = (args: any) => {
 						<MenuDisplay />
 					</div>
 					<div className="mx-m mt-s mb-m border-top border-light pt-m">
-						<Button theme="tertiary">Settings</Button>
+						<Button theme="tertiary">Settings (Alt + 0)</Button>
 					</div>
 				</div>
 			</Drawer >
