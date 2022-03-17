@@ -120,15 +120,7 @@ const useSettingsMenu = () => {
 		[],
 	);
 
-	// menuState must be equal to title !!!
-	useKeyboardShortcut({
-		id: 'TOGGLE_SHORTCUTS_PANEL',
-		handler: () => {
-			setMenuState('Keyboard shortcuts');
-			setOpenDrawer(true);
-		},
-	});
-
+	// menuState parameter must be equal to title !!!
 	useKeyboardShortcut({
 		id: 'A0',
 		handler: () => {
