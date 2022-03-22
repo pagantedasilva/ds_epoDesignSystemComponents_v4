@@ -64,68 +64,63 @@ const useSettingsMenu = () => {
 		() => [
 			{
 				title: 'Styling',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Edit your theme-colours and interface styling (Alt + 1)',
 				icon: <Style />,
 				panel: <span>Styling</span>,
 			},
 			{
 				title: 'Keyboard shortcuts',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Manage and customize your shortcuts (Alt + 2)',
 				icon: <Keyboard />,
 				panel: <ShortcutsPanel />,
 			},
 			{
 				title: 'Localisation and language',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Language and localisation settings (Alt + 3)',
 				icon: <Language />,
 				panel: <span>Localisation</span>,
 			},
 			{
 				title: 'Customisation',
-				description: 'Lorem ipsum dolor sit elit',
-				icon: null,
+				description: 'App specific user settings (Alt + 4)',
+				icon: <VerifiedUser />,
 				panel: <span>Customisation</span>,
 			},
 			{
 				title: 'Search',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Modify your search settings (Alt + 5)',
 				icon: <Search />,
 				panel: <span>Search</span>,
 			},
 			{
 				title: 'Accessibility',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Enable advanced accessibility features (Alt + 6)',
 				icon: <Accessibility />,
 				panel: <span>Accessibility</span>,
 			},
 			{
 				title: 'Navigation',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Enhance your navigation settings',
 				icon: <Navigation />,
 				panel: <span>Navigation</span>,
 			},
 			{
 				title: 'Product specific',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Product specific options',
 				icon: <DevicesOther />,
 				panel: <span>Product</span>,
 			},
 			{
 				title: 'Privacy and safety',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Privacy and security settings',
 				icon: <VerifiedUser />,
-				panel: <h1>Privacy</h1>,
-			},
-			{
-				title: 'New Item',
-				description: 'Lorem ipsum dolor sit elit',
-				icon: <span>icon</span>,
-				panel: <VerifiedUser />,
+				panel: <span>Privacy</span>,
 			},
 		],
 		[],
 	);
 
+	// menuState parameter must be equal to title !!!
 	useKeyboardShortcut({
 		id: 'A0',
 		handler: () => {

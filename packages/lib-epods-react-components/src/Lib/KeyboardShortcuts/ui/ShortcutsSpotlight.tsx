@@ -199,7 +199,8 @@ export const ShortcutsSpotlight: React.FC<{
 			<Backdrop />
 			<Container>
 				<CustomSelect
-					aria-label="Search shortcuts"
+					autoFocus
+					aria-label="Type shortcuts or use voice input"
 					controlRef={controlRef}
 					escapeClearsValue={true}
 					placeholder={'Type shortcuts or use voice input'}
