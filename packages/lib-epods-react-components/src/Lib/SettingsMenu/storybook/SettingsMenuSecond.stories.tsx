@@ -50,7 +50,7 @@ const View = (args: any) => {
 			return (
 				<Breadcrumbs>
 					<Link as="button"><Settings size="small" onClick={() => setMenuState('default')} /></Link>
-					<span className="text-primary">{`${menuState}`}</span>
+					<span className="breadcrumbsLink">{`${menuState}`}</span>
 				</Breadcrumbs>
 			);
 		}
