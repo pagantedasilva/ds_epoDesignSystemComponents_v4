@@ -125,7 +125,7 @@ export const decorators = [
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
 					<div
-						className="wv-100"
+						className="vw-100"
 						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 					>
 						<div
