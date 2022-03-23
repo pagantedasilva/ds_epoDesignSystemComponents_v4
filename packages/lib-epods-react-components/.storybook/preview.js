@@ -18,7 +18,7 @@ import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-// import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
@@ -125,7 +125,7 @@ export const decorators = [
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
 					<div
-						className="vw-100"
+						className="wv-100"
 						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 					>
 						<div
