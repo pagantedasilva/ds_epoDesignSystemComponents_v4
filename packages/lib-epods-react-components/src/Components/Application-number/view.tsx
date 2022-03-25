@@ -52,7 +52,7 @@ function ViewLocal(props: IDummyProps) {
 		phaseCssRules = css(applicationPhaseStyle(validPhase, theme));
 	}
 
-	const validatedProcedure = validProcedureTypes.includes(procedureType) ? procedureType : 'ns_default';
+	const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
 	const phaseTooltip = `${phaseLabel} phase`;
 	const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
 	const procedureLabel = procedureTypes[validatedProcedure.toUpperCase()].label || '';
