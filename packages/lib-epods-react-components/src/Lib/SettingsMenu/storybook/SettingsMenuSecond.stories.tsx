@@ -1,39 +1,35 @@
 import React, { useCallback } from 'react';
 
 import { Button } from '../../../Components/Button';
-import { Drawer, DrawerTitle } from '../../../Components/Drawer';
+import { Link } from '../../../Components/Link';
+import { Breadcrumbs } from '../../../Components/Breadcrumbs';
+import { Drawer } from '../../../Components/Drawer';
 
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
-
 import { Settings } from '../../../Icons/Settings';
+
 import useSettingsMenu from '../hooks/useSettingsMenu';
+import useDrawer from '../hooks/useDrawer';
 import { shortcuts } from '../keyboardShortcuts';
 
 export default {
 	title: 'Experimental/Settings Menu 2',
 };
 
-const SettingsMenuTitle = () => (
-	<DrawerTitle>
-		Settings <HiddenText>Menu</HiddenText>
-	</DrawerTitle>
-);
-
-const HiddenText = ({ children }) => {
-	return <span className="visually-hidden">{children}</span>;
-};
-
 const View = (args: any) => {
 	const {
-		ref,
-		openDrawer,
-		setOpenDrawer,
 		menuState,
 		setMenuState,
 		MenuDisplay,
 		SettingsMenuSearch,
 	} = useSettingsMenu();
+
+	const {
+		ref,
+		openDrawer,
+		setOpenDrawer,
+	} = useDrawer();
 
 	const OpenDrawer = useCallback(() => {
 		return (
@@ -44,60 +40,63 @@ const View = (args: any) => {
 				}}
 				ref={ref}
 			>
-				Open Drawer
+				Open Drawer (Alt + 0)
 			</Button>
 		);
-	}, []);
+	}, [ref, setOpenDrawer]);
 
 	const SettingsMenuBreadcrumb = () => {
-		if (!menuState || menuState != 'default') {
+		if (!menuState || menuState !== 'default') {
 			return (
-				<nav aria-label="Breadcrumb" className="breadcrumb">
-					<ul>
-						<li className="wheel">
-							<Button onClick={() => setMenuState('default')}>
-								<SettingsWheel />
-							</Button>
-						</li>
-						<li>
-							<span>{`${menuState}`}</span>
-						</li>
-					</ul>
-				</nav>
+				<Breadcrumbs>
+					<Link as="button" aria-label="Settings main page" title="Settings main page"><Settings size="small" onClick={() => setMenuState('default')} /><span className="sr-only">Settings main page</span></Link>
+					<span className="text-primary">{`${menuState}`}</span>
+				</Breadcrumbs>
 			);
 		}
 		return null;
 	};
 
 	return (
-		<div>
+		<div className="drawerWrapperMain is NOT rendered">
 			<OpenDrawer />
 			<Drawer
+				autoFocus={true}
 				className="drawer"
-				{...args}
 				showBackdrop={false}
-				anchor="left"
+				anchor="right"
+				size="default"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
-					setMenuState('default');
+					// setMenuState('default');
 				}}
+				noLateralMargins
 			>
-				<div className="drawer-header">
-					<SettingsMenuTitle />
-					<SettingsMenuSearch menuState={menuState} />
-					<SettingsMenuBreadcrumb />
+				<div className="d-flex flex-column h-100">
+					<div className="mx-m mt-m mb-s">
+						<div className="drawer-header">
+							<h1 className="mt-0 mb-m">Settings</h1>
+							<SettingsMenuSearch menuState={menuState} />
+							<SettingsMenuBreadcrumb />
+						</div>
+					</div>
+					<div><hr role="presentation" className="border-light" /></div>
+					<div className="flex-grow-1 scrollable-y mt-s mb-s ml-m pr-m">
+						<MenuDisplay />
+					</div>
+					<div className="mx-m mt-s mb-m border-top border-light pt-m">
+						<Button theme="tertiary">Settings (Alt + 0)</Button>
+					</div>
 				</div>
-				<hr role="presentation" />
-
-				<MenuDisplay />
-			</Drawer>
+			</Drawer >
 		</div>
 	);
 };
 
 export const SettingsMenu = (arg: any) => {
 	return (
+		// <KeyboardShortcutsProvider allShortcuts={shortcuts} disableManagement disableSpotlight>
 		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
 			<View />
 		</KeyboardShortcutsProvider>

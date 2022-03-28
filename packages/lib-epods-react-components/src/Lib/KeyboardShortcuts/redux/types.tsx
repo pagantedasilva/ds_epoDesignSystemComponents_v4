@@ -6,7 +6,9 @@ export type KeyboardShortcutDefinition = {
 	initialKeys: string;
 	description?: string;
 	group?: string;
-	isDesactivatable?: boolean;
+	isDesactivatable?: boolean; // TODO: rename "Desactivatable" to "Deactivatable" ???
+	// TODO: check if required and if yes add state & functionality for Desactivated to set 'TOGGLE_IS_ACTIVE'
+	// isDesactivated?: boolean;
 	isOverridable?: boolean;
 	isLocal?: boolean;
 
