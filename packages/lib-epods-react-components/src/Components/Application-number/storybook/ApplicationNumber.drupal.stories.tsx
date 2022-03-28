@@ -206,6 +206,8 @@ const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean;
 const SampleMenu = props => {
 	const [css] = useStyletron();
 
+	console.log('Sample menu', props)
+
 	return (
 		<List
 			styleListContainer={{
@@ -296,7 +298,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			focusLock
 			placement={PLACEMENT.bottomLeft}
 			size="auto"
-			content={() => <SampleMenu items={props.items} onItemSelect={onItemSelect} />}
+			content={({ close }) => <SampleMenu items={props.items} onItemSelect={onItemSelect} close={close} />}
 			mountNode={ref.current}
 		>
 			<Button
@@ -304,6 +306,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 				theme="tertiary"
 				endEnhancer={() => <MIcon icon="more_vert" size="24px" title="Open menu" />}
 			/>
+			<span ref={ref}></span>
 		</StatefulPopover>
 	);
 };

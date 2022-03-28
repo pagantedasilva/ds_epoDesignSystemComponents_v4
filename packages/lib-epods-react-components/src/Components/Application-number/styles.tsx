@@ -49,7 +49,6 @@ export const applicationLanguageStyle = (procedureCode: string, theme: typeof Th
 
 export const applicationProcedureStyle = (procedureCode: string, theme: typeof Theme, phase?: string) => {
 	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
-	console.log("procedureStyle", procedureCode, procedureStyle)
 
 	const borderLeftRadius = {
 		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
