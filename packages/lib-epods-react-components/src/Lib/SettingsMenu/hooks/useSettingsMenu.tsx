@@ -122,6 +122,13 @@ const useSettingsMenu = () => {
 
 	// menuState parameter must be equal to title !!!
 	useKeyboardShortcut({
+		id: 'Shortcuts_Manager_Panel',
+		handler: () => {
+			setMenuState('Keyboard shortcuts');
+		},
+	});
+
+	useKeyboardShortcut({
 		id: 'A0',
 		handler: () => {
 			setMenuState('default');

@@ -47,10 +47,14 @@
 		width: 100%;
 		border: none;
 		background: none;
-		&:hover {
+		&:hover, &:focus-within {
 			cursor: pointer;
 			background-color: var(--epods--color-bg-toggle-hover);
 			color: var(--epods--color-text-inverted);
+		}
+		&:focus-within {
+			outline-offset: -2px;
+    		outline-width: 2px;
 		}
 	}
 }

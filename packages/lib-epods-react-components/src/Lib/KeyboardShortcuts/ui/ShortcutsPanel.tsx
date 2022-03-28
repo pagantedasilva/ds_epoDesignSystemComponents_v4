@@ -289,7 +289,7 @@ export const ShortcutsPanel: React.FC<{
 												const itemState = state.shortcuts[item.id];
 												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
 												return (
-													<li key={id} className="pl-s pb-s d-block">
+													<li key={id} className="pt-xs pl-s pb-s d-block">
 														<div className="d-flex align-items-center">
 															<StyledLabel
 																className={'flex-grow-1 line-clamp-2 mr-m'}
@@ -536,7 +536,7 @@ export const ShortcutsPanel: React.FC<{
 											className: 'rounded',
 										},
 										style: ({ $isHighlighted }) => ({
-											fontSize: 'var(--epods--font-size-h3)',
+											fontSize: 'var(--epods--font-size-p)',
 											fontFamily: 'var(--epods--font-secondary)',
 											fontWeight: 'normal',
 											backgroundColor: 'var(--epods--color-bg) !important',

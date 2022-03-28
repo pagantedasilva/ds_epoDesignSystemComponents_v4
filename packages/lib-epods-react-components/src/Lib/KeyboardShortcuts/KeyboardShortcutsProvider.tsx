@@ -24,6 +24,7 @@ function KeyboardPanelController(props: { id?: string }) {
 	});
 
 	if (isOpened) {
+		// TODO: check where it should open: panel, overlay or ??? Maybe app should be able to overtake, overwrite or supress this action
 		return <ShortcutsPanel id={props.id} />;
 	}
 
@@ -96,7 +97,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	);
 	const [isLoading, setIsLoading] = React.useState(false);
 
-	const onKeyboardShortcutStarter = async function(props: Props) {
+	const onKeyboardShortcutStarter = async function (props: Props) {
 		if (isLoading) {
 			return;
 		}
