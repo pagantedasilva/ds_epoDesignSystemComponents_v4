@@ -2,7 +2,6 @@
 .epo-upload-#{$version},
 :root ::part(epo-button-#{$version}),
 :root ::part(epo-upload-#{$version}) {
-	
 	/**
 	* SIZING
 	*/
@@ -36,9 +35,13 @@
 	--epods--button-compact-font-size: var(--epods--font-size-h6);
 	--epods--button-mini-font-size: var(--epods--font-size-h6);
 
+	--epods--button-large-line-height: 24px;
+	--epods--button-default-line-height: 22px;
+	--epods--button-compact-line-height: 22px;
+	--epods--button-mini-line-height: var(--epods--line-height-h6);
+
 	--epods--button-large-icon-size: var(--epods--icon-small);
 	--epods--button-default-icon-size: var(--epods--icon-small);
-
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--button-large-vertical-padding: var(--epods--space-inset-s);
@@ -60,11 +63,16 @@
 		--epods--button-onlyicon-default-width: var(--epods--button-default-height);
 		--epods--button-onlyicon-compact-width: var(--epods--button-compact-height);
 		--epods--button-onlyicon-mini-width: var(--epods--button-mini-height);
-		
+
 		--epods--button-large-font-size: var(--epods--font-size-h4);
-		--epods--button-default-font-size: var(--epods--font-size-h5);
-		--epods--button-compact-font-size: var(--epods--font-size-h6);
+		--epods--button-default-font-size: var(--epods--font-size-c5);
+		--epods--button-compact-font-size: var(--epods--font-size-c5);
 		--epods--button-mini-font-size: var(--epods--font-size-h6);
+
+		--epods--button-large-line-height: 24px;
+		--epods--button-default-line-height: var(--epods--line-height-h5);
+		--epods--button-compact-line-height: 22px;
+		--epods--button-mini-line-height: var(--epods--line-height-h6);
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -86,8 +94,13 @@
 		--epods--button-large-font-size: var(--epods--font-size-h4);
 		--epods--button-default-font-size: var(--epods--font-size-h5);
 		--epods--button-compact-font-size: var(--epods--font-size-h5);
-		--epods--button-mini-font-size: var(--epods--font-size-h6);
-		
+		--epods--button-mini-font-size: 15px;
+
+		--epods--button-large-line-height: var(--epods--line-height-h4);
+		--epods--button-default-line-height: var(--epods--line-height-h5);
+		--epods--button-compact-line-height: var(--epods--line-height-h5);
+		--epods--button-mini-line-height: var(--epods--line-height-h6);
+
 		--epods--button-large-icon-size: var(--epods--icon-medium);
 	}
 }
