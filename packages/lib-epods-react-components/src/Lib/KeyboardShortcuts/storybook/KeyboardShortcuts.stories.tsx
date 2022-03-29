@@ -166,17 +166,6 @@ const withProvider = Story => (
 	</KeyboardShortcutsProvider>
 );
 
-function openShortcutManager() {
-	useKeyboardShortcut({
-		id: 'TOGGLE_SHORTCUTS_PANEL',
-		handler: () => {
-			setIsOpened(isOpened => !isOpened);
-		},
-	});
-
-	return null;
-}
-
 function AlertCurrentTime() {
 	useKeyboardShortcut({
 		id: 'C0',
