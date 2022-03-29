@@ -78,26 +78,26 @@ const withProvider = Story => (
 				id: '2',
 				group: 'Shortcut category title',
 				name: 'This is a shortcut with a long title',
-				initialKeys: 'shift+A',
+				initialKeys: 'shift+a',
 			},
 			{
 				id: '3',
 				group: 'Shortcut category title',
 				name: 'Shortcut title',
-				initialKeys: 'shift+B',
+				initialKeys: 'shift+b',
 			},
 			{
 				id: '4',
 				group: 'Shortcut category title',
 				name: 'This shortcut can’t be deactivated by the user',
-				initialKeys: 'shift+C',
+				initialKeys: 'shift+c',
 				isDesactivatable: false,
 			},
 			{
 				id: '5',
 				group: 'Shortcut category title',
 				name: 'This shortcut can’t be changed by the user',
-				initialKeys: 'shift+D',
+				initialKeys: 'shift+d',
 				isOverridable: false,
 			},
 			{
@@ -122,19 +122,19 @@ const withProvider = Story => (
 				id: 'W4',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 4',
-				initialKeys: 'Alt+4',
+				initialKeys: 'alt+shift+a',
 			},
 			{
 				id: 'W5',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 5',
-				initialKeys: 'Ctrl+5',
+				initialKeys: 'ctrl+5',
 			},
 			{
 				id: 'W6',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 6',
-				initialKeys: 'Ctrl+alt+6',
+				initialKeys: 'ctrl+alt+6',
 			},
 			{
 				id: 'W7',
@@ -158,7 +158,7 @@ const withProvider = Story => (
 				id: 'Wundefined',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 10',
-				initialKeys: 'meta+C',
+				initialKeys: 'meta+c',
 			},
 		]}
 	>
@@ -227,7 +227,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 	return (
 		<div style={{ width: '90vw', height: '90vh' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
-			<p class="text-warning"><strong>Status: work in progress for v3.x</strong></p>
+			<p className="text-warning"><strong>Status: work in progress for v3.x</strong></p>
 			<p>Click or focus this area first to use the available shortcuts.<br />
 				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
 			</p>

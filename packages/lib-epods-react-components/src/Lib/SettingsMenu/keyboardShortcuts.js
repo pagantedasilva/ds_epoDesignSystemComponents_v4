@@ -13,26 +13,26 @@ export const shortcuts = [
 		id: 'Shortcuts_Manager_Panel',
 		name: 'Shortcuts Manager',
 		group: 'General',
-		initialKeys: 'F4',
+		initialKeys: 'shift+f2',
 		triggersInInputs: true,
 		triggersInTextareas: true,
 		isDesactivatable: true,
 		isOverridable: false,
-		// isActive: true, => would make the shortcut not working
+		// isActive: false, => true would make the shortcut not working
 	},
 	{
 		id: 'A0',
 		name: 'Settings main page',
 		group: 'Settings panel',
-		initialKeys: 'F2',
+		initialKeys: 'f2',
 		triggersInInputs: true,
 	},
 	{
 		id: 'A1',
 		name: 'Styling settings',
 		group: 'Settings panel',
-		initialKeys: 'alt + shift + 1',
-		// isLocal: 'false', => TODO: working example with isLocal true and check why setting it to false does create an error
+		initialKeys: 'alt+shift+1',
+		// isLocal: false, => TODO: working example with isLocal true and check why setting it to false does create an error
 		triggersInInputs: true,
 	},
 	{
@@ -40,7 +40,7 @@ export const shortcuts = [
 		name: 'Shortcuts Manager',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+2',
-		// isLocal: 'false',
+		// isLocal: false,
 		triggersInInputs: true,
 	},
 	{
@@ -48,7 +48,7 @@ export const shortcuts = [
 		name: 'Localisation and Language settings',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+3',
-		// isLocal: 'false',
+		// isLocal: false,
 		triggersInInputs: true,
 	},
 	{
@@ -56,7 +56,7 @@ export const shortcuts = [
 		name: 'Customisation settings',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+4',
-		// isLocal: 'false',
+		// isLocal: false,
 		triggersInInputs: true,
 	},
 	{
@@ -64,7 +64,7 @@ export const shortcuts = [
 		name: 'Search settings',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+5',
-		// isLocal: 'false',
+		// isLocal: false,
 		triggersInInputs: true,
 	},
 	{
@@ -72,7 +72,7 @@ export const shortcuts = [
 		name: 'Accessibility settings',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+6',
-		// isLocal: 'false',
+		// isLocal: false,
 		triggersInInputs: true,
 	},
 ];

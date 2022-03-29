@@ -100,7 +100,7 @@ const View = (args: any) => {
 					</tr>
 					<tr align="left">
 						<td>Open shortcuts manager panel</td>
-						<td>Alt + Shift + 2 or F4</td>
+						<td>Alt + Shift + 2 or Shift + F2</td>
 					</tr>
 					<tr align="left">
 						<td>Open Localisation/Language panel</td>
