@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Style } from '../../../Icons/Style';
 import { Keyboard } from '../../../Icons/Keyboard';
 import { Language } from '../../../Icons/Language';
@@ -12,7 +12,6 @@ import { useKeyboardShortcut } from '../../KeyboardShortcuts/hooks/useKeyboardSh
 import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
 import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { FormControl } from '../../../Components/Form-control';
 import { Input } from '../../../Components/Input';
 import Fuse from 'fuse.js';
 
@@ -58,80 +57,76 @@ const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
 };
 
 const useSettingsMenu = () => {
-	const [openDrawer, setOpenDrawer] = useState(false);
 	const [menuState, setMenuState] = useState('default');
 	const [query, setQuery] = useState('');
-	const ref = useRef(null);
-
-	useEffect(() => {
-		!openDrawer && ref.current.focus();
-	}, []);
 
 	const menuSettings = useMemo(
 		() => [
 			{
 				title: 'Styling',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Edit your theme-colours and interface styling',
 				icon: <Style />,
 				panel: <span>Styling</span>,
 			},
 			{
 				title: 'Keyboard shortcuts',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Manage and customize your shortcuts',
 				icon: <Keyboard />,
 				panel: <ShortcutsPanel />,
 			},
 			{
 				title: 'Localisation and language',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Language and localisation settings',
 				icon: <Language />,
 				panel: <span>Localisation</span>,
 			},
 			{
 				title: 'Customisation',
-				description: 'Lorem ipsum dolor sit elit',
-				icon: null,
+				description: 'App specific user settings',
+				icon: <VerifiedUser />,
 				panel: <span>Customisation</span>,
 			},
 			{
 				title: 'Search',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Modify your search settings',
 				icon: <Search />,
 				panel: <span>Search</span>,
 			},
 			{
 				title: 'Accessibility',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Enable advanced accessibility features',
 				icon: <Accessibility />,
 				panel: <span>Accessibility</span>,
 			},
 			{
 				title: 'Navigation',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Enhance your navigation settings',
 				icon: <Navigation />,
 				panel: <span>Navigation</span>,
 			},
 			{
 				title: 'Product specific',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Product specific options',
 				icon: <DevicesOther />,
 				panel: <span>Product</span>,
 			},
 			{
 				title: 'Privacy and safety',
-				description: 'Lorem ipsum dolor sit elit',
+				description: 'Privacy and security settings',
 				icon: <VerifiedUser />,
-				panel: <h1>Privacy</h1>,
-			},
-			{
-				title: 'New Item',
-				description: 'Lorem ipsum dolor sit elit',
-				icon: <span>icon</span>,
-				panel: <VerifiedUser />,
+				panel: <span>Privacy</span>,
 			},
 		],
 		[],
 	);
+
+	// menuState parameter must be equal to title !!!
+	useKeyboardShortcut({
+		id: 'Shortcuts_Manager_Panel',
+		handler: () => {
+			setMenuState('Keyboard shortcuts');
+		},
+	});
 
 	useKeyboardShortcut({
 		id: 'A0',
@@ -172,6 +167,12 @@ const useSettingsMenu = () => {
 			setMenuState('Search');
 		},
 	});
+	useKeyboardShortcut({
+		id: 'A6',
+		handler: () => {
+			setMenuState('Accessibility');
+		},
+	});
 
 	const fuse = new Fuse(menuSettings, {
 		keys: ['title', 'description'],
@@ -179,20 +180,20 @@ const useSettingsMenu = () => {
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		setQuery(currentTarget.value);
-		console.log(fuse.search(currentTarget.value));
 	}
 
-	const SettingsMenuSearch = ({ menuState }) => (
-		<FormControl>
-			<Input
+	const SettingsMenuSearch = ({ menuState }) => {
+		if (menuState !== 'Keyboard shortcuts')
+			return (<Input
 				placeholder="Search in settings"
 				aria-label="Search in settings"
 				iconBefore="search"
 				onFocus={handleOnSearch}
 				clearable
-			/>
-		</FormControl>
-	);
+				className="mb-m"
+			/>);
+		return null;
+	};
 
 	const menuOutput = query ? fuse.search(query) : menuSettings;
 
@@ -207,14 +208,12 @@ const useSettingsMenu = () => {
 	};
 
 	return {
-		openDrawer,
-		setOpenDrawer,
 		menuState,
 		setMenuState,
 		menuSettings,
-		ref,
 		MenuDisplay,
 		SettingsMenuSearch,
 	};
 };
+
 export default useSettingsMenu;
