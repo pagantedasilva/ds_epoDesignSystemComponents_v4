@@ -166,6 +166,17 @@ const withProvider = Story => (
 	</KeyboardShortcutsProvider>
 );
 
+function openShortcutManager() {
+	useKeyboardShortcut({
+		id: 'TOGGLE_SHORTCUTS_PANEL',
+		handler: () => {
+			setIsOpened(isOpened => !isOpened);
+		},
+	});
+
+	return null;
+}
+
 function AlertCurrentTime() {
 	useKeyboardShortcut({
 		id: 'C0',
@@ -232,10 +243,14 @@ export const Base = ({ children = 50, ...args }: any) => {
 				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
 			</p>
 			<div className="p-m">
-				<TButton tooltip={{
-					content: 'Open/Close Shortcut Manager ( Ctrl + H )', // TODO: make it work
-					placement: 'bottomLeft',
-				}}>Shortcuts manager</TButton>
+				<TButton autofocus
+					tooltip={{
+						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
+						placement: 'bottomLeft',
+					}}
+					onClick={() => { alert('Button not functional - used for autofocus only'); openShortcutManager() }}
+				>Shortcuts manager
+				</TButton>
 			</div>
 			<h2 style={{ color: '' }}>Available shortcuts</h2>
 
