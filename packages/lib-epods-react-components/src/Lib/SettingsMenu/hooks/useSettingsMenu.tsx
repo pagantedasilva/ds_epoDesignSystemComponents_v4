@@ -64,37 +64,37 @@ const useSettingsMenu = () => {
 		() => [
 			{
 				title: 'Styling',
-				description: 'Edit your theme-colours and interface styling (Alt + 1)',
+				description: 'Edit your theme-colours and interface styling',
 				icon: <Style />,
 				panel: <span>Styling</span>,
 			},
 			{
 				title: 'Keyboard shortcuts',
-				description: 'Manage and customize your shortcuts (Alt + 2)',
+				description: 'Manage and customize your shortcuts',
 				icon: <Keyboard />,
 				panel: <ShortcutsPanel />,
 			},
 			{
 				title: 'Localisation and language',
-				description: 'Language and localisation settings (Alt + 3)',
+				description: 'Language and localisation settings',
 				icon: <Language />,
 				panel: <span>Localisation</span>,
 			},
 			{
 				title: 'Customisation',
-				description: 'App specific user settings (Alt + 4)',
+				description: 'App specific user settings',
 				icon: <VerifiedUser />,
 				panel: <span>Customisation</span>,
 			},
 			{
 				title: 'Search',
-				description: 'Modify your search settings (Alt + 5)',
+				description: 'Modify your search settings',
 				icon: <Search />,
 				panel: <span>Search</span>,
 			},
 			{
 				title: 'Accessibility',
-				description: 'Enable advanced accessibility features (Alt + 6)',
+				description: 'Enable advanced accessibility features',
 				icon: <Accessibility />,
 				panel: <span>Accessibility</span>,
 			},
@@ -165,6 +165,12 @@ const useSettingsMenu = () => {
 		id: 'A5',
 		handler: () => {
 			setMenuState('Search');
+		},
+	});
+	useKeyboardShortcut({
+		id: 'A6',
+		handler: () => {
+			setMenuState('Accessibility');
 		},
 	});
 
