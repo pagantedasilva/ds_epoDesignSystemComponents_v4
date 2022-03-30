@@ -6,8 +6,15 @@ const useDrawer = () => {
     const ref = useRef(null);
 
     useEffect(() => {
-        !openDrawer && ref.current.focus();
+        !openDrawer && ref && ref.current && ref.current.focus()
     }, [openDrawer]);
+
+    useKeyboardShortcut({
+        id: 'Shortcuts_Manager_Panel',
+        handler: () => {
+            setOpenDrawer(true);
+        },
+    });
 
     useKeyboardShortcut({
         id: 'A0',
@@ -46,6 +53,13 @@ const useDrawer = () => {
 
     useKeyboardShortcut({
         id: 'A5',
+        handler: () => {
+            setOpenDrawer(true);
+        },
+    });
+
+    useKeyboardShortcut({
+        id: 'A6',
         handler: () => {
             setOpenDrawer(true);
         },

@@ -228,11 +228,11 @@ export const Base = ({ children = 50, ...args }: any) => {
 		<div style={{ width: '90vw', height: '90vh' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
 			<p className="text-warning"><strong>Status: work in progress for v3.x</strong></p>
-			<p>Click or focus this area first to use the available shortcuts.<br />
+			<p>To use the available shortcuts, this area must have focus.<br />
 				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
 			</p>
 			<div className="p-m">
-				<TButton autofocus
+				<TButton autoFocus
 					tooltip={{
 						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
 						placement: 'bottomLeft',
@@ -360,11 +360,11 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 				<div className="d-flex align-items-center mb-s">
 					<h2 className="h4">
 						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
-						<p>Click or focus this area first to use the available shortcuts.</p>
+						<p>To use the available shortcuts, this area must have focus.</p>
 					</h2>
 
 					<div className="ml-auto">
-						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom">
+						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom" autoFocus>
 							<MIcon
 								aria-hidden="true"
 								size="1em"
@@ -384,13 +384,16 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 Widget.decorators = [withProvider];
 
 export const MFE = () => {
+
 	const root = useKeyboardShortcut({
 		id: 'root',
 		handler: () => {
 			alert('root shortcut');
 		},
 	});
-	return <button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button>;
+	return (
+		<button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button> // TODO: check where this button is or should appear
+	);
 };
 MFE.decorators = [
 	Story => (
@@ -399,10 +402,10 @@ MFE.decorators = [
 				{
 					id: 'root',
 					name: `Root`,
-					initialKeys: 'ctrl+a',
+					initialKeys: 'fn+shift+x',
 				},
 			]}
-			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // todo: if not available error message or alert required
+			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // TODO: if not available error message or alert required - should work somehow
 		>
 			<pre>decorator</pre>
 			<Story />
