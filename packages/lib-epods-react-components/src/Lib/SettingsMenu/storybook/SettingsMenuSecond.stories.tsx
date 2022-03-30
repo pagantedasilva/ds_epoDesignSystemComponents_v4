@@ -10,7 +10,6 @@ import './style.scss';
 import { Settings } from '../../../Icons/Settings';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
-import useDrawer from '../hooks/useDrawer';
 import { shortcuts } from '../keyboardShortcuts';
 
 export default {
@@ -19,17 +18,14 @@ export default {
 
 const View = (args: any) => {
 	const {
+		ref,
+		openDrawer,
+		setOpenDrawer,
 		menuState,
 		setMenuState,
 		MenuDisplay,
 		SettingsMenuSearch,
 	} = useSettingsMenu();
-
-	const {
-		ref,
-		openDrawer,
-		setOpenDrawer,
-	} = useDrawer();
 
 	const OpenDrawer = useCallback(() => {
 		return (
@@ -100,7 +96,7 @@ const View = (args: any) => {
 					</tr>
 					<tr align="left">
 						<td>Open shortcuts manager panel</td>
-						<td>Alt + Shift + 2 or F4</td>
+						<td>Alt + Shift + 2 or Shift + F2</td>
 					</tr>
 					<tr align="left">
 						<td>Open Localisation/Language panel</td>

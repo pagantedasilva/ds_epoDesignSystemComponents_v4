@@ -6,7 +6,7 @@ export const SHORTCUT_PANEL_SHORTCUT: KeyboardShortcutDefinition = {
 	initialKeys: 'ctrl+h',
 	triggersInInputs: true,
 	triggersInTextareas: true,
-	isDesactivatable: true,
+	isDesactivatable: false,
 };
 
 export const SHORTCUT_SPOTLIGHT_SHORTCUT: KeyboardShortcutDefinition = {

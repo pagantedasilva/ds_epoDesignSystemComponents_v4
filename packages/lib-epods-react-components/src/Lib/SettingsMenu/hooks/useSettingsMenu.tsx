@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Style } from '../../../Icons/Style';
 import { Keyboard } from '../../../Icons/Keyboard';
 import { Language } from '../../../Icons/Language';
@@ -57,8 +57,14 @@ const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
 };
 
 const useSettingsMenu = () => {
+	const [openDrawer, setOpenDrawer] = useState(false);
 	const [menuState, setMenuState] = useState('default');
 	const [query, setQuery] = useState('');
+	const ref = useRef(null);
+
+	useEffect(() => {
+		!openDrawer && ref.current.focus();
+	}, [openDrawer]);
 
 	const menuSettings = useMemo(
 		() => [
@@ -125,6 +131,7 @@ const useSettingsMenu = () => {
 		id: 'Shortcuts_Manager_Panel',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -132,6 +139,7 @@ const useSettingsMenu = () => {
 		id: 'A0',
 		handler: () => {
 			setMenuState('default');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -139,12 +147,14 @@ const useSettingsMenu = () => {
 		id: 'A1',
 		handler: () => {
 			setMenuState('Styling');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A2',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -152,6 +162,7 @@ const useSettingsMenu = () => {
 		id: 'A3',
 		handler: () => {
 			setMenuState('Localisation and language');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -159,18 +170,21 @@ const useSettingsMenu = () => {
 		id: 'A4',
 		handler: () => {
 			setMenuState('Customisation');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A5',
 		handler: () => {
 			setMenuState('Search');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A6',
 		handler: () => {
 			setMenuState('Accessibility');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -208,9 +222,12 @@ const useSettingsMenu = () => {
 	};
 
 	return {
+		openDrawer,
+		setOpenDrawer,
 		menuState,
 		setMenuState,
 		menuSettings,
+		ref,
 		MenuDisplay,
 		SettingsMenuSearch,
 	};
