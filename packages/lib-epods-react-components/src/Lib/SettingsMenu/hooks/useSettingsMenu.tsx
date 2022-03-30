@@ -13,6 +13,7 @@ import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
 import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Input } from '../../../Components/Input';
+import useDrawer from './useDrawer';
 import Fuse from 'fuse.js';
 
 const SuperCard = ({ title, subTitle, icon }) => {
@@ -120,11 +121,18 @@ const useSettingsMenu = () => {
 		[],
 	);
 
+	const {
+		ref,
+		openDrawer,
+		setOpenDrawer,
+	} = useDrawer();
+
 	// menuState parameter must be equal to title !!!
 	useKeyboardShortcut({
 		id: 'Shortcuts_Manager_Panel',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -132,6 +140,7 @@ const useSettingsMenu = () => {
 		id: 'A0',
 		handler: () => {
 			setMenuState('default');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -139,12 +148,14 @@ const useSettingsMenu = () => {
 		id: 'A1',
 		handler: () => {
 			setMenuState('Styling');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A2',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -152,6 +163,7 @@ const useSettingsMenu = () => {
 		id: 'A3',
 		handler: () => {
 			setMenuState('Localisation and language');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -159,18 +171,21 @@ const useSettingsMenu = () => {
 		id: 'A4',
 		handler: () => {
 			setMenuState('Customisation');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A5',
 		handler: () => {
 			setMenuState('Search');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A6',
 		handler: () => {
 			setMenuState('Accessibility');
+			setOpenDrawer(true);
 		},
 	});
 
