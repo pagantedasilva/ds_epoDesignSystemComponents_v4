@@ -4,42 +4,54 @@ import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from
 import { IDummyProps } from './types';
 
 const ModalSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-large-size)',
 	default: 'var(--epods--dialog-default-size)',
 	compact: 'var(--epods--dialog-compact-size)',
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
 const ModalHeadingTextSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-heading-large-font-size)',
 	default: 'var(--epods--dialog-heading-default-font-size)',
 	compact: 'var(--epods--dialog-heading-compact-font-size)',
 	mini: 'var(--epods--dialog-heading-mini-font-size)',
 };
 
 const ModalHeadingLineHeightSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-heading-large-line-height)',
 	default: 'var(--epods--dialog-heading-default-line-height)',
 	compact: 'var(--epods--dialog-heading-compact-line-height)',
 	mini: 'var(--epods--dialog-heading-mini-line-height)',
 };
 
 const ModalHeadingIconSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-header-large-icon-size)',
 	default: 'var(--epods--dialog-header-default-icon-size)',
 	compact: 'var(--epods--dialog-header-compact-icon-size)',
 	mini: 'var(--epods--dialog-header-mini-icon-size)',
 };
 
 const ModalTextSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-large-font-size)',
 	default: 'var(--epods--dialog-default-font-size)',
 	compact: 'var(--epods--dialog-compact-font-size)',
 	mini: 'var(--epods--dialog-mini-font-size)',
 };
 
 const ModalLineHeightSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-large-line-height)',
 	default: 'var(--epods--dialog-default-line-height)',
 	compact: 'var(--epods--dialog-compact-line-height)',
 	mini: 'var(--epods--dialog-mini-line-height)',
 };
 
 const PaddingSizes: { [key: string]: { top: string; right: string; bottom: string; left: string } } = {
+	large: {
+		top: 'var(--epods--dialog-large-top-padding)',
+		right: 'var(--epods--dialog-large-right-padding)',
+		bottom: 'var(--epods--dialog-large-bottom-padding)',
+		left: 'var(--epods--dialog-large-left-padding)',
+	},
 	default: {
 		top: 'var(--epods--dialog-default-top-padding)',
 		right: 'var(--epods--dialog-default-right-padding)',
