@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Style } from '../../../Icons/Style';
 import { Keyboard } from '../../../Icons/Keyboard';
 import { Language } from '../../../Icons/Language';
@@ -13,7 +13,6 @@ import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
 import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Input } from '../../../Components/Input';
-import useDrawer from './useDrawer';
 import Fuse from 'fuse.js';
 
 const SuperCard = ({ title, subTitle, icon }) => {
@@ -58,8 +57,14 @@ const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
 };
 
 const useSettingsMenu = () => {
+	const [openDrawer, setOpenDrawer] = useState(false);
 	const [menuState, setMenuState] = useState('default');
 	const [query, setQuery] = useState('');
+	const ref = useRef(null);
+
+	useEffect(() => {
+		!openDrawer && ref.current.focus();
+	}, [openDrawer]);
 
 	const menuSettings = useMemo(
 		() => [
@@ -120,12 +125,6 @@ const useSettingsMenu = () => {
 		],
 		[],
 	);
-
-	const {
-		ref,
-		openDrawer,
-		setOpenDrawer,
-	} = useDrawer();
 
 	// menuState parameter must be equal to title !!!
 	useKeyboardShortcut({
@@ -223,9 +222,12 @@ const useSettingsMenu = () => {
 	};
 
 	return {
+		openDrawer,
+		setOpenDrawer,
 		menuState,
 		setMenuState,
 		menuSettings,
+		ref,
 		MenuDisplay,
 		SettingsMenuSearch,
 	};
