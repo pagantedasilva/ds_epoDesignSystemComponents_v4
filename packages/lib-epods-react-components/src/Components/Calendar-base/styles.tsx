@@ -22,7 +22,9 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	};
 };
 
-export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
+const getDisabledColorIfNeedIt = (disabled: boolean) => disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+
+export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
 	const isToday = $date.toISOString() === today;
 
@@ -70,7 +72,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-base)',
-		color: $selected ? 'var(--epods--color-text-inverted)' : 'var(--epods--color-text-primary)',
+		color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
 		':before': {
 			...rangeBackgroundColor,
 		},

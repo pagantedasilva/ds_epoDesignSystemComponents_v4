@@ -33,6 +33,14 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 	};
 };
 
+export const drawerContainerStyle = (shadow: any, $theme: any) => {
+	return {
+		boxShadow: shadow,
+		backgroundColor: 'var(--epods--color-bg)',
+		zIndex: 'var(--epods--zindex-drawer)'
+	};
+};
+
 export const drawerTitlesText = (heading: string) => {
 	return {
 		fontSize: 'var(--epods--drawer-' + heading + '-size)',

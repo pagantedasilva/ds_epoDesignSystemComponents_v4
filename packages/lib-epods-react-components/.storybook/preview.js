@@ -18,7 +18,7 @@ import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-// import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
@@ -119,29 +119,50 @@ export const parameters = {
 };
 
 export const decorators = [
-	(Story) => {
+	Story => {
 		const [css, theme] = useStyletron();
-		return(
-		<StyletronProvider value={engine} style={{ height: '100%' }}>
-			<BaseProvider theme={Theme} style={{ height: '100%' }}>
-				<div className="wv-100" style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
-					<div style={{
-						position: 'absolute', top: '126px', right: '26px',
-						minHeight: '32px !important', maxHeight: '32px !important', 
-						minWidth: '42px !important', maxWidth: '42px !important'
-					}}>
-						<Button $as="a" iconBefore="open_in_new"
-							aria-label="Open in new tab"
-							theme="tertiary-phantom"
-							className={" " + css({ minHeight: '32px !important', maxHeight: '32px !important', minWidth: '42px !important', maxWidth: '42px !important' })}
-							target="_blank"
-							href='#'></Button>
+		return (
+			<StyletronProvider value={engine} style={{ height: '100%' }}>
+				<BaseProvider theme={Theme} style={{ height: '100%' }}>
+					<div
+						className="vw-100"
+						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
+					>
+						<div
+							style={{
+								position: 'absolute',
+								top: '126px',
+								right: '26px',
+								minHeight: '32px !important',
+								maxHeight: '32px !important',
+								minWidth: '42px !important',
+								maxWidth: '42px !important',
+							}}
+						>
+							<Button
+								$as="a"
+								iconBefore="open_in_new"
+								aria-label="Open in new tab"
+								theme="tertiary-phantom"
+								className={
+									' ' +
+									css({
+										minHeight: '32px !important',
+										maxHeight: '32px !important',
+										minWidth: '42px !important',
+										maxWidth: '42px !important',
+									})
+								}
+								target="_blank"
+								href="#"
+							></Button>
+						</div>
+						<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
+							<Story style={{ height: '100%' }} />
+						</ThemeSwitcher>
 					</div>
-					<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
-						<Story style={{ height: '100%' }} />
-					</ThemeSwitcher>
-				</div>
-			</BaseProvider>
-		</StyletronProvider>
-	)},
+				</BaseProvider>
+			</StyletronProvider>
+		);
+	},
 ];

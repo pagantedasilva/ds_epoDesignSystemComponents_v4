@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStyletron } from '../../Themes';
 import { Link } from '../Link';
 import { Tooltip } from '../Tooltip';
-import { breadcrumbsHomeIconStyle } from './styles';
+import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle } from './styles';
 import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
 
@@ -59,7 +59,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 
 				if (item.ellipsis) {
 					return (
-						<Link key={key} as="button" onClick={onClickExpand}>
+						<Link key={key} role="button" onClick={onClickExpand}>
 							...
 						</Link>
 					);
@@ -77,8 +77,8 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						</Tooltip>
 					);
 				}
-				if (displayedItems && index === displayedItems.length) {
-					return <span key={key}>{item.label}</span>;
+				if (displayedItems && index === displayedItems.length - 1) {
+					return <span key={key} className={css(breadcrumbsLastItemStyle())} >{item.label}</span>;
 				}
 				if (item.href) {
 					return (

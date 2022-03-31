@@ -53,3 +53,10 @@ export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
 		color: theme.colors.blueGrey500 + ' !important',
 	};
 };
+
+// Added the line height because of vertical alignment
+export const breadcrumbsLastItemStyle = () => {
+	return {
+		lineHeight: '23px',
+	};
+};

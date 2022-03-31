@@ -67,7 +67,7 @@ describe('Breadcrumbs component', () => {
 
 		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapse={true} />);
 		render(<BreadcrumbsWithTheme />);
-		await fireEvent.click(screen.getByRole('button'));
+		await fireEvent.click(screen.getByText('...'));
 
 		expect(screen.getByText('Link 1')).toBeInTheDocument();
 		expect(screen.getByText('Link 3')).toBeInTheDocument();
@@ -86,7 +86,7 @@ describe('Breadcrumbs component', () => {
 			</Breadcrumbs>,
 		);
 		render(<BreadcrumbsWithTheme />);
-		await fireEvent.click(screen.getByRole('button'));
+		await fireEvent.click(screen.getByText('...'));
 
 		expect(screen.getByText('Platforms')).toBeInTheDocument();
 		expect(screen.getByText('Technologies')).toBeInTheDocument();
