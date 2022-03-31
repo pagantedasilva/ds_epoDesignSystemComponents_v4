@@ -32,7 +32,7 @@ pipelineBuildNpmModule {
   integrationTests = [
     htmlReport: [
         name: "Visual Tests Report",
-        reportDir: 'backstop_data/light_theme/allbackstoptests',
+        reportDir: 'backstop_tests/dark_theme/backstopApplicationnumber',
         reportFile: 'html_report/index.html'
     ],
     dir : ".",
