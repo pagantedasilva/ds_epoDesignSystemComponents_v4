@@ -203,7 +203,7 @@ const DialogLogicBody = ({ updateItemsCount, handleClose }) => {
 				iconBefore="search"
 				clearable
 				value={query}
-				className="mb-m"
+				className="my-m"
 			/>
 			<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 				<div className="h4">Pre-defined filters</div>
