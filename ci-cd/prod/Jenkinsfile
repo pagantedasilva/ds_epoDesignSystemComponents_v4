@@ -36,7 +36,7 @@ pipelineBuildNpmModule {
         reportFile: 'html_report/index.html'
     ],
     dir : ".",
-    testCmds: "npx backstop reference --config=backstop_tests/light_theme/backstopApplicationnumber.js && npx backstop reference --config=backstop_tests/dark_theme/backstopApplicationnumber.js",
+    testCmds: "npx backstop test --config=backstop_tests/dark_theme/backstopApplicationnumber.js",
     // testCmds: "npx backstop reference --config=backstop_tests/light_theme/backstopAllTests.js && npx backstop reference --config=backstop_tests/dark_theme/backstopAllTests.js",
     // testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js && ls -hal backstop_data/allThemeTests/bitmaps_reference && npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
     testReportCmds: "echo 'skip'"
