@@ -206,8 +206,6 @@ const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean;
 const SampleMenu = props => {
 	const [css] = useStyletron();
 
-	console.log('Sample menu', props)
-
 	return (
 		<List
 			styleListContainer={{
