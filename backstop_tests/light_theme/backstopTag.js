@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with differents variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with differents colors',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--color&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--color&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--disabled&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
 			// hoverSelector: 'span[data-baseweb="tag"]',
 			selectorExpansion: true,
@@ -71,7 +71,7 @@ module.exports = {
 		{
 			label: 'with closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -80,7 +80,7 @@ module.exports = {
 		{
 			label: 'after clicking close button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			clickSelector: "span[role='presentation']",
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -89,7 +89,7 @@ module.exports = {
 		{
 			label: 'with non-closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

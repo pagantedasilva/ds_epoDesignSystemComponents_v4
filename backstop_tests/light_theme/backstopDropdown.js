@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--info&args=&viewMode=story',
 			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with preset combo mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
 			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with multi-select mode after adding option',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
 			clickSelectors: ['div#root div:last-child', "li[id='bui-4'] span:nth-child(3)"],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +70,7 @@ module.exports = {
 		{
 			label: 'with multi-select-search mode after applying tags',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -79,7 +79,7 @@ module.exports = {
 		{
 			label: 'with items after depending on label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
 			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -88,7 +88,7 @@ module.exports = {
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -97,7 +97,7 @@ module.exports = {
 		{
 			label: 'check if icons exist',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'wtih default form',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'wtih icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -62,7 +62,7 @@ module.exports = {
 		{
 			label: 'with header color',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'wtih vertical layout',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -82,7 +82,7 @@ module.exports = {
 		{
 			label: 'wtih reverse layout',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -92,7 +92,7 @@ module.exports = {
 		{
 			label: 'wtih fill space',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -102,7 +102,7 @@ module.exports = {
 		{
 			label: 'to fit tabs',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,

@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with only top links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with only bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with multiple top and bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
@@ -71,7 +71,7 @@ module.exports = {
 		{
 			label: 'with links and buttons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'with menu item',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
