@@ -14,7 +14,7 @@ import * as meta from '../../meta-data.json';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) => React.cloneElement(child, { ...prop })
 
-export const SidebarGroup: React.FC<SidebarGroupProps> = ({children, size, ...rest }) => {
+export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...rest }) => {
 	const [css] = useStyletron();
 
 	if (React.Children.count(children) === 0) {
