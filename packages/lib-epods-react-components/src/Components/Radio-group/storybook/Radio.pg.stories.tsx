@@ -20,7 +20,10 @@ export default {
 		value: { table: { disable: true } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'radio' },
+			control: {
+				type: 'radio',
+				options: ['mini', 'compact (default)'],
+			},
 			options: ['mini', 'compact (default)'],
 		},
 		autoFocus: { table: { disable: true } },

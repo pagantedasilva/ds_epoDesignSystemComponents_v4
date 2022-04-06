@@ -13,19 +13,19 @@ export default {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'right',
 			options: ['top', 'bottom', 'left', 'right', 'auto'],
-			control: { type: 'select' }
+			control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'], }
 		},
 		size: {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'default',
 			options: ['mini', 'compact', 'default'],
-			control: { type: 'select' }
+			control: { type: 'select', options: ['mini', 'compact', 'default'], }
 		},
 		triggerType: {
 			table: { disable: true, category: 'Control' },
 			defaultValue: 'hover',
 			options: ['hover', 'click'],
-			control: { type: 'select' }
+			control: { type: 'select', options: ['hover', 'click'], }
 		},
 		onMouseEnterDelay: {
 			table: { category: 'Control' },
