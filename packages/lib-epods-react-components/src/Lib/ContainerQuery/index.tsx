@@ -1,0 +1,84 @@
+import React, { useState, createRef, useEffect } from 'react'
+import ReactResizeDetector, { useResizeDetector, withResizeDetector } from 'react-resize-detector';
+
+const useRefDimensions = (ref: any, definition: {
+  size: string;
+  values: string[];
+}[]) => {
+  const [dimensions, setDimensions] = useState({ width: 1, height: 2 })
+  const [vars, setVars] = useState({})
+  React.useEffect(() => {
+    if (ref.current) {
+      const { current } = ref
+      const boundingRect = current.getBoundingClientRect()
+      const { width, height } = boundingRect
+
+      let _arrayVars: string[] = [];
+      let _style: any = {}
+      //console.log(definition)
+      definition.forEach((element: any) => {
+        if (Math.round(width) > element.size) {
+          console.log("Math.round(width) > element.size", Math.round(width) > element.size)
+          element.values.forEach((value: any, index: number) => {
+            _arrayVars.push(value)
+            _style["--epods--cnt-" + (index + 1)] = value;
+          });
+        }
+      });
+
+      setVars(_style)
+
+      setDimensions({ width: Math.round(width), height: Math.round(height) })
+
+    }
+  }, [ref])
+  return { dimensions, vars }
+}
+
+export const Container = (props: any) => {
+  const [count, setCount] = useState(0);
+  const { width, height, ref } = useResizeDetector<HTMLDivElement>();
+  // { refreshMode: 'debounce', refreshRate: 2000, skipOnMount: true }
+
+
+  const definition = [
+    {
+      size: '0px',
+      values: ['25%', '25%', '25%', '25%']
+    },
+    {
+      size: '400px',
+      values: ['15%', '25%', '15%', '25%']
+    },
+    {
+      size: '900px',
+      values: ['25%', '15%', '25%', '15%']
+    },
+  ]
+
+  let _style: any = {}
+  useEffect(() => {
+    if (width) {
+      setCount(count => count + 1);
+
+      //console.log(definition)
+      definition.forEach((element: any) => {
+        if (width > element.size) {
+          console.log("width > element.size", width > element.size)
+          element.values.forEach((value: any, index: number) => {
+            _style["--epods--cnt-" + (index + 1)] = value;
+          });
+        }
+      });
+    }
+  }, [width]);
+
+  return <div ref={ref}
+    className={props.className}
+    style={_style}>
+    <div>{`Main div resized ${count} times`}</div>
+    <div>{`Width: ${width}, Height: ${height}`}</div>
+    <hr />
+    {props.children}
+  </div>;
+};
