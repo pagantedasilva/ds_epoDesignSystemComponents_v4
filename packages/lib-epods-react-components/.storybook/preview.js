@@ -24,6 +24,7 @@ import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
+import '../src/Themes/CssFramework/utilities/sass/vendors/_utilities_container_2.scss';
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
 import './CSS/sizing.min.css'; // root

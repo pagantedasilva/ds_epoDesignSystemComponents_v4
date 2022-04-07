@@ -14,7 +14,6 @@
 		"@fontsource/open-sans": "4.5.0",
 		"@fontsource/source-sans-pro": "4.5.0",
 		"@react-aria/focus": "3.3.0",
-		"@rollup/plugin-json": "4.1.0",
 		"baseui": "10.3.0",
 		"element-is-visible": "1.0.0",
 		"fuse.js": "6.4.6",
@@ -25,6 +24,7 @@
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.3",
 		"react-hotkeys-hook": "3.3.2",
+		"react-resize-detector": "^7.0.0",
 		"react-speech-recognition": "3.8.2",
 		"react-table": "7.6.3",
 		"react-to-print": "2.12.6",
@@ -109,6 +109,7 @@
 		"awesome-typescript-loader": "5.2.1",
 		"babel-loader": "8.1.0",
 		"chromatic": "5.6.2",
+		"flexlayout-react": "0.5.8",
 		"jest-cucumber": "3.0.1",
 		"node-sass": "^4.0.0",
 		"react": "17.0.2",
@@ -136,7 +137,6 @@
 		"styletron-react": "6.0.2",
 		"true-case-path": "*",
 		"ts-jest": "27.0.1",
-		"typescript": "^3.7.5",
-		"flexlayout-react": "0.5.8"
+		"typescript": "^3.7.5"
 	}
 }

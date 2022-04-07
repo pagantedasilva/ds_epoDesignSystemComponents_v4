@@ -25,7 +25,8 @@ export const View = (props: IDummyProps) => {
 				ref={rootref}
 				value={value || []}
 				{...rest}
-				className={`${props.className} ${_stripped} ${_bordered} ${_size}`}
+				className={`${_stripped} ${_bordered} ${_size}`}
+				tableClassName={`${props.className}`}
 			></DataTable>
 		</div>
 	);
