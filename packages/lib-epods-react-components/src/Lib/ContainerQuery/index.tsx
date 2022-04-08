@@ -37,32 +37,34 @@ const useRefDimensions = (ref: any, definition: {
 
 export const Container = (props: any) => {
   const [count, setCount] = useState(0);
+  const [vars, setVars] = useState({})
   const { width, height, ref } = useResizeDetector<HTMLDivElement>();
   // { refreshMode: 'debounce', refreshRate: 2000, skipOnMount: true }
 
 
   const definition = [
     {
-      size: '0px',
+      size: '0',
       values: ['25%', '25%', '25%', '25%']
     },
     {
-      size: '400px',
+      size: '400',
       values: ['15%', '25%', '15%', '25%']
     },
     {
-      size: '900px',
-      values: ['25%', '15%', '25%', '15%']
+      size: '900',
+      values: ['15%', '15%', '15%', '15%']
     },
   ]
 
-  let _style: any = {}
   useEffect(() => {
     if (width) {
       setCount(count => count + 1);
 
-      //console.log(definition)
+      console.log(definition)
+      let _style: any = {}
       definition.forEach((element: any) => {
+        console.log(element)
         if (width > element.size) {
           console.log("width > element.size", width > element.size)
           element.values.forEach((value: any, index: number) => {
@@ -70,14 +72,18 @@ export const Container = (props: any) => {
           });
         }
       });
+
+      setVars(_style)
+      console.log(JSON.stringify(vars))
     }
   }, [width]);
 
   return <div ref={ref}
     className={props.className}
-    style={_style}>
+    style={vars}>
     <div>{`Main div resized ${count} times`}</div>
     <div>{`Width: ${width}, Height: ${height}`}</div>
+    {JSON.stringify(vars)}
     <hr />
     {props.children}
   </div>;

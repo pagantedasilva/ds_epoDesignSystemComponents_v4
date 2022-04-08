@@ -60,6 +60,7 @@ export const Example = () => {
 		{ field: 'brand', header: 'Brand' },
 		{ field: 'year', header: 'Year' },
 		{ field: 'color', header: 'Color' },
+		{ field: 'extra', header: 'Extra' },
 	];
 
 	const initialColumns = [
@@ -67,21 +68,20 @@ export const Example = () => {
 	];
 
 	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
-		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
-		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
-		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
-		{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
-		{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
-		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
+		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff', extra: 'dsad231ff' },
+		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345', extra: 'gwregre345' },
+		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr', extra: 'h354htr' },
+		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh', extra: 'j6w54qgh' },
+		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34', extra: 'hrtwy34' },
+		{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj', extra: 'jejtyj' },
+		{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr', extra: 'g43gr' },
+		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34', extra: 'greg34' },
+		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5', extra: 'h54hw5' },
+		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s', extra: '245t2s' },
 	];
 	const [css] = useStyletron();
 
 	const onColumnToggle = (event: any) => {
-		console.log("MAP :: ONCHANGE")
 		const selectedColumns = event.value;
 		const orderedSelectedColumns =
 			columns &&
@@ -128,7 +128,7 @@ export const Example = () => {
 
 	return (
 		<div>
-			<Container className="card resizable border border-light ctn-container p-m">
+			<Container className="card resizable border border-light p-m">
 				<DataTable value={products} header={headerContent} /* className={css({ width: "100%", tableLayout: "auto !important" })} */>
 					<Column field="vin" header="Code" className="cnt-0 cnt-1" />
 					{dynamicColumns}
