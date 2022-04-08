@@ -46,7 +46,7 @@ export const Scroll = () => {
 	return (
 		<div className="resizable border border-light p-m"  >
 			<DataTable header={header} value={scrollData} scrollHeight="200px" scrollable={true} >
-				<Column field="year" header="Year" style={{ width: '350px', position: 'sticky', left: '0', background: 'var(--epods--color-bg-heading)', boxShadow: '0 1px 0 0 var(--epods--color-border-light) inset, -1px 0 0 0 var(--epods--color-border-light) inset' }} />
+				<Column field="year" header="Year" style={{ width: '350px', position: 'sticky', left: '0', background: 'var(--epods--color-bg-heading)', boxShadow: '0 -1px 0 0 var(--epods--color-border-light) inset, -1px 0 0 0 var(--epods--color-border-light) inset' }} />
 				<Column field="brand" header="Brand" style={{ width: '350px' }} />
 				<Column field="color" header="Color" style={{ width: '350px' }} />
 			</DataTable>
