@@ -55,6 +55,7 @@ export default {
 export const Example = () => {
 	const [products, setProducts] = useState([]);
 	const [selectedColumns, setSelectedColumns] = React.useState([]);
+	const [vars, setVars] = useState({})
 
 	const columns = [
 		{ field: 'brand', header: 'Brand' },
@@ -65,6 +66,9 @@ export const Example = () => {
 
 	const initialColumns = [
 		{ field: 'brand', header: 'Brand' },
+		{ field: 'year', header: 'Year' },
+		{ field: 'color', header: 'Color' },
+		{ field: 'extra', header: 'Extra' },
 	];
 
 	const dataCars = [
@@ -101,7 +105,7 @@ export const Example = () => {
 					<Dropdown
 						size="compact"
 						icon="search"
-						multi
+						preset='multi'
 						onChange={(e: any) => onColumnToggle(e)}
 						value={selectedColumns?.map(value => {
 							return { id: value.field, label: value.header };
@@ -121,16 +125,18 @@ export const Example = () => {
 		setSelectedColumns(initialColumns)
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+
 	const dynamicColumns = selectedColumns.map((col, i) => {
-		return <Column key={col.field} field={col.field} header={col.header} className={"cnt-" + (i + 2)} />;
+		let _display = vars[i + 1] == '0' ? 'd-none' : ''
+		return <Column key={col.field} field={col.field} header={col.header} className={"cnt-" + (i + 2) + " " + _display} />;
 	});
 
 
 	return (
 		<div>
-			<Container className="card resizable border border-light p-m">
+			<Container className="card resizable border border-light p-m" onChange={(_vars: any) => { setVars(_vars) }}>
 				<DataTable value={products} header={headerContent} /* className={css({ width: "100%", tableLayout: "auto !important" })} */>
-					<Column field="vin" header="Code" className="cnt-0 cnt-1" />
+					<Column field="vin" header="Code" className="cnt-1" />
 					{dynamicColumns}
 				</DataTable>
 			</Container>
