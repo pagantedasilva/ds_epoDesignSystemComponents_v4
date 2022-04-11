@@ -67,6 +67,6 @@ export default {
 
 export const PlaygroundLite = ({ children = 'Button', ...args }: IPropTypes) => (
 	<div className="p-m">
-		<Button size="large" {...args}>{children}</Button>
+		<Button {...args}>{children}</Button>
 	</div>
 );
