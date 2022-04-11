@@ -25,10 +25,10 @@
 	--epods--tabs-compact-font-size: 14px;
 	--epods--tabs-compact-line-height: 18px;
 
-	--epods--tabs-default-font-size: 16px;
+	--epods--tabs-default-font-size: var(--epods--font-size-c5);
 	--epods--tabs-default-line-height: 22px;
 
-	--epods--tabs-large-font-size: 18px;
+	--epods--tabs-large-font-size: var(--epods--font-size-p);
 	--epods--tabs-large-line-height: 24px;
 
 	/* Responsive */
@@ -42,10 +42,10 @@
 		--epods--tabs-compact-font-size: 14px;
 		--epods--tabs-compact-line-height: 18px;
 
-		--epods--tabs-default-font-size: 16px;
+		--epods--tabs-default-font-size: var(--epods--font-size-c5);
 		--epods--tabs-default-line-height: 22px;
 
-		--epods--tabs-large-font-size: 18px;
+		--epods--tabs-large-font-size: var(--epods--font-size-p);
 		--epods--tabs-large-line-height: 24px;
 	}
 
@@ -59,16 +59,16 @@
 		/*
 		Sizing
 		*/
-		--epods--tabs-mini-font-size: 15px;
-		--epods--tabs-mini-line-height: 20px;
+		--epods--tabs-mini-font-size: var(--epods--font-size-h6);
+		--epods--tabs-mini-line-height: var(--epods--font-size-h4);
 
-		--epods--tabs-compact-font-size: 18px;
+		--epods--tabs-compact-font-size: var(--epods--font-size-h5);
 		--epods--tabs-compact-line-height: 26px;
 
-		--epods--tabs-default-font-size: 18px;
+		--epods--tabs-default-font-size: var(--epods--font-size-h5);
 		--epods--tabs-default-line-height: 26px;
 
-		--epods--tabs-large-font-size: 20px;
-		--epods--tabs-large-line-height: 27px;
+		--epods--tabs-large-font-size: var(--epods--font-size-h4);
+		--epods--tabs-large-line-height: var(--epods--line-height-h4);
 	}
 }

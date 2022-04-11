@@ -67,7 +67,7 @@
 	--epods--dialog-compact-right-padding: var(--epods--space-inset-m);
 	--epods--dialog-mini-right-padding: var(--epods--space-inset-m);
 
-	--epods--dialog-header-icon-size: 24px;
+	--epods--dialog-header-icon-size: var(--epods--icon-medium);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/**
@@ -89,7 +89,7 @@
 		--epods--dialog-default-left-padding: 22px;
 		--epods--dialog-default-right-padding: 22px;
 
-		--epods--dialog-header-icon-size: 24px;
+		--epods--dialog-header-icon-size: var(--epods--icon-medium);
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -123,6 +123,6 @@
 		*/
 		--epods--dialog-default-left-padding: 26px;
 		--epods--dialog-default-right-padding: 26px;
-		--epods--dialog-header-icon-size: 36px;
+		--epods--dialog-header-icon-size: var(--epods--icon-large);
 	}
 }
