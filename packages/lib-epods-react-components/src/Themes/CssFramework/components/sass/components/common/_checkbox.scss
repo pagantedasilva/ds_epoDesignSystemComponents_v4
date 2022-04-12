@@ -94,29 +94,4 @@
 		--epods--checkbox-label-compact-line-height: 22px;
 		--epods--checkbox-label-mini-line-height: 18px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		// TODO why cannot use css-vars for min-width?
-		--epods--checkbox-label-color: var(--epods--color-text-primary);
-		--epods--checkbox-label-horizontal-padding: 18px;
-
-		--epods--checkbox-caption-size: 15px;
-		--epods--checkbox-caption-height: 20px;
-
-		/**
-		LABEL FONT SIZE
-		*/
-		--epods--checkbox-label-large-font-size: 18px;
-		--epods--checkbox-label-default-font-size: 18px;
-		--epods--checkbox-label-compact-font-size: 18px;
-		--epods--checkbox-label-mini-font-size: 15px;
-
-		/**
-		LABEL LINE HEIGHT SIZE
-		*/
-		--epods--checkbox-label-large-line-height: 28px;
-		--epods--checkbox-label-default-line-height: 26px;
-		--epods--checkbox-label-compact-line-height: 26px;
-		--epods--checkbox-label-mini-line-height: 20px;
-	}
 }

@@ -13,9 +13,4 @@
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--feedback-height: 40px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--feedback-height: 46px;
-		--epods--feedback-static-text-line-height: 28px;
-	}
 }

@@ -16,13 +16,4 @@
 		--epods--panel-header-padding-margin-icon: 8px;
 		--epods--panel-header-height: 56px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--panel-header-padding-margin-icon: 9px;
-		--epods--panel-header-height: 63px;
-		--epods--panel-content_text-height: 28px;
-
-		--epods--panel-header_text-size: 20px;
-		--epods--panel-header_text-height: 27px;
-	}
 }

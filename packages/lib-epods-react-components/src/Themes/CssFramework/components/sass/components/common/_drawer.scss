@@ -27,20 +27,4 @@
 		--epods--drawer-close-spacing-top: 26px;
 		--epods--drawer-close-spacing-right: 16px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--drawer-base-spacing-top: 18px;
-		--epods--drawer-base-spacing-right: 60px;
-		--epods--drawer-base-spacing-bottom: 18px;
-		--epods--drawer-base-spacing-left: 36px;
-
-		--epods--drawer-close-spacing-top: 28px;
-		--epods--drawer-close-spacing-right: 18px;
-
-		--epods--drawer-h1-size: 32px;
-		--epods--drawer-h1-height: 50px;
-
-		--epods--drawer-h2-size: 28px;
-		--epods--drawer-h2-height: 36px;
-	}
 }
