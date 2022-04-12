@@ -8,9 +8,4 @@
 	--epods--card-header-font-height: 24px;
 	--epods--card-header-font-font: var(--epods--font-base-semibold);
 	--epods--card-header-margin: 18px;
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--card-header-font-size: 20px;
-		--epods--card-header-font-height: 27px;
-	}
 }

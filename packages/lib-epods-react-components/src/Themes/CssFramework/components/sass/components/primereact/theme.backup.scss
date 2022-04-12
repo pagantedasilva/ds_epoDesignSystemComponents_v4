@@ -234,8 +234,6 @@
 	border-color: #f44336;
 }
 
-
-
 .p-input-filled .p-dropdown {
 	background: #f8f9fa;
 }
@@ -677,7 +675,6 @@
 .p-fluid .p-buttonset .p-button {
 	flex: 1;
 }
-
 
 .p-button.p-button-link:enabled:hover .p-button-label {
 	text-decoration: underline;
@@ -1712,10 +1709,6 @@
 				min-height: 88px;
 			}
 
-			@media screen and (min-width: $epo-desktop-2017-xxl) {
-				min-height: 100px;
-			}
-
 			.p-fileupload-files {
 				width: 100%;
 
@@ -2286,7 +2279,7 @@
 			margin-top: 0;
 		}
 	}
-	
+
 	.epo-stepper-variant-square-icon {
 		.p-steps-item {
 			justify-content: start;
@@ -2444,7 +2437,6 @@
 		border-color: var(--epods--color-bg-primary);
 	}
 
-
 	/* Hover state for clickable items - START*/
 	.p-steps .p-steps-item .p-menuitem-link .p-steps-number,
 	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number {
@@ -2538,7 +2530,7 @@
 		font-size: var(--epods--icon-medium);
 		display: inline-block;
 		position: absolute;
-		color: var(--epods--color-text-ds-dark); 
+		color: var(--epods--color-text-ds-dark);
 	}
 
 	.p-steps .p-steps-item.p-highlight .p-steps-title {

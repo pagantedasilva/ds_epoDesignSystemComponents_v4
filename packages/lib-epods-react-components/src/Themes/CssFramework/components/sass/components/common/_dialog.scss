@@ -77,24 +77,4 @@
 		--epods--dialog-default-left-padding: 22px;
 		--epods--dialog-default-right-padding: 22px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dialog-header-compact-icon-size: var(--epods--icon-large);
-		--epods--dialog-header-default-icon-size: var(--epods--icon-large);
-
-		--epods--dialog-default-size: 600px;
-		--epods--dialog-compact-size: 600px;
-		--epods--dialog-mini-size: 520px;
-
-		/**
-		TOP/BOTTOM PADDING SIZE
-		*/
-		--epods--dialog-default-top-padding: 18px;
-
-		/**
-		LEFT/RIGHT PADDING SIZE
-		*/
-		--epods--dialog-default-left-padding: 26px;
-		--epods--dialog-default-right-padding: 26px;
-	}
 }

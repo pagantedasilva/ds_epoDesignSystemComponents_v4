@@ -18,15 +18,4 @@
 		--epods--tag-action-close-width: 30px;
 		--epods--tag-action-close-padding-right: 5px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--tag-default-height: 26px;
-		--epods--tag-compact-height: 20px;
-		--epods--tag-default-line-height: 26px;
-		--epods--tag-compact-line-height: 20px;
-
-		--epods--tag-action-close-width: 32px;
-		--epods--tag-action-close-padding-left: 2px;
-		--epods--tag-action-close-padding-right: 6px;
-	}
 }
