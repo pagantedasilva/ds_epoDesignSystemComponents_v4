@@ -33,15 +33,24 @@ export default {
 			table: { category: 'Layout and content' },
 			control: {
 				type: 'select',
+				options: [
+					'basicItems',
+					'iconItems',
+					'someIconItems',
+					'checkboxItems',
+					'groupedItems',
+					'nestedItems'
+				],
 			},
-			options: [
+			defaultValue: 'basicItems',
+			/* options: [
 				'basicItems',
 				'iconItems',
 				'someIconItems',
-				'checkboxItems (works with multiselect property)',
+				'checkboxItems',
 				'groupedItems',
-				'nestedItems',
-			],
+				'nestedItems'
+			], */
 		},
 		styleListContainer: {
 			table: { category: 'Styling' },
@@ -65,7 +74,7 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	exampleItems = 'basicItems',
+	exampleItems = 'iconItems',
 	icon,
 	disabled,
 	theme,
@@ -124,6 +133,8 @@ export const PlaygroundLite = ({
 		{ label: 'Nested item four' },
 	];
 
+
+
 	let _items: any = basicItems;
 	_items = exampleItems == 'iconItems' ? iconItems : _items;
 	_items = exampleItems == 'someIconItems' ? someIconItems : _items;
@@ -131,7 +142,9 @@ export const PlaygroundLite = ({
 	_items = exampleItems == 'groupedItems' ? groupedItems : _items;
 	_items = exampleItems == 'nestedItems' ? nestedItems : _items;
 
+
 	const [items, setItems] = React.useState(_items);
+
 
 	const handleSelect = (data: any) => {
 		const { item } = data;
@@ -150,10 +163,11 @@ export const PlaygroundLite = ({
 		setItems(newArrayState);
 	};
 
+
 	return (
 		<div style={{ height: '220px' }}>
 			<DropdownButton
-				{...args}
+				/* {...args} */
 				icon={icon}
 				disabled={disabled}
 				theme={theme}

@@ -23,7 +23,7 @@ export default {
 			options: ['tooltip', 'menu', 'none'],
 			description: 'Controls how this popover behaves for screen readers and other assistive devices',
 			type: { name: 'string', required: false },
-			control: { type: 'select' }
+			control: { type: 'select', options: ['tooltip', 'menu', 'none'], }
 		},
 		focusLock: {
 			table: { category: 'Theming and layout', disable: false },
@@ -72,7 +72,7 @@ export default {
 			defaultValue: 'right',
 			options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'Controls how to position the popover relative to the target.',
-			control: { type: 'select' }
+			control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'], }
 		},
 		mountNode: {
 			table: { category: 'Theming and layout', disable: true },
@@ -177,7 +177,7 @@ export default {
 			defaultValue: 'default',
 			options: ['mini', 'compact', 'default'],
 			description: 'Size of the popover',
-			control: { type: 'select' }
+			control: { type: 'select', options: ['mini', 'compact', 'default'], }
 		},
 		// --------------------------------
 		showArrow: { table: { disable: true }, defaultValue: true },

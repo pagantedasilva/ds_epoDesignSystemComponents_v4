@@ -16,7 +16,10 @@ export default {
 		isIndeterminate: { table: { category: 'Status' } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'radio' },
+			control: {
+				type: 'radio',
+				options: ['mini', 'compact (default)'],
+			},
 			options: ['mini', 'compact (default)'],
 		},
 		checkmarkIcon: { table: { disable: true } },

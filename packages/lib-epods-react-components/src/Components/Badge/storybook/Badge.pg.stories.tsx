@@ -10,13 +10,13 @@ export default {
 		color: { table: { disable: true }, control: { type: 'color' } },
 		size: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'select' },
+			control: { type: 'select', options: ['default', 'compact'] },
 			options: ['default', 'compact'],
 		},
 		disabled: {
 			table: { category: 'Theming and layout' },
 			options: [true, false],
-			control: { type: 'radio' },
+			control: { type: 'radio', options: [true, false] },
 		},
 		children: { table: { category: 'Content' }, defaultValue: "50", control: { type: 'text' } },
 		id: { table: { disable: true } },

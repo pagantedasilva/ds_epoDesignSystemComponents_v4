@@ -14,6 +14,15 @@ export default {
 			table: { category: 'Non-properties' },
 			control: {
 				type: 'select',
+				options: [
+					'Basic list',
+					'Disabled items',
+					'Icons',
+					'Some icons',
+					'Checkboxes (works with multiselect property)',
+					'Grouped',
+					'Nested',
+				],
 			},
 			name: "Examples",
 			options: [

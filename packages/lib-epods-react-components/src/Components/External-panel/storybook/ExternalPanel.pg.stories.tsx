@@ -14,7 +14,7 @@ export default {
 		expanded: { table: { category: 'Control' }, control: { type: 'boolean' } },
 		children: { table: { disable: true } },
 		cover: { table: { category: 'Control' }, control: { type: 'boolean' } },
-		layout: { table: { category: 'Control' }, control: { type: 'select' }, options: ['relative', 'fit-content', 'default', '600px'] }, //'relative' | 'fit-content' | string
+		layout: { table: { category: 'Control' }, control: { type: 'select', options: ['relative', 'fit-content', 'default', '600px'] }, options: ['relative', 'fit-content', 'default', '600px'] }, //'relative' | 'fit-content' | string
 		action: { table: { disable: true } },
 		onAction: { table: { disable: true } },
 		multiple: { table: { disable: true } },
