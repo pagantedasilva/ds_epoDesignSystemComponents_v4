@@ -5,7 +5,15 @@ import { DataTable, DataTableProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { Dropdown } from '../../Dropdown';
-import { Container } from '../../../Lib/ContainerQuery';
+import { Container } from '../../../Lib/Container';
+import { UncontrolledPopover } from '../../Popover/view';
+import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
+import { List, BasicItem, SplitItem, SubListItem } from '../../List';
+import { Checkbox } from '../../Checkbox';
+import { Card } from '../../Card';
+import { Button } from '../../Button';
+import { Panel, StatefulPanel } from '../../Panel';
+import { Popover, StatefulPopover } from '../../Popover';
 
 export default {
 	title: 'Information/DataTable/TableLayout',
@@ -56,6 +64,9 @@ export const Example = () => {
 	const [products, setProducts] = useState([]);
 	const [selectedColumns, setSelectedColumns] = React.useState([]);
 	const [vars, setVars] = useState({})
+	const [size, setSize] = useState(0)
+	const [expandedRows, setExpandedRows] = useState();
+
 
 	const columns = [
 		{ field: 'brand', header: 'Brand' },
@@ -101,7 +112,7 @@ export const Example = () => {
 	const headerContent = (
 		<div className={'p-m'}>
 			<div className={'border-bottom border-light'}>
-				<div className={'p-s ml-auto ' + css({ width: '320px' })}>
+				<div className={'p-s ml-auto ' + css({ width: '42px' })}>
 					<Dropdown
 						size="compact"
 						icon="search"
@@ -127,16 +138,58 @@ export const Example = () => {
 
 
 	const dynamicColumns = selectedColumns.map((col, i) => {
-		let _display = vars[i + 1] == '0' ? 'd-none' : ''
-		return <Column key={col.field} field={col.field} header={col.header} className={"cnt-" + (i + 2) + " " + _display} />;
+		let _newIndex = size < 600 ? i + 2 : i + 1
+		let _display = vars[_newIndex] == '0' ? 'd-none' : ''
+		return <Column key={col.field} field={col.field} header={col.header} className={"cnt-" + [_newIndex + 1] + " " + _display} />;
 	});
+
+
+	const expandHandler = (e: any) => {
+		setExpandedRows(e.data);
+	};
+
+	const rowExpansionTemplate = (data: any) => {
+		return (
+			<div style={{ margin: 'var(--epods--space-inset-xs)' }}>
+				<b>Color:</b> {data.color} <br />
+				<b>Extra:</b> {data.extra}
+			</div>
+		);
+	};
+
+	const definition = [
+		{
+			size: '0',
+			values: ['18px', '32%', '32%', '32%', '0', '0']
+		},
+		{
+			size: '600',
+			values: ['15%', '25%', '15%', '25%', 'none']
+		},
+		{
+			size: '900',
+			values: ['15%', '15%', '15%', '15%', 'none']
+		},
+	]
 
 
 	return (
 		<div>
-			<Container className="card resizable border border-light p-m" onChange={(_vars: any) => { setVars(_vars) }}>
-				<DataTable value={products} header={headerContent} /* className={css({ width: "100%", tableLayout: "auto !important" })} */>
-					<Column field="vin" header="Code" className="cnt-1" />
+			<Container definition={definition} className="card resizable border border-light p-m"
+				onChange={(_vars: any, _size: any) => {
+					setVars(_vars);
+					setSize(_size)
+					if (size >= 600) {
+						setExpandedRows(null)
+					}
+				}}>
+				<DataTable value={products} /* header={headerContent} */
+					expandedRows={expandedRows}
+					onRowToggle={(e: any) => expandHandler(e)}
+					rowExpansionTemplate={rowExpansionTemplate}
+				/* className={css({ width: "100%", tableLayout: "auto !important" })} */>
+					{size < 600 && <Column expander={true} className="cnt-1 p-s text-center" />}
+					<Column field="vin" header="Code" className={size < 600 ? "cnt-2" : "cnt-1"} />
 					{dynamicColumns}
 				</DataTable>
 			</Container>

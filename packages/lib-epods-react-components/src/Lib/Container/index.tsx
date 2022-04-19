@@ -1,46 +1,12 @@
 import React, { useState, createRef, useEffect } from 'react'
-import ReactResizeDetector, { useResizeDetector, withResizeDetector } from 'react-resize-detector';
+import ReactResizeDetector, { useResizeDetector, withResizeDetector } from '../ResizeDetector';
 
 export const Container = (props: any) => {
   const [count, setCount] = useState(0);
   const [vars, setVars] = useState({})
   const { width, height, ref } = useResizeDetector<HTMLDivElement>();
+  const { definition = [], ...rest } = props
   // { refreshMode: 'debounce', refreshRate: 2000, skipOnMount: true }
-
-  //*
-  //Example 1
-  const definition = [
-    {
-      size: '0',
-      values: ['20%', '20%', '20%', '0', '0']
-    },
-    {
-      size: '600',
-      values: ['15%', '25%', '15%', '25%', 'none']
-    },
-    {
-      size: '900',
-      values: ['15%', '15%', '15%', '15%', 'none']
-    },
-  ]
-  /*/
-  //Example 2
-  const definition = [
-    {
-      size: '0',
-      values: ['20%', '20%', '20%', '20%']
-    },
-    {
-      size: '600',
-      values: ['15%', '25%', '15%', '25%']
-    },
-    {
-      size: '900',
-      values: ['15%', '15%', '15%', '15%']
-    },
-  ]
-  //*/
-
 
   useEffect(() => {
     if (width) {
@@ -56,17 +22,17 @@ export const Container = (props: any) => {
         }
       });
       setVars(_style)
-      props.onChange && props.onChange(_vars)
+      props.onChange && props.onChange(_vars, width)
     }
   }, [width]);
 
   return <div ref={ref}
     className={props.className}
     style={vars}>
-    <div>{`Main div resized ${count} times`}</div>
+    {/* <div>{`Main div resized ${count} times`}</div>
     <div>{`Width: ${width}, Height: ${height}`}</div>
     {JSON.stringify(vars)}
-    <hr />
+    <hr /> */}
     {props.children}
   </div>;
 };
