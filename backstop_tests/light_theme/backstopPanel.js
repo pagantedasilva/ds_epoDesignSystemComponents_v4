@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-panel--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'with action button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'with variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-panel--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
@@ -73,7 +73,7 @@ module.exports = {
 		{
 			label: 'check if icons exist',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-panel--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

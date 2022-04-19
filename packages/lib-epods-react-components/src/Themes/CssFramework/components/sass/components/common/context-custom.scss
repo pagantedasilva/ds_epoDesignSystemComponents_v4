@@ -20,11 +20,6 @@
 		max-height: 393px;
 		padding: 8px 4px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		max-height: 455px;
-		padding: 9px 5px;
-	}
 }
 
 .react-contextmenu.react-contextmenu--visible {
@@ -51,12 +46,6 @@
 	text-align: inherit;
 	white-space: nowrap;
 
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		height: 38px;
-		line-height: 28px;
-		font-size: 18px;
-	}
-
 	&:not(:first-child) {
 		margin-top: 5px;
 	}
@@ -66,10 +55,6 @@
 
 		@media screen and (min-width: $epo-laptop-xl2) {
 			margin-left: 5px;
-		}
-
-		@media screen and (min-width: $epo-desktop-2017-xxl) {
-			margin-left: 6px;
 		}
 	}
 }

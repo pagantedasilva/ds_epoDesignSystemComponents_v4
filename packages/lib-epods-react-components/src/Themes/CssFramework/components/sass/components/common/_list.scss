@@ -5,7 +5,6 @@
 :root ::part(epo-dropdown-#{$version}),
 [data-epo='epo-item-#{$version}'],
 :root ::part(epo-item-#{$version}) {
-
 	--epods--list-item-large-height: 36px;
 	--epods--list-item-default-height: 30px;
 	--epods--list-item-compact-height: 26px;
@@ -16,28 +15,20 @@
 	--epods--dropdown-compact-font-size: var(--epods--font-size-h5);
 	--epods--dropdown-mini-font-size: var(--epods--font-size-h6);
 
-
 	@media screen and (min-width: $epo-laptop-xl2) {
-	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-
-		--epods--list-item-large-height: 44px;
-		--epods--list-item-default-height: 36px;
-		--epods--list-item-compact-height: 30px;
-		--epods--list-item-mini-height: 24px;
 	}
 }
 
-ul[data-epo="epo-list"] li:not([role="option"]),
-ul[data-baseweb="menu"] li:not([role="option"]) {
-    border-bottom: 1px solid var(--epods--color-bluegrey-100);
-    font-family: var(--epods--font-secondary);
-    color: var(--epods--color-text-secondary);
-    padding-left: var(--epods--space-inset-s);
-    padding-right: var(--epods--space-inset-s);
-    list-style: none;
-    font-size: var(--epods--font-size-p);
-    margin: var(--epods--space-inset-s) var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs);
-    padding-bottom: var(--epods--space-inset-m);
+ul[data-epo='epo-list'] li:not([role='option']),
+ul[data-baseweb='menu'] li:not([role='option']) {
+	border-bottom: 1px solid var(--epods--color-bluegrey-100);
+	font-family: var(--epods--font-secondary);
+	color: var(--epods--color-text-secondary);
+	padding-left: var(--epods--space-inset-s);
+	padding-right: var(--epods--space-inset-s);
+	list-style: none;
+	font-size: var(--epods--font-size-p);
+	margin: var(--epods--space-inset-s) var(--epods--space-inset-xs) var(--epods--space-inset-s)
+		var(--epods--space-inset-xs);
+	padding-bottom: var(--epods--space-inset-m);
 }

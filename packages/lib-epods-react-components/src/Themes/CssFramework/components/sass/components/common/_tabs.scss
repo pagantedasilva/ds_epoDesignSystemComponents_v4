@@ -36,24 +36,4 @@
 		--epods--tab-height: 22px;
 		--epods--tab-padding: calc(4px + var(--epods--tab-selected-clue-height)) calc(32px / 2);
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--tab-height: 25px;
-		--epods--tab-padding: calc(5px + var(--epods--tab-selected-clue-height)) calc(36px / 2);
-		--epods--tab-icon-size: 20px;
-		--epods--tab-icon-margin: 5px;
-		--epods--tab-font-size: 18px;
-
-		/*
-		Sizing
-		*/
-		--epods--tabs-mini-font-size: 15px;
-		--epods--tabs-mini-line-height: 20px;
-
-		--epods--tabs-compact-font-size: 18px;
-		--epods--tabs-compact-line-height: 26px;
-
-		--epods--tabs-default-font-size: 18px;
-		--epods--tabs-default-line-height: 26px;
-	}
 }

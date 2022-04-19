@@ -16,13 +16,4 @@
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--badge-default-min-width: 24px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--badge-default-min-width: 27px;
-		--epods--badge-compact-min-width: 20px;
-		--epods--badge-default-height: 26px;
-		--epods--badge-compact-height: 20px;
-		--epods--badge-default-line-height: 26px;
-		--epods--badge-compact-line-height: 20px;
-	}
 }

@@ -54,10 +54,6 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, shadow
 		'@media screen and (min-width: $epo-laptop-xl2)': {
 			maxWidth: '375px',
 		},
-
-		'@media screen and (min-width: $epo-desktop-2017-xxl)': {
-			maxWidth: '400px',
-		},
 	};
 };
 
