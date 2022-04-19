@@ -9,24 +9,72 @@ import {
 	getPhaseDetails,
 	cssApplicationNumberContainer,
 } from './styles';
-import { IDummyProps } from './types';
+import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
-import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils'
+import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
 
 function ViewLocal(props: IDummyProps) {
-	const { phase = '', language = 'EN', contextMenu, number, dossierNumber, procedureType = 'ns_default' } = props;
+	const {
+		phase = '',
+		language = 'EN',
+		contextMenu,
+		number,
+		dossierNumber,
+		procedureType = 'ns_default',
+		applicationNumberCopyCallback,
+		dossierNumberCopyCallback,
+		phaseProps = {},
+		dossierNumberProps = {},
+		languageProps = {},
+	} = props;
+	const { className: appNumberClassName, onClick: onClickAppNumber, onKeyDown: onKeyDownAppNumber, ...restPhaseProps } = phaseProps;
+	const {
+		className: dossierClassNames,
+		onClick: onClickDossier,
+		onKeyDown: onKeyDownDossier,
+		...restDossierNumberProps
+	} = dossierNumberProps;
+	const {
+		className: languageClassName,
+		onClick: onClickLanguage,
+		onKeyDown: onKeyDownLanguage,
+		...restLanguageProps
+	} = languageProps;
+
 	const ref = React.useRef<HTMLDivElement | null>(null);
 	const [css, theme]: any = useStyletron();
 
-	const writeToClipboard = (value: string) => {
-		if (value) {
-			navigator.clipboard.writeText(value);
+	const APPLICATION_NUMBER_TAG = 'applicationNumber';
+	const DOSSIER_NUMBER_TAG = 'dossierNumber';
+
+	const callCallbacksProp = (value: string | unknown, copiedValueLocation: TCopiedValueLocation) => {
+		if (applicationNumberCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
+			applicationNumberCopyCallback(value);
+		}
+
+		if (dossierNumberCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
+			dossierNumberCopyCallback(value);
 		}
 	};
 
-	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, value: string) => {
+	const writeToClipboard = async (value: string, copiedValueLocation: TCopiedValueLocation) => {
+		if (value) {
+			try {
+				await navigator.clipboard.writeText(value);
+				callCallbacksProp(value, copiedValueLocation);
+			} catch (error) {
+				callCallbacksProp(error, copiedValueLocation);
+			}
+		}
+	};
+
+	const handleOnKeyDown = (
+		event: React.KeyboardEvent<HTMLButtonElement>,
+		value: string,
+		copiedValueLocation: TCopiedValueLocation,
+	) => {
 		if ([' ', 'Enter'].includes(event.key)) {
-			writeToClipboard(value);
+			writeToClipboard(value, copiedValueLocation);
 		}
 	};
 
@@ -61,24 +109,40 @@ function ViewLocal(props: IDummyProps) {
 
 	return (
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
-			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(labelApplicationNumber)}>
+			<div
+				className={css({ display: 'flex' })}
+				onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+			>
 				<div className={css(cssApplicationNumberContainer(theme))}>
 					{isPhaseDisplayed && (
 						<Tooltip content={phaseTooltip} placement="top">
-							<button className={phaseCssRules}>{codePhase}</button>
+							<button
+								className={phaseCssRules}
+								data-epo="epo-phase-application-number"
+								{...restPhaseProps}
+							>
+								{codePhase}
+							</button>
 						</Tooltip>
 					)}
 					<Tooltip content="Click to copy the number" placement="top">
 						<button
 							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
-							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber)}
+							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+							data-epo="epo-code-application-number"
 						>
 							{labelApplicationNumber}
 						</button>
 					</Tooltip>
 					<Tooltip content="Procedural language" placement="top">
 						{language && (
-							<button className={css(applicationLanguageStyle(procedureCode, theme))}>{language}</button>
+							<button
+								className={css(applicationLanguageStyle(procedureCode, theme))}
+								data-epo="epo-language-application-number"
+								{...restLanguageProps}
+							>
+								{language}
+							</button>
 						)}
 					</Tooltip>
 				</div>
@@ -87,14 +151,14 @@ function ViewLocal(props: IDummyProps) {
 			</div>
 			<Tooltip content="Click to copy the dossier number" placement="bottom">
 				{dossierNumber && (
-					<div
-						className={css({ display: 'flex', position: 'relative' })}
-						onClick={() => writeToClipboard(dossierNumber)}
-					>
+					<div className={css({ display: 'flex', position: 'relative' })}>
 						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 						<button
 							className={css(applicationNumberDossierNumber(theme))}
-							onKeyDown={event => handleOnKeyDown(event, dossierNumber)}
+							onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
+							data-epo="epo-dossier-number"
+							onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
+							{...restDossierNumberProps}
 						>
 							{dossierNumber}
 						</button>
