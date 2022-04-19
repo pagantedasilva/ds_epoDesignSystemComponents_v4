@@ -7,9 +7,7 @@ import del from 'rollup-plugin-delete';
 import { barrel } from './rollup.barrel.ts';
 import json from '@rollup/plugin-json';
 import pkg from '../package.json';
-import copy from 'rollup-plugin-copy';
 import { iconsBarrel } from './rollup.barrel.icons.ts';
-import cssReleases from './rollup.css.releases.config';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
@@ -48,7 +46,10 @@ function createCSS(path, item, cls = false) {
 export default [
 	//*
 	{
-		input: [...barrel.input, ...iconsBarrel.input], // comented for UMD
+		input: [ // comented for UMD
+			...barrel.input,
+			...iconsBarrel.input
+		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
 			// {
