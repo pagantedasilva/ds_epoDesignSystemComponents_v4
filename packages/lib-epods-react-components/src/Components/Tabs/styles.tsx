@@ -29,7 +29,7 @@ export const tabWrapperStyles = (props: IDummyProps) => {
 	} as StyleObject;
 };
 
-export const isPresetTabsSize = (size: TSize) => size && ['default', 'compact', 'mini'].includes(size);
+export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
 
 export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize) => {
 	return {
