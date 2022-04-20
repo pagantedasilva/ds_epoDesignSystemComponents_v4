@@ -3,18 +3,9 @@ import { Button } from 'baseui/button';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
 
-
-/* const withEnhance = (IconComponent: any) => {
-	return class WithAuth<P> extends React.Component<P & { size: string }> {
-		render() {
-			return <IconComponent {...this.props} />;
-		}
-	};
-}; */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
