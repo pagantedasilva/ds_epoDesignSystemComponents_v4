@@ -109,7 +109,6 @@ export const Basic = () => {
 					phase={phaseValue[0].id}
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
-					applicationNumberCopyCallback={(data) => console.log('m2', data)}
 				/>
 			</div>
 		</div>
