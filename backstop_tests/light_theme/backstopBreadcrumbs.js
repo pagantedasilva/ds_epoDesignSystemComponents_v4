@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default form',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +70,7 @@ module.exports = {
 		{
 			label: 'after removing colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			clickSelector: '#root button',
 			selectorExpansion: true,

@@ -73,7 +73,7 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 };
 
 const setPresetDialogSize = (size: string) => {
-	return ['default', 'compact', 'mini'].includes(size);
+	return ['default', 'compact', 'mini', 'large'].includes(size);
 };
 
 export const dialogRootStyles = (props: IDummyProps) => {

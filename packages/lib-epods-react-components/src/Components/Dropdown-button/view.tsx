@@ -6,8 +6,8 @@ import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { popoverArrow, popoverStyle, popoverInnerStyle } from './styles';
-import { popOverBodyStyle } from '../Dropdown/styles';
+import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from './styles';
+
 import * as meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {

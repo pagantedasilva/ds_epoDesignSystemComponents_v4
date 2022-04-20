@@ -1,6 +1,7 @@
 // import '../../../wdyr';
 import { styled } from 'baseui';
 import React from 'react';
+import { TButton } from '../../../Components/Button';
 import { Button } from '../../../Components';
 import { MIcon } from '../../../Components/Icon';
 import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
@@ -33,7 +34,43 @@ const withProvider = Story => (
 				initialKeys: 'ctrl+a',
 			},
 			{
+				id: 'C1',
+				name: `Display alert`,
+				initialKeys: 'alt+shift+a',
+			},
+			{
+				id: 'Button-01',
+				group: 'Button Shortcuts',
+				name: `Press Button 1`,
+				initialKeys: 'ctrl+1',
+			},
+			{
+				id: 'Button-02',
+				group: 'Button Shortcuts',
+				name: `Press Button 2`,
+				initialKeys: 'ctrl+2',
+			},
+			{
+				id: 'Button-03',
+				group: 'Button Shortcuts',
+				name: `Press Button 3`,
+				initialKeys: 'ctrl+3',
+			},
+			{
+				id: 'widget-collapse',
+				group: 'Widget shortcuts',
+				name: 'Widget collapse',
+				initialKeys: 'ctrl+k',
+			},
+			{
+				id: 'widget-expand',
+				group: 'Widget shortcuts',
+				name: 'Widget expand',
+				initialKeys: 'ctrl+l',
+			},
+			{
 				id: '1',
+				group: 'Shortcut category title',
 				name: `This is a shortcut with a long title, and I mean, really long`,
 				initialKeys: 'ctrl+j',
 			},
@@ -41,69 +78,69 @@ const withProvider = Story => (
 				id: '2',
 				group: 'Shortcut category title',
 				name: 'This is a shortcut with a long title',
-				initialKeys: 'shift+A',
+				initialKeys: 'shift+a',
 			},
 			{
 				id: '3',
 				group: 'Shortcut category title',
 				name: 'Shortcut title',
-				initialKeys: 'shift+B',
+				initialKeys: 'shift+b',
 			},
 			{
 				id: '4',
 				group: 'Shortcut category title',
-				name: 'This shortcut can’t be desactivated by the user',
-				initialKeys: 'shift+C',
+				name: 'This shortcut can’t be deactivated by the user',
+				initialKeys: 'shift+c',
 				isDesactivatable: false,
 			},
 			{
 				id: '5',
 				group: 'Shortcut category title',
 				name: 'This shortcut can’t be changed by the user',
-				initialKeys: 'shift+D',
+				initialKeys: 'shift+d',
 				isOverridable: false,
 			},
 			{
 				id: 'W1',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 1',
+				name: 'Shortcut title 1: meta+1',
 				initialKeys: 'meta+1',
 			},
 			{
 				id: 'W2',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 2',
+				name: 'Shortcut title 2: meta+2',
 				initialKeys: 'meta+2',
 			},
 			{
 				id: 'W3',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 3',
-				initialKeys: 'meta+3',
+				initialKeys: 'fn+d',
 			},
 			{
 				id: 'W4',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 4',
-				initialKeys: 'meta+4',
+				initialKeys: 'alt+shift+a',
 			},
 			{
 				id: 'W5',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 5',
-				initialKeys: 'meta+5',
+				initialKeys: 'ctrl+5',
 			},
 			{
 				id: 'W6',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 6',
-				initialKeys: 'meta+6',
+				initialKeys: 'ctrl+alt+6',
 			},
 			{
 				id: 'W7',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 7',
-				initialKeys: 'meta+7',
+				initialKeys: 'alt+shift+7',
 			},
 			{
 				id: 'W8',
@@ -120,22 +157,9 @@ const withProvider = Story => (
 			{
 				id: 'Wundefined',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 12',
-				initialKeys: 'meta+C',
-			},
-			{
-				id: 'widget-collapse',
-				group: 'Miscellaneous',
 				name: 'Shortcut title 10',
-				initialKeys: 'meta+A',
+				initialKeys: 'meta+c',
 			},
-			{
-				id: 'widget-expand',
-				group: 'Miscellaneous',
-				name: 'Shortcut title 11',
-				initialKeys: 'meta+B',
-			},
-
 		]}
 	>
 		<Story />
@@ -153,9 +177,9 @@ function AlertCurrentTime() {
 	return null;
 }
 
-function AlertColleagueTimezone() {
+function AlertColleagueTimezone() { // currently not used
 	useKeyboardShortcut({
-		id: 'C0',
+		id: 'xxx',
 		handler: () => {
 			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
 		},
@@ -164,12 +188,131 @@ function AlertColleagueTimezone() {
 	return null;
 }
 
+function ShortcutPressed() { // currently static defined and not working properly. TODO: accept any id and display pressed shortcut
+	useKeyboardShortcut({
+		id: 'C1',
+		handler: () => {
+			alert(`Shortcut pressed: alt + shift + a`);
+		},
+	});
+
+	return null;
+}
+
+function StartVoiceRecognition() {
+	useKeyboardShortcut({
+		id: 'START_VOICE_SHORTCUT',
+		handler: () => {
+			alert(`Voicercognition started/stopped`);
+		},
+	});
+
+	return null;
+}
+
+/*
+function currentShortcut(shortcutId2) { // TODO: make it work
+	 const { currentkeys } = useKeyboardShortcut({
+		id: shortcutId2,
+		 handler: () => alert('Hi user')
+	});
+
+	return (
+		'currentkeys'
+	)
+}
+*/
+
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '100vw', height: '100vh' }}>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
+		<div style={{ width: '90vw', height: '90vh' }}>
+			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
+			<p className="text-warning"><strong>Status: work in progress for v3.x</strong></p>
+			<p>To use the available shortcuts, this area must have focus.<br />
+				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
+			</p>
+			<div className="p-m">
+				<TButton autoFocus
+					tooltip={{
+						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
+						placement: 'bottomLeft',
+					}}
+					onClick={() => { alert('Button not functional - used for autofocus only'); openShortcutManager() }}
+				>Shortcuts manager
+				</TButton>
+			</div>
+			<h2 style={{ color: '' }}>Available shortcuts</h2>
+
+			<table vertical-align="left">
+				<thead>
+					<tr align="left">
+						<th width="285px">Function</th>
+						<th>Shortcut</th>
+						<th>Comment</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td colspan="3"><strong>Defined via shortcuts.ts</strong></td></tr>
+					<tr align="left">
+						<td>Open/Close shortcuts manager</td>
+						<td>Ctrl + h</td>
+						<td>Functional</td>
+					</tr>
+					<tr align="left">
+						<td>Toggle Spotlight</td>
+						<td>Ctrl + SPACE</td>
+						<td>Not functional - opens blocking overlay</td>
+					</tr>
+					<tr align="left">
+						<td>Enable/Disable voice commands</td>
+						<td>Ctrl + Shift + 6</td>
+						<td>Not functional - displays an alert.</td>
+					</tr>
+					<tr align="left">
+						<td>&nbsp;</td>
+						<td></td>
+						<td></td>
+					</tr>
+					<tr><td colspan="3"><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
+					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
+					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
+					{[ /*
+					<tr><td colspan="3"><strong>group: 'Shortcut category title'</strong></td></tr>
+					<tr align="left"><td>This is a shortcut with a long title</td><td>shift+A</td><td></td></tr>
+					<tr align="left"><td>Shortcut title</td><td>shift+B</td><td></td></tr>
+					<tr align="left"><td>This shortcut can’t be deactivated by the user</td><td>shift+C</td><td></td></tr>
+					<tr align="left"><td>This shortcut can’t be changed by the user</td><td>shift+D</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 1'</td><td>meta+1</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 2'</td><td>meta+2</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 3'</td><td>meta+3</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 4'</td><td>meta+4</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 5'</td><td>meta+5</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 6'</td><td>meta+6</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 7'</td><td>meta+7</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 8'</td><td>meta+8</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 9'</td><td>meta+9</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 12'</td><td>meta+C</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 10'</td><td>meta+A</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 11'</td><td>meta+B</td><td></td></tr>
+					*/ ]}
+				</tbody>
+			</table>
 			<AlertCurrentTime />
-		</div>
+			<ShortcutPressed />
+			<StartVoiceRecognition />
+		</div >
 	);
 };
 Base.decorators = [withProvider];
@@ -216,10 +359,12 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
 				<div className="d-flex align-items-center mb-s">
 					<h2 className="h4">
-						{title} <span style={{ fontSize: '75%' }}>({keysFocus})</span>
+						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
+						<p>To use the available shortcuts, this area must have focus.</p>
 					</h2>
+
 					<div className="ml-auto">
-						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom">
+						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom" autoFocus>
 							<MIcon
 								aria-hidden="true"
 								size="1em"
@@ -239,13 +384,16 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 Widget.decorators = [withProvider];
 
 export const MFE = () => {
+
 	const root = useKeyboardShortcut({
 		id: 'root',
 		handler: () => {
 			alert('root shortcut');
 		},
 	});
-	return <button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button>;
+	return (
+		<button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button> // TODO: check where this button is or should appear
+	);
 };
 MFE.decorators = [
 	Story => (
@@ -254,10 +402,10 @@ MFE.decorators = [
 				{
 					id: 'root',
 					name: `Root`,
-					initialKeys: 'ctrl+a',
+					initialKeys: 'fn+shift+x',
 				},
 			]}
-			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']}
+			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // TODO: if not available error message or alert required - should work somehow
 		>
 			<pre>decorator</pre>
 			<Story />

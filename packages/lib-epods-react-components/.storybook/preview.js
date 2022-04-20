@@ -31,9 +31,9 @@ import './CSS/color-palette.min.css'; // root
 import './CSS/theme-light.min.css'; // root
 import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons.min.css';
+import './CSS/fontface-epoicons-full.min.css';
 import './CSS/typography.min.css';
-import './CSS/iconography.min.css';
+import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
@@ -125,7 +125,7 @@ export const decorators = [
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
 					<div
-						className="wv-100"
+						className="vw-100"
 						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 					>
 						<div

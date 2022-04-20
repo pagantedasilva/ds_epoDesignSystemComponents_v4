@@ -24,6 +24,7 @@ import { styled } from 'baseui';
 import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 import { StatefulPopover as CustomStatefulPopover } from '../../../Components/Popover';
+import { MoreVert } from '../../../Icons/MoreVert';
 import { StatefulMenu } from 'baseui/menu';
 import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
 import { focusRing } from '../../../Themes/base/focusRing';
@@ -41,20 +42,12 @@ const Aside = styled('aside', {
 const ShortcutsScrollableContainer = styled('div', {
 	overflowY: 'auto',
 	flex: '1 1 auto',
-	borderTop: '1px solid var(--epods--color-bluegrey-100)',
 });
 
 const ShortcutsActions = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	padding: 'var(--epods--space-inset-m)',
-	borderTop: '1px solid var(--epods--color-bluegrey-100)',
-});
-
-const GroupName = styled('h3', {
-	fontSize: 'var(--epods--font-size-p)',
-	lineHeight: 'var(--epods--line-height-p)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
 });
 
 type GroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
@@ -62,6 +55,14 @@ const UnstyledList = styled('ul', {
 	listStyleType: 'none',
 	...marginSize('0', '0', '0', '0'),
 	...paddingSize('0', '0', '0', '0'),
+});
+
+const StyledLabel = styled('label', {
+	color: 'var(--epods--color-text-primary)',
+})
+
+const StyledHeading = styled('h2', {
+	color: 'var(--epods--color-text-primary)',
 });
 
 export const CustomStatelessAccordion: React.FC<{
@@ -96,6 +97,7 @@ export const CustomStatelessAccordion: React.FC<{
 						flexDirection: 'row-reverse',
 						justifyContent: 'flex-end',
 						color: 'var(--epods--color-text-primary)',
+						backgroundColor: 'var(--epods--color-bg)',
 
 						fontSize: 'var(--epods--font-size-p)',
 						lineHeight: 'var(--epods--line-height-p)',
@@ -122,10 +124,12 @@ export const CustomStatelessAccordion: React.FC<{
 							/>
 						);
 					},
-					// style: {
-					// 	display: 'none',
-					// },
 				},
+				PanelContainer: {
+					style: ({ $theme }) => ({
+						borderWidth: '0',
+					})
+				}
 			}}
 		>
 			{children}
@@ -269,9 +273,9 @@ export const ShortcutsPanel: React.FC<{
 	return (
 		<>
 			<Aside ref={selfRef}>
-				<div className="px-m py-m">
-					<h2 className="h3 mb-s">Keyboard Shortcuts</h2>
-					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
+				<div className="pb-m pb-m pt-0 px-m">
+					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
+					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
 				</div>
 
 				<ShortcutsScrollableContainer className="py-m">
@@ -285,20 +289,21 @@ export const ShortcutsPanel: React.FC<{
 												const itemState = state.shortcuts[item.id];
 												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
 												return (
-													<li key={id} className="pl-s d-block">
+													<li key={id} className="pt-xs pl-s pb-s d-block">
 														<div className="d-flex align-items-center">
-															<label
+															<StyledLabel
 																className={'flex-grow-1 line-clamp-2 mr-m'}
-																htmlFor={`shortcut-is-in-page-${id}`}
+																// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
 																title={name}
 															>
 																{/* @ts-ignore */}
 																<StringWithMatches text={name} matches={matches} />
-															</label>
+															</StyledLabel>
 															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
 															<InputCaptureKeyboardShortcut
 																state={state.shortcuts[item.id]}
-																aria-label="Shortcut"
+																aria-label="Record shortcut now"
+																aria-live="assertive"
 																className="mr-m"
 																isOverridable={isOverridable}
 																hasConflict={
@@ -373,7 +378,7 @@ export const ShortcutsPanel: React.FC<{
 																id={`shortcut-is-in-page-${id}`}
 																name={`${id}-isInPage`}
 																// @ts-ignore
-																aria-label={`Disable shortcut: ${name}`}
+																aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
 																disabled={isDesactivatable === false}
 																onChange={() => {
 																	const potencialConflict = getPotencialConflict(
@@ -416,13 +421,13 @@ export const ShortcutsPanel: React.FC<{
 														</div>
 														{hasConflict ? (
 															<p className="h6 px-m">
-																<strong>Warning:</strong>&nbsp; This is a new shortcut
-																and it was desactivated, as it conflicts with another
+																<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
+																has been deactivated, as it conflicts with another
 																shortcut.
 															</p>
 														) : null}
 														{savedNotificationId === id ? (
-															// TODO: change to dialoog which already has a backdrop
+															// TODO: change to dialog which already has a backdrop
 															<Notification
 																text={'Shortcut updated'}
 																theme="positive"
@@ -445,7 +450,7 @@ export const ShortcutsPanel: React.FC<{
 					)}
 					{results.length === 0 ? (
 						<p>
-							No shortcuts found for <em>"{inputProps.value}"</em>asdaklsjd.
+							No shortcuts found with label <em>"{inputProps.value}"</em>.
 						</p>
 					) : null}
 				</ShortcutsScrollableContainer>
@@ -531,7 +536,7 @@ export const ShortcutsPanel: React.FC<{
 											className: 'rounded',
 										},
 										style: ({ $isHighlighted }) => ({
-											fontSize: 'var(--epods--font-size-h3)',
+											fontSize: 'var(--epods--font-size-p)',
 											fontFamily: 'var(--epods--font-secondary)',
 											fontWeight: 'normal',
 											backgroundColor: 'var(--epods--color-bg) !important',
@@ -549,8 +554,8 @@ export const ShortcutsPanel: React.FC<{
 							placement="left"
 						>
 							<div className="d-inline "> */}
-						<Button theme="tertiary" className="px-xs" tabIndex={0}>
-							<MIcon icon="more_vert" />
+						<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
+							<MoreVert size="small" />
 						</Button>
 						{/* </div>
 						</StatefulTooltip> */}
@@ -588,26 +593,26 @@ export const ShortcutsPanel: React.FC<{
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.id]?.name}"
 									</span>{' '}
 									are already defined for{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
 									.
 								</p>
-								{/* <p>You can either <span className='font-semibold text-gray-700'>discard changes</span> or <span className='font-semibold text-gray-700'>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
+								{/* <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
 							</>
 						) : (
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. You activated the{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.id]?.name}"
 									</span>
 									, which as the same keys as
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
 									.
@@ -617,11 +622,11 @@ export const ShortcutsPanel: React.FC<{
 									<>
 										<p>
 											As the shortcut{' '}
-											<span className="font-semibold text-gray-700">
+											<span className="font-semibold ">
 												"{state.shortcuts[conflict.conflictingKey]?.name}"
 											</span>{' '}
 											can't be disabled, you need{' '}
-											<span className="font-semibold text-gray-700">Discard changes</span>.
+											<span className="font-semibold ">Discard changes</span>.
 										</p>
 
 										<p>
@@ -632,8 +637,8 @@ export const ShortcutsPanel: React.FC<{
 								) : (
 									<p>
 										You can either{' '}
-										<span className="font-semibold text-gray-700">discard changes</span> or{' '}
-										<span className="font-semibold text-gray-700">
+										<span className="font-semibold ">discard changes</span> or{' '}
+										<span className="font-semibold ">
 											disable "{state.shortcuts[conflict.conflictingKey]?.name}"
 										</span>
 									</p>

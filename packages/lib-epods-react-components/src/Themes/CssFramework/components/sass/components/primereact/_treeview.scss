@@ -15,10 +15,4 @@
 		--epods--treeview-item-padding-h: 16px;
 		--epods--treeview-children-ul-margin: 25px; //var(--epods--treeview-item-padding-h) + (var(--epods--treeview-chevron-size) / 2)
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--treeview-item-padding-v: 21px;
-		--epods--treeview-item-padding-h: 18px;
-		--epods--treeview-children-ul-margin: 27px; //var(--epods--treeview-item-padding-h) + (var(--epods--treeview-chevron-size) / 2)
-	}
 }

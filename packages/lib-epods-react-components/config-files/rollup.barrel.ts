@@ -66,7 +66,7 @@ export const barrel = {
 				'src/Components/Slider/index.tsx',
 				'src/Components/Spinner/index.tsx',
 				'src/Components/Split-button/index.tsx',
-				'src/Components/Step/index.tsx',
+				'src/Components/Stepper/index.tsx',
 				'src/Components/Tab/index.tsx',
 				'src/Components/Tabs/index.tsx',
 				'src/Components/Tag/index.tsx',

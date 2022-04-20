@@ -9,12 +9,6 @@
 		--epods--dossier-input-modal-footer-height: 47px;
 		--epods--dossier-input-modal-body-height: 324px;
 	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dossier-input-width: 329px;
-		--epods--dossier-input-modal-footer-height: 47px;
-		--epods--dossier-input-modal-body-height: 366ppx;
-	}
 }
 
 ul[data-epo='epo-dossier-input'] {

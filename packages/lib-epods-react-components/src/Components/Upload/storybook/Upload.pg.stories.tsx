@@ -8,21 +8,21 @@ export default {
 	title: 'Drupal/Forms/File-upload/Playgrounds',
 	component: FileUpload,
 	argTypes: {
-/* 		data: { table: { disable: true } },
-		onBlur: { table: { disable: true } },
-		onSelect: { table: { disable: true } },
-		nodeRenderer: { table: { disable: true } },
-		onExpand: { table: { disable: true } },
-		multiSelect: { table: { disable: true } },
-		propagateSelect: { table: { disable: true } },
-		propagateSelectUpwards: { table: { disable: true } },
-		propagateCollapse: { table: { disable: true } },
-		expandOnKeyboardSelect: { table: { disable: true } },
-		togglableSelect: { table: { disable: true } },
-		defaultExpandedIds: { table: { disable: true } },
-		defaultSelectedIds: { table: { disable: true } },
-		defaultDisabledIds: { table: { disable: true } },
-		clickAction: { table: { disable: true } }, */
+		/* 		data: { table: { disable: true } },
+				onBlur: { table: { disable: true } },
+				onSelect: { table: { disable: true } },
+				nodeRenderer: { table: { disable: true } },
+				onExpand: { table: { disable: true } },
+				multiSelect: { table: { disable: true } },
+				propagateSelect: { table: { disable: true } },
+				propagateSelectUpwards: { table: { disable: true } },
+				propagateCollapse: { table: { disable: true } },
+				expandOnKeyboardSelect: { table: { disable: true } },
+				togglableSelect: { table: { disable: true } },
+				defaultExpandedIds: { table: { disable: true } },
+				defaultSelectedIds: { table: { disable: true } },
+				defaultDisabledIds: { table: { disable: true } },
+				clickAction: { table: { disable: true } }, */
 
 		onSelect: { table: { disable: true } },
 		url: { table: { disable: true } },
@@ -44,7 +44,7 @@ export default {
 		onRemove: { table: { disable: true } },
 		upload: { table: { disable: true } },
 		clear: { table: { disable: true } },
-		invalidFileSizeMessageDetail	: { table: { disable: true } },
+		invalidFileSizeMessageDetail: { table: { disable: true } },
 		chooseOptions: { table: { disable: true } },
 		uploadOptions: { table: { disable: true } },
 		cancelOptions: { table: { disable: true } },
@@ -58,12 +58,12 @@ export default {
 
 
 
-		mode: { table: { category: 'Control' }, control: { type: 'select' }, options: ["advanced", "basic"] },
+		mode: { table: { category: 'Control' }, control: { type: 'select', options: ["advanced", "basic"] }, options: ["advanced", "basic"] },
 		disabled: { table: { category: 'Control' }, control: { type: 'boolean' } },
 		auto: { table: { category: 'Control' }, control: { type: 'boolean' } },
-		chooseLabel	: { table: { category: 'Layout' }, control: { type: 'text' } },
-		uploadLabel	: { table: { category: 'Layout' }, control: { type: 'text' } },
-		cancelLabel	: { table: { category: 'Layout' }, control: { type: 'text' } },
+		chooseLabel: { table: { category: 'Layout' }, control: { type: 'text' } },
+		uploadLabel: { table: { category: 'Layout' }, control: { type: 'text' } },
+		cancelLabel: { table: { category: 'Layout' }, control: { type: 'text' } },
 		dragDropLabel: { table: { category: 'Layout' }, control: { type: 'text' } },
 		maxFileSize: { table: { category: 'Control' }, control: { type: 'number' } },
 		invalidFileSizeMessageSummary: { table: { category: 'Layout' }, control: { type: 'text' } },
@@ -103,7 +103,7 @@ export const PlaygroundLite = (args: FileUploadProps) => {
 	};
 
 	return (
-		<div  style={{ width: '700px' }}>
+		<div style={{ width: '700px' }}>
 			<div className="flex-grow-1">
 				<FileUpload {...args} name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
 				<div style={{ paddingTop: '18px' }}>

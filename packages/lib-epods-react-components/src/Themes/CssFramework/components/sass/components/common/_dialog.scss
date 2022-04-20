@@ -78,6 +78,12 @@
 		--epods--dialog-compact-size: 550px;
 		--epods--dialog-mini-size: 470px;
 
+		--epods--dialog-header-compact-icon-size: var(--epods--icon-large);
+		--epods--dialog-header-default-icon-size: var(--epods--icon-large);
+
+		--epods--dialog-heading-large-font-size: var(--epods--font-size-h4);
+		--epods--dialog-heading-large-line-height: var(--epods--line-height-base-h4);
+
 		/**
 		TOP/BOTTOM PADDING SIZE
 		*/
@@ -89,25 +95,18 @@
 		--epods--dialog-default-left-padding: 22px;
 		--epods--dialog-default-right-padding: 22px;
 
+		/**
+		LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--dialog-default-left-padding: 26px;
+		--epods--dialog-default-right-padding: 26px;
+		// --epods--dialog-header-icon-size: var(--epods--icon-large);
+
 		--epods--dialog-header-icon-size: var(--epods--icon-medium);
-	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dialog-header-compact-icon-size: var(--epods--icon-large);
-		--epods--dialog-header-default-icon-size: var(--epods--icon-large);
-
-		--epods--dialog-large-size: 600px;
-		--epods--dialog-default-size: 600px;
-		--epods--dialog-compact-size: 600px;
-		--epods--dialog-mini-size: 520px;
-
-		--epods--dialog-heading-large-font-size: var(--epods--font-size-h4);
-		--epods--dialog-heading-large-line-height: var(--epods--line-height-base-h4);
 
 		/**
 		TOP/BOTTOM PADDING SIZE
 		*/
-		--epods--dialog-default-top-padding: 18px;
 		--epods--dialog-large-top-padding: 20px;
 		--epods--dialog-default-top-padding: 20px;
 		--epods--dialog-compact-top-padding: var(--epods--space-inset-m);
@@ -117,12 +116,5 @@
 		--epods--dialog-default-bottom-padding: var(--epods--space-inset-m);
 		--epods--dialog-compact-bottom-padding: var(--epods--space-inset-m);
 		--epods--dialog-mini-bottom-padding: var(--epods--space-inset-m);
-
-		/**
-		LEFT/RIGHT PADDING SIZE
-		*/
-		--epods--dialog-default-left-padding: 26px;
-		--epods--dialog-default-right-padding: 26px;
-		--epods--dialog-header-icon-size: var(--epods--icon-large);
 	}
 }

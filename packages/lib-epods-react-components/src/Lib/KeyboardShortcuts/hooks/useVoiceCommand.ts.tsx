@@ -1,4 +1,4 @@
-import { VoiceCommand, useVoiceState } from '../VoiceCommandsProvider.tsx';
+import { VoiceCommand, useVoiceState } from '../VoiceCommandsProvider';
 import { useSpeechRecognition } from 'react-speech-recognition';
 
 type UseVoiceCommandConfig = VoiceCommand;

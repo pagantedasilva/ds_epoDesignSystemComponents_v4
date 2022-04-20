@@ -4,7 +4,7 @@ import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognitio
 import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';
 import { Button } from '../../../Components';
 import { MIcon } from '../../../Components/Icon';
-import { useVoiceState, VoiceComandState } from '../VoiceCommandsProvider.tsx';
+import { useVoiceState, VoiceCommandState } from '../VoiceCommandsProvider';
 import { useVoiceCommand } from '../hooks/useVoiceCommand.ts';
 import { useElementSize } from '../utils/useElementSize';
 

@@ -58,7 +58,7 @@ export function useKeyboardShortcut({
 			if (!handler) {
 				return;
 			}
-
+			event.preventDefault();
 			if (focusedScope) {
 				const activeElement = document.activeElement?.shadowRoot
 					? document.activeElement.shadowRoot.activeElement
@@ -86,16 +86,16 @@ export function useKeyboardShortcut({
 			enableOnTags:
 				shortcutState.triggersInInputs || shortcutState.triggersInTextareas
 					? ([]
-							// @ts-ignore
-							.concat(shortcutState.triggersInInputs ? ['INPUT'] : [])
-							// @ts-ignore
-							.concat(shortcutState.triggersInTextareas ? ['TEXTAREA'] : []) as string[])
+						// @ts-ignore
+						.concat(shortcutState.triggersInInputs ? ['INPUT'] : [])
+						// @ts-ignore
+						.concat(shortcutState.triggersInTextareas ? ['TEXTAREA'] : []) as string[])
 					: undefined,
 		},
 		[...deps, shortcutState.isActive],
 	);
 
-	const noop = () => {};
+	const noop = () => { };
 	return {
 		keys: shortcutToString(shortcutState.keys),
 		isActive: shortcutState.isActive,

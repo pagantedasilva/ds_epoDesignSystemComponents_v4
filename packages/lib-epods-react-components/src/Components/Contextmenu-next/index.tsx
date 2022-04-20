@@ -21,7 +21,6 @@ export const ContextFooter = styled('div', ({ $theme }: any) => {
         width: '100%',
     };
 });
-/*
 // Must be HEX colors because of the react-color lib
 const colorPickerColors = [
     '#BE0F05',
@@ -206,4 +205,3 @@ export const TagSubMenu = (props: any) => {
         </div >
     );
 };
-*/

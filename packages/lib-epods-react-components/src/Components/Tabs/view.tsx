@@ -75,6 +75,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		);
 	};
 
+	console.log('size', size)
+
 	return (
 		<div
 			{...{

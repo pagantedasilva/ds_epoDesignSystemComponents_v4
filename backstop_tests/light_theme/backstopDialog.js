@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
 			clickSelectors: ['#root button'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -51,7 +51,7 @@ module.exports = {
 		{
 			label: 'with footer',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
 			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -59,7 +59,7 @@ module.exports = {
 		{
 			label: 'with custom header',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
 			clickSelectors: ['#root button'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -67,7 +67,7 @@ module.exports = {
 		// {
 		// 	label: 'check if icons exist',
 		// 	url:
-		// 		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+		// 		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
 		// 	selectors: ['#root i'],
 		// 	selectorExpansion: true,
 		// 	misMatchThreshold: 0,

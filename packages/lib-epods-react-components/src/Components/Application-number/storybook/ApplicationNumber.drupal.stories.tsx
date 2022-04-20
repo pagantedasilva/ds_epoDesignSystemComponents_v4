@@ -10,6 +10,7 @@ import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
 import { StatefulPopover } from '../../Popover';
 import { List } from '../../List';
+import { MoreVert } from '../../../Icons/MoreVert';
 
 export default {
 	title: 'Information/ApplicationNumber',
@@ -84,7 +85,7 @@ export const Basic = () => {
 	return (
 		<div className="d-flex flex-column align-items-center">
 			<div className="d-flex">
-				<FormControl caption="Select the phase" label={<>Phase</>}>
+				<FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
 					<Dropdown
 						className={css({ width: '350px', marginRight: '20px' })}
 						id="epo-dropdown-82728"
@@ -152,7 +153,7 @@ export const DisplayDossierNumber = () => {
 	return (
 		<div className="d-flex flex-column align-items-center">
 			<div className="d-flex">
-				<FormControl caption="Select the phase" label={<>Phase</>}>
+				<FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
 					<Dropdown
 						className={css({ width: '300px', marginRight: '20px' })}
 						id="epo-dropdown-82728"
@@ -205,6 +206,8 @@ const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean;
 
 const SampleMenu = props => {
 	const [css] = useStyletron();
+
+	console.log('Sample menu', props)
 
 	return (
 		<List
@@ -302,7 +305,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			<Button
 				className="ml-s h-auto p-xs"
 				theme="tertiary"
-				endEnhancer={() => <MIcon icon="more_vert" size="24px" title="Open menu" />}
+				endEnhancer={() => <MoreVert size="small" title="Open menu" />}
 			/>
 			<span ref={ref}></span>
 		</StatefulPopover>
@@ -332,7 +335,7 @@ export const ApplicationNumberWithMenu = () => {
 	return (
 		<div className="d-flex flex-column align-items-center">
 			<div className="d-flex">
-				<FormControl caption="Select the phase" label={<>Phase</>}>
+				<FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
 					<Dropdown
 						className={css({ width: '300px', marginRight: '20px' })}
 						id="epo-dropdown-82728"

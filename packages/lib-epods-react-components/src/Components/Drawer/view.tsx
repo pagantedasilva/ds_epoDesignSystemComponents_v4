@@ -11,21 +11,33 @@ type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { maintitle, subtitle, overrides, ...rest } = props;
 	const [css, theme] = useStyletron();
+	const myRef = React.useRef<any>();
+
+	const DrawerComponent = () => {
+		return (
+			<DrawerBW
+				{...rest}
+				ref={ref}
+				overrides={
+					overrides
+						? mergeOverrides(customOverrides(props, theme, css), overrides as any)
+						: customOverrides(props, theme, css)
+				}
+				mountNode={myRef.current}
+			>
+				{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
+				{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
+				{props.children}
+			</DrawerBW>
+		);
+	}
 	return (
-		<DrawerBW
-			{...rest}
-			ref={ref}
-			overrides={
-				overrides
-					? mergeOverrides(customOverrides(props, theme, css), overrides as any)
-					: customOverrides(props, theme, css)
-			}
-		>
-			{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
-			{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
-			{props.children}
-		</DrawerBW>
+		<>
+			<DrawerComponent />
+			<span ref={myRef}></span>
+		</>
 	);
+
 });
 
 export const DrawerTitleView = styled('h1', () => {

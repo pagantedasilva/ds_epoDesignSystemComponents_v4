@@ -11,9 +11,4 @@
 	--epods--progressbar-label-size: var(--epods--font-size-p);
 	--epods--progressbar-label-height: var(--epods--line-height-p);
 	--epods--progressbar-label-color: var(--epods--color-text-primary);
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--progressbar-size-small-height: 5px;
-		--epods--progressbar-size-large-height: 26px;
-	}
 }
