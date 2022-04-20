@@ -77,6 +77,8 @@ export type TProcedureTypes =
 	| 'NS_TO'
 	| 'NS_default';
 
+export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber'
+
 export interface ISharedOwnProps {
 	/**
 	 * Defines the language
@@ -102,6 +104,26 @@ export interface ISharedOwnProps {
 	 * Procedure type
 	 */
 	procedureType: TProcedureTypes;
+	/**
+	 * Callback called when application number is called
+	 */
+	applicationNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Callback called when dossier number is called
+	 */
+	dossierNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Used for phase data-attributes
+	 */
+	phaseProps?: any;
+	/**
+	 * Used for dossier data-attributes
+	 */
+	dossierNumberProps?: any;
+	/**
+	 * Used for language data-attributes
+	 */
+	languageProps?: any;
 }
 
 type ISharedExternalProps = {};
