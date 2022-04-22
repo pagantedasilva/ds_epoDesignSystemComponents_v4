@@ -89,8 +89,8 @@ const Example = (props: any) => {
 					reorderableColumns
 					onColReorder={onColReorder}
 				>
-					<Column field="name" header="Name" />
-					<Column field="country" header="Country" />
+					<Column field="name" header="Name" reorderable={false} />
+					<Column field="country" header="Country" reorderable={false} />
 					<Column field="representative" header="Representative" />
 					<Column field="date" header="Date" />
 					<Column field="status" header="Status" />

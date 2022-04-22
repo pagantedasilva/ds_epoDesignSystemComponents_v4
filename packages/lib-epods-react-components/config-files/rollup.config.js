@@ -48,7 +48,10 @@ function createCSS(path, item, cls = false) {
 export default [
 	//*
 	{
-		input: [...barrel.input, ...iconsBarrel.input], // comented for UMD
+		input: [ // comented for UMD
+			...barrel.input,
+			...iconsBarrel.input
+		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
 			// {
