@@ -24,7 +24,8 @@ import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
-import '../src/Themes/CssFramework/utilities/sass/vendors/_utilities_container_2.scss';
+import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.scss';
+import '../src/Themes/CssFramework/utilities/sass/container.scss';
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
 import './CSS/sizing.min.css'; // root
@@ -38,6 +39,8 @@ import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
+import './CSS/utilities-responsive.min.css';
+import './CSS/container.min.css';
 //*/
 import { ThemeSwitcher } from './ThemeSwitcher';
 
