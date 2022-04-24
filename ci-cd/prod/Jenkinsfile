@@ -58,15 +58,15 @@ pipelineBuildNpmModule {
   //   // testReportCmds: "npm run test:report"
   // ]
 
-  //   release = [
-  //     dir: "./dist",
-  //     production: [
-  //         branches: ["master"],
-  //     ],
-  //     candidate: [
-  //         branchdes: ["develop"]
-  //     ]
-  //   ]
+    release = [
+      dir: "./dist",
+      production: [
+          branches: ["master"],
+      ],
+      candidate: [
+          branchdes: ["develop"]
+      ]
+    ]
 
   //   contacts = [
   //     email: '${env.LAST_COMMIT_AUTHOR_EMAIL}'
