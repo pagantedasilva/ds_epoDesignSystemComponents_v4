@@ -517,6 +517,10 @@ export interface ISharedExternalProps {
 	 *
 	 */
 	forwardedRef?: any;
+	/**
+	 * 
+	 */
+	verticalCellAligment?: 'top' | 'middle' | 'bottom'
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;

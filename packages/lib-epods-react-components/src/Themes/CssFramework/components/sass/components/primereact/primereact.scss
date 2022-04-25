@@ -468,6 +468,16 @@ button {
 	overflow: hidden;
 }
 
+.p-datatable-cell-top .p-datatable-tbody > tr > td {
+	vertical-align: top;
+}
+.p-datatable-cell-bottom .p-datatable-tbody > tr > td {
+	vertical-align: bottom;
+}
+.p-datatable-cell-middle .p-datatable-tbody > tr > td {
+	vertical-align: middle;
+}
+
 .p-datatable-resizable .p-resizable-column {
 	background-clip: padding-box;
 	position: relative;

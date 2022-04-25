@@ -1,3 +1,5 @@
+import React from "react";
+
 export const data = [
 	{
 		key: '0',
@@ -146,7 +148,7 @@ export const leads = [
 	{
 		name: 'Sarah Audi',
 		country: 'Germany',
-		representative: 'Albert Ása',
+		representative: <p>alksdjf<br />añlskdjf<br />asldkfj</p>,
 		date: '19.11.2020',
 		status: 'Unqualified',
 		phone: '+33 93 754 7821',
