@@ -59,7 +59,7 @@ pipelineBuildNpmModule {
   // ]
 
     release = [
-      dir: "./dist",
+      dir: "./lib",
       production: [
           branches: ["master"],
       ],
