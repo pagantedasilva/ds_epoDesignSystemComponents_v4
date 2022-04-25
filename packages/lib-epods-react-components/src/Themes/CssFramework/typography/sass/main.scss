@@ -85,7 +85,9 @@ h6 *,
 }
 
 p,
-p * {
+p *,
+.p,
+.p * {
 	line-height: var(--epods--line-height-p);
 	font-size: var(--epods--font-size-p);
 	font-family: var(--epods--font-base);
