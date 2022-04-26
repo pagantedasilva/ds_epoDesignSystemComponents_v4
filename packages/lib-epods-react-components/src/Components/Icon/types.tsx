@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 
 export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	/**
@@ -52,7 +53,7 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	/**
 	 * Sets the icon type
 	 */
-	icon?: string;
+	icon?: ReactNode;
 	/**
 	 * Sets the icon type
 	 */
