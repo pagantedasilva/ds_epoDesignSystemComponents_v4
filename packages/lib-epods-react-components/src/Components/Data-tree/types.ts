@@ -344,6 +344,10 @@ export interface ISharedExternalProps {
 	 * Unique identifier for test purposes.
 	 */
 	testId?: string;
+	/**
+	 * Align content into Datatree cells
+	 */
+	verticalCellAligment?: 'top' | 'middle' | 'bottom';
 } // = DataTreeProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
