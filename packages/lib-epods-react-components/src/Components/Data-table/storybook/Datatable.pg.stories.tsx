@@ -362,7 +362,7 @@ export const PlagroundLite = ({
 	};
 
 	const textBodyTemplate = value => {
-		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>asdfasdf <br /><br />{value.data.text}</p>;
+		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>;
 	};
 
 	const descriptionBodyTemplate = value => {
