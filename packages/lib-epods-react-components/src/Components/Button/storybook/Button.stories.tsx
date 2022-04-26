@@ -5,7 +5,6 @@ import { Button as _Button } from '../';
 import { Button as BaseButton, ButtonProps } from '../base';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
-import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
@@ -53,9 +52,11 @@ export default {
 };
 
 export const Info = ({ children = 'Button', ...args }: IPropTypes) => (
-	<Button {...args} className="m-l">
-		{children}
-	</Button>
+	<div>
+		<Button {...args} className="m-l">
+			{children}
+		</Button>
+	</div>
 );
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
@@ -177,7 +178,7 @@ export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s" iconAfter="file_download" theme="toggle">
+			<Button {...args} className="mr-s" iconAfter="warning_outline" theme="toggle">
 				Download
 			</Button>
 			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
