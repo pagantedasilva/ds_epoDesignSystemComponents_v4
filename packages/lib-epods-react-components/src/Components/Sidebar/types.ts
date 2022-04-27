@@ -1,9 +1,11 @@
+import { ReactNode } from 'react'
+
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
 export type SidebarItemProps = {
 	hasTooltip?: boolean;
 	isCollapsible?: boolean;
-	icon?: string;
+	icon?: ReactNode;
 	icononly?: string;
 	isactive?: string;
 	size?: TSize;

@@ -318,6 +318,7 @@
 .w-auto {
 	width: auto !important;
 }
+
 .w-fitcontent {
 	width: fit-content !important;
 }
@@ -1321,7 +1322,7 @@
 	color: var(--epods--color-signal-error-text) !important;
 }
 
-.text-ds { 
+.text-ds {
 	color: var(--epods--color-text-ds-blue) !important;
 }
 
@@ -1352,120 +1353,148 @@
 .icon-small {
 	font-size: var(--epods--icon-small) !important;
 }
+
 .icon-medium {
 	font-size: var(--epods--icon-medium) !important;
 }
+
 .icon-large {
 	font-size: var(--epods--icon-large) !important;
 }
+
 .icon-x-large {
 	font-size: var(--epods--icon-x-large) !important;
 }
 
 .space-inset-xxxs {
 	padding: var(--epods--space-inset-xxxs);
-  }
-  .space-inset-xxs {
+}
+
+.space-inset-xxs {
 	padding: var(--epods--space-inset-xxs);
-  }
-  .space-inset-xs {
+}
+
+.space-inset-xs {
 	padding: var(--epods--space-inset-xs);
-  }
-  .space-inset-s {
+}
+
+.space-inset-s {
 	padding: var(--epods--space-inset-s);
-  }
-  .space-inset-s2 {
+}
+
+.space-inset-s2 {
 	padding: var(--epods--space-inset-s2);
-  }
-  .space-inset-m {
+}
+
+.space-inset-m {
 	padding: var(--epods--space-inset-m);
-  }
-  .space-inset-l {
+}
+
+.space-inset-l {
 	padding: var(--epods--space-inset-l);
-  }
-  .space-inset-xl {
+}
+
+.space-inset-xl {
 	padding: var(--epods--space-inset-xl);
-  }
-  
-  
-  .space-inset-negative-xxxs {
+}
+
+
+.space-inset-negative-xxxs {
 	margin: var(--epods--space-inset-negative-xxxs);
-  }
-  .space-inset-negative-xxs {
+}
+
+.space-inset-negative-xxs {
 	margin: var(--epods--space-inset-negative-xxs);
-  }
-  .space-inset-negative-xs {
+}
+
+.space-inset-negative-xs {
 	margin: var(--epods--space-inset-negative-xs);
-  }
-  .space-inset-negative-s {
+}
+
+.space-inset-negative-s {
 	margin: var(--epods--space-inset-negative-s);
-  }
-  .space-inset-negative-s2 {
+}
+
+.space-inset-negative-s2 {
 	margin: var(--epods--space-inset-negative-s2);
-  }
-  .space-inset-negative-m {
+}
+
+.space-inset-negative-m {
 	margin: var(--epods--space-inset-negative-m);
-  }
-  .space-inset-negative-l {
+}
+
+.space-inset-negative-l {
 	margin: var(--epods--space-inset-negative-l);
-  }
-  .space-inset-negative-xl {
+}
+
+.space-inset-negative-xl {
 	margin: var(--epods--space-inset-negative-xl);
-  }
-  
-  
-  
-  
-  .space-stack-xs {
+}
+
+
+
+
+.space-stack-xs {
 	margin: var(--epods--space-stack-xs);
-  }
-  .space-stack-s {
+}
+
+.space-stack-s {
 	margin: var(--epods--space-stack-s);
-  }
-  .space-stack-m {
+}
+
+.space-stack-m {
 	margin: var(--epods--space-stack-m);
-  }
-  .space-stack-l {
+}
+
+.space-stack-l {
 	margin: var(--epods--space-stack-l);
-  }
-  .space-stack-xl {
+}
+
+.space-stack-xl {
 	margin: var(--epods--space-stack-xl);
-  }
-  
-  
-  
-  .space-inline-xs {
+}
+
+
+
+.space-inline-xs {
 	margin: var(--epods--space-inline-xs);
-  }
-  .space-inline-s {
+}
+
+.space-inline-s {
 	margin: var(--epods--space-inline-s);
-  }
-  .space-inline-m {
+}
+
+.space-inline-m {
 	margin: var(--epods--space-inline-m);
-  }
-  .space-inline-l {
+}
+
+.space-inline-l {
 	margin: var(--epods--space-inline-l);
-  }
-  .space-inline-xl {
+}
+
+.space-inline-xl {
 	margin: var(--epods--space-inline-xl);
-  }
-  
-  .space-inset-squish-s {
+}
+
+.space-inset-squish-s {
 	padding: var(--epods--space-inset-squish-s);
-  }
-  .space-inset-squish-m {
+}
+
+.space-inset-squish-m {
 	padding: var(--epods--space-inset-squish-m);
-  }
-  .space-inset-squish-l {
+}
+
+.space-inset-squish-l {
 	padding: var(--epods--space-inset-squish-l);
-  }
-  
-  .space-inset-strech-s {
+}
+
+.space-inset-strech-s {
 	padding: var(--epods--space-inset-strech-s);
-  }
-  .space-inset-strech-m {
+}
+
+.space-inset-strech-m {
 	padding: var(--epods--space-inset-strech-m);
-  }
+}
 
 
 .lh-1 {
@@ -1548,6 +1577,7 @@
 .bg-ds {
 	background-color: var(--epods--color-text-ds-blue) !important;
 }
+
 .bg-ds-dark {
 	background-color: var(--epods--color-text-ds-dark) !important;
 }
@@ -1663,4 +1693,9 @@
 	overflow-y: auto !important;
 	// smooth scrolling on ios
 	-webkit-overflow-scrolling: touch !important;
+}
+
+.resizable {
+	resize: both;
+	overflow: auto;
 }

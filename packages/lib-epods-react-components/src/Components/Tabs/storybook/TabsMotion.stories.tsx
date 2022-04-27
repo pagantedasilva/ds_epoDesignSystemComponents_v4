@@ -201,24 +201,24 @@ export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
 		<Tabs
 			items={[
 				{
-					content: 'Content Tab 0',
+					content: 'Content Tab 1',
 					value: '0',
 					title: 'First',
 				},
 				{
-					content: 'Content Tab 1',
+					content: 'Content Tab 2',
 					value: '1',
 					title: 'Second',
 					icon: () => <MIcon icon="open_in_new" />,
 				},
 				{
-					content: 'Content Tab 2',
+					content: 'Content Tab 3',
 					value: '2',
 					title: 'Third',
 					icon: () => <MIcon icon="open_in_new" />,
 				},
 			]}
-			size="default"
+			size="large"
 		></Tabs>
 	);
 };

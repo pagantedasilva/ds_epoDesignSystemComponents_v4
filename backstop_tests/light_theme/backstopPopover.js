@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'displays message on left',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--left&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button:first-child'],
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'displays message on right',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--right&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button:first-child'],
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'displays message on top',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--top&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--top&args=&viewMode=story',
 			clickSelectors: ['#root button:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'displays message on bottom',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
 			clickSelectors: ['#root button:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'displays message after clicking link',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
 			clickSelectors: ['#root a:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -90,7 +90,7 @@ module.exports = {
 		{
 			label: 'displays message and close message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
 			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -99,7 +99,7 @@ module.exports = {
 		{
 			label: 'displays tooltip message after opening dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
 			clickSelectors: ['#root i:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -108,7 +108,7 @@ module.exports = {
 		{
 			label: 'in web component close popover',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
 			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -117,7 +117,7 @@ module.exports = {
 		{
 			label: 'in web component trigger popover',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/popoverWebClick.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0,

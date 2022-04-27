@@ -80,5 +80,7 @@ export const barrel = {
 				// OTHERS
 				'src/Components/SidebarLegacy/index.tsx',
 				'src/Lib/KeyboardShortcuts/index.ts',
+				'src/Lib/Container/index.tsx',
+				'src/Lib/ResizeDetector/index.tsx',
 			],
 		};
