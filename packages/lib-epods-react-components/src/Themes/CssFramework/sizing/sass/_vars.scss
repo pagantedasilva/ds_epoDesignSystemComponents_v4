@@ -20,7 +20,7 @@
 	/***/
 	/* Font size Typography */
 	/* ------------------------- */
-	--epods--font-size-base-p: 16px;
+	--epods--font-size-base-p: 18px; // new :: previous -> 16px
 	--epods--font-size-base-h1: 28px;
 	--epods--font-size-base-h2: 24px;
 	--epods--font-size-base-h3: 22px;
@@ -28,12 +28,12 @@
 	--epods--font-size-base-h5: 16px;
 	--epods--font-size-base-h6: 14px;
 	--epods--font-size-base-link: 16px;
-	--epods--font-size-base-c5: 16px;
-	--epods--font-size-base-c6: 14px;
+	--epods--font-size-base-c5: 18px; // new :: previous -> 16px
+	--epods--font-size-base-c6: 15px; // new :: previous -> 14px
 	/***/
 	/* Line height Typography */
 	/* ------------------------- */
-	--epods--line-height-base-p: 24px;
+	--epods--line-height-base-p: 28px; // new :: previous -> 24px;
 	--epods--line-height-base-h1: 42px;
 	--epods--line-height-base-h2: 30px;
 	--epods--line-height-base-h3: 28px;
@@ -41,10 +41,10 @@
 	--epods--line-height-base-h5: 22px;
 	--epods--line-height-base-h6: 18px;
 	--epods--line-height-base-link: 22px;
-	--epods--line-height-base-c5: 22px;
-	--epods--line-height-base-c6: 18px;
+	--epods--line-height-base-c5: 26px; // new :: previous -> 22px;
+	--epods--line-height-base-c6: 20px; // new :: previous -> 18px;
 
-	--epods--font-size-p: 16px;
+	--epods--font-size-p: 18px; // new :: previous -> 16px
 	--epods--font-size-h1: 28px;
 	--epods--font-size-h2: 24px;
 	--epods--font-size-h3: 22px;
@@ -52,8 +52,8 @@
 	--epods--font-size-h5: 16px;
 	--epods--font-size-h6: 14px;
 	--epods--font-size-link: 16px;
-	--epods--font-size-c5: 16px;
-	--epods--font-size-c6: 14px;
+	--epods--font-size-c5: 18px; // new :: previous -> 16px
+	--epods--font-size-c6: 15px; // new :: previous -> 14px
 	/***/
 	/* Line height Typography */
 	/* ------------------------- */

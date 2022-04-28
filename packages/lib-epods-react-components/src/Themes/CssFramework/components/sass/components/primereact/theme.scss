@@ -1869,59 +1869,116 @@
 	.p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even).p-highlight .p-row-toggler:hover {
 		color: #495057;
 	}
+	/** MINI **/
 	.p-datatable.p-datatable-xs .p-datatable-header {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-datatable.p-datatable-xs .p-datatable-thead > tr > th {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-datatable.p-datatable-xs .p-datatable-tbody > tr > td {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
 	}
+	.p-datatable.p-datatable-xs .p-datatable-tbody > tr > td,
+	.p-datatable.p-datatable-xs .p-datatable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
+	}
 	.p-datatable.p-datatable-xs .p-datatable-tfoot > tr > td {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
 	}
+	.p-datatable.p-datatable-xs .p-datatable-tfoot > tr > td,
+	.p-datatable.p-datatable-xs .p-datatable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6);
+	}
 	.p-datatable.p-datatable-xs .p-datatable-footer {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-datatable.p-datatable-xs .p-datatable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
+	/** COMPACT  **/
 	.p-datatable.p-datatable-sm .p-datatable-header {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
 	}
+	.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td,
+	.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
+	}
 	.p-datatable.p-datatable-sm .p-datatable-tfoot > tr > td {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
 	}
+	.p-datatable.p-datatable-sm .p-datatable-tfoot > tr > td,
+	.p-datatable.p-datatable-sm .p-datatable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
+	}
 	.p-datatable.p-datatable-sm .p-datatable-footer {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-datatable.p-datatable-sm .p-datatable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
+	/** LARGE **/
 	.p-datatable.p-datatable-lg .p-datatable-header {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-datatable.p-datatable-lg .p-datatable-thead > tr > th {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-datatable.p-datatable-lg .p-datatable-tbody > tr > td {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
 	}
+	.p-datatable.p-datatable-lg .p-datatable-tbody > tr > td,
+	.p-datatable.p-datatable-lg .p-datatable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
+	}
 	.p-datatable.p-datatable-lg .p-datatable-tfoot > tr > td {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
 	}
+	.p-datatable.p-datatable-lg .p-datatable-tfoot > tr > td,
+	.p-datatable.p-datatable-lg .p-datatable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
+	}
 	.p-datatable.p-datatable-lg .p-datatable-footer {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-datatable.p-datatable-lg .p-datatable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 
 	.p-datatable {

@@ -127,8 +127,8 @@ export default {
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
-		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
+		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'large', 'default'], defaultValue: 'default' } },
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
@@ -322,9 +322,9 @@ export const PlagroundLite = ({
 				</div>
 				<div className="py-s  border-bottom border-light">
 					<b>{selectedCars3?.length || 0} Selected </b>
-					<Button size="compact" className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size="compact" shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size="compact" className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
+					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
 			</div>
 		</>
 	);
