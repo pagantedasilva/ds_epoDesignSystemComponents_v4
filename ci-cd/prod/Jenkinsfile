@@ -3,7 +3,7 @@ pipelineBuildNpmModule {
 
   build = [
     dir: ".",
-    buildCmds: "npm i npx && git stash && npm run install-all"
+    buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
   ]
 
   staticAnalysis = [
