@@ -248,98 +248,86 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 						{checkedItems.filter(Boolean).length}
 					</Badge>
 				</div>
-				<FocusManager whitelistSelector="div">
-					<div tabIndex={0}>
-						<CheckboxDoc
-							aria-label="Checkbox label"
-							description={args.description || 'Optional text'}
-							onChange={(e: any) => {
-								const target = e.target as HTMLInputElement;
-								checkItemA1(target.checked);
-								checkItemA2(target.checked);
-							}}
-							isIndeterminate={checkedItems[0] || checkedItems[1]}
-							checked={checkedItems[0] && checkedItems[1]}
-						>
-							Set A
-						</CheckboxDoc>
-						<div style={{ ...placement() }}>
-							<FocusManager whitelistSelector="div" direction={ArrowDirection.UpDown}>
-								<div tabIndex={0}>
-									<CheckboxDoc
-										aria-label="Checkbox label"
-										description={args.description || 'Optional text'}
-										checked={checkedItems[0]}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											checkItemA1(target.checked);
-										}}
-									>
-										Item A1
-									</CheckboxDoc>
-								</div>
-								<div tabIndex={0}>
-									<CheckboxDoc
-										aria-label="Checkbox label"
-										description={args.description || 'Optional text'}
-										checked={checkedItems[1]}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											checkItemA2(target.checked);
-										}}
-									>
-										Item A2
-									</CheckboxDoc>
-								</div>
-							</FocusManager>
+				<div>
+					<CheckboxDoc
+						description={args.description || 'Optional text'}
+						onChange={(e: any) => {
+							const target = e.target as HTMLInputElement;
+							checkItemA1(target.checked);
+							checkItemA2(target.checked);
+						}}
+						isIndeterminate={checkedItems[0] || checkedItems[1]}
+						checked={checkedItems[0] && checkedItems[1]}
+					>
+						Set A
+					</CheckboxDoc>
+					<div style={{ ...placement() }}>
+						<div>
+							<CheckboxDoc
+								description={args.description || 'Optional text'}
+								checked={checkedItems[0]}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									checkItemA1(target.checked);
+								}}
+							>
+								Item A1
+							</CheckboxDoc>
+						</div>
+						<div>
+							<CheckboxDoc
+								description={args.description || 'Optional text'}
+								checked={checkedItems[1]}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									checkItemA2(target.checked);
+								}}
+							>
+								Item A2
+							</CheckboxDoc>
 						</div>
 					</div>
-					<div tabIndex={0}>
-						<CheckboxDoc
-							aria-label="Checkbox label"
-							description={args.description || 'Optional text'}
-							onChange={(e: any) => {
-								const target = e.target as HTMLInputElement;
-								checkItemB1(target.checked);
-								checkItemB2(target.checked);
-							}}
-							isIndeterminate={checkedItems[2] || checkedItems[3]}
-							checked={checkedItems[2] && checkedItems[3]}
-						>
-							Set B
-						</CheckboxDoc>
-						<div style={{ ...placement() }}>
-							<FocusManager direction={ArrowDirection.UpDown}>
-								<div tabIndex={0}>
-									<CheckboxDoc
-										aria-label="Checkbox label"
-										description={args.description || 'Optional text'}
-										checked={checkedItems[2]}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											checkItemB1(target.checked);
-										}}
-									>
-										Item B1
-									</CheckboxDoc>
-								</div>
-								<div tabIndex={0}>
-									<CheckboxDoc
-										aria-label="Checkbox label"
-										description={args.description || 'Optional text'}
-										checked={checkedItems[3]}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											checkItemB2(target.checked);
-										}}
-									>
-										Item B2
-									</CheckboxDoc>
-								</div>
-							</FocusManager>
+				</div>
+				<div>
+					<CheckboxDoc
+						description={args.description || 'Optional text'}
+						onChange={(e: any) => {
+							const target = e.target as HTMLInputElement;
+							checkItemB1(target.checked);
+							checkItemB2(target.checked);
+						}}
+						isIndeterminate={checkedItems[2] || checkedItems[3]}
+						checked={checkedItems[2] && checkedItems[3]}
+					>
+						Set B
+					</CheckboxDoc>
+					<div style={{ ...placement() }}>
+						<div>
+							<CheckboxDoc
+								description={args.description || 'Optional text'}
+								checked={checkedItems[2]}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									checkItemB1(target.checked);
+								}}
+							>
+								Item B1
+							</CheckboxDoc>
+						</div>
+						<div>
+							<CheckboxDoc
+								description={args.description || 'Optional text'}
+								checked={checkedItems[3]}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									checkItemB2(target.checked);
+								}}
+							>
+								Item B2
+							</CheckboxDoc>
 						</div>
 					</div>
-				</FocusManager>
+				</div>
 			</div>
 		</>
 	);
