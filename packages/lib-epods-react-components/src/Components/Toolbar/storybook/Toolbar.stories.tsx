@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
@@ -39,7 +39,7 @@ const ButtonWrapperStyle = {
 const breakpoint1 = 440;
 const breakpoint2 = 350;
 
-export const Info = ({ ...args }: ToolbarProps) => {
+export const Resizable = ({ ...args }: ToolbarProps) => {
     const [css] = useStyletron();
     const [size, setSize] = React.useState(0);
     const [expanded, setExpanded] = React.useState(false);
