@@ -63,6 +63,7 @@ module.exports = {
 		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Flexlayout/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Calendar-base/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

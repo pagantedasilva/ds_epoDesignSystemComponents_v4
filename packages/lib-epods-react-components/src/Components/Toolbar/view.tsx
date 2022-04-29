@@ -1,19 +1,22 @@
 import React from 'react';
-import { styled, ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
+import { ToolbarWrapper, toolbarChildStyle } from './styles';
+import * as meta from '../../meta-data.json';
 
-const Toolbar = styled('div', {
-	display: 'inline-flex',
-});
-
-type EpoType = IDummyProps;
-export const View = (props: EpoType) => {
+const ToolbarContainer = ({ className, children, ...rest }: IDummyProps) => {
 	return (
-			<Toolbar data-epo="toolbar-group"  className={`${props.spacing} toolbar-group`}>
-				{React.Children.map(props.children, item => {
-					return React.cloneElement(item, { toolbar });
-				})}
-			</Toolbar>
+		<ToolbarWrapper data-epo={`epo-toolbar-${meta.version}`} className={className} {...rest}>
+			{React.Children.map(children, child => {
+				return React.cloneElement(// @ts-ignore
+					child, { style: toolbarChildStyle() });
+			})}
+		</ToolbarWrapper>
+	);
+};
+
+export const View = (props: IDummyProps) => {
+	const { ...rest } = props;
+	return (
+		<ToolbarContainer {...rest} />
 	);
 };
