@@ -1,5 +1,9 @@
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export type themeOptions = {
+	[key: string]: string;
+};
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
