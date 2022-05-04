@@ -76,14 +76,14 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	};
 };
 
-const CheckBoxFontSize: any = {
+export const CheckBoxFontSize: any = {
 	mini: 'var(--epods--checkbox-label-mini-font-size)',
 	compact: 'var(--epods--checkbox-label-compact-font-size)',
 	default: 'var(--epods--checkbox-label-default-font-size)',
 	large: 'var(--epods--checkbox-label-large-font-size)'
 }
 
-const CheckBoxLineHeight: any = {
+export const CheckBoxLineHeight: any = {
 	mini: 'var(--epods--checkbox-label-mini-line-height)',
 	compact: 'var(--epods--checkbox-label-compact-line-height)',
 	default: 'var(--epods--checkbox-label-default-line-height)',
