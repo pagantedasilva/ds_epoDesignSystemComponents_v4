@@ -29,12 +29,15 @@ export const View = (props: IDummyProps) => {
 		nestedComponent,
 		size,
 		onKeyDown,
+		iconChevron = "keyboard_arrow_down",
+		callToClose,
 		...rest
 	} = props;
 
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
+	const [changed, setChanged] = React.useState<any>(null);
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
 		switch (e.key) {
@@ -49,6 +52,10 @@ export const View = (props: IDummyProps) => {
 	const spanRef = React.useRef<any>(null);
 
 	const [isOpen, setOpen] = useState(false);
+
+	React.useEffect(() => {
+		setOpen(false);
+	}, [callToClose]);
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
@@ -115,7 +122,7 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					iconAfter="keyboard_arrow_down"
+					iconAfter={typeof iconChevron == 'string' ? iconChevron as string : iconChevron === true ? "keyboard_arrow_down" : undefined}
 					{..._icon}
 					{...rest}
 					size={size}

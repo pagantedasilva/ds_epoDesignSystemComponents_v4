@@ -94,6 +94,14 @@ export interface ISharedOwnProps {
 	 * rootProps
 	 */
 	rootProps?: any;
+	/*
+	*
+	*/
+	iconChevron?: boolean | string
+	/*
+	*
+	*/
+	callToClose?: any
 }
 
 // External libraries props shared between smart and dummy
