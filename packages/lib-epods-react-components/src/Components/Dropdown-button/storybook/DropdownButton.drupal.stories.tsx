@@ -5,6 +5,7 @@ import { TItem } from '../../Dropdown-button/types';
 import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
+import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.stories';
 
 export default {
 	title: 'Basics/DropdownButton',
@@ -42,6 +43,17 @@ export const PrimaryBasic = () => {
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
 		/>
+	);
+};
+export const PrimaryBasicFilter = () => {
+	return (
+		<DropdownButton
+			theme="tertiary"
+			styleListContainer={{
+				width: '300px',
+			}}
+			nestedComponent={<div className="p-s"><DialogLogicBody /></div>}
+		>2 of 24</DropdownButton>
 	);
 };
 

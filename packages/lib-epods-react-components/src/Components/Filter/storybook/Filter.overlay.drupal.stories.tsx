@@ -158,7 +158,7 @@ export default {
 	},
 };
 
-const DialogLogicBody = ({ updateItemsCount, handleClose }) => {
+export const DialogLogicBody = ({ updateItemsCount, handleClose }?: any) => {
 	const [checkedItems, setCheckedItems] = useState(items);
 	const [query, setQuery] = useState('');
 	const [css] = useStyletron();

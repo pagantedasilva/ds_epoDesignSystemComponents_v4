@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 	argTypes: {
 		disabled: { table: { category: 'Theme and layout' } },
-		reverse: { table: { disable: true } },
+		reverse: { table: { category: 'Theme and layout' } },
 		headerColor: { table: { category: 'Theme and layout' } },
 		fill: { table: { category: 'Theme and layout', options: ['fixed', 'intrinsic'] }, options: ['fixed', 'intrinsic'] },
 		orientation: { table: { category: 'Theme and layout', options: ['horizontal', 'vertical'] }, options: ['horizontal', 'vertical'] },
