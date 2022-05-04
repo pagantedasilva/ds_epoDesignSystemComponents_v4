@@ -34,8 +34,8 @@
 	/* Shapes */
 	--epods--checkbox-label-color: var(--epods--color-text-primary);
 	--epods--checkbox-label-horizontal-padding: 16px;
-	--epods--checkbox-caption-size: 14px;
-	--epods--checkbox-caption-height: 18px;
+	--epods--checkbox-caption-size: var(--epods--font-size-base-c6);
+	--epods--checkbox-caption-height: var(--epods--line-height-c6);
 	--epods--checkbox-caption-color: var(--epods--color-text-disabled);
 	--epods--checkbox-caption-margin: 28px;
 
@@ -46,18 +46,18 @@
 	/**
 	LABEL FONT SIZE
 	*/
-	--epods--checkbox-label-large-font-size: 16px;
-	--epods--checkbox-label-default-font-size: 16px;
-	--epods--checkbox-label-compact-font-size: 16px;
-	--epods--checkbox-label-mini-font-size: 14px;
+	--epods--checkbox-label-large-font-size: var(--epods--font-size-p);
+	--epods--checkbox-label-default-font-size: var(--epods--font-size-p);
+	--epods--checkbox-label-compact-font-size: var(--epods--font-size-c5);
+	--epods--checkbox-label-mini-font-size: var(--epods--font-size-base-c6);
 
 	/**
 	LABEL LINE HEIGHT SIZE
 	*/
-	--epods--checkbox-label-large-line-height: 24px;
-	--epods--checkbox-label-default-line-height: 22px;
-	--epods--checkbox-label-compact-line-height: 22px;
-	--epods--checkbox-label-mini-line-height: 18px;
+	--epods--checkbox-label-large-line-height: var(--epods--line-height-p);
+	--epods--checkbox-label-default-line-height: var(--epods--line-height-p);
+	--epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
+	--epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
 
 	@media screen and (min-width: 300px) {
 		// TODO why cannot use css-vars for min-width?
@@ -65,8 +65,8 @@
 		--epods--checkbox-caption-margin: 27px;
 		--epods--checkbox-label-horizontal-padding: 14px;
 
-		--epods--checkbox-caption-size: 14px;
-		--epods--checkbox-caption-height: 18px;
+		--epods--checkbox-caption-size: var(--epods--font-size-base-c6);
+		--epods--checkbox-caption-height: var(--epods--line-height-c6);
 	}
 
 	@media screen and (min-width: $epo-laptop-xl2) {
@@ -75,23 +75,23 @@
 		--epods--checkbox-caption-margin: 28px;
 		--epods--checkbox-label-horizontal-padding: 16px;
 
-		--epods--checkbox-caption-size: 14px;
-		--epods--checkbox-caption-height: 18px;
+		--epods--checkbox-caption-size: var(--epods--font-size-base-c6);
+		--epods--checkbox-caption-height: var(--epods--line-height-c6);
 
 		/**
 		LABEL FONT SIZE
 		*/
-		--epods--checkbox-label-large-font-size: 16px;
-		--epods--checkbox-label-default-font-size: 16px;
-		--epods--checkbox-label-compact-font-size: 16px;
-		--epods--checkbox-label-mini-font-size: 14px;
+		--epods--checkbox-label-large-font-size: var(--epods--font-size-p);
+		--epods--checkbox-label-default-font-size: var(--epods--font-size-p);
+		--epods--checkbox-label-compact-font-size: var(--epods--font-size-c5);
+		--epods--checkbox-label-mini-font-size: var(--epods--font-size-base-c6);
 
 		/**
 		LABEL LINE HEIGHT SIZE
 		*/
-		--epods--checkbox-label-large-line-height: 24px;
-		--epods--checkbox-label-default-line-height: 22px;
-		--epods--checkbox-label-compact-line-height: 22px;
-		--epods--checkbox-label-mini-line-height: 18px;
+		--epods--checkbox-label-large-line-height: var(--epods--line-height-p);
+		--epods--checkbox-label-default-line-height: var(--epods--line-height-p);
+		--epods--checkbox-label-compact-line-height: var(--epods--line-height-c5);
+		--epods--checkbox-label-mini-line-height: var(--epods--line-height-c6);
 	}
 }
