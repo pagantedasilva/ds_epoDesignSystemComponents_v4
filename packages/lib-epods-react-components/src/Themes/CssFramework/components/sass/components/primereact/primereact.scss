@@ -468,6 +468,16 @@ button {
 	overflow: hidden;
 }
 
+.p-datatable-cell-top .p-datatable-tbody > tr > td {
+	vertical-align: top;
+}
+.p-datatable-cell-bottom .p-datatable-tbody > tr > td {
+	vertical-align: bottom;
+}
+.p-datatable-cell-middle .p-datatable-tbody > tr > td {
+	vertical-align: middle;
+}
+
 .p-datatable-resizable .p-resizable-column {
 	background-clip: padding-box;
 	position: relative;
@@ -1209,6 +1219,16 @@ input.p-dropdown-label {
 .p-treetable-resizable .p-treetable-tfoot > tr > td,
 .p-treetable-resizable .p-treetable-tbody > tr > td {
 	overflow: hidden;
+}
+
+.p-treetable-cell-top .p-treetable-tbody > tr > td {
+	vertical-align: top;
+}
+.p-treetable-cell-bottom .p-treetable-tbody > tr > td {
+	vertical-align: bottom;
+}
+.p-treetable-cell-middle .p-treetable-tbody > tr > td {
+	vertical-align: middle;
 }
 
 .p-treetable-resizable .p-resizable-column {

@@ -133,10 +133,11 @@ export default {
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: false },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
+		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
 		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		verticalCellAligment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } }
 	},
 	parameters: {
 		docs: {
@@ -266,6 +267,7 @@ export const PlaygroundLite = ({
 	stripped,
 	filter,
 	size,
+	verticalCellAligment,
 	paginatorTemplate,
 	rowsPerPage,
 	alwaysShowPaginator,
@@ -327,6 +329,7 @@ export const PlaygroundLite = ({
 			footer={footer && footerBar}
 			bordered={bordered}
 			stripped={stripped}
+			verticalCellAligment={verticalCellAligment}
 			size={size}
 		>
 			<Column
