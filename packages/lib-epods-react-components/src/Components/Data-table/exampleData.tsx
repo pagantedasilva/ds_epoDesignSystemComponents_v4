@@ -148,7 +148,7 @@ export const leads = [
 	{
 		name: 'Sarah Audi',
 		country: 'Germany',
-		representative: <p>alksdjf<br />añlskdjf<br />asldkfj</p>,
+		representative: 'Albert Ása',
 		date: '19.11.2020',
 		status: 'Unqualified',
 		phone: '+33 93 754 7821',

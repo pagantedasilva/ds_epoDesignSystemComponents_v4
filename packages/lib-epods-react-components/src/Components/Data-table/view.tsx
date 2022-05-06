@@ -15,8 +15,7 @@ export const View = (props: IDummyProps) => {
 	}
 	const _size = _sizesMap[size || 'default'];
 
-	const _cellAligment = 'p-datatable-cell-' + verticalCellAligment + ' '
-	console.log("_cellAligment :: ", _cellAligment)
+	const _cellAligment = 'p-datatable-cell-' + verticalCellAligment
 
 	return (
 		<div
