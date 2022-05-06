@@ -47,6 +47,7 @@ module.exports = {
 		'../src/Components/Toggle/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tooltip/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Typography/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
