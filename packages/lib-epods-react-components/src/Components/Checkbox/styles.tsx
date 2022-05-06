@@ -76,6 +76,20 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	};
 };
 
+export const CheckBoxFontSize: any = {
+	mini: 'var(--epods--checkbox-label-mini-font-size)',
+	compact: 'var(--epods--checkbox-label-compact-font-size)',
+	default: 'var(--epods--checkbox-label-default-font-size)',
+	large: 'var(--epods--checkbox-label-large-font-size)'
+}
+
+export const CheckBoxLineHeight: any = {
+	mini: 'var(--epods--checkbox-label-mini-line-height)',
+	compact: 'var(--epods--checkbox-label-compact-line-height)',
+	default: 'var(--epods--checkbox-label-default-line-height)',
+	large: 'var(--epods--checkbox-label-large-line-height)'
+}
+
 export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
 	return {
 		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
@@ -87,22 +101,8 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		fontFamily: 'var(--epods--font-base)',
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
-		fontSize:
-			props.size === 'large'
-				? 'var(--epods--checkbox-label-large-font-size)'
-				: props.size === 'compact'
-					? 'var(--epods--checkbox-label-compact-font-size)'
-					: props.size === 'mini'
-						? 'var(--epods--checkbox-label-mini-font-size)'
-						: 'var(--epods--checkbox-label-default-font-size)',
-		lineHeight:
-			props.size === 'large'
-				? 'var(--epods--checkbox-label-large-line-height)'
-				: props.size === 'compact'
-					? 'var(--epods--checkbox-label-compact-line-height)'
-					: props.size === 'mini'
-						? 'var(--epods--checkbox-label-mini-line-height)'
-						: 'var(--epods--checkbox-label-default-line-height)',
+		fontSize: CheckBoxFontSize[props.size || 'default'],
+		lineHeight: CheckBoxLineHeight[props.size || 'default'],
 	};
 };
 

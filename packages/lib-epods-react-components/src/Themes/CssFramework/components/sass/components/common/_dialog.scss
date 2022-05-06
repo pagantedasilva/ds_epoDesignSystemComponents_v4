@@ -21,7 +21,7 @@
 	--epods--dialog-mini-size: 420px;
 	--epods--dialog-large-size: 500px;
 
-	--epods--dialog-heading-mini-font-size: var(--epods--font-size-p);
+	--epods--dialog-heading-mini-font-size: var(--epods--font-size-h5);
 	--epods--dialog-heading-compact-font-size: var(--epods--font-size-h4);
 	--epods--dialog-heading-default-font-size: var(--epods--font-size-h4);
 	--epods--dialog-heading-large-font-size: var(--epods--font-size-h4);
@@ -31,15 +31,16 @@
 	--epods--dialog-heading-default-line-height: var(--epods--line-height-h4);
 	--epods--dialog-heading-large-line-height: var(--epods--line-height-base-h4);
 
-	--epods--dialog-mini-font-size: var(--epods--font-size-h6);
-	--epods--dialog-compact-font-size: var(--epods--font-size-h5);
-	--epods--dialog-default-font-size: var(--epods--font-size-h5);
+	--epods--dialog-mini-font-size: var(--epods--font-size-c6);
+	--epods--dialog-compact-font-size: var(--epods--font-size-c5);
+	--epods--dialog-default-font-size: var(--epods--font-size-p);
+	--epods--dialog-large-font-size: var(--epods--font-size-p);
 	--epods--dialog-header-large-icon-size: var(--epods--font-size-h2);
 
-	--epods--dialog-mini-line-height: var(--epods--line-height-h6);
-	--epods--dialog-compact-line-height: var(--epods--line-height-h5);
+	--epods--dialog-mini-line-height: var(--epods--line-height-c6);
+	--epods--dialog-compact-line-height: var(--epods--line-height-c5);
 	--epods--dialog-default-line-height: var(--epods--line-height-p);
-	--epods--dialog-large-line-height: var(--epods--font-size-h2);
+	--epods--dialog-large-line-height: var(--epods--line-height-p);
 
 	/**
 	TOP/BOTTOM PADDING SIZE

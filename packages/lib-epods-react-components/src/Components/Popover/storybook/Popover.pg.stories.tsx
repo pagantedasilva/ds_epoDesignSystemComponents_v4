@@ -174,10 +174,10 @@ export default {
 		},
 		size: {
 			table: { category: 'Theming and layout' },
-			defaultValue: 'default',
-			options: ['mini', 'compact', 'default'],
 			description: 'Size of the popover',
-			control: { type: 'select', options: ['mini', 'compact', 'default'], }
+			control: {
+				type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default'
+			}
 		},
 		// --------------------------------
 		showArrow: { table: { disable: true }, defaultValue: true },

@@ -1,7 +1,7 @@
 import { styled } from 'baseui';
 import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
-import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
+import { ALL_STYLES, State, FormState, PseudoState, CheckBoxFontSize, CheckBoxLineHeight } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
 
 interface ICheckboxIcon {
@@ -34,23 +34,9 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight:
-			props.size === 'large'
-				? 'var(--epods--checkbox-label-large-line-height)'
-				: props.size === 'compact'
-					? 'var(--epods--checkbox-label-compact-line-height)'
-					: props.size === 'mini'
-						? 'var(--epods--checkbox-label-mini-line-height)'
-						: 'var(--epods--checkbox-label-default-line-height)',
+		lineHeight: CheckBoxLineHeight[props.size || 'default'],
 		fontFamily: 'var(--epods--font-base)',
-		fontSize:
-			props.size === 'large'
-				? 'var(--epods--checkbox-label-large-font-size)'
-				: props.size === 'compact'
-					? 'var(--epods--checkbox-label-compact-font-size)'
-					: props.size === 'mini'
-						? 'var(--epods--checkbox-label-mini-font-size)'
-						: 'var(--epods--checkbox-label-default-font-size)',
+		fontSize: CheckBoxFontSize[props.size || 'default'],
 		marginRight: $theme.radio.labelHPadding,
 
 		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
