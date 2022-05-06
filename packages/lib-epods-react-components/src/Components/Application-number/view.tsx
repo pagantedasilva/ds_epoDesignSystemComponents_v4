@@ -103,9 +103,8 @@ function ViewLocal(props: IDummyProps) {
 	const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
 	const phaseTooltip = `${phaseLabel} phase`;
 	const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
-	const procedureLabel = procedureTypes[validatedProcedure.toUpperCase()].label || '';
 	const limitedAppNumber = typeof number === 'string' ? number.substring(0, 24) : '';
-	const labelApplicationNumber = `${procedureLabel} ${limitedAppNumber}`;
+	const labelApplicationNumber = `${limitedAppNumber}`;
 
 	return (
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
