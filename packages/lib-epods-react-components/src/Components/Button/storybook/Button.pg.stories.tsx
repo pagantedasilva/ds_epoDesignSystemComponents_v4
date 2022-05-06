@@ -30,7 +30,6 @@ export default {
 		$as: { table: { disable: true } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
-		$as: { table: { disable: true } },
 		parentTheme: { table: { disable: true } },
 		groupPosition: { table: { disable: true } },
 		id: { table: { disable: true } },
