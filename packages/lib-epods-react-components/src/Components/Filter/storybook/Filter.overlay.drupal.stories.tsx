@@ -241,7 +241,7 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }?: any) => {
 				})}
 			</div>
 			<DialogFooter className="border-top py-m justify-content-between">
-				<Link onClick={() => deselectAllCheckboxes()}>Clear all</Link>
+				<Link as="button" onClick={() => deselectAllCheckboxes()}>Clear all</Link>
 				<div>
 					<Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
 						Cancel

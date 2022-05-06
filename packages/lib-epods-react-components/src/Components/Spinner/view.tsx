@@ -1,12 +1,14 @@
 import React from 'react';
 import { borderColor } from '../../Utilities/utils/Theming';
-import { styled } from "styletron-react";
-import { activePathThemes, presetBorderSizes, presetSizes, SpinnerContainer, LoadingLabel } from './styles';
+import { activePathThemes, presetBorderSizes, presetSizes, spinnerContainerStyle, loadingLabelStyle } from './styles';
+import { Keyframes } from './KeyFrame';
+import { useStyletron } from '../../Themes';
+
 import { IDummyProps } from './types';
 
 export const View = React.forwardRef(({ size = 'small', theme = 'default', customSize, customWidth, customTrackColor, customActiveColor, loadingText, ...rest }: IDummyProps, ref: any) => {
 
-  const SlideIn = styled('span', {
+  const spinerStyle = {
     borderWidth: customWidth || presetBorderSizes[size],
     width: customSize || presetSizes[size],
     height: customSize || presetSizes[size],
@@ -18,19 +20,18 @@ export const View = React.forwardRef(({ size = 'small', theme = 'default', custo
     animationTimingFunction: 'linear',
     animationDuration: '1s',
     animationIterationCount: 'infinite',
-    animationName: {
-      from: {
-        transform: 'rotate(0deg)'
-      },
-      to: {
-        transform: 'rotate(360deg)'
-      }
-    }
-  } as any);
+    animationName: 'epo-spinner'
+  }
+
+  const [css]: any = useStyletron();
+
   return (
-    <SpinnerContainer>
-      <SlideIn {...rest} ref={ref} {...{ theme: theme }} role="alert" />
-      {(size !== 'small' && loadingText) && <LoadingLabel>Loading...</LoadingLabel>}
-    </SpinnerContainer>
+    <div className={css({ ...spinnerContainerStyle })}>
+      <Keyframes name="epo-spinner" from={{ transform: 'rotate(0deg)' }} to={{ transform: 'rotate(360deg)' }} />
+      <span style={spinerStyle} {...rest} ref={ref} {...{ theme: theme }} role="alert">
+      </span>
+      {(size !== 'small' && loadingText) && <div style={loadingLabelStyle}>Loading...</div>}
+    </div>
   );
 });
+

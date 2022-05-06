@@ -13,7 +13,7 @@ export const SIZE = {
 	large: 'large',
 };
 
-export type TSize = 'default' | 'compact' | 'mini' | string | undefined;
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string | undefined;
 
 export type TItem = {
 	content?: ReactNode;

@@ -14,6 +14,11 @@ export default {
 		procedureType: { table: { category: 'Layout' }, defaultValue: "PCT" },
 		number: { table: { category: 'Layout' }, defaultValue: "1234 567 89" },
 		dossierNumber: { table: { category: 'Layout' } },
+		applicationNumberCopyCallback: { table: { category: 'Control' } },
+		dossierNumberCopyCallback: { table: { category: 'Control' } },
+		phaseProps: { table: { category: 'Control' } },
+		dossierNumberProps: { table: { category: 'Control' } },
+		languageProps: { table: { category: 'Control' } },
 		contextMenu: { table: { disable: true } },
 	},
 	parameters: {

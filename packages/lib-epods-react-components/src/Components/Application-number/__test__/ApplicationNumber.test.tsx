@@ -29,7 +29,7 @@ describe('ApplicationNumber component', () => {
 		render(<ApplicationNumberWithThemeDefault />);
 
 		expect(screen.getByText('S')).toBeInTheDocument();
-		expect(screen.getByText('PCT PCT 123 456 78')).toBeInTheDocument();
+		expect(screen.getByText('PCT 123 456 78')).toBeInTheDocument();
 		expect(screen.getByText('EN')).toBeInTheDocument();
 	});
 
@@ -46,7 +46,7 @@ describe('ApplicationNumber component', () => {
 		render(<ApplicationNumberWithTheme />);
 
 		expect(screen.getByText('A')).toBeInTheDocument();
-		expect(screen.getByText('PCT FA 1234 567 89')).toBeInTheDocument();
+		expect(screen.getByText('FA 1234 567 89')).toBeInTheDocument();
 		expect(screen.getByText('FR')).toBeInTheDocument();
 	});
 
@@ -62,7 +62,7 @@ describe('ApplicationNumber component', () => {
 		render(<ApplicationNumberWithTheme />);
 
 		expect(screen.queryByText('A')).not.toBeInTheDocument();
-		expect(screen.getByText('PCT FA 1234 567 89')).toBeInTheDocument();
+		expect(screen.getByText('FA 1234 567 89')).toBeInTheDocument();
 		expect(screen.getByText('FR')).toBeInTheDocument();
 	});
 

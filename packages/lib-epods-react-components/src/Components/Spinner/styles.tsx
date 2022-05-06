@@ -1,8 +1,4 @@
-import { styled } from "styletron-react";
-
-type themeOptions = {
-	[key: string]: string;
-};
+import { themeOptions } from "./types";
 
 export const activePathThemes: themeOptions = {
 	success: 'var(--epods--color-signal-success-icon)',
@@ -24,16 +20,16 @@ export const presetBorderSizes = {
 	large: '6px',
 };
 
-export const SpinnerContainer = styled('div', {
+export const spinnerContainerStyle = {
 	display: 'flex',
 	flexDirection: 'column',
 	alignItems: 'center',
 	width: 'fit-content',
-} as any);
+};
 
-export const LoadingLabel = styled('div', {
+export const loadingLabelStyle = {
 	color: 'var(--epods--color-text-primary)',
 	fontSize: '18px',
 	lineHeight: '26px',
 	marginTop: '18px',
-} as any);
+};

@@ -30,6 +30,9 @@
 	--epods--input-compact-height: 26px;
 	--epods--input-mini-height: 22px;
 
+	/*
+	 It has the same values independent on the viewport
+	*/
 	--epods--input-large-font-size: var(--epods--font-size-h4);
 	--epods--input-default-font-size: var(--epods--font-size-h5);
 	--epods--input-compact-font-size: var(--epods--font-size-h5);

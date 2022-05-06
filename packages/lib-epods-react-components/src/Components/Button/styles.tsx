@@ -43,6 +43,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 		? {
 			fontFamily: 'var(--epods--font-secondary-semibold)',
 			fontSize: 'var(--epods--button-compact-font-size)',
+			lineHeight: 'var(--epods--button-compact-line-height)',
 			fontWeight: 100,
 			paddingTop: 'var(--epods--button-compact-vertical-padding)', //'var(--epods--topBottom-space-button)',
 			paddingBottom: 'var(--epods--button-compact-vertical-padding)',
@@ -56,6 +57,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 			? {
 				fontFamily: 'var(--epods--font-secondary-semibold)',
 				fontSize: 'var(--epods--button-mini-font-size)',
+				lineHeight: 'var(--epods--button-mini-line-height)',
 				fontWeight: 100,
 				paddingTop: 'var(--epods--button-mini-vertical-padding)', //'var(--epods--topBottom-space-button)',
 				paddingBottom: 'var(--epods--button-mini-vertical-padding)',
@@ -69,6 +71,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 				? {
 					fontFamily: 'var(--epods--font-secondary-semibold)',
 					fontSize: 'var(--epods--button-large-font-size)',
+					lineHeight: 'var(--epods--button-large-line-height)',
 					fontWeight: 100,
 					paddingTop: 'var(--epods--button-large-vertical-padding)', //'var(--epods--topBottom-space-button)',
 					paddingBottom: 'var(--epods--button-large-vertical-padding)',
@@ -81,6 +84,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 				: {
 					fontFamily: 'var(--epods--font-secondary-semibold)',
 					fontSize: 'var(--epods--button-default-font-size)',
+					lineHeight: 'var(--epods--button-default-line-height)',
 					fontWeight: 100,
 					paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
 					paddingBottom: 'var(--epods--button-default-vertical-padding)',

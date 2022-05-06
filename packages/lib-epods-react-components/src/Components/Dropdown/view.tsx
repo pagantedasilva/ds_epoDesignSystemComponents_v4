@@ -57,6 +57,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
 		if (localRef) {
+			localRef.handleTouchOutside = (event: TouchEvent) => {
+				const target = event.composedPath()[0];
+
+				if (containsNode(localRef.dropdown.current, target as HTMLElement)) return;
+
+				if (!containsNode(localRef.anchor.current, target as HTMLElement)) {
+					/**
+					 * There is no need to reset the input value 
+					 * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187 
+					 * */
+					localRef.props.onClose();
+				}
+			};
+
 			localRef.handleClickOutside = function (event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (localRef.justSelected) {

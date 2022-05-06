@@ -60,14 +60,14 @@ const getApplicationNumberOptions = () => {
 		{ number: '1234 567 89', procedureType: 'LT', id: 'ns_lt' },
 		{ number: '1234 567 89', procedureType: 'NO', id: 'ns_no' },
 		{ number: '1234 567 89', procedureType: 'TO', id: 'ns_to' },
-		{ number: '1234 567 89', procedureType: 'Default', id: 'ns_default' },
-		{ number: '1234 567 89', procedureType: 'missing', id: 'Invalid' },
+		{ number: '1234 567 89 - default', procedureType: '', id: 'ns_default' },
+		{ number: '1234 567 89 - missing', procedureType: '', id: 'Invalid' },
 	];
 
 	return appNumbers.map(
 		({ number, procedureType, ...rest }: { id: string; procedureType: string; number: string }) => ({
 			label: `${procedureType} ${number}`,
-			number,
+			number: `${procedureType} ${number}`,
 			...rest,
 		}),
 	);
@@ -79,7 +79,7 @@ export const Basic = () => {
 	]);
 	const [appNumberValue, setAppNumberValue] = useState<
 		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (
@@ -118,7 +118,7 @@ export const Basic = () => {
 export const ApplicationNumberWithoutPhase = () => {
 	const [appNumberValue, setAppNumberValue] = useState<
 		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (
@@ -367,6 +367,51 @@ export const ApplicationNumberWithMenu = () => {
 							dossierNumber={dossierNumber}
 						/>
 					}
+				/>
+			</div>
+		</div>
+	);
+};
+
+export const ApplicationNumberCallbacks = () => {
+	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
+		{ label: 'Search', id: 'search' },
+	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
+	const [css] = useStyletron();
+
+	return (
+		<div className="d-flex flex-column align-items-center">
+			<div className="d-flex">
+				<FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
+					<Dropdown
+						className={css({ width: '300px', marginRight: '20px' })}
+						id="epo-dropdown-82728"
+						value={phaseValue}
+						onChange={params => setPhaseValue(params.value)}
+						options={phaseOptions}
+					/>
+				</FormControl>
+				<FormControl caption="Select the application number" label={<>Application number</>}>
+					<Dropdown
+						className={css({ width: '300px' })}
+						id="epo-dropdown-82729"
+						value={appNumberValue}
+						onChange={params => setAppNumberValue(params.value)}
+						options={getApplicationNumberOptions()}
+					/>
+				</FormControl>
+			</div>
+			<div className="mt-l">
+				<ApplicationNumber
+					phase={phaseValue[0].id}
+					number={appNumberValue[0].number}
+					procedureType={appNumberValue[0].id}
+					dossierNumber="SA 154 38987"
+					applicationNumberCopyCallback={value => console.log('Application number copied value', value)}
+					dossierNumberCopyCallback={value => console.log('Dossier number copied value', value)}
 				/>
 			</div>
 		</div>
