@@ -3,6 +3,7 @@ import { Dialog, IPropTypes } from './DialogDoc';
 import { Button } from '../../Button';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Paragraph } from '../../Typography';
 
 export default {
 	title: 'Drupal/Overlays/Dialog',
@@ -72,7 +73,8 @@ export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layou
 				hideHeader={hideHeader}
 				headerEllipsis={headerEllipsis}
 				onClose={() => setIsOpen(false)}>
-				<PlaceholderComponent />
+				{/* <PlaceholderComponent /> */}
+				<Paragraph size={size as any} className="mt-m">Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the background and require the user's attention, consider using notifications instead.</Paragraph>
 			</Dialog>
 		</div>
 	);

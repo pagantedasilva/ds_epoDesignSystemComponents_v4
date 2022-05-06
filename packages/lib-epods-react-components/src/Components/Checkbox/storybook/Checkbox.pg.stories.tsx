@@ -18,7 +18,7 @@ export default {
 			table: { category: 'Theme and layout' },
 			control: {
 				type: 'select',
-				options: ['mini', 'compact', 'large', 'default'],
+				options: ['mini', 'compact', 'default', 'large'],
 				defaultValue: 'default'
 			},
 		},

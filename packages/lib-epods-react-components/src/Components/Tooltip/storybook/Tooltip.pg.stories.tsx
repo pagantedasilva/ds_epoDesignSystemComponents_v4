@@ -5,6 +5,7 @@ import { TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Link } from '../../Link';
+import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
@@ -19,7 +20,7 @@ export default {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'default',
 			options: ['mini', 'compact', 'default'],
-			control: { type: 'select', options: ['mini', 'compact', 'default'], }
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], }
 		},
 		triggerType: {
 			table: { disable: true, category: 'Control' },
@@ -101,7 +102,7 @@ export const PlaygroundLite = ({ ...args }: TooltipProps) => {
 		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '130px', alignItems: 'center', marginLeft: '200px' }}>
 			<Tooltip
 				{...args}
-				content="Download invoice"
+				content={<Paragraph size={args.size as any} className="text-inverted">Download invoice</Paragraph>}
 			>
 				<span>
 					<Button theme="primary">Hover here</Button>
