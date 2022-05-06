@@ -29,7 +29,7 @@ describe('ApplicationNumber component', () => {
 		render(<ApplicationNumberWithThemeDefault />);
 
 		expect(screen.getByText('S')).toBeInTheDocument();
-		expect(screen.getByText('PCT PCT 123 456 78')).toBeInTheDocument();
+		expect(screen.getByText('PCT 123 456 78')).toBeInTheDocument();
 		expect(screen.getByText('EN')).toBeInTheDocument();
 	});
 
