@@ -17,10 +17,10 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: {
-				type: 'radio',
-				options: ['mini', 'compact (default)'],
+				type: 'select',
+				options: ['mini', 'compact', 'large', 'default'],
+				defaultValue: 'default'
 			},
-			options: ['mini', 'compact (default)'],
 		},
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },

@@ -41,6 +41,11 @@ const borderColorsDisabled: { [key: string]: string } = {
 	default: 'var(--epods--color-border-badge-grey-disabled)',
 };
 
+const paddingSize: any = {
+	default: 'var(--epods--badge-default-paddingX)',
+	compact: 'var(--epods--badge-compact-paddingX)',
+	large: 'var(--epods--badge-large-paddingX)'
+}
 export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', disabled = false, size: TSize) => {
 	return {
 		borderStyle: 'solid',
@@ -52,14 +57,8 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', d
 		textAlign: 'center' as const,
 		display: 'inline-flex',
 		alignItems: 'center',
-		paddingRight:
-			size === 'default'
-				? 'var(--epods--badge-default-paddingX)'
-				: 'var(--epods--badge-compact-paddingX)',
-		paddingLeft:
-			size === 'default'
-				? 'var(--epods--badge-default-paddingX)'
-				: 'var(--epods--badge-compact-paddingX)',
+		paddingRight: paddingSize[size],
+		paddingLeft: paddingSize[size],
 		height:
 			size === 'default'
 				? 'var(--epods--badge-default-height)'

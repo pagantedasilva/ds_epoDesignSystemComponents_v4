@@ -10,8 +10,8 @@ export default {
 		color: { table: { disable: true }, control: { type: 'color' } },
 		size: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'select', options: ['default', 'compact'] },
-			options: ['default', 'compact'],
+			control: { type: 'select', options: ['default', 'compact', 'large'] },
+			defaultValue: 'default'
 		},
 		disabled: {
 			table: { category: 'Theming and layout' },

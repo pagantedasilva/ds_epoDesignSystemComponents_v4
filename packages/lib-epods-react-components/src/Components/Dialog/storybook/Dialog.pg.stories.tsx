@@ -19,7 +19,7 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default'] }, defaultValue: "default", options: ['mini', 'compact', 'default'], },
+		size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default" },
 		layout: { table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'], },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },

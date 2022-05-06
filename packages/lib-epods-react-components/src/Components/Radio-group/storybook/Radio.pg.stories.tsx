@@ -21,10 +21,10 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: {
-				type: 'radio',
-				options: ['mini', 'compact (default)'],
+				type: 'select',
+				options: ['mini', 'compact', 'large', 'default'],
 			},
-			options: ['mini', 'compact (default)'],
+			default: 'default'
 		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },

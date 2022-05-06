@@ -6,7 +6,7 @@
 	--epods--popover-text: var(--epods--color-text-inverted);
 	--epods--popover-background: var(--epods--color-bg-overlays);
 
-	--epods--popover-padding: 7px;
+	--epods--popover-padding: var(--epods--space-inset-s);
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 24px;
 
@@ -23,10 +23,6 @@
 	--epods--popover-dsComponentMarginTop: 4px;
 
 	z-index: 99;
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--popover-padding: 8px;
-	}
 }
 
 // TODO: how can we do this is a nice way? (problem: popover inside drawer)
@@ -44,10 +40,10 @@
 	/**
 	TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
 	*/
-	--epods--popover-large-padding: 7px;
-	--epods--popover-default-padding: 7px;
-	--epods--popover-compact-padding: 7px;
-	--epods--popover-mini-padding: 7px;
+	--epods--popover-large-padding: var(--epods--space-inset-m);
+	--epods--popover-default-padding: var(--epods--popover-padding);
+	--epods--popover-compact-padding: var(--epods--popover-padding);
+	--epods--popover-mini-padding: var(--epods--popover-padding);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/**
@@ -57,13 +53,5 @@
 		--epods--popover-default-size: 382px;
 		--epods--popover-compact-size: 382px;
 		--epods--popover-mini-size: 337px;
-
-		/**
-		TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
-		*/
-		--epods--popover-large-padding: 8px;
-		--epods--popover-default-padding: 8px;
-		--epods--popover-compact-padding: 8px;
-		--epods--popover-mini-padding: 8px;
 	}
 }
