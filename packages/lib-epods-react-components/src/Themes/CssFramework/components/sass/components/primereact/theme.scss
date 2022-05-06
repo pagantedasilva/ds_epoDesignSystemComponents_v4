@@ -1355,59 +1355,116 @@
 		background: #e3f2fd;
 		color: #495057;
 	}
+	/** MINI **/
 	.p-treetable.p-treetable-xs .p-treetable-header {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-treetable.p-treetable-xs .p-treetable-thead > tr > th {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-treetable.p-treetable-xs .p-treetable-tbody > tr > td {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
 	}
+	.p-treetable.p-treetable-xs .p-treetable-tbody > tr > td,
+	.p-treetable.p-treetable-xs .p-treetable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
+	}
 	.p-treetable.p-treetable-xs .p-treetable-tfoot > tr > td {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
 	}
+	.p-treetable.p-treetable-xs .p-treetable-tfoot > tr > td,
+	.p-treetable.p-treetable-xs .p-treetable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
+	}
 	.p-treetable.p-treetable-xs .p-treetable-footer {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
 	.p-treetable.p-treetable-xs .p-treetable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c6);
+		line-height: var(--epods--line-height-base-c6)
 	}
+	/** COMPACT  **/
 	.p-treetable.p-treetable-sm .p-treetable-header {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-treetable.p-treetable-sm .p-treetable-thead > tr > th {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-treetable.p-treetable-sm .p-treetable-tbody > tr > td {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
 	}
+	.p-treetable.p-treetable-sm .p-treetable-tbody > tr > td,
+	.p-treetable.p-treetable-sm .p-treetable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
+	}
 	.p-treetable.p-treetable-sm .p-treetable-tfoot > tr > td {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
 	}
+	.p-treetable.p-treetable-sm .p-treetable-tfoot > tr > td,
+	.p-treetable.p-treetable-sm .p-treetable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
+	}
 	.p-treetable.p-treetable-sm .p-treetable-footer {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
 	.p-treetable.p-treetable-sm .p-treetable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-s) 18px var(--epods--space-inset-s) var(--epods--space-inset-m);
+		font-size: var(--epods--font-size-base-c5);
+		line-height: var(--epods--line-height-base-c5);
 	}
+	/** LARGE **/
 	.p-treetable.p-treetable-lg .p-treetable-header {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-treetable.p-treetable-lg .p-treetable-thead > tr > th {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-treetable.p-treetable-lg .p-treetable-tbody > tr > td {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
 	}
+	.p-treetable.p-treetable-lg .p-treetable-tbody > tr > td,
+	.p-treetable.p-treetable-lg .p-treetable-tbody > tr > td > p {
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
+	}
 	.p-treetable.p-treetable-lg .p-treetable-tfoot > tr > td {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
 	}
+	.p-treetable.p-treetable-lg .p-treetable-tfoot > tr > td,
+	.p-treetable.p-treetable-lg .p-treetable-tfoot > tr > td > p {
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
+	}
 	.p-treetable.p-treetable-lg .p-treetable-footer {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 	.p-treetable.p-treetable-lg .p-treetable-thead > tr > th.p-filter-column {
 		padding: var(--epods--space-inset-m) var(--epods--space-inset-l);
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-base-p);
 	}
 
 	.p-treetable {
