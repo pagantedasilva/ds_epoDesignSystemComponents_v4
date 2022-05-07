@@ -26,6 +26,7 @@ module.exports = {
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Layer/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
 		'../src/Components/List/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Notification/**/*.stories.@(tsx|mdx)',
