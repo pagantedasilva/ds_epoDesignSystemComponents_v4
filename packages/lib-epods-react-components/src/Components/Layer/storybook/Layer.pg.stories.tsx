@@ -29,12 +29,12 @@ export default {
 
 export const PlaygroundLite = (args: any) => {
 	return (
-		<div style={{ margin: '125px 525px' }}>
+		<div style={{ margin: '125px auto 125px 500px' }}>
 			<LayerTooltip {...args} content={
 				<Paragraph size={args.size} className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
 				</Paragraph>} >
-				<Button>
+				<Button ellipsis>
 					Hover me
 				</Button>
 			</LayerTooltip>

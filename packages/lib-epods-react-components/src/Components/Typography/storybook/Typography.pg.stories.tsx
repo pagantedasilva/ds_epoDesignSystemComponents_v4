@@ -5,6 +5,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { withTooltip } from '../../../Utilities/hoc';
 import { TButton } from '../../Button';
 import { Tooltip } from '../../Tooltip';
+import { LayerTooltip } from '../../Layer';
 export default {
 	title: 'Drupal/Typography/Paragraph',
 	component: Paragraph,
@@ -39,21 +40,16 @@ export const PlaygroundLite = (args: any) => {
 
 		return (
 
-			<Tooltip
-
-				content={"hadfj alskdfj añlsdfj"}
-
-				placement='top'
-				ignoreBoundary>
-				<span>
-					<Paragraph {...args}></Paragraph>
-				</span>
-			</Tooltip>
+			<LayerTooltip size={args.size} placement={args.placement} content={
+				<Paragraph size={args.size} className="m-0 text-inverted">
+					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
+				</Paragraph>} >
+				<span><Paragraph {...args}></Paragraph></span>
+			</LayerTooltip>
 
 		);
 
 	};
-
 
 	return (
 		<div className="m-l p-l">
@@ -61,7 +57,7 @@ export const PlaygroundLite = (args: any) => {
 			{/* <TooltipParagraph {...args} tooltip={{ content: "asdf", ignoreBoundary: true, placement: "top" }} >Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</TooltipParagraph>
 			<TButton tooltip={{ content: "asdf", ignoreBoundary: true, placement: "top" }}>Hola</TButton> */}
 			<Paragraph {...args} >Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
-			{/* <WithPopover {...args} >Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</WithPopover> */}
+			<WithPopover {...args} >Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</WithPopover>
 			<Caption {...args} >Neutral typography</Caption>
 			<hr />
 			<H1>Header 1</H1>

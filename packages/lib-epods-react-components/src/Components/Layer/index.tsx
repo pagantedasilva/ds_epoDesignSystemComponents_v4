@@ -60,9 +60,9 @@ const initialState = {
 
 export class LayerTooltip extends React.Component<
     {
-        content: React.ReactNode
-        size: "default" | "large" | "compact" | "mini",
-        placement: "bottom" | "left" | "right" | "top" | "auto" | "bottomRight" | "rightBottom" | "topLeft" | "topRight" | "rightTop" | "bottomLeft" | "leftBottom" | "leftTop"
+        content?: React.ReactNode
+        size?: "default" | "large" | "compact" | "mini",
+        placement?: "bottom" | "left" | "right" | "top" | "auto" | "bottomRight" | "rightBottom" | "topLeft" | "topRight" | "rightTop" | "bottomLeft" | "leftBottom" | "leftTop"
     },
     typeof initialState
 > {
