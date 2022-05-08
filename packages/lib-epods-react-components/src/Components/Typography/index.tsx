@@ -3,6 +3,8 @@ import React from 'react';
 import { StyleObject } from 'src/Themes';
 import { withTooltip } from './../../Utilities/hoc/withTooltip';
 import * as meta from '../../meta-data.json';
+import { withLayerTooltip } from '../Layer';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu-next';
 
 const _type = {
     "P": {
@@ -216,15 +218,15 @@ export const C6 = (
     );
 };
 
-export const Paragraph = (
+export const _Paragraph = (
     props: {
         size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean,
         truncate?: boolean | number,
         columnWidth?: number,
         columnCount?: number,
+        contextualContent?: React.ReactNode
     } & React.ComponentProps<'p'>) => {
-    const { className, limitWidth = false, truncate, ...rest } = props;
+    const { className, truncate, contextualContent, ...rest } = props;
     const [css] = useStyletron();
 
     const sizes = (_s: typeof props.size) => {
@@ -246,10 +248,6 @@ export const Paragraph = (
         } as StyleObject : {}
     }
 
-    const width = (_limitWidth: typeof props.limitWidth) => {
-        return _limitWidth ? { width: '480px' } : {}
-    }
-
     const columsCount = (columnCount?: typeof props.columnCount) => {
         return columnCount ? {
             columnCount: columnCount,
@@ -269,11 +267,38 @@ export const Paragraph = (
         } : {}
     }
 
+    const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
+    function onShow() { console.log('Show'); }
+    function onHide() { console.log('Hide'); }
+
+    if (contextualContent) {
+
+        return (
+            <>
+                <p data-epo={`epo-paragraph-${meta.version}`} className={`${css({
+                    ...sizes(props.size),
+                    ...setEllipsis(truncate),
+                    ...columsCount(props.columnCount),
+                    ...columsWidth(props.columnWidth),
+                })} ${className}`}
+                    tabIndex={0}
+                    onContextMenu={onContextMenu}
+                    {...rest}>
+                    {props.children}
+                </p>
+                <ContextMenu {...menuProps} closeOnClick>
+                    <ContextMenuItem>
+                        {contextualContent}
+                    </ContextMenuItem>
+                </ContextMenu>
+            </>
+        );
+    }
+
     return (
         <p data-epo={`epo-paragraph-${meta.version}`} className={`${css({
             ...sizes(props.size),
             ...setEllipsis(truncate),
-            ...width(limitWidth),
             ...columsCount(props.columnCount),
             ...columsWidth(props.columnWidth),
         })} ${className}`} {...rest}>
@@ -281,6 +306,7 @@ export const Paragraph = (
         </p>
     );
 };
+export const Paragraph = withLayerTooltip(_Paragraph);
 
 
 export const _Label = (
@@ -329,7 +355,7 @@ export const _Label = (
     );
 };
 
-export const Label = withTooltip(_Label);
+export const Label = withLayerTooltip(_Label);
 
 const _Caption = (
     props: {

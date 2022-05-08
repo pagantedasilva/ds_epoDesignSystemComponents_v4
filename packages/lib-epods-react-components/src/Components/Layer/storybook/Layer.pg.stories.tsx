@@ -9,6 +9,8 @@ export default {
 	component: LayerTooltip,
 	argTypes: {
 		size: { options: ["mini", "compact", "default", "large"] },
+		mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
+		mouseTooltipDelay: { type: 'number', defaultValue: '400' },
 	},
 	parameters: {
 		docs: {

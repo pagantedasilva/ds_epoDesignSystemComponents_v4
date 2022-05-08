@@ -6,6 +6,7 @@ import {
 } from 'baseui/layer';
 import { useStyletron } from 'baseui';
 import { tooltipBaseStyle } from '../Tooltip/styles';
+import { TooltipProps } from '../Tooltip';
 
 function Wrapper(props: any) {
     const [css] = useStyletron();
@@ -21,29 +22,12 @@ function Wrapper(props: any) {
                     visibility: 'hidden',
                 },
                 maxWidth: '400px',
+                minWidth: '42px',
                 ...tooltipBaseStyle({}, props),
                 marginLeft: ["left", "right", "auto", "rightBottom", "rightTop", "leftBottom", "leftTop"].includes(props.placement) ? '8px' : '0',
                 marginRight: ["left", "right", "auto", "rightBottom", "rightTop", "leftBottom", "leftTop"].includes(props.placement) ? '8px' : '0',
                 marginTop: ["bottom", "top", "auto", "bottomRight", "topLeft", "topRight", "bottomLeft"].includes(props.placement) ? '8px' : '0',
                 marginBottom: ["bottom", "top", "auto", "bottomRight", "topLeft", "topRight", "bottomLeft"].includes(props.placement) ? '8px' : '0',
-                /* ':after': {
-                    content: '" "',
-                    width: '8px',
-                    height: '8px',
-                    backgroundColor: 'var(--epods--color-bg-overlays)',
-                    position: 'absolute',
-                    top: (props.placement == "right" || props.placement == "left")
-                        ? 'calc(50% - 4px)'
-                        : props.placement == "top"
-                            ? 'calc(100% - 4px)'
-                            : 'calc(0% - 4px)',
-                    left: (props.placement == "top" || props.placement == "bottom")
-                        ? 'calc(50% - 4px)'
-                        : props.placement == "left"
-                            ? 'calc(100% - 4px)'
-                            : 'calc(0% - 4px)',
-                    transform: 'rotate(45deg)',
-                } */
             })}
             ref={forwardedRef}
         >
@@ -56,35 +40,57 @@ const initialState = {
     isFirstOpen: false,
     isFirstMounted: false,
     offset1: { top: 0, left: 0 },
+    arrow: { top: 0, left: 0 },
 };
 
 export class LayerTooltip extends React.Component<
     {
         content?: React.ReactNode
         size?: "default" | "large" | "compact" | "mini",
-        placement?: "bottom" | "left" | "right" | "top" | "auto" | "bottomRight" | "rightBottom" | "topLeft" | "topRight" | "rightTop" | "bottomLeft" | "leftBottom" | "leftTop"
+        placement?: "bottom" | "left" | "right" | "top" | "auto" | "bottomRight" | "rightBottom" | "topLeft" | "topRight" | "rightTop" | "bottomLeft" | "leftBottom" | "leftTop",
+        mouseTooltipDelay?: number,
+        mouseTooltipLifetime?: number,
     },
     typeof initialState
 > {
 
     anchorRef1: any = React.createRef();
+    arrowRef1: any = React.createRef();
     popperRef1: any = React.createRef();
 
     state = initialState;
 
     onPopperUpdate: any = (order: string, normalizedOffsets: any) => {
+        console.log(normalizedOffsets.arrow)
         this.setState({
+            ['arrow']: normalizedOffsets.arrow,
             [`offset${order}`]: normalizedOffsets.popper,
         } as any);
     };
+
+    timeoutId: any = null;
+    timeoutId2: any = null;
+
 
     render() {
         return (
             <React.Fragment>
                 {this?.props?.children &&
                     React.cloneElement(this?.props?.children as React.ReactElement<any>, {
-                        onMouseEnter: () => this.setState({ isFirstOpen: true }),
-                        onMouseLeave: () => this.setState({ isFirstOpen: false }),
+                        onMouseEnter: () => {
+                            this.timeoutId = setTimeout(() => {
+                                this.timeoutId2 && clearTimeout(this.timeoutId2);
+                                this.setState({ isFirstOpen: true })
+                                this.timeoutId2 = setTimeout(() => {
+                                    this.setState({ isFirstOpen: false })
+                                    this.timeoutId && clearTimeout(this.timeoutId);
+                                }, this.props.mouseTooltipLifetime || 5000)
+                            }, this.props.mouseTooltipDelay || 400)
+                        },
+                        onMouseLeave: () => {
+                            this.setState({ isFirstOpen: false })
+                            this.timeoutId && clearTimeout(this.timeoutId);
+                        },
                         onFocus: () => this.setState({ isFirstOpen: true }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
                         ref: this.anchorRef1
@@ -96,10 +102,12 @@ export class LayerTooltip extends React.Component<
                     >
                         <TetherBehavior
                             anchorRef={this.anchorRef1.current}
+                            arrowRef={this.arrowRef1.current}
                             popperRef={this.popperRef1.current}
-                            onPopperUpdate={(...args) =>
+                            onPopperUpdate={(...args) => {
+                                console.log({ ...args }, this.state.arrow)
                                 this.onPopperUpdate(1, ...args)
-                            }
+                            }}
                             placement={this.props.placement || "auto"}
                         >
                             <Wrapper
@@ -108,7 +116,15 @@ export class LayerTooltip extends React.Component<
                                 color="rgba(0, 190, 255, 0.86)"
                                 placement={this.props.placement || "auto"}
                             >
-                                {this.props.content}
+                                <div
+                                    ref={this.arrowRef1}
+                                    style={{
+                                        position: 'absolute', width: '20px', height: '20px', background: 'var(--epods--color-bg-overlays)',
+                                        transform: 'rotate(45deg)', zIndex: 0, ...this.state.arrow
+                                    }}></div>
+                                <div data-epo="epo-layertooltip-inner" style={{ zIndex: 1, position: 'relative' }}>
+                                    {this.props.content}
+                                </div>
                             </Wrapper>
                         </TetherBehavior>
                     </Layer>
@@ -117,3 +133,33 @@ export class LayerTooltip extends React.Component<
         );
     }
 }
+
+
+export interface withTooltipProps {
+    tooltip?: TooltipProps;
+}
+
+export const withLayerTooltip = (WrapperComponent: any) => {
+    return class WithAuth<P> extends React.Component<P & withTooltipProps> {
+        render() {
+            const { tooltip, ...rest } = this.props;
+
+            const pos = tooltip?.placement ? tooltip.placement : 'auto';
+
+            if (tooltip?.content) {
+                return (
+                    <LayerTooltip
+                        placement={pos}
+                        content={tooltip?.content}
+                    >
+                        <span /* {...anchorProps} */>
+                            <WrapperComponent {...rest} tabIndex={0} />
+                        </span>
+                    </LayerTooltip>
+                );
+            }
+
+            return <WrapperComponent {...rest} />;
+        }
+    };
+};

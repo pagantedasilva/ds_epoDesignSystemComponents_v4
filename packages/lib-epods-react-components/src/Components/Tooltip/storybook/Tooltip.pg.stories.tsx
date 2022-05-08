@@ -102,7 +102,7 @@ export const PlaygroundLite = ({ ...args }: TooltipProps) => {
 		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '130px', alignItems: 'center', marginLeft: '200px' }}>
 			<Tooltip
 				{...args}
-				content={<Paragraph size={args.size as any} className="text-inverted">Download invoice</Paragraph>}
+				content={<Paragraph size={args.size as any} className="m-0 text-inverted">Download invoice</Paragraph>}
 			>
 				<span>
 					<Button theme="primary">Hover here</Button>
