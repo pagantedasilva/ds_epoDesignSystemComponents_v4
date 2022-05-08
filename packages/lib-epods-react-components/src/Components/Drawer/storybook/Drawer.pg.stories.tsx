@@ -15,21 +15,35 @@ export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
 	argTypes: {
-		isOpen: { table: { disable: true } },
-		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' }, defaultValue: true },
-		size: { table: { category: 'Control' }, control: { type: 'select' }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
+		isOpen: {
+			table: { disable: true }
+		},
+		anchor: {
+			table: { disable: true }
+		},
+		closeable: {
+			table: { category: 'Control' },
+			defaultValue: true
+		},
+		size: {
+			table: { category: 'Control' },
+			control: { type: 'select', options: ['default', 'full', 'auto'] },
+			defaultValue: 'auto'
+		},
 		offset: {
-			table: {
-				category: 'Control',
-			},
+			table: { category: 'Control', },
 			name: (
 				<>
 					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
 				</>
 			),
 		},
-		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
+		showBackdrop: {
+			table: { category: 'Control' },
+			control: { type: 'boolean' },
+			defaultValue: true
+		},
+		removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
 		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },

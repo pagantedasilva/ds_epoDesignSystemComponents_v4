@@ -17,6 +17,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {
+
 				return {
 					...drawerBodyStyle(props, $theme),
 				};
@@ -25,6 +26,14 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 				'data-epo': `epo-drawer-${meta.version}`,
 				part: `epo-drawer-${meta.version}`,
 			},
+		},
+		Backdrop: {
+			style: () => {
+				const _show = props.removeBackdrop ? { display: 'none' } : {}
+				return {
+					..._show
+				}
+			}
 		},
 		DrawerContainer: {
 			style: ({ $theme }: any) => {
@@ -44,6 +53,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		Root: {
 			style: {
 				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
+				width: props.removeBackdrop ? 'fit-content' : 'auto'
 			},
 			props: {
 				'data-epo': `epo-drawer-${meta.version}`,
