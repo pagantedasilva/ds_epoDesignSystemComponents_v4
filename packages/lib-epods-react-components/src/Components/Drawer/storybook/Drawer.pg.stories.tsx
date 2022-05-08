@@ -110,6 +110,30 @@ export const PlaygroundLite = ({
 				}}
 				startEnhancer={<ArrowUpward size="small" />}
 			>From top</Button>
+			<Button
+				aria-label="anchor left"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer2(true);
+				}}
+				startEnhancer={<ArrowBack size="small" />}
+			>From left</Button>
+			<Button
+				aria-label="anchor right"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer3(true);
+				}}
+				startEnhancer={<ArrowForward size="small" />}
+			>From right</Button>
+			<Button
+				aria-label="anchor bottom"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer4(true);
+				}}
+				startEnhancer={<ArrowDownward size="small" />}
+			>From bottom</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -127,14 +151,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor left"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer2(true);
-				}}
-				startEnhancer={<ArrowBack size="small" />}
-			>From left</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -152,14 +168,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor right"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer3(true);
-				}}
-				startEnhancer={<ArrowForward size="small" />}
-			>From right</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -177,14 +185,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor bottom"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer4(true);
-				}}
-				startEnhancer={<ArrowDownward size="small" />}
-			>From bottom</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
