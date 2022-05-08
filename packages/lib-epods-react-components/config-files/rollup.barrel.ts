@@ -84,5 +84,6 @@ export const barrel = {
 				'src/Lib/KeyboardShortcuts/index.ts',
 				'src/Lib/Container/index.tsx',
 				'src/Lib/ResizeDetector/index.tsx',
+				'src/Lib/index.ts',
 			],
 		};

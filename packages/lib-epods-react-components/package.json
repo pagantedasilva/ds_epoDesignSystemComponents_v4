@@ -23,6 +23,7 @@
 		"primereact": "6.3.0",
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.3",
+		"react-highlight-words": "0.17.0",
 		"react-hotkeys-hook": "3.3.2",
 		"react-resize-detector": "^7.0.0",
 		"react-speech-recognition": "3.8.2",
