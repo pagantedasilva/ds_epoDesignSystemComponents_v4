@@ -158,7 +158,7 @@ export default {
 	},
 };
 
-export const DialogLogicBody = ({ updateItemsCount, handleClose }?: any) => {
+export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 	const [checkedItems, setCheckedItems] = useState(items);
 	const [query, setQuery] = useState('');
 	const [css] = useStyletron();
@@ -192,6 +192,7 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }?: any) => {
 	const deselectAllCheckboxes = () => {
 		checkedItems.forEach(item => item.checked = false);
 		setCheckedItems([...checkedItems]);
+		updateItemsCount(0);
 	};
 
 	return (
@@ -243,10 +244,10 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }?: any) => {
 			<DialogFooter className="border-top py-m justify-content-between">
 				<Link as="button" onClick={() => deselectAllCheckboxes()}>Clear all</Link>
 				<div>
-					<Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
+					{/* <Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
 						Cancel
-					</Button>
-					<Button theme="primary" onClick={() => handleClose()}>Apply</Button>
+					</Button> */}
+					<Button theme="primary" onClick={() => handleClose()}>Close</Button>
 				</div>
 			</DialogFooter>
 		</>
