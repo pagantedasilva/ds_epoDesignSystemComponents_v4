@@ -10,7 +10,7 @@ import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from 
 
 import * as meta from '../../meta-data.json';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		items = [],
 		onItemSelect,
@@ -35,6 +35,15 @@ export const View = (props: IDummyProps) => {
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
+
+	// The component instance will be extended
+	// with whatever you return from the callback passed
+	// as the second argument
+	React.useImperativeHandle(ref, () => ({
+		setClose() {
+			setOpen(false)
+		}
+	}));
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
 		switch (e.key) {
@@ -63,6 +72,7 @@ export const View = (props: IDummyProps) => {
 				onClick={event => setOpen(!isOpen)}
 				onClickOutside={event => setOpen(false)}
 				onEsc={() => setOpen(false)}
+				inverted
 				content={() =>
 					!props.nestedComponent ? (
 						<List
@@ -129,7 +139,7 @@ export const View = (props: IDummyProps) => {
 			<span ref={spanRef}></span>
 		</div>
 	);
-};
+});
 // function popoverArrow($theme: any, props: IDummyProps) {
 // 	return;
 // }

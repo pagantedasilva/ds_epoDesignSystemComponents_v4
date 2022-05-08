@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { DropdownButton } from './DropdownButtonDoc';
+import { DropdownButton as _DropdownButton } from '../';
 import { TItem } from '../../Dropdown-button/types';
 import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
@@ -46,14 +47,25 @@ export const PrimaryBasic = () => {
 	);
 };
 export const PrimaryBasicFilter = () => {
+	const [items, setItems] = React.useState(4);
+	const childRef = React.useRef();
+
+	const handleUpdateItems = (count: number) => {
+		console.log('items count: ', count);
+		setItems(count)
+	};
 	return (
-		<DropdownButton
+		<_DropdownButton
 			theme="tertiary"
+			ref={childRef}
 			styleListContainer={{
-				width: '300px',
+				width: '350px',
 			}}
-			nestedComponent={<div className="p-s"><DialogLogicBody /></div>}
-		>2 of 24</DropdownButton>
+			nestedComponent={<div className="p-s">
+				<DialogLogicBody updateItemsCount={(data: number) => {
+					handleUpdateItems(data);
+				}} handleClose={() => childRef?.current?.setClose()} /></div>}
+		>{items} of 10</_DropdownButton>
 	);
 };
 
