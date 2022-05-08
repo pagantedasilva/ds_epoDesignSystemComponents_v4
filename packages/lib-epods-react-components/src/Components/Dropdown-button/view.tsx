@@ -29,12 +29,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		nestedComponent,
 		size,
 		onKeyDown,
+		iconChevron = "keyboard_arrow_down",
+		callToClose,
 		...rest
 	} = props;
 
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
+	const [changed, setChanged] = React.useState<any>(null);
 
 	// The component instance will be extended
 	// with whatever you return from the callback passed
@@ -58,6 +61,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const spanRef = React.useRef<any>(null);
 
 	const [isOpen, setOpen] = useState(false);
+
+	React.useEffect(() => {
+		setOpen(false);
+	}, [callToClose]);
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
@@ -125,7 +132,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			>
 				<Button
 					disabled={disabled}
-					iconAfter="keyboard_arrow_down"
+					iconAfter={typeof iconChevron == 'string' ? iconChevron as string : iconChevron === true ? "keyboard_arrow_down" : undefined}
 					{..._icon}
 					{...rest}
 					size={size}
