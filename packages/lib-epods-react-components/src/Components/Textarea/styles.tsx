@@ -91,7 +91,7 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 			minHeight: '100px',
 			minWidth: '100%',
 			width: '100%',
-			resize: 'both',
+			resize: 'vertical',
 		};
 	}
 	return {};
