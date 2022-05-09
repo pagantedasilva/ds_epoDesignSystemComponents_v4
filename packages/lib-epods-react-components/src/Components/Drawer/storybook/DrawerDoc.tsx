@@ -44,7 +44,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Whether the backdrop should be removed or not
 	 */
-	removeBackdrop?: boolean;
+	//removeBackdrop?: boolean;
 	/**
 	 * Defines the size of the component
 	 */

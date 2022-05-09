@@ -29,7 +29,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		},
 		Backdrop: {
 			style: () => {
-				const _show = props.removeBackdrop ? { display: 'none' } : {}
+				const _show = props.showBackdrop === false ? { display: 'none' } : {}
 				return {
 					..._show
 				}
@@ -53,7 +53,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		Root: {
 			style: {
 				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
-				width: props.removeBackdrop ? 'fit-content' : 'auto'
+				width: props.showBackdrop === false ? 'fit-content' : 'auto'
 			},
 			props: {
 				'data-epo': `epo-drawer-${meta.version}`,

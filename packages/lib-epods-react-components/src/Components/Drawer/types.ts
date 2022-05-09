@@ -31,7 +31,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Remove backdrop
 	 */
-	removeBackdrop?: boolean;
+	//removeBackdrop?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy

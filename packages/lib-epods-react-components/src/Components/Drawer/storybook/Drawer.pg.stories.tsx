@@ -43,7 +43,7 @@ export default {
 			control: { type: 'boolean' },
 			defaultValue: true
 		},
-		removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
+		//removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
 		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
