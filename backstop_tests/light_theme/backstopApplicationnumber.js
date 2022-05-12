@@ -44,7 +44,7 @@ module.exports = {
 			label: 'opens phase dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['[value="search"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -53,7 +53,7 @@ module.exports = {
 			label: 'opens application number dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['[value="pct"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -62,7 +62,7 @@ module.exports = {
 			label: 'without phase and hover procedural language',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--application-number-without-phase&args=',
-			hoverSelectors: ['#bui5__anchor'],
+			hoverSelectors: ['#bui6__anchor'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -72,7 +72,7 @@ module.exports = {
 			label: 'displays dossier number and hover search phase',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
-			hoverSelectors: ['#bui7__anchor'],
+			hoverSelectors: ['#bui9__anchor'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -82,7 +82,7 @@ module.exports = {
 			label: 'displays and hover application number',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
-			hoverSelectors: ['#bui8__anchor'],
+			hoverSelectors: ['#bui10__anchor'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -92,7 +92,7 @@ module.exports = {
 			label: 'displays and hover dossier number',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
-			hoverSelectors: ['#bui10__anchor'],
+			hoverSelectors: ['#bui12__anchor'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -102,7 +102,7 @@ module.exports = {
 			label: 'displays menu icon and list',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--application-number-with-menu&args=&viewMode=story',
-			clickSelectors: ["i[title='Open menu']"],
+			clickSelectors: ["[title='Open menu']"],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

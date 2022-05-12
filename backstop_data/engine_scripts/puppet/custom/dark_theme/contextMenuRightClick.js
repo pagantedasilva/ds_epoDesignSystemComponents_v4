@@ -1,9 +1,9 @@
 module.exports = async page => {
-	const clickSelector = '.icon-wb_sunny';
+	const clickSelector = '[data-testid=WbSunnyIcon]';
 	const rightClickSelector = '.react-contextmenu-wrapper';
 	const menu = "nav[role='menu']";
 
-	await page.waitFor(clickSelector);
+	await page.waitForSelector(clickSelector);
 	await page.click(clickSelector);
 	// const navigationPromise = page.waitForNavigation();
 	// await navigationPromise;

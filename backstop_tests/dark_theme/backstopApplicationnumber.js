@@ -53,7 +53,7 @@ module.exports = {
 			label: 'opens application number dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '[value="pct"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -98,7 +98,7 @@ module.exports = {
 			label: 'displays menu icon and list',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-applicationnumber--application-number-with-menu&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', "i[title='Open menu']"],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', "[title='Open menu']"],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

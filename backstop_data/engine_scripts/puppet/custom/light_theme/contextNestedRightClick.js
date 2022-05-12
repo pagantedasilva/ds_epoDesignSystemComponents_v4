@@ -6,7 +6,7 @@ module.exports = async page => {
 	await page.click(rightClickSelector, { button: 'right' });
 	// const navigationPromise = page.waitForNavigation();
 	// await navigationPromise;
-	await page.waitFor(clickSelector);
+	await page.waitForSelector(clickSelector);
 	await page.click(clickSelector);
 	// await page.waitFor(5000);
 };

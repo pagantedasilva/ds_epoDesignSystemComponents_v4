@@ -1,12 +1,12 @@
 module.exports = async page => {
-	const clickSelector = '.icon-wb_sunny';
+	const clickSelector = '[data-testid=WbSunnyIcon]';
 	const hoverSelector = '.icon-warning';
 
-	await page.waitFor(clickSelector);
+	await page.waitForSelector(clickSelector);
 	await page.click(clickSelector);
 	// const navigationPromise = page.waitForNavigation();
 	// await navigationPromise;
 	await page.waitFor(hoverSelector);
 	await page.hover(hoverSelector);
-	await page.waitFor(1000);
+	await page.waitForTimeout(1000);
 };
