@@ -131,9 +131,6 @@ export const View = (props: IDummyProps) => {
 				</Button>
 			</Popover>
 			<span ref={spanRef}></span>
-		</div >
+		</div>
 	);
 };
-// function popoverArrow($theme: any, props: IDummyProps) {
-// 	return;
-// }
