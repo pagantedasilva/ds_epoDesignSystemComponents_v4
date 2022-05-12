@@ -45,9 +45,19 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with placement',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--placement&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectorExpansion: true,
+			misMatchThreshold: 2.0,
 			requireSameDimensions: true,
 		},
 	],
