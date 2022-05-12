@@ -5,8 +5,7 @@ import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
-// import { Popover } from '../Popover';
-import { Popover } from 'baseui/popover'
+import { Popover } from '../Popover';
 import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from './styles';
 
 import * as meta from '../../meta-data.json';
@@ -50,44 +49,12 @@ export const View = (props: IDummyProps) => {
 	const spanRef = React.useRef<any>(null);
 
 	const [isOpen, setOpen] = useState(false);
-	const [isOpenn, setOpenn] = useState(false);
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
 			'data-epo': `epo-dropdownpanel-${meta.version}`,
 			part: `epo-dropdownpanel-${meta.version}`,
 		}}>
-			{/* <Button
-				disabled={disabled}
-				iconAfter="keyboard_arrow_down"
-				{..._icon}
-				{...rest}
-				size={size}
-				isSelected={isOpen}
-				shape={buttongroupShape || shape}
-				onKeyDown={onKeyDownHandler}
-				onClick={() => setOpenn(!isOpenn)}
-			>
-				{children || (icon && ' ')}
-			</Button>
-			{isOpenn && <List
-				hideFocusRing
-				size={props.size}
-				multiselect={multiselect}
-				items={items}
-				styleListContainer={styleListContainer}
-				onItemSelect={(item: any) => {
-					item.event.stopPropagation();
-					if (!multiselect) {
-						setOpenn(false);
-					}
-					if (onItemSelect) {
-						onItemSelect(item);
-					}
-				}}
-				overrides={customOverrides(props)} // TODO: Check fail builds
-			/>}
-			<p>Real popover</p> */}
 			<Popover
 				focusLock
 				placement={popoverPlacement}
@@ -103,17 +70,12 @@ export const View = (props: IDummyProps) => {
 							size={props.size}
 							multiselect={multiselect}
 							items={items}
-							styleListContainer={{ ...styleListContainer, boxShadow: 'var(--epods--box-shadow-fourth-bottom)' }}
+							styleListContainer={styleListContainer}
 							onItemSelect={(item: any) => {
-								// item.event.stopPropagation();
-								console.log('called internally', item.onItemSelect)
+								item.event.stopPropagation();
 
 								if (!multiselect) {
 									setOpen(false);
-								}
-								if (item.onItemSelect) {
-									console.log('called onItemSelect - item', item, onItemSelect)
-									item.onItemSelect();
 								}
 
 								if (onItemSelect) {

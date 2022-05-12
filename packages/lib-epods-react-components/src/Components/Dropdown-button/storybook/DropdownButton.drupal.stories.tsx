@@ -329,7 +329,7 @@ export const CustomLists = () => {
 	const FIRST_CHILD = [
 		{
 			icon: 'folder',
-			label: 'You have to update the style 123',
+			label: 'You have to update the style',
 			subList: SECOND_CHILD,
 			custom: { subLabel: 'You have to update the style' },
 		},
@@ -368,18 +368,6 @@ export const CustomLists = () => {
 				}}
 				overrides={overridesSample}
 			/>
-			{/* <p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
-			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p> */}
 		</>
 	);
 };
