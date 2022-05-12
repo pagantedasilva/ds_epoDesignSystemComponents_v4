@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Slider light visual tests',
+	id: 'Slider light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -41,39 +41,30 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with disabled mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with range mode',
+			label: 'with range',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with circle mode',
+			label: 'with circle',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

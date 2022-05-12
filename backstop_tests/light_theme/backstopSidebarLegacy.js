@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Sidebarlegacy light visual tests',
+	id: 'Sidebarlegacy light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,7 +55,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -64,7 +64,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -73,7 +73,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -81,9 +81,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelector: '#bui-5__anchor',
+			hoverSelector: '#bui5__anchor',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -93,7 +93,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: '#root svg',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -102,7 +102,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

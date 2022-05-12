@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Header dark visual tests',
+	id: 'Header dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -57,7 +57,7 @@ module.exports = {
 			selectors: ['#root header'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -67,7 +67,7 @@ module.exports = {
 			selectors: ['#root header'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -77,7 +77,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny', 'button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Popover dark visual tests',
+	id: 'Popover dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,9 +45,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--left&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root button:first-child'],
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,76 +55,85 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--right&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root button:first-child'],
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays message on top',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--top&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays message on bottom',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child'],
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays message after clicking link',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
-			clickSelectors: ['#root a:first-child'],
+			clickSelectors: ['.icon-wb_sunny', '#root a'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'displays message and close message',
+			label: 'displays message with close button',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'displays tooltip message after opening dropdown',
+			label: 'displays tooltip after opening dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
-			clickSelectors: ['#root i:first-child'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'in web component close popover',
+			label: 'focus on input',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--focus-control&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny', '#root input:first-child'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		// {
-		// 	label: 'in web component trigger popover',
-		// 	url:
-		// 		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
-		// 	clickSelectors: ['#root button:first-child'],
-		// 	postInteractionWait: 5000,
-		// 	hoverSelectors: ['#root button:nth-child(3)'],
-		// 	selectorExpansion: true,
-		// 	misMatchThreshold: 0,
-		// 	requireSameDimensions: true,
-		// },
+		{
+			label: 'with stateless base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--stateless-base-component&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with stateful base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--stateful-base-component&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny', '#root p > button'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/popover_test/bitmaps_reference',

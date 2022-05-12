@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'RadioGroup light visual tests',
+	id: 'RadioGroup light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -57,7 +57,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -67,7 +67,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"][name="option"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -77,7 +77,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: '#root label:first-child',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

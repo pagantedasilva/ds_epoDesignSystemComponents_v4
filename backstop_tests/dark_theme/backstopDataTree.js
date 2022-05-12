@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Datatree dark visual tests',
+	id: 'Datatree dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -41,24 +41,71 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with base mode',
+			label: 'with reorderable columns',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: [
+				'.icon-wb_sunny',
+				'.pi-chevron-right',
+				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
+			],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with responsive templating',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--templating&args=&viewMode=story',
+			selectors: ['.p-treetable.p-component'],
+			clickSelectors: [
+				'.icon-wb_sunny',
+				'.pi-chevron-right',
+				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
+			],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with paginator changed page',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--paginator&args=&viewMode=story',
+			selectors: ['.p-treetable.p-component'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-navigate_next'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after sorting',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--sort&args=&viewMode=story',
+			selectors: ['.p-treetable.p-component'],
+			clickSelectors: ['.icon-wb_sunny', 'th:nth-child(2) > span.p-sortable-column-icon'],
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after applying filters',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--filter&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny', '.p-treetable-toggler', '.p-checkbox'],
-			keyPressSelectors: [{ selector: 'th:nth-child(3) input:nth-child(1)', keyPress: 'tag 1' }],
+			clickSelectors: ['.icon-wb_sunny', '.p-treetable-toggler'],
+			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with column group',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--column-group&args=&viewMode=story',
+			selectors: ['.p-treetable.p-component'],
+			clickSelectors: ['.icon-wb_sunny'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

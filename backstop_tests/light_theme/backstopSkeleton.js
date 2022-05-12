@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Skeleton light visual tests',
+	id: 'Skeleton light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,7 +55,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -64,7 +64,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -73,7 +73,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

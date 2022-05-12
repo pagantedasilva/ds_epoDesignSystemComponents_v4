@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'ButtonGroup dark visual tests',
+	id: 'ButtonGroup dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,28 +47,36 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after hovering tooltip center',
+			label: 'with disabled variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-library_books'], //review hover second element
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--size&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after hovering right button tooltip',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/buttonGroupHoverTooltip.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after clicking radio button',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny', '#root button:nth-child(3)'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -78,16 +86,26 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny', 'button:nth-child(4)', 'button:nth-child(5)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clicking dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-arrow_drop_down'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny', '#root button:nth-child(2)'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

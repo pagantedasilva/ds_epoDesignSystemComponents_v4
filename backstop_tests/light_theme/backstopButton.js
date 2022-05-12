@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Button light visual tests',
+	id: 'Button light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,7 +55,17 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'clicked toggle button',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--toggle&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['div#root button.mr-s'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -64,7 +74,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -73,7 +83,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -82,7 +92,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -91,7 +101,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--phantom&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -100,7 +110,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-button--loading&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

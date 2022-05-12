@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Treeview light visual tests',
+	id: 'Treeview light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,9 +55,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root button:first-child', '#root li:nth-child(3)'],
+			clickSelectors: ['#root li:nth-child(2) > div > div > div > button', '#root li:nth-child(2)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -71,7 +71,7 @@ module.exports = {
 				'#root li:nth-child(2) i:last-child',
 			],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -85,8 +85,9 @@ module.exports = {
 				'#root li:nth-child(4) i:first-child',
 				'#root li:nth-child(4) button:first-child',
 			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -94,9 +95,12 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root i:first-child', '#root li:nth-child(5) i:first-child'],
+			clickSelectors: [
+				'#root li:nth-child(1) > div > div > i.icon-keyboard_arrow_right',
+				'#root li:nth-child(5) i:first-child',
+			],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

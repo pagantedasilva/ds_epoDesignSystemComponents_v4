@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Dialog light visual tests',
+	id: 'Dialog light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -41,38 +41,37 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with default mode',
+			label: 'opens with default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['#root button'],
-			misMatchThreshold: 0,
+			clickSelectors: ['.p-m > button:last-child'],
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with footer',
+			label: 'opens with footer',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
-			misMatchThreshold: 0,
+			clickSelectors: ['.p-m > button:last-child'],
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with custom header',
+			label: 'opens with custom header',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['#root button'],
-			misMatchThreshold: 0,
+			clickSelectors: ['.p-m > button:last-child'],
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		// {
-		// 	label: 'check if icons exist',
-		// 	url:
-		// 		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-		// 	selectors: ['#root i'],
-		// 	selectorExpansion: true,
-		// 	misMatchThreshold: 0,
-		// 	requireSameDimensions: true,
-		// },
+		{
+			label: 'opens with base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
+			clickSelectors: ['.p-m > button:last-child'],
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/dialog_test/bitmaps_reference',

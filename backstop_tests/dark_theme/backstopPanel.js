@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Panel dark visual tests',
+	id: 'Panel dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,9 +45,10 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,9 +56,10 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -65,18 +67,10 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
-			selectors: ['#root i'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

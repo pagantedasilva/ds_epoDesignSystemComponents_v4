@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Feedback dark visual tests',
+	id: 'Feedback dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,7 +56,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -64,7 +66,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -73,7 +76,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -82,7 +86,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -91,7 +96,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny'],
 			delay: 12000,
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -100,7 +106,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -109,16 +116,17 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with tooltip',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/feedbackTooltipHover.js',
-			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+			onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Dropdownbutton light visual tests',
+	id: 'Dropdownbutton light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -44,36 +44,36 @@ module.exports = {
 			label: 'with primary theme',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelector: '.icon-keyboard_arrow_down',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with secondary theme and icons',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelector: '.icon-keyboard_arrow_down',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with tertiary theme and checkboxes',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
-			clickSelectors: ['i:nth-child(2)', '#bui-3'],
+			clickSelectors: ['.icon-keyboard_arrow_down', '#bui3val-1'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with toggle variant',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelector: '.icon-keyboard_arrow_down',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -82,25 +82,16 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested lists',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
-			clickSelectors: ['i:nth-child(2)'],
+			onReadyScript: 'puppet/custom/light_theme/dropdownButtonNestedListHover.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			selectors: ['.material-icons'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

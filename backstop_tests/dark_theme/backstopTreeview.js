@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Treeview dark visual tests',
+	id: 'Treeview dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,9 +45,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
+			clickSelectors: ['.icon-wb_sunny', '#root li:nth-child(2)', '#root li:nth-child(4)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,9 +55,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root button:first-child', '#root li:nth-child(3)'],
+			clickSelectors: ['.icon-wb_sunny', '#root li:nth-child(2) button:first-child', '#root li:nth-child(3)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -66,12 +66,13 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
+				'.icon-wb_sunny',
 				'#root li:nth-child(2) i:first-child',
 				'#root li:nth-child(3) button:last-child',
 				'#root li:nth-child(2) i:last-child',
 			],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -80,13 +81,15 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
+				'.icon-wb_sunny',
 				'#root li:nth-child(3) i:first-child',
 				'#root li:nth-child(3) i:last-child',
 				'#root li:nth-child(4) i:first-child',
 				'#root li:nth-child(4) button:first-child',
 			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -94,9 +97,13 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root i:first-child', '#root li:nth-child(5) i:first-child'],
+			clickSelectors: [
+				'.icon-wb_sunny',
+				'#root li:first-child i:first-child',
+				'#root li:nth-child(5) i:first-child',
+			],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

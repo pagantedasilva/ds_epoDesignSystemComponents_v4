@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Tooltip light visual tests',
+	id: 'Tooltip light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -48,7 +48,7 @@ module.exports = {
 			hoverSelectors: ['#root a:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -59,7 +59,7 @@ module.exports = {
 			hoverSelectors: ['#root a:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -69,7 +69,7 @@ module.exports = {
 			hoverSelectors: ['#root a:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -79,47 +79,47 @@ module.exports = {
 			hoverSelectors: ['#root a:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'displays text with button',
+			label: 'displays button with text',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
-			hoverSelectors: ['#root button:first-child'],
+			hoverSelectors: ['button#bui2__anchor i'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'displays text with button disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
-			hoverSelectors: ['#root button:first-child'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with link',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
-			hoverSelectors: ['#root a:first-child'],
+			hoverSelectors: ['a#bui1__anchor'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with anchor',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
-			hoverSelectors: ['#root span:first-child'],
+			hoverSelectors: ['span#bui1__anchor > div'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'displays text with button disabled',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
+			hoverSelectors: ['button#bui1__anchor'],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

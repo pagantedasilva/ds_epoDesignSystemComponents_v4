@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Radio light visual tests',
+	id: 'Radio light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,17 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radio--base-component&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: 'input[value="2"]',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

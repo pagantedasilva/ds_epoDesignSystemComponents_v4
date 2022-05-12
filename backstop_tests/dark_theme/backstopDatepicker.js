@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Datepicker dark visual tests',
+	id: 'Datepicker dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -57,7 +57,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -67,7 +67,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -77,7 +77,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -86,7 +86,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', 'i[title="Clear value"]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -95,7 +95,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -104,7 +104,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -113,7 +113,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--range&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Sidebar light visual tests',
+	id: 'Sidebar light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -55,7 +55,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -65,7 +65,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -75,7 +75,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -83,9 +83,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: 'button[aria-label="collapse"]',
+			clickSelectors: ['button[aria-label="collapse"]', '#sidebar-item-1-item-trigger'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Tooltip dark visual tests',
+	id: 'Tooltip dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,10 +45,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--left&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -56,70 +55,63 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--right&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text on top',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--top&args=&viewMode=story',
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text on bottom',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--bottom&args=&viewMode=story',
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with button',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
-			hoverSelectors: ['#root button:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverButton.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with button disabled',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
-			hoverSelectors: ['#root button:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with link',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with anchor',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
-			hoverSelectors: ['#root span:first-child'],
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

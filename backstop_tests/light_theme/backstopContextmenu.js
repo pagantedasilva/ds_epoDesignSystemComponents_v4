@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Contextmenu light visual tests',
+	id: 'Contextmenu light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -44,36 +44,40 @@ module.exports = {
 			label: 'with default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/contextRightClick.js',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/contextRightClick.js',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested components',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/contextRightClick.js',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested disabled',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/contextRightClick.js',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

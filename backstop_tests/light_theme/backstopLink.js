@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Link light visual tests',
+	id: 'Link light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -44,27 +44,36 @@ module.exports = {
 			label: 'with default form',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--info&args=&viewMode=story',
-			selectors: ['#root a:first-child'],
+			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with icons',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--icons&args=&viewMode=story',
-			selectors: ['#root p:first-child'],
+			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different sizes',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--sizes&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with react router',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
-			selectors: ['#root span:first-child'],
+			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

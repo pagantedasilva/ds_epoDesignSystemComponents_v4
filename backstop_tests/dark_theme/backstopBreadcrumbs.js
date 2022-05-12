@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Breadcrumbs dark visual tests',
+	id: 'Breadcrumbs dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -57,27 +57,27 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with colapsed mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after removing colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-wb_sunny', '#root li:nth-child(3) button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with ELIS',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

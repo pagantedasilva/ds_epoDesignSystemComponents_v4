@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Toggle dark visual tests',
+	id: 'Toggle dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -44,9 +44,10 @@ module.exports = {
 			label: 'with off state and default label',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--default&args=&viewMode=story',
-			selectors: ['#root label:first-child'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -54,8 +55,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -63,18 +65,20 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with on state and inner label',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
-			selectors: ['#root label:first-child'],
-			clickSelector: '#toggle-trigger',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny', '#toggle-trigger'],
+			delay: 3000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

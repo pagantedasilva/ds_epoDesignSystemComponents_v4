@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'List light visual tests',
+	id: 'List light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,8 +45,10 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['#bui1val-2'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -54,8 +56,10 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['#bui1val-1'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -63,27 +67,18 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
-			clickSelector: 'li[id="bui-2"] span[role="checkbox"]',
+			clickSelector: '#bui1val-0',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
-			clickSelectors: ['li[id="bui-3"] i[title="chevron_right"]'],
+			clickSelectors: ["li[id='bui1val-2'] i[title='navigate_next']"],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
-			selectors: ['#root i'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

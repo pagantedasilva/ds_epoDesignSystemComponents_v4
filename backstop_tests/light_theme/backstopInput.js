@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Input light visual tests',
+	id: 'Input light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -47,7 +47,7 @@ module.exports = {
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -57,7 +57,7 @@ module.exports = {
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -67,7 +67,7 @@ module.exports = {
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -76,7 +76,16 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--colour&args=&viewMode=story',
 			clickSelector: '#root input',
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with caption options',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--caption-options&args=&viewMode=story',
+			keyPressSelectors: [{ selector: '#root input', keyPress: 'caption' }],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Dialog dark visual tests',
+	id: 'Dialog dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -53,7 +53,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child', '#root button:nth-child(2)'],
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -61,7 +61,15 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

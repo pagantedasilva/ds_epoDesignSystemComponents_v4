@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Input dark visual tests',
+	id: 'Input dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -48,7 +48,7 @@ module.exports = {
 			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -59,7 +59,7 @@ module.exports = {
 			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -70,16 +70,26 @@ module.exports = {
 			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with type color',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--color&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--colour&args=&viewMode=story',
 			clickSelectors: ['.icon-wb_sunny', '#root input'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with caption options',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--caption-options&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
+			keyPressSelectors: [{ selector: '#root input', keyPress: 'caption' }],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

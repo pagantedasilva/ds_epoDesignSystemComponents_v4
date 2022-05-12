@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Splitbutton light visual tests',
+	id: 'Splitbutton light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--static-button&args=&viewMode=story',
 			clickSelectors: ['#dropdownButton'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -56,7 +56,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -66,7 +66,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['#dropdownButton', '#bui-3'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
@@ -76,7 +76,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],
