@@ -79,7 +79,6 @@ export const View = (props: IDummyProps) => {
 								}
 
 								if (onItemSelect) {
-									console.log('called onItemSelect', item, onItemSelect)
 									onItemSelect(item);
 								}
 							}}
@@ -96,7 +95,7 @@ export const View = (props: IDummyProps) => {
 							...popoverStyle(),
 							width: 'auto',
 							height: 'auto',
-							backgroundColor: 'transparent',
+							backgroundColor: 'var(--epods--color-bg-transparent)',
 							overflow: 'visible'
 						}),
 					},
@@ -111,7 +110,7 @@ export const View = (props: IDummyProps) => {
 						style: ({ $theme }: any) => {
 							return {
 								...popoverInnerStyle(),
-								backgroundColor: 'transparent',
+								backgroundColor: 'var(--epods--color-bg-transparent)',
 							};
 						},
 					},
