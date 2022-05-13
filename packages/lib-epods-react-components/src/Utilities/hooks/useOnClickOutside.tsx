@@ -12,15 +12,13 @@ function useOnClickOutside(onClickOutside?: () => void | undefined, exceptElemen
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent | TouchEvent) => {
             const localRef: any = ref.current;
-            const target = event.target as HTMLElement;
+            const target = event.composedPath()[0] as HTMLElement;
 
             if (localRef && !localRef.contains(event.target)) {
                 if (exceptElementsWithDataEpo && target.getAttribute(exceptElementsWithDataEpo.epoDataAttribute) === exceptElementsWithDataEpo.epoDataAttributeValue) {
-                    console.log('exception');
                     return;
                 }
 
-                console.log('closing the list');
                 onClickOutside && onClickOutside();
             }
         };
