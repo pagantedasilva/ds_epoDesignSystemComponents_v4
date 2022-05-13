@@ -46,7 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
 			],
@@ -60,7 +60,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--templating&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
 			],
@@ -73,7 +73,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--paginator&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-navigate_next'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-navigate_next'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -83,7 +83,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--sort&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny', 'th:nth-child(2) > span.p-sortable-column-icon'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'th:nth-child(2) > span.p-sortable-column-icon'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -92,7 +92,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--filter&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny', '.p-treetable-toggler'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-treetable-toggler'],
 			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -103,7 +103,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--column-group&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

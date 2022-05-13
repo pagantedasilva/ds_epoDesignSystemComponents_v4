@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radio--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="2"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="2"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radio--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="2"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="2"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

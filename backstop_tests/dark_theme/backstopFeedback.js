@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -65,7 +65,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -75,7 +75,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -85,7 +85,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -94,7 +94,7 @@ module.exports = {
 			label: 'with autohide message after 12 seconds',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			delay: 12000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -105,7 +105,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -115,7 +115,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

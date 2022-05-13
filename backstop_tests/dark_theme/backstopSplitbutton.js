@@ -44,7 +44,7 @@ module.exports = {
 			label: 'static button opening dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--static-button&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '#dropdownButton'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#dropdownButton'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -54,7 +54,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -64,7 +64,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button-from-option&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#dropdownButton', '#bui-3'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#dropdownButton', '#bui-3'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -74,7 +74,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button-toggle&args=',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

@@ -46,7 +46,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -56,7 +56,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--themes&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -66,7 +66,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--preset-size&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -76,7 +76,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--custom-size&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

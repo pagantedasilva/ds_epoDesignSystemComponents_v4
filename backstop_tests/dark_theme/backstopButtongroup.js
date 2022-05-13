@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -74,7 +74,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root button:nth-child(3)'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button:nth-child(3)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -84,7 +84,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'button:nth-child(4)', 'button:nth-child(5)'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'button:nth-child(4)', 'button:nth-child(5)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -93,7 +93,7 @@ module.exports = {
 			label: 'after clicking dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -103,7 +103,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root button:nth-child(2)'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

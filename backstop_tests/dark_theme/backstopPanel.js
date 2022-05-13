@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -56,7 +56,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -67,7 +67,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_right'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

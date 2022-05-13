@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'div:nth-child(3) > div > button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -54,7 +54,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'div:nth-child(3) > div > button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -63,7 +63,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'div:nth-child(3) > div > button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -72,7 +72,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'div:nth-child(3) > div > button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -81,7 +81,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'div:nth-child(3) > div > button'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

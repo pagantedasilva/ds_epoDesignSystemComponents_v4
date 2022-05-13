@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
 			selectors: ['#root header'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -65,7 +65,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
 			selectors: ['#root header'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -75,7 +75,11 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
+			clickSelectors: [
+				'[data-testid=WbSunnyIcon]',
+				'button[aria-label="Global menu"]',
+				'button[aria-label="collapse"]',
+			],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

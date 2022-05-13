@@ -44,7 +44,7 @@ module.exports = {
 			label: 'with results found',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			hoverSelectors: ['#root input'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -65,7 +65,7 @@ module.exports = {
 			label: 'in positive mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -75,7 +75,7 @@ module.exports = {
 			label: 'in error mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -86,7 +86,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -96,7 +96,7 @@ module.exports = {
 			label: 'without results found',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -105,7 +105,7 @@ module.exports = {
 			label: 'with first user',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--first-user&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

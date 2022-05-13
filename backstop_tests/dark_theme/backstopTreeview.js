@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root li:nth-child(2)', '#root li:nth-child(4)'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root li:nth-child(2)', '#root li:nth-child(4)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,11 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '#root li:nth-child(2) button:first-child', '#root li:nth-child(3)'],
+			clickSelectors: [
+				'[data-testid=WbSunnyIcon]',
+				'#root li:nth-child(2) button:first-child',
+				'#root li:nth-child(3)',
+			],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -66,7 +70,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'#root li:nth-child(2) i:first-child',
 				'#root li:nth-child(3) button:last-child',
 				'#root li:nth-child(2) i:last-child',
@@ -81,7 +85,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'#root li:nth-child(3) i:first-child',
 				'#root li:nth-child(3) i:last-child',
 				'#root li:nth-child(4) i:first-child',
@@ -98,7 +102,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'#root li:first-child i:first-child',
 				'#root li:nth-child(5) i:first-child',
 			],

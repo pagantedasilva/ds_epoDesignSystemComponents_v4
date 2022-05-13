@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--icons&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -56,7 +56,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--number&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -67,7 +67,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--password&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -77,7 +77,7 @@ module.exports = {
 			label: 'with type color',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--colour&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '#root input'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root input'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -86,7 +86,7 @@ module.exports = {
 			label: 'with caption options',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--caption-options&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'caption' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

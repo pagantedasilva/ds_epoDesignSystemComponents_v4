@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -54,7 +54,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--no-header&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -63,7 +63,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -73,7 +73,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'input[name="test-name-1"]',
 				'input[name="test-name-3"]',
 				'input[name="test-name-4"]',
@@ -86,7 +86,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--expanded&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -95,7 +95,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--custom-background&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -104,7 +104,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -113,7 +113,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'span[title="Highlight burger"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span[title="Highlight burger"]'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -122,7 +122,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

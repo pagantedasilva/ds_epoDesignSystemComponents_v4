@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radiogroup--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="3"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="3"]'],
 			postInteractionWait: 5000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -56,7 +56,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="2"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="2"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -66,7 +66,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="2"]', 'input[value="3"][name="option"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="2"]', 'input[value="3"][name="option"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -76,7 +76,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'input[value="2"]', '#root label:first-child'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[value="2"]', '#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

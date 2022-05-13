@@ -45,7 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -66,7 +66,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -78,7 +78,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
-				'.icon-wb_sunny',
+				'[data-testid=WbSunnyIcon]',
 				'div[role="button"]',
 				'li[aria-label="20"]',
 				'button[aria-label="Next"]',
@@ -92,7 +92,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', 'span[class="p-paginator-pages"] button:nth-child(4)'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span[class="p-paginator-pages"] button:nth-child(4)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -102,7 +102,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down', 'li[id="bui5val-4"]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down', 'li[id="bui5val-4"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
