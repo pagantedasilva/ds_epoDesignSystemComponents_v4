@@ -1,13 +1,24 @@
 import { useEffect, useRef } from 'react';
 
-function useOnClickOutside(onClickOutside?: () => void | undefined) {
+/**
+ * The hook manges onClick outside
+ * @param onClickOutside 
+ * @param exceptElementsWithDataEpo - when you want to except onClickOutside (recursive lists - see the component)
+ * @returns 
+ */
+function useOnClickOutside(onClickOutside?: () => void | undefined, exceptElementsWithDataEpo?: { epoDataAttribute: string, epoDataAttributeValue: string }) {
     const ref = useRef(null);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent | TouchEvent) => {
             const localRef: any = ref.current;
+            const target = event.target as HTMLElement;
 
             if (localRef && !localRef.contains(event.target)) {
+                if (exceptElementsWithDataEpo && target.getAttribute(exceptElementsWithDataEpo.epoDataAttribute) === exceptElementsWithDataEpo.epoDataAttributeValue) {
+                    return;
+                }
+
                 onClickOutside && onClickOutside();
             }
         };
@@ -16,7 +27,7 @@ function useOnClickOutside(onClickOutside?: () => void | undefined) {
         return () => {
             document.removeEventListener('click', handleClickOutside, true);
         };
-    }, [onClickOutside]);
+    }, [exceptElementsWithDataEpo, onClickOutside]);
 
     return { ref };
 }

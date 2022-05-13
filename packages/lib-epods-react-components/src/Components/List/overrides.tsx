@@ -69,6 +69,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 			>
 				{enhancer}
 				<div
+					data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
 					style={(typeof item.label === 'string')
 						? {
 							textOverflow: 'ellipsis',
@@ -125,7 +126,11 @@ export const RenderChildComponents = ({
 	styleListContainer?: any;
 	onClickOutside?: () => void;
 }) => {
-	const { ref } = useOnClickOutside(onClickOutside);
+	/**
+	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
+	 * So, clicking on any item from a list will close cause it is consider onClickOutside for the other list
+	 */
+	const { ref } = useOnClickOutside(onClickOutside, { epoDataAttribute: 'data-epo', epoDataAttributeValue: 'dropdown-button-item-list' });
 
 	return (
 		<div ref={ref}>

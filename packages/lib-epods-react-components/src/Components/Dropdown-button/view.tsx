@@ -50,7 +50,6 @@ export const View = (props: IDummyProps) => {
 	}
 
 	const spanRef = React.useRef<any>(null);
-
 	const [isOpen, setOpen] = useState(false);
 
 	return (
