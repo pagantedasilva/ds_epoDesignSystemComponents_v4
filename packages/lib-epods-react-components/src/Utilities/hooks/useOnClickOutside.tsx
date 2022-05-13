@@ -16,9 +16,11 @@ function useOnClickOutside(onClickOutside?: () => void | undefined, exceptElemen
 
             if (localRef && !localRef.contains(event.target)) {
                 if (exceptElementsWithDataEpo && target.getAttribute(exceptElementsWithDataEpo.epoDataAttribute) === exceptElementsWithDataEpo.epoDataAttributeValue) {
+                    console.log('exception');
                     return;
                 }
 
+                console.log('closing the list');
                 onClickOutside && onClickOutside();
             }
         };
