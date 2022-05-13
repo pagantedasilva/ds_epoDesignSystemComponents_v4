@@ -63,7 +63,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '#root li:nth-child(3) button',
+			clickSelector: 'li:nth-child(3) > a',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
