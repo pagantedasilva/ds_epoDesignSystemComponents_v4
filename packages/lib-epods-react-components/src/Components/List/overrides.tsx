@@ -10,6 +10,7 @@ import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { StatefulPopover } from '../Popover';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
 const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -115,68 +116,68 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
+	onClickOutside
 }: {
 	close?: any;
 	onItemSelect: any;
 	items: any;
 	size?: string;
 	styleListContainer?: any;
+	onClickOutside?: () => void;
 }) => {
+	const { ref } = useOnClickOutside(onClickOutside);
+
 	return (
-		<StatefulMenu
-			items={itemsParameter}
-			onItemSelect={(item: any) => {
-				close && close();
-				onItemSelect && onItemSelect(item);
-			}}
-			overrides={{
-				List: {
-					style: {
-						boxShadow: '0 0 0 transparent',
-						...borderRadius('var(--epods--border-radius)'),
-						...borderColor('var(--epods--color-border-light)'),
-						borderStyle: 'solid',
-						...borderWidth('var(--epods--border-width)'),
-						...styleListContainer,
-					},
-					props: {
-						'data-epo': `epo-list-${meta.version}`,
-						part: `epo-list-${meta.version}`,
-					},
-				},
-				/* OptgroupHeader: {    // TODO: v3.0
-					style: ({ $theme }) => {
-						return {
-						}
-					}
-				}, */
-				Option: {
-					props: {
-						'data-size': size,
-						getItemLabel: (item: any) => {
-							return <RenderBasicItemsList {...item} />;
+		<div ref={ref}>
+			<StatefulMenu
+				items={itemsParameter}
+				onItemSelect={(item: any) => {
+					close && close();
+					onItemSelect && onItemSelect(item);
+				}}
+				overrides={{
+					List: {
+						style: {
+							boxShadow: '0 0 0 transparent',
+							...borderRadius('var(--epods--border-radius)'),
+							...borderColor('var(--epods--color-border-light)'),
+							borderStyle: 'solid',
+							...borderWidth('var(--epods--border-width)'),
+							...styleListContainer,
 						},
-						getChildMenu: (item: any) => {
-							return item.subList ? (
-								<RenderChildComponents
-									styleListContainer={styleListContainer}
-									close={close}
-									size={size}
-									onItemSelect={onItemSelect}
-									items={item.subList}
-								/>
-							) : null;
+						props: {
+							'data-epo': `epo-list-${meta.version}`,
+							part: `epo-list-${meta.version}`,
 						},
-						overrides: {
-							ListItem: {
-								style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+					},
+					Option: {
+						props: {
+							'data-size': size,
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />;
+							},
+							getChildMenu: (item: any) => {
+								return item.subList ? (
+									<RenderChildComponents
+										styleListContainer={styleListContainer}
+										close={close}
+										size={size}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+								},
 							},
 						},
 					},
-				},
-			}}
-		/>
+				}}
+			/>
+		</div>
 	);
 };
 
