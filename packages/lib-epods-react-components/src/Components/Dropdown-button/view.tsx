@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { overrides as customOverrides } from './overrides';
+import { overrides as customOverrides, popoverOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from './styles';
 
 import * as meta from '../../meta-data.json';
 
@@ -15,7 +14,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		items = [],
 		onItemSelect,
 		styleListContainer = {
-			width: '300px',
+			width: '300px'
 		},
 		icon,
 		disabled = false,
@@ -58,8 +57,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		onKeyDown && onKeyDown(e);
 	};
 
-	const spanRef = React.useRef<any>(null);
+	const closeDropdownButton = () => {
+		setOpen(false);
+	}
 
+	const spanRef = React.useRef<any>(null);
 	const [isOpen, setOpen] = useState(false);
 
 	React.useEffect(() => {
@@ -76,8 +78,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				placement={popoverPlacement}
 				mountNode={spanRef.current}
 				isOpen={isOpen}
-				onClick={event => setOpen(!isOpen)}
-				onClickOutside={event => setOpen(false)}
+				onClick={event => {
+					setOpen(!isOpen)
+				}}
+				onClickOutside={() => {
+					closeDropdownButton();
+				}}
 				onEsc={() => setOpen(false)}
 				inverted
 				content={() =>
@@ -90,45 +96,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							styleListContainer={styleListContainer}
 							onItemSelect={(item: any) => {
 								item.event.stopPropagation();
+
 								if (!multiselect) {
 									setOpen(false);
 								}
+
 								if (onItemSelect) {
 									onItemSelect(item);
 								}
 							}}
-							overrides={customOverrides(props)} // TODO: Check fail builds
+							overrides={customOverrides({ props, onClickOutside: closeDropdownButton })}
 						/>
 					) : (
 						nestedComponent
 					)
 				}
-				overrides={{
-					Body: {
-						style: () => ({
-							...popOverBodyStyle(),
-							...popoverStyle(),
-						}),
-						/* props: {
-							'data-epo': `epo-dropdown-${meta.version}`,
-							part: `epo-dropdown-${meta.version}`,
-						}, */
-					},
-					Arrow: {
-						style: ({ $theme }: any) => {
-							return {
-								...popoverArrow(),
-							};
-						},
-					},
-					Inner: {
-						style: ({ $theme }: any) => {
-							return {
-								...popoverInnerStyle(),
-							};
-						},
-					},
-				}}
+				overrides={popoverOverrides}
 			>
 				<Button
 					disabled={disabled}
@@ -147,6 +130,3 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		</div>
 	);
 });
-// function popoverArrow($theme: any, props: IDummyProps) {
-// 	return;
-// }
