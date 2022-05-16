@@ -8,7 +8,7 @@ exports[`DataTree component filters the data 1`] = `
   part="epo-data-tree-30x"
 >
   <div
-    class="p-treetable p-component undefined   "
+    class="p-treetable p-component undefined    p-treetable-cell-middle"
     data-scrollselectors=".p-treetable-scrollable-body"
   >
     <div
@@ -547,7 +547,7 @@ exports[`DataTree component is rendered 1`] = `
   part="epo-data-tree-30x"
 >
   <div
-    class="p-treetable p-component undefined   "
+    class="p-treetable p-component undefined    p-treetable-cell-middle"
     data-scrollselectors=".p-treetable-scrollable-body"
   >
     <div

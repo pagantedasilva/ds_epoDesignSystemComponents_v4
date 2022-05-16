@@ -15,21 +15,35 @@ export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
 	argTypes: {
-		isOpen: { table: { disable: true } },
-		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' }, defaultValue: true },
-		size: { table: { category: 'Control' }, control: { type: 'select' }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
+		isOpen: {
+			table: { disable: true }
+		},
+		anchor: {
+			table: { disable: true }
+		},
+		closeable: {
+			table: { category: 'Control' },
+			defaultValue: true
+		},
+		size: {
+			table: { category: 'Control' },
+			control: { type: 'select', options: ['default', 'full', 'auto'] },
+			defaultValue: 'auto'
+		},
 		offset: {
-			table: {
-				category: 'Control',
-			},
+			table: { category: 'Control', },
 			name: (
 				<>
 					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
 				</>
 			),
 		},
-		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
+		showBackdrop: {
+			table: { category: 'Control' },
+			control: { type: 'boolean' },
+			defaultValue: true
+		},
+		//removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
 		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
@@ -96,6 +110,30 @@ export const PlaygroundLite = ({
 				}}
 				startEnhancer={<ArrowUpward size="small" />}
 			>From top</Button>
+			<Button
+				aria-label="anchor left"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer2(true);
+				}}
+				startEnhancer={<ArrowBack size="small" />}
+			>From left</Button>
+			<Button
+				aria-label="anchor right"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer3(true);
+				}}
+				startEnhancer={<ArrowForward size="small" />}
+			>From right</Button>
+			<Button
+				aria-label="anchor bottom"
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer4(true);
+				}}
+				startEnhancer={<ArrowDownward size="small" />}
+			>From bottom</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -113,14 +151,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor left"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer2(true);
-				}}
-				startEnhancer={<ArrowBack size="small" />}
-			>From left</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -138,14 +168,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor right"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer3(true);
-				}}
-				startEnhancer={<ArrowForward size="small" />}
-			>From right</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -163,14 +185,6 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(false);
 				}}>Got it</Button>
 			</Drawer>
-			<Button
-				aria-label="anchor bottom"
-				className="m-s"
-				onClick={() => {
-					setOpenDrawer4(true);
-				}}
-				startEnhancer={<ArrowDownward size="small" />}
-			>From bottom</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}

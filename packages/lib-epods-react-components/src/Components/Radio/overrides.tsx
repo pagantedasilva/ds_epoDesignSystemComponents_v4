@@ -36,7 +36,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 		Description: {
 			style: ({ $theme }: any) => {
 				return {
-					...RadioDescription($theme),
+					...RadioDescription(props.size),
 				};
 			},
 			props: {

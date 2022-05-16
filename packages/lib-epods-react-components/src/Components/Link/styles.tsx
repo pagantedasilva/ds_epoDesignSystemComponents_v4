@@ -5,13 +5,13 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
 
 const LinkFontSizes: { [key: string]: string } = {
-	default: 'var(--epods--link-default-font-size)',
+	default: 'inherit',
 	compact: 'var(--epods--link-compact-font-size)',
 	mini: 'var(--epods--link-mini-font-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-	default: 'var(--epods--link-default-line-height)',
+	default: 'inherit',
 	compact: 'var(--epods--link-compact-line-height)',
 	mini: 'var(--epods--link-mini-line-height)',
 };

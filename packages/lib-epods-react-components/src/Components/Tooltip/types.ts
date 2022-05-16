@@ -42,6 +42,9 @@ export interface TETHER_PLACEMENT {
 	left: 'left';
 	leftTop: 'leftTop';
   }
+  
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -72,6 +75,7 @@ export interface ISharedOwnProps {
 	 * Add or override styles in the tooltip body
 	 */
 	BodyStyle?: object;
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy

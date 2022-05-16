@@ -1,5 +1,5 @@
 import React, { useState, createRef, useEffect } from 'react'
-import ReactResizeDetector, { useResizeDetector, withResizeDetector } from '../ResizeDetector';
+import { useResizeDetector, withResizeDetector } from '../ResizeDetector';
 
 export const Container = (props: any) => {
   const [count, setCount] = useState(0);

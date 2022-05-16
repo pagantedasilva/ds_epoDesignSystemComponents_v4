@@ -26,6 +26,7 @@ module.exports = {
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Layer/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
 		'../src/Components/List/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Notification/**/*.stories.@(tsx|mdx)',
@@ -47,6 +48,7 @@ module.exports = {
 		'../src/Components/Toggle/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tooltip/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Typography/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
@@ -64,6 +66,7 @@ module.exports = {
 		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Flexlayout/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Calendar-base/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
