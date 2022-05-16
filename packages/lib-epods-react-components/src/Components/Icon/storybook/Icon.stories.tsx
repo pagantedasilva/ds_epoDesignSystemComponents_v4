@@ -38,17 +38,17 @@ export const DecorativeIcon = ({ ...args }: IIcon) => {
 };
 
 export const AlternativeText = ({ ...args }: IIcon) => {
-	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="apps" />;
+	return <MIcon {...args} title="Global menu" icon="apps" />;
 };
 
 export const Sizes = ({ ...args }: IIcon) => {
 	return (
 		<>
-			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="x-small" />
-			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="small" />
-			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="medium" />
-			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="large" />
-			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="x-large" />
+			<MIcon {...args} title="Global menu" icon="search" size="x-small" />
+			<MIcon {...args} title="Global menu" icon="search" size="small" />
+			<MIcon {...args} title="Global menu" icon="search" size="medium" />
+			<MIcon {...args} title="Global menu" icon="search" size="large" />
+			<MIcon {...args} title="Global menu" icon="search" size="x-large" />
 		</>
 	);
 };
@@ -69,7 +69,7 @@ export const WithTooltip = ({ ...args }: IIcon) => {
 	return (
 		<Tooltip content="Hello :)" placement="bottom">
 			<span>
-				<MIcon role="button" tabindex={0} {...args} icon="warning"></MIcon>
+				<MIcon tabindex={0} {...args} icon="warning"></MIcon>
 			</span>
 		</Tooltip>
 	);
