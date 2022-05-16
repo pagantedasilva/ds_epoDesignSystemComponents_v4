@@ -43,6 +43,7 @@ module.exports = {
 		'../src/Components/Tabs/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Time-picker/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Toggle/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tooltip/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
