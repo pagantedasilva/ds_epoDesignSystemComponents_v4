@@ -94,6 +94,10 @@ export interface ISharedOwnProps {
 	 * rootProps
 	 */
 	rootProps?: any;
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
 }
 
 // External libraries props shared between smart and dummy
