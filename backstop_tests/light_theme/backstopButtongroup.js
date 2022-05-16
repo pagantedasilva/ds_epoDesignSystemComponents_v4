@@ -83,7 +83,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['button:nth-child(3)', 'button:nth-child(5)'],
+			clickSelectors: ['button:nth-child(4)', 'button:nth-child(5)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
