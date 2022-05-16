@@ -7,6 +7,7 @@ import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.stories';
+import { Button } from '../../Button';
 
 export default {
 	title: 'Basics/DropdownButton',
@@ -46,6 +47,30 @@ export const PrimaryBasic = () => {
 		/>
 	);
 };
+
+export const CustomContentBasic = () => {
+	const [event, setEvent] = React.useState(null);
+	return (
+		<DropdownButton
+			icon="mode_edit"
+			styleListContainer={{
+				width: '300px',
+			}}
+			callToClose={event}
+			onItemSelect={(item: any) => console.log('selected item', item)}
+			nestedComponent={<div className="bg p-m">
+				<p>Lorem ipsun ....</p>
+				<Button onClick={(e) => setEvent(e)}>option 1</Button>
+				<p>Lorem ipsun ....</p>
+				<Button onClick={(e) => setEvent(e)}>option 2</Button>
+				<p>Lorem ipsun ....</p>
+				<Button onClick={(e) => setEvent(e)}>option 3</Button>
+			</div>}
+		/>
+	);
+};
+
+
 export const PrimaryBasicFilter = () => {
 	const [items, setItems] = React.useState(4);
 	const childRef = React.useRef();
@@ -61,10 +86,13 @@ export const PrimaryBasicFilter = () => {
 			styleListContainer={{
 				width: '350px',
 			}}
-			nestedComponent={<div className="p-s">
-				<DialogLogicBody updateItemsCount={(data: number) => {
-					handleUpdateItems(data);
-				}} handleClose={() => childRef?.current?.setClose()} /></div>}
+			nestedComponent={
+				<div className="p-s">
+					<DialogLogicBody updateItemsCount={(data: number) => {
+						handleUpdateItems(data);
+					}} handleClose={() => childRef?.current?.setClose()} />
+				</div>
+			}
 		>{items} of 10</_DropdownButton>
 	);
 };

@@ -10,6 +10,7 @@ import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { StatefulPopover } from '../Popover';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
 const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -68,6 +69,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 			>
 				{enhancer}
 				<div
+					data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
 					style={(typeof item.label === 'string')
 						? {
 							textOverflow: 'ellipsis',
@@ -115,68 +117,72 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
+	onClickOutside
 }: {
 	close?: any;
 	onItemSelect: any;
 	items: any;
 	size?: string;
 	styleListContainer?: any;
+	onClickOutside?: () => void;
 }) => {
+	/**
+	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
+	 * So, clicking on any item from a list will close cause it is consider onClickOutside for the other list
+	 */
+	const { ref } = useOnClickOutside(onClickOutside, { epoDataAttribute: 'data-epo', epoDataAttributeValue: 'dropdown-button-item-list' });
+
 	return (
-		<StatefulMenu
-			items={itemsParameter}
-			onItemSelect={(item: any) => {
-				close && close();
-				onItemSelect && onItemSelect(item);
-			}}
-			overrides={{
-				List: {
-					style: {
-						boxShadow: '0 0 0 transparent',
-						...borderRadius('var(--epods--border-radius)'),
-						...borderColor('var(--epods--color-border-light)'),
-						borderStyle: 'solid',
-						...borderWidth('var(--epods--border-width)'),
-						...styleListContainer,
-					},
-					props: {
-						'data-epo': `epo-list-${meta.version}`,
-						part: `epo-list-${meta.version}`,
-					},
-				},
-				/* OptgroupHeader: {    // TODO: v3.0
-					style: ({ $theme }) => {
-						return {
-						}
-					}
-				}, */
-				Option: {
-					props: {
-						'data-size': size,
-						getItemLabel: (item: any) => {
-							return <RenderBasicItemsList {...item} />;
+		<div ref={ref}>
+			<StatefulMenu
+				items={itemsParameter}
+				onItemSelect={(item: any) => {
+					close && close();
+					onItemSelect && onItemSelect(item);
+				}}
+				overrides={{
+					List: {
+						style: {
+							boxShadow: '0 0 0 transparent',
+							...borderRadius('var(--epods--border-radius)'),
+							...borderColor('var(--epods--color-border-light)'),
+							borderStyle: 'solid',
+							...borderWidth('var(--epods--border-width)'),
+							...styleListContainer,
 						},
-						getChildMenu: (item: any) => {
-							return item.subList ? (
-								<RenderChildComponents
-									styleListContainer={styleListContainer}
-									close={close}
-									size={size}
-									onItemSelect={onItemSelect}
-									items={item.subList}
-								/>
-							) : null;
+						props: {
+							'data-epo': `epo-list-${meta.version}`,
+							part: `epo-list-${meta.version}`,
 						},
-						overrides: {
-							ListItem: {
-								style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+					},
+					Option: {
+						props: {
+							'data-size': size,
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />;
+							},
+							getChildMenu: (item: any) => {
+								return item.subList ? (
+									<RenderChildComponents
+										styleListContainer={styleListContainer}
+										close={close}
+										size={size}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+								},
 							},
 						},
 					},
-				},
-			}}
-		/>
+				}}
+			/>
+		</div>
 	);
 };
 

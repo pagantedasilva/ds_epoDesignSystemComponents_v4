@@ -99,9 +99,14 @@ export interface ISharedOwnProps {
 	*/
 	iconChevron?: boolean | string
 	/*
-	*
+	* // DEPRECATED, replaced by onClickOutside
+	* // Check if something miising to remove on code
 	*/
 	callToClose?: any
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
 }
 
 // External libraries props shared between smart and dummy
