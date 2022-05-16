@@ -28,8 +28,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				'data-epo': `epo-tag-${meta.version}`,
 				part: `epo-tag-${meta.version}`,
 				className: `tag ${props.className}`,
-				role: 'button',
-				tabIndex: 0,
+				role: undefined,
+				tabIndex: -1,
 			},
 		},
 		Action: {
@@ -41,12 +41,13 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			props: {
 				'data-testid': 'tag-close-button',
 				'aria-hidden': undefined,
-				role: undefined
+				role: 'button',
+				tabIndex: 0
 			},
 		},
 		ActionIcon: {
 			component: () => (
-				<Tooltip content={props.disabled ? '' : 'Remove'}>
+				<Tooltip tab-index={-1} content={props.disabled ? '' : 'Remove'}>
 					<Button
 						theme="minimal"
 						aria-label="Remove"

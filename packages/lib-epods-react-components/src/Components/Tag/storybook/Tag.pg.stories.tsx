@@ -15,8 +15,8 @@ export default {
 		kind: { table: { disable: true } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'select', options: ['default', 'compact', 'large'] },
-			defaultValue: 'default'
+			control: { type: 'select' },
+			options: ['default', 'compact'],
 		},
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },

@@ -264,6 +264,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 									}}
 									aria-pressed={isCollapsed}
 									aria-label="collapse"
+									aria-hidden={isCollapsed ? 'false' : 'true'}
 									data-epo="epo-sidebar-collapse"
 									size={size}
 								>
@@ -299,6 +300,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
 						onMouseLeave={onMouseLeave}
+						aria-label="collapse"
 					>
 						<MIcon
 							icon={iconType}
