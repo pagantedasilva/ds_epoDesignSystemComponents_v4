@@ -53,7 +53,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		Root: {
 			style: {
 				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
-				width: props.showBackdrop === false ? 'fit-content' : 'auto'
+				width: props.showBackdrop ? 'auto' : 'fit-content'
 			},
 			props: {
 				'data-epo': `epo-drawer-${meta.version}`,
