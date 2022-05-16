@@ -179,7 +179,7 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 export const ShortcutsPanel: React.FC<{
 	id?: string;
 	onClose?: () => any;
-	children?: (args: { shortcutsList: React.ReactNode }) => React.ReactNode
+	children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
 }> = ({ id: parentId, children }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
