@@ -12,7 +12,7 @@ function useOnClickOutside(onClickOutside?: () => void | undefined, exceptElemen
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent | TouchEvent) => {
             const localRef: any = ref.current;
-            const target = event.composedPath()[0] as HTMLElement;
+            const target = (event.composedPath ? event.composedPath()[0] : event.target) as HTMLElement;
 
             if (localRef && !localRef.contains(event.target)) {
                 if (exceptElementsWithDataEpo && target.getAttribute(exceptElementsWithDataEpo.epoDataAttribute) === exceptElementsWithDataEpo.epoDataAttributeValue) {
