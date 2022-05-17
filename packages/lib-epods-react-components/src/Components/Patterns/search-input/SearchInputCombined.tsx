@@ -9,7 +9,7 @@ const SearchInputCombined = () => {
 	return (
 		<>
 			<div className="epo-flex">
-				<div style={{ minWidth: '20rem', flexGrow: 1 }} className="mr-xs">
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
 					<Input
 						value={input}
 						onChange={(e: any) => setInput(e.target.value)}
@@ -17,7 +17,7 @@ const SearchInputCombined = () => {
 						clearable
 					/>
 				</div>
-				<div style={{ minWidth: '20rem', flexGrow: 1 }} className="mr-xs">
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
 					<Dropdown
 						preset={'select'}
 						options={[

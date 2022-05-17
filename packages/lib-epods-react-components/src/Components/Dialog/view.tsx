@@ -6,18 +6,28 @@ import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import { driver } from 'styletron-standard';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'neutral', icon = 'chat', unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	const iconColor: any = {
-		info: theme.dialog.dialogInfoIcon,
-		positive: theme.dialog.dialogPositiveIcon,
-		warning: theme.dialog.dialogWarningIcon,
-		negative: theme.dialog.dialogNegativeIcon,
-		neutral: theme.dialog.dialogNeutralIcon,
+		info: "var(--epods--color-signal-info-icon)",
+		positive: "var(--epods--color-signal-success-icon)",
+		warning: "var(--epods--color-signal-warning-icon)",
+		negative: "var(--epods--color-signal-error-icon)",
+		neutral: "var(--epods--color-text-ds-blue)",
 	};
+	const _icon: any = {
+		negative: "error",
+		error: "error",
+		positive: "check_circle",
+		success: "check_circle",
+		warning: "warning",
+		info: "info",
+		neutral: "chat_bubble",
+		default: "chat_bubble"
+	}
+
 	const myRef = React.useRef<any>();
 
 	const DialogComponent = () => {
@@ -29,8 +39,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					ref={ref}
 					overrides={
 						overrides
-							? mergeOverrides(customOverrides(props, theme), overrides as any)
-							: customOverrides(props, theme)
+							? mergeOverrides(customOverrides(props), overrides as any)
+							: customOverrides(props)
 					}
 					unstable_ModalBackdropScroll={true}
 					mountNode={myRef.current}
@@ -38,19 +48,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{!props.hideHeader && (
 						<DialogHeader>
 							{props.icon && (
-								<div className={css(dialogHeaderIconStyles(theme))}>
-									{typeof icon == 'string' ? (
+								<div className={css(dialogHeaderIconStyles(size))}>
+									{icon && typeof icon == 'string' ? (
 										<MIcon
 											icon={icon}
-											size={theme.dialog.iconSize}
-											color={iconColor[kind] || iconColor.neutral}
+											size={'var(--epods--dialog-header-icon-size)'}
+											color={iconColor[kind]}
 										/>
 									) : (
 										icon
 									)}
+									{!icon && <MIcon
+										icon={_icon[kind]}
+										size={'var(--epods--dialog-header-icon-size)'}
+										color={iconColor[kind]}
+									/>}
 								</div>
 							)}
-							<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
+							<div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
 						</DialogHeader>
 					)}
 					{props.children}
@@ -70,7 +85,7 @@ const DialogHeader = styled('div', ({ $theme }: any) => {
 	return {
 		display: 'flex',
 		alignItems: 'center',
-		marginBottom: $theme.dialog.headerMargin,
+		marginBottom: 'var(--epods--dialog-header-margin)',
 	};
 });
 
@@ -79,7 +94,7 @@ export const DialogFooter = styled('div', ({ $theme }: any) => {
 		display: 'flex',
 		justifyContent: 'flex-end',
 		alignItems: 'center',
-		marginTop: $theme.dialog.footerMargin,
+		marginTop: 'var(--epods--dialog-footer-margin)',
 		width: '100%',
 	};
 });

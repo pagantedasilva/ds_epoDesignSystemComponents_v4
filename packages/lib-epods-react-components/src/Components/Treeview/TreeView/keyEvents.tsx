@@ -1,21 +1,13 @@
 import { treeTypes } from './types';
 import {
-	difference,
-	symmetricDifference,
-	usePrevious,
 	getDescendants,
 	getLastAccessible,
 	getNextAccessible,
 	getParent,
 	getPreviousAccessible,
 	isBranchNode,
-	composeHandlers,
-	focusRef,
-	propagateSelectChange,
 	getAccessibleRange,
-	getAriaSelected,
 	propagatedIds,
-	onComponentBlur,
 } from './utils';
 
 export const handleKeyDown = ({

@@ -1,11 +1,8 @@
-import { Delete } from 'baseui/icon';
 import React from 'react';
-import { snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { snackbarBaseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { Tooltip } from '../Tooltip';
-import { Button } from '../Button';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import { CloseButtonComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
@@ -14,7 +11,7 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...snackbarBaseStyle(props.kind, $theme, props.noShadow),
+					...snackbarBaseStyle(props.kind, $theme, props.displayBlock),
 					width: '100%',
 				};
 			},
@@ -29,42 +26,7 @@ export const overrides = (props: any) => {
 			},
 		},
 		CloseIcon: {
-			style: snackbarCloseStyle,
-			component: React.forwardRef(({ onClick }: any, ref: any) => {
-				const onKeyPress = (e: any) => {
-					const enterOrSpace =
-						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-					if (enterOrSpace) {
-						e.preventDefault();
-					}
-					onClick(e);
-				};
-				return (
-					<div
-						style={{
-							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
-						}}
-					>
-						<Tooltip content="Close">
-							<Button
-								onClick={onKeyPress}
-								theme="minimal"
-								aria-label="Close"
-								overrides={{
-									BaseButton: {
-										style: {
-											...paddingSize('0', '0', '0', '0'),
-											':hover': { background: 'transparent' },
-										},
-									},
-								}}
-							>
-								<Delete aria-hidden="true" size="small" color="var(--epods--color-text-primary)" />
-							</Button>
-						</Tooltip>
-					</div>
-				);
-			}),
+			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
 		},
 		InnerContainer: {
 			style: () => {

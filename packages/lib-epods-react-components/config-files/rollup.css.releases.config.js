@@ -42,7 +42,7 @@ export default [
 	{...createCSS('utilities/index.js', 'utilities')},
 	{...createCSS('components/sass/components/common/index.js', 'common')},
 	{...createCSS('components/sass/components/primereact/index.js', 'primereact')},
-	{...createCSS('iconography/sass/essentials.scss', 'icons-essentials')},
+	//{...createCSS('iconography/sass/essentials.scss', 'icons-essentials')},
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('base-host.scss', 'base-host')},
 	{...createCSS('base-guest.scss', 'base-guest')},

@@ -24,6 +24,7 @@ function KeyboardPanelController(props: { id?: string }) {
 	});
 
 	if (isOpened) {
+		// TODO: check where it should open: panel, overlay or ??? Maybe app should be able to overtake, overwrite or supress this action
 		return <ShortcutsPanel id={props.id} />;
 	}
 
@@ -96,29 +97,24 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	);
 	const [isLoading, setIsLoading] = React.useState(false);
 
-	const onKeyboardShortcutStarter = async function(props: Props) {
+	const onKeyboardShortcutStarter = async function (props: Props) {
 		if (isLoading) {
-			console.log('exit onKeyboardShortcutStarter');
 			return;
 		}
-		console.log('onKeyboardShortcutStarter');
 		if (props.mfeConfigUrls) {
 			setIsLoading(true);
 			// await sleep(5000);
 			const configs = await Promise.all(
 				props.mfeConfigUrls.map(async url => {
-					console.log('loading', url);
 					const result = await fetch(url);
 					const json = result.json();
-					console.log('got result for', url, json);
+
 					return json;
 				}),
 			);
-			console.log('dispatching', configs);
 			configs.forEach(config => {
 				dispatch({ type: 'ADD_CHILD_SHORTCUTS', payload: { shortcuts: config } });
 			});
-			console.log('done');
 			setIsLoading(false);
 		}
 
@@ -180,7 +176,6 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	};
 	React.useEffect(
 		() => {
-			console.log('useEffect');
 			if (props.mfeConfigUrls && !isLoading) {
 				onKeyboardShortcutStarter(props);
 			}

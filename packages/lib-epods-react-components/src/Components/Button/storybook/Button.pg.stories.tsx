@@ -12,15 +12,17 @@ export default {
 			table: { category: 'Theming and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
-		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
+		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default'] },
 		shape: {
 			table: { category: 'Theming and layout' },
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
+		buttongroupShape: { table: { disable: true } },
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
-		isLoading: { table: { category: 'Theming and layout' } },
+		ellipsis: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
+		isLoading: { table: { disable: true, category: 'Theming and layout' } },
 		text: { table: { disable: true } },
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },
@@ -28,7 +30,6 @@ export default {
 		$as: { table: { disable: true } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
-		$as: { table: { disable: true } },
 		parentTheme: { table: { disable: true } },
 		groupPosition: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -64,7 +65,7 @@ export default {
 };
 
 export const PlaygroundLite = ({ children = 'Button', ...args }: IPropTypes) => (
-			<div className="p-m">
-				<Button {...args}>{children}</Button>
-			</div>
-		);
+	<div className="p-m">
+		<Button {...args}>{children}</Button>
+	</div>
+);

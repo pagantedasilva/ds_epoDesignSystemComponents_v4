@@ -17,14 +17,14 @@ type ISharedExternalProps = CheckboxProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>;
+	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterKeyHint'>;
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartProps = Omit<ISmartCustomProps & ISharedExternalProps, 'enterKeyHint'>;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component

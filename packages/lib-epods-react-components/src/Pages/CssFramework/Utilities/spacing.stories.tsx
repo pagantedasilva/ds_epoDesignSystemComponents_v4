@@ -20,15 +20,15 @@ export const Spacing = () => {
 				{`
             .bd-example {
                 position: relative;
-                padding: 1rem;
+                padding: 10px;
                 border-style: solid;
                 border-color: #f8f9fa;
-                border-width: .2rem;
+                border-width: 2px;
             }
             .highlight {
 				line-height: var(--epods--line-height-base-p);
-                padding: 1rem;
-                margin-bottom: 1rem;
+                padding: 10px;
+                margin-bottom: 10px;
                 background-color: var(--epods--color-brand-light);;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
@@ -62,7 +62,7 @@ export const Spacing = () => {
 				Assign responsive-friendly <code>margin</code> or <code>padding</code> values to an element or a subset
 				of its sides with shorthand classes. Includes support for individual properties, all properties, and
 				vertical and horizontal properties. Classes are built from a default Sass map ranging from{' '}
-				<code>.25rem</code> to <code>3rem</code>.
+				<code>2px</code> to <code>30px</code>.
 			</p>
 			<h4 id="notation">
 				<span className="bd-content-title">Notation</span>
@@ -255,19 +255,19 @@ export const Spacing = () => {
 							<span>LG</span>
 						</th>
 						<td className="text-center">
-							<span>0.3rem</span>
+							<span>3px</span>
 						</td>
 						<td className="text-center">
-							<span>0.7rem</span>
+							<span>7px</span>
 						</td>
 						<td className="text-center">
-							<span>1.4rem</span>
+							<span>14px</span>
 						</td>
 						<td className="text-center">
-							<span>2.8rem</span>
+							<span>28px</span>
 						</td>
 						<td className="text-center">
-							<span>5.6rem</span>
+							<span>56px</span>
 						</td>
 					</tr>
 					<tr>
@@ -275,19 +275,19 @@ export const Spacing = () => {
 							<span>XL2 (base)</span>
 						</th>
 						<td className="text-center">
-							<span>0.4rem</span>
+							<span>4px</span>
 						</td>
 						<td className="text-center">
-							<span>0.8rem</span>
+							<span>8px</span>
 						</td>
 						<td className="text-center">
-							<span>1.6rem</span>
+							<span>16px</span>
 						</td>
 						<td className="text-center">
-							<span>3.2rem</span>
+							<span>32px</span>
 						</td>
 						<td className="text-center">
-							<span>6.4rem</span>
+							<span>64px</span>
 						</td>
 					</tr>
 					<tr>
@@ -295,19 +295,19 @@ export const Spacing = () => {
 							<span>XXL</span>
 						</th>
 						<td className="text-center">
-							<span>0.5rem</span>
+							<span>5px</span>
 						</td>
 						<td className="text-center">
-							<span>0.9rem</span>
+							<span>9px</span>
 						</td>
 						<td className="text-center">
-							<span>1.8rem</span>
+							<span>18px</span>
 						</td>
 						<td className="text-center">
-							<span>3.6rem</span>
+							<span>36px</span>
 						</td>
 						<td className="text-center">
-							<span>7.2rem</span>
+							<span>72px</span>
 						</td>
 					</tr>
 					<tr>
@@ -420,7 +420,7 @@ export const Spacing = () => {
 				<pre className="chroma">
 					<code className="language-scss" data-lang="scss">
 						{`.mt-n1 {
-  margin-top: -0.25rem !important;
+  margin-top: -2px !important;
 }`}
 					</code>
 				</pre>

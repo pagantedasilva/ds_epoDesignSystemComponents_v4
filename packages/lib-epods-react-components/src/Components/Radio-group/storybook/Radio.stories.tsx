@@ -17,6 +17,11 @@ export default {
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		value: { table: { category: 'Control' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default'],
+		},
 		autoFocus: { table: { category: 'Control' } },
 		onBlur: { table: { category: 'Events' }, action: 'onBlur' },
 		onChange: { table: { category: 'Events' }, action: 'onChange' },
@@ -177,31 +182,31 @@ export const Horizontal = (args: IPropTypes) => {
 						<Radio
 							value="1"
 							description="Medium description. Medium description. "
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Medium label. Medium label.
 						</Radio>
 						<Radio
 							value="2"
 							description="Short Description"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Long label. Very long label. Very very long label.
 						</Radio>
 						<Radio
 							value="3"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 							description="Large description. Large description. Large description"
 						>
 							Radio label
 						</Radio>
-						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Medium label. Medium label.
 						</Radio>
-						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Long label. Very long label. Very very long label.
 						</Radio>
-						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Radio label
 						</Radio>
 					</RadioGroup>
@@ -213,31 +218,31 @@ export const Horizontal = (args: IPropTypes) => {
 						<Radio
 							value="1"
 							description="Medium description. Medium description. "
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Medium label. Medium label.
 						</Radio>
 						<Radio
 							value="2"
 							description="Short Description"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Long label. Very long label. Very very long label.
 						</Radio>
 						<Radio
 							value="3"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 							description="Large description. Large description. Large description"
 						>
 							Radio label
 						</Radio>
-						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Medium label. Medium label.
 						</Radio>
-						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Long label. Very long label. Very very long label.
 						</Radio>
-						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Radio label
 						</Radio>
 					</RadioGroup>
@@ -249,31 +254,31 @@ export const Horizontal = (args: IPropTypes) => {
 						<Radio
 							value="1"
 							description="Medium description. Medium description. "
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Medium label. Medium label.
 						</Radio>
 						<Radio
 							value="2"
 							description="Short Description"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 						>
 							Long label. Very long label. Very very long label.
 						</Radio>
 						<Radio
 							value="3"
-							className={'w-6-24 ' + css({ minWidth: '25rem' })}
+							className={'w-6-24 ' + css({ minWidth: '250px' })}
 							description="Large description. Large description. Large description"
 						>
 							Radio label
 						</Radio>
-						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="4" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Medium label. Medium label.
 						</Radio>
-						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="5" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Long label. Very long label. Very very long label.
 						</Radio>
-						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '25rem' })}>
+						<Radio value="6" className={'w-6-24 ' + css({ minWidth: '250px' })}>
 							Radio label
 						</Radio>
 					</RadioGroup>

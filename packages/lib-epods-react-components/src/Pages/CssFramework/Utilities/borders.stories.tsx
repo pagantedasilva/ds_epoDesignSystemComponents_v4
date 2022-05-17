@@ -11,9 +11,9 @@ export default {
 						{`
                         .bd-example-border-utils [class^="border"] {
                             display: inline-block;
-                            width: 5rem;
-                            height: 5rem;
-                            margin: .25rem;
+                            width: 50px;
+                            height: 50px;
+                            margin: 2px;
                             background-color: #f5f5f5;
                         }
                         `}
@@ -31,9 +31,9 @@ export const Borders = () => {
 				{`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
-                width: 5rem;
-                height: 5rem;
-                margin: .25rem;
+                width: 50px;
+                height: 50px;
+                margin: 2px;
                 background-color: var(--epods--color-bg-canvas);
             }
             .bd-example-border-utils-0 [class^="border"] {
@@ -41,16 +41,16 @@ export const Borders = () => {
             }
             .bd-example {
                 position: relative;
-                padding: 1rem;
+                padding: 10px;
                 border-style: solid;
                 border-color: #f8f9fa;
-                border-width: .2rem;
+                border-width: 2px;
             }
             .highlight {
 				line-height: var(--epods--line-height-base-p);
-                padding: 1rem;
-                margin-bottom: 1rem;
-                background-color: var(--epods--color-brand-light);;
+                padding: 10px;
+                margin-bottom: 10px;
+                background-color: var(--epods--color-bg-inactive);;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
             .highlighter-rouge {
@@ -88,7 +88,7 @@ export const Borders = () => {
 				<span className="border-bottom"></span>
 				<span className="border-left"></span>
 				<br />
-				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
+				<small className="float-right pb-s">(Theme provider var: --epods--color-border)</small>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
@@ -116,7 +116,7 @@ export const Borders = () => {
 				<span className="border-bottom-0"></span>
 				<span className="border-left-0"></span>
 				<br />
-				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
+				<small className="float-right pb-s">(Theme provider var: --epods--color-border)</small>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">

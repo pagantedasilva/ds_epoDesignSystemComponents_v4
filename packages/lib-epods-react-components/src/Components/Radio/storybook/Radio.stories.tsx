@@ -54,7 +54,7 @@ export const Info = ({
 				<MIcon
 					icon="info"
 					color="lightblue"
-					size="1.6rem"
+					size="16px"
 					className={css({ verticalAlign: 'text-top' })}
 				></MIcon>
 			</Radio>
@@ -63,7 +63,7 @@ export const Info = ({
 				<MIcon
 					icon="info"
 					color="lightblue"
-					size="1.6rem"
+					size="16px"
 					className={css({ verticalAlign: 'text-top' })}
 				></MIcon>
 			</Radio>
@@ -82,7 +82,7 @@ export const RefOverrides = () => {
 		setRValue(e.target.value);
 	};
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -92,8 +92,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<RadioGroup ref={myGRef} name="radio-g" value={rvalue} onChange={radioHandler}>
@@ -104,29 +104,29 @@ export const RefOverrides = () => {
 						overrides={{
 							RadioMarkOuter: {
 								style: {
-									height: '4.2rem',
-									width: '4.2rem',
+									height: '42px',
+									width: '42px',
 								},
 							},
 							RadioMarkInner: {
 								style: {
-									height: '0.6rem',
-									width: '0.6rem',
+									height: '6px',
+									width: '6px',
 								},
 							},
 							Label: {
 								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
+									className: 'bg-ds-light text-white p-xs ml-s rounded',
 								},
 								style: {
-									marginLeft: '0.8rem',
+									marginLeft: '8px',
 								},
 							},
 							Description: {
 								style: {
-									marginLeft: '5rem',
-									marginTop: '0.8rem',
-									marginBottom: '2.4rem',
+									marginLeft: '50px',
+									marginTop: '8px',
+									marginBottom: '24px',
 								},
 							},
 						}}
@@ -139,29 +139,29 @@ export const RefOverrides = () => {
 						overrides={{
 							RadioMarkOuter: {
 								style: {
-									height: '4.2rem',
-									width: '4.2rem',
+									height: '42px',
+									width: '42px',
 								},
 							},
 							RadioMarkInner: {
 								style: {
-									height: '0.6rem',
-									width: '0.6rem',
+									height: '6px',
+									width: '6px',
 								},
 							},
 							Label: {
 								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
+									className: 'bg-ds-light text-white p-xs ml-s rounded',
 								},
 								style: {
-									marginLeft: '0.8rem',
+									marginLeft: '8px',
 								},
 							},
 							Description: {
 								style: {
-									marginLeft: '5rem',
-									marginTop: '0.8rem',
-									marginBottom: '2.4rem',
+									marginLeft: '50px',
+									marginTop: '8px',
+									marginBottom: '24px',
 								},
 							},
 						}}
@@ -176,9 +176,9 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n' +
-								JSON.stringify(myRef, f, 4) +
-								'\n\nRadio group ref \n -------------------------\n' +
-								JSON.stringify(myGRef, f, 4),
+							JSON.stringify(myRef, f, 4) +
+							'\n\nRadio group ref \n -------------------------\n' +
+							JSON.stringify(myGRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 						console.log('myGRef :: ', myGRef);
@@ -191,7 +191,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -199,34 +199,34 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								RadioMarkOuter: {
 									style: {
-										height: '4.2rem',
-										width: '4.2rem',
+										height: '42px',
+										width: '42px',
 									},
 								},
 								RadioMarkInner: {
 									style: {
-										height: '1.6rem',
-										width: '1.6rem',
+										height: '16px',
+										width: '16px',
 									},
 								},
 								Label: {
 									props: {
-										className: 'bg-brand-light text-white p-xs ml-s rounded',
+										className: 'bg-ds-light text-white p-xs ml-s rounded',
 									},
 									style: {
-										marginLeft: '0.8rem',
+										marginLeft: '8px',
 									},
 								},
 								Description: {
 									style: {
-										marginLeft: '5rem',
-										marginTop: '0.8rem',
-										marginBottom: '2.4rem',
+										marginLeft: '50px',
+										marginTop: '8px',
+										marginBottom: '24px',
 									},
 								},
 							},
@@ -258,7 +258,7 @@ export const BaseComponent = ({
 				<MIcon
 					icon="info"
 					color="lightblue"
-					size="1.6rem"
+					size="16px"
 					className={css({ verticalAlign: 'text-top' })}
 				></MIcon>
 			</BaseRadio>
@@ -267,7 +267,7 @@ export const BaseComponent = ({
 				<MIcon
 					icon="info"
 					color="lightblue"
-					size="1.6rem"
+					size="16px"
 					className={css({ verticalAlign: 'text-top' })}
 				></MIcon>
 			</BaseRadio>

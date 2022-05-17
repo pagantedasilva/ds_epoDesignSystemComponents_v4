@@ -1,5 +1,5 @@
 import React from 'react';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../../Utilities/utils/Theming';
 import { getFormCustomProps } from '../../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { ALL_STYLES } from '../../Checkbox/styles';
@@ -12,7 +12,7 @@ export const BaseComponentStyling = (props: any) => ({
 		style: () => {
 			return {
 				alignItems: 'center',
-				...marginSize('0', '0.2rem', '0', '0.2rem'),
+				...marginSize('0', '2px', '0', '2px'),
 				...paddingSize('0', '0', '0', '0'),
 			};
 		},
@@ -34,9 +34,23 @@ export const BaseComponentStyling = (props: any) => ({
 				whiteSpace: 'nowrap',
 				textOverflow: 'ellipsis',
 
-				lineHeight: $theme.radio.labelHeight,
+				lineHeight:
+					props.size === 'large'
+						? 'var(--epods--checkbox-label-large-line-height)'
+						: props.size === 'compact'
+							? 'var(--epods--checkbox-label-compact-line-height)'
+							: props.size === 'mini'
+								? 'var(--epods--checkbox-label-mini-line-height)'
+								: 'var(--epods--checkbox-label-default-line-height)',
 				fontFamily: 'var(--epods--font-secondary)',
-				fontSize: $theme.radio.labelSize,
+				fontSize:
+					props.size === 'large'
+						? 'var(--epods--checkbox-label-large-font-size)'
+						: props.size === 'compact'
+							? 'var(--epods--checkbox-label-compact-font-size)'
+							: props.size === 'mini'
+								? 'var(--epods--checkbox-label-mini-font-size)'
+								: 'var(--epods--checkbox-label-default-font-size)',
 				marginRight: $theme.radio.labelHPadding,
 
 				color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
@@ -45,7 +59,12 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding };
+			const marginBottom = props.description ? {} : {
+				marginTop: '0',
+				marginRight: '0',
+				marginBottom: $theme.radio.labelPadding,
+				marginLeft: '0',
+			};
 			return {
 				cursor: !props.disabled ? 'pointer' : 'not-allowed',
 				height: $theme.checkbox.tickSize,
@@ -90,16 +109,16 @@ export const BaseComponentStyling = (props: any) => ({
 				...marginSize('0', '0', '0', '0'),
 				height: $theme.checkbox.tickSize,
 				width: $theme.checkbox.tickSize,
-				borderStyle: 'solid',
-				...borderWidth('0.1rem'),
+				...borderStyle('solid'),
+				...borderWidth('1px'),
 				...borderColor('transparent'),
 				...styles,
 				...($isFocused
 					? styles.boxShadow
 						? // merge box shadow with focus ring
-						  {
-								boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
-						  }
+						{
+							boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
+						}
 						: focusRing
 					: {}),
 			};

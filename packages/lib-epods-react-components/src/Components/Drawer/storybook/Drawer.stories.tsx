@@ -33,7 +33,7 @@ export default {
 			<div
 				style={{
 					backgroundColor: '#f2f2f2',
-					minHeight: '40rem',
+					minHeight: '400px',
 					margin: '-1em',
 					height: '100vh',
 					overflowY: 'hidden',
@@ -85,7 +85,7 @@ export const DrawerTop = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -115,7 +115,7 @@ export const DrawerBottom = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -145,7 +145,7 @@ export const DrawerRight = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -175,7 +175,7 @@ export const DrawerLeft = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -197,7 +197,7 @@ export const DrawerOffset = (args: IPropTypes) => {
 				{...args}
 				showBackdrop={false}
 				anchor="left"
-				offset="10rem"
+				offset="100px"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
@@ -206,7 +206,7 @@ export const DrawerOffset = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -227,8 +227,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<_Drawer
@@ -267,7 +267,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -275,7 +275,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Backdrop: {

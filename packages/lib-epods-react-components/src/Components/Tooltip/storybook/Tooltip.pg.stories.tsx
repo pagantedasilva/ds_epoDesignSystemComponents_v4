@@ -5,17 +5,44 @@ import { TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Link } from '../../Link';
+import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
 	argTypes: {
 		placement: {
 			table: { category: 'Theming and layout' },
-			defaultValue: 'bottom',
+			defaultValue: 'right',
 			options: ['top', 'bottom', 'left', 'right', 'auto'],
+			control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'], }
+		},
+		size: {
+			table: { category: 'Theming and layout' },
+			defaultValue: 'default',
+			options: ['mini', 'compact', 'default'],
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], }
+		},
+		triggerType: {
+			table: { disable: true, category: 'Control' },
+			defaultValue: 'hover',
+			options: ['hover', 'click'],
+			control: { type: 'select', options: ['hover', 'click'], }
+		},
+		onMouseEnterDelay: {
+			table: { category: 'Control' },
+			defaultValue: '500',
+			control: { type: 'number' }
+		},
+		onMouseLeaveDelay: {
+			table: { category: 'Control' },
+			defaultValue: '0',
+			control: { type: 'number' }
 		},
 
 		iconBefore: { table: { disable: true } },
+		anchorProps: { table: { disable: true } },
+		overrides: { table: { disable: true } },
+		inverted: { table: { disable: true } },
 		apps: { table: { disable: true } },
 		iconAfter: { table: { disable: true } },
 		link: { table: { disable: true } },
@@ -26,7 +53,6 @@ export default {
 		children: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
-		triggerType: { table: { category: 'Control' } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -39,8 +65,6 @@ export default {
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
 		stateReducer: { table: { disable: true } },
-		onMouseEnterDelay: { table: { disable: true } },
-		onMouseLeaveDelay: { table: { disable: true } },
 		animateOutTime: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
 		onFocus: { table: { disable: true } },
@@ -65,26 +89,20 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
 
-export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
+export const PlaygroundLite = ({ ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
+		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '130px', alignItems: 'center', marginLeft: '200px' }}>
 			<Tooltip
 				{...args}
-				initialState={{ isOpen: true }}
-				content="Download invoice"
-				placement={placement}
+				content={<Paragraph size={args.size as any} className="m-0 text-inverted">Download invoice</Paragraph>}
 			>
 				<span>
 					<Button theme="primary">Hover here</Button>

@@ -6,8 +6,13 @@ import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
 import * as meta from '../../meta-data.json';
+import { focusRing } from '../../Themes/base/focusRing';
+import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { Button } from '../Button';
+import { StatefulPopover } from '../Popover';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
-const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
@@ -18,15 +23,14 @@ export const RenderBasicItemsList = (item: TItem) => {
 			<MIcon
 				icon={item.icon}
 				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-grey-900)"
+				color="var(--epods--color-text-primary)"
 				title={item.icon}
 				className={css({
 					marginRight: 'var(--epods--space-inset-s)',
 				})}
 			/>
 		);
-	}
-	if (typeof item.icon == 'boolean' && item.icon === false) {
+	} else if (typeof item.icon == 'boolean' && item.icon === false) {
 		enhancer = (
 			<NoIcon
 				className={css({
@@ -34,7 +38,17 @@ export const RenderBasicItemsList = (item: TItem) => {
 				})}
 			/>
 		);
+	} else {
+		enhancer = item.icon;
 	}
+
+	if (!item.id) {
+		console.warn(
+			"DS components - The list has items without ids. It is recommended to add id on each item.",
+		);
+	}
+
+	const itemId = item.id ? String(item?.id) : '';
 
 	return (
 		<div
@@ -44,29 +58,47 @@ export const RenderBasicItemsList = (item: TItem) => {
 				alignItems: 'center',
 				width: '100%',
 			}}
+			id={itemId}
 		>
 			<div
 				style={{
 					display: 'flex',
 					alignItems: 'center',
 					overflow: 'hidden',
+					width: '100%',
 				}}
 			>
 				{enhancer}
 				<div
-					style={{
-						textOverflow: 'ellipsis',
-						overflow: 'hidden',
-						whiteSpace: 'nowrap',
-					}}
+					data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
+					style={(typeof item.label === 'string')
+						? {
+							textOverflow: 'ellipsis',
+							overflow: 'hidden',
+							whiteSpace: 'nowrap',
+							width: '100%',
+						} : {}}
 				>
 					{item.label}
 				</div>
 			</div>
-			{hasSubItems(item) && (
-				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
-			)}
-		</div>
+			{
+				hasListSubItems(item) && (
+					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				)
+			}
+			{
+				item.subItemContent && (
+					<div onClick={(e) => {
+						e.stopPropagation()
+					}}>
+						<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
+							<Button />
+						</StatefulPopover>
+					</div>
+				)
+			}
+		</div >
 	);
 };
 
@@ -87,64 +119,72 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
+	onClickOutside
 }: {
 	close?: any;
 	onItemSelect: any;
 	items: any;
 	size?: string;
 	styleListContainer?: any;
+	onClickOutside?: () => void;
 }) => {
+	/**
+	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
+	 * So, clicking on any item from a list will close cause it is consider onClickOutside for the other list
+	 */
+	const { ref } = useOnClickOutside(onClickOutside, { epoDataAttribute: 'data-epo', epoDataAttributeValue: 'dropdown-button-item-list' });
+
 	return (
-		<StatefulMenu
-			items={itemsParameter}
-			onItemSelect={(item: any) => {
-				close && close();
-				onItemSelect && onItemSelect(item);
-			}}
-			overrides={{
-				List: {
-					style: {
-						boxShadow: '0 0 0 transparent',
-						...styleListContainer,
-					},
-					props: {
-						'data-epo': `epo-list-${meta.version}`,
-						part: `epo-list-${meta.version}`,
-					},
-				},
-				/* OptgroupHeader: {    // TODO: v3.0
-					style: ({ $theme }) => {
-						return {
-						}
-					}
-				}, */
-				Option: {
-					props: {
-						'data-size': size,
-						getItemLabel: (item: any) => {
-							return <RenderBasicItemsList {...item} />;
+		<div ref={ref}>
+			<StatefulMenu
+				items={itemsParameter}
+				onItemSelect={(item: any) => {
+					close && close();
+					onItemSelect && onItemSelect(item);
+				}}
+				overrides={{
+					List: {
+						style: {
+							boxShadow: '0 0 0 transparent',
+							...borderRadius('var(--epods--border-radius)'),
+							...borderColor('var(--epods--color-border-light)'),
+							borderStyle: 'solid',
+							...borderWidth('var(--epods--border-width)'),
+							...styleListContainer,
 						},
-						getChildMenu: (item: any) => {
-							return item.subList ? (
-								<RenderChildComponents
-									styleListContainer={styleListContainer}
-									close={close}
-									size={size}
-									onItemSelect={onItemSelect}
-									items={item.subList}
-								/>
-							) : null;
+						props: {
+							'data-epo': `epo-list-${meta.version}`,
+							part: `epo-list-${meta.version}`,
 						},
-						overrides: {
-							ListItem: {
-								style: ({ $theme, $selected, $isHighlighted }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, size }),
+					},
+					Option: {
+						props: {
+							'data-size': size,
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />;
+							},
+							getChildMenu: (item: any) => {
+								return item.subList ? (
+									<RenderChildComponents
+										styleListContainer={styleListContainer}
+										close={close}
+										size={size}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+								},
 							},
 						},
 					},
-				},
-			}}
-		/>
+				}}
+			/>
+		</div>
 	);
 };
 
@@ -154,13 +194,23 @@ export const overrides = (props: IDummyProps) => {
 			width: '300px',
 		},
 		size = 'default',
+		hideFocusRing = false,
 	} = props;
+
+	const _focus = hideFocusRing
+		? { ":focus": { outline: "none" } }
+		: { ":focus": { ...focusRing } }
 
 	return {
 		List: {
 			style: {
 				...styleListContainer,
 				boxShadow: '0 0 0 transparent',
+				..._focus,
+				paddingTop: "0",
+				paddingBottom: "0",
+				...borderRadius('var(--epods--border-radius)'),
+
 			},
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
@@ -191,10 +241,15 @@ export const overrides = (props: IDummyProps) => {
 				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
-						style: ({ $theme, $selected, $isHighlighted }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, size });
+						style: ({ $theme, $selected, $isHighlighted, $disabled }: any) => {
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
 						},
 					},
+					ChildMenuPopover: {
+						style: {
+							boxShadow: 'none'
+						},
+					}
 				},
 			},
 		},

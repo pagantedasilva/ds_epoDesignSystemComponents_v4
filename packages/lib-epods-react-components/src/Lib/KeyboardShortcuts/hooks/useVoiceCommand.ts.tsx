@@ -1,4 +1,4 @@
-import { VoiceCommand, useVoiceState } from '../VoiceCommandsProvider.tsx';
+import { VoiceCommand, useVoiceState } from '../VoiceCommandsProvider';
 import { useSpeechRecognition } from 'react-speech-recognition';
 
 type UseVoiceCommandConfig = VoiceCommand;
@@ -11,7 +11,6 @@ export function useVoiceCommand(command: UseVoiceCommandConfig): UseVoiceCommand
 			{
 				command: command.command,
 				callback: (...args: any) => {
-					console.log('useVoiceCommand wrapper', command.id);
 					const ret = command.callback(...args);
 					if (ret !== null) {
 						addRecognizedCommand({

@@ -1,47 +1,35 @@
-import { IDummyProps } from './types';
+import { themeOptions } from "./types";
 
-type themeOptions = {
-	[key: string]: string;
+export const activePathThemes: themeOptions = {
+	success: 'var(--epods--color-signal-success-icon)',
+	warning: 'var(--epods--color-signal-warning-icon)',
+	error: 'var(--epods--color-signal-error-icon)',
+	default: 'var(--epods--color-bg-primary)',
+	inherit: 'var(--epods--color-text-inverted)',
 };
 
-const trackPathThemes: themeOptions = {
-	success: 'var(--epods--color-signal-success-bg)',
-	warning: 'var(--epods--color-signal-warning-bg)',
-	error: 'var(--epods--color-signal-error-bg)',
-	default: 'var(--epods--color-signal-info-bg)',
+export const presetSizes = {
+	small: '14px',
+	medium: '32px',
+	large: '40px',
 };
 
-const activePathThemes: themeOptions = {
-	success: 'var(--epods--color-signal-success-border)',
-	warning: 'var(--epods--color-signal-warning-border)',
-	error: 'var(--epods--color-signal-error-border)',
-	default: 'var(--epods--color-signal-info-border)',
+export const presetBorderSizes = {
+	small: '2px',
+	medium: '4px',
+	large: '6px',
 };
 
-const presetSizes = {
-	small: 'var(--epods--spinner-small-size)',
-	medium: 'var(--epods--spinner-medium-size)',
-	large: 'var(--epods--spinner-large-size)',
+export const spinnerContainerStyle = {
+	display: 'flex',
+	flexDirection: 'column',
+	alignItems: 'center',
+	width: 'fit-content',
 };
 
-export const spinnerActivePath = ({ theme = 'default' }: IDummyProps) => {
-	return {
-		fill: activePathThemes[theme],
-	};
-};
-
-export const spinnerTrackPath = ({ theme = 'default' }: IDummyProps) => {
-	return {
-		opacity: 1,
-		fill: trackPathThemes[theme],
-	};
-};
-
-export const spinnerSvgSize = ({ presetSize }: IDummyProps, $theme: any) => {
-	return (
-		presetSize && {
-			height: presetSizes[presetSize],
-			width: presetSizes[presetSize],
-		}
-	);
+export const loadingLabelStyle = {
+	color: 'var(--epods--color-text-primary)',
+	fontSize: '18px',
+	lineHeight: '26px',
+	marginTop: '18px',
 };

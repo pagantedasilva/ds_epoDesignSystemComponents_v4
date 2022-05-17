@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-	closeIconStyle,
+	//closeIconStyle, TODO: @Ionut - standardize the close icons
 	dropdownStatusStyle,
 	inputPresetMultiStyle,
 	inputSizesStyle,
@@ -61,16 +61,17 @@ export const BaseComponentStyling = (props: any) => ({
 				cursor: props.preset === 'multi' ? 'pointer' : undefined,
 				...(valueContainerInputBadge(props) as any),
 				...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+				color: 'var(--epods--color-text-primary)',
 			};
 		},
 	},
-	IconsContainer: {
+	/* IconsContainer: { TODO: @Ionut - standardize the close icons
 		style: ({ $isFocused }: { $isFocused: boolean }) => {
 			return {
 				...(closeIconStyle(props, $isFocused) as any),
 			};
 		},
-	},
+	}, */
 	/* DROPDOWN */
 	Popover: {
 		props: {
@@ -93,10 +94,10 @@ export const BaseComponentStyling = (props: any) => ({
 				role="button"
 				tabIndex={0}
 				style={{
-					fontSize: '1.8rem',
+					fontSize: '18px',
 					cursor: 'pointer',
-					width: '2.2rem',
-					height: '2.2rem',
+					width: '22px',
+					height: '22px',
 				}}
 				{...props}
 			/>
@@ -112,7 +113,7 @@ export const BaseComponentStyling = (props: any) => ({
 			return {
 				...marginSize('0', '0', '0', '0'),
 				...paddingSize('0', '0', '0', '0'),
-				backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-third-elevation)',
 			};
 		},
 	},
@@ -129,7 +130,7 @@ export const BaseComponentStyling = (props: any) => ({
 		style: () => {
 			return {
 				boxShadow: 'none',
-				backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-third-elevation)',
 			};
 		},
 		props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },

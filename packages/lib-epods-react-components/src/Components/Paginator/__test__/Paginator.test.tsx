@@ -40,7 +40,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the LabelBorder template', () => {
@@ -63,7 +63,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the GoTo template', () => {
@@ -86,7 +86,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the GoToBorder template', () => {
@@ -109,7 +109,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the GoToLabel template', () => {
@@ -132,7 +132,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the GoToLabelBorder template', () => {
@@ -155,7 +155,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoTo template', () => {
@@ -178,7 +178,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoToBorder template', () => {
@@ -201,7 +201,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the ItemsLabel template', () => {
@@ -224,7 +224,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
 	test('should display the Paginator with the ItemsLabelBorder template', () => {
@@ -247,10 +247,10 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator-20x');
+		expect(paginator).toHaveClass('epo-paginator-30x');
 	});
 
-	xtest('is rendered with base icons', () => {
+	test('is rendered with base icons', () => {
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="Label"
@@ -263,12 +263,11 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
+		const { container } = render(<EPOPaginator />);
 
-		render(<EPOPaginator />);
-
-		expect(screen.getByText('first_page')).toBeInTheDocument();
-		expect(screen.getByText('chevron_left')).toBeInTheDocument();
-		expect(screen.getByText('chevron_right')).toBeInTheDocument();
-		expect(screen.getByText('last_page')).toBeInTheDocument();
+		expect(container.querySelector('.icon-first_page')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
+		expect(container.querySelector('.icon-last_page')).toBeInTheDocument();
 	});
 });

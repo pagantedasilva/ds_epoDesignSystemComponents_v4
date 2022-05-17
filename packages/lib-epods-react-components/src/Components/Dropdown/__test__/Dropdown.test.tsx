@@ -19,6 +19,7 @@ describe('DropDown component', () => {
 	const onChange = jest.fn();
 	const DPComponentDefault = wrappedWithTheme(
 		<Dropdown
+			data-testid="epo-dropdown"
 			id="epo-dropdown-97586"
 			value={[{ label: 'Azure', id: '#F0FFFF' }]}
 			onChange={onChange}
@@ -39,7 +40,6 @@ describe('DropDown component', () => {
 		render(<DPComponentDefault />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByTitle('Clear value')).toBeInTheDocument();
 	});
 
 	test('renders the list of items', async () => {
@@ -61,7 +61,6 @@ describe('DropDown component', () => {
 
 		await fireEvent.click(azureElement);
 		expect(azureElement).toBeInTheDocument();
-
 		await fireEvent.click(screen.getByText('Aquamarine'));
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
@@ -88,6 +87,7 @@ describe('DropDown component', () => {
 	test('in multi select mode with tags', async () => {
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
+				data-testid="epo-dropdown"
 				id="epo-dropdown-97586"
 				value={[{ label: 'Azure', id: '#F0FFFF' }]}
 				preset={'multi-tags'}
@@ -95,27 +95,27 @@ describe('DropDown component', () => {
 				options={options}
 			/>,
 		);
-		render(<DPComponent />);
+		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByText('clear')).toBeInTheDocument();
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
-		expect(screen.getByText('Aqua')).toBeInTheDocument();
-		await fireEvent.click(screen.getByLabelText('Selected Azure.'));
+		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('Aqua')).toBeInTheDocument();
 		expect(screen.getAllByRole('option')[2]).toBeInTheDocument();
+		await fireEvent.click(screen.getByLabelText('Selected Azure.'));
+		expect(screen.getByText('Azure')).toBeInTheDocument();
 	});
 
 	test('with status check before', async () => {
 		const beforeOptions = {
 			default: (
-				<span style={{ paddingRight: '0.8rem' }}>
+				<span style={{ paddingRight: '8px' }}>
 					<MIcon icon="check" color="transparent" />
 				</span>
 			),
 			selected: (
-				<span style={{ paddingRight: '0.8remremrem' }}>
+				<span style={{ paddingRight: '8px' }}>
 					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>
@@ -124,6 +124,7 @@ describe('DropDown component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
+				data-testid="epo-dropdown"
 				id="epo-dropdown-97586"
 				value={[{ label: 'Azure', id: '#F0FFFF' }]}
 				searchable={false}
@@ -133,18 +134,15 @@ describe('DropDown component', () => {
 				options={options}
 			/>,
 		);
-		/* const { getAllByText } = render(<DPComponent />);
+		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
-
+		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
-		expect(getAllByText('check')[0]).toBeInTheDocument(); */
-		render(<DPComponent />);
+		expect(container.querySelector('.icon-check')).toBeInTheDocument();
 
-		await fireEvent.click(screen.getByText('Azure'));
-		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
-		expect(screen.getAllByRole('option')[0]).toBeInTheDocument();
+		await fireEvent.click(screen.queryAllByText('Azure')[0]);
+		expect(screen.getAllByRole('listbox')[0]).toBeInTheDocument();
 	});
 
 	test('with item after', async () => {
@@ -211,6 +209,7 @@ describe('DropDown component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
+				data-testid="epo-dropdown"
 				id="epo-dropdown-97586"
 				value={[{ label: 'Azure', id: '#F0FFFF' }]}
 				searchable={false}
@@ -221,30 +220,31 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
-		/* expect(screen.getByText('Azure')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
-
+		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
-	}); */
-		await fireEvent.click(screen.getByText('Azure'));
 
-		expect(screen.getByText('Beige')).toBeInTheDocument();
-		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
+		await fireEvent.click(screen.queryAllByText('Azure')[0]);
+		expect(screen.getByText('Azure')).toBeInTheDocument();
 	});
 
-	xtest('is rendered with base icons', async () => {
+	test('is rendered with base icons', async () => {
 		render(<DPComponentDefault />);
 
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
-		expect(screen.getByText('keyboard_arrow_up')).toBeInTheDocument();
+		const arrowDown = screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0];
+		expect(arrowDown).toBeInTheDocument();
+		await fireEvent.click(arrowDown);
+
+		expect(
+			screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_up')[0],
+		).toBeInTheDocument();
+		expect(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
 	});
 
-	//TODO: review v3 merge
-	xtest('is rendered with search base icon', async () => {
+	test('is rendered with search base icon', async () => {
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
+				data-testid="epo-dropdown"
 				id="epo-dropdown-97586"
 				value={[{ label: 'Azure', id: '#F0FFFF' }]}
 				onChange={onChange}
@@ -252,10 +252,9 @@ describe('DropDown component', () => {
 				type="search"
 			/>,
 		);
-		render(<DPComponent />);
+		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		//expect(screen.getByText('#F0FFFF')).toBeInTheDocument();
-		expect(screen.getByText('search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
 	});
 });

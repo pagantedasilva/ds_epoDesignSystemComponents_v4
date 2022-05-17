@@ -36,14 +36,14 @@ type ISharedExternalProps = InputProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>; //ISharedExternalProps
+	Omit<Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>, 'enterkeyHint'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartProps = Omit<ISmartCustomProps & ISharedExternalProps, 'enterKeyHint'>;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component

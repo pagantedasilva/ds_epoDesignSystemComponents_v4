@@ -52,11 +52,11 @@ export const SimpleCard = ({ header = 'Card title', ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card header={header} icon="home" headerEllipsis {...args}>
@@ -86,11 +86,11 @@ export const NoHeader = ({ header = 'Card title', ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card header={header} icon="home" headerEllipsis hideHeader {...args}>
@@ -126,11 +126,11 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card header={CustomCardTitle} {...args}>
@@ -139,7 +139,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: CardProps) => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<div style={{ width: '25rem' }}>
+					<div style={{ width: '250px' }}>
 						<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 					</div>
 				</div>
@@ -159,11 +159,11 @@ export const ScrollAndCustomIcon = ({ ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card
@@ -202,11 +202,11 @@ export const Expanded = ({ header = 'Card title', ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card header={header} expanded {...args}>
@@ -232,10 +232,10 @@ export const Expanded = ({ header = 'Card title', ...args }: CardProps) => {
 
 const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="4.8rem" />
+		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="48px" />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
-			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
-			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
+			<h2 style={{ fontWeight: 600, fontSize: '24px', lineHeight: '30px' }}>Training & Development</h2>
+			<p style={{ margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px' }}>
 				Upskill yourself with our e-learnings
 			</p>
 		</div>
@@ -251,15 +251,10 @@ export const CustomBackground = ({ ...args }: CardProps) => {
 
 	return (
 		<div
-			style={{
-				height: '30rem',
-				width: '60rem',
-				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
-			}}
+			className="border border-light rounded ml-auto mr-auto p-m"
+			style={{ height: '300px', width: '600px' }}
 		>
-			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bluegrey-50)">
+			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bg-heading)">
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -286,11 +281,11 @@ export const NoSeparator = ({ header = 'Card title', ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				height: '30rem',
-				width: '60rem',
+				height: '300px',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
-				border: '0.1rem solid #f2f2f2',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
 			}}
 		>
 			<Card header={header} hideSeparator {...args}>
@@ -318,7 +313,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -326,9 +321,9 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					height: '30rem',
-					width: '60rem',
-					padding: '1.6rem',
+					height: '300px',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<Card
@@ -347,7 +342,7 @@ export const RefOverrides = () => {
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 						</p>
-						<div style={{ width: '25rem' }}>
+						<div style={{ width: '250px' }}>
 							<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 						</div>
 					</div>
@@ -359,7 +354,7 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n\n (ref attached through overrides) \n ------------------------------------------\n\n' +
-								JSON.stringify(myRef, f, 4),
+							JSON.stringify(myRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 					}}
@@ -371,7 +366,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -379,7 +374,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Body: {
@@ -408,7 +403,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '0.8rem' }}>
+			<div style={{ display: 'flex', padding: '8px' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
 					1 0 1
@@ -422,11 +417,11 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 			</Tag>
 			<div
 				style={{
-					height: '30rem',
-					width: '60rem',
+					height: '300px',
+					width: '600px',
 					margin: '0 auto',
-					padding: '1.6rem',
-					border: '0.1rem solid #f2f2f2',
+					padding: '16px',
+					border: '1px solid #f2f2f2',
 				}}
 			>
 				<Card
@@ -435,7 +430,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
 					{...args}
 				>
-					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{isPizzaHighlighted ? (
@@ -526,7 +521,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '0.8rem' }}>
+			<div style={{ display: 'flex', padding: '8px' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
@@ -535,11 +530,11 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 			</div>
 			<div
 				style={{
-					height: '60rem',
-					width: '60rem',
+					height: '600px',
+					width: '600px',
 					margin: '0 auto',
-					padding: '1.6rem',
-					border: '0.1rem solid #f2f2f2',
+					padding: '16px',
+					border: '1px solid #f2f2f2',
 				}}
 			>
 				<Card
@@ -564,13 +559,13 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 						value={query}
 						className="mb-m"
 					/>
-					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{carResults.length}
 						</Badge>
 					</div>
-					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
+					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
 						{carResults.map((car, index) => (
 							<div key={index}>
 								<Checkbox
@@ -623,7 +618,7 @@ export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
 
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '0.8rem' }}>
+			<div style={{ display: 'flex', padding: '8px' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
@@ -632,11 +627,11 @@ export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
 			</div>
 			<div
 				style={{
-					height: '60rem',
-					width: '60rem',
+					height: '600px',
+					width: '600px',
 					margin: '0 auto',
-					padding: '1.6rem',
-					border: '0.1rem solid #f2f2f2',
+					padding: '16px',
+					border: '1px solid #f2f2f2',
 				}}
 			>
 				<Card
@@ -661,7 +656,7 @@ export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
 						value={query}
 						className="mb-m"
 					/>
-					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
+					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
 						{cars.map((car, index) => {
 							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 							return (

@@ -13,7 +13,7 @@ export const BaseComponentStyling = (props: any) => {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {
 					...LabelBase($theme, $disabled, $error, $positive, props.size),
-					marginBottom: '0.5rem',
+					marginBottom: '5px',
 				};
 			},
 			props: {
@@ -23,9 +23,9 @@ export const BaseComponentStyling = (props: any) => {
 		Caption: {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {
-					...CaptionBase($theme, $disabled, $error, $positive, props.size),
-					marginTop: '0.5rem',
-					background: 'red',
+					...CaptionBase($theme, $disabled, $error, $positive, props.size, props.warning),
+					marginTop: '5px',
+					backgroundColor: 'red',
 				};
 			},
 			props: {

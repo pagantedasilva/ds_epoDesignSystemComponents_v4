@@ -2,12 +2,10 @@
 [data-epo='epo-breadcrumbs-#{$version}'],
 :root ::part(epo-breadcrumbs-#{$version}) {
 	--epods--breadcrumbs-base-font: var(--epods--font-base);
-	--epods--breadcrumbs-base-font-color: var(--epods--color-text-brand-dark);
+	--epods--breadcrumbs-base-font-color: var(--epods--color-text-primary-action);
 	--epods--breadcrumbs-base-font-size: var(--epods--font-size-p);
 	--epods--breadcrumbs-base-font-height: var(--epods--line-height-h3);
 
-	--epods--breadcrumbs-separator-margin: var(--epods--space-inset-xs);
-	--epods--breadcrumbs-separator-color: var(--epods--color-text-brand-dark);
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-	}
+	--epods--breadcrumbs-separator-margin: var(--epods--space-inset-xs2);
+	--epods--breadcrumbs-separator-color: var(--epods--color-text-ds-dark);
 }

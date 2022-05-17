@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with horizontal layout',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'after clicking custom icon',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['input[aria-checked="false"]'],
 			selectorExpansion: true,
@@ -71,7 +71,7 @@ module.exports = {
 		{
 			label: 'after selecting nested group layout',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root span:first-child'],
 			selectorExpansion: true,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'check if icons exist',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root div:nth-child(2) div:nth-child(2) input'],
 			selectorExpansion: false,
 			misMatchThreshold: 0,

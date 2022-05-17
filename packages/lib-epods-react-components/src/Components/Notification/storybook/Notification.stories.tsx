@@ -153,7 +153,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -162,7 +162,7 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
+					padding: '16px',
 				}}
 			>
 				<_Notification
@@ -176,9 +176,9 @@ export const RefOverrides = () => {
 								backgroundColor: 'var(--epods--color-lime-200)',
 							},
 						},
-							CloseIcon : {
-								component: ({...rest}) => <MIcon icon="warning" />
-							}
+						CloseIcon: {
+							component: ({ ...rest }) => <MIcon icon="warning" />
+						}
 					}}
 				/>
 			</div>
@@ -197,14 +197,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Body: {

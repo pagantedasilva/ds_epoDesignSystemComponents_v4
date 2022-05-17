@@ -3,25 +3,45 @@ import React, { Fragment, useEffect } from 'react';
 import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { useStyletron } from '../src/Themes';
 import { BaseProvider } from '../src/Themes/';
+import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
-import addHeadWarning from './head-warning';
+import addHeadWarning from './head-warning'; // BUILD
 
+//* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
-import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
-import '../src/Themes/CssFramework/fontface-epoicons/sass/main.scss';
+import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
+import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-import '../src/Themes/CssFramework/iconography/sass/essentials.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
-
+import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.scss';
+import '../src/Themes/CssFramework/utilities/sass/container.scss';
+/*/ // BUILD
+import './CSS/reset.min.css'; // root
+import './CSS/sizing.min.css'; // root
+import './CSS/color-palette.min.css'; // root
+import './CSS/theme-light.min.css'; // root
+import './CSS/theme-dark.min.css'; // root
+import './CSS/fontface-neutral.min.css';
+import './CSS/fontface-epoicons-full.min.css';
+import './CSS/typography.min.css';
+import './CSS/iconography-full.min.css';
+import './CSS/components.min.css';
+import './CSS/grid.min.css';
+import './CSS/utilities.min.css';
+import './CSS/utilities-responsive.min.css';
+import './CSS/container.min.css';
+//*/
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 if (process.env.NODE_ENV === 'development') {
@@ -103,15 +123,50 @@ export const parameters = {
 };
 
 export const decorators = [
-	Story => (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<div className="wv-100 hv-100">
-					<ThemeSwitcher type="global">
-						<Story />
-					</ThemeSwitcher>
-				</div>
-			</BaseProvider>
-		</StyletronProvider>
-	),
+	Story => {
+		const [css, theme] = useStyletron();
+		return (
+			<StyletronProvider value={engine} style={{ height: '100%' }}>
+				<BaseProvider theme={Theme} style={{ height: '100%' }}>
+					<div
+						className="vw-100"
+						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
+					>
+						<div
+							style={{
+								position: 'absolute',
+								top: '126px',
+								right: '26px',
+								minHeight: '32px !important',
+								maxHeight: '32px !important',
+								minWidth: '42px !important',
+								maxWidth: '42px !important',
+							}}
+						>
+							<Button
+								$as="a"
+								iconBefore="open_in_new"
+								aria-label="Open in new tab"
+								theme="tertiary-phantom"
+								className={
+									' ' +
+									css({
+										minHeight: '32px !important',
+										maxHeight: '32px !important',
+										minWidth: '42px !important',
+										maxWidth: '42px !important',
+									})
+								}
+								target="_blank"
+								href="#"
+							></Button>
+						</div>
+						<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
+							<Story style={{ height: '100%' }} />
+						</ThemeSwitcher>
+					</div>
+				</BaseProvider>
+			</StyletronProvider>
+		);
+	},
 ];

@@ -1,11 +1,10 @@
-@import '../../../meta-data';
+@import '../../../../abstracts/meta-data';
 @import '../../../../abstracts/breakpoints';
 
 @import 'button';
 @import 'checkbox';
 @import 'input';
 @import 'formcontrol';
-@import 'radio';
 @import 'tabs';
 @import 'textarea';
 @import 'dropdown';
@@ -32,3 +31,7 @@
 @import 'dossier-input';
 @import 'context-custom';
 @import 'tab-custom';
+@import 'badge';
+@import 'tag';
+@import 'sidebar';
+@import 'toolbar';

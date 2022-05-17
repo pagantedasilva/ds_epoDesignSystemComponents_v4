@@ -1,13 +1,25 @@
 import { MenuProps } from 'baseui/menu';
+import { String } from 'lodash';
+import React from 'react';
 import { StandardEngine } from 'styletron-react';
+import { TETHER_PLACEMENT } from '../Popover';
 
 export type TItem = {
-	id?: number;
-	label: string;
+	id?: number | string;
+	label: React.ReactNode | string;
 	disabled?: boolean;
-	icon?: string | boolean;
+	icon?: React.ReactNode | string | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
+	subList?: any;
+	subItemContent?: any;
+	subItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	subListItemContent?: any;
+	subListItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	onClick?: (e: any) => any;
+	selected?: boolean;
+	visited?: boolean;
+	size?: 'mini' | 'compact' | 'default' | 'large';
 };
 
 export type ItemT = TItem;
@@ -34,6 +46,8 @@ export interface ISharedOwnProps {
 	styleListContainer?: object;
 	multiselect?: boolean;
 	disabled?: boolean;
+	hideFocusRing?: boolean;
+	onClickOutside?: (event: MouseEvent) => void;
 }
 
 // External libraries props shared between smart and dummy

@@ -3,11 +3,11 @@ import { ColorPalette } from '../../base/colorPalette';
 
 export const Tab = {
 	tabBarFill: ThemeColors.white,
-	tabColor: 'var(--epods--color-brand-dark)',
+	tabColor: 'var(--epods--color-text-tab)',
 };
 
 export const CustomTab = {
-	tabColorUnselected: ColorPalette.brandBlue,
+	tabColorUnselected: ColorPalette.epodsBlue,
 	tabColorHover: ColorPalette.blueGrey700,
 	tabColorSelected: ThemeColors.primary,
 	tabColorDisabled: ColorPalette.grey500,

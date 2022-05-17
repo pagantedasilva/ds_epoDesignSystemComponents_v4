@@ -1,23 +1,16 @@
 /* Feedback */
 [data-epo='epo-feedback-#{$version}'],
 :root ::part(epo-feedback-#{$version}) {
-	--epods--feedback-height: 3.8rem;
+	--epods--feedback-height: 38px;
 	--epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
 	--epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
 	--epods--feedback-title-margin: var(--epods--space-inset-xs2);
-	--epods--feedback-icons-margin: var(--epods--space-inset-xs2);
-	--epods--feedback-icon-padding-right: var(--epods--space-inset-xs2);
 	--epods--feedback-link-padding: var(--epods--space-inset-s2);
 	--epods--feedback-text-line-height: var(--epods--line-height-p);
 	--epods--feedback-text-font-size: var(--epods--font-size-p);
-	--epods--feedback-static-text-line-height: 2.2rem;
+	--epods--feedback-static-text-line-height: 24px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--feedback-height: 4rem;
-	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--feedback-height: 4.6rem;
-		--epods--feedback-static-text-line-height: 2.4rem;
+		--epods--feedback-height: 40px;
 	}
 }

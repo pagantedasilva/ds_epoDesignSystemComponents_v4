@@ -177,7 +177,7 @@ button {
 .p-autocomplete-loader {
 	position: absolute;
 	top: 50%;
-	margin-top: -0.5rem;
+	margin-top: -5px;
 }
 
 .p-autocomplete-dd .p-autocomplete-input {
@@ -468,6 +468,16 @@ button {
 	overflow: hidden;
 }
 
+.p-datatable-cell-top .p-datatable-tbody > tr > td {
+	vertical-align: top;
+}
+.p-datatable-cell-bottom .p-datatable-tbody > tr > td {
+	vertical-align: bottom;
+}
+.p-datatable-cell-middle .p-datatable-tbody > tr > td {
+	vertical-align: middle;
+}
+
 .p-datatable-resizable .p-resizable-column {
 	background-clip: padding-box;
 	position: relative;
@@ -480,14 +490,21 @@ button {
 .p-datatable .p-column-resizer {
 	display: block;
 	position: absolute !important;
-	top: 0;
-	right: 0;
+	top: 20%;
+	right: 1px;
 	margin: 0;
-	width: 0.5rem;
-	height: 100%;
+	width: 3px;
+	height: 60%;
 	padding: 0px;
 	cursor: col-resize;
 	border: 1px solid transparent;
+	background: var(--epods--color-border-light);
+	border-radius: 3px;
+	&:hover {
+		width: 5px;
+		right: 0px;
+		background: var(--epods--color-border);
+	}
 }
 
 .p-datatable .p-column-resizer-helper {
@@ -542,7 +559,7 @@ button {
 .p-dropdown-clear-icon {
 	position: absolute;
 	top: 50%;
-	margin-top: -0.5rem;
+	margin-top: -5px;
 }
 
 .p-dropdown-trigger {
@@ -609,7 +626,7 @@ input.p-dropdown-label {
 .p-dropdown-filter-clear-icon {
 	position: absolute;
 	top: 50%;
-	margin-top: -0.5rem;
+	margin-top: -5px;
 }
 
 .p-fluid .p-dropdown {
@@ -804,7 +821,7 @@ input.p-dropdown-label {
 .p-input-icon-right > .p-input-suffix {
 	position: absolute;
 	top: 50%;
-	margin-top: -0.5rem;
+	margin-top: -5px;
 }
 
 .p-fluid .p-input-icon-left,
@@ -860,42 +877,6 @@ input.p-dropdown-label {
 
 .p-message-exit-active .p-message-close {
 	display: none;
-}
-
-.p-paginator {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-}
-
-.p-paginator-left-content {
-	margin-right: auto;
-}
-
-.p-paginator-right-content {
-	margin-left: auto;
-}
-
-.p-paginator-page,
-.p-paginator-next,
-.p-paginator-last,
-.p-paginator-first,
-.p-paginator-prev,
-.p-paginator-current {
-	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	line-height: 1;
-	user-select: none;
-	overflow: hidden;
-	position: relative;
-}
-
-.p-paginator-element:focus {
-	z-index: 1;
-	position: relative;
 }
 
 .p-progressbar {
@@ -1240,6 +1221,16 @@ input.p-dropdown-label {
 	overflow: hidden;
 }
 
+.p-treetable-cell-top .p-treetable-tbody > tr > td {
+	vertical-align: top;
+}
+.p-treetable-cell-bottom .p-treetable-tbody > tr > td {
+	vertical-align: bottom;
+}
+.p-treetable-cell-middle .p-treetable-tbody > tr > td {
+	vertical-align: middle;
+}
+
 .p-treetable-resizable .p-resizable-column {
 	background-clip: padding-box;
 	position: relative;
@@ -1252,14 +1243,21 @@ input.p-dropdown-label {
 .p-treetable .p-column-resizer {
 	display: block;
 	position: absolute !important;
-	top: 0;
-	right: 0;
+	top: 20%;
+	right: 1px;
 	margin: 0;
-	width: 0.5rem;
-	height: 100%;
+	width: 3px;
+	height: 60%;
 	padding: 0px;
 	cursor: col-resize;
 	border: 1px solid transparent;
+	background: var(--epods--color-border-light);
+	border-radius: 3px;
+	&:hover {
+		width: 5px;
+		right: 0px;
+		background: var(--epods--color-border);
+	}
 }
 
 .p-treetable .p-column-resizer-helper {

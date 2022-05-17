@@ -10,27 +10,13 @@ export default {
 	title: 'Drupal/Basics/DropdownButton',
 	component: DropdownButton,
 	argTypes: {
-		exampleItems: {
-			table: { category: 'Non-properties' },
-			control: {
-				type: 'select',
-			},
-			options: [
-				'basicItems',
-				'iconItems',
-				'someIconItems',
-				'checkboxItems (works with multiselect property)',
-				'groupedItems',
-				'nestedItems',
-			],
-		},
-		size: {
-			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
-		},
 		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
-		icon: { table: { category: 'Layout and content' }, defaultValue: 'create' },
+		size: {
+			table: { category: 'Layout and content' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default'],
+		},
+		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
 		shape: { table: { category: 'Layout and content' } },
@@ -41,10 +27,35 @@ export default {
 		renderAll: { table: { category: 'Control', disable: true } },
 		multiselect: { table: { category: 'Control' }, defaultValue: false },
 		onItemSelect: { table: { category: 'Events', disable: true }, action: 'onItemSelect' },
+		nestedComponent: { table: { category: 'Control' } },
+		rootProps: { table: { category: 'Layout and content' } },
+		exampleItems: {
+			table: { category: 'Layout and content' },
+			control: {
+				type: 'select',
+				options: [
+					'basicItems',
+					'iconItems',
+					'someIconItems',
+					'checkboxItems',
+					'groupedItems',
+					'nestedItems'
+				],
+			},
+			defaultValue: 'basicItems',
+			/* options: [
+				'basicItems',
+				'iconItems',
+				'someIconItems',
+				'checkboxItems',
+				'groupedItems',
+				'nestedItems'
+			], */
+		},
 		styleListContainer: {
 			table: { category: 'Styling' },
 			defaultValue: {
-				width: '28rem',
+				width: '280px',
 			},
 		},
 	},
@@ -63,7 +74,7 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	exampleItems = 'basicItems',
+	exampleItems = 'iconItems',
 	icon,
 	disabled,
 	theme,
@@ -122,6 +133,8 @@ export const PlaygroundLite = ({
 		{ label: 'Nested item four' },
 	];
 
+
+
 	let _items: any = basicItems;
 	_items = exampleItems == 'iconItems' ? iconItems : _items;
 	_items = exampleItems == 'someIconItems' ? someIconItems : _items;
@@ -129,7 +142,9 @@ export const PlaygroundLite = ({
 	_items = exampleItems == 'groupedItems' ? groupedItems : _items;
 	_items = exampleItems == 'nestedItems' ? nestedItems : _items;
 
+
 	const [items, setItems] = React.useState(_items);
+
 
 	const handleSelect = (data: any) => {
 		const { item } = data;
@@ -148,10 +163,11 @@ export const PlaygroundLite = ({
 		setItems(newArrayState);
 	};
 
+
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<DropdownButton
-				{...args}
+				/* {...args} */
 				icon={icon}
 				disabled={disabled}
 				theme={theme}
@@ -166,7 +182,7 @@ export const PlaygroundLite = ({
 
 const CodeOfTheExample = () => {
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<StatefulPanel title="Complete code" expanded>
 				<pre>
 					<code>
@@ -257,7 +273,7 @@ const CodeOfTheExample = () => {
 	};
 
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<DropdownButton
 				{...args}
 				icon={icon}

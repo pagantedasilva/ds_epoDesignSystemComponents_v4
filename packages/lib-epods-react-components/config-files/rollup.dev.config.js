@@ -197,7 +197,7 @@ export default [
 			},
 		],
 	},
-	{
+	/* {
 		input: 'src/Themes/CssFramework/typography/sass/essentials.scss',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
@@ -216,7 +216,7 @@ export default [
 				format: 'umd',
 			},
 		],
-	},
+	}, */
 	{
 		input: 'src/Themes/CssFramework/utilities/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),

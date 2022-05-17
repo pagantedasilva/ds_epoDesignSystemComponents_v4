@@ -1,12 +1,14 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
+import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
-import { data } from '../../Data-tree/exampleData';
+import { data2 as data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
+import { useStyletron } from '../../../Themes';
 export default {
 	title: 'Drupal/Information/Datatable',
 	component: DataTable,
@@ -19,10 +21,10 @@ export default {
 		className: { table: { disable: true } },
 		tableStyle: { table: { disable: true } },
 		tableClassName: { table: { disable: true } },
-		paginator: { table: { disable: false } },
+		//paginator: { table: { disable: false } },
 		paginatorPosition: { table: { disable: true } },
-		alwaysShowPaginator: { table: { disable: false } },
-		paginatorTemplate: { table: { disable: false } },
+		//alwaysShowPaginator: { table: { disable: false } },
+		//paginatorTemplate: { table: { disable: false } },
 		paginatorLeft: { table: { disable: true } },
 		paginatorRight: { table: { disable: true } },
 		pageLinkSize: { table: { disable: true } },
@@ -39,7 +41,7 @@ export default {
 		defaultSortOrder: { table: { disable: true } },
 		removableSort: { table: { disable: true } },
 		emptyMessage: { table: { disable: true } },
-		selectionMode: { table: { disable: true } },
+		//selectionMode: { table: { disable: true } },
 		selection: { table: { disable: true } },
 		contextMenuSelection: { table: { disable: true } },
 		compareSelectionBy: { table: { disable: true } },
@@ -111,24 +113,30 @@ export default {
 		onStateSave: { table: { disable: true } },
 		onStateRestore: { table: { disable: true } },
 		forwardedRef: { table: { disable: true } },
-		stripped: { table: { disable: true } },
 		greyHeader: { table: { disable: true } },
 		columns: { table: { disable: true } },
 		hideColumns: { table: { disable: true } },
 		justifyCenterHeader: { table: { disable: true } },
 		header: { table: { category: 'Layout properties' }, type: 'boolean' },
 		footer: { table: { category: 'Layout properties' }, type: 'boolean' },
+		selectionMode: { table: { disable: true } },
 		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
 		filter: { table: { category: 'Column properties' }, type: 'boolean' },
-		reordenable: { table: { disable: 'Column properties' }, type: 'boolean' },
-		size: { table: { disable: true, category: 'Layout' }, type: 'select', options: ['compact', 'default'] },
+		reordenable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
+		selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
+		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
+		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
+		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
+		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
+		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' } },
+		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
 		docs: {
 			source: {
-				// TODO: need to make a decission abou this
-				type: 'code', // It shows all code of story not only the button definition
-				code: `export const Example = (args: IExamplePros) => {
+				type: 'code',
+				code: `export const PlagroundLite = (args: any) => {
 	const [items, setItems] = useState([]);
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
@@ -140,8 +148,8 @@ export default {
 
 	const headerBar = (
 		<>
-			<div className="p-datatable-title p-datatable-divider">
-				<h3>Table title</h3>
+			<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+				<h3 className="my-m">Table title</h3>
 				<div className="p-datatable-search">
 					<Input
 						type="search"
@@ -157,7 +165,7 @@ export default {
 		</>
 	);
 
-	const footerBar = <h6>Showing 4 items</h6>;
+	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
 
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
@@ -168,11 +176,11 @@ export default {
 	};
 
 	const textBodyTemplate = value => {
-		return <p>{value.data.text}</p>;
+		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>;
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <p>{value.data.description}</p>;
+		return <p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>;
 	};
 
 	const badgeBodyTemplate = value => {
@@ -188,13 +196,14 @@ export default {
 	};
 
 	const placeholder = 'Placeholder';
+	const [css] = useStyletron();
 
 	return (
-		<div style={{ height: '350px' }}>
+		<div style={{ minHeight: '350px' }}>
 			<DataTable
 				{...args}
-				header={args.header && headerBar}
-				footer={args.footer && footerBar}
+				header={header && headerBar}
+				footer={footer && footerBar}
 				ref={dt}
 				value={items}
 				emptyMessage="No records found."
@@ -202,49 +211,54 @@ export default {
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
 			>
-				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+				{reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
 
 				<Column
 					field="text"
-					header="Subtitle"
+					header="Title"
 					body={textBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.text"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.text"
+					/* className={css({ verticalAlign: 'top' })} */
+					style={{ width: '25%', minWidth: '250px' }}
 				/>
 				<Column
 					field="description"
-					header="Subtitle"
+					header="Description"
 					body={descriptionBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.description"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
+					style={{ width: '55%', minWidth: '300px' }}
 				/>
 				<Column
 					field="badge"
-					header="Subtitle"
+					header="Number"
 					body={badgeBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.badge"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.badge"
+					style={{ width: '120px' }}
 				/>
 				<Column
 					field="button"
-					header="Subtitle"
+					header="Action"
 					body={buttonBodyTemplate}
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.button"
+					style={{ width: '120px' }}
 				/>
 			</DataTable>
 		</div>
@@ -254,23 +268,37 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
 
-export const PlagroundLite = (args: any) => {
+export const PlagroundLite = ({
+	header,
+	footer,
+	reordenable,
+	sortable,
+	bordered,
+	stripped,
+	filter,
+	selectable,
+	size,
+	verticalCellAligment,
+	paginatorTemplate,
+	rowsPerPage,
+	alwaysShowPaginator,
+	paginator }: any) => {
 	const [items, setItems] = useState([]);
+
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
 	const dt = createRef();
+
+	const [selectedCars3, setSelectedCars3] = useState(null);
+	const [_selectable, _setSelectable] = useState(true);
 
 	useEffect(() => {
 		setItems(data);
@@ -278,24 +306,51 @@ export const PlagroundLite = (args: any) => {
 
 	const headerBar = (
 		<>
-			<div className="p-datatable-title p-datatable-divider">
-				<h3>Table title</h3>
-				<div className="p-datatable-search">
-					<Input
-						type="search"
-						onChange={(e: any) => {
-							setGlobalFilter((e.target as HTMLInputElement).value);
-						}}
-						placeholder="Global Search"
-						aria-label="Real label"
-						iconBefore="search"
-					/>
+			<div>
+				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+					<h3 className="my-m">Table title</h3>
+					<div className="p-datatable-search">
+						<Input
+							type="search"
+							onChange={(e: any) => {
+								setGlobalFilter((e.target as HTMLInputElement).value);
+							}}
+							placeholder="Global Search"
+							aria-label="Real label"
+							iconBefore="search"
+						/>
+					</div>
 				</div>
+				<div className="py-s  border-bottom border-light">
+					<b>{selectedCars3?.length || 0} Selected </b>
+					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
 			</div>
 		</>
 	);
 
-	const footerBar = <h6>Showing 4 items</h6>;
+	const displaySelection = (data: any) => {
+		if (!data || data.length === 0) {
+			return <div style={{ textAlign: 'left' }}>No Selection</div>;
+		} else {
+			if (data instanceof Array) {
+				return (
+					<>
+						{data.map((car, _i) => (
+							<Tag closeable={false}>{car?.data?.tag}</Tag>
+						))}
+					</>
+				);
+			} else {
+				return (
+					<Tag closeable={false}>{data?.data?.tag}</Tag>
+				);
+			}
+		}
+	};
+
+	const footerBar = <h6 className="my-s">{displaySelection(selectedCars3)}</h6>;
 
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
@@ -306,11 +361,11 @@ export const PlagroundLite = (args: any) => {
 	};
 
 	const textBodyTemplate = value => {
-		return <p>{value.data.text}</p>;
+		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>;
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <p>{value.data.description}</p>;
+		return <p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>;
 	};
 
 	const badgeBodyTemplate = value => {
@@ -326,63 +381,79 @@ export const PlagroundLite = (args: any) => {
 	};
 
 	const placeholder = 'Placeholder';
+	const [css] = useStyletron();
 
 	return (
-		<div style={{ height: '350px' }}>
+		<div style={{ minHeight: '350px' }}>
 			<DataTable
-				{...args}
-				header={args.header && headerBar}
-				footer={args.footer && footerBar}
+				paginatorTemplate={paginatorTemplate}
+				rowsPerPage={rowsPerPage}
+				alwaysShowPaginator={alwaysShowPaginator}
+				paginator={paginator}
+				header={header && headerBar}
+				footer={footer && footerBar}
+				bordered={bordered}
+				stripped={stripped}
+				verticalCellAligment={verticalCellAligment}
+				size={size}
 				ref={dt}
 				value={items}
 				emptyMessage="No records found."
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
+				selection={selectedCars3}
+				onSelectionChange={(e: any) => setSelectedCars3(e.value)}
 			>
-				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+				{!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+				{_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
 
 				<Column
 					field="text"
-					header="Subtitle"
+					header="Title"
 					body={textBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.text"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.text"
+					/* className={css({ verticalAlign: 'top' })} */
+					style={{ width: '25%', minWidth: '250px' }}
 				/>
 				<Column
 					field="description"
-					header="Subtitle"
+					header="Description"
 					body={descriptionBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.description"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
+					style={{ width: '55%', minWidth: '300px' }}
 				/>
 				<Column
 					field="badge"
-					header="Subtitle"
+					header="Number"
 					body={badgeBodyTemplate}
-					sortable={args.sortable}
+					sortable={sortable}
 					sortField="data.badge"
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.badge"
+					style={{ width: '120px' }}
 				/>
 				<Column
 					field="button"
-					header="Subtitle"
+					header="Action"
 					body={buttonBodyTemplate}
 					filterPlaceholder={placeholder}
-					filter={args.filter}
+					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.button"
+					style={{ width: '120px' }}
 				/>
 			</DataTable>
 		</div>

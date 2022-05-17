@@ -69,7 +69,7 @@ describe('Input component', () => {
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
-	xtest('is rendered as password', () => {
+	test('is rendered as password', () => {
 		const InputWithTheme = wrappedWithTheme(
 			<Input
 				className="w-8-24"
@@ -80,9 +80,9 @@ describe('Input component', () => {
 				type="password"
 			/>,
 		);
-		const { getByTestId } = render(<InputWithTheme />);
+		const { container, getByTestId } = render(<InputWithTheme />);
 
 		expect(getByTestId('epo-input').children[0].children[0]).toHaveAttribute('type', 'password');
-		expect(screen.getByText('visibility')).toBeInTheDocument();
+		expect(container.querySelector('.icon-visibility')).toBeInTheDocument();
 	});
 });

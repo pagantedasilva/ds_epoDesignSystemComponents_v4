@@ -1,19 +1,20 @@
-import { StandardEngine } from 'styletron-react';
-import { ReactNode } from 'react';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-import { SideBarProps } from './';
+import { ReactNode } from 'react'
+
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
 export type SidebarItemProps = {
 	hasTooltip?: boolean;
 	isCollapsible?: boolean;
-	icon?: string;
+	icon?: ReactNode;
 	icononly?: string;
 	isactive?: string;
+	size?: TSize;
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
 	'aria-label': string;
 	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
+	size?: TSize;
 };
 
 /**
@@ -28,6 +29,8 @@ interface ISharedOwnProps {
 	widthExpanded?: string;
 	collapseButtonPlacement?: 'top' | 'bottom';
 	hideCollapseButton?: boolean;
+	asOverlay?: boolean;
+	size?: TSize;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

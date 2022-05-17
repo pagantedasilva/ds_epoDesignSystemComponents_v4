@@ -44,7 +44,7 @@ export default {
 				code: `export const Example = (args: IExampleProps) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<div className="p-m" style={{ width: '250px' }}>
+		<div className="p-m" style={{ width: '300px' }}>
 			<Toggle {...args} 
 				className={args.justifyContentBetween 
 					? "justify-content-between w100 d-flex" 
@@ -81,27 +81,29 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
+	const [isCheckedLargeLabel, setCheckedLargeLabel] = React.useState(false);
 	const [isChecked, setChecked] = React.useState(false);
+
 	return (
-		<div className="p-m" style={{ width: '250px' }}>
-			<Toggle {...args} 
-			className={args.justifyContentBetween 
-				? "justify-content-between w100 d-flex" 
-				: "d-flex"} 
-			checked={isChecked} 
-			innerLabels={args.innerLabels && ['On', 'Off']} 
-			onChange={(e: any) => setChecked(e.target.checked)}>
+		<div className="p-m" style={{ width: '300px' }}>
+			<Toggle {...args}
+				className={args.justifyContentBetween
+					? "justify-content-between w100 d-flex"
+					: "d-flex"}
+				checked={isCheckedLargeLabel}
+				innerLabels={args.innerLabels && ['On', 'Off']}
+				onChange={(e: any) => setCheckedLargeLabel(e.target.checked)}>
 				Toggle with large label
 			</Toggle>
-			<Toggle {...args} 
-			className={args.justifyContentBetween 
-				? "justify-content-between w100 d-flex" 
-				: "d-flex"} 
-			checked={!isChecked} 
-			innerLabels={args.innerLabels && ['On', 'Off']} 
-			onChange={(e: any) => setChecked(!e.target.checked)}>
+			<Toggle {...args}
+				className={args.justifyContentBetween
+					? "justify-content-between w100 d-flex"
+					: "d-flex"}
+				checked={!isChecked}
+				innerLabels={args.innerLabels && ['On', 'Off']}
+				onChange={(e: any) => setChecked(!e.target.checked)}>
 				Toggle label
 			</Toggle>
-			</div>
+		</div>
 	)
 };

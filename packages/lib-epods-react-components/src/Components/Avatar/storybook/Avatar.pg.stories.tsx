@@ -4,6 +4,8 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Avatar, AvatarProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ExaminerA } from '../../../Icons/ExaminerA';
+
 export default {
 	title: 'Drupal/Information/Avatar',
 	component: Avatar,
@@ -42,3 +44,15 @@ export const PlaygroundLite = ({ name = 'Florinel Maierean', ...args }: AvatarPr
 		</div>
 	);
 };
+
+
+
+export const Examiners = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
+	return (
+		<div className="p-m d-inline-flex align-items-center resizable-x border border-info border-dashed rounded">
+			<ExaminerA size="large" />
+			<span className="ml-s text-ellipsis-2">Really long username</span>
+		</div>
+	);
+};
+

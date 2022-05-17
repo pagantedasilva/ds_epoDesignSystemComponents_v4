@@ -16,6 +16,7 @@ export default {
 		'aria-describedby': { table: { disable: true } },
 		'aria-labelledby': { table: { disable: true } },
 		error: { table: { category: 'Theme and layout' } },
+		warning: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { category: 'Theme and layout' } },
 		clearable: { table: { category: 'Theme and layout' } },
@@ -125,6 +126,26 @@ export const Error = (args: IPropTypes) => (
 	</FormControl>
 );
 
+export const Warning = (args: IPropTypes) => (
+	<FormControl
+		warning
+		label={
+			<>
+				Textarea: <span className="regular">(optional)</span>
+			</>
+		}
+	>
+		<Textarea
+			warning
+			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
+			id="textarea-e"
+			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+		></Textarea>
+	</FormControl>
+);
+
 export const Positive = (args: IPropTypes) => (
 	<FormControl
 		positive
@@ -190,8 +211,8 @@ export const FocusAndRef = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<FormControl label="Label:">
@@ -226,7 +247,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -236,8 +257,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<FormControl label="Label:">
@@ -250,7 +271,7 @@ export const RefOverrides = () => {
 						overrides={{
 							InputContainer: {
 								style: ({ $isFocused }) => {
-									const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+									const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
 									return {
 										...bs,
 										background: '#f2f2f2',
@@ -293,7 +314,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Ref result">
@@ -301,7 +322,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value2}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -309,11 +330,11 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={`{
 	InputContainer: {
 		style: ({ $isFocused }) => {
-			const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+			const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
 			return {
 				...bs,
 				background: '#f2f2f2',

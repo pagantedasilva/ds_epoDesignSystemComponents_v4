@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with base mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-datatree--base&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'after applying filters',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-datatree--base&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.p-treetable-toggler', '.p-checkbox'],
 			keyPressSelectors: [{ selector: 'th:nth-child(3) input:nth-child(1)', keyPress: 'tag 1' }],

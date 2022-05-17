@@ -19,10 +19,12 @@ const initialLayoutState: State = {
 			id: 'rowMaster',
 			children: [],
 		},
-				//	} as IJsonModel), TODO: CHECK
+		//	} as IJsonModel), TODO: CHECK
 	} as any),
 	componentMap: {},
 	instanceProps: {},
+	// activeTabset: undefined,
+	// prioTabset: undefined,
 };
 
 export const setInitialState = (componentMap: Record<string, unknown>) => {

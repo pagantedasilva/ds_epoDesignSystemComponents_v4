@@ -19,7 +19,7 @@ import {
 import { ButtonProps } from '../../../Components/Button';
 import { KeyboardShortcutState } from '../redux/types';
 import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
-import { VOICE_SHORTCUTS } from '../voice-shortcuts.ts';
+import { VOICE_SHORTCUTS } from '../voice-shortcuts';
 import Fuse from 'fuse.js';
 //import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 const SpeechRecognition = require('react-speech-recognition').default;
@@ -30,6 +30,7 @@ const Container = styled('div', {
 	width: '350px',
 	marginTop: '10vh',
 	opacity: 1,
+	zIndex: 2500,
 });
 
 const Aside = styled('aside', {
@@ -41,6 +42,7 @@ const Aside = styled('aside', {
 	display: 'flex',
 	alignItems: 'flex-start',
 	justifyContent: 'center',
+	zIndex: 100,
 });
 const Backdrop = styled('div', {
 	position: 'absolute',
@@ -61,7 +63,7 @@ const Transcript = styled('span', {
 	whiteSpace: 'nowrap',
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
-	zIndex: 100,
+	zIndex: 1600,
 });
 
 const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
@@ -75,13 +77,13 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					style: {
 						...popOverBodyStyle(),
 						...paddingSize('0', '0', '0', '0'),
-					},
+					} as any,
 					props: {
 						'data-epo': 'epo-dropdown', // TODO add version suffix
 					},
 				},
 				ClearIcon: {
-					component: () => <MIcon icon="clear" size="18px" color="var(--epods--dropdrown-text-color)" />,
+					component: () => <MIcon icon="clear" size="18px" color="var(--epods--color-text-primary)" />,
 				},
 				ControlContainer: {
 					style: {
@@ -183,7 +185,7 @@ export const ShortcutsSpotlight: React.FC<{
 		}
 	}, [initialFocusOnMic, controlRef, resetTranscript]); */
 
-	const handleInputChange = function(term: string) {
+	const handleInputChange = function (term: string) {
 		if (!term) {
 			setResults([]);
 			return;
@@ -197,10 +199,11 @@ export const ShortcutsSpotlight: React.FC<{
 			<Backdrop />
 			<Container>
 				<CustomSelect
-					aria-label="Search shortcuts"
+					autoFocus
+					aria-label="Type shortcut label or use voice input"
 					controlRef={controlRef}
 					escapeClearsValue={true}
-					placeholder={'Type shortcuts or use voice input'}
+					placeholder={'Type shortcut label or use voice input'}
 					options={results}
 					filterOptions={(options, filterValue) => {
 						return options.filter(resultItem => {

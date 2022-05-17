@@ -1,10 +1,8 @@
-import { IDummyProps, ISmartProps } from '../types';
+import { IDummyProps } from '../types';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-react';
-import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from '../styles';
-import React from 'react';
-import { CloseIcon } from '../../../Utilities/utils/Theming';
+import { dialogBackdropStyles, dialogDialogStyles, dialogRootStyles } from '../styles';
 import * as meta from '../../../meta-data.json';
 import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
 
@@ -12,9 +10,9 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...dialogRootStyles($theme),
+					...dialogRootStyles(props),
 				};
 			},
 			props: {
@@ -23,8 +21,8 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 			},
 		},
 		Dialog: {
-			style: ({ $theme }: any) => {
-				return dialogDialogStyles(props as IDummyProps, $theme) as StyleObject;
+			style: () => {
+				return dialogDialogStyles(props as IDummyProps) as StyleObject;
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -38,24 +36,8 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 			},
 		},
 		Close: {
-			component: ({ onClick }: any) => {
-				const onKeyPress = (e: any) => {
-					const enterOrSpace =
-						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-					if (enterOrSpace) {
-						e.preventDefault();
-						onClick(e);
-					}
-				};
-
-				return (
-					<CloseIcon
-						style={dialogCloseIconStyle()}
-						onClick={onClick}
-						onKeyPress={onKeyPress}
-						aria-label="Close icon"
-					/>
-				);
+			style: {
+				color: 'var(--epods--color-text-primary)',
 			},
 		},
 	};

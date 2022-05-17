@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with alternative text',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ['i[title="Global menu"]'],
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'with tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=information-micon--tooltip&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--tooltip&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ['span#bui-1__anchor > i[role="button"]'],
 			selectorExpansion: true,

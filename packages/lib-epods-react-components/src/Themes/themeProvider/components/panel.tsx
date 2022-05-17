@@ -9,7 +9,7 @@ export const CustomPanel = {
 	panelHeaderTextHeight: 'var(--epods--panel-header_text-height)',
 	panelContentTextSize: 'var(--epods--panel-content_text-size)',
 	panelContentTextHeight: 'var(--epods--panel-content_text-height)',
-	panelTextColor: 'var(--epods--color-text-brand-dark)',
+	panelTextColor: 'var(--epods--color-text-ds-dark)',
 	panelHeaderTextWeight: 'var(--epods--panel-header_text-weight)',
 	panelContentTextWeight: 'var(--epods--panel-content_text-weight)',
 };

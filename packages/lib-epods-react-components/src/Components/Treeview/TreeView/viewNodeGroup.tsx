@@ -8,10 +8,10 @@ export const NodeGroup = (props: any) => {
 			role="group"
 			className={getClasses(baseClassNames.nodeGroup)}
 			style={{
-				borderLeft: '0.1rem solid rgb(226, 226, 226)',
+				borderLeft: '1px solid var(--epods--color-border-light)',
 				marginLeft: 'var(--epods--treeview-children-ul-margin)',
-				paddingLeft: '2.5rem',
-				background: 'var(--epods--color-bg)',
+				paddingLeft: '25px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 		>
 			{expandedIds.has(element.id) &&

@@ -1,130 +1,121 @@
 [data-epo='epo-dialog-#{$version}'],
 :root ::part(epo-dialog-#{$version}) {
 	/**
-    DIALOG MODAL
-    */
-	--epods--dialog-text-color: var(--epods--color-text-primary);
-
-	/**
-    STATUS
-    */
-	--epods--dialog-info-background: var(--epods--color-blue-50);
-	--epods--dialog-info-text: var(--epods--color-blue-900);
-	--epods--dialog-positive-background: var(--epods--color-lightgreen-50);
-	--epods--dialog-positive-text: var(--epods--color-green-900);
-	--epods--dialog-warning-background: var(--epods--color-orange-50);
-	--epods--dialog-warning-text: var(--epods--color-orange-900);
-	--epods--dialog-negative-background: var(--epods--color-deeporange-50);
-	--epods--dialog-negative-text: var(--epods--color-deeporange-900);
-	--epods--dialog-border-color-info: var(--epods--color-blue-800);
-	--epods--dialog-border-color-negative: var(--epods--color-deeporange-800);
-	--epods--dialog-border-color-warning: var(--epods--color-orange-800);
-	--epods--dialog-border-color-positive: var(--epods--color-lightgreen-800);
-	--epods--dialog-neutral-background: var(--epods--color-white);
-	--epods--dialog-neutral-text: var(--epods--color-bluegrey-950);
-	--epods--dialog-border-color-neutral: var(--epods--color-bluegrey-500);
-
-	/**
     FOOTER
     */
-	--epods--dialog-footer-margin: 1.6rem;
+	--epods--dialog-footer-margin: 16px;
 
 	/**
     HEADER
     */
-	--epods--dialog-header-icon-size: 3.6rem;
-	--epods--dialog-header-icon-margin: 0.9rem;
-	--epods--dialog-header-closeicon-top: 2.4rem;
-	--epods--dialog-header-closeicon-right: 2.6rem;
-	--epods--dialog-header-font-size: var(--epods--font-size-h4);
-	--epods--dialog-header-font-height: var(--epods--line-height-h4);
-	--epods--dialog-header-font-font: var(--epods--font-base-semibold);
-	--epods--dialog-header-margin: 1.8rem;
+	--epods--dialog-header-mini-icon-size: var(--epods--icon-medium);
+	--epods--dialog-header-compact-icon-size: var(--epods--icon-medium);
+	--epods--dialog-header-default-icon-size: var(--epods--icon-medium);
+	--epods--dialog-header-icon-margin: 9px;
 
 	/**
 	MODAL SIZING
 	*/
-	--epods--dialog-large-size: 60rem;
-	--epods--dialog-default-size: 50rem;
-	--epods--dialog-compact-size: 50rem;
-	--epods--dialog-mini-size: 42rem;
+	--epods--dialog-default-size: 500px;
+	--epods--dialog-compact-size: 500px;
+	--epods--dialog-mini-size: 420px;
+	--epods--dialog-large-size: 500px;
+
+	--epods--dialog-heading-mini-font-size: var(--epods--font-size-h5);
+	--epods--dialog-heading-compact-font-size: var(--epods--font-size-h4);
+	--epods--dialog-heading-default-font-size: var(--epods--font-size-h4);
+	--epods--dialog-heading-large-font-size: var(--epods--font-size-h4);
+
+	--epods--dialog-heading-mini-line-height: var(--epods--line-height-h5);
+	--epods--dialog-heading-compact-line-height: var(--epods--line-height-h4);
+	--epods--dialog-heading-default-line-height: var(--epods--line-height-h4);
+	--epods--dialog-heading-large-line-height: var(--epods--line-height-base-h4);
+
+	--epods--dialog-mini-font-size: var(--epods--font-size-c6);
+	--epods--dialog-compact-font-size: var(--epods--font-size-c5);
+	--epods--dialog-default-font-size: var(--epods--font-size-p);
+	--epods--dialog-large-font-size: var(--epods--font-size-p);
+	--epods--dialog-header-large-icon-size: var(--epods--font-size-h2);
+
+	--epods--dialog-mini-line-height: var(--epods--line-height-c6);
+	--epods--dialog-compact-line-height: var(--epods--line-height-c5);
+	--epods--dialog-default-line-height: var(--epods--line-height-p);
+	--epods--dialog-large-line-height: var(--epods--line-height-p);
 
 	/**
 	TOP/BOTTOM PADDING SIZE
 	*/
-	--epods--dialog-large-top-padding: 1.8rem;
-	--epods--dialog-default-top-padding: var(--epods--space-inset-m);
+	--epods--dialog-large-top-padding: 20px;
+	--epods--dialog-default-top-padding: 20px;
 	--epods--dialog-compact-top-padding: var(--epods--space-inset-m);
 	--epods--dialog-mini-top-padding: var(--epods--space-inset-m);
 
-	--epods--dialog-large-bottom-padding: 1.8rem;
-	--epods--dialog-default-bottom-padding: 1.4rem;
-	--epods--dialog-compact-bottom-padding: 1.4rem;
-	--epods--dialog-mini-bottom-padding: 1.4rem;
+	--epods--dialog-large-bottom-padding: var(--epods--space-inset-m);
+	--epods--dialog-default-bottom-padding: var(--epods--space-inset-m);
+	--epods--dialog-compact-bottom-padding: var(--epods--space-inset-m);
+	--epods--dialog-mini-bottom-padding: var(--epods--space-inset-m);
 
 	/**
 	LEFT/RIGHT PADDING SIZE
 	*/
-	--epods--dialog-large-left-padding: 2.6rem;
-	--epods--dialog-default-left-padding: 2rem;
+	--epods--dialog-large-left-padding: 21px;
+	--epods--dialog-default-left-padding: 20px;
 	--epods--dialog-compact-left-padding: var(--epods--space-inset-m);
 	--epods--dialog-mini-left-padding: var(--epods--space-inset-m);
 
-	--epods--dialog-large-right-padding: 1.8rem;
-	--epods--dialog-default-right-padding: 1.8rem;
+	--epods--dialog-large-right-padding: 21px;
+	--epods--dialog-default-right-padding: 20px;
 	--epods--dialog-compact-right-padding: var(--epods--space-inset-m);
 	--epods--dialog-mini-right-padding: var(--epods--space-inset-m);
+
+	--epods--dialog-header-icon-size: var(--epods--icon-medium);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/**
 		MODAL SIZING
 		*/
-		--epods--dialog-large-size: 65rem;
-		--epods--dialog-default-size: 55rem;
-		--epods--dialog-compact-size: 55rem;
-		--epods--dialog-mini-size: 47rem;
+		--epods--dialog-large-size: 550px;
+		--epods--dialog-default-size: 550px;
+		--epods--dialog-compact-size: 550px;
+		--epods--dialog-mini-size: 470px;
+
+		--epods--dialog-header-compact-icon-size: var(--epods--icon-large);
+		--epods--dialog-header-default-icon-size: var(--epods--icon-large);
+
+		--epods--dialog-heading-large-font-size: var(--epods--font-size-h4);
+		--epods--dialog-heading-large-line-height: var(--epods--line-height-base-h4);
 
 		/**
 		TOP/BOTTOM PADDING SIZE
 		*/
-		--epods--dialog-large-top-padding: 2.2rem;
-
-		--epods--dialog-default-bottom-padding: 1.4rem;
-		--epods--dialog-compact-bottom-padding: 1.4rem;
-		--epods--dialog-mini-bottom-padding: 1.4rem;
+		--epods--dialog-default-top-padding: 22px;
 
 		/**
 		LEFT/RIGHT PADDING SIZE
 		*/
-		--epods--dialog-large-left-padding: 3rem;
-		--epods--dialog-default-left-padding: 2.2rem;
+		--epods--dialog-default-left-padding: 22px;
+		--epods--dialog-default-right-padding: 22px;
 
-		--epods--dialog-large-right-padding: 3rem;
-		--epods--dialog-default-right-padding: 2.2rem;
-	}
+		/**
+		LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--dialog-default-left-padding: 26px;
+		--epods--dialog-default-right-padding: 26px;
+		// --epods--dialog-header-icon-size: var(--epods--icon-large);
 
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dialog-large-size: 70rem;
-		--epods--dialog-default-size: 60rem;
-		--epods--dialog-compact-size: 60rem;
-		--epods--dialog-mini-size: 52rem;
+		--epods--dialog-header-icon-size: var(--epods--icon-medium);
 
 		/**
 		TOP/BOTTOM PADDING SIZE
 		*/
-		--epods--dialog-large-top-padding: 2.6rem;
+		--epods--dialog-large-top-padding: 20px;
+		--epods--dialog-default-top-padding: 20px;
+		--epods--dialog-compact-top-padding: var(--epods--space-inset-m);
+		--epods--dialog-mini-top-padding: var(--epods--space-inset-m);
 
-		--epods--dialog-default-bottom-padding: 1.8rem;
-		--epods--dialog-compact-bottom-padding: 1.8rem;
-		--epods--dialog-mini-bottom-padding: 1.8rem;
-
-		/**
-		LEFT/RIGHT PADDING SIZE
-		*/
-		--epods--dialog-large-left-padding: 3.4rem;
-		--epods--dialog-default-left-padding: 2.6rem;
-
-		--epods--dialog-large-right-padding: 3.4rem;
-		--epods--dialog-default-right-padding: 2.6rem;
+		--epods--dialog-large-bottom-padding: var(--epods--space-inset-m);
+		--epods--dialog-default-bottom-padding: var(--epods--space-inset-m);
+		--epods--dialog-compact-bottom-padding: var(--epods--space-inset-m);
+		--epods--dialog-mini-bottom-padding: var(--epods--space-inset-m);
 	}
 }

@@ -1,0 +1,14 @@
+/* Toolbar */
+[data-epo='epo-toolbar-#{$version}'],
+:root ::part(epo-toolbar-#{$version}) {
+	--epods--toolbar-mini-child-margin: 7px;
+	--epods--toolbar-compact-child-margin: 7px;
+	--epods--toolbar-default-child-margin: 11px;
+	--epods--toolbar-large-child-margin: 14px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--toolbar-compact-child-margin: 8px;
+		--epods--toolbar-default-child-margin: 11px;
+		--epods--toolbar-large-child-margin: 16px;
+	}
+}

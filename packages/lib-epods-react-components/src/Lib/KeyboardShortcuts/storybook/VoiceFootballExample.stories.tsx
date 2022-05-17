@@ -133,7 +133,6 @@ export const FootballExample = () => {
 		name: 'Sell to Club',
 		command: 'sell to :club',
 		callback: club => {
-			console.log('sell to club', activePlayerName);
 			if (!activePlayerName) {
 				return null;
 			}
@@ -244,10 +243,10 @@ export const FootballExample = () => {
 					display: 'grid',
 					gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
 					gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
-					gap: '2rem',
+					gap: '20px',
 					width: '100vw',
 					height: '100vh',
-					padding: '2rem',
+					padding: '20px',
 
 					gridAutoFlow: 'column',
 				}}
@@ -359,7 +358,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.passing / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -406,7 +405,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.finishing / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -445,7 +444,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.speed / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -492,7 +491,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.tackling / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -539,7 +538,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.teamwork / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -586,7 +585,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.technique / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>
@@ -633,7 +632,7 @@ export const FootballExample = () => {
 									<div
 										style={{
 											width: `${(players[activePlayerName].stats.stamina / 20) * 100}%`,
-											height: '1rem',
+											height: '10px',
 											backgroundColor: '#ddd',
 										}}
 									/>

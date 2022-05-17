@@ -1,7 +1,7 @@
 import React from 'react';
 import { ProgressBar, IPropTypes } from './ProgressBarDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import {  Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Progress-bar',
 	component: ProgressBar,
@@ -49,11 +49,12 @@ export const PlaygroundLite = ({ successValue = 100, size = 'large', showLabel =
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
+				width: '500px',
 			}}
 		>
 			<ProgressBar
 				{...args}
+				ariaLabel="Progressbar for Storybook"
 				size={size}
 				showLabel={showLabel}
 				successValue={successValue}

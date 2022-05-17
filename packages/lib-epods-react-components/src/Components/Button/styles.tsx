@@ -1,5 +1,5 @@
 import { ButtonProps } from '.';
-import { focusRing } from '../../Themes/base/focusRing';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
 const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
@@ -39,11 +39,11 @@ export const buttonBaseStyle = (_props: any) => {
 };
 
 export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
-
 	return props.size === 'compact'
 		? {
 			fontFamily: 'var(--epods--font-secondary-semibold)',
 			fontSize: 'var(--epods--button-compact-font-size)',
+			lineHeight: 'var(--epods--button-compact-line-height)',
 			fontWeight: 100,
 			paddingTop: 'var(--epods--button-compact-vertical-padding)', //'var(--epods--topBottom-space-button)',
 			paddingBottom: 'var(--epods--button-compact-vertical-padding)',
@@ -57,6 +57,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 			? {
 				fontFamily: 'var(--epods--font-secondary-semibold)',
 				fontSize: 'var(--epods--button-mini-font-size)',
+				lineHeight: 'var(--epods--button-mini-line-height)',
 				fontWeight: 100,
 				paddingTop: 'var(--epods--button-mini-vertical-padding)', //'var(--epods--topBottom-space-button)',
 				paddingBottom: 'var(--epods--button-mini-vertical-padding)',
@@ -70,6 +71,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 				? {
 					fontFamily: 'var(--epods--font-secondary-semibold)',
 					fontSize: 'var(--epods--button-large-font-size)',
+					lineHeight: 'var(--epods--button-large-line-height)',
 					fontWeight: 100,
 					paddingTop: 'var(--epods--button-large-vertical-padding)', //'var(--epods--topBottom-space-button)',
 					paddingBottom: 'var(--epods--button-large-vertical-padding)',
@@ -82,6 +84,7 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 				: {
 					fontFamily: 'var(--epods--font-secondary-semibold)',
 					fontSize: 'var(--epods--button-default-font-size)',
+					lineHeight: 'var(--epods--button-default-line-height)',
 					fontWeight: 100,
 					paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
 					paddingBottom: 'var(--epods--button-default-vertical-padding)',
@@ -99,16 +102,16 @@ export const shapes = (props: any) => {
 	return _shape === 'default'
 		? { ...borderRadius('0') } // TODO: review 3.0
 		: _shape === 'pill'
-		? { ...borderRadius('1.8rem') }
-		: _shape === 'round'
-		? { ...borderRadius('var(--epods--border-radius)') }
-		: _shape === 'square'
-		? { ...borderRadius('0rem') }
-		: _shape === 'last'
-		? { ...getshapeComplex('0rem', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0rem') }
-		: _shape === 'first'
-		? { ...getshapeComplex('var(--epods--border-radius)', '0rem', '0rem', 'var(--epods--border-radius)') }
-		: { ...borderRadius('var(--epods--border-radius)') };
+			? { ...borderRadius('18px') }
+			: _shape === 'round'
+				? { ...borderRadius('var(--epods--border-radius)') }
+				: _shape === 'square'
+					? { ...borderRadius('0px') }
+					: _shape === 'last'
+						? { ...getshapeComplex('0px', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0px') }
+						: _shape === 'first'
+							? { ...getshapeComplex('var(--epods--border-radius)', '0px', '0px', 'var(--epods--border-radius)') }
+							: { ...borderRadius('var(--epods--border-radius)') };
 };
 
 export const buttonKinds = (
@@ -135,13 +138,11 @@ export const buttonKinds = (
 								? buttonThemePhantomToggle(props, isSelected)
 								: _theme === 'minimal'
 									? buttonThemeMinimal(props, isSelected)
-									: _theme === 'bluebrand'
-										? buttonThemeBluebrand(props, isSelected)
-										: _theme === 'outline'
-											? buttonThemeOutline(props, isSelected)
-											: _theme === 'tab'
-												? buttonThemeTab(props, isSelected)
-												: buttonThemePrimary(props, isSelected);
+									: _theme === 'outline'
+										? buttonThemeOutline(props, isSelected)
+										: _theme === 'tab'
+											? buttonThemeTab(props, isSelected)
+											: buttonThemePrimary(props, isSelected);
 };
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
@@ -156,8 +157,8 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-primary-disabled)'
 				: props.isSelected || isSelected
-				? 'var(--epods--color-bg-primary-active)'
-				: 'var(--epods--color-bg-primary-hover)',
+					? 'var(--epods--color-bg-primary-active)'
+					: 'var(--epods--color-bg-primary-hover)',
 			// Note: we need to override the styles on the css framework
 			textDecoration: 'none !important',
 		},
@@ -171,8 +172,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			// has aria-disabled, it will be overriden by button:hover styles
 			// as it has more specificity
 			// :hover:not([aria-disabled="true"]) doesn't seem to work either
-			backgroundColor: 'var(--epods--color-bg-primary-disabled) !important', // TODO: review v3.0 ask Joao
-			//backgroundColor: 'var(--epods--color-bg-primary-disabled)',
+			backgroundColor: 'var(--epods--color-bg-primary-disabled)',
 			color: 'var(--epods--color-text-button)',
 			fill: 'var(--epods--color-text-button)',
 			cursor: 'default',
@@ -187,7 +187,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
-		props.isSelected || isSelected
+			props.isSelected || isSelected
 				? 'var(--epods--color-bg-secondary-active)'
 				: 'var(--epods--color-bg-secondary)',
 		color:
@@ -198,18 +198,14 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 			props.isSelected || isSelected
 				? 'var(--epods--color-text-button-secondary-active)'
 				: 'var(--epods--color-text-button-secondary)',
-		
-		...borderColor('var(--epods--color-bluegrey-500)'), // TODO: review 3.0 use variables
-		...borderWidth('0.1rem'),
+
+		...borderColor('var(--epods--color-border)'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 
 		':hover': {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-secondary-disabled)'
-				: props.isSelected || isSelected
-				/* 	? 'var(--epods--color-grey-400)'
-					: 'var(--epods--color-grey-200)', */
-				? 'var(--epods--color-bg-secondary-active)'
 				: 'var(--epods--color-bg-secondary-hover)',
 			// Note: we need to override the styles on the css framework
 			textDecoration: 'none !important',
@@ -224,6 +220,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 				: 'var(--epods--color-text-button-secondary-active)',
 		},
 		':disabled': {
+			...borderColor('var(--epods--color-border-light)'),
 			backgroundColor: 'var(--epods--color-bg-secondary-disabled)',
 			color: 'var(--epods--color-text-button-secondary-disabled)',
 			fill: 'var(--epods--color-text-button-secondary-disabled)',
@@ -241,14 +238,8 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		/* ...borderColor('var(--epods--color-bluegrey-500)'),
-		...borderWidth('0.1rem'),
-		...borderStyle('solid'),
-		backgroundColor:
-			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-600)', */
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected
@@ -264,7 +255,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 				: 'var(--epods--color-text-button-tertiary)',
 
 		'button:first-child': {
-			borderLeft: '0.1rem',
+			borderLeft: '1px',
 		},
 		':hover': {
 			color: props.disabled
@@ -276,10 +267,8 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-tertiary-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-bluegrey-100)'
-					: 'var(--epods--color-bluegrey-50)', */
-				? 'var(--epods--color-bg-tertiary-active)'
-				: 'var(--epods--color-bg-tertiary-hover)',
+					? 'var(--epods--color-bg-tertiary-active)'
+					: 'var(--epods--color-bg-tertiary-hover)',
 			// Note: we need to override the styles on the css framework
 			textDecoration: 'none !important',
 		},
@@ -289,17 +278,19 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			backgroundColor: 'var(--epods--color-bg-tertiary-active)',
 		},
 		':disabled': {
+			...borderColor('var(--epods--color-border-light)'),
 			backgroundColor: 'var(--epods--color-bg-tertiary-disabled)',
 			color: 'var(--epods--color-text-button-tertiary-disabled)',
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			cursor: 'default',
 		},
-		':focus': focusRing,
+		':focus': {
+			...focusRingNoGap,
+			...borderColor('transparent !important'),
+		},
 		':visited': {
 			color:
 				props.isSelected || isSelected
-					/* ? 'var(--epods--color-bluegrey-700)'
-					: 'var(--epods--color-bluegrey-600)', */
 					? 'var(--epods--color-text-button-tertiary-active)'
 					: 'var(--epods--color-text-button-tertiary)',
 		},
@@ -311,8 +302,6 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 		...borderColor('transparent'),
 		...borderWidth('1px'),
 		...borderStyle('solid'),
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-600)', */
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-bg-tertiary-active)' : 'transparent',
 		color:
 			props.isSelected || isSelected
@@ -336,10 +325,8 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-tertiary-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-bluegrey-100)'
-					: 'var(--epods--color-bluegrey-50)', */
-				? 'var(--epods--color-bg-tertiary-active)'
-				: 'var(--epods--color-bg-tertiary-hover)',
+					? 'var(--epods--color-bg-tertiary-active)'
+					: 'var(--epods--color-bg-tertiary-hover)',
 			// Note: we need to override the styles on the css framework
 			textDecoration: 'none !important',
 		},
@@ -366,12 +353,8 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 
 const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		//fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
-		...borderColor('var(--epods--color-bluegrey-100)'), */
 		backgroundColor:
-			props.isSelected || isSelected ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-toggle)',
+			props.isSelected || isSelected ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
 		color:
 			props.isSelected || isSelected
 				? 'var(--epods--color-text-button-toggle-active)'
@@ -381,28 +364,24 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 				? 'var(--epods--color-text-button-toggle-active)'
 				: 'var(--epods--color-text-button-tertiary)',
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		':hover': {
 			color: props.disabled
 				? 'var(--epods--color-text-button-tertiary-disabled)'
 				: props.isSelected
-				? 'var(--epods--color-text-button-toggle-active)'
-				: 'var(--epods--color-text-button-toggle-hover)',
+					? 'var(--epods--color-text-button-toggle-active)'
+					: 'var(--epods--color-text-button-toggle-hover)',
 			fill: props.disabled
 				? 'var(--epods--color-text-button-tertiary-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-blue-a-700)'
-					: 'var(--epods--color-bluegrey-700)', */
-				? 'var(--epods--color-text-button-toggle-active)'
-				: 'var(--epods--color-text-button-toggle-hover)',
+					? 'var(--epods--color-text-button-toggle-active)'
+					: 'var(--epods--color-text-button-toggle-hover)',
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-toggle-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-blue-50)'
-					: 'var(--epods--color-bluegrey-100)', */
-				? 'var(--epods--color-bg-toggle-active)'
-				: 'var(--epods--color-bg-toggle-hover)',
+					? 'var(--epods--color-bg-toggle-active)'
+					: 'var(--epods--color-bg-toggle-hover)',
 		},
 		':active': {
 			color: 'var(--epods--color-text-button-toggle-active)',
@@ -410,6 +389,7 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 			backgroundColor: 'var(--epods--color-bg-toggle-active)',
 		},
 		':disabled': {
+			...borderColor('var(--epods--color-border-light)'),
 			cursor: 'default',
 			color: 'var(--epods--color-text-button-tertiary-disabled)',
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
@@ -421,9 +401,6 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 
 const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 	return {
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		//fontSize: 'max(var(--epods--font-size-p), 16px)', */
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-bg-toggle-active)' : 'transparent',
 		color:
 			props.isSelected || isSelected
@@ -441,22 +418,18 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 			color: props.disabled
 				? 'var(--epods--color-text-button-tertiary-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-blue-a-700)'
-					: 'var(--epods--color-bluegrey-700)', */
-				? 'var(--epods--color-text-button-toggle-active)'
-				: 'var(--epods--color-text-button-toggle-hover)',
+					? 'var(--epods--color-text-button-toggle-active)'
+					: 'var(--epods--color-text-button-toggle-hover)',
 			fill: props.disabled
 				? 'var(--epods--color-text-button-tertiary-disabled)'
 				: props.isSelected
-				? 'var(--epods--color-text-button-toggle-active)'
-				: 'var(--epods--color-text-button-toggle-hover)',
+					? 'var(--epods--color-text-button-toggle-active)'
+					: 'var(--epods--color-text-button-toggle-hover)',
 			backgroundColor: props.disabled
 				? 'var(--epods--color-bg-toggle-disabled)'
 				: props.isSelected
-					/* ? 'var(--epods--color-blue-50)'
-					: 'var(--epods--color-bluegrey-100)', */
-				? 'var(--epods--color-bg-toggle-active)'
-				: 'var(--epods--color-bg-toggle-hover)',
+					? 'var(--epods--color-bg-toggle-active)'
+					: 'var(--epods--color-bg-toggle-hover)',
 		},
 		':active': {
 			color: 'var(--epods--color-text-button-toggle-active)',
@@ -475,58 +448,44 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 
 const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: 'transparent',
-		/* color: 'var(--epods--color-progress-steps)',
-		':hover': {
-			color: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'transparent', */
-		color: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
-		fill: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
+		backgroundColor:
+			props.isSelected || isSelected ? 'var(--epods--color-bg-visited)' : 'transparent',
+		color: 'inherit',
+		/* props.isSelected || isSelected
+			? 'var(--epods--color-text-button-tertiary-active)'
+			: 'var(--epods--color-text-button-tertiary)', */
+		fill: 'inherit',
+		/* props.isSelected || isSelected
+			? 'var(--epods--color-text-button-tertiary-active)'
+			: 'var(--epods--color-text-button-tertiary)', */
 
 		':hover': {
-			color: 'var(--epods--color-progress-steps)',
-			fill: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+			color: props.disabled
+				? 'var(--epods--color-text-disabled)'
+				: 'var(--epods--color-text-ds-dark)',
+			fill: props.disabled
+				? 'var(--epods--color-text-disabled)'
+				: 'var(--epods--color-text-ds-dark)',
+			backgroundColor: props.disabled
+				? 'transparent'
+				: props.isSelected
+					? 'var(--epods--color-bg-visited)'
+					: 'transparent',
+			textDecoration: 'none !important',
+			// color: 'var(--epods--color-progress-steps)',
+			// fill: 'var(--epods--color-progress-steps)',
+			// backgroundColor: 'var(--epods--color-bg-secondary-hover)',
 		},
 		':active': {
-			color: 'var(--epods--color-progress-steps)',
-			fill: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'transparent',
+			color: 'inherit',
+			fill: 'inherit',
+			backgroundColor: 'var(--epods--color-bg-visited)',
 		},
 		':disabled': {
 			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			fill: 'var(--epods--color-btn-link-disabled)',
+			color: 'var(--epods--color-text-disabled)',
+			fill: 'var(--epods--color-text-disabled)',
 			backgroundColor: 'transparent',
-		},
-		':focus': focusRing,
-	};
-};
-
-const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
-	return {
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)', */
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-dark)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
-		fill: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
-		':hover': {
-			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
-			fill: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
-			backgroundColor:
-				props.isSelected || isSelected
-					? 'var(--epods--color-brand-grey-hover)'
-					: 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			color: 'white',
-			fill: 'white',
-			backgroundColor: '#3a5362', // Review those colours
-		},
-		':disabled': {
-			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			fill: 'var(--epods--color-btn-link-disabled)',
 		},
 		':focus': focusRing,
 	};
@@ -534,18 +493,18 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		...borderColor('var(--epods--color-border)'),
 		...borderRadius('0'),
-		marginRight: '0rem',
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
+		marginRight: '0px',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-border-active)' : 'white',
 		zIndex: props.isSelected || isSelected ? 1 : 0,
 		':hover': {
 			backgroundColor: 'var(--epods--color-border)',
 		},
 		':active': {
-			backgroundColor: 'var(--epods--color-btn-outline-active)',
+			backgroundColor: 'var(--epods--color-border-active)',
 		},
 		':disabled': {
 			cursor: 'default',
@@ -560,21 +519,24 @@ const buttonThemeOutline = (props: any, isSelected: boolean) => {
 
 const buttonThemeTab = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: 'white',
-		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
-		fill: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
+		backgroundColor: 'transparent',
+		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--color-text-tab)',
+		fill: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--color-text-tab)',
 		':hover': {
-			color: 'var(--epods--tab-color-hover)',
-			fill: 'var(--epods--tab-color-hover)',
+			color: 'var(--epods--color-text-tab-hover)',
+			fill: 'var(--epods--color-text-tab-hover)',
+			backgroundColor: 'transparent',
 		},
 		':active': {
-			color: 'var(--epods--tab-color-active)',
-			fill: 'var(--epods--tab-color-active)',
+			color: 'var(--epods--color-text-primary-action)',
+			fill: 'var(--epods--color-text-primary-action)',
+			backgroundColor: 'transparent',
 		},
 		':disabled': {
 			cursor: 'default',
-			color: 'var(--epods--tab-color-disabled)',
-			fill: 'var(--epods--tab-color-disabled)',
+			color: 'var(--epods--color-text-tab-disabled)',
+			fill: 'var(--epods--color-text-tab-disabled)',
+			backgroundColor: 'transparent',
 		},
 		':focus': focusRing,
 	};
@@ -609,7 +571,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		':focus': {
 			outlineColor: 'var(--epods--color-header-navigation-focus)',
 			outlineStyle: 'solid',
-			outlineWidth: '0.2rem',
+			outlineWidth: '2px',
 		},
 	};
 };

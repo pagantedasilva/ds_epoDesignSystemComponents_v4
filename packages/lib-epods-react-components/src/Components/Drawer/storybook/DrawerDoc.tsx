@@ -45,6 +45,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Defines the size of the component
 	 */
 	size?: 'default' | 'full' | 'auto';
+	mountNode?: HTMLElement;
 }
 
 export const Drawer: FC<IPropTypes> = props => {

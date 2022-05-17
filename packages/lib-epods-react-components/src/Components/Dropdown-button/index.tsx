@@ -1,7 +1,9 @@
 import React from 'react';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 import { View } from './view';
 
-export const DropdownButton = (props: IDummyProps) => {
-	return <View {...props} />;
-};
+export type DropdownButtonProps = ISmartProps;
+
+export const DropdownButton = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});

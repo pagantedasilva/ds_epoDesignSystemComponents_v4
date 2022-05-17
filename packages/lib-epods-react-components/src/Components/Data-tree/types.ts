@@ -96,7 +96,11 @@ interface ColReorderParams {
 }
 
 // // Dummy and Smart shared props
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	stripped?: boolean;
+	bordered?: boolean;
+	size?: 'mini' | 'compact' | 'default' | 'large';
+}
 
 export interface ISharedExternalProps {
 	/**
@@ -340,6 +344,10 @@ export interface ISharedExternalProps {
 	 * Unique identifier for test purposes.
 	 */
 	testId?: string;
+	/**
+	 * Align content into Datatree cells
+	 */
+	verticalCellAligment?: 'top' | 'middle' | 'bottom';
 } // = DataTreeProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;

@@ -57,7 +57,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
 		if (localRef) {
-			localRef.handleClickOutside = function(event: MouseEvent) {
+			localRef.handleTouchOutside = (event: TouchEvent) => {
+				const target = event.composedPath()[0];
+
+				if (containsNode(localRef.dropdown.current, target as HTMLElement)) return;
+
+				if (!containsNode(localRef.anchor.current, target as HTMLElement)) {
+					/**
+					 * There is no need to reset the input value 
+					 * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187 
+					 * */
+					localRef.props.onClose();
+				}
+			};
+
+			localRef.handleClickOutside = function (event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (localRef.justSelected) {
 					localRef.justSelected = false;
@@ -75,14 +89,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [combinedRef]);
 
-	const elementBefore = (props: any, option: any, item: any) => {
-		if (props.itemBefore) {
-			if (props.preset == 'multi') {
+	const elementBefore = (_props: any, option: any, item: any) => {
+		if (_props.itemBefore) {
+			if (_props.preset == 'multi') {
 				return item == 'selected'
 					? presets(option).multi.itemBefore.selected
 					: presets(option).multi.itemBefore.default;
 			}
-			return item == 'selected' ? props.itemBefore.selected : props.itemBefore.default;
+			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
 		}
 	};
 
@@ -96,7 +110,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
+				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one
@@ -112,28 +126,30 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
-			<SelectComponent
-				{...props}
-				ref={combinedRef}
-				valueComponent={props.multi ? MultiValue : SingleValue}
-				error={error}
-				onBlurResetsInput={false}
-				backspaceRemoves={backspaceRemoves}
-				getOptionLabel={getOptionLabel || getLabel}
-				labelKey={labelKey}
-				valueKey={valueKey}
-				disabled={props.disabled || props.readOnly}
-				onOpen={() => {
-					setIsExpanded(true);
-					props.onOpen && props.onOpen();
-				}}
-				onClose={() => {
-					setIsExpanded(false);
-					props.onClose && props.onClose();
-				}}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
-			/>
-			<span ref={mountNodeRef}></span>
+			<div>
+				<SelectComponent
+					{...props}
+					ref={combinedRef}
+					valueComponent={props.multi ? MultiValue : SingleValue}
+					error={error}
+					onBlurResetsInput={false}
+					backspaceRemoves={backspaceRemoves}
+					getOptionLabel={getOptionLabel || getLabel}
+					labelKey={labelKey}
+					valueKey={valueKey}
+					disabled={props.disabled || props.readOnly}
+					onOpen={() => {
+						setIsExpanded(true);
+						props.onOpen && props.onOpen();
+					}}
+					onClose={() => {
+						setIsExpanded(false);
+						props.onClose && props.onClose();
+					}}
+					overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+				/>
+				<span ref={mountNodeRef}></span>
+			</div>
 		</LocaleProvider>
 	);
 });

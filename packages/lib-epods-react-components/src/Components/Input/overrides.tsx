@@ -16,7 +16,7 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
-import { CloseIcon } from '../../Utilities/utils/Theming';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
@@ -66,7 +66,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
-					color: 'inherit'
+					color: 'inherit',
 				};
 			},
 		},
@@ -79,7 +79,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputColorStyle($theme, props),
 					color: 'inherit',
 					backgroundColor: 'transparent',
-					//color: 'var(--epods--color-text-primary)', //TODO: review v3.0
 				};
 			},
 			props: {
@@ -103,14 +102,14 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} />,
+			}: any) => <CloseIconComponent {...args} />,
 		},
 		MaskToggleButton: {
 			component: (args: any) => {
 				return (
 					<Tooltip content="Show password">
 						<span>
-							<Button {...args} theme="minimal" aria-label="Show password" />
+							<Button {...args} theme="tertiary-phantom" aria-label="Show password" />
 						</span>
 					</Tooltip>
 				);
@@ -118,32 +117,26 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: () => {
 				return {
 					// Todo: not working :(
-					paddingLeft: '0.9rem',
-					paddingRight: '0.9rem',
+					paddingLeft: '9px',
+					paddingRight: '9px',
 					':focus': focusRing,
 				};
 			},
 		},
 		MaskToggleShowIcon: {
-			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
+			component: (props: any) => (
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
+			),
 		},
 		MaskToggleHideIcon: {
-			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
+			component: (props: any) => (
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
+			),
 		},
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					/* ':before': {   // TODO: review v3.0 // TODO: use the same clear icon as other components
-						content: "'close' !important",
-						fontFamily: 'Material Icons',
-						display: 'block',
-						position: 'absolute' as any,
-						zIndex: 1,
-						//TODO: change hex colors for color palette variables
-						color: 'var(--epods--color-text-primary)',
-						fontSize: '1.8rem',
-					}, */
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 		},

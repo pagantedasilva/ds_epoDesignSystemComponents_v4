@@ -15,7 +15,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [, theme] = useStyletron();
 
 	return (
-		<div>
+		<div className={props.className}
+			data-epo={`epo-checkbox-${meta.version}`}
+			{...{ part: `epo-checkbox-${meta.version}` }} >
 			<Checkbox
 				{...rest}
 				ref={ref}
@@ -24,22 +26,25 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				overrides={
 					overrides
 						? mergeOverrides(
-								customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
-								overrides as any,
-						  )
+							customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
+							overrides as any,
+						)
 						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
 				}
 			/>
-			{props.description && (
-				<CheckboxDescription
-					data-epo={`epo-checkbox-${meta.version}`}
-					part={`epo-checkbox-${meta.version}`}
-					disabled={props.disabled ? 'disabled' : undefined}
-					labelplacement={props.labelPlacement}
-				>
-					{props.description}
-				</CheckboxDescription>
-			)}
-		</div>
+			{
+				props.description && (
+					<CheckboxDescription
+						data-epo={`epo-checkbox-${meta.version}`}
+						part={`epo-checkbox-${meta.version}`}
+						disabled={props.disabled ? 'disabled' : undefined}
+						labelplacement={props.labelPlacement}
+						size={props.size}
+					>
+						{props.description}
+					</CheckboxDescription>
+				)
+			}
+		</div >
 	);
 });

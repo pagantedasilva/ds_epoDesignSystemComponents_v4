@@ -4,7 +4,10 @@ import { IHandlers } from '../Header/types';
 type TProcedure = {
 	color: string;
 	backgroundColor: string;
-	borderColor: string;
+	borderTopColor: string;
+	borderBottomColor: string;
+	borderRightColor: string;
+	borderLeftColor: string;
 };
 
 type TLanguage = {
@@ -12,11 +15,32 @@ type TLanguage = {
 	backgroundColor: string;
 };
 
-export type TPhaseColors = Record<string, { code: string; label: string; color: string; backgroundColor: string }>;
+export type TPhaseColors = Record<
+	string,
+	{
+		code: string;
+		label: string;
+		color: string;
+		backgroundColor: string;
+		borderTopWidth: string;
+		borderRightWidth: string;
+		borderBottomWidth: string;
+		borderLeftWidth: string;
+		borderTopStyle?: string;
+		borderRightStyle?: string;
+		borderBottomStyle?: string;
+		borderLeftStyle?: string;
+		borderTopColor?: string;
+		borderRightColor?: string;
+		borderBottomColor?: string;
+		borderLeftColor?: string;
+	}
+>;
 export type TProcedureLanguageColors = Record<
 	string,
 	{ id: string; label: string; procedure: TProcedure; language: TLanguage }
 >;
+
 export type TPhaseTypes =
 	| 'search'
 	| 'examination'
@@ -25,7 +49,9 @@ export type TPhaseTypes =
 	| 'post grand'
 	| 'intake'
 	| 'receiving section office'
+	| 'default'
 	| 'undefined';
+
 export type TContextMenuItems = {
 	label: string;
 	iconBefore?: string;
@@ -33,6 +59,25 @@ export type TContextMenuItems = {
 	disabled?: boolean;
 	href?: string;
 };
+
+export type TProcedureTypes =
+	| 'PCT'
+	| 'EP'
+	| 'NS_BO'
+	| 'NS_FA'
+	| 'NS_FS'
+	| 'NS_GO'
+	| 'NS_RO'
+	| 'NS_CO'
+	| 'NS_IO'
+	| 'NS_MO'
+	| 'NS_SN'
+	| 'NS_LT'
+	| 'NS_NO'
+	| 'NS_TO'
+	| 'NS_default';
+
+export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber'
 
 export interface ISharedOwnProps {
 	/**
@@ -55,11 +100,35 @@ export interface ISharedOwnProps {
 	 * React Node of the context menu
 	 */
 	contextMenu?: React.ReactNode;
+	/**
+	 * Procedure type
+	 */
+	procedureType: TProcedureTypes;
+	/**
+	 * Callback called when application number is called
+	 */
+	applicationNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Callback called when dossier number is called
+	 */
+	dossierNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Used for phase data-attributes
+	 */
+	phaseProps?: any;
+	/**
+	 * Used for dossier data-attributes
+	 */
+	dossierNumberProps?: any;
+	/**
+	 * Used for language data-attributes
+	 */
+	languageProps?: any;
 }
 
 type ISharedExternalProps = {};
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;

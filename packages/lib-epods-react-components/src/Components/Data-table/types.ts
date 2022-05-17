@@ -143,12 +143,12 @@ export interface ISmartState {}
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	stripped?: boolean;
-	greyHeader?: boolean;
+	bordered?: boolean;
 	columns?: { field: string; header: string }[] | undefined;
 	hideColumns?: 'header' | 'footer';
 	children?: any;
+	size?: 'mini' | 'compact' | 'default' | 'large';
 	justifyCenterHeader?: boolean;
-	size?: string;
 }
 
 export interface ISharedExternalProps {
@@ -517,6 +517,10 @@ export interface ISharedExternalProps {
 	 *
 	 */
 	forwardedRef?: any;
+	/**
+	 * 
+	 */
+	verticalCellAligment?: 'top' | 'middle' | 'bottom'
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;

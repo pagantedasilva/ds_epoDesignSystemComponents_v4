@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
-import { PanelFooter, StatefulPanel, Panel } from '..';
-import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { PanelFooter, Panel, PanelProps, StatefulPanel } from '..';
 import { Button } from '../../Button';
-import { Checkbox } from '../../Checkbox';
-import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { Panel as _Panel, IPropTypes } from './PanelDoc';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { PanelState } from 'baseui/accordion';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Information/Panel',
-	component: Notification,
+	component: StatefulPanel,
 	argTypes: {
 		title: { table: { category: 'Content' }, defaultValue: 'Panel header ' },
-		headerEllipsis: { table: { category: 'Content', disable: true }, type: 'boolean', defaultValue: 'Panel header ' },
+		headerEllipsis: {
+			table: { category: 'Content', disable: true },
+			type: 'boolean',
+			defaultValue: 'Panel header ',
+		},
 		children: { table: { disable: true } },
 		//action: { table: { category: 'Content' } },
 		//onAction: { table: { category: 'Content' } },
@@ -25,7 +24,7 @@ export default {
 		onKeyDown: { table: { disable: true } },
 		disabled: { table: { disable: true } },
 		expanded: { table: { disable: true } },
-		withoutContainer: { table: { disable: true } },
+		accordionList: { table: { disable: true } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		'header-props': { table: { disable: true } },
@@ -51,9 +50,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
@@ -68,59 +65,22 @@ export const PlaygroundLite = ({
 	onClick,
 	onKeyDown,
 	...args
-}: IPropTypes) => {
-	const [status, setStatus] = React.useState(true);
-	const [detail, showDetail] = useState(false);
-	const myref = React.createRef();
-	const handleClick = (e: Event & KeyboardEvent) => {
-		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
-		if (e.type == 'keydown') {
-			if (code == ' ' || code == 'Enter') {
-				setStatus(!status);
-			}
-		} else {
-			setStatus(!status);
-		}
-	};
+}: PanelProps) => {
 
 	return (
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
-				height: '25rem',
+				width: '500px',
+				height: '250px',
 			}}
 		>
-			<Panel
-				ref={myref}
+			<StatefulPanel
 				{...args}
 				title={title}
-				expanded={status}
-				onClick={(e: any) => handleClick(e)}
-				onKeyDown={(e: any) => handleClick(e)}
 			>
-				<p>
-					Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
-					scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id,
-					lobortis in mauris.
-				</p>
-				<div className={detail ? 'd-block' : 'd-none'}>
-					<p style={{ background: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
-						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
-						nisl. Maecenas aliquet mauris ut tempus.
-					</p>
-				</div>
-				<PanelFooter>
-					<div>
-						<Link as="button" onClick={() => showDetail(!detail)}>
-							{detail ? 'Hide' : 'Show'} detail
-						</Link>
-					</div>
-					<div className="d-flex align-items-center">
-						<Button onClick={(e: any) => handleClick(e)}>Close</Button>
-					</div>
-				</PanelFooter>
-			</Panel>
+				<PlaceholderComponent className="mt-0 mb-0" />
+			</StatefulPanel>
 		</div>
 	);
 };

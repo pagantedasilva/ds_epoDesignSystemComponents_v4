@@ -17,16 +17,16 @@ while read line; do
 	then
 
 		cp -r ./_Component ./$name
-		sed -i "s/##ICON##/$name/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/##SVG##/$svg/g" ./$name/index.tsx || echo error: $name
+		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/index.tsx || echo error: $name
+		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/index.tsx || echo error: $name
 		echo "import { $name } from './$name'" >> Data.tsx
 
-		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from \'./$name\'', }, }," > Data.tmp
+		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from '@epo/epods-react-components/lib/Icons/$name', }, }," >> Data.tmp
 		echo "'src/Icons/$name/index.tsx'," >> rollup.barrel.icons.ts
 	fi
 
 done < $file
 
 echo "], };" >> rollup.barrel.icons.ts
-echo "];" > Data.tmp
+echo "];" >> Data.tmp
 cat Data.tmp >> Data.tsx

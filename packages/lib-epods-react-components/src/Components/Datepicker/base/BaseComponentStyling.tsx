@@ -1,27 +1,27 @@
 import {
-	DatepickerMothSelectorOption,
+	DatepickerMonthSelectorOption,
 	DatepickerSpacingGlobal,
 	DatepickerSpacingMonthSelector,
 	DatepickerSpacingWeek,
 	DayStyles,
 	WeekdayHeaderStyles,
-} from '../styles';
+} from '../../Calendar-base/styles';
 import * as meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
-import { CloseIcon } from '../../../Utilities/utils/Theming';
+import { CloseIconComponent } from '../../../Utilities/utils/Theming';
 
 const monthButtonsStyling = {
 	backgroundColor: 'transparent',
 	fill: 'var(--epods--color-text-primary)',
-	fontSize: '1.8rem',
-	width: '2.0rem',
-	height: '2.0rem',
+	fontSize: '18px',
+	width: '20px',
+	height: '20px',
 	':focus': {
 		outline: 'none !important',
 		border: 'none !important',
-		boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+		boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 	},
 };
 
@@ -45,11 +45,11 @@ export const BaseComponentStyling = (props: any) => ({
 	MonthYearSelectButton: {
 		style: ({ $theme }: any) => {
 			return {
-				height: '2.6rem',
+				height: '26px',
 				...borderRadius('var(--epods--border-radius)'),
 				':focus': {
 					outline: '0',
-					boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+					boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 				},
 			};
 		},
@@ -60,11 +60,11 @@ export const BaseComponentStyling = (props: any) => ({
 				List: {
 					style: () => ({
 						...borderRadius('var(--epods--border-radius)'),
-						backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+						backgroundColor: 'var(--epods--color-bg-third-elevation)',
 					}),
 				},
 				Option: {
-					style: () => DatepickerMothSelectorOption,
+					style: () => DatepickerMonthSelectorOption,
 				},
 			},
 		},
@@ -76,8 +76,8 @@ export const BaseComponentStyling = (props: any) => ({
 		style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 	},
 	Day: {
-		style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
-			return DayStyles({ $theme, $isHighlighted, $selected, $isHovered });
+		style: (props: any) => {
+			return DayStyles(props);
 		},
 	},
 	NextButton: {
@@ -89,6 +89,11 @@ export const BaseComponentStyling = (props: any) => ({
 	Input: {
 		props: {
 			overrides: {
+				Input: {
+					style: () => {
+						return { color: 'var(--epods--color-text-primary)' };
+					},
+				},
 				ClearIcon: {
 					component: ({
 						$isFocused,
@@ -100,7 +105,7 @@ export const BaseComponentStyling = (props: any) => ({
 						$required,
 						$adjoined,
 						...args
-					}: any) => <CloseIcon {...args} />,
+					}: any) => <CloseIconComponent {...args} />,
 				},
 			},
 		},

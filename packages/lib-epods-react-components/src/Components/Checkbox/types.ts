@@ -8,6 +8,7 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 // Custom props shared between smart and dummy
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 export interface ISharedOwnProps {
 	/**
 	 * Defines custom icon to replace the check box
@@ -21,6 +22,10 @@ export interface ISharedOwnProps {
 	 * A description below the label
 	 */
 	description?: ReactNode;
+	/**
+	 * Sizes of the checkbox
+	 */
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy
@@ -29,14 +34,14 @@ type ISharedExternalProps = CheckboxProps;
 export type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>;
+	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>;
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartProps = Omit<ISmartCustomProps & ISharedExternalProps, 'enterKeyHint'>;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component

@@ -6,8 +6,10 @@
 @import '../../sizing/sass/main.scss';
 @import '../../theme-light/sass/main.scss';
 @import '../../theme-dark/sass/main.scss';
-@import '../../typography/sass/main.scss';
+@import '../../typography-contents/sass/main.scss';
 .epods-drupal-doc {
     @import '../../grid/sass/main.scss';
     @import '../../utilities/sass/main.scss';
+    @import '../../fontface-epoicons/sass/main.scss';
+    @import '../../iconography/sass/main.scss';
 }

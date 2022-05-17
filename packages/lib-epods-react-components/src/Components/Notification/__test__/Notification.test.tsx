@@ -30,7 +30,7 @@ describe('Notification component', () => {
 		expect(screen.getByText(link.text)).toBeInTheDocument();
 	});
 
-	test('is text max length of 200 characters', () => {
+	test('has text max length of 200 characters', () => {
 		const longText =
 			'01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012hundredOVERFLOW';
 		const NotificationWithTheme = wrappedWithTheme(
@@ -47,7 +47,7 @@ describe('Notification component', () => {
 		expect(screen.queryByText(longText)).not.toBeInTheDocument();
 	});
 
-	test('is autohide', async () => {
+	test('has autohide', async () => {
 		jest.setTimeout(1000);
 		const NotificationWithTheme = wrappedWithTheme(
 			<Notification

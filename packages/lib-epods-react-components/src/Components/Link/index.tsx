@@ -1,16 +1,15 @@
-import React from 'react';
+import React, { ForwardRefRenderFunction } from 'react';
 import { ISmartProps } from './types';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, wrapperStyle } from './styles';
 import { MIcon } from '../Icon';
-import { styled, useStyletron } from '../../Themes';
+import { useStyletron } from '../../Themes';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
-export type LinkProps = ISmartProps & any;
+export type LinkProps = ISmartProps;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
@@ -27,20 +26,23 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
 			size={size}
+			className={`${css(wrapperStyle())} ${props.className}`}
 		>
-			{props.iconBefore && (
+			{(props.iconBefore && typeof props.iconBefore == "string") && (
 				<MIcon
-					icon={props.iconBefore}
+					icon={props.iconBefore as string}
 					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
 				/>
 			)}
+			{(props.iconBefore && typeof props.iconBefore !== "string") && props.iconBefore}
 			{props.children}
-			{props.iconAfter && (
+			{/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
+			{(props.iconAfter && typeof props.iconAfter === "string") && (
 				<MIcon
-					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
+					icon={props.iconAfter}
 					size={size}
 					className={css({
 						...iconAfterStyles(props, theme),
@@ -50,12 +52,18 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 					focusable={false}
 				/>
 			)}
+			{(props.iconAfter && typeof props.iconAfter !== "string") && props.iconAfter}
 		</Component>
 	);
 };
 
-export const Link = React.forwardRef((props: ISmartProps & { as?: any }, ref: any) => (
+export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, ISmartProps & { as?: any }> = (
+	props: ISmartProps & { as?: any },
+	ref,
+) => (
 	<_Link {...props} root-ref={ref}>
 		{props.children}
 	</_Link>
-));
+);
+
+export const Link = React.forwardRef(FunctionalRenderedLink);

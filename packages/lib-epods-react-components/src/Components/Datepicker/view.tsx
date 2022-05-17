@@ -11,8 +11,14 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
-	const InputOverrides = { ...overrides?.Input };
-	delete overrides?.Input;
+	let InputOverrides = { ...overrides?.Input };
+	let localOverrides = overrides;
+
+	// We enforce an Input here. why? I suppose it comes from the legacy code
+	if (overrides?.Input) {
+		let { Input: any, ...restOverrides } = overrides;
+		localOverrides = restOverrides;
+	}
 
 	const customOverridesResults = customOverrides(
 		props,
@@ -23,11 +29,13 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	);
 
 	return (
-		<Datepicker
-			{...rest}
-			ref={ref}
-			formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-			overrides={overrides ? mergeOverrides(customOverridesResults, overrides as any) : customOverridesResults}
-		/>
+		<>
+			<Datepicker
+				{...rest}
+				ref={ref}
+				formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+				overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
+			/>
+		</>
 	);
 });

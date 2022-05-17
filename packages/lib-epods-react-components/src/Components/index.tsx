@@ -5,7 +5,6 @@ export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
 export { DropdownButton } from './Dropdown-button';
 export { MIcon as Icon } from './Icon';
-export { Icon as IconLegacy } from './Icon';
 
 /**
  * FORM
@@ -37,7 +36,7 @@ export { Badge } from './Badge';
 export { Card } from './Card';
 export { Column } from './Column';
 export { ColumnGroup } from './Column-group';
-export { ContextMenu } from './Context-menu';
+//export { ContextMenu } from './Context-menu';
 export { Row } from './Row';
 export { DataTable } from './Data-table';
 export { DataTree } from './Data-tree';
@@ -69,8 +68,8 @@ export { Link } from './Link';
 export { Breadcrumbs } from './Breadcrumbs';
 export { List } from './List';
 export { NestedList } from './List-nested';
-export { Tab } from './Tab-motion';
-export { Tabs } from './Tabs-motion';
+export { Tab } from './Tab';
+export { Tabs } from './Tabs';
 export { Tag } from './Tag';
 export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
@@ -83,3 +82,4 @@ export { SplitButton } from './Split-button';
  * PoC
  */
 //export { Shell } from './Shell';
+//export { EpoFlexlayout } from './Flexlayout';

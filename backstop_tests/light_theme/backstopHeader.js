@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with utility component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with logo, drawer and brand name',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
 			selectors: ['#root header'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with brand name and drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
 			selectors: ['#root header'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +70,7 @@ module.exports = {
 		{
 			label: 'with only drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
 			selectorExpansion: true,
@@ -80,7 +80,7 @@ module.exports = {
 		{
 			label: 'check if icons exist',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['.material-icons'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

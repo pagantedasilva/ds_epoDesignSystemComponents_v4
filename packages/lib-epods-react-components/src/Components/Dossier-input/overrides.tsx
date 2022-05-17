@@ -1,23 +1,22 @@
 /* eslint-disable react/react-in-jsx-scope */
 import { Overrides } from 'baseui/overrides';
-import { dropdownStyle, pointerCursor } from './styles';
+import { dropdownStyle, pointerCursor, popoverStyle } from './styles';
 import { MIcon } from '../Icon';
 import React from 'react';
+import { borderRadius } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, isExpanded: boolean, css: any) => {
 	return {
 		Dropdown: {
 			style: {
 				...dropdownStyle(),
+				...borderRadius('var(--epods--border-radius)')
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',
 			},
 		},
 		OptionContent: {
-			style: {
-				//paddingLeft: 'var(--epods--space-inset-xs)',
-			},
 			props: {
 				'data-epo': 'epo-dossier-input',
 			},
@@ -30,11 +29,11 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		ValueContainer: {
 			style: {
 				':before': {
-					color: props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-text-primary-action)',
-					content: "'folder' !important",
+					color: props.disabled ? 'var(--epods--color-bg-primary-disabled)' : 'var(--epods--color-text-primary-action)',
+					content: "'epo_dossier_outline' !important",
 					display: 'inline-block',
-					fontFamily: 'Material Icons',
-					fontSize: '1.8rem',
+					fontFamily: "EPO-DS-Custom-Icon-Font-V2",
+					fontSize: '18px',
 					paddingRight: '3px',
 				},
 			},
@@ -49,13 +48,39 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 				>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? 'var(--epods--color-grey-500)' : 'var(--epods--color-grey-950)'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						aria-hidden="true"
 						aria-label="Open modal"
-						size="1.8rem"
+						size="18px"
 					/>{' '}
 				</span>
 			),
+		},
+		DropdownContainer: {
+			style: {
+				borderRadius: 'var(--epods--border-radius)'
+			},
+		},
+		Popover: {
+			props: {
+				overrides: {
+					Body: {
+						style: () => ({
+							...popoverStyle(),
+						}),
+						props: {
+							'data-epo': 'epo-dossier-input',
+						},
+					},
+					Inner: {
+						style: {
+							...borderRadius('var(--epods--border-radius)'),
+						},
+					}
+				},
+			},
 		},
 	} as Overrides<any>;
 };

@@ -14,6 +14,10 @@ export interface ISharedOwnProps {
 	 * Defines the size of the component
 	 */
 	size?: 'default' | 'large' | 'compact' | 'mini';
+	/**
+	 * Enables the warning text color
+	 */
+	warning?: boolean;
 }
 
 // External libraries props shared between smart and dummy

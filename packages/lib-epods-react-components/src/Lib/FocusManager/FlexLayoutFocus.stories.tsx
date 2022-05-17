@@ -230,7 +230,7 @@ const Widget: React.FC<{
 							color: '#444',
 							padding: '4px 6px',
 							borderRadius: '4px',
-							margin: '1rem',
+							margin: '10px',
 						}}
 					>
 						{indexKeys}
@@ -242,7 +242,7 @@ const Widget: React.FC<{
 								color: '#444',
 								padding: '4px 6px',
 								borderRadius: '4px',
-								margin: '1rem',
+								margin: '10px',
 							}}
 						>
 							{nameKeys}
@@ -437,8 +437,8 @@ export function FlexLayoutDemo() {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
         grid-template-rows: 1fr 1fr 1fr;
-        gap: 1rem;
-        padding: 1rem;
+        gap: 10px;
+        padding: 10px;
       }
       [data-epo="widget-container"][data-template="1"] {
         grid-template-areas:
@@ -456,9 +456,10 @@ export function FlexLayoutDemo() {
 				</style>
 				<div ref={flexRef} data-epo="widget-container" data-template={template} className="vw-100 vh-100">
 					<Widget index={1} area={1} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							1
 						</span>
+						<h2>Choose Panel Layout</h2>
 						<ButtonGroup
 							mode={MODE.radio}
 							selected={[template - 1]}
@@ -469,9 +470,36 @@ export function FlexLayoutDemo() {
 							<Button>Template 1</Button>
 							<Button>Template 2</Button>
 						</ButtonGroup>
+						<h3>Widget shortcuts</h3>
+						<table vertical-align="left">
+							<thead>
+								<tr align="left">
+									<th width="180px">Function</th>
+									<th width="105px">Shortcut</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr align="left">
+									<td>Focus Shortcuts</td>
+									<td>Alt + 0</td>
+								</tr>
+								<tr align="left">
+									<td>Focus Widget</td>
+									<td>Alt + number</td>
+								</tr>
+								<tr align="left">
+									<td>Focus Main Widget</td>
+									<td>Alt + m</td>
+								</tr>
+								<tr align="left">
+									<td>Focus Document Widget</td>
+									<td>Alt + d</td>
+								</tr>
+							</tbody>
+						</table>
 					</Widget>
 					<Widget index={2} area={2} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							2
 						</span>
 						<div>
@@ -479,9 +507,36 @@ export function FlexLayoutDemo() {
 						</div>
 					</Widget>
 					<Widget index={3} area={3} name="main" setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							3
 						</span>
+						<p style={{ maxWidth: '95%' }}>Click or focus a widget first to use the available shortcuts.<br />
+							To avoid conflicts with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
+						</p>
+						<h3>General shortcuts</h3>
+						<table vertical-align="left">
+							<thead>
+								<tr align="left">
+									<th width="180px">Function</th>
+									<th width="105px">Shortcut</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr align="left">
+									<td>Shortcuts manager</td>
+									<td>Ctrl + h</td>
+								</tr>
+								<tr align="left">
+									<td>Spotlight</td>
+									<td>Ctrl + SPACE</td>
+								</tr>
+								<tr align="left">
+									<td>Voice commands</td>
+									<td>Ctrl + Shift + 6</td>
+								</tr>
+							</tbody>
+						</table>
+						<br />
 						<div
 							style={{
 								width: '80%',
@@ -494,22 +549,54 @@ export function FlexLayoutDemo() {
 								alignItems: 'center',
 								justifyContent: 'center',
 								color: '#444',
-								fontSize: '4rem',
+								fontSize: '40px',
 							}}
 						>
 							Main Widget
 						</div>
 					</Widget>
 					<Widget index={4} area={4} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							4
 						</span>
 						<div>
 							<Button>A Button</Button>
 						</div>
+						<h3>Widget shortcuts</h3>
+						<table vertical-align="left">
+							<thead>
+								<tr align="left">
+									<th width="210px">Function</th>
+									<th width="105px">Shortcut</th>
+								</tr>
+							</thead>
+							<tbody>
+
+								<tr align="left">
+									<td>Move focus to next Widget</td>
+									<td>Alt + →</td>
+								</tr>
+								<tr align="left">
+									<td>Move focus to previous Widget</td>
+									<td>Alt + ←</td>
+								</tr>
+								<tr align="left">
+									<td>Move focus to first Widget</td>
+									<td>Alt + Home</td>
+								</tr>
+								<tr align="left">
+									<td>Move focus to last Widget</td>
+									<td>Alt + i</td>
+								</tr>
+								<tr align="left">
+									<td>Undo focus change</td>
+									<td>Alt + z</td>
+								</tr>
+							</tbody>
+						</table>
 					</Widget>
 					<Widget index={5} area={5} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							5
 						</span>
 						<div>
@@ -517,7 +604,7 @@ export function FlexLayoutDemo() {
 						</div>
 					</Widget>
 					<Widget index={6} area={6} name="document" setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							6
 						</span>
 						<div
@@ -532,7 +619,7 @@ export function FlexLayoutDemo() {
 								alignItems: 'center',
 								justifyContent: 'center',
 								color: '#444',
-								fontSize: '4rem',
+								fontSize: '40px',
 							}}
 						>
 							Document Widget

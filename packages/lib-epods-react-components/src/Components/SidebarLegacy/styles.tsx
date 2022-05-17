@@ -31,11 +31,11 @@ export const sidebarTopList = () => {
 
 export const sidebarBottomItems = {
 	flexGrow: 0,
-	borderTop: '0.1rem solid #f2f2f2',
+	borderTop: '1px solid #f2f2f2',
 } as StyleObject;
 
 export const sidbarCollapse = {
-	borderTop: '0.1rem solid #f2f2f2',
+	borderTop: '1px solid #f2f2f2',
 } as StyleObject;
 
 export const sidebarWrapperExpanded = (alignItems: any) => {
@@ -51,7 +51,7 @@ export const sidebarWrapperExpanded = (alignItems: any) => {
 
 export const sidebarItem = (collapsed: boolean | undefined) => {
 	return {
-		borderRight: '0.4rem solid transparent',
+		borderRight: '4px solid transparent',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? 'flex-start' : 'center',
@@ -68,7 +68,7 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
 		backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
-		borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right)',
+		borderRight: '4px solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? '' : 'center',
@@ -77,20 +77,20 @@ export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 
 		':hover': {
 			backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
-			borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right) !important',
+			borderRight: '4px solid var(--epods--color-sidebar-selected-border-right) !important',
 		},
 	} as StyleObject;
 };
 
 export const title = {
-	color: 'var(--epods--color-text-brand-dark)',
+	color: 'var(--epods--color-text-ds-dark)',
 	margin: 'var(--epods--space-inset-m) var(--epods--space-inset-m)',
 } as StyleObject;
 
 export const separator = (collapsed: boolean | undefined) =>
-	({
-		width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
-		border: 'solid 0.1rem #9daab1',
-		margin: collapsed ? '0rem 0rem' : '0rem 0rem 0rem calc(var(--epods--space-inset-s))',
-		borderWidth: '0.1rem 0 0 0',
-	} as StyleObject);
+({
+	width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
+	border: 'solid 1px #9daab1',
+	margin: collapsed ? '0px 0px' : '0px 0px 0px calc(var(--epods--space-inset-s))',
+	borderWidth: '1px 0 0 0',
+} as StyleObject);

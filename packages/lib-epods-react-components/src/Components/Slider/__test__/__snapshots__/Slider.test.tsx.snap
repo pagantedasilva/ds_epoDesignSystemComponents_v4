@@ -2,23 +2,23 @@
 
 exports[`Slider component is rendered and disabled 1`] = `
 <div
-  class="epo_ae epo_af epo_ag epo_c5"
+  class="epo_ae epo_af epo_ag epo_ah"
   data-baseweb="slider"
-  data-epo="epo-slider-20x"
+  data-epo="epo-slider-30x"
   data-testid="epo-slider-disabled"
 >
   <div
     class="epo_ai epo_aj epo_ak epo_al epo_am epo_c6 epo_ao"
   >
     <div
-      class="epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_af epo_av epo_c6"
+      class="epo_ap epo_aq epo_ar epo_as epo_c7 epo_au epo_af epo_av epo_c6"
     >
       <div
         aria-label="slider-thumb"
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_am epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_c6 epo_b8 epo_b9 epo_ba epo_bb"
+        class="epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_am epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_c6 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd"
         disabled=""
         draggable="false"
         role="slider"
@@ -27,26 +27,26 @@ exports[`Slider component is rendered and disabled 1`] = `
         value="15"
       >
         <div
-          class="epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_al epo_ak epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_b6 epo_bx"
+          class="epo_bi epo_bj epo_ag epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_b6"
         >
           15
         </div>
         <div
-          class="epo_bg epo_by epo_bz epo_bw epo_c0"
+          class="epo_bi epo_c0 epo_c1 epo_bz epo_c2"
         />
       </div>
     </div>
   </div>
   <div
-    class="epo_am epo_c1 epo_b4 epo_ak epo_al epo_c2"
+    class="epo_am epo_c3 epo_b4 epo_ak epo_al epo_c4"
   >
     <div
-      class="epo_bi epo_c3 epo_bk epo_c4 epo_bn"
+      class="epo_ag epo_bk epo_bl epo_c5 epo_bo"
     >
       0
     </div>
     <div
-      class="epo_bi epo_c3 epo_bk epo_c4 epo_bn"
+      class="epo_ag epo_bk epo_bl epo_c5 epo_bo"
     >
       100
     </div>

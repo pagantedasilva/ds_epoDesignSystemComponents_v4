@@ -8,10 +8,7 @@ import { mergeOverrides } from 'baseui';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { overrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
-	const showLabel = props.showLabel && props.size != 'large';
-	HTMLAttrs.ariaProps['aria-label'] = HTMLAttrs.ariaProps['aria-label']
-		? HTMLAttrs.ariaProps['aria-label']
-		: 'Progress bar';
+	const showLabel = props.showLabel && props.size !== 'large';
 	return (
 		<ProgressBar
 			ref={ref}

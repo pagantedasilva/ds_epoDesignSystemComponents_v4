@@ -9,14 +9,40 @@ export default {
 	component: SplitButton,
 	argTypes: {
 		theme: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Control and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle'],
 		},
 		size: {
-			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			table: { category: 'Control and layout' },
+			control: { type: 'select' },
+			options: ['mini', 'compact', 'default'],
 		},
+		labeledBy: {
+			table: { category: 'Control and layout' },
+			control: { type: 'select' },
+			options: ['label', 'icon', 'icon-label'],
+		},
+		labelFromOptions: {
+			table: { category: 'Control and layout' },
+		},
+		toogleActionButton: {
+			table: { category: 'Control and layout' },
+		},
+		hideSelected: {
+			table: { category: 'Control and layout' },
+		},
+		label: {
+			table: { category: 'Control and layout' },
+		},
+		icon: {
+			table: { category: 'Control and layout' },
+		},
+		disabled: {
+			table: { category: 'Control and layout' },
+		},
+		onItemSelect: { table: { disable: true } },
+		onClickActionButton: { table: { disable: true } },
+		items: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -34,11 +60,13 @@ export default {
 export const PlaygroundLite = ({
 	label,
 	items = [
-		{ label: 'Send', icon: 'send' },
-		{ label: 'Preview', icon: false },
-		{ label: 'Save', icon: false },
+		{ id: "001-id", label: 'Send', icon: 'send' },
+		{ id: "002-id", label: 'Preview', icon: false },
+		{ id: "003-id", label: 'Save', icon: false },
 	],
 	...args
 }) => {
-	return <SplitButton {...args} label={label} items={items} />;
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton {...args} label={label} items={items} />
+	</div>;
 };

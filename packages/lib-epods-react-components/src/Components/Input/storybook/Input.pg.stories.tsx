@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 
 import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Forms/Input',
 	component: Input,
@@ -17,11 +15,12 @@ export default {
 		placeholder: { table: { category: 'Theme and layout' }, defaultValue: 'Placeholder' },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		warning: { table: { disable: true } },
+		warning: { table: { category: 'Theme and layout' } },
+		clearable: { table: { category: 'Theme and layout' } },
 		size: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		type: { table: { category: 'Theme and layout' }, options: ['text', 'number', 'password', 'color'] },
 		value: { table: { disable: true } },
@@ -62,20 +61,21 @@ export default {
 		docs: {
 			source: {
 				type: 'code',
-				code: `export const Example = ({ error, positive, disabled, ...args }: IExampleTypes) => {
+				code: `export const Example = ({ error, positive, disabled, warning, ...args }: IExampleTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl
 				caption="Optional help text	"
 				error={error}
 				positive={positive}
+				warning={warning}
 				disabled={disabled}
 				label={
 					<>
@@ -92,6 +92,8 @@ export default {
 					data-test="test"
 					value={value}
 					aria-label="Real label"
+					warning={warning}
+					disabled={disabled}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);
@@ -113,21 +115,22 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl
-				caption="Optional help text	"
+				caption="Optional help text"
 				error={error}
 				positive={positive}
 				disabled={disabled}
+				warning={warning}
 				size={size}
 				label={
 					<>
@@ -145,6 +148,8 @@ export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPr
 					value={value}
 					size={size}
 					aria-label="Real label"
+					warning={warning}
+					disabled={disabled}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);

@@ -23,7 +23,7 @@ describe('Checkbox component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<CheckboxWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -96,7 +96,8 @@ describe('Checkbox component', () => {
 		render(<CheckboxWithTheme />);
 		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="true"');
 	});
-	xtest('is rendered with base checked icon', async () => {
+
+	test('is rendered with base checked icon', async () => {
 		const CheckboxWithTheme = wrappedWithTheme(
 			<Checkbox
 				data-testid="epo-checkbox"
@@ -111,11 +112,11 @@ describe('Checkbox component', () => {
 			</Checkbox>,
 		);
 
-		render(<CheckboxWithTheme />);
-		//TODO: review v3.0 :: the icons now are different: look for tag with class "icon-xxxx"
-		expect(screen.getByText('checked')).toBeInTheDocument();
+		const { container } = render(<CheckboxWithTheme />);
+		expect(container.querySelector('.icon-check')).toBeInTheDocument();
 	});
-	xtest('is rendered with base remove icon', async () => {
+
+	test('is rendered with base remove icon', async () => {
 		const CheckboxWithTheme = wrappedWithTheme(
 			<Checkbox
 				data-testid="epo-checkbox"
@@ -130,8 +131,7 @@ describe('Checkbox component', () => {
 			</Checkbox>,
 		);
 
-		render(<CheckboxWithTheme />);
-		//TODO: review v3.0 :: the icons now are different: look for tag with class "icon-xxxx"
-		expect(screen.getByText('remove')).toBeInTheDocument();
+		const { container } = render(<CheckboxWithTheme />);
+		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
 	});
 });

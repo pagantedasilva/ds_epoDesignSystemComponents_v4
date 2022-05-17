@@ -79,7 +79,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 		setValue(e.target.value);
 	};
 	return (
-		<div className={`App vh-100 vw-100 d-flex flex-column`} style={{ margin: '-1rem' }}>
+		<div className={`App vh-100 vw-100 d-flex flex-column`} style={{ margin: '-10px' }}>
 			<Header
 				logo={'./assets/logo.gif'}
 				appName={'APP name'}
@@ -196,7 +196,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 							onClose={() => {
 								setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 							}}
-							offset="7.5rem"
+							offset="75px"
 						>
 							<DrawerTitle>
 								{activeKey.substring(0, 1).toUpperCase() + activeKey.substring(1)}

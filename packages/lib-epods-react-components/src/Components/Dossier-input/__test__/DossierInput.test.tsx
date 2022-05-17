@@ -5,7 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { DossierInput } from '..';
 import { DossierOption } from '../types';
-import { EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE, NO_RESULTS_FROUND_MESSAGE } from '../const';
+import { EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE, NO_RESULTS_FROUND_MESSAGE } from '../constants';
 
 const searchResults: DossierOption[] = [
 	{ label: 'EP123124', id: 1 },
@@ -47,22 +47,22 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when the expand icon is clicked', async () => {
+	test('opens the modal when the expand icon is clicked', async () => {
 		render(<DossierInputWithThemeDefault />);
 
 		await fireEvent.click(screen.getByLabelText('Open modal'));
 		expect(screen.getByText('Search')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when typing in the input', async () => {
+	xtest('opens the modal when typing in the input', async () => {
 		render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
-		expect(screen.getByText('No results found')).toBeInTheDocument();
+		expect(screen.getByText('Oh! No search results found in your files')).toBeInTheDocument();
 	});
 
-	test('is opens the modal with the first user text', async () => {
+	test('opens the modal with the first user text', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={searchResults}
@@ -70,7 +70,7 @@ describe.only('Dossier-input component', () => {
 				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				data-testid="epo-dossier-input"
-				firstUser
+				firstUsage
 			/>,
 		);
 		render(<DossierInputWithTheme />);
@@ -80,7 +80,7 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText(EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE)).toBeInTheDocument();
 	});
 
-	test('is opens the modal with no results', async () => {
+	test('opens the modal with no results', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={[]}
@@ -96,15 +96,15 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
 
-	xtest('is rendered with base icons', async () => {
-		render(<DossierInputWithThemeDefault />);
+	test('is rendered with base icons', async () => {
+		const { container } = render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByLabelText('Open modal'));
 		await fireEvent.change(input, { target: { value: 'aa' } });
-		expect(screen.getByText('keyboard_arrow_up')).toBeInTheDocument();
-		expect(screen.getByText('search')).toBeInTheDocument();
-		expect(screen.getByText('open_in_new')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_up')).toBeInTheDocument();
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
 	});
 });

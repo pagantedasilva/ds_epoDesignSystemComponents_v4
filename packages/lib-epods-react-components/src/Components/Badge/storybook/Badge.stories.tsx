@@ -14,6 +14,11 @@ export default {
 	component: Badge,
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['default', 'compact'],
+		},
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
@@ -29,23 +34,23 @@ export default {
 		},
 	},
 };
-export const Info = ({ children = 50, ...args }: IPropTypes) => {
+export const Info = ({ children = 50, size, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Badge {...args}>{children}</Badge>
+			<Badge size={size} {...args}>{children}</Badge>
 		</>
 	);
 };
-export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
+export const Themes = ({ children = 'Badge', size, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Badge className="mr-l" theme="red">
+			<Badge className="mr-l" theme="red" size={size}>
 				5
 			</Badge>
-			<Badge className="mr-l" theme="green">
+			<Badge className="mr-l" theme="green" size={size}>
 				20
 			</Badge>
-			<Badge className="mr-l" theme="grey">
+			<Badge className="mr-l" theme="grey" size={size}>
 				400
 			</Badge>
 		</>
@@ -70,7 +75,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -96,7 +101,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -104,7 +109,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
 					></Textarea>
 				</FormControl>

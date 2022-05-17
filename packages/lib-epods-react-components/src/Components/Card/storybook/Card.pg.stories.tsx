@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Card, CardProps } from '..';
 
@@ -14,13 +14,15 @@ export default {
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
 		hideHeader: { table: { category: 'Theme and layout' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { disable: true } },
+		headerBackground: { table: { category: 'Theme and layout' } },
 		expanded: { table: { disable: true } },
-		hideSeparator: { table: { disable: true } },
+		hideSeparator: { table: { category: 'Theme and layout' } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
 		className: { table: { disable: true } },
+		contentProps: { table: { disable: true } },
+		contentStyles: { table: { disable: true } },
 		'root-ref': { table: { disable: true } },
 		'root-role': { table: { disable: true } },
 		'root-tabindex': { table: { disable: true } },
@@ -44,21 +46,15 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 		<div
 			className="p-m my-0"
 			style={{
-				height: '30rem',
-				width: '50rem',
+				height: '300px',
+				width: '500px',
 			}}
 		>
 			<Card header={header} {...args} icon={icon}>
 				<div className="d-flex justify-content-between">
-					<p>
-						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
-					</p>
-					<img width="25rem" className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
+					<PlaceholderComponent className="mt-0 mb-0" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 				</div>
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-				</CardFooter>
 			</Card>
 		</div>
 	);

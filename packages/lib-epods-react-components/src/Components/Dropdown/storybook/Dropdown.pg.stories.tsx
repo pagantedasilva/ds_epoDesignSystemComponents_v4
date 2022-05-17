@@ -5,6 +5,7 @@ import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Drupal/Forms/Dropdown',
@@ -23,7 +24,7 @@ export default {
 		size: {
 			table: { category: 'Theming and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
@@ -109,8 +110,8 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
-				height: '30rem',
+				width: '400px',
+				height: '300px',
 			}}
 		>
 			<FormControl
@@ -128,11 +129,12 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 				<Dropdown
 					{...args}
 					size={size}
-					className={css({ maxWidth: '40rem' })}
+					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={options}
+					itemAfter={<div className={css({ textAlign: 'center' })}><Link href="#">See all results</Link></div>}
 				></Dropdown>
 			</FormControl>
 		</div>

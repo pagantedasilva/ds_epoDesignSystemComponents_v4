@@ -1,14 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
+import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
-import { MIcon } from '../../Icon';
 import { Card } from '../../Card';
 import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
 import { Badge } from '../../Badge';
-import { styled, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 
 export default {
@@ -72,16 +71,16 @@ const data = flattenTree(folder);
 
 export function BasicTreeview() {
 	const [text, setText] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -129,16 +128,16 @@ export function BasicTreeview() {
 
 export function DirectoryTreeView() {
 	const [text, setText] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -208,17 +207,17 @@ export function DirectoryTreeView() {
 export function Multiselect() {
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -256,7 +255,7 @@ export function Multiselect() {
 							<TreeItem
 								//{...getNodeProps({ onClick: handleExpand })}
 								{...getNodeProps({ onClick: handleSelect })}
-								//onFocus={() => setText(element.name)}
+							//onFocus={() => setText(element.name)}
 							>
 								<LabelContainer>
 									<LabelArrow isOpen={isExpanded} isBranch={isBranch} onClick={handleExpand} />
@@ -291,15 +290,12 @@ export function Multiselect() {
 				/>
 			</div>
 			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
-				{/* <Card className={'mr-m ' + css({ flex: '1' })}>
-					<h1>{text}</h1>
-				</Card> */}
 				<Card icon="attachment" header="Seleted items" className={css({ flex: '1' })}>
 					<div
 						className={css({
 							columnCount: 3,
-							columnGap: '4rem',
-							columnRule: '0.1rem solid lightgrey',
+							columnGap: '40px',
+							columnRule: '1px solid lightgrey',
 							columnFill: 'auto',
 							height: '100%',
 						})}
@@ -315,17 +311,17 @@ export function Multiselect() {
 export function Multiselect2() {
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -417,17 +413,17 @@ export function Multiselect2() {
 export function Multiselect3() {
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',

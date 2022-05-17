@@ -14,6 +14,11 @@ export default {
 	argTypes: {
 		checked: { table: { category: 'Status' } },
 		disabled: { table: { category: 'Status' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		error: { table: { category: 'Status' } },
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { category: 'Theming and layout' } },
@@ -324,7 +329,7 @@ export const CustomWithIcons = (args: IPropTypes) => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (
-		<div style={{ width: '2.5rem' }}>
+		<div style={{ width: '25px' }}>
 			<div>
 				<Tooltip content="Favourite" placement="right">
 					<div>
@@ -375,7 +380,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 	};
 	return (
 		<>
-			<div style={{ display: 'inline-block', width: '30rem' }}>
+			<div style={{ display: 'inline-block', width: '300px' }}>
 				<FormControlFieldset label="Default:">
 					<div>
 						<Checkbox
@@ -418,7 +423,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControlFieldset>
 			</div>
-			<div style={{ display: 'inline-block', width: '30rem' }}>
+			<div style={{ display: 'inline-block', width: '300px' }}>
 				<FormControlFieldset label="Error:">
 					<div>
 						<Checkbox
@@ -464,7 +469,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControlFieldset>
 			</div>
-			<div style={{ display: 'inline-block', width: '30rem' }}>
+			<div style={{ display: 'inline-block', width: '300px' }}>
 				<FormControlFieldset label="Disabled:">
 					<div>
 						<Checkbox
@@ -519,7 +524,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -527,8 +532,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<_Checkbox
@@ -561,7 +566,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -569,7 +574,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Label: {

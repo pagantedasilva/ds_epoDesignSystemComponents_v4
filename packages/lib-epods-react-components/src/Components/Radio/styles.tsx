@@ -1,7 +1,7 @@
 import { styled } from 'baseui';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
-import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
+import { ALL_STYLES, State, FormState, PseudoState, CheckBoxFontSize, CheckBoxLineHeight, CaptionFontSize, CaptionLineHeight } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
 
 interface ICheckboxIcon {
@@ -11,8 +11,8 @@ interface ICheckboxIcon {
 
 export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 	return {
-		color: $theme.colors.tickMarkFill,
-		fontSize: $theme.checkbox.tickSize,
+		color: 'var(--epods--color-text-inverted)',
+		fontSize: 'var(--epods--checkbox-size-base)',
 		verticalAlign: '0',
 	};
 });
@@ -20,49 +20,55 @@ export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0.2rem', '0', '0.2rem'),
+		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
+		position: 'relative' as any
 	};
 };
 
 export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 	return {
-		...marginBottom,
-		paddingLeft: $theme.radio.labelPadding,
+		paddingLeft: 'var(--epods--space-inset-s)',
 		alignItems: 'center',
 		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: CheckBoxLineHeight[props.size || 'default'],
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: $theme.radio.labelSize,
-		marginRight: $theme.radio.labelHPadding,
+		fontSize: CheckBoxFontSize[props.size || 'default'],
+		marginRight: 'var(--epods--checkbox-label-horizontal-padding)',
 
-		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
 	};
 };
 
-export const RadioDescription = ($theme: any) => {
+export const RadioDescription = (size: any) => {
 	return {
 		maxWidth: 'none',
-		marginLeft: $theme.radio.descriptionMargin,
-		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
+		marginLeft: 'var(--epods--checkbox-caption-margin)',
+		marginBottom: 'var(--epods--space-inset-s)',
 		alignItems: 'center',
-		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: CaptionLineHeight[size || 'default'],
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: $theme.radio.descriptionSize,
-		color: $theme.radio.descriptionColor,
+		fontSize: CaptionFontSize[size || 'default'],
+		color: 'var(--epods--checkbox-caption-color)',
 	};
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
-	const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description
+		? {}
+		: {
+			marginTop: '0',
+			marginRight: '0',
+			marginBottom: 'var(--epods--space-inset-s)',
+			marginLeft: '0',
+		}; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
-		height: $theme.checkbox.tickSize,
-		width: $theme.checkbox.tickSize,
+		height: 'var(--epods--checkbox-size-base)',
+		width: 'var(--epods--checkbox-size-base)',
 		...marginBottom,
 	};
 };
@@ -88,27 +94,25 @@ export const RadioCheckmark = (
 
 	return {
 		...marginSize('0', '0', '0', '0'),
-		height: $theme.checkbox.tickSize,
-		width: $theme.checkbox.tickSize,
-		borderStyle: 'solid',
-		...borderWidth('0.1rem'),
+		height: 'var(--epods--checkbox-size-base)',
+		width: 'var(--epods--checkbox-size-base)',
+		...borderStyle('solid'),
+		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,
-		...($isFocused
-			? styles.boxShadow
-				? // merge box shadow with focus ring
-				  {
-						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
-				  }
-				: focusRing
+		...(props.error
+			? {
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
+		...($isFocused ? focusRing : {}),
 	};
 };
 
 export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: boolean) => {
 	return $disabled
 		? $checked
-			? { backgroundColor: $theme.colors.white }
-			: { backgroundColor: $theme.colors.tickFillDisabled }
+			? { backgroundColor: 'var(--epods--color-text-inverted)' }
+			: { backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)' }
 		: {};
 };

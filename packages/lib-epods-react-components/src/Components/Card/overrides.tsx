@@ -13,58 +13,59 @@ export const overrides = (props: any, ref: any) => {
 
 		const withEllipsis = props.headerEllipsis
 			? {
-					textOverflow: 'ellipsis',
-					width: '100%',
-					overflow: 'hidden',
-					wordBreak: 'break-all',
-					whiteSpace: 'pre',
-			  }
+				textOverflow: 'ellipsis',
+				width: '100%',
+				overflow: 'hidden',
+				wordBreak: 'break-all',
+				whiteSpace: 'pre',
+			}
 			: {};
 		const paddingSizeValue = 'var(--epods--space-inset-m)';
 
 		return (
 			<>
 				<div
-					style={{
+					className={css({
 						...paddingSize(paddingSizeValue, paddingSizeValue, paddingSizeValue, paddingSizeValue),
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
-						background: props.headerBackground || 'var(--epods--color-bg)',
-					}}
+						backgroundColor: props.headerBackground || 'var(--epods--color-bg)',
+					})}
 				>
 					{props.icon && typeof props.icon == 'string' && (
 						<MIcon
 							icon={props.icon || 'home'}
-							color={props.color || theme.card.iconColor}
-							size={theme.card.iconSize}
+							color={props.color || "var(--epods--color-text-ds-blue)"}
+							size={"medium"}
 							className={css({ marginRight: theme.card.iconMargin, alignSelf: 'center' })}
 						/>
 					)}
 					{typeof props.icon != 'string' && props.icon}
 					<div
-						style={
-							{
+						className={
+							css({
 								...withEllipsis,
 								fontWeight: 100,
-								fontFamily: theme.card.headerFontFont,
-								lineHeight: theme.card.headerFontHeight,
-								fontSize: theme.card.headerFontSize,
+								color: "var(--epods--color-text-primary)",
+								fontFamily: "var(--epods--font-base)", //theme.card.headerFontFont,
+								lineHeight: "var(--epods--line-height-h4)", //theme.card.headerFontHeight,
+								fontSize: "var(--epods--font-size-h4)", //theme.card.headerFontSize,
 								display: 'display',
 								paddingRight: 'var(--epods--space-inset-s)',
 								flexGrow: 1,
-							} as any
+							})
 						}
 					>
 						{props.header}
 					</div>
 				</div>
 				<div
-					style={{
-						...marginSize('0rem', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
-						height: '0.1rem',
-						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border)' : 'transparent',
-					}}
+					className={css({
+						...marginSize('0px', 'var(--epods--space-inset-m)', '0px', 'var(--epods--space-inset-m)'),
+						height: '1px',
+						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border-light)' : 'transparent',
+					})}
 				/>
 			</>
 		);
@@ -81,7 +82,13 @@ export const overrides = (props: any, ref: any) => {
 		},
 
 		Contents: {
-			style: CardGeneralStyles.cardContentStyle(),
+			style: {
+				...CardGeneralStyles.cardContentStyle(),
+				...props.contentStyles
+			},
+			props: {
+				...props.contentProps
+			},
 		},
 
 		Body: {

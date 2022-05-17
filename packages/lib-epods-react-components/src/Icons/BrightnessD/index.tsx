@@ -1,8 +1,6 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
-
-
 export const BrightnessD = React.memo(React.forwardRef((props: any, ref: any) => {
   return <SvgIcon data-testid={`${'BrightnessD'}Icon`} ref={ref} {...props}>
     <path transform="scale(1,1)" d="M512 256c142 0 256 114 256 256s-114 256-256 256c-38 0-74-10-106-24 88-40 148-128 148-232s-60-192-148-232c32-14 68-24 106-24zM854 654l140-142-140-142v-200h-200l-142-140-142 140h-200v200l-140 142 140 142v200h200l142 140 142-140h200v-200z" />,

@@ -188,14 +188,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Separator: {
@@ -245,10 +245,10 @@ export const ELIS = () => {
 								<MIcon
 									icon="trending_flat"
 									style={{
-										marginLeft: '1rem',
-										marginRight: '1rem',
+										marginLeft: '10px',
+										marginRight: '10px',
 										fontWeight: '400',
-										fontSize: '2rem',
+										fontSize: '20px',
 										color: '#cccccc',
 									}}
 								></MIcon>
@@ -265,7 +265,7 @@ export const ELIS = () => {
 						onClick={() => setValue({ id, label })}
 						style={
 							isCurrentPath(value.id, id)
-								? { borderBottom: '0.3rem solid #066AE3', fontWeight: 600 }
+								? { borderBottom: '3px solid #066AE3', fontWeight: 600 }
 								: { borderBottomColor: 'transparent', color: '#546E7A', fontWeight: 600 }
 						}
 						key={id}

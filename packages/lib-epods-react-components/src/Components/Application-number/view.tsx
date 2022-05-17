@@ -7,94 +7,157 @@ import {
 	applicationNumberDossierLines,
 	applicationNumberDossierNumber,
 	getPhaseDetails,
+	cssApplicationNumberContainer,
 } from './styles';
-import { IDummyProps } from './types';
+import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
-
-const validPhases = [
-	'search',
-	'examination',
-	'opposition',
-	'appeal',
-	'post grand',
-	'intake',
-	'receiving section office',
-];
+import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
 
 function ViewLocal(props: IDummyProps) {
-	const { phase = '', language = 'EN', contextMenu, number, dossierNumber } = props;
-	const ref = React.useRef<HTMLDivElement | null>(null);
+	const {
+		phase = '',
+		language = 'EN',
+		contextMenu,
+		number,
+		dossierNumber,
+		procedureType = 'ns_default',
+		applicationNumberCopyCallback,
+		dossierNumberCopyCallback,
+		phaseProps = {},
+		dossierNumberProps = {},
+		languageProps = {},
+	} = props;
+	const { className: appNumberClassName, onClick: onClickAppNumber, onKeyDown: onKeyDownAppNumber, ...restPhaseProps } = phaseProps;
+	const {
+		className: dossierClassNames,
+		onClick: onClickDossier,
+		onKeyDown: onKeyDownDossier,
+		...restDossierNumberProps
+	} = dossierNumberProps;
+	const {
+		className: languageClassName,
+		onClick: onClickLanguage,
+		onKeyDown: onKeyDownLanguage,
+		...restLanguageProps
+	} = languageProps;
 
-	const codePhase = phase && phase.length > 0 ? phase[0].toUpperCase() : 'S';
+	const ref = React.useRef<HTMLDivElement | null>(null);
 	const [css, theme]: any = useStyletron();
 
-	const writeToClipboard = (value: string) => {
+	const APPLICATION_NUMBER_TAG = 'applicationNumber';
+	const DOSSIER_NUMBER_TAG = 'dossierNumber';
+
+	const callCallbacksProp = (value: string | unknown, copiedValueLocation: TCopiedValueLocation) => {
+		if (applicationNumberCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
+			applicationNumberCopyCallback(value);
+		}
+
+		if (dossierNumberCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
+			dossierNumberCopyCallback(value);
+		}
+	};
+
+	const writeToClipboard = async (value: string, copiedValueLocation: TCopiedValueLocation) => {
 		if (value) {
-			navigator.clipboard.writeText(value);
+			try {
+				await navigator.clipboard.writeText(value);
+				callCallbacksProp(value, copiedValueLocation);
+			} catch (error) {
+				callCallbacksProp(error, copiedValueLocation);
+			}
 		}
 	};
 
-	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, value: string) => {
+	const handleOnKeyDown = (
+		event: React.KeyboardEvent<HTMLButtonElement>,
+		value: string,
+		copiedValueLocation: TCopiedValueLocation,
+	) => {
 		if ([' ', 'Enter'].includes(event.key)) {
-			writeToClipboard(value);
+			writeToClipboard(value, copiedValueLocation);
 		}
 	};
 
-	// phase !== 'undefined' is for batavia documentation
-	const isPhaseDisplayed = phase.length > 0 && phase !== 'undefined' && validPhases.includes(phase);
+	/**
+	 * - we don't display the phase when it is not defined (e.g. phase is empty)
+	 * - phase !== 'undefined' is for batavia documentation
+	 */
+	const isPhaseDisplayed = phase.length === 0 ? false : phase.length > 0 && phase !== 'undefined';
 	let phaseLabel = '';
 	let phaseCssRules;
+	const codePhase = phase && phase.length > 0 ? phaseChar(phase) : '';
 
 	// Phase might be defined with an unexpected phase
-	if (phase.length > 0 && phase !== 'undefined' && !validPhases.includes(phase)) {
+	if (phase.length > 0 && phase !== 'undefined' && !isPhaseValid) {
 		console.warn(
 			"The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grand'",
 		);
 	}
 
 	if (isPhaseDisplayed) {
-		phaseLabel = getPhaseDetails(phase.toLowerCase(), theme).label;
-		phaseCssRules = css(applicationPhaseStyle(phase, theme));
+		phaseLabel = validPhases.includes(phase) ? getPhaseDetails(phase.toLowerCase(), theme).label : '';
+		const validPhase = validPhases.includes(phase) ? phase : 'default';
+		phaseCssRules = css(applicationPhaseStyle(validPhase, theme));
 	}
 
+	const validatedProcedure = validProcedureTypes.includes(procedureType.toUpperCase()) ? procedureType : 'ns_default';
 	const phaseTooltip = `${phaseLabel} phase`;
+	const procedureCode = procedureTypes[validatedProcedure.toUpperCase()].code || '';
+	const limitedAppNumber = typeof number === 'string' ? number.substring(0, 24) : '';
+	const labelApplicationNumber = `${limitedAppNumber}`;
 
 	return (
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
-			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(number)}>
-				{isPhaseDisplayed && (
-					<Tooltip content={phaseTooltip} placement="top">
-						<button className={phaseCssRules}>{codePhase}</button>
+			<div
+				className={css({ display: 'flex' })}
+				onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+			>
+				<div className={css(cssApplicationNumberContainer(theme))}>
+					{isPhaseDisplayed && (
+						<Tooltip content={phaseTooltip} placement="top">
+							<button
+								className={phaseCssRules}
+								data-epo="epo-phase-application-number"
+								{...restPhaseProps}
+							>
+								{codePhase}
+							</button>
+						</Tooltip>
+					)}
+					<Tooltip content="Click to copy the number" placement="top">
+						<button
+							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
+							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+							data-epo="epo-code-application-number"
+						>
+							{labelApplicationNumber}
+						</button>
 					</Tooltip>
-				)}
-				<Tooltip
-					content="Click to copy the number"
-					placement="top"
-					mountNode={ref.current ? ref.current : undefined}
-				>
-					<button
-						className={css(applicationProcedureStyle(number, theme, phase))}
-						onKeyDown={event => handleOnKeyDown(event, number)}
-					>
-						{number}
-					</button>
-				</Tooltip>
-				<Tooltip content="Procedural language" placement="top">
-					{language && <button className={css(applicationLanguageStyle(number, theme))}>{language}</button>}
-				</Tooltip>
+					<Tooltip content="Procedural language" placement="top">
+						{language && (
+							<button
+								className={css(applicationLanguageStyle(procedureCode, theme))}
+								data-epo="epo-language-application-number"
+								{...restLanguageProps}
+							>
+								{language}
+							</button>
+						)}
+					</Tooltip>
+				</div>
 				<span ref={ref}></span>
 				{contextMenu}
 			</div>
 			<Tooltip content="Click to copy the dossier number" placement="bottom">
 				{dossierNumber && (
-					<div
-						className={css({ display: 'flex', position: 'relative' })}
-						onClick={() => writeToClipboard(dossierNumber)}
-					>
-						<div className={css(applicationNumberDossierLines(number, theme))}></div>
+					<div className={css({ display: 'flex', position: 'relative' })}>
+						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 						<button
 							className={css(applicationNumberDossierNumber(theme))}
-							onKeyDown={event => handleOnKeyDown(event, dossierNumber)}
+							onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
+							data-epo="epo-dossier-number"
+							onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
+							{...restDossierNumberProps}
 						>
 							{dossierNumber}
 						</button>
@@ -106,4 +169,3 @@ function ViewLocal(props: IDummyProps) {
 }
 
 export const View = React.memo(ViewLocal);
-

@@ -31,9 +31,13 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 	};
 };
 
-//TODO: Change hex colors for color palette variables
-export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
-	const statusColor = $error ? '#BF360C' : $positive ? '#33691E' : 'var(--epods--color-text-primary)';
+export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string, warning: boolean) => {
+	const statusColor = $error
+		? 'var(--epods--color-signal-error-text)'
+		: $positive
+			? 'var(--epods--color-signal-success-text)'
+			: warning ? 'var(--epods--color-signal-warning-text)'
+				: 'var(--epods--color-text-rprimary) ';
 	const _size = size || 'default';
 	const fontDef = {
 		fontSize: 'var(--epods--fcontrol-' + _size + '-caption-font-size)',

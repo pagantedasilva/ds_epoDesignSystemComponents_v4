@@ -1,11 +1,11 @@
 import { MenuProps } from 'baseui/menu';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 
 export type TItem = {
-	id?: number;
+	id?: number | string;
 	label: string;
 	disabled?: boolean;
-	icon?: string | boolean;
+	icon?: React.ReactNode | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -44,7 +44,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string;
+	icon?: React.ReactNode;
 	/**
 	 * Content of the Dropdown button
 	 */
@@ -94,6 +94,19 @@ export interface ISharedOwnProps {
 	 * rootProps
 	 */
 	rootProps?: any;
+	/*
+	*
+	*/
+	iconChevron?: boolean | string
+	/*
+	* // DEPRECATED, replaced by onClickOutside
+	* // Check if something miising to remove on code
+	*/
+	callToClose?: any
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
 }
 
 // External libraries props shared between smart and dummy

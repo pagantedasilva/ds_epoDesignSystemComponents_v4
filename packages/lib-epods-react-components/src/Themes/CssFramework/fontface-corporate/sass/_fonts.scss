@@ -3,7 +3,7 @@
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 300,
+	$weight: 400,
 	$fontName: "opensans-regular"
 );
 @include fontFace(
@@ -16,11 +16,11 @@
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/open-sans/files",
-  $weight: 700,
+  $weight: 800,
   $fontName: "opensans-bold"
 );
 
-:root {
+:root, :host {
 	--epods--font-base: var(--epods--font-primary);
 	--epods--font-base-semibold: var(--epods--font-primary-semibold);
 	--epods--font-base-bold: var(--epods--font-primary-bold);

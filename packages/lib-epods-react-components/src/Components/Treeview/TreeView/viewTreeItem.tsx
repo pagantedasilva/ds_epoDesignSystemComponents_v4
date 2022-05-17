@@ -14,7 +14,6 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
-		//padding: '0.6rem',
 		...paddingSize(
 			$theme.treeview.treeviewItemPaddingV,
 			$theme.treeview.treeviewItemPaddingH,
@@ -23,13 +22,13 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
-		color: isSelected ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
-		backgroundColor: isSelected ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
+		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: $theme.treeview.treeviewBorderStyle,
 		borderRightWidth: $theme.treeview.treeviewBorderWidth,
-		borderRightColor: isSelected ? 'var(--epods--item-selected-mark)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--color-bg-highlight-active)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
 		':hover': {
-			backgroundColor: 'var(--epods--item-hover)',
+			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
 	};
 });
@@ -41,7 +40,7 @@ export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ $theme
 });
 
 export const LabelIcon = ({ icon }: any) => {
-	return <MIcon icon={icon} size="2.4rem" color="var(--epods--color-text-brand)" className="mr-s"></MIcon>;
+	return <MIcon icon={icon} size="24px" color="var(--epods--color-text-ds-blue)" className="mr-s"></MIcon>;
 };
 
 export const LabelContainer = (props: any) => {
@@ -56,8 +55,8 @@ export const LabelContainer = (props: any) => {
 				display: 'flex',
 				alignItems: 'center',
 				overflow: 'hidden',
-				padding: '0.2rem',
-				margin: '-0.2rem',
+				padding: '2px',
+				margin: '-2px',
 			}}
 		>
 			{children}
@@ -109,31 +108,31 @@ export const Label = ({ ...args }: any) => {
 export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 	const [css] = useStyletron();
 	if (!isBranch) {
-		return <div className="mr-s" style={{ width: '1.8rem' }}></div>;
+		return <div className="mr-s" style={{ width: '18px' }}></div>;
 	}
 	const clickProps = onClick
 		? {
-				onClick: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-				tabIndex: 0,
-				role: 'button',
-				onKeyDown: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-		  }
+			onClick: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+			tabIndex: 0,
+			role: 'button',
+			onKeyDown: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+		}
 		: {};
 	return isOpen ? (
 		<MIcon
 			icon="keyboard_arrow_down"
-			size="1.8rem"
-			color="var(--epods--color-text-brand)"
+			size="18px"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: '#ffffff' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -142,12 +141,12 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 	) : (
 		<MIcon
 			icon="keyboard_arrow_right"
-			size="1.8rem"
-			color="var(--epods--color-text-brand)"
+			size="18px"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: '#ffffff' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -166,17 +165,17 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					part="epo-checkbox"
 					className={css({
 						display: 'flex',
-						height: '1.8rem',
-						width: '1.8rem',
+						height: '18px',
+						width: '18px',
 						borderRadius: 'var(--epods--border-radius)',
 						backgroundColor: 'var(--epods--color-bg-primary)',
 						marginRight: 'var(--epods--space-inset-s)',
-						paddingLeft: '0rem',
+						paddingLeft: '0px',
 						cursor: 'pointer',
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="var(--epods--color-text-brand)" size="1.8rem" />
+					<MIcon icon="check" color="var(--epods--color-text-inverted)" size="18px" />
 				</span>
 			);
 		case 'none':
@@ -186,17 +185,17 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					part="epo-checkbox"
 					className={css({
 						display: 'flex',
-						height: '1.8rem',
-						width: '1.8rem',
+						height: '18px',
+						width: '18px',
 						borderRadius: 'var(--epods--border-radius)',
 						backgroundColor: 'var(--epods--color-bluegrey-200)',
 						marginRight: 'var(--epods--space-inset-s)',
-						paddingLeft: '0rem',
+						paddingLeft: '0px',
 						cursor: 'pointer',
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="transparent" size="1.8rem" />
+					<MIcon icon="check" color="transparent" size="18px" />
 				</span>
 			);
 		case 'some':
@@ -206,17 +205,17 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					part="epo-checkbox"
 					className={css({
 						display: 'flex',
-						height: '1.8rem',
-						width: '1.8rem',
+						height: '18px',
+						width: '18px',
 						borderRadius: 'var(--epods--border-radius)',
 						backgroundColor: 'var(--epods--color-bg-primary)',
 						marginRight: 'var(--epods--space-inset-s)',
-						paddingLeft: '0rem',
+						paddingLeft: '0px',
 						cursor: 'pointer',
 					})}
 					{...rest}
 				>
-					<MIcon icon="remove" color="var(--epods--color-text-brand)" size="1.8rem" />
+					<MIcon icon="remove" color="var(--epods--color-text-inverted)" size="18px" />
 				</span>
 			);
 		default:

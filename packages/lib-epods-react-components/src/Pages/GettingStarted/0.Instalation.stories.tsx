@@ -6,9 +6,9 @@ const Story = () => (
 			{`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
-                width: 5rem;
-                height: 5rem;
-                margin: .25rem;
+                width: 50px;
+                height: 50px;
+                margin: 2px;
                 background-color: #f9f9f9;
             }
             .bd-example-border-utils-0 [class^="border"] {
@@ -16,16 +16,16 @@ const Story = () => (
             }
             .bd-example {
                 position: relative;
-                padding: 1rem;
+                padding: 10px;
                 border-style: solid;
                 border-color: #f8f9fa;
-                border-width: .2rem;
+                border-width: 2px;
             }
             .highlight {
 				line-height: var(--epods--line-height-base-p);
-                padding: 1rem;
-                margin-bottom: 1rem;
-                background-color: var(--epods--color-brand-light);;
+                padding: 10px;
+                margin-bottom: 10px;
+                background-color: var(--epods--color-bg-inactive);;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
             .highlighter-rouge {
@@ -77,33 +77,33 @@ loglevel=notice`}
 
 		<h3>Recommended browser extensions</h3>
 
-		<p aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+		<p >
 			Please install the following Chrome&nbsp;extensions for accessibility testing:&nbsp;
 		</p>
 
 		<ul>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://www.deque.com/axe/browser-extensions/">
 					axe <sup>TM</sup> Accessibility Browser Extensions
 				</a>
 				. Some more information in <a href="https://dequeuniversity.com/guide/">Deque official documentation</a>
 			</li>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://khan.github.io/tota11y/">tota11y</a> (Bookmarklet documentation page)
 			</li>
 		</ul>
-		<p aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+		<p >
 			Optionally you can also install:
 		</p>
 
 		<ul>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://chrome.google.com/webstore/detail/chromelens/idikgljglpfilbhaboonnpnnincjhjkd">
 					ChromeLens
 				</a>{' '}
 				(Chrome web store)
 			</li>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://chrispederick.com/work/web-developer/">Web Developer</a> (extension webpage)
 			</li>
 		</ul>
@@ -153,6 +153,7 @@ loglevel=notice`}
 		<div
 			className="highlight border-bottom border-left border-right"
 			style={{ height: '300px', overflowY: 'auto' }}
+			tabIndex="0"
 		>
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>

@@ -4,9 +4,9 @@ import { ISmartProps as ISmartPropsSttFull } from './typesStateful';
 import { StatefulPopover as StatefulView } from './viewStateful';
 import { ISmartProps } from './typesStateless';
 import { StatelessPopover as StatelessView } from './viewStateless';
-import { ACCESSIBILITY_TYPE as _ACCESSIBILITY_TYPE } from './typesStateless';
-import { TRIGGER_TYPE as _TRIGGER_TYPE } from './typesStateless';
-import { TETHER_PLACEMENT as _TETHER_PLACEMENT } from './typesStateless';
+import { AccessibilityType as _ACCESSIBILITY_TYPE } from './typesStateless';
+import { TriggerType as _TRIGGER_TYPE } from './typesStateless';
+import { TetherPlacement as _TETHER_PLACEMENT } from './typesStateless';
 
 export type StatefulPopoverProps = ISmartPropsSttFull;
 export type PopoverProps = ISmartProps;
