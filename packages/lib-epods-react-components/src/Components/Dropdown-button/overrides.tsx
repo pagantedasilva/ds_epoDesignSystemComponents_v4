@@ -32,7 +32,7 @@ export const popoverOverrides = {
 	}
 }
 
-export const overrides = ({ props, close, onClickOutside }: { props: IDummyProps, close?: () => void | undefined, onClickOutside?: () => void | undefined }) => {
+export const overrides = ({ props, close, onClickOutside, onCloseList }: { props: IDummyProps, close?: () => void | undefined, onClickOutside?: () => void | undefined, onCloseList?: () => void | undefined }) => {
 	const { styleListContainer = {} } = props;
 
 	return {
@@ -56,6 +56,7 @@ export const overrides = ({ props, close, onClickOutside }: { props: IDummyProps
 							onItemSelect={props.onItemSelect}
 							items={item.subList}
 							onClickOutside={onClickOutside}
+							onCloseList={onCloseList}
 						/>
 					) : null;
 				},
