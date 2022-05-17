@@ -36,7 +36,7 @@ export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 	};
 });
 
-export const presets = (option: any) => {
+export const presets = (option: any, multiPlaceholder: string = "Item(s) selected") => {
 	return {
 		select: {
 			searchable: false,
@@ -73,7 +73,7 @@ export const presets = (option: any) => {
 			multi: true,
 			filterOutSelected: false,
 			closeOnSelect: false,
-			textMultiSummary: <span>Item selected</span>,
+			textMultiSummary: <span>{multiPlaceholder}</span>,
 			placeholder: 'Select...',
 			badge: true,
 			itemBefore: {
