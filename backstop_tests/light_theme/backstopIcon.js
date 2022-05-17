@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with alternative text',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["i[title='Global menu']"],
 			postInteractionWait: 1000,
@@ -54,7 +54,7 @@ module.exports = {
 		{
 			label: 'with different sizes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--sizes&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'with different colors',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--colors&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--colors&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'with tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
 			hoverSelectors: ['.icon-warning'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

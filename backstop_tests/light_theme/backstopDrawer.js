@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'on the top',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'on the bottom',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'on the right',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
@@ -70,7 +70,7 @@ module.exports = {
 		{
 			label: 'on the left',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,
@@ -79,7 +79,7 @@ module.exports = {
 		{
 			label: 'with offset',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			misMatchThreshold: 0.1,

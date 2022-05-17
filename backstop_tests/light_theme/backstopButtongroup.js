@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with disabled variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'after hovering right button tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
 			hoverSelector: '.icon-collections_bookmark',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -71,7 +71,7 @@ module.exports = {
 		{
 			label: 'after clicking radio button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root button:nth-child(3)',
 			selectorExpansion: true,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'after clicking checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button:nth-child(4)', 'button:nth-child(5)'],
 			selectorExpansion: true,
@@ -91,7 +91,7 @@ module.exports = {
 		{
 			label: 'after clicking dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
 			clickSelector: '.icon-keyboard_arrow_down',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -100,7 +100,7 @@ module.exports = {
 		{
 			label: 'with base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root button:nth-child(2)',
 			selectorExpansion: true,

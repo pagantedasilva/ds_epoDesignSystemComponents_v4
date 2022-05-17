@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'sorted by year',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--sort&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--sort&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'th:nth-child(2) span:nth-child(2)'],
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'after selecting filters',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--filter&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [
 				{
@@ -73,7 +73,7 @@ module.exports = {
 		{
 			label: 'with expand option',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--expand&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--expand&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'tbody tr:nth-child(2) td:nth-child(1) button:nth-child(1)'],
 			selectorExpansion: true,
@@ -83,7 +83,7 @@ module.exports = {
 		{
 			label: 'with template',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--template&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--template&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -93,7 +93,7 @@ module.exports = {
 		{
 			label: 'with selection with checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--selection-checkbox&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--selection-checkbox&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -109,7 +109,7 @@ module.exports = {
 		{
 			label: 'with selection with radio',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--selection-radio&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--selection-radio&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'tbody tr:nth-child(4)'],
 			selectorExpansion: true,
@@ -119,7 +119,7 @@ module.exports = {
 		{
 			label: 'with responsive columns width with boundaries',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -129,9 +129,14 @@ module.exports = {
 		{
 			label: 'hiding column year',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--hiding&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--hiding&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down', '#bui5val-1', 'tbody tr:nth-child(3)'],
+			clickSelectors: [
+				'[data-testid=WbSunnyIcon]',
+				'.icon-keyboard_arrow_down',
+				'#bui5val-1',
+				'tbody tr:nth-child(3)',
+			],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -139,7 +144,7 @@ module.exports = {
 		{
 			label: 'with row groups',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--row-groups&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--row-groups&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -149,7 +154,7 @@ module.exports = {
 		{
 			label: 'with row span groups',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--row-span-groups&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--row-span-groups&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -159,7 +164,7 @@ module.exports = {
 		{
 			label: 'with export button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--export&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--export&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -169,7 +174,7 @@ module.exports = {
 		{
 			label: 'with paginator and drag and drop',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--paginator&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--paginator&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-navigate_next'],
 			selectorExpansion: true,

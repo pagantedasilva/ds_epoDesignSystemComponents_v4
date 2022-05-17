@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'static button opening dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--static-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--static-button&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#dropdownButton'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'changing button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button'],
 			selectorExpansion: true,
@@ -62,7 +62,7 @@ module.exports = {
 		{
 			label: 'changing button from option',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button-from-option&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button-from-option&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#dropdownButton', '#bui-3'],
 			selectorExpansion: true,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'changing button toggle',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-splitbutton--changing-button-toggle&args=',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button-toggle&args=',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root button'],
 			selectorExpansion: true,

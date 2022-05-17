@@ -44,7 +44,7 @@ module.exports = {
 		{
 			label: 'with results found',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
 			clickSelectors: ['span > i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'in disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ['#root input'],
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'in positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'in error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'in readonly mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
 			selectorExpansion: true,
@@ -91,7 +91,7 @@ module.exports = {
 		{
 			label: 'without results found',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
 			clickSelectors: ['i.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -100,7 +100,7 @@ module.exports = {
 		{
 			label: 'with first user',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--first-user&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--first-user&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

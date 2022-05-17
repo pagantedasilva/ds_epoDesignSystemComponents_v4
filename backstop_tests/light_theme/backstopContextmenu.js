@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'with nested mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'with nested components',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -73,7 +73,7 @@ module.exports = {
 		{
 			label: 'with nested disabled',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,

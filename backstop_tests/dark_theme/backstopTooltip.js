@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'displays text on left',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--left&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--left&args=&viewMode=story',
 			selectors: ['#root'],
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'displays text on right',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--right&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--right&args=&viewMode=story',
 			selectors: ['#root'],
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'displays text on top',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--top&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--top&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -72,7 +72,7 @@ module.exports = {
 		{
 			label: 'displays text on bottom',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--bottom&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--bottom&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -81,7 +81,7 @@ module.exports = {
 		{
 			label: 'displays text with button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverButton.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -90,7 +90,7 @@ module.exports = {
 		{
 			label: 'displays text with button disabled',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -99,7 +99,7 @@ module.exports = {
 		{
 			label: 'displays text with link',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -108,7 +108,7 @@ module.exports = {
 		{
 			label: 'displays text with anchor',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with utility component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with utility component after clicking edit',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			clickSelectors: ['.icon-mode_edit'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with logo, drawer and brand name',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -69,7 +69,7 @@ module.exports = {
 		{
 			label: 'with brand name and drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]'],
 			selectorExpansion: true,
@@ -79,7 +79,7 @@ module.exports = {
 		{
 			label: 'with only drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
 			selectorExpansion: true,
@@ -89,7 +89,7 @@ module.exports = {
 		{
 			label: 'without flex layout after opening notifications',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-notifications'],
 			selectorExpansion: true,

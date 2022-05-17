@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -53,7 +53,7 @@ module.exports = {
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -63,7 +63,7 @@ module.exports = {
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--error&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--error&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -73,7 +73,7 @@ module.exports = {
 		{
 			label: 'with positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
@@ -83,7 +83,7 @@ module.exports = {
 		{
 			label: 'after clearing date',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'i[title="Clear value"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -92,7 +92,7 @@ module.exports = {
 		{
 			label: 'after opening min/max dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -101,7 +101,7 @@ module.exports = {
 		{
 			label: 'after opening exclude dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -110,7 +110,7 @@ module.exports = {
 		{
 			label: 'after selecting range',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--range&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--range&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
