@@ -199,6 +199,7 @@ export const overrides = (props: IDummyProps) => {
 		},
 		size = 'default',
 		hideFocusRing = false,
+		onCloseList,
 	} = props;
 
 	const _focus = hideFocusRing
@@ -238,7 +239,7 @@ export const overrides = (props: IDummyProps) => {
 							onItemSelect={props.onItemSelect}
 							items={item.subList}
 							size={size}
-							onCloseList={props.onCloseList}
+							onCloseList={onCloseList}
 						/>
 					) : null;
 				},
