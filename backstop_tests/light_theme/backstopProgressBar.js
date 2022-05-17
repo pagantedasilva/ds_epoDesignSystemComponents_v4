@@ -59,6 +59,15 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			label: 'with custom label',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with custom layout label',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',

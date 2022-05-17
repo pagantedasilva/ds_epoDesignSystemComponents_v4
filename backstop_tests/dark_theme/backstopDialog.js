@@ -44,7 +44,7 @@ module.exports = {
 			label: 'opens in default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-m > button:last-child'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -52,7 +52,11 @@ module.exports = {
 			label: 'opens with footer',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-m > button:last-child', '#root button:nth-child(2)'],
+			clickSelectors: [
+				'[data-testid=WbSunnyIcon]',
+				'#theme-switcher-control > div > button',
+				'#root button:nth-child(2)',
+			],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -60,7 +64,7 @@ module.exports = {
 			label: 'opens with custom header',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-m > button:last-child'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -68,7 +72,7 @@ module.exports = {
 			label: 'opens with base component',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-m > button:last-child'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

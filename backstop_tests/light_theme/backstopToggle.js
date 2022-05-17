@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with off state and hidden label',
+			label: 'with off state and default label',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--default&args=&viewMode=story',
 			selectors: ['#root'],

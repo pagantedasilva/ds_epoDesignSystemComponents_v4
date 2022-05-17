@@ -50,7 +50,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with range',
+			label: 'with range mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
@@ -59,7 +59,16 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with circle',
+			label: 'with default mode',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with circle mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],

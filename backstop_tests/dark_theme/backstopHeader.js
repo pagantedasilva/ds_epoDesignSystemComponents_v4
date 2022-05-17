@@ -51,6 +51,15 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			label: 'with utility component after clicking edit',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-mode_edit'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with logo, drawer and brand name',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
@@ -80,6 +89,16 @@ module.exports = {
 				'button[aria-label="Global menu"]',
 				'button[aria-label="collapse"]',
 			],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'without flex layout after opening notifications',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-notifications'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

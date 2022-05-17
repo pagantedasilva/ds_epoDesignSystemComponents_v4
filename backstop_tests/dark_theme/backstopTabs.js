@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'wtih default form',
+			label: 'with default form',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
 			selectors: ['#root'],
@@ -51,7 +51,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'wtih icons',
+			label: 'with icons',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
 			selectors: ['#root'],
@@ -71,7 +71,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'wtih vertical layout',
+			label: 'with vertical layout',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
 			selectors: ['#root'],
@@ -81,7 +81,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'wtih reverse layout',
+			label: 'with reverse layout',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
 			selectors: ['#root'],
@@ -91,11 +91,11 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'wtih fill space',
+			label: 'with fill space',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#tabs-bui1-tab-4'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#tabs-bui1-tab-3'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -105,7 +105,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#tabs-bui1-tab-3'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '#tabs-bui1-tab-2'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

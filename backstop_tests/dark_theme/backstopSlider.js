@@ -41,16 +41,6 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with disabled mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
@@ -64,6 +54,16 @@ module.exports = {
 			label: 'with range mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with default mode',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,

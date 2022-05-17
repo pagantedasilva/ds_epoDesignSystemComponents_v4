@@ -45,7 +45,7 @@ module.exports = {
 			label: 'with results found',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['span > i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -92,7 +92,7 @@ module.exports = {
 			label: 'without results found',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['i.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

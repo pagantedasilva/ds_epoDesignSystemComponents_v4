@@ -61,6 +61,16 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			label: 'with different sizes',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--sizes&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with react router',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',

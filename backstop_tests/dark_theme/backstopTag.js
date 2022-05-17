@@ -85,7 +85,7 @@ module.exports = {
 			label: 'after clicking close button',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', "span[role='presentation']"],
+			clickSelectors: ['[data-testid=WbSunnyIcon]', '[data-testid=tag-close-button]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

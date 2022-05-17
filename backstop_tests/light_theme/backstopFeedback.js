@@ -41,6 +41,16 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
+			label: 'with info message',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with success message',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--success&args=&viewMode=story',

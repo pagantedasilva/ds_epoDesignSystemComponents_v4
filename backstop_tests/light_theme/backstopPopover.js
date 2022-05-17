@@ -100,7 +100,7 @@ module.exports = {
 			label: 'displays tooltip message after opening dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['span > i.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

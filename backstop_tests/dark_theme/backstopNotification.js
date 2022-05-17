@@ -77,7 +77,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with max lenght',
+			label: 'with max lenght 200 characters',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
 			selectors: ['#root'],

@@ -83,11 +83,21 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'displays button with text',
+			label: 'displays text with button',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
 			hoverSelectors: ['button#bui2__anchor i'],
 			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'displays text with button disabled',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
+			hoverSelectors: ['button#bui1__anchor'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -108,16 +118,6 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
 			hoverSelectors: ['span#bui1__anchor > div'],
 			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'displays text with button disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
-			hoverSelectors: ['button#bui1__anchor'],
-			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

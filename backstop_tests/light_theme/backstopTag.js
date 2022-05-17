@@ -83,7 +83,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-close'],
+			clickSelectors: ['[data-testid=tag-close-button]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
