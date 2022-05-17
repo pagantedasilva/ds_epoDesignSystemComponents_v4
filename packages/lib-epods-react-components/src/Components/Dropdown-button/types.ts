@@ -95,6 +95,15 @@ export interface ISharedOwnProps {
 	 */
 	rootProps?: any;
 	/*
+	*
+	*/
+	iconChevron?: boolean | string
+	/*
+	* // DEPRECATED, replaced by onClickOutside
+	* // Check if something miising to remove on code
+	*/
+	callToClose?: any
+	/*
 	 * Event for clicking outside
 	 */
 	onClickOutside?: () => void;

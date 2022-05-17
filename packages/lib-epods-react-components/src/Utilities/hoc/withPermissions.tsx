@@ -16,11 +16,11 @@ export type withPermissionsProps = {
 	/**
 	 * denied: to display component when allowed is false
 	 */
-	denied?: any;
+	denied?: any; // customDisplayMode
 	/**
-	 * displayMode: 0 or 1
+	 * displayMode: 0 = disabled, 1 = empty, 2 = render(props.denied)
 	 */
-	displayMode?: number;
+	displayMode?: number; // 'disabled' | 'empty' | 'custom'
 };
 
 export const withPermissions = (WrapperComponent: any) => {

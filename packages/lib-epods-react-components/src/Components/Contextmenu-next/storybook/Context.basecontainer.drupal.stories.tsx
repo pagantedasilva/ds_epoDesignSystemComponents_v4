@@ -65,7 +65,7 @@ export const Example = () => {
 
 	return (
 		<div style={{ height: '200px' }}>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
+			<h4 tabIndex={0} onContextMenu={onContextMenu}>Right-click to see the menu</h4>
 			<ContextMenu {...menuProps} closeOnClick>
 				<ContextMenuItem>
 					<PlaceholderComponent className="m-m w-auto" />

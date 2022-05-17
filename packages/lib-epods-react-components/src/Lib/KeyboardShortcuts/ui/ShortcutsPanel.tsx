@@ -179,7 +179,8 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 export const ShortcutsPanel: React.FC<{
 	id?: string;
 	onClose?: () => any;
-}> = ({ id: parentId }) => {
+	children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
+}> = ({ id: parentId, children }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
 	const handlePrint = useReactToPrint({
@@ -270,6 +271,288 @@ export const ShortcutsPanel: React.FC<{
 		},
 	];
 
+	const shortcutsList = (
+		<>
+			<ShortcutsScrollableContainer className="py-m">
+				{shortcuts.length > 0 ? (
+					<div className="space-y-4">
+						<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
+							{groups.map((group, index) => (
+								<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
+									<UnstyledList role="list" className="px-m pb-m">
+										{(groupedResults[group] ?? []).map(({ item, matches }) => {
+											const itemState = state.shortcuts[item.id];
+											const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
+											return (
+												<li key={id} className="pt-xs pl-s pb-s d-block">
+													<div className="d-flex align-items-center">
+														<StyledLabel
+															className={'flex-grow-1 line-clamp-2 mr-m'}
+															// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
+															title={name}
+														>
+															{/* @ts-ignore */}
+															<StringWithMatches text={name} matches={matches} />
+														</StyledLabel>
+														{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
+														<InputCaptureKeyboardShortcut
+															state={state.shortcuts[item.id]}
+															aria-label="Record shortcut now"
+															aria-live="assertive"
+															className="mr-m"
+															isOverridable={isOverridable}
+															hasConflict={
+																conflict?.id === id ||
+																conflict?.conflictingKey === id
+															}
+															resetButtonProps={{
+																id: `input-capture-reset-${id}`,
+																onClick: () => {
+																	dispatch({
+																		type: 'RESET_SHORTCUT_KEYS',
+																		payload: { id },
+																	});
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-reset-keys',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: { id },
+																				},
+																			},
+																		),
+																	);
+																},
+															}}
+															onComplete={value => {
+																const potencialConflict = getPotencialConflict(
+																	state,
+																	id,
+																	value,
+																);
+																if (potencialConflict) {
+																	setConflict({
+																		type: 'KEYS',
+																		id,
+																		keys: value,
+																		conflictingKey: potencialConflict,
+																	});
+																	// alert('conflict bro');
+																} else {
+																	dispatch({
+																		type: 'SET_SHORTCUT_KEYS',
+																		payload: { id, keys: value },
+																	});
+
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-set-keys',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: {
+																						id,
+																						keys: value,
+																					},
+																				},
+																			},
+																		),
+																	);
+																	setSavedNotificationId(id);
+																}
+															}}
+														/>
+														<Toggle
+															id={`shortcut-is-in-page-${id}`}
+															name={`${id}-isInPage`}
+															// @ts-ignore
+															aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
+															disabled={isDesactivatable === false}
+															onChange={() => {
+																const potencialConflict = getPotencialConflict(
+																	state,
+																	id,
+																);
+																if (potencialConflict) {
+																	setConflict({
+																		type: 'ACTIVE',
+																		id,
+																		conflictingKey: potencialConflict,
+																	});
+																} else {
+																	dispatch({
+																		type: 'TOGGLE_IS_ACTIVE',
+																		payload: { id },
+																	});
+
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-toggle-is-active',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: { id },
+																				},
+																			},
+																		),
+																	);
+																}
+															}}
+															checked={itemState.isActive}
+															innerLabels={['On', 'Off']}
+														>
+															<span className="sr-only">Disable shortcut</span>
+														</Toggle>
+													</div>
+													{hasConflict ? (
+														<p className="h6 px-m">
+															<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
+															has been deactivated, as it conflicts with another
+															shortcut.
+														</p>
+													) : null}
+													{savedNotificationId === id ? (
+														// TODO: change to dialog which already has a backdrop
+														<Notification
+															text={'Shortcut updated'}
+															theme="positive"
+															autoHideDuration={1000}
+															onClose={() => {
+																setSavedNotificationId(null);
+															}}
+														/>
+													) : null}
+												</li>
+											);
+										})}
+									</UnstyledList>
+								</CustomPanel>
+							))}
+						</CustomStatelessAccordion>
+					</div>
+				) : (
+					<p>No shortcuts</p>
+				)}
+				{results.length === 0 ? (
+					<p>
+						No shortcuts found with label <em>"{inputProps.value}"</em>.
+					</p>
+				) : null}
+			</ShortcutsScrollableContainer>
+
+			{conflict ? (
+				<>
+					<Dialog
+						// we deal with it manually
+						// @ts-ignore
+						returnFocus={false}
+						icon="warning"
+						kind="warning"
+						header={
+							conflict.type === 'KEYS' ? (
+								<>
+									<Shortcut>{conflict.keys}</Shortcut> already used in another active shortcut.
+								</>
+							) : (
+								<>
+									A shortcut with keys{' '}
+									<Shortcut>{state.shortcuts[conflict.conflictingKey].keys}</Shortcut> is already
+									active.
+								</>
+							)
+						}
+						isOpen={true}
+						onClose={() => {
+							setConflict(null);
+						}}
+					>
+						{conflict.type === 'KEYS' ? (
+							<>
+								<p>
+									You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
+									<span className="font-semibold ">
+										"{state.shortcuts[conflict.id]?.name}"
+									</span>{' '}
+									are already defined for{' '}
+									<span className="font-semibold ">
+										"{state.shortcuts[conflict.conflictingKey]?.name}"
+									</span>
+									.
+								</p>
+								{/* <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
+							</>
+						) : (
+							<>
+								<p>
+									You can't have two active shortcuts with the same keys. You activated the{' '}
+									<span className="font-semibold ">
+										"{state.shortcuts[conflict.id]?.name}"
+									</span>
+									, which as the same keys as
+									<span className="font-semibold ">
+										"{state.shortcuts[conflict.conflictingKey]?.name}"
+									</span>
+									.
+								</p>
+
+								{state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? (
+									<>
+										<p>
+											As the shortcut{' '}
+											<span className="font-semibold ">
+												"{state.shortcuts[conflict.conflictingKey]?.name}"
+											</span>{' '}
+											can't be disabled, you need{' '}
+											<span className="font-semibold ">Discard changes</span>.
+										</p>
+
+										<p>
+											If you want to activate this shortcut, you first need to change its keys and
+											activate it after.
+										</p>
+									</>
+								) : (
+									<p>
+										You can either{' '}
+										<span className="font-semibold ">discard changes</span> or{' '}
+										<span className="font-semibold ">
+											disable "{state.shortcuts[conflict.conflictingKey]?.name}"
+										</span>
+									</p>
+								)}
+							</>
+						)}
+						<DialogFooter>
+							<Button onClick={conflictDiscard} theme="secondary" className="mr-s ml-auto">
+								Discard changes
+							</Button>
+							{state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? null : (
+								<Button onClick={conflictResolve}>Disable conflicting shortcut</Button>
+							)}
+						</DialogFooter>
+					</Dialog>
+					<div className="fixed flex items-center justify-center top-0 left-0 right-0 bottom-0 bg-black bg-opacity-30">
+						<div className="bg-gray-50 p-2 max-w-6xl bg-white shadow-md space-y-4"></div>
+					</div>
+				</>
+			) : null}
+		</>
+	);
+
+	if (children) {
+		return children({ shortcutsList });
+	}
+
 	return (
 		<>
 			<Aside ref={selfRef}>
@@ -278,182 +561,7 @@ export const ShortcutsPanel: React.FC<{
 					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
 				</div>
 
-				<ShortcutsScrollableContainer className="py-m">
-					{shortcuts.length > 0 ? (
-						<div className="space-y-4">
-							<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
-								{groups.map((group, index) => (
-									<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
-										<UnstyledList role="list" className="px-m pb-m">
-											{(groupedResults[group] ?? []).map(({ item, matches }) => {
-												const itemState = state.shortcuts[item.id];
-												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
-												return (
-													<li key={id} className="pt-xs pl-s pb-s d-block">
-														<div className="d-flex align-items-center">
-															<StyledLabel
-																className={'flex-grow-1 line-clamp-2 mr-m'}
-																// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
-																title={name}
-															>
-																{/* @ts-ignore */}
-																<StringWithMatches text={name} matches={matches} />
-															</StyledLabel>
-															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
-															<InputCaptureKeyboardShortcut
-																state={state.shortcuts[item.id]}
-																aria-label="Record shortcut now"
-																aria-live="assertive"
-																className="mr-m"
-																isOverridable={isOverridable}
-																hasConflict={
-																	conflict?.id === id ||
-																	conflict?.conflictingKey === id
-																}
-																resetButtonProps={{
-																	id: `input-capture-reset-${id}`,
-																	onClick: () => {
-																		dispatch({
-																			type: 'RESET_SHORTCUT_KEYS',
-																			payload: { id },
-																		});
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-reset-keys',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: { id },
-																					},
-																				},
-																			),
-																		);
-																	},
-																}}
-																onComplete={value => {
-																	const potencialConflict = getPotencialConflict(
-																		state,
-																		id,
-																		value,
-																	);
-																	if (potencialConflict) {
-																		setConflict({
-																			type: 'KEYS',
-																			id,
-																			keys: value,
-																			conflictingKey: potencialConflict,
-																		});
-																		// alert('conflict bro');
-																	} else {
-																		dispatch({
-																			type: 'SET_SHORTCUT_KEYS',
-																			payload: { id, keys: value },
-																		});
-
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-set-keys',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: {
-																							id,
-																							keys: value,
-																						},
-																					},
-																				},
-																			),
-																		);
-																		setSavedNotificationId(id);
-																	}
-																}}
-															/>
-															<Toggle
-																id={`shortcut-is-in-page-${id}`}
-																name={`${id}-isInPage`}
-																// @ts-ignore
-																aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
-																disabled={isDesactivatable === false}
-																onChange={() => {
-																	const potencialConflict = getPotencialConflict(
-																		state,
-																		id,
-																	);
-																	if (potencialConflict) {
-																		setConflict({
-																			type: 'ACTIVE',
-																			id,
-																			conflictingKey: potencialConflict,
-																		});
-																	} else {
-																		dispatch({
-																			type: 'TOGGLE_IS_ACTIVE',
-																			payload: { id },
-																		});
-
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-toggle-is-active',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: { id },
-																					},
-																				},
-																			),
-																		);
-																	}
-																}}
-																checked={itemState.isActive}
-																innerLabels={['On', 'Off']}
-															>
-																<span className="sr-only">Disable shortcut</span>
-															</Toggle>
-														</div>
-														{hasConflict ? (
-															<p className="h6 px-m">
-																<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
-																has been deactivated, as it conflicts with another
-																shortcut.
-															</p>
-														) : null}
-														{savedNotificationId === id ? (
-															// TODO: change to dialog which already has a backdrop
-															<Notification
-																text={'Shortcut updated'}
-																theme="positive"
-																autoHideDuration={1000}
-																onClose={() => {
-																	setSavedNotificationId(null);
-																}}
-															/>
-														) : null}
-													</li>
-												);
-											})}
-										</UnstyledList>
-									</CustomPanel>
-								))}
-							</CustomStatelessAccordion>
-						</div>
-					) : (
-						<p>No shortcuts</p>
-					)}
-					{results.length === 0 ? (
-						<p>
-							No shortcuts found with label <em>"{inputProps.value}"</em>.
-						</p>
-					) : null}
-				</ShortcutsScrollableContainer>
+				{shortcutsList}
 				<ShortcutsActions className="print:hidden">
 					<Button className="mr-s" onClick={exportShortcuts} theme="tertiary">
 						Export
@@ -562,103 +670,6 @@ export const ShortcutsPanel: React.FC<{
 					</CustomStatefulPopover>
 				</ShortcutsActions>
 			</Aside>
-
-			{conflict ? (
-				<>
-					<Dialog
-						// we deal with it manually
-						// @ts-ignore
-						returnFocus={false}
-						icon="warning"
-						kind="warning"
-						header={
-							conflict.type === 'KEYS' ? (
-								<>
-									<Shortcut>{conflict.keys}</Shortcut> already used in another active shortcut.
-								</>
-							) : (
-								<>
-									A shortcut with keys{' '}
-									<Shortcut>{state.shortcuts[conflict.conflictingKey].keys}</Shortcut> is already
-									active.
-								</>
-							)
-						}
-						isOpen={true}
-						onClose={() => {
-							setConflict(null);
-						}}
-					>
-						{conflict.type === 'KEYS' ? (
-							<>
-								<p>
-									You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.id]?.name}"
-									</span>{' '}
-									are already defined for{' '}
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.conflictingKey]?.name}"
-									</span>
-									.
-								</p>
-								{/* <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
-							</>
-						) : (
-							<>
-								<p>
-									You can't have two active shortcuts with the same keys. You activated the{' '}
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.id]?.name}"
-									</span>
-									, which as the same keys as
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.conflictingKey]?.name}"
-									</span>
-									.
-								</p>
-
-								{state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? (
-									<>
-										<p>
-											As the shortcut{' '}
-											<span className="font-semibold ">
-												"{state.shortcuts[conflict.conflictingKey]?.name}"
-											</span>{' '}
-											can't be disabled, you need{' '}
-											<span className="font-semibold ">Discard changes</span>.
-										</p>
-
-										<p>
-											If you want to activate this shortcut, you first need to change its keys and
-											activate it after.
-										</p>
-									</>
-								) : (
-									<p>
-										You can either{' '}
-										<span className="font-semibold ">discard changes</span> or{' '}
-										<span className="font-semibold ">
-											disable "{state.shortcuts[conflict.conflictingKey]?.name}"
-										</span>
-									</p>
-								)}
-							</>
-						)}
-						<DialogFooter>
-							<Button onClick={conflictDiscard} theme="secondary" className="mr-s ml-auto">
-								Discard changes
-							</Button>
-							{state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? null : (
-								<Button onClick={conflictResolve}>Disable conflicting shortcut</Button>
-							)}
-						</DialogFooter>
-					</Dialog>
-					<div className="fixed flex items-center justify-center top-0 left-0 right-0 bottom-0 bg-black bg-opacity-30">
-						<div className="bg-gray-50 p-2 max-w-6xl bg-white shadow-md space-y-4"></div>
-					</div>
-				</>
-			) : null}
 		</>
 	);
 };

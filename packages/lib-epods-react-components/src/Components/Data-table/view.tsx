@@ -8,10 +8,10 @@ export const View = (props: IDummyProps) => {
 	const _stripped = stripped ? 'p-datatable-striped ' : '';
 	const _bordered = bordered ? 'p-datatable-gridlines ' : '';
 	const _sizesMap = {
-		"mini": "p-datatable-xs ",
-		"compact": "p-datatable-sm ",
+		"mini": "p-datatable-xs",
+		"compact": "p-datatable-sm",
 		"default": "",
-		"large": "p-datatable-lg ",
+		"large": "p-datatable-lg",
 	}
 	const _size = _sizesMap[size || 'default'];
 
