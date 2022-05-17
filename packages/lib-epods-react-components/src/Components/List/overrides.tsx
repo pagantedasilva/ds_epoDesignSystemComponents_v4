@@ -65,6 +65,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 					display: 'flex',
 					alignItems: 'center',
 					overflow: 'hidden',
+					width: '100%',
 				}}
 			>
 				{enhancer}
@@ -75,6 +76,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 							textOverflow: 'ellipsis',
 							overflow: 'hidden',
 							whiteSpace: 'nowrap',
+							width: '100%',
 						} : {}}
 				>
 					{item.label}
