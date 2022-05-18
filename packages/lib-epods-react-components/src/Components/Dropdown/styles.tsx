@@ -264,6 +264,7 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						tabIndex: -1,
 						"aria-label": "",
+						"data-epo": "epo-dropdown-tag-override"
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
@@ -368,14 +369,18 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 	if (props.preset === 'multi') {
 		return {
 			component: (_props: any) => {
+				const { children, ...restProps } = _props;
 				return (
 					<div
+						data-epo="epo-dropdown-multi-summary"
+						/* {...restProps} */
 						className={css({
 							display: 'flex',
 							justifyContent: 'space-between',
 							flex: '1',
 							...inputSizesStyle(props),
 						})}
+						onClick={(e: any) => { return true }}
 					>
 						{props.value?.length > 0 && (
 							<span className={css({ color: 'var(--epods--color-text-primary)' })}>
@@ -394,7 +399,7 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 								</Badge>
 							</div>
 						)}
-						{_props?.children}
+						{children}
 					</div>
 				);
 			},
