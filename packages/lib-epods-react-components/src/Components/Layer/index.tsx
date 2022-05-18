@@ -56,14 +56,33 @@ export class LayerTooltip extends React.Component<
 
     anchorRef1: any = React.createRef();
     arrowRef1: any = React.createRef();
+    innerRef1: any = React.createRef();
     popperRef1: any = React.createRef();
 
     state = initialState;
 
-    onPopperUpdate: any = (order: string, normalizedOffsets: any) => {
-        console.log(normalizedOffsets.arrow)
+    fromPopperPlacement = (placement: string): any | null => {
+        const popoverPlacement: string = placement
+            .replace(/(top|bottom)-start$/, '$1Left')
+            .replace(/(top|bottom)-end$/, '$1Right')
+            .replace(/(left|right)-start$/, '$1Top')
+            .replace(/(left|right)-end$/, '$1Bottom');
+        return popoverPlacement || null;
+    }
+
+    onPopperUpdate: any = (order: string, normalizedOffsets: any, data: any) => {
+        const _placement = this.fromPopperPlacement(data.placement) || 'top';
+
+        let newPos = normalizedOffsets.arrow
+        if (_placement?.includes('top')) {
+            newPos = { top: newPos.top + this.innerRef1.current.offsetHeight - 13, left: newPos.left }
+        }
+        if (_placement?.includes('left')) {
+            newPos = { top: newPos.top, left: newPos.left + this.innerRef1.current.offsetWidth - 5 }
+        }
+
         this.setState({
-            ['arrow']: normalizedOffsets.arrow,
+            ['arrow']: newPos,
             [`offset${order}`]: normalizedOffsets.popper,
         } as any);
     };
@@ -122,7 +141,8 @@ export class LayerTooltip extends React.Component<
                                         position: 'absolute', width: '20px', height: '20px', background: 'var(--epods--color-bg-overlays)',
                                         transform: 'rotate(45deg)', zIndex: 0, ...this.state.arrow
                                     }}></div>
-                                <div data-epo="epo-layertooltip-inner" style={{ zIndex: 1, position: 'relative' }}>
+                                <div
+                                    ref={this.innerRef1} data-epo="epo-layertooltip-inner" style={{ zIndex: 1, position: 'relative' }}>
                                     {this.props.content}
                                 </div>
                             </Wrapper>
