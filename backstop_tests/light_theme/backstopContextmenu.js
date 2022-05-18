@@ -70,6 +70,45 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'with list component - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with list component - right click',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClick.js',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with list component - right click and hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClickAndHover.js',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with list component - selected item',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentSelectedItem.js',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/contextmenu_test/bitmaps_reference',
