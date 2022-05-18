@@ -33,10 +33,13 @@ export const ContextMenu = forwardRef(({
 
     const menuStyle = {
         ...style,
-        left: anchorPoint.x,
-        top: anchorPoint.y,
         padding: `var(--epods--contextmenu-padding)`,
         fontSize: ContextMenuFontSize[size]
+    };
+
+    const menuStyleInline = {
+        left: anchorPoint.x,
+        top: anchorPoint.y,
     };
 
     const _onclick = closeOnClick
@@ -48,8 +51,8 @@ export const ContextMenu = forwardRef(({
             {visible && (
                 <div
                     data-epo={`epo-contextmenu-${meta.version}`}
-                    className={classNames}
-                    style={menuStyle}
+                    className={`${classNames} ${css(menuStyle)}`}
+                    style={menuStyleInline}
                     ref={ref}
                     onContextMenu={(e) => e.preventDefault()}
                     {...rest}

@@ -124,7 +124,7 @@ export const Example = ({ size, ...args }: ContextMenuProps) => {
 			<hr />
 			<p><b>Selected item: </b> {toastKey} </p>
 
-			<ContextMenu {...props} closeOnClick>
+			<ContextMenu {...props} closeOnClick className="p-0">
 				<ContextMenuItem>
 					<List
 						size={props.size as any}

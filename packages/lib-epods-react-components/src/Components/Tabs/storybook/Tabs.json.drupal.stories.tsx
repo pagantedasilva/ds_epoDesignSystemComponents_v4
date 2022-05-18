@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Tabs } from '..';
+import { Tabs, TabsProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab';
@@ -12,11 +12,42 @@ export default {
 	title: 'Drupal/Navigation/Tabs/JsonDefinitions',
 	component: Tabs,
 	parameters: {
+		argTypes: {
+			disabled: { table: { category: 'Theme and layout' } },
+			reverse: { table: { category: 'Theme and layout' } },
+			headerColor: { table: { category: 'Theme and layout' } },
+			fill: { table: { category: 'Theme and layout', options: ['fixed', 'intrinsic'] }, options: ['fixed', 'intrinsic'] },
+			orientation: { table: { category: 'Theme and layout', options: ['horizontal', 'vertical'] }, options: ['horizontal', 'vertical'] },
+			arrows: { table: { disable: true, category: 'Theme and layout' } },
+			fitTabs: { table: { category: 'Theme and layout' } },
+			noUnderline: { table: { category: 'Theme and layout' } },
+			size: { table: { category: 'Theme and layout' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, options: ['mini', 'compact', 'default', 'large'] },
+			children: { table: { disable: true } },
+			items: { table: { disable: true } },
+			activeKey: { table: { disable: true } },
+			initTab: { table: { category: 'Control' } },
+			activateOnFocus: { table: { category: 'Control' } },
+			onChange: { table: { disable: true } },
+			renderAll: { table: { disable: true } },
+			// -----------------------------------
+			id: { table: { disable: true } },
+			key: { table: { disable: true } },
+			ref: { table: { disable: true } },
+			className: { table: { disable: true } },
+			'root-ref': { table: { disable: true } },
+			'root-role': { table: { disable: true } },
+			'root-tabindex': { table: { disable: true } },
+			'root-props': { table: { disable: true } },
+			name: { table: { disable: true } },
+			tabIndex: { table: { disable: true } },
+			'input-props': { table: { disable: true } },
+		},
 		docs: {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
 					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
 			source: {
@@ -51,10 +82,11 @@ export default {
 	},
 };
 
-export const Example = () => {
+export const Example = (args: TabsProps) => {
 	return (
 		<>
 			<Tabs
+				{...args}
 				items={[
 					{
 						content: 'Tab with content',

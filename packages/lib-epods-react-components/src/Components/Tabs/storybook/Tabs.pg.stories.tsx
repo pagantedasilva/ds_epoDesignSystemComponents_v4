@@ -5,6 +5,7 @@ import { OpenInNew } from '../../../Icons/OpenInNew';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Navigation/Tabs',
 	component: Tabs,
@@ -67,12 +68,16 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				activateOnFocus={args.activateOnFocus}
 				noUnderline={args.noUnderline}
 			>
-				<Tab title="First">Content 1</Tab>
-				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>Content 2</Tab>
+				<Tab title="First">
+					<Paragraph size={args.size}>Content 1</Paragraph>
+				</Tab>
+				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>
+					<Paragraph size={args.size}>Content 2</Paragraph>
+				</Tab>
 				<Tab title={(<><OpenInNew className="m-0 mr-xs" />Third</>)}>
-					Content 3
+					<Paragraph size={args.size}>Content 3</Paragraph>
 				</Tab>
 			</Tabs>
-		</div>
+		</div >
 	);
 };
