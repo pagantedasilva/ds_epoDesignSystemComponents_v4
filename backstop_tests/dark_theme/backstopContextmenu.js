@@ -93,7 +93,7 @@ module.exports = {
 	engineOptions: {
 		args: ['--no-sandbox'],
 	},
-	asyncCaptureLimit: 1,
+	asyncCaptureLimit: 5,
 	asyncCompareLimit: 50,
 	debug: false,
 	debugWindow: false,

@@ -41,40 +41,30 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with default mode',
+			label: 'with base container - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with nested mode',
+			label: 'with base container - right click',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with nested components',
+			label: 'with base container - click to close context menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
-			postInteractionWait: 3000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with nested disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/light_theme/contextMenuRightClick.js',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
+			clickSelectors: ['h4'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -93,8 +83,8 @@ module.exports = {
 	engineOptions: {
 		args: ['--no-sandbox'],
 	},
-	asyncCaptureLimit: 1,
+	asyncCaptureLimit: 5,
 	asyncCompareLimit: 50,
-	debug: false,
-	debugWindow: false,
+	debug: true,
+	debugWindow: true,
 };
