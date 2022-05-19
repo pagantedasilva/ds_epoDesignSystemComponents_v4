@@ -119,7 +119,8 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
-	onClickOutside
+	onClickOutside,
+	onCloseList
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -127,6 +128,7 @@ export const RenderChildComponents = ({
 	size?: string;
 	styleListContainer?: any;
 	onClickOutside?: () => void;
+	onCloseList?: () => void;
 }) => {
 	/**
 	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
@@ -139,7 +141,7 @@ export const RenderChildComponents = ({
 			<StatefulMenu
 				items={itemsParameter}
 				onItemSelect={(item: any) => {
-					close && close();
+					onCloseList && onCloseList();
 					onItemSelect && onItemSelect(item);
 				}}
 				overrides={{
@@ -171,6 +173,8 @@ export const RenderChildComponents = ({
 										size={size}
 										onItemSelect={onItemSelect}
 										items={item.subList}
+										onCloseList={onCloseList}
+										onClickOutside={onClickOutside}
 									/>
 								) : null;
 							},
@@ -195,6 +199,7 @@ export const overrides = (props: IDummyProps) => {
 		},
 		size = 'default',
 		hideFocusRing = false,
+		onCloseList,
 	} = props;
 
 	const _focus = hideFocusRing
@@ -234,6 +239,7 @@ export const overrides = (props: IDummyProps) => {
 							onItemSelect={props.onItemSelect}
 							items={item.subList}
 							size={size}
+							onCloseList={onCloseList}
 						/>
 					) : null;
 				},

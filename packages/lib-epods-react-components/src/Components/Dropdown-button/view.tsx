@@ -36,7 +36,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
-	const [changed, setChanged] = React.useState<any>(null);
 
 	// The component instance will be extended
 	// with whatever you return from the callback passed
@@ -105,7 +104,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									onItemSelect(item);
 								}
 							}}
-							overrides={customOverrides({ props, onClickOutside: closeDropdownButton })}
+							overrides={customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton })}
 						/>
 					) : (
 						nestedComponent
@@ -127,6 +126,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</Button>
 			</Popover>
 			<span ref={spanRef}></span>
-		</div>
+		</div >
 	);
 });
