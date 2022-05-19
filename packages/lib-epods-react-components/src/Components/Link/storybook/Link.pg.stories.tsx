@@ -11,7 +11,11 @@ export default {
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'open_in_new' },
 		children: { table: { disable: true } },
-		size: { table: { category: 'Theme and layout' }, control: { type: 'select', options: ['mini', 'compact', 'default'] }, options: ['mini', 'compact', 'default'] },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default'
+		},
 		as: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
