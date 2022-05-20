@@ -23,8 +23,8 @@ export default {
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },
 		size: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default'
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
