@@ -12,7 +12,7 @@ export const ContextMenu = forwardRef(({
     children,
     className,
     closeOnClick = false,
-    size,
+    size = "default",
     style,
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
