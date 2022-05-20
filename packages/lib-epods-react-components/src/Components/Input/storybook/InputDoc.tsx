@@ -142,7 +142,7 @@ export interface IPropTypes extends ISmartCustomProps {
 }
 
 export const Input: FC<IPropTypes> = props => {
-	return <BaseInput {...props} />;
+	return <BaseInput {...props as any} />;
 };
 
 export default React.memo(Input);
