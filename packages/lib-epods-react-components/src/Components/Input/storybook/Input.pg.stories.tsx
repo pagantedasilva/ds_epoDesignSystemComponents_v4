@@ -19,8 +19,8 @@ export default {
 		clearable: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default',
 		},
 		type: { table: { category: 'Theme and layout' }, options: ['text', 'number', 'password', 'color'] },
 		value: { table: { disable: true } },

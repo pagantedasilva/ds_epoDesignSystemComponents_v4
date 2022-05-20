@@ -16,7 +16,11 @@ export default {
 		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		readOnly: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default',
+		},
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { category: 'Theme and layout' } },
@@ -79,7 +83,7 @@ export const Info = (args: IPropTypes) => {
 				</>
 			}
 		>
-			<Input
+			<Input size={args.size}
 				inputRef={myRef}
 				tabIndex={0}
 				name="name"
@@ -103,32 +107,32 @@ export const Base = (args: IPropTypes) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'}>
-					<Input placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readOnly />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" readOnly />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} error caption="Error Message">
-					<Input placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} positive>
-					<Input placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'}>
-					<Input placeholder="Placeholder" aria-label="Real label" warning />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>
@@ -139,32 +143,32 @@ export const Icons = (args: IPropTypes) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'With icon'}>
-					<Input placeholder="Placeholder" aria-label="Real label" iconBefore="search" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" iconBefore="search" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'With icon'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" iconBefore="search" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" iconBefore="search" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'With icon'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readOnly iconBefore="search" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" readOnly iconBefore="search" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'With icon'} error>
-					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} iconBefore="search" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'With icon'} positive>
-					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} iconBefore="search" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'With icon'}>
-					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" warning />
+					<Input size={args.size} iconBefore="search" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>
@@ -175,17 +179,17 @@ export const Number = (args: IPropTypes) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input number'}>
-					<Input placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'Input number'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'Input number'}>
-					<Input
+					<Input size={args.size}
 						placeholder="Placeholder"
 						aria-label="Real label"
 						readOnly
@@ -196,17 +200,17 @@ export const Number = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'Input number'} error>
-					<Input type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
+					<Input size={args.size} type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input number'} positive>
-					<Input type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
+					<Input size={args.size} type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'Input number'}>
-					<Input
+					<Input size={args.size}
 						type="number"
 						placeholder="Placeholder"
 						aria-label="Real label"
@@ -224,7 +228,7 @@ export const Password = (args: IPropTypes) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input password'}>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-1"
@@ -237,7 +241,7 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'Input password'} disabled>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-2"
@@ -248,7 +252,7 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'Input password'}>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-3"
@@ -260,7 +264,7 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'Input password'} error>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-4"
@@ -271,7 +275,7 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input password'} positive>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-5"
@@ -282,7 +286,7 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'Input password'}>
-					<Input
+					<Input size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-6"
@@ -300,32 +304,32 @@ export const Colour = (args: IPropTypes) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input color'}>
-					<Input placeholder="Placeholder" aria-label="Real label" type="color" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="color" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'Input color'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" type="color" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" type="color" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'Input color'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="color" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" readOnly type="color" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'Input color'} error>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} type="color" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input color'} positive>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" />
+					<Input size={args.size} type="color" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'Input color'}>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" warning />
+					<Input size={args.size} type="color" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>
@@ -335,7 +339,7 @@ export const Demo = (args: IPropTypes) => {
 	const [value, setValue] = useState('Default');
 	return (
 		<div className="p-m">
-			<Input
+			<Input size={args.size}
 				placeholder="Placeholder"
 				clearable
 				value={value}
@@ -360,7 +364,7 @@ export const CaptionOptions = (args: IPropTypes) => {
 					label={'Default'}
 					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
 				>
-					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24" />
+					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" className="w-3-24" />
 				</FormControl>
 			</div>
 			<div className="w-12-24 pr-m">
@@ -369,7 +373,7 @@ export const CaptionOptions = (args: IPropTypes) => {
 					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
 					caption-props={{ className: 'd-inline ml-m' }}
 				>
-					<Input
+					<Input size={args.size}
 						placeholder="Placeholder"
 						aria-label="Real label"
 						className="w-3-24 d-inline-block"

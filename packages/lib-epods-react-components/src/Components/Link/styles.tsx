@@ -8,21 +8,23 @@ const LinkFontSizes: { [key: string]: string } = {
 	default: 'inherit',
 	compact: 'var(--epods--link-compact-font-size)',
 	mini: 'var(--epods--link-mini-font-size)',
+	large: 'var(--epods--link-large-ont-size)'
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
 	default: 'inherit',
 	compact: 'var(--epods--link-compact-line-height)',
 	mini: 'var(--epods--link-mini-line-height)',
+	large: 'var(--epods--link-large-line-height)'
 };
 
 const getFontSize = (size: TSize) => {
-	const isPresetFontSize = ['default', 'compact', 'mini'].includes(size);
+	const isPresetFontSize = ['default', 'compact', 'mini', 'large'].includes(size);
 	return isPresetFontSize ? LinkFontSizes[size] : size;
 };
 
 const getLineHeight = (size: TSize) => {
-	const isPresetLineHeight = ['default', 'compact', 'mini'].includes(size);
+	const isPresetLineHeight = ['default', 'compact', 'mini', 'large'].includes(size);
 	return isPresetLineHeight ? LinkLineHeightSizes[size] : size;
 };
 

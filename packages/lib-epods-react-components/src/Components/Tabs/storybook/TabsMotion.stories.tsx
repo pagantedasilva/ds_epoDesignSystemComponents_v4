@@ -29,8 +29,7 @@ export default {
 		id: { table: { category: 'Root item properties' } },
 		size: {
 			table: { category: 'Layout and content' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			control: { type: 'select', options: ['mini', 'compact', 'default'], },
 		},
 		...getStorybookBaseTableConfig,
 	},
@@ -65,6 +64,7 @@ export const Info = (args: IPropTypes) => {
 		</Tabs>
 	);
 };
+
 
 export const Navigation = (args: IPropTypes) => {
 	return (

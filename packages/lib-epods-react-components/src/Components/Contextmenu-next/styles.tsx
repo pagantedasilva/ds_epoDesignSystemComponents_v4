@@ -1,3 +1,5 @@
+import { SIZE } from "./src/types";
+
 export const labelIconStyles = () => {
 	return {
 		flexShrink: 0,
@@ -23,4 +25,16 @@ export const labelSubmenuIconStyles = () => {
 		display: 'flex',
 		alignItems: 'center',
 	};
+};
+
+export const ContextMenuStyle = (size: SIZE) => ({
+	fontSize: ContextMenuFontSize[size],
+	padding: `var(--epods--contextmenu-padding)`,
+});
+
+export const ContextMenuFontSize = {
+	mini: 'var(--epods--contextmenu-large-font-size)',
+	compact: 'var(--epods--contextmenu-default-font-size)',
+	large: 'var(--epods--contextmenu-compact-font-size)',
+	default: 'var(--epods--contextmenu-mini-font-size)',
 };

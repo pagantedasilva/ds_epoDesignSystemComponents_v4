@@ -79,6 +79,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputColorStyle($theme, props),
 					color: 'inherit',
 					backgroundColor: 'transparent',
+					height: `var(--epods--input-${rest.size}-height)`
 				};
 			},
 			props: {
