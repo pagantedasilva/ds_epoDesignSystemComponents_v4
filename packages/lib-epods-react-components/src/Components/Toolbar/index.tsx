@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
 
-type EpoType = ISmartProps;
+export type ToolbarProps = ISmartProps;
 
-export const Toolbar = (props: EpoType) => {
+export const Toolbar = (props: ToolbarProps) => {
 	return <View {...props} />;
 };

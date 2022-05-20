@@ -3,6 +3,7 @@ import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '..
 import { Button } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Overlays/StatefulPopover',
 	component: StatefulPopover,
@@ -275,8 +276,8 @@ export const PlaygroundLite = ({
 				mountNode={spanRefPPG.current}
 				ignoreBoundary={ignoreBoundary}
 				content={
-					<div style={{ maxWidth: '350px' }}>
-						<p>Check the following link for more information:</p>
+					<div style={{ maxWidth: '250px' }}>
+						<Paragraph size={args.size as any} className="text-inverted">Check the following link for more information:</Paragraph>
 						<Button size={args.size as any} theme="tertiary" onClick={() => setIsOpenPPG(false)} iconBefore="open_in_new">
 							Open all notifications
 						</Button>

@@ -179,7 +179,8 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 export const ShortcutsPanel: React.FC<{
 	id?: string;
 	onClose?: () => any;
-}> = ({ id: parentId }) => {
+	children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
+}> = ({ id: parentId, children }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
 	const handlePrint = useReactToPrint({
@@ -270,299 +271,184 @@ export const ShortcutsPanel: React.FC<{
 		},
 	];
 
-	return (
+	const shortcutsList = (
 		<>
-			<Aside ref={selfRef}>
-				<div className="pb-m pb-m pt-0 px-m">
-					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
-					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
-				</div>
+			<ShortcutsScrollableContainer className="py-m">
+				{shortcuts.length > 0 ? (
+					<div className="space-y-4">
+						<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
+							{groups.map((group, index) => (
+								<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
+									<UnstyledList role="list" className="px-m pb-m">
+										{(groupedResults[group] ?? []).map(({ item, matches }) => {
+											const itemState = state.shortcuts[item.id];
+											const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
+											return (
+												<li key={id} className="pt-xs pl-s pb-s d-block">
+													<div className="d-flex align-items-center">
+														<StyledLabel
+															className={'flex-grow-1 line-clamp-2 mr-m'}
+															// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
+															title={name}
+														>
+															{/* @ts-ignore */}
+															<StringWithMatches text={name} matches={matches} />
+														</StyledLabel>
+														{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
+														<InputCaptureKeyboardShortcut
+															state={state.shortcuts[item.id]}
+															aria-label="Record shortcut now"
+															aria-live="assertive"
+															className="mr-m"
+															isOverridable={isOverridable}
+															hasConflict={
+																conflict?.id === id ||
+																conflict?.conflictingKey === id
+															}
+															resetButtonProps={{
+																id: `input-capture-reset-${id}`,
+																onClick: () => {
+																	dispatch({
+																		type: 'RESET_SHORTCUT_KEYS',
+																		payload: { id },
+																	});
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-reset-keys',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: { id },
+																				},
+																			},
+																		),
+																	);
+																},
+															}}
+															onComplete={value => {
+																const potencialConflict = getPotencialConflict(
+																	state,
+																	id,
+																	value,
+																);
+																if (potencialConflict) {
+																	setConflict({
+																		type: 'KEYS',
+																		id,
+																		keys: value,
+																		conflictingKey: potencialConflict,
+																	});
+																	// alert('conflict bro');
+																} else {
+																	dispatch({
+																		type: 'SET_SHORTCUT_KEYS',
+																		payload: { id, keys: value },
+																	});
 
-				<ShortcutsScrollableContainer className="py-m">
-					{shortcuts.length > 0 ? (
-						<div className="space-y-4">
-							<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
-								{groups.map((group, index) => (
-									<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
-										<UnstyledList role="list" className="px-m pb-m">
-											{(groupedResults[group] ?? []).map(({ item, matches }) => {
-												const itemState = state.shortcuts[item.id];
-												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
-												return (
-													<li key={id} className="pt-xs pl-s pb-s d-block">
-														<div className="d-flex align-items-center">
-															<StyledLabel
-																className={'flex-grow-1 line-clamp-2 mr-m'}
-																// htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
-																title={name}
-															>
-																{/* @ts-ignore */}
-																<StringWithMatches text={name} matches={matches} />
-															</StyledLabel>
-															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
-															<InputCaptureKeyboardShortcut
-																state={state.shortcuts[item.id]}
-																aria-label="Record shortcut now"
-																aria-live="assertive"
-																className="mr-m"
-																isOverridable={isOverridable}
-																hasConflict={
-																	conflict?.id === id ||
-																	conflict?.conflictingKey === id
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-set-keys',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: {
+																						id,
+																						keys: value,
+																					},
+																				},
+																			},
+																		),
+																	);
+																	setSavedNotificationId(id);
 																}
-																resetButtonProps={{
-																	id: `input-capture-reset-${id}`,
-																	onClick: () => {
-																		dispatch({
-																			type: 'RESET_SHORTCUT_KEYS',
-																			payload: { id },
-																		});
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-reset-keys',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: { id },
-																					},
-																				},
-																			),
-																		);
-																	},
-																}}
-																onComplete={value => {
-																	const potencialConflict = getPotencialConflict(
-																		state,
+															}}
+														/>
+														<Toggle
+															id={`shortcut-is-in-page-${id}`}
+															name={`${id}-isInPage`}
+															// @ts-ignore
+															aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
+															disabled={isDesactivatable === false}
+															onChange={() => {
+																const potencialConflict = getPotencialConflict(
+																	state,
+																	id,
+																);
+																if (potencialConflict) {
+																	setConflict({
+																		type: 'ACTIVE',
 																		id,
-																		value,
-																	);
-																	if (potencialConflict) {
-																		setConflict({
-																			type: 'KEYS',
-																			id,
-																			keys: value,
-																			conflictingKey: potencialConflict,
-																		});
-																		// alert('conflict bro');
-																	} else {
-																		dispatch({
-																			type: 'SET_SHORTCUT_KEYS',
-																			payload: { id, keys: value },
-																		});
-																		setSavedNotificationId(id);
+																		conflictingKey: potencialConflict,
+																	});
+																} else {
+																	dispatch({
+																		type: 'TOGGLE_IS_ACTIVE',
+																		payload: { id },
+																	});
 
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-set-keys',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: {
-																							id,
-																							keys: value,
-																						},
-																					},
+																	// @ts-ignore
+																	document.dispatchEvent(
+																		new CustomEvent(
+																			'ds-keyboard-shortcuts-toggle-is-active',
+																			{
+																				bubbles: true, // bubble event to containing elements
+																				composed: true, // let the event pass through the shadowDOM boundary
+																				detail: {
+																					id: parentId,
+																					payload: { id },
 																				},
-																			),
-																		);
-
-																	}
-																}}
-															/>
-															<Toggle
-																id={`shortcut-is-in-page-${id}`}
-																name={`${id}-isInPage`}
-																// @ts-ignore
-																aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
-																disabled={isDesactivatable === false}
-																onChange={() => {
-																	const potencialConflict = getPotencialConflict(
-																		state,
-																		id,
+																			},
+																		),
 																	);
-																	if (potencialConflict) {
-																		setConflict({
-																			type: 'ACTIVE',
-																			id,
-																			conflictingKey: potencialConflict,
-																		});
-																	} else {
-																		dispatch({
-																			type: 'TOGGLE_IS_ACTIVE',
-																			payload: { id },
-																		});
-
-																		// @ts-ignore
-																		document.dispatchEvent(
-																			new CustomEvent(
-																				'ds-keyboard-shortcuts-toggle-is-active',
-																				{
-																					bubbles: true, // bubble event to containing elements
-																					composed: true, // let the event pass through the shadowDOM boundary
-																					detail: {
-																						id: parentId,
-																						payload: { id },
-																					},
-																				},
-																			),
-																		);
-																	}
-																}}
-																checked={itemState.isActive}
-																innerLabels={['On', 'Off']}
-															>
-																<span className="sr-only">Disable shortcut</span>
-															</Toggle>
-														</div>
-														{hasConflict ? (
-															<p className="h6 px-m">
-																<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
-																has been deactivated, as it conflicts with another
-																shortcut.
-															</p>
-														) : null}
-														{savedNotificationId && (
-															// TODO: change to dialog which already has a backdrop
-															<Notification
-																text={'Shortcut updated'}
-																theme="positive"
-																autoHideDuration={1000}
-																onClose={() => {
-																	setSavedNotificationId(null);
-																}}
-															/>
-														)}
-													</li>
-												);
-											})}
-										</UnstyledList>
-									</CustomPanel>
-								))}
-							</CustomStatelessAccordion>
-						</div>
-					) : (
-						<p>No shortcuts</p>
-					)}
-					{results.length === 0 ? (
-						<p>
-							No shortcuts found with label <em>"{inputProps.value}"</em>.
-						</p>
-					) : null}
-				</ShortcutsScrollableContainer>
-				<ShortcutsActions className="print:hidden">
-					<Button className="mr-s" onClick={exportShortcuts} theme="tertiary">
-						Export
-					</Button>
-					<Button
-						className="mr-auto"
-						onClick={() => {
-							if (ref.current) {
-								ref.current.click();
-							}
-						}}
-						theme="tertiary"
-					>
-						Import
-					</Button>
-					<input
-						ref={ref}
-						type="file"
-						name="shortcuts"
-						aria-label="select shortcuts file"
-						onChange={importShortcuts}
-						className="sr-only"
-					/>
-
-					<CustomStatefulPopover
-						className="p-0"
-						placement="topRight"
-						showArrow={false}
-						dismissOnEsc={true}
-						dismissOnClickOutside={true}
-						renderAll={false}
-						accessibilityType="menu"
-						autoFocus={true}
-						focusLock={true}
-						overrides={{
-							Inner: {
-								style: {
-									backgroundColor: 'var(--epods--color-bg)',
-								},
-							},
-						}}
-						content={({ close }) => (
-							<StatefulMenu
-								items={items}
-								onItemSelect={({ item }) => {
-									close();
-									if (item.id === 'print') {
-										handlePrint && handlePrint();
-										return;
-									}
-
-									if (item.id === 'reset-all') {
-										dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
-										// @ts-ignore
-										document.dispatchEvent(
-											new CustomEvent('ds-keyboard-shortcuts-reset-all', {
-												bubbles: true, // bubble event to containing elements
-												composed: true, // let the event pass through the shadowDOM boundary
-												detail: {
-													id: parentId,
-													payload: {},
-												},
-											}),
-										);
-										return;
-									}
-								}}
-								overrides={{
-									List: {
-										style: {
-											boxShadow: 'none',
-											...focusRing,
-										},
-										props: {
-											className: 'shadow rounded p-xs',
-										},
-									},
-									ListItem: {
-										props: {
-											className: 'rounded',
-										},
-										style: ({ $isHighlighted }) => ({
-											fontSize: 'var(--epods--font-size-p)',
-											fontFamily: 'var(--epods--font-secondary)',
-											fontWeight: 'normal',
-											backgroundColor: 'var(--epods--color-bg) !important',
-											color: 'var(--epods--color-text-primary)',
-											boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
-											position: $isHighlighted ? 'relative' : 'static',
-										}),
-									},
-								}}
-							/>
-						)}
-					>
-						{/* <StatefulTooltip
-							content={<span>More Actions</span>}
-							placement="left"
-						>
-							<div className="d-inline "> */}
-						<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
-							<MoreVert size="small" />
-						</Button>
-						{/* </div>
-						</StatefulTooltip> */}
-					</CustomStatefulPopover>
-				</ShortcutsActions>
-			</Aside>
+																}
+															}}
+															checked={itemState.isActive}
+															innerLabels={['On', 'Off']}
+														>
+															<span className="sr-only">Disable shortcut</span>
+														</Toggle>
+													</div>
+													{hasConflict ? (
+														<p className="h6 px-m">
+															<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
+															has been deactivated, as it conflicts with another
+															shortcut.
+														</p>
+													) : null}
+													{savedNotificationId && (
+														// TODO: change to dialog which already has a backdrop
+														<Notification
+															text={'Shortcut updated'}
+															theme="positive"
+															autoHideDuration={1000}
+															onClose={() => {
+																setSavedNotificationId(null);
+															}}
+														/>
+													)}
+												</li>
+											);
+										})}
+									</UnstyledList>
+								</CustomPanel>
+							))}
+						</CustomStatelessAccordion>
+					</div>
+				) : (
+					<p>No shortcuts</p>
+				)}
+				{results.length === 0 ? (
+					<p>
+						No shortcuts found with label <em>"{inputProps.value}"</em>.
+					</p>
+				) : null}
+			</ShortcutsScrollableContainer>
 
 			{conflict ? (
 				<>
@@ -690,6 +576,130 @@ export const ShortcutsPanel: React.FC<{
 					</Dialog>
 				</>
 			)}
+		</>
+	);
+
+	if (children) {
+		return children({ shortcutsList });
+	}
+
+	return (
+		<>
+			<Aside ref={selfRef}>
+				<div className="pb-m pb-m pt-0 px-m">
+					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
+					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
+				</div>
+
+				{shortcutsList}
+				<ShortcutsActions className="print:hidden">
+					<Button className="mr-s" onClick={exportShortcuts} theme="tertiary">
+						Export
+					</Button>
+					<Button
+						className="mr-auto"
+						onClick={() => {
+							if (ref.current) {
+								ref.current.click();
+							}
+						}}
+						theme="tertiary"
+					>
+						Import
+					</Button>
+					<input
+						ref={ref}
+						type="file"
+						name="shortcuts"
+						aria-label="select shortcuts file"
+						onChange={importShortcuts}
+						className="sr-only"
+					/>
+
+					<CustomStatefulPopover
+						className="p-0"
+						placement="topRight"
+						showArrow={false}
+						dismissOnEsc={true}
+						dismissOnClickOutside={true}
+						renderAll={false}
+						accessibilityType="menu"
+						autoFocus={true}
+						focusLock={true}
+						overrides={{
+							Inner: {
+								style: {
+									backgroundColor: 'var(--epods--color-bg)',
+								},
+							},
+						}}
+						content={({ close }) => (
+							<StatefulMenu
+								items={items}
+								onItemSelect={({ item }) => {
+									close();
+									if (item.id === 'print') {
+										handlePrint && handlePrint();
+										return;
+									}
+
+									if (item.id === 'reset-all') {
+										dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
+										// @ts-ignore
+										document.dispatchEvent(
+											new CustomEvent('ds-keyboard-shortcuts-reset-all', {
+												bubbles: true, // bubble event to containing elements
+												composed: true, // let the event pass through the shadowDOM boundary
+												detail: {
+													id: parentId,
+													payload: {},
+												},
+											}),
+										);
+										return;
+									}
+								}}
+								overrides={{
+									List: {
+										style: {
+											boxShadow: 'none',
+											...focusRing,
+										},
+										props: {
+											className: 'shadow rounded p-xs',
+										},
+									},
+									ListItem: {
+										props: {
+											className: 'rounded',
+										},
+										style: ({ $isHighlighted }) => ({
+											fontSize: 'var(--epods--font-size-p)',
+											fontFamily: 'var(--epods--font-secondary)',
+											fontWeight: 'normal',
+											backgroundColor: 'var(--epods--color-bg) !important',
+											color: 'var(--epods--color-text-primary)',
+											boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
+											position: $isHighlighted ? 'relative' : 'static',
+										}),
+									},
+								}}
+							/>
+						)}
+					>
+						{/* <StatefulTooltip
+							content={<span>More Actions</span>}
+							placement="left"
+						>
+							<div className="d-inline "> */}
+						<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
+							<MoreVert size="small" />
+						</Button>
+						{/* </div>
+						</StatefulTooltip> */}
+					</CustomStatefulPopover>
+				</ShortcutsActions>
+			</Aside>
 		</>
 	);
 };
