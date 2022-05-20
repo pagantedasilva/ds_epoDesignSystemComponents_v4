@@ -188,7 +188,7 @@ export const overrides = (
 				};
 			},
 			props: {
-				"data-epo": "epo-dropdown-icons-conteiner"
+				"data-epo": "epo-dropdown-icons-container"
 			}
 		},
 		/* ICON AND SEARCH ICON */

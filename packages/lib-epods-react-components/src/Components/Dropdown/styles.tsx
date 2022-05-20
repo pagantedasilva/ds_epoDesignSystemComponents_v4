@@ -373,7 +373,6 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 				return (
 					<div
 						data-epo="epo-dropdown-multi-summary"
-						/* {...restProps} */
 						className={css({
 							display: 'flex',
 							justifyContent: 'space-between',
