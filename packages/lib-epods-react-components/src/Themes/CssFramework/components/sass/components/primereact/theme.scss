@@ -1514,13 +1514,7 @@
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 12px 34px;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 13px 36px;
-					}
+					
 
 					&.p-filter-column {
 						padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
@@ -1767,6 +1761,7 @@
 		}
 		.p-datatable-scrollable-view:not(.p-datatable-frozen-view) {
 			overflow: hidden;
+			//box-shadow: 16px 0px 32px rgba(69, 90, 100, 0.3) inset;
 		}
 	}
 
@@ -2104,14 +2099,6 @@
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
-
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 12px 34px;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 13px 36px;
-					}
 
 					&.p-filter-column {
 						padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
