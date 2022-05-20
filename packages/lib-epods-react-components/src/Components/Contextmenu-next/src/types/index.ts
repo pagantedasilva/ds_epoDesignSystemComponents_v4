@@ -20,7 +20,7 @@ export interface ContextMenuProps extends HTMLAttributes<HTMLElement> {
 	onShow?: () => void;
 	onHide?: () => void;
 	closeOnClick?: boolean;
-	size: SIZE;
+	size?: SIZE;
 }
 
 export interface ContextMenuItemProps extends HTMLAttributes<HTMLElement> {
