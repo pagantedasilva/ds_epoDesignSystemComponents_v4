@@ -1,12 +1,14 @@
+const { Console } = require('console');
+
 module.exports = async page => {
+	const themeClickSelector = '[data-testid=WbSunnyIcon]';
+
+	await page.waitForSelector(themeClickSelector);
+	await page.click(themeClickSelector);
+
 	const rightClickSelector = 'div > h4';
 	const menu = 'div.contextmenu__item';
 	const menu_first_option = 'ul[role="listbox"] > li:first-child';
-
-	const clickSelector = '[data-testid=WbSunnyIcon]';
-
-	await page.waitForSelector(clickSelector);
-	await page.click(clickSelector);
 
 	//await page.waitForSelector(rightClickSelector);
 	//await page.click(rightClickSelector, { button: 'right' });

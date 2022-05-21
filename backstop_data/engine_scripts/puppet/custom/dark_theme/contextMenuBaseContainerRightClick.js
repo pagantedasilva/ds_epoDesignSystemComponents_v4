@@ -1,15 +1,10 @@
-const { Console } = require('console');
-
 module.exports = async page => {
 	const rightClickSelector = 'div > h4';
 	const menu = 'div.contextmenu';
+	const themeClickSelector = '[data-testid=WbSunnyIcon]';
 
-	const clickSelector = '[data-testid=WbSunnyIcon]';
-
-	await page.waitForSelector(clickSelector);
-	await page.click(clickSelector);
-	//await page.waitForSelector(rightClickSelector);
-	//await page.click(rightClickSelector, { button: 'right' });
+	await page.waitForSelector(themeClickSelector);
+	await page.click(themeClickSelector);
 
 	// Find the iframe
 	const frame = await page.waitForSelector('div > h4');
@@ -18,12 +13,6 @@ module.exports = async page => {
 		const { x, y } = el.getBoundingClientRect();
 		return { x, y };
 	}, frame);
-
-	// Values found manually by doing
-	// `document.querySelector('.yscp_link').getBoundingClientRect()`
-	// in the dev console. Add 5 to them, because it's the top left corner
-	//const offset = { x: 213 + 5, y: 11 + 5 };
-	//console.log(offset);
 
 	// Click
 	await page.mouse.click(rect.x, rect.y, { button: 'right' });

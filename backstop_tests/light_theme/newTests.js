@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Contextmenu light visual tests_',
+	id: 'New light visual tests_',
 	viewports: [
 		{
 			label: 'XL2',
@@ -10,7 +10,6 @@ module.exports = {
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
-		,/*
 		// -----------------------------
 		// Context Menu - Base Container
 		// -----------------------------
@@ -18,7 +17,7 @@ module.exports = {
 			label: 'with base container - default',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -28,7 +27,6 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
-			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -39,7 +37,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			clickSelectors: ['h4'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -230,20 +228,293 @@ module.exports = {
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		},*/
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story
-	//Click on Row: https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story
-	//Need to be improved (we can wait to include this) https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-variants--examples&viewMode=story
-	// -----------------------------
-	// Form Dossier Input
-	// -----------------------------
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info
-	//empty, open, selected
-	/*
+		},
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story
+		{
+			label: 'with DataTable Sticky Columns - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector:
+				'div.p-datatable-scrollable-view.p-datatable-frozen-view > div.p-datatable-scrollable-body > table > tbody > tr:nth-child(1)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - resized table',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTable.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - resized table and hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTableWithHover.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story
+		{
+			label: 'with DataTable Expands - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector: 'tbody > tr:nth-child(2)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - open',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelector: 'tr:nth-child(3) button',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - close',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(3) button[aria-expanded="true"]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - open two',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(1) button'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story
+		{
+			label: 'with DataTable Groups - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Groups - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector: 'tbody > tr:nth-child(2)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//Click on Row: https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story
+		{
+			label: 'with DataTable Selection Basic - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Basic - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector: 'tbody > tr:nth-child(2)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Basic - select',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelector: 'tbody > tr:nth-child(2)',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		,
+		{
+			label: 'with DataTable Selection Basic - select two',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2)', 'tbody > tr:nth-child(4)'],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story
+		{
+			label: 'with DataTable Selection Checkbox - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector: 'tbody > tr:nth-child(2)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - select one',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - select three',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(1) div[role="checkbox"]',
+				'tbody > tr:nth-child(2) div[role="checkbox"]',
+				'tbody > tr:nth-child(4) div[role="checkbox"]',
+			],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		,
+		{
+			label: 'with DataTable Selection Checkbox - select & unselect',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]', 'tbody > tr:nth-child(2) div.p-highlight'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+
+		//Need to be improved (we can wait to include this) https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story
+		{
+			label: 'with DataTable Selection Radio - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - hover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			hoverSelector: 'tbody > tr:nth-child(2)',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - one selected',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelector: 'tbody > tr:nth-child(2) td.p-selection-column',
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - two selected',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(2) td.p-selection-column',
+				'tbody > tr:nth-child(4) td.p-selection-column',
+			],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - select and unselect',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(4) td.p-selection-column',
+				'tbody > tr.p-highlight:nth-child(4) td.p-selection-column',
+			],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-variants--examples&viewMode=story
+		{
+			label: 'with DataTable Variants - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-variants--examples&viewMode=story',
+			readySelector: 'div.p-datatable',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		// -----------------------------
+		// Form Dossier Input
+		// -----------------------------
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info
+		//empty, open, selected
+
 		{
 			label: 'Form Dossier Input - default',
 			url:
@@ -284,12 +555,12 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		*/
-	// -----------------------------
-	// Information Spinner
-	// -----------------------------
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes
-	/*
+
+		// -----------------------------
+		// Information Spinner
+		// -----------------------------
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes
+
 		{
 			label: 'with Information Spinner - themes',
 			url:
@@ -299,7 +570,7 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes
 		{
 			label: 'with Information Spinner - sizes',
 			url:
@@ -309,13 +580,13 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		*/
-	// -----------------------------
-	// Split Button
-	// -----------------------------
-	//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite
-	//manu: to check how to get more variants from URL
-	/*
+
+		// -----------------------------
+		// Split Button
+		// -----------------------------
+		//https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite
+		//manu: to check how to get more variants from URL
+
 		{
 			label: 'Split Button Playground Lite - default',
 			url:
@@ -370,7 +641,6 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		*/
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/contextmenu_test/bitmaps_reference',
@@ -386,6 +656,6 @@ module.exports = {
 	},
 	asyncCaptureLimit: 5,
 	asyncCompareLimit: 50,
-	debug: true,
-	debugWindow: true,
+	debug: false,
+	debugWindow: false,
 };
