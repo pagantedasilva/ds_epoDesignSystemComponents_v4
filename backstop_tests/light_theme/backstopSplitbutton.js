@@ -39,47 +39,7 @@ module.exports = {
 	],
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReady.js',
-	scenarios: [
-		{
-			label: 'static button opening dropdown',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--static-button&args=&viewMode=story',
-			clickSelectors: ['#dropdownButton'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'changing button',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['#root button'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'changing button from option',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button-from-option&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['#dropdownButton', '#bui-3'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'changing button toggle',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-splitbutton--changing-button-toggle&args=',
-			selectors: ['#root'],
-			clickSelectors: ['#root button'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-	],
+	scenarios: [],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/splitbutton_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/light_theme/splitbutton_test/bitmaps_test',

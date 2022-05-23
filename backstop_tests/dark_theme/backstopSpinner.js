@@ -61,26 +61,6 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'with preset size',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--preset-size&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom size',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--custom-size&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/spinner_test/bitmaps_reference',

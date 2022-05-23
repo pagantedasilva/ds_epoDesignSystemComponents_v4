@@ -39,48 +39,7 @@ module.exports = {
 	],
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReady.js',
-	scenarios: [
-		{
-			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/contextMenuRightClick.js',
-			postInteractionWait: 3000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with nested mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/contextMenuRightClick.js',
-			postInteractionWait: 3000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with nested components',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/contextMenuRightClick.js',
-			postInteractionWait: 3000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with nested disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/contextMenuRightClick.js',
-			postInteractionWait: 3000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-	],
+	scenarios: [],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/contextmenu_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/dark_theme/contextmenu_test/bitmaps_test',
