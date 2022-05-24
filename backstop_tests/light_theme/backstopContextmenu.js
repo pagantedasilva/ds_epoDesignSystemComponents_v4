@@ -44,28 +44,29 @@ module.exports = {
 			label: 'with base container - default',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		/* Commented because Context Menu is not being rendered when screenshot is taken
 		{
 			label: 'with base container - right click',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
-			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		*/
 		{
 			label: 'with base container - click to close context menu',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			clickSelectors: ['h4'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -79,6 +80,7 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		/* Commented because Context Menu is not being rendered when screenshot is taken
 		{
 			label: 'with list component - right click',
 			url:
@@ -99,6 +101,7 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		*/
 		{
 			label: 'with list component - selected item',
 			url:

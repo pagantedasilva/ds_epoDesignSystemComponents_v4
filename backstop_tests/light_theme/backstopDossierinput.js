@@ -97,6 +97,46 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'Form Dossier Input - default',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - open',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - selected',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i', 'ul[role="listbox"] li:last-child'],
+			postInteractionWait: 3000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - selected and open',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/formDossierInputSelectedAndOpen.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/dossierinput_test/bitmaps_reference',

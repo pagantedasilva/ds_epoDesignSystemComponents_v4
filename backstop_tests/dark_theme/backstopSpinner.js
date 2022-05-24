@@ -52,10 +52,20 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with different themes',
+			label: 'with Information Spinner - themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&args=&viewMode=story',
-			selectors: ['#root'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
+			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with Information Spinner - sizes',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
+			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
