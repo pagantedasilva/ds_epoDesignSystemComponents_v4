@@ -95,10 +95,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--info&viewMode=story',
 			readySelector: 'table[role="grid"]',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			postInteractionWait: 2000,
-			hoverSelector: 'table > tbody > tr:nth-child(1)',
-			postInteractionWait: 2000,
+			onReadyScript: 'puppet/custom/dark_theme/dataTableInfoHoverTableLine.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -129,8 +126,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableScrollHoverTableLine.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -140,9 +136,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			scrollToSelector: 'tr:nth-child(2) > td:nth-child(3)',
-			hoverSelector: 'tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableScrollHoverTableLineScrollingToRight.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -162,8 +156,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'table > tbody > tr:nth-child(3)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterHoverTableLine.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -237,9 +230,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector:
-				'div.p-datatable-scrollable-view.p-datatable-frozen-view > div.p-datatable-scrollable-body > table > tbody > tr:nth-child(1)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableStickyColumnsHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -279,8 +270,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tbody > tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableExpandsHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -334,8 +324,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tbody > tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableGroupsHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -355,8 +344,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tbody > tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionBasicHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -399,8 +387,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tbody > tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionCheckboxHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -460,8 +447,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
-			hoverSelector: 'tbody > tr:nth-child(2)',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionRadioHover.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
