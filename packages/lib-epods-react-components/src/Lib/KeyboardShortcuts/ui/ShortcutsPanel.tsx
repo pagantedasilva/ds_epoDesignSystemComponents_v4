@@ -421,7 +421,7 @@ export const ShortcutsPanel: React.FC<{
 															shortcut.
 														</p>
 													) : null}
-													{savedNotificationId === id ? (
+													{savedNotificationId && (
 														// TODO: change to dialog which already has a backdrop
 														<Notification
 															text={'Shortcut updated'}
@@ -431,7 +431,7 @@ export const ShortcutsPanel: React.FC<{
 																setSavedNotificationId(null);
 															}}
 														/>
-													) : null}
+													)}
 												</li>
 											);
 										})}
@@ -546,6 +546,36 @@ export const ShortcutsPanel: React.FC<{
 					</div>
 				</>
 			) : null}
+			{savedNotificationId && (
+				<>
+					<Dialog
+						// we deal with it manually
+						// @ts-ignore
+						returnFocus={false}
+						icon="info"
+						kind="info"
+						header={(
+							<>
+								<Shortcut>{savedNotificationId}</Shortcut> has been changed.
+							</>
+						)
+						}
+						isOpen={(savedNotificationId !== null)}
+						onClose={() => {
+							setSavedNotificationId(null);
+						}}
+					>
+						<p>
+							<Shortcut>{savedNotificationId}</Shortcut> has been changed.
+						</p>
+						<DialogFooter>
+							<Button onClick={() => setSavedNotificationId(null)} theme="secondary" className="mr-s ml-auto">
+								Done
+							</Button>
+						</DialogFooter>
+					</Dialog>
+				</>
+			)}
 		</>
 	);
 
