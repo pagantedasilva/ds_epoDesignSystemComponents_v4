@@ -29,7 +29,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				part: `epo-tag-${meta.version}`,
 				className: `tag ${props.className}`,
 				role: 'button',
-				tabIndex: 0,
+				tabIndex: props.onClick ? 0 : -1,
 			},
 		},
 		Action: {
@@ -88,6 +88,10 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 					...tagTextStyles(props, $theme, tagSize),
 				};
 			},
+			props: {
+				'data-epo': 'epo-tag-text',
+				title: undefined
+			}
 		},
 	};
 };
