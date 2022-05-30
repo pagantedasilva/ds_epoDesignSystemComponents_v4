@@ -15,7 +15,7 @@ import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Input } from '../../../Components/Input';
 import Fuse from 'fuse.js';
 
-const SuperCard = ({ title, subTitle, icon }) => {
+const SuperCard: React.FC<any> = ({ title, subTitle, icon }) => {
 	return (
 		<div className="super-card">
 			<div className="content	">
@@ -30,7 +30,7 @@ const SuperCard = ({ title, subTitle, icon }) => {
 	);
 };
 
-const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
+const SettingsMenuDefaultList: React.FC<any> = ({ menuList, setMenuState }) => {
 	function openPanel(title: string) {
 		setMenuState(title);
 	}
@@ -39,7 +39,7 @@ const SettingsMenuDefaultList = ({ menuList, setMenuState }) => {
 			<section>
 				<h3 className="visually-hidden">Main items</h3>
 				<ul className="default-list">
-					{menuList.map((val, idx) => (
+					{menuList.map((val: { title: string; description: any; icon: any; }, idx: React.Key | null | undefined) => (
 						<li key={val.title ? val.title.toLowerCase() : idx}>
 							<button onClick={() => openPanel(val.title)}>
 								<SuperCard
@@ -63,6 +63,7 @@ const useSettingsMenu = () => {
 	const ref = useRef(null);
 
 	useEffect(() => {
+		// @ts-ignore: Object is possibly 'null'.
 		!openDrawer && ref.current.focus();
 	}, [openDrawer]);
 
@@ -196,7 +197,7 @@ const useSettingsMenu = () => {
 		setQuery(currentTarget.value);
 	}
 
-	const SettingsMenuSearch = ({ menuState }) => {
+	const SettingsMenuSearch: React.FC<any> = ({ menuState }) => {
 		if (menuState !== 'Keyboard shortcuts')
 			return (<Input
 				placeholder="Search in settings"
@@ -212,13 +213,22 @@ const useSettingsMenu = () => {
 	const menuOutput = query ? fuse.search(query) : menuSettings;
 
 	const MenuDisplay = () => {
-		if (menuState === 'default')
-			return <SettingsMenuDefaultList menuList={menuOutput} setMenuState={setMenuState} />;
-		return menuSettings.map(val => {
-			if (val.title === menuState) {
-				return val.panel;
-			}
-		});
+		return (
+			<>
+				{menuState === 'default' && (
+					<SettingsMenuDefaultList
+						menuList={menuOutput}
+						setMenuState={setMenuState}
+					/>
+				)}
+				{menuSettings.map(
+					(val: any) =>
+						val.title === menuState && (
+							<React.Fragment key={val.title}>{val.panel}</React.Fragment>
+						),
+				)}
+			</>
+		);
 	};
 
 	return {

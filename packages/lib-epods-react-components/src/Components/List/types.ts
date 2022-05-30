@@ -47,6 +47,8 @@ export interface ISharedOwnProps {
 	multiselect?: boolean;
 	disabled?: boolean;
 	hideFocusRing?: boolean;
+	onClickOutside?: (event: MouseEvent) => void;
+	onCloseList?: () => void;
 }
 
 // External libraries props shared between smart and dummy

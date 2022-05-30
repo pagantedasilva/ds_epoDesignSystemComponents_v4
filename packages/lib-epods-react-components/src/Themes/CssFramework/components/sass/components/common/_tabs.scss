@@ -20,13 +20,13 @@
 	Sizing
 	*/
 	--epods--tabs-mini-font-size: var(--epods--font-size-c6);
-	--epods--tabs-mini-line-height: 18px;
+	--epods--tabs-mini-line-height: var(--epods--line-height-c6);
 
 	--epods--tabs-compact-font-size: var(--epods--font-size-c6);
-	--epods--tabs-compact-line-height: 18px;
+	--epods--tabs-compact-line-height: var(--epods--line-height-c6);
 
-	--epods--tabs-default-font-size: var(--epods--font-size-c5);
-	--epods--tabs-default-line-height: var(--epods--line-height-c5);
+	--epods--tabs-default-font-size: var(--epods--font-size-h5);
+	--epods--tabs-default-line-height: var(--epods--line-height-h5);
 
 	--epods--tabs-large-font-size: var(--epods--font-size-h4);
 	--epods--tabs-large-line-height: var(--epods--line-height-h4);
@@ -36,7 +36,7 @@
 		--epods--tab-height: 22px;
 		--epods--tab-padding: calc(4px + var(--epods--tab-selected-clue-height)) calc(32px / 2);
 
-		--epods--tabs-mini-font-size: 14px;
+/* 		--epods--tabs-mini-font-size: 14px;
 		--epods--tabs-mini-line-height: 18px;
 
 		--epods--tabs-compact-font-size: 14px;
@@ -46,6 +46,6 @@
 		--epods--tabs-default-line-height: 22px;
 
 		--epods--tabs-large-font-size: var(--epods--font-size-p);
-		--epods--tabs-large-line-height: 24px;
+		--epods--tabs-large-line-height: 24px; */
 	}
 }

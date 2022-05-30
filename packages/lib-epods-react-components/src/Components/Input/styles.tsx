@@ -2,7 +2,7 @@ import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
+export const InputBaseStyle = ($theme: any, props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.input.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
@@ -12,14 +12,6 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},
-		height:
-			_props.size === 'large'
-				? 'var(--epods--input-large-height)'
-				: _props.size === 'compact'
-				? 'var(--epods--input-compact-height)'
-				: _props.size === 'mini'
-				? 'var(--epods--input-mini-height)'
-				: 'var(--epods--input-default-height)',
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg-input)',
 	};
@@ -30,14 +22,9 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 		maxWidth: '100%',
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
-		fontSize:
-			props.size === 'large'
-				? 'var(--epods--input-large-font-size)'
-				: props.size === 'compact'
-				? 'var(--epods--input-compact-font-size)'
-				: props.size === 'mini'
-				? 'var(--epods--input-mini-font-size)'
-				: 'var(--epods--input-default-font-size)',
+		fontSize: props.size
+			? `var(--epods--input-${props.size}-font-size)`
+			: 'var(--epods--input-default-font-size)',
 		color: 'var(--epods--color-text-primary)',
 	};
 };

@@ -1,7 +1,7 @@
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, Stories } from '@storybook/addon-docs/blocks';
 import React, { MouseEvent, useState } from 'react';
-import { ContextFooter, ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '../';
+import { ContextFooter, ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '../';
 import { List, BasicItem, SplitItem, SubListItem } from '../../List';
 import { RadioGroup } from '../../Radio-group';
 import { Radio } from '../../Radio';
@@ -26,6 +26,15 @@ export default {
 		name: { table: { disable: true } },
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default', 'large'],
+			},
+			defaultValue: 'default'
+		},
+
 	},
 	parameters: {
 		docs: {
@@ -85,8 +94,9 @@ export default {
 	},
 };
 
-export const Example = () => {
+export const Example = ({ size, ...args }: ContextMenuProps) => {
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
+	const props = { ...menuProps, size };
 	function onShow() { console.log('Show'); }
 	function onHide() { console.log('Hide'); }
 
@@ -114,10 +124,10 @@ export const Example = () => {
 			<hr />
 			<p><b>Selected item: </b> {toastKey} </p>
 
-			<ContextMenu {...menuProps} closeOnClick>
+			<ContextMenu {...props} closeOnClick className="p-0">
 				<ContextMenuItem>
 					<List
-						size={'compact' as any}
+						size={props.size as any}
 						styleListContainer={{ width: '250px' }}
 						/* hideFocusRing */
 						items={items}

@@ -1,6 +1,6 @@
 {
 	"name": "epo_ds-ui_libs",
-	"version": "3.0.6",
+	"version": "3.0.23",
 	"description": "UI Libs for EPO Design Systems",
 	"author": "Manuel Calvo Catalán <manuel.calvo.catalan@everis.com>",
 	"main": "index.js",
@@ -126,7 +126,6 @@
 	"dependencies": {
 		"@types/lodash": "4.14.172",
 		"all": "0.0.0",
-		"react-highlight-words": "0.17.0",
 		"react-use-uuid": "2.0.1",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"

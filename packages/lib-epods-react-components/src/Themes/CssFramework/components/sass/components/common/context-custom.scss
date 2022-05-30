@@ -1,3 +1,20 @@
+[data-epo='epo-contextmenu-#{$version}'],
+:root ::part(epo-contextmenu-#{$version}),
+[data-epo='epo-contextmenu-item-#{$version}'],
+:root ::part(epo-contextmenu-item-#{$version}) {
+	--epods--contextmenu-padding: var(--epods--space-inset-squish-s);
+
+	--epods--contextmenu-large-font-size: var(--epods--font-size-p);
+	--epods--contextmenu-default-font-size: var(--epods--font-size-p);
+	--epods--contextmenu-compact-font-size: var(--epods--font-size-h5);
+	--epods--contextmenu-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--contextmenu-large-line-height: var(--epods--line-height-p);
+	--epods--contextmenu-default-line-height: var(--epods--line-height-p);
+	--epods--contextmenu-compact-line-height: var(--epods--line-height-h5);
+	--epods--contextmenu-mini-line-height: var(--epods--line-height-h6);
+}
+
 .react-contextmenu {
 	background-color: var(--epods--color-bg-third-elevation);
 	background-clip: padding-box;
@@ -10,7 +27,6 @@
 	max-height: 3910px;
 	outline: none;
 	opacity: 0;
-	padding: 7px 4px;
 	pointer-events: none;
 	text-align: left;
 	transition: opacity 250ms ease;
@@ -18,7 +34,6 @@
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;
-		padding: 8px 4px;
 	}
 }
 

@@ -35,10 +35,10 @@
 	*/
 	--epods--input-large-font-size: var(--epods--font-size-h4);
 	--epods--input-default-font-size: var(--epods--font-size-h5);
-	--epods--input-compact-font-size: var(--epods--font-size-h5);
-	--epods--input-mini-font-size: var(--epods--font-size-h6);
+	--epods--input-compact-font-size: var(--epods--font-size-c5);
+	--epods--input-mini-font-size: var(--epods--font-size-c6);
 
-	--epods--button-large-icon-size: var(--epods--icon-small);
+	--epods--button-large-icon-size: var(--epods--icon-medium);
 	--epods--button-default-icon-size: var(--epods--icon-small);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
