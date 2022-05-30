@@ -17,7 +17,9 @@ export default {
 		disabled: { table: { category: 'Theming and layout' } },
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
-		textMultiSummary: { table: { disable: true } },
+		textMultiSummary: {
+			table: { category: 'Theming and layout' }
+		},
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },

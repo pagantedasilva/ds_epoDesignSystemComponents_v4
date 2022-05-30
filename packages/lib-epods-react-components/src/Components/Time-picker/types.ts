@@ -58,14 +58,6 @@ export interface ISharedOwnProps {
 	 */
 	itemAfter?: any;
 	/**
-	 * Placeholder  when items selected for preset: multi
-	 */
-	textMultiSummary?: ReactNode;
-	/**
-	 * Different configurations of the component
-	 */
-	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
-	/**
 	 * Defines if the control is not editable.
 	 */
 	readOnly?: boolean;

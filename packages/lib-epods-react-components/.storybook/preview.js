@@ -138,7 +138,7 @@ export const decorators = [
 							style={{
 								position: 'absolute',
 								top: '126px',
-								right: '26px',
+								right: '19px',
 								minHeight: '32px !important',
 								maxHeight: '32px !important',
 								minWidth: '42px !important',
@@ -168,6 +168,9 @@ export const decorators = [
 								position: 'absolute',
 								top: '80px',
 								right: '18px',
+								top: '11px',
+								right: '22px',
+								fontSize: '14px',
 								minHeight: '32px !important',
 								maxHeight: '32px !important',
 								minWidth: '42px !important',
