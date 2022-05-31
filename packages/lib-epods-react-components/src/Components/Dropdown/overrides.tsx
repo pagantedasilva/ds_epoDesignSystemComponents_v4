@@ -135,6 +135,7 @@ export const overrides = (
 						display: 'block',
 						height: '18px',
 						lineHeight: 'var(--epods--font-size-p)',
+						marginLeft: '2px'
 					})}
 				>
 					<MIcon

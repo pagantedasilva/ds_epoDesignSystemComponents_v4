@@ -3,14 +3,10 @@ import { StyledDropdown } from 'baseui/select';
 import {
 	dropdownStatusStyle,
 	valueContainerPaddingStyles,
-	valueContainerInputBadge,
 	optionContentStyle,
 	inputSizesStyle,
-	inputPresetMultiStyle,
 	rootStyle,
 	popOverBodyStyle,
-	multiSumaryDropdown,
-	tagOverrideDropdown,
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -70,7 +66,6 @@ export const overrides = (
 		Input: {
 			style: () => {
 				return {
-					...inputPresetMultiStyle(props),
 					...inputSizesStyle(props),
 				};
 			},
@@ -97,7 +92,6 @@ export const overrides = (
 			style: ({ $theme }: any) => {
 				return {
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
-					...(valueContainerInputBadge(props) as any),
 					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
 					color: 'var(--epods--color-text-primary)',
 				};
@@ -245,22 +239,9 @@ export const overrides = (
 		},
 		/* TAGS OVERRIDES */
 		MultiValue: {
-			...tagOverrideDropdown(props),
 		},
 		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
 		InputContainer: {
-			...multiSumaryDropdown(props, css),
-			// ...{ TODO: check with Marcus
-			// 	props: props.searchable
-			// 		? {}
-			// 		: {
-			// 				...getFormCustomProps(props),
-			// 				...props.InputProps,
-			// 				...HTMLAttrs.dataProps,
-			// 				// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-			// 				tabIndex: props.tabIndex || 0,
-			// 		  },
-			// },
 		},
 		/* INPUT AND VALUES */
 		LoadingIndicator: {},

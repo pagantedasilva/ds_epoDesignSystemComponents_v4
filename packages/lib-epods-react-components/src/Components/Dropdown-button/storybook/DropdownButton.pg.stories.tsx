@@ -5,16 +5,21 @@ import { DropdownButton } from './..';
 import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Panel, StatefulPanel } from '../../Panel';
+import { IDummyProps } from '../types';
 
 export default {
 	title: 'Drupal/Basics/DropdownButton',
 	component: DropdownButton,
 	argTypes: {
-		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
+		theme: {
+			table: { category: 'Layout and content' },
+			control: { type: 'radio', options: ['primary', 'secondary', 'tertiary', 'toggle'] },
+			defualtValue: 'primary'
+		},
 		size: {
 			table: { category: 'Layout and content' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default'
 		},
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
@@ -37,12 +42,11 @@ export default {
 					'basicItems',
 					'iconItems',
 					'someIconItems',
-					'checkboxItems',
 					'groupedItems',
 					'nestedItems'
 				],
 			},
-			defaultValue: 'basicItems',
+			defaultValue: 'iconItems',
 			/* options: [
 				'basicItems',
 				'iconItems',
@@ -73,15 +77,17 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({
-	exampleItems = 'iconItems',
-	icon,
-	disabled,
-	theme,
-	multiselect,
-	styleListContainer,
-	...args
-}) => {
+export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) => {
+	const {
+		icon,
+		disabled,
+		theme,
+		multiselect,
+		styleListContainer,
+		size = 'default',
+		exampleItems = 'iconItems',
+		...args
+	} = props;
 	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
 	const iconItems = [
 		{ label: 'Item one', icon: 'create' },
@@ -133,18 +139,17 @@ export const PlaygroundLite = ({
 		{ label: 'Nested item four' },
 	];
 
+	const _items = {
+		basicItems,
+		iconItems,
+		someIconItems,
+		groupedItems,
+		nestedItems
+	}
 
-
-	let _items: any = basicItems;
-	_items = exampleItems == 'iconItems' ? iconItems : _items;
-	_items = exampleItems == 'someIconItems' ? someIconItems : _items;
-	_items = exampleItems == 'checkboxItems (works with multiselect property)' ? checkboxItems : _items;
-	_items = exampleItems == 'groupedItems' ? groupedItems : _items;
-	_items = exampleItems == 'nestedItems' ? nestedItems : _items;
-
-
-	const [items, setItems] = React.useState(_items);
-
+	const [items, setItems] = React.useState(
+		multiselect ? checkboxItems : _items[exampleItems || 'basicItems']
+	);
 
 	const handleSelect = (data: any) => {
 		const { item } = data;
@@ -169,6 +174,7 @@ export const PlaygroundLite = ({
 			<DropdownButton
 				/* {...args} */
 				icon={icon}
+				size={size}
 				disabled={disabled}
 				theme={theme}
 				multiselect={multiselect}
