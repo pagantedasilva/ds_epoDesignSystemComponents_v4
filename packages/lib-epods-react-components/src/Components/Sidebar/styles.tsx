@@ -67,7 +67,6 @@ const defaultValues = {
 const getSize = (size: TSize) => size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues;
 
 export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
-	console.log("SIZE :: ", size, getSize(size))
 	return {
 		position: 'relative',
 		// Override button default styles
