@@ -4,15 +4,27 @@ import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TSize } from './types';
 
-const isPresetSidebarSize = (size: TSize) => size ? ['default', 'compact', 'mini'].includes(size) : false;
+const isPresetSidebarSize = (size: TSize) => size ? ['large', 'default', 'compact', 'mini'].includes(size) : false;
 
-export const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: string; iconSize: string; paddingTop: string, paddingBottom: string } } = {
+export const SidebarSizes: {
+	[key: string]: {
+		fontSize: string;
+		lineHeight: string;
+		iconSize: string;
+		paddingTop: string,
+		paddingBottom: string;
+		paddingRight: string,
+		paddingLeft: string
+	}
+} = {
 	large: {
 		fontSize: 'var(--epods--sidebar-large-font-size)',
 		lineHeight: 'var(--epods--sidebar-large-line-height-size)',
 		iconSize: 'var(--epods--sidebar-large-icon-size)',
 		paddingTop: 'var(--epods--sidebar-large-vertical-padding)',
 		paddingBottom: 'var(--epods--sidebar-large-vertical-padding)',
+		paddingRight: 'var(--epods--sidebar-large-horizontal-padding)',
+		paddingLeft: 'var(--epods--sidebar-large-horizontal-padding)',
 	},
 	default: {
 		fontSize: 'var(--epods--sidebar-default-font-size)',
@@ -20,6 +32,8 @@ export const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: stri
 		iconSize: 'var(--epods--sidebar-default-icon-size)',
 		paddingTop: 'var(--epods--sidebar-default-vertical-padding)',
 		paddingBottom: 'var(--epods--sidebar-default-vertical-padding)',
+		paddingRight: 'var(--epods--sidebar-default-horizontal-padding)',
+		paddingLeft: 'var(--epods--sidebar-default-horizontal-padding)',
 	},
 	compact: {
 		fontSize: 'var(--epods--sidebar-compact-font-size)',
@@ -27,6 +41,8 @@ export const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: stri
 		iconSize: 'var(--epods--sidebar-compact-icon-size)',
 		paddingTop: 'var(--epods--sidebar-compact-vertical-padding)',
 		paddingBottom: 'var(--epods--sidebar-compact-vertical-padding)',
+		paddingRight: 'var(--epods--sidebar-compact-horizontal-padding)',
+		paddingLeft: 'var(--epods--sidebar-compact-horizontal-padding)',
 	},
 	mini: {
 		fontSize: 'var(--epods--sidebar-mini-font-size)',
@@ -34,6 +50,8 @@ export const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: stri
 		iconSize: 'var(--epods--sidebar-mini-icon-size)',
 		paddingTop: 'var(--epods--sidebar-mini-vertical-padding)',
 		paddingBottom: 'var(--epods--sidebar-mini-vertical-padding)',
+		paddingRight: 'var(--epods--sidebar-mini-horizontal-padding)',
+		paddingLeft: 'var(--epods--sidebar-mini-horizontal-padding)',
 	},
 };
 
@@ -42,11 +60,14 @@ const defaultValues = {
 	lineHeight: 'var(--epods--line-height-h5)',
 	paddingTop: 'var(--epods--space-inset-s)',
 	paddingBottom: 'var(--epods--space-inset-s)',
+	paddingRight: 'var(--epods--space-inset-s)',
+	paddingLeft: 'var(--epods--space-inset-s)',
 }
 
 const getSize = (size: TSize) => size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues;
 
 export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+	console.log("SIZE :: ", size, getSize(size))
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -60,8 +81,8 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
 
 		borderRightWidth: '0px', //'5px',
 
-		paddingRight: 'var(--epods--space-inset-m)', //icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
-		paddingLeft: 'var(--epods--space-inset-m)',
+		//paddingRight: 'var(--epods--space-inset-m)', //icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+		//paddingLeft: 'var(--epods--space-inset-m)',
 
 		cursor: 'pointer',
 		display: 'flex',

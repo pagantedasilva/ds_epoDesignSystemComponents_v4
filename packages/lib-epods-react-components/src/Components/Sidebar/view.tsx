@@ -50,6 +50,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	isactive,
 	children,
 	size = "default",
+	isContentPushed,
+	asOverlay,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -140,7 +142,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
-	size,
+	size = "default",
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -196,11 +198,11 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	 * To create space for Pin button
 	 */
 	const sidebarContainerHeight = {
-		height: asOverlay ? 'var(--epods--sidebar-overlay-saveheight)' : '100%'
+		height: asOverlay ? 'var(--epods--sidebar-overlay-' + size + '-saveheight)' : '100%'
 	};
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
-		: css({ position: 'relative', width: 'var(--epods--sidebar-overlay-collapsed-width)', ...sidebarContainerHeight });
+		: css({ position: 'relative', width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)', ...sidebarContainerHeight });
 
 	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
@@ -255,6 +257,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
+									asOverlay={asOverlay}
+									isContentPushed={isContentPushed}
 									as="button"
 									icon={iconNavigation}
 									icononly={isCollapsed?.toString()}
@@ -278,6 +282,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
 								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 									<SidebarItem
+										asOverlay={asOverlay}
+										isContentPushed={isContentPushed}
 										as="button"
 										icon={iconNavigation}
 										icononly={isCollapsed?.toString()}
@@ -295,10 +301,14 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					</div>
 				</div>
 				{asOverlay ? (
-					<OverlayButton className={"border border-light border-top-0 " + css({ justifyContent: 'flex-end' })}
+					<OverlayButton className={"border border-light border-top-0 " + css({
+						justifyContent: isContentPushed ? 'flex-end' : 'center',
+						height: 'var(--epods--sidebar-overlay-' + size + '-button)'
+					})}
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
 						onMouseLeave={onMouseLeave}
+						data-epo="epo-sidebar-30x"
 					>
 						<MIcon
 							icon={iconType}
