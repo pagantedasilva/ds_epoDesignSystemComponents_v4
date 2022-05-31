@@ -1,6 +1,6 @@
 {
-	"name": "@epo/epods-react-components-icono-may",
-	"version": "3.0.23",
+	"name": "@epo/epods-react-components",
+	"version": "3.0.24",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
