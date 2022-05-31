@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { IDummyProps } from './types';
-import { localeDropdown } from './i18n';
-import { presets } from './presets';
 import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
@@ -35,21 +33,17 @@ function useCombinedRefs(...refs: any) {
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
-		error,
-		icon = 'search',
-		positive = false,
 		overrides,
-		getOptionLabel,
 	} = props;
 	const [css] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
-	const localOverrides = customOverrides(props, isExpanded, positive, icon, css) as any;
+	const localOverrides = customOverrides(props, isExpanded, props.positive || false, props.icon || "", css) as any;
 
 	return (
 		<TimePicker
-			step={3600}
-			minTime={new Date("2022-05-04T22:00:00.000Z")}
+			ref={ref}
+			{...props}
 			overrides={{
 				Select: {
 					props: {
