@@ -1,9 +1,11 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 
 import { Button } from '../../../Components/Button';
 import { Link } from '../../../Components/Link';
 import { Breadcrumbs } from '../../../Components/Breadcrumbs';
 import { Drawer } from '../../../Components/Drawer';
+import { DataTable } from '../../../Components/Data-table';
+import { Column } from '../../../Components/Column';
 
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
@@ -11,6 +13,8 @@ import { Settings } from '../../../Icons/Settings';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
+import { useKeyboardManagerState } from '../../KeyboardShortcuts/hooks/useKeyboardManagerState';
+import { shortcutToString } from '../../KeyboardShortcuts/utils/shortcutToString';
 
 export default {
 	title: 'Experimental/Settings Menu 2',
@@ -26,6 +30,16 @@ const View = (args: any) => {
 		MenuDisplay,
 		SettingsMenuSearch,
 	} = useSettingsMenu();
+
+	const { state } = useKeyboardManagerState();
+	const { shortcuts } = state;
+
+	useEffect(() => {
+		Object.values(shortcuts).forEach((key) => {
+			key.keys = shortcutToString(key.keys);
+			key.group = key.group ? key.group : 'General';
+		})
+	}, [shortcuts])
 
 	const OpenDrawer = useCallback(() => {
 		return (
@@ -54,68 +68,38 @@ const View = (args: any) => {
 		return null;
 	};
 
+	const headerTemplate = (data: any) => {
+		return (
+			<span>
+				<b>{data.group}</b>
+			</span>
+		);
+	};
+
+	const footerTemplate = (data: any) => {
+		return (<></>);
+	};
+
 	return (
 		<div className="drawerWrapperMain">
-			<OpenDrawer />
 			<h2 style={{ color: '' }}>Available shortcuts</h2>
 			<p>Shortcut and panel definitions are defined for demo purpose only.</p>
-			<table vertical-align="left">
-				<thead>
-					<tr align="left">
-						<th width="285px">Function</th>
-						<th>Shortcut</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr><td colspan="2"><strong>General</strong></td></tr>
-					<tr align="left">
-						<td>Open/Close shortcuts manager</td>
-						<td>Ctrl + h</td>
-					</tr>
-					<tr align="left">
-						<td>Toggle Spotlight</td>
-						<td>Ctrl + SPACE</td>
-					</tr>
-					<tr align="left">
-						<td>&nbsp;</td>
-						<td></td>
-						<td></td>
-					</tr>
-					<tr><td colspan="2"><strong>Settings panel</strong></td></tr>
-					<tr align="left">
-						<td>Open settings panel</td>
-						<td>F2</td>
-					</tr>
-					<tr align="left">
-						<td>Close active panel</td>
-						<td>ESC</td>
-					</tr>
-					<tr align="left">
-						<td>Open Styling panel</td>
-						<td>Alt + Shift  + 1</td>
-					</tr>
-					<tr align="left">
-						<td>Open shortcuts manager panel</td>
-						<td>Alt + Shift + 2 or Shift + F2</td>
-					</tr>
-					<tr align="left">
-						<td>Open Localisation/Language panel</td>
-						<td>Alt + Shift  + 3</td>
-					</tr>
-					<tr align="left">
-						<td>Open Customisation settings panel</td>
-						<td>Alt + Shift  + 4</td>
-					</tr>
-					<tr align="left">
-						<td>Open Search settings panel</td>
-						<td>Alt + Shift  + 5</td>
-					</tr>
-					<tr align="left">
-						<td>Open Accessibility settings panel</td>
-						<td>Alt + Shift  + 6</td>
-					</tr>
-				</tbody>
-			</table>
+
+			<div className="card">
+				<DataTable
+					value={Object.values(shortcuts)}
+					rowGroupMode="subheader"
+					groupField="group"
+					rowGroupHeaderTemplate={headerTemplate}
+					rowGroupFooterTemplate={footerTemplate}
+				>
+					<Column field="name" header="Function"></Column>
+					<Column field="keys" header="Shortcut"></Column>
+				</DataTable>
+			</div>
+
+			<OpenDrawer />
+
 			<Drawer
 				autoFocus={true}
 				className="drawer"
@@ -141,11 +125,6 @@ const View = (args: any) => {
 					<div className="flex-grow-1 scrollable-y mt-s mb-s ml-m pr-m">
 						<MenuDisplay />
 					</div>
-					{ /*
-					<div className="mx-m mt-s mb-m border-top border-light pt-m">
-						<Button theme="tertiary">Settings (Alt + 0)</Button>
-					</div>
-					*/}
 				</div>
 			</Drawer >
 		</div>
