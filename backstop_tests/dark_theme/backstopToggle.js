@@ -77,6 +77,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#toggle-trigger'],
 			delay: 3000,
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

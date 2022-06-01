@@ -74,6 +74,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -84,6 +85,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -102,6 +104,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -133,6 +136,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/formDossierInputSelectedAndOpen.js',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

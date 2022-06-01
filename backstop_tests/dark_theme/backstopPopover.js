@@ -46,6 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -56,6 +57,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -66,6 +68,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -75,6 +78,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -93,6 +97,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -102,6 +107,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span > i.icon-keyboard_arrow_down'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -121,6 +127,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--stateless-base-component&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -130,6 +137,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--stateful-base-component&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root p > button'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

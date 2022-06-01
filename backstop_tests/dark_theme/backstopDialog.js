@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -57,6 +58,7 @@ module.exports = {
 				'#theme-switcher-control > div > button',
 				'#root button:nth-child(2)',
 			],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -65,6 +67,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -73,6 +76,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

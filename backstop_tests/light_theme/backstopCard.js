@@ -60,6 +60,7 @@ module.exports = {
 			label: 'with thumbnail and call to action',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
+			hideSelectors: ['div img'],
 			selectors: ['#root'],
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

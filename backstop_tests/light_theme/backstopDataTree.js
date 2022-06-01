@@ -92,6 +92,7 @@ module.exports = {
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.p-treetable-toggler'],
 			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

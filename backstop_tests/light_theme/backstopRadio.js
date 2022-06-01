@@ -46,6 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radio--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

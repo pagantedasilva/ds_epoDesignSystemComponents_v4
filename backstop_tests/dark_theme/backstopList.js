@@ -46,6 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -56,6 +57,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -75,6 +77,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'li[id="bui1val-2"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

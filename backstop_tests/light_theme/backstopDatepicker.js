@@ -81,6 +81,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
 			clickSelectors: ['i[title="Clear value"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -90,6 +91,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -99,6 +101,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -108,6 +111,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--range&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
