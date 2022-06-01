@@ -46,6 +46,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	icon,
 	isactive,
 	children,
+	size = "default",
+	isContentPushed,
+	asOverlay,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -121,6 +124,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	widthExpanded = '38rem',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
+	asOverlay = false,
+	size = "default",
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -135,6 +140,41 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	React.useEffect(() => {
 		collapseButton?.current?.querySelector('button')?.focus();
 	}, [isCollapsed]);
+
+	/**
+	 * To create space for Pin button
+	 */
+	const sidebarContainerHeight = {
+		height: asOverlay ? 'var(--epods--sidebar-overlay-' + size + '-saveheight)' : '100%'
+	};
+	const parentClassName = isContentPushed
+		? css(sidebarContainerHeight)
+		: css({ position: 'relative', width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)', ...sidebarContainerHeight });
+
+	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
+
+	const contentShadow = asOverlay && !isCollapsed
+		? 'var(--epods--box-shadow-fifth-right)'
+		: 'none'
+
+	const overShadow = () => {
+		return isContentPushed
+			? 'none'
+			: contentShadow;
+	}
+
+	const cssVersion = `epo-sidebar-${meta.version}`;
+
+	const renderChildrenWithProps = (children: any, props: any) => React.Children.map(children, child => {
+		if (React.isValidElement(child)) {
+			return cloneWithProp(child, { ...props });
+		}
+		return child;
+	});
+
+	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
+	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
+	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
@@ -171,6 +211,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
+									asOverlay={asOverlay}
+									isContentPushed={isContentPushed}
 									as="button"
 									icon={isCollapsed ? 'expand_area' : 'collapsed_area'}
 									icononly={isCollapsed?.toString()}
@@ -186,8 +228,50 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								</SidebarItem>
 							</div>
 						)}
+						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{renderChildrenWithProps(children, { size })}
+						</div>
+						<div className={css(STYLES.LAST_GROUP)}>
+							{renderChildrenWithProps(bottomGroup, { size })}
+							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+									<SidebarItem
+										asOverlay={asOverlay}
+										isContentPushed={isContentPushed}
+										as="button"
+										icon={iconNavigation}
+										icononly={isCollapsed?.toString()}
+										onClick={onClickPinButton}
+										aria-pressed={isCollapsed}
+										aria-label="collapse"
+										data-epo="epo-sidebar-collapse"
+										size={size}
+									>
+										{navigationLabel}
+									</SidebarItem>
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
+				{asOverlay ? (
+					<OverlayButton className={"border border-light border-top-0 " + css({
+						justifyContent: isContentPushed ? 'flex-end' : 'center',
+						height: 'var(--epods--sidebar-overlay-' + size + '-button)'
+					})}
+						onClick={onClickPinButton}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
+						data-epo="epo-sidebar-30x"
+					>
+						<MIcon
+							icon={iconType}
+							color="var(--epods--color-text-primary)"
+							size="small"
+						/>
+					</OverlayButton>
+				) : (
+					<span></span>
+				)}
 			</FocusManager>
 		</SidebarContext.Provider>
 	);

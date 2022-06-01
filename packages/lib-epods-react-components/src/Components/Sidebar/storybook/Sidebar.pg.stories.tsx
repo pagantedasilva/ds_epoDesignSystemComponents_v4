@@ -9,16 +9,23 @@ export default {
 	title: 'Drupal/Navigation/Sidebar',
 	component: Sidebar,
 	argTypes: {
-		widthExpanded: { table: { category: 'Theming and layout' }, defaultValue: '300px' },
-		defaultIsCollapsed: { table: { category: 'Theming and layout' }, defaultValue: false },
-		collapseButtonPlacement: { table: { category: 'Theming and layout' }, options: ['top', 'bottom'], defaultValue: 'top' },
+		widthExpanded: { table: { category: 'Theme and layout' }, defaultValue: '300px' },
+		defaultIsCollapsed: { table: { category: 'Theme and layout' }, defaultValue: false },
+		collapseButtonPlacement: { table: { category: 'Theme and layout' }, options: ['top', 'bottom'], defaultValue: 'top' },
 		fit: { table: { disable: true } },
 		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
 		onIsCollapsedChange: { table: { disable: true } },
-		hideCollapseButton: { table: { category: 'Theming and layout' }, defaultValue: false },
-		asOverlay: { table: { category: 'Theming and layout' }, defaultValue: false },
-		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		hideCollapseButton: { table: { category: 'Theme and layout' }, defaultValue: false },
+		asOverlay: { table: { category: 'Theme and layout' }, defaultValue: false },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default', 'large'],
+			},
+			default: 'default'
+		},
 		// -----------------------------------
 		/* id: { table: { disable: true } },
 		key: { table: { disable: true } },
