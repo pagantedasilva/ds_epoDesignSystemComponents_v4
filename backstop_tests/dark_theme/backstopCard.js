@@ -65,6 +65,7 @@ module.exports = {
 			hideSelectors: ['div img'],
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
