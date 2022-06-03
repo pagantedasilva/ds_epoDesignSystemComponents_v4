@@ -28,6 +28,10 @@ export default {
 			table: { category: 'Control' },
 			control: { type: 'boolean' }
 		},
+		ignoreBoundary: {
+			table: { category: 'Control' },
+			control: { type: 'boolean' }
+		},
 		shape: { table: { category: 'Layout and content' } },
 		buttongroupShape: { table: { category: 'Layout and content' } },
 		items: { table: { category: 'Content', disable: true } },
@@ -90,6 +94,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		styleListContainer,
 		popoverPlacement,
 		closeOnScroll,
+		ignoreBoundary,
 		size = 'default',
 		exampleItems = 'iconItems',
 		...args
@@ -177,20 +182,22 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const myRef = React.useRef(null);
 
 	return (
-		<div style={{ height: '420px', padding: '120px 0 120px 300px' }} className="resizable" ref={myRef}>
+		<div style={{ height: '420px', padding: '220px 0 0 300px' }} className="resizable" ref={myRef}>
+
 			<DropdownButton
 				/* {...args} */
 				icon={icon}
 				size={size}
 				popoverPlacement={popoverPlacement}
+				ignoreBoundary={ignoreBoundary}
 				disabled={disabled}
-				closeOnScroll={true}
+				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}
 				styleListContainer={styleListContainer}
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
-			/>
+			/><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
 		</div>
 	);
 };

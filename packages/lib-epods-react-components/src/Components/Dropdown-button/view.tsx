@@ -31,6 +31,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconChevron = "keyboard_arrow_down",
 		callToClose,
 		closeOnScroll,
+		ignoreBoundary,
 		...rest
 	} = props;
 
@@ -109,6 +110,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				focusLock
 				placement={popoverPlacement}
 				mountNode={spanRef.current}
+				ignoreBoundary={ignoreBoundary}
 				isOpen={isOpen}
 				onClick={event => {
 					setOpen(!isOpen)

@@ -112,6 +112,10 @@ export interface ISharedOwnProps {
 	 * values: window | ref | "all" | true
 	 */
 	closeOnScroll?: any;
+	/*
+	 * allows to un stack on scroll
+	 */
+	ignoreBoundary?: boolean;
 }
 
 // External libraries props shared between smart and dummy
