@@ -30,6 +30,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		onKeyDown,
 		iconChevron = "keyboard_arrow_down",
 		callToClose,
+		closeOnScroll,
 		...rest
 	} = props;
 
@@ -66,6 +67,38 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	React.useEffect(() => {
 		setOpen(false);
 	}, [callToClose]);
+
+	React.useEffect(() => {
+	}, [])
+
+	React.useEffect(() => {
+		if (window.self == closeOnScroll) {
+			window.addEventListener('scroll', handleScroll);
+		} else if (closeOnScroll == "all" || closeOnScroll === true) {
+			document.addEventListener('scroll', handleScroll, true);
+		} else {
+			closeOnScroll?.current?.addEventListener('scroll', handleScroll);
+		}
+
+	}, [closeOnScroll])
+
+	React.useEffect(() => {
+		return () => { // Anything in here is fired on component unmount.
+			if (window.self == closeOnScroll) {
+				window.removeEventListener('scroll', handleScroll);
+			} else if (closeOnScroll == "all" || closeOnScroll === true) {
+				document.removeEventListener('scroll', handleScroll, true);
+			} else {
+				closeOnScroll?.current?.removeEventListener('scroll', handleScroll);
+			}
+		}
+	}, [])
+
+	const handleScroll = (event: any) => {
+		if (closeOnScroll) {
+			setOpen(false)
+		}
+	}
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{

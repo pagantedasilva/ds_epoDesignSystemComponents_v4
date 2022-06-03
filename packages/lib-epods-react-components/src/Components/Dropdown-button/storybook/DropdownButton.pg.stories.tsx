@@ -24,6 +24,10 @@ export default {
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
+		closeOnScroll: {
+			table: { category: 'Control' },
+			control: { type: 'boolean' }
+		},
 		shape: { table: { category: 'Layout and content' } },
 		buttongroupShape: { table: { category: 'Layout and content' } },
 		items: { table: { category: 'Content', disable: true } },
@@ -84,6 +88,8 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		theme,
 		multiselect,
 		styleListContainer,
+		popoverPlacement,
+		closeOnScroll,
 		size = 'default',
 		exampleItems = 'iconItems',
 		...args
@@ -168,14 +174,17 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		setItems(newArrayState);
 	};
 
+	const myRef = React.useRef(null);
 
 	return (
-		<div style={{ height: '220px' }}>
+		<div style={{ height: '420px', padding: '120px 0 120px 300px' }} className="resizable" ref={myRef}>
 			<DropdownButton
 				/* {...args} */
 				icon={icon}
 				size={size}
+				popoverPlacement={popoverPlacement}
 				disabled={disabled}
+				closeOnScroll={true}
 				theme={theme}
 				multiselect={multiselect}
 				styleListContainer={styleListContainer}

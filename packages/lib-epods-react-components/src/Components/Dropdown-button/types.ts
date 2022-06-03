@@ -107,6 +107,11 @@ export interface ISharedOwnProps {
 	 * Event for clicking outside
 	 */
 	onClickOutside?: () => void;
+	/*
+	 * Closes panel on scroll if true
+	 * values: window | ref | "all" | true
+	 */
+	closeOnScroll?: any;
 }
 
 // External libraries props shared between smart and dummy
