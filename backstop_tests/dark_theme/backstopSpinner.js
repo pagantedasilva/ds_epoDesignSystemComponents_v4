@@ -70,7 +70,7 @@ module.exports = {
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 9,
 			requireSameDimensions: true,
 		},
 	],

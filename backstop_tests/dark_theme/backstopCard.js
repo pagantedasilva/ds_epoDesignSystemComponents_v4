@@ -126,6 +126,7 @@ module.exports = {
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

@@ -114,6 +114,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

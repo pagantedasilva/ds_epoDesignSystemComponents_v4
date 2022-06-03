@@ -54,10 +54,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
 			readySelector: ['div[testid=loader]'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectors: ['div[testid=loader]'],
 			selectorExpansion: true,
-			misMatchThreshold: 1,
+			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 		{
