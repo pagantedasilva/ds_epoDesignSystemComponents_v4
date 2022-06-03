@@ -55,8 +55,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
+			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 		{
@@ -64,8 +65,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
+			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 9,
 			requireSameDimensions: true,
 		},
 	],

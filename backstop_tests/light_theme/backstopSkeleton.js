@@ -53,9 +53,11 @@ module.exports = {
 			label: 'with animated mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
-			selectors: ['#root'],
+			readySelector: ['div[testid=loader]'],
+			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			selectors: ['div[testid=loader]'],
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 		{
@@ -71,9 +73,12 @@ module.exports = {
 			label: 'with different combinations',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
-			selectors: ['#root'],
+			selectors: [
+				'#theme-switcher-control > div > div:nth-child(3)',
+				'#theme-switcher-control > div > div:nth-child(4)',
+			],
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 	],
