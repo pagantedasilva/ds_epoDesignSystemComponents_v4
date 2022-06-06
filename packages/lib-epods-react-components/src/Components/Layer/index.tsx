@@ -50,6 +50,7 @@ export class LayerTooltip extends React.Component<
         placement?: "bottom" | "left" | "right" | "top" | "auto" | "bottomRight" | "rightBottom" | "topLeft" | "topRight" | "rightTop" | "bottomLeft" | "leftBottom" | "leftTop",
         mouseTooltipDelay?: number,
         mouseTooltipLifetime?: number,
+        triggerType?: "click" | "hover",
     },
     typeof initialState
 > {
@@ -82,7 +83,7 @@ export class LayerTooltip extends React.Component<
         }
 
         this.setState({
-            ['arrow']: newPos,
+            'arrow': newPos,
             [`offset${order}`]: normalizedOffsets.popper,
         } as any);
     };
@@ -99,7 +100,7 @@ export class LayerTooltip extends React.Component<
                         onMouseEnter: () => {
                             this.timeoutId = setTimeout(() => {
                                 this.timeoutId2 && clearTimeout(this.timeoutId2);
-                                this.setState({ isFirstOpen: true })
+                                this.setState({ isFirstOpen: this.props.triggerType === "hover" })
                                 this.timeoutId2 = setTimeout(() => {
                                     this.setState({ isFirstOpen: false })
                                     this.timeoutId && clearTimeout(this.timeoutId);
@@ -110,8 +111,9 @@ export class LayerTooltip extends React.Component<
                             this.setState({ isFirstOpen: false })
                             this.timeoutId && clearTimeout(this.timeoutId);
                         },
-                        onFocus: () => this.setState({ isFirstOpen: true }),
+                        onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === "hover" }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
+                        onClick: () => this.setState({ isFirstOpen: this.props.triggerType === "click" }),
                         ref: this.anchorRef1
                     })}
                 {this.state.isFirstOpen ? (
@@ -124,7 +126,6 @@ export class LayerTooltip extends React.Component<
                             arrowRef={this.arrowRef1.current}
                             popperRef={this.popperRef1.current}
                             onPopperUpdate={(...args) => {
-                                console.log({ ...args }, this.state.arrow)
                                 this.onPopperUpdate(1, ...args)
                             }}
                             placement={this.props.placement || "auto"}
@@ -134,6 +135,7 @@ export class LayerTooltip extends React.Component<
                                 offset={this.state.offset1}
                                 color="rgba(0, 190, 255, 0.86)"
                                 placement={this.props.placement || "auto"}
+                                triggerType={this.props.triggerType || "hover"}
                             >
                                 <div
                                     ref={this.arrowRef1}
@@ -165,12 +167,14 @@ export const withLayerTooltip = (WrapperComponent: any) => {
             const { tooltip, ...rest } = this.props;
 
             const pos = tooltip?.placement ? tooltip.placement : 'auto';
+            const tType = tooltip?.triggerType;
 
             if (tooltip?.content) {
                 return (
                     <LayerTooltip
                         placement={pos}
                         content={tooltip?.content}
+                        triggerType={tType}
                     >
                         <span /* {...anchorProps} */>
                             <WrapperComponent {...rest} tabIndex={0} />
