@@ -111,7 +111,7 @@ export class LayerTooltip extends React.Component<
                             this.setState({ isFirstOpen: false })
                             this.timeoutId && clearTimeout(this.timeoutId);
                         },
-                        onFocus: () => this.setState({ isFirstOpen: true }),
+                        onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === "hover" }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
                         onClick: () => this.setState({ isFirstOpen: this.props.triggerType === "click" }),
                         ref: this.anchorRef1
