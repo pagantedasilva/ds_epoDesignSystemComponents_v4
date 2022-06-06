@@ -81,7 +81,7 @@ module.exports = {
 			],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectorExpansion: true,
-			misMatchThreshold: 1,
+			misMatchThreshold: 4,
 			requireSameDimensions: true,
 		},
 	],

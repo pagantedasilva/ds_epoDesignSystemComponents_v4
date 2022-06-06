@@ -65,6 +65,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

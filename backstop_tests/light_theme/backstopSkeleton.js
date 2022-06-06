@@ -77,7 +77,7 @@ module.exports = {
 				'#theme-switcher-control > div > div:nth-child(4)',
 			],
 			selectorExpansion: true,
-			misMatchThreshold: 1,
+			misMatchThreshold: 4,
 			requireSameDimensions: true,
 		},
 	],
