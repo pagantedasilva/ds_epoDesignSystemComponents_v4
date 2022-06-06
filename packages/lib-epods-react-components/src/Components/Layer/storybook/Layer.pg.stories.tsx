@@ -11,6 +11,11 @@ export default {
 		size: { options: ["mini", "compact", "default", "large"] },
 		mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
 		mouseTooltipDelay: { type: 'number', defaultValue: '400' },
+		triggerType: {
+			defaultValue: 'hover',
+			options: ['hover', 'click'],
+			control: { type: 'select', options: ['hover', 'click'], }
+		},
 	},
 	parameters: {
 		docs: {
