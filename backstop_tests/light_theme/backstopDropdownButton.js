@@ -97,7 +97,7 @@ module.exports = {
 			onReadyScript: 'puppet/custom/light_theme/dropdownButtonNestedListHover.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 	],
