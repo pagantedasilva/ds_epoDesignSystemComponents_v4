@@ -110,7 +110,7 @@ module.exports = {
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span > i.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 		{

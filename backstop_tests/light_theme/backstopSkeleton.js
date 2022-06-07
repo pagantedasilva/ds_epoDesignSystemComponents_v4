@@ -58,7 +58,7 @@ module.exports = {
 			selectors: ['div[testid=loader]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
-			misMatchThreshold: 10,
+			misMatchThreshold: 11,
 			requireSameDimensions: true,
 		},
 		{
