@@ -66,6 +66,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
