@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--info&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -55,6 +56,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
 			readySelector: ['div[testid=loader]'],
 			selectors: ['div[testid=loader]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 10,
 			requireSameDimensions: true,
@@ -64,6 +66,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -76,6 +79,7 @@ module.exports = {
 				'#theme-switcher-control > div > div:nth-child(3)',
 				'#theme-switcher-control > div > div:nth-child(4)',
 			],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 4,
 			requireSameDimensions: true,

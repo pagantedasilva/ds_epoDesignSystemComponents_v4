@@ -63,6 +63,7 @@ module.exports = {
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
 			],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -84,6 +85,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--sort&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['th:nth-child(2) > span.p-sortable-column-icon'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -104,6 +106,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--column-group&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

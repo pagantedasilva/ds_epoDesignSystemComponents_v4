@@ -113,6 +113,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--focus-and-ref&args=&viewMode=story',
 			selectors: ['#root'],
 			// clickSelectors: ['div#root div.m-xl.p-l.border.rounded > button'],
+			postInteractionWait: 3000,
 			clickSelectors: ['#root .m-xl > button'],
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

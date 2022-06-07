@@ -46,6 +46,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelector: '[data-testid=WbSunnyIcon]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -103,6 +104,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -306,6 +308,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelector: '[data-testid=WbSunnyIcon]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -363,6 +366,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -435,6 +439,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelector: '[data-testid=WbSunnyIcon]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -492,6 +497,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -564,6 +570,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelector: '[data-testid=WbSunnyIcon]',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -621,6 +628,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

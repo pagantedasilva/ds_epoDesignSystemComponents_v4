@@ -44,7 +44,7 @@ module.exports = {
 			label: 'with base container - default',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
-			postInteractionWait: 1000,
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -66,7 +66,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			clickSelectors: ['h4'],
-			postInteractionWait: 1000,
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

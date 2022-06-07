@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -53,6 +54,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--no-header&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -72,6 +74,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: ['input[name="test-name-1"]', 'input[name="test-name-3"]', 'input[name="test-name-4"]'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -80,6 +83,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--expanded&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -88,6 +92,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--custom-background&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -96,6 +101,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
@@ -105,6 +111,7 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'span[title="Highlight burger"]',
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

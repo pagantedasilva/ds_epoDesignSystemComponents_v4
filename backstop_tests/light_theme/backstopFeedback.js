@@ -91,7 +91,6 @@ module.exports = {
 			label: 'with autohide message after 12 seconds',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
-			delay: 12000,
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -119,7 +118,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
 			hoverSelector: '#bui1__anchor',
-			postInteractionWait: 1000,
+			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

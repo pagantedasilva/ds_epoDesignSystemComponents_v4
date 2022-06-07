@@ -88,6 +88,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root a'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
