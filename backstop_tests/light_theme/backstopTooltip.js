@@ -87,7 +87,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
 			hoverSelectors: ['button#bui2__anchor i'],
-			postInteractionWait: 3000,
+			postInteractionWait: 10000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -96,6 +96,7 @@ module.exports = {
 			label: 'displays text with button disabled',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
+			delay: 5000,
 			hoverSelectors: ['button#bui1__anchor'],
 			postInteractionWait: 5000,
 			selectorExpansion: true,
