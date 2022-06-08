@@ -88,12 +88,8 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: [
-				'[data-testid=WbSunnyIcon]',
-				'button[aria-label="Global menu"]',
-				'button[aria-label="collapse"]',
-			],
-			postInteractionWait: 3000,
+			onReadyScript: 'puppet/custom/dark_theme/backstopHeaderWithOnlyDrawerMenu.js',
+			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

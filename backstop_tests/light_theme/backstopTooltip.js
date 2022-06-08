@@ -98,7 +98,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
 			delay: 5000,
-			hoverSelectors: ['button#bui1__anchor'],
+			onReadyScript: 'puppet/custom/light_theme/tooltipHoverAnchor.js',
 			postInteractionWait: 8000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

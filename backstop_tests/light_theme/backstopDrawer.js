@@ -46,8 +46,8 @@ module.exports = {
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
-			postInteractionWait: 6000,
-			misMatchThreshold: 0.1,
+			postInteractionWait: 10000,
+			misMatchThreshold: 1.5,
 			requireSameDimensions: true,
 		},
 		{
