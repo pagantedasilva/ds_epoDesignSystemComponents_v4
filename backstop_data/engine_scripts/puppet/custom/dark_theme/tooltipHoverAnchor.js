@@ -6,7 +6,9 @@ module.exports = async page => {
 	await page.click(clickSelector);
 	// const navigationPromise = page.waitForNavigation();
 	// await navigationPromise;
-	await page.waitFor(hoverSelector);
+	await page.waitForSelector(hoverSelector);
+	await page.waitForTimeout(5000);
 	await page.hover(hoverSelector);
-	await page.waitForTimeout(1000);
+	await page.hover(hoverSelector);
+	await page.waitForTimeout(5000);
 };

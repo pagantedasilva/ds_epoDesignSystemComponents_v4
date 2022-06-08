@@ -3,8 +3,10 @@ module.exports = async page => {
 	const hoverSelector = '#bui1__anchor';
 
 	await page.waitForSelector(clickSelector);
-	
-	await page.waitFor(hoverSelector);
+
+	await page.waitForSelector(hoverSelector);
+	await page.waitForTimeout(5000);
 	await page.hover(hoverSelector);
-	await page.waitForTimeout(1000);
+	await page.hover(hoverSelector);
+	await page.waitForTimeout(5000);
 };
