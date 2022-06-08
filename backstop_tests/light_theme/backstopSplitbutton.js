@@ -465,8 +465,8 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['  div[aria-label="button-group"] > div'],
-			postInteractionWait: 3000,
+			clickSelectors: ['div[aria-label="button-group"] > div'],
+			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

@@ -76,7 +76,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
 			hoverSelectors: ['.icon-warning'],
-			postInteractionWait: 3000,
+			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
