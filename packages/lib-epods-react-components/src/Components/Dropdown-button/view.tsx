@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
@@ -62,44 +62,41 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		setOpen(false);
 	}
 
+	const handleScroll = React.useCallback(() => {
+		if (closeOnScroll) {
+			setOpen(false)
+		}
+	}, [closeOnScroll]);
+
 	const spanRef = React.useRef<any>(null);
-	const [isOpen, setOpen] = useState(false);
+	const [isOpen, setOpen] = React.useState(false);
 
 	React.useEffect(() => {
 		setOpen(false);
 	}, [callToClose]);
 
 	React.useEffect(() => {
-	}, [])
-
-	React.useEffect(() => {
-		if (window.self == closeOnScroll) {
+		if (window.self === closeOnScroll) {
 			window.addEventListener('scroll', handleScroll);
-		} else if (closeOnScroll == "all" || closeOnScroll === true) {
+		} else if (closeOnScroll === "all" || closeOnScroll === true) {
 			document.addEventListener('scroll', handleScroll, true);
 		} else {
 			closeOnScroll?.current?.addEventListener('scroll', handleScroll, true);
 		}
 
-	}, [closeOnScroll])
+	}, [closeOnScroll, handleScroll])
 
 	React.useEffect(() => {
 		return () => { // Anything in here is fired on component unmount.
-			if (window.self == closeOnScroll) {
+			if (window.self === closeOnScroll) {
 				window.removeEventListener('scroll', handleScroll);
-			} else if (closeOnScroll == "all" || closeOnScroll === true) {
+			} else if (closeOnScroll === "all" || closeOnScroll === true) {
 				document.removeEventListener('scroll', handleScroll, true);
 			} else {
 				closeOnScroll?.current?.removeEventListener('scroll', handleScroll, true);
 			}
 		}
-	}, [])
-
-	const handleScroll = (event: any) => {
-		if (closeOnScroll) {
-			setOpen(false)
-		}
-	}
+	}, [closeOnScroll, handleScroll])
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
