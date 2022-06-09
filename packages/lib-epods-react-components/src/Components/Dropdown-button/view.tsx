@@ -78,7 +78,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		} else if (closeOnScroll == "all" || closeOnScroll === true) {
 			document.addEventListener('scroll', handleScroll, true);
 		} else {
-			closeOnScroll?.current?.addEventListener('scroll', handleScroll);
+			closeOnScroll?.current?.addEventListener('scroll', handleScroll, true);
 		}
 
 	}, [closeOnScroll])
@@ -90,7 +90,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			} else if (closeOnScroll == "all" || closeOnScroll === true) {
 				document.removeEventListener('scroll', handleScroll, true);
 			} else {
-				closeOnScroll?.current?.removeEventListener('scroll', handleScroll);
+				closeOnScroll?.current?.removeEventListener('scroll', handleScroll, true);
 			}
 		}
 	}, [])
