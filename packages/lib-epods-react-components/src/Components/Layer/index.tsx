@@ -7,6 +7,7 @@ import {
 import { useStyletron } from 'baseui';
 import { tooltipBaseStyle } from '../Tooltip/styles';
 import { TooltipProps } from '../Tooltip';
+import { css } from 'cypress/types/jquery';
 
 function Wrapper(props: any) {
     const [css] = useStyletron();
@@ -53,7 +54,6 @@ export class LayerTooltip extends React.Component<
     },
     typeof initialState
 > {
-
     anchorRef1: any = React.createRef();
     arrowRef1: any = React.createRef();
     innerRef1: any = React.createRef();
@@ -142,7 +142,13 @@ export class LayerTooltip extends React.Component<
                                         transform: 'rotate(45deg)', zIndex: 0, ...this.state.arrow
                                     }}></div>
                                 <div
-                                    ref={this.innerRef1} data-epo="epo-layertooltip-inner" style={{ zIndex: 1, position: 'relative' }}>
+                                    ref={this.innerRef1} data-epo="epo-layertooltip-inner"
+                                    style={{
+                                        zIndex: 1,
+                                        position: 'relative',
+                                        fontFamily: 'var(--epods--font-base)',
+                                        color: 'var(--epods--color-text-inverted)'
+                                    }}>
                                     {this.props.content}
                                 </div>
                             </Wrapper>
