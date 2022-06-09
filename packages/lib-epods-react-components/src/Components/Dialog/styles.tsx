@@ -91,7 +91,7 @@ export const dialogRootStyles = (props: IDummyProps) => {
 
 export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const width = setPresetDialogSize(size) ? ModalSizes[size] : size;
+	const width = props.layout != 'full' ? setPresetDialogSize(size) ? ModalSizes[size] : size : '100%';
 
 	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
 	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
