@@ -91,7 +91,7 @@ module.exports = {
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'i[title="Clear value"]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 		{
