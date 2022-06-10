@@ -7,7 +7,6 @@ import {
 import { useStyletron } from 'baseui';
 import { tooltipBaseStyle } from '../Tooltip/styles';
 import { TooltipProps } from '../Tooltip';
-import { css } from 'cypress/types/jquery';
 
 function Wrapper(props: any) {
     const [css] = useStyletron();
@@ -124,7 +123,7 @@ export class LayerTooltip extends React.Component<
                             arrowRef={this.arrowRef1.current}
                             popperRef={this.popperRef1.current}
                             onPopperUpdate={(...args) => {
-                                console.log({ ...args }, this.state.arrow)
+                                // console.log({ ...args }, this.state.arrow)
                                 this.onPopperUpdate(1, ...args)
                             }}
                             placement={this.props.placement || "auto"}

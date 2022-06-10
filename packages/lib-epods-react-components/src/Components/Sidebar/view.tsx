@@ -117,11 +117,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	if (hasTooltip && isCollapsed) {
 		return (
 			<LayerTooltip
-				//ignoreBoundary
 				content={children}
-				//autoFocus={false}
-				//focusLock={false}
-				//returnFocus={false}
 				placement="right"
 			>
 				<div>
