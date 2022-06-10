@@ -33,7 +33,7 @@ import './CSS/color-palette.min.css'; // root
 import './CSS/theme-light.min.css'; // root
 import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons-full.min.css';	
+import './CSS/fontface-epoicons-full.min.css';
 import './CSS/typography.min.css';
 import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
@@ -63,7 +63,7 @@ export const parameters = {
 	},
 	options: {
 		/* storySort: (a, b) =>
-        a[1].kind === b[1].kind ? 0 : a[1].id.localeCompare(b[1].id, undefined, { numeric: true }), */
+		a[1].kind === b[1].kind ? 0 : a[1].id.localeCompare(b[1].id, undefined, { numeric: true }), */
 		storySort: {
 			order: [
 				'Intro',
@@ -97,6 +97,7 @@ export const parameters = {
 			{ name: 'dark', value: '#333', default: true },
 		],
 	},
+	controls: { expanded: true },
 
 	themes: {
 		default: 'corporate',
@@ -118,73 +119,23 @@ export const parameters = {
 		stylePreview: true,
 	},
 	/*
-    layout: 'centered'
-        centered: center the component horizontally and vertically in the Canvas
-        fullscreen: allow the component to expand to the full width and height of the Canvas
-        padded: Add extra padding around the component */
+	layout: 'centered'
+		centered: center the component horizontally and vertically in the Canvas
+		fullscreen: allow the component to expand to the full width and height of the Canvas
+		padded: Add extra padding around the component */
 };
 
 export const decorators = [
-	Story => {
+	(Story, options) => {
 		const [css, theme] = useStyletron();
 		return (
-			<StyletronProvider value={engine} style={{ height: '100%' }}>
-				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-					<div
-						className="vw-100"
-						style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
-					>
-						<div
-							style={{
-								position: 'absolute',
-								top: '126px',
-								right: '19px',
-								minHeight: '32px !important',
-								maxHeight: '32px !important',
-								minWidth: '42px !important',
-								maxWidth: '42px !important',
-							}}
-						>
-							<Button
-								$as="a"
-								iconBefore="open_in_new"
-								aria-label="Open in new tab"
-								theme="tertiary-phantom"
-								className={
-									' ' +
-									css({
-										minHeight: '32px !important',
-										maxHeight: '32px !important',
-										minWidth: '42px !important',
-										maxWidth: '42px !important',
-									})
-								}
-								target="_blank"
-								href="#"
-							></Button>
-						</div>
-						<div
-							style={{
-								position: 'absolute',
-								top: '80px',
-								right: '18px',
-								top: '11px',
-								right: '22px',
-								fontSize: '14px',
-								minHeight: '32px !important',
-								maxHeight: '32px !important',
-								minWidth: '42px !important',
-								maxWidth: '52px !important',
-							}}
-						>
-							{pjson.version}
-						</div>
-						<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
-							<Story style={{ height: '100%' }} />
-						</ThemeSwitcher>
-					</div>
-				</BaseProvider>
-			</StyletronProvider>
+			<>
+				<StyletronProvider value={engine} style={{ height: '100%' }}>
+					<BaseProvider theme={Theme} style={{ height: '100%' }}>
+						<Story style={{ height: '100%' }} />
+					</BaseProvider>
+				</StyletronProvider>
+			</>
 		);
 	},
 ];

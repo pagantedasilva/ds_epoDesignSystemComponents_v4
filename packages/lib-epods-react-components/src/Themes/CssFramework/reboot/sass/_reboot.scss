@@ -11,12 +11,13 @@ body {
 }
 
 hr {
-	margin: 10px 0;
-	color: inherit;
-	background-color: currentColor;
-	border: 0;
-	opacity: 0.25;
-}
+	border-width: 1px 0 0 0;
+	border-color: var(--epods--color-border-light);
+	background: none;
+	border-style: solid;
+	margin-top: var(--epods--space-inset-m);
+	margin-bottom: var(--epods--space-inset-m);
+  }
 
 hr:not([size]) {
 	height: 1px;

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { useStyletron } from '../../../Themes';
+import { StyleObject, useStyletron } from '../../../Themes';
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { TButton } from '../../Button';
@@ -83,7 +83,7 @@ export const Resizable = ({ ...args }: ToolbarProps) => {
                             callToClose={selected}
                             nestedComponent={<>
                                 <FocusManager direction={ArrowDirection.UpDown}>
-                                    <ContextMenuItem className={` bg-light  ${size > breakpoint2 && 'd-none'} ${css(ButtonWrapperStyle)}`}>
+                                    <ContextMenuItem className={` bg-light  ${size > breakpoint2 && 'd-none'} ${css(ButtonWrapperStyle as StyleObject)}`}>
                                         <div style={{ width: '250px' }}>
                                             <BasicItem
                                                 autoFocus
@@ -106,7 +106,7 @@ export const Resizable = ({ ...args }: ToolbarProps) => {
                                             />
                                         </div>
                                     </ContextMenuItem>
-                                    <ContextMenuItem className={` bg-light ${size > breakpoint1 && 'd-none'} ${css(ButtonWrapperStyle)}`}>
+                                    <ContextMenuItem className={` bg-light ${size > breakpoint1 && 'd-none'} ${css(ButtonWrapperStyle as StyleObject)}`}>
                                         <div style={{ width: '250px' }}>
                                             <BasicItem
                                                 autoFocus
