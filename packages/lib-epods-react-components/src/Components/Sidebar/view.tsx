@@ -1,17 +1,20 @@
 import React from 'react';
-import { styled } from 'baseui';
-import { useStyletron } from 'baseui';
+import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
-import { STYLES, itemStyles } from './styles';
+import { STYLES, itemStyles, SidebarSizes } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
-export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
+const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) => React.cloneElement(child, { ...prop })
+
+export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...rest }) => {
 	const [css] = useStyletron();
 
 	if (React.Children.count(children) === 0) {
@@ -20,16 +23,12 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 
 	return (
 		<nav className={css(STYLES.GROUP)} {...rest}>
-			<ul role="list" className={css(STYLES.GROUP_LIST)}>
+			<ul className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
 						return null;
 					}
-					return (
-						<li key={i} role="listitem">
-							{child}
-						</li>
-					);
+					return <li key={i}>{cloneWithProp(child, { size })}</li>;
 				})}
 			</ul>
 		</nav>
@@ -39,6 +38,10 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
 const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
 
+const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) => as === 'button'
+	? StyledSidebarItemAsButton
+	: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+
 export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
@@ -46,6 +49,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	icon,
 	isactive,
 	children,
+	size = "default",
+	isContentPushed,
+	asOverlay,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -53,41 +59,41 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const Component: StyletronComponent<any> =
 		as === 'a'
 			? StyledSidebarItem
-			: as === 'button'
-				? StyledSidebarItemAsButton
-				: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+			: renderAsButtonOrNot(as)
 
 	const Item: React.FC = props => (
 		<Component
 			// ref={ref}
 			icon={icon}
 			isactive={isactive}
+			size={size}
 			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
 			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			data-epo="epo-sidebar-item"
-			// // TODO: we should be using a tooltip, but meanwhile, this
-			// // provides some help for mouse users.
+			// TODO: we should be using a tooltip, but meanwhile, this
+			// provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
 		>
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={'medium'}
+					size={'small'}
 					className={css({
 						...STYLES.ICON,
+						height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
 			) : null}
 
 			<span
-				className={css({
+				// a11y-todo: ...if isCollapsed then add class "sr-only")
+				className={`${isCollapsed && 'sr-only'} ${css({
 					...STYLES.LABEL,
-					color:
-						isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--color-text-primary)',
-				})}
-				hidden={isCollapsible ? isCollapsed : false}
+					color: 'inherit',
+				})}`}
 			>
 				{children}
 			</span>
@@ -104,7 +110,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				returnFocus={false}
 				placement="right"
 			>
-				<Item />
+				<div>
+					<Item />
+				</div>
 			</StatefulTooltip>
 		);
 	}
@@ -112,85 +120,206 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
-const SidebarContext = React.createContext({ isCollapsed: false });
+const SidebarContext = React.createContext({
+	isCollapsed: false,
+});
+
+function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
+	const didMountRef = React.useRef(false);
+
+	React.useEffect(() => {
+		if (didMountRef.current) fn();
+		else didMountRef.current = true;
+	}, [fn]);
+}
+
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
-	widthExpanded = '38rem',
+	widthExpanded = '380px',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
+	asOverlay = false,
+	size = "default",
 	...rest
 }) => {
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
+	const [isHoverActive, setIsHoverActive] = React.useState(asOverlay);
+	const [isContentPushed, setIsContentPushed] = React.useState(!asOverlay);
 	const collapseButton = React.useRef<any>();
 
 	if (!children && !bottomGroup) {
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	}
 
-	React.useEffect(() => {
-		collapseButton?.current?.querySelector('button')?.focus();
+	const onClickPinButton = () => {
+		/**
+		 * When hover is not active then content is pushed and the sidebar stays
+		 */
+		const collapseState = isHoverActive ? false : !isCollapsed;
+		setIsCollapsed(collapseState);
+		setIsHoverActive(false);
+		/**
+		 * Needed only when content is pushed. e.g. You don't need to push if you don't
+		 * have overlay active. Content is pushed by default
+		 */
+		if (asOverlay) {
+			setIsContentPushed(!isContentPushed);
+		}
+	};
+
+	const onMouseEnter = () => {
+		if (!isContentPushed) {
+			setIsCollapsed(false);
+			setIsHoverActive(true);
+		}
+	};
+
+	const onMouseLeave = () => {
+		if (!isContentPushed) {
+			setIsCollapsed(true);
+			setIsHoverActive(false);
+		}
+	};
+
+	useDidUpdateEffect(() => {
+		if (collapseButton.current) {
+			// @ts-ignore
+			Array.from(collapseButton.current.childNodes)[0]?.focus();
+		}
+		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
+	/**
+	 * To create space for Pin button
+	 */
+	const sidebarContainerHeight = {
+		height: asOverlay ? 'var(--epods--sidebar-overlay-' + size + '-saveheight)' : '100%'
+	};
+	const parentClassName = isContentPushed
+		? css(sidebarContainerHeight)
+		: css({ position: 'relative', width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)', ...sidebarContainerHeight });
+
+	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
+
+	const contentShadow = asOverlay && !isCollapsed
+		? 'var(--epods--box-shadow-fifth-right)'
+		: 'none'
+
+	const overShadow = () => {
+		return isContentPushed
+			? 'none'
+			: contentShadow;
+	}
+
+	const cssVersion = `epo-sidebar-${meta.version}`;
+
+	const renderChildrenWithProps = (children: any, props: any) => React.Children.map(children, child => {
+		if (React.isValidElement(child)) {
+			return cloneWithProp(child, { ...props });
+		}
+		return child;
+	});
+
+	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
+	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
+	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
+
 	return (
-		<SidebarContext.Provider value={{ isCollapsed }}>
+		<SidebarContext.Provider
+			value={{
+				isCollapsed,
+			}}
+		>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
-				<div
-					data-epo="epo-sidebar"
-					className={
-						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
-						` ${className || ''}`
-					}
-					{...restWithoutClassName}
-				>
-					{!hideCollapseButton && collapseButtonPlacement === 'top' && (
-						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
-							<SidebarItem
-								as="button"
-								// icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-								icon={isCollapsed ? 'expand_area' : 'collapsed_area'}
-								icononly={isCollapsed?.toString()}
-								onClick={() => {
-									setIsCollapsed(!isCollapsed);
-									// debugger;
-								}}
-								aria-pressed={isCollapsed}
-								aria-label="collapse"
-								data-epo="epo-sidebar-collapse"
-							>
-								{isCollapsed ? 'Expand' : 'Collapse'}
-							</SidebarItem>
-						</div>
-					)}
-					<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
-					<div className={css(STYLES.LAST_GROUP)}>
-						{bottomGroup}
-						{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+				<div data-epo={cssVersion} className={parentClassName}>
+					<div
+						className={
+							css({
+								...STYLES.CONTAINER,
+								width: isCollapsed ? 'auto' : widthExpanded,
+								position: 'relative',
+								overflow: 'visible',
+								...borderColor('var(--epods--color-border-light)'),
+								borderStyle: 'solid',
+								...borderWidth('var(--epods--border-width)'),
+								boxShadow: overShadow()
+							}) + ` ${className || ''}	`
+						}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
+						{...restWithoutClassName}
+					>
+						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
+									asOverlay={asOverlay}
+									isContentPushed={isContentPushed}
 									as="button"
-									//icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-									icon={isCollapsed ? 'expand_area' : 'collapsed_area'}
+									icon={iconNavigation}
 									icononly={isCollapsed?.toString()}
 									onClick={() => {
 										setIsCollapsed(!isCollapsed);
-										// debugger;
+										setIsHoverActive(false);
 									}}
 									aria-pressed={isCollapsed}
 									aria-label="collapse"
 									data-epo="epo-sidebar-collapse"
+									size={size}
 								>
-									{isCollapsed ? 'Expand' : 'Collapse'}
+									{navigationLabel}
 								</SidebarItem>
 							</div>
 						)}
+						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{renderChildrenWithProps(children, { size })}
+						</div>
+						<div className={css(STYLES.LAST_GROUP)}>
+							{renderChildrenWithProps(bottomGroup, { size })}
+							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+									<SidebarItem
+										asOverlay={asOverlay}
+										isContentPushed={isContentPushed}
+										as="button"
+										icon={iconNavigation}
+										icononly={isCollapsed?.toString()}
+										onClick={onClickPinButton}
+										aria-pressed={isCollapsed}
+										aria-label="collapse"
+										data-epo="epo-sidebar-collapse"
+										size={size}
+									>
+										{navigationLabel}
+									</SidebarItem>
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
+				{asOverlay ? (
+					<OverlayButton className={"border border-light border-top-0 " + css({
+						justifyContent: isContentPushed ? 'flex-end' : 'center',
+						height: 'var(--epods--sidebar-overlay-' + size + '-button)'
+					})}
+						onClick={onClickPinButton}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
+						data-epo="epo-sidebar-30x"
+					>
+						<MIcon
+							icon={iconType}
+							color="var(--epods--color-text-primary)"
+							size="small"
+						/>
+					</OverlayButton>
+				) : (
+					<span></span>
+				)}
 			</FocusManager>
-		</SidebarContext.Provider>
+		</SidebarContext.Provider >
 	);
 };
