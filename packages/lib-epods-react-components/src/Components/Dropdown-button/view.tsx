@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
@@ -30,13 +30,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		onKeyDown,
 		iconChevron = "keyboard_arrow_down",
 		callToClose,
+		closeOnScroll,
+		ignoreBoundary,
 		...rest
 	} = props;
 
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
-	const [changed, setChanged] = React.useState<any>(null);
 
 	// The component instance will be extended
 	// with whatever you return from the callback passed
@@ -61,12 +62,41 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		setOpen(false);
 	}
 
+	const handleScroll = React.useCallback(() => {
+		if (closeOnScroll) {
+			setOpen(false)
+		}
+	}, [closeOnScroll]);
+
 	const spanRef = React.useRef<any>(null);
-	const [isOpen, setOpen] = useState(false);
+	const [isOpen, setOpen] = React.useState(false);
 
 	React.useEffect(() => {
 		setOpen(false);
 	}, [callToClose]);
+
+	React.useEffect(() => {
+		if (window.self === closeOnScroll) {
+			window.addEventListener('scroll', handleScroll);
+		} else if (closeOnScroll === "all" || closeOnScroll === true) {
+			document.addEventListener('scroll', handleScroll, true);
+		} else {
+			closeOnScroll?.current?.addEventListener('scroll', handleScroll);
+		}
+
+	}, [closeOnScroll, handleScroll])
+
+	React.useEffect(() => {
+		return () => { // Anything in here is fired on component unmount.
+			if (window.self === closeOnScroll) {
+				window.removeEventListener('scroll', handleScroll);
+			} else if (closeOnScroll === "all" || closeOnScroll === true) {
+				document.removeEventListener('scroll', handleScroll, true);
+			} else {
+				closeOnScroll?.current?.removeEventListener('scroll', handleScroll);
+			}
+		}
+	}, [closeOnScroll, handleScroll])
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
@@ -77,6 +107,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				focusLock
 				placement={popoverPlacement}
 				mountNode={spanRef.current}
+				ignoreBoundary={ignoreBoundary}
 				isOpen={isOpen}
 				onClick={event => {
 					setOpen(!isOpen)
@@ -105,7 +136,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									onItemSelect(item);
 								}
 							}}
-							overrides={customOverrides({ props, onClickOutside: closeDropdownButton })}
+							overrides={customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton })}
 						/>
 					) : (
 						nestedComponent
@@ -127,6 +158,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</Button>
 			</Popover>
 			<span ref={spanRef}></span>
-		</div>
+		</div >
 	);
 });

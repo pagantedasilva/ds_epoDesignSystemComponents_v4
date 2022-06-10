@@ -33,7 +33,7 @@ import './CSS/color-palette.min.css'; // root
 import './CSS/theme-light.min.css'; // root
 import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons-full.min.css';
+import './CSS/fontface-epoicons-full.min.css';	
 import './CSS/typography.min.css';
 import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
@@ -43,6 +43,8 @@ import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
 //*/
 import { ThemeSwitcher } from './ThemeSwitcher';
+
+const pjson = require('../package.json');
 
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
@@ -136,7 +138,7 @@ export const decorators = [
 							style={{
 								position: 'absolute',
 								top: '126px',
-								right: '26px',
+								right: '19px',
 								minHeight: '32px !important',
 								maxHeight: '32px !important',
 								minWidth: '42px !important',
@@ -160,6 +162,22 @@ export const decorators = [
 								target="_blank"
 								href="#"
 							></Button>
+						</div>
+						<div
+							style={{
+								position: 'absolute',
+								top: '80px',
+								right: '18px',
+								top: '11px',
+								right: '22px',
+								fontSize: '14px',
+								minHeight: '32px !important',
+								maxHeight: '32px !important',
+								minWidth: '42px !important',
+								maxWidth: '52px !important',
+							}}
+						>
+							{pjson.version}
 						</div>
 						<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
 							<Story style={{ height: '100%' }} />

@@ -19,8 +19,8 @@ export default {
 		error: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default'
 		},
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },

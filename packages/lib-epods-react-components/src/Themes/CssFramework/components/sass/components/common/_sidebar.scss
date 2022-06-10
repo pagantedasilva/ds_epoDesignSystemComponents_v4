@@ -1,24 +1,24 @@
 [data-epo='epo-sidebar-#{$version}'],
 :root ::part(epo-sidebar-#{$version}) {
 	/**
-	    SIDEBAR ICONS SIZING
-	    */
-	--epods--sidebar-large-icon-size: 20px;
+	SIDEBAR ICONS SIZING
+	*/
+	--epods--sidebar-large-icon-size: 18px;
 	--epods--sidebar-default-icon-size: 18px;
 	--epods--sidebar-compact-icon-size: 18px;
 	--epods--sidebar-mini-icon-size: 18px;
 
 	/**
-    SIDEBAR FONTS SIZING
-    */
+	SIDEBAR FONTS SIZING
+	*/
 	--epods--sidebar-large-font-size: 18px;
 	--epods--sidebar-default-font-size: 16px;
 	--epods--sidebar-compact-font-size: 14px;
 	--epods--sidebar-mini-font-size: 14px;
 
 	/**
-    SIDEBAR LINE HEIGHT SIZING
-    */
+	SIDEBAR LINE HEIGHT SIZING
+	*/
 	--epods--sidebar-large-line-height-size: 24px;
 	--epods--sidebar-default-line-height-size: 22px;
 	--epods--sidebar-compact-line-height-size: 18px;
@@ -27,54 +27,29 @@
 	/**
     SIDEBAR PADDING SIZING
     */
-	--epods--sidebar-large-vertical-padding: 15px;
-	--epods--sidebar-default-vertical-padding: 10px;
+	--epods--sidebar-large-vertical-padding: 11px;
+	--epods--sidebar-default-vertical-padding: 9px;
 	--epods--sidebar-compact-vertical-padding: 8.5px;
 	--epods--sidebar-mini-vertical-padding: 7px;
+
+	--epods--sidebar-large-horizontal-padding: 16px;
+	--epods--sidebar-default-horizontal-padding: 16px;
+	--epods--sidebar-compact-horizontal-padding: 12px;
+	--epods--sidebar-mini-horizontal-padding: 12px;
 
 	/**
 	SIDERBAR COLAPSED WIDTH
 	*/
-	--epods--sidebar-overlay-collapsed-width: 48px;
-	--epods--sidebar-overlay-saveheight: calc(100% - 33px);
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		/**
-	    SIDEBAR ICONS SIZING
-	    */
-		--epods--sidebar-large-icon-size: 18px;
-		--epods--sidebar-default-icon-size: 18px;
-		--epods--sidebar-compact-icon-size: 18px;
-		--epods--sidebar-mini-icon-size: 18px;
-
-		/**
-    	SIDEBAR FONTS SIZING
-	    */
-		--epods--sidebar-large-font-size: 18px;
-		--epods--sidebar-default-font-size: 16px;
-		--epods--sidebar-compact-font-size: 14px;
-		--epods--sidebar-mini-font-size: 14px;
-
-		/**
-        SIDEBAR LINE HEIGHT SIZING
-        */
-		--epods--sidebar-large-line-height-size: 24px;
-		--epods--sidebar-default-line-height-size: 22px;
-		--epods--sidebar-compact-line-height-size: 18px;
-		--epods--sidebar-mini-line-height-size: 18px;
-
-		/**
-        SIDEBAR PADDING SIZING
-        */
-		--epods--sidebar-large-vertical-padding: 12px;
-		--epods--sidebar-default-vertical-padding: 10px;
-		--epods--sidebar-compact-vertical-padding: 8.5px;
-		--epods--sidebar-mini-vertical-padding: 7px;
-
-		/**
-		SIDERBAR COLAPSED WIDTH
-		*/
-		--epods--sidebar-overlay-collapsed-width: 52px;
-		--epods--sidebar-overlay-saveheight: calc(100% - 34.8px);
-	}
+	--epods--sidebar-overlay-large-collapsed-width: 52px;
+	--epods--sidebar-overlay-default-collapsed-width: 52px;
+	--epods--sidebar-overlay-compact-collapsed-width: 44px;
+	--epods--sidebar-overlay-mini-collapsed-width: 44px;
+	--epods--sidebar-overlay-large-saveheight: calc(100% - 46px);
+	--epods--sidebar-overlay-default-saveheight: calc(100% - 40px);
+	--epods--sidebar-overlay-compact-saveheight: calc(100% - 35px);
+	--epods--sidebar-overlay-mini-saveheight: calc(100% - 32px);
+	--epods--sidebar-overlay-large-button: 46px;
+	--epods--sidebar-overlay-default-button: 40px;
+	--epods--sidebar-overlay-compact-button: 35px;
+	--epods--sidebar-overlay-mini-button: 32px;
 }

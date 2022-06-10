@@ -9,7 +9,7 @@ import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let InputOverrides = { ...overrides?.Input };
 	let localOverrides = overrides;

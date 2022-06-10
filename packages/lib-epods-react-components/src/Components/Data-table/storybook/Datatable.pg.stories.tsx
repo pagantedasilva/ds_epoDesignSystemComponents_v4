@@ -361,23 +361,33 @@ export const PlagroundLite = ({
 	};
 
 	const textBodyTemplate = value => {
-		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>;
+		return <>
+			<span className="p-column-title">Title</span>
+			<p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>
+		</>
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>;
+		return <>
+			<span className="p-column-title">Description</span>
+			<p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>
+		</>
 	};
 
 	const badgeBodyTemplate = value => {
-		return <Badge theme="grey">{value.data.badge}</Badge>;
+		return <>
+			<span className="p-column-title">Number</span>
+			<Badge theme="grey">{value.data.badge}</Badge>
+		</>
 	};
 
 	const buttonBodyTemplate = value => {
-		return (
+		return <>
+			<span className="p-column-title">Action</span>
 			<Button onClick={() => console.log(dt)} theme="tertiary">
 				{value.data.button}
 			</Button>
-		);
+		</>
 	};
 
 	const placeholder = 'Placeholder';
@@ -419,7 +429,7 @@ export const PlagroundLite = ({
 					filterMatchMode="contains"
 					filterField="data.text"
 					/* className={css({ verticalAlign: 'top' })} */
-					style={{ width: '25%', minWidth: '250px' }}
+					style={{ width: '25%' }}
 				/>
 				<Column
 					field="description"
@@ -431,7 +441,7 @@ export const PlagroundLite = ({
 					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
-					style={{ width: '55%', minWidth: '300px' }}
+					style={{ width: '55%' }}
 				/>
 				<Column
 					field="badge"

@@ -28,6 +28,10 @@ export interface ISharedOwnProps {
 	 * Warning
 	 */
 	warning?: boolean;
+	/**
+	 * Size
+	 */
+	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
 }
 
 // External libraries props shared between smart and dummy
@@ -36,7 +40,10 @@ type ISharedExternalProps = InputProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>, 'enterkeyHint'>; //ISharedExternalProps
+	Omit<
+		Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>,
+		'enterkeyHint'
+	>; //ISharedExternalProps
 
 /**
  * ---------------------------------

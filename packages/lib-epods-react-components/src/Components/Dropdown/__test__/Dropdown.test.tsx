@@ -77,10 +77,10 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
-		expect(screen.getByText('Item selected')).toBeInTheDocument();
+		expect(screen.getByText('Item(s) selected')).toBeInTheDocument();
 		expect(screen.getByText('1')).toBeInTheDocument();
 
-		await fireEvent.click(screen.getByText('Item selected'));
+		await fireEvent.click(screen.getByText('Item(s) selected'));
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 	});
 

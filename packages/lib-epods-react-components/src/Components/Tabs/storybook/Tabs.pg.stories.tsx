@@ -5,6 +5,7 @@ import { OpenInNew } from '../../../Icons/OpenInNew';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Navigation/Tabs',
 	component: Tabs,
@@ -12,12 +13,30 @@ export default {
 		disabled: { table: { category: 'Theme and layout' } },
 		reverse: { table: { category: 'Theme and layout' } },
 		headerColor: { table: { category: 'Theme and layout' } },
-		fill: { table: { category: 'Theme and layout', options: ['fixed', 'intrinsic'] }, options: ['fixed', 'intrinsic'] },
-		orientation: { table: { category: 'Theme and layout', options: ['horizontal', 'vertical'] }, options: ['horizontal', 'vertical'] },
+		fill: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'radio',
+				options: ['fixed', 'intrinsic'],
+			},
+			defaultValue: 'intrinsic'
+		},
+		orientation: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'radio',
+				options: ['horizontal', 'vertical']
+			},
+			defaultValue: 'horizontal'
+		},
 		arrows: { table: { disable: true, category: 'Theme and layout' } },
 		fitTabs: { table: { category: 'Theme and layout' } },
 		noUnderline: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, options: ['mini', 'compact', 'default', 'large'] },
+		size: {
+			table: { category: 'Theme and Layout' },
+			control: { type: 'radio', options: ['mini', 'compact', 'large', 'default'] },
+			defaultValue: 'default',
+		},
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		activeKey: { table: { disable: true } },
@@ -67,12 +86,16 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				activateOnFocus={args.activateOnFocus}
 				noUnderline={args.noUnderline}
 			>
-				<Tab title="First">Content 1</Tab>
-				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>Content 2</Tab>
+				<Tab title="First">
+					<Paragraph size={args.size}>Content 1</Paragraph>
+				</Tab>
+				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>
+					<Paragraph size={args.size}>Content 2</Paragraph>
+				</Tab>
 				<Tab title={(<><OpenInNew className="m-0 mr-xs" />Third</>)}>
-					Content 3
+					<Paragraph size={args.size}>Content 3</Paragraph>
 				</Tab>
 			</Tabs>
-		</div>
+		</div >
 	);
 };

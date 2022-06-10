@@ -2,7 +2,9 @@ import { ForwardedRef, forwardRef } from 'react';
 import { ContextMenuProps } from '../types';
 import React from 'react';
 import { useStyletron } from './../../../../Themes';
+import * as meta from '../../../../meta-data.json';
 import { borderColor, borderRadius, borderStyle, borderWidth } from './../../../../Utilities/utils/Theming';
+import { ContextMenuFontSize, ContextMenuStyle } from '../../styles';
 
 export const ContextMenu = forwardRef(({
     anchorPoint,
@@ -10,6 +12,7 @@ export const ContextMenu = forwardRef(({
     children,
     className,
     closeOnClick = false,
+    size = "default",
     style,
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
@@ -30,6 +33,11 @@ export const ContextMenu = forwardRef(({
 
     const menuStyle = {
         ...style,
+        padding: `var(--epods--contextmenu-padding)`,
+        fontSize: ContextMenuFontSize[size]
+    };
+
+    const menuStyleInline = {
         left: anchorPoint.x,
         top: anchorPoint.y,
     };
@@ -42,11 +50,12 @@ export const ContextMenu = forwardRef(({
         <>
             {visible && (
                 <div
-                    {...rest}
-                    className={classNames}
-                    style={menuStyle}
+                    data-epo={`epo-contextmenu-${meta.version}`}
+                    className={`${classNames} ${css(menuStyle)}`}
+                    style={menuStyleInline}
                     ref={ref}
                     onContextMenu={(e) => e.preventDefault()}
+                    {...rest}
                     {..._onclick}
                 >
                     {children}

@@ -8,7 +8,7 @@ import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
 
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
@@ -17,12 +17,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Input
 			ref={ref}
 			{...rest}
+			size={size}
 			overrides={
 				overrides
 					? mergeOverrides(
-							customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
-							overrides as any,
-					  )
+						customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+						overrides as any,
+					)
 					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
 			}
 			endEnhancer={
