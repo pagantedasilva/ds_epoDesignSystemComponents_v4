@@ -18,3 +18,19 @@ All notable changes to this project will be documented in this file.
 ## 2020-01-20  ## [Released]
 ### Added
 - Released first version of the libraries
+
+
+
+
+
+## 2022-06-08
+## to add from feat/information-architecture:
+Fix: Header: replace styled components by styletron css method
+Fix: Dialog: not maxWidth when full size
+Fix: DropdownButton - Improved the closeOnScroll when scoped to a reference
+Fix: LayerTooltip - Fixed default text color	
+Fix: Sidebar:
+- New onChange method triggered on every change (collapsed / expanded changes) 
+- Replace tooltip with LayerTooltip 
+- Icons now accept React.Node (SVG icons)
+Fix: Typography - Label - add posibility of using like link

@@ -18,6 +18,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		groupPosition,
 		parentTheme,
 		buttongroupShape,
+		ellipsis,
 		...rest
 	} = props;
 

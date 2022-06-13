@@ -94,6 +94,28 @@ export interface ISharedOwnProps {
 	 * rootProps
 	 */
 	rootProps?: any;
+	/*
+	*
+	*/
+	iconChevron?: boolean | string
+	/*
+	* // DEPRECATED, replaced by onClickOutside
+	* // Check if something miising to remove on code
+	*/
+	callToClose?: any
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
+	/*
+	 * Closes panel on scroll if true
+	 * values: window | ref | "all" | true
+	 */
+	closeOnScroll?: any;
+	/*
+	 * allows to un stack on scroll
+	 */
+	ignoreBoundary?: boolean;
 }
 
 // External libraries props shared between smart and dummy

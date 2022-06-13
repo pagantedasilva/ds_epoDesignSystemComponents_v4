@@ -2,7 +2,7 @@ import React from 'react';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
-import { headerRootStyles, HeaderTitle } from './styles';
+import { headerRootStyles } from './styles';
 import * as meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
@@ -26,22 +26,40 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	);
 };
 
-const HeaderSubContainerMain = styled('div', ({ $theme }: any) => {
-	return {
+
+const HeaderTitle = ({ className, ...props }: any) => {
+	const [css]: any = useStyletron();
+	return (<div {...props} className={`${className} ${css({
+		marginBottom: '0',
+		marginTop: '0',
+		fontWeight: 100,
+		fontFamily: 'var(--epods--font-base-semibold)',
+		marginLeft: 'var(--epods--header-menu-margin-right)',
+		paddingRight: '0',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+		whiteSpace: 'nowrap',
+	})}`}></div>)
+}
+
+const HeaderSubContainerMain = ({ className, ...props }: any) => {
+	const [css]: any = useStyletron();
+	return (<div {...props} className={`${className} ${css({
 		display: 'flex',
 		height: '100%',
 		alignItems: 'center',
 		flex: 1,
-	};
-});
+	})}`}></div>)
+}
 
-const HeaderSubContainer = styled('div', ({ $theme }: any) => {
-	return {
+const HeaderSubContainer = ({ className, ...props }: any) => {
+	const [css]: any = useStyletron();
+	return (<div {...props} className={`${className} ${css({
 		display: 'flex',
 		height: '100%',
 		alignItems: 'center',
-	};
-});
+	})}`}></div>)
+}
 
 const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => void }) => {
 	const [css]: any = useStyletron();
@@ -62,6 +80,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
 				display: 'inline-flex',
+				cursor: 'pointer'
 			})}
 		>
 			<MIcon icon="apps" color="var(--epods--header-menu-color)" />

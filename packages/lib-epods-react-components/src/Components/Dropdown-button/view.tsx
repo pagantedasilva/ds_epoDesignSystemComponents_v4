@@ -1,21 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { overrides as customOverrides } from './overrides';
+import { overrides as customOverrides, popoverOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from './styles';
 
 import * as meta from '../../meta-data.json';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		items = [],
 		onItemSelect,
 		styleListContainer = {
-			width: '300px',
+			width: '300px'
 		},
 		icon,
 		disabled = false,
@@ -29,12 +28,25 @@ export const View = (props: IDummyProps) => {
 		nestedComponent,
 		size,
 		onKeyDown,
+		iconChevron = "keyboard_arrow_down",
+		callToClose,
+		closeOnScroll,
+		ignoreBoundary,
 		...rest
 	} = props;
 
 	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
+
+	// The component instance will be extended
+	// with whatever you return from the callback passed
+	// as the second argument
+	React.useImperativeHandle(ref, () => ({
+		setClose() {
+			setOpen(false)
+		}
+	}));
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
 		switch (e.key) {
@@ -46,9 +58,45 @@ export const View = (props: IDummyProps) => {
 		onKeyDown && onKeyDown(e);
 	};
 
-	const spanRef = React.useRef<any>(null);
+	const closeDropdownButton = () => {
+		setOpen(false);
+	}
 
-	const [isOpen, setOpen] = useState(false);
+	const handleScroll = React.useCallback(() => {
+		if (closeOnScroll) {
+			setOpen(false)
+		}
+	}, [closeOnScroll]);
+
+	const spanRef = React.useRef<any>(null);
+	const [isOpen, setOpen] = React.useState(false);
+
+	React.useEffect(() => {
+		setOpen(false);
+	}, [callToClose]);
+
+	React.useEffect(() => {
+		if (window.self === closeOnScroll) {
+			window.addEventListener('scroll', handleScroll);
+		} else if (closeOnScroll === "all" || closeOnScroll === true) {
+			document.addEventListener('scroll', handleScroll, true);
+		} else {
+			closeOnScroll?.current?.addEventListener('scroll', handleScroll, true);
+		}
+
+	}, [closeOnScroll, handleScroll])
+
+	React.useEffect(() => {
+		return () => { // Anything in here is fired on component unmount.
+			if (window.self === closeOnScroll) {
+				window.removeEventListener('scroll', handleScroll);
+			} else if (closeOnScroll === "all" || closeOnScroll === true) {
+				document.removeEventListener('scroll', handleScroll, true);
+			} else {
+				closeOnScroll?.current?.removeEventListener('scroll', handleScroll, true);
+			}
+		}
+	}, [closeOnScroll, handleScroll])
 
 	return (
 		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
@@ -59,10 +107,16 @@ export const View = (props: IDummyProps) => {
 				focusLock
 				placement={popoverPlacement}
 				mountNode={spanRef.current}
+				ignoreBoundary={ignoreBoundary}
 				isOpen={isOpen}
-				onClick={event => setOpen(!isOpen)}
-				onClickOutside={event => setOpen(false)}
+				onClick={event => {
+					setOpen(!isOpen)
+				}}
+				onClickOutside={() => {
+					closeDropdownButton();
+				}}
 				onEsc={() => setOpen(false)}
+				inverted
 				content={() =>
 					!props.nestedComponent ? (
 						<List
@@ -73,49 +127,26 @@ export const View = (props: IDummyProps) => {
 							styleListContainer={styleListContainer}
 							onItemSelect={(item: any) => {
 								item.event.stopPropagation();
+
 								if (!multiselect) {
 									setOpen(false);
 								}
+
 								if (onItemSelect) {
 									onItemSelect(item);
 								}
 							}}
-							overrides={customOverrides(props)} // TODO: Check fail builds
+							overrides={customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton })}
 						/>
 					) : (
 						nestedComponent
 					)
 				}
-				overrides={{
-					Body: {
-						style: () => ({
-							...popOverBodyStyle(),
-							...popoverStyle(),
-						}),
-						/* props: {
-							'data-epo': `epo-dropdown-${meta.version}`,
-							part: `epo-dropdown-${meta.version}`,
-						}, */
-					},
-					Arrow: {
-						style: ({ $theme }: any) => {
-							return {
-								...popoverArrow(),
-							};
-						},
-					},
-					Inner: {
-						style: ({ $theme }: any) => {
-							return {
-								...popoverInnerStyle(),
-							};
-						},
-					},
-				}}
+				overrides={popoverOverrides}
 			>
 				<Button
 					disabled={disabled}
-					iconAfter="keyboard_arrow_down"
+					iconAfter={typeof iconChevron == 'string' ? iconChevron as string : iconChevron === true ? "keyboard_arrow_down" : undefined}
 					{..._icon}
 					{...rest}
 					size={size}
@@ -127,9 +158,6 @@ export const View = (props: IDummyProps) => {
 				</Button>
 			</Popover>
 			<span ref={spanRef}></span>
-		</div>
+		</div >
 	);
-};
-// function popoverArrow($theme: any, props: IDummyProps) {
-// 	return;
-// }
+});

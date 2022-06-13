@@ -13,6 +13,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		positive = false,
 		disabled = false,
 		overrides,
+		size = 'default',
 		...rest
 	} = props;
 
@@ -23,6 +24,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			required={required}
 			error={error}
 			positive={positive}
+			size={size}
 			{...rest}
 			overrides={
 				overrides

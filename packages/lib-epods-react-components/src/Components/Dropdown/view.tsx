@@ -93,8 +93,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		if (_props.itemBefore) {
 			if (_props.preset == 'multi') {
 				return item == 'selected'
-					? presets(option).multi.itemBefore.selected
-					: presets(option).multi.itemBefore.default;
+					? presets(option, _props.textMultiSummary).multi.itemBefore.selected
+					: presets(option, _props.textMultiSummary).multi.itemBefore.default;
 			}
 			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
 		}

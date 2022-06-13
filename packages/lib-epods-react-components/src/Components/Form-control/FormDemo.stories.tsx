@@ -8,10 +8,17 @@ import { Datepicker } from '../Datepicker';
 import { Feedback } from '../Feedback';
 import { Checkbox } from '../Checkbox';
 import { Textarea } from '../Textarea';
+import { IDummyProps } from './types';
 
 export default {
 	title: 'Experimental/FormDemo',
-	argTypes: {},
+	argTypes: {
+		size: {
+			table: { category: 'Layout and content' },
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default'
+		}
+	},
 	parameters: {
 		layout: 'centered',
 		docs: {
@@ -52,21 +59,21 @@ type FormData = {
 };
 type FormDataError =
 	| {
-			[key in keyof Required<FormData>]: string | false;
-	  }
+		[key in keyof Required<FormData>]: string | false;
+	}
 	| null;
 
 type FormDataTouched =
 	| {
-			[key in keyof Partial<FormData>]: boolean;
-	  }
+		[key in keyof Partial<FormData>]: boolean;
+	}
 	| null;
 function isValidEmail(email) {
 	const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 	return re.test(String(email).toLowerCase());
 }
 
-export function FormDemo() {
+export function FormDemo(props: IDummyProps) {
 	const [email, setEmail] = React.useState<string>('');
 	const emailRef = React.useRef<HTMLInputElement>(null);
 
@@ -239,7 +246,7 @@ export function FormDemo() {
 			} else {
 				setHasSubmitted(true);
 				(event.target as HTMLFormElement | undefined)?.reset();
-				feedbackRef.current?.focus();
+				(feedbackRef.current as HTMLFormElement | undefined)?.focus();
 			}
 		}, 2000);
 	};
@@ -254,7 +261,7 @@ export function FormDemo() {
 				margin: '10vh auto auto auto',
 			}}
 		>
-			<FormControl label={'Email'} error={(showErrors || touched.email) && errors && errors.email}>
+			<FormControl size={props.size} label={'Email'} error={(showErrors || touched.email) && errors && errors.email}>
 				<Input
 					inputRef={emailRef}
 					name="email"
@@ -272,6 +279,7 @@ export function FormDemo() {
 			</FormControl>
 
 			<FormControl
+				size={props.size}
 				label={
 					<>
 						Firstname <span className="regular">(optional)</span>
@@ -281,6 +289,7 @@ export function FormDemo() {
 				<Input
 					name="firstname"
 					value={firstname}
+					size={props.size}
 					onChange={e => {
 						setFirstname(e.target.value);
 						setFieldTouched('firstname');
@@ -291,11 +300,12 @@ export function FormDemo() {
 					placeholder="John"
 				/>
 			</FormControl>
-			<FormControl label={<>Lastname</>} error={(showErrors || touched.lastname) && errors && errors.lastname}>
+			<FormControl size={props.size} label={<>Lastname</>} error={(showErrors || touched.lastname) && errors && errors.lastname}>
 				<Input
 					inputRef={lastnameRef}
 					name="lastname"
 					value={lastname}
+					size={props.size}
 					aria-required
 					onChange={e => {
 						setLastname(e.target.value);
@@ -308,7 +318,7 @@ export function FormDemo() {
 				/>
 			</FormControl>
 
-			<FormControl label="Country" error={(showErrors || touched.country) && errors && errors.country}>
+			<FormControl size={props.size} label="Country" error={(showErrors || touched.country) && errors && errors.country}>
 				<Dropdown
 					ref={countryRef}
 					name="country"
@@ -316,11 +326,11 @@ export function FormDemo() {
 					value={
 						country
 							? [
-									{
-										label: country.name,
-										id: country.code,
-									},
-							  ]
+								{
+									label: country.name,
+									id: country.code,
+								},
+							]
 							: []
 					}
 					options={COUNTRIES.map(({ name, code }) => ({
@@ -341,6 +351,7 @@ export function FormDemo() {
 			</FormControl>
 
 			<FormControl
+				size={props.size}
 				label={<>Years at EPO</>}
 				error={(showErrors || touched.yearsAtEpo) && errors && errors.yearsAtEpo}
 			>
@@ -350,6 +361,7 @@ export function FormDemo() {
 					inputRef={yearsAtEpoRef}
 					name="yearsAtEpo"
 					value={yearsAtEpo}
+					size={props.size}
 					aria-required
 					onChange={e => {
 						console.log('number?', e.target.value);
@@ -363,13 +375,13 @@ export function FormDemo() {
 				/>
 			</FormControl>
 
-			<FormControl label={<>Birthdate</>} error={(showErrors || touched.birthdate) && errors && errors.birthdate}>
+			<FormControl size={props.size} label={<>Birthdate</>} error={(showErrors || touched.birthdate) && errors && errors.birthdate}>
 				<Datepicker
 					ref={birthdateRef}
 					// inputRef={birthdateRef}
 					clearable
 					trapTabbing
-					value={birthdate ?? null}
+					value={birthdate as Date ?? null}
 					onChange={({ date }) => {
 						if (!date) {
 							setBirthdate('');
@@ -428,6 +440,7 @@ export function FormDemo() {
 			</FormControlFieldset>
 
 			<FormControl
+				size={props.size}
 				label={
 					<>
 						Bio <span className="regular">(optional)</span>
@@ -469,7 +482,7 @@ export function FormDemo() {
 				</span>
 			</Tooltip>
 			{hasSubmitted ? (
-				<Feedback ref={feedbackRef} tabIndex={0} role="alert" text={'User was added.'} kind="positive" />
+				<Feedback ref={feedbackRef} text={'User was added.'} kind="positive" />
 			) : null}
 		</form>
 	);

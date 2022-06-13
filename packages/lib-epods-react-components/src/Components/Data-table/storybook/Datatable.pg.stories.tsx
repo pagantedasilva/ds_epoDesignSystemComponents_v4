@@ -127,11 +127,10 @@ export default {
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
-		size: { table: { disable: false, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
-		stripped: { table: { disable: false, category: 'Experimental (non-validated)' }, type: 'boolean' },
-		bordered: { table: { disable: false, category: 'Experimental (non-validated)' }, type: 'boolean' },
-		verticalCellAligment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } }
+		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
+		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' } },
+		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
 		docs: {
@@ -324,9 +323,9 @@ export const PlagroundLite = ({
 				</div>
 				<div className="py-s  border-bottom border-light">
 					<b>{selectedCars3?.length || 0} Selected </b>
-					<Button size="compact" className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size="compact" shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size="compact" className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
+					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
 			</div>
 		</>
 	);
@@ -362,23 +361,33 @@ export const PlagroundLite = ({
 	};
 
 	const textBodyTemplate = value => {
-		return <p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>;
+		return <>
+			<span className="p-column-title">Title</span>
+			<p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>
+		</>
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>;
+		return <>
+			<span className="p-column-title">Description</span>
+			<p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>
+		</>
 	};
 
 	const badgeBodyTemplate = value => {
-		return <Badge theme="grey">{value.data.badge}</Badge>;
+		return <>
+			<span className="p-column-title">Number</span>
+			<Badge theme="grey">{value.data.badge}</Badge>
+		</>
 	};
 
 	const buttonBodyTemplate = value => {
-		return (
+		return <>
+			<span className="p-column-title">Action</span>
 			<Button onClick={() => console.log(dt)} theme="tertiary">
 				{value.data.button}
 			</Button>
-		);
+		</>
 	};
 
 	const placeholder = 'Placeholder';
@@ -420,7 +429,7 @@ export const PlagroundLite = ({
 					filterMatchMode="contains"
 					filterField="data.text"
 					/* className={css({ verticalAlign: 'top' })} */
-					style={{ width: '25%', minWidth: '250px' }}
+					style={{ width: '25%' }}
 				/>
 				<Column
 					field="description"
@@ -432,7 +441,7 @@ export const PlagroundLite = ({
 					filter={filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
-					style={{ width: '55%', minWidth: '300px' }}
+					style={{ width: '55%' }}
 				/>
 				<Column
 					field="badge"

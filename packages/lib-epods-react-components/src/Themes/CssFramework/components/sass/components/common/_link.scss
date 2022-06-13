@@ -12,14 +12,16 @@
 	/**
 	FONT SIZE
 	*/
-	--epods--link-default-font-size: 16px;
-	--epods--link-compact-font-size: 16px;
-	--epods--link-mini-font-size: 14px;
+	--epods--link-default-font-size: var(--epods--font-size-p);
+	--epods--link-compact-font-size: var(--epods--font-size-c5);
+	--epods--link-mini-font-size: var(--epods--font-size-c6);
+	--epods--link-large-font-size: var(--epods--font-size-p);
 
 	/**
 	LINE HEIGHT SIZE
 	*/
-	--epods--link-default-line-height: 24px;
-	--epods--link-compact-line-height: 24px;
-	--epods--link-mini-line-height: 18px;
+	--epods--link-default-line-height: var(--epods--line-height-p);
+	--epods--link-compact-line-height: var(--epods--line-height-c5);
+	--epods--link-mini-line-height: var(--epods--line-height-c6);
+	--epods--link-large-line-height: var(--epods--line-height-p);
 }
