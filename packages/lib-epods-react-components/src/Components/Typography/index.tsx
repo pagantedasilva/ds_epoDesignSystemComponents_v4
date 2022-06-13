@@ -314,8 +314,9 @@ export const _Label = (
         size?: "mini" | "compact" | "default" | "large",
         limitWidth?: boolean,
         truncate?: boolean | number
-    } & React.ComponentProps<'p'>) => {
-    const { className, limitWidth = false, truncate, ...rest } = props;
+        $as?: string
+    } & React.ComponentProps<'p'> & React.ComponentProps<'a'>) => {
+    const { className, limitWidth = false, truncate, $as, ...rest } = props;
     const [css] = useStyletron();
 
     const sizes = (_s?: "mini" | "compact" | "default" | "large") => {
@@ -344,14 +345,28 @@ export const _Label = (
         return _limitWidth ? { width: '480px' } : {}
     }
 
-    return (
-        <p data-epo={`epo-label-${meta.version}`} className={`${css({
-            ...sizes(props.size),
-            ...setEllipsis(truncate),
-            ...width(limitWidth)
-        })} ${className}`} {...rest}>
-            {props.children}
-        </p>
+
+    return (<>
+        {($as == "a")
+            ?
+            <a data-epo={`epo-label-${meta.version}`} className={`${css({
+                ...sizes(props.size),
+                ...setEllipsis(truncate),
+                ...width(limitWidth),
+                marginBottom: '0px'
+            })} ${className}`} {...rest}>
+                {props.children}
+            </a>
+            :
+            <p data-epo={`epo-label-${meta.version}`} className={`${css({
+                ...sizes(props.size),
+                ...setEllipsis(truncate),
+                ...width(limitWidth),
+                marginBottom: '0px'
+            })} ${className}`} {...rest}>
+                {props.children}
+            </p>
+        }</>
     );
 };
 

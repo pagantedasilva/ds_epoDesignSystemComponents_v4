@@ -11,6 +11,7 @@ import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
+import { LayerTooltip } from '../Layer';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) => React.cloneElement(child, { ...prop })
 
@@ -75,7 +76,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
 		>
-			{icon ? (
+			{icon && typeof icon == "string" ? (
 				<MIcon
 					icon={icon}
 					size={'small'}
@@ -86,6 +87,19 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
+			) : null}
+
+			{icon && typeof icon !== "string" ? (
+				<div
+					className={css({
+						...STYLES.ICON,
+						height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+					})}
+				>
+					{icon}
+				</div>
 			) : null}
 
 			<span
@@ -102,18 +116,14 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 	if (hasTooltip && isCollapsed) {
 		return (
-			<StatefulTooltip
-				ignoreBoundary
+			<LayerTooltip
 				content={children}
-				autoFocus={false}
-				focusLock={false}
-				returnFocus={false}
 				placement="right"
 			>
 				<div>
 					<Item />
 				</div>
-			</StatefulTooltip>
+			</LayerTooltip>
 		);
 	}
 
@@ -142,6 +152,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
+	onChange,
 	size = "default",
 	...rest
 }) => {
@@ -156,33 +167,37 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	}
 
-	const onClickPinButton = () => {
+	const onClickPinButton = (event: any) => {
 		/**
 		 * When hover is not active then content is pushed and the sidebar stays
 		 */
 		const collapseState = isHoverActive ? false : !isCollapsed;
 		setIsCollapsed(collapseState);
 		setIsHoverActive(false);
+		onChange && onChange({ isCollapsed: collapseState, ...event })
 		/**
 		 * Needed only when content is pushed. e.g. You don't need to push if you don't
 		 * have overlay active. Content is pushed by default
 		 */
 		if (asOverlay) {
 			setIsContentPushed(!isContentPushed);
+			onChange && onChange({ isCollapsed: isContentPushed, ...event })
 		}
 	};
 
-	const onMouseEnter = () => {
+	const onMouseEnter = (event: any) => {
 		if (!isContentPushed) {
 			setIsCollapsed(false);
 			setIsHoverActive(true);
+			onChange && onChange({ isCollapsed: false, ...event })
 		}
 	};
 
-	const onMouseLeave = () => {
+	const onMouseLeave = (event: any) => {
 		if (!isContentPushed) {
 			setIsCollapsed(true);
 			setIsHoverActive(false);
+			onChange && onChange({ isCollapsed: true, ...event })
 		}
 	};
 
