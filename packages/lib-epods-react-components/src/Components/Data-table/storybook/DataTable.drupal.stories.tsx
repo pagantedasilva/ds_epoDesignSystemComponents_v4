@@ -1,19 +1,17 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { ColumnGroup, DataTableProps as IPropTypes, Row } from '..';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Dropdown } from '../../Dropdown';
-import { dataCars, data, leads, sales, scrollData, statuses } from '../exampleData';
-import { useStyletron } from '../../../Themes';
+import React, { useEffect, useRef, useState } from 'react';
 import { DataTable } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
+import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
 import { Datepicker } from '../../Datepicker';
-
+import { Dialog } from '../../Dialog';
+import { DialogFooter } from '../../Dialog';
+import { Dropdown } from '../../Dropdown';
+import { DropdownButton } from '../../Dropdown-button';
+import { Input } from '../../Input';
+import { Tag } from '../../Tag';
+import { dataCars, leads, scrollData, statuses } from '../exampleData';
+import { FormControl } from '../../Form-control';
 export default {
 	title: 'Information/DataTable',
 	component: DataTable,
@@ -705,6 +703,260 @@ export const Actions = (props: any) => {
 		</div>
 	);
 };
+
+
+export const ResizeAndReorderButtons = (props: any) => {
+	const items = leads;
+	const [isOpen, setIsOpen] = useState(false);
+	const [selectedRows, setSelectedRows] = useState(null);
+	const [globalFilter, setGlobalFilter] = useState<any>(null);
+	const [columns, setColumns] = useState<any>(<></>);
+	const [resizePosition, setResizePosition] = useState(1);
+	const [columnsArray, setColumnsArray] = useState<any>([
+		{ field: 'name', header: 'Name' },
+		{ field: 'country', header: 'Country' },
+		{ field: 'representative', header: 'Representative' },
+		{ field: 'date', header: 'Date' },
+		{ field: 'status', header: 'Status' },
+		{ field: 'phone', header: 'Phone' },
+	]);
+	let widthTracker = useRef<string[]>([]);
+	let widths = useRef({});
+
+	let columnWidth;
+
+	const dt = useRef<any>(null);
+
+	useEffect(() => {
+		setColumns(dynamicColumns());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [])
+
+	const header = (
+		<>
+			<div
+				style={{
+					display: 'flex',
+					justifyContent: 'space-between',
+					padding: 'var(--epods--space-inset-base-m)',
+					alignItems: 'center',
+				}}
+			>
+				<h2 style={{ fontWeight: 'bold' }}>Simple table</h2>
+				<div style={{ width: '400px', marginLeft: '40px' }}>
+					<Input
+						placeholder="Global Search"
+						iconBefore="search"
+						onChange={(e: any) => setGlobalFilter((e.target as HTMLInputElement).value)}
+					/>
+				</div>
+			</div>
+		</>
+	);
+
+
+	const swapPositions = (array, fromIndex, toIndex) => {
+		let element = array[fromIndex];
+		array[fromIndex] = array[toIndex];
+		array[toIndex] = element;
+		setColumnsArray(array);
+	}
+
+	const openResizeModal = (position) => {
+		setResizePosition(position);
+		setIsOpen(true)
+	}
+
+	const customColumnHeader = (label: string, position: number) => {
+		const items = [
+			{
+				label: 'Move column to...',
+				subList: movesSubmenu(position)
+			},
+			{
+				id: -1,
+				position: position,
+				label: 'Resize column',
+			}
+		];
+		return (
+			<div className="d-flex">
+				<p>{label}</p>
+				<DropdownButton
+					theme="tertiary"
+					iconChevron="more_vert"
+					items={items}
+					onItemSelect={
+						(selectedItem) => {
+							const item = selectedItem.item;
+							if (item?.id === -1) {
+								openResizeModal(position);
+							} else {
+								reorderColumn(item)
+							}
+						}
+					}
+				></DropdownButton>
+			</div>
+		)
+	}
+
+	const reorderColumn = (item) => {
+		let newWidthTrack = [...widthTracker.current];
+		const widthTo = newWidthTrack[item.to];
+		const widthFrom = newWidthTrack[item.from];
+
+		swapPositions(columnsArray, item.from, item.to)
+		newWidth(item.from, widthTo);
+		newWidth(item.to, widthFrom);
+
+		widthTracker.current[item.to] = widthFrom;
+		widthTracker.current[item.from] = widthTo;
+
+		setColumns(dynamicColumns());
+	}
+
+	const movesSubmenu = (position: number) => {
+		const subMenu: { id: number, to: number, from: number, label: string }[] = [];
+		columnsArray.forEach((column, i) => {
+			if (i !== position) {
+				subMenu.push({
+					id: i,
+					to: i,
+					from: position,
+					label: `position ${i + 1}`,
+				});
+			}
+		});
+		return subMenu;
+	}
+
+	const dynamicColumns = () => {
+		const cols = columnsArray.map((col, i) => {
+			return (
+				<Column
+					sortable
+					key={col.field}
+					columnKey={col.field}
+					field={col.field}
+					header={customColumnHeader(col.header, i)}
+					className={"example-col-" + [i + 1]}
+				/>
+			);
+		});
+		return cols;
+	}
+
+	const newWidth = (position: number, width) => {
+		let _style = { ...widths.current };
+		_style[`--epods--example-col-${position + 1}`] = `${width}%`
+		widths.current = _style;
+	}
+
+	const onChangeData = (value) => {
+		columnWidth = value;
+	}
+
+	const onResize = () => {
+		newWidth(resizePosition, columnWidth);
+		let newWidthTrack: string[] = [...widthTracker.current];
+		newWidthTrack[resizePosition] = columnWidth;
+		widthTracker.current = newWidthTrack;
+		setIsOpen(false)
+	}
+
+	return (
+
+		<div className="datatable-responsive-demo">
+			<style>
+				{
+					`
+						.example-col-0 {
+							width: 10px;
+						}
+						.example-col-1 {
+							width: var(--epods--example-col-1);
+						}
+						.example-col-2 {
+							width: var(--epods--example-col-2);
+						}
+						.example-col-3 {
+							width: var(--epods--example-col-3);
+						}
+						.example-col-4 {
+							width: var(--epods--example-col-4);
+						}
+						.example-col-5 {
+							width: var(--epods--example-col-5);
+						}
+						.example-col-6 {
+							width: var(--epods--example-col-6);
+						}
+					`
+				}
+			</style>
+			<div className="card" style={widths.current}>
+				<DataTable
+					forwardedRef={dt}
+					value={items}
+					bordered
+					header={header}
+					globalFilter={globalFilter}
+					emptyMessage="No records found"
+					className="p-datatable-responsive-demo"
+					selectionMode="multiple"
+					selection={selectedRows}
+					onSelectionChange={(e: any) => setSelectedRows(e.value)}
+				>
+					{columns}
+				</DataTable>
+			</div>
+			<Dialog
+				header="Resize Column"
+				size="mini"
+				isOpen={isOpen}
+				onClose={() => { setIsOpen(false) }}
+			>
+				<p className="mt-m">Enter desired column percentage width:</p>
+				<WidthInput
+					onChangeData={data => {
+						onChangeData(data);
+					}}
+				/>
+				<DialogFooter>
+					<div className="d-flex flex-end">
+						<Button
+							onClick={() => { onResize() }}
+							className="mr-s"
+						>
+							Resize
+						</Button>
+						<Button
+							onClick={() => setIsOpen(false)}
+							theme="tertiary"
+							className="mr-s ml-auto">
+							Cancel
+						</Button>
+					</div>
+				</DialogFooter>
+			</Dialog>
+		</div>
+	);
+};
+
+const WidthInput = ({ onChangeData }) => {
+	return (
+		<Input
+			name="width"
+			id="width-input"
+			onChange={e => {
+				onChangeData(e.target.value);
+			}}
+			className="mt-m mb-m"
+		/>
+	);
+};
+
 
 const DragAndDropDemo = (props: any) => {
 	const [items, setItems] = useState(props.value);
