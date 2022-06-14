@@ -6,7 +6,7 @@ import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
-import { STYLES, itemStyles } from './styles';
+import { STYLES, itemStyles, SidebarSizes } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
@@ -14,7 +14,9 @@ import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
 
-export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
+const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) => React.cloneElement(child, { ...prop })
+
+export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...rest }) => {
 	const [css] = useStyletron();
 
 	if (React.Children.count(children) === 0) {
@@ -30,7 +32,7 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 					}
 					return (
 						<li key={i} role="listitem">
-							{child}
+							{cloneWithProp(child, { size })}
 						</li>
 					);
 				})}
@@ -41,6 +43,10 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 
 const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
 const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
+
+const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) => as === 'button'
+	? StyledSidebarItemAsButton
+	: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
 
 export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
@@ -59,15 +65,14 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const Component: StyletronComponent<any> =
 		as === 'a'
 			? StyledSidebarItem
-			: as === 'button'
-				? StyledSidebarItemAsButton
-				: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+			: renderAsButtonOrNot(as)
 
 	const Item: React.FC = props => (
 		<Component
 			// ref={ref}
 			icon={icon}
 			isactive={isactive}
+			size={size}
 			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
 			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			data-epo="epo-sidebar-item"
@@ -79,7 +84,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon && typeof icon == "string" ? (
 				<MIcon
 					icon={icon}
-					size={'medium'}
+					size={'small'}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
@@ -129,13 +134,22 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
+
+/* function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
+	const didMountRef = React.useRef(false);
+
+	React.useEffect(() => {
+		if (didMountRef.current) fn();
+		else didMountRef.current = true;
+	}, [fn]);
+} */
 const SidebarContext = React.createContext({ isCollapsed: false });
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
-	widthExpanded = '38rem',
+	widthExpanded = '380px',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
@@ -146,6 +160,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
+	const [isHoverActive, setIsHoverActive] = React.useState(asOverlay);
+	const [isContentPushed, setIsContentPushed] = React.useState(!asOverlay);
 	const collapseButton = React.useRef<any>();
 
 	if (!children && !bottomGroup) {
@@ -186,13 +202,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		}
 	};
 
-	useDidUpdateEffect(() => {
+	/* useDidUpdateEffect(() => {
 		if (collapseButton.current) {
 			// @ts-ignore
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
-	}, [isCollapsed]);
+	}, [isCollapsed]); */
+
+
 
 	/**
 	 * To create space for Pin button
@@ -233,7 +251,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		<SidebarContext.Provider value={{ isCollapsed }}>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div
-					data-epo="epo-sidebar"
+					data-epo={`epo-sidebar-${meta.version}`}
+					onMouseEnter={onMouseEnter}
+					onMouseLeave={onMouseLeave}
 					className={
 						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
 						` ${className || ''}`
@@ -244,17 +264,19 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 							<SidebarItem
 								as="button"
-								icon={isCollapsed ? 'expand_area' : 'collapsed_area'}
+								icon={iconNavigation}
 								icononly={isCollapsed?.toString()}
 								onClick={() => {
 									setIsCollapsed(!isCollapsed);
+									setIsHoverActive(false);
 									// debugger;
 								}}
 								aria-pressed={isCollapsed}
 								aria-label="collapse"
 								data-epo="epo-sidebar-collapse"
+								size={size}
 							>
-								{isCollapsed ? 'Expand' : 'Collapse'}
+								{navigationLabel}
 							</SidebarItem>
 						</div>
 					)}
