@@ -128,6 +128,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_down"
 			size="18px"
+			title="arrow_down"
 			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
@@ -142,6 +143,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_right"
 			size="18px"
+			title="arrow_right"
 			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&

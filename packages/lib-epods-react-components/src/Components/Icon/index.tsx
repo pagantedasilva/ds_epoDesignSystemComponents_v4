@@ -17,6 +17,7 @@ export const _MIcon = React.forwardRef((props: IIcon, ref: any) => {
 	return (
 		<i
 			ref={ref}
+			aria-hidden="false"
 			className={`${className} ${css({
 				fontSize: sizeDefinition,
 				width: sizeDefinition,
@@ -28,7 +29,7 @@ export const _MIcon = React.forwardRef((props: IIcon, ref: any) => {
 				boxSizing: 'content-box',
 				color: colorDefinition,
 				display: "inline-block"
-				})} epo-icons icon-${icon}`}
+			})} epo-icons icon-${icon}`}
 			{...rest}
 		/>
 	);

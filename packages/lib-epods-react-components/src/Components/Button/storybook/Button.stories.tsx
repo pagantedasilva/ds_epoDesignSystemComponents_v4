@@ -5,6 +5,7 @@ import { Button as _Button } from '../';
 import { Button as BaseButton, ButtonProps } from '../base';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Basics/Button',
@@ -249,7 +250,7 @@ export const AsLink = ({ ...args }: IPropTypes) => {
 };
 
 export const RefOverrides = () => {
-	const myRef = React.mode_editRef();
+	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
 	const [css, theme] = useStyletron();
 
@@ -265,33 +266,38 @@ export const RefOverrides = () => {
 				onClick={() => {
 					setValue(JSON.stringify(myRef, f, 4));
 				}}
-				overrides={{
-					BaseButton: {
-						style: { backgroundColor: 'red', height: '24px', fontFamily: 'var(--epods--font-base)' },
-					},
-				}}
+			// overrides={{
+			// 	BaseButton: {
+			// 		style: { backgroundColor: 'red', height: '24px', fontFamily: 'var(--epods--font-base)' },
+			// 	},
+			// }}
 			>
 				Press to get the REF
 			</_Button>
-			<h4>Ref result</h4>
-			<Textarea value={value} className={css({ minHeight: '100px' })}></Textarea>
-			<h4>Override</h4>
-			<Textarea
-				className={css({ minHeight: '300px' })}
-				value={JSON.stringify(
-					{
-						BaseButton: {
-							style: {
-								backgroundColor: 'red',
-								height: '24px',
-								fontFamily: 'var(--epods--font-base)',
+
+			<FormControl label="Ref result">
+				<Textarea id="ref" value={value} className={css({ minHeight: '100px' })}></Textarea>
+			</FormControl>
+
+			<FormControl label="Override">
+				<Textarea
+					id="override"
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							BaseButton: {
+								style: {
+									backgroundColor: 'red',
+									height: '24px',
+									fontFamily: 'var(--epods--font-base)',
+								},
 							},
 						},
-					},
-					null,
-					4,
-				)}
-			></Textarea>
+						null,
+						4,
+					)}
+				></Textarea>
+			</FormControl>
 		</div>
 	);
 };
