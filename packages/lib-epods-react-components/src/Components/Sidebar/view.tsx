@@ -1,6 +1,5 @@
 import React from 'react';
-import { styled } from 'baseui';
-import { useStyletron } from 'baseui';
+import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
@@ -25,16 +24,12 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...r
 
 	return (
 		<nav className={css(STYLES.GROUP)} {...rest}>
-			<ul role="list" className={css(STYLES.GROUP_LIST)}>
+			<ul className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
 						return null;
 					}
-					return (
-						<li key={i} role="listitem">
-							{cloneWithProp(child, { size })}
-						</li>
-					);
+					return <li key={i}>{cloneWithProp(child, { size })}</li>;
 				})}
 			</ul>
 		</nav>
@@ -76,8 +71,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
 			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			data-epo="epo-sidebar-item"
-			// // TODO: we should be using a tooltip, but meanwhile, this
-			// // provides some help for mouse users.
+			// TODO: we should be using a tooltip, but meanwhile, this
+			// provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
 		>
@@ -108,12 +103,11 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			) : null}
 
 			<span
-				className={css({
+				// a11y-todo: ...if isCollapsed then add class "sr-only")
+				className={`${isCollapsed && 'sr-only'} ${css({
 					...STYLES.LABEL,
-					color:
-						isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--color-text-primary)',
-				})}
-				hidden={isCollapsible ? isCollapsed : false}
+					color: 'inherit',
+				})}`}
 			>
 				{children}
 			</span>
@@ -136,16 +130,19 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
+const SidebarContext = React.createContext({
+	isCollapsed: false,
+});
 
-/* function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
+function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 	const didMountRef = React.useRef(false);
 
 	React.useEffect(() => {
 		if (didMountRef.current) fn();
 		else didMountRef.current = true;
 	}, [fn]);
-} */
-const SidebarContext = React.createContext({ isCollapsed: false });
+}
+
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
@@ -204,15 +201,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		}
 	};
 
-	/* useDidUpdateEffect(() => {
+	useDidUpdateEffect(() => {
 		if (collapseButton.current) {
 			// @ts-ignore
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
-	}, [isCollapsed]); */
-
-
+	}, [isCollapsed]);
 
 	/**
 	 * To create space for Pin button
@@ -250,58 +245,48 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
 
 	return (
-		<SidebarContext.Provider value={{ isCollapsed }}>
+		<SidebarContext.Provider
+			value={{
+				isCollapsed,
+			}}
+		>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
-				<div
-					data-epo={`epo-sidebar-${meta.version}`}
-					onMouseEnter={onMouseEnter}
-					onMouseLeave={onMouseLeave}
-					className={
-						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
-						` ${className || ''}`
-					}
-					{...restWithoutClassName}
-				>
-					{!hideCollapseButton && collapseButtonPlacement === 'top' && (
-						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
-							<SidebarItem
-								as="button"
-								icon={iconNavigation}
-								icononly={isCollapsed?.toString()}
-								onClick={() => {
-									setIsCollapsed(!isCollapsed);
-									setIsHoverActive(false);
-									// debugger;
-								}}
-								aria-pressed={isCollapsed}
-								aria-label="collapse"
-								data-epo="epo-sidebar-collapse"
-								size={size}
-							>
-								{navigationLabel}
-							</SidebarItem>
-						</div>
-					)}
-					<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
-					<div className={css(STYLES.LAST_GROUP)}>
-						{bottomGroup}
-						{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+				<div data-epo={cssVersion} className={parentClassName}>
+					<div
+						className={
+							css({
+								...STYLES.CONTAINER,
+								width: isCollapsed ? 'auto' : widthExpanded,
+								position: 'relative',
+								overflow: 'visible',
+								...borderColor('var(--epods--color-border-light)'),
+								borderStyle: 'solid',
+								...borderWidth('var(--epods--border-width)'),
+								boxShadow: overShadow()
+							}) + ` ${className || ''}	`
+						}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
+						{...restWithoutClassName}
+					>
+						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
 									asOverlay={asOverlay}
 									isContentPushed={isContentPushed}
 									as="button"
-									icon={isCollapsed ? 'expand_area' : 'collapsed_area'}
+									icon={iconNavigation}
 									icononly={isCollapsed?.toString()}
 									onClick={() => {
 										setIsCollapsed(!isCollapsed);
-										// debugger;
+										setIsHoverActive(false);
 									}}
 									aria-pressed={isCollapsed}
 									aria-label="collapse"
 									data-epo="epo-sidebar-collapse"
+									size={size}
 								>
-									{isCollapsed ? 'Expand' : 'Collapse'}
+									{navigationLabel}
 								</SidebarItem>
 							</div>
 						)}
@@ -350,6 +335,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					<span></span>
 				)}
 			</FocusManager>
-		</SidebarContext.Provider>
+		</SidebarContext.Provider >
 	);
 };
