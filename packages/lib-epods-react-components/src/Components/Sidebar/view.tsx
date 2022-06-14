@@ -87,6 +87,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					size={'small'}
 					className={css({
 						...STYLES.ICON,
+						height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
