@@ -300,6 +300,8 @@ export const PlagroundLite = ({
 	const [selectedCars3, setSelectedCars3] = useState(null);
 	const [_selectable, _setSelectable] = useState(true);
 
+	const globalSearchPlaceholder = 'Search';
+
 	useEffect(() => {
 		setItems(data);
 	}, []);
@@ -315,7 +317,7 @@ export const PlagroundLite = ({
 							onChange={(e: any) => {
 								setGlobalFilter((e.target as HTMLInputElement).value);
 							}}
-							placeholder="Global Search"
+							placeholder={globalSearchPlaceholder}
 							aria-label="Real label"
 							iconBefore="search"
 						/>
@@ -393,7 +395,7 @@ export const PlagroundLite = ({
 		</>
 	};
 
-	const placeholder = 'Placeholder';
+	const placeholder = 'Filtered by...';
 	const [css] = useStyletron();
 
 	return (
