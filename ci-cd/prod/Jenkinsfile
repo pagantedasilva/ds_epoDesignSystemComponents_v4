@@ -3,7 +3,7 @@ pipelineBuildNpmModule {
 
   build = [
     dir: ".",
-    buildCmds: "npm i npx && git stash && npm run install-all && npm install -g backstop backstop-retry-failed-scenarios"
+    buildCmds: "npm i npx && git stash && npm run install-all"
   ]
 
   staticAnalysis = [
