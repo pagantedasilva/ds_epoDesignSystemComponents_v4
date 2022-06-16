@@ -1,7 +1,7 @@
-import TreeNode from 'primereact/components/treenode/TreeNode';
-import { Paginator } from 'primereact/paginator';
+import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
 import { Column } from '../Column';
-import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator/types';
+import { PaginatorTemplate } from '../Paginator/types';
+import TreeNode from 'primereact/treenode';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -242,7 +242,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Mode for filtering valid values are lenient and strict. Default is lenient.
 	 */
-	filterMode?: string;
+	filterMode?: "lenient" | "strict" | undefined;
 	/**
 	 * ColumnCroup component for header.
 	 */
@@ -383,7 +383,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: Paginator.PaginatorTemplate;
+	paginatorTemplate?: PrimePaginatorTemplate;
 	/**
 	 * Index of the first row to be displayed.
 	 */
@@ -404,7 +404,7 @@ export interface IDummyOwnProps {
 	/**
 	 * TODO
 	 */
-	paginatorDropdownAppendTo?: HTMLElement | string;
+	paginatorDropdownAppendTo?: HTMLElement;
 	/**
 	 * Array of integer values to display inside rows per page dropdown.
 	 */
