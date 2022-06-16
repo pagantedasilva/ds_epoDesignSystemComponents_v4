@@ -3,8 +3,8 @@ import { Style } from '../../../../Icons/Style'; // theme
 import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
+import { ButtonOverrides } from './DocsOverrides.docs.stories'
 import React from 'react';
-import { AsLink, Hierarchy, Icons, Loading, Phantom, Shapes, Sizes, Themes, Toggle, TooltipButton } from './basics.stories';
 
 export const infoDescription = {
     name: "Button",
@@ -12,13 +12,19 @@ export const infoDescription = {
     category: "Basics",
     type: "Atomic component",
     based: "BaseWeb",
-    drupal: "",
-    figma: "",
-    storybook: "",
-    repository: "",
-    original: "",
+    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/basics/button",
+    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Button",
+    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/button--playground-lite",
+    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
+    original: "https://v9.baseweb.design/components/button/",
     usedby: ["ButtonGroup", "DropdownButton", "SplitButton"],
-    uses: ["Icon", "Spinner", "Tooltip"]
+    uses: ["Icon", "Spinner", "Tooltip"],
+    changelog: [
+        { type: "RELEASE", version: "3.0.0", description: "New major version released." },
+        { type: "Feature", version: "3.0.2", description: "New 'large' size available." },
+        { type: "Feature", version: "3.0.6", description: "New property: 'ellipsis', it changes the responsive behaviour of the label." },
+    ],
+    overridesID: <ButtonOverrides />
 }
 
 // GROUPS: responsive (DevicesOther)
@@ -29,9 +35,8 @@ export const examplesJson = [
         examples: [
             {
                 title: "Theme",
-                storyId: "button--themes",
+                storyId: "button-themeandlayout-themes--example",
                 cols: "col-md-12 col-lg-6",
-                url: '/?path: /story/button--themes',
                 tags: [
                     { label: "Basic", theme: "info" },
                     { label: "v2.0", theme: "warning" },
@@ -41,7 +46,7 @@ export const examplesJson = [
             },
             {
                 title: "Sizes",
-                storyId: "button--sizes",
+                storyId: "button-themeandlayout-sizes--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -52,7 +57,7 @@ export const examplesJson = [
             },
             {
                 title: "Shapes",
-                storyId: "button--shapes",
+                storyId: "button-themeandlayout-shapes--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -62,7 +67,7 @@ export const examplesJson = [
             },
             {
                 title: "Icons",
-                storyId: "button--icons",
+                storyId: "button-themeandlayout-icons--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -72,7 +77,7 @@ export const examplesJson = [
             },
             {
                 title: "Phantom Button",
-                storyId: "button--phantom",
+                storyId: "button-themeandlayout-phantom--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -89,7 +94,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Loading options",
-                storyId: "button--loading",
+                storyId: "button-states-loading--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -99,7 +104,7 @@ export const examplesJson = [
             },
             {
                 title: "Toggle Button",
-                storyId: "button--toggle",
+                storyId: "button-states-toggle--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -115,7 +120,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Button as a link",
-                storyId: "button--as-link",
+                storyId: "button-variants-asalink--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -125,7 +130,7 @@ export const examplesJson = [
             },
             {
                 title: "TButton: Button with Tooltip",
-                storyId: "button--tooltip-button",
+                storyId: "button-variants-tooltipbutton--example",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -141,7 +146,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Hierarchy",
-                storyId: "button--hierarchy",
+                storyId: "button-patterns-hierarchy--example",
                 cols: "col-md-12",
                 tags: [
                     { label: "Pattern", theme: "info" },

@@ -25,7 +25,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Sizes of the checkbox
 	 */
-	size?: 'large' | 'default' | 'compact' | 'mini';
+	size?: 'large' | 'default' | 'compact' | 'mini' | string;
 }
 
 // External libraries props shared between smart and dummy

@@ -9,7 +9,7 @@ import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 
-//* SERVE
+/* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -129,13 +129,11 @@ export const decorators = [
 	(Story, options) => {
 		const [css, theme] = useStyletron();
 		return (
-			<>
-				<StyletronProvider value={engine} style={{ height: '100%' }}>
-					<BaseProvider theme={Theme} style={{ height: '100%' }}>
-						<Story style={{ height: '100%' }} />
-					</BaseProvider>
-				</StyletronProvider>
-			</>
+			<StyletronProvider value={engine} style={{ height: '100%' }}>
+				<BaseProvider theme={Theme} style={{ height: '100%' }}>
+					<Story style={{ height: '100%' }} />
+				</BaseProvider>
+			</StyletronProvider>
 		);
 	},
 ];

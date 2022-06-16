@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
@@ -8,9 +8,11 @@ import { Link } from '../../Link';
 import { Star } from '../../../Icons/Star';
 
 export default {
-	title: 'Drupal/Basics/Button/Phantom',
+	title: 'Button/ThemeAndLayout/Phantom',
 	component: Button,
-
+	args: {
+		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+	},
 	parameters: {
 		docs: {
 			page: () => (

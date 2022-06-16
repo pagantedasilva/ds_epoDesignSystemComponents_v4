@@ -1,14 +1,16 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 
 export default {
-	title: 'Drupal/Basics/Button/TooltipButton',
+	title: 'Button/Variants/TooltipButton',
 	component: Button,
-
+	args: {
+		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+	},
 	parameters: {
 		docs: {
 			page: () => (

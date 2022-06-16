@@ -19,7 +19,7 @@ export const argTypes = {
                 //detail: 'something really really long',
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: 'primary',
                 //detail: 'Something'
             }
         },
@@ -33,7 +33,7 @@ export const argTypes = {
     },
     size: {
         description: 'Defines the size variant of the component',
-        defaultValue: 'default',
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">size</h5>
             <div>
@@ -47,7 +47,7 @@ export const argTypes = {
                 summary: "String",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: 'default',
             }
         },
         type: {
@@ -60,7 +60,7 @@ export const argTypes = {
     },
     shape: {
         description: 'Defines the shape variant of the component',
-        defaultValue: 'round',
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">shape</h5>
             <div>
@@ -75,7 +75,7 @@ export const argTypes = {
                 summary: "String",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: 'round',
             }
         },
         type: {
@@ -86,15 +86,15 @@ export const argTypes = {
             options: ['default', 'pill', 'round', 'square', 'first', 'last'],
         }
     },
-    buttongroupShape: {
+    /* buttongroupShape: {
         description: '',
         table: {
             disable: true
         }
-    },
+    }, */
     isSelected: {
         description: 'Renders component in selected state',
-        defaultValue: false,
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">isSelected</h5>
             <div>
@@ -109,7 +109,7 @@ export const argTypes = {
                 summary: "Boolean",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: false,
             }
         },
         type: {
@@ -121,7 +121,7 @@ export const argTypes = {
     },
     disabled: {
         description: 'Renders component in disabled state',
-        defaultValue: false,
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">disabled</h5>
             <div>
@@ -136,7 +136,7 @@ export const argTypes = {
                 summary: "Boolean",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: false,
             }
         },
         type: {
@@ -147,11 +147,36 @@ export const argTypes = {
         }
     },
     type: {
-        description: 'Defines the type of the component', table: { disable: true }
+        description: 'Defines the type of the component',
+        defaultValue: undefined,
+        name: <>
+            <h5 className="m-0 mb-xs">type</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>,
+        table: {
+            category: 'Internal',
+            disable: true,
+            type: {
+                summary: "String",
+            },
+            defaultValue: {
+                summary: 'button',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            type: 'select',
+            options: ['submit', 'reset', 'button'],
+        }
     },
     ellipsis: {
         description: 'Utility for the responsiveness',
-        defaultValue: false,
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">ellipsis</h5>
             <div>
@@ -165,7 +190,7 @@ export const argTypes = {
                 summary: "Boolean",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: false,
             }
         },
         type: {
@@ -177,7 +202,7 @@ export const argTypes = {
     },
     isLoading: {
         description: 'Defines if the button is in a loading (async) state',
-        defaultValue: false,
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">isLoading</h5>
             <div>
@@ -192,7 +217,7 @@ export const argTypes = {
                 summary: "Boolean",
             },
             defaultValue: {
-                summary: 'undefined',
+                summary: false,
             }
         },
         type: {
@@ -204,7 +229,7 @@ export const argTypes = {
     },
     text: {
         description: 'Text within the button',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">text</h5>
             <div>
@@ -258,7 +283,7 @@ export const argTypes = {
     },
     iconBefore: {
         description: 'An icon rendered at the start of the button',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">iconBefore</h5>
             <div>
@@ -285,7 +310,7 @@ export const argTypes = {
     },
     iconAfter: {
         description: 'An icon rendered at the end of the button',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">iconAfter</h5>
             <div>
@@ -312,7 +337,7 @@ export const argTypes = {
     },
     $as: {
         description: 'Allows to create a link with a button appareance',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">$as</h5>
             <div>
@@ -321,7 +346,7 @@ export const argTypes = {
         </>,
         table: {
             category: 'Internal',
-            disable: false,
+            disable: true,
             type: {
                 summary: "String",
             },
@@ -337,24 +362,62 @@ export const argTypes = {
         }
     },
     startEnhancer: {
-        description: 'A component rendered at the start of the button', table: { disable: true }
+        description: 'A component rendered at the start of the button',
+        defaultValue: undefined,
+        name: <>
+            <h5 className="m-0 mb-xs">startEnhancer</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>,
+        table: {
+            category: 'Layout',
+            disable: false,
+            type: {
+                summary: "ReactNode",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
     },
     endEnhancer: {
-        description: 'A component rendered at the end of the button', table: { disable: true }
+        description: 'A component rendered at the end of the button',
+        defaultValue: undefined,
+        name: <>
+            <h5 className="m-0 mb-xs">endEnhancer</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>,
+        table: {
+            category: 'Layout',
+            disable: false,
+            type: {
+                summary: "ReactNode",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
     },
-    parentTheme: {
-        description: '', table: { disable: true }
-    },
-    groupPosition: {
-        description: '', table: { disable: true }
-    },
-    id: { description: 'Sets the id attribute to the root or the main interactive element (if it exists)', table: { disable: true } },
-    ref: { description: 'A ref to access the button', table: { disable: true } },
-    href: { description: 'Sets the href attribute', table: { disable: true } },
-    target: { description: 'Sets the target attribute', table: { disable: true } },
     onClick: {
         description: 'Calls an onClick event',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">onClick</h5>
             <div>
@@ -364,7 +427,7 @@ export const argTypes = {
         </>,
         table: {
             category: 'Events',
-            disable: false,
+            disable: true,
             type: {
                 summary: "(event) => void",
             },
@@ -381,7 +444,7 @@ export const argTypes = {
     },
     onFocus: {
         description: 'Calls an onFocus event',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">onFocus</h5>
             <div>
@@ -391,7 +454,7 @@ export const argTypes = {
         </>,
         table: {
             category: 'Events',
-            disable: false,
+            disable: true,
             type: {
                 summary: "(event) => void",
             },
@@ -408,7 +471,7 @@ export const argTypes = {
     },
     onBlur: {
         description: 'Calls an onBlur event',
-        defaultValue: "",
+        defaultValue: undefined,
         name: <>
             <h5 className="m-0 mb-xs">onBlur</h5>
             <div>
@@ -418,7 +481,7 @@ export const argTypes = {
         </>,
         table: {
             category: 'Events',
-            disable: false,
+            disable: true,
             type: {
                 summary: "(event) => void",
             },
@@ -433,12 +496,10 @@ export const argTypes = {
             disable: true,
         }
     },
-    'root-ref': { description: '', table: { disable: true } },
-    'root-role': { description: '', table: { disable: true } },
-    'root-tabindex': { description: '', table: { disable: true } },
-    'root-props': { description: '', table: { disable: true } },
-    mode: { description: '', table: { disable: true } },
-    key: { description: '', table: { disable: true } },
-    className: { description: '', table: { disable: true } },
-    story: { description: '', table: { disable: true } },
+    story: { table: { disable: true }, hide: true },
+    parentTheme: { table: { disable: true }, hide: true },
+    groupPosition: { table: { disable: true }, hide: true },
+    buttongroupShape: { table: { disable: true }, hide: true },
+    key: { table: { disable: true }, hide: true },
+    mode: { table: { disable: true }, hide: true },
 }

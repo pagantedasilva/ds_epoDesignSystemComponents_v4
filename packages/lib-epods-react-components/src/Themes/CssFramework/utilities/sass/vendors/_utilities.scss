@@ -1662,27 +1662,6 @@
 	visibility: hidden !important;
 }
 
-.line-clamp-2 {
-	overflow: hidden;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-}
-
-.line-clamp-3 {
-	overflow: hidden;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
-}
-
-.line-clamp-4 {
-	overflow: hidden;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 4;
-}
-
 @media print {
 	.print\:hidden {
 		display: none;
@@ -1753,3 +1732,22 @@
 	margin-bottom: var(--epods--space-inset-m);
 	display: block;
   }
+
+  
+
+
+.text-small {
+	font-size: var(--epods--font-size-c6) !important;
+}
+
+.text-medium {
+	font-size: var(--epods--font-size-p) !important;
+}
+
+.text-large {
+	font-size: var(--epods--font-size-h4) !important;
+}
+
+.text-x-large {
+	font-size: var(--epods--font-size-h3) !important;
+}

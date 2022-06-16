@@ -1,15 +1,17 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Drupal/Basics/Button/Hierarchy',
+	title: 'Button/Patterns/Hierarchy',
 	component: Button,
-
+	args: {
+		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+	},
 	parameters: {
 		docs: {
 			page: () => (
@@ -50,7 +52,7 @@ export default {
 
 export const Example = () => {
 	return (
-		<div className="d-flex justify-content-between" style={{ maxWidth: '600px' }}>
+		<div className="d-flex justify-content-between">
 			<div>
 				<Button className="mr-s mb-s" theme="tertiary">
 					Download

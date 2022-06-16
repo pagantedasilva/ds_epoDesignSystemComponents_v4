@@ -1,42 +1,44 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '../..';
+import { Button, ButtonProps } from '../../Components/Button';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { Canvas, ArgsTable, Title, Subtitle, Description, PRIMARY_STORY, Stories, Story, Source, Wrapper, Props } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../../Utilities/utils/Storybook/Customs';
-import { argTypes } from './argTypes'
+import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
+//import { argTypes } from './argTypes'
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-import { BaseProvider, Theme, useStyletron } from '../../../../Themes/';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../../../Sidebar';
-import { Header } from '../../../Header';
-import { Tabs } from '../../../Tabs';
-import { OpenInNew } from '../../../../Icons/OpenInNew';
+import { BaseProvider, Theme, useStyletron } from '../../Themes/';
+import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../../Components/Sidebar';
+import { Header } from '../../Components/Header';
+import { Tabs } from '../../Components/Tabs';
+import { OpenInNew } from '../../Icons/OpenInNew';
 import { DecoratorProvider, useDecorator } from './decoratorContext'
-import { Tag } from '../../../Tag';
-import { LayerTooltip } from '../../../Layer';
-import { H1, H2, H3, H4, H5, Label, Paragraph } from '../../../Typography';
-import { Checkbox } from '../../../Checkbox';
-import { WbIncandescent } from '../../../../Icons/WbIncandescent';
-import { WbSunny } from '../../../../Icons/WbSunny';
-import { TrackChanges } from '../../../../Icons/TrackChanges';
-import { SelectAll } from '../../../../Icons/SelectAll'; // ALL
-import { Brush } from '../../../../Icons/Brush'; // ALL
-import { HighlightOff } from '../../../../Icons/HighlightOff';
-import { Drawer } from '../../../Drawer';
-import { ButtonGroup } from '../../../Button-group';
-import { Link } from '../../../Link';
+import { Tag } from '../../Components/Tag';
+import { LayerTooltip } from '../../Components/Layer';
+import { H1, H2, H3, H4, H5, Label, Paragraph } from '../../Components/Typography';
+import { Checkbox } from '../../Components/Checkbox';
+import { WbIncandescent } from '../../Icons/WbIncandescent';
+import { WbSunny } from '../../Icons/WbSunny';
+import { TrackChanges } from '../../Icons/TrackChanges';
+import { SelectAll } from '../../Icons/SelectAll'; // ALL
+import { Brush } from '../../Icons/Brush'; // ALL
+import { HighlightOff } from '../../Icons/HighlightOff';
+import { Drawer } from '../../Components/Drawer';
+import { ButtonGroup } from '../../Components/Button-group';
+import { Link } from '../../Components/Link';
 const engine = new Styletron({ prefix: 'epo-docs-' });
 
 
-import { flattenTree, LabelArrow, TreeItem } from '../../../Treeview';
-import { TreeView } from '../../../Treeview';
-import { Card } from '../../../Card';
-import { Badge } from '../../../Badge';
-import { Label as TreeLabel, LabelActions, LabelContainer } from '../../../Treeview';
-import { Dialog } from '../../../Dialog';
+import { flattenTree, LabelArrow, TreeItem } from '../../Components/Treeview';
+import { TreeView } from '../../Components/Treeview';
+import { Card } from '../../Components/Card';
+import { Badge } from '../../Components/Badge';
+import { Label as TreeLabel, LabelActions, LabelContainer } from '../../Components/Treeview';
+import { Dialog } from '../../Components/Dialog';
+import { DataTable } from '../../Components/Data-table';
+import { Column } from '../../Components/Column';
 
-export const Decorator = (Primary: any, ArgsTable: any, PRIMARY_STORY: any, examplesJson: any, infoDescription: any) => {
+export const Decorator = (Primary: any, ArgsTable: any, PRIMARY_STORY: any, examplesJson: any, infoDescription: any, argTypes: any) => {
     return {
         docs: {
             container: ({ children, context }: any) => (
@@ -51,7 +53,7 @@ export const Decorator = (Primary: any, ArgsTable: any, PRIMARY_STORY: any, exam
             page: () => {
                 return (<DecoratorProvider>
                     <style>{playgroundStyles}</style>
-                    <Layout Primary={Primary} ArgsTable={ArgsTable} PRIMARY_STORY={PRIMARY_STORY} examplesJson={examplesJson} infoDescription={infoDescription} />
+                    <Layout Primary={Primary} ArgsTable={ArgsTable} PRIMARY_STORY={PRIMARY_STORY} examplesJson={examplesJson} infoDescription={infoDescription} argTypes={argTypes} />
                 </DecoratorProvider>)
             },
         }
@@ -125,7 +127,7 @@ export const ExampleItem = ({ title, storyId, cols, tags, story, onOpenStory, ur
 }
 
 
-export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription }: any) => {
+export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes }: any) => {
     const { state } = useDecorator()
     const { dispatch } = useDecorator();
     const [css]: any = useStyletron();
@@ -144,22 +146,29 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                     </div>
                     <div className='d-flex flex-grow-1 border border-light border-left-0' style={{ zIndex: "1" }}>
                         <div className={`w-100 m-s d-flex`}>
-                            <div className={`p-m scrollable-y flex-grow-1 border border-light rounded bg`}>
-                                <h2 className="mt-m">
-                                    {capitalizeFirstLetter(state.page)}
-                                </h2>
-                                <div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
-                                    <ComponentInfo infoDescription={infoDescription} />
-                                    <Subtitle />
-                                    <Description />
-                                    <Primary />
-                                    <ArgsTable story={PRIMARY_STORY} />
+                            {state.page == 'overrides' &&
+                                <div className={`h-100 flex-grow-1 section-overrides`}>
+                                    {infoDescription.overridesID}
                                 </div>
-                                <div className={`container-fluid ${state.page !== 'API' ? 'd-none' : 'section-API'}`}>
-                                    <Props />
-                                </div>
-                                <div className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'}`}>
-                                    {/* <ButtonGroup theme="toggle">
+                            }
+                            {state.page !== 'overrides' &&
+                                <div className={`p-m scrollable-y flex-grow-1 border border-light rounded bg`}>
+                                    <h2 className="mt-m">
+                                        {capitalizeFirstLetter(state.page)}
+                                    </h2>
+                                    <div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
+                                        <ComponentInfo infoDescription={infoDescription} />
+                                        <Subtitle />
+                                        <Description />
+                                        <Primary />
+                                        <ArgsTable story={PRIMARY_STORY} />
+                                    </div>
+                                    <div className={`container-fluid ${state.page !== 'API' ? 'd-none' : 'section-API'}`}>
+                                        {/* <Props /> */}
+                                        <FullProps argTypes={argTypes} />
+                                    </div>
+                                    <div className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'}`}>
+                                        {/* <ButtonGroup theme="toggle">
                                                                 {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
                                                                     <Button key={i} startEnhancer={<examplesProps.icon size="small" color="var(--epods--color-text-button-toggle)" />} />
                                                                 ))}
@@ -167,29 +176,30 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                                                                     asdf
                                                                 </Button>
                                                             </ButtonGroup> */}
-                                    <Label>Legend:</Label>
-                                    <p><span className={`info table-tag mb-0`} >Basic</span>: Basic examples directly from properites</p>
-                                    <p><span className={`info table-tag mb-0`} >Full code</span>: Third-party imports, events managements...</p>
-                                    <p><span className={`info table-tag mb-0`} >Pattern</span>: Placing components withing HTML layouts using the DS CSS-Framework</p>
+                                        <Label>Legend:</Label>
+                                        <p><span className={`info table-tag mb-0`} >Basic</span>: Basic examples directly from properites</p>
+                                        <p><span className={`info table-tag mb-0`} >Full code</span>: Third-party imports, events managements...</p>
+                                        <p><span className={`info table-tag mb-0`} >Pattern</span>: Placing components withing HTML layouts using the DS CSS-Framework</p>
 
-                                    {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
-                                        <div key={i} className={state.section == examplesProps.group || state.section == 'all' ? '' : 'd-none'}>
-                                            <div className="mt-xl">
-                                                <H3 className="mb-s d-flex align-items-end" >
-                                                    {<examplesProps.icon size="large" color="var(--epods--color-text-primary)" />}
-                                                    <span className="ml-s">{examplesProps.group}:</span>
-                                                </H3>
-                                                <span className="hr mb-s" />
+                                        {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
+                                            <div key={i} className={state.section == examplesProps.group || state.section == 'all' ? '' : 'd-none'}>
+                                                <div className="mt-xl">
+                                                    <H3 className="mb-s d-flex align-items-end" >
+                                                        {<examplesProps.icon size="large" color="var(--epods--color-text-primary)" />}
+                                                        <span className="ml-s">{examplesProps.group}:</span>
+                                                    </H3>
+                                                    <span className="hr mb-s" />
+                                                </div>
+                                                <div className="row">
+                                                    {examplesProps.examples.map((exampleProps: any, j: number) => {
+                                                        return (<ExampleItem key={i + j} {...exampleProps} onOpenStory={(url: string) => { setOpenStory(url) }} />)
+                                                    })}
+                                                </div>
                                             </div>
-                                            <div className="row">
-                                                {examplesProps.examples.map((exampleProps: any, j: number) => {
-                                                    return (<ExampleItem key={i + j} {...exampleProps} onOpenStory={(url: string) => { setOpenStory(url) }} />)
-                                                })}
-                                            </div>
-                                        </div>
-                                    ))}
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
+                            }
                             {(state.changelog || state.info) && <div className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-shrink-0 border border-light rounded bg`}>
                                 {state.info && <div style={{ width: '200px' }}>
                                     <H3>Info</H3>
@@ -228,6 +238,14 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                                 {state.changelog && <div className={state.info ? 'mt-l pt-m' : ''} style={{ width: '200px' }}>
                                     <H3>Change log</H3>
                                     <span className="hr mx-xs" />
+
+                                    {infoDescription.changelog.map((item: any, j: number) => {
+                                        return (<Paragraph key={j} size="mini" className="mb-s">
+                                            <span className="table-tag info mr-s">{item.type}</span>
+                                            <span className="table-tag info mr-s">{item.version}</span>
+                                            {item.description}
+                                        </Paragraph>)
+                                    })}
                                 </div>}
                             </div>}
                         </div>
@@ -251,19 +269,19 @@ export const ComponentInfo = ({ infoDescription }: any) => {
     return (<div className="d-flex justify-content-between align-items-end bg-canvas p-m border border-light mb-l">
         <div>
             <LayerTooltip content="Design system documentation" placement='bottomLeft'>
-                <a href={infoDescription.drupal} className="mr-m d-inline-block"><DrupalImg style={{ height: '30px' }} /></a>
+                <a target="_blank" href={infoDescription.drupal} className="mr-m d-inline-block"><DrupalImg style={{ height: '30px' }} /></a>
             </LayerTooltip>
             <LayerTooltip content="Figma definition" placement='bottomLeft'>
-                <a href={infoDescription.figma} className="mr-m d-inline-block"><FigmaImg style={{ height: '28px' }} /></a>
+                <a target="_blank" href={infoDescription.figma} className="mr-m d-inline-block"><FigmaImg style={{ height: '28px' }} /></a>
             </LayerTooltip>
             <LayerTooltip content="Storybook page" placement='bottomLeft'>
-                <a href={infoDescription.storybook} className="mr-m d-inline-block"><StorybookImg style={{ height: '30px' }} /></a>
+                <a target="_blank" href={infoDescription.storybook} className="mr-m d-inline-block"><StorybookImg style={{ height: '30px' }} /></a>
             </LayerTooltip>
             <LayerTooltip content="Code repository" placement='bottomLeft'>
-                <a href={infoDescription.repository} className="mr-m d-inline-block"><GitHubImg style={{ height: '28px' }} /></a>
+                <a target="_blank" href={infoDescription.repository} className="mr-m d-inline-block"><GitHubImg style={{ height: '28px' }} /></a>
             </LayerTooltip>
             <LayerTooltip content="BaseWeb documentation" placement='bottomLeft'>
-                <a href={infoDescription.original} className="mr-m d-inline-block"><OpenSourceImg style={{ height: '30px' }} /></a>
+                <a target="_blank" href={infoDescription.original} className="mr-m d-inline-block"><OpenSourceImg style={{ height: '30px' }} /></a>
             </LayerTooltip>
         </div>
         <div className="flex-grow-1 text-right">
@@ -386,6 +404,9 @@ export const HeaderMenu = () => {
         }
         if (tabIndex == 2) {
             dispatch({ type: 'API' });
+        }
+        if (tabIndex == 3) {
+            dispatch({ type: 'overrides' });
         }
     }
     return (
@@ -546,6 +567,49 @@ export const TreeElement = () => {
         />
     );
 };
+
+
+/*
+export const dataCars = [
+    { brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
+    { brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
+    { brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
+    { brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
+    { brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
+    { brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
+    { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
+    { brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
+    { brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
+    { brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
+];
+*/
+
+export const FullProps = ({ argTypes }: any) => {
+    let rows: any[] = [];
+
+    Object.keys(argTypes).map(function (key, index) {
+        if (!argTypes[key]?.hide) {
+            rows.push({
+                name: argTypes[key]?.name || key,
+                description: argTypes[key]?.description,
+                type: argTypes[key]?.table?.type?.sumary,
+                options: argTypes[key]?.control?.options,
+                default: argTypes[key]?.table?.type?.defaultValue,
+                required: argTypes[key]?.type?.required,
+            })
+        }
+    });
+
+    return (
+        <DataTable value={rows} >
+            <Column field="name" header="Name" />
+            <Column field="type" header="Type" />
+            <Column field="description" header="Description" />
+            <Column field="default" header="Default" />
+            <Column field="required" header="Required" />
+        </DataTable>
+    )
+}
 
 
 export const OpenSourceImg = ({ style }: any) => (

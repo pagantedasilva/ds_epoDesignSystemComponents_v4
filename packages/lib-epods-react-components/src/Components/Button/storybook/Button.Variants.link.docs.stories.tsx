@@ -1,15 +1,17 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 
 export default {
-	title: 'Drupal/Basics/Button/AsLink',
+	title: 'Button/Variants/AsALink',
 	component: Button,
-
+	args: {
+		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+	},
 	parameters: {
 		docs: {
 			page: () => (
@@ -52,17 +54,23 @@ export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
-				<Button $as="a" href={'javascript:void(0)'}
+				<Button $as="a"
+					target="_blank"
+					href={'javascript:void(0)'}
 					endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Primary link
 				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
+				<Button $as="a"
+					target="_blank"
+					href={'javascript:void(0)'}
 					theme="secondary" endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Secondary link
 				</Button>
-				<Button $as="a" href={'javascript:void(0)'}
+				<Button $as="a"
+					target="_blank"
+					href={'javascript:void(0)'}
 					theme="tertiary" endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Tertiary link

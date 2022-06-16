@@ -21,6 +21,9 @@ function decoratorReducer(state: State, action: Action) {
         case 'API': {
             return { ...state, page: "API", section: "all" }
         }
+        case 'overrides': {
+            return { ...state, page: "overrides", section: "all" }
+        }
         case 'all': {
             return { ...state, section: "all" }
         }
