@@ -36,6 +36,7 @@ exports[`Upload component is rendered 1`] = `
         type="button"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-file_upload"
         />
         <span
@@ -50,6 +51,7 @@ exports[`Upload component is rendered 1`] = `
         type="button"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_ap epo_ao epo-icons icon-delete_sweep"
         />
         <span
@@ -69,6 +71,7 @@ exports[`Upload component is rendered 1`] = `
         class="p-m-0 epo_aq epo_ar"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_at epo_ao epo-icons icon-file_upload"
         />
         <span
@@ -118,6 +121,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         type="button"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-file_upload"
         />
         <span
@@ -132,6 +136,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         type="button"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_ap epo_ao epo-icons icon-delete_sweep"
         />
         <span
@@ -151,6 +156,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         class="p-m-0 epo_aq epo_ar"
       >
         <i
+          aria-hidden="false"
           class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_at epo_ao epo-icons icon-file_upload"
         />
         <span
