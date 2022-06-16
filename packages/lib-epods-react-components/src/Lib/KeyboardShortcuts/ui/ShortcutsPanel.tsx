@@ -599,7 +599,7 @@ export const ShortcutsPanel: React.FC<{
 				<div className="pb-m pb-m pt-0 px-m">
 					<StyledHeading className="h3 mb-m mt-0">
 						Keyboard Shortcuts
-						<span className="screen-hide">{" "} - {applicationName} </span>
+						<span className="screen-hide">{" "} - {parentId} </span>
 					</StyledHeading>
 					<div className="print-hide">
 						<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
