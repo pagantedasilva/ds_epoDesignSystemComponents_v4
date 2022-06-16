@@ -357,7 +357,7 @@ export function Multiselect2() {
 						return (
 							<TreeItem {...getNodeProps({ onClick: handleExpand })}>
 								<LabelContainer>
-									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+									<LabelArrow tabIndex={0} isOpen={isExpanded} isBranch={isBranch} />
 									<LabelCheckBox
 										onClick={(event: MouseEvent) => {
 											handleSelect(event);
@@ -378,6 +378,9 @@ export function Multiselect2() {
 												<Button
 													size="compact"
 													theme="secondary"
+													name="edit"
+													title="edit"
+													aria-labelledby="edit"
 													iconBefore="mode_edit"
 													onClick={() => setText(element.name)}
 												/>

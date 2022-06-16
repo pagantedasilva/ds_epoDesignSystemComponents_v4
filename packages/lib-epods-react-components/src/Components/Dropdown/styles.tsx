@@ -263,7 +263,8 @@ export const tagOverrideDropdown = (props: any) => {
 				Root: {
 					props: {
 						tabIndex: -1,
-						"aria-label": "",
+						role: 'presentation',
+						"aria-label": "tag",
 						"data-epo": "epo-dropdown-tag-override"
 					},
 					style: ({ $theme, $disabled }: any) => {
@@ -299,8 +300,8 @@ export const tagOverrideDropdown = (props: any) => {
 				},
 				Action: {
 					props: {
-						role: "button",
 						tabIndex: 0,
+						role: "button",
 						onKeyPress: (e: any) => { e.stopPropagation(); e.target.click(); },
 						"aria-hidden": "false",
 						"aria-label": "Removex"

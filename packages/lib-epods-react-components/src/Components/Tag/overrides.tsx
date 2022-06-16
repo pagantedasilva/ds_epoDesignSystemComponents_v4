@@ -41,12 +41,13 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			props: {
 				'data-testid': 'tag-close-button',
 				'aria-hidden': undefined,
-				role: undefined
+				role: 'button',
+				tabIndex: 0
 			},
 		},
 		ActionIcon: {
 			component: () => (
-				<Tooltip content={props.disabled ? '' : 'Remove'}>
+				<Tooltip tab-index={-1} content={props.disabled ? '' : 'Remove'}>
 					<Button
 						theme="minimal"
 						aria-label="Remove"
