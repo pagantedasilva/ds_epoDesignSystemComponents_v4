@@ -780,11 +780,12 @@ export const ResizeAndReorderButtons = (props: any) => {
 			}
 		];
 		return (
-			<div className="d-flex">
-				<p>{label}</p>
+			<div className="d-flex justify-content-between">
+				<p className="pt-xs">{label}</p>
 				<DropdownButton
-					theme="tertiary"
+					theme="minimal"
 					iconChevron="more_vert"
+					aria-label={`${label} dropdown`}
 					items={items}
 					onItemSelect={
 						(selectedItem) => {
@@ -892,6 +893,10 @@ export const ResizeAndReorderButtons = (props: any) => {
 						.example-col-6 {
 							width: var(--epods--example-col-6);
 						}
+						.p-datatable-custom-header-demo .p-datatable-thead .p-sortable-column .p-column-title {
+							width: 100%;
+							float: right;
+						}
 					`
 				}
 			</style>
@@ -903,7 +908,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 					header={header}
 					globalFilter={globalFilter}
 					emptyMessage="No records found"
-					className="p-datatable-responsive-demo"
+					className="p-datatable-custom-header-demo"
 					selectionMode="multiple"
 					selection={selectedRows}
 					onSelectionChange={(e: any) => setSelectedRows(e.value)}

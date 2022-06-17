@@ -28,7 +28,16 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
+	 theme?:
+	 | 'primary'
+	 | 'secondary'
+	 | 'tertiary'
+	 | 'minimal'
+	 | 'tab'
+	 | 'toggle'
+	 | 'outline'
+	 | 'tertiary-phantom'
+	 | 'toggle-phantom';
 	/**
 	 * Defines the shape of the component
 	 */
