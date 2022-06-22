@@ -278,21 +278,24 @@ export const PlaygroundLite = ({
 		globalFilter1: setGlobalFilter1,
 	};
 
+	const globalSearchPlaceholder = 'Search';
+
 	const getHeader = globalFilterKey => {
 		return (
 			<>
-				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+				<div className="d-flex align-items-center justify-content-between px-l mt-n-s2">
 					<h3 className="my-m">Data tree title</h3>
 					<div className="p-treetable-search">
 						<Input
 							type="search"
 							onChange={e => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
-							placeholder="Global Search"
+							placeholder={globalSearchPlaceholder}
 							aria-label="Real label"
 							iconBefore="search"
 						/>
 					</div>
 				</div>
+				<span className="hr mx-n-s d-block my-0" />
 			</>
 		);
 	};
@@ -301,7 +304,7 @@ export const PlaygroundLite = ({
 
 	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
 
-	const placeholder = 'Placeholder';
+	const placeholder = 'Filtered by...';
 
 	const textBodyTemplate = value => {
 		return <p>{value.data.text}</p>;

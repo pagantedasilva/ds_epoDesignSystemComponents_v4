@@ -165,6 +165,9 @@
 	outline-offset: 0;
 	box-shadow: 0 0 0 2.01px var(--epods--color-bg), 0 0 0 4.01px var(--epods--color-bg-primary);
 	border-color: #2196f3;
+	&:not(.p-highlight) {
+		box-shadow:	0 0 0 2.01px var(--epods--color-bg) inset, 0 0 0 2.01px var(--epods--color-bg-primary)
+	}
 }
 .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-highlight:hover {
 	border-color: #0b7ad1;
@@ -1298,7 +1301,7 @@
 	// }
 	.p-treetable .p-treetable-tbody > tr.p-highlight {
 		// background: #e3f2fd;
-		background: var(--epods--color-bg-hover);
+		background: var(--epods--color-bg-active);
 		// color: #495057;
 	}
 	.p-treetable .p-treetable-tbody > tr.p-highlight .p-treetable-toggler {
@@ -1510,7 +1513,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s);
+					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s2);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1875,7 +1878,7 @@
 	}
 	.p-datatable .p-datatable-tbody > tr.p-highlight {
 		// background: #e3f2fd;
-		background: var(--epods--color-bg-toggle-hover);
+		background: var(--epods--color-bg-active);
 		// color: #495057;
 	}
 	.p-datatable .p-datatable-tbody > tr.p-datatable-dragpoint-top > td {
@@ -2096,7 +2099,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s);
+					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s2);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -2204,7 +2207,10 @@
 				width: 18px;
 				height: 18px;
 				border-radius: var(--epods--border-radius);
-
+				&:not(.p-highlight, .p-focus){
+					box-shadow: var(--epods--color-bg) 0px 0px 0px 2.01px inset;
+					border: 1px solid var(--epods--color-bluegrey-500);
+				}
 				&.p-highlight {
 					border-color: var(--epods--color-bg-primary);
 					background: var(--epods--color-bg-primary);
