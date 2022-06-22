@@ -39,3 +39,6 @@ Fix: Typography - Label - add posibility of using like link
 # 2022-06-23
 
 Icons: inherit color from all parent until path html tag which has the fill atribute currentColor
+Layer: propagete onClick from child element
+List: allow to have tooltips
+List: fix styling for disabled options

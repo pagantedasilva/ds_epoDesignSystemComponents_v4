@@ -68,5 +68,9 @@ export const ListItemStyle = ({
 					? 'var(--epods--color-bg-visited)'
 					: 'transparent',
 		},
+		':disabled, [aria-disabled="true"]': {
+			backgroundColor: 'none',
+			color: 'var(--epods--color-text-disabled)',
+		},
 	};
 };

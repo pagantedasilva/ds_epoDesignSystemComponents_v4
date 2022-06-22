@@ -9,7 +9,7 @@ import * as meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import { StatefulPopover } from '../Popover';
+import { Popover, StatefulPopover } from '../Popover';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
 const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
@@ -51,63 +51,67 @@ export const RenderBasicItemsList = (item: TItem) => {
 	const itemId = item.id ? String(item?.id) : '';
 
 	return (
-		<div
-			style={{
-				display: 'flex',
-				justifyContent: 'space-between',
-				alignItems: 'center',
-				width: '100%',
-			}}
-			id={itemId}
-		>
+		<Popover ignoreBoundary isOpen={(!!item.isHighlighted && !!item.tooltip)} content={item.tooltip || ""}>
 			<div
-				style={{
+				className={css({
 					display: 'flex',
+					justifyContent: 'space-between',
 					alignItems: 'center',
-					overflow: 'hidden',
 					width: '100%',
-				}}
+				})}
+				id={itemId}
 			>
-				{enhancer}
 				<div
-					data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
-					style={(typeof item.label === 'string')
-						? {
-							textOverflow: 'ellipsis',
-							overflow: 'hidden',
-							whiteSpace: 'nowrap',
-							width: '100%',
-						} : {}}
+					style={{
+						display: 'flex',
+						alignItems: 'center',
+						overflow: 'hidden',
+						width: '100%',
+					}}
 				>
-					{item.label}
-				</div>
-			</div>
-			{
-				hasListSubItems(item) && (
-					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
-				)
-			}
-			{
-				item.subItemContent && (
-					<div onClick={(e) => {
-						e.stopPropagation()
-					}}>
-						<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
-							<Button />
-						</StatefulPopover>
+					{enhancer}
+					<div
+						data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
+						style={(typeof item.label === 'string')
+							? {
+								textOverflow: 'ellipsis',
+								overflow: 'hidden',
+								whiteSpace: 'nowrap',
+								width: '100%',
+							} : {}}
+					>
+						{item.label}
 					</div>
-				)
-			}
-		</div >
+				</div>
+				{
+					hasListSubItems(item) && (
+						<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+					)
+				}
+				{
+					item.subItemContent && (
+						<div onClick={(e) => {
+							e.stopPropagation()
+						}}>
+							<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
+								<Button />
+							</StatefulPopover>
+						</div>
+					)
+				}
+			</div>
+		</Popover>
 	);
 };
 
 export const RenderCheckboxItemsList = (item: TItem) => {
 	return (
-		<div style={{ display: 'flex', alignItems: 'center' }}>
-			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} />
-			{item.label}
-		</div>
+		<Popover isOpen={(!!item.isHighlighted && !!item.tooltip)} content={item.tooltip || ""}>
+			<div style={{ display: 'flex', alignItems: 'center' }}>
+				<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} />
+				{item.label}
+			</div>
+		</Popover>
 	);
 };
 
@@ -160,30 +164,32 @@ export const RenderChildComponents = ({
 						},
 					},
 					Option: {
-						props: {
-							'data-size': size,
-							getItemLabel: (item: any) => {
-								return <RenderBasicItemsList {...item} />;
-							},
-							getChildMenu: (item: any) => {
-								return item.subList ? (
-									<RenderChildComponents
-										styleListContainer={styleListContainer}
-										close={close}
-										size={size}
-										onItemSelect={onItemSelect}
-										items={item.subList}
-										onCloseList={onCloseList}
-										onClickOutside={onClickOutside}
-									/>
-								) : null;
-							},
-							overrides: {
-								ListItem: {
-									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+						props: ({ ...optionProps }: any) => {
+							return {
+								'data-size': size,
+								getItemLabel: (item: any) => {
+									return <RenderBasicItemsList {...item} {...optionProps} />;
 								},
-							},
+								getChildMenu: (item: any) => {
+									return item.subList ? (
+										<RenderChildComponents
+											styleListContainer={styleListContainer}
+											close={close}
+											size={size}
+											onItemSelect={onItemSelect}
+											items={item.subList}
+											onCloseList={onCloseList}
+											onClickOutside={onClickOutside}
+										/>
+									) : null;
+								},
+								overrides: {
+									ListItem: {
+										style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+											ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+									},
+								},
+							}
 						},
 					},
 				}}
@@ -191,6 +197,17 @@ export const RenderChildComponents = ({
 		</div>
 	);
 };
+
+const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, children, ...props }: any) => {
+	const [css] = useStyletron();
+	return (
+		<li {...props}>
+			<div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }))}>
+				{children}
+			</div>
+		</li>
+	)
+}
 
 export const overrides = (props: IDummyProps) => {
 	const {
@@ -247,7 +264,8 @@ export const overrides = (props: IDummyProps) => {
 				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
-						style: ({ $theme, $selected, $isHighlighted, $disabled }: any) => {
+						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
+							console.log("list item args ::", args)
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
 						},
 					},
