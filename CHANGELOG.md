@@ -45,3 +45,6 @@ Checkbox: refactor types
 
 2022-06-23
 Datepicker: expose formatString property
+# 2022-06-23
+
+Icons: inherit color from all parent until path html tag which has the fill atribute currentColor

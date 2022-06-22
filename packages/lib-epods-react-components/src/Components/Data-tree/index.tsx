@@ -1,11 +1,11 @@
+import { PaginatorTemplateOptions } from 'primereact/paginator';
 import React, { useEffect, useState } from 'react';
-import { ISmartProps } from './types';
-import { View } from './view';
 import { Column } from '../Column';
-import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
-import { Paginator as PrimeReactPaginator } from 'primereact/paginator';
+import { Row } from '../Row';
+import { ISmartProps } from './types';
+import { View } from './view';
 
 export { Column, Row, ColumnGroup };
 
@@ -55,17 +55,17 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 		setData(
 			value && value.length
 				? value.map(item => {
-						return {
-							...item,
-							toEdit: false,
-						};
-				  })
+					return {
+						...item,
+						toEdit: false,
+					};
+				})
 				: [],
 		);
 	}, [value]);
 
 	// This is needed in order to get the total number of records in the DataTree
-	const ItemsLabel: PrimeReactPaginator.PaginatorTemplate = {
+	const ItemsLabel: PaginatorTemplateOptions = {
 		layout: 'CurrentPageReport',
 		CurrentPageReport: (options: any) => {
 			const { totalRecords } = options;
@@ -83,6 +83,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 		NextPageLink: () => <></>,
 		LastPageLink: () => <></>,
 		RowsPerPageDropdown: () => <></>,
+		JumpToPageInput: () => <></>,
 	};
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
@@ -94,7 +95,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 				rootref={ref}
 				paginatorTemplate={paginator ? ItemsLabel : undefined}
 				rows={customRows}
-				onPage={() => {}}
+				onPage={() => { }}
 				first={firstPage}
 				paginator={paginator}
 				value={value}

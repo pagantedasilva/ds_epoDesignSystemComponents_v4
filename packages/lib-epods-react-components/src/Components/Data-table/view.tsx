@@ -1,10 +1,11 @@
-import React from 'react';
-import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
+import React from 'react';
 import * as meta from '../../meta-data.json';
+import { Feedback } from '../Feedback';
+import { IDummyProps } from './types';
 
 export const View = (props: IDummyProps) => {
-	const { value = [], rootref, stripped, bordered, size, verticalCellAligment = 'middle', ...rest } = props;
+	const { value = [], rootref, stripped, bordered, size, emptyMessage, verticalCellAligment = 'middle', ...rest } = props;
 	const _stripped = stripped ? 'p-datatable-striped ' : '';
 	const _bordered = bordered ? 'p-datatable-gridlines ' : '';
 	const _sizesMap = {
@@ -16,6 +17,19 @@ export const View = (props: IDummyProps) => {
 	const _size = _sizesMap[size || 'default'];
 
 	const _cellAligment = 'p-datatable-cell-' + verticalCellAligment
+
+	const feedbackEmptyMessage = (
+		<div
+			style={{ display: 'inline-flex' }}
+		>
+			<Feedback
+				closeable={false}
+				displayBlock={true}
+				theme="warning"
+				text={emptyMessage}
+			/>
+		</div>
+	);
 
 	return (
 		<div
@@ -29,6 +43,11 @@ export const View = (props: IDummyProps) => {
 				{...rest}
 				className={`${_stripped} ${_bordered} ${_size} ${_cellAligment}`}
 				tableClassName={`${props.className}`}
+				emptyMessage={
+					typeof emptyMessage === 'string' ?
+						feedbackEmptyMessage :
+						emptyMessage
+				}
 			></DataTable>
 		</div>
 	);

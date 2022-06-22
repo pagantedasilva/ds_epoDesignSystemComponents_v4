@@ -1704,12 +1704,17 @@
 	}
 	
 	.keyboard-shortcuts-list {
-		ul li {
-			width: 49%;
-			float: left;
+		> ul {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+	
+			& li i {
+				display: none;
+			}
 		}
 	}
 }
+
 
 .scrollable-y {
 	overflow-y: auto !important;
@@ -1765,3 +1770,13 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+.hr {
+	border-width: 1px 0 0 0;
+	border-color: var(--epods--color-border-light);
+	background: none;
+	border-style: solid;
+	margin-top: var(--epods--space-inset-m);
+	margin-bottom: var(--epods--space-inset-m);
+	display: block;
+  }
