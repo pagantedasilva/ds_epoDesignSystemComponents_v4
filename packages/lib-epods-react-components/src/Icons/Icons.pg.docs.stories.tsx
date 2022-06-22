@@ -8,7 +8,7 @@ import { Verified } from './Verified'
 import { data } from './Data';
 import { playgroundStyles } from '../Utilities/utils/Storybook/Customs';
 export default {
-	title: 'Drupal/Iconography/Icons',
+	title: 'Iconography',
 	component: Verified,
 	parameters: {
 		docs: {
@@ -32,7 +32,7 @@ export default {
 };
  */
 
-export const Example = () => {
+export const Iconography = () => {
 	const [items, setItems] = useState([]);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
