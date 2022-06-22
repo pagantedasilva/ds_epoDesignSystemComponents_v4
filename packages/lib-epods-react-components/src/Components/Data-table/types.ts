@@ -62,7 +62,6 @@ interface ShowElementParams {
 
 interface EventParams {
 	originalEvent: React.SyntheticEvent;
-	value: any;
 }
 
 interface PageParams {
