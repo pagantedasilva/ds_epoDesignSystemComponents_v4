@@ -45,6 +45,9 @@ function decoratorReducer(state: State, action: Action) {
         case 'Responsive': {
             return { ...state, section: "Responsive" }
         }
+        case 'interactions': {
+            return { ...state, section: "Interactions" }
+        }
         case 'changelog': {
             return { ...state, changelog: action.status }
         }

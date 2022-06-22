@@ -2,7 +2,7 @@ import React from 'react';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 
 import { Badge } from '../index';
-import { Themes } from '../storybook/Badge.stories';
+import { Themes } from '../storybook/Badge.docs.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';

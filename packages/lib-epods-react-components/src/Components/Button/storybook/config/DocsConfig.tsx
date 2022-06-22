@@ -3,7 +3,7 @@ import { Style } from '../../../../Icons/Style'; // theme
 import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
-import { ButtonOverrides } from './DocsOverrides.docs.stories'
+import { ButtonOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {
@@ -35,7 +35,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Theme",
-                storyId: "button-themeandlayout-themes--example",
+                storyId: "button-themeandlayout-themes--themes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -46,7 +46,7 @@ export const examplesJson = [
             },
             {
                 title: "Sizes",
-                storyId: "button-themeandlayout-sizes--example",
+                storyId: "button-themeandlayout-sizes--sizes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -57,7 +57,7 @@ export const examplesJson = [
             },
             {
                 title: "Shapes",
-                storyId: "button-themeandlayout-shapes--example",
+                storyId: "button-themeandlayout-shapes--shapes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -67,7 +67,7 @@ export const examplesJson = [
             },
             {
                 title: "Icons",
-                storyId: "button-themeandlayout-icons--example",
+                storyId: "button-themeandlayout-icons--icons",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -77,7 +77,7 @@ export const examplesJson = [
             },
             {
                 title: "Phantom Button",
-                storyId: "button-themeandlayout-phantom--example",
+                storyId: "button-themeandlayout-phantom--phantom",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -94,7 +94,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Loading options",
-                storyId: "button-states-loading--example",
+                storyId: "button-states-loading--loading",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -104,7 +104,7 @@ export const examplesJson = [
             },
             {
                 title: "Toggle Button",
-                storyId: "button-states-toggle--example",
+                storyId: "button-states-toggle--toggle",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -120,7 +120,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Button as a link",
-                storyId: "button-variants-asalink--example",
+                storyId: "button-variants-link--link",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -130,7 +130,7 @@ export const examplesJson = [
             },
             {
                 title: "TButton: Button with Tooltip",
-                storyId: "button-variants-tooltipbutton--example",
+                storyId: "button-variants-tooltip--tooltip",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -146,7 +146,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Hierarchy",
-                storyId: "button-patterns-hierarchy--example",
+                storyId: "button-patterns-hierarchy--hierarchy",
                 cols: "col-md-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
