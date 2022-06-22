@@ -9,7 +9,7 @@ import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, size = 'default', ...rest } = props;
+	const { overrides, size = 'default', formatString, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let InputOverrides = { ...overrides?.Input };
 	let localOverrides = overrides;
@@ -33,9 +33,10 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			<Datepicker
 				{...rest}
 				ref={ref}
-				formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+				formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
 				overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
 			/>
+			{formatString}
 		</>
 	);
 });

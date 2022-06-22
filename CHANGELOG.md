@@ -34,3 +34,17 @@ Fix: Sidebar:
 - Replace tooltip with LayerTooltip 
 - Icons now accept React.Node (SVG icons)
 Fix: Typography - Label - add posibility of using like link
+
+
+
+2022-06-23
+ButtonGroup: refactor types
+Card: refactor styling 
+Checkbox: refactor types
+
+
+2022-06-23
+Datepicker: expose formatString property
+# 2022-06-23
+
+Icons: inherit color from all parent until path html tag which has the fill atribute currentColor
