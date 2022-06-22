@@ -1330,7 +1330,7 @@
 	.p-treetable .p-treetable-loading-icon {
 		font-size: 20px;
 	}
-	.p-treetable.p-treetable-gridlines .p-datatable-header {
+	.p-treetable.p-treetable-gridlines .p-treetable-header {
 		border-width: 1px 1px 0 1px;
 	}
 	.p-treetable.p-treetable-gridlines .p-treetable-footer {
@@ -1755,6 +1755,19 @@
 			}
 		}
 	}
+	/* 
+	* TODO: Primereact event not working properly
+	.p-datatable-reorder-indicator-down.pi-arrow-up:before {
+		font-family: 'EPO-DS-Custom-Icon-Font-V2';
+		content: 'arrow_upward';
+		font-size: var(--epods--icon-small);
+	}
+
+	.p-datatable-reorder-indicator-up.pi-arrow-down:before {
+		font-family: 'EPO-DS-Custom-Icon-Font-V2';
+		content: 'arrow_downward';
+		font-size: var(--epods--icon-small);
+	} */
 
 	.p-datatable .p-datatable-scrollable-wrapper {
 		display: flex;
