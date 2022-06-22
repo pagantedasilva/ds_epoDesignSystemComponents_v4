@@ -1704,12 +1704,17 @@
 	}
 	
 	.keyboard-shortcuts-list {
-		ul li {
-			width: 49%;
-			float: left;
+		> ul {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+	
+			& li i {
+				display: none;
+			}
 		}
 	}
 }
+
 
 .scrollable-y {
 	overflow-y: auto !important;
