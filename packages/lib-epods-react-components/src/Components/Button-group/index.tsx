@@ -3,7 +3,7 @@ import { ISmartProps } from './types';
 import { View } from './view';
 import { StatefulView } from './viewStateful';
 
-export type ButtonGropuProps = ISmartProps;
+export type ButtonGroupProps = ISmartProps;
 export const ButtonGroup = React.forwardRef((props: ISmartProps, ref: any) => {
 	return <View {...props} />;
 });
@@ -12,4 +12,4 @@ export const StatefulButtonGroup = (props: ISmartProps) => {
 	return <StatefulView {...props} />;
 };
 
-export type StatefulButtonGroupProps = ISmartProps & {mode: 'radio' | 'checkbox', initialState: {selected: number}};
+export type StatefulButtonGroupProps = ISmartProps & { mode: 'radio' | 'checkbox', initialState: { selected: number } };

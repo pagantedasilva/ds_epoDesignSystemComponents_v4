@@ -34,7 +34,7 @@ type ISharedExternalProps = CheckboxProps;
 export type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>;
+	Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>, 'size'>;
 
 /**
  * ---------------------------------
