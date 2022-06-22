@@ -27,6 +27,7 @@ export default {
 };
 const withProvider = Story => (
 	<KeyboardShortcutsProvider
+		id="Custom project name"
 		allShortcuts={[
 			{
 				id: 'C0',

@@ -57,6 +57,14 @@ const UnstyledList = styled('ul', {
 	...paddingSize('0', '0', '0', '0'),
 });
 
+
+const StyledList = styled('li', {
+	"#print ul li": {
+		width: '50% !important',
+		float: 'left'
+	}
+
+});
 const StyledLabel = styled('label', {
 	color: 'var(--epods--color-text-primary)',
 })
@@ -64,6 +72,8 @@ const StyledLabel = styled('label', {
 const StyledHeading = styled('h2', {
 	color: 'var(--epods--color-text-primary)',
 });
+
+const applicationName = "Application name"
 
 export const CustomStatelessAccordion: React.FC<{
 	expanded: React.Key[];
@@ -275,7 +285,7 @@ export const ShortcutsPanel: React.FC<{
 		<>
 			<ShortcutsScrollableContainer className="py-m">
 				{shortcuts.length > 0 ? (
-					<div className="space-y-4">
+					<div className="space-y-4 keyboard-shortcuts-list">
 						<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
 							{groups.map((group, index) => (
 								<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
@@ -587,118 +597,125 @@ export const ShortcutsPanel: React.FC<{
 		<>
 			<Aside ref={selfRef}>
 				<div className="pb-m pb-m pt-0 px-m">
-					<StyledHeading className="h3 mb-m mt-0">Keyboard Shortcuts</StyledHeading>
-					<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
+					<StyledHeading className="h3 mb-m mt-0">
+						Keyboard Shortcuts
+						<span className="screen-hide">{" "} - {parentId} </span>
+					</StyledHeading>
+					<div className="print-hide">
+						<Input placeholder="Search shortcut labels" aria-label="Search shortcut labels" iconBefore="search" {...inputProps} />
+					</div>
 				</div>
 
 				{shortcutsList}
-				<ShortcutsActions className="print:hidden">
-					<Button className="mr-s" onClick={exportShortcuts} theme="tertiary">
-						Export
-					</Button>
-					<Button
-						className="mr-auto"
-						onClick={() => {
-							if (ref.current) {
-								ref.current.click();
-							}
-						}}
-						theme="tertiary"
-					>
-						Import
-					</Button>
-					<input
-						ref={ref}
-						type="file"
-						name="shortcuts"
-						aria-label="select shortcuts file"
-						onChange={importShortcuts}
-						className="sr-only"
-					/>
-
-					<CustomStatefulPopover
-						className="p-0"
-						placement="topRight"
-						showArrow={false}
-						dismissOnEsc={true}
-						dismissOnClickOutside={true}
-						renderAll={false}
-						accessibilityType="menu"
-						autoFocus={true}
-						focusLock={true}
-						overrides={{
-							Inner: {
-								style: {
-									backgroundColor: 'var(--epods--color-bg)',
-								},
-							},
-						}}
-						content={({ close }) => (
-							<StatefulMenu
-								items={items}
-								onItemSelect={({ item }) => {
-									close();
-									if (item.id === 'print') {
-										handlePrint && handlePrint();
-										return;
-									}
-
-									if (item.id === 'reset-all') {
-										dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
-										// @ts-ignore
-										document.dispatchEvent(
-											new CustomEvent('ds-keyboard-shortcuts-reset-all', {
-												bubbles: true, // bubble event to containing elements
-												composed: true, // let the event pass through the shadowDOM boundary
-												detail: {
-													id: parentId,
-													payload: {},
-												},
-											}),
-										);
-										return;
-									}
-								}}
-								overrides={{
-									List: {
-										style: {
-											boxShadow: 'none',
-											...focusRing,
-										},
-										props: {
-											className: 'shadow rounded p-xs',
-										},
-									},
-									ListItem: {
-										props: {
-											className: 'rounded',
-										},
-										style: ({ $isHighlighted }) => ({
-											fontSize: 'var(--epods--font-size-p)',
-											fontFamily: 'var(--epods--font-secondary)',
-											fontWeight: 'normal',
-											backgroundColor: 'var(--epods--color-bg) !important',
-											color: 'var(--epods--color-text-primary)',
-											boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
-											position: $isHighlighted ? 'relative' : 'static',
-										}),
-									},
-								}}
-							/>
-						)}
-					>
-						{/* <StatefulTooltip
-							content={<span>More Actions</span>}
-							placement="left"
-						>
-							<div className="d-inline "> */}
-						<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
-							<MoreVert size="small" />
+				<div className="print-hide">
+					<ShortcutsActions>
+						<Button className="mr-s" onClick={exportShortcuts} theme="tertiary">
+							Export
 						</Button>
-						{/* </div>
-						</StatefulTooltip> */}
-					</CustomStatefulPopover>
-				</ShortcutsActions>
+						<Button
+							className="mr-auto"
+							onClick={() => {
+								if (ref.current) {
+									ref.current.click();
+								}
+							}}
+							theme="tertiary"
+						>
+							Import
+						</Button>
+						<input
+							ref={ref}
+							type="file"
+							name="shortcuts"
+							aria-label="select shortcuts file"
+							onChange={importShortcuts}
+							className="sr-only"
+						/>
+
+						<CustomStatefulPopover
+							className="p-0"
+							placement="topRight"
+							showArrow={false}
+							dismissOnEsc={true}
+							dismissOnClickOutside={true}
+							renderAll={false}
+							accessibilityType="menu"
+							autoFocus={true}
+							focusLock={true}
+							overrides={{
+								Inner: {
+									style: {
+										backgroundColor: 'var(--epods--color-bg)',
+									},
+								},
+							}}
+							content={({ close }) => (
+								<StatefulMenu
+									items={items}
+									onItemSelect={({ item }) => {
+										close();
+										if (item.id === 'print') {
+											handlePrint && handlePrint();
+											return;
+										}
+
+										if (item.id === 'reset-all') {
+											dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
+											// @ts-ignore
+											document.dispatchEvent(
+												new CustomEvent('ds-keyboard-shortcuts-reset-all', {
+													bubbles: true, // bubble event to containing elements
+													composed: true, // let the event pass through the shadowDOM boundary
+													detail: {
+														id: parentId,
+														payload: {},
+													},
+												}),
+											);
+											return;
+										}
+									}}
+									overrides={{
+										List: {
+											style: {
+												boxShadow: 'none',
+												...focusRing,
+											},
+											props: {
+												className: 'shadow rounded p-xs',
+											},
+										},
+										ListItem: {
+											props: {
+												className: 'rounded',
+											},
+											style: ({ $isHighlighted }) => ({
+												fontSize: 'var(--epods--font-size-p)',
+												fontFamily: 'var(--epods--font-secondary)',
+												fontWeight: 'normal',
+												backgroundColor: 'var(--epods--color-bg) !important',
+												color: 'var(--epods--color-text-primary)',
+												boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
+												position: $isHighlighted ? 'relative' : 'static',
+											}),
+										},
+									}}
+								/>
+							)}
+						>
+							{/* <StatefulTooltip
+								content={<span>More Actions</span>}
+								placement="left"
+							>
+								<div className="d-inline "> */}
+							<Button theme="tertiary" className="px-xs" tabIndex={0} aria-label="action menu: print and reset shortcuts to default">
+								<MoreVert size="small" />
+							</Button>
+							{/* </div>
+							</StatefulTooltip> */}
+						</CustomStatefulPopover>
+					</ShortcutsActions>
+				</div>
 			</Aside>
 		</>
 	);

@@ -1683,9 +1683,31 @@
 	-webkit-line-clamp: 4;
 }
 
+@media screen {
+	.screen-hide {
+		display: none;
+	}
+}
+
 @media print {
+
 	.print\:hidden {
 		display: none;
+	}
+
+	.print-show {
+		display: block;
+	}
+
+	.print-hide {
+		display: none;
+	}
+	
+	.keyboard-shortcuts-list {
+		ul li {
+			width: 49%;
+			float: left;
+		}
 	}
 }
 
@@ -1743,3 +1765,13 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+.hr {
+	border-width: 1px 0 0 0;
+	border-color: var(--epods--color-border-light);
+	background: none;
+	border-style: solid;
+	margin-top: var(--epods--space-inset-m);
+	margin-bottom: var(--epods--space-inset-m);
+	display: block;
+  }

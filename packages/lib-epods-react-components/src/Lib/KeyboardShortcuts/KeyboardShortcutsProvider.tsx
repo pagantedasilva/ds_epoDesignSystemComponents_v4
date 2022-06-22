@@ -79,7 +79,7 @@ type Props = {
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	const {
-		id = 'empty',
+		id,
 		allShortcuts,
 		disableManagement = false,
 		disableSpotlight = false,
