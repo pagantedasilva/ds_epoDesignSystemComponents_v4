@@ -7,33 +7,33 @@ import { paddingSize } from '../../../Utilities/utils/Theming';
 export { TreeView };
 export { flattenTree };
 
-export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...props }: any) => {
-	const isSelected = props['aria-selected'] || props.className.indexOf('tree-node--selected') >= 0;
+export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
+	const isSelected = props['aria-selected'] || props['data-selected'] || props.className.indexOf('tree-node--selected') >= 0;
 	return {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
 		...paddingSize(
-			$theme.treeview.treeviewItemPaddingV,
-			$theme.treeview.treeviewItemPaddingH,
-			$theme.treeview.treeviewItemPaddingV,
-			$theme.treeview.treeviewItemPaddingH,
+			'var(--epods--treeview-item-padding-v)',
+			'var(--epods--treeview-item-padding-h)',
+			'var(--epods--treeview-item-padding-v)',
+			'var(--epods--treeview-item-padding-h)',
 		),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
 		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
 		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
-		borderRightStyle: $theme.treeview.treeviewBorderStyle,
-		borderRightWidth: $theme.treeview.treeviewBorderWidth,
+		borderRightStyle: 'var(--epods--treeview-border-style)',
+		borderRightWidth: 'var(--epods--treeview-border-width)',
 		borderRightColor: isSelected ? 'var(--epods--color-bg-highlight-active)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
-	};
+	} as any;
 });
 
-export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ $theme, ...props }: any) => {
+export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
 	return {
 		marginRight: 'var(--epods--space-inset-s)',
 	};
@@ -102,6 +102,30 @@ export const Label = ({ ...args }: any) => {
 				args.className
 			}
 		></span>
+	);
+};
+
+export const LinkLabel = ({ ...args }: any) => {
+	const [css] = useStyletron();
+	return (
+		<a
+			{...args}
+			data-epo="treeview-label-label"
+			part="treeview-label-label"
+			className={
+				css({
+					flexGrow: 1,
+					whiteSpace: 'nowrap',
+					overflow: 'hidden',
+					textOverflow: 'ellipsis',
+					fontFamily: 'var(--epods--font-base-semibold)',
+					fontSize: 'var(--epods--font-size-p)',
+					lineHeight: 'var(--epods--line-heiht-p)',
+				}) +
+				' ' +
+				args.className
+			}
+		></a>
 	);
 };
 
