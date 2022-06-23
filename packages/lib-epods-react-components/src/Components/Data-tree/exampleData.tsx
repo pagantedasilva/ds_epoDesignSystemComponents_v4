@@ -1,5 +1,3 @@
-import TreeNode from 'primereact/components/treenode/TreeNode';
-
 export const data = [
 	{
 		key: '0',
@@ -589,7 +587,7 @@ export const folderStructureData = [
 			{ key: '8-1', data: { name: 'intro.avi', size: '500kb', type: 'Video' } },
 		],
 	},
-] as TreeNode[];
+];
 
 export const carBrands = [
 	{ label: 'Audi', id: 'Audi' },
@@ -670,7 +668,7 @@ export const cars = [
 	},
 	{ key: '5', data: { brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' } },
 	{ key: '6', data: { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' } },
-] as TreeNode[];
+];
 
 
 export const data2 = [
