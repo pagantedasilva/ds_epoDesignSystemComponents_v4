@@ -22,6 +22,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		children,
 		buttongroupShape,
 		className,
+		buttonClassName,
 		overrides,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		shape,
@@ -152,6 +153,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					size={size}
 					isSelected={isOpen}
 					shape={buttongroupShape || shape}
+					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
 				>
 					{children || (icon && ' ')}
