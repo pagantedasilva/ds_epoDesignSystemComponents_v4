@@ -125,6 +125,7 @@ export interface ISharedOwnProps {
 	 * allows to un stack on scroll
 	 */
 	ignoreBoundary?: boolean;
+	buttonClassName?: any;
 }
 
 // External libraries props shared between smart and dummy

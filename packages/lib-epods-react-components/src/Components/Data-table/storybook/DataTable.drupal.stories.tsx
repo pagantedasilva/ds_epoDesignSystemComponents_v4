@@ -12,6 +12,8 @@ import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 import { dataCars, leads, scrollData, statuses } from '../exampleData';
 import { FormControl } from '../../Form-control';
+import { MIcon } from '../../Icon';
+import { focusRing, focusRingInset } from '../../../Themes/base/focusRing';
 export default {
 	title: 'Information/DataTable',
 	component: DataTable,
@@ -725,6 +727,8 @@ export const ResizeAndReorderButtons = (props: any) => {
 
 	let columnWidth;
 
+	const [css] = useStyletron();
+
 	const dt = useRef<any>(null);
 
 	useEffect(() => {
@@ -767,7 +771,17 @@ export const ResizeAndReorderButtons = (props: any) => {
 		setIsOpen(true)
 	}
 
-	const customColumnHeader = (label: string, position: number) => {
+	const [_sortField, setSortField] = useState("");
+	const [_sortOrder, setSortOrder] = useState<0 | 1 | -1>(0);
+
+	const onSort = (e: any) => {
+		console.log("B", _sortField, _sortOrder)
+		setSortField(e.sortField);
+		setSortOrder(e.sortOrder);
+		console.log("C", _sortField, _sortOrder)
+	}
+
+	const CustomColumnHeader = ({ label, field, position, sortOrder }: any) => {
 		const items = [
 			{
 				label: 'Move column to...',
@@ -779,14 +793,27 @@ export const ResizeAndReorderButtons = (props: any) => {
 				label: 'Resize column',
 			}
 		];
+		console.log("D", sortOrder)
 		return (
 			<div className="d-flex justify-content-between">
-				<p className="pt-xs">{label}</p>
+				<p className="pt-xs" onClick={() => {
+					//_onSort({ field: field })
+				}}>
+					{label}
+					{sortOrder}
+					<MIcon icon={sortOrder == 1 ? "apps" : "sorting_none"} />
+				</p>
 				<DropdownButton
 					theme="minimal"
 					iconChevron="more_vert"
 					aria-label={`${label} dropdown`}
 					items={items}
+					styleListContainer={{
+						width: '200px',
+					}}
+					buttonClassName={css({
+						':focus': focusRingInset,
+					})}
 					onItemSelect={
 						(selectedItem) => {
 							const item = selectedItem.item;
@@ -832,6 +859,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 		return subMenu;
 	}
 
+
 	const dynamicColumns = () => {
 		const cols = columnsArray.map((col, i) => {
 			return (
@@ -840,7 +868,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 					key={col.field}
 					columnKey={col.field}
 					field={col.field}
-					header={customColumnHeader(col.header, i)}
+					header={<CustomColumnHeader label={col.header} field={col.field} position={i} sortOrder={_sortOrder} />}
 					className={"example-col-" + [i + 1]}
 				/>
 			);
@@ -909,6 +937,9 @@ export const ResizeAndReorderButtons = (props: any) => {
 					globalFilter={globalFilter}
 					emptyMessage="No records found"
 					className="p-datatable-custom-header-demo"
+					onSort={onSort}
+					sortField={_sortField}
+					sortOrder={_sortOrder}
 					selectionMode="multiple"
 					selection={selectedRows}
 					onSelectionChange={(e: any) => setSelectedRows(e.value)}
@@ -919,6 +950,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 			<Dialog
 				header="Resize Column"
 				size="mini"
+				returnFocus
 				isOpen={isOpen}
 				onClose={() => { setIsOpen(false) }}
 			>
