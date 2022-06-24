@@ -1594,6 +1594,10 @@
 	white-space: nowrap !important;
 }
 
+.text-break-spaces {
+    white-space: break-spaces !important
+}
+
 .text-decoration-none {
 	text-decoration: none !important;
 }
@@ -1732,36 +1736,66 @@
 
 
 .text-ellipsis-1 {
-    display: -webkit-box;
+    display: -webkit-box !important;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden !important;
+	white-space: normal !important;
 }
 
 .text-ellipsis-2 {
-    display: -webkit-box;
+    display: -webkit-box !important;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden !important;
+	white-space: normal !important;
 }
 
 .text-ellipsis-3 {
-    display: -webkit-box;
+    display: -webkit-box !important;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden !important;
+	white-space: normal !important;
 }
 
 .text-ellipsis-4 {
-    display: -webkit-box;
+    display: -webkit-box !important;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden !important;
+	white-space: normal !important;
 }
 
 .text-ellipsis-5 {
-    display: -webkit-box;
+    display: -webkit-box !important;
     -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden !important;
+	white-space: normal !important;
+}
+
+.hr {
+	border-width: 1px 0 0 0;
+	border-color: var(--epods--color-border-light);
+	background: none;
+	border-style: solid;
+	margin-top: var(--epods--space-inset-m);
+	margin-bottom: var(--epods--space-inset-m);
+	display: block;
+  }
+
+.table-layout-auto {
+	table-layout: auto !important;
+}
+
+.table-layout-fixed {
+	table-layout: fixed !important;
+}
+
+.hoverable:hover {
+	cursor: pointer !important;
+	background: var(--epods--color-bg-hover) !important;
+	font-family: var(--epods--font-base-semibold) !important;
+	letter-spacing: -0.25px !important;
 }
