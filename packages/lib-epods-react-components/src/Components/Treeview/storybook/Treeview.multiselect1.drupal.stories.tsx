@@ -259,6 +259,7 @@ export const Example = () => {
                     }) => {
                         return (
                             <TreeItem
+                                aria-label="button"
                                 {...getNodeProps({ onClick: handleSelect })}
                             >
                                 <LabelContainer>
@@ -270,12 +271,13 @@ export const Example = () => {
                                         }}
                                         variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
                                     />
-                                    <LabelIcon icon="home" />
+                                    <LabelIcon icon="home" aria-label="home" />
                                     <Label>{element.name}</Label>
                                     <LabelActions>
                                         <Button
                                             theme="tertiary"
                                             size="compact"
+                                            aria-label="toogle"
                                             onClick={(e: any) => {
                                                 e.stopPropagation();
                                                 dispatch({

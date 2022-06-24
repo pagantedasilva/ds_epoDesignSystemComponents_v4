@@ -279,14 +279,15 @@ export const Example = () => {
                                             ignoreBoundary
                                             content={<span>Edit details</span>}
                                         >
-                                            <span>
-                                                <Button
-                                                    size="compact"
-                                                    theme="secondary"
-                                                    iconBefore="mode_edit"
-                                                    onClick={() => setText(element.name)}
-                                                />
-                                            </span>
+                                            <Button
+                                                tabIndex={0}
+                                                size="compact"
+                                                theme="secondary"
+                                                name="edit"
+                                                title="edit"
+                                                iconBefore="mode_edit"
+                                                onClick={() => setText(element.name)}
+                                            />
                                         </StatefulPopover>
                                     </LabelActions>
                                 </LabelContainer>

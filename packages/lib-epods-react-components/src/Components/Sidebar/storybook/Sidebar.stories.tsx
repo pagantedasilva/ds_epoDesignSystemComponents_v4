@@ -31,7 +31,7 @@ export const OnlyTopLinks = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -73,7 +73,7 @@ export const OnlyBottomLinks = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -117,7 +117,7 @@ export const TopAndBottomLinks = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -176,7 +176,7 @@ export const MultipleTopAndBottomLinks = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -299,7 +299,7 @@ export const LinksAndButtons = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -336,7 +336,7 @@ export const WithReactRouter = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -414,7 +414,7 @@ export const WithMenuItem = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -464,7 +464,7 @@ export const SidebarWithOverlay = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}
@@ -506,7 +506,7 @@ export const SidebarSizing = () => {
 		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
-					background: '#ffffff',
+					background: 'var(--epods-bg)',
 					boxShadow,
 					height: '100%',
 				})}

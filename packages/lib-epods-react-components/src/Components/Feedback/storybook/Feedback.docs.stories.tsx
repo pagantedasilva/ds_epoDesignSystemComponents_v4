@@ -4,9 +4,10 @@ import { Feedback, IPropTypes } from './FeedbackDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
-import { Feedback as _Feedback } from '../';
+import { Feedback as _Feedback } from '..';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
+import { toaster, ToasterContainer, feedbackOverrides } from '..';
 
 export default {
 	title: 'Overlays/Feedback',
@@ -47,6 +48,34 @@ const feedbackSimpleText = 'Feedback message';
 export const Info = ({ ...args }: IPropTypes) => (
 	<Feedback {...args} text={feedbackSimpleText} kind="info" className="w-100" />
 );
+
+export const Container = ({ ...args }: IPropTypes) => {
+	type INullableReactText = React.ReactText | null;
+	const [toastKey, setToastKey] = React.useState<INullableReactText>(null);
+
+	const showToast = () => {
+
+		if (toastKey) {
+			toaster.clear(toastKey);
+			setToastKey(null);
+		} else {
+			setToastKey(toaster.show('This is the message.', {
+				onClose: () => {
+					toaster.clear(toastKey);
+					setToastKey(null);
+				},
+				overrides: feedbackOverrides(args, "negative", { Body: { style: { marginBottom: '16px' } } })
+			}));
+		}
+	}
+
+	return (
+		<>
+			<ToasterContainer />
+			<Button onClick={showToast}>Notification</Button>
+		</>
+	);
+};
 
 export const Success = ({ ...args }: IPropTypes) => (
 	<Feedback {...args} text={feedbackSimpleText} kind="positive" className="w-100" />
@@ -132,7 +161,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

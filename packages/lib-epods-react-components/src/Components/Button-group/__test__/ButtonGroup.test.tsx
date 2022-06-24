@@ -13,7 +13,7 @@ describe('Button-group component', () => {
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
-			<Button iconBefore="edit"></Button>
+			<Button aria-label="edit" iconBefore="edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button disabled>Primary</Button>

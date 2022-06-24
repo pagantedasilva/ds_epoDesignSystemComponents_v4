@@ -16,17 +16,18 @@ const _SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
         sizeDefinition = SizesMap[size];
     }
 
-    return {
-        userSelect: 'none',
-        width: sizeDefinition,
-        height: sizeDefinition,
-        display: 'inline-block',
-        fill: 'inherit',
-        padding: '1px 0 0 1px',
-        flexShrink: 0,
-        fontSize: sizeDefinition,
-        transform: 'rotateX(180deg)'
-    };
+  return {
+    userSelect: 'none',
+    width: sizeDefinition,
+    height: sizeDefinition,
+    display: 'inline-block',
+    fill: 'currentColor',
+    color: 'inherit',
+    padding: '1px 0 0 1px',
+    flexShrink: 0,
+    fontSize: sizeDefinition,
+    transform: 'rotateX(180deg)'
+  };
 });
 
 

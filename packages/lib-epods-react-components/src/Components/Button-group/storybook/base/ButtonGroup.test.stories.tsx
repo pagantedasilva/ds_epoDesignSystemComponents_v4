@@ -93,7 +93,7 @@ export const Info = (args: BGProps) => {
 			<Button shape="first">Primary</Button>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
-			<Button iconBefore="mode_edit" aria-label="edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button disabled>Primary</Button>
@@ -114,7 +114,7 @@ export const Variants = (args: BGProps) => {
 				<Button>Primary</Button>
 				<Button iconBefore="mode_edit">Primary</Button>
 				<Button iconAfter="mode_edit">Primary</Button>
-				<Button iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button disabled>Primary</Button>
@@ -131,7 +131,7 @@ export const Variants = (args: BGProps) => {
 				<Button>Secondary</Button>
 				<Button iconBefore="mode_edit">Secondary</Button>
 				<Button iconAfter="mode_edit">Secondary</Button>
-				<Button iconBefore="mode_edit" aria-label="edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Secondary</Button>
 				<Button>Secondary</Button>
 				<Button disabled>Secondary</Button>
@@ -149,7 +149,7 @@ export const Variants = (args: BGProps) => {
 				<Button>Tertiary</Button>
 				<Button iconBefore="mode_edit">Tertiary</Button>
 				<Button iconAfter="mode_edit">Tertiary</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Tertiary</Button>
 				<Button>Tertiary</Button>
 				<Button disabled>Tertiary</Button>
@@ -167,7 +167,7 @@ export const Variants = (args: BGProps) => {
 				<Button>Toggle</Button>
 				<Button iconBefore="mode_edit">Toggle</Button>
 				<Button iconAfter="mode_edit">Toggle</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Toggle</Button>
 				<Button disabled>Toggle</Button>
 				<Button>Toggle</Button>
@@ -186,7 +186,7 @@ export const Icon = (args: BGProps) => {
 		<ButtonGroup {...args} mode={args.mode} onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
-			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 		</ButtonGroup>
 	);
 };
@@ -202,7 +202,7 @@ export const Disabled = (args: BGProps) => {
 			<Button>Disabled</Button>
 			<Button iconBefore="mode_edit">Disabled</Button>
 			<Button iconAfter="mode_edit">Disabled</Button>
-			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 			<Button>Disabled</Button>
 			<Button>Disabled</Button>
 			<Button disabled>Disabled</Button>
@@ -221,13 +221,13 @@ export const Tooltips = (args: BGProps) => {
 	return (
 		<ButtonGroup theme="toggle">
 			<StatefulTooltip content={'Tooltip for left button'}>
-				<span>
-					<Button iconBefore="library_books" shape="first" />
+				<span className="btn01">
+					<Button aria-label="icon button" iconBefore="library_books" shape="first" className="btn01-focus" />
 				</span>
 			</StatefulTooltip>
 			<StatefulTooltip content={'Tooltip for right button'}>
-				<span>
-					<Button iconBefore="collections_bookmark" shape="last" />
+				<span className="btn02">
+					<Button aria-label="icon button" iconBefore="collections_bookmark" shape="last" />
 				</span>
 			</StatefulTooltip>
 		</ButtonGroup>
@@ -246,7 +246,7 @@ export const Size = (args: BGProps) => {
 				<Button>Mini</Button>
 				<Button iconBefore="mode_edit">Mini</Button>
 				<Button iconAfter="mode_edit">Mini</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Mini</Button>
 				<Button>Mini</Button>
 				<Button disabled>Mini</Button>
@@ -264,7 +264,7 @@ export const Size = (args: BGProps) => {
 				<Button>Compact</Button>
 				<Button iconBefore="mode_edit">Compact</Button>
 				<Button iconAfter="mode_edit">Compact</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Compact</Button>
 				<Button>Compact</Button>
 				<Button disabled>Compact</Button>
@@ -281,7 +281,7 @@ export const Size = (args: BGProps) => {
 				<Button>Default</Button>
 				<Button iconBefore="mode_edit">Default</Button>
 				<Button iconAfter="mode_edit">Default</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="icon button" iconBefore="mode_edit"></Button>
 				<Button>Default</Button>
 				<Button>Default</Button>
 				<Button disabled>Default</Button>
@@ -300,7 +300,7 @@ export const Size = (args: BGProps) => {
 				<Button>Large</Button>
 				<Button iconBefore="mode_edit">Large</Button>
 				<Button iconAfter="mode_edit">Large</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button aria-label="edit" iconBefore="mode_edit"></Button>
 				<Button>Large</Button>
 				<Button>Large</Button>
 				<Button disabled>Large</Button>
@@ -322,7 +322,7 @@ export const Radio = (args: BGProps) => {
 			<Button>Radio</Button>
 			<Button iconBefore="mode_edit">Radio</Button>
 			<Button iconAfter="mode_edit">Radio</Button>
-			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+			<Button aria-label="Edit icon button" iconBefore="mode_edit"></Button>
 			<Button>Radio</Button>
 			<Button>Radio</Button>
 			<Button disabled>Radio</Button>
@@ -344,7 +344,7 @@ export const Checkbox = (args: BGProps) => {
 			<Button>Checkbox</Button>
 			<Button iconBefore="mode_edit">Checkbox</Button>
 			<Button iconAfter="mode_edit">Checkbox</Button>
-			<Button iconBefore="mode_edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 			<Button>Checkbox</Button>
 			<Button>Checkbox</Button>
 			<Button disabled>Checkbox</Button>
@@ -387,7 +387,7 @@ export const DisableKeyboardSupport = (args: BGProps) => {
 		<ButtonGroup {...args} disableKeyboardSupport>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
-			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 		</ButtonGroup>
 	);
 };
@@ -403,7 +403,7 @@ export const Playground = (args: BGProps) => {
 			<Button>Primary</Button>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
-			<Button iconBefore="mode_edit"></Button>
+			<Button aria-label="edit" iconBefore="mode_edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
@@ -446,24 +446,30 @@ export const RefOverrides = () => {
 				<Button className="mb-l" disabled>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '300px' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									columnGap: '10px',
+
+				<FormControl label="Ref result">
+					<Textarea id="ref" readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '300px' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										columnGap: '10px',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
+
 			</div>
 		</div>
 	);

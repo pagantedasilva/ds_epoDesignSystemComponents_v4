@@ -62,7 +62,6 @@ interface ShowElementParams {
 
 interface EventParams {
 	originalEvent: React.SyntheticEvent;
-	value: any;
 }
 
 interface PageParams {
@@ -520,7 +519,9 @@ export interface ISharedExternalProps {
 	/**
 	 * 
 	 */
-	verticalCellAligment?: 'top' | 'middle' | 'bottom'
+	verticalCellAligment?: 'top' | 'middle' | 'bottom';
+
+	rootClassName?: any;
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
