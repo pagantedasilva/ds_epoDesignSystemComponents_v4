@@ -6,6 +6,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
+import { Caption } from '../../Typography'
 
 export default {
 	title: 'Navigation/Link',
@@ -53,6 +54,22 @@ export const Info = (args: LinkProps) => {
 	);
 };
 
+export const Inherit = (args: LinkProps) => (
+	<>
+		<h1>
+			This is a <Link href={'#'} iconAfter="open_in_new">Link</Link> in a H1 header.
+		</h1>
+		<h2>
+			This is a <Link href={'#'} iconAfter="open_in_new">Link</Link> in a H2 header.
+		</h2>
+		<p>
+			This is a <Link href={'#'} iconAfter="open_in_new">Link</Link> in a P paragraph.
+		</p>
+		<Caption>
+			This is a <Link href={'#'} iconAfter="open_in_new">Link</Link> in a Caption paragraph.
+		</Caption>
+	</>
+);
 export const Icons = (args: LinkProps) => (
 	<p>
 		Go to{' '}

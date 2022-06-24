@@ -164,33 +164,31 @@ export const RenderChildComponents = ({
 						},
 					},
 					Option: {
-						props: ({ ...optionProps }: any) => {
-							return {
-								'data-size': size,
-								getItemLabel: (item: any) => {
-									return <RenderBasicItemsList {...item} {...optionProps} />;
+						props: {
+							'data-size': size,
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />
+							},
+							getChildMenu: (item: any) => {
+								return item && item?.subList ? (
+									<RenderChildComponents
+										styleListContainer={styleListContainer}
+										close={close}
+										size={size}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+										onCloseList={onCloseList}
+										onClickOutside={onClickOutside}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
 								},
-								getChildMenu: (item: any) => {
-									return item.subList ? (
-										<RenderChildComponents
-											styleListContainer={styleListContainer}
-											close={close}
-											size={size}
-											onItemSelect={onItemSelect}
-											items={item.subList}
-											onCloseList={onCloseList}
-											onClickOutside={onClickOutside}
-										/>
-									) : null;
-								},
-								overrides: {
-									ListItem: {
-										style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-											ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
-									},
-								},
-							}
-						},
+							},
+						}
 					},
 				}}
 			/>
@@ -265,7 +263,6 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
-							console.log("list item args ::", args)
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
 						},
 					},
