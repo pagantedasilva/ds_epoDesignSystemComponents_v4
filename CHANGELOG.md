@@ -36,6 +36,11 @@ Fix: Sidebar:
 Fix: Typography - Label - add posibility of using like link
 
 
+## 2022-06-23
+Feedback: Experimental: Toaster container
+Sidebar: allow to change asOverlay property on runtime
+Treeview: new LinkLabel subComponent + refactor styling
+Typography: new C5s component (pending final name from UX)
 
 2022-06-23
 ButtonGroup: refactor types
