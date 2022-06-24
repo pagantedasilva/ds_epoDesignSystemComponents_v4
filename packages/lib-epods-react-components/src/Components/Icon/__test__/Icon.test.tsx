@@ -25,7 +25,7 @@ describe('Icon component', () => {
 	});
 
 	test('is rendered with alternative text', () => {
-		const IconWithTheme = wrappedWithTheme(<AlternativeText data-testid="epo-icon-alternative" icon="apps" />);
+		const IconWithTheme = wrappedWithTheme(<AlternativeText data-testid="epo-icon-alternative" icon="apps" aria-label="Global menu" />);
 		const { getByTestId } = render(<IconWithTheme />);
 		const iconTestId = getByTestId('epo-icon-alternative');
 

@@ -300,14 +300,16 @@ export const PlagroundLite = ({
 	const [selectedCars3, setSelectedCars3] = useState(null);
 	const [_selectable, _setSelectable] = useState(true);
 
+	const globalSearchPlaceholder = 'Search';
+
 	useEffect(() => {
 		setItems(data);
 	}, []);
 
 	const headerBar = (
 		<>
-			<div>
-				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+			<div className="mt-n-s2">
+				<div className="d-flex align-items-center justify-content-between px-l">
 					<h3 className="my-m">Table title</h3>
 					<div className="p-datatable-search">
 						<Input
@@ -315,17 +317,20 @@ export const PlagroundLite = ({
 							onChange={(e: any) => {
 								setGlobalFilter((e.target as HTMLInputElement).value);
 							}}
-							placeholder="Global Search"
+							placeholder={globalSearchPlaceholder}
 							aria-label="Real label"
 							iconBefore="search"
 						/>
 					</div>
 				</div>
-				<div className="py-s  border-bottom border-light">
+				<span className="hr mx-n-s d-block my-0" />
+				<div className="py-s  px-l">
 					<b>{selectedCars3?.length || 0} Selected </b>
 					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
 					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
+					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button>
+				</div>
+				<span className="hr mx-n-s d-block my-0" />
 			</div>
 		</>
 	);
@@ -390,7 +395,7 @@ export const PlagroundLite = ({
 		</>
 	};
 
-	const placeholder = 'Placeholder';
+	const placeholder = 'Filtered by...';
 	const [css] = useStyletron();
 
 	return (
