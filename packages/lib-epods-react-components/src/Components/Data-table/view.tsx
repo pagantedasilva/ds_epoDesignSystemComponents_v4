@@ -5,7 +5,7 @@ import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
 
 export const View = (props: IDummyProps) => {
-	const { value = [], rootref, stripped, bordered, size, emptyMessage, verticalCellAligment = 'middle', ...rest } = props;
+	const { value = [], rootref, stripped, bordered, size, emptyMessage, verticalCellAligment = 'middle', rootClassName, ...rest } = props;
 	const _stripped = stripped ? 'p-datatable-striped ' : '';
 	const _bordered = bordered ? 'p-datatable-gridlines ' : '';
 	const _sizesMap = {
@@ -35,14 +35,13 @@ export const View = (props: IDummyProps) => {
 		<div
 			data-epo={`epo-data-table-${meta.version}`}
 			{...{ part: `epo-data-table-${meta.version}` }}
-			className={`epo-data-table-${meta.version}`}
+			className={`epo-data-table-${meta.version} ${rootClassName}`}
 		>
 			<DataTable
 				ref={rootref}
 				value={value || []}
 				{...rest}
-				className={`${_stripped} ${_bordered} ${_size} ${_cellAligment}`}
-				tableClassName={`${props.className}`}
+				className={`${_stripped} ${_bordered} ${_size} ${_cellAligment} ${props.className}`}
 				emptyMessage={
 					typeof emptyMessage === 'string' ?
 						feedbackEmptyMessage :

@@ -90,7 +90,6 @@ export class LayerTooltip extends React.Component<
     timeoutId: any = null;
     timeoutId2: any = null;
 
-
     render() {
         return (
             <React.Fragment>
@@ -112,7 +111,10 @@ export class LayerTooltip extends React.Component<
                         },
                         onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === "hover" }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
-                        onClick: () => this.setState({ isFirstOpen: this.props.triggerType === "click" }),
+                        onClick: () => {
+                            this.setState({ isFirstOpen: this.props.triggerType === "click" })
+                            this?.props?.children?.props?.onClick && this?.props?.children?.props?.onClick()
+                        },
                         ref: this.anchorRef1
                     })}
                 {this.state.isFirstOpen ? (
@@ -134,7 +136,6 @@ export class LayerTooltip extends React.Component<
                                 offset={this.state.offset1}
                                 color="rgba(0, 190, 255, 0.86)"
                                 placement={this.props.placement || "auto"}
-                                triggerType={this.props.triggerType || "hover"}
                             >
                                 <div
                                     ref={this.arrowRef1}

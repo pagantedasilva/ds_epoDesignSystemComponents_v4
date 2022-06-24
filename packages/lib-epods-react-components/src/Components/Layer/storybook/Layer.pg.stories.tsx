@@ -1,6 +1,6 @@
 import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { LayerTooltip } from '../';
+import { LayerTooltip } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
@@ -41,7 +41,7 @@ export const PlaygroundLite = (args: any) => {
 				<Paragraph size={args.size} className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
 				</Paragraph>} >
-				<Button ellipsis>
+				<Button ellipsis onClick={() => alert("Button event")}>
 					Hover me
 				</Button>
 			</LayerTooltip>
