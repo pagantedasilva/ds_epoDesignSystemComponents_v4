@@ -1710,16 +1710,20 @@
 	.keyboard-shortcuts-list {
 		> ul {
 			display: grid;
-			grid-template-columns: repeat(2, 1fr);
-	
+			grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+			gap: 1.1em;
+
+			& > li {
+				border-bottom: 1px solid rgb(219, 219, 219);
+			}
+
 			& li i {
 				display: none;
 			}
 		}
 	}
 }
-
-
+ 
 .scrollable-y {
 	overflow-y: auto !important;
 	// smooth scrolling on ios
