@@ -7,7 +7,7 @@ import { TButton } from '..';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Button/Patterns/Hierarchy',
+	title: 'Basics/Button/Patterns/Hierarchy',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE

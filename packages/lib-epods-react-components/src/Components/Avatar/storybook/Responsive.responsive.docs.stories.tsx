@@ -10,7 +10,7 @@ import { Button } from '../../Button';
 import { ExaminerA } from '../../../Icons/ExaminerA';
 import { C5s } from '../../Typography';
 export default {
-	title: 'Avatar/Responsive/Truncate',
+	title: 'Information/Avatar/Responsive/Truncate',
 	component: Avatar,
 	parameters: {
 		docs: {

@@ -9,7 +9,7 @@ import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { ExaminerA } from '../../../Icons/ExaminerA';
 export default {
-	title: 'Avatar/ThemeAndLayout/Multiple',
+	title: 'Information/Avatar/ThemeAndLayout/Multiple',
 	component: Avatar,
 	parameters: {
 		docs: {

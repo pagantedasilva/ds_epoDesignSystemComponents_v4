@@ -15,7 +15,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'ApplicationNumber/ThemeAndLayout/Basic',
+	title: 'EPO/ApplicationNumber/ThemeAndLayout/Basic',
 	component: ApplicationNumber,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
@@ -81,7 +81,7 @@ export const Basic = () => {
 	]);
 	const [appNumberValue, setAppNumberValue] = useState<
 		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
-	>([{ label: 'PCT 1234 567 89', id: 'pct', number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
+	>([{ label: 'PCT 1234 567 89', id: 'pct' as any, number: 'PCT 1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (

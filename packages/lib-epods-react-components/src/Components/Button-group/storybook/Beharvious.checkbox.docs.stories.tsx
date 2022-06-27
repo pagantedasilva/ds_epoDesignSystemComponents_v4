@@ -4,7 +4,7 @@ import { ButtonGroup } from '..';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Button-group/Beharviours/Checkbox',
+	title: 'Basics/Button-group/Beharviours/Checkbox',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE

@@ -7,7 +7,7 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
 export default {
-	title: 'Button',
+	title: 'Basics/Button',
 	component: Button,
 	argTypes: argTypes,
 	args: {

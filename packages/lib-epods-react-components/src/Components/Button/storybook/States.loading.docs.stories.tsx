@@ -8,7 +8,7 @@ import { OpenInNew } from '../../../Icons/OpenInNew';
 import { Spinner } from '../../Spinner';
 
 export default {
-	title: 'Button/States/Loading',
+	title: 'Basics/Button/States/Loading',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE

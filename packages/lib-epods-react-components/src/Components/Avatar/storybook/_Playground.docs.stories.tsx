@@ -9,7 +9,7 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
 export default {
-	title: 'Avatar',
+	title: 'Information/Avatar',
 	component: Avatar,
 	argTypes: argTypes,
 	args: {

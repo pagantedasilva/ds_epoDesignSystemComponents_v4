@@ -9,7 +9,7 @@ import { FileDownload } from '../../../Icons/FileDownload';
 import { Send } from '../../../Icons/Send';
 
 export default {
-	title: 'Button/ThemeAndLayout/Icons',
+	title: 'Basics/Button/ThemeAndLayout/Icons',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE

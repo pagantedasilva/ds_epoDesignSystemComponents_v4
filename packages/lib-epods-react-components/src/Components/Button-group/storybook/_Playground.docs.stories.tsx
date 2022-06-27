@@ -14,7 +14,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export default {
-	title: 'Button-group',
+	title: 'Basics/Button-group',
 	component: ButtonGroup,
 	args: {
 		story: "prod"

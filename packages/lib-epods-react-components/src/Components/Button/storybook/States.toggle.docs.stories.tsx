@@ -7,7 +7,7 @@ import { TButton } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 
 export default {
-	title: 'Button/States/Toggle',
+	title: 'Basics/Button/States/Toggle',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE

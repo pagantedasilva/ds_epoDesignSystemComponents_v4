@@ -8,7 +8,7 @@ import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 export default {
-	title: 'Avatar/Status/Focusable',
+	title: 'Information/Avatar/Status/Focusable',
 	component: Avatar,
 	parameters: {
 		docs: {

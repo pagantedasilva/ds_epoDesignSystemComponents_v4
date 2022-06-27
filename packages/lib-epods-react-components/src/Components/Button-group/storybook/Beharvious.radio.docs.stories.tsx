@@ -4,7 +4,7 @@ import { ButtonGroup } from '..';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Button-group/Beharviours/Radio',
+	title: 'Basics/Button-group/Beharviours/Radio',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE

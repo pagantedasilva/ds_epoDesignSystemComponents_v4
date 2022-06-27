@@ -14,12 +14,13 @@ export const breakpoint1 = 1200;
 export const breakpoint2 = 775;
 export const breakpoint3 = 450;
 
-export const ExampleItem = ({ title, storyId, cols, tags, story, onOpenStory, url, containerSize }: any) => {
+export const ExampleItem = ({ title, description, storyId, cols, tags, story, onOpenStory, url, containerSize }: any) => {
     const [showCode, setShowCode] = React.useState(false);
     return (
         <div className={`${(containerSize < breakpoint2) ? "col-xs-12" : cols} d-flex mb-l`}>
             <div className="flex-grow-1 d-flex flex-column">
                 <h4 className="mb-m mt-s">{title}</h4>
+                {description}
                 <div data-themeswitcher="theme-switcher-control" className={` bg-body text-primary border round border-light ${showCode ? '' : 'flex-grow-1'}`}>
                     <div className=" border-bottom border-light bg-heading p-s d-flex justify-content-between align-items-center">
                         <div className="d-flex flex-wrap align-items-center">

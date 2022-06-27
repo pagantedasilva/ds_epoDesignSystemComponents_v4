@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 
 export default {
-	title: 'Button/Variants/Tooltip',
+	title: 'Basics/Button/Variants/Tooltip',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE

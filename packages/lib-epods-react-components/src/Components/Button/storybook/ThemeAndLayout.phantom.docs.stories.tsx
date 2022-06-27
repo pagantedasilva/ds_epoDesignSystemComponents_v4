@@ -8,7 +8,7 @@ import { Link } from '../../Link';
 import { Star } from '../../../Icons/Star';
 
 export default {
-	title: 'Button/ThemeAndLayout/Phantom',
+	title: 'Basics/Button/ThemeAndLayout/Phantom',
 	component: Button,
 	args: {
 		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
