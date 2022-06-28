@@ -6,12 +6,15 @@ import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
+import { Panel as ViewPanel } from 'baseui/accordion';
 
 export default {
 	title: 'Experimental/Accordion',
 	component: Accordion,
 	// argTypes: { onClick: { action: 'clicked' } }
-	argTypes: {},
+	argTypes: {
+		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
+	},
 	parameters: {
 		docs: {
 			source: {
@@ -23,38 +26,19 @@ export default {
 		},
 	},
 };
-export const Base = ({ children = 50, ...args }: any) => {
+export const Base = ({ ...args }: any) => {
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
-				<Panel accordionList title="Panel 1">
+			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={true} {...args}>
+				<Panel title="Panel 1">
 					Content 1
 				</Panel>
-				<Panel accordionList title="Panel 2">
+				<Panel title="Panel 2">
 					Content 2
 				</Panel>
-				<Panel accordionList title="Panel 3">
+				<Panel title="Panel 3">
 					Content 3
 				</Panel>
-			</Accordion>
-		</div>
-	);
-};
-export const Multiple = ({ children = 50, ...args }: any) => {
-	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={false}>
-				<StatefulPanel accordionList title="Panel 1">
-					Content 1
-				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 2" expanded>
-					Content 2
-				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 3">
-					Content 3
-				</StatefulPanel>
 			</Accordion>
 		</div>
 	);

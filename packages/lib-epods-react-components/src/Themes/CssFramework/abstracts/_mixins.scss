@@ -19,3 +19,22 @@
 		}
 	}
 }
+
+@mixin negative-margin($side, $size, $margin) {
+	@for $i from 0 through $columns {
+		.#{$side}-n-#{$size} {
+			order: #{$i} !important;
+			#{$margin}: var(--epods--space-inset-negative-#{$size}) !important;
+		}
+	}
+}
+
+@mixin negative-margins($side, $size, $margina, $marginb) {
+	@for $i from 0 through $columns {
+		.#{$side}-n-#{$size} {
+			order: #{$i} !important;
+			#{$margina}: var(--epods--space-inset-negative-#{$size}) !important;
+			#{$marginb}: var(--epods--space-inset-negative-#{$size}) !important;
+		}
+	}
+}

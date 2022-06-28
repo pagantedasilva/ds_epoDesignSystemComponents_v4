@@ -39,6 +39,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
+				'data-subcomponent': "panel-header",
 				part: `epo-panel-${meta.version}`,
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),

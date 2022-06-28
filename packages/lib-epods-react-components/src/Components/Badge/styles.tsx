@@ -76,10 +76,5 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', d
 				? 'var(--epods--badge-default-font-size)'
 				: 'var(--epods--badge-compact-font-size)',
 		fontFamily: 'var(--epods--font-base-semibold)',
-		[Theme.mediaQuery.large]: {
-			height: '24px',
-			lineHeight: '22px',
-			minWidth: '24px',
-		},
 	};
 };
