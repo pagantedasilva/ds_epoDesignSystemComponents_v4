@@ -86,6 +86,7 @@
 	--epods--space-inset-s: 7px;
 	--epods--space-inset-s2: 11px;
 	--epods--space-inset-m: 14px;
+	--epods--space-inset-m2: 21px;
 	--epods--space-inset-l: 28px;
 	--epods--space-inset-xl: 56px;
 
@@ -99,6 +100,7 @@
 	--epods--space-inset-negative-s: -7px;
 	--epods--space-inset-negative-s2: -11px;
 	--epods--space-inset-negative-m: -14px;
+	--epods--space-inset-negative-m2: -21px;
 	--epods--space-inset-negative-l: -28px;
 	--epods--space-inset-negative-xl: -56px;
 
@@ -173,16 +175,21 @@
 		--epods--space-inset-s: 8px;
 		--epods--space-inset-s2: 12px;
 		--epods--space-inset-m: 16px;
+		--epods--space-inset-m2: 24px;
 		--epods--space-inset-l: 32px;
 		--epods--space-inset-xl: 64px;
 
 		/***/
 		/* Spacing - Inset NEATIVE */
 		/* ------------------------- */
+		--epods--space-inset-negative-xxxs: -2px;
 		--epods--space-inset-negative-xxs: -2px;
 		--epods--space-inset-negative-xs: -4px;
+		--epods--space-inset-negative-xs2: -4px;
 		--epods--space-inset-negative-s: -8px;
+		--epods--space-inset-negative-s2: -12px;
 		--epods--space-inset-negative-m: -16px;
+		--epods--space-inset-negative-m2: -24px;
 		--epods--space-inset-negative-l: -32px;
 		--epods--space-inset-negative-xl: -64px;
 
