@@ -38,7 +38,7 @@ export const overrides = (props: any, ref: any) => {
 							icon={props.icon || 'home'}
 							color={props.color || "var(--epods--color-text-ds-blue)"}
 							size={"medium"}
-							className={css({ marginRight: theme.card.iconMargin, alignSelf: 'center' })}
+							className={css({ marginRight: 'var(--epods--card-header-icon-margin)', alignSelf: 'center' })}
 						/>
 					)}
 					{typeof props.icon != 'string' && props.icon}

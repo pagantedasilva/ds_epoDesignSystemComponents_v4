@@ -26,7 +26,7 @@ export default {
 		clearable: { table: { category: 'Theme and layout' } },
 		excludeDates: { table: { disable: true } },
 		filterDate: { table: { disable: true } },
-		formatString: { table: { disable: true } },
+		formatString: { table: { category: 'Theme and layout' } },
 		highlightDate: { table: { disable: true } },
 		includesDates: { table: { disable: true } },
 		locale: { table: { disable: true } },
@@ -77,7 +77,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const ref = React.useRef();
 
@@ -112,6 +112,7 @@ export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 					//minDate={minDate}
 					maxDate={maxDate}
 					value={value}
+					formatString={formatString}
 					//@ts-ignore
 					onChange={({ date }) => {
 						//@ts-ignore

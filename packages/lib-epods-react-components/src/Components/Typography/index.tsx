@@ -79,6 +79,15 @@ const _type = {
         fontSize: "var(--epods--font-size-c5)",
         lineHeight: "var(--epods--line-height-c5)",
     },
+    "C5s": {
+        fontWeight: '100',
+        marginTop: '0',
+        marginBottom: 'var(--epods--space-inset-m)',
+        fontFamily: "var(--epods--font-base)",
+        color: "var(--epods--color-text-primary)",
+        fontSize: "var(--epods--font-size-c5)",
+        lineHeight: "var(--epods--line-height-c6)",
+    },
     "C6": {
         fontWeight: '100',
         marginTop: '0',
@@ -90,11 +99,24 @@ const _type = {
     },
 }
 
-export const H1 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h1'>) => {
+type IParagraph = {
+    size?: "mini" | "compact" | "default" | "large";
+    limitWidth?: boolean;
+} & React.ComponentProps<'p'>
+
+const BaseParagraph = ({ ...props }: { styles: "P" | "C5" | "C5s" | "C6" } & IParagraph) => {
+    const { className, styles, ...rest } = props;
+
+    const [css] = useStyletron();
+
+    return (
+        <p data-epo={`epo-c6-${meta.version}`} className={`${css(_type[styles])} ${className}`} {...rest}>
+            {props.children}
+        </p>
+    );
+}
+
+export const H1 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -106,11 +128,7 @@ export const H1 = (
     );
 };
 
-export const H2 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h2'>) => {
+export const H2 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -122,11 +140,7 @@ export const H2 = (
     );
 };
 
-export const H3 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h3'>) => {
+export const H3 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -138,11 +152,7 @@ export const H3 = (
     );
 };
 
-export const H4 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h4'>) => {
+export const H4 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -154,11 +164,7 @@ export const H4 = (
     );
 };
 
-export const H5 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h5'>) => {
+export const H5 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -170,11 +176,7 @@ export const H5 = (
     );
 };
 
-export const H6 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'h6'>) => {
+export const H6 = (props: IParagraph) => {
     const { className, ...rest } = props;
 
     const [css] = useStyletron();
@@ -186,46 +188,31 @@ export const H6 = (
     );
 };
 
-export const C5 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'p'>) => {
-    const { className, ...rest } = props;
-
-    const [css] = useStyletron();
-
+export const C5 = (props: IParagraph) => {
     return (
-        <p data-epo={`epo-c5-${meta.version}`} className={`${css(_type["C5"])} ${className}`} {...rest}>
-            {props.children}
-        </p>
+        <BaseParagraph styles="C5" {...props} />
     );
 };
 
-export const C6 = (
-    props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
-    } & React.ComponentProps<'p'>) => {
-    const { className, ...rest } = props;
-
-    const [css] = useStyletron();
-
+export const C5s = (props: IParagraph) => {
     return (
-        <p data-epo={`epo-c6-${meta.version}`} className={`${css(_type["C6"])} ${className}`} {...rest}>
-            {props.children}
-        </p>
+        <BaseParagraph styles="C5s" {...props} />
+    );
+};
+
+export const C6 = (props: IParagraph) => {
+    return (
+        <BaseParagraph styles="C6" {...props} />
     );
 };
 
 export const _Paragraph = (
     props: {
-        size?: "mini" | "compact" | "default" | "large",
         truncate?: boolean | number,
         columnWidth?: number,
         columnCount?: number,
         contextualContent?: React.ReactNode
-    } & React.ComponentProps<'p'>) => {
+    } & IParagraph) => {
     const { className, truncate, contextualContent, ...rest } = props;
     const [css] = useStyletron();
 
@@ -311,11 +298,9 @@ export const Paragraph = withLayerTooltip(_Paragraph);
 
 export const _Label = (
     props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean,
         truncate?: boolean | number
         $as?: string
-    } & React.ComponentProps<'p'> & React.ComponentProps<'a'>) => {
+    } & IParagraph & React.ComponentProps<'a'>) => {
     const { className, limitWidth = false, truncate, $as, ...rest } = props;
     const [css] = useStyletron();
 
@@ -374,10 +359,8 @@ export const Label = withLayerTooltip(_Label);
 
 const _Caption = (
     props: {
-        size?: "mini" | "compact" | "default" | "large",
-        limitWidth?: boolean
         truncate?: boolean | number
-    } & React.ComponentProps<'span'>) => {
+    } & IParagraph) => {
     const { className, limitWidth = false, truncate, ...rest } = props;
     const [css] = useStyletron();
 

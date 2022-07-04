@@ -1,6 +1,8 @@
 import React from 'react';
 import { ISmartProps, KIND as IKind } from './types';
 import { View } from './view';
+import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 
 export type FeedbackProps = ISmartProps;
 export type KIND = IKind;
@@ -8,3 +10,7 @@ export type KIND = IKind;
 export const Feedback = React.forwardRef((props: ISmartProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
+
+export const feedbackOverrides = (props: any, kind: string, overrides: any) => mergeOverrides(customOverrides({ ...props, kind: kind }), overrides)
+
+export { toaster, ToasterContainer } from "baseui/toast";

@@ -20,6 +20,8 @@ export type TItem = {
 	selected?: boolean;
 	visited?: boolean;
 	size?: 'mini' | 'compact' | 'default' | 'large';
+	tooltip?: React.ReactNode | string;
+	isHighlighted?: boolean;
 };
 
 export type ItemT = TItem;

@@ -22,16 +22,6 @@ export default {
 	},
 };
 
-/* export const Icon = (args: any) => {
-
-	return (
-		<p className="text-primary">
-			<Verified {...args} />
-		</p>
-	);
-};
- */
-
 export const Example = () => {
 	const [items, setItems] = useState([]);
 	const [selectedRows, setSelectedRows] = useState(null);

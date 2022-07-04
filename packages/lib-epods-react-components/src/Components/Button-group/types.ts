@@ -35,9 +35,12 @@ export interface ISharedOwnProps {
 	initialState?: {selected: number | number[]};
 }
 
-type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = 
+	Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'ref'> 
+	& Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; 
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps /* & BaseCustomProps */;
 //& Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
 
 /**

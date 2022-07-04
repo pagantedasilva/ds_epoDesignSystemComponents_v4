@@ -11,6 +11,7 @@ export {
 	LabelArrow,
 	LabelCheckBox,
 	Label,
+	LinkLabel,
 	LabelActions,
 	LabelContainer,
 } from './TreeView/viewTreeItem';

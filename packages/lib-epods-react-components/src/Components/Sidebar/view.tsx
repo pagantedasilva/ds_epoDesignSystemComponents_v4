@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
@@ -208,6 +208,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		}
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
+
+	useEffect(() => {
+		defaultIsCollapsed != isCollapsed && setIsCollapsed(defaultIsCollapsed)
+	}, [defaultIsCollapsed]);
+
+	useEffect(() => {
+		setIsHoverActive(asOverlay)
+		setIsContentPushed(!asOverlay)
+	}, [asOverlay]);
 
 	/**
 	 * To create space for Pin button
