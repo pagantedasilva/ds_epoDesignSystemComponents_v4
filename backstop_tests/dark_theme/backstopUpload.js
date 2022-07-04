@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with label',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--default&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-upload--default&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'with max size exceeded',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'with error',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -75,8 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'with custom clear',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--custom-clear&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-upload--custom-clear&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,

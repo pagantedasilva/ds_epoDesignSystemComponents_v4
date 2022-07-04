@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'after selecting filters',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [
 				{
@@ -62,8 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with template',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--template&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--template&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -73,7 +71,7 @@ module.exports = {
 		{
 			label: 'with responsive columns width with boundaries',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -82,8 +80,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Info - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--info&viewMode=story',
 			readySelector: 'table[role="grid"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -92,8 +89,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Info - hover table line',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--info&viewMode=story',
 			readySelector: 'table[role="grid"]',
 			hoverSelector: 'table > tbody > tr:nth-child(1)',
 			postInteractionWait: 3000,
@@ -103,8 +99,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Scroll - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -113,8 +108,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Scroll - scroll bottom right',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
 			scrollToSelector: 'tr:nth-child(40) > td:nth-child(3)',
 			postInteractionWait: 3000,
@@ -124,8 +118,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Scroll - hover table line',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -135,8 +128,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Scroll - hover table line scrolling to right',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--scroll&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--scroll&viewMode=story',
 			readySelector: 'div.p-datatable',
 			scrollToSelector: 'tr:nth-child(2) > td:nth-child(3)',
 			hoverSelector: 'tr:nth-child(2)',
@@ -147,8 +139,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -157,8 +148,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - hover table line',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'table > tbody > tr:nth-child(3)',
 			postInteractionWait: 3000,
@@ -168,8 +158,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for valid year',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidYear.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -178,8 +167,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for valid brand',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidBrand.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -188,8 +176,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for valid color',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidColor.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -198,8 +185,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for invalid year',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidYear.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -208,8 +194,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for invalid brand',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidBrand.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -218,8 +203,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Filter - search for invalid color',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable--filter&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable--filter&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidColor.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -228,8 +212,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Sticky Columns - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -238,8 +221,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Sticky Columns - hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector:
 				'div.p-datatable-scrollable-view.p-datatable-frozen-view > div.p-datatable-scrollable-body > table > tbody > tr:nth-child(1)',
@@ -250,8 +232,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Sticky Columns - resized table',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTable.js',
 			postInteractionWait: 3000,
@@ -261,8 +242,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Sticky Columns - resized table and hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTableWithHover.js',
 			postInteractionWait: 3000,
@@ -272,8 +252,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Expands - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -282,8 +261,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Expands - hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -293,8 +271,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Expands - open',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelector: 'tr:nth-child(3) button',
 			postInteractionWait: 3000,
@@ -304,8 +281,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Expands - close',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(3) button[aria-expanded="true"]'],
 			postInteractionWait: 3000,
@@ -315,8 +291,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Expands - open two',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-expands--expand&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(1) button'],
 			postInteractionWait: 3000,
@@ -326,8 +301,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Groups - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -336,8 +310,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Groups - hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -347,8 +320,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Basic - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -357,8 +329,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Basic - hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -368,8 +339,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Basic - select',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -380,8 +350,7 @@ module.exports = {
 		,
 		{
 			label: 'with DataTable Selection Basic - select two',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: ['tbody > tr:nth-child(2)', 'tbody > tr:nth-child(4)'],
 			postInteractionWait: 3000,
@@ -392,7 +361,7 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			selectorExpansion: true,
 			postInteractionWait: 3000,
@@ -402,7 +371,7 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - hover',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -413,7 +382,7 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select one',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]'],
 			postInteractionWait: 3000,
@@ -424,7 +393,7 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select three',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'tbody > tr:nth-child(1) div[role="checkbox"]',
@@ -440,7 +409,7 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select & unselect',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]', 'tbody > tr:nth-child(2) div.p-highlight'],
 			postInteractionWait: 3000,
@@ -450,8 +419,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Radio - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -460,8 +428,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Radio - hover',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			hoverSelector: 'tbody > tr:nth-child(2)',
 			postInteractionWait: 3000,
@@ -471,8 +438,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Radio - one selected',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelector: 'tbody > tr:nth-child(2) td.p-selection-column',
 			postInteractionWait: 3000,
@@ -482,8 +448,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Radio - two selected',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'tbody > tr:nth-child(2) td.p-selection-column',
@@ -496,8 +461,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Selection Radio - select and unselect',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
 			readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'tbody > tr:nth-child(4) td.p-selection-column',
@@ -510,8 +474,7 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Variants - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatable-variants--examples&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-datatable-variants--examples&viewMode=story',
 			readySelector: 'div.p-datatable',
 			postInteractionWait: 3000,
 			selectorExpansion: true,

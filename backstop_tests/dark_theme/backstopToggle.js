@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with off state and default label',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--default&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-toggle--default&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--error&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'with label/button disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -75,8 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'with on state and inner label',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#toggle-trigger'],
 			postInteractionWait: 3000,

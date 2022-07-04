@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-checkbox--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-checkbox--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'with horizontal layout',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'after clicking custom icon',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'input[aria-checked="false"]'],
 			postInteractionWait: 3000,
@@ -75,8 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'after selecting nested group layout',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root span:first-child'],
 			postInteractionWait: 3000,

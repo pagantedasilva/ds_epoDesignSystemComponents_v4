@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens twice basic menu',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root li:nth-child(2)', '#root li:nth-child(4)'],
 			postInteractionWait: 3000,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'click disable button and opens directory menu',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -68,8 +66,7 @@ module.exports = {
 		},
 		{
 			label: 'multiselect with disable button',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -84,8 +81,7 @@ module.exports = {
 		},
 		{
 			label: 'multiselect with edit button',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -101,8 +97,7 @@ module.exports = {
 		},
 		{
 			label: 'multiselect with coloured numbers',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',

@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -52,8 +51,7 @@ module.exports = {
 		},
 		{
 			label: 'with icons',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,
@@ -63,8 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with header color',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,
@@ -74,8 +71,7 @@ module.exports = {
 		},
 		{
 			label: 'with vertical layout',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,
@@ -85,8 +81,7 @@ module.exports = {
 		},
 		{
 			label: 'with reverse layout',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,
@@ -96,8 +91,7 @@ module.exports = {
 		},
 		{
 			label: 'with fill space',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,
@@ -107,8 +101,7 @@ module.exports = {
 		},
 		{
 			label: 'to fit tabs',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 3000,

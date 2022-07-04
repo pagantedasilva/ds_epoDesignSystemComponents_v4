@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--info&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.icon-keyboard_arrow_right',
 			postInteractionWait: 3000,
@@ -54,7 +54,7 @@ module.exports = {
 		{
 			label: 'with action button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.icon-keyboard_arrow_right',
 			postInteractionWait: 3000,
@@ -65,7 +65,7 @@ module.exports = {
 		{
 			label: 'with variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--variants&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.icon-keyboard_arrow_right',
 			postInteractionWait: 3000,

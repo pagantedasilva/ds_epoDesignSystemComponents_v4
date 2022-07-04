@@ -43,8 +43,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'with Information Spinner - themes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 3000,
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'with Information Spinner - sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 3000,

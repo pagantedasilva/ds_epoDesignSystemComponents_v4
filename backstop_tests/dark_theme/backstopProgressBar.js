@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with basic mode and no loading',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-progressbar--info&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -53,8 +52,7 @@ module.exports = {
 		},
 		{
 			label: 'with label and 20% loading',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'with custom label',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -76,7 +73,7 @@ module.exports = {
 		{
 			label: 'with custom layout label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -86,8 +83,7 @@ module.exports = {
 		},
 		{
 			label: 'with indicator',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,

@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with results found',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span > i'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -52,8 +51,7 @@ module.exports = {
 		},
 		{
 			label: 'in disabled mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			hoverSelectors: ['#root input'],
@@ -64,8 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'in positive mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectors: ['#root'],
@@ -75,8 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'in error mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			selectors: ['#root'],
 			postInteractionWait: 3000,
@@ -86,8 +82,7 @@ module.exports = {
 		},
 		{
 			label: 'in readonly mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
@@ -98,8 +93,7 @@ module.exports = {
 		},
 		{
 			label: 'without results found',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'i.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -108,8 +102,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - default',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--info&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -119,8 +112,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - open',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--info&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'div[data-epo="epo-dossier-input"] > div span i'],
 			postInteractionWait: 3000,
@@ -130,8 +122,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - selected',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--info&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -145,8 +136,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - selected and open',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=form-dossierinput--info&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/formDossierInputSelectedAndOpen.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,

@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radiogroup--info&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=form-radiogroup--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"]',
 			postInteractionWait: 3000,
@@ -54,7 +54,7 @@ module.exports = {
 		{
 			label: 'with custom descriptions',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			postInteractionWait: 3000,
@@ -65,7 +65,7 @@ module.exports = {
 		{
 			label: 'with vertical alignment',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"][name="option"]',
 			postInteractionWait: 3000,
@@ -76,7 +76,7 @@ module.exports = {
 		{
 			label: 'with horizontal alignment',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root label:first-child',
 			postInteractionWait: 3000,

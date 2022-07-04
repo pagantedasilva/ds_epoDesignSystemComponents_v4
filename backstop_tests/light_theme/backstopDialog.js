@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
 			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -51,8 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'opens with footer',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
 			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -60,8 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'opens with custom header',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
 			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -69,8 +66,7 @@ module.exports = {
 		},
 		{
 			label: 'opens with base component',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
 			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,

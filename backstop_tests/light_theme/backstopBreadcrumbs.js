@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -52,8 +51,7 @@ module.exports = {
 		},
 		{
 			label: 'with icons',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -63,7 +61,7 @@ module.exports = {
 		{
 			label: 'after removing colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
+				'http://localhost:54245/iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'li:nth-child(3) > a',
 			postInteractionWait: 3000,
@@ -73,8 +71,7 @@ module.exports = {
 		},
 		{
 			label: 'with ELIS',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,

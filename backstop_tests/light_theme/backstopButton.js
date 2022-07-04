@@ -42,8 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with hierarchy',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -52,8 +51,7 @@ module.exports = {
 		},
 		{
 			label: 'with different themes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--themes&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -62,8 +60,7 @@ module.exports = {
 		},
 		{
 			label: 'clicked toggle button',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--toggle&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--toggle&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div#root button.mr-s'],
 			postInteractionWait: 3000,
@@ -73,8 +70,7 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--sizes&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -83,8 +79,7 @@ module.exports = {
 		},
 		{
 			label: 'with different shapes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--shapes&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -93,8 +88,7 @@ module.exports = {
 		},
 		{
 			label: 'with different icons',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--icons&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -103,8 +97,7 @@ module.exports = {
 		},
 		{
 			label: 'with phantom mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--phantom&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--phantom&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -113,8 +106,7 @@ module.exports = {
 		},
 		{
 			label: 'with loading mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-button--loading&args=&viewMode=story',
+			url: 'http://localhost:54245/iframe.html?id=basics-button--loading&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
