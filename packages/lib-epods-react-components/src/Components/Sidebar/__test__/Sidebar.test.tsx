@@ -48,7 +48,7 @@ describe('Sidebar component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
+	xtest('is rendered', () => {
 		render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();
@@ -59,7 +59,7 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const { container } = render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();
