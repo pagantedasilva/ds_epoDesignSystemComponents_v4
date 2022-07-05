@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with base mode',
 			url:
-				'http://localhost:54245/iframe.html?id=information-list--list-base&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			hoverSelectors: ['#bui1val-2'],
 			postInteractionWait: 3000,
@@ -54,7 +54,7 @@ module.exports = {
 		{
 			label: 'with icons',
 			url:
-				'http://localhost:54245/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			hoverSelectors: ['#bui1val-1'],
 			postInteractionWait: 3000,
@@ -65,7 +65,7 @@ module.exports = {
 		{
 			label: 'with checkboxes',
 			url:
-				'http://localhost:54245/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelector: '#bui1val-0',
 			postInteractionWait: 3000,
@@ -76,7 +76,7 @@ module.exports = {
 		{
 			label: 'with nested mode',
 			url:
-				'http://localhost:54245/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
 			clickSelectors: ["li[id='bui1val-2'] i[title='navigate_next']"],
 			postInteractionWait: 3000,
 			selectorExpansion: true,

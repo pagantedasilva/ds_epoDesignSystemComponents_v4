@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with reorderable columns',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -56,7 +57,8 @@ module.exports = {
 		},
 		{
 			label: 'with responsive templating',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--templating&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--templating&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
@@ -70,7 +72,8 @@ module.exports = {
 		},
 		{
 			label: 'with paginator changed page',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--paginator&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--paginator&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-navigate_next'],
 			postInteractionWait: 3000,
@@ -80,7 +83,8 @@ module.exports = {
 		},
 		{
 			label: 'after sorting',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--sort&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--sort&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'th:nth-child(2) > span.p-sortable-column-icon'],
 			postInteractionWait: 3000,
@@ -89,7 +93,8 @@ module.exports = {
 		},
 		{
 			label: 'after applying filters',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--filter&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--filter&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.p-treetable-toggler'],
 			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
@@ -100,7 +105,8 @@ module.exports = {
 		},
 		{
 			label: 'with column group',
-			url: 'http://localhost:54245/iframe.html?id=information-datatree--column-group&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-datatree--column-group&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,

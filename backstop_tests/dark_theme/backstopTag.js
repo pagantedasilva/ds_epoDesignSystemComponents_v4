@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with differents themes',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--themes&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with differents colors',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--color&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--color&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -62,7 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--disabled&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -73,7 +76,8 @@ module.exports = {
 		},
 		{
 			label: 'with closeable mode',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -83,7 +87,8 @@ module.exports = {
 		},
 		{
 			label: 'after clicking close button',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '[data-testid=tag-close-button]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -92,7 +97,8 @@ module.exports = {
 		},
 		{
 			label: 'with non-closeable mode',
-			url: 'http://localhost:54245/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,

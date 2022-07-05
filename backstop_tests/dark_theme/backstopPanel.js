@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54245/iframe.html?id=information-panel--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 3000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with action button',
-			url: 'http://localhost:54245/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 3000,
@@ -62,7 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'with variants',
-			url: 'http://localhost:54245/iframe.html?id=information-panel--variants&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_right'],
 			postInteractionWait: 3000,

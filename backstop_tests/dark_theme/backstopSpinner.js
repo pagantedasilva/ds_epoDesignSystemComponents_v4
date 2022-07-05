@@ -43,7 +43,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54245/iframe.html?id=information-spinner--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -53,7 +54,8 @@ module.exports = {
 		},
 		{
 			label: 'with Information Spinner - themes',
-			url: 'http://localhost:54245/iframe.html?id=information-spinner--themes&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
@@ -64,7 +66,8 @@ module.exports = {
 		},
 		{
 			label: 'with Information Spinner - sizes',
-			url: 'http://localhost:54245/iframe.html?id=information-spinner--sizes&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],

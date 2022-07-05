@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54245/iframe.html?id=information-skeleton--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with animated mode',
-			url: 'http://localhost:54245/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
 			readySelector: ['div[testid=loader]'],
 			selectors: ['div[testid=loader]'],
 			postInteractionWait: 3000,
@@ -61,7 +63,8 @@ module.exports = {
 		},
 		{
 			label: 'with different shapes',
-			url: 'http://localhost:54245/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -70,7 +73,8 @@ module.exports = {
 		},
 		{
 			label: 'with different combinations',
-			url: 'http://localhost:54245/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
 			selectors: [
 				'#theme-switcher-control > div > div:nth-child(3)',
 				'#theme-switcher-control > div > div:nth-child(4)',

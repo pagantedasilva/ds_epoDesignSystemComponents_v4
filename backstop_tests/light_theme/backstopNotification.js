@@ -43,7 +43,7 @@ module.exports = {
 		{
 			label: 'with success',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--success&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--success&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -52,7 +52,7 @@ module.exports = {
 		{
 			label: 'with warning',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--warning&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--warning&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -61,7 +61,7 @@ module.exports = {
 		{
 			label: 'with error',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--error&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -70,7 +70,7 @@ module.exports = {
 		{
 			label: 'in neutral',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--neutral&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--neutral&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -79,7 +79,7 @@ module.exports = {
 		{
 			label: 'with max lenght 200 characters',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
@@ -88,7 +88,7 @@ module.exports = {
 		{
 			label: 'with autohide after 12 seconds',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--autohide&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--autohide&args=&viewMode=story',
 			selectors: ['#root'],
 			delay: 12000,
 			postInteractionWait: 3000,
@@ -98,7 +98,7 @@ module.exports = {
 		{
 			label: 'with no actions',
 			url:
-				'http://localhost:54245/iframe.html?id=overlays-notification--no-actions&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-notification--no-actions&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,

@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with info message',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with success message',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -62,7 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'with warning message',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -72,7 +75,8 @@ module.exports = {
 		},
 		{
 			label: 'with error message',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -82,7 +86,8 @@ module.exports = {
 		},
 		{
 			label: 'with link in message',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -92,7 +97,8 @@ module.exports = {
 		},
 		{
 			label: 'with autohide message after 12 seconds',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			delay: 12000,
@@ -102,7 +108,8 @@ module.exports = {
 		},
 		{
 			label: 'with long text',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -112,7 +119,8 @@ module.exports = {
 		},
 		{
 			label: 'with long text and no ellipsis',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -122,7 +130,8 @@ module.exports = {
 		},
 		{
 			label: 'with tooltip',
-			url: 'http://localhost:54245/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,

@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url: 'http://localhost:54245/iframe.html?id=navigation-link--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-link--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with icons',
-			url: 'http://localhost:54245/iframe.html?id=navigation-link--icons&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-link--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -62,7 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url: 'http://localhost:54245/iframe.html?id=navigation-link--sizes&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-link--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -72,7 +75,8 @@ module.exports = {
 		},
 		{
 			label: 'with react router',
-			url: 'http://localhost:54245/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,

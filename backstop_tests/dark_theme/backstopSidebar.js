@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with only top links',
-			url: 'http://localhost:54245/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with only bottom links',
-			url: 'http://localhost:54245/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -63,7 +65,7 @@ module.exports = {
 		{
 			label: 'with multiple top and bottom links',
 			url:
-				'http://localhost:54245/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'button[aria-label="collapse"]'],
 			postInteractionWait: 3000,
@@ -73,7 +75,8 @@ module.exports = {
 		},
 		{
 			label: 'with links and buttons',
-			url: 'http://localhost:54245/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'button[aria-label="collapse"]'],
 			postInteractionWait: 3000,
@@ -83,7 +86,8 @@ module.exports = {
 		},
 		{
 			label: 'with menu item',
-			url: 'http://localhost:54245/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]', 'button[aria-label="collapse"]'],
 			postInteractionWait: 3000,

@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--info&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with preset combo mode',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select mode after adding option',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
 			clickSelectors: [
 				'[data-testid=WbSunnyIcon]',
 				'.icon-keyboard_arrow_down',
@@ -73,7 +76,8 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select-search mode after applying tags',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
 			postInteractionWait: 3000,
@@ -84,7 +88,7 @@ module.exports = {
 		{
 			label: 'with items after depending on label',
 			url:
-				'http://localhost:54245/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -93,7 +97,8 @@ module.exports = {
 		},
 		{
 			label: 'with different variants',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
@@ -103,7 +108,8 @@ module.exports = {
 		},
 		{
 			label: 'with base component',
-			url: 'http://localhost:54245/iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
 			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root svg:last-child'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,

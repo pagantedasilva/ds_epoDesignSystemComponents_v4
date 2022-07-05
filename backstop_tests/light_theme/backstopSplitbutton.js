@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Split Button - Basic - default',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button'],
 			postInteractionWait: 3000,
@@ -61,7 +63,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected and click outside',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 3000,
@@ -71,7 +74,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected and unselect',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
@@ -84,7 +88,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - dropdown open',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['  div[aria-label="button-group"] > div'],
 			postInteractionWait: 3000,
@@ -94,7 +99,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - dropdown option hovered',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/splitButtonDropdownOptionHovered.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -102,7 +108,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Send dropdown option selected directly',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -115,7 +122,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Send dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -130,7 +138,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Preview dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -143,7 +152,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Save dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -156,7 +166,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - default',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -165,7 +176,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button'],
 			postInteractionWait: 3000,
@@ -175,7 +187,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected and click outside',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 3000,
@@ -185,7 +198,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected and unselect',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
@@ -198,7 +212,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - dropdown open',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['  div[aria-label="button-group"] > div'],
 			postInteractionWait: 3000,
@@ -208,7 +223,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - dropdown option hovered',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/splitButtonDropdownOptionHovered.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -217,7 +233,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Send dropdown option selected directly',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -230,7 +247,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Send dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -245,7 +263,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Preview dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -258,7 +277,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Save dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--size-mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -271,7 +291,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - default',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -280,7 +301,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - send selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button'],
 			postInteractionWait: 3000,
@@ -290,7 +312,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - send selected and click outside',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 3000,
@@ -300,7 +323,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - send selected and unselect',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
@@ -313,7 +337,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - dropdown open',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['  div[aria-label="button-group"] > div'],
 			postInteractionWait: 3000,
@@ -323,7 +348,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - dropdown option hovered',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/splitButtonDropdownOptionHovered.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -332,7 +358,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - Send dropdown option selected directly',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -345,7 +372,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - Send dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -360,7 +388,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - Preview dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -373,7 +402,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Label From Options - Save dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--label-from-options&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -386,7 +416,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - default',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -395,7 +426,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - send selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button'],
 			postInteractionWait: 3000,
@@ -405,7 +437,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - send selected and click outside',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 3000,
@@ -415,7 +448,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - send selected and unselect',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
@@ -428,7 +462,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - dropdown open',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > div'],
 			postInteractionWait: 6000,
@@ -438,7 +473,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - dropdown option hovered',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/splitButtonDropdownOptionHovered.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -447,7 +483,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - Send dropdown option selected directly',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -460,7 +497,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - Send dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -475,7 +513,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - Preview dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -488,7 +527,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Toogle Action Button - Save dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -501,7 +541,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - default',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -510,7 +551,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button'],
 			postInteractionWait: 3000,
@@ -520,7 +562,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected and click outside',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [' div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 3000,
@@ -530,7 +573,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected and unselect',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
@@ -543,7 +587,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - dropdown open',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['  div[aria-label="button-group"] > div'],
 			postInteractionWait: 3000,
@@ -553,7 +598,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - dropdown option hovered',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/splitButtonDropdownOptionHovered.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -562,7 +608,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Send dropdown option selected directly',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -575,7 +622,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Send dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -590,7 +638,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Preview dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -603,7 +652,8 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Save dropdown option selected',
-			url: 'http://localhost:54245/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
