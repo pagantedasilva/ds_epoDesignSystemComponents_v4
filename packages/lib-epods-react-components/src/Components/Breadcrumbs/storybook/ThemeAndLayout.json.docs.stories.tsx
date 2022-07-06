@@ -1,7 +1,7 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { Breadcrumbs } from '..';
+import { Breadcrumbs, BreadcrumbsResponsive } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
@@ -49,7 +49,7 @@ export const JSON = () => {
 
 	return (
 		<div className="p-s">
-			<Breadcrumbs items={values} />
+			<BreadcrumbsResponsive items={values} collapse uncollapsedItems={2} />
 		</div>
 	);
 };

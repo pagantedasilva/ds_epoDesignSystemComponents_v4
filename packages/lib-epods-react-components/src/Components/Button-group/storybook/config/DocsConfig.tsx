@@ -37,7 +37,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Themes",
-                storyId: "button-group-themeandlayout-themes--themes",
+                storyId: "basics-button-group-themeandlayout-themes--themes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -47,7 +47,7 @@ export const examplesJson = [
             },
             {
                 title: "Sizes",
-                storyId: "button-group-themeandlayout-sizes--sizes",
+                storyId: "basics-button-group-themeandlayout-sizes--sizes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -58,7 +58,7 @@ export const examplesJson = [
             },
             {
                 title: "Shapes",
-                storyId: "button-group-themeandlayout-shapes--shapes",
+                storyId: "basics-button-group-themeandlayout-shapes--shapes",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -74,7 +74,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "With a DropdownButton component",
-                storyId: "button-group-patterns-dropdown--dropdown",
+                storyId: "basics-button-group-patterns-dropdown--dropdown",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -84,7 +84,7 @@ export const examplesJson = [
             },
             {
                 title: "Different tooltip implementations",
-                storyId: "button-group-patterns-tooltips--tooltips",
+                storyId: "basics-button-group-patterns-tooltips--tooltips",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -94,7 +94,7 @@ export const examplesJson = [
             },
             {
                 title: "Like a checkbox group",
-                storyId: "button-group-beharviours-checkbox--checkbox",
+                storyId: "basics-button-group-beharviours-checkbox--checkbox",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -104,7 +104,7 @@ export const examplesJson = [
             },
             {
                 title: "Like a radio group",
-                storyId: "button-group-beharviours-radio--radio",
+                storyId: "basics-button-group-beharviours-radio--radio",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -120,7 +120,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Disable keyboard support",
-                storyId: "button-group-variants-keyboard--keyboard",
+                storyId: "basics-button-group-variants-keyboard--keyboard",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -130,7 +130,7 @@ export const examplesJson = [
             },
             {
                 title: "Stateful variants",
-                storyId: "button-group-variants-stateful--stateful",
+                storyId: "basics-button-group-variants-stateful--stateful",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
