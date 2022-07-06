@@ -29,6 +29,59 @@ describe('Basic component', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-base')).toBeInTheDocument();
 	});
+
+	test('Send is displayed', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-base')).toBeInTheDocument();
+		screen.getByText("Send", { selector: "button" });
+	});
+
+	test('Clicking the arrow down button', () => {
+		const { container } = render(<DPComponentDefault />);
+		const button = container.querySelector('button[aria-label="Optional actions"]')
+		if (button) {
+			fireEvent.click(button)
+		}
+		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+	});
+
+	test('Clicking list element', () => {
+		const { container } = render(<DPComponentDefault />);
+		const button = container.querySelector('button[aria-label="Optional actions"]')
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		const sendButton = container.querySelector('#bui351val-0')
+		if (sendButton) {
+			fireEvent.click(sendButton)
+		}
+
+		screen.getByText("Send", { selector: "button" });
+	});
+
+	test('Clicking the arrow down button again', () => {
+		const { container } = render(<DPComponentDefault />);
+		const button = container.querySelector('button[aria-label="Optional actions"]')
+		if (button) {
+			fireEvent.click(button)
+			fireEvent.click(button)
+		}
+		screen.getByText("Send", { selector: "button" });
+	});
+
+
+	test('Clicking the send button', () => {
+		const { container } = render(<DPComponentDefault />);
+		const button = container.querySelector('button[data-key="0"]')
+		if (button) {
+			fireEvent.click(button)
+		}
+		screen.getByText("Send", { selector: "button" });
+	});
+
 });
 
 describe('Themed component', () => {
@@ -129,6 +182,21 @@ describe('LabelFromOptions component', () => {
 	test('is rendered with label', async () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(screen.getByText('Send')).toBeInTheDocument();
+	});
+
+	test('Clicking list element', () => {
+		const { container } = render(<DPComponentDefault />);
+		const button = container.querySelector('button[aria-label="Optional actions"]')
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		const sendButton = container.querySelector('li:nth-child(2)')
+		if (sendButton) {
+			fireEvent.click(sendButton)
+		}
+
+		screen.getByText("Preview", { selector: "button" });
 	});
 });
 
