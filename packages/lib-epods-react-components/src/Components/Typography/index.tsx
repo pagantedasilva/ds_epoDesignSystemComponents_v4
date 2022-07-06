@@ -211,9 +211,10 @@ export const _Paragraph = (
         truncate?: boolean | number,
         columnWidth?: number,
         columnCount?: number,
-        contextualContent?: React.ReactNode
+        contextualContent?: React.ReactNode,
+        paragraphRef?: any
     } & IParagraph) => {
-    const { className, truncate, contextualContent, ...rest } = props;
+    const { className, truncate, contextualContent, paragraphRef, ...rest } = props;
     const [css] = useStyletron();
 
     const sizes = (_s: typeof props.size) => {
@@ -270,7 +271,8 @@ export const _Paragraph = (
                 })} ${className}`}
                     tabIndex={0}
                     onContextMenu={onContextMenu}
-                    {...rest}>
+                    {...rest}
+                    ref={paragraphRef}>
                     {props.children}
                 </p>
                 <ContextMenu {...menuProps} closeOnClick>
@@ -288,12 +290,50 @@ export const _Paragraph = (
             ...setEllipsis(truncate),
             ...columsCount(props.columnCount),
             ...columsWidth(props.columnWidth),
-        })} ${className}`} {...rest}>
+        })} ${className}`} {...rest} ref={paragraphRef}>
             {props.children}
         </p>
     );
 };
 export const Paragraph = withLayerTooltip(_Paragraph);
+
+
+export const TParagraph = (props: any) => {
+
+    let myRef = React.useRef<any>();
+    const isTextClamped = () => myRef?.current?.scrollHeight > myRef?.current?.clientHeight
+    const isTextTruncate = () => myRef?.current?.scrollWidth > myRef?.current?.clientWidth
+
+    const [isTruncated, setIsTruncated] = React.useState({});
+
+    React.useEffect(() => {
+        setIsTruncated(_tt())
+    }, [myRef]);
+
+
+    const _tt = () => {
+        if (isTextClamped() || isTextTruncate()) {
+            return {
+                tooltip: {
+                    triggerType: "hover",
+                    content: <Paragraph size={props.size} className="m-0 text-inverted">
+                        {props.children}
+                    </Paragraph>
+                }
+            }
+        }
+        return {}
+    }
+
+    return (
+        <Paragraph
+            paragraphRef={myRef}
+            {...props}
+            {...isTruncated} />
+
+    )
+};
+
 
 
 export const _Label = (

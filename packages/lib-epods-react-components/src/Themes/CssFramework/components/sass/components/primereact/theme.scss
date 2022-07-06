@@ -148,6 +148,13 @@
 	color: var(--epods--color-text-inverted);
 	font-size: 14px;
 }
+.p-datatable .p-checkbox .p-checkbox-box .p-checkbox-icon:before {
+	font-size: 14px;
+line-height: var(--epods--icon-small);
+width: var(--epods--icon-small);
+text-align: center;
+display: inline-block;
+}
 .p-checkbox .p-checkbox-box.p-highlight {
 	border-color: #2196f3;
 	background: #2196f3;
@@ -1513,7 +1520,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s2);
+					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1768,6 +1775,21 @@
 		content: 'arrow_downward';
 		font-size: var(--epods--icon-small);
 	} */
+
+	.p-datatable.width-auto{
+		display: inline-block;
+		max-width: 100%;
+		width: auto;
+		.p-datatable-scrollable-wrapper {
+		   display: inline-flex;
+		   max-width: 100%;
+		 }
+	}
+	  
+	.p-datatable .p-resizable-column.no-resizable .p-column-resizer {
+		pointer-events: none;
+	  }
+	
 
 	.p-datatable .p-datatable-scrollable-wrapper {
 		display: flex;
@@ -2112,7 +2134,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s2);
+					padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
