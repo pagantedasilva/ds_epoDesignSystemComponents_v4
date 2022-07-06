@@ -804,7 +804,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 					<MIcon icon={sortOrder == 1 ? "apps" : "sorting_none"} />
 				</p>
 				<DropdownButton
-					theme="minimal"
+					theme="tertiary-phantom"
 					iconChevron="more_vert"
 					aria-label={`${label} dropdown`}
 					items={items}
@@ -930,9 +930,9 @@ export const ResizeAndReorderButtons = (props: any) => {
 			</style>
 			<div className="card" style={widths.current}>
 				<DataTable
+					bordered
 					forwardedRef={dt}
 					value={items}
-					bordered
 					header={header}
 					globalFilter={globalFilter}
 					emptyMessage="No records found"
