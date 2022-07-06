@@ -3,49 +3,77 @@ import { ReactNode } from 'react';
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Defines id of the header component
+	 * Defines if the corporate EPO logo should be shown
 	 */
-	//id?: string;
+	epoLogo?: boolean;
 	/**
-	 * Defines the icon as ReactNode
+	 * Defines the onClick event for EPO logo
 	 */
-	//icon?: ReactNode;
+	onClickEpoLogo?: (event: MouseEvent) => void;
 	/**
-	 * Defines the src of the image
+	 * Defines the Neutral Logo as ReactNode
 	 */
-	logo?: string;
-	/**
-	 * Defines the menu className
-	 */
-	//iconClass?: string;
+	neutralLogo?: ReactNode;
 	/**
 	 * Defines the brand name as string
 	 */
-	appName?: ReactNode;
+	productName?: string;
 	/**
-	 * Defines the header actions
+	 * Defines the onClick event for the product name
 	 */
-	headerActions?: any[];
+	onClickProductName?: (event: MouseEvent) => void;
 	/**
-	 * Defines the menu as ReactNode
+	 * Defines if the hamburger menu should be shown
 	 */
-	globalMenu?: ReactNode | boolean;
+	hamburgerMenu?: boolean;
 	/**
-	 * Defines the onClick event for menu
+	 * Defines the onClick event for EPO the hamburger menu
 	 */
-	onClickGlobalMenu?: (event: MouseEvent) => void;
+	onHamburgerMenu?: (event: MouseEvent) => void;
 	/**
-	 * Defines the menu as ReactNode
+	 * Defines the left side of the brand area (e.g. navigation)
 	 */
-	//menuClass?: string;
+	leftLayout?: ReactNode;
 	/**
-	 * Defines the left side of the (e.g. navigation)
+	 * Defines the right side of the utilities (e.g. search, action bar, alerts, user profile)
 	 */
-	leftSide?: ReactNode;
+	rightLayout?: ReactNode;
 	/**
-	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
+	 * Defines if the search should be shown
 	 */
-	rightSide?: ReactNode;
+	search?: boolean;
+	/**
+	 * Defines onKeyDown event for search
+	 */
+	onSearchType?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+	/**
+	 * Defines if the theme switcher should be shown
+	 */
+	themeSwitch?: boolean;
+	/**
+	 * Defines event for theme switch
+	 */
+	onThemeSwitch?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the keyboard shortcut should be shown
+	 */
+	keyboardShortcut?: boolean;
+	/**
+	 * Defines event for keyboard shortcut
+	 */
+	onClickKeyboardShortcut?: (event: MouseEvent) => void;
+	/**
+	 * Defines an array of Utilities
+	 */
+	customUtilities?: Utility[];
+	/**
+	 * Defines if the username for the avatar
+	 */
+	username?: string;
+	/**
+	 * Defines event for avatar click
+	 */
+	onClickAvatar?: (event: MouseEvent) => void;
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
@@ -54,10 +82,6 @@ export interface ISharedOwnProps {
 	 * Defines the background color of the header
 	 */
 	backgroundColor?: string;
-	/**
-	 * Children of the component
-	 */
-	//children?: ReactNode;
 	/**
 	 * Defines the additional class namea of the header
 	 */
@@ -100,4 +124,10 @@ export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandle
  */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
+}
+
+interface Utility {
+	tooltip?: string;
+	content: ReactNode;
+	shortcut?: string;
 }
