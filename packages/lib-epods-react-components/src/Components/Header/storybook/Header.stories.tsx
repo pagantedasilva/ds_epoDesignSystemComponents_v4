@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { ReactNode, useState } from 'react';
 import { Header, HeaderProps } from '..';
 import { useStyletron } from '../../../Themes';
