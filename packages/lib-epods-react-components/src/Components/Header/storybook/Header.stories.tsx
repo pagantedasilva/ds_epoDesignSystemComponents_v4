@@ -1,6 +1,4 @@
-import React from 'react';
-
-import { ReactNode, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 import { Header, HeaderProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -10,6 +8,8 @@ import { Drawer, DrawerTitle } from '../../Drawer';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
+
+const logo = require('./EPO-logo.gif');
 
 export default {
 	title: 'Navigation/Header',
@@ -293,11 +293,23 @@ export const HeaderV2 = () => {
 			<Header
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
-				search
-				epoLogo
-				themeSwitch
+				connectivityStatus
+				globalNavigation
 				hamburgerMenu
+				help
 				keyboardShortcut
+				languageSelector
+				search
+				searchButton
+				secondWindow
+				settings
+				themeSwitch
+				voiceCommand
+				neutralLogo={
+					<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
+						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+					</a>
+				}
 				productName="EPO Design System"
 				username="Enric Ruhi Velasco"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}

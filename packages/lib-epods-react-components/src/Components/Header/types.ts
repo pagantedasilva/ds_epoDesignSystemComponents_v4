@@ -47,6 +47,38 @@ export interface ISharedOwnProps {
 	 */
 	onSearchType?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 	/**
+	 * Defines if the search button should be shown
+	 */
+	searchButton?: boolean;
+	/**
+	 * Defines the onClick event for the search button
+	 */
+	onClickSearchButton?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the connectivity status button should be shown
+	 */
+	connectivityStatus?: boolean;
+	/**
+	 * Defines the onClick event for the connectivity status button
+	 */
+	onClickConnectivityStatus?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the language selectorshould be shown
+	 */
+	languageSelector?: boolean;
+	/**
+	 * Defines the onClick event for the language selector button
+	 */
+	onClickLanguageSelector?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the voice command button should be shown
+	 */
+	voiceCommand?: boolean;
+	/**
+	 * Defines the onClick event for the voice command button
+	 */
+	onClickVoiceCommand?: (event: MouseEvent) => void;
+	/**
 	 * Defines if the theme switcher should be shown
 	 */
 	themeSwitch?: boolean;
@@ -55,6 +87,14 @@ export interface ISharedOwnProps {
 	 */
 	onThemeSwitch?: (event: MouseEvent) => void;
 	/**
+	 * Defines if the second window button should be shown
+	 */
+	secondWindow?: boolean;
+	/**
+	 * Defines the onClick event for the second window button
+	 */
+	onClickSecondWindow?: (event: MouseEvent) => void;
+	/**
 	 * Defines if the keyboard shortcut should be shown
 	 */
 	keyboardShortcut?: boolean;
@@ -62,6 +102,30 @@ export interface ISharedOwnProps {
 	 * Defines event for keyboard shortcut
 	 */
 	onClickKeyboardShortcut?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the settings button should be shown
+	 */
+	settings?: boolean;
+	/**
+	 * Defines the onClick event for the settings button
+	 */
+	onClickSettings?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the help button should be shown
+	 */
+	help?: boolean;
+	/**
+	 * Defines the onClick event for the help button
+	 */
+	onClickHelp?: (event: MouseEvent) => void;
+	/**
+	 * Defines if the global navigation button should be shown
+	 */
+	globalNavigation?: boolean;
+	/**
+	 * Defines the onClick event for the global navigation button
+	 */
+	onClickGlobalNavigation?: (event: MouseEvent) => void;
 	/**
 	 * Defines an array of Utilities
 	 */

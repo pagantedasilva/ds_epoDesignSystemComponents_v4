@@ -1,5 +1,5 @@
-import React from 'react';
-import { Avatar, Button, Input } from '..';
+import React, { Fragment, KeyboardEvent, useState } from 'react';
+import { Avatar, Button, DropdownButton, Input } from '..';
 import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
@@ -33,14 +33,10 @@ const HeaderTitle = ({ onClickProductName, className, ...props }: any) => {
 			{...props}
 			onClick={(event: any) => onClick(event)}
 			className={`${className} ${css({
-				marginBottom: '0',
-				marginTop: '0',
+				margin: '0 var(--epods--header-menu-margin-right)',
 				fontWeight: 100,
 				fontFamily: 'var(--epods--font-base-semibold)',
-				marginLeft: 'var(--epods--header-menu-margin-right)',
 				paddingRight: '0',
-				overflow: 'hidden',
-				textOverflow: 'ellipsis',
 				whiteSpace: 'nowrap',
 			})}`}
 		></div>
@@ -101,7 +97,7 @@ const HeaderLogo = ({ onClickEpoLogo }: { onClickEpoLogo?: (event: any) => void 
 };
 
 const SearchBar = ({ onSearchType, onSearch }: any) => {
-	const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+	const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
 		if (onSearchType) {
 			onSearchType(event);
 		}
@@ -180,16 +176,35 @@ export const View = (props: IDummyProps) => {
 		rightLayout,
 		search,
 		onSearchType,
+		searchButton,
+		connectivityStatus,
+		languageSelector,
+		voiceCommand,
 		themeSwitch,
 		onThemeSwitch,
+		secondWindow,
 		keyboardShortcut,
 		onClickKeyboardShortcut,
+		settings,
+		help,
+		globalNavigation,
+		onClickSearchButton,
+		onClickConnectivityStatus,
+		onClickSecondWindow,
+		onClickHelp,
+		onClickGlobalNavigation,
 		customUtilities,
 		username,
 		onClickAvatar,
+		onClickLanguageSelector,
+		onClickSettings,
 		backgroundColor = 'var(--epods--color-bg)',
 		...rest
 	} = props;
+
+	// TODO: After defining behavior the initial state will most likely be an input (REVIEW)
+	const [dropdownLabel, setDropdownLabel] = useState('En');
+	const [event, setEvent] = useState(null);
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 			<HeaderSubContainerLeft>
@@ -212,8 +227,91 @@ export const View = (props: IDummyProps) => {
 				{customUtilities &&
 					customUtilities.map((utility, i) => {
 						const key = new Date().toDateString() + i;
-						return <React.Fragment key={key}>{utility.content}</React.Fragment>;
+						return <Fragment key={key}>{utility.content}</Fragment>;
 					})}
+				{searchButton && (
+					<UtilityComponent
+						icon="search"
+						ariaLabel="search button"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickSearchButton && onClickSearchButton(event);
+						}}
+					/>
+				)}
+				{connectivityStatus && (
+					<UtilityComponent
+						icon="cloud_off"
+						ariaLabel="connectivity status"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickConnectivityStatus && onClickConnectivityStatus(event);
+						}}
+					/>
+				)}
+				{languageSelector && (
+					<DropdownButton
+						theme="tertiary-phantom"
+						aria-label="language selector"
+						buttonClassName="h-100"
+						className="h-100 d-flex align-items-center"
+						style={{ width: '60px' }}
+						styleListContainer={{
+							width: '300px',
+						}}
+						callToClose={event}
+						onItemSelect={(item: any) => console.log('selected item', item)}
+						nestedComponent={
+							<div className="bg px-s d-flex flex-column">
+								<Button
+									className="mt-m"
+									theme="tertiary-phantom"
+									iconBefore="english_language"
+									aria-label="english language"
+									onClick={(event: any) => {
+										setDropdownLabel('En');
+										setEvent(event);
+									}}
+								>
+									English
+								</Button>
+								<Button
+									className="my-m"
+									theme="tertiary-phantom"
+									iconBefore="french_language"
+									aria-label="français language"
+									onClick={(event: any) => {
+										setDropdownLabel('Fr');
+										setEvent(event);
+									}}
+								>
+									français
+								</Button>
+								<Button
+									className="mb-m"
+									theme="tertiary-phantom"
+									iconBefore="deutsch_language"
+									aria-label="deutsch language"
+									onClick={(event: any) => {
+										setDropdownLabel('De');
+										setEvent(event);
+									}}
+								>
+									Deutsch
+								</Button>
+							</div>
+						}
+					>
+						{dropdownLabel}
+					</DropdownButton>
+				)}
+				{voiceCommand && (
+					<UtilityComponent
+						icon="mic"
+						ariaLabel="voice command"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickLanguageSelector && onClickLanguageSelector(event);
+						}}
+					/>
+				)}
 				{themeSwitch && (
 					<UtilityComponent
 						icon="wb_sunny"
@@ -224,12 +322,48 @@ export const View = (props: IDummyProps) => {
 						}}
 					/>
 				)}
+				{secondWindow && (
+					<UtilityComponent
+						icon="window_expand"
+						ariaLabel="second window"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickSecondWindow && onClickSecondWindow(event);
+						}}
+					/>
+				)}
 				{keyboardShortcut && (
 					<UtilityComponent
 						icon="keyboard"
 						ariaLabel="keyboard shortcut"
 						onUtilityClick={(event: MouseEvent) => {
 							onClickKeyboardShortcut && onClickKeyboardShortcut(event);
+						}}
+					/>
+				)}
+				{settings && (
+					<UtilityComponent
+						icon="settings"
+						ariaLabel="settings"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickSettings && onClickSettings(event);
+						}}
+					/>
+				)}
+				{help && (
+					<UtilityComponent
+						icon="help_outline"
+						ariaLabel="help"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickHelp && onClickHelp(event);
+						}}
+					/>
+				)}
+				{globalNavigation && (
+					<UtilityComponent
+						icon="apps"
+						ariaLabel="global navigation"
+						onUtilityClick={(event: MouseEvent) => {
+							onClickGlobalNavigation && onClickGlobalNavigation(event);
 						}}
 					/>
 				)}
