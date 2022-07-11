@@ -112,5 +112,6 @@ export const snackbarLinkStyle = {
 	color: 'var(--epods--color-signal-info-icon)',
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
+	fontSize: 'var(--epods--feedback-text-font-size)',
 	flexShrink: 0,
 };

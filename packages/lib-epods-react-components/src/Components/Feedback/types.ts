@@ -35,6 +35,7 @@ export interface ISharedOwnProps {
 	 */
 	displayTitleOnTooltip?: boolean;
 	noEllipsis?: boolean;
+	multiline?: boolean;
 	displayBlock?: boolean;
 	hideIcon?: boolean;
 	/**
