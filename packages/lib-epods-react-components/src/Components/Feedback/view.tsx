@@ -54,7 +54,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
-	if (contentLength > 150) {
+
+	!props.multiline || (props.multiline && !props.noEllipsis)
+
+
+	if (contentLength > 150 && (!props.multiline || (props.multiline && !props.noEllipsis))) {
 		textToShow = props.text.substring(0, limit) + '...';
 	}
 
@@ -73,13 +77,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<div className={css(snackbarBodyStyle)}>
 						<div
 							className={css(
-								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
+								props.multiline ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
 							)}
 						>
 							{!props.hideIcon && props.displayTitleOnTooltip && (
 								<StatefulTooltip
-									placement={'bottom'}
-									ignoreBoundary
+									placement={'right'}
+									/* ignoreBoundary */
 									content={props.title || automaticTitles[kind]}
 								>
 									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
@@ -90,7 +94,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
-							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
+							<div className={css(props.multiline ? {} : fluidBodyStyle)}>
 								{!props.displayTitleOnTooltip && (
 									<span className={css(snackbarTitleStyle)}>{title}</span>
 								)}

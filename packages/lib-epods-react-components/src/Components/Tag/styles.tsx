@@ -48,6 +48,8 @@ export const getDisabledTextColor = (theme: string) => {
 
 export const tagDefaultStyles = (props: IDummyProps, size: string) => {
 	const { theme } = props;
+	const _hover = props.hoverColor ? { backgroundColor: props.hoverColor } : {}
+	const _active = props.activeColor ? { backgroundColor: props.activeColor } : {}
 
 	const BG = {
 		...borderWidth('0px'),
@@ -56,6 +58,10 @@ export const tagDefaultStyles = (props: IDummyProps, size: string) => {
 			: props.customColor || backgroundColors[theme],
 		':hover': {
 			boxShadow: 'none',
+			..._hover
+		},
+		':active': {
+			..._active
 		},
 	};
 
@@ -77,7 +83,7 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 		...borderWidth('1px'),
 		...borderColor(
 			props.disabled
-				? $theme.tag.tagOutlineTextDisabledColor
+				? 'white' //$theme.tag.tagOutlineBorderDisabledColor
 				: props.customColor || $theme.tag.tagOutlineTextColor,
 		),
 		backgroundColor: props.disabled

@@ -32,6 +32,54 @@ export interface ISharedOwnProps {
 	 * Truncates the header text with ellipsis
 	 */
 	headerEllipsis?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideSeparator?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideShadow?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideBorder?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideBorderTop?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideBorderBottom?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	rounded?: 'rounded' | 'rounded-sm' | 'rounded-lg' | 'rounded-0' | 'rounded-first' | 'rounded-sm-first' | 'rounded-lg-first' | 'rounded-last' | 'rounded-sm-last' | 'rounded-lg-last' ;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	theme?: 'default' | 'neutral' | 'positive' |'negative' | 'info' | 'warning' | 'phantom';
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	chevronPlacement?: 'left' | 'right';
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	size?: 'mini' | 'compact' | 'default' | 'large';
+	/**
+	 * Set the header background color
+	 */
+	headerBackground?: string;
+	/**
+	 * Set the header background color
+	 */
+	contentBackground?: string;
+	/**
+	 * Set the header background color
+	 */
+	cardBackground?: string;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
