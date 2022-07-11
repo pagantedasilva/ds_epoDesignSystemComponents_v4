@@ -7,7 +7,7 @@ import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Checkbox } from '../../Checkbox';
 import { Input } from '../../Input';
-import { Dialog } from '../../Dialog/storybook/DialogDoc';
+import { Dialog } from '../../Dialog';
 import { DialogFooter } from '../../Dialog';
 import { useStyletron } from '../../../Themes';
 import items from './testData.json';

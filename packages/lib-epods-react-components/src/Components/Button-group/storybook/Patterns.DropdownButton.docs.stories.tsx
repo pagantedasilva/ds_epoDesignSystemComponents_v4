@@ -6,7 +6,7 @@ import { useStyletron } from '../../../Themes';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
-	title: 'Basics/Button-group/Patterns/Dropdown',
+	title: 'Basics/ButtonGroup/Patterns/Dropdown',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE

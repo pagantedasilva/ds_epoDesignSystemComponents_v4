@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 
 
 export default {
-	title: 'Drupal/Information/List/Playgrounds',
+	title: 'Information/List',
 	component: List,
 	argTypes: {
 		exampleItems: {
@@ -69,7 +69,7 @@ export const PlaygroundLite = ({
 	onItemSelect,
 	...args
 }: ISmartProps & { exampleItems: string }) => {
-	const basicItems = [{ label: 'Item one', tooltip: 'Tooltip text' }, { id: 12, label: 'Item two', disabled: true }, { id: 13, label: 'Item three' }, { id: 14, label: 'Item four' }];
+	const basicItems = [{ label: 'Item one' }, { id: 12, label: 'Item two', disabled: true }, { id: 13, label: 'Item three' }, { id: 14, label: 'Item four' }];
 	const iconItems = [
 		{ label: 'Item one', icon: 'home' },
 		{ label: 'Item two', icon: 'home' },

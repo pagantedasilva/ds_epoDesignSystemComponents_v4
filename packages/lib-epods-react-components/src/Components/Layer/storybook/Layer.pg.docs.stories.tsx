@@ -5,7 +5,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 export default {
-	title: 'Drupal/Overlays/LayerTooltip',
+	title: 'Experimental/Layer Tooltip Demo',
 	component: LayerTooltip,
 	argTypes: {
 		size: { options: ["mini", "compact", "default", "large"] },
@@ -34,7 +34,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = (args: any) => {
+export const LayerTooltipDemo = (args: any) => {
 	return (
 		<div style={{ margin: '125px auto 125px 500px' }}>
 			<LayerTooltip {...args} content={

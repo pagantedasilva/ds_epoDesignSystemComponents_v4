@@ -4,8 +4,8 @@ import { useResizeDetector, withResizeDetector } from '../ResizeDetector';
 export const Container = (props: any) => {
   const [count, setCount] = useState(0);
   const [vars, setVars] = useState({})
-  const { definition = [], refreshRate, ...rest } = props
-  const { width, height, ref } = useResizeDetector<HTMLDivElement>({ refreshRate: refreshRate || 2000, skipOnMount: true });
+  const { definition = [], refreshRate = 2000, skipOnMount = false, ...rest } = props
+  const { width, height, ref } = useResizeDetector<HTMLDivElement>({ refreshMode: 'debounce', refreshRate: refreshRate, skipOnMount: skipOnMount });
   // { refreshMode: 'debounce', refreshRate: 2000, skipOnMount: true }
 
   useEffect(() => {

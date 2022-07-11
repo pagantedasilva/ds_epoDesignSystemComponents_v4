@@ -1,0 +1,709 @@
+0 silly argv {
+0 silly argv   _: [ 'bootstrap' ],
+0 silly argv   hoist: true,
+0 silly argv   lernaVersion: '4.0.0',
+0 silly argv   '$0': 'node_modules\\lerna\\cli.js'
+0 silly argv }
+1 notice cli v4.0.0
+2 verbose rootPath C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components
+3 info versioning independent
+4 verbose hoist using globs ["**"]
+5 silly npmConfig {
+5 silly npmConfig   registry: undefined,
+5 silly npmConfig   npmClient: 'npm',
+5 silly npmConfig   npmClientArgs: [],
+5 silly npmConfig   mutex: undefined
+5 silly npmConfig }
+6 info Bootstrapping 3 packages
+7 verbose lifecycle preinstall
+8 silly lifecycle No script for "preinstall" in "@epo/epods-react-components", continuing
+9 silly lifecycle No script for "preinstall" in "@epo/epods-react-router-alpha", continuing
+10 silly lifecycle No script for "preinstall" in "@epo/epods-react-storybook", continuing
+11 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-a11y@6.5.9, which differs from the hoisted @storybook/addon-a11y@6.1.0.
+12 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-docs@6.5.9, which differs from the hoisted @storybook/addon-docs@6.1.0.
+13 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-essentials@6.5.9, which differs from the hoisted @storybook/addon-essentials@6.1.0.
+14 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-links@6.5.9, which differs from the hoisted @storybook/addon-links@6.1.0.
+15 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-storyshots@6.5.9, which differs from the hoisted @storybook/addon-storyshots@6.1.0.
+16 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-storysource@6.5.9, which differs from the hoisted @storybook/addon-storysource@6.1.0.
+17 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addon-viewport@6.5.9, which differs from the hoisted @storybook/addon-viewport@6.1.0.
+18 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/addons@6.5.9, which differs from the hoisted @storybook/addons@6.1.21.
+19 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/react@6.5.9, which differs from the hoisted @storybook/react@6.1.0.
+20 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on @storybook/theming@6.5.9, which differs from the hoisted @storybook/theming@6.1.0.
+21 warn EHOIST_PKG_VERSION "@epo/epods-react-components" package depends on storybook-dark-mode@^1.1.0, which differs from the hoisted storybook-dark-mode@^1.0.8.
+22 silly hasDependencyInstalled epo_ds-ui_libs @babel/core
+23 silly hasDependencyInstalled epo_ds-ui_libs @rollup/plugin-commonjs
+24 silly hasDependencyInstalled epo_ds-ui_libs @rollup/plugin-json
+25 silly hasDependencyInstalled epo_ds-ui_libs @testing-library/jest-dom
+26 silly hasDependencyInstalled epo_ds-ui_libs @testing-library/react
+27 silly hasDependencyInstalled epo_ds-ui_libs @testing-library/user-event
+28 silly hasDependencyInstalled epo_ds-ui_libs @types/classnames
+29 silly hasDependencyInstalled epo_ds-ui_libs @types/enzyme
+30 silly hasDependencyInstalled epo_ds-ui_libs @types/enzyme-adapter-react-16
+31 silly hasDependencyInstalled epo_ds-ui_libs @types/jest
+32 silly hasDependencyInstalled epo_ds-ui_libs @types/jest-axe
+33 silly hasDependencyInstalled epo_ds-ui_libs @types/lodash
+34 silly hasDependencyInstalled epo_ds-ui_libs @types/node
+35 silly hasDependencyInstalled epo_ds-ui_libs @types/object-assign
+36 silly hasDependencyInstalled epo_ds-ui_libs @types/react
+37 silly hasDependencyInstalled epo_ds-ui_libs @types/react-dom
+38 silly hasDependencyInstalled epo_ds-ui_libs @types/react-router-dom
+39 silly hasDependencyInstalled epo_ds-ui_libs @typescript-eslint/eslint-plugin
+40 silly hasDependencyInstalled epo_ds-ui_libs @typescript-eslint/parser
+41 silly hasDependencyInstalled epo_ds-ui_libs @wojtekmaj/enzyme-adapter-react-17
+42 silly hasDependencyInstalled epo_ds-ui_libs @yelo/rollup-node-external
+43 silly hasDependencyInstalled epo_ds-ui_libs awesome-typescript-loader
+44 silly hasDependencyInstalled epo_ds-ui_libs axe-core
+45 silly hasDependencyInstalled epo_ds-ui_libs babel-loader
+46 silly hasDependencyInstalled epo_ds-ui_libs babel-preset-react-app
+47 silly hasDependencyInstalled epo_ds-ui_libs backstopjs
+48 silly hasDependencyInstalled epo_ds-ui_libs concurrently
+49 silly hasDependencyInstalled epo_ds-ui_libs cypress
+50 silly hasDependencyInstalled epo_ds-ui_libs cypress-axe
+51 silly hasDependencyInstalled epo_ds-ui_libs enzyme
+52 silly hasDependencyInstalled epo_ds-ui_libs enzyme-to-json
+53 silly hasDependencyInstalled epo_ds-ui_libs eslint
+54 silly hasDependencyInstalled epo_ds-ui_libs eslint-config-prettier
+55 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-jest
+56 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-jest-formatting
+57 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-jsx-a11y
+58 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-prettier
+59 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-react
+60 silly hasDependencyInstalled epo_ds-ui_libs eslint-plugin-react-hooks
+61 silly hasDependencyInstalled epo_ds-ui_libs event-emiter
+62 silly hasDependencyInstalled epo_ds-ui_libs http-server
+63 silly hasDependencyInstalled epo_ds-ui_libs husky
+64 silly hasDependencyInstalled epo_ds-ui_libs identity-obj-proxy
+65 silly hasDependencyInstalled epo_ds-ui_libs jest
+66 silly hasDependencyInstalled epo_ds-ui_libs jest-axe
+67 silly hasDependencyInstalled epo_ds-ui_libs jest-enzyme
+68 silly hasDependencyInstalled epo_ds-ui_libs jest-html-reporter
+69 silly hasDependencyInstalled epo_ds-ui_libs lerna
+70 silly hasDependencyInstalled epo_ds-ui_libs lodash
+71 silly hasDependencyInstalled epo_ds-ui_libs node-sass
+72 silly hasDependencyInstalled epo_ds-ui_libs postcss-import
+73 silly hasDependencyInstalled epo_ds-ui_libs postcss-preset-env
+74 silly hasDependencyInstalled epo_ds-ui_libs postcss-url
+75 silly hasDependencyInstalled epo_ds-ui_libs prettier
+76 silly hasDependencyInstalled epo_ds-ui_libs react
+77 silly hasDependencyInstalled epo_ds-ui_libs react-docgen
+78 silly hasDependencyInstalled epo_ds-ui_libs react-docgen-annotation-resolver
+79 silly hasDependencyInstalled epo_ds-ui_libs react-dom
+80 silly hasDependencyInstalled epo_ds-ui_libs resolve-url-loader
+81 silly hasDependencyInstalled epo_ds-ui_libs rollup
+82 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-clear
+83 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-commonjs
+84 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-copy
+85 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-delete
+86 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-generate-package-json
+87 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-node-builtins
+88 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-node-globals
+89 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-node-resolve
+90 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-peer-deps-external
+91 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-postcss
+92 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-scss
+93 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-typescript-paths
+94 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-typescript2
+95 silly hasDependencyInstalled epo_ds-ui_libs sass-loader
+96 silly hasDependencyInstalled epo_ds-ui_libs stylelint
+97 silly hasDependencyInstalled epo_ds-ui_libs stylelint-config-recommended
+98 silly hasDependencyInstalled epo_ds-ui_libs stylelint-scss
+99 silly hasDependencyInstalled epo_ds-ui_libs styletron-engine-atomic
+100 silly hasDependencyInstalled epo_ds-ui_libs ts-jest
+101 silly hasDependencyInstalled epo_ds-ui_libs typescript
+102 silly hasDependencyInstalled epo_ds-ui_libs webpack-bundle-analyzer
+103 silly hasDependencyInstalled epo_ds-ui_libs all
+104 silly hasDependencyInstalled epo_ds-ui_libs react-use-uuid
+105 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-modulepreload
+106 silly hasDependencyInstalled epo_ds-ui_libs yarn
+107 silly hasDependencyInstalled epo_ds-ui_libs @babel/preset-env
+108 silly hasDependencyInstalled epo_ds-ui_libs @babel/preset-react
+109 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-a11y
+110 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-docs
+111 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-essentials
+112 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-links
+113 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-storyshots
+114 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-storysource
+115 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-viewport
+116 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addon-queryparams
+117 silly hasDependencyInstalled epo_ds-ui_libs @storybook/addons
+118 silly hasDependencyInstalled epo_ds-ui_libs @storybook/react
+119 silly hasDependencyInstalled epo_ds-ui_libs @storybook/theming
+120 silly hasDependencyInstalled epo_ds-ui_libs @types/react-color
+121 silly hasDependencyInstalled epo_ds-ui_libs @types/react-speech-recognition
+122 silly hasDependencyInstalled epo_ds-ui_libs @types/react-table
+123 silly hasDependencyInstalled epo_ds-ui_libs @types/react-test-renderer
+124 silly hasDependencyInstalled epo_ds-ui_libs @types/storybook__react
+125 silly hasDependencyInstalled epo_ds-ui_libs @types/styletron-engine-atomic
+126 silly hasDependencyInstalled epo_ds-ui_libs @types/styletron-react
+127 silly hasDependencyInstalled epo_ds-ui_libs @types/styletron-standard
+128 silly hasDependencyInstalled epo_ds-ui_libs @types/testing-library__jest-dom
+129 silly hasDependencyInstalled epo_ds-ui_libs @whitespace/storybook-addon-html
+130 silly hasDependencyInstalled epo_ds-ui_libs chromatic
+131 silly hasDependencyInstalled epo_ds-ui_libs flexlayout-react
+132 silly hasDependencyInstalled epo_ds-ui_libs jest-cucumber
+133 silly hasDependencyInstalled epo_ds-ui_libs react-scripts
+134 silly hasDependencyInstalled epo_ds-ui_libs react-test-renderer
+135 silly hasDependencyInstalled epo_ds-ui_libs rollup-plugin-sass
+136 silly hasDependencyInstalled epo_ds-ui_libs storybook-addon-themes
+137 silly hasDependencyInstalled epo_ds-ui_libs storybook-dark-mode
+138 silly hasDependencyInstalled epo_ds-ui_libs styletron-react
+139 silly hasDependencyInstalled epo_ds-ui_libs true-case-path
+140 silly hasDependencyInstalled epo_ds-ui_libs @fontsource/open-sans
+141 silly hasDependencyInstalled epo_ds-ui_libs @fontsource/source-sans-pro
+142 silly hasDependencyInstalled epo_ds-ui_libs @react-aria/focus
+143 silly hasDependencyInstalled epo_ds-ui_libs baseui
+144 silly hasDependencyInstalled epo_ds-ui_libs element-is-visible
+145 silly hasDependencyInstalled epo_ds-ui_libs fuse.js
+146 silly hasDependencyInstalled epo_ds-ui_libs keycode
+147 silly hasDependencyInstalled epo_ds-ui_libs nanoid
+148 silly hasDependencyInstalled epo_ds-ui_libs primeicons
+149 silly hasDependencyInstalled epo_ds-ui_libs primereact
+150 silly hasDependencyInstalled epo_ds-ui_libs react-color
+151 silly hasDependencyInstalled epo_ds-ui_libs react-draggable
+152 silly hasDependencyInstalled epo_ds-ui_libs react-highlight-words
+153 silly hasDependencyInstalled epo_ds-ui_libs react-hotkeys-hook
+154 silly hasDependencyInstalled epo_ds-ui_libs react-resize-detector
+155 silly hasDependencyInstalled epo_ds-ui_libs react-speech-recognition
+156 silly hasDependencyInstalled epo_ds-ui_libs react-table
+157 silly hasDependencyInstalled epo_ds-ui_libs react-to-print
+158 silly hasDependencyInstalled epo_ds-ui_libs react-transition-group
+159 silly hasDependencyInstalled epo_ds-ui_libs react-children-utilities
+160 silly hasDependencyInstalled epo_ds-ui_libs react-router-dom
+161 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-a11y
+162 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-docs
+163 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-essentials
+164 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-links
+165 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-storyshots
+166 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-storysource
+167 silly hasDependencyInstalled @epo/epods-react-components @storybook/addon-viewport
+168 silly hasDependencyInstalled @epo/epods-react-components @storybook/addons
+169 silly hasDependencyInstalled @epo/epods-react-components @storybook/react
+170 silly hasDependencyInstalled @epo/epods-react-components @storybook/theming
+171 silly hasDependencyInstalled @epo/epods-react-components storybook-dark-mode
+172 silly root dependencies {}
+173 silly leaf dependencies {}
+174 info Installing external dependencies
+175 verbose actions 3 actions, concurrency 4
+176 info hoist Installing hoisted dependencies into root
+177 silly npmInstallDependencies epo_ds-ui_libs [
+177 silly npmInstallDependencies   '@babel/core@^7.11.5',
+177 silly npmInstallDependencies   '@rollup/plugin-commonjs@17.0.0',
+177 silly npmInstallDependencies   '@rollup/plugin-json@4.1.0',
+177 silly npmInstallDependencies   '@testing-library/jest-dom@5.16.1',
+177 silly npmInstallDependencies   '@testing-library/react@12.1.2',
+177 silly npmInstallDependencies   '@testing-library/user-event@13.5.0',
+177 silly npmInstallDependencies   '@types/classnames@^2.2.11',
+177 silly npmInstallDependencies   '@types/enzyme@3.10.3',
+177 silly npmInstallDependencies   '@types/enzyme-adapter-react-16@1.0.5',
+177 silly npmInstallDependencies   '@types/jest@24.0.25',
+177 silly npmInstallDependencies   '@types/jest-axe@3.5.1',
+177 silly npmInstallDependencies   '@types/lodash@4.14.172',
+177 silly npmInstallDependencies   '@types/node@12.12.22',
+177 silly npmInstallDependencies   '@types/object-assign@4.0.30',
+177 silly npmInstallDependencies   '@types/react@17.0.2',
+177 silly npmInstallDependencies   '@types/react-dom@17.0.2',
+177 silly npmInstallDependencies   '@types/react-router-dom@5.1.4',
+177 silly npmInstallDependencies   '@typescript-eslint/eslint-plugin@2.9.0',
+177 silly npmInstallDependencies   '@typescript-eslint/parser@2.9.0',
+177 silly npmInstallDependencies   '@wojtekmaj/enzyme-adapter-react-17@^0.6.6',
+177 silly npmInstallDependencies   '@yelo/rollup-node-external@1.0.1',
+177 silly npmInstallDependencies   'awesome-typescript-loader@5.2.1',
+177 silly npmInstallDependencies   'axe-core@4.2.0',
+177 silly npmInstallDependencies   'babel-loader@8.1.0',
+177 silly npmInstallDependencies   'babel-preset-react-app@9.1.2',
+177 silly npmInstallDependencies   'backstopjs@5.3.2',
+177 silly npmInstallDependencies   'concurrently@^6.2.1',
+177 silly npmInstallDependencies   'cypress@6.9.1',
+177 silly npmInstallDependencies   'cypress-axe@0.12.2',
+177 silly npmInstallDependencies   'enzyme@3.10.0',
+177 silly npmInstallDependencies   'enzyme-to-json@3.4.3',
+177 silly npmInstallDependencies   'eslint@6.7.1',
+177 silly npmInstallDependencies   'eslint-config-prettier@6.7.0',
+177 silly npmInstallDependencies   'eslint-plugin-jest@23.0.5',
+177 silly npmInstallDependencies   'eslint-plugin-jest-formatting@1.2.0',
+177 silly npmInstallDependencies   'eslint-plugin-jsx-a11y@6.2.3',
+177 silly npmInstallDependencies   'eslint-plugin-prettier@3.1.1',
+177 silly npmInstallDependencies   'eslint-plugin-react@7.16.0',
+177 silly npmInstallDependencies   'eslint-plugin-react-hooks@2.3.0',
+177 silly npmInstallDependencies   'event-emiter@1.0.1',
+177 silly npmInstallDependencies   'http-server@0.12.3',
+177 silly npmInstallDependencies   'husky@3.1.0',
+177 silly npmInstallDependencies   'identity-obj-proxy@3.0.0',
+177 silly npmInstallDependencies   'jest@27.0.1',
+177 silly npmInstallDependencies   'jest-axe@4.1.0',
+177 silly npmInstallDependencies   'jest-enzyme@7.1.2',
+177 silly npmInstallDependencies   'jest-html-reporter@3.4.2',
+177 silly npmInstallDependencies   'lerna@4.0.0',
+177 silly npmInstallDependencies   'lodash@4.17.21',
+177 silly npmInstallDependencies   'node-sass@^4.0.0',
+177 silly npmInstallDependencies   'postcss-import@12.0.1',
+177 silly npmInstallDependencies   'postcss-preset-env@6.7.0',
+177 silly npmInstallDependencies   'postcss-url@8.0.0',
+177 silly npmInstallDependencies   'prettier@1.19.1',
+177 silly npmInstallDependencies   'react@17.0.2',
+177 silly npmInstallDependencies   'react-docgen@5.3.0',
+177 silly npmInstallDependencies   'react-docgen-annotation-resolver@2.0.0',
+177 silly npmInstallDependencies   'react-dom@17.0.2',
+177 silly npmInstallDependencies   'resolve-url-loader@^4.0.0',
+177 silly npmInstallDependencies   'rollup@2.34.2',
+177 silly npmInstallDependencies   'rollup-plugin-clear@2.0.7',
+177 silly npmInstallDependencies   'rollup-plugin-commonjs@10.1.0',
+177 silly npmInstallDependencies   'rollup-plugin-copy@3.3.0',
+177 silly npmInstallDependencies   'rollup-plugin-delete@1.1.0',
+177 silly npmInstallDependencies   'rollup-plugin-generate-package-json@3.2.0',
+177 silly npmInstallDependencies   'rollup-plugin-node-builtins@2.1.2',
+177 silly npmInstallDependencies   'rollup-plugin-node-globals@1.4.0',
+177 silly npmInstallDependencies   'rollup-plugin-node-resolve@5.2.0',
+177 silly npmInstallDependencies   'rollup-plugin-peer-deps-external@2.2.4',
+177 silly npmInstallDependencies   'rollup-plugin-postcss@2.0.3',
+177 silly npmInstallDependencies   'rollup-plugin-scss@3.0.0',
+177 silly npmInstallDependencies   'rollup-plugin-typescript-paths@1.2.0',
+177 silly npmInstallDependencies   'rollup-plugin-typescript2@0.27.0',
+177 silly npmInstallDependencies   'sass-loader@10.0.0',
+177 silly npmInstallDependencies   'stylelint@^13.13.1',
+177 silly npmInstallDependencies   'stylelint-config-recommended@3.0.0',
+177 silly npmInstallDependencies   'stylelint-scss@^3.13.0',
+177 silly npmInstallDependencies   'styletron-engine-atomic@1.4.8',
+177 silly npmInstallDependencies   'ts-jest@27.0.1',
+177 silly npmInstallDependencies   'typescript@^3.7.5',
+177 silly npmInstallDependencies   'webpack-bundle-analyzer@4.1.0',
+177 silly npmInstallDependencies   'all@0.0.0',
+177 silly npmInstallDependencies   'react-use-uuid@2.0.1',
+177 silly npmInstallDependencies   'rollup-plugin-modulepreload@1.2.2',
+177 silly npmInstallDependencies   'yarn@1.22.10',
+177 silly npmInstallDependencies   '@babel/preset-env@7.13.15',
+177 silly npmInstallDependencies   '@babel/preset-react@7.13.13',
+177 silly npmInstallDependencies   '@storybook/addon-a11y@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-docs@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-essentials@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-links@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-storyshots@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-storysource@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-viewport@6.1.0',
+177 silly npmInstallDependencies   '@storybook/addon-queryparams@6.2.9',
+177 silly npmInstallDependencies   '@storybook/addons@6.1.21',
+177 silly npmInstallDependencies   '@storybook/react@6.1.0',
+177 silly npmInstallDependencies   '@storybook/theming@6.1.0',
+177 silly npmInstallDependencies   '@types/react-color@^3.0.6',
+177 silly npmInstallDependencies   '@types/react-speech-recognition@3.6.1',
+177 silly npmInstallDependencies   ... 39 more items
+177 silly npmInstallDependencies ]
+178 silly npmInstallDependencies backup C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\package.json
+179 info hoist Pruning hoisted dependencies
+180 silly prune [
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@babel\\core',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@babel\\core',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@rollup\\plugin-commonjs',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@rollup\\plugin-commonjs',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@rollup\\plugin-json',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@rollup\\plugin-json',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@testing-library\\jest-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@testing-library\\jest-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@testing-library\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@testing-library\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@testing-library\\user-event',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@testing-library\\user-event',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\jest',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\jest',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\node',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\node',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\awesome-typescript-loader',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\awesome-typescript-loader',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\babel-loader',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\babel-loader',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\node-sass',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\node-sass',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\react-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\react-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-clear',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-commonjs',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-copy',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-delete',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-generate-package-json',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-node-builtins',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-node-globals',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-node-resolve',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-peer-deps-external',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-postcss',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-scss',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-typescript-paths',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-typescript2',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\styletron-engine-atomic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\styletron-engine-atomic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\ts-jest',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\ts-jest',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\typescript',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\typescript',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\react-use-uuid',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\react-use-uuid',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@babel\\preset-env',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@babel\\preset-env',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@babel\\preset-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@babel\\preset-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-a11y',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-docs',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-essentials',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-links',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-storyshots',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-storysource',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addon-viewport',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@storybook\\addon-queryparams',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\addons',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@storybook\\theming',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react-color',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react-color',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react-speech-recognition',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react-speech-recognition',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react-table',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react-table',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\react-test-renderer',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\react-test-renderer',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\storybook__react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\storybook__react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\styletron-engine-atomic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\styletron-engine-atomic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\styletron-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\styletron-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\styletron-standard',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\styletron-standard',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@types\\testing-library__jest-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@types\\testing-library__jest-dom',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\@whitespace\\storybook-addon-html',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\@whitespace\\storybook-addon-html',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\chromatic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\chromatic',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\flexlayout-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\flexlayout-react',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\jest-cucumber',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\jest-cucumber',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\react-scripts',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\react-scripts',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\react-test-renderer',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\react-test-renderer',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\rollup-plugin-sass',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-components\\node_modules\\storybook-addon-themes',
+180 silly prune   'C:\\Dev\\TESTING MERGE DEVELOP\\MERGES TMP\\epo-designsystem-components\\packages\\lib-epods-react-storybook\\node_modules\\storybook-addon-themes',
+180 silly prune   ... 42 more items
+180 silly prune ]
+181 silly npmInstallDependencies @epo/epods-react-components [
+181 silly npmInstallDependencies   '@storybook/addon-a11y@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-docs@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-essentials@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-links@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-storyshots@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-storysource@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addon-viewport@6.5.9',
+181 silly npmInstallDependencies   '@storybook/addons@6.5.9',
+181 silly npmInstallDependencies   '@storybook/react@6.5.9',
+181 silly npmInstallDependencies   '@storybook/theming@6.5.9',
+181 silly npmInstallDependencies   'storybook-dark-mode@^1.1.0'
+181 silly npmInstallDependencies ]
+182 silly npmInstallDependencies backup C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\package.json
+183 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@babel\core
+184 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@babel\core
+185 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-commonjs
+186 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@rollup\plugin-commonjs
+187 silly npmInstallDependencies writing tempJson {
+187 silly npmInstallDependencies   name: 'epo_ds-ui_libs',
+187 silly npmInstallDependencies   version: '3.0.26',
+187 silly npmInstallDependencies   description: 'UI Libs for EPO Design Systems',
+187 silly npmInstallDependencies   author: 'Manuel Calvo Catalán <manuel.calvo.catalan@everis.com>',
+187 silly npmInstallDependencies   main: 'index.js',
+187 silly npmInstallDependencies   private: true,
+187 silly npmInstallDependencies   repository: {
+187 silly npmInstallDependencies     type: 'git',
+187 silly npmInstallDependencies     url: 'https://bitbucket-p.internal.epo.org/projects/COMMON/repos/epo-designsystem-components'
+187 silly npmInstallDependencies   },
+187 silly npmInstallDependencies   license: 'ISC',
+187 silly npmInstallDependencies   devDependencies: {
+187 silly npmInstallDependencies     '@babel/core': '^7.11.5',
+187 silly npmInstallDependencies     '@rollup/plugin-commonjs': '17.0.0',
+187 silly npmInstallDependencies     '@rollup/plugin-json': '4.1.0',
+187 silly npmInstallDependencies     '@testing-library/jest-dom': '5.16.1',
+187 silly npmInstallDependencies     '@testing-library/react': '12.1.2',
+187 silly npmInstallDependencies     '@testing-library/user-event': '13.5.0',
+187 silly npmInstallDependencies     '@types/classnames': '^2.2.11',
+187 silly npmInstallDependencies     '@types/enzyme': '3.10.3',
+187 silly npmInstallDependencies     '@types/enzyme-adapter-react-16': '1.0.5',
+187 silly npmInstallDependencies     '@types/jest': '24.0.25',
+187 silly npmInstallDependencies     '@types/jest-axe': '3.5.1',
+187 silly npmInstallDependencies     '@types/node': '12.12.22',
+187 silly npmInstallDependencies     '@types/object-assign': '4.0.30',
+187 silly npmInstallDependencies     '@types/react': '17.0.2',
+187 silly npmInstallDependencies     '@types/react-dom': '17.0.2',
+187 silly npmInstallDependencies     '@types/react-router-dom': '5.1.4',
+187 silly npmInstallDependencies     '@typescript-eslint/eslint-plugin': '2.9.0',
+187 silly npmInstallDependencies     '@typescript-eslint/parser': '2.9.0',
+187 silly npmInstallDependencies     '@wojtekmaj/enzyme-adapter-react-17': '^0.6.6',
+187 silly npmInstallDependencies     '@yelo/rollup-node-external': '1.0.1',
+187 silly npmInstallDependencies     'awesome-typescript-loader': '5.2.1',
+187 silly npmInstallDependencies     'axe-core': '4.2.0',
+187 silly npmInstallDependencies     'babel-loader': '8.1.0',
+187 silly npmInstallDependencies     'babel-preset-react-app': '9.1.2',
+187 silly npmInstallDependencies     backstopjs: '5.3.2',
+187 silly npmInstallDependencies     concurrently: '^6.2.1',
+187 silly npmInstallDependencies     cypress: '6.9.1',
+187 silly npmInstallDependencies     'cypress-axe': '0.12.2',
+187 silly npmInstallDependencies     enzyme: '3.10.0',
+187 silly npmInstallDependencies     'enzyme-to-json': '3.4.3',
+187 silly npmInstallDependencies     eslint: '6.7.1',
+187 silly npmInstallDependencies     'eslint-config-prettier': '6.7.0',
+187 silly npmInstallDependencies     'eslint-plugin-jest': '23.0.5',
+187 silly npmInstallDependencies     'eslint-plugin-jest-formatting': '1.2.0',
+187 silly npmInstallDependencies     'eslint-plugin-jsx-a11y': '6.2.3',
+187 silly npmInstallDependencies     'eslint-plugin-prettier': '3.1.1',
+187 silly npmInstallDependencies     'eslint-plugin-react': '7.16.0',
+187 silly npmInstallDependencies     'eslint-plugin-react-hooks': '2.3.0',
+187 silly npmInstallDependencies     'event-emiter': '1.0.1',
+187 silly npmInstallDependencies     'http-server': '0.12.3',
+187 silly npmInstallDependencies     husky: '3.1.0',
+187 silly npmInstallDependencies     'identity-obj-proxy': '3.0.0',
+187 silly npmInstallDependencies     jest: '27.0.1',
+187 silly npmInstallDependencies     'jest-axe': '4.1.0',
+187 silly npmInstallDependencies     'jest-enzyme': '7.1.2',
+187 silly npmInstallDependencies     'jest-html-reporter': '3.4.2',
+187 silly npmInstallDependencies     lerna: '4.0.0',
+187 silly npmInstallDependencies     lodash: '4.17.21',
+187 silly npmInstallDependencies     'node-sass': '^4.0.0',
+187 silly npmInstallDependencies     'postcss-import': '12.0.1',
+187 silly npmInstallDependencies     'postcss-preset-env': '6.7.0',
+187 silly npmInstallDependencies     'postcss-url': '8.0.0',
+187 silly npmInstallDependencies     prettier: '1.19.1',
+187 silly npmInstallDependencies     react: '17.0.2',
+187 silly npmInstallDependencies     'react-docgen': '5.3.0',
+187 silly npmInstallDependencies     'react-docgen-annotation-resolver': '2.0.0',
+187 silly npmInstallDependencies     'react-dom': '17.0.2',
+187 silly npmInstallDependencies     'resolve-url-loader': '^4.0.0',
+187 silly npmInstallDependencies     rollup: '2.34.2',
+187 silly npmInstallDependencies     'rollup-plugin-clear': '2.0.7',
+187 silly npmInstallDependencies     'rollup-plugin-commonjs': '10.1.0',
+187 silly npmInstallDependencies     'rollup-plugin-copy': '3.3.0',
+187 silly npmInstallDependencies     'rollup-plugin-delete': '1.1.0',
+187 silly npmInstallDependencies     'rollup-plugin-generate-package-json': '3.2.0',
+187 silly npmInstallDependencies     'rollup-plugin-node-builtins': '2.1.2',
+187 silly npmInstallDependencies     'rollup-plugin-node-globals': '1.4.0',
+187 silly npmInstallDependencies     'rollup-plugin-node-resolve': '5.2.0',
+187 silly npmInstallDependencies     'rollup-plugin-peer-deps-external': '2.2.4',
+187 silly npmInstallDependencies     'rollup-plugin-postcss': '2.0.3',
+187 silly npmInstallDependencies     'rollup-plugin-scss': '3.0.0',
+187 silly npmInstallDependencies     'rollup-plugin-typescript-paths': '1.2.0',
+187 silly npmInstallDependencies     'rollup-plugin-typescript2': '0.27.0',
+187 silly npmInstallDependencies     'sass-loader': '10.0.0',
+187 silly npmInstallDependencies     stylelint: '^13.13.1',
+187 silly npmInstallDependencies     'stylelint-config-recommended': '3.0.0',
+187 silly npmInstallDependencies     'stylelint-scss': '^3.13.0',
+187 silly npmInstallDependencies     'styletron-engine-atomic': '1.4.8',
+187 silly npmInstallDependencies     'ts-jest': '27.0.1',
+187 silly npmInstallDependencies     typescript: '^3.7.5',
+187 silly npmInstallDependencies     'webpack-bundle-analyzer': '4.1.0'
+187 silly npmInstallDependencies   },
+187 silly npmInstallDependencies   dependencies: {
+187 silly npmInstallDependencies     '@types/lodash': '4.14.172',
+187 silly npmInstallDependencies     all: '0.0.0',
+187 silly npmInstallDependencies     'react-use-uuid': '2.0.1',
+187 silly npmInstallDependencies     'rollup-plugin-modulepreload': '1.2.2',
+187 silly npmInstallDependencies     yarn: '1.22.10',
+187 silly npmInstallDependencies     '@babel/preset-env': '7.13.15',
+187 silly npmInstallDependencies     '@babel/preset-react': '7.13.13',
+187 silly npmInstallDependencies     '@storybook/addon-a11y': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-docs': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-essentials': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-links': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-storyshots': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-storysource': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-viewport': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/addon-queryparams': '6.2.9',
+187 silly npmInstallDependencies     '@storybook/addons': '6.1.21',
+187 silly npmInstallDependencies     '@storybook/react': '6.1.0',
+187 silly npmInstallDependencies     '@storybook/theming': '6.1.0',
+187 silly npmInstallDependencies     '@types/react-color': '^3.0.6',
+187 silly npmInstallDependencies     '@types/react-speech-recognition': '3.6.1',
+187 silly npmInstallDependencies     '@types/react-table': '7.0.29',
+187 silly npmInstallDependencies     '@types/react-test-renderer': '17.0.1',
+187 silly npmInstallDependencies     '@types/storybook__react': '*',
+187 silly npmInstallDependencies     '@types/styletron-engine-atomic': '1.1.1',
+187 silly npmInstallDependencies     '@types/styletron-react': '5.0.2',
+187 silly npmInstallDependencies     '@types/styletron-standard': '*',
+187 silly npmInstallDependencies     '@types/testing-library__jest-dom': '5.9.5',
+187 silly npmInstallDependencies     '@whitespace/storybook-addon-html': '5.0.0',
+187 silly npmInstallDependencies     chromatic: '5.6.2',
+187 silly npmInstallDependencies     'flexlayout-react': '0.5.8',
+187 silly npmInstallDependencies     'jest-cucumber': '3.0.1',
+187 silly npmInstallDependencies     'react-scripts': '3.4.1',
+187 silly npmInstallDependencies     'react-test-renderer': '17.0.2',
+187 silly npmInstallDependencies     'rollup-plugin-sass': '1.2.2',
+187 silly npmInstallDependencies     'storybook-addon-themes': '^6.1.0',
+187 silly npmInstallDependencies     'storybook-dark-mode': '^1.0.8',
+187 silly npmInstallDependencies     'styletron-react': '6.0.2',
+187 silly npmInstallDependencies     'true-case-path': '*',
+187 silly npmInstallDependencies     '@fontsource/open-sans': '4.5.0',
+187 silly npmInstallDependencies     '@fontsource/source-sans-pro': '4.5.0',
+187 silly npmInstallDependencies     '@react-aria/focus': '3.3.0',
+187 silly npmInstallDependencies     baseui: '10.3.0',
+187 silly npmInstallDependencies     'element-is-visible': '1.0.0',
+187 silly npmInstallDependencies     'fuse.js': '6.4.6',
+187 silly npmInstallDependencies     keycode: '2.2.0',
+187 silly npmInstallDependencies     nanoid: '3.1.23',
+187 silly npmInstallDependencies     primeicons: '4.0.0',
+187 silly npmInstallDependencies     primereact: '6.6.0',
+187 silly npmInstallDependencies     'react-color': '2.19.3',
+187 silly npmInstallDependencies     'react-draggable': '4.4.3',
+187 silly npmInstallDependencies     'react-highlight-words': '0.17.0',
+187 silly npmInstallDependencies     'react-hotkeys-hook': '3.3.2',
+187 silly npmInstallDependencies     'react-resize-detector': '^7.0.0',
+187 silly npmInstallDependencies     'react-speech-recognition': '3.8.2',
+187 silly npmInstallDependencies     'react-table': '7.6.3',
+187 silly npmInstallDependencies     'react-to-print': '2.12.6',
+187 silly npmInstallDependencies     'react-transition-group': '^4.4.2',
+187 silly npmInstallDependencies     'react-children-utilities': '2.7.0',
+187 silly npmInstallDependencies     'react-router-dom': '5.1.2'
+187 silly npmInstallDependencies   },
+187 silly npmInstallDependencies   husky: { hooks: {} }
+187 silly npmInstallDependencies }
+188 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@babel\core
+189 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-json
+190 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@rollup\plugin-commonjs
+191 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@rollup\plugin-json
+192 silly npmInstallDependencies writing tempJson {
+192 silly npmInstallDependencies   name: '@epo/epods-react-components',
+192 silly npmInstallDependencies   version: '3.0.26',
+192 silly npmInstallDependencies   private: false,
+192 silly npmInstallDependencies   main: 'lib/index.js',
+192 silly npmInstallDependencies   files: [ 'lib' ],
+192 silly npmInstallDependencies   browser: { 'index.js': 'lib/index.js' },
+192 silly npmInstallDependencies   types: 'lib/index.d.ts',
+192 silly npmInstallDependencies   dependencies: {},
+192 silly npmInstallDependencies   peerDependencies: {
+192 silly npmInstallDependencies     react: '>= 16.8.0 < 18',
+192 silly npmInstallDependencies     'react-dom': '>= 16.8.0 < 18',
+192 silly npmInstallDependencies     'styletron-engine-atomic': '1.4.8',
+192 silly npmInstallDependencies     'styletron-react': '6.0.2'
+192 silly npmInstallDependencies   },
+192 silly npmInstallDependencies   eslintConfig: { extends: 'react-app' },
+192 silly npmInstallDependencies   browserslist: {
+192 silly npmInstallDependencies     production: [ '>0.2%', 'not dead', 'not op_mini all' ],
+192 silly npmInstallDependencies     development: [
+192 silly npmInstallDependencies       'last 1 chrome version',
+192 silly npmInstallDependencies       'last 1 firefox version',
+192 silly npmInstallDependencies       'last 1 safari version'
+192 silly npmInstallDependencies     ]
+192 silly npmInstallDependencies   },
+192 silly npmInstallDependencies   devDependencies: {
+192 silly npmInstallDependencies     '@storybook/addon-a11y': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-docs': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-essentials': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-links': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-storyshots': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-storysource': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addon-viewport': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/addons': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/react': '6.5.9',
+192 silly npmInstallDependencies     '@storybook/theming': '6.5.9',
+192 silly npmInstallDependencies     'storybook-dark-mode': '^1.1.0'
+192 silly npmInstallDependencies   }
+192 silly npmInstallDependencies }
+193 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@rollup\plugin-json
+194 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\jest-dom
+195 silly getNpmExecOpts C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components undefined
+196 silly npmInstall [ 'npm', [ 'install', '--global-style' ] ]
+197 silly getNpmExecOpts C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components undefined
+198 silly npmInstall [ 'npm', [ 'install' ] ]
+199 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-commonjs
+200 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-commonjs
+201 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\jest-dom
+202 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@babel\core
+203 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@babel\core
+204 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\react
+205 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\jest-dom
+206 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\react
+207 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\react
+208 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\user-event
+209 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-json
+210 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@rollup\plugin-json
+211 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\user-event
+212 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\jest-dom
+213 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\jest-dom
+214 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\jest
+215 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@testing-library\user-event
+216 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\jest
+217 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\jest
+218 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\node
+219 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\react
+220 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\react
+221 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\node
+222 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\node
+223 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react
+224 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\node
+225 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\node
+226 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\react
+227 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\react
+228 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react-dom
+229 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\user-event
+230 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@testing-library\user-event
+231 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\react-dom
+232 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\@types\react-dom
+233 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\awesome-typescript-loader
+234 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\jest
+235 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\jest
+236 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\awesome-typescript-loader
+237 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\awesome-typescript-loader
+238 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\babel-loader
+239 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react
+240 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react
+241 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\babel-loader
+242 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\babel-loader
+243 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\node-sass
+244 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react-dom
+245 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\@types\react-dom
+246 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\node-sass
+247 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\node-sass
+248 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react
+249 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\awesome-typescript-loader
+250 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\awesome-typescript-loader
+251 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\react
+252 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\react
+253 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react-dom
+254 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\babel-loader
+255 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\babel-loader
+256 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\react-dom
+257 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-storybook\node_modules\react-dom
+258 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup
+259 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react
+260 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react
+261 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-clear
+262 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\node-sass
+263 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\node-sass
+264 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-commonjs
+265 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react-dom
+266 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\react-dom
+267 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-copy
+268 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-clear
+269 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-clear
+270 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-delete
+271 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-copy
+272 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-copy
+273 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-generate-package-json
+274 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-commonjs
+275 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-commonjs
+276 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-node-builtins
+277 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-generate-package-json
+278 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-generate-package-json
+279 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-node-globals
+280 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup
+281 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup
+282 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-node-resolve
+283 verbose rimrafDir removed C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-delete
+284 verbose prune C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-delete
+285 silly rimrafDir C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-peer-deps-external
+286 error Error: Command failed with exit code 1: C:\Program Files\nodejs\node.exe C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\node_modules\@lerna\rimraf-dir\node_modules\rimraf\bin.js --no-glob C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\packages\lib-epods-react-components\node_modules\rollup-plugin-node-builtins\
+286 error     at makeError (C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\execa\lib\error.js:60:11)
+286 error     at handlePromise (C:\Dev\TESTING MERGE DEVELOP\MERGES TMP\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\execa\index.js:118:26)
+286 error     at processTicksAndRejections (internal/process/task_queues.js:93:5)

@@ -5,7 +5,8 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
-import { BasicTreeview, DirectoryTreeView } from '../storybook/Treeview.stories';
+import { Basic } from '../storybook/ThemeAndLayout.basic.docs.stories'
+import { Directories } from '../storybook/ThemeAndLayout.directory.docs.stories'
 
 describe('Treeview component', () => {
 	const folder = {
@@ -115,7 +116,7 @@ describe('Treeview component', () => {
 	});
 
 	test('expands the content when users clicks on tree item', async () => {
-		const TreeViewWithTheme = wrappedWithTheme(<BasicTreeview />);
+		const TreeViewWithTheme = wrappedWithTheme(<Basic />);
 		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Vegetables'));
@@ -123,7 +124,7 @@ describe('Treeview component', () => {
 	});
 
 	test('has the functionality of disabling the item tree', async () => {
-		const TreeViewWithTheme = wrappedWithTheme(<DirectoryTreeView />);
+		const TreeViewWithTheme = wrappedWithTheme(<Directories />);
 		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Fruits'));
@@ -136,7 +137,7 @@ describe('Treeview component', () => {
 	});
 
 	test('expands the content when users clicks on tree item', async () => {
-		const TreeViewWithTheme = wrappedWithTheme(<BasicTreeview />);
+		const TreeViewWithTheme = wrappedWithTheme(<Basic />);
 		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Vegetables'));

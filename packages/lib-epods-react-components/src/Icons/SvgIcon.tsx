@@ -16,18 +16,18 @@ const _SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
         sizeDefinition = SizesMap[size];
     }
 
-  return {
-    userSelect: 'none',
-    width: sizeDefinition,
-    height: sizeDefinition,
-    display: 'inline-block',
-    fill: 'currentColor',
-    color: 'inherit',
-    padding: '1px 0 0 1px',
-    flexShrink: 0,
-    fontSize: sizeDefinition,
-    transform: 'rotateX(180deg)'
-  };
+    return {
+        userSelect: 'none',
+        width: sizeDefinition,
+        height: sizeDefinition,
+        display: 'inline-block',
+        fill: 'currentColor',
+        color: 'inherit',
+        padding: '1px 0 0 1px',
+        flexShrink: 0,
+        fontSize: sizeDefinition,
+        transform: 'rotateX(180deg)'
+    };
 });
 
 
@@ -51,7 +51,7 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
         width: sizeDefinition,
         height: sizeDefinition,
         display: 'inline-block',
-        fill: color || 'currentColor',
+        fill: color,
         padding: '1px 0 0 1px',
         flexShrink: 0,
         fontSize: sizeDefinition,
@@ -63,7 +63,7 @@ export const SvgIcon = React.forwardRef((props: SvgIconProps, ref) => {
     const {
         children,
         className,
-        color = 'inherit',
+        color = 'currentColor',
         component = 'svg',
         fontSize = 'medium',
         htmlColor,

@@ -10,7 +10,7 @@ import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs
 import { FormControl } from '../../Form-control';
 
 export default {
-	title: 'Basics/Button-group/Variants/Stateful',
+	title: 'Basics/ButtonGroup/Variants/Stateful',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE

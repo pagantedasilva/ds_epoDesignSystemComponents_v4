@@ -21,10 +21,12 @@ module.exports = {
 		'../src/Components/Dialog/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Drawer/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown/**/*.docs.stories.@(tsx|mdx)',
+		'../src/Components/Examiner/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Form-control/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Icon/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.docs.stories.@(tsx|mdx)',
+		'../src/Components/Item/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Layer/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.docs.stories.@(tsx|mdx)',
@@ -67,6 +69,7 @@ module.exports = {
 		'../src/Components/Flexlayout/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Calendar-base/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Toolbar/**/*.docs.stories.@(tsx|mdx)',
+		'../src/Components/Toaster/**/*.docs.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
@@ -78,6 +81,7 @@ module.exports = {
 		'@storybook/addon-storysource',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
+		'@storybook/addon-queryparams',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

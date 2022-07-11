@@ -1,12 +1,13 @@
 import { addons } from '@storybook/addons';
-import epoTheme from './epoTheme';
+import EpoTheme from './EpoTheme';
 //import './manager-head.css';
-/* SERVE
+//* SERVE
 import '../lib/CSS/sizing.min.css'; // root
 import '../lib/CSS/color-palette.min.css'; // root
 import '../lib/CSS/fontface-neutral.min.css';
 import '../lib/CSS/typography.min.css';
 import '../lib/CSS/utilities.min.css';
+import { themes } from '@storybook/theming';
 /*/ // BUILD
 import './CSS/sizing.min.css'; // root
 import './CSS/color-palette.min.css'; // root
@@ -33,6 +34,6 @@ addons.setConfig({
 	// 	fullscreen: { hidden: false },
 	// },
 	showRoots: true,
-	//theme: themes.dark,
-	theme: epoTheme,
+	theme: EpoTheme,
+	//theme: themes.,
 });

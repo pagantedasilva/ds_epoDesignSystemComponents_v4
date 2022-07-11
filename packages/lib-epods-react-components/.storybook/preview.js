@@ -9,7 +9,7 @@ import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 
-/* SERVE
+//* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -67,7 +67,6 @@ export const parameters = {
 		storySort: {
 			order: [
 				'Intro',
-				'CssFramework',
 				'ComponentsLibrary',
 				['GettingStarted'],
 				['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
@@ -75,37 +74,42 @@ export const parameters = {
 				['CssFramework', 'Home', 'Login', 'Admin'],
 				'Components',
 				'Basics',
-				'Form',
+				['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
+				'EPO',
+				['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
+				'Forms',
+				['Input', 'Textarea', 'Checkbox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
 				'Navigation',
 				'Information',
 				'Overlays',
 				'ToMigrate',
 				'Experimental',
+				'CssFramework',
 			],
 		},
 	},
-	docs: {
+	/* docs: {
 		theme: themes.default,
 		// TODO it is giving error to RUI
 		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
-	},
-	backgrounds: {
+	}, */
+	/* backgrounds: {
 		default: 'white',
 		values: [
 			{ name: 'white', value: '#fff' },
 			{ name: 'gray', value: '#f2f2f2' },
 			{ name: 'dark', value: '#333', default: true },
 		],
-	},
+	}, */
 	controls: { expanded: true },
 
-	themes: {
+	/* themes: {
 		default: 'corporate',
 		list: [
 			{ name: 'corporate', class: '', color: '#ffffff' },
 			{ name: 'dark', class: 'dark', color: '#2f3a40' },
 		],
-	},
+	}, */
 
 	darkMode: {
 		// Override the corporate dark theme

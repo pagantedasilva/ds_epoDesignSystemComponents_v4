@@ -1,6 +1,6 @@
 import React from 'react';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { C5, C6, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph } from '../';
+import { C5, C6, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { withTooltip } from '../../../Utilities/hoc';
 import { TButton } from '../../Button';
@@ -10,7 +10,7 @@ import { ContextMenu, ContextMenuItem } from '../../Contextmenu-next';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { BasicItem } from '../../List';
 export default {
-	title: 'Drupal/Typography/Paragraph',
+	title: 'Experimental/Paragraph Demo',
 	component: Paragraph,
 	argTypes: {
 		size: {
@@ -40,7 +40,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = (args: any) => {
+export const ParagraphDemo = (args: any) => {
 
 	const _cx = () => {
 		if (args.contextualContentExample) {
@@ -66,27 +66,12 @@ export const PlaygroundLite = (args: any) => {
 		}
 		return {}
 	}
-
-
-	let myRef = React.useRef<any>();
-	const isTextClamped = () => myRef?.current?.scrollHeight > myRef?.current?.clientHeight
-	const isTextTruncate = () => myRef?.current?.scrollWidth > myRef?.current?.clientWidth
-
-	const [isTruncated, setIsTruncated] = React.useState({});
-
-	React.useEffect(() => {
-		console.log("truncate :: ", isTextClamped() || isTextTruncate(), _tt())
-		setIsTruncated(_tt())
-	}, [myRef]);
-
-
 	const _tt = () => {
-		if (isTextClamped() || isTextTruncate()) {
+		if (args.tooltipExample) {
 			return {
 				tooltip: {
-					triggerType: "hover",
 					content: <Paragraph size={args.size} className="m-0 text-inverted">
-						"... Source® Sans Pro, Adobe's first open-source ..."
+						{args.tooltipExample}
 					</Paragraph>
 				}
 			}
@@ -97,7 +82,7 @@ export const PlaygroundLite = (args: any) => {
 	return (
 		<div className="m-l p-l">
 			<Label {...args} >Source sans pro</Label>
-			<Paragraph paragraphRef={myRef} {...args} {...isTruncated} {..._cx()}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
+			<Paragraph {...args} {..._tt()} {..._cx()}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
 			<Caption {...args} >Neutral typography</Caption>
 			<hr />
 			<H1>Header 1</H1>

@@ -49,7 +49,7 @@ export const JSON = () => {
 
 	return (
 		<div className="p-s">
-			<BreadcrumbsResponsive items={values} collapse uncollapsedItems={2} />
+			<Breadcrumbs items={values} collapse uncollapsedItems={2} />
 		</div>
 	);
 };

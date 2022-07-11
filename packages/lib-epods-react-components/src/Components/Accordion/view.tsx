@@ -4,7 +4,7 @@ import { IDummyProps } from './types';
 import { FocusManager, ArrowDirection } from '../../Lib/FocusManager';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { children, ...rest } = props;
+	const { children, accordion = false, ...rest } = props;
 
 	let itemRefs: any[] = [];
 
@@ -35,6 +35,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		const ARROW_UP = 38;
 		const ARROW_DOWN = 40;
 
+		const _children: any = children
+
 		if (e.keyCode === HOME) {
 			e.preventDefault();
 			const newPosition = 0;
@@ -44,21 +46,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 		if (e.keyCode === END) {
 			e.preventDefault();
-			const newPosition = children?.length - 1;
+			const newPosition = _children?.length - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 			console.log("ARROW_UP", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 		if (e.keyCode === ARROW_UP) {
 			e.preventDefault();
-			const newPosition = dataKey == 0 ? children?.length - 1 : +dataKey - 1;
+			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 			console.log("ARROW_UP", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 		if (e.keyCode === ARROW_DOWN) {
 			e.preventDefault();
-			const newPosition = (+dataKey + 1) % children?.length;
+			const newPosition = (+dataKey + 1) % _children?.length;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 			console.log("ARROW_DOWN", newPosition, focussableElements, parent.querySelector(focussableElements));
@@ -92,7 +94,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<Accordion {...rest} ref={myRef}
+			<Accordion {...rest} ref={myRef} accordion={accordion}
 				overrides={{
 					/* Root: {
 						props: ({ children }: any) => {

@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 
 export default {
-	title: 'Basics/Button-group/ThemeAndLayout/Themes',
+	title: 'Basics/ButtonGroup/ThemeAndLayout/Themes',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE

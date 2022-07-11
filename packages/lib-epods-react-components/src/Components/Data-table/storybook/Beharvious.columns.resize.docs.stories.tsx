@@ -89,6 +89,7 @@ export const Example = () => {
 	];
 
 	const [size, setSize] = React.useState<{ width?: any, height?: any }>({ height: 350 });
+	const [size2, setSize2] = React.useState<{ width?: any, height?: any }>({ height: 350 });
 
 	const brandBody = value => {
 		return (<TParagraph truncate={1} className="m-0 d-block">{value.brand}</TParagraph>)
@@ -96,28 +97,56 @@ export const Example = () => {
 
 
 	return (
-		<Container
-			refreshRate={500}
-			className={
-				css({ height: '380px', width: '650px', overflow: 'hidden' })
-				+ " resizable border rounder border-dashed p-m"
-			}
-			onChange={(_vars: any, _width: any, _height: any) => {
-				setSize({ width: _width, height: _height });
-			}}>
-			<DataTable
-				value={dataCars}
-				resizableColumns={true}
-				columnResizeMode="expand"
-				scrollable
-				scrollHeight={size?.height ? size?.height - 50 + "px" : "100%"}
-				className="width-auto"
-				tableStyle={{ width: '580px' }} >
-				<Column field="vin" header="Vin" style={{ width: '80px' }} />
-				<Column field="year" header="Year" style={{ width: '100px' }} />
-				<Column field="brand" header="Brand" style={{ width: '200px' }} body={brandBody} />
-				<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-			</DataTable>
-		</Container>
+		<>
+			<Container
+				refreshRate={500}
+				className={
+					css({ height: '380px', width: '650px', overflow: 'hidden' })
+					+ " resizable border rounder border-dashed p-m"
+				}
+				onChange={(_vars: any, _width: any, _height: any) => {
+					setSize({ width: _width, height: _height });
+				}}>
+				<DataTable
+					value={dataCars}
+					resizableColumns={true}
+					columnResizeMode="expand"
+					scrollable
+					scrollHeight={size?.height ? size?.height - 50 + "px" : "100%"}
+					className="width-auto"
+					tableStyle={{ width: '580px' }} >
+					<Column field="vin" header="Vin" style={{ width: '80px' }} />
+					<Column field="year" header="Year" style={{ width: '100px' }} />
+					<Column field="brand" header="Brand" style={{ width: '200px' }} body={brandBody} />
+					<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
+				</DataTable>
+			</Container>
+			<br />
+
+			<Container
+				refreshRate={500}
+				className={
+					css({ height: '380px', width: '650px', overflow: 'hidden' })
+					+ " resizable border rounder border-dashed p-m"
+				}
+				onChange={(_vars: any, _width: any, _height: any) => {
+					setSize2({ width: _width, height: _height });
+				}}>
+				<DataTable
+					value={dataCars}
+					resizableColumns={true}
+					columnResizeMode="expand"
+					scrollable
+					scrollHeight={size2?.height ? size2?.height - 50 + "px" : "100%"}
+					className="width-auto"
+				// tableStyle={{ width: '580px' }} 
+				>
+					<Column field="vin" header="Vin" style={{ width: '80px' }} />
+					<Column field="year" header="Year" style={{ width: '100px' }} />
+					<Column field="brand" header="Brand" style={{ width: 'auto' }} body={brandBody} />
+					<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
+				</DataTable>
+			</Container >
+		</>
 	);
 };

@@ -7,7 +7,7 @@ import { withTooltip } from '../../../Utilities/hoc/withTooltip';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'Basics/Button-group/Patterns/Tooltips',
+	title: 'Basics/ButtonGroup/Patterns/Tooltips',
 	component: ButtonGroup,
 	args: {
 		story: "prod" // STORYBOOK :: SEARCH AND REPLACE
