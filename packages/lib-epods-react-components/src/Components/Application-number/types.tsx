@@ -124,6 +124,14 @@ export interface ISharedOwnProps {
 	 * Used for language data-attributes
 	 */
 	languageProps?: any;
+	/**
+	 * Format the application number before copy the value
+	 */
+	formatApplicationNumberBeforeCopyCallback?: (data: string) => string;
+	/**
+	 * Format the dossier number before copy the value
+	 */
+	formatDossierNumberBeforeCopyCallback?: (data: string) => string;
 }
 
 type ISharedExternalProps = {};

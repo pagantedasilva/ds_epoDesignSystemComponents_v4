@@ -178,6 +178,8 @@ export const DisplayDossierNumber = () => {
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
+					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
 				/>
 			</div>
 		</div>
@@ -206,8 +208,6 @@ const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean;
 
 const SampleMenu = props => {
 	const [css] = useStyletron();
-
-	console.log('Sample menu', props)
 
 	return (
 		<List
@@ -360,6 +360,8 @@ export const ApplicationNumberWithMenu = () => {
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
+					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
 					contextMenu={
 						<SamplePopover
 							items={menuItems}
@@ -413,6 +415,50 @@ export const ApplicationNumberCallbacks = () => {
 					applicationNumberCopyCallback={value => console.log('Application number copied value', value)}
 					dossierNumberCopyCallback={value => console.log('Dossier number copied value', value)}
 				/>
+			</div>
+		</div>
+	);
+};
+
+export const ApplyCustomFormatValueBeforeCopy = () => {
+	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
+		{ label: 'Search', id: 'search' },
+	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
+	const [css] = useStyletron();
+
+	return (
+		<div className="d-flex flex-column align-items-center">
+			<div className="d-flex">
+				<FormControl caption="Select the phase" label={<>Phase</>} className="mr-s">
+					<Dropdown
+						className={css({ width: '300px', marginRight: '20px' })}
+						id="epo-dropdown-82728"
+						value={phaseValue}
+						onChange={params => setPhaseValue(params.value)}
+						options={phaseOptions}
+					/>
+				</FormControl>
+				<FormControl caption="Select the application number" label={<>Application number</>}>
+					<Dropdown
+						className={css({ width: '300px' })}
+						id="epo-dropdown-82729"
+						value={appNumberValue}
+						onChange={params => setAppNumberValue(params.value)}
+						options={getApplicationNumberOptions()}
+					/>
+				</FormControl>
+			</div>
+			<div className="mt-l">
+				<ApplicationNumber
+					phase={phaseValue[0].id}
+					number={appNumberValue[0].number}
+					procedureType={appNumberValue[0].id}
+					dossierNumber="SA 154 38987"
+					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')} />
 			</div>
 		</div>
 	);
