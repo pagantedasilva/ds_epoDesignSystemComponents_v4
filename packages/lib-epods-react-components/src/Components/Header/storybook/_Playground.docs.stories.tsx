@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Header } from '../index';
+import { EPOLogoBase64, Header } from '../index';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { IDummyProps } from '../types';
+import { IDummyProps } from '../typesLegacy';
 import { Link } from '../../Link';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
@@ -208,7 +208,7 @@ export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide,
 	<div style={{ margin: '-10px', height: '100px' }}>
 		<Header
 			{...args}
-			logo={logo && './EPO-logo.gif'}
+			logo={EPOLogoBase64}
 			appName={appName && 'This is a title'}
 			leftSide={leftSide && MenuSection}
 			globalMenu={globalMenu}

@@ -1,4 +1,5 @@
 import React, { Fragment, KeyboardEvent, useState } from 'react';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { Avatar, Button, DropdownButton, Input } from '..';
 import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
@@ -260,44 +261,46 @@ export const View = (props: IDummyProps) => {
 						callToClose={event}
 						onItemSelect={(item: any) => console.log('selected item', item)}
 						nestedComponent={
-							<div className="bg px-s d-flex flex-column">
-								<Button
-									className="mt-m"
-									theme="tertiary-phantom"
-									iconBefore="english_language"
-									aria-label="english language"
-									onClick={(event: any) => {
-										setDropdownLabel('En');
-										setEvent(event);
-									}}
-								>
-									English
-								</Button>
-								<Button
-									className="my-m"
-									theme="tertiary-phantom"
-									iconBefore="french_language"
-									aria-label="français language"
-									onClick={(event: any) => {
-										setDropdownLabel('Fr');
-										setEvent(event);
-									}}
-								>
-									français
-								</Button>
-								<Button
-									className="mb-m"
-									theme="tertiary-phantom"
-									iconBefore="deutsch_language"
-									aria-label="deutsch language"
-									onClick={(event: any) => {
-										setDropdownLabel('De');
-										setEvent(event);
-									}}
-								>
-									Deutsch
-								</Button>
-							</div>
+							<FocusManager direction={ArrowDirection.UpDown}>
+								<div className="bg px-s d-flex flex-column">
+									<Button
+										className="mt-m"
+										theme="tertiary-phantom"
+										iconBefore="english_language"
+										aria-label="english language"
+										onClick={(event: any) => {
+											setDropdownLabel('En');
+											setEvent(event);
+										}}
+									>
+										English
+									</Button>
+									<Button
+										className="my-m"
+										theme="tertiary-phantom"
+										iconBefore="french_language"
+										aria-label="français language"
+										onClick={(event: any) => {
+											setDropdownLabel('Fr');
+											setEvent(event);
+										}}
+									>
+										français
+									</Button>
+									<Button
+										className="mb-m"
+										theme="tertiary-phantom"
+										iconBefore="deutsch_language"
+										aria-label="deutsch language"
+										onClick={(event: any) => {
+											setDropdownLabel('De');
+											setEvent(event);
+										}}
+									>
+										Deutsch
+									</Button>
+								</div>
+							</FocusManager>
 						}
 					>
 						{dropdownLabel}
