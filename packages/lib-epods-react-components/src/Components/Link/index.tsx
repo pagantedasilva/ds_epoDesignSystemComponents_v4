@@ -9,9 +9,9 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
-export type LinkProps = ISmartProps;
+export type LinkProps = Omit<ISmartProps, 'css'>;
 
-const _Link: ComponentWithAs<any, ISmartProps> = props => {
+const _Link: ComponentWithAs<any, LinkProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
@@ -57,8 +57,8 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	);
 };
 
-export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, ISmartProps & { as?: any }> = (
-	props: ISmartProps & { as?: any },
+export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, LinkProps & { as?: any }> = (
+	props: LinkProps & { as?: any },
 	ref,
 ) => (
 	<_Link {...props} root-ref={ref}>

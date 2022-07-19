@@ -9,7 +9,7 @@ import { TriggerType as _TRIGGER_TYPE } from './typesStateless';
 import { TetherPlacement as _TETHER_PLACEMENT } from './typesStateless';
 
 export type StatefulPopoverProps = ISmartPropsSttFull;
-export type PopoverProps = ISmartProps;
+export type PopoverProps = Omit<ISmartProps, 'css'>;
 
 export type ACCESSIBILITY_TYPE = _ACCESSIBILITY_TYPE;
 export type TRIGGER_TYPE = _TRIGGER_TYPE;
