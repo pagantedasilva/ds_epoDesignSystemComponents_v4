@@ -4,7 +4,7 @@ import { View } from './view';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export type FeedbackProps = ISmartProps;
+export type FeedbackProps = Omit<ISmartProps, 'css'>;
 export type KIND = IKind;
 
 export const Feedback = React.forwardRef((props: ISmartProps, ref: any) => {

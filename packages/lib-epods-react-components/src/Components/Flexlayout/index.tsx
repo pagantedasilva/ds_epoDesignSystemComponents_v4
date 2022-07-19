@@ -2,7 +2,7 @@ import React from 'react';
 import { ISmartProps } from './types';
 import { EpoFlexlayoutView } from './view';
 
-export type FlexlayoutProps = ISmartProps;
+export type FlexlayoutProps = Omit<ISmartProps, 'css'>;
 
 export const EpoFlexlayout = (props: ISmartProps) => {
 	return <EpoFlexlayoutView {...props} />;

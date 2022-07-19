@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from './view';
 import { ISmartProps } from './types';
 
-export type ToggleProps = ISmartProps;
+export type ToggleProps = Omit<ISmartProps, 'css'>;
 
 export const Toggle = React.forwardRef((props: ISmartProps, ref: any) => {
 	return <View aria-label="toggle" {...props} ref={ref} />;

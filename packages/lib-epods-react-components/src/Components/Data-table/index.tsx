@@ -11,7 +11,7 @@ import { useStyletron } from '../../Themes';
 
 export { Column, Row, ColumnGroup };
 
-export type DataTableProps = ISmartProps;
+export type DataTableProps = Omit<ISmartProps, 'css'>;
 
 
 export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {

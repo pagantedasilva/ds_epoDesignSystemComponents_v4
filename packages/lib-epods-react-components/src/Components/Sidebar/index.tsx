@@ -8,7 +8,7 @@ import { CustomSidebar, SidebarItem as _SidebarItem, SidebarGroup as _SidebarGro
 export type SidebarItemProps = _SidebarItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;
 
-export type SideBarProps = ISmartProps;
+export type SideBarProps = Omit<ISmartProps, 'css'>;
 
 export const Sidebar = CustomSidebar;
 export const SideBar = CustomSidebar;

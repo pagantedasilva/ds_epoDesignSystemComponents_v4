@@ -3,7 +3,7 @@ import { Radio } from '../Radio';
 import { IItemType, ISmartProps } from './types';
 import { View } from './view';
 
-export type RadioGroupProps = ISmartProps;
+export type RadioGroupProps = Omit<ISmartProps, 'css'>;
 
 export const RadioGroup = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items, ...rest } = props;
