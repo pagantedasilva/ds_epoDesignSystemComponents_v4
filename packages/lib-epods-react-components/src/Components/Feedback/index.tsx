@@ -7,7 +7,7 @@ import { mergeOverrides } from 'baseui';
 export type FeedbackProps = Omit<ISmartProps, 'css'>;
 export type KIND = IKind;
 
-export const Feedback = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Feedback = React.forwardRef((props: FeedbackProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 

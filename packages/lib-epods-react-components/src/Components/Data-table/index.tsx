@@ -14,7 +14,7 @@ export { Column, Row, ColumnGroup };
 export type DataTableProps = Omit<ISmartProps, 'css'>;
 
 
-export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
+export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 	const {
 		columns,
 		value,

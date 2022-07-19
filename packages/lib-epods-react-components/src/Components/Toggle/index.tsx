@@ -4,6 +4,6 @@ import { ISmartProps } from './types';
 
 export type ToggleProps = Omit<ISmartProps, 'css'>;
 
-export const Toggle = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Toggle = React.forwardRef((props: ToggleProps, ref: any) => {
 	return <View aria-label="toggle" {...props} ref={ref} />;
 });

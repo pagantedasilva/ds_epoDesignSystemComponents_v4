@@ -4,7 +4,7 @@ import { View } from './view';
 
 export type ListProps = Omit<ISmartProps, 'css'>;
 
-export const List = (props: ISmartProps) => {
+export const List = (props: ListProps) => {
 	return <View {...props} />;
 };
 

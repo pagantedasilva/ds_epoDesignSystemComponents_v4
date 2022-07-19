@@ -4,7 +4,7 @@ import { DrawerSubtitleView, DrawerTitleView, View } from './view';
 
 export type DrawerProps = Omit<ISmartProps, 'css'>;
 
-export const Drawer = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Drawer = React.forwardRef((props: DrawerProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 

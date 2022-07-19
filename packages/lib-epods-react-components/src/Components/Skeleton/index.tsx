@@ -4,6 +4,6 @@ import { ISmartProps } from './types';
 
 export type SkeletonProps = Omit<ISmartProps, 'css'>;
 
-export const Skeleton = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Skeleton = React.forwardRef((props: SkeletonProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });

@@ -9,7 +9,7 @@ export type FormGroupProps = Omit<ISmartProps, 'css'>;
 
 export const FormControl = View;
 
-export const FormControlFieldset = (props: ISmartProps) => {
+export const FormControlFieldset = (props: FormGroupProps) => {
 	const { overrides = {}, className, ...rest } = props;
 	const [css] = useStyletron();
 	return (

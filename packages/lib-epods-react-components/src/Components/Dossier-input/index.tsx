@@ -4,6 +4,6 @@ import { View } from './view';
 
 export type DossierInputProps = Omit<ISmartProps, 'css'>;
 
-export const DossierInput = React.forwardRef((props: ISmartProps, ref: any) => {
+export const DossierInput = React.forwardRef((props: DossierInputProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });

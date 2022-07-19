@@ -5,6 +5,6 @@ import { View } from './view';
 export type KIND = _KIND;
 
 export type SliderProps = Omit<ISmartProps, 'css'>;
-export const Slider = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Slider = React.forwardRef((props: SliderProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });

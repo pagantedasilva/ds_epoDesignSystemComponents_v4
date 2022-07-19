@@ -4,6 +4,6 @@ import { EpoShell } from './view';
 
 export type ShellProps = Omit<ISmartProps, 'css'>;
 
-export const Shell = (props: ISmartProps) => {
+export const Shell = (props: ShellProps) => {
 	return <EpoShell {...props} />;
 };
