@@ -3,7 +3,7 @@ import { render, screen, cleanup, getByLabelText, fireEvent, waitForElementToBeR
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { LayerTooltip, } from '..';
+import { LayerTooltip, withLayerTooltip } from '..';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 
@@ -1339,136 +1339,162 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 
 
 
+// withLayerToolTip
+//
 
 
 
-
-
-
-
-describe('Default LayerTooltip component', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<LayerTooltip content={
-			<Paragraph className="m-0 text-inverted">
-				Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-			</Paragraph>} >
-			<Button ellipsis onClick={() => alert("Button event")}>
-				Hover me
-			</Button>
-		</LayerTooltip>
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('has no a11y errors', async () => {
-		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
-
-
-});
-
-describe('Default LayerTooltip component', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<LayerTooltip content={
-			<Paragraph className="m-0 text-inverted">
-				Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-			</Paragraph>} >
-			<Button ellipsis onClick={() => alert("Button event")}>
-				Hover me
-			</Button>
-		</LayerTooltip>
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('has no a11y errors', async () => {
-		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
-
-
-});
-
-
-describe('LayerTooltip component with content', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<LayerTooltip content={
-			<Paragraph size="default" className="m-0 text-inverted">
-				Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-			</Paragraph>} >
-			<Button ellipsis onClick={() => alert("Button event")}>
-				Hover me
-			</Button>
-		</LayerTooltip>,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('has no a11y errors', async () => {
-		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
-	});
-
-
-});
-
-describe('LayerTooltip component with content by click', () => {
+describe('Component with tooltip prop', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<div style={{ margin: '125px auto 125px 500px' }}>
-			<LayerTooltip size="default" placement="left" mouseTooltipDelay={5000} mouseTooltipLifetime={5000} triggerType="click" content={
-				<Paragraph size="default" className="m-0 text-inverted">
-					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-				</Paragraph>} >
-				<Button ellipsis onClick={() => alert("Button event")}>
-					Hover me
-				</Button>
-			</LayerTooltip>
-		</div>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: "Example Tooltip" }}>
+				Hover Me
+			</Paragraph>
+		</div >
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	test('tooltip is not rendered on click', async () => {
 		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
+
+		const button = container.querySelector('p[m-0]')
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
+	});
+
+	test('tooltip is rendered on hover', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('p')).toBeInTheDocument();
+
+		const button = container.querySelector('p')
+		if (button) {
+			fireEvent.mouseOver(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
+		screen.getByText("Example Tooltip", { selector: 'div[data-epo="epo-layertooltip-inner"]' });
+	});
+
+	test('tooltip is not rendered on mouse out', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('p')).toBeInTheDocument();
+
+		const button = container.querySelector('p')
+		if (button) {
+			fireEvent.mouseOver(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		if (button) {
+			fireEvent.mouseOut(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 1000));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
 
 
+	test('tooltip onFocus and onBlur', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('p')).toBeInTheDocument();
+
+		const button = container.querySelector('p')
+		if (button) {
+			fireEvent.focus(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
+		screen.getByText("Example Tooltip", { selector: 'div[data-epo="epo-layertooltip-inner' });
+
+		if (button) {
+			fireEvent.blur(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 1000));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
+	});
 });
 
-describe('LayerTooltip component with content by click', () => {
+// missing branches
+// 
+// 
+
+// placement of tooltip as undefined
+
+describe('Component with tooltip prop', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<div style={{ margin: '125px auto 125px 500px' }}>
-			<LayerTooltip size="large" placement="right" mouseTooltipDelay={0} mouseTooltipLifetime={0} triggerType="hover" content={
-				<Paragraph size="default" className="m-0 text-inverted">
-					Tether component provides a behavior where its content positioned relatively to a provided anchor element.
-				</Paragraph>} >
-				<Button ellipsis onClick={() => alert("Button event")}>
-					Hover me
-				</Button>
-			</LayerTooltip>
-		</div>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: undefined, placement: undefined }}>
+				Hover Me
+			</Paragraph>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: "hi", placement: undefined }}>
+				Hover Me
+			</Paragraph>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: undefined, placement: "auto" }}>
+				Hover Me
+			</Paragraph>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: "hi", placement: "auto" }}>
+				Hover Me
+			</Paragraph>
+		</div >
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	test('tooltip is not rendered on click', async () => {
 		const { container } = render(<DPComponentDefault />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
+
+		const button = container.querySelector('p[m-0]')
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
-
-
 });
 
 
+//offset as undefined
+
+describe('Component with tooltip prop - offset as undefined', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<div style={{ margin: '125px auto 125px 500px' }}>
+			<Paragraph className="m-0" tooltip={{ triggerType: 'hover', ignoreBoundary: true, accessibilityType: 'tooltip', onMouseEnterDelay: 500, content: undefined, placement: undefined }} offset={{ top: undefined, left: undefined }}>
+				Hover Me
+			</Paragraph>
+		</div >
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('tooltip is not rendered on click', async () => {
+		const { container } = render(<DPComponentDefault />);
+
+		const button = container.querySelector('p[m-0]')
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		await new Promise((r) => setTimeout(r, 500));
+
+		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
+	});
+});
