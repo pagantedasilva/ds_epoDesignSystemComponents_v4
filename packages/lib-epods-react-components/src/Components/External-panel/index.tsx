@@ -5,7 +5,7 @@ import { ExternalPanelView } from './view';
 /**
  * Panel
  */
-export type ExternalPanelProps = ISmartProps;
+export type ExternalPanelProps = Omit<ISmartProps, 'css'>;
 
 /**
  * Decoupled Panel

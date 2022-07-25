@@ -113,6 +113,8 @@ export class LayerTooltip extends React.Component<
                         onBlur: () => this.setState({ isFirstOpen: false }),
                         onClick: () => {
                             this.setState({ isFirstOpen: this.props.triggerType === "click" })
+                            // TODO: Review below code 
+                            // this?.props?.children?.props?.onClick && this?.props?.children?.props?.onClick()
                         },
                         ref: this.anchorRef1
                     })}

@@ -23,6 +23,8 @@ function ViewLocal(props: IDummyProps) {
 		procedureType = 'ns_default',
 		applicationNumberCopyCallback,
 		dossierNumberCopyCallback,
+		formatApplicationNumberBeforeCopyCallback,
+		formatDossierNumberBeforeCopyCallback,
 		phaseProps = {},
 		dossierNumberProps = {},
 		languageProps = {},
@@ -60,7 +62,16 @@ function ViewLocal(props: IDummyProps) {
 	const writeToClipboard = async (value: string, copiedValueLocation: TCopiedValueLocation) => {
 		if (value) {
 			try {
-				await navigator.clipboard.writeText(value);
+				let appNumberBeforeCoping = value;
+				if (formatApplicationNumberBeforeCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
+					appNumberBeforeCoping = formatApplicationNumberBeforeCopyCallback(value);
+				}
+
+				if (formatDossierNumberBeforeCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
+					appNumberBeforeCoping = formatDossierNumberBeforeCopyCallback(value);
+				}
+
+				await navigator.clipboard.writeText(appNumberBeforeCoping);
 				callCallbacksProp(value, copiedValueLocation);
 			} catch (error) {
 				callCallbacksProp(error, copiedValueLocation);

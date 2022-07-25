@@ -3,7 +3,7 @@ import { ISmartProps } from './types';
 import { View } from './view';
 import { StatefulView } from './viewStateful';
 
-export type ButtonGroupProps = ISmartProps;
+export type ButtonGroupProps = Omit<ISmartProps, 'css'>;
 export const ButtonGroup = React.forwardRef((props: ISmartProps, ref: any) => {
 	return <View {...props} />;
 });
