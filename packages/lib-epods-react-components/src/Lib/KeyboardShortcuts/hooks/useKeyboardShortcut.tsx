@@ -58,7 +58,6 @@ export function useKeyboardShortcut({
 			if (!handler) {
 				return;
 			}
-			event.preventDefault();
 			if (focusedScope) {
 				const activeElement = document.activeElement?.shadowRoot
 					? document.activeElement.shadowRoot.activeElement
