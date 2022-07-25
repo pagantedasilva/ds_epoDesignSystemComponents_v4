@@ -6150,9 +6150,9 @@
 		content: $icon-light_mode_outline;
 	}
 }
-.icon-light_mode {
+.icon-light_mode_filled {
 	&:before {
-		content: $icon-light_mode;
+		content: $icon-light_mode_filled;
 	}
 }
 .icon-global_time {
@@ -6183,5 +6183,25 @@
 .icon-archive_outline {
 	&:before {
 		content: $icon-archive_outline;
+	}
+}
+.icon-search_phase {
+	&:before {
+		content: $icon-search_phase;
+	}
+}
+.icon-stacked_bar_chart_horizontal {
+	&:before {
+		content: $icon-stacked_bar_chart_horizontal;
+	}
+}
+.icon-unitary_pattern_register {
+	&:before {
+		content: $icon-unitary_pattern_register;
+	}
+}
+.icon-pre-search {
+	&:before {
+		content: $icon-pre-search;
 	}
 }

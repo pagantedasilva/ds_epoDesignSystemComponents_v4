@@ -22,7 +22,7 @@ export interface IPropTypes {
 	optionsButtonProps?: any;
 }
 
-export const SplitButton = React.forwardRef((props: IPropTypes & React.ComponentPropsWithRef<'span'>, ref: any) => {
+export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.ComponentPropsWithRef<'span'>, 'css'>, ref: any) => {
 	const {
 		labeledBy = 'label',
 		label,
