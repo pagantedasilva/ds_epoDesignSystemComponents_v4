@@ -8,6 +8,8 @@ import { Drawer, DrawerTitle } from '../../Drawer';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
+import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
+import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 
 const logo = require('./EPO-logo.gif');
 
@@ -269,7 +271,7 @@ export const SampleHeaderWithoutFlexLayout = () => {
 	);
 };
 
-export const HeaderV2 = () => {
+const HeaderV2View = () => {
 	const customUtilities: {
 		tooltip?: string;
 		content: ReactNode;
@@ -312,12 +314,22 @@ export const HeaderV2 = () => {
 				}
 				productName="EPO Design System"
 				username="Enric Ruhi Velasco"
-				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
+				onClickKeyboardShortcut={() => {
+					console.log('Shortcut clicked');
+				}}
 				onClickAvatar={() => console.log('avatar clicked')}
 				onSearchType={event => console.log(event.nativeEvent.key)}
 				onHamburgerMenu={() => console.log('Menu clicked')}
 				customUtilities={customUtilities}
 			/>
 		</div>
+	);
+};
+
+export const HeaderV2 = (arg: any) => {
+	return (
+		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+			<HeaderV2View />
+		</KeyboardShortcutsProvider>
 	);
 };
