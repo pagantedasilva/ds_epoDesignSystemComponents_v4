@@ -451,7 +451,7 @@ describe('Sized component - Mini', () => {
 
 describe('HideSelected component - Undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-base" items={items} />,
+		<SplitButton className="split-base" items={items} hideSelected={undefined} />,
 	);
 
 	afterEach(cleanup);
@@ -690,7 +690,7 @@ describe('HideSelected but no labelfromoptions component', () => {
 
 describe('ToogleActionButton component - Undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton items={items} />,
+		<SplitButton items={items} toogleActionButton={undefined} />,
 	);
 
 	afterEach(cleanup);
@@ -790,7 +790,7 @@ describe('ToogleActionButton component - False', () => {
 
 describe('LabelFromOptions component - Undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-base" items={items} />,
+		<SplitButton className="split-base" items={items} labelFromOptions={undefined} />,
 	);
 
 	afterEach(cleanup);
@@ -899,7 +899,7 @@ describe('LabelFromOptions component - True', () => {
 
 describe('disabled component - Undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-disabled" items={items} />,
+		<SplitButton className="split-disabled" items={items} disabled={undefined} />,
 	);
 
 	afterEach(cleanup);

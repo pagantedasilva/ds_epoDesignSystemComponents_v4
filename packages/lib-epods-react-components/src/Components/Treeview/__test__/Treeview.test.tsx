@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView } from '../';
+import { flattenTree, propagateSelectChange, TreeItemElement, LabelCheckBox, LinkLabel, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView } from '../index';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
 import { BasicTreeview, DirectoryTreeView } from '../storybook/Treeview.stories';
@@ -172,5 +172,22 @@ describe('Treeview component', () => {
 		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Fruits'));
 		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
+	});
+
+
+	test('is rendered - propagateSelectChange', async () => {
+		propagateSelectChange(undefined, undefined, undefined, undefined)
+	});
+
+	test('is rendered - propagateSelectChange', async () => {
+		TreeItemElement(undefined, undefined)
+	});
+
+	test('is rendered - LabelCheckBox', async () => {
+		LabelCheckBox(undefined)
+	});
+
+	test('is rendered - LinkLabel', async () => {
+		LinkLabel(undefined)
 	});
 });

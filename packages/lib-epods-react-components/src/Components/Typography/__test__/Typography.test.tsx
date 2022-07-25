@@ -1,9 +1,24 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { P, C5, C6, C5s, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph, BaseParagraph } from '../';
+import {
+	P,
+	C5,
+	C6,
+	C5s,
+	Caption,
+	H1,
+	H2,
+	H3,
+	H4,
+	H5,
+	H6,
+	Label,
+	Paragraph,
+	BaseParagraph
+} from '../';
 
 
 describe('Typography with no props', () => {
@@ -282,4 +297,106 @@ describe('BaseParagraph', () => {
 	test('is rendered', () => {
 		render(<TypographyComponent />);
 	});
+});
+
+
+
+describe('BaseParagraph 2', () => {
+
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<BaseParagraph styles="P" size="mini" limitWidth={true} className="baseClass">Base Paragraph with P style</BaseParagraph>
+		);
+		render(<TypographyComponent />);
+
+		BaseParagraph({ styles: "P", size: "mini", limitWidth: true, className: "baseClass" })
+	});
+
+	test('is rendered h1', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<H1 size="mini" limitWidth={true} className="baseClass">H1 style</H1>
+		);
+		render(<TypographyComponent />);
+
+
+	});
+
+	test('is rendered h1 a', () => {
+		const a = H1({ size: "mini", limitWidth: true, className: "baseClass" })
+		console.log(a)
+	});
+
+
+	test('is rendered Paragraph', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Paragraph truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
+		);
+		render(<TypographyComponent />);
+	});
+
+	test('is rendered Label', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Label truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Label Example</Label>
+		);
+		render(<TypographyComponent />);
+	});
+
+	test('is rendered Caption', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Caption truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
+		);
+		render(<TypographyComponent />);
+	});
+
+
+	test('is rendered Paragraph with truncate false', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Paragraph truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
+		);
+		render(<TypographyComponent />);
+	});
+
+	test('is rendered Label with truncate false', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Label truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} $as="a">Label Example</Label>
+		);
+		render(<TypographyComponent />);
+	});
+
+	test('is rendered Caption with truncate false', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Caption truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
+		);
+		render(<TypographyComponent />);
+	});
+
+	test('is rendered Caption with truncate false', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Caption truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
+		);
+		render(<TypographyComponent />);
+
+
+	});
+
+	test('is rendered Paragraph - right click for context content', () => {
+		const TypographyComponent = wrappedWithTheme(
+			<Paragraph truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
+		);
+
+		const { container } = render(<TypographyComponent />);
+
+		const parComponent = container.querySelector('p[tabindex="0"]');
+		expect(parComponent).toBeInTheDocument();
+
+		if (parComponent) {
+			fireEvent.contextMenu(parComponent)
+		}
+
+	});
+
 });

@@ -5,6 +5,9 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
+import { View } from '../view';
+
+
 
 const UploadComponent = (props: any) => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
@@ -67,5 +70,56 @@ describe('Upload component', () => {
 		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
 		const btn = screen.getByTestId('delete-all');
 		fireEvent.click(btn);
+	});
+});
+
+
+
+describe('View component', () => {
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('with testID defined', () => {
+		const ViewDefault = wrappedWithTheme(<View testId={undefined}></View>);
+
+		render(<ViewDefault />);
+	});
+
+	test('with testID undefined', () => {
+		const ViewDefault = wrappedWithTheme(<View testId="test1"></View>);
+
+		render(<ViewDefault />);
+	});
+
+	test('with chooseLabel and mode', () => {
+		const ViewDefault = wrappedWithTheme(<View chooseLabel='Choose Here' mode='basic'></View>);
+
+		render(<ViewDefault />);
+	});
+
+	test('with chooseLabel', () => {
+		const ViewDefault = wrappedWithTheme(<View chooseLabel='Choose Here'></View>);
+
+		render(<ViewDefault />);
+	});
+
+	test('with mode', () => {
+		const ViewDefault = wrappedWithTheme(<View mode='basic'></View >);
+
+		render(<ViewDefault />);
+	});
+
+
+	test('with uploadOptions', () => {
+		const ViewDefault = wrappedWithTheme(<View uploadOptions={{ label: "uploadOptionsLabel", icon: "Warning", iconOnly: false, className: "uploadOptionsClass", style: undefined }}></View>);
+
+		render(<ViewDefault />);
+	});
+
+	test('with cancelOptions', () => {
+		const ViewDefault = wrappedWithTheme(<View cancelOptions={{ label: "cancelOptionsLabel", icon: "Warning", iconOnly: false, className: "cancelOptionsClass", style: undefined }}></View >);
+
+		render(<ViewDefault />);
 	});
 });

@@ -96,3 +96,67 @@ describe('Stateless component', () => {
 		expect(screen.getByText('Close')).toBeInTheDocument();
 	});
 });
+
+
+describe('Stateless component with anchorProps', () => {
+	test('is rendered', () => {
+		const onClick = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<Popover
+				isOpen
+				placement="right"
+				anchorProps="test"
+				content={
+					<div className="m-s">
+						<p>
+							Press <kbd>tab</kbd> key
+						</p>
+						<Input aria-label="first input"></Input>
+						<br />
+						<Button theme="tertiary" onClick={onClick}>
+							Close
+						</Button>
+					</div>
+				}
+			>
+				<span role="button">Stateless popover stateful example</span>
+			</Popover>,
+		);
+		render(<DPComponent />);
+
+		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();
+		expect(screen.getByText('Close')).toBeInTheDocument();
+	});
+});
+
+describe('Stateless component with anchorProps 2', () => {
+	test('is rendered', () => {
+
+		const myRef = React.useRef(null);
+
+		const DPComponent = wrappedWithTheme(
+			<Popover content={() => (
+				<div className="m-s">
+					<p>Bla bla bla</p>
+				</div>
+			)} isOpen={false} showArrow={true} anchorProps="test" overrides={{
+				Inner: {
+					style: {
+						backgroundColor: 'white',
+						color: '#222',
+					},
+				},
+				Arrow: {
+					style: {
+						backgroundColor: 'white',
+					},
+				},
+			}} ref={myRef} className="testClass">
+				<h1>Test</h1>
+			</Popover >,
+		);
+		render(<DPComponent />);
+
+	});
+});

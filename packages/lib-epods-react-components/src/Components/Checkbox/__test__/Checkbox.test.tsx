@@ -134,4 +134,24 @@ describe('Checkbox component', () => {
 		const { container } = render(<CheckboxWithTheme />);
 		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
 	});
+
+
+	test('with override', async () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				overrides={{
+					Checkmark: {
+						style: {
+							backgroundColor: "aliceblue"
+						}
+					}
+				}}
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		const { container } = render(<CheckboxWithTheme />);
+		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
+	});
 });

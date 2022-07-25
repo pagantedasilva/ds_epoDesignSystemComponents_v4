@@ -6,55 +6,59 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Avatar } from '..';
 import { debug } from 'console';
 import { overrides as customOverrides } from '../overrides';
+import { Root } from 'baseui/toast';
+import { Theme } from 'src/Themes';
+import { props } from 'cypress/types/bluebird';
 
 
-describe('Avatar component', () => {
+describe('Avatar component - with two names', () => {
 	const AvatarComponent = wrappedWithTheme(
-		<Avatar name="Avatar component"></Avatar>
-		,
+		<Avatar name="Avatar Component"></Avatar>
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
-		render(<AvatarComponent />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
+	test('is rendered', () => {
+		const { container } = render(<AvatarComponent />);
+
+		expect(container.querySelector("div[aria-label='Avatar Component'][name='Avatar Component']")).toBeInTheDocument();
 		expect(screen.getByText('AC')).toBeInTheDocument();
 	});
 });
 
-describe('Avatar component with empty name', () => {
+describe('Avatar component - with empty name', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar name=""></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('')).toBeInTheDocument();
 	});
 });
 
-describe('Avatar component with one letter name', () => {
+describe('Avatar component - with one letter name', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar name="R"></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
+		expect(container.querySelector("div[aria-label='R'][name='R']")).toBeInTheDocument();
 		expect(screen.getByText('R')).toBeInTheDocument();
 	});
 });
@@ -77,7 +81,6 @@ describe('Custom Style Avatar component', () => {
 				},
 			}}
 		></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
@@ -85,9 +88,6 @@ describe('Custom Style Avatar component', () => {
 
 	test('is rendered', () => {
 		render(<AvatarComponent />);
-
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -106,8 +106,6 @@ describe('Costum Sized Avatar component', () => {
 	test('is rendered', () => {
 		render(<AvatarComponent />);
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -159,8 +157,6 @@ describe('Custom Style with All Overrides Props Avatar component', () => {
 	test('is rendered', () => {
 		render(<AvatarComponent />);
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -209,9 +205,6 @@ describe('Custom 2 Style with All Overrides Props Avatar component', () => {
 
 	test('is rendered', () => {
 		render(<AvatarComponent />);
-
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -263,9 +256,6 @@ describe('Custom 3 Style with All Overrides Props Avatar component', () => {
 
 	test('is rendered', () => {
 		render(<AvatarComponent />);
-
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -371,9 +361,6 @@ describe('Style for Root - without theme or size', () => {
 
 	test('is rendered', () => {
 		render(<AvatarComponent />);
-
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
-		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
 
@@ -525,7 +512,6 @@ describe('Style for Root - without theme or size', () => {
 	test('is rendered', () => {
 		render(<AvatarComponent />);
 
-		expect(screen.getAllByAltText('Avatar component')).not.toBeNull();
 		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
 });
