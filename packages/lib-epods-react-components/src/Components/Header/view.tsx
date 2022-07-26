@@ -174,7 +174,7 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 			className="drawer"
 			showBackdrop={false}
 			anchor="right"
-			size="default"
+			size="compact"
 			isOpen={activeKeyDrawer[activeKey]}
 			onClose={() => {
 				onCloseClick();
@@ -183,8 +183,8 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 			noLateralMargins
 			zIndex={1}
 		>
-			<div className="d-flex flex-column h-100">
-				<div className="flex-grow-1 scrollable-y mt-s mb-s ml-m pr-m">
+			<div className="d-flex flex-column h-100" style={({ width: '400px' })}>
+				<div className="flex-grow-1 scrollable-y">
 					{children}
 				</div>
 			</div>
