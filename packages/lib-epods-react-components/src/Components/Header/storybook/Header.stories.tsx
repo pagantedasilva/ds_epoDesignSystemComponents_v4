@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useState, useEffect } from 'react';
 import { Header, HeaderProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -8,7 +8,11 @@ import { Drawer, DrawerTitle } from '../../Drawer';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
+import { DataTable } from '../../Data-table';
+import { Column } from '../../Column';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
+import { useKeyboardManagerState } from '../../../Lib/KeyboardShortcuts/hooks/useKeyboardManagerState';
+import { shortcutToString } from '../../../Lib/KeyboardShortcuts/utils/shortcutToString';
 import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 
 const logo = require('./EPO-logo.gif');
@@ -26,6 +30,9 @@ export default {
 				component: 'Header appears in the main region on the top of the page',
 			},
 		},
+	},
+	args: {
+		epo: "noDecorator",
 	},
 };
 
@@ -333,3 +340,103 @@ export const HeaderV2 = (arg: any) => {
 		</KeyboardShortcutsProvider>
 	);
 };
+
+const HeaderV2KSMView = () => {
+	// const { state } = useKeyboardManagerState();
+	// const { shortcuts } = state;
+	const customUtilities: {
+		tooltip?: string;
+		content: ReactNode;
+		shortcut?: string;
+	}[] = [
+			{
+				content: (
+					<Button
+						theme="toggle"
+						aria-label="custom utility"
+						iconBefore="mode_edit"
+						style={{ width: '60px' }}
+						className="h-100 px-l border-0 rounded-0"
+						onClick={() => console.log('Custom utility')}
+					></Button>
+				),
+			},
+		];
+
+	// useEffect(() => {
+	// 	Object.values(shortcuts).forEach((key) => {
+	// 		key.keys = shortcutToString(key.keys);
+	// 		key.group = key.group ? key.group : 'General';
+	// 	})
+	// }, [shortcuts]);
+
+	const headerTemplate = (data: any) => {
+		return (
+			<span>
+				<b>{data.group}</b>
+			</span>
+		);
+	};
+
+	const footerTemplate = (data: any) => {
+		return (<></>);
+	};
+
+	return (
+		<div style={{ margin: 0 }}>
+			<Header
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+				connectivityStatus
+				globalNavigation
+				hamburgerMenu
+				help
+				keyboardShortcut
+				languageSelector
+				search
+				searchButton
+				secondWindow
+				settings
+				themeSwitch
+				voiceCommand
+				neutralLogo={
+					<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
+						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+					</a>
+				}
+				productName="EPO Design System"
+				username="Enric Ruhi Velasco"
+				onClickKeyboardShortcut={() => {
+					console.log('Shortcut clicked');
+				}}
+				onClickAvatar={() => console.log('avatar clicked')}
+				onSearchType={event => console.log(event.nativeEvent.key)}
+				onHamburgerMenu={() => console.log('Menu clicked')}
+				customUtilities={customUtilities}
+			/>
+			<h2 style={{ color: '' }}>Available shortcuts</h2>
+			<p>Shortcut and panel definitions are defined for demo purpose only.</p>
+
+			<div className="card">
+				<DataTable
+					value={Object.values(shortcuts)}
+					rowGroupMode="subheader"
+					groupField="group"
+					rowGroupHeaderTemplate={headerTemplate}
+					rowGroupFooterTemplate={footerTemplate}
+				>
+					<Column field="name" header="Function"></Column>
+					<Column field="keys" header="Shortcut"></Column>
+				</DataTable>
+			</div>
+		</div>
+	);
+};
+
+// export const HeaderV2KSM = (arg: any) => {
+// 	return (
+// 		<KeyboardShortcutsProvider allShortcuts={shortcuts} id="Header V2 shortcuts">
+// 			<HeaderV2KSMView />
+// 		</KeyboardShortcutsProvider>
+// 	);
+// };
