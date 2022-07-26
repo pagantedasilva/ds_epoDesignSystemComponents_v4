@@ -12,7 +12,7 @@ Therefore please read the EPO Accessibility Guidelines
 * https://batavia.internal.epo.org/designsystemmaster/foundations/accessibility
 * https://batavia.internal.epo.org/designsystemmaster/guidelines/accessibility
 
-Developer´s should start here
+Developer´s should start here - please check and verify the accessibility of your developments at least once a week
 * EPO Design System Documentation: https://batavia.internal.epo.org/designsystemmaster/getting-started/developers/accessibility
 * W3C WAI (Web Accessibility Initative): https://www.w3.org/WAI/tips/developing/
 * W3C ARIA Authoring Practices Guide (APG): https://www.w3.org/WAI/ARIA/apg/
@@ -23,22 +23,16 @@ Additional information can be found in EPO confluence
 ### VS Code Plugins
 
 Install following plugins in your VS Code:
-
-[Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
-
-[ESLint]https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-
-[EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
+* [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
+* [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+* [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 
 #### VS Code Accessibility Plugins
 
 It´s highly recommended to also install following plugins in your VS Code:
-
-[axe Accessibility Linter] (https://marketplace.visualstudio.com/items?itemName=deque-systems.vscode-axe-linter)
-
-[Web Accessibility] (https://marketplace.visualstudio.com/items?itemName=MaxvanderSchee.web-accessibility)
-
-[HTMLHint] (https://marketplace.visualstudio.com/items?itemName=mkaufman.HTMLHint)
+* [axe Accessibility Linter](https://marketplace.visualstudio.com/items?itemName=deque-systems.vscode-axe-linter)
+* [Web Accessibility](https://marketplace.visualstudio.com/items?itemName=MaxvanderSchee.web-accessibility)
+* [HTMLHint](https://marketplace.visualstudio.com/items?itemName=mkaufman.HTMLHint)
 
 ## MacOS
 
