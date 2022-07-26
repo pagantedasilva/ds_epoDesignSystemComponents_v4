@@ -32,15 +32,14 @@ export interface ISharedOwnProps {
 	 * Defines a gap between buttons
 	 */
 	disableKeyboardSupport?: boolean;
-	initialState?: {selected: number | number[]};
+	initialState?: { selected: number | number[] };
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = 
-	Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'ref'> 
-	& Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; 
+type ISharedExternalProps = Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'ref'> &
+	Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>;
 
-type ISharedProps = ISharedOwnProps /* & BaseCustomProps */;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 //& Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
 
 /**
@@ -69,7 +68,6 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 	) => State;
   }
  */
-
 
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 

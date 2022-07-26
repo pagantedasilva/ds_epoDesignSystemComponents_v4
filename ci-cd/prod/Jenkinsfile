@@ -1,5 +1,5 @@
 pipelineBuildNpmModule {
-  buildImageTag = "2.249.3.3.19-SNAPSHOT"
+  buildImageTag = "2.249.3.3.19"
 
   build = [
     dir: ".",

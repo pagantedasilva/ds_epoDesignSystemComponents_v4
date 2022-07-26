@@ -4,9 +4,9 @@ import { ISmartProps } from './types';
 import { View } from './view';
 import { presets } from './presets';
 
-export type DropdownProps = ISmartProps;
+export type DropdownProps = Omit<ISmartProps, 'css'>;
 
-export const Dropdown = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Dropdown = React.forwardRef((props: DropdownProps, ref: any) => {
 	const getPresets = presets(null);
 	const setPreset = props.preset ? getPresets[props.preset] : {};
 

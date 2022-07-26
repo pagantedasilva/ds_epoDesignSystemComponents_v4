@@ -8,7 +8,7 @@ import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import * as meta from '../../meta-data.json';
 
-type EpoType = IDummyProps;
+type EpoType = Omit<IDummyProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, checkmarkType, children, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
