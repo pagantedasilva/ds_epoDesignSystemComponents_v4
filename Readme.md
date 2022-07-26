@@ -11,8 +11,12 @@ Please be aware, that every delivered EPO product and service must fullfill the 
 Therefore please read the EPO Accessibility Guidelines
 * https://batavia.internal.epo.org/designsystemmaster/foundations/accessibility
 * https://batavia.internal.epo.org/designsystemmaster/guidelines/accessibility
-Developer´s should start here: https://batavia.internal.epo.org/designsystemmaster/getting-started/developers/accessibility
-Additional information can be found in EPO confluence: https://confluence-p.internal.epo.org/display/DSM/Accessibility
+
+Developer´s should start here
+* https://batavia.internal.epo.org/designsystemmaster/getting-started/developers/accessibility
+
+Additional information can be found in EPO confluence
+* https://confluence-p.internal.epo.org/display/DSM/Accessibility
 
 ### VS Code Plugins
 
