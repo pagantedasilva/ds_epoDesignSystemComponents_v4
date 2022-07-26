@@ -9,6 +9,7 @@ import { overrides as customOverrides } from '../overrides';
 import { Root } from 'baseui/toast';
 import { Theme } from 'src/Themes';
 import { props } from 'cypress/types/bluebird';
+import { over } from 'lodash';
 
 
 describe('Avatar component - with two names', () => {
@@ -514,4 +515,93 @@ describe('Style for Root - without theme or size', () => {
 
 		expect(screen.getByText('FM')).toBeInTheDocument();
 	});
+});
+
+
+describe('Overrides tests - missing fields', () => {
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered', () => {
+		const overridesCust = customOverrides({
+			size: undefined,
+			name: 'test'
+		})
+
+		console.log(overridesCust);
+	});
+
+
+	test('is rendered - function calling', () => {
+		const overridesCust = customOverrides({
+			size: undefined,
+			name: 'test'
+		})
+
+		const args = {
+			$theme: {
+				avatar: {
+					background: "test",
+					size: "test"
+				}
+			},
+			$size: undefined
+		}
+
+		const args2 = {
+			$theme: {
+				avatar: {
+					background: "test",
+					size: "test"
+				}
+			},
+			$size: undefined,
+			$didImageFailToLoad: undefined
+		}
+
+		const ans = overridesCust.Root.style(args)
+		const ans2 = overridesCust.Avatar.style(args2)
+
+		console.log(ans);
+		console.log(ans2);
+	});
+
+
+	test('is rendered - function calling', () => {
+		const overridesCust = customOverrides({
+			size: undefined,
+			name: 'test'
+		})
+
+		const args = {
+			$theme: {
+				avatar: {
+					background: "test",
+					size: "test"
+				}
+			},
+			$size: undefined
+		}
+
+		const args2 = {
+			$theme: {
+				avatar: {
+					background: "test",
+					size: "test"
+				}
+			},
+			$size: undefined,
+			$didImageFailToLoad: "test"
+		}
+
+		const ans = overridesCust.Root.style(args)
+		const ans2 = overridesCust.Avatar.style(args2)
+
+		console.log(ans);
+		console.log(ans2);
+	});
+
+
+
 });
