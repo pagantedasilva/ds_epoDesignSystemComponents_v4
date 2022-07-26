@@ -1,7 +1,9 @@
 import React, { Fragment, KeyboardEvent, useState } from 'react';
 import { Avatar, Button, DropdownButton, Input } from '..';
+import { Container } from '../../Lib/Container';
 import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
+import { Tooltip } from '../Tooltip';
 import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 
@@ -116,21 +118,25 @@ const SearchBar = ({ onSearchType, onSearch }: any) => {
 
 const UtilityComponent = ({
 	icon,
+	tooltip,
 	ariaLabel,
 	onUtilityClick,
 }: {
 	icon: string;
+	tooltip: string;
 	ariaLabel?: string;
 	onUtilityClick?: (event: any) => any;
 }) => {
 	return (
-		<Button
-			theme="toggle"
-			iconBefore={icon}
-			aria-label={ariaLabel}
-			className="h-100 px-l border-0 rounded-0"
-			onClick={onUtilityClick}
-		/>
+		<Tooltip content={tooltip} placement="auto">
+			<Button
+				theme="toggle"
+				iconBefore={icon}
+				aria-label={ariaLabel}
+				className="h-100 px-l border-0 rounded-0"
+				onClick={onUtilityClick}
+			/>
+		</Tooltip>
 	);
 };
 
@@ -205,178 +211,187 @@ export const View = (props: IDummyProps) => {
 	// TODO: After defining behavior the initial state will most likely be an input (REVIEW)
 	const [dropdownLabel, setDropdownLabel] = useState('En');
 	const [event, setEvent] = useState(null);
+	const [size, setSize] = useState(0);
 	return (
-		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
-			<HeaderSubContainerLeft>
-				{/* 
-				- Hamburger menu
-				- EPO Logo
-				- Neutral Logo
-				- EPO product (Header title)
-				- Placeholder left
-				*/}
-				{hamburgerMenu && <UtilityComponent icon="menu" ariaLabel="menu" onUtilityClick={onHamburgerMenu} />}
-				{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} />}
-				{neutralLogo}
-				{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
-				{leftLayout}
-			</HeaderSubContainerLeft>
-			<HeaderSubContainerRight>
-				{rightLayout}
-				{search && <SearchBar onSearchType={onSearchType} />}
-				{customUtilities &&
-					customUtilities.map((utility, i) => {
-						const key = new Date().toDateString() + i;
-						return <Fragment key={key}>{utility.content}</Fragment>;
-					})}
-				{searchButton && (
-					<UtilityComponent
-						icon="search"
-						ariaLabel="search button"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickSearchButton && onClickSearchButton(event);
-						}}
-					/>
-				)}
-				{connectivityStatus && (
-					<UtilityComponent
-						icon="cloud_off"
-						ariaLabel="connectivity status"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickConnectivityStatus && onClickConnectivityStatus(event);
-						}}
-					/>
-				)}
-				{languageSelector && (
-					<DropdownButton
-						theme="tertiary-phantom"
-						aria-label="language selector"
-						buttonClassName="h-100"
-						className="h-100 d-flex align-items-center"
-						style={{ width: '60px' }}
-						styleListContainer={{
-							width: '300px',
-						}}
-						callToClose={event}
-						onItemSelect={(item: any) => console.log('selected item', item)}
-						nestedComponent={
-							<div className="bg px-s d-flex flex-column">
-								<Button
-									className="mt-m"
-									theme="tertiary-phantom"
-									iconBefore="english_language"
-									aria-label="english language"
-									onClick={(event: any) => {
-										setDropdownLabel('En');
-										setEvent(event);
-									}}
-								>
-									English
+		<Container definition={[]}
+			onChange={(_vars: any, _size: any) => {
+				setSize(_size);
+				console.log(size)
+			}}>
+			<HeaderContainer backgroundColor={backgroundColor} {...rest}>
+				<HeaderSubContainerLeft>
+					{/* Hamburger menu should only shown in tablet & mobile */}
+					{
+						(hamburgerMenu && size <= 960) &&
+						<UtilityComponent icon="menu"
+							tooltip="menu"
+							ariaLabel="menu"
+							onUtilityClick={onHamburgerMenu}
+						/>
+					}
+					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} />}
+					{neutralLogo}
+					{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
+					{leftLayout}
+				</HeaderSubContainerLeft>
+				<HeaderSubContainerRight>
+					{rightLayout}
+					{search && <SearchBar onSearchType={onSearchType} />}
+					{customUtilities &&
+						customUtilities.map((utility, i) => {
+							const key = new Date().toDateString() + i;
+							return <Fragment key={key}>{utility.content}</Fragment>;
+						})}
+					{searchButton && (
+						<UtilityComponent
+							icon="search"
+							tooltip="search button"
+							ariaLabel="search button"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickSearchButton && onClickSearchButton(event);
+							}}
+						/>
+					)}
+					{connectivityStatus && (
+						<UtilityComponent
+							icon="cloud_off"
+							tooltip="connectivity status"
+							ariaLabel="connectivity status"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickConnectivityStatus && onClickConnectivityStatus(event);
+							}}
+						/>
+					)}
+					{languageSelector && (
+						<DropdownButton
+							theme="tertiary-phantom"
+							aria-label="language selector"
+							buttonClassName="h-100"
+							className="h-100 d-flex align-items-center"
+							style={{ width: '60px' }}
+							styleListContainer={{
+								width: '300px',
+							}}
+							callToClose={event}
+							onItemSelect={(item: any) => console.log('selected item', item)}
+							nestedComponent={
+								<div className="bg px-s d-flex flex-column">
+									<Button
+										className="mt-m"
+										theme="tertiary-phantom"
+										iconBefore="english_language"
+										aria-label="english language"
+										onClick={(event: any) => {
+											setDropdownLabel('En');
+											setEvent(event);
+										}}
+									>
+										English
 								</Button>
-								<Button
-									className="my-m"
-									theme="tertiary-phantom"
-									iconBefore="french_language"
-									aria-label="français language"
-									onClick={(event: any) => {
-										setDropdownLabel('Fr');
-										setEvent(event);
-									}}
-								>
-									français
+									<Button
+										className="my-m"
+										theme="tertiary-phantom"
+										iconBefore="french_language"
+										aria-label="français language"
+										onClick={(event: any) => {
+											setDropdownLabel('Fr');
+											setEvent(event);
+										}}
+									>
+										français
 								</Button>
-								<Button
-									className="mb-m"
-									theme="tertiary-phantom"
-									iconBefore="deutsch_language"
-									aria-label="deutsch language"
-									onClick={(event: any) => {
-										setDropdownLabel('De');
-										setEvent(event);
-									}}
-								>
-									Deutsch
+									<Button
+										className="mb-m"
+										theme="tertiary-phantom"
+										iconBefore="deutsch_language"
+										aria-label="deutsch language"
+										onClick={(event: any) => {
+											setDropdownLabel('De');
+											setEvent(event);
+										}}
+									>
+										Deutsch
 								</Button>
-							</div>
-						}
-					>
-						{dropdownLabel}
-					</DropdownButton>
-				)}
-				{voiceCommand && (
-					<UtilityComponent
-						icon="mic"
-						ariaLabel="voice command"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickLanguageSelector && onClickLanguageSelector(event);
-						}}
-					/>
-				)}
-				{themeSwitch && (
-					<UtilityComponent
-						icon="wb_sunny"
-						ariaLabel="theme change"
-						onUtilityClick={(event: MouseEvent) => {
-							switchTheme(event);
-							onThemeSwitch && onThemeSwitch(event);
-						}}
-					/>
-				)}
-				{secondWindow && (
-					<UtilityComponent
-						icon="window_expand"
-						ariaLabel="second window"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickSecondWindow && onClickSecondWindow(event);
-						}}
-					/>
-				)}
-				{keyboardShortcut && (
-					<UtilityComponent
-						icon="keyboard"
-						ariaLabel="keyboard shortcut"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickKeyboardShortcut && onClickKeyboardShortcut(event);
-						}}
-					/>
-				)}
-				{settings && (
-					<UtilityComponent
-						icon="settings"
-						ariaLabel="settings"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickSettings && onClickSettings(event);
-						}}
-					/>
-				)}
-				{help && (
-					<UtilityComponent
-						icon="help_outline"
-						ariaLabel="help"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickHelp && onClickHelp(event);
-						}}
-					/>
-				)}
-				{globalNavigation && (
-					<UtilityComponent
-						icon="apps"
-						ariaLabel="global navigation"
-						onUtilityClick={(event: MouseEvent) => {
-							onClickGlobalNavigation && onClickGlobalNavigation(event);
-						}}
-					/>
-				)}
-				{username && <AvatarComponent username={username} onClickAvatar={onClickAvatar} />}
-				{/* 
-				- Placeholder right
-				- Search
-				- Custom Utilities
-				- Default Utilities
-				- Avatar
-				- Action button
-				*/}
-			</HeaderSubContainerRight>
-		</HeaderContainer>
+								</div>
+							}
+						>
+							{dropdownLabel}
+						</DropdownButton>
+					)}
+					{voiceCommand && (
+						<UtilityComponent
+							icon="mic"
+							tooltip="voice command"
+							ariaLabel="voice command"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickLanguageSelector && onClickLanguageSelector(event);
+							}}
+						/>
+					)}
+					{themeSwitch && (
+						<UtilityComponent
+							icon="wb_sunny"
+							tooltip="theme change"
+							ariaLabel="theme change"
+							onUtilityClick={(event: MouseEvent) => {
+								switchTheme(event);
+								onThemeSwitch && onThemeSwitch(event);
+							}}
+						/>
+					)}
+					{secondWindow && (
+						<UtilityComponent
+							icon="window_expand"
+							tooltip="second window"
+							ariaLabel="second window"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickSecondWindow && onClickSecondWindow(event);
+							}}
+						/>
+					)}
+					{keyboardShortcut && (
+						<UtilityComponent
+							icon="keyboard"
+							tooltip="keyboard shortcut"
+							ariaLabel="keyboard shortcut"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickKeyboardShortcut && onClickKeyboardShortcut(event);
+							}}
+						/>
+					)}
+					{settings && (
+						<UtilityComponent
+							icon="settings"
+							tooltip="settings"
+							ariaLabel="settings"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickSettings && onClickSettings(event);
+							}}
+						/>
+					)}
+					{help && (
+						<UtilityComponent
+							icon="help_outline"
+							tooltip="help"
+							ariaLabel="help"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickHelp && onClickHelp(event);
+							}}
+						/>
+					)}
+					{globalNavigation && (
+						<UtilityComponent
+							icon="apps"
+							tooltip="global navigation"
+							ariaLabel="global navigation"
+							onUtilityClick={(event: MouseEvent) => {
+								onClickGlobalNavigation && onClickGlobalNavigation(event);
+							}}
+						/>
+					)}
+					{username && <AvatarComponent username={username} onClickAvatar={onClickAvatar} />}
+				</HeaderSubContainerRight>
+			</HeaderContainer>
+		</Container>
 	);
 };

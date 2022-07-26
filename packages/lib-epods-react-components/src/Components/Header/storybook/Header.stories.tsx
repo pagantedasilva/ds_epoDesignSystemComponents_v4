@@ -270,53 +270,22 @@ export const SampleHeaderWithoutFlexLayout = () => {
 };
 
 export const HeaderV2 = () => {
-	const customUtilities: {
-		tooltip?: string;
-		content: ReactNode;
-		shortcut?: string;
-	}[] = [
-			{
-				content: (
-					<Button
-						theme="toggle"
-						aria-label="custom utility"
-						iconBefore="mode_edit"
-						style={{ width: '60px' }}
-						className="h-100 px-l border-0 rounded-0"
-						onClick={() => console.log('Custom utility')}
-					></Button>
-				),
-			},
-		];
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
-				connectivityStatus
-				globalNavigation
 				hamburgerMenu
-				help
 				keyboardShortcut
-				languageSelector
-				search
-				searchButton
-				secondWindow
-				settings
 				themeSwitch
-				voiceCommand
 				neutralLogo={
 					<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
 						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
 					</a>
 				}
-				productName="EPO Design System"
-				username="Enric Ruhi Velasco"
+				productName="EPO Product name"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
-				onClickAvatar={() => console.log('avatar clicked')}
-				onSearchType={event => console.log(event.nativeEvent.key)}
 				onHamburgerMenu={() => console.log('Menu clicked')}
-				customUtilities={customUtilities}
 			/>
 		</div>
 	);
