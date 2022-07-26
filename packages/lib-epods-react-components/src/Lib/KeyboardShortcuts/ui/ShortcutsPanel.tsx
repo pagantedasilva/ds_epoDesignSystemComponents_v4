@@ -16,6 +16,7 @@ import { Notification } from '../../../Components/Notification';
 import { MIcon } from '../../../Components/Icon';
 import { Dialog, DialogFooter } from '../../../Components/Dialog';
 import { StatelessAccordion, Panel, PanelProps } from 'baseui/accordion';
+import { shortcutToString } from '../utils/shortcutToString';
 
 import { styled } from 'baseui';
 import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
@@ -489,7 +490,7 @@ export const ShortcutsPanel: React.FC<{
 						header={
 							conflict.type === 'KEYS' ? (
 								<>
-									<Shortcut>{conflict.keys}</Shortcut> already used in another active shortcut.
+									<Shortcut>{shortcutToString(conflict.keys)}</Shortcut> already used in another active shortcut.
 								</>
 							) : (
 								<>
