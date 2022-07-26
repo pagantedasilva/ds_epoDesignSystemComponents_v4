@@ -1,6 +1,7 @@
 import { initializeShortcut } from './initializeStateFromDefinition';
 import { State, Action, ConflictKeys, KeyboardShortcutState } from './types';
 import { shortcutToString } from '../utils/shortcutToString';
+import { sortShortcut } from '../utils/sortShortcut';
 
 export function getPotencialConflict(state: State, id: string, newKeys?: string) {
 	const toCompare = state.shortcuts[id];
@@ -30,17 +31,17 @@ export function getPotencialConflict(state: State, id: string, newKeys?: string)
 				return false;
 			}
 			const current = state.shortcuts[currentId];
-			// check conflict by changing keys
+			// check conflict by changing keys (without taking key press order into consideration)
 			if (newKeys) {
-				if (current.isActive && current.keys === shortcutToString(newKeys)) {
+				if (current.isActive && sortShortcut(shortcutToString(current.keys)) === sortShortcut(shortcutToString(newKeys))) {
 					return true;
 				} else {
 					return false;
 				}
 			} else {
-				// check conflict by activating shortcut
+				// check conflict by activating shortcut (without taking key press order into consideration)
 
-				if (toCompare.keys === current.keys && current.isActive) {
+				if (sortShortcut(shortcutToString(toCompare.keys)) === sortShortcut(shortcutToString(current.keys)) && current.isActive) {
 					return true;
 				} else {
 					return false;
