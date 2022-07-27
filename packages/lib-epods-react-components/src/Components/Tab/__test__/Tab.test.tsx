@@ -1,31 +1,11 @@
 import React from 'react';
 import { fireEvent, render, screen, cleanup } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { EpoTab as Tab } from '../index';
 import { View } from '../view';
 import { Tabs } from '../../Tabs/index';
-
-describe('Unique Tab Component', () => {
-	const TabsWithThemeDefault = wrappedWithTheme(
-		<div className='tab-base'>
-			<Tab title="First">Content 1</Tab>
-		</div>
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is not rendered', () => {
-		const { container } = render(<TabsWithThemeDefault />);
-		expect(container.querySelector('.tab-base')).toBeInTheDocument();
-		var items = document.querySelectorAll('.tab-base > *')
-		expect(items).toHaveLength(0)
-	});
-
-});
-
 
 describe('Unique Tab Component in a Tabs father component', () => {
 	const TabsWithThemeDefault = wrappedWithTheme(
@@ -54,6 +34,25 @@ describe('Unique Tab Component in a Tabs father component', () => {
 			fireEvent.click(tab)
 		}
 		screen.getByText("Content 1", { selector: 'div' });
+	});
+
+});
+
+describe('Unique Tab Component', () => {
+	const TabsWithThemeDefault = wrappedWithTheme(
+		<div className='tab-base'>
+			<View title="First">Content 1</View>
+		</div>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is not rendered', () => {
+		const { container } = render(<TabsWithThemeDefault />);
+		expect(container.querySelector('.tab-base')).toBeInTheDocument();
+		var baseComponentChildren = document.querySelectorAll('.tab-base > *')
+		expect(baseComponentChildren).toHaveLength(0)
 	});
 
 });
