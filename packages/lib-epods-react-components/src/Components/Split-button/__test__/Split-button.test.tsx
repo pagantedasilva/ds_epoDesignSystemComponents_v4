@@ -142,8 +142,6 @@ describe('Basic component', () => {
 
 });
 
-
-
 describe('Basic component with no Items', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<SplitButton className="split-labeled" items={[]} />,
@@ -457,14 +455,18 @@ describe('HideSelected component - Undefined', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('is rendered and selected option is not hidden', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-hideselected="false"]')).toBeInTheDocument();
+
+		// click to open drop down menu
 
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
 			fireEvent.click(button)
 		}
+
+		// send is displayed as action button, send, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -472,6 +474,8 @@ describe('HideSelected component - Undefined', () => {
 		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(3)
+
+		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
@@ -485,6 +489,8 @@ describe('HideSelected component - Undefined', () => {
 		if (buttonOpt) {
 			fireEvent.click(buttonOpt)
 		}
+
+		// same drop down options: send is displayed as action button, send, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -504,14 +510,18 @@ describe('HideSelected component - True', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('is rendered and selected option is hidden', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-hideselected="true"]')).toBeInTheDocument();
+
+		// click to open drop down menu
 
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
 			fireEvent.click(button)
 		}
+
+		// send is displayed as action button, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -519,6 +529,8 @@ describe('HideSelected component - True', () => {
 
 		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(2)
+
+		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
@@ -532,6 +544,8 @@ describe('HideSelected component - True', () => {
 		if (buttonOpt) {
 			fireEvent.click(buttonOpt)
 		}
+
+		// same drop down options: send is displayed as action button, preview and save are displayed as drop down options (action button is not updated because labelfromOptions is not true)
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -550,14 +564,18 @@ describe('HideSelected component - False', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('is rendered and selected option is not hidden', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-hideselected="false"]')).toBeInTheDocument();
+
+		// click to open drop down menu
 
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
 			fireEvent.click(button)
 		}
+
+		// send is displayed as action button, send, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -565,6 +583,8 @@ describe('HideSelected component - False', () => {
 		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(3)
+
+		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
@@ -578,6 +598,8 @@ describe('HideSelected component - False', () => {
 		if (buttonOpt) {
 			fireEvent.click(buttonOpt)
 		}
+
+		// same drop down options: send is displayed as action button, send, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -598,15 +620,19 @@ describe('HideSelected and labelfromoptions as true component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('is rendered and selected option is hidden', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-hideselected="true"]')).toBeInTheDocument();
 		expect(container.querySelector('[data-labelfromoptions="true"]')).toBeInTheDocument();
+
+		// click to open drop down menu
 
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
 			fireEvent.click(button)
 		}
+
+		// send is displayed as action button, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -615,6 +641,8 @@ describe('HideSelected and labelfromoptions as true component', () => {
 
 		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(2)
+
+		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
@@ -629,11 +657,13 @@ describe('HideSelected and labelfromoptions as true component', () => {
 			fireEvent.click(buttonOpt)
 		}
 
+		// save is displayed as action button, send and preview are displayed as drop down options
+
 		screen.getByText("Save", { selector: "button" });
 		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(2)
 
 	});
@@ -647,15 +677,19 @@ describe('HideSelected but no labelfromoptions component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('is rendered and selected option is hidden', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-hideselected="true"]')).toBeInTheDocument();
 		expect(container.querySelector('[data-labelfromoptions="false"]')).toBeInTheDocument();
+
+		// click to open drop down menu
 
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
 			fireEvent.click(button)
 		}
+
+		// send is displayed as action button, preview and save are displayed as drop down options
 
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
@@ -663,6 +697,8 @@ describe('HideSelected but no labelfromoptions component', () => {
 
 		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(2)
+
+		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
@@ -677,11 +713,13 @@ describe('HideSelected but no labelfromoptions component', () => {
 			fireEvent.click(buttonOpt)
 		}
 
+		// same drop down options: send is displayed as action button, preview and save are displayed as drop down options (action button is not updated because labelfromOptions is not true)
+
 		screen.getByText("Send", { selector: "button" });
 		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
 		expect(items).toHaveLength(2)
 
 	});
@@ -702,8 +740,8 @@ describe('ToogleActionButton component - Undefined', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
-		const { container, getByTestId } = render(<DPComponentDefault />);
+	test('is rendered and active status is not updated with click', () => {
+		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-toogleactionbutton="false"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
@@ -735,8 +773,8 @@ describe('ToogleActionButton component - True', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
-		const { container, getByTestId } = render(<DPComponentDefault />);
+	test('is rendered and active status is updated with click', () => {
+		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-toogleactionbutton="true"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
@@ -768,8 +806,8 @@ describe('ToogleActionButton component - False', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
-		const { container, getByTestId } = render(<DPComponentDefault />);
+	test('is rendered and active status is not updated with click', () => {
+		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-toogleactionbutton="false"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
