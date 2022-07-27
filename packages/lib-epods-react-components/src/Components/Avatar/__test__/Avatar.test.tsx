@@ -4,15 +4,32 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Avatar } from '..';
-import { debug } from 'console';
 import { overrides as customOverrides } from '../overrides';
-import { Root } from 'baseui/toast';
-import { Theme } from 'src/Themes';
-import { props } from 'cypress/types/bluebird';
-import { over } from 'lodash';
 
+// Avatar name variations
 
-describe('Avatar component - with two names', () => {
+describe('Avatar name variations - with one name ("Zavatar")', () => {
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar name="Zavatar"></Avatar>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered with initial Z', () => {
+		const { container } = render(<AvatarComponent />);
+		expect(container.querySelector("div[aria-label='Zavatar'][name='Zavatar']")).toBeInTheDocument();
+		expect(screen.getByText('Z', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+	});
+});
+
+describe('Avatar name variations - with two names ("Avatar Component")', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar name="Avatar Component"></Avatar>
 	);
@@ -26,29 +43,78 @@ describe('Avatar component - with two names', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
+	test('is rendered with initials AC', () => {
 		const { container } = render(<AvatarComponent />);
-
 		expect(container.querySelector("div[aria-label='Avatar Component'][name='Avatar Component']")).toBeInTheDocument();
-		expect(screen.getByText('AC')).toBeInTheDocument();
+		expect(screen.getByText('AC', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
-describe('Avatar component - with empty name', () => {
+describe('Avatar name variations - with three names ("Avatar Middle Component")', () => {
 	const AvatarComponent = wrappedWithTheme(
-		<Avatar name=""></Avatar>
+		<Avatar name="Avatar Middle Component"></Avatar>
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
+	test('is rendered with initials AC', () => {
+		const { container } = render(<AvatarComponent />);
+		expect(container.querySelector("div[aria-label='Avatar Component'][name='Avatar Middle Component']")).toBeInTheDocument();
+		expect(screen.getByText('AC', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
-describe('Avatar component - with one letter name', () => {
+
+describe('Avatar name variations - with double-barrelled name ("Avatar Barrelled-Component")', () => {
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar name="Avatar Barrelled-Component"></Avatar>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered with initials AB', () => {
+		const { container } = render(<AvatarComponent />);
+		expect(container.querySelector("div[aria-label='Avatar Barrelled-Component'][name='Avatar Barrelled-Component']")).toBeInTheDocument();
+		expect(screen.getByText('AB', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+	});
+});
+
+describe('Avatar name variations - name with apostrophe ("Avatar O\'Brien")', () => {
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar name="Avatar O'Brien"></Avatar>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered with initials "AO"', () => {
+		const { container } = render(<AvatarComponent />);
+		expect(container.querySelector("div[aria-label=\"Avatar O'Brien\"][name=\"Avatar O'Brien\"]")).toBeInTheDocument();
+		expect(screen.getByText('AO', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+	});
+});
+
+describe('Avatar name variations - with one letter name ("R")', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar name="R"></Avatar>
 	);
@@ -56,28 +122,156 @@ describe('Avatar component - with one letter name', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<AvatarComponent />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
+	test('is rendered with initials R', () => {
+		const { container } = render(<AvatarComponent />);
 		expect(container.querySelector("div[aria-label='R'][name='R']")).toBeInTheDocument();
-		expect(screen.getByText('R')).toBeInTheDocument();
+		expect(screen.getByText('R', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
-describe('Custom Style Avatar component', () => {
+describe('Avatar name variations - with empty name ("")', () => {
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar name=""></Avatar>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered with no initials', () => {
+		const { container } = render(<AvatarComponent />);
+		expect(container.querySelector("div[aria-label=''][name='']")).toBeInTheDocument();
+		expect(screen.getByText('', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+	});
+});
+
+
+// Avatar Style Variations
+
+describe('Avatar style variations - with name and size', () => {
+
+	const expectedAttr = {
+		backgroundColor: 'var(--epods--avatar-background)',
+		width: '100px',
+		minWidth: '100px',
+		maxWidth: '100px',
+		height: '100px',
+		minHeight: '100px',
+		maxHeight: '100px',
+		borderBottomLeftRadius: '50%',
+		borderBottomRightRadius: '50%',
+		borderTopLeftRadius: '50%',
+		borderTopRightRadius: '50%',
+	}
+
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar
+			name='Florinel Maierean'
+			size='100px'
+		></Avatar>
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered with defined attributes', () => {
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Florinel Maierean'][name='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('FM', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+
+		expect(baseComponent).toHaveStyle("background-color: " + expectedAttr.backgroundColor)
+		expect(baseComponent).toHaveStyle("width: " + expectedAttr.width)
+		expect(baseComponent).toHaveStyle("min-width: " + expectedAttr.minWidth)
+		expect(baseComponent).toHaveStyle("max-width: " + expectedAttr.maxWidth)
+		expect(baseComponent).toHaveStyle("height: " + expectedAttr.height)
+		expect(baseComponent).toHaveStyle("min-height: " + expectedAttr.minHeight)
+		expect(baseComponent).toHaveStyle("max-height: " + expectedAttr.maxHeight)
+		expect(baseComponent).toHaveStyle("border-bottom-left-radius: " + expectedAttr.borderBottomLeftRadius)
+		expect(baseComponent).toHaveStyle("border-bottom-right-radius: " + expectedAttr.borderBottomRightRadius)
+		expect(baseComponent).toHaveStyle("border-top-right-radius: " + expectedAttr.borderTopRightRadius)
+		expect(baseComponent).toHaveStyle("border-top-left-radius: " + expectedAttr.borderTopLeftRadius)
+	});
+});
+
+describe('Avatar style variations - with name, size and src', () => {
+
+	const expectedAttr = {
+		backgroundColor: 'var(--epods--avatar-background)',
+		width: '200px',
+		minWidth: '200px',
+		maxWidth: '200px',
+		height: '200px',
+		minHeight: '200px',
+		maxHeight: '200px',
+		borderBottomLeftRadius: '50%',
+		borderBottomRightRadius: '50%',
+		borderTopLeftRadius: '50%',
+		borderTopRightRadius: '50%',
+	}
+
+	const validSrc = "https://picsum.photos/130"
+
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar
 			name={'Florinel Maierean'}
+			size={'200px'}
+			src={validSrc}
+		></Avatar>
+		,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered with defined attributes', () => {
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[name='Florinel Maierean']")
+		const imgComponent = container.querySelector("img[alt='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(imgComponent).toBeInTheDocument();
+
+		expect(imgComponent).toHaveAttribute("src", validSrc);
+		expect(baseComponent).toHaveStyle("background-color: " + expectedAttr.backgroundColor)
+		expect(baseComponent).toHaveStyle("width: " + expectedAttr.width)
+		expect(baseComponent).toHaveStyle("min-width: " + expectedAttr.minWidth)
+		expect(baseComponent).toHaveStyle("max-width: " + expectedAttr.maxWidth)
+		expect(baseComponent).toHaveStyle("height: " + expectedAttr.height)
+		expect(baseComponent).toHaveStyle("min-height: " + expectedAttr.minHeight)
+		expect(baseComponent).toHaveStyle("max-height: " + expectedAttr.maxHeight)
+		expect(baseComponent).toHaveStyle("border-bottom-left-radius: " + expectedAttr.borderBottomLeftRadius)
+		expect(baseComponent).toHaveStyle("border-bottom-right-radius: " + expectedAttr.borderBottomRightRadius)
+		expect(baseComponent).toHaveStyle("border-top-right-radius: " + expectedAttr.borderTopRightRadius)
+		expect(baseComponent).toHaveStyle("border-top-left-radius: " + expectedAttr.borderTopLeftRadius)
+	});
+});
+
+describe('Avatar style variations - overriding Root style', () => {
+
+	const expectedAttr = {
+		backgroundColor: 'var(--epods--color-bg-primary)',
+		width: '200px',
+		minWidth: '200px',
+		maxWidth: '400px',
+		height: '200px',
+		minHeight: '200px',
+		maxHeight: '400px',
+	}
+
+	const AvatarComponent = wrappedWithTheme(
+		<Avatar
+			name={'Example Avatar'}
 			overrides={{
 				Root: {
 					style: {
-						backgroundColor: 'var(--epods--color-bg-primary)',
-						width: '200px',
-						minWidth: '200px',
-						maxWidth: '400px',
-						height: '200px',
-						minHeight: '200px',
-						maxHeight: '400px',
+						expectedAttr
 					},
 				},
 			}}
@@ -87,31 +281,22 @@ describe('Custom Style Avatar component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
+	test('is rendered with defined attributes', () => {
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Example Avatar'][name='Example Avatar']")
 
-describe('Costum Sized Avatar component', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			size={'300px'}
-		></Avatar>
-		,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('EA', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
+		expect(baseComponent).toHaveStyle("background-color: " + expectedAttr.backgroundColor)
+		expect(baseComponent).toHaveStyle("border-bottom-left-radius: 50%")
+		expect(baseComponent).toHaveStyle("border-bottom-right-radius: 50%")
+		expect(baseComponent).toHaveStyle("border-top-right-radius: 50%")
+		expect(baseComponent).toHaveStyle("border-top-left-radius: 50%")
 	});
 });
 
 
-describe('Custom Style with All Overrides Props Avatar component', () => {
+describe('Avatar style variations - overriding Root, Avatar and Initials style', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar
 			name={'Florinel Maierean'}
@@ -149,21 +334,24 @@ describe('Custom Style with All Overrides Props Avatar component', () => {
 				}
 			}}
 		></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Florinel Maierean'][name='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('FM', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 
 	});
 });
 
 
 
-describe('Custom 2 Style with All Overrides Props Avatar component', () => {
+describe('Avatar style variations - overriding Root, Avatar and Initials style (without size for style)', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar
 			name={'Florinel Maierean'}
@@ -205,65 +393,16 @@ describe('Custom 2 Style with All Overrides Props Avatar component', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Florinel Maierean'][name='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('FM', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
 
-
-
-
-describe('Custom 3 Style with All Overrides Props Avatar component', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						theme: {
-							avatar: {
-								background: 'var(--epods--color-bg-primary)',
-								size: '200px',
-							}
-						}
-					}
-				},
-				Avatar: {
-					style: {
-						theme: {
-							avatar: {
-								size: '200px',
-								background: 'var(--epods--color-bg-primary)'
-							}
-						}
-					}
-				},
-				Initials: {
-					style: {
-						theme: {
-							avatar: {
-								fontFamily: 'serif'
-							}
-						}
-					}
-				}
-			}}
-		></Avatar>
-		,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
-
-
-
-
-describe('Style for Root - with theme', () => {
+describe('Avatar style variations - Style for Root with theme', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar
 			name={'Florinel Maierean'}
@@ -280,70 +419,23 @@ describe('Style for Root - with theme', () => {
 				}
 			}}
 		></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Florinel Maierean'][name='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('FM', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
-describe('Style for Root - with size', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						size: '200px'
-					}
-				},
-			}}
-		></Avatar>
-		,
-	);
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
-
-describe('Style for Root - with theme and size', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						theme: {
-							avatar: {
-								background: 'var(--epods--color-bg-primary)',
-								size: '200px',
-							}
-						},
-						size: '200px'
-					}
-				},
-			}}
-		></Avatar>
-		,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
-
-describe('Style for Root - without theme or size', () => {
+describe('Avatar style variations - Style for Root without theme or size', () => {
 	const AvatarComponent = wrappedWithTheme(
 		<Avatar
 			name={'Florinel Maierean'}
@@ -354,254 +446,120 @@ describe('Style for Root - without theme or size', () => {
 				},
 			}}
 		></Avatar>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<AvatarComponent />);
+		const { container } = render(<AvatarComponent />);
+		const baseComponent = container.querySelector("div[aria-label='Florinel Maierean'][name='Florinel Maierean']")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(screen.getByText('FM', { selector: "div[aria-hidden='true']" })).toBeInTheDocument();
 	});
 });
 
-describe('Style for Root - with theme', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						theme: {
-							avatar: {
-								background: 'var(--epods--color-bg-primary)',
-								size: '200px',
-							}
-						}
-					}
-				},
-				Avatar: {
-					style: {
-						theme: {
-							avatar: {
-								size: '200px',
-								background: 'var(--epods--color-bg-primary)'
-							}
-						},
-						size: '200px',
-						didImageFailToLoad: 'var(--epods--color-bg-primary)'
-					}
-				}
-			}}
-		></Avatar>
-		,
-	);
+// Overrides - Calling Style default functions for Root, Avatar, Initials
+
+describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
 
-describe('Style for Root - with size', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						size: '200px'
-					}
-				},
-				Avatar: {
-					style: {
-						theme: {
-							avatar: {
-								size: '200px',
-								background: 'var(--epods--color-bg-primary)'
-							}
-						},
-						size: '200px',
-						didImageFailToLoad: 'var(--epods--color-bg-primary)'
-					}
-				}
-			}}
-		></Avatar>
-		,
-	);
+	test('Root Style with size undefined', () => {
+		const rootExpAns = {
+			backgroundColor: 'var(--epods--avatar-background)',
+			width: '200px',
+			minWidth: '200px',
+			maxWidth: '200px',
+			height: '200px',
+			minHeight: '200px',
+			maxHeight: '200px'
+		}
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
-
-describe('Style for Root - with theme and size', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-						theme: {
-							avatar: {
-								background: 'var(--epods--color-bg-primary)',
-								size: '200px',
-							}
-						},
-						size: '200px'
-					}
-				},
-				Avatar: {
-					style: {
-						theme: {
-							avatar: {
-								size: '200px',
-								background: 'var(--epods--color-bg-primary)'
-							}
-						},
-						size: '200px',
-						didImageFailToLoad: 'var(--epods--color-bg-primary)'
-					}
-				}
-			}}
-		></Avatar>
-		,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-	});
-});
-
-describe('Style for Root - without theme or size', () => {
-	const AvatarComponent = wrappedWithTheme(
-		<Avatar
-			name={'Florinel Maierean'}
-			overrides={{
-				Root: {
-					style: {
-					}
-				},
-				Avatar: {
-					style: {
-						theme: {
-							avatar: {
-								size: '200px',
-								background: 'var(--epods--color-bg-primary)'
-							}
-						},
-						size: '200px',
-						didImageFailToLoad: 'var(--epods--color-bg-primary)'
-					}
-				}
-			}}
-		></Avatar>
-		,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		render(<AvatarComponent />);
-
-		expect(screen.getByText('FM')).toBeInTheDocument();
-	});
-});
-
-
-describe('Overrides tests - missing fields', () => {
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
 		const overridesCust = customOverrides({
 			size: undefined,
 			name: 'test'
 		})
 
-		console.log(overridesCust);
-	});
-
-
-	test('is rendered - function calling', () => {
-		const overridesCust = customOverrides({
-			size: undefined,
-			name: 'test'
-		})
-
-		const args = {
+		const rootArgs = {
 			$theme: {
 				avatar: {
-					background: "test",
-					size: "test"
+					background: "var(--epods--avatar-background)",
+					size: "200px"
 				}
 			},
 			$size: undefined
 		}
 
-		const args2 = {
+		const rootAns = overridesCust.Root.style(rootArgs)
+
+		expect(rootAns).toEqual(rootExpAns);
+	});
+
+
+	test('Avatar Style with size and didImageFailToLoad undefined', () => {
+		const avatarExpAns = {
+			width: '200px',
+			minWidth: '200px',
+			maxWidth: '200px',
+			height: '200px',
+			minHeight: '200px',
+			maxHeight: '200px'
+		}
+
+		const overridesCust = customOverrides({
+			size: undefined,
+			name: 'test'
+		})
+
+		const avatarArgs = {
 			$theme: {
 				avatar: {
-					background: "test",
-					size: "test"
+					background: "var(--epods--avatar-background)",
+					size: "200px"
 				}
 			},
 			$size: undefined,
 			$didImageFailToLoad: undefined
 		}
 
-		const ans = overridesCust.Root.style(args)
-		const ans2 = overridesCust.Avatar.style(args2)
+		const avatarAns = overridesCust.Avatar.style(avatarArgs)
 
-		console.log(ans);
-		console.log(ans2);
+		expect(avatarAns).toEqual(avatarExpAns);
 	});
 
+	test('Avatar Style with size undefined but didImageFailToLoad defined', () => {
+		const avatarExpAns = {
+			width: '200px',
+			minWidth: '200px',
+			maxWidth: '200px',
+			height: '200px',
+			minHeight: '200px',
+			maxHeight: '200px',
+			backgroundColor: "var(--epods--avatar-background)"
+		}
 
-	test('is rendered - function calling', () => {
 		const overridesCust = customOverrides({
 			size: undefined,
 			name: 'test'
 		})
 
-		const args = {
+		const avatarArgs = {
 			$theme: {
 				avatar: {
-					background: "test",
-					size: "test"
-				}
-			},
-			$size: undefined
-		}
-
-		const args2 = {
-			$theme: {
-				avatar: {
-					background: "test",
-					size: "test"
+					background: "var(--epods--avatar-background)",
+					size: "200px"
 				}
 			},
 			$size: undefined,
-			$didImageFailToLoad: "test"
+			$didImageFailToLoad: "var(--epods--theme-avatar-background)"
 		}
 
-		const ans = overridesCust.Root.style(args)
-		const ans2 = overridesCust.Avatar.style(args2)
+		const avatarAns = overridesCust.Avatar.style(avatarArgs)
 
-		console.log(ans);
-		console.log(ans2);
+		expect(avatarAns).toEqual(avatarExpAns);
 	});
-
-
-
 });
