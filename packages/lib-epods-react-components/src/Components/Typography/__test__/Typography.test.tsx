@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import {
@@ -39,14 +39,41 @@ describe('Typography with no props', () => {
 			<C6>C6</C6>
 			<P>P</P>
 		</div>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -76,7 +103,35 @@ describe('Typography with size variation - mini', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -105,7 +160,35 @@ describe('Typography with size variation - compact', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -134,7 +217,35 @@ describe('Typography with size variation - default', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -163,7 +274,35 @@ describe('Typography with size variation - large', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -185,14 +324,41 @@ describe('Typography with classnames', () => {
 			<C6 className='C6'>C6</C6>
 			<P className='P'>P</P>
 		</div>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1.h1")).toBeInTheDocument();
+		expect(container.querySelector("h2.h2")).toBeInTheDocument();
+		expect(container.querySelector("h3.h3")).toBeInTheDocument();
+		expect(container.querySelector("h4.h4")).toBeInTheDocument();
+		expect(container.querySelector("h5.h5")).toBeInTheDocument();
+		expect(container.querySelector("h6.h6")).toBeInTheDocument();
+		expect(container.querySelector("p.C5")).toBeInTheDocument();
+		expect(container.querySelector("p.C5s")).toBeInTheDocument();
+		expect(container.querySelector("p.C6")).toBeInTheDocument();
+		expect(container.querySelector("p.P")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -221,7 +387,35 @@ describe('Typography with limitWidth as true', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
@@ -250,11 +444,39 @@ describe('Typography with limitWidth as false', () => {
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-paragraph']")).toBeInTheDocument();
+		expect(container.querySelector("span[data-epo*='epo-caption']")).toBeInTheDocument();
+		expect(container.querySelector("hr")).toBeInTheDocument();
+		expect(container.querySelector("h1[data-epo*='epo-h1']")).toBeInTheDocument();
+		expect(container.querySelector("h2[data-epo*='epo-h2']")).toBeInTheDocument();
+		expect(container.querySelector("h3[data-epo*='epo-h3']")).toBeInTheDocument();
+		expect(container.querySelector("h4[data-epo*='epo-h4']")).toBeInTheDocument();
+		expect(container.querySelector("h5[data-epo*='epo-h5']")).toBeInTheDocument();
+		expect(container.querySelector("h6[data-epo*='epo-h6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+		expect(container.querySelector("p[data-epo*='epo-c6']")).toBeInTheDocument();
+
+		screen.getByText("Source sans pro");
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+		screen.getByText("Neutral typography");
+		screen.getByText("Header 1");
+		screen.getByText("Header 2");
+		screen.getByText("Header 3");
+		screen.getByText("Header 4");
+		screen.getByText("Header 5");
+		screen.getByText("Header 6");
+		screen.getByText("C5");
+		screen.getByText("C5s");
+		screen.getByText("C6");
+		screen.getByText("P");
 	});
 });
 
-describe('BaseParagraph', () => {
+describe('BaseParagraph with different prop combinations', () => {
 	const TypographyComponent = wrappedWithTheme(
 		<div className="m-l p-l">
 			<BaseParagraph styles="P">Base Paragraph with P style</BaseParagraph>
@@ -286,70 +508,62 @@ describe('BaseParagraph', () => {
 			<BaseParagraph styles="C5" limitWidth={false}>Base Paragraph with P style</BaseParagraph>
 
 			<BaseParagraph className="base" styles="C5" limitWidth={false}>Base Paragraph with P style</BaseParagraph>
-
 		</div>
-		,
 	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('is rendered', () => {
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		var items = container.querySelectorAll('p[data-epo*="epo-c6"]')
+		expect(items).toHaveLength(23)
 	});
-});
 
-
-
-describe('BaseParagraph 2', () => {
-
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
+	test('BaseParagraph with styles, limitWidth, size and class', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<BaseParagraph styles="P" size="mini" limitWidth={true} className="baseClass">Base Paragraph with P style</BaseParagraph>
 		);
-		render(<TypographyComponent />);
-
-		BaseParagraph({ styles: "P", size: "mini", limitWidth: true, className: "baseClass" })
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p.baseClass")).toBeInTheDocument();
+		screen.getByText("Base Paragraph with P style");
 	});
 
-	test('is rendered h1', () => {
+	test('h1 with size, limitwidth and class', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<H1 size="mini" limitWidth={true} className="baseClass">H1 style</H1>
 		);
-		render(<TypographyComponent />);
-
-
-	});
-
-	test('is rendered h1 a', () => {
-		const a = H1({ size: "mini", limitWidth: true, className: "baseClass" })
-		console.log(a)
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("h1.baseClass")).toBeInTheDocument();
+		screen.getByText("H1 style");
 	});
 
 
-	test('is rendered Paragraph', () => {
+	test('Paragraph with truncate, columnCount, columnWidth', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Paragraph truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
 		);
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-paragraph'][columncount='3'][columnwidth='100'][limitwidth='300']")).toBeInTheDocument();
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
 	});
 
 	test('is rendered Label', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Label truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Label Example</Label>
 		);
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-label'][columncount='3'][columnwidth='100']")).toBeInTheDocument();
+		screen.getByText("Label Example");
 	});
 
 	test('is rendered Caption', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Caption truncate={true} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
 		);
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("span[data-epo*='epo-caption'][columncount='3'][columnwidth='100']")).toBeInTheDocument();
+		screen.getByText("Caption Example");
 	});
 
 
@@ -357,30 +571,28 @@ describe('BaseParagraph 2', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Paragraph truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300}>Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.</Paragraph>
 		);
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("p[data-epo*='epo-paragraph'][columncount='3'][columnwidth='100'][limitwidth='300']")).toBeInTheDocument();
+		screen.getByText("Source® Sans Pro, Adobe's first open-source typeface family, was designed by Paul D. Hunt. It is a sans serif typeface optimized to work well in user interfaces. Source Sans Pro has been chosen to avoid reading mistakes, for example this typeface better differentiates between the lowercase “l” and the capital “I” which can be an issue with other typeface family, including Open Sans.");
+
 	});
 
 	test('is rendered Label with truncate false', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Label truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} $as="a">Label Example</Label>
 		);
-		render(<TypographyComponent />);
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("a[data-epo*='epo-label'][columncount='3'][columnwidth='100']")).toBeInTheDocument();
+		screen.getByText("Label Example");
 	});
 
 	test('is rendered Caption with truncate false', () => {
 		const TypographyComponent = wrappedWithTheme(
 			<Caption truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
 		);
-		render(<TypographyComponent />);
-	});
-
-	test('is rendered Caption with truncate false', () => {
-		const TypographyComponent = wrappedWithTheme(
-			<Caption truncate={false} columnCount={3} columnWidth={100} contextualContent={true} limitWidth={300} >Caption Example</Caption>
-		);
-		render(<TypographyComponent />);
-
-
+		const { container } = render(<TypographyComponent />);
+		expect(container.querySelector("span[data-epo*='epo-caption'][columncount='3'][columnwidth='100']")).toBeInTheDocument();
+		screen.getByText("Caption Example");
 	});
 
 	test('is rendered Paragraph - right click for context content', () => {
@@ -397,6 +609,6 @@ describe('BaseParagraph 2', () => {
 			fireEvent.contextMenu(parComponent)
 		}
 
+		expect(container.querySelector(".contextmenu")).toBeInTheDocument();
 	});
-
 });
