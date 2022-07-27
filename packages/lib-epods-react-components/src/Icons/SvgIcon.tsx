@@ -29,7 +29,7 @@ const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
   };
 });
 
-export const SvgIcon = React.forwardRef((props: SvgIconProps, ref) => {
+export const SvgIcon = React.forwardRef((props: Omit<SvgIconProps, 'css'>, ref) => {
   const {
     children,
     className,

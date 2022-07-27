@@ -5,9 +5,9 @@ import { View } from './view';
 export type KIND = _KIND;
 export type ROLE = _ROLE;
 export type CLOSE_SOURCE = _CLOSE_SOURCE;
-export type DialogProps = ISmartProps;
+export type DialogProps = Omit<ISmartProps, 'css'>;
 
-export const Dialog = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Dialog = React.forwardRef((props: DialogProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 

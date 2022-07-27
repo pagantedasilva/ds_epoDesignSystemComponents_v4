@@ -3,7 +3,7 @@ import { StatefulTooltip as StatefullView } from './viewStateful';
 import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../Popover';
 import React from 'react';
 
-export type TooltipProps = ISmartProps;
+export type TooltipProps = Omit<ISmartProps, 'css'>;
 
 export const StatefulTooltip = StatefullView;
 

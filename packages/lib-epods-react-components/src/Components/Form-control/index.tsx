@@ -5,11 +5,11 @@ import { borderColor, borderWidth, borderRadius } from '../../Utilities/utils/Th
 import { ISmartProps } from './types';
 import { View } from './view';
 
-export type FormGroupProps = ISmartProps;
+export type FormGroupProps = Omit<ISmartProps, 'css'>;
 
 export const FormControl = View;
 
-export const FormControlFieldset = (props: ISmartProps) => {
+export const FormControlFieldset = (props: FormGroupProps) => {
 	const { overrides = {}, className, ...rest } = props;
 	const [css] = useStyletron();
 	return (
