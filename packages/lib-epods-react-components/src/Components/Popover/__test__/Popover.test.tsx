@@ -26,7 +26,6 @@ describe('Popover component', () => {
 
 	test('is rendered', () => {
 		render(<DPComponentDefault />);
-
 		expect(screen.getByText('Popover stateful example')).toBeInTheDocument();
 	});
 
@@ -107,7 +106,7 @@ describe('Stateless component with anchorProps', () => {
 			<Popover
 				isOpen
 				placement="right"
-				anchorProps="test"
+				anchorProps="anchorPropsTest"
 				content={
 					<div className="m-s">
 						<p>
@@ -122,92 +121,100 @@ describe('Stateless component with anchorProps', () => {
 				}
 			>
 				<span role="button">Stateless popover stateful example</span>
-			</Popover>,
+			</Popover>
 		);
-		render(<DPComponent />);
+		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();
 		expect(screen.getByText('Close')).toBeInTheDocument();
+		expect(container.querySelector("div[data-baseweb='popover'][anchorprops='anchorPropsTest']")).toBeInTheDocument();
 	});
 });
 
-describe('Stateless component with anchorProps 2', () => {
+describe('Stateless component with various props (overrides, anchorProps, etc.)', () => {
 	test('is rendered', () => {
-
-		//const myRef = React.useRef(null);
-
 		const DPComponent = wrappedWithTheme(
-			<Popover content={() => (
-				<div className="m-s">
-					<p>Bla bla bla</p>
-				</div>
-			)} isOpen={false} showArrow={true} anchorProps="test" overrides={{
-				Inner: {
-					style: {
-						backgroundColor: 'white',
-						color: '#222',
+			<Popover
+				content={() => (
+					<div className="m-s">
+						<p>Close</p>
+					</div>
+				)}
+				isOpen={false}
+				showArrow={true}
+				anchorProps="test"
+				overrides={{
+					Inner: {
+						style: {
+							backgroundColor: 'white',
+							color: '#222',
+						},
 					},
-				},
-				Arrow: {
-					style: {
-						backgroundColor: 'white',
+					Arrow: {
+						style: {
+							backgroundColor: 'white',
+						},
 					},
-				},
-			}} ref={undefined} className="testClass">
+				}}
+				ref={undefined}
+				className="testClass">
 				<h1>Test</h1>
 			</Popover >,
 		);
-		render(<DPComponent />);
+		const { container } = render(<DPComponent />);
 
+		expect(screen.getByText('Test')).toBeInTheDocument();
 	});
 });
 
 
-describe('Other Tests', () => {
+describe('StatefulPopover and UncontrolledPopover variants', () => {
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('is rendered 1', () => {
+	test('StatefulPopover with showArrow false', () => {
 		const DPComponentDefault = wrappedWithTheme(
 			<StatefulPopover content="Popovers display short messages." showArrow={false}>
 				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>,
+			</StatefulPopover>
 		);
 		const { container } = render(<DPComponentDefault />);
-	});
 
+		const button = container.querySelector('button')
+		expect(button).toBeInTheDocument();
 
-	test('is rendered 2', () => {
-		const DPComponentDefault = wrappedWithTheme(
-			<StatefulPopover content="Popovers display short messages." anchorProps={true}>
-				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>,
-		);
-		const { container } = render(<DPComponentDefault />);
-	});
-
-	test('is rendered 3', () => {
-
-		const props = {
-			children: undefined,
-			content: undefined,
-			showArrow: false,
-			overrides: true
+		if (button) {
+			fireEvent.click(button)
 		}
 
-		const ref = { undefined }
-
-		const DPComponentDefault = wrappedWithTheme(
-			<UncontrolledPopover content={undefined} showArrow={false} overrides={true}>
-			</UncontrolledPopover>
-		);
-
-		const { container } = render(<DPComponentDefault />);
+		// arrow is not displayed
+		var items = container.querySelectorAll("div[data-baseweb='popover'] > *")
+		expect(items).toHaveLength(1)
 
 	});
 
-	test('is rendered 4', () => {
+	test('StatefulPopover with anchorProps true', () => {
+		const DPComponentDefault = wrappedWithTheme(
+			<StatefulPopover content="Popovers display short messages." anchorProps="Test">
+				<Button theme="tertiary">Popover stateful example</Button>
+			</StatefulPopover>
+		);
+		const { container } = render(<DPComponentDefault />);
+
+		const button = container.querySelector('button')
+		expect(button).toBeInTheDocument();
+
+		if (button) {
+			fireEvent.click(button)
+		}
+
+		// arrow is displayed
+		var items = container.querySelectorAll("div[data-baseweb='popover'][anchorprops='Test'] > *")
+		expect(items).toHaveLength(2)
+	});
+
+	test('UncontrolledPopover with content, showArrow and overrides as undefined', () => {
 
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover content={undefined} showArrow={undefined} overrides={undefined}>
@@ -215,11 +222,23 @@ describe('Other Tests', () => {
 		);
 
 		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('[aria-haspopup="true"][aria-expanded="false"]')).toBeInTheDocument();
 
 	});
 
+	test('UncontrolledPopover with content as undefined, showArrow as false and overrides as true', () => {
 
-	test('is rendered 5 - mouse enter and mouse leave', () => {
+		const DPComponentDefault = wrappedWithTheme(
+			<UncontrolledPopover content={undefined} showArrow={false} overrides={true}>
+			</UncontrolledPopover>
+		);
+
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('[aria-haspopup="true"][aria-expanded="false"]')).toBeInTheDocument();
+
+	});
+
+	test('mouse enter and mouse leave events for UncontrolledPopover', () => {
 
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover
@@ -238,21 +257,23 @@ describe('Other Tests', () => {
 
 		const { container } = render(<DPComponentDefault />);
 
-
-
 		const divWithPopUp = container.querySelector("div[aria-haspopup]");
+		const popUp = container.querySelector("div[data-baseweb='popover']");
 
 		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
 
 		if (divWithPopUp) {
 			fireEvent.mouseEnter(divWithPopUp)
 			fireEvent.mouseLeave(divWithPopUp)
 		}
 
+		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
 	});
 
 
-	test('is rendered 5 - click', () => {
+	test('click event for UncontrolledPopover', () => {
 
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover
@@ -274,8 +295,10 @@ describe('Other Tests', () => {
 
 
 		const divWithPopUp = container.querySelector("div[aria-haspopup]");
+		const popUp = container.querySelector("div[data-baseweb='popover']");
 
 		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
 
 		if (divWithPopUp) {
 			fireEvent.click(divWithPopUp)
@@ -283,10 +306,13 @@ describe('Other Tests', () => {
 			fireEvent.click(divWithPopUp)
 		}
 
+		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
+
 	});
 
 
-	test('is rendered 5 - escape', () => {
+	test('keyboard escape event for UncontrolledPopover', () => {
 
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover
@@ -305,28 +331,28 @@ describe('Other Tests', () => {
 
 		const { container } = render(<DPComponentDefault />);
 
-
-
 		const divWithPopUp = container.querySelector("div[aria-haspopup]");
+		const popUp = container.querySelector("div[data-baseweb='popover']");
 
 		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
 
 		if (divWithPopUp) {
 			fireEvent.mouseEnter(divWithPopUp)
-			expect(container.querySelector("div[aria-expanded='true']")).toBeInTheDocument();
 			fireEvent.keyDown(divWithPopUp, {
 				key: "Escape",
 				code: "Escape",
 				keyCode: 27,
 				charCode: 27
 			});
-			//expect(container.querySelector("div[aria-expanded='false']")).toBeInTheDocument();
 		}
+
+		expect(divWithPopUp).toBeInTheDocument();
+		expect(popUp).not.toBeInTheDocument();
 
 	});
 
-
-	test('is rendered 5 - click outside', async () => {
+	test('click outside event for UncontrolledPopover', async () => {
 
 		const DPComponentDefault = wrappedWithTheme(
 			<div className='base'>
@@ -357,19 +383,16 @@ describe('Other Tests', () => {
 
 		if (divWithPopUp && divOutside) {
 			fireEvent.click(divWithPopUp)
-			await new Promise((r) => setTimeout(r, 3000));
+			await new Promise((r) => setTimeout(r, 1500));
 			expect(container.querySelector("div[aria-expanded='true']")).toBeInTheDocument();
 			fireEvent.click(divOutside)
-			await new Promise((r) => setTimeout(r, 3000));
+			await new Promise((r) => setTimeout(r, 1500));
 			//expect(container.querySelector("div[aria-expanded='false']")).toBeInTheDocument();
 		}
 
 	});
 
-	test('is rendered 5 - mouse enter and mouse leave on change', () => {
-
-
-
+	test('mouse enter and mouse leave events with on change for UncontrolledPopover', () => {
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover
 				content="Test"
@@ -391,6 +414,8 @@ describe('Other Tests', () => {
 
 
 		const divWithPopUp = container.querySelector("div[aria-haspopup]");
+		const popUp = container.querySelector("div[data-baseweb='popover']");
+
 
 		expect(divWithPopUp).toBeInTheDocument();
 
@@ -401,10 +426,7 @@ describe('Other Tests', () => {
 
 	});
 
-	test('is rendered 5 - click on change', () => {
-
-
-
+	test('click events with on change for UncontrolledPopover', () => {
 		const DPComponentDefault = wrappedWithTheme(
 			<UncontrolledPopover
 				content="Test"
@@ -416,16 +438,14 @@ describe('Other Tests', () => {
 				<div
 					className={`div`}
 				>
-					Hello world
+					Child Test
 				</div>
 			</UncontrolledPopover>
 		);
 
 		const { container } = render(<DPComponentDefault />);
-
-
-
 		const divWithPopUp = container.querySelector("div[aria-haspopup]");
+		const popUp = container.querySelector("div[data-baseweb='popover']");
 
 		expect(divWithPopUp).toBeInTheDocument();
 
