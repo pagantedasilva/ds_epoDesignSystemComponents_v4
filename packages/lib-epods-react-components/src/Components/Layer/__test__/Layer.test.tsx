@@ -9,7 +9,7 @@ import { Paragraph } from '../../Typography';
 
 // LayerTooltip tests:
 //
-//	tooltip with undefined props and no childen components
+//	tooltip with undefined props and no children components
 
 describe('LayerTooltip component with undefined props and no childen components', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -122,7 +122,7 @@ describe('LayerTooltip component with undefined props and child components (P)',
 describe('LayerTooltip component with undefined props and child components (IMG)', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<LayerTooltip>
-			<img src="https://picsum.photos/130" />
+			<img alt="test" src="https://picsum.photos/130" />
 		</LayerTooltip>
 	);
 
@@ -163,7 +163,7 @@ describe('LayerTooltip component with undefined props and child components (IMG)
 });
 
 
-//  tooltip with defined props (every relevant combination) and child components (p, button, img)
+//  tooltip with defined props and child components (p, button, img)
 
 describe('LayerTooltip component with defined props and child components (Button)', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -397,9 +397,6 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 		expect(container.querySelector('p')).not.toBeInTheDocument();
 	});
 });
-
-
-
 
 //  LayerTooltip component (size variations)
 
@@ -1337,12 +1334,8 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 	});
 });
 
-
-
 // withLayerToolTip
 //
-
-
 
 describe('Component with tooltip prop', () => {
 	const DPComponentDefault = wrappedWithTheme(
