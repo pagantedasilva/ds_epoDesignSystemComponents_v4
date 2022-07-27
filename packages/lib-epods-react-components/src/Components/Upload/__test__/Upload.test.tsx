@@ -7,8 +7,6 @@ import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
 import { View } from '../view';
 
-
-
 const UploadComponent = (props: any) => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
 
@@ -73,53 +71,28 @@ describe('Upload component', () => {
 	});
 });
 
-
-
-describe('View component', () => {
+describe('View (Upload) component', () => {
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('with testID defined', () => {
-		const ViewDefault = wrappedWithTheme(<View testId={undefined}></View>);
+	test('with properties defined', () => {
+		const ViewDefault = wrappedWithTheme(
+			<View testId="id-test" chooseLabel='Choose Here' mode='basic'
+				uploadOptions={{ label: "uploadOptionsLabel", icon: "Warning", iconOnly: false, className: "uploadOptionsClass", style: undefined }}
+				cancelOptions={{ label: "cancelOptionsLabel", icon: "Warning", iconOnly: false, className: "cancelOptionsClass", style: undefined }}
+			></View>
+		);
 
-		render(<ViewDefault />);
+		const { container } = render(<ViewDefault />);
+		expect(container.querySelector("div[data-testid='id-test'][mode='basic']")).toBeInTheDocument();
 	});
 
-	test('with testID undefined', () => {
-		const ViewDefault = wrappedWithTheme(<View testId="test1"></View>);
-
-		render(<ViewDefault />);
-	});
-
-	test('with chooseLabel and mode', () => {
-		const ViewDefault = wrappedWithTheme(<View chooseLabel='Choose Here' mode='basic'></View>);
-
-		render(<ViewDefault />);
-	});
-
-	test('with chooseLabel', () => {
-		const ViewDefault = wrappedWithTheme(<View chooseLabel='Choose Here'></View>);
-
-		render(<ViewDefault />);
-	});
-
-	test('with mode', () => {
-		const ViewDefault = wrappedWithTheme(<View mode='basic'></View >);
-
-		render(<ViewDefault />);
-	});
-
-
-	test('with uploadOptions', () => {
-		const ViewDefault = wrappedWithTheme(<View uploadOptions={{ label: "uploadOptionsLabel", icon: "Warning", iconOnly: false, className: "uploadOptionsClass", style: undefined }}></View>);
-
-		render(<ViewDefault />);
-	});
-
-	test('with cancelOptions', () => {
-		const ViewDefault = wrappedWithTheme(<View cancelOptions={{ label: "cancelOptionsLabel", icon: "Warning", iconOnly: false, className: "cancelOptionsClass", style: undefined }}></View >);
-
-		render(<ViewDefault />);
+	test('with properties as undefined', () => {
+		const ViewDefault = wrappedWithTheme(
+			<View></View>
+		);
+		const { container } = render(<ViewDefault />);
+		expect(container.querySelector("div[data-testid='epo-upload']")).toBeInTheDocument();
 	});
 });
