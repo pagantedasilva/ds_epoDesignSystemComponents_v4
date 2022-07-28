@@ -96,7 +96,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 							onMouseLeave={() => setColorIconLeft(colorIconDefault)}
 							className={css(iconContainerButton)}
 							onClick={() => {
-								setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
+								setActiveKey(-activeKey === 0 ? 0 : +activeKey - 1);
 							}}
 						>
 							<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
@@ -129,7 +129,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 							onMouseLeave={() => setColorIconRight(colorIconDefault)}
 							style={iconContainerButton}
 							onClick={() => {
-								setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
+								setActiveKey(+activeKey === getMax() ? getMax() : +activeKey + 1);
 							}}
 						>
 							<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />

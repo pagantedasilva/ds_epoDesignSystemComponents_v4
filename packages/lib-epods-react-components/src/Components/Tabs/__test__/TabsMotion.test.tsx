@@ -114,7 +114,7 @@ describe('Tabs-motion component', () => {
 
 describe('Custom tab overrides', () => {
 
-	test('minimal configurations', () => {
+	test('minimal props', () => {
 
 		const custTab = customTabOverrides({
 			value: '',
@@ -122,7 +122,8 @@ describe('Custom tab overrides', () => {
 		},
 			undefined)
 
-		console.log(custTab)
+		expect(custTab).not.toEqual(null);
+
 	});
 
 	test('item.content defined', () => {
@@ -134,7 +135,7 @@ describe('Custom tab overrides', () => {
 		},
 			undefined)
 
-		console.log(custTab)
+		expect(custTab).not.toEqual(null);
 	});
 
 	test('item.content defined', () => {
@@ -146,7 +147,7 @@ describe('Custom tab overrides', () => {
 		},
 			undefined)
 
-		console.log(custTab)
+		expect(custTab).not.toEqual(null);
 	});
 
 	test('item.size defined', () => {
@@ -158,7 +159,7 @@ describe('Custom tab overrides', () => {
 		},
 			'default')
 
-		console.log(custTab)
+		expect(custTab).not.toEqual(null);
 	});
 
 	test('call style and component', () => {
@@ -170,9 +171,7 @@ describe('Custom tab overrides', () => {
 		},
 			'default')
 
-		console.log(custTab)
-
-		console.log(custTab.Tab.style())
+		expect(custTab).not.toEqual(null);
 		expect(custTab.TabPanel.component?.()).toBeNull();
 	});
 });
@@ -182,39 +181,26 @@ describe('View file', () => {
 
 	test('props with undefined values', () => {
 
-		//const props = {
-		//	orientation: undefined,
-		//	fill: undefined,
-		//	initTab: undefined,
-		//	activateOnFocus: undefined,
-		//	size: undefined,
-		//}
-		//const view = View(props)
-		//console.log(view)
-
 		const TabsWithTheme = wrappedWithTheme(
-			<View orientation={undefined} fill={undefined} initTab={undefined} activateOnFocus={undefined} size={undefined}>Content 1</View>
+			<div className='base'>
+				<View orientation={undefined} fill={undefined} initTab={undefined} activateOnFocus={undefined} size={undefined}>Content 1</View>
+			</div>
 		);
 		const { container } = render(<TabsWithTheme />);
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']" });
 	});
 
 	test('props with different values than default', () => {
 
-		//const props = {
-		//	orientation: 'vertical',
-		//	fill: 'orange',
-		//	initTab: 1,
-		//	activateOnFocus: true,
-		//	size: "compact",
-		//}
-		//const view = View(props)
-		//
-		//console.log(view)
-
 		const TabsWithTheme = wrappedWithTheme(
-			<View orientation='vertical' fill='orange' initTab={1} activateOnFocus={true} size="compact">Content 1</View>
-		);
+			<div className='base'>
+				<View orientation='vertical' fill='orange' initTab={1} activateOnFocus={true} size="compact">Content 1</View>
+			</div>);
 		const { container } = render(<TabsWithTheme />);
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']" });
 	});
 
 	test('props with items', () => {
@@ -234,6 +220,8 @@ describe('View file', () => {
 			<View items={items}>Content 1</View>
 		);
 		const { container } = render(<TabsWithTheme />);
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
 
 	test('props with items with icon defined', () => {
@@ -253,8 +241,9 @@ describe('View file', () => {
 			<View items={items}>Content 1</View>
 		);
 		const { container } = render(<TabsWithTheme />);
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
-
 
 	test('mouse enter, mouse out and click on items', () => {
 
@@ -301,10 +290,10 @@ describe('View file', () => {
 			fireEvent.click(buttonLeft)
 		}
 
-
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 	});
-
-
 
 	test('props with items with reverse defined as true', () => {
 
@@ -323,6 +312,15 @@ describe('View file', () => {
 			<View arrows={true} items={items} reverse={true}>Content 1</View>
 		);
 		const { container } = render(<TabsWithTheme />);
+
+		const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
+		const buttonRight = container.querySelector("button[aria-label='Scroll right']");
+
+		expect(buttonLeft).toBeInTheDocument();
+		expect(buttonRight).toBeInTheDocument();
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
 
 	test('props with items with reverse defined as false', () => {
@@ -342,6 +340,15 @@ describe('View file', () => {
 			<View arrows={true} items={items} reverse={false}>Content 1</View>
 		);
 		const { container } = render(<TabsWithTheme />);
+
+		const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
+		const buttonRight = container.querySelector("button[aria-label='Scroll right']");
+
+		expect(buttonLeft).toBeInTheDocument();
+		expect(buttonRight).toBeInTheDocument();
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
 
 
@@ -362,6 +369,15 @@ describe('View file', () => {
 			<View arrows={true} items={items} reverse={undefined}>Content 1</View>
 		);
 		const { container } = render(<TabsWithTheme />);
+
+		const buttonLeft = container.querySelector("button[aria-label='Scroll left']");
+		const buttonRight = container.querySelector("button[aria-label='Scroll right']");
+
+		expect(buttonLeft).toBeInTheDocument();
+		expect(buttonRight).toBeInTheDocument();
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
 
 });
@@ -413,6 +429,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonLeft)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
+
 	});
 
 	test('click on right arrow', () => {
@@ -428,6 +448,9 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonRight)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 	});
 
 
@@ -444,6 +467,9 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.mouseEnter(buttonRight)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 	});
 
 	test('mouseLeave on right arrow', () => {
@@ -459,8 +485,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.mouseLeave(buttonRight)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 	});
-
 
 	test('click on left arrow', () => {
 		const { container } = render(<TabsWithTheme />);
@@ -474,6 +502,10 @@ describe('View file - mouse events on arrows', () => {
 		if (buttonLeft) {
 			fireEvent.click(buttonLeft)
 		}
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 
 	});
 
@@ -490,6 +522,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.mouseEnter(buttonLeft)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
+
 	});
 
 	test('mouseLeave on right arrow', () => {
@@ -504,6 +540,10 @@ describe('View file - mouse events on arrows', () => {
 		if (buttonLeft) {
 			fireEvent.mouseLeave(buttonLeft)
 		}
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 
 	});
 
@@ -521,6 +561,9 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonLeft)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 	});
 
 	test('click on left arrow until max after clicking right', () => {
@@ -536,6 +579,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonRight)
 			fireEvent.click(buttonLeft)
 		}
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 
 	});
 
@@ -555,14 +602,15 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonRight)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("test 2", { selector: "button[data-baseweb='tab']:nth-child(2)" });
+
 	});
 
 });
 
-
 describe('View file - mouse events on arrows', () => {
-
-
 	const TabsWithTheme = wrappedWithTheme(
 		<View arrows={true}>
 			<h1>item 1</h1>
@@ -584,6 +632,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonLeft)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("1", { selector: "button[data-baseweb='tab']:nth-child(2)" });
+
 	});
 
 	test('click on left arrow until max after clicking right', () => {
@@ -600,6 +652,10 @@ describe('View file - mouse events on arrows', () => {
 			fireEvent.click(buttonLeft)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("1", { selector: "button[data-baseweb='tab']:nth-child(2)" });
+
 	});
 
 	test('click on right arrow until max', () => {
@@ -613,19 +669,20 @@ describe('View file - mouse events on arrows', () => {
 
 		if (buttonRight) {
 			fireEvent.click(buttonRight)
-			expect(container.querySelector('button[data-baseweb="tab"]:nth-child(2)[aria-selected="true"]')).toBeInTheDocument();
 			fireEvent.click(buttonRight)
 			fireEvent.click(buttonRight)
 		}
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("0", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+		screen.getByText("1", { selector: "button[data-baseweb='tab']:nth-child(2)" });
 
 	});
 
 });
 
 
-
 describe('View file - mouse events on arrows - 1 item only ', () => {
-
 
 	const items = [
 		{
@@ -637,7 +694,6 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
 			icon: "create"
 		}
 	]
-
 
 	const TabsWithTheme = wrappedWithTheme(
 		<View arrows={true} items={items}>Content 1</View>
@@ -657,13 +713,15 @@ describe('View file - mouse events on arrows - 1 item only ', () => {
 			fireEvent.click(buttonRight)
 		}
 
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
+
 	});
 
 });
 
 
 describe('View file - with overrides ', () => {
-
 
 	const items = [
 		{
@@ -701,9 +759,12 @@ describe('View file - with overrides ', () => {
 	);
 
 
-	test('click on right arrow until max', () => {
+	test('Style with overrides for TabHighlight', () => {
 		const { container } = render(<TabsWithTheme />);
 
+
+		expect(container.querySelector("div[data-epo*='tabs']")).toBeInTheDocument();
+		screen.getByText("test 1", { selector: "button[data-baseweb='tab']:nth-child(1)" });
 	});
 
 });
