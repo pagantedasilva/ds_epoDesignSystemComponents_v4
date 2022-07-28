@@ -47,6 +47,7 @@ export const overrides = (props: ISmartProps) => {
 						},
 						style: ({ $theme }: any) => ({
 							verticalAlign: 'text-top',
+							pointerEvents: 'none',
 						}),
 					},
 				},
