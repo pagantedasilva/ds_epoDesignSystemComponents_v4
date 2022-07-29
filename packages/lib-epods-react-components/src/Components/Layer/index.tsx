@@ -111,16 +111,17 @@ export class LayerTooltip extends React.Component<
                         },
                         onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === "hover" }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
-                        onClick: () => {
-                            this.setState({ isFirstOpen: this.props.triggerType === "click" })
+                        // TODO: Review the below code
+                        // onClick: () => {
+                        //     this.setState({ isFirstOpen: this.props.triggerType === "click" })
 
-                            let subChildren: any = this.props.children;
-                            if (typeof subChildren === 'object') {
-                                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                                subChildren?.props?.onClick && subChildren?.props?.onClick()
-                            }
+                        //     let subChildren: any = this.props.children;
+                        //     if (typeof subChildren === 'object') {
+                        //         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+                        //         subChildren?.props?.onClick && subChildren?.props?.onClick()
+                        //     }
 
-                        },
+                        // },
                         ref: this.anchorRef1
                     })}
                 {this.state.isFirstOpen ? (
