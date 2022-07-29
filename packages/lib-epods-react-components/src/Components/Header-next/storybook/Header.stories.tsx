@@ -80,6 +80,7 @@ const HeaderV2 = ({ ...args }) => {
 				productName="EPO Product name"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 				onHamburgerMenu={() => console.log('Menu clicked')}
+				themeSwitch
 				{...args}
 			/>
 		</div>

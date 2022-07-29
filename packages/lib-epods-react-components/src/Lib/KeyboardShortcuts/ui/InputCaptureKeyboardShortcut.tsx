@@ -128,18 +128,18 @@ export const InputCaptureKeyboardShortcut: React.FC<{
 						</Tooltip>
 					</>
 				) : <Input
-						type="text"
-						onFocus={onFocus}
-						onBlur={onBlur}
-						onKeyDown={onKeyDown}
-						onKeyUp={onKeyUp}
-						// @ts-ignore
-						value={value}
-						warning={hasConflict}
-						disabled={isOverridable === false}
-						placeholder={'Press key'}
-						{...restWithoutClassName}
-					/>}
+					type="text"
+					onFocus={onFocus}
+					onBlur={onBlur}
+					onKeyDown={onKeyDown}
+					onKeyUp={onKeyUp}
+					// @ts-ignore
+					value={value}
+					warning={hasConflict}
+					disabled={isOverridable === false}
+					placeholder={'Press key'}
+					{...restWithoutClassName}
+				/>}
 			</Wrapper>
 		);
 	};

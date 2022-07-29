@@ -345,7 +345,7 @@ export const View = (props: IDummyProps) => {
 										}}
 									>
 										English
-								</Button>
+									</Button>
 									<Button
 										className="my-m"
 										theme="tertiary-phantom"
@@ -357,7 +357,7 @@ export const View = (props: IDummyProps) => {
 										}}
 									>
 										français
-								</Button>
+									</Button>
 									<Button
 										className="mb-m"
 										theme="tertiary-phantom"
@@ -369,7 +369,7 @@ export const View = (props: IDummyProps) => {
 										}}
 									>
 										Deutsch
-								</Button>
+									</Button>
 								</div>
 							}
 						>
@@ -454,7 +454,7 @@ export const View = (props: IDummyProps) => {
 				</HeaderSubContainerRight>
 			</HeaderContainer>
 			<DrawerContainer activeKeyDrawer={activeKeyDrawer} activeKey={activeKey} onKeyboardShortcutClick={handleKeyboardShortcutsClick} onCloseClick={handleDrawerClose}>
-				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
+				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel onClose={handleDrawerClose} />}
 				{activeKey === 'settings' && <h1>Settings</h1>}
 				{activeKey === 'help' && <h1>Help</h1>}
 			</DrawerContainer>
