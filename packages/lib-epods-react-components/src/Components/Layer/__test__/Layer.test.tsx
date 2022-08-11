@@ -1283,7 +1283,7 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 		expect(container.querySelector('button')).toBeInTheDocument();
 	});
 
-	test('tooltip is rendered on click', async () => {
+	xtest('tooltip is rendered on click', async () => {
 		const { container } = render(<DPComponentDefault />);
 
 		const button = container.querySelector('button')
