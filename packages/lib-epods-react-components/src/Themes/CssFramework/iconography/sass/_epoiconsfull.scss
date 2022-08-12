@@ -6205,3 +6205,33 @@
 		content: $icon-pre-search;
 	}
 }
+.icon-calendar_star {
+	&:before {
+		content: $icon-calendar_star;
+	}
+}
+.icon-task_until_date {
+	&:before {
+		content: $icon-task_until_date;
+	}
+}
+.icon-dangerous_outline {
+	&:before {
+		content: $icon-dangerous_outline;
+	}
+}
+.icon-dangerous {
+	&:before {
+		content: $icon-dangerous;
+	}
+}
+.icon-add_to_basket {
+	&:before {
+		content: $icon-add_to_basket;
+	}
+}
+.icon-add_to_basket_outline {
+	&:before {
+		content: $icon-add_to_basket_outline;
+	}
+}
