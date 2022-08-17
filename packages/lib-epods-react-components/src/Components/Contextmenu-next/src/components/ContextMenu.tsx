@@ -1,7 +1,7 @@
 import { ForwardedRef, forwardRef } from 'react';
 import { ContextMenuProps } from '../types';
 import React from 'react';
-import { useStyletron } from './../../../../Themes';
+import { useStyletron, StyleObject } from './../../../../Themes';
 import * as meta from '../../../../meta-data.json';
 import { borderColor, borderRadius, borderStyle, borderWidth } from './../../../../Utilities/utils/Theming';
 import { ContextMenuFontSize, ContextMenuStyle } from '../../styles';
@@ -31,8 +31,8 @@ export const ContextMenu = forwardRef(({
         zIndex: 'var(--epods--zindex-context-menu)',
     });
 
-    const menuStyle = {
-        ...style,
+    const menuStyle: StyleObject = {
+        ...style as any,
         padding: `var(--epods--contextmenu-padding)`,
         fontSize: ContextMenuFontSize[size]
     };
