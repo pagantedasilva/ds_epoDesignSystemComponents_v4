@@ -1,4 +1,3 @@
-import { StyleObject } from 'styletron-standard';
 import {
 	borderColor,
 	borderRadius,
@@ -9,9 +8,10 @@ import {
 } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { ISmartCustomProps } from './types';
+import { StyleObject } from 'src/Themes';
 
 // Toggle base styles
-export const ToggleBaseStyles = {
+export const ToggleBaseStyles: StyleObject = {
 	alignItems: 'center',
 	display: 'inline-flex',
 	marginBottom: 0,
