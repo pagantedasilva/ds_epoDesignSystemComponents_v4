@@ -23,7 +23,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 
 	return {
 		PanelContainer: {
-			...PanelContainerStyles(),
+			...PanelContainerStyles(props),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
 				part: `epo-panel-${meta.version}`,
@@ -39,6 +39,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
+				'data-subcomponent': "panel-header",
 				part: `epo-panel-${meta.version}`,
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
@@ -59,7 +60,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			},
 		},
 		Content: {
-			...panelContentStyles(),
+			...panelContentStyles(props),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
 				part: `epo-panel-${meta.version}`,
