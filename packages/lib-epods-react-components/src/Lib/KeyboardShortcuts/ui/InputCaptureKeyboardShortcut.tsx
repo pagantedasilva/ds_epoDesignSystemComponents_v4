@@ -2,7 +2,7 @@ import React from 'react';
 import { KeyboardShortcutState } from '../redux/types';
 import keycode from 'keycode';
 import { Input } from '../../../Components/Input';
-import { Button } from '../../../Components/Button';
+import { Button, ButtonProps } from '../../../Components/Button';
 import { Tooltip } from '../../../Components/Tooltip';
 import { styled } from 'baseui';
 import { shortcutToString } from '../utils/shortcutToString';
@@ -31,7 +31,7 @@ export const InputCaptureKeyboardShortcut: React.FC<{
 	state: KeyboardShortcutState;
 	onComplete(newVal: string): void;
 	isOverridable?: boolean;
-	resetButtonProps?: React.ComponentProps<'button'>;
+	resetButtonProps?: ButtonProps;
 	hasConflict?: boolean;
 } & React.ComponentProps<'input'>> = ({
 	state,
@@ -128,18 +128,18 @@ export const InputCaptureKeyboardShortcut: React.FC<{
 						</Tooltip>
 					</>
 				) : <Input
-						type="text"
-						onFocus={onFocus}
-						onBlur={onBlur}
-						onKeyDown={onKeyDown}
-						onKeyUp={onKeyUp}
-						// @ts-ignore
-						value={value}
-						warning={hasConflict}
-						disabled={isOverridable === false}
-						placeholder={'Press key'}
-						{...restWithoutClassName}
-					/>}
+					type="text"
+					onFocus={onFocus}
+					onBlur={onBlur}
+					onKeyDown={onKeyDown}
+					onKeyUp={onKeyUp}
+					// @ts-ignore
+					value={value}
+					warning={hasConflict}
+					disabled={isOverridable === false}
+					placeholder={'Press key'}
+					{...restWithoutClassName}
+				/>}
 			</Wrapper>
 		);
 	};

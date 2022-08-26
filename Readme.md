@@ -12,6 +12,11 @@ Therefore please read the EPO Accessibility Guidelines
 * https://batavia.internal.epo.org/designsystemmaster/foundations/accessibility
 * https://batavia.internal.epo.org/designsystemmaster/guidelines/accessibility
 
+To check and verify the accessibility in your Chrome browser, please install one of the following extensions
+* [axe DevTools](https://chrome.google.com/webstore/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) (recommended - pro or enterprise CLI version available on request)
+* [AccessibilityInsights](https://accessibilityinsights.io/downloads/)
+* [IBM Equal Access Accessibility Checker](https://chrome.google.com/webstore/detail/ibm-equal-access-accessib/lkcagbfjnkomcinoddgooolagloogehp)
+
 Developer´s should start here - please check and verify the accessibility of your developments at least once a week
 * EPO Design System Documentation: https://batavia.internal.epo.org/designsystemmaster/getting-started/developers/accessibility
 * W3C WAI (Web Accessibility Initative): https://www.w3.org/WAI/tips/developing/

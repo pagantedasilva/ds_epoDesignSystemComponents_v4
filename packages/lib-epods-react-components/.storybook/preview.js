@@ -132,7 +132,9 @@ export const decorators = [
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
 					{options.args.epo === 'noDecorator' ? (
-						<Story style={{ height: '100%' }} />
+						<div id="theme-switcher-control">
+							<Story style={{ height: '100%' }} />
+						</div>
 					) : (
 						<div
 							className="vw-100"

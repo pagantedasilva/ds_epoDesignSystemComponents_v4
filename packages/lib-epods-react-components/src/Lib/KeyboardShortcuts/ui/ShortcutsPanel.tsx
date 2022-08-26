@@ -12,7 +12,7 @@ import { Shortcut } from './Shortcut';
 import { Toggle } from '../../../Components/Toggle';
 import { Input } from '../../../Components/Input';
 import { Button } from '../../../Components/Button';
-import { Notification } from '../../../Components/Notification';
+import { Feedback } from '../../../Components/Feedback';
 import { MIcon } from '../../../Components/Icon';
 import { Dialog, DialogFooter } from '../../../Components/Dialog';
 import { StatelessAccordion, Panel, PanelProps } from 'baseui/accordion';
@@ -35,14 +35,20 @@ const Aside = styled('aside', {
 const ShortcutsScrollableContainer = styled('div', {
 	overflowY: 'auto',
 	flex: '1 1 auto',
-	borderTop: '1px solid var(--epods--color-bluegrey-100)',
 	borderBottom: '1px solid var(--epods--color-bluegrey-100)',
+	...paddingSize('0', 'var(--epods--space-inset-m)', '0', 'var(--epods--space-inset-m)'),
+});
+
+const ShortcutsList = styled('div', {
+	borderTop: '1px solid var(--epods--color-bluegrey-100)'
 });
 
 const ShortcutsActions = styled('div', {
 	display: 'flex',
-	alignItems: 'center',
-	padding: 'var(--epods--space-inset-m)',
+	flexDirection: 'column',
+	alignItems: 'flex-start',
+	...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', '2px', 'var(--epods--space-inset-m)'),
+	position: 'relative',
 });
 
 type GroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
@@ -61,8 +67,11 @@ const StyledHeading = styled('h2', {
 	color: 'var(--epods--color-text-primary)',
 });
 
-const NotificationWrapper = styled('div', {
-	width: '100%',
+const FeedbackWrapper = styled('div', {
+	position: 'absolute',
+	right: 'var(--epods--space-inset-m)',
+	bottom: '60px',
+	left: 'var(--epods--space-inset-m)',
 });
 
 export const CustomStatelessAccordion: React.FC<{
@@ -106,7 +115,7 @@ export const CustomStatelessAccordion: React.FC<{
 							color: 'var(--epods--color-text-primary)',
 						},
 						...borderStyle('none'),
-						...paddingSize('8px', '16px', '8px', '16px'),
+						...paddingSize('8px', '0', '8px', '0'),
 					} as StyleObject,
 				},
 				ToggleIcon: {
@@ -181,9 +190,10 @@ export const ShortcutsPanel: React.FC<{
 	id?: string;
 	onClose?: () => any;
 	children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
-}> = ({ id: parentId, children }) => {
+}> = ({ id: parentId, onClose, children }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
+	const selfRef = React.useRef<HTMLDivElement | null>(null);
 	const handlePrint = useReactToPrint({
 		content: () => selfRef.current,
 	});
@@ -196,7 +206,10 @@ export const ShortcutsPanel: React.FC<{
 	});
 	const groups = Array.from(new Set(shortcuts.map(s => s.group || 'General')));
 	const [groupedResults, setGroupedResults] = React.useState<GroupedItem>({});
-	const [savedNotificationId, setSavedNotificationId] = React.useState<string | null>(null);
+	const [savedNotification, setSavedNotification] = React.useState<string | null>(null);
+	const [resetShortcut, setResetShortcut] = React.useState({ isReset: false, shortcutName: '' })
+	const [resetAllShortcuts, setResetAllShortcuts] = React.useState<Boolean>(false);
+	const [feedbackType, setFeedbackType] = React.useState<string | null>(null);
 	React.useEffect(() => {
 		const newGroupedResult = groupBy(results, i => i.item.group || 'General');
 		setGroupedResults(newGroupedResult);
@@ -243,9 +256,9 @@ export const ShortcutsPanel: React.FC<{
 				},
 			}),
 		);
+		setResetAllShortcuts(true);
+		setFeedbackType('resetAllShortcuts');
 	};
-
-	const selfRef = React.useRef<HTMLDivElement | null>(null);
 
 	function conflictDiscard() {
 		setConflict(null);
@@ -285,11 +298,11 @@ export const ShortcutsPanel: React.FC<{
 		<>
 			<ShortcutsScrollableContainer className="py-m">
 				{shortcuts.length > 0 ? (
-					<div className="space-y-4 keyboard-shortcuts-list">
+					<ShortcutsList className="space-y-4 keyboard-shortcuts-list">
 						<CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
 							{groups.map((group, index) => (
 								<CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
-									<UnstyledList role="list" className="px-m pb-m">
+									<UnstyledList role="list" className="pb-m">
 										{(groupedResults[group] ?? []).map(({ item, matches }) => {
 											const itemState = state.shortcuts[item.id];
 											const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
@@ -304,7 +317,6 @@ export const ShortcutsPanel: React.FC<{
 															{/* @ts-ignore */}
 															<StringWithMatches text={name} matches={matches} />
 														</StyledLabel>
-														{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
 														<InputCaptureKeyboardShortcut
 															state={state.shortcuts[item.id]}
 															aria-label="Record shortcut now"
@@ -336,6 +348,12 @@ export const ShortcutsPanel: React.FC<{
 																			},
 																		),
 																	);
+																	const resetKey = { isReset: true, shortcutName: name }
+																	setResetShortcut(prevState => ({
+																		...prevState,
+																		...resetKey
+																	}));
+																	setFeedbackType('resetShortcut');
 																},
 															}}
 															onComplete={value => {
@@ -374,7 +392,8 @@ export const ShortcutsPanel: React.FC<{
 																			},
 																		),
 																	);
-																	setSavedNotificationId(id);
+																	setSavedNotification(name);
+																	setFeedbackType('changeShortcut');
 																}
 															}}
 														/>
@@ -430,17 +449,6 @@ export const ShortcutsPanel: React.FC<{
 															shortcut.
 														</p>
 													) : null}
-													{/* {savedNotificationId && (
-														// TODO: change to dialog which already has a backdrop
-														<Notification
-															text={'Shortcut updated'}
-															theme="positive"
-															autoHideDuration={1000}
-															onClose={() => {
-																setSavedNotificationId(null);
-															}}
-														/>
-													)} */}
 												</li>
 											);
 										})}
@@ -448,27 +456,7 @@ export const ShortcutsPanel: React.FC<{
 								</CustomPanel>
 							))}
 						</CustomStatelessAccordion>
-						{savedNotificationId && (
-							<NotificationWrapper>
-								<Notification
-									text={`${savedNotificationId} has been changed.`}
-									theme="positive"
-									autoHideDuration={3000}
-									onClose={() => {
-										setSavedNotificationId(null);
-									}}
-								// overrides={{
-								// 	Body: {
-								// 		component: () => <><Shortcut>{savedNotificationId}</Shortcut> has been changed.</>,
-								// 		style: {
-								// 			backgroundColor: 'red',
-								// 		},
-								// 	},
-								// }}
-								/>
-							</NotificationWrapper>
-						)}
-					</div>
+					</ShortcutsList>
 				) : (
 					<p>No shortcuts</p>
 				)}
@@ -575,38 +563,40 @@ export const ShortcutsPanel: React.FC<{
 					</div>
 				</>
 			) : null}
-			{/* {savedNotificationId && (
-				<>
-					<Dialog
-						// we deal with it manually
-						// @ts-ignore
-						returnFocus={false}
-						icon="info"
-						kind="info"
-						header={(
-							<>
-								<Shortcut>{savedNotificationId}</Shortcut> has been changed.
-							</>
-						)
-						}
-						isOpen={(savedNotificationId !== null)}
-						onClose={() => {
-							setSavedNotificationId(null);
-						}}
-					>
-						<p>
-							<Shortcut>{savedNotificationId}</Shortcut> has been changed.
-						</p>
-						<DialogFooter>
-							<Button onClick={() => setSavedNotificationId(null)} theme="secondary" className="mr-s ml-auto">
-								Done
-							</Button>
-						</DialogFooter>
-					</Dialog>
-				</>
-			)} */}
 		</>
 	);
+
+	const KSMFeedback = () => {
+		const title = feedbackType === 'changeShortcut' ? `${savedNotification}` : (feedbackType === 'resetShortcut' ? `${resetShortcut.shortcutName}` : undefined);
+		const text = feedbackType === 'resetAllShortcuts' ? 'All keyboard shorcuts have been reset to their default values.' : (feedbackType === 'resetShortcut' ? 'has been reset.' : (feedbackType === 'changeShortcut' ? 'has been changed.' : ''));
+		return (
+			<FeedbackWrapper>
+				<Feedback
+					displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
+					title={title}
+					text={text}
+					kind="positive"
+					className="w-100"
+					noEllipsis
+					displayBlock
+					autoHideDuration={4000}
+					onClose={() => {
+						if (feedbackType === 'changeShortcut') {
+							setSavedNotification(null);
+						} else if (feedbackType === 'resetShortcut') {
+							setResetShortcut(prevState => ({
+								...prevState,
+								...{ isReset: false, shortcutName: '' }
+							}));
+						} else if (feedbackType === 'resetAllShortcuts') {
+							setResetAllShortcuts(false);
+						}
+						setFeedbackType(null);
+					}}
+				/>
+			</FeedbackWrapper>
+		);
+	};
 
 	if (children) {
 		return children({ shortcutsList });
@@ -628,6 +618,9 @@ export const ShortcutsPanel: React.FC<{
 				{shortcutsList}
 				<div className="print-hide">
 					<ShortcutsActions>
+						{feedbackType && (
+							<KSMFeedback />
+						)}
 						<div>
 							<Button className="mr-s" onClick={resetAllShortcutsToDefault} theme="tertiary" iconBefore="reset">
 								Reset all

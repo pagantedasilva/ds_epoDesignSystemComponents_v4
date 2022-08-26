@@ -10,7 +10,7 @@ import { TooltipProps } from '../Tooltip';
 
 function Wrapper(props: any) {
     const [css] = useStyletron();
-    const { offset, color, children, forwardedRef } = props;
+    const { offset, children, forwardedRef } = props;
     return (
         <div
             className={css({
@@ -111,11 +111,17 @@ export class LayerTooltip extends React.Component<
                         },
                         onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === "hover" }),
                         onBlur: () => this.setState({ isFirstOpen: false }),
-                        onClick: () => {
-                            this.setState({ isFirstOpen: this.props.triggerType === "click" })
-                            // TODO: Review below code 
-                            // this?.props?.children?.props?.onClick && this?.props?.children?.props?.onClick()
-                        },
+                        // TODO: Review the below code
+                        // onClick: () => {
+                        //     this.setState({ isFirstOpen: this.props.triggerType === "click" })
+
+                        //     let subChildren: any = this.props.children;
+                        //     if (typeof subChildren === 'object') {
+                        //         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+                        //         subChildren?.props?.onClick && subChildren?.props?.onClick()
+                        //     }
+
+                        // },
                         ref: this.anchorRef1
                     })}
                 {this.state.isFirstOpen ? (
@@ -137,6 +143,7 @@ export class LayerTooltip extends React.Component<
                                 offset={this.state.offset1}
                                 color="rgba(0, 190, 255, 0.86)"
                                 placement={this.props.placement || "auto"}
+                                triggerType={this.props.triggerType || "hover"}
                             >
                                 <div
                                     ref={this.arrowRef1}
