@@ -1,8 +1,6 @@
 module.exports = async page => {
-	const themeClickSelector = '[data-testid=WbSunnyIcon]';
-
-	await page.waitForSelector(themeClickSelector);
-	await page.click(themeClickSelector);
+	// execute frame setup
+	await require('./frameSetup')(page);
 
 	await page.waitForSelector('div.resizable.border');
 	await page.evaluate(function() {

@@ -38,36 +38,33 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'displays text on left',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--left&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--left&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 3000,
+			hoverSelectors: ['#root a:first-child[aria-haspopup]'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text on right',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--right&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--right&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 3000,
+			hoverSelectors: ['#root a:first-child[aria-haspopup]'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text on top',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--top&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--top&args=&viewMode=story',
 			delay: 5000,
-			hoverSelectors: ['#root a:first-child'],
+			hoverSelectors: ['#root a:first-child[aria-haspopup]'],
 			postInteractionWait: 6000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -75,18 +72,16 @@ module.exports = {
 		},
 		{
 			label: 'displays text on bottom',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--bottom&args=&viewMode=story',
-			hoverSelectors: ['#root a:first-child'],
-			postInteractionWait: 3000,
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--bottom&args=&viewMode=story',
+			hoverSelectors: ['#root a:first-child[aria-haspopup]'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'displays text with button',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--tooltip-button&args=&viewMode=story',
 			hoverSelectors: ['button#bui2__anchor i'],
 			postInteractionWait: 10000,
 			selectorExpansion: true,
@@ -95,8 +90,7 @@ module.exports = {
 		},
 		{
 			label: 'displays text with button disabled',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--tooltip-disabled-button&args=&viewMode=story',
 			delay: 5000,
 			onReadyScript: 'puppet/custom/light_theme/tooltipHoverAnchor.js',
 			postInteractionWait: 8000,
@@ -106,8 +100,7 @@ module.exports = {
 		},
 		{
 			label: 'displays text with link',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--tooltip-link&args=&viewMode=story',
 			delay: 5000,
 			hoverSelectors: ['a#bui1__anchor'],
 			postInteractionWait: 6000,
@@ -117,10 +110,9 @@ module.exports = {
 		},
 		{
 			label: 'displays text with anchor',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-tooltip--tooltip-with-anchor&args=&viewMode=story',
 			hoverSelectors: ['span#bui1__anchor > div'],
-			postInteractionWait: 3000,
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

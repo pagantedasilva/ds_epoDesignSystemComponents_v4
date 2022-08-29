@@ -38,44 +38,36 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'opens in default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			url: 'http://localhost:58046/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with footer',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: [
-				'[data-testid=WbSunnyIcon]',
-				'#theme-switcher-control > div > button',
-				'#root button:nth-child(2)',
-			],
+			url: 'http://localhost:58046/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button', '#root button:nth-child(2)'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with custom header',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			url: 'http://localhost:58046/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with base component',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#theme-switcher-control > div > button'],
+			url: 'http://localhost:58046/iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

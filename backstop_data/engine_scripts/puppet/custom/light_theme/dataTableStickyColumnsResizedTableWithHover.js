@@ -1,4 +1,7 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	await page.waitForSelector('div.resizable.border');
 	await page.evaluate(function() {
 		let box = document.querySelector('div.resizable.border');

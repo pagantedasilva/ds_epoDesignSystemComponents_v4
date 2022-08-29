@@ -1,9 +1,8 @@
 module.exports = async page => {
-	const themeClickSelector = '[data-testid=WbSunnyIcon]';
-	const hoverSelector = 'tr:nth-child(2)';
+	// execute frame setup
+	await require('./frameSetup')(page);
 
-	await page.waitForSelector(themeClickSelector);
-	await page.click(themeClickSelector);
+	const hoverSelector = 'tr:nth-child(2)';
 	await page.waitForSelector('tr:nth-child(2) > td:nth-child(3)');
 
 	await page.evaluate(() => {

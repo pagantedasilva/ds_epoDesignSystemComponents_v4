@@ -1,10 +1,9 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	const rightClickSelector = 'div > h4';
 	const menu = 'div.contextmenu';
-	const themeClickSelector = '[data-testid=WbSunnyIcon]';
-
-	await page.waitForSelector(themeClickSelector);
-	await page.click(themeClickSelector);
 
 	// Find the iframe
 	const frame = await page.waitForSelector('div > h4');

@@ -38,37 +38,34 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	//this tests need revision because the snapshots will change in every execution so the tests will always fail
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--info&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with Information Spinner - themes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with Information Spinner - sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 9,
 			requireSameDimensions: true,

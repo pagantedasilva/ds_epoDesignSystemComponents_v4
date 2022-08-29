@@ -38,14 +38,12 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'writing without error',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input' }],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -54,10 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'writing with error',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input in textarea field' }],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -66,10 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -77,10 +71,8 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--error&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--error&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -88,10 +80,8 @@ module.exports = {
 		},
 		{
 			label: 'with positive mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--positive&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--positive&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -99,10 +89,8 @@ module.exports = {
 		},
 		{
 			label: 'with readonly mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -110,10 +98,9 @@ module.exports = {
 		},
 		{
 			label: 'with focus and ref',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-textarea--focus-and-ref&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=form-textarea--focus-and-ref&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]', '#root .m-xl > button'],
+			clickSelectors: ['#root .m-xl > button'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

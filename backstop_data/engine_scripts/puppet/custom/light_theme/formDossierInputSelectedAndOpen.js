@@ -1,4 +1,7 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	await page.waitForSelector('div[data-epo="epo-dossier-input"]');
 	await page.click('div[data-epo="epo-dossier-input"] > div span i');
 	await page.waitFor(3000);

@@ -38,24 +38,22 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with utility component',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with utility component after clicking edit',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			clickSelectors: ['.icon-mode_edit'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -63,8 +61,8 @@ module.exports = {
 		{
 			label: 'with logo, drawer and brand name',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
-			postInteractionWait: 3000,
+				'http://localhost:58046/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -72,10 +70,10 @@ module.exports = {
 		{
 			label: 'with brand name and drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
+				'http://localhost:58046/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -83,7 +81,7 @@ module.exports = {
 		{
 			label: 'with only drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
+				'http://localhost:58046/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
 			postInteractionWait: 6000,
@@ -94,10 +92,10 @@ module.exports = {
 		{
 			label: 'without flex layout after opening notifications',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
+				'http://localhost:58046/iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-notifications'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

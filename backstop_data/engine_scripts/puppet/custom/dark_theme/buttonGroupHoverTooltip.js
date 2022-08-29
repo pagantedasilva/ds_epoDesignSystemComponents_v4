@@ -1,9 +1,8 @@
 module.exports = async page => {
-	const clickSelector = '[data-testid=WbSunnyIcon]';
-	const hoverSelector = '.icon-collections_bookmark';
+	// execute frame setup
+	await require('./frameSetup')(page);
 
-	await page.waitForSelector(clickSelector);
-	await page.click(clickSelector);
+	const hoverSelector = '.icon-collections_bookmark';
 	// const navigationPromise = page.waitForNavigation();
 	// await navigationPromise;
 	await page.waitFor(hoverSelector);

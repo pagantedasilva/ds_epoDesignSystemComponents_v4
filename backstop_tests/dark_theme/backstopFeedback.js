@@ -38,14 +38,12 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with info message',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -53,10 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with success message',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -64,10 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with warning message',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -75,10 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with error message',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -86,10 +78,8 @@ module.exports = {
 		},
 		{
 			label: 'with link in message',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -97,9 +87,7 @@ module.exports = {
 		},
 		{
 			label: 'with autohide message after 12 seconds',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
 			postInteractionWait: 3000,
 			delay: 12000,
 			selectorExpansion: true,
@@ -108,10 +96,8 @@ module.exports = {
 		},
 		{
 			label: 'with long text',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -119,10 +105,8 @@ module.exports = {
 		},
 		{
 			label: 'with long text and no ellipsis',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -130,8 +114,7 @@ module.exports = {
 		},
 		{
 			label: 'with tooltip',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
 			postInteractionWait: 3000,
 			selectorExpansion: true,

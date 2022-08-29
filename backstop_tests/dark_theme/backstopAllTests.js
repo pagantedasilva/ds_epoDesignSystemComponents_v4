@@ -128,7 +128,7 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: allScenarios,
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/allTests/bitmaps_reference',

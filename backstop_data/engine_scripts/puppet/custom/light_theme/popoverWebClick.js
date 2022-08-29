@@ -1,4 +1,7 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	const clickSelector = '#root button:first-child';
 	const hoverSelector = 'div#bui-1 button';
 

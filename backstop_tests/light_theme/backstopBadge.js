@@ -38,24 +38,22 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with themes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 2.0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with placement',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--placement&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-badge--placement&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 2.0,
 			requireSameDimensions: true,

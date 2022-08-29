@@ -38,24 +38,20 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'simple card',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--simple-card&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with no header',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--no-header&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--no-header&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -63,55 +59,42 @@ module.exports = {
 		{
 			label: 'with thumbnail and call to action',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
+				'http://localhost:58046/iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
 			removeSelectors: ['div img'],
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with scroll and custom icon after unchecking checkboxes 2, 4 and 5',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: [
-				'[data-testid=WbSunnyIcon]',
-				'input[name="test-name-1"]',
-				'input[name="test-name-3"]',
-				'input[name="test-name-4"]',
-			],
+			clickSelector: ['input[name="test-name-1"]', 'input[name="test-name-3"]', 'input[name="test-name-4"]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with expanded mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--expanded&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--expanded&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with custom background',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--custom-background&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--custom-background&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with no separator',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--no-separator&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-card--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -119,9 +102,9 @@ module.exports = {
 		{
 			label: 'with predefined filter after highlighting burger',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
+				'http://localhost:58046/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]', 'span[title="Highlight burger"]'],
+			clickSelector: 'span:nth-child(3) span:nth-child(1)',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -129,9 +112,8 @@ module.exports = {
 		{
 			label: 'with highlight filter after searching bmw',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
+				'http://localhost:58046/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
 			postInteractionWait: 3000,
 			misMatchThreshold: 0.1,

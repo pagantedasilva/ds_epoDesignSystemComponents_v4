@@ -1,4 +1,7 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	const rightClickSelector = '.react-contextmenu-wrapper'; // selector [str] | ms [int]
 	const clickSelector = 'div#root div:nth-child(1) > nav > nav'; // selector [str] | ms [int]
 

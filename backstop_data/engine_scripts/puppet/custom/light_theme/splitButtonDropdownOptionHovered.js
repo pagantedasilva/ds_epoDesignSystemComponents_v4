@@ -1,4 +1,7 @@
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	const inputYear = 'th:nth-child(3) > input';
 
 	await page.waitForSelector('div[aria-label="button-group"]');

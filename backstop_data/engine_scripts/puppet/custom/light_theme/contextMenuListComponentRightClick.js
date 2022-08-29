@@ -1,6 +1,9 @@
 const { Console } = require('console');
 
 module.exports = async page => {
+	// execute frame setup
+	await require('./frameSetup')(page);
+
 	const rightClickSelector = 'div > h4';
 	const menu = 'div.contextmenu__item';
 

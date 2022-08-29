@@ -38,48 +38,44 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--info&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-skeleton--info&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with animated mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
 			readySelector: ['div[testid=loader]'],
 			selectors: ['div[testid=loader]'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 11,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with different shapes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with different combinations',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
 			selectors: [
 				'#theme-switcher-control > div > div:nth-child(3)',
 				'#theme-switcher-control > div > div:nth-child(4)',
 			],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 10,
 			requireSameDimensions: true,

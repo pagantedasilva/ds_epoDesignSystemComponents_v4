@@ -38,13 +38,11 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with alternative text',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
+			url: 'http://localhost:58046/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			hoverSelectors: ['i[title="Global menu"]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -53,10 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--sizes&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-micon--sizes&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -64,10 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with different colors',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--colors&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-micon--colors&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['[data-testid=WbSunnyIcon]'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -75,8 +69,7 @@ module.exports = {
 		},
 		{
 			label: 'with tooltip',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
+			url: 'http://localhost:58046/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/iconTooltipHover.js',
 			postInteractionWait: 6000,
 			selectorExpansion: true,
