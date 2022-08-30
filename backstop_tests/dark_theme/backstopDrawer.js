@@ -42,46 +42,51 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'on the top',
-			url: 'http://localhost:58046/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div:nth-child(3) > div > button'],
-			postInteractionWait: 10000,
+			postInteractionWait: 1000,
 			misMatchThreshold: 1.5,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the bottom',
-			url: 'http://localhost:58046/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div:nth-child(3) > div > button'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the right',
-			url: 'http://localhost:58046/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div:nth-child(3) > div > button'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the left',
-			url: 'http://localhost:58046/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div:nth-child(3) > div > button'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with offset',
-			url: 'http://localhost:58046/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div:nth-child(3) > div > button'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens phase dropdown',
-			url: 'http://localhost:58046/iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
 			clickSelectors: ['[value="search"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -52,7 +53,7 @@ module.exports = {
 		{
 			label: 'opens application number dropdown',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
 			clickSelectors: ['[value="pct"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -62,7 +63,7 @@ module.exports = {
 		{
 			label: 'without phase and hover procedural language',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
 			hoverSelectors: ['#bui6__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -72,7 +73,7 @@ module.exports = {
 		{
 			label: 'displays dossier number and hover search phase',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui9__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -82,7 +83,7 @@ module.exports = {
 		{
 			label: 'displays and hover application number',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui10__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -92,7 +93,7 @@ module.exports = {
 		{
 			label: 'displays and hover dossier number',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui12__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -102,7 +103,7 @@ module.exports = {
 		{
 			label: 'displays menu icon and list',
 			url:
-				'http://localhost:58046/iframe.html?id=information-applicationnumber--application-number-with-menu&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-applicationnumber--application-number-with-menu&args=&viewMode=story',
 			clickSelectors: ["[title='Open menu']"],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

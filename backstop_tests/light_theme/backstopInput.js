@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with different variants and icons',
-			url: 'http://localhost:58046/iframe.html?id=form-input--icons&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-input--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			postInteractionWait: 1000,
@@ -52,7 +53,8 @@ module.exports = {
 		},
 		{
 			label: 'with type number',
-			url: 'http://localhost:58046/iframe.html?id=form-input--number&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-input--number&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			postInteractionWait: 1000,
@@ -62,7 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'with type password',
-			url: 'http://localhost:58046/iframe.html?id=form-input--password&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-input--password&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			postInteractionWait: 1000,
@@ -72,7 +75,8 @@ module.exports = {
 		},
 		{
 			label: 'with type color',
-			url: 'http://localhost:58046/iframe.html?id=form-input--colour&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-input--colour&args=&viewMode=story',
 			clickSelector: '#root input',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -81,7 +85,8 @@ module.exports = {
 		},
 		{
 			label: 'with caption options',
-			url: 'http://localhost:58046/iframe.html?id=form-input--caption-options&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-input--caption-options&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'caption' }],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

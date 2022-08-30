@@ -42,36 +42,40 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:58046/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with range mode',
-			url: 'http://localhost:58046/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with default mode',
-			url: 'http://localhost:58046/iframe.html?id=form-slider--default&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-slider--default&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with circle mode',
-			url: 'http://localhost:58046/iframe.html?id=form-slider--circle&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

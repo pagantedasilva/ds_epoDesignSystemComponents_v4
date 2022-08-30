@@ -42,27 +42,30 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with basic mode and no loading',
-			url: 'http://localhost:58046/iframe.html?id=information-progressbar--info&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--info&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with label and 20% loading',
-			url: 'http://localhost:58046/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with custom label',
-			url: 'http://localhost:58046/iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -70,18 +73,19 @@ module.exports = {
 		{
 			label: 'with custom layout label',
 			url:
-				'http://localhost:58046/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with indicator',
-			url: 'http://localhost:58046/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

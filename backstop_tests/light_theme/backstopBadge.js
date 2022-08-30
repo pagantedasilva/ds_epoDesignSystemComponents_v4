@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with themes',
-			url: 'http://localhost:58046/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with placement',
-			url: 'http://localhost:58046/iframe.html?id=information-badge--placement&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--placement&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

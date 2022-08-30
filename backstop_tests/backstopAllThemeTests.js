@@ -248,7 +248,6 @@ const allBackstopTests = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
 	scenarios: allScenarios,
 	paths: {
 		bitmaps_reference: 'backstop_data/allThemeTests/bitmaps_reference',

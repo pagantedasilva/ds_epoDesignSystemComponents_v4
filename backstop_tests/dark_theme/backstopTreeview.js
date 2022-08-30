@@ -42,41 +42,45 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens twice basic menu',
-			url: 'http://localhost:58046/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'click disable button and opens directory menu',
-			url: 'http://localhost:58046/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:nth-child(2) button:first-child', '#root li:nth-child(3)'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'multiselect with disable button',
-			url: 'http://localhost:58046/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'#root li:nth-child(2) i:first-child',
 				'#root li:nth-child(3) button:last-child',
 				'#root li:nth-child(2) i:last-child',
 			],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'multiselect with edit button',
-			url: 'http://localhost:58046/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'#root li:nth-child(3) i:first-child',
@@ -84,17 +88,18 @@ module.exports = {
 				'#root li:nth-child(4) i:first-child',
 				'#root li:nth-child(4) button:first-child',
 			],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'multiselect with coloured numbers',
-			url: 'http://localhost:58046/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:first-child i:first-child', '#root li:nth-child(5) i:first-child'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

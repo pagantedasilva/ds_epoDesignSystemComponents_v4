@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with label',
-			url: 'http://localhost:58046/iframe.html?id=form-upload--default&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--default&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with max size exceeded',
-			url: 'http://localhost:58046/iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with error',
-			url: 'http://localhost:58046/iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			postInteractionWait: 1000,
@@ -69,7 +72,8 @@ module.exports = {
 		},
 		{
 			label: 'with custom clear',
-			url: 'http://localhost:58046/iframe.html?id=form-upload--custom-clear&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-upload--custom-clear&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

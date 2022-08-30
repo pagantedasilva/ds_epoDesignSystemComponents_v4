@@ -42,9 +42,10 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base mode',
-			url: 'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -52,9 +53,9 @@ module.exports = {
 		{
 			label: 'with expanded mode',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -62,9 +63,9 @@ module.exports = {
 		{
 			label: 'with item selected',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -72,9 +73,9 @@ module.exports = {
 		{
 			label: 'with items aligned',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -82,10 +83,10 @@ module.exports = {
 		{
 			label: 'with bottom section',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
 			selectors: ['#root'],
 			onReadyScript: 'puppet/custom/dark_theme/sidebarLegacyHoverBottomSection.js',
-			postInteractionWait: 3000,
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -93,10 +94,10 @@ module.exports = {
 		{
 			label: 'with collapse button at top',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-collapse-button-at-top&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-collapse-button-at-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'div[tabIndex="1"] svg',
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -104,9 +105,9 @@ module.exports = {
 		{
 			label: 'with sub items',
 			url:
-				'http://localhost:58046/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
