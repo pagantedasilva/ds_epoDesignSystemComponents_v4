@@ -1398,7 +1398,6 @@
 	padding: var(--epods--space-inset-xl);
 }
 
-
 .space-inset-negative-xxxs {
 	margin: var(--epods--space-inset-negative-xxxs);
 }
@@ -1431,9 +1430,6 @@
 	margin: var(--epods--space-inset-negative-xl);
 }
 
-
-
-
 .space-stack-xs {
 	margin: var(--epods--space-stack-xs);
 }
@@ -1453,8 +1449,6 @@
 .space-stack-xl {
 	margin: var(--epods--space-stack-xl);
 }
-
-
 
 .space-inline-xs {
 	margin: var(--epods--space-inline-xs);
@@ -1495,7 +1489,6 @@
 .space-inset-strech-m {
 	padding: var(--epods--space-inset-strech-m);
 }
-
 
 .lh-1 {
 	line-height: 1 !important;
@@ -1595,7 +1588,7 @@
 }
 
 .text-break-spaces {
-    white-space: break-spaces !important
+	white-space: break-spaces !important;
 }
 
 .text-decoration-none {
@@ -1694,7 +1687,6 @@
 }
 
 @media print {
-
 	.print\:hidden {
 		display: none;
 	}
@@ -1706,7 +1698,7 @@
 	.print-hide {
 		display: none;
 	}
-	
+
 	.keyboard-shortcuts-list {
 		> ul {
 			display: grid;
@@ -1723,7 +1715,7 @@
 		}
 	}
 }
- 
+
 .scrollable-y {
 	overflow-y: auto !important;
 	// smooth scrolling on ios
@@ -1743,44 +1735,43 @@
 	overflow: auto;
 }
 
-
 .text-ellipsis-1 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden !important;
 	white-space: normal !important;
 }
 
 .text-ellipsis-2 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden !important;
 	white-space: normal !important;
 }
 
 .text-ellipsis-3 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden !important;
 	white-space: normal !important;
 }
 
 .text-ellipsis-4 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden !important;
 	white-space: normal !important;
 }
 
 .text-ellipsis-5 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden !important;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 5;
+	-webkit-box-orient: vertical;
+	overflow: hidden !important;
 	white-space: normal !important;
 }
 
@@ -1792,7 +1783,7 @@
 	margin-top: var(--epods--space-inset-m);
 	margin-bottom: var(--epods--space-inset-m);
 	display: block;
-  }
+}
 
 .table-layout-auto {
 	table-layout: auto !important;
