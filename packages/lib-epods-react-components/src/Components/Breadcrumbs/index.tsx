@@ -9,9 +9,9 @@ import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
 
 export type IItems = _items;
-export type BreadcrumbsProps = ISmartProps;
+export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 
-export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
+export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
 	const [displayedItems, updateDisplayedItems] = useState<any>([]);

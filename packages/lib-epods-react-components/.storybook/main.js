@@ -54,6 +54,7 @@ module.exports = {
 		'../src/Components/Data-tree/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.docs.stories.@(tsx|mdx)',
+		'../src/Components/Header-next/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown-button/**/*.docs.stories.@(tsx|mdx)',

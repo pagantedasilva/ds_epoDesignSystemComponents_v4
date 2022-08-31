@@ -2,7 +2,7 @@ import { css } from 'cypress/types/jquery';
 import React from 'react';
 import { styled, useStyletron } from '../Themes';
 
-const _SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
+const _SvgIconRoot = styled('svg', ({ size = "small" }: any) => {
 
     const SizesMap: { [key: string]: string } = {
         'x-small': 'var(--epods--icon-x-small)',
@@ -59,7 +59,7 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
     })}`} />)
 }
 
-export const SvgIcon = React.forwardRef((props: SvgIconProps, ref) => {
+export const SvgIcon = React.forwardRef((props: Omit<SvgIconProps, 'css'>, ref) => {
     const {
         children,
         className,

@@ -1,6 +1,6 @@
-.drawer .epo-gsb-dl {
-	width: 99%;
-}
+// .drawer .epo-gsb-dl {
+// 	width: 99%;
+// }
 
 .visually-hidden {
 	clip: rect(0 0 0 0);
@@ -47,14 +47,15 @@
 		width: 100%;
 		border: none;
 		background: none;
-		&:hover, &:focus-within {
+		&:hover,
+		&:focus-within {
 			cursor: pointer;
 			background-color: var(--epods--color-bg-toggle-hover);
 			color: var(--epods--color-text-inverted);
 		}
 		&:focus-within {
 			outline-offset: -2px;
-    		outline-width: 2px;
+			outline-width: 2px;
 		}
 	}
 }

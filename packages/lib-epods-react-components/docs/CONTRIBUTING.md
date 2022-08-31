@@ -48,7 +48,7 @@ When in doubt, keep your Pull Requests small. To give a Pull Request the best ch
 1. Clone the repository.
 
 ```sh
-git clone ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git
+git clone https://git.epo.org/web/ds_epoDesignSystemComponents
 ```
 
 2. Install the dependencies:
@@ -71,7 +71,7 @@ git push -u origin HEAD
 
 <!-- TODO: review tag workflow, maybe should be better to no specify any name or tag and monitor the PR of the library -->
 
-5. Go to [the EPO repository](https://bitbucket-p.internal.epo.org/projects/COMMON/repos/epo-designsystem-components/browse) and make a Pull Request.
+1. Go to [the EPO repository](https://git.epo.org/web/ds_epoDesignSystemComponents) and make a Pull Request.
 
 The core team is monitoring for Pull Requests. We will review your Pull Request and either merge it, request changes to it, or close it with an explanation.
 

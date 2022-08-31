@@ -3,141 +3,49 @@ import { ReactNode } from 'react';
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Defines if the corporate EPO logo should be shown
+	 * Defines id of the header component
 	 */
-	epoLogo?: boolean;
+	//id?: string;
 	/**
-	 * Defines the onClick event for EPO logo
+	 * Defines the icon as ReactNode
 	 */
-	onClickEpoLogo?: (event: MouseEvent) => void;
+	//icon?: ReactNode;
 	/**
-	 * Defines the Neutral Logo as ReactNode
+	 * Defines the src of the image
 	 */
-	neutralLogo?: ReactNode;
+	logo?: string;
+	/**
+	 * Defines the menu className
+	 */
+	//iconClass?: string;
 	/**
 	 * Defines the brand name as string
 	 */
-	productName?: string;
+	appName?: ReactNode;
 	/**
-	 * Defines the onClick event for the product name
+	 * Defines the header actions
 	 */
-	onClickProductName?: (event: MouseEvent) => void;
+	headerActions?: any[];
 	/**
-	 * Defines if the hamburger menu should be shown
+	 * Defines the menu as ReactNode
 	 */
-	hamburgerMenu?: boolean;
+	globalMenu?: ReactNode | boolean;
 	/**
-	 * Defines the onClick event for EPO the hamburger menu
+	 * Defines the onClick event for menu
 	 */
-	onHamburgerMenu?: (event: MouseEvent) => void;
+	onClickGlobalMenu?: (event: MouseEvent) => void;
 	/**
-	 * Defines the left side of the brand area (e.g. navigation)
+	 * Defines the menu as ReactNode
 	 */
-	leftLayout?: ReactNode;
+	//menuClass?: string;
 	/**
-	 * Defines the right side of the utilities (e.g. search, action bar, alerts, user profile)
+	 * Defines the left side of the (e.g. navigation)
 	 */
-	rightLayout?: ReactNode;
+	leftSide?: ReactNode;
 	/**
-	 * Defines if the search should be shown
+	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
 	 */
-	search?: boolean;
-	/**
-	 * Defines onKeyDown event for search
-	 */
-	onSearchType?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-	/**
-	 * Defines if the search button should be shown
-	 */
-	searchButton?: boolean;
-	/**
-	 * Defines the onClick event for the search button
-	 */
-	onClickSearchButton?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the connectivity status button should be shown
-	 */
-	connectivityStatus?: boolean;
-	/**
-	 * Defines the onClick event for the connectivity status button
-	 */
-	onClickConnectivityStatus?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the language selectorshould be shown
-	 */
-	languageSelector?: boolean;
-	/**
-	 * Defines the onClick event for the language selector button
-	 */
-	onClickLanguageSelector?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the voice command button should be shown
-	 */
-	voiceCommand?: boolean;
-	/**
-	 * Defines the onClick event for the voice command button
-	 */
-	onClickVoiceCommand?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the theme switcher should be shown
-	 */
-	themeSwitch?: boolean;
-	/**
-	 * Defines event for theme switch
-	 */
-	onThemeSwitch?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the second window button should be shown
-	 */
-	secondWindow?: boolean;
-	/**
-	 * Defines the onClick event for the second window button
-	 */
-	onClickSecondWindow?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the keyboard shortcut should be shown
-	 */
-	keyboardShortcut?: boolean;
-	/**
-	 * Defines event for keyboard shortcut
-	 */
-	onClickKeyboardShortcut?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the settings button should be shown
-	 */
-	settings?: boolean;
-	/**
-	 * Defines the onClick event for the settings button
-	 */
-	onClickSettings?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the help button should be shown
-	 */
-	help?: boolean;
-	/**
-	 * Defines the onClick event for the help button
-	 */
-	onClickHelp?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the global navigation button should be shown
-	 */
-	globalNavigation?: boolean;
-	/**
-	 * Defines the onClick event for the global navigation button
-	 */
-	onClickGlobalNavigation?: (event: MouseEvent) => void;
-	/**
-	 * Defines an array of Utilities
-	 */
-	customUtilities?: Utility[];
-	/**
-	 * Defines if the username for the avatar
-	 */
-	username?: string;
-	/**
-	 * Defines event for avatar click
-	 */
-	onClickAvatar?: (event: MouseEvent) => void;
+	rightSide?: ReactNode;
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
@@ -146,6 +54,10 @@ export interface ISharedOwnProps {
 	 * Defines the background color of the header
 	 */
 	backgroundColor?: string;
+	/**
+	 * Children of the component
+	 */
+	//children?: ReactNode;
 	/**
 	 * Defines the additional class namea of the header
 	 */
@@ -188,10 +100,4 @@ export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandle
  */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
-}
-
-interface Utility {
-	tooltip?: string;
-	content: ReactNode;
-	shortcut?: string;
 }

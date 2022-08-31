@@ -2,9 +2,9 @@ import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
 
-export type ListProps = ISmartProps;
+export type ListProps = Omit<ISmartProps, 'css'>;
 
-export const List = (props: ISmartProps) => {
+export const List = (props: ListProps) => {
 	return <View {...props} />;
 };
 

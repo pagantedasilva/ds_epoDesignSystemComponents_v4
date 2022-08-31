@@ -4,7 +4,7 @@ import { View } from './viewLegacy';
 import { ISmartProps as ISmartPropsNeutral } from './types';
 import { View as ViewNeutral } from './view';
 
-export type HeaderProps = ISmartProps;
+export type HeaderProps = Omit<ISmartProps, 'css'>;
 
 export const Header = (props: HeaderProps) => {
 	return <View {...props} />;

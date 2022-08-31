@@ -27,6 +27,9 @@ export const PlaygroundLite = ({ ...args }: any) => {
 			<div className="m-s mb-l p-m d-inl ine-flex align-items-center resizable-x border border-info border-dashed rounded">
 				<Examiner {...args} truncateOnSignal={signal} ></Examiner>
 			</div>
+			<div className="m-s mb-l p-m d-inl ine-flex align-items-center resizable-x border border-info border-dashed rounded">
+				<Examiner {...args} name="JuanAntonio surname01 surname02" truncateOnSignal={signal} ></Examiner>
+			</div>
 			{args.truncateOnSignal && <Button className="ml-s" theme="secondary" onClick={(e) => { setSignal(e) }} >Send signal</Button>}
 		</>
 	);
