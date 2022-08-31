@@ -5,7 +5,7 @@ import { StatefulViewPanel, ViewPanel } from './viewPanel';
 
 export { PanelFooter } from './viewPanel';
 
-export type PanelProps = Omit<ISmartProps, 'css'>;
+export type PanelProps = ISmartProps;
 export type StatefulPanelProps = ISmartProps & _StatefulPanelProps;
 
 export const StatefulPanel = (props: ISmartProps & StatefulPanelProps) => {
