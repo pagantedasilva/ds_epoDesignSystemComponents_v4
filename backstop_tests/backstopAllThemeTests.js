@@ -262,8 +262,8 @@ const allBackstopTests = {
 	engineOptions: {
 		args: ['--no-sandbox'],
 	},
-	asyncCaptureLimit: 20,
-	asyncCompareLimit: 200,
+	asyncCaptureLimit: 5,
+	asyncCompareLimit: 100,
 	debug: false,
 	debugWindow: false,
 };
