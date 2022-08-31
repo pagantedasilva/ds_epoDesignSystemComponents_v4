@@ -34,6 +34,16 @@ export const View = (props: IDummyProps) => {
 		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
 
+	const getChooseLabel = () => {
+		if (props.chooseLabel) {
+			return props.chooseLabel;
+		}
+
+		return props.mode === 'basic'
+			? languageProvider.en.chooseLabel
+			: languageProvider.en.chooseManyLabel
+	}
+
 	return (
 		<div
 			data-testid={testId}
@@ -44,11 +54,7 @@ export const View = (props: IDummyProps) => {
 			<FileUpload
 				ref={rootref}
 				{...rest}
-				chooseLabel={
-					props.chooseLabel || props.mode == 'basic'
-						? languageProvider.en.chooseLabel
-						: languageProvider.en.chooseManyLabel
-				}
+				chooseLabel={getChooseLabel()}
 				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
 				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
 				emptyTemplate={() => (

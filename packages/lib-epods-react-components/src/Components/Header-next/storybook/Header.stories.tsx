@@ -55,7 +55,7 @@ export default {
 		actions: {},
 		docs: {
 			description: {
-				component: 'Header appears in the main region on the top of the page',
+				component: 'Header appears on the top of the page before the main region.',
 			},
 		},
 	},
@@ -64,6 +64,7 @@ export default {
 	},
 };
 
+// todo-a11y: wrapper DIV required? currently removed
 
 const HeaderV2 = ({ ...args }) => {
 	return (
@@ -87,10 +88,41 @@ const HeaderV2 = ({ ...args }) => {
 	);
 };
 
+const HeaderV2all = ({ ...args }) => {
+	return (
+		<Header
+			backgroundColor="var(--epods--color-bg)"
+			zIndex={101}
+			neutralLogo={
+				<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
+					<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+				</a>
+			}
+			productName="EPO Product name"
+			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
+			onHamburgerMenu={() => console.log('Menu clicked')}
+			search={true}
+			searchButton={true}
+			languageSelector={true}
+			help={true}
+			globalNavigation={true}
+			{...args}
+		/>
+	);
+};
+
 export const HeaderV2KS = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
 			<HeaderV2 {...args} />
+		</KeyboardShortcutsProvider>
+	);
+};
+
+export const HeaderV2ALL = ({ ...args }) => {
+	return (
+		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+			<HeaderV2all {...args} />
 		</KeyboardShortcutsProvider>
 	);
 };

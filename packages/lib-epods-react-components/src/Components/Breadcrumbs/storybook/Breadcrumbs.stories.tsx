@@ -154,7 +154,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -266,7 +266,7 @@ export const ELIS = () => {
 						style={
 							isCurrentPath(value.id, id)
 								? { borderBottom: '3px solid #066AE3', fontWeight: 600 }
-								: { borderBottomColor: 'transparent', color: '#546E7A', fontWeight: 600 }
+								: { borderBottomColor: 'transparent', color: '#546E7A', fontWeight: 600 } /* todo-a11y: regard dark theme */
 						}
 						key={id}
 					>

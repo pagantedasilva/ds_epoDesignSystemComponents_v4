@@ -258,7 +258,7 @@ export const Range = (args: IPropTypes) => {
 	);
 };
 
-export const RefOverrides = () => {
+export const RefOverrides = (args: IPropTypes) => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
 	const [dvalue, setDValue] = React.useState([new Date()]);
@@ -280,8 +280,9 @@ export const RefOverrides = () => {
 					padding: '16px',
 				}}
 			>
-				<_Datepicker
-					ref={myRef}
+				<Datepicker
+					{...args}
+					// ref={myRef}
 					overrides={{
 						Input: {
 							props: {
