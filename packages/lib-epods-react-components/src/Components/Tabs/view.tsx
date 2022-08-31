@@ -65,6 +65,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					<Tab
 						key={index}
 						title={item.title}
+						disabled={item.disabled}
 						overrides={customTabOverrides(item, size)}
 						artwork={item.icon ? item.icon : null}
 					>

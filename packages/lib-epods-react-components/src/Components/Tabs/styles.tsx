@@ -118,7 +118,7 @@ export const IconContainerF = (props: any, pos: string) => {
 		const posY = props.reverse ? { bottom: 0 } : { top: 0 };
 		return {
 			...{
-				position: $theme?.tab?.icon?.position || 'absolute',
+				position: $theme?.tab?.icon?.position || 'absolute', // TODO: remove?
 				width: '40px',
 				height:
 					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
