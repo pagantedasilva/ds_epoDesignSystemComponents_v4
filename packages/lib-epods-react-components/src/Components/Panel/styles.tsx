@@ -88,9 +88,8 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 		'rounded-first',
 		'rounded-sm-first',
 		'rounded-lg-first',].includes(rounded);
-	const rounder = roundersContent[rounded]?.replace('px', '');
 	const roundersDefinition = isPresetRounders
-		? borderRadius(`${+rounder + 1}px`)
+		? borderRadius(`calc(${roundersContent[rounded]} + 1px)`)
 		: isPresetFirstRounders
 			? {
 				borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
