@@ -34,7 +34,17 @@ export const ToolbarButton = (props: any) => {
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
+				case 'ArrowDown':
+					newPosition = (+_dataKey + 1) % _buttongroupTarget.childNodes.length;
+					focussableElements = '[data-key="' + newPosition + '"]';
+					_buttongroupTarget.querySelector(focussableElements).focus();
+					break;
 				case 'ArrowLeft':
+					newPosition = _dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +_dataKey - 1;
+					focussableElements = '[data-key="' + newPosition + '"]';
+					_buttongroupTarget.querySelector(focussableElements).focus();
+					break;
+				case 'ArrowUp':
 					newPosition = _dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +_dataKey - 1;
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
@@ -85,15 +95,15 @@ export const View = (props: IDummyProps) => {
 		>
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
-				buttonClassName = buttonBaseStyles(props.theme);
+				buttonClassName = buttonBaseStyles(props.theme, props.orientation);
 
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
-						shape = item.props.shape || props.shape || 'first';
+						shape = item.props.shape || props.shape || props.orientation == 'vertical' ? 'first-vertical' : 'first';
 						buttonClassName = firstButtonStyles(props.theme);
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
-						shape = item.props.shape || props.shape || 'last';
+						shape = item.props.shape || props.shape || props.orientation == 'vertical' ? 'last-vertical' : 'last';
 					}
 				}
 

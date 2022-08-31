@@ -13,7 +13,7 @@ import { Send } from "../../../../Icons/Send";
 export const ButtonOverrides = () => {
     const [showCode, setShowCode] = React.useState(true);
     const [showClass, setShowClass] = React.useState(false);
-    const [inputVal, setInputVal] = React.useState("m-l bg-danger text-danger border border-danger shadow");
+    const [inputVal, setInputVal] = React.useState("p-xs text-danger border-danger");
     const [root, setRoot] = React.useState(false);
     const [baseButton, setBaseButton] = React.useState(false);
     const [startEnhancer, setStartEnhancer] = React.useState(false);
@@ -88,6 +88,7 @@ export const ButtonOverrides = () => {
                     isLoading={(loadingSpinnerContainer || loadingSpinner)}
                     className={showClass ? inputVal : ""}
                     text="Button"
+                    theme="tertiary"
                     overrides={{
                         Root: root ? {
                             style: {
@@ -136,6 +137,7 @@ export const ButtonOverrides = () => {
     className="${showClass ? inputVal : ""}"
     startEnhancer={() => <FileDownload />}
     endEnhancer={() => <Send />}
+    theme="tertiary"
     `}
                             {(loadingSpinnerContainer || loadingSpinner) && `isLoading
     `}

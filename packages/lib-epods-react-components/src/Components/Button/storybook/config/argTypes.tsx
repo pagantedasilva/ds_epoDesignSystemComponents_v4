@@ -54,7 +54,7 @@ export const argTypes = {
             required: false,
         },
         control: {
-            type: 'radio',
+            type: 'select',
             options: ['mini', 'compact', 'default', 'large']
         }
     },

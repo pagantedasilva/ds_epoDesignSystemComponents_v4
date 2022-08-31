@@ -106,6 +106,7 @@ export const examplesJson = [
                 title: "Toggle Button",
                 storyId: "basics-button-states-toggle--toggle",
                 cols: "col-md-12 col-lg-6",
+                description: <p>The <code>isSelected</code> property defines the toggle status.</p>,
                 tags: [
                     { label: "Full code", theme: "info" },
                     { label: "v2.0", theme: "warning" },

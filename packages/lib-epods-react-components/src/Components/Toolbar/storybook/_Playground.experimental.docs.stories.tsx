@@ -4,8 +4,9 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
+import { ToolbarMoreButton } from '../Dropdown-button/view';
 export default {
-    title: 'Navigation/Toolbar',
+    title: 'Experimental/Toolbar Example',
     component: Toolbar,
     argTypes: {
         size: {
@@ -36,20 +37,23 @@ export default {
     },
 };
 
-export const PlaygroundLite = (args: ToolbarProps) => {
+export const ToolbarExample = (args: ToolbarProps) => {
     return (
-        <div className="p-m">
-            <Toolbar>
-                <ButtonGroup mode={'checkbox'}>
+        <div>
+            <Toolbar {...args} className="px-m">
+                <ButtonGroup mode={'checkbox'}
+                    theme="toggle">
                     <Button>One</Button>
                     <Button>Two</Button>
                     <Button>Three</Button>
                 </ButtonGroup>
-                <ButtonGroup mode={'checkbox'} selected={[1]}>
+                <ButtonGroup mode={'checkbox'} selected={[1]}
+                    theme="toggle">
                     <Button iconBefore="mode_edit"></Button>
                     <Button iconBefore="search"></Button>
                     <Button iconBefore="chat"></Button>
                 </ButtonGroup>
+                <ToolbarMoreButton />
             </Toolbar>
         </div>
     );

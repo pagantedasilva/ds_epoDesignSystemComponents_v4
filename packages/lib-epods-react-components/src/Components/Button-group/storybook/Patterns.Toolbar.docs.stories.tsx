@@ -69,7 +69,7 @@ export const Toolbar = () => {
                             <Button iconBefore="chat"></Button>
                         </ButtonGroup>
                     </div>
-                    <div className={size <= breakpoint1 && 'd-none'}>
+                    <div className={size <= breakpoint1 ? 'd-none' : ''}>
                         <ButtonGroup mode="radio" theme="tertiary">
                             <TButton iconBefore="hdr_on" tooltip={{ content: "HDR on", placement: "bottom" }}></TButton>
                             <TButton iconBefore="hdr_off" tooltip={{ content: "HDR off", placement: "bottom" }}></TButton>

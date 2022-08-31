@@ -111,7 +111,11 @@ export const shapes = (props: any) => {
 						? { ...getshapeComplex('0px', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0px') }
 						: _shape === 'first'
 							? { ...getshapeComplex('var(--epods--border-radius)', '0px', '0px', 'var(--epods--border-radius)') }
-							: { ...borderRadius('var(--epods--border-radius)') };
+							: _shape === 'last-vertical'
+								? { ...getshapeComplex('var(--epods--border-radius)', 'var(--epods--border-radius)', '0px', '0px') }
+								: _shape === 'first-vertical'
+									? { ...getshapeComplex('0px', '0px', 'var(--epods--border-radius)', 'var(--epods--border-radius)') }
+									: { ...borderRadius('var(--epods--border-radius)') };
 };
 
 export const buttonKinds = (

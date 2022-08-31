@@ -26,7 +26,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Text within the button
 	 */
-	text?: string;
+	text?: any;
 	/**
 	 * An icon rendered at the start of the button
 	 */
