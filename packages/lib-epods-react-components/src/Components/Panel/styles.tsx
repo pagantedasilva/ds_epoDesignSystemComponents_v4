@@ -88,8 +88,9 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 		'rounded-first',
 		'rounded-sm-first',
 		'rounded-lg-first',].includes(rounded);
+	const rounder = roundersContent[rounded]?.replace('px', '');
 	const roundersDefinition = isPresetRounders
-		? borderRadius(`calc(${roundersContent[rounded]} + 1px)`)
+		? borderRadius(`${+rounder + 1}px`)
 		: isPresetFirstRounders
 			? {
 				borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
@@ -180,7 +181,6 @@ export const contentStyles = ({ rounded = 'rounded-0', size = 'default', ...prop
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
 	const sizesDefinition = isPresetSizes ? sizes[size] : size;
-
 	const _separator = props.hideSeparator ? {
 		borderTopWidth: '0px',
 	} : {
@@ -188,8 +188,10 @@ export const contentStyles = ({ rounded = 'rounded-0', size = 'default', ...prop
 			borderTopStyle: 'solid',
 			borderTopWidth: '1px',
 		}
+	const verticalSpacing = props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition;
+
 	return {
-		...marginSize('0', props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition, sizesDefinition, props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition),
+		...marginSize('0', verticalSpacing, sizesDefinition, verticalSpacing),
 		...paddingSize(props.hideSeparator ? '0' : sizesDefinition, '0', '0', '0'),
 		..._separator,
 		borderBottomRightRadius: `calc(${roundersDefinition} + 1px)`,
@@ -223,6 +225,8 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', ...
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
 	const sizesDefinition = isPresetSizes ? sizes[size] : size;
+	const verticalSpacing = props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition;
+
 	return {
 		style: ({ $theme, $isFocused }: any) => {
 			return {
@@ -238,9 +242,9 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', ...
 				backgroundColor: props.headerBackground || 'transparent',
 				...paddingSize(
 					sizesDefinition,
-					props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition,
+					verticalSpacing,
 					sizesDefinition,
-					props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition,
+					verticalSpacing,
 				),
 				':hover': {
 					color: $theme.panel.panelTextColor,
