@@ -26,7 +26,7 @@
 
 	/* Text */
 	--epods--color-text-primary: var(--epods--color-grey-0);
-	--epods--color-text-secondary: var(--epods--color-grey-400);
+	--epods--color-text-secondary: var(--epods--color-grey-200); /* changed to grey-200 from grey-400 */
 	--epods--color-text-disabled: var(--epods--color-grey-400);
 	--epods--color-text-primary-action: var(--epods--color-lightblue-100);
 	--epods--color-text-inverted: var(--epods--color-grey-950);
@@ -51,7 +51,7 @@
 	--epods--color-bg-forth-elevation: #3a444a;
 	--epods--color-bg-fifth-elevation: #404b50;
 	--epods--color-bg-primary: var(--epods--color-lightblue-100);
-	--epods--color-bg-secondary: var(--epods--color-grey-500);
+	--epods--color-bg-secondary: var(--epods--color-grey-600);
 	--epods--color-bg-tertiary: var(--epods--color-bluegrey-900);
 	--epods--color-bg-toggle: var(--epods--color-bluegrey-900);
 	--epods--color-bg-heading: #404b50;
