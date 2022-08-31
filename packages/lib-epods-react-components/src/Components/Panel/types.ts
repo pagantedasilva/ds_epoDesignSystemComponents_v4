@@ -53,13 +53,27 @@ export interface ISharedOwnProps {
 	 */
 	hideBorderBottom?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Hide the vertical spacing between the header and the body
 	 */
-	rounded?: 'rounded' | 'rounded-sm' | 'rounded-lg' | 'rounded-0' | 'rounded-first' | 'rounded-sm-first' | 'rounded-lg-first' | 'rounded-last' | 'rounded-sm-last' | 'rounded-lg-last' ;
+	hideVerticalSpacing?: boolean;
 	/**
 	 * Hide the separator between the header and the body
 	 */
-	theme?: 'default' | 'neutral' | 'positive' |'negative' | 'info' | 'warning' | 'phantom';
+	rounded?:
+		| 'rounded'
+		| 'rounded-sm'
+		| 'rounded-lg'
+		| 'rounded-0'
+		| 'rounded-first'
+		| 'rounded-sm-first'
+		| 'rounded-lg-first'
+		| 'rounded-last'
+		| 'rounded-sm-last'
+		| 'rounded-lg-last';
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	theme?: 'default' | 'neutral' | 'positive' | 'negative' | 'info' | 'warning' | 'phantom';
 	/**
 	 * Hide the separator between the header and the body
 	 */
