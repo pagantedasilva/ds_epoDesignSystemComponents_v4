@@ -6,7 +6,7 @@ import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils
 import { Notification, NotificationFooter } from '..';
 
 export default {
-    title: 'Overlays/Notification/Behaviours/Max Length',
+    title: 'Overlays/Notification/Theme and layout/Max Length',
     component: Notification,
     parameters: {
         docs: {

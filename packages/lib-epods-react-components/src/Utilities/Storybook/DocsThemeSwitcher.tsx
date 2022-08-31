@@ -52,7 +52,7 @@ export const ThemeSwitcher = ({ ...props }: any) => {
             theme="toggle"
             size={props.size}
             //shape="pill"
-            className={props.className || "h-100 px-l border-0 rounded-0"}
+            className={props.className}
             startEnhancer={
                 value == "inherit"
                     ? <Brush size="small" color="inherit" />

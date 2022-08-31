@@ -6,6 +6,10 @@ import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Card, CardProps } from '..';
 
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
+
 export default {
 	title: 'Information/Card',
 	component: Card,
@@ -28,16 +32,11 @@ export default {
 		'root-tabindex': { table: { disable: true } },
 		'root-props': { table: { disable: true } },
 	},
+	args: {
+		story: "prod"
+	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

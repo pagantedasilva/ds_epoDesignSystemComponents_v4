@@ -11,7 +11,7 @@ import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Button } from '../../Button';
 import { FilterList } from '../../../Icons/FilterList'
 export default {
-	title: 'Overlays/ContextMenu/Patterns/Context footer component',
+	title: 'Overlays/ContextMenu/Patterns/Context Footer Component',
 	component: ContextMenu,
 	argTypes: {
 		// -----------------------------------
@@ -98,10 +98,10 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 
 	return (
 		<div style={{ height: '200px' }}>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
+			<h5 onContextMenu={onContextMenu}>Right-click to see the menu</h5>
 			<ContextMenu {...props} closeOnClick>
 				<ContextMenuItem>
-					<div className="p-m" style={{ minWidth: '200px' }}>Some information...</div>
+					<p className="p-m m-0" style={{ minWidth: '200px' }}>Some information...</p>
 				</ContextMenuItem>
 				{show && <ContextMenuItem>
 					<PlaceholderComponent className="m-m w-auto" />
@@ -114,7 +114,7 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 								theme="tertiary-phantom"
 								className="mr-s"
 								onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
-								{show ? "Show info" : "Hide info"}
+								{show ? "Hide info" : "Show info"}
 							</Button>
 							<Button
 								onClick={() => setshow(false)}>

@@ -6,6 +6,8 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { useStyletron } from '../../../Themes';
 import { Textarea } from '../../Textarea';
 import { FormControl } from '../../Form-control';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Overlays/Drawer/ThemeAndLayout/Sizes',
@@ -30,12 +32,14 @@ export default {
 	decorators: [
 		Story => (
 			<div
+
 				style={{
-					backgroundColor: '#f2f2f2',
-					minHeight: '400px',
-					margin: '-1em',
-					height: '100vh',
-					overflowY: 'hidden',
+					// backgroundColor: '#f2f2f2',
+					// minHeight: '400px',
+					// margin: '-1em',
+					// height: '100vh',
+					// overflowY: 'hidden',
+					zIndex: 3
 				}}
 			>
 				<Story />
@@ -44,6 +48,12 @@ export default {
 	],
 	parameters: {
 		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+				</div>
+			),
 			source: {
 				// type: 'code', // It shows all code of story not only the Drawer definition
 			},
@@ -74,6 +84,7 @@ export const Sizes = (args: DrawerProps) => {
 				onClose={() => {
 					setOpenDrawer(false);
 				}}
+				zIndex={1040}
 			>
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>

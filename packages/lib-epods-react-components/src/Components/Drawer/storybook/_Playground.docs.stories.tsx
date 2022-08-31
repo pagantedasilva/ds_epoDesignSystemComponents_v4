@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Drawer, DrawerProps } from '..';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 import { ArrowUpward } from '../../../Icons/ArrowUpward'
 import { ArrowBack } from '../../../Icons/ArrowBack'
 import { ArrowForward } from '../../../Icons/ArrowForward'
 import { ArrowDownward } from '../../../Icons/ArrowDownward'
 
-
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Overlays/Drawer',
@@ -37,6 +39,7 @@ export default {
 					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
 				</>
 			),
+			defaultValue: '50px'
 		},
 		showBackdrop: {
 			table: { category: 'Control' },
@@ -64,27 +67,11 @@ export default {
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
 	},
+	args: {
+		story: "prod"
+	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>
-						{`
-						table.docblock-argstable {
-							position: relative;
-							z-index: 1;
-							box-shadow: 0 100px 0px 130px white;
-						}
-						.docblock-argstable-head {
-							background: white;
-						}
-						${playgroundStyles}`}
-					</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 
@@ -95,7 +82,7 @@ export const PlaygroundLite = ({
 	...args
 }: DrawerProps) => {
 	const [openDrawer1, setOpenDrawer1] = useState(false);
-	const [openDrawer2, setOpenDrawer2] = useState(true);
+	const [openDrawer2, setOpenDrawer2] = useState(false);
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);

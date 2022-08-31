@@ -158,37 +158,42 @@ export const Icons = () => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (
-		<div style={{ width: '25px' }}>
-			<div>
+		<div>
+			<div className="d-flex">
 				<Tooltip content="Favourite" placement="right">
 					<div>
 						<Checkbox
 							aria-label="Favourite"
 							checked={checkA}
+							id="e01"
 							onChange={(e: any) => {
 								const target = e.target as HTMLInputElement;
 								setCheckA(target.checked);
 							}}
-							checkmarkIcon="warning"
+							checkmarkIcon="search"
+							className='d-inline'
 						/>
 					</div>
 				</Tooltip>
-			</div>
-			<div>
+				<label htmlFor='e01' for="e01" className='d-inline'>Checkmark icon</label>
+			</div><br />
+			<div className="d-flex">
 				<Tooltip content="Like">
-					<div>
+					<div className='d-inline-flex'>
 						<Checkbox
 							aria-label="Like"
 							checked={checkB}
+							id="e02"
 							onChange={(e: any) => {
 								const target = e.target as HTMLInputElement;
 								setCheckB(target.checked);
 							}}
-							checkmarkIcon="warning"
+							checkmarkIcon="search"
 							checkmarkIconActive="purple"
 						/>
 					</div>
 				</Tooltip>
+				<label htmlFor='e02' for="e02" className='d-inline-flex'>Checkmark icon and active colour</label>
 			</div>
 		</div>
 	);

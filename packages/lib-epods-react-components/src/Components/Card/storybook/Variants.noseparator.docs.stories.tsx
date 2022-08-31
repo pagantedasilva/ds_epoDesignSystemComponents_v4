@@ -10,7 +10,7 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Information/Card/Variants/No separator',
+	title: 'Information/Card/Variants/No Separator',
 	component: Card,
 
 	parameters: {

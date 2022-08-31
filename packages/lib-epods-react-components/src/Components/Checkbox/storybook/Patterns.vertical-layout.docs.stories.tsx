@@ -7,7 +7,7 @@ import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STOR
 import { Checkbox } from '..';
 
 export default {
-	title: 'Forms/Checkbox/Patterns/Vertical layout',
+	title: 'Forms/Checkbox/Patterns/Vertical Layout',
 	component: Checkbox,
 	parameters: {
 		docs: {

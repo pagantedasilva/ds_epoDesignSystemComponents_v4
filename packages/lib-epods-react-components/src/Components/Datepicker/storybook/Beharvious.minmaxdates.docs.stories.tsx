@@ -5,7 +5,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Forms/Datepicker/Beharvious/Min and max dates',
+	title: 'Forms/Datepicker/Behaviours/Min And Max Dates',
 	component: Datepicker,
 	parameters: {
 		docs: {

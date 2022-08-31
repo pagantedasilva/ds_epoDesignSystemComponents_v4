@@ -10,7 +10,7 @@ let date = new Date();
 console.log(date.toLocaleDateString());
 
 export default {
-	title: 'Experimental/TimePicker Demo',
+	title: 'Experimental/Time Picker Demo',
 	component: TimePicker,
 	argTypes: {
 		format: {

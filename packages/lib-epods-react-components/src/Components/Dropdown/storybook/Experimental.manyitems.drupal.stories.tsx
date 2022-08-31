@@ -18,7 +18,7 @@ import { optionContentStyle } from '../styles';
 
 
 export default {
-	title: 'Drupal/Forms/Dropdown/WithManyItems',
+	title: 'Forms/Dropdown/Patterns/WithManyItems',
 	component: Dropdown,
 	parameters: {
 		docs: {

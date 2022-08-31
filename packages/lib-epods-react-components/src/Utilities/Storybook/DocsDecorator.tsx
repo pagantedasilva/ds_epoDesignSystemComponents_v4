@@ -10,7 +10,7 @@ import { Button, ButtonProps } from '../../Components/Button';
 import { H1, H2, H3, H4, H5, Label, Paragraph, C6 } from '../../Components/Typography';
 import { Drawer } from '../../Components/Drawer';
 import { Dialog } from '../../Components/Dialog';
-import { TreeElement } from './DocsNavigation';
+//import { TreeElement } from './DocsNavigation';
 import { SidebarMenu } from './DocsExamplesSidebar';
 import { HeaderElement } from './DocsHeader';
 import { FullProps } from './DocsApi';
@@ -47,7 +47,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
     const { state } = useDecorator()
     const { dispatch } = useDecorator();
     const [css]: any = useStyletron();
-    const [isCollapsed, setIsCollapsed] = React.useState(true);
+    //const [isCollapsed, setIsCollapsed] = React.useState(true);
     const [openStory, setOpenStory] = React.useState<any>(false);
 
     const [size, setSize] = React.useState(0);
@@ -70,36 +70,52 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                 onChange={(_vars: any, _size: any) => {
                     _size != size && setSize(_size);
                 }}>
-                <div className="">
-                    <HeaderElement componentName={infoDescription.name} onGlobalMenu={() => setIsCollapsed(!isCollapsed)}
-                        mode={infoDescription.mode} infoDescription={infoDescription} />
+
+                {/** HEADER */}
+                <div className="" style={{ zIndex: 2 }} >
+                    <HeaderElement componentName={infoDescription.name} /* onGlobalMenu={() => setIsCollapsed(!isCollapsed)} */
+                        mode={infoDescription.mode} infoDescription={infoDescription} examplesJson={examplesJson} />
                 </div>
+
+                {/** MAIN AREA */}
                 <div className="bg-canvas d-flex h-100 overflow-hidden flex-grow-1">
+
+                    {/** EXAMPLES SIDEBAR */}
                     <div className={`${state.page !== 'examples' ? 'd-none' : ''} bg-color h-100`} style={{ zIndex: "2" }} >
                         <SidebarMenu size={size} examplesJson={examplesJson} infoDescription={infoDescription} />
                     </div>
+
+                    {/** EXPERIMENTAL MODE PAGE */}
                     {infoDescription.mode == 'page' &&
                         <div className={`bg-color h-100`} style={{ zIndex: "2" }} >
                             <div style={{ width: '300px' }}>
-                                <TreeElement />
+                                {/* <TreeElement /> */}
                             </div>
                         </div>
                     }
-                    <div className='d-flex flex-grow-1 border border-light border-left-0' style={{ zIndex: "1" }}>
+
+                    {/** BODY */}
+                    <div className='d-flex flex-grow-1 border border-light border-left-0' style={{ zIndex: "1", maxWidth: "100%" }}>
                         <div className={`w-100 m-s d-flex position-relative`}>
+
+                            {/** OVERRIDES PAGE */}
                             {state.page == 'overrides' &&
                                 <div className={`h-100 flex-grow-1 section-overrides`}>
                                     {infoDescription.overridesID && infoDescription.overridesID}
                                 </div>
                             }
+
+                            {/** NOT OVERRIDES PAGES */}
                             {state.page !== 'overrides' &&
-                                <Container className={`p-m scrollable-y flex-grow-1 border border-light rounded bg`}
+                                <Container className={`p-m scrollable-y flex-grow-1 border border-light rounded bg  position-absolute w-100 h-100`}
                                     onChange={(_vars: any, _size: any) => {
                                         _size != size2 && setSize2(_size);
                                     }}>
                                     <h2 className="mt-m">
                                         {capitalizeFirstLetter(state.page)}
                                     </h2>
+
+                                    {/** HOME */}
                                     <div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
                                         <ComponentInfo infoDescription={infoDescription} />
                                         <Subtitle />
@@ -108,10 +124,14 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                                         {infoDescription.mode != 'page' && <Primary />}
                                         {infoDescription.mode != 'page' && <ArgsTable story={PRIMARY_STORY} />}
                                     </div>
+
+                                    {/** API */}
                                     <div className={`container-fluid ${state.page !== 'API' ? 'd-none' : 'section-API'}`}>
                                         {/* <Props /> */}
                                         <FullProps argTypes={argTypes} />
                                     </div>
+
+                                    {/** EXAMPLES */}
                                     <div className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'}`}>
                                         {/* <ButtonGroup theme="toggle">
                                                                 {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
@@ -145,10 +165,12 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                                     </div>
                                 </Container>
                             }
+
+                            {/** CHANELOG AND INFO PANELS */}
                             {(state.changelog || state.info) &&
                                 <div
                                     style={{ ...infoPanelDisplay() } as any}
-                                    className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-shrink-0 border border-light rounded bg`}>
+                                    className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-shrink-0 border border-light rounded bg p-absolute w-100`}>
                                     {state.info && <div style={{ width: '250px' }}>
                                         <H3>Info</H3>
                                         <span className="hr mx-xs" />
@@ -204,11 +226,11 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                     </div>
                 </div>
             </Container>
-            <Drawer noLateralMargins isOpen={!isCollapsed} anchor={"left"} offset="60px" closeable={false} onBackdropClick={() => setIsCollapsed(true)} size="auto">
+            {/* <Drawer noLateralMargins isOpen={!isCollapsed} anchor={"left"} offset="60px" closeable={false} onBackdropClick={() => setIsCollapsed(true)} size="auto">
                 <div style={{ width: '300px' }}>
                     <TreeElement />
                 </div>
-            </Drawer>
+            </Drawer> */}
             <Dialog layout='full' isOpen={!!openStory} onClose={() => setOpenStory(false)} closeable className={css({ marginTop: '60px' })}>
                 <iframe src={openStory} className="w-100 h-100 border-0"></iframe>
             </Dialog>

@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Link } from '../../Link';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Forms/Dropdown',
@@ -85,20 +89,15 @@ export default {
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
 	},
+	args: {
+		story: "prod"
+	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 
-export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [

@@ -5,6 +5,8 @@ import { Breadcrumbs, BreadcrumbsResponsive } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Experimental/Breadcrumbs Responsive Demo',
@@ -21,19 +23,24 @@ export default {
 			table: { category: 'Non-properties' },
 		},
 		...getStorybookBaseTableConfig,
+		'root-ref': { table: { disable: true } },
+		'root-role': { table: { disable: true } },
+		'root-tabindex': { table: { disable: true } },
+		'root-props': { table: { disable: true } },
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
-				// type: 'code' // It shows all code of story not only the button definition
+				type: 'code', // It shows all code of story not only the button definition
+				code: ``,
 			},
-			description: {
-				component: '',
-			},
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
+				</div>
+			),
 		},
 	},
 };

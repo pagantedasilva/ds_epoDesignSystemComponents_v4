@@ -8,7 +8,7 @@ import { Link } from '../../Link';
 import { Button } from '../../Button';
 
 export default {
-    title: 'Overlays/Notification/Theme and layout/Custom Content And Footer',
+    title: 'Overlays/Notification/Patterns/Custom Content And Footer',
     component: Notification,
     parameters: {
         docs: {

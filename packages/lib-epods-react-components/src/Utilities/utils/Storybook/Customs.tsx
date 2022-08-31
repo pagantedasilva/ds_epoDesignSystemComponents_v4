@@ -98,11 +98,11 @@ thead.docblock-argstable-head tr th {
 textarea[class*="css-"], 
 input[class*="css-"], 
 select[class*="css-"], 
-select[class*="css-"] option {
+select[class*="css-"] option, option {
     background: var(--epods--color-bg-input) !important;
     box-shadow: 0 0 0 1px var(--epods--color-border) inset !important;
     color: var(--epods--color-text-primary) !important;
-    font-size: var(--epods--font-size-p) !important;
+    font-size: 15px !important;
     font-family: var(--epods--font-secondary) !important;
     padding-top: 4px;
 padding-bottom: 6px;
@@ -133,12 +133,18 @@ input[type="checkbox"] + span + span {
     top: -15px;
 }
 
-table.docblock-argstable tbody, 
-table.docblock-argstable thead, 
-table.docblock-argstable tfooter  {
-    color: var(--epods--color-text-primary);
-    font-size: var(--epods--font-size-p);
+table.docblock-argstable tbody *, 
+table.docblock-argstable thead *, 
+table.docblock-argstable tfooter *  {
+    /*color: var(--epods--color-text-primary);*/
+    font-size: 15px;
     font-family: var(--epods--font-secondary);
+}
+
+
+table.docblock-argstable thead th,
+table.docblock-argstable tbody td {
+    padding: 8px 16px !important;
 }
 
 .sbdocs #anchor--button--playground-lite .docs-story {
@@ -148,6 +154,7 @@ table.docblock-argstable tfooter  {
 
 .sbdocs.sbdocs-preview {
     margin-top: 0;
+    margin-bottom: 21px;
 }
 .sbdocs.sbdocs-content {max-width: none;width: 100%; overflow-x: hidden;} 
 .sbdocs.sbdocs-wrapper{padding: 0}  

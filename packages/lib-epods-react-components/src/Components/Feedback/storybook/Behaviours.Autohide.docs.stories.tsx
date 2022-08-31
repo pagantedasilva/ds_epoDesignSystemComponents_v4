@@ -37,11 +37,5 @@ const feedbackLongText = 'Here is a clear explanation of the message props: auto
 export const Autohide = ({ ...args }: FeedbackProps) => (
     <>
         <Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
-        <br />
-        <Feedback text={feedbackLongText} autoHideDuration={10000} kind="negative" className="w-100" />
-        <br />
-        <Feedback text={feedbackLongText} kind="warning" autoHideDuration={10000} className="w-100" />
-        <br />
-        <Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
     </>
 );

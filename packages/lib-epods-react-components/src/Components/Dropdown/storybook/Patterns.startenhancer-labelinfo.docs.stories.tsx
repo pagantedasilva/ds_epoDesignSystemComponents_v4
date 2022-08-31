@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown } from '..';
 import { useStyletron } from '../../../Themes';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -8,7 +8,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { MIcon } from '../../Icon';
 
 export default {
-	title: 'Drupal/Forms/Dropdown/CustomSelectedLabel',
+	title: 'Forms/Dropdown/Patterns/Start Enhancer Label Info',
 	component: Dropdown,
 	parameters: {
 		docs: {
@@ -20,30 +20,20 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const CustomSelectedLabel = (args: ISmartProps) => {
+				code: `export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
-	const customValueLabel = ({ option }: any) => {
-		const styles = (color: string) => {
-			return {
-				marginRight: '8px',
-				height: '16px',
-				width: '16px',
-				borderRadius: '4px',
-				display: 'inline-block',
-				backgroundColor: color,
-				border: '1px solid #999',
-			};
+	const beforeOptions = (color: string) => {
+		return {
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
+			display: 'inline-block',
+			backgroundColor: color,
+			border: '1px solid #999',
 		};
-		return (
-			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
-					<span style={styles(option.id)}></span> <span style={{ flex: '1 1 auto' }}>{option.label}</span>
-				</div>
-			</React.Fragment>
-		);
 	};
-
 	return (
 		<div style={{ width: '400px', height: '260px' }}>
 			<FormControl
@@ -56,16 +46,15 @@ export default {
 			>
 				<Dropdown
 					options={[
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
+						{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
+						{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
+						{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
+						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
-					getValueLabel={customValueLabel}
 					value={value}
 					onChange={params => setValue(params.value)}
 				/>
@@ -78,30 +67,20 @@ export default {
 	},
 };
 
-export const Example = (args: ISmartProps) => {
+export const StartEnhancerLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
-	const customValueLabel = ({ option }: any) => {
-		const styles = (color: string) => {
-			return {
-				marginRight: '8px',
-				height: '16px',
-				width: '16px',
-				borderRadius: '4px',
-				display: 'inline-block',
-				backgroundColor: color,
-				border: '1px solid #999',
-			};
+	const beforeOptions = (color: string) => {
+		return {
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
+			display: 'inline-block',
+			backgroundColor: color,
+			border: '1px solid #999',
 		};
-		return (
-			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
-					<span style={styles(option.id)}></span> <span style={{ flex: '1 1 auto' }}>{option.label}</span>
-				</div>
-			</React.Fragment>
-		);
 	};
-
 	return (
 		<div style={{ width: '400px', height: '260px' }}>
 			<FormControl
@@ -114,16 +93,15 @@ export const Example = (args: ISmartProps) => {
 			>
 				<Dropdown
 					options={[
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
+						{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
+						{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
+						{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
+						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
-					getValueLabel={customValueLabel}
 					value={value}
 					onChange={params => setValue(params.value)}
 				/>

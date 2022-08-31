@@ -1,16 +1,11 @@
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Stories } from '@storybook/addon-docs/blocks';
-import React, { MouseEvent, useState } from 'react';
-import { ContextFooter, ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '..';
-import { List, BasicItem, SplitItem, SubListItem } from '../../List';
-import { RadioGroup } from '../../Radio-group';
-import { Radio } from '../../Radio';
-import { Slider } from '../../Slider';
-import { Theme, useStyletron } from '../../../Themes';
-import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { Button } from '../../Button';
-import { FilterList } from '../../../Icons/FilterList'
+import React from 'react';
+import { ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '..';
 import { Paragraph } from '../../Typography';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Overlays/ContextMenu',
@@ -37,34 +32,11 @@ export default {
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
 	},
+	args: {
+		story: "prod"
+	},
 	parameters: {
-		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
-
-	return (
-		<div>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
-			<ContextMenu {...menuProps} closeOnClick>
-				<ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto" />
-				</ContextMenuItem>
-			</ContextMenu>
-		</div>
-	);
-}`
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

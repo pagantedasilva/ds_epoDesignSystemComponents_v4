@@ -45,7 +45,7 @@ export const examplesJson = [
             },
         ]
     },
-    {
+    /* {
         group: "Variants",
         description: null,
         icon: ({ size, color }: any) => <Transform size={size} color={color} />,
@@ -81,7 +81,7 @@ export const examplesJson = [
                 ]
             },
         ]
-    },
+    }, */
     {
         group: "Patterns",
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,

@@ -2,10 +2,14 @@ import React from 'react';
 
 import { DropdownButton } from '..';
 
-import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Panel, StatefulPanel } from '../../Panel';
 import { IDummyProps } from '../types';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Basics/DropdownButton',
@@ -71,17 +75,11 @@ export default {
 			},
 		},
 	},
+	args: {
+		story: "prod"
+	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-					{/* <CodeOfTheExample /> */}
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

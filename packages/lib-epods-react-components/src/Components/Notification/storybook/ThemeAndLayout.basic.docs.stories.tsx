@@ -22,13 +22,8 @@ export default {
                 type: 'code',
                 code: `export const Example = () => {
     const title = 'Notification title'
-    return (<Notification title={title} >
-        <PlaceholderComponent />
-        <NotificationFooter>
-            <Link href="#">Read more</Link>
-            <Button>Go</Button>
-        </NotificationFooter>
-    </Notification>);
+    const text = 'User communication coming from the system or from another user, i.e., inbox message',
+    return (<Notification title={title} text={text} />);
 }`
             },
         },
@@ -36,8 +31,6 @@ export default {
 };
 
 export const Basic = ({
+    title = 'Notification title',
     text = 'User communication coming from the system or from another user, i.e., inbox message',
-    externalLink,
-    link,
-    ...args
-}: NotificationProps) => <Notification {...args} text={text} />;
+}: NotificationProps) => <Notification text={text} title={title} />;

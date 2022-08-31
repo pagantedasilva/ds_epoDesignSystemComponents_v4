@@ -8,6 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
+import { props } from 'cypress/types/bluebird';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -461,3 +462,25 @@ export const View = (props: IDummyProps) => {
 		</Container>
 	);
 };
+
+export const SubHeaderContainer = (props: any) => {
+	const [css]: any = useStyletron();
+	const { size = 'default' } = props
+	const _size: any = {
+		'mini': '35px',
+		'compact': '45px',
+		'default': '55px',
+		'large': '65px'
+	}
+	return (
+		<div className={`${css({
+			backgroundColor: 'var(--epods--color-bg-heading)',
+			borderBottom: '1px solid var(--epods--color-border-light)',
+			height: _size[size],
+			display: 'flex',
+			alignItems: 'center'
+		})} ${props.className} `}>
+			{props.children}
+		</div>
+	)
+}

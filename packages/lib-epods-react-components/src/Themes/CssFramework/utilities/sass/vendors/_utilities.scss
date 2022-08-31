@@ -1606,15 +1606,15 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-base);
+	font-family: var(--epods--font-base) !important;
 }
 
 .text-semibold {
-	font-family: var(--epods--font-base-semibold);
+	font-family: var(--epods--font-base-semibold) !important;
 }
 
 .text-bold {
-	font-family: var(--epods--font-base-semibold);
+	font-family: var(--epods--font-base-semibold) !important;
 }
 
 .text-lowercase {

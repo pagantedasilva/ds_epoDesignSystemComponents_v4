@@ -10,6 +10,8 @@ import { C6 } from "../../Components/Typography";
 import { Link } from "../../Components/Link";
 import { StatefulPopover } from "../../Components/Popover";
 import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from "./Images/logos";
+import { SubHeaderContainer } from "../../Components/Header-next/view";
+import { useStyletron } from "styletron-react";
 
 
 const WithPopover = ({ content, ...args }: any) => {
@@ -42,8 +44,9 @@ export const UtilityComponent = ({ infoDescription }: any) => {
         <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
             <WithPopover
                 theme="toggle"
+                className="ml-s"
+                size="compact"
                 startEnhancer={() => <Help size="small" color="inherit" />}
-                className="h-100 px-l border-0 rounded-0"
                 content={<div className="p-s">
                     <div>
                         <p className="mt-0 mb-s text-semibold">Open doors:</p>
@@ -81,8 +84,9 @@ export const UtilityComponent = ({ infoDescription }: any) => {
             />
             <Button
                 theme="toggle"
+                className="ml-s"
+                size="compact"
                 startEnhancer={() => <TrackChanges size="small" color="inherit" />}
-                className="h-100 px-l border-0 rounded-0"
                 isSelected={activeKeyDrawer['changelog']}
                 onClick={() => {
                     dispatch({ type: 'changelog', status: !activeKeyDrawer.changelog });
@@ -91,20 +95,23 @@ export const UtilityComponent = ({ infoDescription }: any) => {
             />
             <Button
                 theme="toggle"
+                className="ml-s"
                 iconBefore="info"
-                className="h-100 px-l border-0 rounded-0"
+                size="compact"
                 isSelected={activeKeyDrawer['info']}
                 onClick={() => {
                     dispatch({ type: 'info', status: !activeKeyDrawer.info });
                     setActiveKeyDrawer({ ...activeKeyDrawer, info: !activeKeyDrawer.info })
                 }}
             />
-            <ThemeSwitcher />
+            <ThemeSwitcher
+                className="ml-s"
+                size="compact" />
         </div>
     );
 };
 
-export const HeaderMenu = () => {
+export const HeaderMenu = (props: any) => {
     const { dispatch } = useDecorator();
     const [_activeKey, setActiveKey] = React.useState<React.Key>(0);
     const handleChange = (tabIndex: number) => {
@@ -124,8 +131,10 @@ export const HeaderMenu = () => {
             dispatch({ type: 'overrides' });
         }
     }
+
     return (
         <Tabs
+            size="mini"
             activeKey={_activeKey}
             onChange={({ activeKey }: any) => {
                 handleChange(activeKey);
@@ -151,6 +160,7 @@ export const HeaderMenu = () => {
                 {
                     value: '1',
                     title: 'Examples',
+                    disabled: props.examplesJson?.length == 0 ? true : false
                 },
                 {
                     value: '2',
@@ -165,15 +175,22 @@ export const HeaderMenu = () => {
     );
 };
 
-export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescription, ...args }: any) => {
+export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescription, examplesJson, ...args }: any) => {
+    const [css]: any = useStyletron();
     return (
-        <Header
-            appName={componentName}
+        <SubHeaderContainer
+            /* appName={componentName}
             leftSide={mode != 'page' && <HeaderMenu />}
             globalMenu={mode != 'page'}
             onClickGlobalMenu={(e: any) => onGlobalMenu(e)}
-            rightSide={<UtilityComponent infoDescription={infoDescription} />}
+            rightSide={<UtilityComponent infoDescription={infoDescription} />} */
             zIndex={9999}
-        />
+            size="compact"
+            className={"justify-content-between px-m"}
+        >
+            <div><h4>{componentName}</h4></div>
+            <div className="h-100">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
+            <div><UtilityComponent infoDescription={infoDescription} /></div>
+        </SubHeaderContainer>
     )
 };

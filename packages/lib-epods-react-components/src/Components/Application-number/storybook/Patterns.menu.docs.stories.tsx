@@ -377,8 +377,7 @@ export const Menu = () => {
 		</div>
 	);
 };
-<<<<<<< HEAD:packages/lib-epods-react-components/src/Components/Application-number/storybook/Patterns.menu.docs.stories.tsx
-=======
+
 
 export const ApplicationNumberCallbacks = () => {
 	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([

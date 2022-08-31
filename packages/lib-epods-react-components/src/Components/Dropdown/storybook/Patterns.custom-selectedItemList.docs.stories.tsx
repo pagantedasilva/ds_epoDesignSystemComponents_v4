@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from './DropdownDoc';
+import { Dropdown } from '..';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-    title: 'Drupal/Forms/Dropdown/CustomSelectedItemList',
+    title: 'Forms/Dropdown/Patterns/Custom Selected Item List',
     component: Dropdown,
     parameters: {
         docs: {
@@ -53,7 +53,7 @@ export default {
     },
 };
 
-export const Example = (args: ISmartProps) => {
+export const CustomSelectedItemList = (args: ISmartProps) => {
     const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
     return (

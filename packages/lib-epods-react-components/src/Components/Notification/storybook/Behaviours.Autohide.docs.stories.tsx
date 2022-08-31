@@ -42,26 +42,6 @@ export const Autohide = ({
             externalLink={{ text: 'Take action', action: () => alert('click') }}
             link={{ text: 'Open page', url: 'javascript:void(0)' }}
         />
-        <Notification
-            text={'Here is a clear explanation of the message props: autohide'}
-            theme="negative"
-            externalLink={{ text: 'Take action', action: () => alert('click') }}
-            link={{ text: 'Open page', url: 'javascript:void(0)' }}
-        />
-        <Notification
-            text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-            theme="warning"
-            autoHideDuration={10000}
-            externalLink={{ text: 'Take action', action: () => alert('click') }}
-            link={{ text: 'Open page', url: 'javascript:void(0)' }}
-        />
-        <Notification
-            text={'Here is a clear explanation of the message props: autohide duration= 20000'}
-            theme="positive"
-            autoHideDuration={20000}
-            externalLink={{ text: 'Take action', action: () => alert('click') }}
-            link={{ text: 'Open page', url: 'javascript:void(0)' }}
-        />
     </>
 );
 

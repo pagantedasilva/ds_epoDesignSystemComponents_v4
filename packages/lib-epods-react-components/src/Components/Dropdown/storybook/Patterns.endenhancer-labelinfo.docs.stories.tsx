@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown } from '..';
 import { useStyletron } from '../../../Themes';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -8,7 +8,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { MIcon } from '../../Icon';
 
 export default {
-	title: 'Drupal/Forms/Dropdown/EndEnhancerLabelInfo',
+	title: 'Forms/Dropdown/Patterns/End Enhancer Label Info',
 	component: Dropdown,
 	parameters: {
 		docs: {
@@ -99,7 +99,7 @@ export default {
 	},
 };
 
-export const Example = (args: ISmartProps) => {
+export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {

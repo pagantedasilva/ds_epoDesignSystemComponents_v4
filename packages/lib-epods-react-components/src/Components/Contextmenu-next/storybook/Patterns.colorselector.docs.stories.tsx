@@ -11,7 +11,7 @@ import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Button } from '../../Button';
 import { FilterList } from '../../../Icons/FilterList'
 export default {
-	title: 'Overlays/ContextMenu/Patterns/Colour selector',
+	title: 'Overlays/ContextMenu/Patterns/Colour Selector',
 	component: ContextMenu,
 	argTypes: {
 		// -----------------------------------
