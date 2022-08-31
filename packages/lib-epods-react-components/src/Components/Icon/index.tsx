@@ -1,7 +1,7 @@
 import React from 'react';
 import { sizes, colors } from './styles';
 import { IIcon } from './types';
-import { useStyletron } from '../../Themes';
+import { useStyletron } from 'styletron-react';
 
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {

@@ -33,7 +33,7 @@ const HeaderTitle = ({ onClickProductName, className, ...props }: any) => {
 	};
 
 	return (
-		<div
+		<span
 			{...props}
 			onClick={(event: any) => onClick(event)}
 			className={`${className} ${css({
@@ -43,36 +43,39 @@ const HeaderTitle = ({ onClickProductName, className, ...props }: any) => {
 				paddingRight: '0',
 				whiteSpace: 'nowrap',
 			})}`}
-		></div>
+		></span>
 	);
 };
 
 const HeaderSubContainerLeft = ({ className, ...props }: any) => {
 	const [css]: any = useStyletron();
 	return (
-		<div
+		<section
 			{...props}
+			aria-label="header section left" // todo-a11y: dynamic labeling?
 			className={`${className} ${css({
 				display: 'flex',
 				height: '100%',
 				alignItems: 'center',
 				flex: 1,
 			})}`}
-		></div>
+		></section>
 	);
 };
 
 const HeaderSubContainerRight = ({ className, ...props }: any) => {
 	const [css]: any = useStyletron();
 	return (
-		<div
+		// todo-a11y: 1st section: utilities - interface controls?
+		<section
 			{...props}
+			aria-label="utilities - global controls" // todo-a11y: 2nd section: dynamic labeling?
 			className={`${className} ${css({
 				display: 'flex',
 				height: '100%',
 				alignItems: 'center',
 			})}`}
-		></div>
+		></section>
 	);
 };
 
@@ -91,7 +94,7 @@ const HeaderLogo = ({ onClickEpoLogo }: { onClickEpoLogo?: (event: any) => void 
 		<a
 			href="[targetURL]" // Were does the target URL come from?
 			title="Go to EPO Homepage"
-			aria-label="Go to EPO Homepage"
+			aria-label="Go to EPO Homepage" // todo-a11y: dynamic labeling depending on URL?
 			onClick={(event: any) => onClick(event)}
 		>
 			{/* EPO logo SVG / IMG ? Where is it stored? */}
@@ -107,14 +110,17 @@ const SearchBar = ({ onSearchType, onSearch }: any) => {
 		}
 	};
 	return (
-		<Input
-			clearable
-			placeholder="Search"
-			aria-label="global search"
-			iconBefore="search"
-			className="w-22-24 mr-m"
-			onKeyDown={onKeyDown}
-		/>
+		// hint: https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/search.html
+		<form role="search" aria-label='global search'>
+			<Input
+				clearable
+				placeholder="Search"
+				aria-label="search text"
+				iconBefore="search"
+				className="w-22-24 mr-m"
+				onKeyDown={onKeyDown}
+			/>
+		</form>
 	);
 };
 
@@ -130,7 +136,11 @@ const UtilityComponent = ({
 	onUtilityClick?: (event: any) => any;
 }) => {
 	return (
-		<Tooltip content={tooltip} placement="auto">
+		// todo-a11y: improve tooltip positions - default bottom besides for last element (left)
+		// todo-a11y: improve tooltip text depending on state: <action> <element>
+		// <action>: open/close - switch to
+		// <element>: shortcut manager - dark theme/light theme
+		<Tooltip content={tooltip} placement="bottom">
 			<Button
 				theme="toggle"
 				iconBefore={icon}
@@ -176,18 +186,21 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 
 	return (
 		<Drawer
-			autoFocus={true}
+			autoFocus={true} // todo-a11y: improve autofocus > first relevant UI-control instead of close icon ?
 			className="drawer"
 			showBackdrop={false}
 			anchor="right"
 			size="compact"
 			isOpen={activeKeyDrawer[activeKey]}
+			// todo-a11y: to close ESC needs to be pressed twice, should only be pressed once
 			onClose={() => {
 				onCloseClick();
 			}}
 			offset="75px"
 			noLateralMargins
 			zIndex={1}
+		// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
+		// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
 			<div className="d-flex flex-column h-100" style={({ width: '400px' })}>
 				<div className="flex-grow-1 scrollable-y">
@@ -283,7 +296,7 @@ export const View = (props: IDummyProps) => {
 						(hamburgerMenu && size <= 960) &&
 						<UtilityComponent icon="menu"
 							tooltip="menu"
-							ariaLabel="menu"
+							ariaLabel="open/close menu" // a11y-todo: fixed name vs dynamic label (depends on what´s inside)
 							onUtilityClick={onHamburgerMenu}
 						/>
 					}
@@ -292,6 +305,7 @@ export const View = (props: IDummyProps) => {
 					{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
 					{leftLayout}
 				</HeaderSubContainerLeft>
+				{ /* todo-a11y: check if aria-label is required when tooltip is available */}
 				<HeaderSubContainerRight>
 					{rightLayout}
 					{search && <SearchBar onSearchType={onSearchType} />}
@@ -303,8 +317,8 @@ export const View = (props: IDummyProps) => {
 					{searchButton && (
 						<UtilityComponent
 							icon="search"
-							tooltip="search button"
-							ariaLabel="search button"
+							tooltip="open/close global search"
+							ariaLabel="open/close global search"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickSearchButton && onClickSearchButton(event);
 							}}
@@ -314,7 +328,7 @@ export const View = (props: IDummyProps) => {
 						<UtilityComponent
 							icon="cloud_off"
 							tooltip="connectivity status"
-							ariaLabel="connectivity status"
+							ariaLabel="connectivity status: whatstatus"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickConnectivityStatus && onClickConnectivityStatus(event);
 							}}
@@ -323,7 +337,7 @@ export const View = (props: IDummyProps) => {
 					{languageSelector && (
 						<DropdownButton
 							theme="tertiary-phantom"
-							aria-label="language selector"
+							aria-label="switch language"
 							buttonClassName="h-100"
 							className="h-100 d-flex align-items-center"
 							style={{ width: '60px' }}
@@ -338,7 +352,7 @@ export const View = (props: IDummyProps) => {
 										className="mt-m"
 										theme="tertiary-phantom"
 										iconBefore="english_language"
-										aria-label="english language"
+										aria-label="english"
 										onClick={(event: any) => {
 											setDropdownLabel('En');
 											setEvent(event);
@@ -350,7 +364,7 @@ export const View = (props: IDummyProps) => {
 										className="my-m"
 										theme="tertiary-phantom"
 										iconBefore="french_language"
-										aria-label="français language"
+										aria-label="français"
 										onClick={(event: any) => {
 											setDropdownLabel('Fr');
 											setEvent(event);
@@ -362,7 +376,7 @@ export const View = (props: IDummyProps) => {
 										className="mb-m"
 										theme="tertiary-phantom"
 										iconBefore="deutsch_language"
-										aria-label="deutsch language"
+										aria-label="deutsch"
 										onClick={(event: any) => {
 											setDropdownLabel('De');
 											setEvent(event);
@@ -379,8 +393,8 @@ export const View = (props: IDummyProps) => {
 					{voiceCommand && (
 						<UtilityComponent
 							icon="mic"
-							tooltip="voice command"
-							ariaLabel="voice command"
+							tooltip="start/stop voice commands"
+							ariaLabel="start/stop voice command"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickLanguageSelector && onClickLanguageSelector(event);
 							}}
@@ -389,8 +403,8 @@ export const View = (props: IDummyProps) => {
 					{themeSwitch && (
 						<UtilityComponent
 							icon="wb_sunny"
-							tooltip="theme change"
-							ariaLabel="theme change"
+							tooltip="switch to dark/light theme"
+							ariaLabel="switch to dark/light theme"
 							onUtilityClick={(event: MouseEvent) => {
 								switchTheme(event);
 								onThemeSwitch && onThemeSwitch(event);
@@ -453,10 +467,11 @@ export const View = (props: IDummyProps) => {
 					{username && <AvatarComponent username={username} onClickAvatar={onClickAvatar} />}
 				</HeaderSubContainerRight>
 			</HeaderContainer>
+			{ /* todo-a11y: dynamic labeling for <aside> via h2 */}
 			<DrawerContainer activeKeyDrawer={activeKeyDrawer} activeKey={activeKey} onKeyboardShortcutClick={handleKeyboardShortcutsClick} onCloseClick={handleDrawerClose}>
-				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel onClose={handleDrawerClose} />}
-				{activeKey === 'settings' && <h1>Settings</h1>}
-				{activeKey === 'help' && <h1>Help</h1>}
+				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
+				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
+				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
 			</DrawerContainer>
 		</Container>
 	);
