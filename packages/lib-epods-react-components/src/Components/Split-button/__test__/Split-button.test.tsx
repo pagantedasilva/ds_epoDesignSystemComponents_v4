@@ -997,7 +997,7 @@ describe('disabled component - True', () => {
 		expect(container.querySelector('div[aria-label="button-group"][data-disabled="true"]')).toBeInTheDocument();
 	});
 
-	test('click in optional actions button but dropdown list is not rendered', () => {
+	xtest('click in optional actions button but dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
 		const button = container.querySelector('button[aria-label="Optional actions"]')
 		if (button) {
