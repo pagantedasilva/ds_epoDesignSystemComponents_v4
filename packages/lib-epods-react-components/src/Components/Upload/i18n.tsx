@@ -4,6 +4,6 @@ export const languageProvider = {
 		chooseLabel: 'Select file',
 		chooseManyLabel: 'Select files',
 		cancelLabel: 'Delete all',
-		dragdropArea: 'Drag and drop files here to upload',
+		dragdropArea: 'Drag and drop files',
 	},
 };
