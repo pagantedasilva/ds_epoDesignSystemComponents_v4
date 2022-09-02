@@ -19,6 +19,11 @@
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
 
+	/***/
+	/* Font Family Serif */
+	--epods--font-serif: 'cambria', 'notoserif-regular', serif; 
+	--epods--font-ansera: 'notoserif-regular', serif;
+
 	/* Text */
 	--epods--color-text-primary: var(--epods--color-grey-950);
 	--epods--color-text-secondary: var(--epods--color-bluegrey-600);
