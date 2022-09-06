@@ -52,6 +52,7 @@ export const BreadcrumbsResponsiveDemo = () => {
 		{ label: 'Services', href: 'javascript:void(0)' },
 		{ label: 'Platforms', href: 'javascript:void(0)' },
 		{ label: 'Technologies', href: 'javascript:void(0)' },
+		{ label: 'Whats so hard to add an aria-label?', href: 'javascript:void(0)' },
 	];
 
 	return (
