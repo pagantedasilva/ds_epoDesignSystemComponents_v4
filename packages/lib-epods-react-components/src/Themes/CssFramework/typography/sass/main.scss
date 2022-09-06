@@ -1,6 +1,6 @@
 html body {
-	font-size: var(--epods--font-size-p);
-	font-family: var(--epods--font-base);
+	// font-size: var(--epods--font-size-p);
+	// font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 	font-weight: 100;
 }
@@ -83,6 +83,14 @@ p *,
 	font-weight: 100;
 }
 
+.p,
+.p * {
+	line-height: var(--epods--line-height-p);
+	font-size: var(--epods--font-size-p);
+	font-family: var(--epods--font-base);
+	font-weight: 100;
+}
+
 a {
 	color: var(--epods--color-text-primary-action);
 	text-decoration: none;
@@ -108,6 +116,10 @@ b, strong {
 	// font-family: var(--epods--font-base-bold);
 	font-weight: 100;
 }
+.bold, .strong {
+	// font-family: var(--epods--font-base-bold);
+	font-weight: 100;
+}
 
 i:not(.material-icons):not(.pi):not([class*='icon-']) {
 	font-style: oblique;
@@ -121,4 +133,8 @@ pre * {
 	line-height: var(--epods--line-height-pre);
 	tab-size: 4;
 	-moz-tab-size: 4;
+}
+
+.font-inherit, .font-inherit * {
+	font-family: inherit!important;
 }
