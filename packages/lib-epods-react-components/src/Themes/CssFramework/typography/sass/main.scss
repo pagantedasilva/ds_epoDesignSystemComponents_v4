@@ -83,6 +83,14 @@ p *,
 	font-weight: 100;
 }
 
+.p,
+.p * {
+	line-height: var(--epods--line-height-p);
+	font-size: var(--epods--font-size-p);
+	font-family: var(--epods--font-base);
+	font-weight: 100;
+}
+
 a {
 	color: var(--epods--color-text-primary-action);
 	text-decoration: none;
@@ -105,6 +113,10 @@ a {
 }
 
 b, strong {
+	// font-family: var(--epods--font-base-bold);
+	font-weight: 100;
+}
+.bold, .strong {
 	// font-family: var(--epods--font-base-bold);
 	font-weight: 100;
 }
