@@ -137,7 +137,7 @@ export const decorators = [
 						</div>
 					) : (
 						<div
-							className="vw-100"
+							className="vw-100 ff-base"
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
 							<div

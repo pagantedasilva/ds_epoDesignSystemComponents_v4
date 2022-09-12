@@ -1,14 +1,15 @@
 html body {
 	font-size: var(--epods--font-size-p);
-	font-family: var(--epods--font-base);
+	// font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 	font-weight: 100;
+	outline: 2px solid var(--epods--color-border-focus); // default focus style
+	outline-offset: 2px; // default focus offset to avoid content cropping
 }
 
-* {
-	outline-color: var(--epods--color-border-focus);
-	// font-family: var(--epods--font-base);
-}
+.ff-base { font-family: var(--epods--font-base); }
+.ff-base-semibold { font-family: var(--epods--font-base-semibold); font-weight: 100; }
+.ff-base-bold { font-family: var(--epods--font-base-bold); font-weight: 100; }
 
 .h1, .h3 {
 	font-family: var(--epods--font-base-bold);
@@ -75,23 +76,11 @@ h6 *,
 	line-height: var(--epods--line-height-h6);
 }
 
-p,
-p *,
-.p,
-.p * {
+p, .p {
 	line-height: var(--epods--line-height-p);
 	font-size: var(--epods--font-size-p);
 	// font-family: var(--epods--font-base);
 	font-family: inherit;
-	font-weight: 100;
-}
-
-.p,
-.p * {
-	line-height: var(--epods--line-height-p);
-	font-size: var(--epods--font-size-p);
-	font-family: var(--epods--font-base);
-	font-weight: 100;
 }
 
 a {

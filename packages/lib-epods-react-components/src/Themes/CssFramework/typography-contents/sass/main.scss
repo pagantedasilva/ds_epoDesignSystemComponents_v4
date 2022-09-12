@@ -1,7 +1,8 @@
 @import '../../abstracts/breakpoints';
 @import 'vars';
 
-
+/* duplicate styles > already defined in typography/main.sass
+ *
 html body {
 	font-size: var(--epods--font-size-contents-p);
 	font-family: var(--epods--font-base);
@@ -108,3 +109,4 @@ pre * {
 	tab-size: 4;
 	-moz-tab-size: 4;
 }
+*/
