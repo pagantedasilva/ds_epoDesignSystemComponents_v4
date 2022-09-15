@@ -39,7 +39,8 @@ pipelineBuildNpmModule {
     //testCmds: "npx backstop approve --config=backstop_tests/backstopAllThemeTests.js",
     //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js",
     //testCmds: "npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
-    testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js & npx backstop test --config=backstop_tests/backstopAllThemeTests.js" ,
+    testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js",
+    //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js & npx backstop test --config=backstop_tests/backstopAllThemeTests.js" ,
     //testCmds: "npm install -g backstop backstop-retry-failed-scenarios & backstop-retry-failed-scenarios --retry 5 --reference-command 'npx backstop reference --config backstop_tests/backstopAllThemeTests.js'  --command 'npx backstop test --config backstop_tests/backstopAllThemeTests.js'",
     //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js && ls -hal backstop_data/allThemeTests/bitmaps_reference && npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
     testReportCmds: "echo 'skip'"
