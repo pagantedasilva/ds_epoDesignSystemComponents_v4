@@ -9,4 +9,4 @@ export const Button = React.forwardRef((props: ButtonProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 
-export const TButton = withTooltip(Button);
+//export const TButton = withTooltip(Button);

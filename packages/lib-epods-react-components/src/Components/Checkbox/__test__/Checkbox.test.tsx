@@ -29,11 +29,12 @@ describe('Checkbox component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
-		render(<CheckboxWithThemeDefault />);
-		expect(screen.getByText('Checkbox label')).toBeInTheDocument();
-		expect(screen.getByText('Medium description')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="false"');
+	test('is rendered with defined properties', () => {
+		const { container } = render(<CheckboxWithThemeDefault />);
+		expect(screen.getByText('Checkbox label', { selector: "label > div" })).toBeInTheDocument();
+		expect(screen.getByText('Medium description', { selector: "div > div" })).toBeInTheDocument();
+		expect(container.querySelector("input[aria-checked='false']")).toBeInTheDocument();
+		expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();
 	});
 
 	test('is rendered with icons', () => {
@@ -52,8 +53,12 @@ describe('Checkbox component', () => {
 			</Checkbox>,
 		);
 
-		render(<CheckboxWithTheme />);
-		expect(screen.getByText('star'));
+		const { container } = render(<CheckboxWithTheme />);
+		expect(screen.getByText('star', { selector: "i" })).toBeInTheDocument();
+		expect(screen.getByText('Checkbox label', { selector: "label > div" })).toBeInTheDocument();
+		expect(screen.getByText('Medium description', { selector: "div > div" })).toBeInTheDocument();
+		expect(container.querySelector("input[aria-checked='true']")).toBeInTheDocument();
+		expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();
 	});
 
 	test('is disabled', () => {
@@ -133,5 +138,34 @@ describe('Checkbox component', () => {
 
 		const { container } = render(<CheckboxWithTheme />);
 		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
+	});
+
+
+	test('is rendered with override', async () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				overrides={{
+					Checkmark: {
+						style: {
+							backgroundColor: "red",
+							width: "200px",
+							height: "100px"
+						}
+					}
+				}}
+				checked
+			>
+				Checkbox label
+			</Checkbox>
+		);
+
+		const { container } = render(<CheckboxWithTheme />);
+
+		const baseComponent = container.querySelector("span")
+
+		expect(baseComponent).toBeInTheDocument();
+		expect(baseComponent).toHaveStyle("background-color: red")
+		expect(baseComponent).toHaveStyle("width: 200px")
+		expect(baseComponent).toHaveStyle("height: 100px")
 	});
 });
