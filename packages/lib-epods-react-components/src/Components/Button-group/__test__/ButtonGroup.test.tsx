@@ -105,7 +105,7 @@ describe('Button-group component', () => {
 		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
 		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		fireEvent.click(getByText(nodes[0], 'Checkbox'));
 		fireEvent.click(getByText(nodes[1], 'Checkbox'));
@@ -113,7 +113,7 @@ describe('Button-group component', () => {
 		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
 		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
-		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
 	});
 

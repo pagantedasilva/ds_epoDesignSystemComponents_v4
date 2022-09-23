@@ -180,7 +180,6 @@ export const contentStyles = ({ rounded = 'rounded-0', size = 'default', ...prop
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
 	const sizesDefinition = isPresetSizes ? sizes[size] : size;
-
 	const _separator = props.hideSeparator ? {
 		borderTopWidth: '0px',
 	} : {
@@ -188,8 +187,10 @@ export const contentStyles = ({ rounded = 'rounded-0', size = 'default', ...prop
 		borderTopStyle: 'solid',
 		borderTopWidth: '1px',
 	}
+	const verticalSpacing = props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition;
+
 	return {
-		...marginSize('0', (size == 'large') ? sizes['default'] : sizesDefinition, sizesDefinition, (size == 'large') ? sizes['default'] : sizesDefinition),
+		...marginSize('0', verticalSpacing, sizesDefinition, verticalSpacing),
 		...paddingSize(props.hideSeparator ? '0' : sizesDefinition, '0', '0', '0'),
 		..._separator,
 		borderBottomRightRadius: `calc(${roundersDefinition} + 1px)`,
@@ -223,6 +224,7 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', ...
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
 	const sizesDefinition = isPresetSizes ? sizes[size] : size;
+	const verticalSpacing = props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition;
 
 	return {
 		style: ({ $theme, $isFocused }: any) => {
@@ -239,9 +241,9 @@ export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', ...
 				backgroundColor: props.headerBackground || 'transparent',
 				...paddingSize(
 					sizesDefinition,
-					(size == 'large') ? sizes['default'] : sizesDefinition,
+					verticalSpacing,
 					sizesDefinition,
-					(size == 'large') ? sizes['default'] : sizesDefinition,
+					verticalSpacing,
 				),
 				':hover': {
 					color: $theme.panel.panelTextColor,

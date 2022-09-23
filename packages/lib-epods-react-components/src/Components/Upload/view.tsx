@@ -7,11 +7,11 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
-const EmptyTemplate = ({ dragDropLabel }: any) => {
+const EmptyTemplate = ({ dragDropLabel, auto }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<MIcon icon="file_upload" color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
+			<MIcon icon={auto ? 'file_upload' : 'add'} color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
 			<span className={useCss({ textOverflow: 'ellipsis' })}>{dragDropLabel}</span>
 		</div>
 	);
@@ -24,7 +24,7 @@ export const View = (props: IDummyProps) => {
 
 	const uploadOptions = {
 		label: props.uploadLabel || languageProvider.en.uploadLabel,
-		icon: <MIcon icon="file_upload" size="small" />,
+		icon: <MIcon icon={props.auto ? 'file_upload' : 'add'} size="small" />,
 		className: 'pi-upload-button',
 	};
 
@@ -33,6 +33,16 @@ export const View = (props: IDummyProps) => {
 		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
 		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
+
+	const getChooseLabel = () => {
+		if (props.chooseLabel) {
+			return props.chooseLabel;
+		}
+
+		return props.mode === 'basic'
+			? languageProvider.en.chooseLabel
+			: languageProvider.en.chooseManyLabel
+	}
 
 	return (
 		<div
@@ -44,15 +54,11 @@ export const View = (props: IDummyProps) => {
 			<FileUpload
 				ref={rootref}
 				{...rest}
-				chooseLabel={
-					props.chooseLabel || props.mode == 'basic'
-						? languageProvider.en.chooseLabel
-						: languageProvider.en.chooseManyLabel
-				}
+				chooseLabel={getChooseLabel()}
 				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
 				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
 				emptyTemplate={() => (
-					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
+					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} auto={props.auto} />
 				)}
 				//multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}

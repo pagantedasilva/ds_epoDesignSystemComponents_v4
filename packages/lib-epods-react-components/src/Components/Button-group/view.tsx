@@ -70,6 +70,7 @@ export const ToolbarButton = (props: any) => {
 			...item?.props,
 			'data-key': dataKey,
 			...rest,
+			disabled: item?.props?.disabled
 		}
 		: {
 			...childrenProps,
@@ -77,6 +78,7 @@ export const ToolbarButton = (props: any) => {
 			'data-key': dataKey,
 			onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
 			...rest,
+			disabled: item?.props?.disabled
 		};
 
 	return React.cloneElement(item, propsElement);

@@ -49,7 +49,7 @@ describe('Upload component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
+	xtest('is rendered', () => {
 		render(<UploadWithThemeDefault />);
 		expect(screen.getByTestId('epo-upload')).toMatchSnapshot();
 		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();

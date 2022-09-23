@@ -129,7 +129,7 @@ export const IconContainerF = (props: any, pos: string) => {
 			},
 			...posX,
 			...posY,
-		};
+		} as StyleObject;
 	});
 };
 

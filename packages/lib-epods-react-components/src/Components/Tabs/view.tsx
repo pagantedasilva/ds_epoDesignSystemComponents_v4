@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, CSSProperties } from 'react';
 import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
@@ -8,6 +8,7 @@ import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles'
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
 import * as meta from '../../meta-data.json';
+import { StyleObject } from 'src/Themes';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
@@ -95,7 +96,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 							tabIndex={0}
 							onMouseEnter={() => setColorIconLeft(colorIconActive)}
 							onMouseLeave={() => setColorIconLeft(colorIconDefault)}
-							className={css(iconContainerButton)}
+							className={css(iconContainerButton as StyleObject)}
 							onClick={() => {
 								setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 							}}
@@ -130,7 +131,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 							tabIndex={0}
 							onMouseEnter={() => setColorIconRight(colorIconActive)}
 							onMouseLeave={() => setColorIconRight(colorIconDefault)}
-							style={iconContainerButton}
+							style={iconContainerButton as CSSProperties}
 							onClick={() => {
 								setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 							}}
