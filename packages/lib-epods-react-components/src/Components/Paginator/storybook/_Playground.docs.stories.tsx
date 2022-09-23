@@ -1,55 +1,23 @@
 import React, { useState } from 'react';
 
 import { Paginator } from '../index';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { IDummyProps } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { withQuery } from '@storybook/addon-queryparams';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Navigation/Paginator',
 	component: Paginator,
-	argTypes: {
-		id: { table: { disable: true } },
-		className: { table: { disable: true } },
-		paginatorTemplate: {
-			table: { category: 'Layout properties' },
-			type: 'select',
-			options: [
-				'Label',
-				'LabelBorder',
-				'GoTo',
-				'GoToBorder',
-				'GoToLabel',
-				'GoToLabelBorder',
-				'ButtonsItemsGoTo',
-				'ButtonsItemsGoToBorder',
-				'ItemsLabel',
-				'ItemsLabelBorder',
-			],
-			defaultValue: 'Label',
-		},
-		totalRecords: { table: { category: 'Properties' }, defaultValue: 120 },
-		rows: { table: { category: 'Properties', readonly: true }, defaultValue: 10 },
-		first: { table: { disable: true } },
-		page: { table: { disable: true } },
-		onPageChange: { table: { disable: true } },
-		setCurrentPage: { table: { disable: true } },
-		setCustomFirst: { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		query: {
-			template: 'Label',
-		},
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

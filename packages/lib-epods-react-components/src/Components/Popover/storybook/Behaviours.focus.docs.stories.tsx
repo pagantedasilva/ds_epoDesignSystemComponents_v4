@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 import { StatefulPopover, PopoverProps, Popover } from '..';
 export default {
-	title: 'Overlays/StatefulPopover/Behaviours/Focus Sequence',
+	title: 'Overlays/Popover/Behaviours/Focus Sequence',
 	component: StatefulPopover,
 	parameters: {
 		docs: {

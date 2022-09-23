@@ -10,10 +10,10 @@ export const FullProps = ({ argTypes }: any) => {
             rows.push({
                 name: argTypes[key]?.name || key,
                 description: argTypes[key]?.description,
-                type: argTypes[key]?.table?.type?.sumary,
+                type: argTypes[key]?.table?.type?.summary,
                 options: argTypes[key]?.control?.options,
-                default: argTypes[key]?.table?.type?.defaultValue,
-                required: argTypes[key]?.type?.required,
+                default: argTypes[key]?.table?.defaultValue?.summary?.toString(),
+                required: argTypes[key]?.type?.required?.toString(),
             })
         }
     });

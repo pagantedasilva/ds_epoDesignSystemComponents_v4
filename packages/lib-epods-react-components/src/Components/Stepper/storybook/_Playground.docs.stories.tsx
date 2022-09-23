@@ -3,35 +3,22 @@ import { Stepper } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
+
 import { ISmartProps } from '../types';
 
 export default {
 	title: 'Navigation/Stepper',
 	component: Stepper,
-	argTypes: {
-		id: { table: { disable: true } },
-		activeIndex: { table: { disable: true } },
-		model: { table: { disable: true } },
-		readOnly: { table: { category: 'Content' }, defaultValue: false },
-		icon: { table: { category: 'Content' }, control: { type: 'text' }, defaultValue: "'mode_edit'" },
-		style: { table: { disable: true } },
-		className: { table: { disable: true } },
-		onSelect: { table: { disable: true } },
-		testId: { table: { disable: true } },
-		variant: { table: { category: 'Content' }, defaultValue: 'dot' },
-		ref: { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

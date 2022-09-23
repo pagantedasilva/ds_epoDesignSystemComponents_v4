@@ -14,67 +14,7 @@ import { argTypes } from './config/argTypes'
 export default {
 	title: 'Basics/DropdownButton',
 	component: DropdownButton,
-	argTypes: {
-		theme: {
-			table: { category: 'Layout and content' },
-			control: { type: 'radio', options: ['primary', 'secondary', 'tertiary', 'toggle'] },
-			defualtValue: 'primary'
-		},
-		size: {
-			table: { category: 'Layout and content' },
-			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
-		},
-		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
-		disabled: { table: { category: 'Control' }, defaultValue: false },
-		popoverPlacement: { table: { category: 'Control' } },
-		closeOnScroll: {
-			table: { category: 'Control' },
-			control: { type: 'boolean' }
-		},
-		ignoreBoundary: {
-			table: { category: 'Control' },
-			control: { type: 'boolean' }
-		},
-		shape: { table: { category: 'Layout and content' } },
-		buttongroupShape: { table: { category: 'Layout and content' } },
-		items: { table: { category: 'Content', disable: true } },
-		children: { table: { category: 'Content', disable: true } },
-		ref: { table: { category: 'Control', disable: true } },
-		renderAll: { table: { category: 'Control', disable: true } },
-		multiselect: { table: { category: 'Control' }, defaultValue: false },
-		onItemSelect: { table: { category: 'Events', disable: true }, action: 'onItemSelect' },
-		nestedComponent: { table: { category: 'Control' } },
-		rootProps: { table: { category: 'Layout and content' } },
-		exampleItems: {
-			table: { category: 'Layout and content' },
-			control: {
-				type: 'select',
-				options: [
-					'basicItems',
-					'iconItems',
-					'someIconItems',
-					'groupedItems',
-					'nestedItems'
-				],
-			},
-			defaultValue: 'iconItems',
-			/* options: [
-				'basicItems',
-				'iconItems',
-				'someIconItems',
-				'checkboxItems',
-				'groupedItems',
-				'nestedItems'
-			], */
-		},
-		styleListContainer: {
-			table: { category: 'Styling' },
-			defaultValue: {
-				width: '280px',
-			},
-		},
-	},
+	argTypes: argTypes,
 	args: {
 		story: "prod"
 	},

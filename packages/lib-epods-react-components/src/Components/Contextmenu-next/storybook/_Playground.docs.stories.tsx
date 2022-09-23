@@ -10,28 +10,7 @@ import { argTypes } from './config/argTypes'
 export default {
 	title: 'Overlays/ContextMenu',
 	component: ContextMenu,
-	argTypes: {
-		size: {
-			table: { category: 'Theme and layout' },
-			control: {
-				type: 'select',
-				options: ['mini', 'compact', 'default', 'large'],
-			},
-			defaultValue: 'default'
-		},
-		// -----------------------------------
-		id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } },
-	},
+	argTypes: argTypes,
 	args: {
 		story: "prod"
 	},

@@ -2,24 +2,68 @@ import React from "react";
 
 export const argTypes = {
     header: {
+        description: 'Header of the dialog',
         table: { category: 'Content' },
         defaultValue: 'Dialog title',
         control: { type: 'text' },
     },
-    icon: { table: { category: 'Content' }, defaultValue: 'chat_bubble' },
-    headerEllipsis: { table: { category: 'Content' } },
-    hideHeader: { table: { category: 'Content' } },
-    kind: { table: { category: 'Content' } },
-    closeable: { table: { category: 'Content' } },
-    size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default" },
-    layout: { table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'], },
-    isOpen: { table: { disable: true } },
-    mountNode: { table: { disable: true } },
-    animate: { table: { disable: true } },
-    autofocus: { table: { disable: true } },
-    focusLock: { table: { disable: true } },
-    onClose: { table: { disable: true } },
-    role: { table: { disable: true } },
+    icon: {
+        description: 'Icon of the header of the dialog',
+        table: { category: 'Content' }, defaultValue: 'chat_bubble'
+    },
+    headerEllipsis: {
+        description: 'Cuts the header text and adds "..." at the end',
+        table: { category: 'Content' }
+    },
+    hideHeader: {
+        description: '',
+        table: { category: 'Content' }
+    },
+    kind: {
+        description: 'Defines the variant of the component',
+        table: { category: 'Content' }
+    },
+    closeable: {
+        description: 'If true, adds a close dialog icon button',
+        table: { category: 'Content' },
+        control: { type: 'boolean' }
+    },
+    size: {
+        description: 'Defines the size of the component based on a list of presets',
+        table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default"
+    },
+    layout: {
+        description: 'Defines the size of the component',
+        table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'],
+    },
+    isOpen: {
+        description: 'Sets the status of the drawer',
+        table: { category: 'Control' }
+    },
+    mountNode: {
+        description: 'Sets an element in which to mount the dialog',
+        table: { category: 'Control' }
+    },
+    animate: {
+        description: 'Sets whether the Modal should be displayed by easing in and out',
+        table: { category: 'Control' }
+    },
+    autofocus: {
+        description: 'If true, the focus will shift to the first interactive element within the modal',
+        table: { category: 'Control' }
+    },
+    focusLock: {
+        description: 'If true, the focus will be locked to the modal contents',
+        table: { category: 'Control' }
+    },
+    onClose: {
+        description: 'Calls an onClose event',
+        table: { category: 'Events' }
+    },
+    role: {
+        description: 'Sets the modal role attribute',
+        table: { category: 'Control' }
+    },
     unstable_ModalBackdropScroll: { table: { disable: true } },
     // -----------------------------------
     id: { table: { disable: true } },

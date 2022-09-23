@@ -1,28 +1,175 @@
 import React from "react";
 
 export const argTypes = {
-    header: {
-        table: { category: 'Content' },
-        defaultValue: 'Dialog title',
-        control: { type: 'text' },
+
+    theme: {
+        description: 'Define the colour code for a feedback variant',
+        table: { category: 'Theming and layout' },
+        control: { type: 'select', options: ['positive', 'info', 'warning', 'negative', 'nuetral'] },
+
     },
-    icon: { table: { category: 'Content' }, defaultValue: 'chat_bubble' },
-    headerEllipsis: { table: { category: 'Content' } },
-    hideHeader: { table: { category: 'Content' } },
-    kind: { table: { category: 'Content' } },
-    closeable: { table: { category: 'Content' } },
-    size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default" },
-    layout: { table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'], },
-    isOpen: { table: { disable: true } },
-    mountNode: { table: { disable: true } },
-    animate: { table: { disable: true } },
-    autofocus: { table: { disable: true } },
-    focusLock: { table: { disable: true } },
-    onClose: { table: { disable: true } },
-    role: { table: { disable: true } },
-    unstable_ModalBackdropScroll: { table: { disable: true } },
+    closeable: {
+        description: 'If true, adds a close feedback icon button',
+        table: { category: 'Theming and layout' },
+        control: { type: 'boolean' },
+        defaultValue: true
+
+    },
+    autoHideDuration: {
+        description: 'The number of milliseconds to wait before automatically dismissing a feedback message. This behaviour is disabled when the value is set to 0.',
+        table: { category: 'Theming and layout' },
+        type: 'number',
+        name: (
+            <>
+                {'autoHideDuration'} <small style={{ color: '#666' }}>{'(ms)'}</small>
+            </>
+        ),
+    },
+    shadow: { table: { category: 'Theming and layout' }, type: 'boolean' },
+    title: {
+        description: 'Title text on the header',
+        table: { category: 'Content' }
+    },
+    text: {
+        description: 'Main text that displays the feedback message',
+        table: { category: 'Content' },
+        defaultValue: 'This is an example of a feedback message',
+    },
+    externalLink: { table: { disable: true } },
+    link: { table: { disable: true } },
+    children: {
+        description: 'Additional uncontrolled elements to render',
+        table: { disable: true }
+    },
+    onClose: {
+        description: 'Calls an onClose event',
+        /* name: <>
+            <h5 className="m-0 mb-xs">onFocus</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>, */
+        table: {
+            category: 'Events',
+            type: {
+                summary: "(event) => void",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
+    },
+    onFocus: {
+        description: 'Calls an onFocus event',
+        /* name: <>
+            <h5 className="m-0 mb-xs">onFocus</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>, */
+        table: {
+            category: 'Events',
+            type: {
+                summary: "(event) => void",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
+    },
+    onBlur: {
+        description: 'Calls an onBlur event',
+        /* name: <>
+            <h5 className="m-0 mb-xs">onBlur</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>, */
+        table: {
+            category: 'Events',
+            type: {
+                summary: "(event) => void",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
+    },
+    onMouseEnter: {
+        description: 'Calls an onMouseEnter event',
+        /* name: <>
+            <h5 className="m-0 mb-xs">onBlur</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>, */
+        table: {
+            category: 'Events',
+            type: {
+                summary: "(event) => void",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
+    },
+    onMouseLeave: {
+        description: 'Calls an onMouseLeave event',
+        /* name: <>
+            <h5 className="m-0 mb-xs">onBlur</h5>
+            <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>, */
+        table: {
+            category: 'Events',
+            type: {
+                summary: "(event) => void",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        type: {
+            required: false,
+        },
+        control: {
+            disable: true,
+        }
+    },
     // -----------------------------------
+    story: { table: { disable: true } },
     id: { table: { disable: true } },
+    key: { table: { disable: true } },
     ref: { table: { disable: true } },
     className: { table: { disable: true } },
     'root-ref': { table: { disable: true } },
@@ -32,17 +179,4 @@ export const argTypes = {
     name: { table: { disable: true } },
     tabIndex: { table: { disable: true } },
     'input-props': { table: { disable: true } },
-
-
-    /* children: { table: { disable: true }, hide: true },
-    ariaLabel: { table: { disable: true } },
-    id: { table: { disable: true } },
-    ref: { table: { disable: true } },
-    className: { table: { disable: true } },
-    'root-ref': { table: { disable: true } },
-    'root-role': { table: { disable: true } },
-    'root-tabindex': { table: { disable: true } },
-    'root-props': { table: { disable: true } }, */
-    story: { table: { disable: true }, hide: true },
-    children: { table: { disable: true }, hide: true },
 }

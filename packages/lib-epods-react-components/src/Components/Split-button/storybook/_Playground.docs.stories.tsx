@@ -1,59 +1,20 @@
 import React from 'react';
-
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { SplitButton } from '..';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Basics/SplitButton',
 	component: SplitButton,
-	argTypes: {
-		theme: {
-			table: { category: 'Control and layout' },
-			options: ['primary', 'secondary', 'tertiary', 'toggle'],
-		},
-		size: {
-			table: { category: 'Control and layout' },
-			control: { type: 'select' },
-			options: ['mini', 'compact', 'default'],
-		},
-		labeledBy: {
-			table: { category: 'Control and layout' },
-			control: { type: 'select' },
-			options: ['label', 'icon', 'icon-label'],
-		},
-		labelFromOptions: {
-			table: { category: 'Control and layout' },
-		},
-		toogleActionButton: {
-			table: { category: 'Control and layout' },
-		},
-		hideSelected: {
-			table: { category: 'Control and layout' },
-		},
-		label: {
-			table: { category: 'Control and layout' },
-		},
-		icon: {
-			table: { category: 'Control and layout' },
-		},
-		disabled: {
-			table: { category: 'Control and layout' },
-		},
-		onItemSelect: { table: { disable: true } },
-		onClickActionButton: { table: { disable: true } },
-		items: { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

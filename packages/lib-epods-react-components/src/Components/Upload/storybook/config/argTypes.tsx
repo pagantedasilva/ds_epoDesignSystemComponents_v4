@@ -1,0 +1,78 @@
+import React from "react";
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from "../../../../Utilities/types/SharedProps";
+
+export const argTypes = {
+    placement: {
+        table: { category: 'Theming and layout' },
+        defaultValue: 'right',
+        options: ['top', 'bottom', 'left', 'right', 'auto'],
+        control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'], }
+    },
+    size: {
+        table: { category: 'Theming and layout' },
+        defaultValue: 'default',
+        options: ['mini', 'compact', 'default'],
+        control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], }
+    },
+    triggerType: {
+        table: { disable: true, category: 'Control' },
+        defaultValue: 'hover',
+        options: ['hover', 'click'],
+        control: { type: 'select', options: ['hover', 'click'], }
+    },
+    onMouseEnterDelay: {
+        table: { category: 'Control' },
+        defaultValue: '500',
+        control: { type: 'number' }
+    },
+    onMouseLeaveDelay: {
+        table: { category: 'Control' },
+        defaultValue: '0',
+        control: { type: 'number' }
+    },
+
+    iconBefore: { table: { disable: true } },
+    anchorProps: { table: { disable: true } },
+    overrides: { table: { disable: true } },
+    inverted: { table: { disable: true } },
+    apps: { table: { disable: true } },
+    iconAfter: { table: { disable: true } },
+    link: { table: { disable: true } },
+    position: { table: { disable: true } },
+    anchor: { table: { disable: true } },
+    BodyStyle: { table: { disable: true } },
+
+    children: { table: { disable: true } },
+    initialState: { table: { disable: true } },
+    content: { table: { disable: true } },
+    accessibilityType: { table: { disable: true } },
+    mountNode: { table: { disable: true } },
+    focusLock: { table: { disable: true } },
+    autoFocus: { table: { disable: true } },
+    returnFocus: { table: { disable: true } },
+    dismissOnClickOutside: { table: { disable: true } },
+    dismissOnEsc: { table: { disable: true } },
+    ignoreBoundary: { table: { disable: true }, defaultValue: true },
+    popperOptions: { table: { disable: true } },
+    renderAll: { table: { disable: true } },
+    isOpen: { table: { disable: true } },
+    stateReducer: { table: { disable: true } },
+    animateOutTime: { table: { disable: true } },
+    onBlur: { table: { disable: true } },
+    onFocus: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+    onOpen: { table: { disable: true } },
+    // -----------------------------------
+    id: { table: { disable: true } },
+    inputRef: { table: { disable: true } },
+    key: { table: { disable: true } },
+    ref: { table: { disable: true } },
+    className: { table: { disable: true } },
+    'root-ref': { table: { disable: true } },
+    'root-role': { table: { disable: true } },
+    'root-tabindex': { table: { disable: true } },
+    'root-props': { table: { disable: true } },
+    name: { table: { disable: true } },
+    tabIndex: { table: { disable: true } },
+    'input-props': { table: { disable: true } },
+}

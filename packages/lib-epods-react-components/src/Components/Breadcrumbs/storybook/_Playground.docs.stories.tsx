@@ -3,41 +3,18 @@ import React from 'react';
 import { Breadcrumbs, BreadcrumbsProps } from '..';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { argTypes } from './config/argTypes'
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { examplesJson, infoDescription } from './config/DocsConfig'
 export default {
 	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
-	argTypes: {
-		collapse: { table: { category: 'Options' }, defaultValue: true },
-		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
-		items: { table: { category: 'Content', disable: true } },
-		children: { table: { category: 'Content', disable: true } },
-		displayHomeIcon: {
-			control: { type: 'boolean' },
-			table: { category: 'Non-properties' },
-		},
-		id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 export const PlaygroundLite = ({

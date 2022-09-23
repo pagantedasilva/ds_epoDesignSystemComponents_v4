@@ -9,8 +9,9 @@ import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Label, Paragraph } from '../../Typography';
+import { Button } from '../../Button';
 export default {
-	title: 'Navigation/Tabs/Behaviours/Default Selected',
+	title: 'Navigation/Tabs/Behaviours/Manage Selected',
 	component: Tabs,
 	parameters: {
 		argTypes: {
@@ -71,26 +72,36 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const Navigation = () => {
+				code: `export const ManageSelected = () => {
+	const [activeTab, setActiveTab] = React.useState<React.Key>(0);
 	return (
-		<div
-			style={{ width: '400px', height: '80%', minHeight: '300px' }}
-			className="m-s border border-light rouded">
-			<Tabs headerColor fill={'fixed'}>
-				<Tab title="First" artworsk="warning" >
-					<Label>First: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Second" >
-					<Label>Second: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Third" >
-					<Label>Third: </Label>
-					<PlaceholderComponent />
-				</Tab>
-			</Tabs>
-		</div>
+		<Tabs activeKey={activeTab} onChange={(params) => setActiveTab(params.activeKey)}
+			items={[
+				{
+					content: <div>
+						<Paragraph >Content 1</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(1) }}>Next tab</Button>
+					</div>,
+					value: '0',
+					title: 'First',
+				},
+				{
+					content: <div>
+						<Paragraph >Content 2</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(2) }}>Last tab</Button>
+					</div>,
+					value: '1',
+					title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
+				},
+				{
+					content: <div>
+						<Paragraph >Content 3</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(0) }}>First tab</Button>
+					</div>,
+					value: '2',
+					title: 'Tab without content',
+				},
+			]} />
 	);
 };`
 			}
@@ -100,21 +111,32 @@ export default {
 
 
 
-export const DefaultSelected = () => {
+export const ManageSelected = () => {
+	const [activeTab, setActiveTab] = React.useState<React.Key>(0);
 	return (
-		<Tabs initTab={2}
+		<Tabs activeKey={activeTab} onChange={(params) => setActiveTab(params.activeKey)}
 			items={[
 				{
-					content: <Paragraph >Content 1</Paragraph>,
+					content: <div>
+						<Paragraph >Content 1</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(1) }}>Next tab</Button>
+					</div>,
 					value: '0',
 					title: 'First',
 				},
 				{
-					content: <Paragraph >Content 2</Paragraph>,
+					content: <div>
+						<Paragraph >Content 2</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(2) }}>Last tab</Button>
+					</div>,
 					value: '1',
 					title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
 				},
 				{
+					content: <div>
+						<Paragraph >Content 3</Paragraph>
+						<Button className="ml-auto" onClick={() => { setActiveTab(0) }}>First tab</Button>
+					</div>,
 					value: '2',
 					title: 'Tab without content',
 				},

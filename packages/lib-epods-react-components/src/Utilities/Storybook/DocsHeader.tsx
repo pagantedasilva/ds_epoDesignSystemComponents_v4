@@ -162,14 +162,14 @@ export const HeaderMenu = (props: any) => {
                     title: 'Examples',
                     disabled: props.examplesJson?.length == 0 ? true : false
                 },
-                {
+                /* {
                     value: '2',
                     title: 'API',
                 },
                 {
                     value: '3',
                     title: 'Overrides',
-                },
+                }, */
             ]}
         ></Tabs>
     );

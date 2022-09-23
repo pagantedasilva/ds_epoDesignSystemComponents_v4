@@ -7,43 +7,7 @@ import { SplitButton } from '..';
 export default {
 	title: 'Basics/SplitButton',
 	component: SplitButton,
-	argTypes: {
-		theme: {
-			table: { category: 'Control and layout' },
-			options: ['primary', 'secondary', 'tertiary', 'toggle'],
-		},
-		size: {
-			table: { category: 'Control and layout' },
-			control: { type: 'select' },
-			options: ['mini', 'compact', 'default'],
-		},
-		labeledBy: {
-			table: { category: 'Control and layout' },
-			control: { type: 'select' },
-			options: ['label', 'icon', 'icon-label'],
-		},
-		labelFromOptions: {
-			table: { category: 'Control and layout' },
-		},
-		toogleActionButton: {
-			table: { category: 'Control and layout' },
-		},
-		hideSelected: {
-			table: { category: 'Control and layout' },
-		},
-		label: {
-			table: { category: 'Control and layout' },
-		},
-		icon: {
-			table: { category: 'Control and layout' },
-		},
-		disabled: {
-			table: { category: 'Control and layout' },
-		},
-		onItemSelect: { table: { disable: true } },
-		onClickActionButton: { table: { disable: true } },
-		items: { table: { disable: true } },
-	},
+	argTypes: {},
 	parameters: {
 		docs: {
 			page: () => (

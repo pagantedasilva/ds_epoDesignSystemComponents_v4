@@ -13,25 +13,7 @@ import { argTypes } from './config/argTypes'
 export default {
 	title: 'Information/Card',
 	component: Card,
-	argTypes: {
-		icon: { table: { category: 'Theme and layout' }, defaultValue: 'home' },
-		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
-		hideHeader: { table: { category: 'Theme and layout' } },
-		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { category: 'Theme and layout' } },
-		expanded: { table: { disable: true } },
-		hideSeparator: { table: { category: 'Theme and layout' } },
-		children: { table: { disable: true } },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		contentProps: { table: { disable: true } },
-		contentStyles: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-	},
+	argTypes: argTypes,
 	args: {
 		story: "prod"
 	},

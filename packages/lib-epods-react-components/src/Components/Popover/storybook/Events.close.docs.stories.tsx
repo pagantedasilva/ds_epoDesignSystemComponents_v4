@@ -5,7 +5,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { PopoverProps } from '..';
 import { Button } from '../../Button';
 export default {
-	title: 'Overlays/StatefulPopover/Events/Closing Button',
+	title: 'Overlays/Popover/Events/Closing Button',
 	component: Popover,
 	parameters: {
 		docs: {

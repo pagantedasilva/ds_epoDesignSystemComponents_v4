@@ -12,7 +12,7 @@ import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides'
 
 
 export const infoDescription = {
-    name: "Feedback",
+    name: "Input",
     version: "v3.0.25",
     category: "Basics",
     type: "Atomic component",
@@ -37,9 +37,9 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Title within a tooltip",
-                storyId: "overlays-feedback-theme-and-layout-tooltip--tooltip",
-                cols: "col-md-12 col-lg-6",
+                title: "Icons",
+                storyId: "forms-input-theme-and-layout-icons--icons",
+                cols: "col-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
@@ -47,9 +47,9 @@ export const examplesJson = [
                 ]
             },
             {
-                title: "Multiline with no text limit",
-                storyId: "overlays-feedback-theme-and-layout-multiline-with-no-ellipsis--multiline-with-no-ellipsis",
-                cols: "col-md-12 col-lg-6",
+                title: "Themes",
+                storyId: "forms-input-theme-and-layout-themes--themes",
+                cols: "col-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
@@ -57,20 +57,45 @@ export const examplesJson = [
                 ]
             },
             {
-                title: "Multiline",
-                storyId: "overlays-feedback-theme-and-layout-multiline--multiline",
-                cols: "col-md-12 col-lg-6",
+                title: "Captions",
+                storyId: "forms-input-theme-and-layout-captions--captions",
+                cols: "col-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
+        ]
+    },
+    {
+        group: "Types",
+        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+        examples: [
             {
-                title: "Max length",
-                storyId: "overlays-feedback-theme-and-layout-max-length--max-length",
-                description: <p>The main text is truncated, the link is always visible.</p>,
-                cols: "col-md-12 col-lg-6",
+                title: "Color",
+                storyId: "forms-input-types-colour--colour",
+                cols: "col-12",
+                tags: [
+                    { label: "Pattern", theme: "info" },
+                    { label: "v2.0", theme: "positive" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
+            {
+                title: "Number",
+                storyId: "forms-input-types-number--number",
+                cols: "col-12",
+                tags: [
+                    { label: "Pattern", theme: "info" },
+                    { label: "v2.0", theme: "positive" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
+            {
+                title: "Password",
+                storyId: "forms-input-types-password--password",
+                cols: "col-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "positive" },
@@ -84,8 +109,8 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Autohide",
-                storyId: "overlays-feedback-behaviours-autohide--autohide",
+                title: "Define value",
+                storyId: "forms-input-behaviours-define-value--define-value",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },

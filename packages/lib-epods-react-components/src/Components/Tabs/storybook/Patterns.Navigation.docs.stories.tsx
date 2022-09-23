@@ -104,19 +104,27 @@ export const Navigation = () => {
 		<div
 			style={{ width: '400px', height: '80%', minHeight: '300px' }}
 			className="m-s border border-light rouded">
-			<Tabs headerColor fill={'fixed'}>
-				<Tab title="First" artwork="warning" >
-					<Label>First: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Second" >
-					<Label>Second: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Third" >
-					<Label>Third: </Label>
-					<PlaceholderComponent />
-				</Tab>
+			<Tabs headerColor fill={'fixed'}
+				items={[
+					{
+						content: <><Label>First: </Label>
+							<PlaceholderComponent /></>,
+						value: '0',
+						title: 'First',
+					},
+					{
+						content: <><Label>Second: </Label>
+							<PlaceholderComponent /></>,
+						value: '1',
+						title: ('Second'),
+					},
+					{
+						content: <><Label>Third: </Label>
+							<PlaceholderComponent /></>,
+						value: '2',
+						title: 'Third',
+					},
+				]}>
 			</Tabs>
 		</div>
 	);

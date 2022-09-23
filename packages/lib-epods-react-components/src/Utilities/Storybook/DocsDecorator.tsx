@@ -81,9 +81,9 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                 <div className="bg-canvas d-flex h-100 overflow-hidden flex-grow-1">
 
                     {/** EXAMPLES SIDEBAR */}
-                    <div className={`${state.page !== 'examples' ? 'd-none' : ''} bg-color h-100`} style={{ zIndex: "2" }} >
+                    {/* <div className={`${state.page !== 'examples' ? 'd-none' : ''} bg-color h-100`} style={{ zIndex: "2" }} >
                         <SidebarMenu size={size} examplesJson={examplesJson} infoDescription={infoDescription} />
-                    </div>
+                    </div> */}
 
                     {/** EXPERIMENTAL MODE PAGE */}
                     {infoDescription.mode == 'page' &&

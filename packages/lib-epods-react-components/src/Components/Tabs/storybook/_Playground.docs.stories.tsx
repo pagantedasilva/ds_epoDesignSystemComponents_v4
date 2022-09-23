@@ -4,69 +4,21 @@ import { Tab } from '../../Tab';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 import { Paragraph } from '../../Typography';
 export default {
 	title: 'Navigation/Tabs',
 	component: Tabs,
-	argTypes: {
-		disabled: { table: { category: 'Theme and layout' } },
-		reverse: { table: { category: 'Theme and layout' } },
-		headerColor: { table: { category: 'Theme and layout' } },
-		fill: {
-			table: { category: 'Theme and layout' },
-			control: {
-				type: 'radio',
-				options: ['fixed', 'intrinsic'],
-			},
-			defaultValue: 'intrinsic'
-		},
-		orientation: {
-			table: { category: 'Theme and layout' },
-			control: {
-				type: 'radio',
-				options: ['horizontal', 'vertical']
-			},
-			defaultValue: 'horizontal'
-		},
-		arrows: { table: { disable: true, category: 'Theme and layout' } },
-		fitTabs: { table: { category: 'Theme and layout' } },
-		noUnderline: { table: { category: 'Theme and layout' } },
-		size: {
-			table: { category: 'Theme and Layout' },
-			control: { type: 'radio', options: ['mini', 'compact', 'large', 'default'] },
-			defaultValue: 'default',
-		},
-		children: { table: { disable: true } },
-		items: { table: { disable: true } },
-		activeKey: { table: { disable: true } },
-		initTab: { table: { category: 'Control' } },
-		activateOnFocus: { table: { category: 'Control' } },
-		onChange: { table: { disable: true } },
-		renderAll: { table: { disable: true } },
-		// -----------------------------------
-		id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

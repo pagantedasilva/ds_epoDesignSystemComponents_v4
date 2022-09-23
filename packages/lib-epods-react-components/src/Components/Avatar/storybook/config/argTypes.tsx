@@ -2,25 +2,51 @@ import React from "react";
 
 export const argTypes = {
     name: {
-        table: { category: 'Content' },
+        description: 'Name of the component',
+        name: <>
+            <h5 className="m-0 mb-xs">name</h5>
+            <div>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>,
+        table: {
+            category: 'Content',
+            type: {
+                summary: "String",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
         control: { type: 'text' },
         defaultValue: 'Florinel Maierean'
     },
-    size: {
-        table: { category: 'Content' },
-        control: { type: 'text' }, name: <>{'size'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small></>
-    },
     src: {
-        table: { category: 'Content' },
-        control: { type: 'text' }, name: <>{'src'} <small style={{ color: '#666' }}>{'(image url)'}</small></>
-    },
-    theme: {
-        description: 'Defines the variant of the component',
-        defaultValue: 'primary',
+        description: 'Image of the avatar',
         name: <>
-            <h5 className="m-0 mb-xs">theme</h5>
+            <h5 className="m-0 mb-xs">src<small style={{ color: '#666' }}>{'(image url)'}</small></h5>
             <div>
-                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div>
+        </>,
+        table: {
+            category: 'Content',
+            type: {
+                summary: "String",
+            },
+            defaultValue: {
+                summary: 'undefined',
+            }
+        },
+        control: { type: 'text' },
+    },
+
+    size: {
+        description: 'Defines the size variant of the component',
+        defaultValue: undefined,
+        name: <>
+            <h5 className="m-0 mb-xs">size</h5>
+            <div>
                 <span className="table-tag">v3.0</span>
             </div>
         </>,
@@ -29,20 +55,29 @@ export const argTypes = {
             disable: false,
             type: {
                 summary: "String",
-                //detail: 'something really really long',
             },
             defaultValue: {
-                summary: 'primary',
-                //detail: 'Something'
+                summary: 'default',
             }
         },
         type: {
             required: false,
         },
         control: {
-            type: 'select',
-            options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom']
+            type: 'text',
         }
     },
+    // -----------------------------------
+    id: { table: { disable: true } },
+    key: { table: { disable: true } },
+    ref: { table: { disable: true } },
+    className: { table: { disable: true } },
+    'root-ref': { table: { disable: true } },
+    'root-role': { table: { disable: true } },
+    'root-tabindex': { table: { disable: true } },
+    'root-props': { table: { disable: true } },
+    // name: { table: { disable: true } },
+    tabIndex: { table: { disable: true } },
+    'input-props': { table: { disable: true } },
     story: { table: { disable: true }, hide: true },
 }

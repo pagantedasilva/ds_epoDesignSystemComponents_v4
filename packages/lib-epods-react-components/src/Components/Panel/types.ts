@@ -76,10 +76,6 @@ export interface ISharedOwnProps {
 	 * Set the header background color
 	 */
 	contentBackground?: string;
-	/**
-	 * Set the header background color
-	 */
-	cardBackground?: string;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

@@ -12,7 +12,7 @@ import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides'
 
 
 export const infoDescription = {
-    name: "Notification",
+    name: "Popover",
     version: "v3.0.25",
     category: "Basics",
     type: "Atomic component",
@@ -33,27 +33,16 @@ export const infoDescription = {
 
 export const examplesJson = [
     {
-        group: "Theme and layout",
+        group: "Events",
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Basic",
-                storyId: "overlays-notification-theme-and-layout-basic--basic",
+                title: "Closing button within",
+                storyId: "overlays-popover-events-closing-button--closing-button",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-            {
-                title: "Max length",
-                storyId: "overlays-notification-theme-and-layout-max-length--max-length",
-                description: <p>Use the text property to ensure the truncation of the text.</p>,
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Pattern", theme: "info" },
-                    { label: "v2.0", theme: "positive" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
@@ -64,8 +53,8 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Custom content",
-                storyId: "overlays-notification-patterns-custom-content-and-footer--custom-content-and-footer",
+                title: "MFE usage (edge cases)",
+                storyId: "overlays-popover-patterns-mfe-usage--mfe-usage",
                 cols: "col-md-12 col-lg-6",
                 description: <p>By using the NotificationFooter sub-component.</p>,
                 tags: [
@@ -82,7 +71,23 @@ export const examplesJson = [
         examples: [
             {
                 title: "Autohide",
-                storyId: "overlays-notification-behaviours-autohide--autohide",
+                storyId: "overlays-popover-behaviours-focus-sequence--focus-sequence",
+                cols: "col-md-12 col-lg-6",
+                tags: [
+                    { label: "Pattern", theme: "info" },
+                    { label: "v2.0", theme: "positive" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
+        ]
+    },
+    {
+        group: "Variants",
+        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+        examples: [
+            {
+                title: "Stateful",
+                storyId: "overlays-popover-variants-stateful--stateful",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },

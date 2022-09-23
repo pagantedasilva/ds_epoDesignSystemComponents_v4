@@ -33,7 +33,7 @@ export const examplesJson = [
         examples: [
             {
                 title: "Multiple names",
-                storyId: "avatar-themeandlayout-multiple--multiple",
+                storyId: "information-avatar-themeandlayout-multiple--multiple",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Basic", theme: "info" },
@@ -48,8 +48,8 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <Transform size={size} color={color} />,
         examples: [
             {
-                title: "Button as a link",
-                storyId: "avatar-status-focusable--focusable",
+                title: "Focusable",
+                storyId: "information-avatar-status-focusable--focusable",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
@@ -64,8 +64,8 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <DevicesOther size={size} color={color} />,
         examples: [
             {
-                title: "Responsive label up to two lines",
-                storyId: "avatar-responsive-truncate--truncate",
+                title: "Responsive",
+                storyId: "information-avatar-responsive-truncate--truncate",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Pattern", theme: "info" },

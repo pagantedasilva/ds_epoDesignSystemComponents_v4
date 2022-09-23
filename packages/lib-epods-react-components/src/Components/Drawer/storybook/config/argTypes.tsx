@@ -1,28 +1,104 @@
 import React from "react";
 
 export const argTypes = {
-    header: {
-        table: { category: 'Content' },
-        defaultValue: 'Dialog title',
-        control: { type: 'text' },
+    isOpen: {
+        description: 'Sets the status of the drawer',
+        table: {
+            category: 'Control',
+            type: {
+                summary: "boolean'",
+            },
+        }
     },
-    icon: { table: { category: 'Content' }, defaultValue: 'chat_bubble' },
-    headerEllipsis: { table: { category: 'Content' } },
-    hideHeader: { table: { category: 'Content' } },
-    kind: { table: { category: 'Content' } },
-    closeable: { table: { category: 'Content' } },
-    size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default" },
-    layout: { table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'], },
-    isOpen: { table: { disable: true } },
-    mountNode: { table: { disable: true } },
-    animate: { table: { disable: true } },
-    autofocus: { table: { disable: true } },
-    focusLock: { table: { disable: true } },
-    onClose: { table: { disable: true } },
-    role: { table: { disable: true } },
-    unstable_ModalBackdropScroll: { table: { disable: true } },
+    anchor: {
+        description: 'Window side from which the drawer originates',
+        table: {
+            category: 'Control',
+            type: {
+                summary: "'top', 'bottom', 'left', 'right'",
+            },
+        },
+        control: { disable: true, type: 'select', options: ['top', 'bottom', 'left', 'right'] },
+    },
+    closeable: {
+        description: 'If true, adds a close drawer icon button',
+        table: { category: 'Control' },
+        control: { type: 'boolean' },
+        defaultValue: true
+    },
+    size: {
+        description: 'Defines the size of the component',
+        table: { category: 'Control' },
+        control: { type: 'select', options: ['default', 'full', 'auto'] },
+        defaultValue: 'auto'
+    },
+    offset: {
+        description: 'Adds a margin on the top, for the content and the close button',
+        table: { category: 'Control', },
+        name: (
+            <>
+                {'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
+            </>
+        ),
+        defaultValue: '50px'
+    },
+    showBackdrop: {
+        description: 'Whether the backdrop should be shown or not',
+        table: { category: 'Control' },
+        control: { type: 'boolean' },
+        defaultValue: true
+    },
+    //removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
+    zIndex: {
+        description: 'Sets the z-index attribute',
+        table: { category: 'Control' }
+    },
+    children: {
+        description: '',
+        table: { category: 'Content' }
+    },
+    maintitle: {
+        description: 'Title on top of the drawer',
+        table: { category: 'Content' }, defaultValue: 'Title'
+    },
+    subtitle: {
+        description: 'Subtitle on top of the drawer',
+        table: { category: 'Content' }, defaultValue: 'Subtitle'
+    },
+    onBackdropClick: {
+        description: 'Calls an onBackdropClick event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: "((event: MouseEvent) => any)",
+            },
+        }
+    },
+    onClose: {
+        description: 'Calls an onClose event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: '((args: { closeSource?: "closeButton" | "backdrop" | "escape"; }) => any) | undefined',
+            },
+        }
+    },
+    onEscapeKeyDown: {
+        description: 'Calls an onEscapeKeyDown event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: "((event: KeyboardEvent) => any)",
+            },
+        }
+    },
+    noLateralMargins: {
+        description: 'Removes the inner padding',
+        table: { category: 'Control' }
+    },
     // -----------------------------------
     id: { table: { disable: true } },
+    story: { table: { disable: true } },
     ref: { table: { disable: true } },
     className: { table: { disable: true } },
     'root-ref': { table: { disable: true } },
@@ -32,17 +108,4 @@ export const argTypes = {
     name: { table: { disable: true } },
     tabIndex: { table: { disable: true } },
     'input-props': { table: { disable: true } },
-
-
-    /* children: { table: { disable: true }, hide: true },
-    ariaLabel: { table: { disable: true } },
-    id: { table: { disable: true } },
-    ref: { table: { disable: true } },
-    className: { table: { disable: true } },
-    'root-ref': { table: { disable: true } },
-    'root-role': { table: { disable: true } },
-    'root-tabindex': { table: { disable: true } },
-    'root-props': { table: { disable: true } }, */
-    story: { table: { disable: true }, hide: true },
-    children: { table: { disable: true }, hide: true },
 }

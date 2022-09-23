@@ -7,7 +7,7 @@ import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
 
 export default {
-	title: 'Navigation/Breadcrumbs/Beharvious/Collapsable',
+	title: 'Navigation/Breadcrumbs/Behaviours/Collapsable',
 	component: Breadcrumbs,
 	argTypes: {
 		collapse: { table: { category: 'Options' }, defaultValue: true },

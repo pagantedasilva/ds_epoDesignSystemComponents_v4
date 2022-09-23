@@ -7,7 +7,7 @@ import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 import { Input } from '../../Input';
 export default {
-	title: 'Overlays/StatefulPopover/Patterns/MFE Usage',
+	title: 'Overlays/Popover/Patterns/MFE Usage',
 	component: Popover,
 	parameters: {
 		docs: {
@@ -63,18 +63,14 @@ export const MFEUsage = (args: PopoverProps) => {
 				}}
 				isOpen={isOpen}
 				placement="bottom"
+				size="large"
 				content={
-					<div
-						style={{
-							border: 'solid 0.1rem var(--epods--color-grey-200)',
-							padding: 'var(--epods--space-inset-m)',
-						}}
-					>
+					<div>
 						<p>Popover Content:</p>
 						<FormControl
-							caption={<span className="text-white">Optional help text</span>}
-							label={<span className="text-white">Input example (optional)</span>}
-							className="text-white"
+							caption={<span className="text-inverted">Optional help text</span>}
+							label={<span className="text-inverted">Input example (optional)</span>}
+							className="text-inverted"
 						>
 							<Input
 								tabIndex={0}

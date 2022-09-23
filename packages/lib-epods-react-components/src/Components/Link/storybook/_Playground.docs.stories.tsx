@@ -1,47 +1,21 @@
 import React from 'react';
 
 import { Link, LinkProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
+
 export default {
 	title: 'Navigation/Link',
 	component: Link,
-	argTypes: {
-		disabled: { table: { category: 'Theme and layout' } },
-		iconBefore: { table: { category: 'Theme and layout' } },
-		iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'open_in_new' },
-		children: { table: { disable: true } },
-		size: {
-			table: { category: 'Theme and layout' },
-			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
-		},
-		as: { table: { disable: true } },
-		// -----------------------------------
-		id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } },
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

@@ -5,17 +5,19 @@ import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
 import { data2 as data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
-import { examplesJson, infoDescription } from './examplesConfig'
+
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
 
 export default {
 	title: 'Information/Datatable',
 	component: DataTable,
-	argTypes: {
+	argTypes: argTypes,/* {
 		id: { table: { disable: true } },
 		value: { table: { disable: true } },
 		//header: { table: { disable: true } },
@@ -134,9 +136,12 @@ export default {
 		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' } },
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+	}, */
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {})
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

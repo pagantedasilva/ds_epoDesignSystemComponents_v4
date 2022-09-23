@@ -12,7 +12,7 @@ import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides'
 
 
 export const infoDescription = {
-    name: "Drawer",
+    name: "Dropdown",
     version: "v3.0.25",
     category: "Overlays",
     type: "Atomic component",

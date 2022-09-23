@@ -5,7 +5,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { PopoverProps } from '..';
 import { Button } from '../../Button';
 export default {
-	title: 'Overlays/StatefulPopover/Variants/Stateful',
+	title: 'Overlays/Popover/Variants/Stateful',
 	component: Popover,
 	parameters: {
 		docs: {

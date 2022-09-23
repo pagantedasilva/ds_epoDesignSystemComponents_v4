@@ -16,57 +16,7 @@ import { argTypes } from './config/argTypes'
 export default {
 	title: 'Overlays/Drawer',
 	component: Drawer,
-	argTypes: {
-		isOpen: {
-			table: { disable: true }
-		},
-		anchor: {
-			table: { disable: true }
-		},
-		closeable: {
-			table: { category: 'Control' },
-			defaultValue: true
-		},
-		size: {
-			table: { category: 'Control' },
-			control: { type: 'select', options: ['default', 'full', 'auto'] },
-			defaultValue: 'auto'
-		},
-		offset: {
-			table: { category: 'Control', },
-			name: (
-				<>
-					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
-				</>
-			),
-			defaultValue: '50px'
-		},
-		showBackdrop: {
-			table: { category: 'Control' },
-			control: { type: 'boolean' },
-			defaultValue: true
-		},
-		//removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
-		zIndex: { table: { disable: true } },
-		children: { table: { disable: true } },
-		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
-		subtitle: { table: { category: 'Content' }, defaultValue: 'Subtitle' },
-		onBackdropClick: { table: { disable: true } },
-		onClose: { table: { disable: true } },
-		onEscapeKeyDown: { table: { disable: true } },
-		noLateralMargins: { table: { disable: true } },
-		// -----------------------------------
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } },
-	},
+	argTypes: argTypes,
 	args: {
 		story: "prod"
 	},

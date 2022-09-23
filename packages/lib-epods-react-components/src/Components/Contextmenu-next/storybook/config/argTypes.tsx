@@ -1,134 +1,48 @@
 import React from "react";
 
 export const argTypes = {
-    checked: {
-        description: "Renders component in checked state",
-        table: { disable: true }
-    },
-    disabled: {
-        description: "Renders component in disabled state",
-        table: { category: 'Status' }
-    },
-    error: {
-        description: "Renders component in error state",
-        table: { category: 'Status' }
-    },
-    isIndeterminate: {
-        description: "Renders component in indeterminate state",
-        table: { category: 'Status' }
-    },
     size: {
-        description: "",
+        description: 'Defines the size of the component based on a list of presets',
         table: { category: 'Theme and layout' },
         control: {
             type: 'select',
             options: ['mini', 'compact', 'default', 'large'],
-            defaultValue: 'default'
         },
+        defaultValue: 'default'
     },
-    checkmarkIcon: {
-        description: "",
-        table: { disable: true }
+    closeOnClick: {
+        description: 'Closes overlay when clicking within',
+        table: { category: 'Control' }
     },
-    checkmarkIconActive: {
-        description: "",
-        table: { disable: true }
+    onContextMenu: {
+        description: 'Defines the interaction area',
+        table: { category: 'Control' }
     },
-    labelPlacement: {
-        description: "Determines how to position the label relative to the checkbox",
-        table: { disable: true }
+    onShow: {
+        description: 'Calls an onShow event',
+        table: { category: 'Events' }
     },
-    children: {
-        description: "Label for the checkbox",
-        table: { disable: true }, defaultValue: 'Checkbox label'
+    onHide: {
+        description: 'Calls an onHide event',
+        table: { category: 'Events' }
     },
-    description: {
-        table: { disable: true },
-        defaultValue: 'Optional text',
-    },
-    autoFocus: {
-        description: "Sets the focus in the element on the first mount",
-        table: { disable: true }
-    },
-    onBlur: {
-        description: "Calls an onBlur event",
-        table: { disable: true }
-    },
-    onChange: {
-        description: "Calls an onChange event",
-        table: { disable: true }
-    },
-    onFocus: {
-        description: "Calls an onFocus event",
-        table: { disable: true }
-    },
-    onMouseDown: {
-        description: "Calls an onMouseDown event",
-        table: { disable: true }
-    },
-    onMouseUp: {
-        description: "Calls an onMouseUp event",
-        table: { disable: true }
-    },
-    onMouseEnter: {
-        description: "Calls an onMouseEnter event",
-        table: { disable: true }
-    },
-    onMouseLeave: {
-        description: "Calls an onMouseLeave event",
-        table: { disable: true }
-    },
-    required: {
-        description: "Renders component in required state",
-        table: { disable: true }
-    },
-    title: {
-        description: "",
-        table: { disable: true }
-    },
-    inputRef: {
-        description: "A reference to access an input element",
-        table: { disable: true }
+    menuProps: {
+        description: 'Object with properties to inject into the component',
+        table: { category: 'Control' }
     },
     // -----------------------------------
-    id: {
-        description: "",
-        table: { disable: true }
-    },
-    ref: {
-        description: "",
-        table: { disable: true }
-    },
-    className: {
-        description: "",
-        table: { disable: true }
-    },
-    'root-ref': {
-        description: "",
-        table: { disable: true }
-    },
-    'root-role': {
-        description: "",
-        table: { disable: true }
-    },
-    'root-tabindex': {
-        description: "",
-        table: { disable: true }
-    },
-    'root-props': {
-        description: "",
-        table: { disable: true }
-    },
-    name: {
-        description: "",
-        table: { disable: true }
-    },
-    tabIndex: {
-        description: "",
-        table: { disable: true }
-    },
-    'input-props': {
-        description: "",
-        table: { disable: true }
-    },
+    anchorPoint: { table: { disable: true } },
+    visible: { table: { disable: true } },
+    id: { table: { disable: true } },
+    story: { table: { disable: true } },
+    key: { table: { disable: true } },
+    ref: { table: { disable: true } },
+    className: { table: { disable: true } },
+    'root-ref': { table: { disable: true } },
+    'root-role': { table: { disable: true } },
+    'root-tabindex': { table: { disable: true } },
+    'root-props': { table: { disable: true } },
+    name: { table: { disable: true } },
+    tabIndex: { table: { disable: true } },
+    'input-props': { table: { disable: true } },
 }

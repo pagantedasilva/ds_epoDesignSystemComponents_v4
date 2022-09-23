@@ -4,55 +4,21 @@ import { useUID } from 'react-uid';
 import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
+
 export default {
 	title: 'Navigation/Sidebar',
 	component: Sidebar,
-	argTypes: {
-		widthExpanded: { table: { category: 'Theme and layout' }, defaultValue: '300px' },
-		defaultIsCollapsed: { table: { category: 'Theme and layout' }, defaultValue: false },
-		collapseButtonPlacement: { table: { category: 'Theme and layout' }, options: ['top', 'bottom'], defaultValue: 'top' },
-		fit: { table: { disable: true } },
-		items: { table: { disable: true } },
-		bottomGroup: { table: { disable: true } },
-		onIsCollapsedChange: { table: { disable: true } },
-		hideCollapseButton: { table: { category: 'Theme and layout' }, defaultValue: false },
-		asOverlay: { table: { category: 'Theme and layout' }, defaultValue: false },
-		size: {
-			table: { category: 'Theme and layout' },
-			control: {
-				type: 'select',
-				options: ['mini', 'compact', 'default', 'large'],
-			},
-			default: 'default'
-		},
-		// -----------------------------------
-		/* id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } }, */
+	argTypes: argTypes,
+	args: {
+		story: "prod"
 	},
 	parameters: {
-		docs: {
-			/* source: {
-				type: 'code',
-				code: ``,
-			}, */
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 
