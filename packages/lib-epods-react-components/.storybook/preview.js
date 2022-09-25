@@ -137,24 +137,26 @@ export const decorators = [
 						</div>
 					) : (
 						<div
-							className="vw-100 -ff-base"
+							// className="-vw-100 -ff-base"
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
 							<div
 								style={{
 									position: 'absolute',
 									top: '126px',
-									right: '19px',
+									right: '13px',
 									minHeight: '32px !important',
 									maxHeight: '32px !important',
 									minWidth: '42px !important',
 									maxWidth: '42px !important',
+									border: '1px solid #ccc',
 								}}
 							>
 								<Button
 									$as="a"
 									iconBefore="open_in_new"
 									aria-label="Open in new tab"
+									title="Open in new tab"
 									theme="tertiary-phantom"
 									className={
 										' ' +

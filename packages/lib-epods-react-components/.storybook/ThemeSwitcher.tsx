@@ -44,11 +44,12 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 			{/*
 			TO TEST:
 			<div className={'bg-body text-primary position-relative ' + css({ height: '100%', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' })}>
-				<div className={"float-right position-absolute light " + css({ top: '24px', right: '-60px', zIndex: 9 })} ></div>
+				<div className={"float-right position-absolute light " + css({ top: '50px', right: '-60px', zIndex: 9 })} ></div>
 			*/}
 			<div className={'bg-body text-primary position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
-				<div className="float-right position-absolute light" style={{ top: '24px', right: '-60px', zIndex: 9 }}>
+				<div className="float-right position-absolute light" style={{ top: '50px', right: '-60px', zIndex: 9 }}>
 					<Button
+						title='theme switcher'
 						aria-label="theme switcher"
 						theme="secondary"
 						//shape="pill"

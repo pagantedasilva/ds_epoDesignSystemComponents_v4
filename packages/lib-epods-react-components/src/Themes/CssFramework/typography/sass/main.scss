@@ -7,10 +7,6 @@ html body {
 	outline-offset: 2px; // default focus offset to avoid content cropping
 }
 
-.ff-base { font-family: var(--epods--font-base); }
-.ff-base-semibold { font-family: var(--epods--font-base-semibold); font-weight: 100; }
-.ff-base-bold { font-family: var(--epods--font-base-bold); font-weight: 100; }
-
 .h1, .h3 {
 	font-family: var(--epods--font-base-bold);
 	font-weight: 100;
