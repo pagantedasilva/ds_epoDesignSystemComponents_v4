@@ -177,7 +177,8 @@ export const overrides = (
 						onKeyPress={onKeyPress}
 						placement="left"
 						{...args}
-						aria-label={undefined}
+						// aria-label={undefined}
+						aria-label="close"
 					/>
 				);
 			},

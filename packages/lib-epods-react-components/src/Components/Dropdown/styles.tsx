@@ -304,7 +304,7 @@ export const tagOverrideDropdown = (props: any) => {
 						role: "button",
 						onKeyPress: (e: any) => { e.stopPropagation(); e.target.click(); },
 						"aria-hidden": "false",
-						"aria-label": "Removex"
+						"aria-label": "Remove"
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
