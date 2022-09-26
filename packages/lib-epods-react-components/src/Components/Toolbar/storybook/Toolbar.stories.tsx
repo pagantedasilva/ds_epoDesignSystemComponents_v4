@@ -12,6 +12,7 @@ import { MoreHoriz } from '../../../Icons/MoreHoriz';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { ContextMenuItem } from '../../Contextmenu-next';
 import { BasicItem } from '../../List';
+import { ToolbarMoreButton } from '../Dropdown-button/view';
 
 export default {
     title: 'Navigation/Toolbar',
@@ -134,6 +135,38 @@ export const Resizable = ({ ...args }: ToolbarProps) => {
                             </>}>
                             <MoreHoriz size="small" />
                         </DropdownButton>
+                    </div>
+                </Toolbar>
+            </Container>
+        </div>
+    );
+};
+
+export const Responsive = (args: ToolbarProps) => {
+    const [size, setSize] = React.useState(0);
+    return (
+        <div>
+            <Container definition={[]} className="card resizable border border-light p-m"
+                onChange={(_vars: any, _size: any) => {
+                    setSize(_size);
+                }}>
+                <Toolbar {...args} className="px-m">
+                    <ButtonGroup mode={'checkbox'}
+                        theme="toggle">
+                        <Button>One</Button>
+                        <Button>Two</Button>
+                        <Button>Three</Button>
+                    </ButtonGroup>
+                    <div className={size <= breakpoint2 ? 'd-none' : 'mr-m'}>
+                        <ButtonGroup mode={'checkbox'} selected={[1]}
+                            theme="toggle">
+                            <Button iconBefore="mode_edit" aria-label="icon button"></Button>
+                            <Button iconBefore="search" aria-label="icon button"></Button>
+                            <Button iconBefore="chat" aria-label="icon button"></Button>
+                        </ButtonGroup>
+                    </div>
+                    <div className={size <= breakpoint1 ? 'd-none' : ''}>
+                        <ToolbarMoreButton />
                     </div>
                 </Toolbar>
             </Container>
