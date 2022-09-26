@@ -1,26 +1,42 @@
-@import "~@fontsource/source-sans-pro/scss/mixins";
+@import '~@fontsource/source-sans-pro/scss/mixins';
 
 @include fontFace(
 	$display: fallback,
-	$fontDir: "~@fontsource/source-sans-pro/files",
+	$fontDir: '~@fontsource/source-sans-pro/files',
 	$weight: 400,
-	$fontName: "sourcesanspro-regular"
-);
-@include fontFace(
-	$display: fallback,
-	$fontDir: "~@fontsource/source-sans-pro/files",
-  $weight: 600,
-  $fontName: "sourcesanspro-semibold"
+	$fontName: 'sourcesanspro-regular'
 );
 
 @include fontFace(
 	$display: fallback,
-	$fontDir: "~@fontsource/source-sans-pro/files",
-  $weight: 700,
-  $fontName: "sourcesanspro-bold"
+	$fontDir: '~@fontsource/source-sans-pro/files',
+	$weight: 600,
+	$fontName: 'sourcesanspro-regular'
 );
 
-:root, :host {
+@include fontFace(
+	$display: fallback,
+	$fontDir: '~@fontsource/source-sans-pro/files',
+	$weight: 600,
+	$fontName: 'sourcesanspro-semibold'
+);
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: '~@fontsource/source-sans-pro/files',
+	$weight: 700,
+	$fontName: 'sourcesanspro-regular'
+);
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: '~@fontsource/source-sans-pro/files',
+	$weight: 700,
+	$fontName: 'sourcesanspro-bold'
+);
+
+:root,
+:host {
 	--epods--font-base: var(--epods--font-secondary);
 	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
 	--epods--font-base-bold: var(--epods--font-secondary-bold);

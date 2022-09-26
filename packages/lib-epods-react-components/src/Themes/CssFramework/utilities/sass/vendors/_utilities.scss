@@ -1,3 +1,10 @@
+.font-serif {
+	font-family: var(--epods--font-serif) !important; 
+}
+.font-ansera {
+	font-family: var(--epods--font-ansera) !important;
+}
+
 .align-baseline {
 	vertical-align: baseline !important;
 }
@@ -1256,14 +1263,17 @@
 
 .text-regular {
 	font-family: var(--epods--font-base);
+	font-weight: 100;
 }
 
 .text-semibold {
 	font-family: var(--epods--font-base-semibold);
+	font-weight: 100;
 }
 
 .text-bold {
-	font-family: var(--epods--font-base-semibold);
+	font-family: var(--epods--font-base-bold);
+	font-weight: 100;
 }
 
 .text-lowercase {

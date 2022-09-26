@@ -51,13 +51,13 @@ dl dd,
 dl dt {
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--line-height-p);
-	font-family: var(--epods--font-base);
+	// font-family: var(--epods--font-base);
 }
 
 ol,
 ol li {
 	margin-left: 0;
-	font-family: var(--epods--font-base);
+	// font-family: var(--epods--font-base);
 	font-size: var(--epods--font-size-p);
 	list-style-type: decimal;
 	list-style-position: inside;
@@ -72,12 +72,12 @@ ul,
 ol {
 	margin-left: calc(var(--epods--font-size-p) * 1.125);
 	li {
-		font-family: var(--epods--font-base);
+		// font-family: var(--epods--font-base);
 		font-size: var(--epods--font-size-p);
 		line-height: var(--epods--line-height-p);
 		list-style-type: disc;
 		span {
-			font-family: var(--epods--font-base);
+			// font-family: var(--epods--font-base);
 		}
 	}
 }
@@ -88,7 +88,7 @@ nav {
 		margin-left: 0;
 		li {
 			list-style-type: none;
-			font-family: var(--epods--font-base) !important;
+			// font-family: var(--epods--font-base) !important;
 			font-size: var(--epods--font-size-p) !important;
 		}
 	}
@@ -179,6 +179,8 @@ a {
 		text-decoration: underline;
 	}
 }
+
+/* todo: some table colours still need epods-variables */
 
 .table {
 	width: 100%;

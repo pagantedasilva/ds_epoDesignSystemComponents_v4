@@ -3,43 +3,31 @@ html body {
 	font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 	font-weight: 100;
+	outline: 2px solid var(--epods--color-border-focus); // default focus style
+	outline-offset: 2px; // default focus offset to avoid content cropping
 }
 
-* {
-	outline-color: var(--epods--color-border-focus);
-	font-family: var(--epods--font-base);
-}
-
-h1,
-.h1,
-h1 *,
-.h1 *,
-h3,
-.h3,
-h3 *,
-.h3 * {
+.h1, .h3 {
 	font-family: var(--epods--font-base-bold);
 	font-weight: 100;
 }
-h2,
-.h2,
-h2 *,
-.h2 *,
-h4,
-.h4,
-h4 *,
-.h4 *,
-h5,
-.h5,
-h5 *,
-.h5 *,
-h6,
-.h6,
-h6 *,
-.h6 * {
+h1, h3 {
+	// font-family: var(--epods--font-base-bold);
+	font-family: inherit;
+	font-weight: bold;
+}
+
+.h2, .h4, h5, .h5, .h6 {
 	font-family: var(--epods--font-base-semibold);
 	font-weight: 100;
 }
+
+h2, h4, h5, h6 {
+	// font-family: var(--epods--font-base-semibold);
+	font-family: inherit;
+	font-weight: bold;
+}
+
 h1,
 .h1,
 h1 *,
@@ -84,14 +72,11 @@ h6 *,
 	line-height: var(--epods--line-height-h6);
 }
 
-p,
-p *,
-.p,
-.p * {
+p, .p {
 	line-height: var(--epods--line-height-p);
 	font-size: var(--epods--font-size-p);
-	font-family: var(--epods--font-base);
-	font-weight: 100;
+	// font-family: var(--epods--font-base);
+	font-family: inherit;
 }
 
 a {
@@ -116,7 +101,13 @@ a {
 }
 
 b, strong {
-	font-family: var(--epods--font-base-bold);
+	// font-family: var(--epods--font-base-bold);
+	font-family: inherit;
+	// font-weight: 100;
+}
+.bold, .strong {
+	// font-family: var(--epods--font-base-bold);
+	font-family: inherit;
 	font-weight: 100;
 }
 
@@ -132,4 +123,8 @@ pre * {
 	line-height: var(--epods--line-height-pre);
 	tab-size: 4;
 	-moz-tab-size: 4;
+}
+
+.font-inherit, .font-inherit * {
+	font-family: inherit!important;
 }

@@ -80,48 +80,80 @@ export const Typography = () => {
 			</h2>
 			<p>
 				All HTML headings, <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, are available.
+				As also heading-classes (.h1 to .h6), which can be used to apply the heading styles to any tag.
 			</p>
-			<div className="bd-example border">
-				<h1>h1. Heading 1</h1>
-				<h2>h2. Heading 2</h2>
-				<h3>h3. Heading 3</h3>
-				<h4>h4. Heading 4</h4>
-				<h5>h5. Heading 5</h5>
-				<h6>h6. Heading 6</h6>
+			<div className="bd-example border d-inline-flex w-100">
+				<div className="mr-xl">
+					<h1>h1 Heading 1</h1>
+					<h2>h2 Heading 2</h2>
+					<h3>h3 Heading 3</h3>
+					<h4>h4 Heading 4</h4>
+					<h5>h5 Heading 5</h5>
+					<h6>h6 Heading 6</h6>
+				</div>
+				<div className="font-ansera mr-xl">
+					<h1>h1 Heading 1</h1>
+					<h2>h2 Heading 2</h2>
+					<h3>h3 Heading 3</h3>
+					<h4>h4 Heading 4</h4>
+					<h5>h5 Heading 5</h5>
+					<h6>h6 Heading 6</h6>
+				</div>
+				<div>
+					<h1 className="h1">.h1 Heading 1</h1>
+					<h2 className="h2">.h2 Heading 2</h2>
+					<h3 className="h3">.h3 Heading 3</h3>
+					<h4 className="h4">.h4 Heading 4</h4>
+					<h5 className="h5">.h5 Heading 5</h5>
+					<h6 className="h6">.h6 Heading 6</h6>
+				</div>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
-				<pre className="chroma">
+				<pre className="chroma d-inline-flex w-100">
+					<code className="language-html mr-l" data-lang="html">
+						{`<h1>h1 Heading 1</h1>
+<h2>h2 Heading 2</h2>
+<h3>h3 Heading 3</h3>
+<h4>h4 Heading 4</h4>
+<h5>h5 Heading 5</h5>
+<h6>h6 Heading 6</h6>`}
+					</code>
+					<code className="language-html mr-l" data-lang="html">
+						{`<div class="font-ansera">
+<h1>h1 Heading 1</h1>
+<h2>h2 Heading 2</h2>
+<h3>h3 Heading 3</h3>
+<h4>h4 Heading 4</h4>
+<h5>h5 Heading 5</h5>
+<h6>h6 Heading 6</h6>
+</div>`}
+					</code>
 					<code className="language-html" data-lang="html">
-						{`<h1>h1. Heading 1</h1>
-<h2>h2. Heading 2</h2>
-<h3>h3. Heading 3</h3>
-<h4>h4. Heading 4</h4>
-<h5>h5. Heading 5</h5>
-<h6>h6. Heading 6</h6>`}
+						{`<h1 class="h1">.h1 Heading 1</h1>
+<h2 class="h2">.h2 Heading 2</h2>
+<h3 class="h3">.h3 Heading 3</h3>
+<h4 class="h4">.h4 Heading 4</h4>
+<h5 class="h5">.h5 Heading 5</h5>
+<h6 class="h6">.h6 Heading 6</h6>`}
 					</code>
 				</pre>
 			</div>
 			<p>
-				<code>.h1</code> through <code>.h6</code> classes are also available, for when you want to match the
-				font styling of a heading but cannot use the associated HTML element.
+				<code>.h1</code> through <code>.h6</code> classes are apply the "--epods--font-base" as font-family. Use these CSS-classes when e.g. the "visual" figma h-style does not match to the correctly semantic "markup" structure or if you need to apply a heading style to another associated HTML element to provide a semantically correct markup structure.
 			</p>
 			<div className="bd-example border">
-				<p className="h1">h1. Heading 1</p>
-				<p className="h2">h2. Heading 2</p>
-				<p className="h3">h3. Heading 3</p>
-				<p className="h4">h4. Heading 4</p>
-				<p className="h5">h5. Heading 5</p>
-				<p className="h6">h6. Heading 6</p>
+				<h2 className="h1">h2.h1 Visual heading 1 for a h2</h2>
+				<h3 className="h2">h3.h2 Visual heading 2 for a h3</h3>
+				<p className="h3">p.h3 Visual heading 3 for a paragraph <span className="font-ansera">font-ansera</span> and <span className="font-serif">font-serif</span></p>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<p className="h1">h1. Heading 1</p>
-<p className="h2">h2. Heading 2</p>
-<p className="h3">h3. Heading 3</p>
-<p className="h4">h4. Heading 4</p>
-<p className="h5">h5. Heading 5</p>
-<p className="h6">h6. Heading 6</p>`}
+						{`<h2 className="h1">h2.h1 Visual heading 1 for a h2</h2>
+<h3 className="h2">h3.h2 Visual heading 2 for a h3</h3>
+<p className="h3">p.h3 Visual heading 3 for a paragraph 
+<span className="font-ansera">font-ansera</span> 
+and <span className="font-serif">font-serif</span></p>`}
 					</code>
 				</pre>
 			</div>
@@ -131,14 +163,20 @@ export const Typography = () => {
 			<p>Use the included utility classes to create a small secondary heading text.</p>
 			<div className="bd-example border">
 				<h3>
-					Fancy display heading <small className="text-muted">With faded secondary text</small>
+					A h3 heading <small className="text-muted">with faded secondary text</small>
+				</h3>
+				<h3 className="h3">
+					A .h3 heading <small className="text-muted">with faded secondary text</small>
 				</h3>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<h3>
-  Fancy display heading <small class="text-muted">With faded secondary text</small>
+  A h3 heading <small class="text-muted">with faded secondary text</small>
+</h3>
+<h3 class="h3">
+A h3 heading <small class="text-muted">with faded secondary text</small>
 </h3>`}
 					</code>
 				</pre>
