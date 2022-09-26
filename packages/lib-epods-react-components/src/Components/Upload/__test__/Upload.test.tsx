@@ -5,6 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
+import { View } from '../view';
 
 const UploadComponent = (props: any) => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
@@ -67,5 +68,31 @@ describe('Upload component', () => {
 		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
 		const btn = screen.getByTestId('delete-all');
 		fireEvent.click(btn);
+	});
+});
+
+describe('View (Upload) component', () => {
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('with properties defined', () => {
+		const ViewDefault = wrappedWithTheme(
+			<View testId="id-test" chooseLabel='Choose Here' mode='basic'
+				uploadOptions={{ label: "uploadOptionsLabel", icon: "Warning", iconOnly: false, className: "uploadOptionsClass", style: undefined }}
+				cancelOptions={{ label: "cancelOptionsLabel", icon: "Warning", iconOnly: false, className: "cancelOptionsClass", style: undefined }}
+			></View>
+		);
+
+		const { container } = render(<ViewDefault />);
+		expect(container.querySelector("div[data-testid='id-test'][mode='basic']")).toBeInTheDocument();
+	});
+
+	test('with properties as undefined', () => {
+		const ViewDefault = wrappedWithTheme(
+			<View></View>
+		);
+		const { container } = render(<ViewDefault />);
+		expect(container.querySelector("div[data-testid='epo-upload']")).toBeInTheDocument();
 	});
 });

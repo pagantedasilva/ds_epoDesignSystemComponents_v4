@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
-import { Button, TButton } from '../../Button';
+import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';

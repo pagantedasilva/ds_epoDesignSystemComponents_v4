@@ -187,7 +187,7 @@ export const withLayerTooltip = (WrapperComponent: any) => {
                 return (
                     <LayerTooltip
                         placement={pos}
-                        content={tooltip?.content}
+                        content={tooltip.content}
                         triggerType={tType}
                     >
                         <span /* {...anchorProps} */>
