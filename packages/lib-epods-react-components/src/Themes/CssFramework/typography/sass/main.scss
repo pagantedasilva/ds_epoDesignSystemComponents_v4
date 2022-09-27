@@ -2,7 +2,7 @@ html body {
 	font-size: var(--epods--font-size-p);
 	font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
-	font-weight: 100;
+	font-weight: 400;
 	outline: 2px solid var(--epods--color-border-focus); // default focus style
 	outline-offset: 2px; // default focus offset to avoid content cropping
 }
@@ -14,10 +14,10 @@ html body {
 h1, h3 {
 	// font-family: var(--epods--font-base-bold);
 	font-family: inherit;
-	font-weight: bold;
+	font-weight: 700;
 }
 
-.h2, .h4, h5, .h5, .h6 {
+.h2, .h4, .h5, .h6 {
 	font-family: var(--epods--font-base-semibold);
 	font-weight: 100;
 }
@@ -25,7 +25,7 @@ h1, h3 {
 h2, h4, h5, h6 {
 	// font-family: var(--epods--font-base-semibold);
 	font-family: inherit;
-	font-weight: bold;
+	font-weight: 600;
 }
 
 h1,

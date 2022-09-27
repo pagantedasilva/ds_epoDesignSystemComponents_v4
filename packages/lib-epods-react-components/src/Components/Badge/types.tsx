@@ -1,10 +1,12 @@
 import { ReactNode } from 'react';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps, colourPalette } from '../../Utilities/types/SharedProps';
 
 export interface IBadgeColors {
 	green: 'green';
 	grey: 'grey';
 	red: 'red';
+	test: 'test';
+	pct: 'pct';
 }
 export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
 
@@ -25,4 +27,15 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	* Sizes of the badge
 	*/
 	size?: TSize;
+	borderStyle?: 'solid' | 'dashed' | 'dotted';
+	borderColor?: colourPalette | string;
+	borderWidth?: string;
+	borderRadius?: 'square' | 'rounded-sm' | 'rounded' | 'rounded-lg';
+	backgroundColor?: colourPalette | string;
+	textColor?: colourPalette | string;
+	fontSize?: 'compact' | 'default';
+	fontWeight?: 'regular' | 'semibold' | 'bold';
+	disabledBackgroundColor?: colourPalette | string;
+	disabledBorderColor?: colourPalette | string;
+	disabledTextColor?: colourPalette | string;
 }

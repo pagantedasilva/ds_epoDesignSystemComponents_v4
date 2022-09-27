@@ -48,7 +48,7 @@ exports[`Card component is rendered with react node body 1`] = `
             Card title
           </div>
           <span
-            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 ml-s"
+            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_be epo_cv epo_cw epo_cx epo_cy epo_cz ml-s"
             data-epo="epo-badge-30x"
           >
             1
@@ -91,7 +91,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
             Card title
           </div>
           <span
-            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 ml-s"
+            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_be epo_cv epo_cw epo_cx epo_cy epo_cz ml-s"
             data-epo="epo-badge-30x"
           >
             1
@@ -119,10 +119,10 @@ exports[`Card component is rendered with thumbnail 1`] = `
         />
       </div>
       <div
-        class="epo_b6 epo_d3 epo_be epo_d4 epo_d5"
+        class="epo_b6 epo_d0 epo_be epo_d1 epo_d2"
       >
         <button
-          class="epo_cs epo_d6 epo_be epo_d7 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_bz epo_bx epo_by epo_bs epo_do epo_dp epo_bg epo_dq epo_ar epo_at epo_aq epo_as epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_c2 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg"
+          class="epo_cu epo_d3 epo_be epo_d4 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_bz epo_bx epo_by epo_bs epo_dl epo_dm epo_bg epo_dn epo_ar epo_at epo_aq epo_as epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_c2 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed"
           data-baseweb="button"
           data-epo="epo-button-30x"
           data-theme="secondary"
@@ -190,7 +190,7 @@ exports[`Card component renders with ellipses 1`] = `
         style="width: 24px; height: 24px; background-color: rgb(153, 153, 153); border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-style: solid; border-top-color: #222; border-bottom-color: #222; border-right-color: #222; border-left-color: #222; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-bottom-left-radius: 50%; margin-right: 16px;"
       />
       <div
-        class="epo_eh epo_d5 epo_av epo_ei epo_ej epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn"
+        class="epo_ee epo_d2 epo_av epo_ef epo_eg epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn"
       >
         <div
           style="display: flex;"
@@ -199,7 +199,7 @@ exports[`Card component renders with ellipses 1`] = `
             Card title
           </div>
           <span
-            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 ml-s"
+            class="epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_be epo_cv epo_cw epo_cx epo_cy epo_cz ml-s"
             data-epo="epo-badge-30x"
           >
             1

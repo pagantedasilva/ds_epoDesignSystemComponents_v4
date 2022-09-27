@@ -68,6 +68,7 @@ module.exports = {
 		'../src/Components/Flexlayout/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Calendar-base/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Examiner/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
 
 	],
