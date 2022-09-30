@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'ButtonGroup light visual tests',
+	id: 'ButtonGroup light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,53 +38,79 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after hovering tooltip center',
+			label: 'with disabled variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
-			hoverSelector: 'span#bui-2__anchor i',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after hovering right button tooltip',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
+			hoverSelector: '.icon-collections_bookmark',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after clicking radio button',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: '#root button:nth-child(3)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--size&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clicking checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['div[class="epo-gsb-aj epo-gsb-bc"] i[title="edit"]', 'button:nth-child(5)'],
+			clickSelectors: ['button:nth-child(4)', 'button:nth-child(5)'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clicking dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
-			clickSelector: '.undefined.material-icons',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
+			clickSelector: '.icon-keyboard_arrow_down',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with base component',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: '#root button:nth-child(2)',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Toggle dark visual tests',
+	id: 'Toggle dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,43 +38,47 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with off state and default label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--default&args=&viewMode=story',
-			selectors: ['#root label:first-child'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--default&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--error&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with label/button disabled',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with on state and inner label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
-			selectors: ['#root label:first-child'],
-			clickSelector: '#toggle-trigger',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#toggle-trigger'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

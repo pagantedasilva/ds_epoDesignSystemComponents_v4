@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Contextmenu dark visual tests',
+	id: 'Contextmenu dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,51 +38,78 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with default mode',
+			label: 'with base container - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
-			postInteractionWait: 3000,
-			rightClickSelector: '.react-contextmenu-wrapper',
-			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* Commented because Context Menu is not being rendered when screenshot is taken
+		{
+			label: 'with base container - right click',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/contextMenuBaseContainerRightClick.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		*/
+		{
+			label: 'with base container - click to close context menu',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/contextMenuBaseContainerRightClick.js',
+			clickSelectors: ['h4'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with nested mode',
+			label: 'with list component - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
-			postInteractionWait: 3000,
-			rightClickSelector: '.react-contextmenu-wrapper',
-			postInteractionWait: 3000,
-			// clickSelector: '.react-contextmenu-item.react-contextmenu-item--selected',
-			misMatchThreshold: 0,
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* Commented because Context Menu is not being rendered when screenshot is taken
+		{
+			label: 'with list component - right click',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentRightClick.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with nested components',
+			label: 'with list component - right click and hover',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
-			postInteractionWait: 3000,
-			rightClickSelector: '.react-contextmenu-wrapper',
-			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentRightClickAndHover.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		*/
 		{
-			label: 'with nested disabled',
+			label: 'with list component - selected item',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny'],
-			postInteractionWait: 3000,
-			rightClickSelector: '.react-contextmenu-wrapper',
-			postInteractionWait: 3000,
-			misMatchThreshold: 0,
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentSelectedItem.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],
@@ -98,7 +125,7 @@ module.exports = {
 	engineOptions: {
 		args: ['--no-sandbox'],
 	},
-	asyncCaptureLimit: 1,
+	asyncCaptureLimit: 5,
 	asyncCompareLimit: 50,
 	debug: false,
 	debugWindow: false,

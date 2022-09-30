@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Panel light visual tests',
+	id: 'Panel light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,45 +38,39 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.icon-keyboard_arrow_right',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with action button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.icon-keyboard_arrow_right',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--variants&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.icon-keyboard_arrow_right',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-panel--info&args=&viewMode=story',
-			selectors: ['#root i'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

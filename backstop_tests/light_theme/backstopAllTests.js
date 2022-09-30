@@ -1,3 +1,4 @@
+var myApplicationnumberScenarios = require('./backstopApplicationnumber').scenarios;
 var myAvatarScenarios = require('./backstopAvatar').scenarios;
 var myBadgeScenarios = require('./backstopBadge').scenarios;
 var myBreadcrumbsScenarios = require('./backstopBreadcrumbs').scenarios;
@@ -5,16 +6,22 @@ var myButtonScenarios = require('./backstopButton').scenarios;
 var myButtongroupScenarios = require('./backstopButtongroup').scenarios;
 var myCardScenarios = require('./backstopCard').scenarios;
 var myCheckboxScenarios = require('./backstopCheckbox').scenarios;
-var myDataTableScenarios = require('./backstopdatatable').scenarios;
+var myContextmenuScenarios = require('./backstopContextmenu').scenarios;
+var myDataTableScenarios = require('./backstopDatatable').scenarios;
 var myDataTreeScenarios = require('./backstopDataTree').scenarios;
 var myDatepickerScenarios = require('./backstopDatepicker').scenarios;
+var myDialogScenarios = require('./backstopDialog').scenarios;
+var myDossierinputScenarios = require('./backstopDossierinput').scenarios;
+var myDrawerScenarios = require('./backstopDrawer').scenarios;
 var myDropdownScenarios = require('./backstopDropdown').scenarios;
 var myDropdownButtonScenarios = require('./backstopDropdownButton').scenarios;
+var myFeedbackScenarios = require('./backstopFeedback').scenarios;
 var myHeaderScenarios = require('./backstopHeader').scenarios;
 var myIconScenarios = require('./backstopIcon').scenarios;
 var myInputScenarios = require('./backstopInput').scenarios;
 var myLinkScenarios = require('./backstopLink').scenarios;
 var myListScenarios = require('./backstopList').scenarios;
+var myNotificationScenarios = require('./backstopNotification').scenarios;
 var myPaginatorScenarios = require('./backstopPaginator').scenarios;
 var myPanelScenarios = require('./backstopPanel').scenarios;
 var myPopoverScenarios = require('./backstopPopover').scenarios;
@@ -26,6 +33,7 @@ var mySidebarLegacyScenarios = require('./backstopSidebarLegacy').scenarios;
 var mySkeletonScenarios = require('./backstopSkeleton').scenarios;
 var mySliderScenarios = require('./backstopSlider').scenarios;
 var mySpinnerScenarios = require('./backstopSpinner').scenarios;
+var mySplitbuttonScenarios = require('./backstopSplitbutton').scenarios;
 var myTabsScenarios = require('./backstopTabs').scenarios;
 var myTagScenarios = require('./backstopTag').scenarios;
 var myTextareaScenarios = require('./backstopTextarea').scenarios;
@@ -35,6 +43,7 @@ var myTreeviewScenarios = require('./backstopTreeview').scenarios;
 var myUploadScenarios = require('./backstopUpload').scenarios;
 
 var allScenarios = [].concat(
+	myApplicationnumberScenarios,
 	myAvatarScenarios,
 	myBadgeScenarios,
 	myBreadcrumbsScenarios,
@@ -42,16 +51,22 @@ var allScenarios = [].concat(
 	myButtongroupScenarios,
 	myCardScenarios,
 	myCheckboxScenarios,
+	myContextmenuScenarios,
 	myDataTableScenarios,
 	myDataTreeScenarios,
 	myDatepickerScenarios,
+	myDialogScenarios,
+	myDossierinputScenarios,
+	myDrawerScenarios,
 	myDropdownScenarios,
 	myDropdownButtonScenarios,
+	myFeedbackScenarios,
 	myHeaderScenarios,
 	myIconScenarios,
 	myInputScenarios,
 	myLinkScenarios,
 	myListScenarios,
+	myNotificationScenarios,
 	myPaginatorScenarios,
 	myPanelScenarios,
 	myPopoverScenarios,
@@ -63,6 +78,7 @@ var allScenarios = [].concat(
 	mySkeletonScenarios,
 	mySliderScenarios,
 	mySpinnerScenarios,
+	mySplitbuttonScenarios,
 	myTabsScenarios,
 	myTagScenarios,
 	myTextareaScenarios,
@@ -73,7 +89,7 @@ var allScenarios = [].concat(
 );
 
 module.exports = {
-	id: 'All light visual tests',
+	id: 'All light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -112,7 +128,7 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: allScenarios,
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/allTests/bitmaps_reference',

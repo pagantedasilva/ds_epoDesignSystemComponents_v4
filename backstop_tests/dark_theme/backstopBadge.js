@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Badge dark visual tests',
+	id: 'Badge dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,16 +38,24 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--themes&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 2.0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with placement',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--placement&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 2.0,
 			requireSameDimensions: true,
 		},
 	],

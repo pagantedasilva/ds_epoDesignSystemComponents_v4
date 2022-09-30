@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Dropdownbutton dark visual tests',
+	id: 'Dropdownbutton dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,61 +38,66 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with primary theme',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with secondary theme and icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with tertiary theme and checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down', '#bui-3'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down', '#bui3val-1'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with toggle variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with disabled variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested lists',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 	],

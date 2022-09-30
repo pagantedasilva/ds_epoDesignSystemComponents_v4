@@ -3,7 +3,7 @@ pipelineBuildNpmModule {
 
   build = [
     dir: ".",
-    buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+    buildCmds: "npm i npx && git stash && npm run install-all"
   ]
 
   staticAnalysis = [
@@ -28,25 +28,23 @@ pipelineBuildNpmModule {
     testReportCmds: "echo 'skip'"
 
   ]
-  /**
-    Uncomment the follwoing lines if you want to run integration tests. 
-
-    Reason of being commented: Jenlins canoot see backstopdatatable.js
-
-    https://ci.internal.epo.org/master01/job/DesignSystem/job/multi-pipe-ui-libs/job/feature%252FDES-1719-app-number-component-callback-fn/1/console
-  */
-  // integrationTests = [
-  //   htmlReport: [
-  //       name: "Visual Tests Report",
-  //       reportDir: 'backstop_tests/dark_theme/backstopApplicationnumber',
-  //       reportFile: 'html_report/index.html'
-  //   ],
-  //   dir : ".",
-  //   testCmds: "npx backstop test --config=backstop_tests/dark_theme/backstopAllTests.js && npx backstop test --config=backstop_tests/light_theme/backstopAllTests.js",
-  //   // testCmds: "npx backstop reference --config=backstop_tests/light_theme/backstopAllTests.js && npx backstop reference --config=backstop_tests/dark_theme/backstopAllTests.js",
-  //   // testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js && ls -hal backstop_data/allThemeTests/bitmaps_reference && npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
-  //   testReportCmds: "echo 'skip'"
-  // ]
+  
+  integrationTests = [
+    htmlReport: [
+      name: "Visual Tests Report",
+      reportDir: 'backstop_data/allThemeTests',
+      reportFile: 'html_report/index.html'
+    ],
+    dir : ".",
+    //testCmds: "npx backstop approve --config=backstop_tests/backstopAllThemeTests.js",
+    //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js",
+    //testCmds: "npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
+    testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js",
+    //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js & npx backstop test --config=backstop_tests/backstopAllThemeTests.js" ,
+    //testCmds: "npm install -g backstop backstop-retry-failed-scenarios & backstop-retry-failed-scenarios --retry 5 --reference-command 'npx backstop reference --config backstop_tests/backstopAllThemeTests.js'  --command 'npx backstop test --config backstop_tests/backstopAllThemeTests.js'",
+    //testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js && ls -hal backstop_data/allThemeTests/bitmaps_reference && npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
+    testReportCmds: "echo 'skip'"
+  ]
 
   // integrationTests = [
   //   htmlReport: [

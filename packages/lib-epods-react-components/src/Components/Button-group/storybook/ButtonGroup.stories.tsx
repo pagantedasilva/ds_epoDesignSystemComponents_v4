@@ -86,10 +86,8 @@ export const Info = (args: IPropTypes) => {
 
 	return (
 		<ButtonGroup
-			id="id-group"
 			aria-label="asdf"
 			root-ref={myRef}
-			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}
 			{...args}
@@ -128,7 +126,6 @@ export const Variants = (args: IPropTypes) => {
 				{...args}
 				mode={args.mode}
 				theme="secondary"
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
@@ -146,7 +143,6 @@ export const Variants = (args: IPropTypes) => {
 				{...args}
 				mode={args.mode}
 				theme={'tertiary'}
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
@@ -164,7 +160,6 @@ export const Variants = (args: IPropTypes) => {
 				{...args}
 				mode={args.mode}
 				theme="toggle"
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
@@ -261,7 +256,6 @@ export const Size = (args: IPropTypes) => {
 				{...args}
 				mode={args.mode}
 				size="compact"
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
@@ -278,7 +272,6 @@ export const Size = (args: IPropTypes) => {
 			<ButtonGroup
 				{...args}
 				mode={args.mode}
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
@@ -297,7 +290,6 @@ export const Size = (args: IPropTypes) => {
 				aria-label="edit"
 				mode={args.mode}
 				size="large"
-				className="mt-m"
 				onClick={onClickHandle}
 				selected={selected}
 			>
