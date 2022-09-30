@@ -8,6 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
+import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -211,7 +212,7 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 	);
 };
 
-export const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => {
 	const {
 		epoLogo,
 		onClickEpoLogo,
@@ -256,6 +257,7 @@ export const View = (props: IDummyProps) => {
 		settings: false,
 		help: false,
 		userProfile: false,
+		globalNavigation: false,
 	};
 
 	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
@@ -277,6 +279,11 @@ export const View = (props: IDummyProps) => {
 	const handleHelpClick = () => {
 		setActiveKey('help');
 		setActiveKeyDrawer({ ...activeKeyDrawer, 'help': true });
+	};
+
+	const handleGlobalNavigationClick = () => {
+		setActiveKey('globalNavigation');
+		setActiveKeyDrawer({ ...activeKeyDrawer, 'globalNavigation': true });
 	};
 
 	const handleDrawerClose = () => {
@@ -424,7 +431,7 @@ export const View = (props: IDummyProps) => {
 					{keyboardShortcut && (
 						<UtilityComponent
 							icon="keyboard"
-							tooltip="keyboard shortcut"
+							tooltip="Keyboard shortcut"
 							ariaLabel="keyboard shortcut"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickKeyboardShortcut && onClickKeyboardShortcut(event);
@@ -457,10 +464,11 @@ export const View = (props: IDummyProps) => {
 					{globalNavigation && (
 						<UtilityComponent
 							icon="apps"
-							tooltip="global navigation"
+							tooltip="Global navigation"
 							ariaLabel="global navigation"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickGlobalNavigation && onClickGlobalNavigation(event);
+								handleGlobalNavigationClick();
 							}}
 						/>
 					)}
@@ -472,6 +480,7 @@ export const View = (props: IDummyProps) => {
 				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
 				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
+				{activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />}
 			</DrawerContainer>
 		</Container>
 	);
