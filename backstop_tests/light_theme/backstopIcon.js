@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Icon light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with alternative text',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["i[title='Global menu']"],
 			postInteractionWait: 2000,
@@ -54,7 +58,8 @@ module.exports = {
 		{
 			label: 'with different sizes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--sizes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-micon--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -64,7 +69,8 @@ module.exports = {
 		{
 			label: 'with different colors',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--colors&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-micon--colors&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'with tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
 			hoverSelectors: ['.icon-warning'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

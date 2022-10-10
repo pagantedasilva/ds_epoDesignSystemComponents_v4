@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Tag light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with differents themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--themes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with differents colors',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--color&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--color&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["span[data-epo='epo-tag-text']"],
 			postInteractionWait: 2000,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'with closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -84,7 +91,8 @@ module.exports = {
 		{
 			label: 'after clicking close button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['[data-testid=tag-close-button]'],
 			postInteractionWait: 1000,
@@ -95,7 +103,8 @@ module.exports = {
 		{
 			label: 'with non-closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

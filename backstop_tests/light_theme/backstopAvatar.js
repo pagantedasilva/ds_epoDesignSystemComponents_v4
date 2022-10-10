@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Avatar light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-avatar--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-avatar--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

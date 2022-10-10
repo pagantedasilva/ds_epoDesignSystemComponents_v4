@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Sidebar dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with only top links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with only bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with multiple top and bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="collapse"]'],
 			postInteractionWait: 1000,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'with links and buttons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="collapse"]'],
 			postInteractionWait: 1000,
@@ -85,7 +92,8 @@ module.exports = {
 		{
 			label: 'with menu item',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="collapse"]'],
 			postInteractionWait: 1000,

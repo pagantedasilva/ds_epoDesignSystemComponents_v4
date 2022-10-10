@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Breadcrumbs dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default form',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -52,7 +56,8 @@ module.exports = {
 		{
 			label: 'with icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -61,7 +66,8 @@ module.exports = {
 		{
 			label: 'after removing colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
 			clickSelector: 'li:nth-child(3) > a',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -71,7 +77,8 @@ module.exports = {
 		{
 			label: 'with ELIS',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

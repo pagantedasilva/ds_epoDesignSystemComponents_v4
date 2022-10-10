@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'List dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with base mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-base&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelectors: ['li[id="bui1val-1"]'],
 			postInteractionWait: 1000,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'with nested mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--nested-lists&args=&viewMode=story',
 			clickSelectors: ['li[id="bui1val-2"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

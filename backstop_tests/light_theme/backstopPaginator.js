@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Paginator light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with go to',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			postInteractionWait: 1000,
@@ -64,7 +69,8 @@ module.exports = {
 		{
 			label: 'with go to label and border',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			postInteractionWait: 1000,
@@ -75,7 +81,8 @@ module.exports = {
 		{
 			label: 'with items label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div[role="button"]', 'li[aria-label="20"]', 'button[aria-label="Next"]'],
 			postInteractionWait: 1000,
@@ -86,7 +93,8 @@ module.exports = {
 		{
 			label: 'with buttons items and go to with border',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'span[class="p-paginator-pages"] button:nth-child(4)',
 			postInteractionWait: 1000,
@@ -97,7 +105,8 @@ module.exports = {
 		{
 			label: 'with toolbar',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

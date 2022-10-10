@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Badge dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--themes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-badge--themes&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 2.0,
@@ -52,7 +56,8 @@ module.exports = {
 		{
 			label: 'with placement',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-badge--placement&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-badge--placement&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 2.0,

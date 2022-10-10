@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Contextmenu dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with base container - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with base container - right click',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuBaseContainerRightClick.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with base container - click to close context menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuBaseContainerRightClick.js',
 			clickSelectors: ['h4'],
 			postInteractionWait: 1000,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'with list component - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -84,7 +91,8 @@ module.exports = {
 		{
 			label: 'with list component - right click',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentRightClick.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -94,7 +102,8 @@ module.exports = {
 		{
 			label: 'with list component - right click and hover',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentRightClickAndHover.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -105,7 +114,8 @@ module.exports = {
 		{
 			label: 'with list component - selected item',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+				baseUrl +
+				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuListComponentSelectedItem.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,

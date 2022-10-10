@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Radio light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radio--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-radio--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			postInteractionWait: 1000,
@@ -54,7 +58,8 @@ module.exports = {
 		{
 			label: 'with base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-radio--base-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-radio--base-component&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			postInteractionWait: 1000,

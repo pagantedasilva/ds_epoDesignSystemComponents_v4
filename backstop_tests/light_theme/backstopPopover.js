@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Popover light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'displays message on left',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--left&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
@@ -54,7 +58,8 @@ module.exports = {
 		{
 			label: 'displays message on right',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--right&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
@@ -65,7 +70,8 @@ module.exports = {
 		{
 			label: 'displays message on top',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--top&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--top&args=&viewMode=story',
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -75,7 +81,8 @@ module.exports = {
 		{
 			label: 'displays message on bottom',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--bottom&args=&viewMode=story',
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -85,7 +92,8 @@ module.exports = {
 		{
 			label: 'displays message after clicking link',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--popover-link&args=&viewMode=story',
 			clickSelectors: ['#root a[aria-haspopup]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -95,7 +103,8 @@ module.exports = {
 		{
 			label: 'displays message with close button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--custom-popover-with-closing-button&args=&viewMode=story',
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -105,7 +114,8 @@ module.exports = {
 		{
 			label: 'displays tooltip message after opening dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--tooltip-dropdown&args=&viewMode=story',
 			clickSelectors: ['span > i.icon-keyboard_arrow_down'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -115,7 +125,8 @@ module.exports = {
 		{
 			label: 'focus on input',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--focus-control&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--focus-control&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root input:first-child'],
 			postInteractionWait: 1000,
@@ -126,7 +137,8 @@ module.exports = {
 		{
 			label: 'with stateless base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--stateless-base-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--stateless-base-component&args=&viewMode=story',
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -136,7 +148,8 @@ module.exports = {
 		{
 			label: 'with stateful base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-popover--stateful-base-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-popover--stateful-base-component&args=&viewMode=story',
 			clickSelectors: ['#root p > button'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

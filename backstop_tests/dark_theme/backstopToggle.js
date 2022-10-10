@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Toggle dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with off state and default label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--default&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-toggle--default&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with label/button disabled',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -73,7 +79,8 @@ module.exports = {
 		{
 			label: 'with on state and inner label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#toggle-trigger'],
 			postInteractionWait: 1000,

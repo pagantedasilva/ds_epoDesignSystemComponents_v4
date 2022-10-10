@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Panel dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
@@ -54,7 +58,8 @@ module.exports = {
 		{
 			label: 'with action button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
@@ -65,7 +70,8 @@ module.exports = {
 		{
 			label: 'with variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-panel--variants&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,

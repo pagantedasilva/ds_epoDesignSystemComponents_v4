@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Feedback light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with info message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with success message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -62,7 +67,8 @@ module.exports = {
 		{
 			label: 'with warning message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -71,7 +77,8 @@ module.exports = {
 		{
 			label: 'with error message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -80,7 +87,8 @@ module.exports = {
 		{
 			label: 'with link in message',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -89,7 +97,8 @@ module.exports = {
 		{
 			label: 'with autohide message after 12 seconds',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -97,7 +106,8 @@ module.exports = {
 		{
 			label: 'with long text',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -106,7 +116,8 @@ module.exports = {
 		{
 			label: 'with long text and no ellipsis',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -115,7 +126,8 @@ module.exports = {
 		{
 			label: 'with tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,

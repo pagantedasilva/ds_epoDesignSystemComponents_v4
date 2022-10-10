@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Dropdown dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--info&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with preset combo mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with multi-select mode after adding option',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down', "li[id='bui6val-2'] span:nth-child(3)"],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -73,7 +79,8 @@ module.exports = {
 		{
 			label: 'with multi-select-search mode after applying tags',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -83,7 +90,8 @@ module.exports = {
 		{
 			label: 'with items after depending on label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -93,7 +101,8 @@ module.exports = {
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -103,7 +112,8 @@ module.exports = {
 		{
 			label: 'with base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
 			clickSelectors: ['svg[title="open"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

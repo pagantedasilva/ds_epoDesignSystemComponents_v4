@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'ButtonGroup dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with disabled variant',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'after hovering right button tooltip',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
 			hoverSelectors: ['.icon-collections_bookmark'],
 			selectors: ['#root'],
 			postInteractionWait: 2000,
@@ -74,7 +80,8 @@ module.exports = {
 		{
 			label: 'after clicking radio button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
 			clickSelectors: ['#root button:nth-child(3)'],
 			selectors: ['#root'],
 			postInteractionWait: 1000,
@@ -85,7 +92,8 @@ module.exports = {
 		{
 			label: 'after clicking checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			clickSelectors: ['button:nth-child(4)', 'button:nth-child(5)'],
 			selectors: ['#root'],
 			postInteractionWait: 1000,
@@ -96,7 +104,8 @@ module.exports = {
 		{
 			label: 'after clicking dropdown',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -106,7 +115,8 @@ module.exports = {
 		{
 			label: 'with base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button:nth-child(2)'],
 			postInteractionWait: 1000,

@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Drawer light visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'on the top',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			postInteractionWait: 1000,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'on the bottom',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			postInteractionWait: 1000,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'on the right',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			postInteractionWait: 1000,
@@ -73,7 +79,8 @@ module.exports = {
 		{
 			label: 'on the left',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			postInteractionWait: 1000,
@@ -83,7 +90,8 @@ module.exports = {
 		{
 			label: 'with offset',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root div:nth-child(3) > div > button'],
 			postInteractionWait: 1000,

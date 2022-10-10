@@ -33,4 +33,7 @@ function getComponentId(componentName) {
 
 // function getScenarioLabel = (component: String) => {}
 
-module.exports = getComponentId;
+module.exports = {
+	getComponentId,
+	baseUrl: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/',
+};

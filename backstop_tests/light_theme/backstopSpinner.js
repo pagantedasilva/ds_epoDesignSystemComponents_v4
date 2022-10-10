@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Spinner light visual tests_',
 	viewports: [
@@ -44,7 +47,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -54,7 +58,8 @@ module.exports = {
 		{
 			label: 'with Information Spinner - themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--themes&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 1000,
@@ -65,7 +70,8 @@ module.exports = {
 		{
 			label: 'with Information Spinner - sizes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=information-spinner--sizes&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 1000,

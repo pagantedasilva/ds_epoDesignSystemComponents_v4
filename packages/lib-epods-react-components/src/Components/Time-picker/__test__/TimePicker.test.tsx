@@ -14,37 +14,53 @@ import { overrides as customOverrides } from '../overrides';
 
 describe('TimePicker component', () => {
 
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
+    afterEach(cleanup);
+    expect.extend(toHaveNoViolations);
 
-	test('is rendered with default props', () => {
-		const TimePickerDefault = wrappedWithTheme(
-			<div style={{ maxWidth: '450px', height: '250px' }}>
-				<Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
-				<TimePicker
-					id="tp-example"
-				/>
-			</div>
+    test('is rendered with default props', () => {
+        const TimePickerDefault = wrappedWithTheme(
+            <div style={{ maxWidth: '450px', height: '250px' }}>
+                <Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
+                <TimePicker
+                    id="tp-example"
+                />
+            </div>
 
-		);
-		render(<TimePickerDefault />);
-	});
+        );
+        render(<TimePickerDefault />);
+    });
 
-	test('types', () => {
-		const type = TYPE;
-		const size = SIZE;
-		console.log(type)
-		console.log(size)
-	});
+    test('has 24 hour format', () => {
+        const TimePickerDefault = wrappedWithTheme(
+            <div style={{ maxWidth: '450px', height: '250px' }}>
+                <Label for="tp-test" className="mb-s">TimePicker Test:</Label>
+                <TimePicker
+                    id="tp-test"
+                    format="24"
+                />
+            </div>
+        );
+        const { container } = render(<TimePickerDefault />);
 
-	test('overrides', () => {
-		const props = {
-			searchable: true,
-			multi: true,
-			preset: "multi"
+        // element where aria-label CONTAINS *= 24-hour format is in document
+        expect(container.querySelector('[aria-label*="24-hour format"]')).toBeInTheDocument();
+    });
 
-		}
+    test('types', () => {
+        const type = TYPE;
+        const size = SIZE;
+        console.log(type)
+        console.log(size)
+    });
 
-		customOverrides(props, true, true, "test", "testcss")
-	});
+    test('overrides', () => {
+        const props = {
+            searchable: true,
+            multi: true,
+            preset: "multi"
+
+        }
+
+        customOverrides(props, true, true, "test", "testcss")
+    });
 });

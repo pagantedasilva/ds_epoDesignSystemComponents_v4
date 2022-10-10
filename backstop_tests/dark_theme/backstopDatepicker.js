@@ -1,3 +1,6 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
 	id: 'Datepicker dark visual tests_',
 	viewports: [
@@ -43,7 +46,8 @@ module.exports = {
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -53,7 +57,8 @@ module.exports = {
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,7 +68,8 @@ module.exports = {
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -73,7 +79,8 @@ module.exports = {
 		{
 			label: 'with positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -83,7 +90,8 @@ module.exports = {
 		{
 			label: 'after clearing date',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
 			clickSelectors: ['i[title="Clear value"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -93,7 +101,8 @@ module.exports = {
 		{
 			label: 'after opening min/max dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -103,7 +112,8 @@ module.exports = {
 		{
 			label: 'after opening exclude dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -113,7 +123,8 @@ module.exports = {
 		{
 			label: 'after selecting range',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=form-datepicker--range&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--range&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
