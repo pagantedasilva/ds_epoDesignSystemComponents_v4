@@ -15,7 +15,7 @@ const Avatar = (
 	const [css] = useStyletron();
 
 	return (<div {...restAvatarProps} className={`${className} ${css(avatarStyles as StyleObject)}`}>
-		{code.toUpperCase()}
+		{code?.toUpperCase()}
 	</div>)
 }
 
@@ -48,23 +48,23 @@ const Name = (
 	const [css] = useStyletron();
 
 	let myRef = React.createRef<any>();
-	let intervalID;
+	let intervalID: any;
 
 	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
 	const elementToAdd = "...";
 	const [isTruncated, setIsTruncated] = React.useState(false);
 
-	const getTextAndLength = (nodeObj, text = null) => {
+	const getTextAndLength = (nodeObj: any, text: any = null) => {
 		if (nodeObj === null) {
 			return {};
 		}
 		return {
-			text: text ? text.trim() : nodeObj.textContent?.trim(),
-			length: text ? text.trim().length : nodeObj.textContent?.trim()?.length
+			text: text ? text?.trim() : nodeObj.textContent?.trim(),
+			length: text ? text?.trim().length : nodeObj.textContent?.trim()?.length
 		};
 	}
 
-	const truncateTextToFit = (nodeObj, textAndLength) => {
+	const truncateTextToFit = (nodeObj: any, textAndLength: any) => {
 		if (isEmptyObject(textAndLength)) {
 			return false;
 		}
@@ -78,10 +78,10 @@ const Name = (
 		return false;
 	}
 
-	const isTextClamped = (nodeObj) => nodeObj?.scrollHeight > BASE_OFFSET_HEIGHT
-	const isTextTruncate = (nodeObj) => nodeObj?.scrollWidth > nodeObj?.clientWidth
+	const isTextClamped = (nodeObj: any) => nodeObj?.scrollHeight > BASE_OFFSET_HEIGHT
+	const isTextTruncate = (nodeObj: any) => nodeObj?.scrollWidth > nodeObj?.clientWidth
 
-	const isTextFitsOnGivenLine = (slicedString, nodeObj, isFullText) => {
+	const isTextFitsOnGivenLine = (slicedString: any, nodeObj: any, isFullText: boolean) => {
 		nodeObj.textContent = isFullText ? slicedString : slicedString + elementToAdd;
 		return {
 			break: !isTextClamped(nodeObj) && !isTextTruncate(nodeObj),
@@ -89,7 +89,7 @@ const Name = (
 		};
 	}
 
-	const isEmptyObject = (obj) => {
+	const isEmptyObject = (obj: any) => {
 		for (let key in obj) {
 			if (obj.hasOwnProperty(key)) {
 				return false;
@@ -176,7 +176,7 @@ export const View = (
 					skipOnMount={true}
 					refreshRate={refreshInterval}
 					className={`${css(rootStyles as StyleObject)}`}
-					onChange={(data) => {
+					onChange={(data: any) => {
 						console.log(data)
 						setResizeSignal(data)
 					}}>
