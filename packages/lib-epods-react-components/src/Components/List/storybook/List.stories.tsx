@@ -111,6 +111,31 @@ export const ListWithCheckboxes = () => {
 	);
 };
 
+export const Denis = () => {
+	const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+
+	return (<List
+		items={[{
+			label: 'L1: Element 1',
+			subList: [{
+				label: 'L2: Element 1',
+				subList: [
+					{ label: 'L3: Element 1', }
+				]
+			}]
+		}]}
+		customItem={(item: any) => <>
+			Custom label: ${item.label}
+
+			{
+				hasListSubItems(item) && (
+					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				)
+			}
+		</>}
+	/>)
+}
+
 export const NestedLists = () => {
 	const THIRD_CHILD = [
 		{ label: 'You have to update the style' },

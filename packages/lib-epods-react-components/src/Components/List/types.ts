@@ -51,6 +51,7 @@ export interface ISharedOwnProps {
 	hideFocusRing?: boolean;
 	onClickOutside?: (event: MouseEvent) => void;
 	onCloseList?: () => void;
+	customItem?: (item: any) => React.ReactNode;
 }
 
 // External libraries props shared between smart and dummy
