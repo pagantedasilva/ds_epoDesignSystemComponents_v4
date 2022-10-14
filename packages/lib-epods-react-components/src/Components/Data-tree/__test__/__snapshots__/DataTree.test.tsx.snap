@@ -1076,6 +1076,17 @@ exports[`DataTree component is rendered 1`] = `
         </tbody>
       </table>
     </div>
+    <div
+      class="p-treetable-footer"
+    >
+      <h6
+        class="my-s"
+      >
+        Showing 
+        5
+         items
+      </h6>
+    </div>
   </div>
 </div>
 `;

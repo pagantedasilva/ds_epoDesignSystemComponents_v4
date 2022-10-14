@@ -142,111 +142,111 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'code',
-				code: `export const PlaygroundLite = ({ header, footer, ...args }: any) => {
-	const [globalFilter1, setGlobalFilter1] = useState(null);
-	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
+				// 				type: 'code',
+				// 				code: `export const PlaygroundLite = ({ header, footer, ...args }: any) => {
+				// 	const [globalFilter1, setGlobalFilter1] = useState(null);
+				// 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 
-	const treeTableFuncMap = {
-		globalFilter1: setGlobalFilter1,
-	};
+				// 	const treeTableFuncMap = {
+				// 		globalFilter1: setGlobalFilter1,
+				// 	};
 
-	const getHeader = globalFilterKey => {
-		return (
-			<>
-				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
-					<h3 className="my-m">Data tree title</h3>
-					<div className="p-treetable-search">
-						<Input
-							type="search"
-							onChange={e => treeTableFuncMap[\`\${globalFilterKey}\`](e.target.value)}
-							placeholder="Global Search"
-							aria-label="Real label"
-							iconBefore="search"
-						/>
-					</div>
-				</div>
-			</>
-		);
-	};
+				// 	const getHeader = globalFilterKey => {
+				// 		return (
+				// 			<>
+				// 				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+				// 					<h3 className="my-m">Data tree title</h3>
+				// 					<div className="p-treetable-search">
+				// 						<Input
+				// 							type="search"
+				// 							onChange={e => treeTableFuncMap[\`\${globalFilterKey}\`](e.target.value)}
+				// 							placeholder="Global Search"
+				// 							aria-label="Real label"
+				// 							iconBefore="search"
+				// 						/>
+				// 					</div>
+				// 				</div>
+				// 			</>
+				// 		);
+				// 	};
 
-	let header1 = getHeader('globalFilter1');
+				// 	let header1 = getHeader('globalFilter1');
 
-	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
+				// 	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
 
-	const placeholder = 'Placeholder';
+				// 	const placeholder = 'Placeholder';
 
-	const textBodyTemplate = value => {
-		return <p>{value.data.text}</p>;
-	};
+				// 	const textBodyTemplate = value => {
+				// 		return <p>{value.data.text}</p>;
+				// 	};
 
-	const contactBodyTemplate = value => {
-		return <p>{value.data.name}: {value.data.email}</p>;
-	};
+				// 	const contactBodyTemplate = value => {
+				// 		return <p>{value.data.name}: {value.data.email}</p>;
+				// 	};
 
-	const linkBodyTemplate = value => {
-		return <Link>{value.data.link}</Link>;
-	};
+				// 	const linkBodyTemplate = value => {
+				// 		return <Link>{value.data.link}</Link>;
+				// 	};
 
 
-	return (
-		<DataTree
-			{...args}
-			value={data}
-			data-epo="epo-data-tree"
-			selectionKeys={selectedNodeKeys1}
-			globalFilter={globalFilter1}
-			header={header && header1}
-			footer={footer && footerBar}
-			/* data-epo="epo-table" */
-			/* selectionMode="checkbox" */
-			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-		>
-			<Column
-				field="title"
-				header="Product name"
-				filter={filter}
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				filterField="data.title"
-				sortable={sortable}
-				expander
-				style={{ width: '15%' }}>
-			</Column>
-			<Column
-				field="text"
-				header="Description"
-				filter={filter}
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				filterField="data.text"
-				sortable={sortable}
-				body={textBodyTemplate}>
-			</Column>
-			<Column
-				field="link"
-				header="More info"
-				filter={filter}
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				filterField="data.link"
-				sortable={sortable}
-				body={linkBodyTemplate}
-				style={{ width: '150px' }}>
-			</Column>
-			<Column
-				field="name"
-				header="Contact"
-				filter={filter}
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				filterField="data.name"
-				sortable={sortable}
-				body={contactBodyTemplate}>
-			</Column>
-		</DataTree>
-	);
-};`,
+				// 	return (
+				// 		<DataTree
+				// 			{...args}
+				// 			value={data}
+				// 			data-epo="epo-data-tree"
+				// 			selectionKeys={selectedNodeKeys1}
+				// 			globalFilter={globalFilter1}
+				// 			header={header && header1}
+				// 			footer={footer && footerBar}
+				// 			/* data-epo="epo-table" */
+				// 			/* selectionMode="checkbox" */
+				// 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
+				// 		>
+				// 			<Column
+				// 				field="title"
+				// 				header="Product name"
+				// 				filter={filter}
+				// 				filterPlaceholder={placeholder}
+				// 				filterMatchMode="contains"
+				// 				filterField="data.title"
+				// 				sortable={sortable}
+				// 				expander
+				// 				style={{ width: '15%' }}>
+				// 			</Column>
+				// 			<Column
+				// 				field="text"
+				// 				header="Description"
+				// 				filter={filter}
+				// 				filterPlaceholder={placeholder}
+				// 				filterMatchMode="contains"
+				// 				filterField="data.text"
+				// 				sortable={sortable}
+				// 				body={textBodyTemplate}>
+				// 			</Column>
+				// 			<Column
+				// 				field="link"
+				// 				header="More info"
+				// 				filter={filter}
+				// 				filterPlaceholder={placeholder}
+				// 				filterMatchMode="contains"
+				// 				filterField="data.link"
+				// 				sortable={sortable}
+				// 				body={linkBodyTemplate}
+				// 				style={{ width: '150px' }}>
+				// 			</Column>
+				// 			<Column
+				// 				field="name"
+				// 				header="Contact"
+				// 				filter={filter}
+				// 				filterPlaceholder={placeholder}
+				// 				filterMatchMode="contains"
+				// 				filterField="data.name"
+				// 				sortable={sortable}
+				// 				body={contactBodyTemplate}>
+				// 			</Column>
+				// 		</DataTree>
+				// 	);
+				// };`,
 			},
 			page: () => (
 				<div className="docstable">
@@ -321,6 +321,10 @@ export const PlaygroundLite = ({
 
 	return (
 		<DataTree
+			rootProps={{
+				'testId': `asdf-filter`,
+				className: "test-props-root"
+			}}
 			value={data}
 			data-epo="epo-data-tree"
 			globalFilter={globalFilter1}

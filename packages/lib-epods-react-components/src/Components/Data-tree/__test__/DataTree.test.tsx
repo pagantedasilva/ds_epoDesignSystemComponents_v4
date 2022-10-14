@@ -58,18 +58,24 @@ const DataTreeComponent = (props: any) => {
 		</>
 	);
 
-	//const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
+	const footerBar = <h6 className="my-s">Showing {5} items</h6>;
 
 	return (
 		<DataTree
+			rootProps={props.rootProps}
+			paginator={props.paginator}
+			alwaysShowPaginator={props.alwaysShowPaginator}
+			paginatorTemplate="Label"
+			rowsPerPage={5}
 			value={data}
 			testId={props.testId}
 			data-epo="epo-data-tree"
 			header={header}
-			//footer={footerBar}
+			footer={footerBar}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
+
 		>
 			<Column
 				field="text"
@@ -179,16 +185,64 @@ describe('DataTree component', () => {
 		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
 
-	test('should show header if given prop', () => {
+	test('should show header when given prop', () => {
 		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} header />);
 		render(<DataTreeWithTheme />);
 		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-header')[0]).toBeInTheDocument();
 	});
 
-	xtest('should show footer if given prop', () => {
+	test('should show footer when given prop', () => {
 		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} footer />);
 		render(<DataTreeWithTheme />);
 		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-footer')[0]).toBeInTheDocument();
 	});
+
+	test('should be sortable', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-sortable-column')[0]).toBeInTheDocument();
+	});
+
+	test('should be filterable', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-filter-column')[0]).toBeInTheDocument();
+	});
+
+	xtest('should show paginator', () => {
+		//how to put paginator on component? It's not rendering like this
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent
+				alwaysShowPaginator
+				paginator
+				paginatorTemplate="Label"
+				rowsPerPage={5}
+				rootProps={{
+					'testId': testId + '-filter'
+				}}
+			/>);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+	});
+
+	xtest('should show only number of rows defined', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent rowsPerPage={5} />);
+		const { container } = render(<DataTreeWithTheme />);
+
+		var rows = container.querySelectorAll('tr[tab-index="0"] > *');
+		expect(rows).toHaveLength(5); //it has 8?!
+	});
+
+	xtest('should ', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent
+				rootProps={{
+					'testId': testId + '-filter'
+				}}
+			/>);
+		const { container } = render(<DataTreeWithTheme />);
+	});
+
 
 });
