@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Draggable, Droppable, DragDropContext } from 'react-beautiful-dnd';
+//import { Draggable, Droppable, DragDropContext } from 'react-beautiful-dnd';
 
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
@@ -28,8 +28,8 @@ const move = (source: Iterable<unknown> | ArrayLike<unknown>, destination: Itera
     destClone.splice(droppableDestination.index, 0, removed);
 
     const result = {};
-    result[droppableSource.droppableId] = sourceClone;
-    result[droppableDestination.droppableId] = destClone;
+    /* result[droppableSource.droppableId] = sourceClone;
+    result[droppableDestination.droppableId] = destClone; */
 
     return result;
 };
@@ -62,15 +62,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
         } else {
             const result = move(state[sInd], state[dInd], source, destination);
             const newState = [...state];
-            newState[sInd] = result[sInd];
-            newState[dInd] = result[dInd];
+            /* newState[sInd] = result[sInd];
+            newState[dInd] = result[dInd]; */
 
             setState(newState.filter(group => group.length));
 
             const pinnedResult = move(pinnedState[sInd], pinnedState[dInd], source, destination);
             const newPinnedState = [...pinnedState];
-            newPinnedState[sInd] = pinnedResult[sInd];
-            newPinnedState[dInd] = pinnedResult[dInd];
+            /* newPinnedState[sInd] = pinnedResult[sInd];
+            newPinnedState[dInd] = pinnedResult[dInd]; */
 
             setPinnedState(newPinnedState.filter(group => group.length));
         }
@@ -78,7 +78,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
     return (
         <Aside>
-            <div className="pb-m pt-0 px-m">
+            {/*             <div className="pb-m pt-0 px-m">
                 <StyledHeading className="h3">
                     Apps and services
                 </StyledHeading>
@@ -180,7 +180,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
                         Help us improve this tool
                     </Link>
                 </FooterLinkWrapper>
-            </StyledFooter>
+            </StyledFooter> */}
         </Aside>
     );
 });
