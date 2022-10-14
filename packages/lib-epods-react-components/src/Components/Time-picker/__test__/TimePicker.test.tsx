@@ -17,6 +17,17 @@ describe('TimePicker component', () => {
     afterEach(cleanup);
     expect.extend(toHaveNoViolations);
 
+    const TimePicker24Format = wrappedWithTheme(
+        <div style={{ maxWidth: '450px', height: '250px' }}>
+            <Label for="tp-test" className="mb-s">TimePicker Test:</Label>
+            <TimePicker
+                id="tp-test"
+                format="24"
+                data-testId="epo-time"
+            />
+        </div>
+    );
+
     test('is rendered with default props', () => {
         const TimePickerDefault = wrappedWithTheme(
             <div style={{ maxWidth: '450px', height: '250px' }}>
@@ -30,20 +41,25 @@ describe('TimePicker component', () => {
         render(<TimePickerDefault />);
     });
 
-    test('has 24 hour format', () => {
-        const TimePickerDefault = wrappedWithTheme(
-            <div style={{ maxWidth: '450px', height: '250px' }}>
-                <Label for="tp-test" className="mb-s">TimePicker Test:</Label>
-                <TimePicker
-                    id="tp-test"
-                    format="24"
-                />
-            </div>
-        );
-        const { container } = render(<TimePickerDefault />);
+    test('should be rendered with 24 hour format', () => {
+        const { container } = render(<TimePicker24Format />);
 
         // element where aria-label CONTAINS *= 24-hour format is in document
         expect(container.querySelector('[aria-label*="24-hour format"]')).toBeInTheDocument();
+    });
+
+    test('should have dropdown closed when rendered and arrow down icon', () => {
+        const { container } = render(<TimePicker24Format />);
+        expect(container.querySelector('[aria-expanded="false"]')).toBeInTheDocument();
+        expect(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeInTheDocument();
+    });
+
+    xtest('should expand dropdown when clicked and arrow up icon', async () => {
+        render(<TimePicker24Format />);
+        await fireEvent.click(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_down')[0]);
+        expect(screen.getByText('00:00')).toBeInTheDocument();
+        // bugged, waiting for fix to test
+        expect(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_up')[0]).toBeInTheDocument();
     });
 
     test('types', () => {
@@ -58,7 +74,6 @@ describe('TimePicker component', () => {
             searchable: true,
             multi: true,
             preset: "multi"
-
         }
 
         customOverrides(props, true, true, "test", "testcss")

@@ -58,12 +58,15 @@ const DataTreeComponent = (props: any) => {
 		</>
 	);
 
+	//const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
+
 	return (
 		<DataTree
 			value={data}
 			testId={props.testId}
 			data-epo="epo-data-tree"
 			header={header}
+			//footer={footerBar}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
@@ -151,7 +154,7 @@ describe('DataTree component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	xtest('is rendered', () => {
+	test('is rendered', () => {
 		render(<DataTreeWithThemeDefault />);
 		expect(screen.getByTestId('epo-data-tree')).toMatchSnapshot();
 		expect(screen.getByText('Table title')).toBeInTheDocument();
@@ -175,4 +178,17 @@ describe('DataTree component', () => {
 		expect(screen.getByText('Desktop text')).toBeInTheDocument();
 		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
+
+	test('should show header if given prop', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} header />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-header')[0]).toBeInTheDocument();
+	});
+
+	xtest('should show footer if given prop', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} footer />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-footer')[0]).toBeInTheDocument();
+	});
+
 });
