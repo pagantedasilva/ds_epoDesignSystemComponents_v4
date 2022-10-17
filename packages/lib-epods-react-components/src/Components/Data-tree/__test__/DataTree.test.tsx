@@ -72,6 +72,7 @@ const DataTreeComponent = (props: any) => {
 			data-epo="epo-data-tree"
 			header={header}
 			footer={footerBar}
+			stripped={true}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
@@ -186,21 +187,21 @@ describe('DataTree component', () => {
 	});
 
 	test('should show header when given prop', () => {
-		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} header />);
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-header`} header />);
 		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-header')[0]).toBeInTheDocument();
+		expect(screen.getByTestId('epo-data-tree-header').getElementsByClassName('p-treetable-header')[0]).toBeInTheDocument();
 	});
 
 	test('should show footer when given prop', () => {
-		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} footer />);
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-footer`} footer />);
 		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-treetable-footer')[0]).toBeInTheDocument();
+		expect(screen.getByTestId('epo-data-tree-footer').getElementsByClassName('p-treetable-footer')[0]).toBeInTheDocument();
 	});
 
 	test('should be sortable', () => {
-		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-sort`} />);
 		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-sortable-column')[0]).toBeInTheDocument();
+		expect(screen.getByTestId('epo-data-tree-sort').getElementsByClassName('p-sortable-column')[0]).toBeInTheDocument();
 	});
 
 	test('should be filterable', () => {
@@ -209,7 +210,7 @@ describe('DataTree component', () => {
 		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-filter-column')[0]).toBeInTheDocument();
 	});
 
-	xtest('should show paginator', () => {
+	test('should show paginator', () => {
 		//how to put paginator on component? It's not rendering like this
 		const DataTreeWithTheme = wrappedWithTheme(
 			<DataTreeComponent
@@ -218,31 +219,38 @@ describe('DataTree component', () => {
 				paginatorTemplate="Label"
 				rowsPerPage={5}
 				rootProps={{
-					'testId': testId + '-filter'
+					'testId': testId + '-paginator'
 				}}
 			/>);
-		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+	});
+
+	test('should show paginator with GoToLabel template', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label"
+				rootProps={{
+					'testId': testId + '-paginator'
+				}}
+			/>);
+		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
 	});
 
 	xtest('should show only number of rows defined', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent rowsPerPage={5} />);
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />);
 		const { container } = render(<DataTreeWithTheme />);
 
 		var rows = container.querySelectorAll('tr[tab-index="0"] > *');
-		expect(rows).toHaveLength(5); //it has 8?!
+		expect(rows).toHaveLength(5);
+		//the hidden ones are counting too. Should I have screen text as test basis?
 	});
 
-	xtest('should ', () => {
+	test('should have stripped class', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent
-				rootProps={{
-					'testId': testId + '-filter'
-				}}
-			/>);
+			<DataTreeComponent stripped />);
 		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('p-treetable-striped')[0]).toBeInTheDocument();
 	});
-
-
 });
