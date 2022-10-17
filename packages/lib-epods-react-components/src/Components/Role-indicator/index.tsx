@@ -1,9 +1,10 @@
 import React from 'react';
 import { View } from './view';
 
-export type ExaminerProps = {
+export type RoleIndicatorProps = {
     code?: string,
     name?: string,
+    asBadge?: boolean,
     avatarProps?: any,
     nameProps?: any,
     truncateOnResize?: boolean,
@@ -13,7 +14,10 @@ export type ExaminerProps = {
     clampLine?: number,
     tooltipDelay?: number,
     refreshInterval?: number,
-    letterBreak?: boolean
-} & Omit<React.ComponentProps<'div'>, 'ref'>;
+    letterBreak?: boolean,
+    size?: string,
+    outlined?: boolean,
+    onlyAvatar?: boolean,
+} & Omit<Omit<React.ComponentProps<'div'>, 'ref'>, 'css'>;
 
-export const Examiner = React.forwardRef(View);
+export const RoleIndicator = React.forwardRef(View);
