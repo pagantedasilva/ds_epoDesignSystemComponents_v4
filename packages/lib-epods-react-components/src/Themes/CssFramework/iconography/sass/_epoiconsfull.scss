@@ -26,6182 +26,6234 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
-.icon-dashboard {
+.icon-text {
 	&:before {
-		content: $icon-dashboard;
+	  content: $icon-text; 
 	}
-}
-.icon-file_clock_outline {
+  }
+  .icon-equalize_viewers {
 	&:before {
-		content: $icon-file_clock_outline;
+	  content: $icon-equalize_viewers; 
 	}
-}
-.icon-account_multiple_plus_outline {
+  }
+  .icon-dashboard {
 	&:before {
-		content: $icon-account_multiple_plus_outline;
+	  content: $icon-dashboard; 
 	}
-}
-.icon-switch_account {
+  }
+  .icon-file_clock_outline {
 	&:before {
-		content: $icon-switch_account;
+	  content: $icon-file_clock_outline; 
 	}
-}
-.icon-chart_multiple {
+  }
+  .icon-account_multiple_plus_outline {
 	&:before {
-		content: $icon-chart_multiple;
+	  content: $icon-account_multiple_plus_outline; 
 	}
-}
-.icon-book_account_outline {
+  }
+  .icon-switch_account {
 	&:before {
-		content: $icon-book_account_outline;
+	  content: $icon-switch_account; 
 	}
-}
-.icon-account_supervisor_outline {
+  }
+  .icon-chart_multiple {
 	&:before {
-		content: $icon-account_supervisor_outline;
+	  content: $icon-chart_multiple; 
 	}
-}
-.icon-account_arrow_right {
+  }
+  .icon-book_account_outline {
 	&:before {
-		content: $icon-account_arrow_right;
+	  content: $icon-book_account_outline; 
 	}
-}
-.icon-feature_search {
+  }
+  .icon-account_supervisor_outline {
 	&:before {
-		content: $icon-feature_search;
+	  content: $icon-account_supervisor_outline; 
 	}
-}
-.icon-medal_outline {
+  }
+  .icon-account_arrow_right {
 	&:before {
-		content: $icon-medal_outline;
+	  content: $icon-account_arrow_right; 
 	}
-}
-.icon-account_cash_outline {
+  }
+  .icon-feature_search {
 	&:before {
-		content: $icon-account_cash_outline;
+	  content: $icon-feature_search; 
 	}
-}
-.icon-account_reactivate {
+  }
+  .icon-medal_outline {
 	&:before {
-		content: $icon-account_reactivate;
+	  content: $icon-medal_outline; 
 	}
-}
-.icon-chart_bar {
+  }
+  .icon-account_cash_outline {
 	&:before {
-		content: $icon-chart_bar;
+	  content: $icon-account_cash_outline; 
 	}
-}
-.icon-sitemap {
+  }
+  .icon-account_reactivate {
 	&:before {
-		content: $icon-sitemap;
+	  content: $icon-account_reactivate; 
 	}
-}
-.icon-card_account_details_outline {
+  }
+  .icon-chart_bar {
 	&:before {
-		content: $icon-card_account_details_outline;
+	  content: $icon-chart_bar; 
 	}
-}
-.icon-account_star_outline {
+  }
+  .icon-sitemap {
 	&:before {
-		content: $icon-account_star_outline;
+	  content: $icon-sitemap; 
 	}
-}
-.icon-account_star {
+  }
+  .icon-card_account_details_outline {
 	&:before {
-		content: $icon-account_star;
+	  content: $icon-card_account_details_outline; 
 	}
-}
-.icon-account_lock_outline {
+  }
+  .icon-account_star_outline {
 	&:before {
-		content: $icon-account_lock_outline;
+	  content: $icon-account_star_outline; 
 	}
-}
-.icon-bullhorn_outline {
+  }
+  .icon-account_star {
 	&:before {
-		content: $icon-bullhorn_outline;
+	  content: $icon-account_star; 
 	}
-}
-.icon-city_variant {
+  }
+  .icon-account_lock_outline {
 	&:before {
-		content: $icon-city_variant;
+	  content: $icon-account_lock_outline; 
 	}
-}
-.icon-food_fork_drink {
+  }
+  .icon-bullhorn_outline {
 	&:before {
-		content: $icon-food_fork_drink;
+	  content: $icon-bullhorn_outline; 
 	}
-}
-.icon-auto_stories_black {
+  }
+  .icon-city_variant {
 	&:before {
-		content: $icon-auto_stories_black;
+	  content: $icon-city_variant; 
 	}
-}
-.icon-auto_stories {
+  }
+  .icon-food_fork_drink {
 	&:before {
-		content: $icon-auto_stories;
+	  content: $icon-food_fork_drink; 
 	}
-}
-.icon-manage_accounts {
+  }
+  .icon-auto_stories_black {
 	&:before {
-		content: $icon-manage_accounts;
+	  content: $icon-auto_stories_black; 
 	}
-}
-.icon-cash_check {
+  }
+  .icon-auto_stories {
 	&:before {
-		content: $icon-cash_check;
+	  content: $icon-auto_stories; 
 	}
-}
-.icon-monitor_shimmer {
+  }
+  .icon-manage_accounts {
 	&:before {
-		content: $icon-monitor_shimmer;
+	  content: $icon-manage_accounts; 
 	}
-}
-.icon-account_convert {
+  }
+  .icon-cash_check {
 	&:before {
-		content: $icon-account_convert;
+	  content: $icon-cash_check; 
 	}
-}
-.icon-account_convert_outline {
+  }
+  .icon-monitor_shimmer {
 	&:before {
-		content: $icon-account_convert_outline;
+	  content: $icon-monitor_shimmer; 
 	}
-}
-.icon-folder_search {
+  }
+  .icon-account_convert {
 	&:before {
-		content: $icon-folder_search;
+	  content: $icon-account_convert; 
 	}
-}
-.icon-folder_alert {
+  }
+  .icon-account_convert_outline {
 	&:before {
-		content: $icon-folder_alert;
+	  content: $icon-account_convert_outline; 
 	}
-}
-.icon-message_text_lock {
+  }
+  .icon-folder_search {
 	&:before {
-		content: $icon-message_text_lock;
+	  content: $icon-folder_search; 
 	}
-}
-.icon-google_classroom {
+  }
+  .icon-folder_alert {
 	&:before {
-		content: $icon-google_classroom;
+	  content: $icon-folder_alert; 
 	}
-}
-.icon-account_details {
+  }
+  .icon-message_text_lock {
 	&:before {
-		content: $icon-account_details;
+	  content: $icon-message_text_lock; 
 	}
-}
-.icon-archive_variant {
+  }
+  .icon-google_classroom {
 	&:before {
-		content: $icon-archive_variant;
+	  content: $icon-google_classroom; 
 	}
-}
-.icon-key_plus {
+  }
+  .icon-account_details {
 	&:before {
-		content: $icon-key_plus;
+	  content: $icon-account_details; 
 	}
-}
-.icon-pencil_box_multiple {
+  }
+  .icon-archive_variant {
 	&:before {
-		content: $icon-pencil_box_multiple;
+	  content: $icon-archive_variant; 
 	}
-}
-.icon-application_cog {
+  }
+  .icon-key_plus {
 	&:before {
-		content: $icon-application_cog;
+	  content: $icon-key_plus; 
 	}
-}
-.icon-application {
+  }
+  .icon-pencil_box_multiple {
 	&:before {
-		content: $icon-application;
+	  content: $icon-pencil_box_multiple; 
 	}
-}
-.icon-file_question_outline {
+  }
+  .icon-application_cog {
 	&:before {
-		content: $icon-file_question_outline;
+	  content: $icon-application_cog; 
 	}
-}
-.icon-face_agent {
+  }
+  .icon-application {
 	&:before {
-		content: $icon-face_agent;
+	  content: $icon-application; 
 	}
-}
-.icon-folder_cog_outline {
+  }
+  .icon-file_question_outline {
 	&:before {
-		content: $icon-folder_cog_outline;
+	  content: $icon-file_question_outline; 
 	}
-}
-.icon-certificate_outline {
+  }
+  .icon-face_agent {
 	&:before {
-		content: $icon-certificate_outline;
+	  content: $icon-face_agent; 
 	}
-}
-.icon-mailbox_open_outline {
+  }
+  .icon-folder_cog_outline {
 	&:before {
-		content: $icon-mailbox_open_outline;
+	  content: $icon-folder_cog_outline; 
 	}
-}
-.icon-house_circle_outline {
+  }
+  .icon-certificate_outline {
 	&:before {
-		content: $icon-house_circle_outline;
+	  content: $icon-certificate_outline; 
 	}
-}
-.icon-office_building_outline {
+  }
+  .icon-mailbox_open_outline {
 	&:before {
-		content: $icon-office_building_outline;
+	  content: $icon-mailbox_open_outline; 
 	}
-}
-.icon-sofa_outline {
+  }
+  .icon-house_circle_outline {
 	&:before {
-		content: $icon-sofa_outline;
+	  content: $icon-house_circle_outline; 
 	}
-}
-.icon-mother_nurse {
+  }
+  .icon-office_building_outline {
 	&:before {
-		content: $icon-mother_nurse;
+	  content: $icon-office_building_outline; 
 	}
-}
-.icon-floor_plan {
+  }
+  .icon-sofa_outline {
 	&:before {
-		content: $icon-floor_plan;
+	  content: $icon-sofa_outline; 
 	}
-}
-.icon-car_brake_parking {
+  }
+  .icon-mother_nurse {
 	&:before {
-		content: $icon-car_brake_parking;
+	  content: $icon-mother_nurse; 
 	}
-}
-.icon-key_chain_variant {
+  }
+  .icon-floor_plan {
 	&:before {
-		content: $icon-key_chain_variant;
+	  content: $icon-floor_plan; 
 	}
-}
-.icon-pen {
+  }
+  .icon-car_brake_parking {
 	&:before {
-		content: $icon-pen;
+	  content: $icon-car_brake_parking; 
 	}
-}
-.icon-human_male_board {
+  }
+  .icon-key_chain_variant {
 	&:before {
-		content: $icon-human_male_board;
+	  content: $icon-key_chain_variant; 
 	}
-}
-.icon-email_newsletter1 {
+  }
+  .icon-pen {
 	&:before {
-		content: $icon-email_newsletter1;
+	  content: $icon-pen; 
 	}
-}
-.icon-file_document_edit_outline {
+  }
+  .icon-human_male_board {
 	&:before {
-		content: $icon-file_document_edit_outline;
+	  content: $icon-human_male_board; 
 	}
-}
-.icon-head_snowflake {
+  }
+  .icon-email_newsletter1 {
 	&:before {
-		content: $icon-head_snowflake;
+	  content: $icon-email_newsletter1; 
 	}
-}
-.icon-book_edit {
+  }
+  .icon-file_document_edit_outline {
 	&:before {
-		content: $icon-book_edit;
+	  content: $icon-file_document_edit_outline; 
 	}
-}
-.icon-alphabetical {
+  }
+  .icon-head_snowflake {
 	&:before {
-		content: $icon-alphabetical;
+	  content: $icon-head_snowflake; 
 	}
-}
-.icon-braille {
+  }
+  .icon-book_edit {
 	&:before {
-		content: $icon-braille;
+	  content: $icon-book_edit; 
 	}
-}
-.icon-alert_rhombus {
+  }
+  .icon-alphabetical {
 	&:before {
-		content: $icon-alert_rhombus;
+	  content: $icon-alphabetical; 
 	}
-}
-.icon-fire_alert {
+  }
+  .icon-braille {
 	&:before {
-		content: $icon-fire_alert;
+	  content: $icon-braille; 
 	}
-}
-.icon-exit_run {
+  }
+  .icon-alert_rhombus {
 	&:before {
-		content: $icon-exit_run;
+	  content: $icon-alert_rhombus; 
 	}
-}
-.icon-calendar_month {
+  }
+  .icon-fire_alert {
 	&:before {
-		content: $icon-calendar_month;
+	  content: $icon-fire_alert; 
 	}
-}
-.icon-cash_multiple {
+  }
+  .icon-exit_run {
 	&:before {
-		content: $icon-cash_multiple;
+	  content: $icon-exit_run; 
 	}
-}
-.icon-luggage {
+  }
+  .icon-calendar_month {
 	&:before {
-		content: $icon-luggage;
+	  content: $icon-calendar_month; 
 	}
-}
-.icon-commute {
+  }
+  .icon-cash_multiple {
 	&:before {
-		content: $icon-commute;
+	  content: $icon-cash_multiple; 
 	}
-}
-.icon-passport {
+  }
+  .icon-luggage {
 	&:before {
-		content: $icon-passport;
+	  content: $icon-luggage; 
 	}
-}
-.icon-calendar_cursor {
+  }
+  .icon-commute {
 	&:before {
-		content: $icon-calendar_cursor;
+	  content: $icon-commute; 
 	}
-}
-.icon-archive_lock {
+  }
+  .icon-passport {
 	&:before {
-		content: $icon-archive_lock;
+	  content: $icon-passport; 
 	}
-}
-.icon-folder_information {
+  }
+  .icon-calendar_cursor {
 	&:before {
-		content: $icon-folder_information;
+	  content: $icon-calendar_cursor; 
 	}
-}
-.icon-account_check {
+  }
+  .icon-archive_lock {
 	&:before {
-		content: $icon-account_check;
+	  content: $icon-archive_lock; 
 	}
-}
-.icon-file_cog_outline {
+  }
+  .icon-folder_information {
 	&:before {
-		content: $icon-file_cog_outline;
+	  content: $icon-folder_information; 
 	}
-}
-.icon-file_chart {
+  }
+  .icon-account_check {
 	&:before {
-		content: $icon-file_chart;
+	  content: $icon-account_check; 
 	}
-}
-.icon-account_cash {
+  }
+  .icon-file_cog_outline {
 	&:before {
-		content: $icon-account_cash;
+	  content: $icon-file_cog_outline; 
 	}
-}
-.icon-lightbulb_on {
+  }
+  .icon-file_chart {
 	&:before {
-		content: $icon-lightbulb_on;
+	  content: $icon-file_chart; 
 	}
-}
-.icon-cast_for_education {
+  }
+  .icon-account_cash {
 	&:before {
-		content: $icon-cast_for_education;
+	  content: $icon-account_cash; 
 	}
-}
-.icon-license {
+  }
+  .icon-lightbulb_on {
 	&:before {
-		content: $icon-license;
+	  content: $icon-lightbulb_on; 
 	}
-}
-.icon-handshake_outline {
+  }
+  .icon-cast_for_education {
 	&:before {
-		content: $icon-handshake_outline;
+	  content: $icon-cast_for_education; 
 	}
-}
-.icon-psychology {
+  }
+  .icon-license {
 	&:before {
-		content: $icon-psychology;
+	  content: $icon-license; 
 	}
-}
-.icon-notebook_multiple {
+  }
+  .icon-handshake_outline {
 	&:before {
-		content: $icon-notebook_multiple;
+	  content: $icon-handshake_outline; 
 	}
-}
-.icon-head {
+  }
+  .icon-psychology {
 	&:before {
-		content: $icon-head;
+	  content: $icon-psychology; 
 	}
-}
-.icon-handshake {
+  }
+  .icon-notebook_multiple {
 	&:before {
-		content: $icon-handshake;
+	  content: $icon-notebook_multiple; 
 	}
-}
-.icon-cross {
+  }
+  .icon-head {
 	&:before {
-		content: $icon-cross;
+	  content: $icon-head; 
 	}
-}
-.icon-account_tie_outline {
+  }
+  .icon-handshake {
 	&:before {
-		content: $icon-account_tie_outline;
+	  content: $icon-handshake; 
 	}
-}
-.icon-volunteer_activism {
+  }
+  .icon-cross {
 	&:before {
-		content: $icon-volunteer_activism;
+	  content: $icon-cross; 
 	}
-}
-.icon-elderly {
+  }
+  .icon-account_tie_outline {
 	&:before {
-		content: $icon-elderly;
+	  content: $icon-account_tie_outline; 
 	}
-}
-.icon-chair_school {
+  }
+  .icon-volunteer_activism {
 	&:before {
-		content: $icon-chair_school;
+	  content: $icon-volunteer_activism; 
 	}
-}
-.icon-calendar_clock {
+  }
+  .icon-elderly {
 	&:before {
-		content: $icon-calendar_clock;
+	  content: $icon-elderly; 
 	}
-}
-.icon-account_tie {
+  }
+  .icon-chair_school {
 	&:before {
-		content: $icon-account_tie;
+	  content: $icon-chair_school; 
 	}
-}
-.icon-supervised_user_circle {
+  }
+  .icon-calendar_clock {
 	&:before {
-		content: $icon-supervised_user_circle;
+	  content: $icon-calendar_clock; 
 	}
-}
-.icon-home_heart {
+  }
+  .icon-account_tie {
 	&:before {
-		content: $icon-home_heart;
+	  content: $icon-account_tie; 
 	}
-}
-.icon-briefcase_check_outline {
+  }
+  .icon-supervised_user_circle {
 	&:before {
-		content: $icon-briefcase_check_outline;
+	  content: $icon-supervised_user_circle; 
 	}
-}
-.icon-human_handsup {
+  }
+  .icon-home_heart {
 	&:before {
-		content: $icon-human_handsup;
+	  content: $icon-home_heart; 
 	}
-}
-.icon-notebook_edit {
+  }
+  .icon-briefcase_check_outline {
 	&:before {
-		content: $icon-notebook_edit;
+	  content: $icon-briefcase_check_outline; 
 	}
-}
-.icon-account_child {
+  }
+  .icon-human_handsup {
 	&:before {
-		content: $icon-account_child;
+	  content: $icon-human_handsup; 
 	}
-}
-.icon-account_lock {
+  }
+  .icon-notebook_edit {
 	&:before {
-		content: $icon-account_lock;
+	  content: $icon-notebook_edit; 
 	}
-}
-.icon-wheelchair_pickup {
+  }
+  .icon-account_child {
 	&:before {
-		content: $icon-wheelchair_pickup;
+	  content: $icon-account_child; 
 	}
-}
-.icon-airport {
+  }
+  .icon-account_lock {
 	&:before {
-		content: $icon-airport;
+	  content: $icon-account_lock; 
 	}
-}
-.icon-weight_lifter {
+  }
+  .icon-wheelchair_pickup {
 	&:before {
-		content: $icon-weight_lifter;
+	  content: $icon-wheelchair_pickup; 
 	}
-}
-.icon-wheelchair_accessibility {
+  }
+  .icon-airport {
 	&:before {
-		content: $icon-wheelchair_accessibility;
+	  content: $icon-airport; 
 	}
-}
-.icon-healing1 {
+  }
+  .icon-weight_lifter {
 	&:before {
-		content: $icon-healing1;
+	  content: $icon-weight_lifter; 
 	}
-}
-.icon-needle {
+  }
+  .icon-wheelchair_accessibility {
 	&:before {
-		content: $icon-needle;
+	  content: $icon-wheelchair_accessibility; 
 	}
-}
-.icon-briefcase_account {
+  }
+  .icon-healing1 {
 	&:before {
-		content: $icon-briefcase_account;
+	  content: $icon-healing1; 
 	}
-}
-.icon-briefcase_account_outline {
+  }
+  .icon-needle {
 	&:before {
-		content: $icon-briefcase_account_outline;
+	  content: $icon-needle; 
 	}
-}
-.icon-person_search_outline {
+  }
+  .icon-briefcase_account {
 	&:before {
-		content: $icon-person_search_outline;
+	  content: $icon-briefcase_account; 
 	}
-}
-.icon-person_search {
+  }
+  .icon-briefcase_account_outline {
 	&:before {
-		content: $icon-person_search;
+	  content: $icon-briefcase_account_outline; 
 	}
-}
-.icon-phone_dial {
+  }
+  .icon-person_search_outline {
 	&:before {
-		content: $icon-phone_dial;
+	  content: $icon-person_search_outline; 
 	}
-}
-.icon-medical_bag {
+  }
+  .icon-person_search {
 	&:before {
-		content: $icon-medical_bag;
+	  content: $icon-person_search; 
 	}
-}
-.icon-car_emergency {
+  }
+  .icon-phone_dial {
 	&:before {
-		content: $icon-car_emergency;
+	  content: $icon-phone_dial; 
 	}
-}
-.icon-shield_lock {
+  }
+  .icon-medical_bag {
 	&:before {
-		content: $icon-shield_lock;
+	  content: $icon-medical_bag; 
 	}
-}
-.icon-office_building {
+  }
+  .icon-car_emergency {
 	&:before {
-		content: $icon-office_building;
+	  content: $icon-car_emergency; 
 	}
-}
-.icon-monitor_dashboard {
+  }
+  .icon-shield_lock {
 	&:before {
-		content: $icon-monitor_dashboard;
+	  content: $icon-shield_lock; 
 	}
-}
-.icon-email_newsletter {
+  }
+  .icon-office_building {
 	&:before {
-		content: $icon-email_newsletter;
+	  content: $icon-office_building; 
 	}
-}
-.icon-commnets_dots_fill {
+  }
+  .icon-monitor_dashboard {
 	&:before {
-		content: $icon-commnets_dots_fill;
+	  content: $icon-monitor_dashboard; 
 	}
-}
-.icon-comment_account {
+  }
+  .icon-email_newsletter {
 	&:before {
-		content: $icon-comment_account;
+	  content: $icon-email_newsletter; 
 	}
-}
-.icon-bookshelf {
+  }
+  .icon-commnets_dots_fill {
 	&:before {
-		content: $icon-bookshelf;
+	  content: $icon-commnets_dots_fill; 
 	}
-}
-.icon-finance_graph {
+  }
+  .icon-comment_account {
 	&:before {
-		content: $icon-finance_graph;
+	  content: $icon-comment_account; 
 	}
-}
-.icon-desk {
+  }
+  .icon-bookshelf {
 	&:before {
-		content: $icon-desk;
+	  content: $icon-bookshelf; 
 	}
-}
-.icon-database_lock_outline {
+  }
+  .icon-finance_graph {
 	&:before {
-		content: $icon-database_lock_outline;
+	  content: $icon-finance_graph; 
 	}
-}
-.icon-chair {
+  }
+  .icon-desk {
 	&:before {
-		content: $icon-chair;
+	  content: $icon-desk; 
 	}
-}
-.icon-account_question {
+  }
+  .icon-database_lock_outline {
 	&:before {
-		content: $icon-account_question;
+	  content: $icon-database_lock_outline; 
 	}
-}
-.icon-sports_basketball {
+  }
+  .icon-chair {
 	&:before {
-		content: $icon-sports_basketball;
+	  content: $icon-chair; 
 	}
-}
-.icon-text_box_plus {
+  }
+  .icon-account_question {
 	&:before {
-		content: $icon-text_box_plus;
+	  content: $icon-account_question; 
 	}
-}
-.icon-phone_log {
+  }
+  .icon-sports_basketball {
 	&:before {
-		content: $icon-phone_log;
+	  content: $icon-sports_basketball; 
 	}
-}
-.icon-newspaper_variant {
+  }
+  .icon-text_box_plus {
 	&:before {
-		content: $icon-newspaper_variant;
+	  content: $icon-text_box_plus; 
 	}
-}
-.icon-newspaper_variant_outline {
+  }
+  .icon-phone_log {
 	&:before {
-		content: $icon-newspaper_variant_outline;
+	  content: $icon-phone_log; 
 	}
-}
-.icon-link_variant {
+  }
+  .icon-newspaper_variant {
 	&:before {
-		content: $icon-link_variant;
+	  content: $icon-newspaper_variant; 
 	}
-}
-.icon-link_variant_plus {
+  }
+  .icon-newspaper_variant_outline {
 	&:before {
-		content: $icon-link_variant_plus;
+	  content: $icon-newspaper_variant_outline; 
 	}
-}
-.icon-event_date {
+  }
+  .icon-link_variant {
 	&:before {
-		content: $icon-event_date;
+	  content: $icon-link_variant; 
 	}
-}
-.icon-dock_right {
+  }
+  .icon-link_variant_plus {
 	&:before {
-		content: $icon-dock_right;
+	  content: $icon-link_variant_plus; 
 	}
-}
-.icon-comment_text_outline {
+  }
+  .icon-event_date {
 	&:before {
-		content: $icon-comment_text_outline;
+	  content: $icon-event_date; 
 	}
-}
-.icon-cloud_search {
+  }
+  .icon-dock_right {
 	&:before {
-		content: $icon-cloud_search;
+	  content: $icon-dock_right; 
 	}
-}
-.icon-business {
+  }
+  .icon-comment_text_outline {
 	&:before {
-		content: $icon-business;
+	  content: $icon-comment_text_outline; 
 	}
-}
-.icon-bullhorn {
+  }
+  .icon-cloud_search {
 	&:before {
-		content: $icon-bullhorn;
+	  content: $icon-cloud_search; 
 	}
-}
-.icon-emoticon_sick_outline {
+  }
+  .icon-business {
 	&:before {
-		content: $icon-emoticon_sick_outline;
+	  content: $icon-business; 
 	}
-}
-.icon-emoticon_sick {
+  }
+  .icon-bullhorn {
 	&:before {
-		content: $icon-emoticon_sick;
+	  content: $icon-bullhorn; 
 	}
-}
-.icon-cash {
+  }
+  .icon-emoticon_sick_outline {
 	&:before {
-		content: $icon-cash;
+	  content: $icon-emoticon_sick_outline; 
 	}
-}
-.icon-arrow_expand_right {
+  }
+  .icon-emoticon_sick {
 	&:before {
-		content: $icon-arrow_expand_right;
+	  content: $icon-emoticon_sick; 
 	}
-}
-.icon-history_toggle_off {
+  }
+  .icon-cash {
 	&:before {
-		content: $icon-history_toggle_off;
+	  content: $icon-cash; 
 	}
-}
-.icon-file_download {
+  }
+  .icon-arrow_expand_right {
 	&:before {
-		content: $icon-file_download;
+	  content: $icon-arrow_expand_right; 
 	}
-}
-.icon-get_app {
+  }
+  .icon-history_toggle_off {
 	&:before {
-		content: $icon-get_app;
+	  content: $icon-history_toggle_off; 
 	}
-}
-.icon-d_rotation {
+  }
+  .icon-file_download {
 	&:before {
-		content: $icon-d_rotation;
+	  content: $icon-file_download; 
 	}
-}
-.icon-ac_unit {
+  }
+  .icon-get_app {
 	&:before {
-		content: $icon-ac_unit;
+	  content: $icon-get_app; 
 	}
-}
-.icon-alarm {
+  }
+  .icon-d_rotation {
 	&:before {
-		content: $icon-alarm;
+	  content: $icon-d_rotation; 
 	}
-}
-.icon-access_alarms {
+  }
+  .icon-ac_unit {
 	&:before {
-		content: $icon-access_alarms;
+	  content: $icon-ac_unit; 
 	}
-}
-.icon-schedule {
+  }
+  .icon-alarm {
 	&:before {
-		content: $icon-schedule;
+	  content: $icon-alarm; 
 	}
-}
-.icon-accessibility {
+  }
+  .icon-access_alarms {
 	&:before {
-		content: $icon-accessibility;
+	  content: $icon-access_alarms; 
 	}
-}
-.icon-accessible {
+  }
+  .icon-schedule {
 	&:before {
-		content: $icon-accessible;
+	  content: $icon-schedule; 
 	}
-}
-.icon-account_balance {
+  }
+  .icon-accessibility {
 	&:before {
-		content: $icon-account_balance;
+	  content: $icon-accessibility; 
 	}
-}
-.icon-account_balance_wallet {
+  }
+  .icon-accessible {
 	&:before {
-		content: $icon-account_balance_wallet;
+	  content: $icon-accessible; 
 	}
-}
-.icon-account_box {
+  }
+  .icon-account_balance {
 	&:before {
-		content: $icon-account_box;
+	  content: $icon-account_balance; 
 	}
-}
-.icon-account_circle {
+  }
+  .icon-account_balance_wallet {
 	&:before {
-		content: $icon-account_circle;
+	  content: $icon-account_balance_wallet; 
 	}
-}
-.icon-adb {
+  }
+  .icon-account_box {
 	&:before {
-		content: $icon-adb;
+	  content: $icon-account_box; 
 	}
-}
-.icon-add {
+  }
+  .icon-account_circle {
 	&:before {
-		content: $icon-add;
+	  content: $icon-account_circle; 
 	}
-}
-.icon-add_a_photo {
+  }
+  .icon-adb {
 	&:before {
-		content: $icon-add_a_photo;
+	  content: $icon-adb; 
 	}
-}
-.icon-alarm_add {
+  }
+  .icon-add {
 	&:before {
-		content: $icon-alarm_add;
+	  content: $icon-add; 
 	}
-}
-.icon-add_alert {
+  }
+  .icon-add_a_photo {
 	&:before {
-		content: $icon-add_alert;
+	  content: $icon-add_a_photo; 
 	}
-}
-.icon-add_box {
+  }
+  .icon-alarm_add {
 	&:before {
-		content: $icon-add_box;
+	  content: $icon-alarm_add; 
 	}
-}
-.icon-add_circle {
+  }
+  .icon-add_alert {
 	&:before {
-		content: $icon-add_circle;
+	  content: $icon-add_alert; 
 	}
-}
-.icon-add_circle_outline {
+  }
+  .icon-add_box {
 	&:before {
-		content: $icon-add_circle_outline;
+	  content: $icon-add_box; 
 	}
-}
-.icon-add_location {
+  }
+  .icon-add_circle {
 	&:before {
-		content: $icon-add_location;
+	  content: $icon-add_circle; 
 	}
-}
-.icon-add_shopping_cart {
+  }
+  .icon-add_circle_outline {
 	&:before {
-		content: $icon-add_shopping_cart;
+	  content: $icon-add_circle_outline; 
 	}
-}
-.icon-queue {
+  }
+  .icon-add_location {
 	&:before {
-		content: $icon-queue;
+	  content: $icon-add_location; 
 	}
-}
-.icon-add_to_queue {
+  }
+  .icon-add_shopping_cart {
 	&:before {
-		content: $icon-add_to_queue;
+	  content: $icon-add_shopping_cart; 
 	}
-}
-.icon-adjust {
+  }
+  .icon-queue {
 	&:before {
-		content: $icon-adjust;
+	  content: $icon-queue; 
 	}
-}
-.icon-airline_seat_flat {
+  }
+  .icon-add_to_queue {
 	&:before {
-		content: $icon-airline_seat_flat;
+	  content: $icon-add_to_queue; 
 	}
-}
-.icon-airline_seat_flat_angled {
+  }
+  .icon-adjust {
 	&:before {
-		content: $icon-airline_seat_flat_angled;
+	  content: $icon-adjust; 
 	}
-}
-.icon-airline_seat_individual_suite {
+  }
+  .icon-airline_seat_flat {
 	&:before {
-		content: $icon-airline_seat_individual_suite;
+	  content: $icon-airline_seat_flat; 
 	}
-}
-.icon-airline_seat_legroom_extra {
+  }
+  .icon-airline_seat_flat_angled {
 	&:before {
-		content: $icon-airline_seat_legroom_extra;
+	  content: $icon-airline_seat_flat_angled; 
 	}
-}
-.icon-airline_seat_legroom_normal {
+  }
+  .icon-airline_seat_individual_suite {
 	&:before {
-		content: $icon-airline_seat_legroom_normal;
+	  content: $icon-airline_seat_individual_suite; 
 	}
-}
-.icon-airline_seat_legroom_reduced {
+  }
+  .icon-airline_seat_legroom_extra {
 	&:before {
-		content: $icon-airline_seat_legroom_reduced;
+	  content: $icon-airline_seat_legroom_extra; 
 	}
-}
-.icon-airline_seat_recline_extra {
+  }
+  .icon-airline_seat_legroom_normal {
 	&:before {
-		content: $icon-airline_seat_recline_extra;
+	  content: $icon-airline_seat_legroom_normal; 
 	}
-}
-.icon-airline_seat_recline_normal {
+  }
+  .icon-airline_seat_legroom_reduced {
 	&:before {
-		content: $icon-airline_seat_recline_normal;
+	  content: $icon-airline_seat_legroom_reduced; 
 	}
-}
-.icon-flight {
+  }
+  .icon-airline_seat_recline_extra {
 	&:before {
-		content: $icon-flight;
+	  content: $icon-airline_seat_recline_extra; 
 	}
-}
-.icon-airplanemode_inactive {
+  }
+  .icon-airline_seat_recline_normal {
 	&:before {
-		content: $icon-airplanemode_inactive;
+	  content: $icon-airline_seat_recline_normal; 
 	}
-}
-.icon-airplay {
+  }
+  .icon-flight {
 	&:before {
-		content: $icon-airplay;
+	  content: $icon-flight; 
 	}
-}
-.icon-airport_shuttle {
+  }
+  .icon-airplanemode_inactive {
 	&:before {
-		content: $icon-airport_shuttle;
+	  content: $icon-airplanemode_inactive; 
 	}
-}
-.icon-alarm_off {
+  }
+  .icon-airplay {
 	&:before {
-		content: $icon-alarm_off;
+	  content: $icon-airplay; 
 	}
-}
-.icon-alarm_on {
+  }
+  .icon-airport_shuttle {
 	&:before {
-		content: $icon-alarm_on;
+	  content: $icon-airport_shuttle; 
 	}
-}
-.icon-album {
+  }
+  .icon-alarm_off {
 	&:before {
-		content: $icon-album;
+	  content: $icon-alarm_off; 
 	}
-}
-.icon-all_inclusive {
+  }
+  .icon-alarm_on {
 	&:before {
-		content: $icon-all_inclusive;
+	  content: $icon-alarm_on; 
 	}
-}
-.icon-all_out {
+  }
+  .icon-album {
 	&:before {
-		content: $icon-all_out;
+	  content: $icon-album; 
 	}
-}
-.icon-android {
+  }
+  .icon-all_inclusive {
 	&:before {
-		content: $icon-android;
+	  content: $icon-all_inclusive; 
 	}
-}
-.icon-announcement {
+  }
+  .icon-all_out {
 	&:before {
-		content: $icon-announcement;
+	  content: $icon-all_out; 
 	}
-}
-.icon-apps {
+  }
+  .icon-android {
 	&:before {
-		content: $icon-apps;
+	  content: $icon-android; 
 	}
-}
-.icon-archive {
+  }
+  .icon-announcement {
 	&:before {
-		content: $icon-archive;
+	  content: $icon-announcement; 
 	}
-}
-.icon-arrow_back {
+  }
+  .icon-apps {
 	&:before {
-		content: $icon-arrow_back;
+	  content: $icon-apps; 
 	}
-}
-.icon-arrow_downward {
+  }
+  .icon-archive {
 	&:before {
-		content: $icon-arrow_downward;
+	  content: $icon-archive; 
 	}
-}
-.icon-arrow_drop_down {
+  }
+  .icon-arrow_back {
 	&:before {
-		content: $icon-arrow_drop_down;
+	  content: $icon-arrow_back; 
 	}
-}
-.icon-arrow_drop_down_circle {
+  }
+  .icon-arrow_downward {
 	&:before {
-		content: $icon-arrow_drop_down_circle;
+	  content: $icon-arrow_downward; 
 	}
-}
-.icon-arrow_drop_up {
+  }
+  .icon-arrow_drop_down {
 	&:before {
-		content: $icon-arrow_drop_up;
+	  content: $icon-arrow_drop_down; 
 	}
-}
-.icon-arrow_forward {
+  }
+  .icon-arrow_drop_down_circle {
 	&:before {
-		content: $icon-arrow_forward;
+	  content: $icon-arrow_drop_down_circle; 
 	}
-}
-.icon-arrow_upward {
+  }
+  .icon-arrow_drop_up {
 	&:before {
-		content: $icon-arrow_upward;
+	  content: $icon-arrow_drop_up; 
 	}
-}
-.icon-art_track {
+  }
+  .icon-arrow_forward {
 	&:before {
-		content: $icon-art_track;
+	  content: $icon-arrow_forward; 
 	}
-}
-.icon-aspect_ratio {
+  }
+  .icon-arrow_upward {
 	&:before {
-		content: $icon-aspect_ratio;
+	  content: $icon-arrow_upward; 
 	}
-}
-.icon-poll {
+  }
+  .icon-art_track {
 	&:before {
-		content: $icon-poll;
+	  content: $icon-art_track; 
 	}
-}
-.icon-assignment {
+  }
+  .icon-aspect_ratio {
 	&:before {
-		content: $icon-assignment;
+	  content: $icon-aspect_ratio; 
 	}
-}
-.icon-assignment_ind {
+  }
+  .icon-poll {
 	&:before {
-		content: $icon-assignment_ind;
+	  content: $icon-poll; 
 	}
-}
-.icon-assignment_late {
+  }
+  .icon-assignment {
 	&:before {
-		content: $icon-assignment_late;
+	  content: $icon-assignment; 
 	}
-}
-.icon-assignment_return {
+  }
+  .icon-assignment_ind {
 	&:before {
-		content: $icon-assignment_return;
+	  content: $icon-assignment_ind; 
 	}
-}
-.icon-assignment_returned {
+  }
+  .icon-assignment_late {
 	&:before {
-		content: $icon-assignment_returned;
+	  content: $icon-assignment_late; 
 	}
-}
-.icon-assignment_turned_in {
+  }
+  .icon-assignment_return {
 	&:before {
-		content: $icon-assignment_turned_in;
+	  content: $icon-assignment_return; 
 	}
-}
-.icon-assistant {
+  }
+  .icon-assignment_returned {
 	&:before {
-		content: $icon-assistant;
+	  content: $icon-assignment_returned; 
 	}
-}
-.icon-flag {
+  }
+  .icon-assignment_turned_in {
 	&:before {
-		content: $icon-flag;
+	  content: $icon-assignment_turned_in; 
 	}
-}
-.icon-attach_file {
+  }
+  .icon-assistant {
 	&:before {
-		content: $icon-attach_file;
+	  content: $icon-assistant; 
 	}
-}
-.icon-attach_money {
+  }
+  .icon-flag {
 	&:before {
-		content: $icon-attach_money;
+	  content: $icon-flag; 
 	}
-}
-.icon-attachment {
+  }
+  .icon-attach_file {
 	&:before {
-		content: $icon-attachment;
+	  content: $icon-attach_file; 
 	}
-}
-.icon-audiotrack {
+  }
+  .icon-attach_money {
 	&:before {
-		content: $icon-audiotrack;
+	  content: $icon-attach_money; 
 	}
-}
-.icon-autorenew {
+  }
+  .icon-attachment {
 	&:before {
-		content: $icon-autorenew;
+	  content: $icon-attachment; 
 	}
-}
-.icon-av_timer {
+  }
+  .icon-audiotrack {
 	&:before {
-		content: $icon-av_timer;
+	  content: $icon-audiotrack; 
 	}
-}
-.icon-backspace {
+  }
+  .icon-autorenew {
 	&:before {
-		content: $icon-backspace;
+	  content: $icon-autorenew; 
 	}
-}
-.icon-cloud_upload {
+  }
+  .icon-av_timer {
 	&:before {
-		content: $icon-cloud_upload;
+	  content: $icon-av_timer; 
 	}
-}
-.icon-battery_alert {
+  }
+  .icon-backspace {
 	&:before {
-		content: $icon-battery_alert;
+	  content: $icon-backspace; 
 	}
-}
-.icon-battery_charging_full {
+  }
+  .icon-cloud_upload {
 	&:before {
-		content: $icon-battery_charging_full;
+	  content: $icon-cloud_upload; 
 	}
-}
-.icon-battery_std {
+  }
+  .icon-battery_alert {
 	&:before {
-		content: $icon-battery_std;
+	  content: $icon-battery_alert; 
 	}
-}
-.icon-battery_unknown {
+  }
+  .icon-battery_charging_full {
 	&:before {
-		content: $icon-battery_unknown;
+	  content: $icon-battery_charging_full; 
 	}
-}
-.icon-beach_access {
+  }
+  .icon-battery_std {
 	&:before {
-		content: $icon-beach_access;
+	  content: $icon-battery_std; 
 	}
-}
-.icon-beenhere {
+  }
+  .icon-battery_unknown {
 	&:before {
-		content: $icon-beenhere;
+	  content: $icon-battery_unknown; 
 	}
-}
-.icon-block {
+  }
+  .icon-beach_access {
 	&:before {
-		content: $icon-block;
+	  content: $icon-beach_access; 
 	}
-}
-.icon-bluetooth {
+  }
+  .icon-beenhere {
 	&:before {
-		content: $icon-bluetooth;
+	  content: $icon-beenhere; 
 	}
-}
-.icon-bluetooth_searching {
+  }
+  .icon-block {
 	&:before {
-		content: $icon-bluetooth_searching;
+	  content: $icon-block; 
 	}
-}
-.icon-bluetooth_connected {
+  }
+  .icon-bluetooth {
 	&:before {
-		content: $icon-bluetooth_connected;
+	  content: $icon-bluetooth; 
 	}
-}
-.icon-bluetooth_disabled {
+  }
+  .icon-bluetooth_searching {
 	&:before {
-		content: $icon-bluetooth_disabled;
+	  content: $icon-bluetooth_searching; 
 	}
-}
-.icon-blur_circular {
+  }
+  .icon-bluetooth_connected {
 	&:before {
-		content: $icon-blur_circular;
+	  content: $icon-bluetooth_connected; 
 	}
-}
-.icon-blur_linear {
+  }
+  .icon-bluetooth_disabled {
 	&:before {
-		content: $icon-blur_linear;
+	  content: $icon-bluetooth_disabled; 
 	}
-}
-.icon-blur_off {
+  }
+  .icon-blur_circular {
 	&:before {
-		content: $icon-blur_off;
+	  content: $icon-blur_circular; 
 	}
-}
-.icon-blur_on {
+  }
+  .icon-blur_linear {
 	&:before {
-		content: $icon-blur_on;
+	  content: $icon-blur_linear; 
 	}
-}
-.icon-class {
+  }
+  .icon-blur_off {
 	&:before {
-		content: $icon-class;
+	  content: $icon-blur_off; 
 	}
-}
-.icon-turned_in {
+  }
+  .icon-blur_on {
 	&:before {
-		content: $icon-turned_in;
+	  content: $icon-blur_on; 
 	}
-}
-.icon-turned_in_not {
+  }
+  .icon-class {
 	&:before {
-		content: $icon-turned_in_not;
+	  content: $icon-class; 
 	}
-}
-.icon-border_all {
+  }
+  .icon-turned_in {
 	&:before {
-		content: $icon-border_all;
+	  content: $icon-turned_in; 
 	}
-}
-.icon-border_bottom {
+  }
+  .icon-turned_in_not {
 	&:before {
-		content: $icon-border_bottom;
+	  content: $icon-turned_in_not; 
 	}
-}
-.icon-border_clear {
+  }
+  .icon-border_all {
 	&:before {
-		content: $icon-border_clear;
+	  content: $icon-border_all; 
 	}
-}
-.icon-border_color {
+  }
+  .icon-border_bottom {
 	&:before {
-		content: $icon-border_color;
+	  content: $icon-border_bottom; 
 	}
-}
-.icon-border_horizontal {
+  }
+  .icon-border_clear {
 	&:before {
-		content: $icon-border_horizontal;
+	  content: $icon-border_clear; 
 	}
-}
-.icon-border_inner {
+  }
+  .icon-border_color {
 	&:before {
-		content: $icon-border_inner;
+	  content: $icon-border_color; 
 	}
-}
-.icon-border_left {
+  }
+  .icon-border_horizontal {
 	&:before {
-		content: $icon-border_left;
+	  content: $icon-border_horizontal; 
 	}
-}
-.icon-border_outer {
+  }
+  .icon-border_inner {
 	&:before {
-		content: $icon-border_outer;
+	  content: $icon-border_inner; 
 	}
-}
-.icon-border_right {
+  }
+  .icon-border_left {
 	&:before {
-		content: $icon-border_right;
+	  content: $icon-border_left; 
 	}
-}
-.icon-border_style {
+  }
+  .icon-border_outer {
 	&:before {
-		content: $icon-border_style;
+	  content: $icon-border_outer; 
 	}
-}
-.icon-border_top {
+  }
+  .icon-border_right {
 	&:before {
-		content: $icon-border_top;
+	  content: $icon-border_right; 
 	}
-}
-.icon-border_vertical {
+  }
+  .icon-border_style {
 	&:before {
-		content: $icon-border_vertical;
+	  content: $icon-border_style; 
 	}
-}
-.icon-branding_watermark {
+  }
+  .icon-border_top {
 	&:before {
-		content: $icon-branding_watermark;
+	  content: $icon-border_top; 
 	}
-}
-.icon-brightness_1 {
+  }
+  .icon-border_vertical {
 	&:before {
-		content: $icon-brightness_1;
+	  content: $icon-border_vertical; 
 	}
-}
-.icon-brightness_2 {
+  }
+  .icon-branding_watermark {
 	&:before {
-		content: $icon-brightness_2;
+	  content: $icon-branding_watermark; 
 	}
-}
-.icon-brightness_3 {
+  }
+  .icon-brightness_1 {
 	&:before {
-		content: $icon-brightness_3;
+	  content: $icon-brightness_1; 
 	}
-}
-.icon-brightness_4 {
+  }
+  .icon-brightness_2 {
 	&:before {
-		content: $icon-brightness_4;
+	  content: $icon-brightness_2; 
 	}
-}
-.icon-brightness_low {
+  }
+  .icon-brightness_3 {
 	&:before {
-		content: $icon-brightness_low;
+	  content: $icon-brightness_3; 
 	}
-}
-.icon-brightness_medium {
+  }
+  .icon-brightness_4 {
 	&:before {
-		content: $icon-brightness_medium;
+	  content: $icon-brightness_4; 
 	}
-}
-.icon-brightness_high {
+  }
+  .icon-brightness_low {
 	&:before {
-		content: $icon-brightness_high;
+	  content: $icon-brightness_low; 
 	}
-}
-.icon-brightness_auto {
+  }
+  .icon-brightness_medium {
 	&:before {
-		content: $icon-brightness_auto;
+	  content: $icon-brightness_medium; 
 	}
-}
-.icon-broken_image {
+  }
+  .icon-brightness_high {
 	&:before {
-		content: $icon-broken_image;
+	  content: $icon-brightness_high; 
 	}
-}
-.icon-brush {
+  }
+  .icon-brightness_auto {
 	&:before {
-		content: $icon-brush;
+	  content: $icon-brightness_auto; 
 	}
-}
-.icon-bubble_chart {
+  }
+  .icon-broken_image {
 	&:before {
-		content: $icon-bubble_chart;
+	  content: $icon-broken_image; 
 	}
-}
-.icon-bug_report {
+  }
+  .icon-brush {
 	&:before {
-		content: $icon-bug_report;
+	  content: $icon-brush; 
 	}
-}
-.icon-wrench {
+  }
+  .icon-bubble_chart {
 	&:before {
-		content: $icon-wrench;
+	  content: $icon-bubble_chart; 
 	}
-}
-.icon-burst_mode {
+  }
+  .icon-bug_report {
 	&:before {
-		content: $icon-burst_mode;
+	  content: $icon-bug_report; 
 	}
-}
-.icon-domain {
+  }
+  .icon-wrench {
 	&:before {
-		content: $icon-domain;
+	  content: $icon-wrench; 
 	}
-}
-.icon-business_center {
+  }
+  .icon-burst_mode {
 	&:before {
-		content: $icon-business_center;
+	  content: $icon-burst_mode; 
 	}
-}
-.icon-cached {
+  }
+  .icon-domain {
 	&:before {
-		content: $icon-cached;
+	  content: $icon-domain; 
 	}
-}
-.icon-cake {
+  }
+  .icon-business_center {
 	&:before {
-		content: $icon-cake;
+	  content: $icon-business_center; 
 	}
-}
-.icon-phone {
+  }
+  .icon-cached {
 	&:before {
-		content: $icon-phone;
+	  content: $icon-cached; 
 	}
-}
-.icon-call_end {
+  }
+  .icon-cake {
 	&:before {
-		content: $icon-call_end;
+	  content: $icon-cake; 
 	}
-}
-.icon-call_made {
+  }
+  .icon-phone {
 	&:before {
-		content: $icon-call_made;
+	  content: $icon-phone; 
 	}
-}
-.icon-merge_type {
+  }
+  .icon-call_end {
 	&:before {
-		content: $icon-merge_type;
+	  content: $icon-call_end; 
 	}
-}
-.icon-call_missed {
+  }
+  .icon-call_made {
 	&:before {
-		content: $icon-call_missed;
+	  content: $icon-call_made; 
 	}
-}
-.icon-call_missed_outgoing {
+  }
+  .icon-merge_type {
 	&:before {
-		content: $icon-call_missed_outgoing;
+	  content: $icon-merge_type; 
 	}
-}
-.icon-call_received {
+  }
+  .icon-call_missed {
 	&:before {
-		content: $icon-call_received;
+	  content: $icon-call_missed; 
 	}
-}
-.icon-call_split {
+  }
+  .icon-call_missed_outgoing {
 	&:before {
-		content: $icon-call_split;
+	  content: $icon-call_missed_outgoing; 
 	}
-}
-.icon-call_to_action {
+  }
+  .icon-call_received {
 	&:before {
-		content: $icon-call_to_action;
+	  content: $icon-call_received; 
 	}
-}
-.icon-camera {
+  }
+  .icon-call_split {
 	&:before {
-		content: $icon-camera;
+	  content: $icon-call_split; 
 	}
-}
-.icon-photo_camera {
+  }
+  .icon-call_to_action {
 	&:before {
-		content: $icon-photo_camera;
+	  content: $icon-call_to_action; 
 	}
-}
-.icon-camera_enhance {
+  }
+  .icon-camera {
 	&:before {
-		content: $icon-camera_enhance;
+	  content: $icon-camera; 
 	}
-}
-.icon-camera_front {
+  }
+  .icon-photo_camera {
 	&:before {
-		content: $icon-camera_front;
+	  content: $icon-photo_camera; 
 	}
-}
-.icon-camera_rear {
+  }
+  .icon-camera_enhance {
 	&:before {
-		content: $icon-camera_rear;
+	  content: $icon-camera_enhance; 
 	}
-}
-.icon-camera_roll {
+  }
+  .icon-camera_front {
 	&:before {
-		content: $icon-camera_roll;
+	  content: $icon-camera_front; 
 	}
-}
-.icon-cancel {
+  }
+  .icon-camera_rear {
 	&:before {
-		content: $icon-cancel;
+	  content: $icon-camera_rear; 
 	}
-}
-.icon-redeem {
+  }
+  .icon-camera_roll {
 	&:before {
-		content: $icon-redeem;
+	  content: $icon-camera_roll; 
 	}
-}
-.icon-card_membership {
+  }
+  .icon-cancel {
 	&:before {
-		content: $icon-card_membership;
+	  content: $icon-cancel; 
 	}
-}
-.icon-card_travel {
+  }
+  .icon-redeem {
 	&:before {
-		content: $icon-card_travel;
+	  content: $icon-redeem; 
 	}
-}
-.icon-casino {
+  }
+  .icon-card_membership {
 	&:before {
-		content: $icon-casino;
+	  content: $icon-card_membership; 
 	}
-}
-.icon-cast {
+  }
+  .icon-card_travel {
 	&:before {
-		content: $icon-cast;
+	  content: $icon-card_travel; 
 	}
-}
-.icon-cast_connected {
+  }
+  .icon-casino {
 	&:before {
-		content: $icon-cast_connected;
+	  content: $icon-casino; 
 	}
-}
-.icon-center_focus_strong {
+  }
+  .icon-cast {
 	&:before {
-		content: $icon-center_focus_strong;
+	  content: $icon-cast; 
 	}
-}
-.icon-center_focus_weak {
+  }
+  .icon-cast_connected {
 	&:before {
-		content: $icon-center_focus_weak;
+	  content: $icon-cast_connected; 
 	}
-}
-.icon-change_history {
+  }
+  .icon-center_focus_strong {
 	&:before {
-		content: $icon-change_history;
+	  content: $icon-center_focus_strong; 
 	}
-}
-.icon-chat {
+  }
+  .icon-center_focus_weak {
 	&:before {
-		content: $icon-chat;
+	  content: $icon-center_focus_weak; 
 	}
-}
-.icon-chat_bubble {
+  }
+  .icon-change_history {
 	&:before {
-		content: $icon-chat_bubble;
+	  content: $icon-change_history; 
 	}
-}
-.icon-chat_bubble_outline {
+  }
+  .icon-chat {
 	&:before {
-		content: $icon-chat_bubble_outline;
+	  content: $icon-chat; 
 	}
-}
-.icon-check {
+  }
+  .icon-chat_bubble {
 	&:before {
-		content: $icon-check;
+	  content: $icon-chat_bubble; 
 	}
-}
-.icon-check_box {
+  }
+  .icon-chat_bubble_outline {
 	&:before {
-		content: $icon-check_box;
+	  content: $icon-chat_bubble_outline; 
 	}
-}
-.icon-check_box_outline_blank {
+  }
+  .icon-check {
 	&:before {
-		content: $icon-check_box_outline_blank;
+	  content: $icon-check; 
 	}
-}
-.icon-check_circle {
+  }
+  .icon-check_box {
 	&:before {
-		content: $icon-check_circle;
+	  content: $icon-check_box; 
 	}
-}
-.icon-navigate_before {
+  }
+  .icon-check_box_outline_blank {
 	&:before {
-		content: $icon-navigate_before;
+	  content: $icon-check_box_outline_blank; 
 	}
-}
-.icon-navigate_next {
+  }
+  .icon-check_circle {
 	&:before {
-		content: $icon-navigate_next;
+	  content: $icon-check_circle; 
 	}
-}
-.icon-child_care {
+  }
+  .icon-navigate_before {
 	&:before {
-		content: $icon-child_care;
+	  content: $icon-navigate_before; 
 	}
-}
-.icon-child_friendly {
+  }
+  .icon-navigate_next {
 	&:before {
-		content: $icon-child_friendly;
+	  content: $icon-navigate_next; 
 	}
-}
-.icon-chrome_reader_mode {
+  }
+  .icon-child_care {
 	&:before {
-		content: $icon-chrome_reader_mode;
+	  content: $icon-child_care; 
 	}
-}
-.icon-close {
+  }
+  .icon-child_friendly {
 	&:before {
-		content: $icon-close;
+	  content: $icon-child_friendly; 
 	}
-}
-.icon-clear_all {
+  }
+  .icon-chrome_reader_mode {
 	&:before {
-		content: $icon-clear_all;
+	  content: $icon-chrome_reader_mode; 
 	}
-}
-.icon-closed_caption {
+  }
+  .icon-close {
 	&:before {
-		content: $icon-closed_caption;
+	  content: $icon-close; 
 	}
-}
-.icon-wb_cloudy {
+  }
+  .icon-clear_all {
 	&:before {
-		content: $icon-wb_cloudy;
+	  content: $icon-clear_all; 
 	}
-}
-.icon-cloud_circle {
+  }
+  .icon-closed_caption {
 	&:before {
-		content: $icon-cloud_circle;
+	  content: $icon-closed_caption; 
 	}
-}
-.icon-cloud_done {
+  }
+  .icon-wb_cloudy {
 	&:before {
-		content: $icon-cloud_done;
+	  content: $icon-wb_cloudy; 
 	}
-}
-.icon-cloud_download {
+  }
+  .icon-cloud_circle {
 	&:before {
-		content: $icon-cloud_download;
+	  content: $icon-cloud_circle; 
 	}
-}
-.icon-cloud_off {
+  }
+  .icon-cloud_done {
 	&:before {
-		content: $icon-cloud_off;
+	  content: $icon-cloud_done; 
 	}
-}
-.icon-cloud_queue {
+  }
+  .icon-cloud_download {
 	&:before {
-		content: $icon-cloud_queue;
+	  content: $icon-cloud_download; 
 	}
-}
-.icon-code {
+  }
+  .icon-cloud_off {
 	&:before {
-		content: $icon-code;
+	  content: $icon-cloud_off; 
 	}
-}
-.icon-photo_library {
+  }
+  .icon-cloud_queue {
 	&:before {
-		content: $icon-photo_library;
+	  content: $icon-cloud_queue; 
 	}
-}
-.icon-collections_bookmark {
+  }
+  .icon-code {
 	&:before {
-		content: $icon-collections_bookmark;
+	  content: $icon-code; 
 	}
-}
-.icon-palette {
+  }
+  .icon-photo_library {
 	&:before {
-		content: $icon-palette;
+	  content: $icon-photo_library; 
 	}
-}
-.icon-colorize {
+  }
+  .icon-collections_bookmark {
 	&:before {
-		content: $icon-colorize;
+	  content: $icon-collections_bookmark; 
 	}
-}
-.icon-comment {
+  }
+  .icon-palette {
 	&:before {
-		content: $icon-comment;
+	  content: $icon-palette; 
 	}
-}
-.icon-compare {
+  }
+  .icon-colorize {
 	&:before {
-		content: $icon-compare;
+	  content: $icon-colorize; 
 	}
-}
-.icon-compare_arrows {
+  }
+  .icon-comment {
 	&:before {
-		content: $icon-compare_arrows;
+	  content: $icon-comment; 
 	}
-}
-.icon-laptop {
+  }
+  .icon-compare {
 	&:before {
-		content: $icon-laptop;
+	  content: $icon-compare; 
 	}
-}
-.icon-confirmation_number {
+  }
+  .icon-compare_arrows {
 	&:before {
-		content: $icon-confirmation_number;
+	  content: $icon-compare_arrows; 
 	}
-}
-.icon-contact_mail {
+  }
+  .icon-laptop {
 	&:before {
-		content: $icon-contact_mail;
+	  content: $icon-laptop; 
 	}
-}
-.icon-contact_phone {
+  }
+  .icon-confirmation_number {
 	&:before {
-		content: $icon-contact_phone;
+	  content: $icon-confirmation_number; 
 	}
-}
-.icon-contacts {
+  }
+  .icon-contact_mail {
 	&:before {
-		content: $icon-contacts;
+	  content: $icon-contact_mail; 
 	}
-}
-.icon-content_copy {
+  }
+  .icon-contact_phone {
 	&:before {
-		content: $icon-content_copy;
+	  content: $icon-contact_phone; 
 	}
-}
-.icon-content_cut {
+  }
+  .icon-contacts {
 	&:before {
-		content: $icon-content_cut;
+	  content: $icon-contacts; 
 	}
-}
-.icon-content_paste {
+  }
+  .icon-content_copy {
 	&:before {
-		content: $icon-content_paste;
+	  content: $icon-content_copy; 
 	}
-}
-.icon-control_point_duplicate {
+  }
+  .icon-content_cut {
 	&:before {
-		content: $icon-control_point_duplicate;
+	  content: $icon-content_cut; 
 	}
-}
-.icon-copyright {
+  }
+  .icon-content_paste {
 	&:before {
-		content: $icon-copyright;
+	  content: $icon-content_paste; 
 	}
-}
-.icon-mode_edit {
+  }
+  .icon-control_point_duplicate {
 	&:before {
-		content: $icon-mode_edit;
+	  content: $icon-control_point_duplicate; 
 	}
-}
-.icon-create_new_folder {
+  }
+  .icon-copyright {
 	&:before {
-		content: $icon-create_new_folder;
+	  content: $icon-copyright; 
 	}
-}
-.icon-payment {
+  }
+  .icon-mode_edit {
 	&:before {
-		content: $icon-payment;
+	  content: $icon-mode_edit; 
 	}
-}
-.icon-crop {
+  }
+  .icon-create_new_folder {
 	&:before {
-		content: $icon-crop;
+	  content: $icon-create_new_folder; 
 	}
-}
-.icon-crop_16_9 {
+  }
+  .icon-payment {
 	&:before {
-		content: $icon-crop_16_9;
+	  content: $icon-payment; 
 	}
-}
-.icon-crop_3_2 {
+  }
+  .icon-crop {
 	&:before {
-		content: $icon-crop_3_2;
+	  content: $icon-crop; 
 	}
-}
-.icon-crop_landscape {
+  }
+  .icon-crop_16_9 {
 	&:before {
-		content: $icon-crop_landscape;
+	  content: $icon-crop_16_9; 
 	}
-}
-.icon-crop_7_5 {
+  }
+  .icon-crop_3_2 {
 	&:before {
-		content: $icon-crop_7_5;
+	  content: $icon-crop_3_2; 
 	}
-}
-.icon-crop_din {
+  }
+  .icon-crop_landscape {
 	&:before {
-		content: $icon-crop_din;
+	  content: $icon-crop_landscape; 
 	}
-}
-.icon-crop_free {
+  }
+  .icon-crop_7_5 {
 	&:before {
-		content: $icon-crop_free;
+	  content: $icon-crop_7_5; 
 	}
-}
-.icon-crop_original {
+  }
+  .icon-crop_din {
 	&:before {
-		content: $icon-crop_original;
+	  content: $icon-crop_din; 
 	}
-}
-.icon-crop_portrait {
+  }
+  .icon-crop_free {
 	&:before {
-		content: $icon-crop_portrait;
+	  content: $icon-crop_free; 
 	}
-}
-.icon-crop_rotate {
+  }
+  .icon-crop_original {
 	&:before {
-		content: $icon-crop_rotate;
+	  content: $icon-crop_original; 
 	}
-}
-.icon-crop_square {
+  }
+  .icon-crop_portrait {
 	&:before {
-		content: $icon-crop_square;
+	  content: $icon-crop_portrait; 
 	}
-}
-.icon-data_usage {
+  }
+  .icon-crop_rotate {
 	&:before {
-		content: $icon-data_usage;
+	  content: $icon-crop_rotate; 
 	}
-}
-.icon-date_range {
+  }
+  .icon-crop_square {
 	&:before {
-		content: $icon-date_range;
+	  content: $icon-crop_square; 
 	}
-}
-.icon-dehaze {
+  }
+  .icon-data_usage {
 	&:before {
-		content: $icon-dehaze;
+	  content: $icon-data_usage; 
 	}
-}
-.icon-delete {
+  }
+  .icon-date_range {
 	&:before {
-		content: $icon-delete;
+	  content: $icon-date_range; 
 	}
-}
-.icon-delete_forever {
+  }
+  .icon-dehaze {
 	&:before {
-		content: $icon-delete_forever;
+	  content: $icon-dehaze; 
 	}
-}
-.icon-delete_sweep {
+  }
+  .icon-delete {
 	&:before {
-		content: $icon-delete_sweep;
+	  content: $icon-delete; 
 	}
-}
-.icon-description {
+  }
+  .icon-delete_forever {
 	&:before {
-		content: $icon-description;
+	  content: $icon-delete_forever; 
 	}
-}
-.icon-desktop_mac {
+  }
+  .icon-delete_sweep {
 	&:before {
-		content: $icon-desktop_mac;
+	  content: $icon-delete_sweep; 
 	}
-}
-.icon-desktop_windows {
+  }
+  .icon-description {
 	&:before {
-		content: $icon-desktop_windows;
+	  content: $icon-description; 
 	}
-}
-.icon-details {
+  }
+  .icon-desktop_mac {
 	&:before {
-		content: $icon-details;
+	  content: $icon-desktop_mac; 
 	}
-}
-.icon-developer_board {
+  }
+  .icon-desktop_windows {
 	&:before {
-		content: $icon-developer_board;
+	  content: $icon-desktop_windows; 
 	}
-}
-.icon-developer_mode {
+  }
+  .icon-details {
 	&:before {
-		content: $icon-developer_mode;
+	  content: $icon-details; 
 	}
-}
-.icon-device_hub {
+  }
+  .icon-developer_board {
 	&:before {
-		content: $icon-device_hub;
+	  content: $icon-developer_board; 
 	}
-}
-.icon-phonelink {
+  }
+  .icon-developer_mode {
 	&:before {
-		content: $icon-phonelink;
+	  content: $icon-developer_mode; 
 	}
-}
-.icon-devices_other {
+  }
+  .icon-device_hub {
 	&:before {
-		content: $icon-devices_other;
+	  content: $icon-device_hub; 
 	}
-}
-.icon-dialer_sip {
+  }
+  .icon-phonelink {
 	&:before {
-		content: $icon-dialer_sip;
+	  content: $icon-phonelink; 
 	}
-}
-.icon-dialpad {
+  }
+  .icon-devices_other {
 	&:before {
-		content: $icon-dialpad;
+	  content: $icon-devices_other; 
 	}
-}
-.icon-directions {
+  }
+  .icon-dialer_sip {
 	&:before {
-		content: $icon-directions;
+	  content: $icon-dialer_sip; 
 	}
-}
-.icon-directions_bike {
+  }
+  .icon-dialpad {
 	&:before {
-		content: $icon-directions_bike;
+	  content: $icon-dialpad; 
 	}
-}
-.icon-directions_boat {
+  }
+  .icon-directions {
 	&:before {
-		content: $icon-directions_boat;
+	  content: $icon-directions; 
 	}
-}
-.icon-directions_bus {
+  }
+  .icon-directions_bike {
 	&:before {
-		content: $icon-directions_bus;
+	  content: $icon-directions_bike; 
 	}
-}
-.icon-directions_car {
+  }
+  .icon-directions_boat {
 	&:before {
-		content: $icon-directions_car;
+	  content: $icon-directions_boat; 
 	}
-}
-.icon-directions_railway {
+  }
+  .icon-directions_bus {
 	&:before {
-		content: $icon-directions_railway;
+	  content: $icon-directions_bus; 
 	}
-}
-.icon-directions_run {
+  }
+  .icon-directions_car {
 	&:before {
-		content: $icon-directions_run;
+	  content: $icon-directions_car; 
 	}
-}
-.icon-directions_transit {
+  }
+  .icon-directions_railway {
 	&:before {
-		content: $icon-directions_transit;
+	  content: $icon-directions_railway; 
 	}
-}
-.icon-directions_walk {
+  }
+  .icon-directions_run {
 	&:before {
-		content: $icon-directions_walk;
+	  content: $icon-directions_run; 
 	}
-}
-.icon-disc_full {
+  }
+  .icon-directions_transit {
 	&:before {
-		content: $icon-disc_full;
+	  content: $icon-directions_transit; 
 	}
-}
-.icon-dns {
+  }
+  .icon-directions_walk {
 	&:before {
-		content: $icon-dns;
+	  content: $icon-directions_walk; 
 	}
-}
-.icon-not_interested {
+  }
+  .icon-disc_full {
 	&:before {
-		content: $icon-not_interested;
+	  content: $icon-disc_full; 
 	}
-}
-.icon-do_not_disturb_alt {
+  }
+  .icon-dns {
 	&:before {
-		content: $icon-do_not_disturb_alt;
+	  content: $icon-dns; 
 	}
-}
-.icon-do_not_disturb_off {
+  }
+  .icon-not_interested {
 	&:before {
-		content: $icon-do_not_disturb_off;
+	  content: $icon-not_interested; 
 	}
-}
-.icon-remove_circle {
+  }
+  .icon-do_not_disturb_alt {
 	&:before {
-		content: $icon-remove_circle;
+	  content: $icon-do_not_disturb_alt; 
 	}
-}
-.icon-dock {
+  }
+  .icon-do_not_disturb_off {
 	&:before {
-		content: $icon-dock;
+	  content: $icon-do_not_disturb_off; 
 	}
-}
-.icon-done {
+  }
+  .icon-remove_circle {
 	&:before {
-		content: $icon-done;
+	  content: $icon-remove_circle; 
 	}
-}
-.icon-done_all {
+  }
+  .icon-dock {
 	&:before {
-		content: $icon-done_all;
+	  content: $icon-dock; 
 	}
-}
-.icon-donut_large {
+  }
+  .icon-done {
 	&:before {
-		content: $icon-donut_large;
+	  content: $icon-done; 
 	}
-}
-.icon-donut_small {
+  }
+  .icon-done_all {
 	&:before {
-		content: $icon-donut_small;
+	  content: $icon-done_all; 
 	}
-}
-.icon-drafts {
+  }
+  .icon-donut_large {
 	&:before {
-		content: $icon-drafts;
+	  content: $icon-donut_large; 
 	}
-}
-.icon-drag_handle {
+  }
+  .icon-donut_small {
 	&:before {
-		content: $icon-drag_handle;
+	  content: $icon-donut_small; 
 	}
-}
-.icon-time_to_leave {
+  }
+  .icon-drafts {
 	&:before {
-		content: $icon-time_to_leave;
+	  content: $icon-drafts; 
 	}
-}
-.icon-dvr {
+  }
+  .icon-drag_handle {
 	&:before {
-		content: $icon-dvr;
+	  content: $icon-drag_handle; 
 	}
-}
-.icon-edit_location {
+  }
+  .icon-time_to_leave {
 	&:before {
-		content: $icon-edit_location;
+	  content: $icon-time_to_leave; 
 	}
-}
-.icon-eject {
+  }
+  .icon-dvr {
 	&:before {
-		content: $icon-eject;
+	  content: $icon-dvr; 
 	}
-}
-.icon-markunread {
+  }
+  .icon-edit_location {
 	&:before {
-		content: $icon-markunread;
+	  content: $icon-edit_location; 
 	}
-}
-.icon-enhanced_encryption {
+  }
+  .icon-eject {
 	&:before {
-		content: $icon-enhanced_encryption;
+	  content: $icon-eject; 
 	}
-}
-.icon-equalizer {
+  }
+  .icon-markunread {
 	&:before {
-		content: $icon-equalizer;
+	  content: $icon-markunread; 
 	}
-}
-.icon-error {
+  }
+  .icon-enhanced_encryption {
 	&:before {
-		content: $icon-error;
+	  content: $icon-enhanced_encryption; 
 	}
-}
-.icon-error_outline {
+  }
+  .icon-equalizer {
 	&:before {
-		content: $icon-error_outline;
+	  content: $icon-equalizer; 
 	}
-}
-.icon-euro_symbol {
+  }
+  .icon-error {
 	&:before {
-		content: $icon-euro_symbol;
+	  content: $icon-error; 
 	}
-}
-.icon-ev_station {
+  }
+  .icon-error_outline {
 	&:before {
-		content: $icon-ev_station;
+	  content: $icon-error_outline; 
 	}
-}
-.icon-insert_invitation1 {
+  }
+  .icon-euro_symbol {
 	&:before {
-		content: $icon-insert_invitation1;
+	  content: $icon-euro_symbol; 
 	}
-}
-.icon-event_available {
+  }
+  .icon-ev_station {
 	&:before {
-		content: $icon-event_available;
+	  content: $icon-ev_station; 
 	}
-}
-.icon-event_busy {
+  }
+  .icon-insert_invitation1 {
 	&:before {
-		content: $icon-event_busy;
+	  content: $icon-insert_invitation1; 
 	}
-}
-.icon-event_note {
+  }
+  .icon-event_available {
 	&:before {
-		content: $icon-event_note;
+	  content: $icon-event_available; 
 	}
-}
-.icon-event_seat {
+  }
+  .icon-event_busy {
 	&:before {
-		content: $icon-event_seat;
+	  content: $icon-event_busy; 
 	}
-}
-.icon-exit_to_app {
+  }
+  .icon-event_note {
 	&:before {
-		content: $icon-exit_to_app;
+	  content: $icon-event_note; 
 	}
-}
-.icon-expand_less {
+  }
+  .icon-event_seat {
 	&:before {
-		content: $icon-expand_less;
+	  content: $icon-event_seat; 
 	}
-}
-.icon-expand_more {
+  }
+  .icon-exit_to_app {
 	&:before {
-		content: $icon-expand_more;
+	  content: $icon-exit_to_app; 
 	}
-}
-.icon-explicit {
+  }
+  .icon-expand_less {
 	&:before {
-		content: $icon-explicit;
+	  content: $icon-expand_less; 
 	}
-}
-.icon-explore {
+  }
+  .icon-expand_more {
 	&:before {
-		content: $icon-explore;
+	  content: $icon-expand_more; 
 	}
-}
-.icon-exposure {
+  }
+  .icon-explicit {
 	&:before {
-		content: $icon-exposure;
+	  content: $icon-explicit; 
 	}
-}
-.icon-exposure_neg_1 {
+  }
+  .icon-explore {
 	&:before {
-		content: $icon-exposure_neg_1;
+	  content: $icon-explore; 
 	}
-}
-.icon-exposure_neg_2 {
+  }
+  .icon-exposure {
 	&:before {
-		content: $icon-exposure_neg_2;
+	  content: $icon-exposure; 
 	}
-}
-.icon-exposure_plus_1 {
+  }
+  .icon-exposure_neg_1 {
 	&:before {
-		content: $icon-exposure_plus_1;
+	  content: $icon-exposure_neg_1; 
 	}
-}
-.icon-exposure_plus_2 {
+  }
+  .icon-exposure_neg_2 {
 	&:before {
-		content: $icon-exposure_plus_2;
+	  content: $icon-exposure_neg_2; 
 	}
-}
-.icon-exposure_zero {
+  }
+  .icon-exposure_plus_1 {
 	&:before {
-		content: $icon-exposure_zero;
+	  content: $icon-exposure_plus_1; 
 	}
-}
-.icon-extension {
+  }
+  .icon-exposure_plus_2 {
 	&:before {
-		content: $icon-extension;
+	  content: $icon-exposure_plus_2; 
 	}
-}
-.icon-face {
+  }
+  .icon-exposure_zero {
 	&:before {
-		content: $icon-face;
+	  content: $icon-exposure_zero; 
 	}
-}
-.icon-fast_forward {
+  }
+  .icon-extension {
 	&:before {
-		content: $icon-fast_forward;
+	  content: $icon-extension; 
 	}
-}
-.icon-fast_rewind {
+  }
+  .icon-face {
 	&:before {
-		content: $icon-fast_rewind;
+	  content: $icon-face; 
 	}
-}
-.icon-favorite {
+  }
+  .icon-fast_forward {
 	&:before {
-		content: $icon-favorite;
+	  content: $icon-fast_forward; 
 	}
-}
-.icon-favorite_outline {
+  }
+  .icon-fast_rewind {
 	&:before {
-		content: $icon-favorite_outline;
+	  content: $icon-fast_rewind; 
 	}
-}
-.icon-featured_play_list {
+  }
+  .icon-favorite {
 	&:before {
-		content: $icon-featured_play_list;
+	  content: $icon-favorite; 
 	}
-}
-.icon-featured_video {
+  }
+  .icon-favorite_outline {
 	&:before {
-		content: $icon-featured_video;
+	  content: $icon-favorite_outline; 
 	}
-}
-.icon-sms_failed {
+  }
+  .icon-featured_play_list {
 	&:before {
-		content: $icon-sms_failed;
+	  content: $icon-featured_play_list; 
 	}
-}
-.icon-fiber_dvr {
+  }
+  .icon-featured_video {
 	&:before {
-		content: $icon-fiber_dvr;
+	  content: $icon-featured_video; 
 	}
-}
-.icon-fiber_manual_record {
+  }
+  .icon-sms_failed {
 	&:before {
-		content: $icon-fiber_manual_record;
+	  content: $icon-sms_failed; 
 	}
-}
-.icon-fiber_new {
+  }
+  .icon-fiber_dvr {
 	&:before {
-		content: $icon-fiber_new;
+	  content: $icon-fiber_dvr; 
 	}
-}
-.icon-fiber_pin {
+  }
+  .icon-fiber_manual_record {
 	&:before {
-		content: $icon-fiber_pin;
+	  content: $icon-fiber_manual_record; 
 	}
-}
-.icon-fiber_smart_record {
+  }
+  .icon-fiber_new {
 	&:before {
-		content: $icon-fiber_smart_record;
+	  content: $icon-fiber_new; 
 	}
-}
-.icon-file_upload {
+  }
+  .icon-fiber_pin {
 	&:before {
-		content: $icon-file_upload;
+	  content: $icon-fiber_pin; 
 	}
-}
-.icon-filter {
+  }
+  .icon-fiber_smart_record {
 	&:before {
-		content: $icon-filter;
+	  content: $icon-fiber_smart_record; 
 	}
-}
-.icon-filter_1 {
+  }
+  .icon-file_upload {
 	&:before {
-		content: $icon-filter_1;
+	  content: $icon-file_upload; 
 	}
-}
-.icon-filter_2 {
+  }
+  .icon-filter {
 	&:before {
-		content: $icon-filter_2;
+	  content: $icon-filter; 
 	}
-}
-.icon-filter_3 {
+  }
+  .icon-filter_1 {
 	&:before {
-		content: $icon-filter_3;
+	  content: $icon-filter_1; 
 	}
-}
-.icon-filter_4 {
+  }
+  .icon-filter_2 {
 	&:before {
-		content: $icon-filter_4;
+	  content: $icon-filter_2; 
 	}
-}
-.icon-filter_5 {
+  }
+  .icon-filter_3 {
 	&:before {
-		content: $icon-filter_5;
+	  content: $icon-filter_3; 
 	}
-}
-.icon-filter_6 {
+  }
+  .icon-filter_4 {
 	&:before {
-		content: $icon-filter_6;
+	  content: $icon-filter_4; 
 	}
-}
-.icon-filter_7 {
+  }
+  .icon-filter_5 {
 	&:before {
-		content: $icon-filter_7;
+	  content: $icon-filter_5; 
 	}
-}
-.icon-filter_8 {
+  }
+  .icon-filter_6 {
 	&:before {
-		content: $icon-filter_8;
+	  content: $icon-filter_6; 
 	}
-}
-.icon-filter_9 {
+  }
+  .icon-filter_7 {
 	&:before {
-		content: $icon-filter_9;
+	  content: $icon-filter_7; 
 	}
-}
-.icon-filter_9_plus {
+  }
+  .icon-filter_8 {
 	&:before {
-		content: $icon-filter_9_plus;
+	  content: $icon-filter_8; 
 	}
-}
-.icon-filter_b_and_w {
+  }
+  .icon-filter_9 {
 	&:before {
-		content: $icon-filter_b_and_w;
+	  content: $icon-filter_9; 
 	}
-}
-.icon-filter_center_focus {
+  }
+  .icon-filter_9_plus {
 	&:before {
-		content: $icon-filter_center_focus;
+	  content: $icon-filter_9_plus; 
 	}
-}
-.icon-filter_drama {
+  }
+  .icon-filter_b_and_w {
 	&:before {
-		content: $icon-filter_drama;
+	  content: $icon-filter_b_and_w; 
 	}
-}
-.icon-filter_frames {
+  }
+  .icon-filter_center_focus {
 	&:before {
-		content: $icon-filter_frames;
+	  content: $icon-filter_center_focus; 
 	}
-}
-.icon-terrain {
+  }
+  .icon-filter_drama {
 	&:before {
-		content: $icon-terrain;
+	  content: $icon-filter_drama; 
 	}
-}
-.icon-filter_list {
+  }
+  .icon-filter_frames {
 	&:before {
-		content: $icon-filter_list;
+	  content: $icon-filter_frames; 
 	}
-}
-.icon-filter_none {
+  }
+  .icon-terrain {
 	&:before {
-		content: $icon-filter_none;
+	  content: $icon-terrain; 
 	}
-}
-.icon-filter_tilt_shift {
+  }
+  .icon-filter_list {
 	&:before {
-		content: $icon-filter_tilt_shift;
+	  content: $icon-filter_list; 
 	}
-}
-.icon-filter_vintage {
+  }
+  .icon-filter_none {
 	&:before {
-		content: $icon-filter_vintage;
+	  content: $icon-filter_none; 
 	}
-}
-.icon-find_in_page {
+  }
+  .icon-filter_tilt_shift {
 	&:before {
-		content: $icon-find_in_page;
+	  content: $icon-filter_tilt_shift; 
 	}
-}
-.icon-find_replace {
+  }
+  .icon-filter_vintage {
 	&:before {
-		content: $icon-find_replace;
+	  content: $icon-filter_vintage; 
 	}
-}
-.icon-fingerprint {
+  }
+  .icon-find_in_page {
 	&:before {
-		content: $icon-fingerprint;
+	  content: $icon-find_in_page; 
 	}
-}
-.icon-first_page {
+  }
+  .icon-find_replace {
 	&:before {
-		content: $icon-first_page;
+	  content: $icon-find_replace; 
 	}
-}
-.icon-fitness_center {
+  }
+  .icon-fingerprint {
 	&:before {
-		content: $icon-fitness_center;
+	  content: $icon-fingerprint; 
 	}
-}
-.icon-flare {
+  }
+  .icon-first_page {
 	&:before {
-		content: $icon-flare;
+	  content: $icon-first_page; 
 	}
-}
-.icon-flash_auto {
+  }
+  .icon-fitness_center {
 	&:before {
-		content: $icon-flash_auto;
+	  content: $icon-fitness_center; 
 	}
-}
-.icon-flash_off {
+  }
+  .icon-flare {
 	&:before {
-		content: $icon-flash_off;
+	  content: $icon-flare; 
 	}
-}
-.icon-flash_on {
+  }
+  .icon-flash_auto {
 	&:before {
-		content: $icon-flash_on;
+	  content: $icon-flash_auto; 
 	}
-}
-.icon-flight_land {
+  }
+  .icon-flash_off {
 	&:before {
-		content: $icon-flight_land;
+	  content: $icon-flash_off; 
 	}
-}
-.icon-flight_takeoff {
+  }
+  .icon-flash_on {
 	&:before {
-		content: $icon-flight_takeoff;
+	  content: $icon-flash_on; 
 	}
-}
-.icon-flip {
+  }
+  .icon-flight_land {
 	&:before {
-		content: $icon-flip;
+	  content: $icon-flight_land; 
 	}
-}
-.icon-flip_to_back {
+  }
+  .icon-flight_takeoff {
 	&:before {
-		content: $icon-flip_to_back;
+	  content: $icon-flight_takeoff; 
 	}
-}
-.icon-flip_to_front {
+  }
+  .icon-flip {
 	&:before {
-		content: $icon-flip_to_front;
+	  content: $icon-flip; 
 	}
-}
-.icon-folder {
+  }
+  .icon-flip_to_back {
 	&:before {
-		content: $icon-folder;
+	  content: $icon-flip_to_back; 
 	}
-}
-.icon-folder_open {
+  }
+  .icon-flip_to_front {
 	&:before {
-		content: $icon-folder_open;
+	  content: $icon-flip_to_front; 
 	}
-}
-.icon-folder_shared {
+  }
+  .icon-folder {
 	&:before {
-		content: $icon-folder_shared;
+	  content: $icon-folder; 
 	}
-}
-.icon-folder_special {
+  }
+  .icon-folder_open {
 	&:before {
-		content: $icon-folder_special;
+	  content: $icon-folder_open; 
 	}
-}
-.icon-font_download {
+  }
+  .icon-folder_shared {
 	&:before {
-		content: $icon-font_download;
+	  content: $icon-folder_shared; 
 	}
-}
-.icon-format_align_center {
+  }
+  .icon-folder_special {
 	&:before {
-		content: $icon-format_align_center;
+	  content: $icon-folder_special; 
 	}
-}
-.icon-format_align_justify {
+  }
+  .icon-font_download {
 	&:before {
-		content: $icon-format_align_justify;
+	  content: $icon-font_download; 
 	}
-}
-.icon-format_align_left {
+  }
+  .icon-format_align_center {
 	&:before {
-		content: $icon-format_align_left;
+	  content: $icon-format_align_center; 
 	}
-}
-.icon-format_align_right {
+  }
+  .icon-format_align_justify {
 	&:before {
-		content: $icon-format_align_right;
+	  content: $icon-format_align_justify; 
 	}
-}
-.icon-format_bold {
+  }
+  .icon-format_align_left {
 	&:before {
-		content: $icon-format_bold;
+	  content: $icon-format_align_left; 
 	}
-}
-.icon-format_clear {
+  }
+  .icon-format_align_right {
 	&:before {
-		content: $icon-format_clear;
+	  content: $icon-format_align_right; 
 	}
-}
-.icon-format_color_fill {
+  }
+  .icon-format_bold {
 	&:before {
-		content: $icon-format_color_fill;
+	  content: $icon-format_bold; 
 	}
-}
-.icon-format_color_reset {
+  }
+  .icon-format_clear {
 	&:before {
-		content: $icon-format_color_reset;
+	  content: $icon-format_clear; 
 	}
-}
-.icon-format_color_text {
+  }
+  .icon-format_color_fill {
 	&:before {
-		content: $icon-format_color_text;
+	  content: $icon-format_color_fill; 
 	}
-}
-.icon-format_indent_decrease {
+  }
+  .icon-format_color_reset {
 	&:before {
-		content: $icon-format_indent_decrease;
+	  content: $icon-format_color_reset; 
 	}
-}
-.icon-format_indent_increase {
+  }
+  .icon-format_color_text {
 	&:before {
-		content: $icon-format_indent_increase;
+	  content: $icon-format_color_text; 
 	}
-}
-.icon-format_italic {
+  }
+  .icon-format_indent_decrease {
 	&:before {
-		content: $icon-format_italic;
+	  content: $icon-format_indent_decrease; 
 	}
-}
-.icon-format_line_spacing {
+  }
+  .icon-format_indent_increase {
 	&:before {
-		content: $icon-format_line_spacing;
+	  content: $icon-format_indent_increase; 
 	}
-}
-.icon-format_list_bulleted {
+  }
+  .icon-format_italic {
 	&:before {
-		content: $icon-format_list_bulleted;
+	  content: $icon-format_italic; 
 	}
-}
-.icon-format_list_numbered {
+  }
+  .icon-format_line_spacing {
 	&:before {
-		content: $icon-format_list_numbered;
+	  content: $icon-format_line_spacing; 
 	}
-}
-.icon-format_paint {
+  }
+  .icon-format_list_bulleted {
 	&:before {
-		content: $icon-format_paint;
+	  content: $icon-format_list_bulleted; 
 	}
-}
-.icon-format_quote {
+  }
+  .icon-format_list_numbered {
 	&:before {
-		content: $icon-format_quote;
+	  content: $icon-format_list_numbered; 
 	}
-}
-.icon-format_shapes {
+  }
+  .icon-format_paint {
 	&:before {
-		content: $icon-format_shapes;
+	  content: $icon-format_paint; 
 	}
-}
-.icon-format_size {
+  }
+  .icon-format_quote {
 	&:before {
-		content: $icon-format_size;
+	  content: $icon-format_quote; 
 	}
-}
-.icon-format_strikethrough {
+  }
+  .icon-format_shapes {
 	&:before {
-		content: $icon-format_strikethrough;
+	  content: $icon-format_shapes; 
 	}
-}
-.icon-format_textdirection_l_to_r {
+  }
+  .icon-format_size {
 	&:before {
-		content: $icon-format_textdirection_l_to_r;
+	  content: $icon-format_size; 
 	}
-}
-.icon-format_textdirection_r_to_l {
+  }
+  .icon-format_strikethrough {
 	&:before {
-		content: $icon-format_textdirection_r_to_l;
+	  content: $icon-format_strikethrough; 
 	}
-}
-.icon-format_underlined {
+  }
+  .icon-format_textdirection_l_to_r {
 	&:before {
-		content: $icon-format_underlined;
+	  content: $icon-format_textdirection_l_to_r; 
 	}
-}
-.icon-question_answer {
+  }
+  .icon-format_textdirection_r_to_l {
 	&:before {
-		content: $icon-question_answer;
+	  content: $icon-format_textdirection_r_to_l; 
 	}
-}
-.icon-forward {
+  }
+  .icon-format_underlined {
 	&:before {
-		content: $icon-forward;
+	  content: $icon-format_underlined; 
 	}
-}
-.icon-forward_10 {
+  }
+  .icon-question_answer {
 	&:before {
-		content: $icon-forward_10;
+	  content: $icon-question_answer; 
 	}
-}
-.icon-forward_30 {
+  }
+  .icon-forward {
 	&:before {
-		content: $icon-forward_30;
+	  content: $icon-forward; 
 	}
-}
-.icon-forward_5 {
+  }
+  .icon-forward_10 {
 	&:before {
-		content: $icon-forward_5;
+	  content: $icon-forward_10; 
 	}
-}
-.icon-free_breakfast {
+  }
+  .icon-forward_30 {
 	&:before {
-		content: $icon-free_breakfast;
+	  content: $icon-forward_30; 
 	}
-}
-.icon-fullscreen {
+  }
+  .icon-forward_5 {
 	&:before {
-		content: $icon-fullscreen;
+	  content: $icon-forward_5; 
 	}
-}
-.icon-fullscreen_exit {
+  }
+  .icon-free_breakfast {
 	&:before {
-		content: $icon-fullscreen_exit;
+	  content: $icon-free_breakfast; 
 	}
-}
-.icon-functions {
+  }
+  .icon-fullscreen {
 	&:before {
-		content: $icon-functions;
+	  content: $icon-fullscreen; 
 	}
-}
-.icon-g_translate {
+  }
+  .icon-fullscreen_exit {
 	&:before {
-		content: $icon-g_translate;
+	  content: $icon-fullscreen_exit; 
 	}
-}
-.icon-games {
+  }
+  .icon-functions {
 	&:before {
-		content: $icon-games;
+	  content: $icon-functions; 
 	}
-}
-.icon-gavel {
+  }
+  .icon-g_translate {
 	&:before {
-		content: $icon-gavel;
+	  content: $icon-g_translate; 
 	}
-}
-.icon-gesture {
+  }
+  .icon-games {
 	&:before {
-		content: $icon-gesture;
+	  content: $icon-games; 
 	}
-}
-.icon-gif {
+  }
+  .icon-gavel {
 	&:before {
-		content: $icon-gif;
+	  content: $icon-gavel; 
 	}
-}
-.icon-goat {
+  }
+  .icon-gesture {
 	&:before {
-		content: $icon-goat;
+	  content: $icon-gesture; 
 	}
-}
-.icon-golf_course {
+  }
+  .icon-gif {
 	&:before {
-		content: $icon-golf_course;
+	  content: $icon-gif; 
 	}
-}
-.icon-my_location {
+  }
+  .icon-goat {
 	&:before {
-		content: $icon-my_location;
+	  content: $icon-goat; 
 	}
-}
-.icon-location_searching {
+  }
+  .icon-golf_course {
 	&:before {
-		content: $icon-location_searching;
+	  content: $icon-golf_course; 
 	}
-}
-.icon-location_disabled {
+  }
+  .icon-my_location {
 	&:before {
-		content: $icon-location_disabled;
+	  content: $icon-my_location; 
 	}
-}
-.icon-star {
+  }
+  .icon-location_searching {
 	&:before {
-		content: $icon-star;
+	  content: $icon-location_searching; 
 	}
-}
-.icon-gradient {
+  }
+  .icon-location_disabled {
 	&:before {
-		content: $icon-gradient;
+	  content: $icon-location_disabled; 
 	}
-}
-.icon-grain {
+  }
+  .icon-star {
 	&:before {
-		content: $icon-grain;
+	  content: $icon-star; 
 	}
-}
-.icon-graphic_eq {
+  }
+  .icon-gradient {
 	&:before {
-		content: $icon-graphic_eq;
+	  content: $icon-gradient; 
 	}
-}
-.icon-grid_off {
+  }
+  .icon-grain {
 	&:before {
-		content: $icon-grid_off;
+	  content: $icon-grain; 
 	}
-}
-.icon-grid_on {
+  }
+  .icon-graphic_eq {
 	&:before {
-		content: $icon-grid_on;
+	  content: $icon-graphic_eq; 
 	}
-}
-.icon-people {
+  }
+  .icon-grid_off {
 	&:before {
-		content: $icon-people;
+	  content: $icon-grid_off; 
 	}
-}
-.icon-group_add {
+  }
+  .icon-grid_on {
 	&:before {
-		content: $icon-group_add;
+	  content: $icon-grid_on; 
 	}
-}
-.icon-group_work {
+  }
+  .icon-people {
 	&:before {
-		content: $icon-group_work;
+	  content: $icon-people; 
 	}
-}
-.icon-hd {
+  }
+  .icon-group_add {
 	&:before {
-		content: $icon-hd;
+	  content: $icon-group_add; 
 	}
-}
-.icon-hdr_off {
+  }
+  .icon-group_work {
 	&:before {
-		content: $icon-hdr_off;
+	  content: $icon-group_work; 
 	}
-}
-.icon-hdr_on {
+  }
+  .icon-hd {
 	&:before {
-		content: $icon-hdr_on;
+	  content: $icon-hd; 
 	}
-}
-.icon-hdr_strong {
+  }
+  .icon-hdr_off {
 	&:before {
-		content: $icon-hdr_strong;
+	  content: $icon-hdr_off; 
 	}
-}
-.icon-hdr_weak {
+  }
+  .icon-hdr_on {
 	&:before {
-		content: $icon-hdr_weak;
+	  content: $icon-hdr_on; 
 	}
-}
-.icon-headset {
+  }
+  .icon-hdr_strong {
 	&:before {
-		content: $icon-headset;
+	  content: $icon-hdr_strong; 
 	}
-}
-.icon-headset_mic {
+  }
+  .icon-hdr_weak {
 	&:before {
-		content: $icon-headset_mic;
+	  content: $icon-hdr_weak; 
 	}
-}
-.icon-healing {
+  }
+  .icon-headset {
 	&:before {
-		content: $icon-healing;
+	  content: $icon-headset; 
 	}
-}
-.icon-hearing {
+  }
+  .icon-headset_mic {
 	&:before {
-		content: $icon-hearing;
+	  content: $icon-headset_mic; 
 	}
-}
-.icon-help {
+  }
+  .icon-healing {
 	&:before {
-		content: $icon-help;
+	  content: $icon-healing; 
 	}
-}
-.icon-help_outline {
+  }
+  .icon-hearing {
 	&:before {
-		content: $icon-help_outline;
+	  content: $icon-hearing; 
 	}
-}
-.icon-high_quality {
+  }
+  .icon-help {
 	&:before {
-		content: $icon-high_quality;
+	  content: $icon-help; 
 	}
-}
-.icon-highlight {
+  }
+  .icon-help_outline {
 	&:before {
-		content: $icon-highlight;
+	  content: $icon-help_outline; 
 	}
-}
-.icon-highlight_off {
+  }
+  .icon-high_quality {
 	&:before {
-		content: $icon-highlight_off;
+	  content: $icon-high_quality; 
 	}
-}
-.icon-restore {
+  }
+  .icon-highlight {
 	&:before {
-		content: $icon-restore;
+	  content: $icon-highlight; 
 	}
-}
-.icon-home {
+  }
+  .icon-highlight_off {
 	&:before {
-		content: $icon-home;
+	  content: $icon-highlight_off; 
 	}
-}
-.icon-hot_tub {
+  }
+  .icon-restore {
 	&:before {
-		content: $icon-hot_tub;
+	  content: $icon-restore; 
 	}
-}
-.icon-local_hotel {
+  }
+  .icon-home {
 	&:before {
-		content: $icon-local_hotel;
+	  content: $icon-home; 
 	}
-}
-.icon-hourglass_empty {
+  }
+  .icon-hot_tub {
 	&:before {
-		content: $icon-hourglass_empty;
+	  content: $icon-hot_tub; 
 	}
-}
-.icon-hourglass_full {
+  }
+  .icon-local_hotel {
 	&:before {
-		content: $icon-hourglass_full;
+	  content: $icon-local_hotel; 
 	}
-}
-.icon-http {
+  }
+  .icon-hourglass_empty {
 	&:before {
-		content: $icon-http;
+	  content: $icon-hourglass_empty; 
 	}
-}
-.icon-lock {
+  }
+  .icon-hourglass_full {
 	&:before {
-		content: $icon-lock;
+	  content: $icon-hourglass_full; 
 	}
-}
-.icon-photo {
+  }
+  .icon-http {
 	&:before {
-		content: $icon-photo;
+	  content: $icon-http; 
 	}
-}
-.icon-image {
+  }
+  .icon-lock {
 	&:before {
-		content: $icon-image;
+	  content: $icon-lock; 
 	}
-}
-.icon-figures {
+  }
+  .icon-photo {
 	&:before {
-		content: $icon-figures;
+	  content: $icon-photo; 
 	}
-}
-.icon-image_outline {
+  }
+  .icon-image {
 	&:before {
-		content: $icon-image_outline;
+	  content: $icon-image; 
 	}
-}
-.icon-photo_outline {
+  }
+  .icon-figures {
 	&:before {
-		content: $icon-photo_outline;
+	  content: $icon-figures; 
 	}
-}
-.icon-image_aspect_ratio {
+  }
+  .icon-image_outline {
 	&:before {
-		content: $icon-image_aspect_ratio;
+	  content: $icon-image_outline; 
 	}
-}
-.icon-import_contacts {
+  }
+  .icon-photo_outline {
 	&:before {
-		content: $icon-import_contacts;
+	  content: $icon-photo_outline; 
 	}
-}
-.icon-import_export {
+  }
+  .icon-image_aspect_ratio {
 	&:before {
-		content: $icon-import_export;
+	  content: $icon-image_aspect_ratio; 
 	}
-}
-.icon-important_devices {
+  }
+  .icon-import_contacts {
 	&:before {
-		content: $icon-important_devices;
+	  content: $icon-import_contacts; 
 	}
-}
-.icon-inbox {
+  }
+  .icon-import_export {
 	&:before {
-		content: $icon-inbox;
+	  content: $icon-import_export; 
 	}
-}
-.icon-indeterminate_check_box {
+  }
+  .icon-important_devices {
 	&:before {
-		content: $icon-indeterminate_check_box;
+	  content: $icon-important_devices; 
 	}
-}
-.icon-info {
+  }
+  .icon-inbox {
 	&:before {
-		content: $icon-info;
+	  content: $icon-inbox; 
 	}
-}
-.icon-info_outline {
+  }
+  .icon-indeterminate_check_box {
 	&:before {
-		content: $icon-info_outline;
+	  content: $icon-indeterminate_check_box; 
 	}
-}
-.icon-input {
+  }
+  .icon-info {
 	&:before {
-		content: $icon-input;
+	  content: $icon-info; 
 	}
-}
-.icon-insert_comment {
+  }
+  .icon-info_outline {
 	&:before {
-		content: $icon-insert_comment;
+	  content: $icon-info_outline; 
 	}
-}
-.icon-insert_drive_file {
+  }
+  .icon-input {
 	&:before {
-		content: $icon-insert_drive_file;
+	  content: $icon-input; 
 	}
-}
-.icon-tag_faces {
+  }
+  .icon-insert_comment {
 	&:before {
-		content: $icon-tag_faces;
+	  content: $icon-insert_comment; 
 	}
-}
-.icon-link {
+  }
+  .icon-insert_drive_file {
 	&:before {
-		content: $icon-link;
+	  content: $icon-insert_drive_file; 
 	}
-}
-.icon-invert_colors {
+  }
+  .icon-tag_faces {
 	&:before {
-		content: $icon-invert_colors;
+	  content: $icon-tag_faces; 
 	}
-}
-.icon-invert_colors_off {
+  }
+  .icon-link {
 	&:before {
-		content: $icon-invert_colors_off;
+	  content: $icon-link; 
 	}
-}
-.icon-iso {
+  }
+  .icon-invert_colors {
 	&:before {
-		content: $icon-iso;
+	  content: $icon-invert_colors; 
 	}
-}
-.icon-keyboard {
+  }
+  .icon-invert_colors_off {
 	&:before {
-		content: $icon-keyboard;
+	  content: $icon-invert_colors_off; 
 	}
-}
-.icon-keyboard_arrow_down {
+  }
+  .icon-iso {
 	&:before {
-		content: $icon-keyboard_arrow_down;
+	  content: $icon-iso; 
 	}
-}
-.icon-keyboard_arrow_left {
+  }
+  .icon-keyboard {
 	&:before {
-		content: $icon-keyboard_arrow_left;
+	  content: $icon-keyboard; 
 	}
-}
-.icon-keyboard_arrow_right {
+  }
+  .icon-keyboard_arrow_down {
 	&:before {
-		content: $icon-keyboard_arrow_right;
+	  content: $icon-keyboard_arrow_down; 
 	}
-}
-.icon-keyboard_arrow_up {
+  }
+  .icon-keyboard_arrow_left {
 	&:before {
-		content: $icon-keyboard_arrow_up;
+	  content: $icon-keyboard_arrow_left; 
 	}
-}
-.icon-keyboard_backspace {
+  }
+  .icon-keyboard_arrow_right {
 	&:before {
-		content: $icon-keyboard_backspace;
+	  content: $icon-keyboard_arrow_right; 
 	}
-}
-.icon-keyboard_capslock {
+  }
+  .icon-keyboard_arrow_up {
 	&:before {
-		content: $icon-keyboard_capslock;
+	  content: $icon-keyboard_arrow_up; 
 	}
-}
-.icon-keyboard_hide {
+  }
+  .icon-keyboard_backspace {
 	&:before {
-		content: $icon-keyboard_hide;
+	  content: $icon-keyboard_backspace; 
 	}
-}
-.icon-keyboard_return {
+  }
+  .icon-keyboard_capslock {
 	&:before {
-		content: $icon-keyboard_return;
+	  content: $icon-keyboard_capslock; 
 	}
-}
-.icon-keyboard_tab {
+  }
+  .icon-keyboard_hide {
 	&:before {
-		content: $icon-keyboard_tab;
+	  content: $icon-keyboard_hide; 
 	}
-}
-.icon-keyboard_voice {
+  }
+  .icon-keyboard_return {
 	&:before {
-		content: $icon-keyboard_voice;
+	  content: $icon-keyboard_return; 
 	}
-}
-.icon-kitchen {
+  }
+  .icon-keyboard_tab {
 	&:before {
-		content: $icon-kitchen;
+	  content: $icon-keyboard_tab; 
 	}
-}
-.icon-label {
+  }
+  .icon-keyboard_voice {
 	&:before {
-		content: $icon-label;
+	  content: $icon-keyboard_voice; 
 	}
-}
-.icon-label_outline {
+  }
+  .icon-kitchen {
 	&:before {
-		content: $icon-label_outline;
+	  content: $icon-kitchen; 
 	}
-}
-.icon-language {
+  }
+  .icon-label {
 	&:before {
-		content: $icon-language;
+	  content: $icon-label; 
 	}
-}
-.icon-laptop_chromebook {
+  }
+  .icon-label_outline {
 	&:before {
-		content: $icon-laptop_chromebook;
+	  content: $icon-label_outline; 
 	}
-}
-.icon-laptop_mac {
+  }
+  .icon-language {
 	&:before {
-		content: $icon-laptop_mac;
+	  content: $icon-language; 
 	}
-}
-.icon-laptop_windows {
+  }
+  .icon-laptop_chromebook {
 	&:before {
-		content: $icon-laptop_windows;
+	  content: $icon-laptop_chromebook; 
 	}
-}
-.icon-last_page {
+  }
+  .icon-laptop_mac {
 	&:before {
-		content: $icon-last_page;
+	  content: $icon-laptop_mac; 
 	}
-}
-.icon-open_in_new {
+  }
+  .icon-laptop_windows {
 	&:before {
-		content: $icon-open_in_new;
+	  content: $icon-laptop_windows; 
 	}
-}
-.icon-layers {
+  }
+  .icon-last_page {
 	&:before {
-		content: $icon-layers;
+	  content: $icon-last_page; 
 	}
-}
-.icon-layers_clear {
+  }
+  .icon-open_in_new {
 	&:before {
-		content: $icon-layers_clear;
+	  content: $icon-open_in_new; 
 	}
-}
-.icon-leak_add {
+  }
+  .icon-layers {
 	&:before {
-		content: $icon-leak_add;
+	  content: $icon-layers; 
 	}
-}
-.icon-leak_remove {
+  }
+  .icon-layers_clear {
 	&:before {
-		content: $icon-leak_remove;
+	  content: $icon-layers_clear; 
 	}
-}
-.icon-lens {
+  }
+  .icon-leak_add {
 	&:before {
-		content: $icon-lens;
+	  content: $icon-leak_add; 
 	}
-}
-.icon-library_books {
+  }
+  .icon-leak_remove {
 	&:before {
-		content: $icon-library_books;
+	  content: $icon-leak_remove; 
 	}
-}
-.icon-library_music {
+  }
+  .icon-lens {
 	&:before {
-		content: $icon-library_music;
+	  content: $icon-lens; 
 	}
-}
-.icon-lightbulb_outline {
+  }
+  .icon-library_books {
 	&:before {
-		content: $icon-lightbulb_outline;
+	  content: $icon-library_books; 
 	}
-}
-.icon-vinbar {
+  }
+  .icon-library_music {
 	&:before {
-		content: $icon-vinbar;
+	  content: $icon-library_music; 
 	}
-}
-.icon-line_style {
+  }
+  .icon-lightbulb_outline {
 	&:before {
-		content: $icon-line_style;
+	  content: $icon-lightbulb_outline; 
 	}
-}
-.icon-line_weight {
+  }
+  .icon-vinbar {
 	&:before {
-		content: $icon-line_weight;
+	  content: $icon-vinbar; 
 	}
-}
-.icon-linear_scale {
+  }
+  .icon-line_style {
 	&:before {
-		content: $icon-linear_scale;
+	  content: $icon-line_style; 
 	}
-}
-.icon-linked_camera {
+  }
+  .icon-line_weight {
 	&:before {
-		content: $icon-linked_camera;
+	  content: $icon-line_weight; 
 	}
-}
-.icon-list {
+  }
+  .icon-linear_scale {
 	&:before {
-		content: $icon-list;
+	  content: $icon-linear_scale; 
 	}
-}
-.icon-live_help {
+  }
+  .icon-linked_camera {
 	&:before {
-		content: $icon-live_help;
+	  content: $icon-linked_camera; 
 	}
-}
-.icon-live_tv {
+  }
+  .icon-list {
 	&:before {
-		content: $icon-live_tv;
+	  content: $icon-list; 
 	}
-}
-.icon-local_play {
+  }
+  .icon-live_help {
 	&:before {
-		content: $icon-local_play;
+	  content: $icon-live_help; 
 	}
-}
-.icon-local_airport {
+  }
+  .icon-live_tv {
 	&:before {
-		content: $icon-local_airport;
+	  content: $icon-live_tv; 
 	}
-}
-.icon-local_atm {
+  }
+  .icon-local_play {
 	&:before {
-		content: $icon-local_atm;
+	  content: $icon-local_play; 
 	}
-}
-.icon-local_bar {
+  }
+  .icon-local_airport {
 	&:before {
-		content: $icon-local_bar;
+	  content: $icon-local_airport; 
 	}
-}
-.icon-local_cafe {
+  }
+  .icon-local_atm {
 	&:before {
-		content: $icon-local_cafe;
+	  content: $icon-local_atm; 
 	}
-}
-.icon-local_car_wash {
+  }
+  .icon-local_bar {
 	&:before {
-		content: $icon-local_car_wash;
+	  content: $icon-local_bar; 
 	}
-}
-.icon-local_convenience_store {
+  }
+  .icon-local_cafe {
 	&:before {
-		content: $icon-local_convenience_store;
+	  content: $icon-local_cafe; 
 	}
-}
-.icon-restaurant_menu {
+  }
+  .icon-local_car_wash {
 	&:before {
-		content: $icon-restaurant_menu;
+	  content: $icon-local_car_wash; 
 	}
-}
-.icon-local_drink {
+  }
+  .icon-local_convenience_store {
 	&:before {
-		content: $icon-local_drink;
+	  content: $icon-local_convenience_store; 
 	}
-}
-.icon-local_florist {
+  }
+  .icon-restaurant_menu {
 	&:before {
-		content: $icon-local_florist;
+	  content: $icon-restaurant_menu; 
 	}
-}
-.icon-local_gas_station {
+  }
+  .icon-local_drink {
 	&:before {
-		content: $icon-local_gas_station;
+	  content: $icon-local_drink; 
 	}
-}
-.icon-shopping_cart {
+  }
+  .icon-local_florist {
 	&:before {
-		content: $icon-shopping_cart;
+	  content: $icon-local_florist; 
 	}
-}
-.icon-local_hospital {
+  }
+  .icon-local_gas_station {
 	&:before {
-		content: $icon-local_hospital;
+	  content: $icon-local_gas_station; 
 	}
-}
-.icon-local_laundry_service {
+  }
+  .icon-shopping_cart {
 	&:before {
-		content: $icon-local_laundry_service;
+	  content: $icon-shopping_cart; 
 	}
-}
-.icon-local_library {
+  }
+  .icon-local_hospital {
 	&:before {
-		content: $icon-local_library;
+	  content: $icon-local_hospital; 
 	}
-}
-.icon-local_mall {
+  }
+  .icon-local_laundry_service {
 	&:before {
-		content: $icon-local_mall;
+	  content: $icon-local_laundry_service; 
 	}
-}
-.icon-theaters {
+  }
+  .icon-local_library {
 	&:before {
-		content: $icon-theaters;
+	  content: $icon-local_library; 
 	}
-}
-.icon-local_offer {
+  }
+  .icon-local_mall {
 	&:before {
-		content: $icon-local_offer;
+	  content: $icon-local_mall; 
 	}
-}
-.icon-local_parking {
+  }
+  .icon-theaters {
 	&:before {
-		content: $icon-local_parking;
+	  content: $icon-theaters; 
 	}
-}
-.icon-local_pharmacy {
+  }
+  .icon-local_offer {
 	&:before {
-		content: $icon-local_pharmacy;
+	  content: $icon-local_offer; 
 	}
-}
-.icon-local_pizza {
+  }
+  .icon-local_parking {
 	&:before {
-		content: $icon-local_pizza;
+	  content: $icon-local_parking; 
 	}
-}
-.icon-print {
+  }
+  .icon-local_pharmacy {
 	&:before {
-		content: $icon-print;
+	  content: $icon-local_pharmacy; 
 	}
-}
-.icon-local_shipping {
+  }
+  .icon-local_pizza {
 	&:before {
-		content: $icon-local_shipping;
+	  content: $icon-local_pizza; 
 	}
-}
-.icon-local_taxi {
+  }
+  .icon-print {
 	&:before {
-		content: $icon-local_taxi;
+	  content: $icon-print; 
 	}
-}
-.icon-location_city {
+  }
+  .icon-local_shipping {
 	&:before {
-		content: $icon-location_city;
+	  content: $icon-local_shipping; 
 	}
-}
-.icon-location_off {
+  }
+  .icon-local_taxi {
 	&:before {
-		content: $icon-location_off;
+	  content: $icon-local_taxi; 
 	}
-}
-.icon-room {
+  }
+  .icon-location_city {
 	&:before {
-		content: $icon-room;
+	  content: $icon-location_city; 
 	}
-}
-.icon-lock_open {
+  }
+  .icon-location_off {
 	&:before {
-		content: $icon-lock_open;
+	  content: $icon-location_off; 
 	}
-}
-.icon-lock_outline {
+  }
+  .icon-room {
 	&:before {
-		content: $icon-lock_outline;
+	  content: $icon-room; 
 	}
-}
-.icon-looks {
+  }
+  .icon-lock_open {
 	&:before {
-		content: $icon-looks;
+	  content: $icon-lock_open; 
 	}
-}
-.icon-looks_3 {
+  }
+  .icon-lock_outline {
 	&:before {
-		content: $icon-looks_3;
+	  content: $icon-lock_outline; 
 	}
-}
-.icon-looks_4 {
+  }
+  .icon-looks {
 	&:before {
-		content: $icon-looks_4;
+	  content: $icon-looks; 
 	}
-}
-.icon-looks_5 {
+  }
+  .icon-looks_3 {
 	&:before {
-		content: $icon-looks_5;
+	  content: $icon-looks_3; 
 	}
-}
-.icon-looks_6 {
+  }
+  .icon-looks_4 {
 	&:before {
-		content: $icon-looks_6;
+	  content: $icon-looks_4; 
 	}
-}
-.icon-looks_one {
+  }
+  .icon-looks_5 {
 	&:before {
-		content: $icon-looks_one;
+	  content: $icon-looks_5; 
 	}
-}
-.icon-looks_two {
+  }
+  .icon-looks_6 {
 	&:before {
-		content: $icon-looks_two;
+	  content: $icon-looks_6; 
 	}
-}
-.icon-sync {
+  }
+  .icon-looks_one {
 	&:before {
-		content: $icon-sync;
+	  content: $icon-looks_one; 
 	}
-}
-.icon-loupe {
+  }
+  .icon-looks_two {
 	&:before {
-		content: $icon-loupe;
+	  content: $icon-looks_two; 
 	}
-}
-.icon-low_priority {
+  }
+  .icon-sync {
 	&:before {
-		content: $icon-low_priority;
+	  content: $icon-sync; 
 	}
-}
-.icon-loyalty {
+  }
+  .icon-loupe {
 	&:before {
-		content: $icon-loyalty;
+	  content: $icon-loupe; 
 	}
-}
-.icon-mail_outline {
+  }
+  .icon-low_priority {
 	&:before {
-		content: $icon-mail_outline;
+	  content: $icon-low_priority; 
 	}
-}
-.icon-map {
+  }
+  .icon-loyalty {
 	&:before {
-		content: $icon-map;
+	  content: $icon-loyalty; 
 	}
-}
-.icon-markunread_mailbox {
+  }
+  .icon-mail_outline {
 	&:before {
-		content: $icon-markunread_mailbox;
+	  content: $icon-mail_outline; 
 	}
-}
-.icon-memory {
+  }
+  .icon-map {
 	&:before {
-		content: $icon-memory;
+	  content: $icon-map; 
 	}
-}
-.icon-menu {
+  }
+  .icon-markunread_mailbox {
 	&:before {
-		content: $icon-menu;
+	  content: $icon-markunread_mailbox; 
 	}
-}
-.icon-message {
+  }
+  .icon-memory {
 	&:before {
-		content: $icon-message;
+	  content: $icon-memory; 
 	}
-}
-.icon-mic {
+  }
+  .icon-menu {
 	&:before {
-		content: $icon-mic;
+	  content: $icon-menu; 
 	}
-}
-.icon-mic_none {
+  }
+  .icon-message {
 	&:before {
-		content: $icon-mic_none;
+	  content: $icon-message; 
 	}
-}
-.icon-mic_off {
+  }
+  .icon-mic {
 	&:before {
-		content: $icon-mic_off;
+	  content: $icon-mic; 
 	}
-}
-.icon-mms {
+  }
+  .icon-mic_none {
 	&:before {
-		content: $icon-mms;
+	  content: $icon-mic_none; 
 	}
-}
-.icon-mode_comment {
+  }
+  .icon-mic_off {
 	&:before {
-		content: $icon-mode_comment;
+	  content: $icon-mic_off; 
 	}
-}
-.icon-mode_comment_outline {
+  }
+  .icon-mms {
 	&:before {
-		content: $icon-mode_comment_outline;
+	  content: $icon-mms; 
 	}
-}
-.icon-monetization_on {
+  }
+  .icon-mode_comment {
 	&:before {
-		content: $icon-monetization_on;
+	  content: $icon-mode_comment; 
 	}
-}
-.icon-money_off {
+  }
+  .icon-mode_comment_outline {
 	&:before {
-		content: $icon-money_off;
+	  content: $icon-mode_comment_outline; 
 	}
-}
-.icon-monochrome_photos {
+  }
+  .icon-monetization_on {
 	&:before {
-		content: $icon-monochrome_photos;
+	  content: $icon-monetization_on; 
 	}
-}
-.icon-mood_bad {
+  }
+  .icon-money_off {
 	&:before {
-		content: $icon-mood_bad;
+	  content: $icon-money_off; 
 	}
-}
-.icon-more {
+  }
+  .icon-monochrome_photos {
 	&:before {
-		content: $icon-more;
+	  content: $icon-monochrome_photos; 
 	}
-}
-.icon-more_horiz {
+  }
+  .icon-mood_bad {
 	&:before {
-		content: $icon-more_horiz;
+	  content: $icon-mood_bad; 
 	}
-}
-.icon-more_vert {
+  }
+  .icon-more {
 	&:before {
-		content: $icon-more_vert;
+	  content: $icon-more; 
 	}
-}
-.icon-motorcycle {
+  }
+  .icon-more_horiz {
 	&:before {
-		content: $icon-motorcycle;
+	  content: $icon-more_horiz; 
 	}
-}
-.icon-mouse {
+  }
+  .icon-more_vert {
 	&:before {
-		content: $icon-mouse;
+	  content: $icon-more_vert; 
 	}
-}
-.icon-move_to_inbox {
+  }
+  .icon-motorcycle {
 	&:before {
-		content: $icon-move_to_inbox;
+	  content: $icon-motorcycle; 
 	}
-}
-.icon-movie_creation {
+  }
+  .icon-mouse {
 	&:before {
-		content: $icon-movie_creation;
+	  content: $icon-mouse; 
 	}
-}
-.icon-movie_filter {
+  }
+  .icon-move_to_inbox {
 	&:before {
-		content: $icon-movie_filter;
+	  content: $icon-move_to_inbox; 
 	}
-}
-.icon-multiline_chart {
+  }
+  .icon-movie_creation {
 	&:before {
-		content: $icon-multiline_chart;
+	  content: $icon-movie_creation; 
 	}
-}
-.icon-music_note {
+  }
+  .icon-movie_filter {
 	&:before {
-		content: $icon-music_note;
+	  content: $icon-movie_filter; 
 	}
-}
-.icon-music_video {
+  }
+  .icon-multiline_chart {
 	&:before {
-		content: $icon-music_video;
+	  content: $icon-multiline_chart; 
 	}
-}
-.icon-nature {
+  }
+  .icon-music_note {
 	&:before {
-		content: $icon-nature;
+	  content: $icon-music_note; 
 	}
-}
-.icon-nature_people {
+  }
+  .icon-music_video {
 	&:before {
-		content: $icon-nature_people;
+	  content: $icon-music_video; 
 	}
-}
-.icon-navigation {
+  }
+  .icon-nature {
 	&:before {
-		content: $icon-navigation;
+	  content: $icon-nature; 
 	}
-}
-.icon-near_me {
+  }
+  .icon-nature_people {
 	&:before {
-		content: $icon-near_me;
+	  content: $icon-nature_people; 
 	}
-}
-.icon-network_cell {
+  }
+  .icon-navigation {
 	&:before {
-		content: $icon-network_cell;
+	  content: $icon-navigation; 
 	}
-}
-.icon-network_check {
+  }
+  .icon-near_me {
 	&:before {
-		content: $icon-network_check;
+	  content: $icon-near_me; 
 	}
-}
-.icon-network_locked {
+  }
+  .icon-network_cell {
 	&:before {
-		content: $icon-network_locked;
+	  content: $icon-network_cell; 
 	}
-}
-.icon-network_wifi {
+  }
+  .icon-network_check {
 	&:before {
-		content: $icon-network_wifi;
+	  content: $icon-network_check; 
 	}
-}
-.icon-new_releases {
+  }
+  .icon-network_locked {
 	&:before {
-		content: $icon-new_releases;
+	  content: $icon-network_locked; 
 	}
-}
-.icon-next_week {
+  }
+  .icon-network_wifi {
 	&:before {
-		content: $icon-next_week;
+	  content: $icon-network_wifi; 
 	}
-}
-.icon-nfc {
+  }
+  .icon-new_releases {
 	&:before {
-		content: $icon-nfc;
+	  content: $icon-new_releases; 
 	}
-}
-.icon-no_encryption {
+  }
+  .icon-next_week {
 	&:before {
-		content: $icon-no_encryption;
+	  content: $icon-next_week; 
 	}
-}
-.icon-signal_cellular_no_sim {
+  }
+  .icon-nfc {
 	&:before {
-		content: $icon-signal_cellular_no_sim;
+	  content: $icon-nfc; 
 	}
-}
-.icon-note {
+  }
+  .icon-no_encryption {
 	&:before {
-		content: $icon-note;
+	  content: $icon-no_encryption; 
 	}
-}
-.icon-note_add {
+  }
+  .icon-signal_cellular_no_sim {
 	&:before {
-		content: $icon-note_add;
+	  content: $icon-signal_cellular_no_sim; 
 	}
-}
-.icon-notifications {
+  }
+  .icon-note {
 	&:before {
-		content: $icon-notifications;
+	  content: $icon-note; 
 	}
-}
-.icon-notifications_active {
+  }
+  .icon-note_add {
 	&:before {
-		content: $icon-notifications_active;
+	  content: $icon-note_add; 
 	}
-}
-.icon-notifications_none {
+  }
+  .icon-notifications {
 	&:before {
-		content: $icon-notifications_none;
+	  content: $icon-notifications; 
 	}
-}
-.icon-notifications_off {
+  }
+  .icon-notifications_active {
 	&:before {
-		content: $icon-notifications_off;
+	  content: $icon-notifications_active; 
 	}
-}
-.icon-notifications_paused {
+  }
+  .icon-notifications_none {
 	&:before {
-		content: $icon-notifications_paused;
+	  content: $icon-notifications_none; 
 	}
-}
-.icon-offline_pin {
+  }
+  .icon-notifications_off {
 	&:before {
-		content: $icon-offline_pin;
+	  content: $icon-notifications_off; 
 	}
-}
-.icon-ondemand_video {
+  }
+  .icon-notifications_paused {
 	&:before {
-		content: $icon-ondemand_video;
+	  content: $icon-notifications_paused; 
 	}
-}
-.icon-opacity {
+  }
+  .icon-offline_pin {
 	&:before {
-		content: $icon-opacity;
+	  content: $icon-offline_pin; 
 	}
-}
-.icon-open_in_browser {
+  }
+  .icon-ondemand_video {
 	&:before {
-		content: $icon-open_in_browser;
+	  content: $icon-ondemand_video; 
 	}
-}
-.icon-open_with {
+  }
+  .icon-opacity {
 	&:before {
-		content: $icon-open_with;
+	  content: $icon-opacity; 
 	}
-}
-.icon-pages {
+  }
+  .icon-open_in_browser {
 	&:before {
-		content: $icon-pages;
+	  content: $icon-open_in_browser; 
 	}
-}
-.icon-pageview {
+  }
+  .icon-open_with {
 	&:before {
-		content: $icon-pageview;
+	  content: $icon-open_with; 
 	}
-}
-.icon-pan_tool {
+  }
+  .icon-pages {
 	&:before {
-		content: $icon-pan_tool;
+	  content: $icon-pages; 
 	}
-}
-.icon-panorama {
+  }
+  .icon-pageview {
 	&:before {
-		content: $icon-panorama;
+	  content: $icon-pageview; 
 	}
-}
-.icon-radio_button_unchecked {
+  }
+  .icon-pan_tool {
 	&:before {
-		content: $icon-radio_button_unchecked;
+	  content: $icon-pan_tool; 
 	}
-}
-.icon-panorama_horizontal {
+  }
+  .icon-panorama {
 	&:before {
-		content: $icon-panorama_horizontal;
+	  content: $icon-panorama; 
 	}
-}
-.icon-panorama_vertical {
+  }
+  .icon-radio_button_unchecked {
 	&:before {
-		content: $icon-panorama_vertical;
+	  content: $icon-radio_button_unchecked; 
 	}
-}
-.icon-panorama_wide_angle {
+  }
+  .icon-panorama_horizontal {
 	&:before {
-		content: $icon-panorama_wide_angle;
+	  content: $icon-panorama_horizontal; 
 	}
-}
-.icon-party_mode {
+  }
+  .icon-panorama_vertical {
 	&:before {
-		content: $icon-party_mode;
+	  content: $icon-panorama_vertical; 
 	}
-}
-.icon-pause {
+  }
+  .icon-panorama_wide_angle {
 	&:before {
-		content: $icon-pause;
+	  content: $icon-panorama_wide_angle; 
 	}
-}
-.icon-pause_circle_filled {
+  }
+  .icon-party_mode {
 	&:before {
-		content: $icon-pause_circle_filled;
+	  content: $icon-party_mode; 
 	}
-}
-.icon-pause_circle_outline {
+  }
+  .icon-pause {
 	&:before {
-		content: $icon-pause_circle_outline;
+	  content: $icon-pause; 
 	}
-}
-.icon-people_outline {
+  }
+  .icon-pause_circle_filled {
 	&:before {
-		content: $icon-people_outline;
+	  content: $icon-pause_circle_filled; 
 	}
-}
-.icon-perm_camera_mic {
+  }
+  .icon-pause_circle_outline {
 	&:before {
-		content: $icon-perm_camera_mic;
+	  content: $icon-pause_circle_outline; 
 	}
-}
-.icon-perm_contact_calendar {
+  }
+  .icon-people_outline {
 	&:before {
-		content: $icon-perm_contact_calendar;
+	  content: $icon-people_outline; 
 	}
-}
-.icon-perm_data_setting {
+  }
+  .icon-perm_camera_mic {
 	&:before {
-		content: $icon-perm_data_setting;
+	  content: $icon-perm_camera_mic; 
 	}
-}
-.icon-perm_device_information {
+  }
+  .icon-perm_contact_calendar {
 	&:before {
-		content: $icon-perm_device_information;
+	  content: $icon-perm_contact_calendar; 
 	}
-}
-.icon-person_outline {
+  }
+  .icon-perm_data_setting {
 	&:before {
-		content: $icon-person_outline;
+	  content: $icon-perm_data_setting; 
 	}
-}
-.icon-perm_media {
+  }
+  .icon-perm_device_information {
 	&:before {
-		content: $icon-perm_media;
+	  content: $icon-perm_device_information; 
 	}
-}
-.icon-perm_phone_msg {
+  }
+  .icon-person_outline {
 	&:before {
-		content: $icon-perm_phone_msg;
+	  content: $icon-person_outline; 
 	}
-}
-.icon-perm_scan_wifi {
+  }
+  .icon-perm_media {
 	&:before {
-		content: $icon-perm_scan_wifi;
+	  content: $icon-perm_media; 
 	}
-}
-.icon-person {
+  }
+  .icon-perm_phone_msg {
 	&:before {
-		content: $icon-person;
+	  content: $icon-perm_phone_msg; 
 	}
-}
-.icon-person_add {
+  }
+  .icon-perm_scan_wifi {
 	&:before {
-		content: $icon-person_add;
+	  content: $icon-perm_scan_wifi; 
 	}
-}
-.icon-person_pin {
+  }
+  .icon-person {
 	&:before {
-		content: $icon-person_pin;
+	  content: $icon-person; 
 	}
-}
-.icon-person_pin_circle {
+  }
+  .icon-person_add {
 	&:before {
-		content: $icon-person_pin_circle;
+	  content: $icon-person_add; 
 	}
-}
-.icon-personal_video {
+  }
+  .icon-person_pin {
 	&:before {
-		content: $icon-personal_video;
+	  content: $icon-person_pin; 
 	}
-}
-.icon-pets {
+  }
+  .icon-person_pin_circle {
 	&:before {
-		content: $icon-pets;
+	  content: $icon-person_pin_circle; 
 	}
-}
-.icon-phone_android {
+  }
+  .icon-personal_video {
 	&:before {
-		content: $icon-phone_android;
+	  content: $icon-personal_video; 
 	}
-}
-.icon-phone_bluetooth_speaker {
+  }
+  .icon-pets {
 	&:before {
-		content: $icon-phone_bluetooth_speaker;
+	  content: $icon-pets; 
 	}
-}
-.icon-phone_forwarded {
+  }
+  .icon-phone_android {
 	&:before {
-		content: $icon-phone_forwarded;
+	  content: $icon-phone_android; 
 	}
-}
-.icon-phone_in_talk {
+  }
+  .icon-phone_bluetooth_speaker {
 	&:before {
-		content: $icon-phone_in_talk;
+	  content: $icon-phone_bluetooth_speaker; 
 	}
-}
-.icon-phone_iphone {
+  }
+  .icon-phone_forwarded {
 	&:before {
-		content: $icon-phone_iphone;
+	  content: $icon-phone_forwarded; 
 	}
-}
-.icon-phone_locked {
+  }
+  .icon-phone_in_talk {
 	&:before {
-		content: $icon-phone_locked;
+	  content: $icon-phone_in_talk; 
 	}
-}
-.icon-phone_missed {
+  }
+  .icon-phone_iphone {
 	&:before {
-		content: $icon-phone_missed;
+	  content: $icon-phone_iphone; 
 	}
-}
-.icon-phone_paused {
+  }
+  .icon-phone_locked {
 	&:before {
-		content: $icon-phone_paused;
+	  content: $icon-phone_locked; 
 	}
-}
-.icon-phonelink_erase {
+  }
+  .icon-phone_missed {
 	&:before {
-		content: $icon-phonelink_erase;
+	  content: $icon-phone_missed; 
 	}
-}
-.icon-phonelink_lock {
+  }
+  .icon-phone_paused {
 	&:before {
-		content: $icon-phonelink_lock;
+	  content: $icon-phone_paused; 
 	}
-}
-.icon-phonelink_off {
+  }
+  .icon-phonelink_erase {
 	&:before {
-		content: $icon-phonelink_off;
+	  content: $icon-phonelink_erase; 
 	}
-}
-.icon-phonelink_ring {
+  }
+  .icon-phonelink_lock {
 	&:before {
-		content: $icon-phonelink_ring;
+	  content: $icon-phonelink_lock; 
 	}
-}
-.icon-phonelink_setup {
+  }
+  .icon-phonelink_off {
 	&:before {
-		content: $icon-phonelink_setup;
+	  content: $icon-phonelink_off; 
 	}
-}
-.icon-photo_album {
+  }
+  .icon-phonelink_ring {
 	&:before {
-		content: $icon-photo_album;
+	  content: $icon-phonelink_ring; 
 	}
-}
-.icon-photo_filter {
+  }
+  .icon-phonelink_setup {
 	&:before {
-		content: $icon-photo_filter;
+	  content: $icon-phonelink_setup; 
 	}
-}
-.icon-photo_size_select_actual {
+  }
+  .icon-photo_album {
 	&:before {
-		content: $icon-photo_size_select_actual;
+	  content: $icon-photo_album; 
 	}
-}
-.icon-photo_size_select_large {
+  }
+  .icon-photo_filter {
 	&:before {
-		content: $icon-photo_size_select_large;
+	  content: $icon-photo_filter; 
 	}
-}
-.icon-photo_size_select_small {
+  }
+  .icon-photo_size_select_actual {
 	&:before {
-		content: $icon-photo_size_select_small;
+	  content: $icon-photo_size_select_actual; 
 	}
-}
-.icon-picture_as_pdf {
+  }
+  .icon-photo_size_select_large {
 	&:before {
-		content: $icon-picture_as_pdf;
+	  content: $icon-photo_size_select_large; 
 	}
-}
-.icon-picture_in_picture {
+  }
+  .icon-photo_size_select_small {
 	&:before {
-		content: $icon-picture_in_picture;
+	  content: $icon-photo_size_select_small; 
 	}
-}
-.icon-picture_in_picture_alt {
+  }
+  .icon-picture_as_pdf {
 	&:before {
-		content: $icon-picture_in_picture_alt;
+	  content: $icon-picture_as_pdf; 
 	}
-}
-.icon-pie_chart {
+  }
+  .icon-picture_in_picture {
 	&:before {
-		content: $icon-pie_chart;
+	  content: $icon-picture_in_picture; 
 	}
-}
-.icon-pie_chart_outlined {
+  }
+  .icon-picture_in_picture_alt {
 	&:before {
-		content: $icon-pie_chart_outlined;
+	  content: $icon-picture_in_picture_alt; 
 	}
-}
-.icon-pin_drop {
+  }
+  .icon-pie_chart {
 	&:before {
-		content: $icon-pin_drop;
+	  content: $icon-pie_chart; 
 	}
-}
-.icon-play_arrow {
+  }
+  .icon-pie_chart_outlined {
 	&:before {
-		content: $icon-play_arrow;
+	  content: $icon-pie_chart_outlined; 
 	}
-}
-.icon-play_circle_filled {
+  }
+  .icon-pin_drop {
 	&:before {
-		content: $icon-play_circle_filled;
+	  content: $icon-pin_drop; 
 	}
-}
-.icon-play_circle_outline {
+  }
+  .icon-play_arrow {
 	&:before {
-		content: $icon-play_circle_outline;
+	  content: $icon-play_arrow; 
 	}
-}
-.icon-play_for_work {
+  }
+  .icon-play_circle_filled {
 	&:before {
-		content: $icon-play_for_work;
+	  content: $icon-play_circle_filled; 
 	}
-}
-.icon-playlist_add {
+  }
+  .icon-play_circle_outline {
 	&:before {
-		content: $icon-playlist_add;
+	  content: $icon-play_circle_outline; 
 	}
-}
-.icon-playlist_add_check {
+  }
+  .icon-play_for_work {
 	&:before {
-		content: $icon-playlist_add_check;
+	  content: $icon-play_for_work; 
 	}
-}
-.icon-playlist_play {
+  }
+  .icon-playlist_add {
 	&:before {
-		content: $icon-playlist_play;
+	  content: $icon-playlist_add; 
 	}
-}
-.icon-plus_one {
+  }
+  .icon-playlist_add_check {
 	&:before {
-		content: $icon-plus_one;
+	  content: $icon-playlist_add_check; 
 	}
-}
-.icon-polymer {
+  }
+  .icon-playlist_play {
 	&:before {
-		content: $icon-polymer;
+	  content: $icon-playlist_play; 
 	}
-}
-.icon-pool {
+  }
+  .icon-plus_one {
 	&:before {
-		content: $icon-pool;
+	  content: $icon-plus_one; 
 	}
-}
-.icon-portable_wifi_off {
+  }
+  .icon-polymer {
 	&:before {
-		content: $icon-portable_wifi_off;
+	  content: $icon-polymer; 
 	}
-}
-.icon-portrait {
+  }
+  .icon-pool {
 	&:before {
-		content: $icon-portrait;
+	  content: $icon-pool; 
 	}
-}
-.icon-power {
+  }
+  .icon-portable_wifi_off {
 	&:before {
-		content: $icon-power;
+	  content: $icon-portable_wifi_off; 
 	}
-}
-.icon-power_input {
+  }
+  .icon-portrait {
 	&:before {
-		content: $icon-power_input;
+	  content: $icon-portrait; 
 	}
-}
-.icon-power_settings_new {
+  }
+  .icon-power {
 	&:before {
-		content: $icon-power_settings_new;
+	  content: $icon-power; 
 	}
-}
-.icon-pregnant_woman {
+  }
+  .icon-power_input {
 	&:before {
-		content: $icon-pregnant_woman;
+	  content: $icon-power_input; 
 	}
-}
-.icon-present_to_all {
+  }
+  .icon-power_settings_new {
 	&:before {
-		content: $icon-present_to_all;
+	  content: $icon-power_settings_new; 
 	}
-}
-.icon-priority_high {
+  }
+  .icon-pregnant_woman {
 	&:before {
-		content: $icon-priority_high;
+	  content: $icon-pregnant_woman; 
 	}
-}
-.icon-public {
+  }
+  .icon-present_to_all {
 	&:before {
-		content: $icon-public;
+	  content: $icon-present_to_all; 
 	}
-}
-.icon-publish {
+  }
+  .icon-priority_high {
 	&:before {
-		content: $icon-publish;
+	  content: $icon-priority_high; 
 	}
-}
-.icon-queue_music {
+  }
+  .icon-public {
 	&:before {
-		content: $icon-queue_music;
+	  content: $icon-public; 
 	}
-}
-.icon-queue_play_next {
+  }
+  .icon-publish {
 	&:before {
-		content: $icon-queue_play_next;
+	  content: $icon-publish; 
 	}
-}
-.icon-radio {
+  }
+  .icon-queue_music {
 	&:before {
-		content: $icon-radio;
+	  content: $icon-queue_music; 
 	}
-}
-.icon-radio_button_checked {
+  }
+  .icon-queue_play_next {
 	&:before {
-		content: $icon-radio_button_checked;
+	  content: $icon-queue_play_next; 
 	}
-}
-.icon-rate_review {
+  }
+  .icon-radio {
 	&:before {
-		content: $icon-rate_review;
+	  content: $icon-radio; 
 	}
-}
-.icon-receipt {
+  }
+  .icon-radio_button_checked {
 	&:before {
-		content: $icon-receipt;
+	  content: $icon-radio_button_checked; 
 	}
-}
-.icon-recent_actors {
+  }
+  .icon-rate_review {
 	&:before {
-		content: $icon-recent_actors;
+	  content: $icon-rate_review; 
 	}
-}
-.icon-record_voice_over {
+  }
+  .icon-receipt {
 	&:before {
-		content: $icon-record_voice_over;
+	  content: $icon-receipt; 
 	}
-}
-.icon-account_tie_voice {
+  }
+  .icon-recent_actors {
 	&:before {
-		content: $icon-account_tie_voice;
+	  content: $icon-recent_actors; 
 	}
-}
-.icon-redo {
+  }
+  .icon-record_voice_over {
 	&:before {
-		content: $icon-redo;
+	  content: $icon-record_voice_over; 
 	}
-}
-.icon-refresh {
+  }
+  .icon-account_tie_voice {
 	&:before {
-		content: $icon-refresh;
+	  content: $icon-account_tie_voice; 
 	}
-}
-.icon-remove {
+  }
+  .icon-redo {
 	&:before {
-		content: $icon-remove;
+	  content: $icon-redo; 
 	}
-}
-.icon-remove_circle_outline {
+  }
+  .icon-refresh {
 	&:before {
-		content: $icon-remove_circle_outline;
+	  content: $icon-refresh; 
 	}
-}
-.icon-remove_from_queue {
+  }
+  .icon-remove {
 	&:before {
-		content: $icon-remove_from_queue;
+	  content: $icon-remove; 
 	}
-}
-.icon-visibility {
+  }
+  .icon-remove_circle_outline {
 	&:before {
-		content: $icon-visibility;
+	  content: $icon-remove_circle_outline; 
 	}
-}
-.icon-remove_shopping_cart {
+  }
+  .icon-remove_from_queue {
 	&:before {
-		content: $icon-remove_shopping_cart;
+	  content: $icon-remove_from_queue; 
 	}
-}
-.icon-reorder {
+  }
+  .icon-visibility {
 	&:before {
-		content: $icon-reorder;
+	  content: $icon-visibility; 
 	}
-}
-.icon-repeat {
+  }
+  .icon-remove_shopping_cart {
 	&:before {
-		content: $icon-repeat;
+	  content: $icon-remove_shopping_cart; 
 	}
-}
-.icon-repeat_one {
+  }
+  .icon-reorder {
 	&:before {
-		content: $icon-repeat_one;
+	  content: $icon-reorder; 
 	}
-}
-.icon-replay {
+  }
+  .icon-repeat {
 	&:before {
-		content: $icon-replay;
+	  content: $icon-repeat; 
 	}
-}
-.icon-replay_10 {
+  }
+  .icon-repeat_one {
 	&:before {
-		content: $icon-replay_10;
+	  content: $icon-repeat_one; 
 	}
-}
-.icon-replay_30 {
+  }
+  .icon-replay {
 	&:before {
-		content: $icon-replay_30;
+	  content: $icon-replay; 
 	}
-}
-.icon-replay_5 {
+  }
+  .icon-replay_10 {
 	&:before {
-		content: $icon-replay_5;
+	  content: $icon-replay_10; 
 	}
-}
-.icon-reply {
+  }
+  .icon-replay_30 {
 	&:before {
-		content: $icon-reply;
+	  content: $icon-replay_30; 
 	}
-}
-.icon-reply_all {
+  }
+  .icon-replay_5 {
 	&:before {
-		content: $icon-reply_all;
+	  content: $icon-replay_5; 
 	}
-}
-.icon-report {
+  }
+  .icon-reply {
 	&:before {
-		content: $icon-report;
+	  content: $icon-reply; 
 	}
-}
-.icon-warning {
+  }
+  .icon-reply_all {
 	&:before {
-		content: $icon-warning;
+	  content: $icon-reply_all; 
 	}
-}
-.icon-restaurant {
+  }
+  .icon-report {
 	&:before {
-		content: $icon-restaurant;
+	  content: $icon-report; 
 	}
-}
-.icon-restore_page {
+  }
+  .icon-warning {
 	&:before {
-		content: $icon-restore_page;
+	  content: $icon-warning; 
 	}
-}
-.icon-ring_volume {
+  }
+  .icon-restaurant {
 	&:before {
-		content: $icon-ring_volume;
+	  content: $icon-restaurant; 
 	}
-}
-.icon-room_service {
+  }
+  .icon-restore_page {
 	&:before {
-		content: $icon-room_service;
+	  content: $icon-restore_page; 
 	}
-}
-.icon-rotate_90_degrees_ccw {
+  }
+  .icon-ring_volume {
 	&:before {
-		content: $icon-rotate_90_degrees_ccw;
+	  content: $icon-ring_volume; 
 	}
-}
-.icon-rotate_left {
+  }
+  .icon-room_service {
 	&:before {
-		content: $icon-rotate_left;
+	  content: $icon-room_service; 
 	}
-}
-.icon-rotate_right {
+  }
+  .icon-rotate_90_degrees_ccw {
 	&:before {
-		content: $icon-rotate_right;
+	  content: $icon-rotate_90_degrees_ccw; 
 	}
-}
-.icon-rounded_corner {
+  }
+  .icon-rotate_left {
 	&:before {
-		content: $icon-rounded_corner;
+	  content: $icon-rotate_left; 
 	}
-}
-.icon-router {
+  }
+  .icon-rotate_right {
 	&:before {
-		content: $icon-router;
+	  content: $icon-rotate_right; 
 	}
-}
-.icon-rowing {
+  }
+  .icon-rounded_corner {
 	&:before {
-		content: $icon-rowing;
+	  content: $icon-rounded_corner; 
 	}
-}
-.icon-rss_feed {
+  }
+  .icon-router {
 	&:before {
-		content: $icon-rss_feed;
+	  content: $icon-router; 
 	}
-}
-.icon-rv_hookup {
+  }
+  .icon-rowing {
 	&:before {
-		content: $icon-rv_hookup;
+	  content: $icon-rowing; 
 	}
-}
-.icon-satellite {
+  }
+  .icon-rss_feed {
 	&:before {
-		content: $icon-satellite;
+	  content: $icon-rss_feed; 
 	}
-}
-.icon-save {
+  }
+  .icon-rv_hookup {
 	&:before {
-		content: $icon-save;
+	  content: $icon-rv_hookup; 
 	}
-}
-.icon-scanner {
+  }
+  .icon-satellite {
 	&:before {
-		content: $icon-scanner;
+	  content: $icon-satellite; 
 	}
-}
-.icon-school {
+  }
+  .icon-save {
 	&:before {
-		content: $icon-school;
+	  content: $icon-save; 
 	}
-}
-.icon-screen_lock_landscape {
+  }
+  .icon-scanner {
 	&:before {
-		content: $icon-screen_lock_landscape;
+	  content: $icon-scanner; 
 	}
-}
-.icon-screen_lock_portrait {
+  }
+  .icon-school {
 	&:before {
-		content: $icon-screen_lock_portrait;
+	  content: $icon-school; 
 	}
-}
-.icon-screen_lock_rotation {
+  }
+  .icon-screen_lock_landscape {
 	&:before {
-		content: $icon-screen_lock_rotation;
+	  content: $icon-screen_lock_landscape; 
 	}
-}
-.icon-screen_rotation {
+  }
+  .icon-screen_lock_portrait {
 	&:before {
-		content: $icon-screen_rotation;
+	  content: $icon-screen_lock_portrait; 
 	}
-}
-.icon-screen_share {
+  }
+  .icon-screen_lock_rotation {
 	&:before {
-		content: $icon-screen_share;
+	  content: $icon-screen_lock_rotation; 
 	}
-}
-.icon-sd_storage {
+  }
+  .icon-screen_rotation {
 	&:before {
-		content: $icon-sd_storage;
+	  content: $icon-screen_rotation; 
 	}
-}
-.icon-search {
+  }
+  .icon-screen_share {
 	&:before {
-		content: $icon-search;
+	  content: $icon-screen_share; 
 	}
-}
-.icon-security {
+  }
+  .icon-sd_storage {
 	&:before {
-		content: $icon-security;
+	  content: $icon-sd_storage; 
 	}
-}
-.icon-select_all {
+  }
+  .icon-search {
 	&:before {
-		content: $icon-select_all;
+	  content: $icon-search; 
 	}
-}
-.icon-send {
+  }
+  .icon-security {
 	&:before {
-		content: $icon-send;
+	  content: $icon-security; 
 	}
-}
-.icon-sentiment_dissatisfied {
+  }
+  .icon-select_all {
 	&:before {
-		content: $icon-sentiment_dissatisfied;
+	  content: $icon-select_all; 
 	}
-}
-.icon-sentiment_neutral {
+  }
+  .icon-send {
 	&:before {
-		content: $icon-sentiment_neutral;
+	  content: $icon-send; 
 	}
-}
-.icon-sentiment_satisfied {
+  }
+  .icon-sentiment_dissatisfied {
 	&:before {
-		content: $icon-sentiment_satisfied;
+	  content: $icon-sentiment_dissatisfied; 
 	}
-}
-.icon-sentiment_very_dissatisfied {
+  }
+  .icon-sentiment_neutral {
 	&:before {
-		content: $icon-sentiment_very_dissatisfied;
+	  content: $icon-sentiment_neutral; 
 	}
-}
-.icon-sentiment_very_satisfied {
+  }
+  .icon-sentiment_satisfied {
 	&:before {
-		content: $icon-sentiment_very_satisfied;
+	  content: $icon-sentiment_satisfied; 
 	}
-}
-.icon-settings {
+  }
+  .icon-sentiment_very_dissatisfied {
 	&:before {
-		content: $icon-settings;
+	  content: $icon-sentiment_very_dissatisfied; 
 	}
-}
-.icon-settings_applications {
+  }
+  .icon-sentiment_very_satisfied {
 	&:before {
-		content: $icon-settings_applications;
+	  content: $icon-sentiment_very_satisfied; 
 	}
-}
-.icon-settings_backup_restore {
+  }
+  .icon-settings {
 	&:before {
-		content: $icon-settings_backup_restore;
+	  content: $icon-settings; 
 	}
-}
-.icon-settings_bluetooth {
+  }
+  .icon-settings_applications {
 	&:before {
-		content: $icon-settings_bluetooth;
+	  content: $icon-settings_applications; 
 	}
-}
-.icon-settings_brightness {
+  }
+  .icon-settings_backup_restore {
 	&:before {
-		content: $icon-settings_brightness;
+	  content: $icon-settings_backup_restore; 
 	}
-}
-.icon-settings_cell {
+  }
+  .icon-settings_bluetooth {
 	&:before {
-		content: $icon-settings_cell;
+	  content: $icon-settings_bluetooth; 
 	}
-}
-.icon-settings_ethernet {
+  }
+  .icon-settings_brightness {
 	&:before {
-		content: $icon-settings_ethernet;
+	  content: $icon-settings_brightness; 
 	}
-}
-.icon-settings_input_antenna {
+  }
+  .icon-settings_cell {
 	&:before {
-		content: $icon-settings_input_antenna;
+	  content: $icon-settings_cell; 
 	}
-}
-.icon-settings_input_composite {
+  }
+  .icon-settings_ethernet {
 	&:before {
-		content: $icon-settings_input_composite;
+	  content: $icon-settings_ethernet; 
 	}
-}
-.icon-settings_input_hdmi {
+  }
+  .icon-settings_input_antenna {
 	&:before {
-		content: $icon-settings_input_hdmi;
+	  content: $icon-settings_input_antenna; 
 	}
-}
-.icon-settings_input_svideo {
+  }
+  .icon-settings_input_composite {
 	&:before {
-		content: $icon-settings_input_svideo;
+	  content: $icon-settings_input_composite; 
 	}
-}
-.icon-settings_overscan {
+  }
+  .icon-settings_input_hdmi {
 	&:before {
-		content: $icon-settings_overscan;
+	  content: $icon-settings_input_hdmi; 
 	}
-}
-.icon-settings_phone {
+  }
+  .icon-settings_input_svideo {
 	&:before {
-		content: $icon-settings_phone;
+	  content: $icon-settings_input_svideo; 
 	}
-}
-.icon-settings_power {
+  }
+  .icon-settings_overscan {
 	&:before {
-		content: $icon-settings_power;
+	  content: $icon-settings_overscan; 
 	}
-}
-.icon-settings_remote {
+  }
+  .icon-settings_phone {
 	&:before {
-		content: $icon-settings_remote;
+	  content: $icon-settings_phone; 
 	}
-}
-.icon-settings_system_daydream {
+  }
+  .icon-settings_power {
 	&:before {
-		content: $icon-settings_system_daydream;
+	  content: $icon-settings_power; 
 	}
-}
-.icon-settings_voice {
+  }
+  .icon-settings_remote {
 	&:before {
-		content: $icon-settings_voice;
+	  content: $icon-settings_remote; 
 	}
-}
-.icon-share {
+  }
+  .icon-settings_system_daydream {
 	&:before {
-		content: $icon-share;
+	  content: $icon-settings_system_daydream; 
 	}
-}
-.icon-shop {
+  }
+  .icon-settings_voice {
 	&:before {
-		content: $icon-shop;
+	  content: $icon-settings_voice; 
 	}
-}
-.icon-shop_two {
+  }
+  .icon-share {
 	&:before {
-		content: $icon-shop_two;
+	  content: $icon-share; 
 	}
-}
-.icon-shopping_basket {
+  }
+  .icon-shop {
 	&:before {
-		content: $icon-shopping_basket;
+	  content: $icon-shop; 
 	}
-}
-.icon-short_text {
+  }
+  .icon-shop_two {
 	&:before {
-		content: $icon-short_text;
+	  content: $icon-shop_two; 
 	}
-}
-.icon-show_chart {
+  }
+  .icon-shopping_basket {
 	&:before {
-		content: $icon-show_chart;
+	  content: $icon-shopping_basket; 
 	}
-}
-.icon-shuffle {
+  }
+  .icon-short_text {
 	&:before {
-		content: $icon-shuffle;
+	  content: $icon-short_text; 
 	}
-}
-.icon-signal_cellular_4_bar {
+  }
+  .icon-show_chart {
 	&:before {
-		content: $icon-signal_cellular_4_bar;
+	  content: $icon-show_chart; 
 	}
-}
-.icon-signal_cellular_connected_no_internet_4_bar {
+  }
+  .icon-shuffle {
 	&:before {
-		content: $icon-signal_cellular_connected_no_internet_4_bar;
+	  content: $icon-shuffle; 
 	}
-}
-.icon-signal_cellular_null {
+  }
+  .icon-signal_cellular_4_bar {
 	&:before {
-		content: $icon-signal_cellular_null;
+	  content: $icon-signal_cellular_4_bar; 
 	}
-}
-.icon-signal_cellular_off {
+  }
+  .icon-signal_cellular_connected_no_internet_4_bar {
 	&:before {
-		content: $icon-signal_cellular_off;
+	  content: $icon-signal_cellular_connected_no_internet_4_bar; 
 	}
-}
-.icon-signal_wifi_4_bar {
+  }
+  .icon-signal_cellular_null {
 	&:before {
-		content: $icon-signal_wifi_4_bar;
+	  content: $icon-signal_cellular_null; 
 	}
-}
-.icon-signal_wifi_4_bar_lock {
+  }
+  .icon-signal_cellular_off {
 	&:before {
-		content: $icon-signal_wifi_4_bar_lock;
+	  content: $icon-signal_cellular_off; 
 	}
-}
-.icon-signal_wifi_off {
+  }
+  .icon-signal_wifi_4_bar {
 	&:before {
-		content: $icon-signal_wifi_off;
+	  content: $icon-signal_wifi_4_bar; 
 	}
-}
-.icon-sim_card {
+  }
+  .icon-signal_wifi_4_bar_lock {
 	&:before {
-		content: $icon-sim_card;
+	  content: $icon-signal_wifi_4_bar_lock; 
 	}
-}
-.icon-sim_card_alert {
+  }
+  .icon-signal_wifi_off {
 	&:before {
-		content: $icon-sim_card_alert;
+	  content: $icon-signal_wifi_off; 
 	}
-}
-.icon-skip_next {
+  }
+  .icon-sim_card {
 	&:before {
-		content: $icon-skip_next;
+	  content: $icon-sim_card; 
 	}
-}
-.icon-skip_previous {
+  }
+  .icon-sim_card_alert {
 	&:before {
-		content: $icon-skip_previous;
+	  content: $icon-sim_card_alert; 
 	}
-}
-.icon-slideshow {
+  }
+  .icon-skip_next {
 	&:before {
-		content: $icon-slideshow;
+	  content: $icon-skip_next; 
 	}
-}
-.icon-slow_motion_video {
+  }
+  .icon-skip_previous {
 	&:before {
-		content: $icon-slow_motion_video;
+	  content: $icon-skip_previous; 
 	}
-}
-.icon-stay_primary_portrait {
+  }
+  .icon-slideshow {
 	&:before {
-		content: $icon-stay_primary_portrait;
+	  content: $icon-slideshow; 
 	}
-}
-.icon-smoke_free {
+  }
+  .icon-slow_motion_video {
 	&:before {
-		content: $icon-smoke_free;
+	  content: $icon-slow_motion_video; 
 	}
-}
-.icon-smoking_rooms {
+  }
+  .icon-stay_primary_portrait {
 	&:before {
-		content: $icon-smoking_rooms;
+	  content: $icon-stay_primary_portrait; 
 	}
-}
-.icon-textsms {
+  }
+  .icon-smoke_free {
 	&:before {
-		content: $icon-textsms;
+	  content: $icon-smoke_free; 
 	}
-}
-.icon-snooze {
+  }
+  .icon-smoking_rooms {
 	&:before {
-		content: $icon-snooze;
+	  content: $icon-smoking_rooms; 
 	}
-}
-.icon-sort {
+  }
+  .icon-textsms {
 	&:before {
-		content: $icon-sort;
+	  content: $icon-textsms; 
 	}
-}
-.icon-sort_up {
+  }
+  .icon-snooze {
 	&:before {
-		content: $icon-sort_up;
+	  content: $icon-snooze; 
 	}
-}
-.icon-sort_by_alpha {
+  }
+  .icon-sort {
 	&:before {
-		content: $icon-sort_by_alpha;
+	  content: $icon-sort; 
 	}
-}
-.icon-spa {
+  }
+  .icon-sort_up {
 	&:before {
-		content: $icon-spa;
+	  content: $icon-sort_up; 
 	}
-}
-.icon-space_bar {
+  }
+  .icon-sort_by_alpha {
 	&:before {
-		content: $icon-space_bar;
+	  content: $icon-sort_by_alpha; 
 	}
-}
-.icon-speaker {
+  }
+  .icon-spa {
 	&:before {
-		content: $icon-speaker;
+	  content: $icon-spa; 
 	}
-}
-.icon-speaker_group {
+  }
+  .icon-space_bar {
 	&:before {
-		content: $icon-speaker_group;
+	  content: $icon-space_bar; 
 	}
-}
-.icon-speaker_notes {
+  }
+  .icon-speaker {
 	&:before {
-		content: $icon-speaker_notes;
+	  content: $icon-speaker; 
 	}
-}
-.icon-speaker_notes_off {
+  }
+  .icon-speaker_group {
 	&:before {
-		content: $icon-speaker_notes_off;
+	  content: $icon-speaker_group; 
 	}
-}
-.icon-speaker_phone {
+  }
+  .icon-speaker_notes {
 	&:before {
-		content: $icon-speaker_phone;
+	  content: $icon-speaker_notes; 
 	}
-}
-.icon-spellcheck {
+  }
+  .icon-speaker_notes_off {
 	&:before {
-		content: $icon-spellcheck;
+	  content: $icon-speaker_notes_off; 
 	}
-}
-.icon-star_outline {
+  }
+  .icon-speaker_phone {
 	&:before {
-		content: $icon-star_outline;
+	  content: $icon-speaker_phone; 
 	}
-}
-.icon-star_half {
+  }
+  .icon-spellcheck {
 	&:before {
-		content: $icon-star_half;
+	  content: $icon-spellcheck; 
 	}
-}
-.icon-stars {
+  }
+  .icon-star_outline {
 	&:before {
-		content: $icon-stars;
+	  content: $icon-star_outline; 
 	}
-}
-.icon-stay_primary_landscape {
+  }
+  .icon-star_half {
 	&:before {
-		content: $icon-stay_primary_landscape;
+	  content: $icon-star_half; 
 	}
-}
-.icon-stop {
+  }
+  .icon-stars {
 	&:before {
-		content: $icon-stop;
+	  content: $icon-stars; 
 	}
-}
-.icon-stop_screen_share {
+  }
+  .icon-stay_primary_landscape {
 	&:before {
-		content: $icon-stop_screen_share;
+	  content: $icon-stay_primary_landscape; 
 	}
-}
-.icon-storage {
+  }
+  .icon-stop {
 	&:before {
-		content: $icon-storage;
+	  content: $icon-stop; 
 	}
-}
-.icon-store_mall_directory {
+  }
+  .icon-stop_screen_share {
 	&:before {
-		content: $icon-store_mall_directory;
+	  content: $icon-stop_screen_share; 
 	}
-}
-.icon-straighten {
+  }
+  .icon-storage {
 	&:before {
-		content: $icon-straighten;
+	  content: $icon-storage; 
 	}
-}
-.icon-streetview {
+  }
+  .icon-store_mall_directory {
 	&:before {
-		content: $icon-streetview;
+	  content: $icon-store_mall_directory; 
 	}
-}
-.icon-strikethrough_s {
+  }
+  .icon-straighten {
 	&:before {
-		content: $icon-strikethrough_s;
+	  content: $icon-straighten; 
 	}
-}
-.icon-style {
+  }
+  .icon-streetview {
 	&:before {
-		content: $icon-style;
+	  content: $icon-streetview; 
 	}
-}
-.icon-subdirectory_arrow_left {
+  }
+  .icon-strikethrough_s {
 	&:before {
-		content: $icon-subdirectory_arrow_left;
+	  content: $icon-strikethrough_s; 
 	}
-}
-.icon-subdirectory_arrow_right {
+  }
+  .icon-style {
 	&:before {
-		content: $icon-subdirectory_arrow_right;
+	  content: $icon-style; 
 	}
-}
-.icon-subject {
+  }
+  .icon-subdirectory_arrow_left {
 	&:before {
-		content: $icon-subject;
+	  content: $icon-subdirectory_arrow_left; 
 	}
-}
-.icon-subscriptions {
+  }
+  .icon-subdirectory_arrow_right {
 	&:before {
-		content: $icon-subscriptions;
+	  content: $icon-subdirectory_arrow_right; 
 	}
-}
-.icon-subtitles {
+  }
+  .icon-subject {
 	&:before {
-		content: $icon-subtitles;
+	  content: $icon-subject; 
 	}
-}
-.icon-subway {
+  }
+  .icon-subscriptions {
 	&:before {
-		content: $icon-subway;
+	  content: $icon-subscriptions; 
 	}
-}
-.icon-supervisor_account {
+  }
+  .icon-subtitles {
 	&:before {
-		content: $icon-supervisor_account;
+	  content: $icon-subtitles; 
 	}
-}
-.icon-surround_sound {
+  }
+  .icon-subway {
 	&:before {
-		content: $icon-surround_sound;
+	  content: $icon-subway; 
 	}
-}
-.icon-swap_calls {
+  }
+  .icon-supervisor_account {
 	&:before {
-		content: $icon-swap_calls;
+	  content: $icon-supervisor_account; 
 	}
-}
-.icon-swap_horiz {
+  }
+  .icon-surround_sound {
 	&:before {
-		content: $icon-swap_horiz;
+	  content: $icon-surround_sound; 
 	}
-}
-.icon-swap_vert {
+  }
+  .icon-swap_calls {
 	&:before {
-		content: $icon-swap_vert;
+	  content: $icon-swap_calls; 
 	}
-}
-.icon-swap_vertical_circle {
+  }
+  .icon-swap_horiz {
 	&:before {
-		content: $icon-swap_vertical_circle;
+	  content: $icon-swap_horiz; 
 	}
-}
-.icon-switch_camera {
+  }
+  .icon-swap_vert {
 	&:before {
-		content: $icon-switch_camera;
+	  content: $icon-swap_vert; 
 	}
-}
-.icon-switch_video {
+  }
+  .icon-swap_vertical_circle {
 	&:before {
-		content: $icon-switch_video;
+	  content: $icon-swap_vertical_circle; 
 	}
-}
-.icon-sync_disabled {
+  }
+  .icon-switch_camera {
 	&:before {
-		content: $icon-sync_disabled;
+	  content: $icon-switch_camera; 
 	}
-}
-.icon-sync_problem {
+  }
+  .icon-switch_video {
 	&:before {
-		content: $icon-sync_problem;
+	  content: $icon-switch_video; 
 	}
-}
-.icon-system_update {
+  }
+  .icon-sync_disabled {
 	&:before {
-		content: $icon-system_update;
+	  content: $icon-sync_disabled; 
 	}
-}
-.icon-system_update_alt {
+  }
+  .icon-sync_problem {
 	&:before {
-		content: $icon-system_update_alt;
+	  content: $icon-sync_problem; 
 	}
-}
-.icon-tab {
+  }
+  .icon-system_update {
 	&:before {
-		content: $icon-tab;
+	  content: $icon-system_update; 
 	}
-}
-.icon-tab_unselected {
+  }
+  .icon-system_update_alt {
 	&:before {
-		content: $icon-tab_unselected;
+	  content: $icon-system_update_alt; 
 	}
-}
-.icon-tablet {
+  }
+  .icon-tab {
 	&:before {
-		content: $icon-tablet;
+	  content: $icon-tab; 
 	}
-}
-.icon-tablet_android {
+  }
+  .icon-tab_unselected {
 	&:before {
-		content: $icon-tablet_android;
+	  content: $icon-tab_unselected; 
 	}
-}
-.icon-tablet_mac {
+  }
+  .icon-tablet {
 	&:before {
-		content: $icon-tablet_mac;
+	  content: $icon-tablet; 
 	}
-}
-.icon-tap_and_play {
+  }
+  .icon-tablet_android {
 	&:before {
-		content: $icon-tap_and_play;
+	  content: $icon-tablet_android; 
 	}
-}
-.icon-text_fields {
+  }
+  .icon-tablet_mac {
 	&:before {
-		content: $icon-text_fields;
+	  content: $icon-tablet_mac; 
 	}
-}
-.icon-text_format {
+  }
+  .icon-tap_and_play {
 	&:before {
-		content: $icon-text_format;
+	  content: $icon-tap_and_play; 
 	}
-}
-.icon-texture {
+  }
+  .icon-text_fields {
 	&:before {
-		content: $icon-texture;
+	  content: $icon-text_fields; 
 	}
-}
-.icon-thumb_down {
+  }
+  .icon-text_format {
 	&:before {
-		content: $icon-thumb_down;
+	  content: $icon-text_format; 
 	}
-}
-.icon-thumb_up {
+  }
+  .icon-texture {
 	&:before {
-		content: $icon-thumb_up;
+	  content: $icon-texture; 
 	}
-}
-.icon-thumbs_up_down {
+  }
+  .icon-thumb_down {
 	&:before {
-		content: $icon-thumbs_up_down;
+	  content: $icon-thumb_down; 
 	}
-}
-.icon-timelapse {
+  }
+  .icon-thumb_up {
 	&:before {
-		content: $icon-timelapse;
+	  content: $icon-thumb_up; 
 	}
-}
-.icon-timeline {
+  }
+  .icon-thumbs_up_down {
 	&:before {
-		content: $icon-timeline;
+	  content: $icon-thumbs_up_down; 
 	}
-}
-.icon-timer {
+  }
+  .icon-timelapse {
 	&:before {
-		content: $icon-timer;
+	  content: $icon-timelapse; 
 	}
-}
-.icon-timer_10 {
+  }
+  .icon-timeline {
 	&:before {
-		content: $icon-timer_10;
+	  content: $icon-timeline; 
 	}
-}
-.icon-timer_3 {
+  }
+  .icon-timer {
 	&:before {
-		content: $icon-timer_3;
+	  content: $icon-timer; 
 	}
-}
-.icon-timer_off {
+  }
+  .icon-timer_10 {
 	&:before {
-		content: $icon-timer_off;
+	  content: $icon-timer_10; 
 	}
-}
-.icon-title {
+  }
+  .icon-timer_3 {
 	&:before {
-		content: $icon-title;
+	  content: $icon-timer_3; 
 	}
-}
-.icon-toc {
+  }
+  .icon-timer_off {
 	&:before {
-		content: $icon-toc;
+	  content: $icon-timer_off; 
 	}
-}
-.icon-today {
+  }
+  .icon-title {
 	&:before {
-		content: $icon-today;
+	  content: $icon-title; 
 	}
-}
-.icon-toll {
+  }
+  .icon-toc {
 	&:before {
-		content: $icon-toll;
+	  content: $icon-toc; 
 	}
-}
-.icon-tonality {
+  }
+  .icon-today {
 	&:before {
-		content: $icon-tonality;
+	  content: $icon-today; 
 	}
-}
-.icon-touch_app {
+  }
+  .icon-toll {
 	&:before {
-		content: $icon-touch_app;
+	  content: $icon-toll; 
 	}
-}
-.icon-toys {
+  }
+  .icon-tonality {
 	&:before {
-		content: $icon-toys;
+	  content: $icon-tonality; 
 	}
-}
-.icon-track_changes {
+  }
+  .icon-touch_app {
 	&:before {
-		content: $icon-track_changes;
+	  content: $icon-touch_app; 
 	}
-}
-.icon-traffic {
+  }
+  .icon-toys {
 	&:before {
-		content: $icon-traffic;
+	  content: $icon-toys; 
 	}
-}
-.icon-train {
+  }
+  .icon-track_changes {
 	&:before {
-		content: $icon-train;
+	  content: $icon-track_changes; 
 	}
-}
-.icon-tram {
+  }
+  .icon-traffic {
 	&:before {
-		content: $icon-tram;
+	  content: $icon-traffic; 
 	}
-}
-.icon-transfer_within_a_station {
+  }
+  .icon-train {
 	&:before {
-		content: $icon-transfer_within_a_station;
+	  content: $icon-train; 
 	}
-}
-.icon-transform {
+  }
+  .icon-tram {
 	&:before {
-		content: $icon-transform;
+	  content: $icon-tram; 
 	}
-}
-.icon-translate {
+  }
+  .icon-transfer_within_a_station {
 	&:before {
-		content: $icon-translate;
+	  content: $icon-transfer_within_a_station; 
 	}
-}
-.icon-trending_down {
+  }
+  .icon-transform {
 	&:before {
-		content: $icon-trending_down;
+	  content: $icon-transform; 
 	}
-}
-.icon-trending_flat {
+  }
+  .icon-translate {
 	&:before {
-		content: $icon-trending_flat;
+	  content: $icon-translate; 
 	}
-}
-.icon-trending_up {
+  }
+  .icon-trending_down {
 	&:before {
-		content: $icon-trending_up;
+	  content: $icon-trending_down; 
 	}
-}
-.icon-tune {
+  }
+  .icon-trending_flat {
 	&:before {
-		content: $icon-tune;
+	  content: $icon-trending_flat; 
 	}
-}
-.icon-tv {
+  }
+  .icon-trending_up {
 	&:before {
-		content: $icon-tv;
+	  content: $icon-trending_up; 
 	}
-}
-.icon-unarchive {
+  }
+  .icon-tune {
 	&:before {
-		content: $icon-unarchive;
+	  content: $icon-tune; 
 	}
-}
-.icon-undo {
+  }
+  .icon-tv {
 	&:before {
-		content: $icon-undo;
+	  content: $icon-tv; 
 	}
-}
-.icon-unfold_less {
+  }
+  .icon-unarchive {
 	&:before {
-		content: $icon-unfold_less;
+	  content: $icon-unarchive; 
 	}
-}
-.icon-unfold_more {
+  }
+  .icon-undo {
 	&:before {
-		content: $icon-unfold_more;
+	  content: $icon-undo; 
 	}
-}
-.icon-update {
+  }
+  .icon-unfold_less {
 	&:before {
-		content: $icon-update;
+	  content: $icon-unfold_less; 
 	}
-}
-.icon-usb {
+  }
+  .icon-unfold_more {
 	&:before {
-		content: $icon-usb;
+	  content: $icon-unfold_more; 
 	}
-}
-.icon-verified_user {
+  }
+  .icon-update {
 	&:before {
-		content: $icon-verified_user;
+	  content: $icon-update; 
 	}
-}
-.icon-vertical_align_bottom {
+  }
+  .icon-usb {
 	&:before {
-		content: $icon-vertical_align_bottom;
+	  content: $icon-usb; 
 	}
-}
-.icon-vertical_align_center {
+  }
+  .icon-verified_user {
 	&:before {
-		content: $icon-vertical_align_center;
+	  content: $icon-verified_user; 
 	}
-}
-.icon-vertical_align_top {
+  }
+  .icon-vertical_align_bottom {
 	&:before {
-		content: $icon-vertical_align_top;
+	  content: $icon-vertical_align_bottom; 
 	}
-}
-.icon-vibration {
+  }
+  .icon-vertical_align_center {
 	&:before {
-		content: $icon-vibration;
+	  content: $icon-vertical_align_center; 
 	}
-}
-.icon-video_call {
+  }
+  .icon-vertical_align_top {
 	&:before {
-		content: $icon-video_call;
+	  content: $icon-vertical_align_top; 
 	}
-}
-.icon-video_label {
+  }
+  .icon-vibration {
 	&:before {
-		content: $icon-video_label;
+	  content: $icon-vibration; 
 	}
-}
-.icon-video_library {
+  }
+  .icon-video_call {
 	&:before {
-		content: $icon-video_library;
+	  content: $icon-video_call; 
 	}
-}
-.icon-videocam {
+  }
+  .icon-video_label {
 	&:before {
-		content: $icon-videocam;
+	  content: $icon-video_label; 
 	}
-}
-.icon-videocam_off {
+  }
+  .icon-video_library {
 	&:before {
-		content: $icon-videocam_off;
+	  content: $icon-video_library; 
 	}
-}
-.icon-videogame_asset {
+  }
+  .icon-videocam {
 	&:before {
-		content: $icon-videogame_asset;
+	  content: $icon-videocam; 
 	}
-}
-.icon-view_agenda {
+  }
+  .icon-videocam_off {
 	&:before {
-		content: $icon-view_agenda;
+	  content: $icon-videocam_off; 
 	}
-}
-.icon-view_array {
+  }
+  .icon-videogame_asset {
 	&:before {
-		content: $icon-view_array;
+	  content: $icon-videogame_asset; 
 	}
-}
-.icon-view_carousel {
+  }
+  .icon-view_agenda {
 	&:before {
-		content: $icon-view_carousel;
+	  content: $icon-view_agenda; 
 	}
-}
-.icon-view_column {
+  }
+  .icon-view_array {
 	&:before {
-		content: $icon-view_column;
+	  content: $icon-view_array; 
 	}
-}
-.icon-view_comfy {
+  }
+  .icon-view_carousel {
 	&:before {
-		content: $icon-view_comfy;
+	  content: $icon-view_carousel; 
 	}
-}
-.icon-view_compact {
+  }
+  .icon-view_column {
 	&:before {
-		content: $icon-view_compact;
+	  content: $icon-view_column; 
 	}
-}
-.icon-view_day {
+  }
+  .icon-view_comfy {
 	&:before {
-		content: $icon-view_day;
+	  content: $icon-view_comfy; 
 	}
-}
-.icon-view_headline {
+  }
+  .icon-view_compact {
 	&:before {
-		content: $icon-view_headline;
+	  content: $icon-view_compact; 
 	}
-}
-.icon-view_list {
+  }
+  .icon-view_day {
 	&:before {
-		content: $icon-view_list;
+	  content: $icon-view_day; 
 	}
-}
-.icon-view_module {
+  }
+  .icon-view_headline {
 	&:before {
-		content: $icon-view_module;
+	  content: $icon-view_headline; 
 	}
-}
-.icon-view_quilt {
+  }
+  .icon-view_list {
 	&:before {
-		content: $icon-view_quilt;
+	  content: $icon-view_list; 
 	}
-}
-.icon-view_stream {
+  }
+  .icon-view_module {
 	&:before {
-		content: $icon-view_stream;
+	  content: $icon-view_module; 
 	}
-}
-.icon-view_week {
+  }
+  .icon-view_quilt {
 	&:before {
-		content: $icon-view_week;
+	  content: $icon-view_quilt; 
 	}
-}
-.icon-vignette {
+  }
+  .icon-view_stream {
 	&:before {
-		content: $icon-vignette;
+	  content: $icon-view_stream; 
 	}
-}
-.icon-visibility_off {
+  }
+  .icon-view_week {
 	&:before {
-		content: $icon-visibility_off;
+	  content: $icon-view_week; 
 	}
-}
-.icon-voice_chat {
+  }
+  .icon-vignette {
 	&:before {
-		content: $icon-voice_chat;
+	  content: $icon-vignette; 
 	}
-}
-.icon-voicemail {
+  }
+  .icon-visibility_off {
 	&:before {
-		content: $icon-voicemail;
+	  content: $icon-visibility_off; 
 	}
-}
-.icon-volume_down {
+  }
+  .icon-voice_chat {
 	&:before {
-		content: $icon-volume_down;
+	  content: $icon-voice_chat; 
 	}
-}
-.icon-volume_mute {
+  }
+  .icon-voicemail {
 	&:before {
-		content: $icon-volume_mute;
+	  content: $icon-voicemail; 
 	}
-}
-.icon-volume_off {
+  }
+  .icon-volume_down {
 	&:before {
-		content: $icon-volume_off;
+	  content: $icon-volume_down; 
 	}
-}
-.icon-volume_up {
+  }
+  .icon-volume_mute {
 	&:before {
-		content: $icon-volume_up;
+	  content: $icon-volume_mute; 
 	}
-}
-.icon-vpn_key {
+  }
+  .icon-volume_off {
 	&:before {
-		content: $icon-vpn_key;
+	  content: $icon-volume_off; 
 	}
-}
-.icon-vpn_lock {
+  }
+  .icon-volume_up {
 	&:before {
-		content: $icon-vpn_lock;
+	  content: $icon-volume_up; 
 	}
-}
-.icon-wallpaper {
+  }
+  .icon-vpn_key {
 	&:before {
-		content: $icon-wallpaper;
+	  content: $icon-vpn_key; 
 	}
-}
-.icon-watch {
+  }
+  .icon-vpn_lock {
 	&:before {
-		content: $icon-watch;
+	  content: $icon-vpn_lock; 
 	}
-}
-.icon-watch_later {
+  }
+  .icon-wallpaper {
 	&:before {
-		content: $icon-watch_later;
+	  content: $icon-wallpaper; 
 	}
-}
-.icon-wb_auto {
+  }
+  .icon-watch {
 	&:before {
-		content: $icon-wb_auto;
+	  content: $icon-watch; 
 	}
-}
-.icon-wb_incandescent {
+  }
+  .icon-watch_later {
 	&:before {
-		content: $icon-wb_incandescent;
+	  content: $icon-watch_later; 
 	}
-}
-.icon-wb_iridescent {
+  }
+  .icon-wb_auto {
 	&:before {
-		content: $icon-wb_iridescent;
+	  content: $icon-wb_auto; 
 	}
-}
-.icon-wb_sunny {
+  }
+  .icon-wb_incandescent {
 	&:before {
-		content: $icon-wb_sunny;
+	  content: $icon-wb_incandescent; 
 	}
-}
-.icon-wc {
+  }
+  .icon-wb_iridescent {
 	&:before {
-		content: $icon-wc;
+	  content: $icon-wb_iridescent; 
 	}
-}
-.icon-web {
+  }
+  .icon-wb_sunny {
 	&:before {
-		content: $icon-web;
+	  content: $icon-wb_sunny; 
 	}
-}
-.icon-web_asset {
+  }
+  .icon-wc {
 	&:before {
-		content: $icon-web_asset;
+	  content: $icon-wc; 
 	}
-}
-.icon-weekend {
+  }
+  .icon-web {
 	&:before {
-		content: $icon-weekend;
+	  content: $icon-web; 
 	}
-}
-.icon-whatshot {
+  }
+  .icon-web_asset {
 	&:before {
-		content: $icon-whatshot;
+	  content: $icon-web_asset; 
 	}
-}
-.icon-widgets {
+  }
+  .icon-weekend {
 	&:before {
-		content: $icon-widgets;
+	  content: $icon-weekend; 
 	}
-}
-.icon-wifi {
+  }
+  .icon-whatshot {
 	&:before {
-		content: $icon-wifi;
+	  content: $icon-whatshot; 
 	}
-}
-.icon-wifi_lock {
+  }
+  .icon-widgets {
 	&:before {
-		content: $icon-wifi_lock;
+	  content: $icon-widgets; 
 	}
-}
-.icon-wifi_tethering {
+  }
+  .icon-wifi {
 	&:before {
-		content: $icon-wifi_tethering;
+	  content: $icon-wifi; 
 	}
-}
-.icon-work {
+  }
+  .icon-wifi_lock {
 	&:before {
-		content: $icon-work;
+	  content: $icon-wifi_lock; 
 	}
-}
-.icon-wrap_text {
+  }
+  .icon-wifi_tethering {
 	&:before {
-		content: $icon-wrap_text;
+	  content: $icon-wifi_tethering; 
 	}
-}
-.icon-youtube_searched_for {
+  }
+  .icon-work {
 	&:before {
-		content: $icon-youtube_searched_for;
+	  content: $icon-work; 
 	}
-}
-.icon-zoom_in {
+  }
+  .icon-wrap_text {
 	&:before {
-		content: $icon-zoom_in;
+	  content: $icon-wrap_text; 
 	}
-}
-.icon-zoom_out {
+  }
+  .icon-youtube_searched_for {
 	&:before {
-		content: $icon-zoom_out;
+	  content: $icon-youtube_searched_for; 
 	}
-}
-.icon-zoom_out_map {
+  }
+  .icon-zoom_in {
 	&:before {
-		content: $icon-zoom_out_map;
+	  content: $icon-zoom_in; 
 	}
-}
-.icon-collapsed {
+  }
+  .icon-zoom_out {
 	&:before {
-		content: $icon-collapsed;
+	  content: $icon-zoom_out; 
 	}
-}
-.icon-expand {
+  }
+  .icon-zoom_out_map {
 	&:before {
-		content: $icon-expand;
+	  content: $icon-zoom_out_map; 
 	}
-}
-.icon-filter_funnel {
+  }
+  .icon-collapsed {
 	&:before {
-		content: $icon-filter_funnel;
+	  content: $icon-collapsed; 
 	}
-}
-.icon-filter_funnel_outline {
+  }
+  .icon-expand {
 	&:before {
-		content: $icon-filter_funnel_outline;
+	  content: $icon-expand; 
 	}
-}
-.icon-pin {
+  }
+  .icon-filter_funnel {
 	&:before {
-		content: $icon-pin;
+	  content: $icon-filter_funnel; 
 	}
-}
-.icon-pin_outline {
+  }
+  .icon-filter_funnel_outline {
 	&:before {
-		content: $icon-pin_outline;
+	  content: $icon-filter_funnel_outline; 
 	}
-}
-.icon-import {
+  }
+  .icon-pin {
 	&:before {
-		content: $icon-import;
+	  content: $icon-pin; 
 	}
-}
-.icon-export {
+  }
+  .icon-pin_outline {
 	&:before {
-		content: $icon-export;
+	  content: $icon-pin_outline; 
 	}
-}
-.icon-epo_dossier {
+  }
+  .icon-import {
 	&:before {
-		content: $icon-epo_dossier;
+	  content: $icon-import; 
 	}
-}
-.icon-epo_dossier_outline {
+  }
+  .icon-export {
 	&:before {
-		content: $icon-epo_dossier_outline;
+	  content: $icon-export; 
 	}
-}
-.icon-arrow_split_horizontal {
+  }
+  .icon-epo_dossier {
 	&:before {
-		content: $icon-arrow_split_horizontal;
+	  content: $icon-epo_dossier; 
 	}
-}
-.icon-arrow_split_vertical {
+  }
+  .icon-epo_dossier_outline {
 	&:before {
-		content: $icon-arrow_split_vertical;
+	  content: $icon-epo_dossier_outline; 
 	}
-}
-.icon-resize_bottom_right {
+  }
+  .icon-arrow_split_horizontal {
 	&:before {
-		content: $icon-resize_bottom_right;
+	  content: $icon-arrow_split_horizontal; 
 	}
-}
-.icon-my_calendar {
+  }
+  .icon-arrow_split_vertical {
 	&:before {
-		content: $icon-my_calendar;
+	  content: $icon-arrow_split_vertical; 
 	}
-}
-.icon-calendar_today {
+  }
+  .icon-resize_bottom_right {
 	&:before {
-		content: $icon-calendar_today;
+	  content: $icon-resize_bottom_right; 
 	}
-}
-.icon-delete_outline {
+  }
+  .icon-my_calendar {
 	&:before {
-		content: $icon-delete_outline;
+	  content: $icon-my_calendar; 
 	}
-}
-.icon-biblio {
+  }
+  .icon-calendar_today {
 	&:before {
-		content: $icon-biblio;
+	  content: $icon-calendar_today; 
 	}
-}
-.icon-fit_page {
+  }
+  .icon-delete_outline {
 	&:before {
-		content: $icon-fit_page;
+	  content: $icon-delete_outline; 
 	}
-}
-.icon-sampling_pool {
+  }
+  .icon-biblio {
 	&:before {
-		content: $icon-sampling_pool;
+	  content: $icon-biblio; 
 	}
-}
-.icon-contributions {
+  }
+  .icon-fit_page {
 	&:before {
-		content: $icon-contributions;
+	  content: $icon-fit_page; 
 	}
-}
-.icon-dossier_history {
+  }
+  .icon-sampling_pool {
 	&:before {
-		content: $icon-dossier_history;
+	  content: $icon-sampling_pool; 
 	}
-}
-.icon-procedure_help {
+  }
+  .icon-contributions {
 	&:before {
-		content: $icon-procedure_help;
+	  content: $icon-contributions; 
 	}
-}
-.icon-thumbnails_view {
+  }
+  .icon-dossier_history {
 	&:before {
-		content: $icon-thumbnails_view;
+	  content: $icon-dossier_history; 
 	}
-}
-.icon-cited_documents {
+  }
+  .icon-procedure_help {
 	&:before {
-		content: $icon-cited_documents;
+	  content: $icon-procedure_help; 
 	}
-}
-.icon-dossier_phase_change {
+  }
+  .icon-thumbnails_view {
 	&:before {
-		content: $icon-dossier_phase_change;
+	  content: $icon-thumbnails_view; 
 	}
-}
-.icon-legal_texts {
+  }
+  .icon-cited_documents {
 	&:before {
-		content: $icon-legal_texts;
+	  content: $icon-cited_documents; 
 	}
-}
-.icon-hide_timeline {
+  }
+  .icon-dossier_phase_change {
 	&:before {
-		content: $icon-hide_timeline;
+	  content: $icon-dossier_phase_change; 
 	}
-}
-.icon-new_comment_outline {
+  }
+  .icon-legal_texts {
 	&:before {
-		content: $icon-new_comment_outline;
+	  content: $icon-legal_texts; 
 	}
-}
-.icon-new_comment {
+  }
+  .icon-hide_timeline {
 	&:before {
-		content: $icon-new_comment;
+	  content: $icon-hide_timeline; 
 	}
-}
-.icon-comment_dots {
+  }
+  .icon-new_comment_outline {
 	&:before {
-		content: $icon-comment_dots;
+	  content: $icon-new_comment_outline; 
 	}
-}
-.icon-abstract {
+  }
+  .icon-new_comment {
 	&:before {
-		content: $icon-abstract;
+	  content: $icon-new_comment; 
 	}
-}
-.icon-chairman {
+  }
+  .icon-comment_dots {
 	&:before {
-		content: $icon-chairman;
+	  content: $icon-comment_dots; 
 	}
-}
-.icon-chairman_fill {
+  }
+  .icon-abstract {
 	&:before {
-		content: $icon-chairman_fill;
+	  content: $icon-abstract; 
 	}
-}
-.icon-examiner_1 {
+  }
+  .icon-chairman {
 	&:before {
-		content: $icon-examiner_1;
+	  content: $icon-chairman; 
 	}
-}
-.icon-examiner_2 {
+  }
+  .icon-chairman_fill {
 	&:before {
-		content: $icon-examiner_2;
+	  content: $icon-chairman_fill; 
 	}
-}
-.icon-team_manager {
+  }
+  .icon-examiner_1 {
 	&:before {
-		content: $icon-team_manager;
+	  content: $icon-examiner_1; 
 	}
-}
-.icon-team_manager_fill {
+  }
+  .icon-examiner_2 {
 	&:before {
-		content: $icon-team_manager_fill;
+	  content: $icon-examiner_2; 
 	}
-}
-.icon-formalities_officer {
+  }
+  .icon-team_manager {
 	&:before {
-		content: $icon-formalities_officer;
+	  content: $icon-team_manager; 
 	}
-}
-.icon-formalities_officer_fill {
+  }
+  .icon-team_manager_fill {
 	&:before {
-		content: $icon-formalities_officer_fill;
+	  content: $icon-team_manager_fill; 
 	}
-}
-.icon-director {
+  }
+  .icon-formalities_officer {
 	&:before {
-		content: $icon-director;
+	  content: $icon-formalities_officer; 
 	}
-}
-.icon-director_fill {
+  }
+  .icon-formalities_officer_fill {
 	&:before {
-		content: $icon-director_fill;
+	  content: $icon-formalities_officer_fill; 
 	}
-}
-.icon-finance {
+  }
+  .icon-director {
 	&:before {
-		content: $icon-finance;
+	  content: $icon-director; 
 	}
-}
-.icon-finance_fill {
+  }
+  .icon-director_fill {
 	&:before {
-		content: $icon-finance_fill;
+	  content: $icon-director_fill; 
 	}
-}
-.icon-legal {
+  }
+  .icon-finance {
 	&:before {
-		content: $icon-legal;
+	  content: $icon-finance; 
 	}
-}
-.icon-legal_fill {
+  }
+  .icon-finance_fill {
 	&:before {
-		content: $icon-legal_fill;
+	  content: $icon-finance_fill; 
 	}
-}
-.icon-internal_bullet {
+  }
+  .icon-legal {
 	&:before {
-		content: $icon-internal_bullet;
+	  content: $icon-legal; 
 	}
-}
-.icon-text_snippet {
+  }
+  .icon-legal_fill {
 	&:before {
-		content: $icon-text_snippet;
+	  content: $icon-legal_fill; 
 	}
-}
-.icon-description_outline {
+  }
+  .icon-internal_bullet {
 	&:before {
-		content: $icon-description_outline;
+	  content: $icon-internal_bullet; 
 	}
-}
-.icon-notes {
+  }
+  .icon-text_snippet {
 	&:before {
-		content: $icon-notes;
+	  content: $icon-text_snippet; 
 	}
-}
-.icon-notes_outline {
+  }
+  .icon-description_outline {
 	&:before {
-		content: $icon-notes_outline;
+	  content: $icon-description_outline; 
 	}
-}
-.icon-panel_1 {
+  }
+  .icon-notes {
 	&:before {
-		content: $icon-panel_1;
+	  content: $icon-notes; 
 	}
-}
-.icon-panel_2 {
+  }
+  .icon-notes_outline {
 	&:before {
-		content: $icon-panel_2;
+	  content: $icon-notes_outline; 
 	}
-}
-.icon-figures_search {
+  }
+  .icon-panel_1 {
 	&:before {
-		content: $icon-figures_search;
+	  content: $icon-panel_1; 
 	}
-}
-.icon-find_similar {
+  }
+  .icon-panel_2 {
 	&:before {
-		content: $icon-find_similar;
+	  content: $icon-panel_2; 
 	}
-}
-.icon-show_annotations {
+  }
+  .icon-figures_search {
 	&:before {
-		content: $icon-show_annotations;
+	  content: $icon-figures_search; 
 	}
-}
-.icon-hide_annotations {
+  }
+  .icon-find_similar {
 	&:before {
-		content: $icon-hide_annotations;
+	  content: $icon-find_similar; 
 	}
-}
-.icon-free_drawing {
+  }
+  .icon-show_annotations {
 	&:before {
-		content: $icon-free_drawing;
+	  content: $icon-show_annotations; 
 	}
-}
-.icon-tag {
+  }
+  .icon-hide_annotations {
 	&:before {
-		content: $icon-tag;
+	  content: $icon-hide_annotations; 
 	}
-}
-.icon-tag_oultine {
+  }
+  .icon-free_drawing {
 	&:before {
-		content: $icon-tag_oultine;
+	  content: $icon-free_drawing; 
 	}
-}
-.icon-classify {
+  }
+  .icon-tag {
 	&:before {
-		content: $icon-classify;
+	  content: $icon-tag; 
 	}
-}
-.icon-hide_content {
+  }
+  .icon-tag_oultine {
 	&:before {
-		content: $icon-hide_content;
+	  content: $icon-tag_oultine; 
 	}
-}
-.icon-add_highlights {
+  }
+  .icon-classify {
 	&:before {
-		content: $icon-add_highlights;
+	  content: $icon-classify; 
 	}
-}
-.icon-mosaic_1 {
+  }
+  .icon-hide_content {
 	&:before {
-		content: $icon-mosaic_1;
+	  content: $icon-hide_content; 
 	}
-}
-.icon-mosaic_2 {
+  }
+  .icon-add_highlights {
 	&:before {
-		content: $icon-mosaic_2;
+	  content: $icon-add_highlights; 
 	}
-}
-.icon-user_tray {
+  }
+  .icon-mosaic_1 {
 	&:before {
-		content: $icon-user_tray;
+	  content: $icon-mosaic_1; 
 	}
-}
-.icon-out_tray {
+  }
+  .icon-mosaic_2 {
 	&:before {
-		content: $icon-out_tray;
+	  content: $icon-mosaic_2; 
 	}
-}
-.icon-team_tasks {
+  }
+  .icon-user_tray {
 	&:before {
-		content: $icon-team_tasks;
+	  content: $icon-user_tray; 
 	}
-}
-.icon-analyse {
+  }
+  .icon-out_tray {
 	&:before {
-		content: $icon-analyse;
+	  content: $icon-out_tray; 
 	}
-}
-.icon-annotations {
+  }
+  .icon-team_tasks {
 	&:before {
-		content: $icon-annotations;
+	  content: $icon-team_tasks; 
 	}
-}
-.icon-refund {
+  }
+  .icon-analyse {
 	&:before {
-		content: $icon-refund;
+	  content: $icon-analyse; 
 	}
-}
-.icon-partial_refund {
+  }
+  .icon-annotations {
 	&:before {
-		content: $icon-partial_refund;
+	  content: $icon-annotations; 
 	}
-}
-.icon-no_refund {
+  }
+  .icon-refund {
 	&:before {
-		content: $icon-no_refund;
+	  content: $icon-refund; 
 	}
-}
-.icon-money_hand {
+  }
+  .icon-partial_refund {
 	&:before {
-		content: $icon-money_hand;
+	  content: $icon-partial_refund; 
 	}
-}
-.icon-pending {
+  }
+  .icon-no_refund {
 	&:before {
-		content: $icon-pending;
+	  content: $icon-no_refund; 
 	}
-}
-.icon-examination {
+  }
+  .icon-money_hand {
 	&:before {
-		content: $icon-examination;
+	  content: $icon-money_hand; 
 	}
-}
-.icon-opposition {
+  }
+  .icon-pending {
 	&:before {
-		content: $icon-opposition;
+	  content: $icon-pending; 
 	}
-}
-.icon-limitation {
+  }
+  .icon-examination {
 	&:before {
-		content: $icon-limitation;
+	  content: $icon-examination; 
 	}
-}
-.icon-standard_clauses {
+  }
+  .icon-opposition {
 	&:before {
-		content: $icon-standard_clauses;
+	  content: $icon-opposition; 
 	}
-}
-.icon-room_availability {
+  }
+  .icon-limitation {
 	&:before {
-		content: $icon-room_availability;
+	  content: $icon-limitation; 
 	}
-}
-.icon-search_concept {
+  }
+  .icon-standard_clauses {
 	&:before {
-		content: $icon-search_concept;
+	  content: $icon-standard_clauses; 
 	}
-}
-.icon-incoming_arrow {
+  }
+  .icon-room_availability {
 	&:before {
-		content: $icon-incoming_arrow;
+	  content: $icon-room_availability; 
 	}
-}
-.icon-outgoing_arrow {
+  }
+  .icon-search_concept {
 	&:before {
-		content: $icon-outgoing_arrow;
+	  content: $icon-search_concept; 
 	}
-}
-.icon-cloud_off_fill {
+  }
+  .icon-incoming_arrow {
 	&:before {
-		content: $icon-cloud_off_fill;
+	  content: $icon-incoming_arrow; 
 	}
-}
-.icon-poll_outline {
+  }
+  .icon-outgoing_arrow {
 	&:before {
-		content: $icon-poll_outline;
+	  content: $icon-outgoing_arrow; 
 	}
-}
-.icon-assessment_outline {
+  }
+  .icon-cloud_off_fill {
 	&:before {
-		content: $icon-assessment_outline;
+	  content: $icon-cloud_off_fill; 
 	}
-}
-.icon-insert_chart_outline {
+  }
+  .icon-poll_outline {
 	&:before {
-		content: $icon-insert_chart_outline;
+	  content: $icon-poll_outline; 
 	}
-}
-.icon-examiner_1_fill {
+  }
+  .icon-assessment_outline {
 	&:before {
-		content: $icon-examiner_1_fill;
+	  content: $icon-assessment_outline; 
 	}
-}
-.icon-examiner_2_fill {
+  }
+  .icon-insert_chart_outline {
 	&:before {
-		content: $icon-examiner_2_fill;
+	  content: $icon-insert_chart_outline; 
 	}
-}
-.icon-account_supervisor_circle_outline {
+  }
+  .icon-examiner_1_fill {
 	&:before {
-		content: $icon-account_supervisor_circle_outline;
+	  content: $icon-examiner_1_fill; 
 	}
-}
-.icon-add_marker {
+  }
+  .icon-examiner_2_fill {
 	&:before {
-		content: $icon-add_marker;
+	  content: $icon-examiner_2_fill; 
 	}
-}
-.icon-prior_art {
+  }
+  .icon-account_supervisor_circle_outline {
 	&:before {
-		content: $icon-prior_art;
+	  content: $icon-account_supervisor_circle_outline; 
 	}
-}
-.icon-deficiency {
+  }
+  .icon-add_marker {
 	&:before {
-		content: $icon-deficiency;
+	  content: $icon-add_marker; 
 	}
-}
-.icon-speed {
+  }
+  .icon-prior_art {
 	&:before {
-		content: $icon-speed;
+	  content: $icon-prior_art; 
 	}
-}
-.icon-sorting_none {
+  }
+  .icon-deficiency {
 	&:before {
-		content: $icon-sorting_none;
+	  content: $icon-deficiency; 
 	}
-}
-.icon-time_indicator_limit {
+  }
+  .icon-speed {
 	&:before {
-		content: $icon-time_indicator_limit;
+	  content: $icon-speed; 
 	}
-}
-.icon-account {
+  }
+  .icon-sorting_none {
 	&:before {
-		content: $icon-account;
+	  content: $icon-sorting_none; 
 	}
-}
-.icon-account_outline {
+  }
+  .icon-time_indicator_limit {
 	&:before {
-		content: $icon-account_outline;
+	  content: $icon-time_indicator_limit; 
 	}
-}
-.icon-account_circle_outline {
+  }
+  .icon-account {
 	&:before {
-		content: $icon-account_circle_outline;
+	  content: $icon-account; 
 	}
-}
-.icon-bookmark_outline {
+  }
+  .icon-account_outline {
 	&:before {
-		content: $icon-bookmark_outline;
+	  content: $icon-account_outline; 
 	}
-}
-.icon-collections_bookmark_outline {
+  }
+  .icon-account_circle_outline {
 	&:before {
-		content: $icon-collections_bookmark_outline;
+	  content: $icon-account_circle_outline; 
 	}
-}
-.icon-account_edit {
+  }
+  .icon-bookmark_outline {
 	&:before {
-		content: $icon-account_edit;
+	  content: $icon-bookmark_outline; 
 	}
-}
-.icon-account_edit_outline {
+  }
+  .icon-collections_bookmark_outline {
 	&:before {
-		content: $icon-account_edit_outline;
+	  content: $icon-collections_bookmark_outline; 
 	}
-}
-.icon-cpc_recla {
+  }
+  .icon-account_edit {
 	&:before {
-		content: $icon-cpc_recla;
+	  content: $icon-account_edit; 
 	}
-}
-.icon-ipc_recla {
+  }
+  .icon-account_edit_outline {
 	&:before {
-		content: $icon-ipc_recla;
+	  content: $icon-account_edit_outline; 
 	}
-}
-.icon-location_on {
+  }
+  .icon-cpc_recla {
 	&:before {
-		content: $icon-location_on;
+	  content: $icon-cpc_recla; 
 	}
-}
-.icon-location_on_outline {
+  }
+  .icon-ipc_recla {
 	&:before {
-		content: $icon-location_on_outline;
+	  content: $icon-ipc_recla; 
 	}
-}
-.icon-book_open_variant {
+  }
+  .icon-location_on {
 	&:before {
-		content: $icon-book_open_variant;
+	  content: $icon-location_on; 
 	}
-}
-.icon-ddoc {
+  }
+  .icon-location_on_outline {
 	&:before {
-		content: $icon-ddoc;
+	  content: $icon-location_on_outline; 
 	}
-}
-.icon-libraries {
+  }
+  .icon-book_open_variant {
 	&:before {
-		content: $icon-libraries;
+	  content: $icon-book_open_variant; 
 	}
-}
-.icon-my_library {
+  }
+  .icon-ddoc {
 	&:before {
-		content: $icon-my_library;
+	  content: $icon-ddoc; 
 	}
-}
-.icon-owner_library {
+  }
+  .icon-libraries {
 	&:before {
-		content: $icon-owner_library;
+	  content: $icon-libraries; 
 	}
-}
-.icon-editor_library {
+  }
+  .icon-my_library {
 	&:before {
-		content: $icon-editor_library;
+	  content: $icon-my_library; 
 	}
-}
-.icon-subscribed_library {
+  }
+  .icon-owner_library {
 	&:before {
-		content: $icon-subscribed_library;
+	  content: $icon-owner_library; 
 	}
-}
-.icon-shared_library {
+  }
+  .icon-editor_library {
 	&:before {
-		content: $icon-shared_library;
+	  content: $icon-editor_library; 
 	}
-}
-.icon-CM_logo {
+  }
+  .icon-subscribed_library {
 	&:before {
-		content: $icon-CM_logo;
+	  content: $icon-subscribed_library; 
 	}
-}
-.icon-verified {
+  }
+  .icon-shared_library {
 	&:before {
-		content: $icon-verified;
+	  content: $icon-shared_library; 
 	}
-}
-.icon-verified_outline {
+  }
+  .icon-CM_logo {
 	&:before {
-		content: $icon-verified_outline;
+	  content: $icon-CM_logo; 
 	}
-}
-.icon-french_language {
+  }
+  .icon-verified {
 	&:before {
-		content: $icon-french_language;
+	  content: $icon-verified; 
 	}
-}
-.icon-english_language {
+  }
+  .icon-verified_outline {
 	&:before {
-		content: $icon-english_language;
+	  content: $icon-verified_outline; 
 	}
-}
-.icon-deutsch_language {
+  }
+  .icon-french_language {
 	&:before {
-		content: $icon-deutsch_language;
+	  content: $icon-french_language; 
 	}
-}
-.icon-text_tool {
+  }
+  .icon-english_language {
 	&:before {
-		content: $icon-text_tool;
+	  content: $icon-english_language; 
 	}
-}
-.icon-signature {
+  }
+  .icon-deutsch_language {
 	&:before {
-		content: $icon-signature;
+	  content: $icon-deutsch_language; 
 	}
-}
-.icon-line_tool {
+  }
+  .icon-text_tool {
 	&:before {
-		content: $icon-line_tool;
+	  content: $icon-text_tool; 
 	}
-}
-.icon-expand_view {
+  }
+  .icon-signature {
 	&:before {
-		content: $icon-expand_view;
+	  content: $icon-signature; 
 	}
-}
-.icon-open_panel {
+  }
+  .icon-line_tool {
 	&:before {
-		content: $icon-open_panel;
+	  content: $icon-line_tool; 
 	}
-}
-.icon-close_panel {
+  }
+  .icon-expand_view {
 	&:before {
-		content: $icon-close_panel;
+	  content: $icon-expand_view; 
 	}
-}
-.icon-collapsed_area {
+  }
+  .icon-open_panel {
 	&:before {
-		content: $icon-collapsed_area;
+	  content: $icon-open_panel; 
 	}
-}
-.icon-expand_area {
+  }
+  .icon-close_panel {
 	&:before {
-		content: $icon-expand_area;
+	  content: $icon-close_panel; 
 	}
-}
-.icon-menu_open {
+  }
+  .icon-collapsed_area {
 	&:before {
-		content: $icon-menu_open;
+	  content: $icon-collapsed_area; 
 	}
-}
-.icon-menu_close {
+  }
+  .icon-expand_area {
 	&:before {
-		content: $icon-menu_close;
+	  content: $icon-expand_area; 
 	}
-}
-.icon-stacked_noti {
+  }
+  .icon-menu_open {
 	&:before {
-		content: $icon-stacked_noti;
+	  content: $icon-menu_open; 
 	}
-}
-.icon-settings_outline {
+  }
+  .icon-menu_close {
 	&:before {
-		content: $icon-settings_outline;
+	  content: $icon-menu_close; 
 	}
-}
-.icon-forum_outline {
+  }
+  .icon-stacked_noti {
 	&:before {
-		content: $icon-forum_outline;
+	  content: $icon-stacked_noti; 
 	}
-}
-.icon-forum {
+  }
+  .icon-settings_outline {
 	&:before {
-		content: $icon-forum;
+	  content: $icon-settings_outline; 
 	}
-}
-.icon-pin_off {
+  }
+  .icon-forum_outline {
 	&:before {
-		content: $icon-pin_off;
+	  content: $icon-forum_outline; 
 	}
-}
-.icon-pin_off_outline {
+  }
+  .icon-forum {
 	&:before {
-		content: $icon-pin_off_outline;
+	  content: $icon-forum; 
 	}
-}
-.icon-arrow_select {
+  }
+  .icon-pin_off {
 	&:before {
-		content: $icon-arrow_select;
+	  content: $icon-pin_off; 
 	}
-}
-.icon-pointer {
+  }
+  .icon-pin_off_outline {
 	&:before {
-		content: $icon-pointer;
+	  content: $icon-pin_off_outline; 
 	}
-}
-.icon-cpc {
+  }
+  .icon-arrow_select {
 	&:before {
-		content: $icon-cpc;
+	  content: $icon-arrow_select; 
 	}
-}
-.icon-window_expand {
+  }
+  .icon-pointer {
 	&:before {
-		content: $icon-window_expand;
+	  content: $icon-pointer; 
 	}
-}
-.icon-group_outline {
+  }
+  .icon-cpc {
 	&:before {
-		content: $icon-group_outline;
+	  content: $icon-cpc; 
 	}
-}
-.icon-group_filled {
+  }
+  .icon-window_expand {
 	&:before {
-		content: $icon-group_filled;
+	  content: $icon-window_expand; 
 	}
-}
-.icon-group_work_outline {
+  }
+  .icon-group_outline {
 	&:before {
-		content: $icon-group_work_outline;
+	  content: $icon-group_outline; 
 	}
-}
-.icon-add_highlighter {
+  }
+  .icon-group_filled {
 	&:before {
-		content: $icon-add_highlighter;
+	  content: $icon-group_filled; 
 	}
-}
-.icon-high_quality_outline {
+  }
+  .icon-group_work_outline {
 	&:before {
-		content: $icon-high_quality_outline;
+	  content: $icon-group_work_outline; 
 	}
-}
-.icon-donut_small_outline {
+  }
+  .icon-add_highlighter {
 	&:before {
-		content: $icon-donut_small_outline;
+	  content: $icon-add_highlighter; 
 	}
-}
-.icon-community_practice {
+  }
+  .icon-high_quality_outline {
 	&:before {
-		content: $icon-community_practice;
+	  content: $icon-high_quality_outline; 
 	}
-}
-.icon-notes_edit_outline {
+  }
+  .icon-donut_small_outline {
 	&:before {
-		content: $icon-notes_edit_outline;
+	  content: $icon-donut_small_outline; 
 	}
-}
-.icon-notes_edit {
+  }
+  .icon-community_practice {
 	&:before {
-		content: $icon-notes_edit;
+	  content: $icon-community_practice; 
 	}
-}
-.icon-claims {
+  }
+  .icon-notes_edit_outline {
 	&:before {
-		content: $icon-claims;
+	  content: $icon-notes_edit_outline; 
 	}
-}
-.icon-ecp {
+  }
+  .icon-notes_edit {
 	&:before {
-		content: $icon-ecp;
+	  content: $icon-notes_edit; 
 	}
-}
-.icon-doc_group {
+  }
+  .icon-claims {
 	&:before {
-		content: $icon-doc_group;
+	  content: $icon-claims; 
 	}
-}
-.icon-insert_drive_file_outline {
+  }
+  .icon-ecp {
 	&:before {
-		content: $icon-insert_drive_file_outline;
+	  content: $icon-ecp; 
 	}
-}
-.icon-document_scann {
+  }
+  .icon-doc_group {
 	&:before {
-		content: $icon-document_scann;
+	  content: $icon-doc_group; 
 	}
-}
-.icon-ocr {
+  }
+  .icon-insert_drive_file_outline {
 	&:before {
-		content: $icon-ocr;
+	  content: $icon-insert_drive_file_outline; 
 	}
-}
-.icon-document_scann_outline {
+  }
+  .icon-document_scann {
 	&:before {
-		content: $icon-document_scann_outline;
+	  content: $icon-document_scann; 
 	}
-}
-.icon-ocr_outline {
+  }
+  .icon-ocr {
 	&:before {
-		content: $icon-ocr_outline;
+	  content: $icon-ocr; 
 	}
-}
-.icon-zip_outline {
+  }
+  .icon-document_scann_outline {
 	&:before {
-		content: $icon-zip_outline;
+	  content: $icon-document_scann_outline; 
 	}
-}
-.icon-zip {
+  }
+  .icon-ocr_outline {
 	&:before {
-		content: $icon-zip;
+	  content: $icon-ocr_outline; 
 	}
-}
-.icon-original_doc {
+  }
+  .icon-zip_outline {
 	&:before {
-		content: $icon-original_doc;
+	  content: $icon-zip_outline; 
 	}
-}
-.icon-private_doc {
+  }
+  .icon-zip {
 	&:before {
-		content: $icon-private_doc;
+	  content: $icon-zip; 
 	}
-}
-.icon-shared_doc {
+  }
+  .icon-original_doc {
 	&:before {
-		content: $icon-shared_doc;
+	  content: $icon-original_doc; 
 	}
-}
-.icon-pdf_doc {
+  }
+  .icon-private_doc {
 	&:before {
-		content: $icon-pdf_doc;
+	  content: $icon-private_doc; 
 	}
-}
-.icon-powerpoint_doc {
+  }
+  .icon-shared_doc {
 	&:before {
-		content: $icon-powerpoint_doc;
-		color: #0b0c0c;
+	  content: $icon-shared_doc; 
 	}
-}
-.icon-excel_doc {
+  }
+  .icon-pdf_doc {
 	&:before {
-		content: $icon-excel_doc;
-		color: #000;
+	  content: $icon-pdf_doc; 
 	}
-}
-.icon-word_doc {
+  }
+  .icon-powerpoint_doc {
 	&:before {
-		content: $icon-word_doc;
-		color: #0b0c0c;
+	  content: $icon-powerpoint_doc;     
+	  color: #0b0c0c;
 	}
-}
-.icon-csv_doc {
+  }
+  .icon-excel_doc {
 	&:before {
-		content: $icon-csv_doc;
+	  content: $icon-excel_doc;     
+	  color: #000;
 	}
-}
-.icon-email_info {
+  }
+  .icon-word_doc {
 	&:before {
-		content: $icon-email_info;
+	  content: $icon-word_doc;     
+	  color: #0b0c0c;
 	}
-}
-.icon-post_add_outline {
+  }
+  .icon-csv_doc {
 	&:before {
-		content: $icon-post_add_outline;
+	  content: $icon-csv_doc; 
 	}
-}
-.icon-user_subscribed {
+  }
+  .icon-email_info {
 	&:before {
-		content: $icon-user_subscribed;
+	  content: $icon-email_info; 
 	}
-}
-.icon-cube_concept {
+  }
+  .icon-post_add_outline {
 	&:before {
-		content: $icon-cube_concept;
+	  content: $icon-post_add_outline; 
 	}
-}
-.icon-menu_pinned {
+  }
+  .icon-user_subscribed {
 	&:before {
-		content: $icon-menu_pinned;
+	  content: $icon-user_subscribed; 
 	}
-}
-.icon-menu_pinned_outline {
+  }
+  .icon-cube_concept {
 	&:before {
-		content: $icon-menu_pinned_outline;
+	  content: $icon-cube_concept; 
 	}
-}
-.icon-connect_without_contact {
+  }
+  .icon-menu_pinned {
 	&:before {
-		content: $icon-connect_without_contact;
+	  content: $icon-menu_pinned; 
 	}
-}
-.icon-patlib {
+  }
+  .icon-menu_pinned_outline {
 	&:before {
-		content: $icon-patlib;
+	  content: $icon-menu_pinned_outline; 
 	}
-}
-.icon-cpc_browser {
+  }
+  .icon-connect_without_contact {
 	&:before {
-		content: $icon-cpc_browser;
+	  content: $icon-connect_without_contact; 
 	}
-}
-.icon-dfr {
+  }
+  .icon-patlib {
 	&:before {
-		content: $icon-dfr;
+	  content: $icon-patlib; 
 	}
-}
-.icon-date_committed {
+  }
+  .icon-cpc_browser {
 	&:before {
-		content: $icon-date_committed;
+	  content: $icon-cpc_browser; 
 	}
-}
-.icon-date_legal {
+  }
+  .icon-dfr {
 	&:before {
-		content: $icon-date_legal;
+	  content: $icon-dfr; 
 	}
-}
-.icon-date_internal {
+  }
+  .icon-date_committed {
 	&:before {
-		content: $icon-date_internal;
+	  content: $icon-date_committed; 
 	}
-}
-.icon-gripper {
+  }
+  .icon-date_legal {
 	&:before {
-		content: $icon-gripper;
+	  content: $icon-date_legal; 
 	}
-}
-.icon-division_team_not_user {
+  }
+  .icon-date_internal {
 	&:before {
-		content: $icon-division_team_not_user;
+	  content: $icon-date_internal; 
 	}
-}
-.icon-division_team_user {
+  }
+  .icon-gripper {
 	&:before {
-		content: $icon-division_team_user;
+	  content: $icon-gripper; 
 	}
-}
-.icon-sticky_note {
+  }
+  .icon-division_team_not_user {
 	&:before {
-		content: $icon-sticky_note;
+	  content: $icon-division_team_not_user; 
 	}
-}
-.icon-add_sticky_note {
+  }
+  .icon-division_team_user {
 	&:before {
-		content: $icon-add_sticky_note;
+	  content: $icon-division_team_user; 
 	}
-}
-.icon-warning_outline {
+  }
+  .icon-sticky_note {
 	&:before {
-		content: $icon-warning_outline;
+	  content: $icon-sticky_note; 
 	}
-}
-.icon-warning_amber {
+  }
+  .icon-add_sticky_note {
 	&:before {
-		content: $icon-warning_amber;
+	  content: $icon-add_sticky_note; 
 	}
-}
-.icon-restart_alt {
+  }
+  .icon-warning_outline {
 	&:before {
-		content: $icon-restart_alt;
+	  content: $icon-warning_outline; 
 	}
-}
-.icon-lock_reset {
+  }
+  .icon-warning_amber {
 	&:before {
-		content: $icon-lock_reset;
+	  content: $icon-warning_amber; 
 	}
-}
-.icon-reset {
+  }
+  .icon-restart_alt {
 	&:before {
-		content: $icon-reset;
+	  content: $icon-restart_alt; 
 	}
-}
-.icon-add_tray {
+  }
+  .icon-lock_reset {
 	&:before {
-		content: $icon-add_tray;
+	  content: $icon-lock_reset; 
 	}
-}
-.icon-stop_cercle {
+  }
+  .icon-reset {
 	&:before {
-		content: $icon-stop_cercle;
+	  content: $icon-reset; 
 	}
-}
-.icon-record {
+  }
+  .icon-add_tray {
 	&:before {
-		content: $icon-record;
+	  content: $icon-add_tray; 
 	}
-}
-.icon-design_services {
+  }
+  .icon-stop_cercle {
 	&:before {
-		content: $icon-design_services;
+	  content: $icon-stop_cercle; 
 	}
-}
-.icon-design {
+  }
+  .icon-record {
 	&:before {
-		content: $icon-design;
+	  content: $icon-record; 
 	}
-}
-.icon-biotech {
+  }
+  .icon-design_services {
 	&:before {
-		content: $icon-biotech;
+	  content: $icon-design_services; 
 	}
-}
-.icon-science {
+  }
+  .icon-design {
 	&:before {
-		content: $icon-science;
+	  content: $icon-design; 
 	}
-}
-.icon-inventory {
+  }
+  .icon-biotech {
 	&:before {
-		content: $icon-inventory;
+	  content: $icon-biotech; 
 	}
-}
-.icon-delivery {
+  }
+  .icon-science {
 	&:before {
-		content: $icon-delivery;
+	  content: $icon-science; 
 	}
-}
-.icon-arrow_split {
+  }
+  .icon-inventory {
 	&:before {
-		content: $icon-arrow_split;
+	  content: $icon-inventory; 
 	}
-}
-.icon-arrow_join {
+  }
+  .icon-delivery {
 	&:before {
-		content: $icon-arrow_join;
+	  content: $icon-delivery; 
 	}
-}
-.icon-definition {
+  }
+  .icon-arrow_split {
 	&:before {
-		content: $icon-definition;
+	  content: $icon-arrow_split; 
 	}
-}
-.icon-scheme {
+  }
+  .icon-arrow_join {
 	&:before {
-		content: $icon-scheme;
+	  content: $icon-arrow_join; 
 	}
-}
-.icon-dna {
+  }
+  .icon-definition {
 	&:before {
-		content: $icon-dna;
+	  content: $icon-definition; 
 	}
-}
-.icon-markers_off {
+  }
+  .icon-scheme {
 	&:before {
-		content: $icon-markers_off;
+	  content: $icon-scheme; 
 	}
-}
-.icon-corresponding_claims {
+  }
+  .icon-dna {
 	&:before {
-		content: $icon-corresponding_claims;
+	  content: $icon-dna; 
 	}
-}
-.icon-filter_funnel_off {
+  }
+  .icon-markers_off {
 	&:before {
-		content: $icon-filter_funnel_off;
+	  content: $icon-markers_off; 
 	}
-}
-.icon-filter_funnel_outline_off {
+  }
+  .icon-corresponding_claims {
 	&:before {
-		content: $icon-filter_funnel_outline_off;
+	  content: $icon-corresponding_claims; 
 	}
-}
-.icon-annotations_off {
+  }
+  .icon-filter_funnel_off {
 	&:before {
-		content: $icon-annotations_off;
+	  content: $icon-filter_funnel_off; 
 	}
-}
-.icon-bulk_edit {
+  }
+  .icon-filter_funnel_outline_off {
 	&:before {
-		content: $icon-bulk_edit;
+	  content: $icon-filter_funnel_outline_off; 
 	}
-}
-.icon-toolbar_position_top {
+  }
+  .icon-annotations_off {
 	&:before {
-		content: $icon-toolbar_position_top;
+	  content: $icon-annotations_off; 
 	}
-}
-.icon-toolbar_position_bottom {
+  }
+  .icon-bulk_edit {
 	&:before {
-		content: $icon-toolbar_position_bottom;
+	  content: $icon-bulk_edit; 
 	}
-}
-.icon-toolbar_position_left {
+  }
+  .icon-toolbar_position_top {
 	&:before {
-		content: $icon-toolbar_position_left;
+	  content: $icon-toolbar_position_top; 
 	}
-}
-.icon-toolbar_position_right {
+  }
+  .icon-toolbar_position_bottom {
 	&:before {
-		content: $icon-toolbar_position_right;
+	  content: $icon-toolbar_position_bottom; 
 	}
-}
-.icon-deficiency_outline {
+  }
+  .icon-toolbar_position_left {
 	&:before {
-		content: $icon-deficiency_outline;
+	  content: $icon-toolbar_position_left; 
 	}
-}
-.icon-arrow_draw {
+  }
+  .icon-toolbar_position_right {
 	&:before {
-		content: $icon-arrow_draw;
+	  content: $icon-toolbar_position_right; 
 	}
-}
-.icon-circle {
+  }
+  .icon-deficiency_outline {
 	&:before {
-		content: $icon-circle;
+	  content: $icon-deficiency_outline; 
 	}
-}
-.icon-sign_in {
+  }
+  .icon-arrow_draw {
 	&:before {
-		content: $icon-sign_in;
+	  content: $icon-arrow_draw; 
 	}
-}
-.icon-sign_out {
+  }
+  .icon-circle {
 	&:before {
-		content: $icon-sign_out;
+	  content: $icon-circle; 
 	}
-}
-.icon-triangle_dropdown {
+  }
+  .icon-sign_in {
 	&:before {
-		content: $icon-triangle_dropdown;
+	  content: $icon-sign_in; 
 	}
-}
-.icon-text_categoriser {
+  }
+  .icon-sign_out {
 	&:before {
-		content: $icon-text_categoriser;
+	  content: $icon-sign_out; 
 	}
-}
-.icon-warning_application {
+  }
+  .icon-triangle_dropdown {
 	&:before {
-		content: $icon-warning_application;
-		color: #0b0c0c;
+	  content: $icon-triangle_dropdown; 
 	}
-}
-.icon-sort_down {
+  }
+  .icon-text_categoriser {
 	&:before {
-		content: $icon-sort_down;
+	  content: $icon-text_categoriser; 
 	}
-}
-.icon-reports_statistics {
+  }
+  .icon-warning_application {
 	&:before {
-		content: $icon-reports_statistics;
+	  content: $icon-warning_application;     
+	  color: #0b0c0c;
 	}
-}
-.icon-added_matter_check {
+  }
+  .icon-sort_down {
 	&:before {
-		content: $icon-added_matter_check;
+	  content: $icon-sort_down; 
 	}
-}
-.icon-feature_table {
+  }
+  .icon-reports_statistics {
 	&:before {
-		content: $icon-feature_table;
+	  content: $icon-reports_statistics; 
 	}
-}
-.icon-claim_tree {
+  }
+  .icon-added_matter_check {
 	&:before {
-		content: $icon-claim_tree;
+	  content: $icon-added_matter_check; 
 	}
-}
-.icon-support_agent {
+  }
+  .icon-feature_table {
 	&:before {
-		content: $icon-support_agent;
+	  content: $icon-feature_table; 
 	}
-}
-.icon-combi {
+  }
+  .icon-claim_tree {
 	&:before {
-		content: $icon-combi;
+	  content: $icon-claim_tree; 
 	}
-}
-.icon-drag_indicator {
+  }
+  .icon-support_agent {
 	&:before {
-		content: $icon-drag_indicator;
+	  content: $icon-support_agent; 
 	}
-}
-.icon-dark_mode_outline {
+  }
+  .icon-combi {
 	&:before {
-		content: $icon-dark_mode_outline;
+	  content: $icon-combi; 
 	}
-}
-.icon-dark_mode {
+  }
+  .icon-drag_indicator {
 	&:before {
-		content: $icon-dark_mode;
+	  content: $icon-drag_indicator; 
 	}
-}
-.icon-light_mode_outline {
+  }
+  .icon-dark_mode_outline {
 	&:before {
-		content: $icon-light_mode_outline;
+	  content: $icon-dark_mode_outline; 
 	}
-}
-.icon-light_mode_filled {
+  }
+  .icon-dark_mode {
 	&:before {
-		content: $icon-light_mode_filled;
+	  content: $icon-dark_mode; 
 	}
-}
-.icon-global_time {
+  }
+  .icon-light_mode_outline {
 	&:before {
-		content: $icon-global_time;
+	  content: $icon-light_mode_outline; 
 	}
-}
-.icon-email_configuration_outline {
+  }
+  .icon-light_mode_filled {
 	&:before {
-		content: $icon-email_configuration_outline;
+	  content: $icon-light_mode_filled; 
 	}
-}
-.icon-check_list {
+  }
+  .icon-global_time {
 	&:before {
-		content: $icon-check_list;
+	  content: $icon-global_time; 
 	}
-}
-.icon-terminal {
+  }
+  .icon-email_configuration_outline {
 	&:before {
-		content: $icon-terminal;
+	  content: $icon-email_configuration_outline; 
 	}
-}
-.icon-switch_access_shortcuts {
+  }
+  .icon-check_list {
 	&:before {
-		content: $icon-switch_access_shortcuts;
+	  content: $icon-check_list; 
 	}
-}
-.icon-archive_outline {
+  }
+  .icon-terminal {
 	&:before {
-		content: $icon-archive_outline;
+	  content: $icon-terminal; 
 	}
-}
-.icon-search_phase {
+  }
+  .icon-switch_access_shortcuts {
 	&:before {
-		content: $icon-search_phase;
+	  content: $icon-switch_access_shortcuts; 
 	}
-}
-.icon-stacked_bar_chart_horizontal {
+  }
+  .icon-archive_outline {
 	&:before {
-		content: $icon-stacked_bar_chart_horizontal;
+	  content: $icon-archive_outline; 
 	}
-}
-.icon-unitary_pattern_register {
+  }
+  .icon-search_phase {
 	&:before {
-		content: $icon-unitary_pattern_register;
+	  content: $icon-search_phase; 
 	}
-}
-.icon-pre-search {
+  }
+  .icon-stacked_bar_chart_horizontal {
 	&:before {
-		content: $icon-pre-search;
+	  content: $icon-stacked_bar_chart_horizontal; 
 	}
-}
+  }
+  .icon-unitary_pattern_register {
+	&:before {
+	  content: $icon-unitary_pattern_register; 
+	}
+  }
+  .icon-pre-search {
+	&:before {
+	  content: $icon-pre-search; 
+	}
+  }
+  .icon-calendar_star {
+	&:before {
+	  content: $icon-calendar_star; 
+	}
+  }
+  .icon-task_until_date {
+	&:before {
+	  content: $icon-task_until_date; 
+	}
+  }
+  .icon-dangerous_outline {
+	&:before {
+	  content: $icon-dangerous_outline; 
+	}
+  }
+  .icon-feedback_error_outline {
+	&:before {
+	  content: $icon-feedback_error_outline; 
+	}
+  }
+  .icon-dangerous {
+	&:before {
+	  content: $icon-dangerous; 
+	}
+  }
+  .icon-feedback_error {
+	&:before {
+	  content: $icon-feedback_error; 
+	}
+  }
+  .icon-add_basket {
+	&:before {
+	  content: $icon-add_basket; 
+	}
+  }
+  .icon-add_basket_outline {
+	&:before {
+	  content: $icon-add_basket_outline; 
+	}
+  }
+  
+  

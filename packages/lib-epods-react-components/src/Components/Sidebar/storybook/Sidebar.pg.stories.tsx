@@ -71,6 +71,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 			>
 				<Sidebar
 					{...args}
+					className=" resizable "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
 					bottomGroup={
