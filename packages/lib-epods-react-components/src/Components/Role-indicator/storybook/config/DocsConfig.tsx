@@ -7,7 +7,7 @@ import { ExaminerOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {
-    name: "Examiner",
+    name: "RoleIndicator",
     version: "v3.0.25",
     category: "Basics",
     type: "Atomic component",

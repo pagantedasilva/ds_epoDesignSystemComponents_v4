@@ -5,17 +5,19 @@ import { Tooltip } from '../Tooltip';
 import { Container } from '../../Lib/Container';
 import { useStyletron } from '../../Themes';
 import { ExaminerProps } from '.';
+import { LayerTooltip } from '../Layer';
+import { Paragraph } from '../Typography';
 
 const Avatar = (
-	{ code, avatarProps = { className: '' }, ...props }
-		: { code?: string, avatarProps?: any }
+	{ code, avatarProps = { className: '' }, size, outlined = true, ...props }
+		: { code?: string, avatarProps?: any, size?: string, outlined?: boolean }
 		& Omit<React.ComponentProps<'div'>, 'ref'>) => {
 
 	const { className, ...restAvatarProps } = avatarProps;
 	const [css] = useStyletron();
 
-	return (<div {...restAvatarProps} className={`${className} ${css(avatarStyles as StyleObject)}`}>
-		{code.toUpperCase()}
+	return (<div {...restAvatarProps} className={`${className} ${css(avatarStyles(size, !outlined) as StyleObject)}`}>
+		{code?.toUpperCase()}
 	</div>)
 }
 
@@ -27,7 +29,9 @@ type NameProps = {
 	clampHeight?: number,
 	clampLine?: number,
 	tooltipDelay?: number,
-	letterBreak?: boolean
+	letterBreak?: boolean,
+	size?: string,
+	asBadge?: boolean
 } & Omit<React.ComponentProps<'p'>, 'ref'>;
 
 const Name = (
@@ -41,6 +45,8 @@ const Name = (
 		tooltipDelay = 1000,
 		refreshInterval = 2000,
 		letterBreak = false,
+		size,
+		asBadge = false,
 		...props
 	}: NameProps) => {
 
@@ -127,12 +133,12 @@ const Name = (
 	}, [myRef, truncateOnSignal]);
 
 	return (
-		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden' })}>
+		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', alignItems: 'center' })}>
 			{((truncateOnIntervals || truncateOnSignal) && isTruncated) ?
 				<Tooltip content={isTruncated ? children : undefined} placement="auto" triggerType='hover' ignoreBoundary onMouseEnterDelay={1500}>
 					<p
 						{...restNameProps}
-						className={`${className} ${css(nameStyles((truncateOnIntervals || truncateOnSignal), letterBreak, clampLine) as StyleObject)}`}
+						className={`${className} ${css(nameStyles((truncateOnIntervals || truncateOnSignal), letterBreak, clampLine, size, asBadge) as StyleObject)}`}
 						tabIndex={0}>
 						{children}
 					</p>
@@ -140,7 +146,7 @@ const Name = (
 				:
 				<p
 					{...restNameProps}
-					className={`${className} ${css(nameStyles((truncateOnIntervals || truncateOnSignal), letterBreak, clampLine) as StyleObject)}`} >
+					className={`${className} ${css(nameStyles((truncateOnIntervals || truncateOnSignal), letterBreak, clampLine, size, asBadge) as StyleObject)}`} >
 					{children}
 				</p>
 			}
@@ -152,6 +158,8 @@ export const View = (
 	{
 		code,
 		name,
+		size = 'default',
+		outlined = true,
 		avatarProps,
 		nameProps,
 		className,
@@ -163,6 +171,8 @@ export const View = (
 		tooltipDelay,
 		refreshInterval,
 		letterBreak,
+		asBadge = false,
+		onlyAvatar,
 		...props
 	}: ExaminerProps, ref: any) => {
 
@@ -180,42 +190,62 @@ export const View = (
 						console.log(data)
 						setResizeSignal(data)
 					}}>
-					<Avatar
-						avatarProps={avatarProps}
-						code={code}
-					/>
-					<Name
-						{...nameProps}
-						truncateOnIntervals={truncateOnIntervals}
-						clampHeight={clampHeight}
-						clampLine={clampLine}
-						tooltipDelay={tooltipDelay}
-						refreshInterval={refreshInterval}
-						letterBreak={letterBreak}
-						truncateOnSignal={truncateOnSignal || resizeSignal}>
-						{name}
-					</Name>
+					<Tooltip content={code + ": " + name} size={size} placement="auto" triggerType='hover' onMouseEnterDelay={500}>
+						<div>
+							<Avatar
+								avatarProps={avatarProps}
+								code={code}
+								size={size}
+								outlined={outlined}
+							/>
+						</div>
+					</Tooltip>
+					{!onlyAvatar &&
+						<Name
+							{...nameProps}
+							truncateOnIntervals={truncateOnIntervals}
+							clampHeight={+(clampLine || 0) * 25}
+							clampLine={clampLine}
+							tooltipDelay={tooltipDelay}
+							refreshInterval={refreshInterval}
+							letterBreak={letterBreak}
+							truncateOnSignal={truncateOnSignal || resizeSignal}
+							size={size}
+							asBadge={asBadge}>
+							{name}
+						</Name>}
 				</Container>
 			}
 			{!truncateOnResize &&
 				<>
-					<Avatar
-						avatarProps={avatarProps}
-						code={code}
-					/>
-					<Name
-						{...nameProps}
-						truncateOnIntervals={truncateOnIntervals}
-						clampHeight={clampHeight}
-						clampLine={clampLine}
-						tooltipDelay={tooltipDelay}
-						refreshInterval={refreshInterval}
-						letterBreak={letterBreak}
-						truncateOnSignal={truncateOnSignal}>
-						{name}
-					</Name>
+					<LayerTooltip content={<Paragraph size={size} className={"my-xs " + css({ color: 'inherit !important' })}>{code}:  {name}</Paragraph>} placement="auto" triggerType='hover'>
+						<div>
+							<Avatar
+								avatarProps={avatarProps}
+								code={code}
+								size={size}
+								outlined={outlined}
+							/>
+						</div>
+					</LayerTooltip>
+					{
+						!onlyAvatar &&
+						<Name
+							{...nameProps}
+							truncateOnIntervals={truncateOnIntervals}
+							clampHeight={+(clampLine || 0) * 25}
+							clampLine={clampLine}
+							tooltipDelay={tooltipDelay}
+							refreshInterval={refreshInterval}
+							letterBreak={letterBreak}
+							truncateOnSignal={truncateOnSignal}
+							size={size}
+							asBadge={asBadge}>
+							{name}
+						</Name>
+					}
 				</>
 			}
-		</div>
+		</div >
 	);
 };
