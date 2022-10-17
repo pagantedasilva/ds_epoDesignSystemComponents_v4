@@ -22,7 +22,7 @@ export const infoDescription = {
     changelog: [
         { type: "RELEASE", version: "3.0.0", description: "New major version released." },
     ],
-    overridesID: <ExaminerOverrides />
+    overridesID: <></>
 }
 
 // GROUPS: responsive (DevicesOther)
