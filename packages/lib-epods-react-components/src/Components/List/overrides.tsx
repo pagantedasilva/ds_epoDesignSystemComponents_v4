@@ -124,7 +124,8 @@ export const RenderChildComponents = ({
 		width: '300px',
 	},
 	onClickOutside,
-	onCloseList
+	onCloseList,
+	customItem
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -133,6 +134,7 @@ export const RenderChildComponents = ({
 	styleListContainer?: any;
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
+	customItem?: (item: any) => React.ReactNode
 }) => {
 	/**
 	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
@@ -167,7 +169,7 @@ export const RenderChildComponents = ({
 						props: {
 							'data-size': size,
 							getItemLabel: (item: any) => {
-								return <RenderBasicItemsList {...item} />
+								return customItem ? customItem(item) : <RenderBasicItemsList {...item} />
 							},
 							getChildMenu: (item: any) => {
 								return item && item?.subList ? (
@@ -179,6 +181,7 @@ export const RenderChildComponents = ({
 										items={item.subList}
 										onCloseList={onCloseList}
 										onClickOutside={onClickOutside}
+										customItem={customItem}
 									/>
 								) : null;
 							},
@@ -215,6 +218,7 @@ export const overrides = (props: IDummyProps) => {
 		size = 'default',
 		hideFocusRing = false,
 		onCloseList,
+		customItem
 	} = props;
 
 	const _focus = hideFocusRing
@@ -241,11 +245,13 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				'data-size': size,
 				getItemLabel: (item: any) => {
-					return props.multiselect ? (
-						<RenderCheckboxItemsList {...item} />
-					) : (
-						<RenderBasicItemsList {...item} />
-					);
+					return customItem ? customItem(item)
+						: props.multiselect
+							? (
+								<RenderCheckboxItemsList {...item} />
+							) : (
+								<RenderBasicItemsList {...item} />
+							);
 				},
 				getChildMenu: (item: any) => {
 					return item.subList ? (
@@ -255,6 +261,7 @@ export const overrides = (props: IDummyProps) => {
 							items={item.subList}
 							size={size}
 							onCloseList={onCloseList}
+							customItem={customItem}
 						/>
 					) : null;
 				},
