@@ -1,7 +1,7 @@
 import React from "react";
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from "../../../../Utilities/utils/Storybook/Customs";
-import { Examiner } from "../..";
+import { RoleIndicatorProps } from "../..";
 import { FormControl } from "../../../Form-control";
 import { Checkbox } from "../../../Checkbox";
 import { Input } from "../../../Input";
@@ -10,13 +10,13 @@ import { Link } from "../../../Link";
 import { FileDownload } from "../../../../Icons/FileDownload";
 import { Send } from "../../../../Icons/Send";
 
-export const ExaminerOverrides = () => {
+export const RoleIndicatorPropsOverrides = () => {
     const [showCode, setShowCode] = React.useState(true);
     const [showClass, setShowClass] = React.useState(false);
     const [inputVal, setInputVal] = React.useState("m-l bg-danger text-danger border border-danger shadow");
 
     const [root, setRoot] = React.useState(false);
-    const [examiner, setExaminer] = React.useState(false);
+    const [RoleIndicatorProps, setRoleIndicatorProps] = React.useState(false);
     const [initials, setInitials] = React.useState(false);
 
     return (
@@ -34,7 +34,7 @@ export const ExaminerOverrides = () => {
                 <h2>Overrides</h2>
                 <div id="override-options">
                     <p className="mt-0"><Checkbox size="mini" labelPlacement="right" checked={root} onChange={() => setRoot(!root)} >Root</Checkbox></p>
-                    <p className="mt-0"><Checkbox size="mini" labelPlacement="right" checked={examiner} onChange={() => setExaminer(!examiner)} >Examiner</Checkbox></p>
+                    <p className="mt-0"><Checkbox size="mini" labelPlacement="right" checked={RoleIndicatorProps} onChange={() => setRoleIndicatorProps(!RoleIndicatorProps)} >RoleIndicatorProps</Checkbox></p>
                     <p className="mt-0"><Checkbox size="mini" labelPlacement="right" checked={initials} onChange={() => setInitials(!initials)} >Initials</Checkbox></p>
                 </div>
                 <FormControl label="ClassName" htmlFor="class-name" size="mini">
@@ -77,7 +77,7 @@ export const ExaminerOverrides = () => {
                 </ul>
             </div>
             <div className={'p-m d-flex flex-grow-1'}>
-                <Examiner
+                <RoleIndicatorProps
                     name="Manuel Calvo Catalán"
                     className={showClass ? inputVal : ""}
                 /* overrides={{
@@ -100,7 +100,7 @@ export const ExaminerOverrides = () => {
                 <pre className=" w-100 h-100 scrollable-y m-0">
                     <div className="mr-l">
                         <code className="text-inverted text-small">
-                            {`<Examiner
+                            {`<RoleIndicatorProps
     className="${showClass ? inputVal : ""}"
     text="Manuel Calvo Catalán"
     overrides={{

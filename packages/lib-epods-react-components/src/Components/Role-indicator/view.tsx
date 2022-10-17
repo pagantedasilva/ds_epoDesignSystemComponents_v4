@@ -4,7 +4,7 @@ import { StyleObject } from 'styletron-react';
 import { Tooltip } from '../Tooltip';
 import { Container } from '../../Lib/Container';
 import { useStyletron } from '../../Themes';
-import { ExaminerProps } from '.';
+import { RoleIndicatorProps } from '.';
 import { LayerTooltip } from '../Layer';
 import { Paragraph } from '../Typography';
 
@@ -174,7 +174,7 @@ export const View = (
 		asBadge = false,
 		onlyAvatar,
 		...props
-	}: ExaminerProps, ref: any) => {
+	}: RoleIndicatorProps, ref: any) => {
 
 	const [css] = useStyletron();
 	const [resizeSignal, setResizeSignal] = React.useState(false);
