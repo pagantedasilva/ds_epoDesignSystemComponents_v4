@@ -3,7 +3,6 @@ import { Style } from '../../../../Icons/Style'; // theme
 import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
-import { ExaminerOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {

@@ -18,9 +18,7 @@ while read line; do
 
 		cp -r ./_Component ./$name
 		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/default.tsx || echo error: $name
 		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/default.tsx || echo error: $name
 		echo "import { $name } from './$name'" >> Data.tsx
 
 		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from '@epo/epods-react-components/lib/Icons/$name', }, }," >> Data.tmp

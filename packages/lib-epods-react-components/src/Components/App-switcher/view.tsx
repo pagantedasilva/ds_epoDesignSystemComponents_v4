@@ -20,7 +20,7 @@ const reorder = (list: Iterable<any> | ArrayLike<any>, startIndex: number, endIn
     return result;
 };
 
-const move = (source: Iterable<unknown> | ArrayLike<unknown>, destination: Iterable<unknown> | ArrayLike<unknown>, droppableSource: { index: number; droppableId: string | number; }, droppableDestination: { index: number; droppableId: string | number; }) => {
+/* const move = (source: Iterable<unknown> | ArrayLike<unknown>, destination: Iterable<unknown> | ArrayLike<unknown>, droppableSource: { index: number; droppableId: string | number; }, droppableDestination: { index: number; droppableId: string | number; }) => {
     const sourceClone = Array.from(source);
     const destClone = Array.from(destination);
     const [removed] = sourceClone.splice(droppableSource.index, 1);
@@ -28,62 +28,62 @@ const move = (source: Iterable<unknown> | ArrayLike<unknown>, destination: Itera
     destClone.splice(droppableDestination.index, 0, removed);
 
     const result = {};
-    /* result[droppableSource.droppableId] = sourceClone;
-    result[droppableDestination.droppableId] = destClone; */
+    result[droppableSource.droppableId] = sourceClone;
+    result[droppableDestination.droppableId] = destClone;
 
     return result;
-};
+}; */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
     const [state, setState] = React.useState([getItems(3), getItems(3, 3), getItems(3, 6), getItems(3, 9)]);
     const [pinnedState, setPinnedState] = React.useState([getItems(2, 12)]);
 
 
-    const onDragEnd = (result: { source: any; destination: any; }) => {
-        const { source, destination } = result;
-
-        // dropped outside the list
-        if (!destination) {
-            return;
-        }
-        const sInd = +source.droppableId;
-        const dInd = +destination.droppableId;
-
-        if (sInd === dInd) {
-            const items = reorder(state[sInd], source.index, destination.index);
-            const newState = [...state];
-            newState[sInd] = items;
-            setState(newState);
-
-            const pinnedItems = reorder(pinnedState[sInd], source.index, destination.index);
-            const newPinnedState = [...pinnedState];
-            newState[sInd] = pinnedItems;
-            setState(newPinnedState);
-        } else {
-            const result = move(state[sInd], state[dInd], source, destination);
-            const newState = [...state];
-            /* newState[sInd] = result[sInd];
-            newState[dInd] = result[dInd]; */
-
-            setState(newState.filter(group => group.length));
-
-            const pinnedResult = move(pinnedState[sInd], pinnedState[dInd], source, destination);
-            const newPinnedState = [...pinnedState];
-            /* newPinnedState[sInd] = pinnedResult[sInd];
-            newPinnedState[dInd] = pinnedResult[dInd]; */
-
-            setPinnedState(newPinnedState.filter(group => group.length));
-        }
-    }
+    /*  const onDragEnd = (result: { source: any; destination: any; }) => {
+         const { source, destination } = result;
+ 
+         // dropped outside the list
+         if (!destination) {
+             return;
+         }
+         const sInd = +source.droppableId;
+         const dInd = +destination.droppableId;
+ 
+         if (sInd === dInd) {
+             const items = reorder(state[sInd], source.index, destination.index);
+             const newState = [...state];
+             newState[sInd] = items;
+             setState(newState);
+ 
+             const pinnedItems = reorder(pinnedState[sInd], source.index, destination.index);
+             const newPinnedState = [...pinnedState];
+             newState[sInd] = pinnedItems;
+             setState(newPinnedState);
+         } else {
+             const result = move(state[sInd], state[dInd], source, destination);
+             const newState = [...state];
+             newState[sInd] = result[sInd];
+             newState[dInd] = result[dInd];
+ 
+             setState(newState.filter(group => group.length));
+ 
+             const pinnedResult = move(pinnedState[sInd], pinnedState[dInd], source, destination);
+             const newPinnedState = [...pinnedState];
+             newPinnedState[sInd] = pinnedResult[sInd];
+             newPinnedState[dInd] = pinnedResult[dInd];
+ 
+             setPinnedState(newPinnedState.filter(group => group.length));
+         }
+     } */
 
     return (
         <Aside>
-            {/*             <div className="pb-m pt-0 px-m">
+            <div className="pb-m pt-0 px-m">
                 <StyledHeading className="h3">
                     Apps and services
                 </StyledHeading>
             </div>
-            <DragDropWrapper>
+            {/*             <DragDropWrapper>
                 <DragDropContainer>
                     <DragDropContext onDragEnd={onDragEnd}>
                         <Wrapper>

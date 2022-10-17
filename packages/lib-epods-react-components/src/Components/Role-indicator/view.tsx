@@ -87,7 +87,7 @@ const Name = (
 	const isTextClamped = (nodeObj: any) => nodeObj?.scrollHeight > BASE_OFFSET_HEIGHT
 	const isTextTruncate = (nodeObj: any) => nodeObj?.scrollWidth > nodeObj?.clientWidth
 
-	const isTextFitsOnGivenLine = (slicedString: any, nodeObj: any, isFullText: boolean) => {
+	const isTextFitsOnGivenLine = (slicedString: string, nodeObj: any, isFullText: boolean) => {
 		nodeObj.textContent = isFullText ? slicedString : slicedString + elementToAdd;
 		return {
 			break: !isTextClamped(nodeObj) && !isTextTruncate(nodeObj),
@@ -187,7 +187,6 @@ export const View = (
 					refreshRate={refreshInterval}
 					className={`${css(rootStyles as StyleObject)}`}
 					onChange={(data: any) => {
-						console.log(data)
 						setResizeSignal(data)
 					}}>
 					<Tooltip content={code + ": " + name} size={size} placement="auto" triggerType='hover' onMouseEnterDelay={500}>
