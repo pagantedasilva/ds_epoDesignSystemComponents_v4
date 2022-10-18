@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
+import userEvent from '@testing-library/user-event';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -210,13 +210,9 @@ describe('DataTree component', () => {
 		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-filter-column')[0]).toBeInTheDocument();
 	});
 
-	test('should show paginator', () => {
-		//how to put paginator on component? It's not rendering like this
+	test('should show paginator with Label template', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent
-				alwaysShowPaginator
-				paginator
-				paginatorTemplate="Label"
+			<DataTreeComponent alwaysShowPaginator paginator paginatorTemplate="Label"
 				rowsPerPage={5}
 				rootProps={{
 					'testId': testId + '-paginator'
@@ -224,27 +220,43 @@ describe('DataTree component', () => {
 			/>);
 		const { container } = render(<DataTreeWithTheme />);
 		expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
 	});
 
-	test('should show paginator with GoToLabel template', () => {
+	test('should show only number of rows defined', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label"
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />);
+		const { container } = render(<DataTreeWithTheme />);
+		var numberOfRows = container.querySelectorAll('tr').length - 1; // header is 1 row,so subtract it
+		expect(numberOfRows).toEqual(5);
+	});
+
+	xtest('should change page number when next page icon button is clicked', async () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent alwaysShowPaginator paginator paginatorTemplate="Label"
+				rowsPerPage={5}
 				rootProps={{
 					'testId': testId + '-paginator'
 				}}
 			/>);
 		const { container } = render(<DataTreeWithTheme />);
-		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
+		//fireEvent.click(screen.getByRole('button').getElementsByClassName('next-page-link')[0]);
+		//expect next button
+		// click button aria-label='Next' class=*next-page-link
+		//expect page number is 2
 	});
 
-	xtest('should show only number of rows defined', () => {
+	xtest('should go to page 1 when invalid page number input on GoTo template', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />);
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="GoToLabel"
+				rootProps={{
+					'testId': testId + '-paginator'
+				}} />);
 		const { container } = render(<DataTreeWithTheme />);
-
-		var rows = container.querySelectorAll('tr[tab-index="0"] > *');
-		expect(rows).toHaveLength(5);
-		//the hidden ones are counting too. Should I have screen text as test basis?
+		expect(container.querySelector('input[inputmode="text"]')).toBeInTheDocument();
+		const inputPage = document.querySelector('div[data-baseweb="base-input"] input[inputmode="text"]');
+		userEvent.type(inputPage!, "-1"); // '!' tells code that we are absolutely sure the component won't be null
+		expect(container.querySelector('input[inputmode="text"]')).toHaveValue("1");
 	});
 
 	test('should have stripped class', () => {
@@ -253,4 +265,5 @@ describe('DataTree component', () => {
 		const { container } = render(<DataTreeWithTheme />);
 		expect(container.getElementsByClassName('p-treetable-striped')[0]).toBeInTheDocument();
 	});
+
 });

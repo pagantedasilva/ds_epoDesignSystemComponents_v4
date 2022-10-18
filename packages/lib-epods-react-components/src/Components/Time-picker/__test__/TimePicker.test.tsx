@@ -60,6 +60,8 @@ describe('TimePicker component', () => {
         expect(screen.getByText('00:00')).toBeInTheDocument();
         // bugged, waiting for fix to test
         expect(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_up')[0]).toBeInTheDocument();
+
+        //expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
     });
 
     test('types', () => {

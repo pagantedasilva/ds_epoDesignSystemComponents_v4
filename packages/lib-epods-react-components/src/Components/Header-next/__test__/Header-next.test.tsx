@@ -9,10 +9,8 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Header-next component', () => {
 
-
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-
 
 	test('epo logo test', () => {
 		const DPComponentDefault = wrappedWithTheme(
@@ -34,5 +32,7 @@ describe('Header-next component', () => {
 		expect(container.querySelector('img')).toBeInTheDocument();
 	});
 
-
+	test('should work', () => {
+		// TODO shortcuts & voice command errors. Needs DEV review
+	});
 });
