@@ -70,8 +70,6 @@
 		"babel-preset-react-app": "9.1.2",
 		"backstopjs": "6.1.1",
 		"concurrently": "^6.2.1",
-		"cypress": "6.9.1",
-		"cypress-axe": "0.12.2",
 		"enzyme": "3.10.0",
 		"enzyme-to-json": "3.4.3",
 		"eslint": "6.7.1",
