@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
+import { OptionLabel } from './styles';
 import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
@@ -115,7 +116,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one
 					is bold and the global styles for the span override this :( */}
-					<span style={{ fontFamily: 'inherit', flex: '1 1 auto' }}>{option.label}</span>
+					<OptionLabel>{option.label}</OptionLabel>
 					<span>{option.after}</span>
 				</div>
 			</React.Fragment>
