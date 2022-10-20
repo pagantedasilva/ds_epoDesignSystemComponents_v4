@@ -54,7 +54,13 @@ export const PlaygroundLite = ({ defaultIsCollapsed = false, ...args }: SideBarP
 
 	return (
 		<>
-			<Header leftLayout={<Button theme={"toggle"} onClick={() => { setIsCollapsed(!isCollapsed) }}>Show TOC</Button>}></Header>
+			<Header
+				leftLayout={<Button theme={"toggle"}
+					isSelected={!isCollapsed}
+					onClick={() => { setIsCollapsed(!isCollapsed) }}>
+					Show TOC
+				</Button>}>
+			</Header>
 			<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
 				<div
 					className={css({

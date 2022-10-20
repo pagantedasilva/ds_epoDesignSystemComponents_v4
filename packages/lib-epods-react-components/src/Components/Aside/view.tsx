@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { useStyletron } from 'baseui';
 import { Button } from '../Button';
+import { SplitButton } from '../Split-button';
 import { STYLES } from './styles';
+import { Container } from '../../Lib/Container';
 import { IDummyProps } from './types';
 import { borderColor, borderWidth, CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
@@ -34,6 +36,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const [isOverlay, setIsOverlay] = React.useState(true); // isOverlay
 	const [isContentPushed, setIsContentPushed] = React.useState(false);// !isOverlay
 	const [isWidth, setIsWidth] = React.useState(0);
+	const [isContainerWidth, setIsContainerWidth] = React.useState(0);
 	const collapseButton = React.useRef<any>();
 
 	const _widths = ['350px', '500px', '800px']
@@ -51,6 +54,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	}, [isCollapsed]);
 
 	useEffect(() => {
+		if (!defaultIsCollapsed && (isContainerWidth < 200)) {
+			wrapperRef?.current?.style?.setProperty('width', '350px')
+		}
 		defaultIsCollapsed != isCollapsed && setIsCollapsed(defaultIsCollapsed)
 	}, [defaultIsCollapsed]);
 
@@ -83,6 +89,16 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		return child;
 	});
 
+
+	const _items = [
+		{ id: "0", label: 'Small' },
+		{ id: "1", label: 'Medium' },
+		{ id: "2", label: 'Large' },
+		{ id: "3", label: 'Custom' },
+	]
+
+	const wrapperRef = React.useRef<HTMLDivElement>(null);
+
 	return (
 		<SidebarContext.Provider
 			value={{
@@ -91,76 +107,116 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		>
 			<div data-epo={cssVersion} className={parentClassName}>
 				<div
-					className={css({
-						...STYLES.CONTAINER,
-						width: isCollapsed ? 'auto' : _widths[isWidth],
-						position: 'relative',
-						overflow: 'visible',
-						...borderColor('var(--epods--color-border-light)'),
-						borderStyle: 'solid',
-						...borderWidth('var(--epods--border-width)'),
-						boxShadow: overShadow()
-					}) + ` ${className || ''}	`
+					ref={wrapperRef}
+					className={`${isWidth == 3 ? " resizable-x " : ""}` +
+						css({
+							...STYLES.CONTAINER,
+							width: isCollapsed ? 'auto !important' : isWidth < 3 ? _widths[isWidth] + " !important" : _widths[1],
+							position: 'relative',
+							overflow: 'visible',
+							...borderColor('var(--epods--color-border-light)'),
+							borderStyle: 'solid',
+							...borderWidth('var(--epods--border-width)'),
+							boxShadow: overShadow()
+						}) + ` ${className || ''}	`
 					}
 					{...restWithoutClassName}
 				>
-					{!isCollapsed && (
-						<>
-							<div className={css({
-								display: 'flex',
-								padding: 'var(--epods--space-inset-s)',
-								justifyContent: 'space-between',
-								alignItems: 'center',
-							})}>
-								<div>
-									<Button
-										theme="toggle"
-										className={css({ marginRight: 'var(--epods--space-inset-s)' })}
-										isSelected={!isOverlay}
-										onClick={(e: any) => {
-											const _isOverlay = !isOverlay
-											setIsOverlay(_isOverlay)
-											//setIsHoverActive(_isOverlay)
-											setIsContentPushed(!_isOverlay)
-										}}>
-										Pin
-									</Button>
-									<Button
-										theme="toggle"
-										shape="first"
-										isSelected={isWidth == 0}
-										onClick={(e: any) => setIsWidth(0)}>
-										SM
-									</Button>
-									<Button
-										theme="toggle"
-										className={css({ marginLeft: '-1px' })}
-										shape="square"
-										isSelected={isWidth == 1}
-										onClick={(e: any) => setIsWidth(1)}>
-										MD
-									</Button>
-									<Button
-										theme="toggle"
-										className={css({ marginLeft: '-1px' })}
-										shape="last"
-										isSelected={isWidth == 2}
-										onClick={(e: any) => setIsWidth(2)}>
-										LG
-									</Button>
+
+					<Container definition={[]}
+						onChange={(_vars: any, _size: number) => {
+							console.log("Container :: ", _vars, _size)
+							setIsContainerWidth(_size)
+							if (_size < 150) {
+								setIsCollapsed(true);
+								wrapperRef?.current?.style?.setProperty('width', '350px') //     .width = '350px';
+								onChange && onChange({ isCollapsed: true } as any)
+							}
+						}}>
+						{!isCollapsed && (
+							<>
+								<div className={css({
+									opacity: `${isContainerWidth < 170 ? "0.8" : "1"}`,
+									display: 'flex',
+									padding: 'var(--epods--space-inset-s)',
+									justifyContent: 'space-between',
+									alignItems: 'center',
+								})}>
+									<div className={css({ display: 'flex' })}>
+										<Button
+											theme="toggle"
+											size={isContainerWidth < 230 ? "compact" : "default"}
+											className={css({ marginRight: 'var(--epods--space-inset-s)' })}
+											isSelected={!isOverlay}
+											onClick={(e: any) => {
+												const _isOverlay = !isOverlay
+												setIsOverlay(_isOverlay)
+												//setIsHoverActive(_isOverlay)
+												setIsContentPushed(!_isOverlay)
+											}}>
+											Pin
+										</Button>
+										{isContainerWidth < 320 ?
+											<span>
+												<SplitButton
+													size={isContainerWidth < 230 ? "compact" : "default"}
+													theme='toggle' labelFromOptions items={_items} />
+											</span> :
+											<span>
+												<Button
+													theme="toggle"
+													shape="first"
+													isSelected={isWidth == 0}
+													onClick={(e: any) => setIsWidth(0)}>
+													SM
+												</Button>
+												<Button
+													theme="toggle"
+													className={css({ marginLeft: '-1px' })}
+													shape="square"
+													isSelected={isWidth == 1}
+													onClick={(e: any) => setIsWidth(1)}>
+													MD
+												</Button>
+												<Button
+													theme="toggle"
+													className={css({ marginLeft: '-1px' })}
+													shape="square"
+													isSelected={isWidth == 2}
+													onClick={(e: any) => setIsWidth(2)}>
+													LG
+												</Button>
+												<Button
+													theme="toggle"
+													className={css({ marginLeft: '-1px' })}
+													shape="last"
+													isSelected={isWidth == 3}
+													onClick={(e: any) => setIsWidth(3)}>
+													Custom
+												</Button>
+											</span>
+
+										}
+									</div>
+									<div className={css({
+										display: 'flex',
+									})}>
+										<CloseIconComponent
+											style={{ marginTop: '4px', marginBottom: '4px', marginRight: '4px', marginLeft: 'auto' }}
+											onClick={(event: any) => {
+												setIsCollapsed(true);
+												onChange && onChange({ isCollapsed: true, ...event })
+											}}></CloseIconComponent>
+									</div>
 								</div>
-								<div className={css({ display: 'flex' })}>
-									<CloseIconComponent style={{ marginTop: '4px', marginBottom: '4px', marginRight: '4px', marginLeft: 'auto' }} onClick={(event: any) => {
-										setIsCollapsed(true);
-										//setIsHoverActive(false);
-										onChange && onChange({ isCollapsed: true, ...event })
-									}}></CloseIconComponent>
+								<div className={css({
+									...STYLES.SCROLLABLE_CONTAINER,
+									opacity: `${isContainerWidth < 170 ? "0.6" : "1"}`,
+								})}>{renderChildrenWithProps(children, {})}
 								</div>
-							</div>
-							<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{renderChildrenWithProps(children, {})}
-							</div>
-						</>
-					)}
+							</>
+						)}
+					</Container>
 				</div>
 			</div>
 		</SidebarContext.Provider >
