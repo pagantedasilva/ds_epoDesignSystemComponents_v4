@@ -91,10 +91,40 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 
 	const _items = [
-		{ id: "0", label: 'Small' },
-		{ id: "1", label: 'Medium' },
-		{ id: "2", label: 'Large' },
-		{ id: "3", label: 'Custom' },
+		{
+			id: "0", label: 'Small', icon: <div className={css({
+				display: 'inline-block',
+				width: '18px',
+				height: '16px',
+				border: '1px solid var(--epods--color-text-primary)',
+				borderLeftWidth: '5px !important',
+				marginRight: 'var(--epods--space-inset-s)',
+				borderRadius: '2px'
+			})}></div>
+		},
+		{
+			id: "1", label: 'Medium', icon: <div className={css({
+				display: 'inline-block',
+				width: '18px',
+				height: '16px',
+				border: '1px solid var(--epods--color-text-primary)',
+				borderLeftWidth: '9px !important',
+				marginRight: 'var(--epods--space-inset-s)',
+				borderRadius: '2px'
+			})}></div>
+		},
+		{
+			id: "2", label: 'Large', icon: <div className={css({
+				display: 'inline-block',
+				width: '18px',
+				height: '16px',
+				border: '1px solid var(--epods--color-text-primary)',
+				borderLeftWidth: '12px !important',
+				marginRight: 'var(--epods--space-inset-s)',
+				borderRadius: '2px'
+			})}></div>
+		},
+		{ id: "3", label: 'Custom', icon: false },
 	]
 
 	const wrapperRef = React.useRef<HTMLDivElement>(null);
@@ -125,7 +155,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 					<Container definition={[]}
 						onChange={(_vars: any, _size: number) => {
-							console.log("Container :: ", _vars, _size)
 							setIsContainerWidth(_size)
 							if (_size < 150) {
 								setIsCollapsed(true);
@@ -136,6 +165,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						{!isCollapsed && (
 							<>
 								<div className={css({
+									position: 'relative',
+									zIndex: "2",
 									opacity: `${isContainerWidth < 170 ? "0.8" : "1"}`,
 									display: 'flex',
 									padding: 'var(--epods--space-inset-s)',
@@ -159,6 +190,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 										{isContainerWidth < 320 ?
 											<span>
 												<SplitButton
+													onItemSelect={(item: any) => {
+														const _id: number = parseInt(item.id)
+														setIsWidth(_id)
+													}}
 													size={isContainerWidth < 230 ? "compact" : "default"}
 													theme='toggle' labelFromOptions items={_items} />
 											</span> :
