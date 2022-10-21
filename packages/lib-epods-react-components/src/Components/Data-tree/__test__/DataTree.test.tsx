@@ -1,7 +1,9 @@
 import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { act } from 'react-dom/test-utils';
 import userEvent from '@testing-library/user-event';
+import ReactTestUtils from 'react-dom/test-utils';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -65,8 +67,8 @@ const DataTreeComponent = (props: any) => {
 			rootProps={props.rootProps}
 			paginator={props.paginator}
 			alwaysShowPaginator={props.alwaysShowPaginator}
+			rowsPerPage={props.rowsPerPage}
 			paginatorTemplate="Label"
-			rowsPerPage={5}
 			value={data}
 			testId={props.testId}
 			data-epo="epo-data-tree"
@@ -210,6 +212,13 @@ describe('DataTree component', () => {
 		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-filter-column')[0]).toBeInTheDocument();
 	});
 
+	test('should have stripped class', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent stripped />);
+		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('p-treetable-striped')[0]).toBeInTheDocument();
+	});
+
 	test('should show paginator with Label template', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
 			<DataTreeComponent alwaysShowPaginator paginator paginatorTemplate="Label"
@@ -227,43 +236,53 @@ describe('DataTree component', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
 			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />);
 		const { container } = render(<DataTreeWithTheme />);
-		var numberOfRows = container.querySelectorAll('tr').length - 1; // header is 1 row,so subtract it
-		expect(numberOfRows).toEqual(5);
+		var numberOfRows = container.querySelectorAll('tr').length - 2; // subtract header and placeholder rows
+		expect(numberOfRows).toEqual(4);
 	});
 
-	xtest('should change page number when next page icon button is clicked', async () => {
+	test('should change page number when next page icon button is clicked', async () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent alwaysShowPaginator paginator paginatorTemplate="Label"
-				rowsPerPage={5}
+			<DataTreeComponent
+				paginator
+				paginatorTemplate="Label"
+				rowsPerPage={2}
+				rootProps={{
+					'testId': testId + '-paginator'
+				}}
+			/>);
+		render(<DataTreeWithTheme />);
+
+		await act(async () => {
+			fireEvent.click(await screen.findByLabelText('Next'));
+		})
+		expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
+	});
+
+	xtest('should go to page 1 when invalid page number input on GoTo template', async () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="GoToLabel"
+				rowsPerPage={2}
 				rootProps={{
 					'testId': testId + '-paginator'
 				}}
 			/>);
 		const { container } = render(<DataTreeWithTheme />);
-		//fireEvent.click(screen.getByRole('button').getElementsByClassName('next-page-link')[0]);
-		//expect next button
-		// click button aria-label='Next' class=*next-page-link
-		//expect page number is 2
-	});
-
-	xtest('should go to page 1 when invalid page number input on GoTo template', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="GoToLabel"
-				rootProps={{
-					'testId': testId + '-paginator'
-				}} />);
-		const { container } = render(<DataTreeWithTheme />);
 		expect(container.querySelector('input[inputmode="text"]')).toBeInTheDocument();
+
 		const inputPage = document.querySelector('div[data-baseweb="base-input"] input[inputmode="text"]');
 		userEvent.type(inputPage!, "-1"); // '!' tells code that we are absolutely sure the component won't be null
-		expect(container.querySelector('input[inputmode="text"]')).toHaveValue("1");
-	});
 
-	test('should have stripped class', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent stripped />);
-		const { container } = render(<DataTreeWithTheme />);
-		expect(container.getElementsByClassName('p-treetable-striped')[0]).toBeInTheDocument();
-	});
+		// Changing the value of an input field and then pressing ENTER.
+		// https://reactjs.org/docs/test-utils.html#simulate
+		// // <input ref={(node) => this.textInput = node} />
+		//const node = this.textInput;
+		// inputPage.value = '-1';
+		// ReactTestUtils.Simulate.change(inputPage);
+		// ReactTestUtils.Simulate.keyDown(node, {key: "Enter", keyCode: 13, which: 13});
 
+		//verified that it does not require enter, it is dynamically changed
+
+		//expect(screen.getByRole('input', { name: 'the-inputs-id' }).value).toBe('test'); //https://stackoverflow.com/questions/62473970/best-way-to-test-input-value-in-dom-testing-library-or-react-testing-library
+		await expect(await container.querySelector('div[data-baseweb="base-input"] input[inputmode="text"]')).toHaveValue("1");
+	});
 });
