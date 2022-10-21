@@ -40,6 +40,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const collapseButton = React.useRef<any>();
 
 	const _widths = ['350px', '500px', '800px']
+	const SMALL = 0
+	const MEDIUM = 1
+	const LARGE = 2
+	const CUSTOM = 3
 
 	if (!children) {
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
@@ -89,42 +93,23 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		return child;
 	});
 
+	const SizeIcon = ({ size, ...iProps }: any) => {
+		return (<div className={css({
+			display: 'inline-block',
+			width: '18px',
+			height: '16px',
+			border: '1px solid var(--epods--color-text-primary)',
+			borderLeftWidth: size + ' !important',
+			marginRight: 'var(--epods--space-inset-s)',
+			borderRadius: '2px'
+		})}></div>)
+	}
 
 	const _items = [
-		{
-			id: "0", label: 'Small', icon: <div className={css({
-				display: 'inline-block',
-				width: '18px',
-				height: '16px',
-				border: '1px solid var(--epods--color-text-primary)',
-				borderLeftWidth: '5px !important',
-				marginRight: 'var(--epods--space-inset-s)',
-				borderRadius: '2px'
-			})}></div>
-		},
-		{
-			id: "1", label: 'Medium', icon: <div className={css({
-				display: 'inline-block',
-				width: '18px',
-				height: '16px',
-				border: '1px solid var(--epods--color-text-primary)',
-				borderLeftWidth: '9px !important',
-				marginRight: 'var(--epods--space-inset-s)',
-				borderRadius: '2px'
-			})}></div>
-		},
-		{
-			id: "2", label: 'Large', icon: <div className={css({
-				display: 'inline-block',
-				width: '18px',
-				height: '16px',
-				border: '1px solid var(--epods--color-text-primary)',
-				borderLeftWidth: '12px !important',
-				marginRight: 'var(--epods--space-inset-s)',
-				borderRadius: '2px'
-			})}></div>
-		},
-		{ id: "3", label: 'Custom', icon: false },
+		{ id: SMALL.toString(), label: 'Small', icon: <SizeIcon size="5px" /> },
+		{ id: MEDIUM.toString(), label: 'Medium', icon: <SizeIcon size="9px" /> },
+		{ id: LARGE.toString(), label: 'Large', icon: <SizeIcon size="12px" /> },
+		{ id: CUSTOM.toString(), label: 'Custom', icon: false },
 	]
 
 	const wrapperRef = React.useRef<HTMLDivElement>(null);
@@ -138,16 +123,16 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			<div data-epo={cssVersion} className={parentClassName}>
 				<div
 					ref={wrapperRef}
-					className={`${isWidth == 3 ? " resizable-x " : ""}` +
+					className={`${isWidth == CUSTOM ? " resizable-x " : ""}` +
 						css({
 							...STYLES.CONTAINER,
-							width: isCollapsed ? 'auto !important' : isWidth < 3 ? _widths[isWidth] + " !important" : _widths[1],
+							width: isCollapsed ? 'auto !important' : isWidth < CUSTOM ? _widths[isWidth] + " !important" : _widths[MEDIUM],
 							position: 'relative',
 							overflow: 'visible',
 							...borderColor('var(--epods--color-border-light)'),
 							borderStyle: 'solid',
 							...borderWidth('var(--epods--border-width)'),
-							boxShadow: overShadow()
+							boxShadow: overShadow(),
 						}) + ` ${className || ''}	`
 					}
 					{...restWithoutClassName}
@@ -202,7 +187,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 													theme="toggle"
 													shape="first"
 													isSelected={isWidth == 0}
-													onClick={(e: any) => setIsWidth(0)}>
+													onClick={(e: any) => setIsWidth(SMALL)}>
 													SM
 												</Button>
 												<Button
@@ -210,7 +195,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 													className={css({ marginLeft: '-1px' })}
 													shape="square"
 													isSelected={isWidth == 1}
-													onClick={(e: any) => setIsWidth(1)}>
+													onClick={(e: any) => setIsWidth(MEDIUM)}>
 													MD
 												</Button>
 												<Button
@@ -218,7 +203,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 													className={css({ marginLeft: '-1px' })}
 													shape="square"
 													isSelected={isWidth == 2}
-													onClick={(e: any) => setIsWidth(2)}>
+													onClick={(e: any) => setIsWidth(LARGE)}>
 													LG
 												</Button>
 												<Button
@@ -226,7 +211,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 													className={css({ marginLeft: '-1px' })}
 													shape="last"
 													isSelected={isWidth == 3}
-													onClick={(e: any) => setIsWidth(3)}>
+													onClick={(e: any) => setIsWidth(CUSTOM)}>
 													Custom
 												</Button>
 											</span>
