@@ -15,8 +15,6 @@
 		"build-prod": "lerna run build-prod",
 		"test": "lerna run test --stream",
 		"test:coverage": "react-scripts test --watchAll=false --coverage",
-		"e2e": "cypress open",
-		"cy:dashboard": "cypress run --record --key bde167ab-68a5-4cc3-a585-ddf10af59330",
 		"lint": "lerna run lint --stream",
 		"fix": "stylelint ./**/*.scss --fix",
 		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
