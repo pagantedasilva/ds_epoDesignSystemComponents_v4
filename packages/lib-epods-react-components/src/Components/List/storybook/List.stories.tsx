@@ -270,3 +270,28 @@ export const CustomLists = () => {
 		/>
 	);
 };
+
+export const ListWithCustomLabels = () => {
+	const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+
+	return (<List
+		items={[{
+			label: 'L1: Element 1',
+			subList: [{
+				label: 'L2: Element 1',
+				subList: [
+					{ label: 'L3: Element 1', }
+				]
+			}]
+		}]}
+		customItem={(item: any) => <div className={"d-flex justify-content-between align-items-center w-100"}>
+			Custom label: {item.label}
+
+			{
+				hasListSubItems(item) && (
+					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				)
+			}
+		</div>}
+	/>)
+}

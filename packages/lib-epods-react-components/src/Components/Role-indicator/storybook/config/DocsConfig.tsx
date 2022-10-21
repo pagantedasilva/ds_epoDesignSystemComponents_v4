@@ -3,11 +3,10 @@ import { Style } from '../../../../Icons/Style'; // theme
 import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
-import { ExaminerOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {
-    name: "Examiner",
+    name: "RoleIndicator",
     version: "v3.0.25",
     category: "Basics",
     type: "Atomic component",
@@ -22,7 +21,7 @@ export const infoDescription = {
     changelog: [
         { type: "RELEASE", version: "3.0.0", description: "New major version released." },
     ],
-    overridesID: <ExaminerOverrides />
+    overridesID: <></>
 }
 
 // GROUPS: responsive (DevicesOther)

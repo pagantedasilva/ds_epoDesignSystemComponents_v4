@@ -7,7 +7,7 @@ export const overrides = (props: ISmartProps) => {
 		Root: {
 			style: ({ $theme, $size }: any) => {
 				return {
-					backgroundColor: $theme.avatar.background,
+					backgroundColor: 'var(--epods--color-bg-avatar)',
 					width: $size ? $size : $theme.avatar.size,
 					minWidth: $size ? $size : $theme.avatar.size,
 					maxWidth: $size ? $size : $theme.avatar.size,
@@ -25,7 +25,7 @@ export const overrides = (props: ISmartProps) => {
 
 		Avatar: {
 			style: ({ $theme, $size, $didImageFailToLoad }: any) => {
-				const bg = $didImageFailToLoad ? { backgroundColor: $theme.avatar.background } : {};
+				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--color-bg-avatar)' } : {};
 				return {
 					...bg,
 					width: $size ? $size : $theme.avatar.size,
