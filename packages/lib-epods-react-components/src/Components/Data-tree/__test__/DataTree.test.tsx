@@ -3,7 +3,6 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { act } from 'react-dom/test-utils';
 import userEvent from '@testing-library/user-event';
-import ReactTestUtils from 'react-dom/test-utils';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -258,31 +257,4 @@ describe('DataTree component', () => {
 		expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
 	});
 
-	xtest('should go to page 1 when invalid page number input on GoTo template', async () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="GoToLabel"
-				rowsPerPage={2}
-				rootProps={{
-					'testId': testId + '-paginator'
-				}}
-			/>);
-		const { container } = render(<DataTreeWithTheme />);
-		expect(container.querySelector('input[inputmode="text"]')).toBeInTheDocument();
-
-		const inputPage = document.querySelector('div[data-baseweb="base-input"] input[inputmode="text"]');
-		userEvent.type(inputPage!, "-1"); // '!' tells code that we are absolutely sure the component won't be null
-
-		// Changing the value of an input field and then pressing ENTER.
-		// https://reactjs.org/docs/test-utils.html#simulate
-		// // <input ref={(node) => this.textInput = node} />
-		//const node = this.textInput;
-		// inputPage.value = '-1';
-		// ReactTestUtils.Simulate.change(inputPage);
-		// ReactTestUtils.Simulate.keyDown(node, {key: "Enter", keyCode: 13, which: 13});
-
-		//verified that it does not require enter, it is dynamically changed
-
-		//expect(screen.getByRole('input', { name: 'the-inputs-id' }).value).toBe('test'); //https://stackoverflow.com/questions/62473970/best-way-to-test-input-value-in-dom-testing-library-or-react-testing-library
-		await expect(await container.querySelector('div[data-baseweb="base-input"] input[inputmode="text"]')).toHaveValue("1");
-	});
 });

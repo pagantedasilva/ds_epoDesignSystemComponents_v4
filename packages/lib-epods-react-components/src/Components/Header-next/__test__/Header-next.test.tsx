@@ -1,4 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -14,6 +15,11 @@ declare global {
 describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
+
+	const mockClickProductName = jest.fn();
+	const mockClickAvatar = jest.fn();
+	const mockClickGlobalMenu = jest.fn();
+
 	beforeEach(() => {
 		//@ts-ignore
 		delete window.ResizeObserver;
@@ -33,24 +39,30 @@ describe('Header-next component', () => {
 	expect.extend(toHaveNoViolations);
 
 	const HeaderNextDefault = wrappedWithTheme(
-		<Header data-testId="epo-header-test"
-			backgroundColor="var(--epods--color-bg)"
-			zIndex={101}
-			epoLogo
-			neutralLogo={
-				<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
-					<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-				</a>
-			}
-			productName="EPO Header-next Test"
-			hamburgerMenu
-			languageSelector
-			settings searchButton
-			globalNavigation search
-			connectivityStatus help
-			voiceCommand secondWindow
-			themeSwitch keyboardShortcut
-		/>);
+		<div id="theme-switcher-control" className="light">
+			<Header data-testId="epo-header-test"
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+				epoLogo
+				neutralLogo={
+					<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage"
+						data-testid="epo-logo-anchor">
+						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+					</a>
+				}
+				productName="EPO Header-next Test"
+				onClickProductName={() => mockClickProductName('test click product name')}
+				onClickAvatar={() => mockClickAvatar('avatar test click')}
+				hamburgerMenu
+				languageSelector
+				settings searchButton
+				globalNavigation search
+				connectivityStatus help
+				voiceCommand secondWindow
+				themeSwitch
+				username="John Doe"
+				keyboardShortcut
+			/></div>);
 
 	test('epo logo test', () => {
 		const DPComponentDefault = wrappedWithTheme(
@@ -60,7 +72,7 @@ describe('Header-next component', () => {
 					logo={'./EPO-logo.gif'}
 					appName="This is a title"
 					globalMenu
-					onClickGlobalMenu={() => { }}
+					onClickGlobalMenu={() => mockClickGlobalMenu('global menu test click')}
 					leftSide={<div></div>}
 					rightSide={<div></div>}
 					backgroundColor="white"
@@ -83,12 +95,10 @@ describe('Header-next component', () => {
 		expect(getByTestId('epo-header-test')).toMatchSnapshot();
 	});
 
-	// tooltips for backstop?
-
 	test('has all props', () => {
 		const { container } = render(<HeaderNextDefault />);
 		expect(container.querySelector("button[aria-label='open/close menu']")).toBeInTheDocument();
-		expect(container.querySelectorAll('img').length).toEqual(2);
+		expect(container.querySelectorAll('img').length).toEqual(3); //EPO logo, placeholder, avatar
 		expect(screen.getByText('EPO Header-next Test')).toBeInTheDocument();
 		expect(screen.getByRole('search')).toBeInTheDocument();
 		expect(container.querySelector("button[aria-label='open/close global search']")).toBeInTheDocument();
@@ -102,12 +112,65 @@ describe('Header-next component', () => {
 		expect(container.querySelector("button[aria-label='settings']")).toBeInTheDocument();
 		expect(container.querySelector("button[aria-label='help']")).toBeInTheDocument();
 		expect(container.querySelector("button[aria-label='global navigation']")).toBeInTheDocument();
-		expect(container.querySelector("header")).toHaveStyle("background-color: var(--epods--color-bg)")
+		expect(container.querySelector("header")).toHaveStyle("background-color: var(--epods--color-bg)");
+		expect(screen.getByText('JD')).toBeInTheDocument();
 	});
 
-	//expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
-	//expect(screen.getByText('Tag 4')).toBeInTheDocument();
-	//expect(screen.getByTestId('epo-header-test').getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeInTheDocument();
-	//expect(container.querySelector("div[aria-label='Zavatar'][name='Zavatar']")).toBeInTheDocument();
-	//expect(baseComponent).toHaveStyle("width: " + expectedAttr.width)  from Avatar
+	test('menu tooltip is rendered on hover', async () => {
+		const { container } = render(<HeaderNextDefault />);
+		expect(container.querySelector('button[id="bui1__anchor"]')).toBeInTheDocument();
+
+		const button = container.querySelector('button[id="bui1__anchor"]')
+		if (button) {
+			fireEvent.mouseOver(button)
+		}
+		await new Promise((r) => setTimeout(r, 500));
+
+		screen.getByText("menu");
+	});
+
+	test('global search tooltip is rendered on hover', async () => {
+		const { container } = render(<HeaderNextDefault />);
+		expect(container.querySelector('button[id="bui2__anchor"]')).toBeInTheDocument();
+
+		const button = container.querySelector('button[id="bui2__anchor"]')
+		if (button) {
+			fireEvent.mouseOver(button)
+		}
+		await new Promise((r) => setTimeout(r, 500));
+
+		screen.getByText("open/close global search");
+	});
+
+	test('should open global navigation drawer when button clicked', () => {
+		const { container } = render(<HeaderNextDefault />);
+		const button = container.querySelector('button[aria-label="global navigation"]')
+		if (button) {
+			userEvent.click(button)
+		}
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
+	});
+
+	test('should redirect to EPO homepage when logo clicked', () => {
+		render(<HeaderNextDefault />);
+		const logoAnchorElement: HTMLAnchorElement = screen.getByTestId('epo-logo-anchor');
+		expect(logoAnchorElement).toBeDefined();
+		expect(logoAnchorElement).toHaveAttribute('href', 'https://www.epo.org');
+	});
+
+	test('click on product name should trigger its function', () => {
+		render(<HeaderNextDefault />);
+		const productName: HTMLElement = screen.getByText('EPO Header-next Test');
+		expect(productName).toBeDefined();
+		userEvent.click(productName);
+		expect(mockClickProductName).toHaveBeenCalledWith('test click product name');
+	});
+
+	test('should switch light theme to dark theme', () => {
+		const { container } = render(<HeaderNextDefault />);
+		const themeSwitch: HTMLElement = screen.getByLabelText('switch to dark/light theme');
+		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('light');
+		userEvent.click(themeSwitch);
+		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('dark');
+	})
 });
