@@ -45,7 +45,7 @@ describe('Accordion component', () => {
 
     xtest('should change arrow icon down to arrow up when clicked/expanded', async () => {
         render(<AccordionComponent />);
-        // can't catch the arrows, the rest works :)
+        // FIXME can't catch the arrows, the rest works :)
         expect(screen.getByTestId('accordion-test').getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeInTheDocument();
 
         await fireEvent.click(screen.getByText('Panel 1'));

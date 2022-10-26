@@ -16,6 +16,8 @@ describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
 
+	const mockTypeSearchBar = jest.fn();
+	const mockClickEpoLogo = jest.fn();
 	const mockClickProductName = jest.fn();
 	const mockClickAvatar = jest.fn();
 	const mockClickGlobalMenu = jest.fn();
@@ -44,6 +46,7 @@ describe('Header-next component', () => {
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
 				epoLogo
+				onClickEpoLogo={() => mockClickEpoLogo('EPO logo click test')}
 				neutralLogo={
 					<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage"
 						data-testid="epo-logo-anchor">
@@ -52,15 +55,16 @@ describe('Header-next component', () => {
 				}
 				productName="EPO Header-next Test"
 				onClickProductName={() => mockClickProductName('test click product name')}
-				onClickAvatar={() => mockClickAvatar('avatar test click')}
 				hamburgerMenu
 				languageSelector
 				settings searchButton
 				globalNavigation search
+				onSearchType={() => mockTypeSearchBar()}
 				connectivityStatus help
 				voiceCommand secondWindow
 				themeSwitch
 				username="John Doe"
+				onClickAvatar={() => mockClickAvatar('avatar test click')}
 				keyboardShortcut
 			/></div>);
 
@@ -151,11 +155,19 @@ describe('Header-next component', () => {
 		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 	});
 
-	test('should redirect to EPO homepage when logo clicked', () => {
+	test('EPO logo has link to homepage', () => {
 		render(<HeaderNextDefault />);
 		const logoAnchorElement: HTMLAnchorElement = screen.getByTestId('epo-logo-anchor');
 		expect(logoAnchorElement).toBeDefined();
 		expect(logoAnchorElement).toHaveAttribute('href', 'https://www.epo.org');
+	});
+
+	test('click on EPO logo should trigger its function', () => {
+		render(<HeaderNextDefault />);
+		const epoLogo: HTMLElement = screen.getByAltText('Logo of the European Patent Office');
+		expect(epoLogo).toBeDefined();
+		userEvent.click(epoLogo);
+		expect(mockClickEpoLogo).toHaveBeenCalledWith('EPO logo click test');
 	});
 
 	test('click on product name should trigger its function', () => {
@@ -166,11 +178,29 @@ describe('Header-next component', () => {
 		expect(mockClickProductName).toHaveBeenCalledWith('test click product name');
 	});
 
+	//FIXME
+	xtest('onKeyDown on search bar should trigger its function', () => {
+		render(<HeaderNextDefault />);
+		const searchBar: HTMLElement = screen.getByLabelText('search text');
+		expect(searchBar).toBeDefined();
+		userEvent.keyboard(''); //keyboard WHERE?!
+		expect(mockTypeSearchBar).toHaveBeenCalled();
+	});
+
 	test('should switch light theme to dark theme', () => {
 		const { container } = render(<HeaderNextDefault />);
 		const themeSwitch: HTMLElement = screen.getByLabelText('switch to dark/light theme');
 		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('light');
 		userEvent.click(themeSwitch);
 		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('dark');
-	})
+	});
+
+	test('click on avatar should trigger its function', () => {
+		render(<HeaderNextDefault />);
+		const avatar: HTMLElement = screen.getByLabelText('John Doe');
+		expect(avatar).toBeDefined();
+		userEvent.click(avatar);
+		expect(mockClickAvatar).toHaveBeenCalledWith('avatar test click');
+	});
+
 });
