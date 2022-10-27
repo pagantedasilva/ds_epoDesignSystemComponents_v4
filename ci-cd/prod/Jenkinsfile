@@ -11,7 +11,7 @@ pipelineBuildNpmModule {
     projectKey : "design-system-library",
     failOnSonarQube : false,
     whitesource : [
-      projectName   : "DES - EPO Design System Develop",
+      projectName   : "DES - EPO Design System Testing",
       projectType   : 'internal',
       projectFolder : '.'
     ]
