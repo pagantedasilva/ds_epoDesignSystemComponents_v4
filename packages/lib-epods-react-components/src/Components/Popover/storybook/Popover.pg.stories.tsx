@@ -75,6 +75,13 @@ export default {
 			description: 'Controls how to position the popover relative to the target.',
 			control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'], }
 		},
+		triggerType: {
+			table: { category: 'Theming and layout', disable: false },
+			defaultValue: 'hover',
+			options: ['hover', 'click'],
+			description: 'Controls what is the popover\'s open/close trigger.',
+			control: { type: 'select', options: ['hover', 'click'], }
+		},
 		mountNode: {
 			table: { category: 'Theming and layout', disable: true },
 			//defaultValue: 'auto',
