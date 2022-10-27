@@ -80,6 +80,7 @@ export const barrel = {
 		'src/Components/Treeview/index.tsx',
 		'src/Components/Upload/index.tsx',
 		'src/Components/Role-indicator/index.tsx',
+		'src/Components/Aside/index.tsx',
 
 		// OTHERS
 		'src/Components/SidebarLegacy/index.tsx',
