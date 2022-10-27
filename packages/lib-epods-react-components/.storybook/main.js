@@ -70,6 +70,7 @@ module.exports = {
 		'../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Previous-actions/**/*.stories.@(tsx|mdx)',
 
 	],
 	addons: [

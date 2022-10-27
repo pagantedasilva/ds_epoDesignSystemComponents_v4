@@ -1,0 +1,58 @@
+import styled from '../../../../styles/styled-components';
+import React from 'react';
+
+import { Badge } from '../../../../Components/Badge';
+import { RoleIndicator } from '../../../../Components/Role-indicator';
+import { ArrowForward } from '../../../../Icons/ArrowForward';
+
+const TransferProposeClass = ({
+  grid,
+}: {
+  grid?: boolean;
+}) => {
+  return (
+    <TransferProposeClassWrapper>
+      <RoleIndicator
+        className="w-auto" 
+        asBadge
+        // onlyAvatar={grid}
+        clampLine={1}
+        letterBreak
+        size="mini"
+        name="Maierean Florinel" 
+        code="LM"
+        outlined={false}
+      />
+      <ArrowForward className="m-auto" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+      <RoleIndicator
+        className="w-auto" 
+        asBadge
+        // onlyAvatar={grid}
+        clampLine={1}
+        letterBreak
+        size="mini"
+        name="Maierean Florinel" 
+        code="LM"
+      />
+      <VerticalSeperator className="mr-s ml-s" />
+      <div className="d-inline-flex">
+        <Badge backgroundColor="var(--epods--color-white)">A01G31/02</Badge>
+        <ArrowForward style={{ color: 'var(--epods--color-bluegrey-600)' }}/>
+        <Badge backgroundColor="var(--epods--color-white)">A01G31/04</Badge>
+      </div>
+
+    </TransferProposeClassWrapper>
+  );
+};
+
+const VerticalSeperator = styled.div`
+  border-left: 1px solid var(--epods--color-bluegrey-500);
+`;
+
+const TransferProposeClassWrapper = styled.div<{
+  isGrid?: boolean;
+}>`
+  display: flex;
+`;
+
+export default TransferProposeClass;
