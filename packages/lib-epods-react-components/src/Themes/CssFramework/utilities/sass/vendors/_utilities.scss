@@ -97,6 +97,10 @@
 	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
 }
 
+.shadow-border {
+	box-shadow: 0 0 1px 1px lightgrey inset !important;
+}
+
 .shadow-none {
 	box-shadow: none !important;
 }

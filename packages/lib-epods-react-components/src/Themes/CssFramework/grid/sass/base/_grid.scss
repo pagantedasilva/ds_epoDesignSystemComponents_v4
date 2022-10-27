@@ -13,8 +13,15 @@
 .container-xl2,
 .container-xxl,
 .container-xxxl,
-.container-xxxl2 {
+.container-xxxl2,
+.container-fixed {
 	@include container-base($grid-fluid-margin);
+}
+
+.container-fixed {
+	max-width: 1200px;
+	margin: 0 auto;
+    width: 100%;
 }
 
 @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
@@ -25,6 +32,10 @@
 	}
 	.container-sm-fluid {
 		@include container-base-important($grid-fluid-margin);
+	}
+	.container-sm-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
 	}
 }
 
@@ -37,6 +48,10 @@
 	}
 	.container-md-fluid {
 		@include container-base-important($grid-fluid-margin);
+	}
+	.container-md-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
 	}
 }
 
@@ -51,6 +66,10 @@
 	.container-lg-fluid {
 		@include container-base-important($grid-fluid-margin);
 	}
+	.container-lg-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
+	}
 }
 
 @media screen and (min-width: $grid-laptop-breakpoint) {
@@ -64,6 +83,10 @@
 	}
 	.container-xl-fluid {
 		@include container-base-important($grid-fluid-margin);
+	}
+	.container-xl-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
 	}
 }
 
@@ -80,6 +103,10 @@
 	.container-xl2-fluid {
 		@include container-base-important($grid-fluid-margin);
 	}
+	.container-xl2-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
+	}
 }
 
 @media screen and (min-width: $grid-desktop-breakpoint) {
@@ -95,6 +122,10 @@
 	}
 	.container-xxl-fluid {
 		@include container-base-important($grid-fluid-margin);
+	}
+	.container-xxl-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
 	}
 }
 
@@ -113,6 +144,10 @@
 	.container-xxxl-fluid {
 		@include container-base-important($grid-fluid-margin);
 	}
+	.container-xxxl-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
+	}
 }
 
 @media screen and (min-width: $grid-superultrawide-breakpoint) {
@@ -130,6 +165,10 @@
 	}
 	.container-xxxl2-fluid {
 		@include container-base-important($grid-fluid-margin);
+	}
+	.container-xxxl2-fixed {
+		@include container-base-important($grid-fluid-margin);
+		max-width: 1200px;
 	}
 }
 
