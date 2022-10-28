@@ -13,15 +13,15 @@ const ThumbsUpDown = ({
 }) => (
   <ThumbsUpDownWrapper data-qa={dataQa}>
     {isUp ? (
-      <ThumbUp color={theme.epo.colors.corporateGreen} />
+      <ThumbUp color="#2E7D32" />
     ) : (
-      <ThumbDown color={theme.epo.colors.corporateRed} />
+      <ThumbDown color="#be0f05" />
     )}
   </ThumbsUpDownWrapper>
 );
 
 const ThumbsUpDownWrapper: StyletronComponent<any> = styled('span', {
-  marginLeft: '${props => props.theme.epo.spacing.extraSmall}'
+  marginLeft: '4px'
 });
 
 export default ThumbsUpDown;

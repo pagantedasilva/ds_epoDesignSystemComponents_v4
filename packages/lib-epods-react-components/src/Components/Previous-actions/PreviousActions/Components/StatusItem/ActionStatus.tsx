@@ -29,9 +29,9 @@ const ActionStatusWrapper: StyletronComponent<any> =  styled('div', {
 	display: 'flex',
   alignItems: 'center',
   // span {
-  //   font-size: ${props => props.theme.epo.fontSize.medium};
+  //   font-size: 12px;
   //   font-weight: 600;
-  //   margin-right: ${props => props.theme.epo.spacing.small};
+  //   margin-right: 4px;
   // }
 });
 

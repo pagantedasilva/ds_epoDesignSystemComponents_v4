@@ -34,8 +34,8 @@ export const BottomContainer: StyletronComponent<any> = styled('div', (props: an
   marginTop: 'auto',
     // props.isGridItem &&
     // alignItems: 'center',
-    // paddingTop: '${props.theme.epo.spacing.medium}',
-    // borderTop: '1px solid ${props.theme.epo.colors.barsBg}}'
+    // paddingTop: '12px',
+    // borderTop: '1px solid #dddddd'
 }));
 
 export const TopLeft: StyletronComponent<any> = styled('div', {
@@ -57,7 +57,7 @@ export const BottomRight: StyletronComponent<any> = styled('div', {
 });
 
 export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
-  fontSize: '${props => props.theme.epo.fontSize.medium}'
+  fontSize: '16px'
     // props.ellipsis &&
     //   overflowX: 'hidden',
     //   textOverflow: 'ellipsis',
@@ -66,12 +66,12 @@ export const Comment: StyletronComponent<any> = styled('span', (props: any) => (
 }));
 
 export const EventDate: StyletronComponent<any> = styled('span', {
-  fontSize: '${props => props.theme.epo.fontSize.medium}'
+  fontSize: '16px'
 });
 
 export const Name: StyletronComponent<any> = styled('span', {
   fontWeight: '600',
-  fontSize: '${props => props.theme.epo.fontSize.medium}',
+  fontSize: '16px',
   marginTop: 'auto',
   marginBottom: 'auto'
 });
@@ -81,7 +81,7 @@ export const NoComments: StyletronComponent<any> = styled('div', {
   flex: '1',
   justifyContent: 'center',
   fontStyle: 'italic',
-  color: '${props => props.theme.epo.colors.grey[600]}',
+  color: '#546E7A',
   marginBottom: '14px'
 });
 

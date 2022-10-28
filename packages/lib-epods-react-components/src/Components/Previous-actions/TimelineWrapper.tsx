@@ -1,33 +1,30 @@
 import { styled } from 'styletron-react';
 
 export default styled('div', (props: any) => ({
-	// backgroundColor: '${props => props.theme.epo.colors.baseWhite}',
-	//display: ${({ mode }) => (mode === 'list' ? 'flex' : mode)};
-	gridGap: '0px',
-	gridTemplateColumns: 'repeat(auto-fill, minmax(384px, 1fr))',
-	// gridAutoRows: 'minmax(
-	//   calc(${props => props.theme.epo.spacing.bigger} * 4),
-	//   auto
-	// )',
-	flexDirection: 'column',
-	overflowY: 'auto',
-	// padding: '${props => props.theme.epo.spacing.medium}',
-	paddingTop: '0',
-	position: 'relative',
+  backgroundColor: '#ffffff',
+  //display: ${({ mode }) => (mode === 'list' ? 'flex' : mode)};
+  gridGap: '0px',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(384px, 1fr))',
+  gridAutoRows: 'minmax(calc(20px * 4),auto)',
+  flexDirection: 'column',
+  overflowY: 'auto',
+  padding: '12px',
+  paddingTop: '0',
+  position: 'relative'
 }));
 
 // styled.div<{ mode: 'grid' | 'list' }>`
-//   background-color: ${props => props.theme.epo.colors.baseWhite};
+//   background-color: #ffffff;
 //   display: ${({ mode }) => (mode === 'list' ? 'flex' : mode)};
 //   grid-gap: 0px;
 //   grid-template-columns: repeat(auto-fill, minmax(384px, 1fr));
 //   grid-auto-rows: minmax(
-//     calc(${props => props.theme.epo.spacing.bigger} * 4),
+//     calc(20px * 4),
 //     auto
 //   );
 //   flex-direction: column;
 //   overflow-y: auto;
-//   padding: ${props => props.theme.epo.spacing.medium};
+//   padding: 12px;
 //   padding-top: 0;
 //   position: relative;
 // `;

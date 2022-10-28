@@ -85,6 +85,6 @@ export default styled(ActionBar, {
   alignItems: 'center',
 
   '& > *' : {
-    marginLeft: '${props => props.theme.epo.spacing.extraSmall}'
+    marginLeft: '4px'
   }
 });
