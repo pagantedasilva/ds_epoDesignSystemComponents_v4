@@ -1,3 +1,4 @@
+import { StyleObject } from 'styletron-standard';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { marginSize } from '../../Utilities/utils/Theming';
 
@@ -7,12 +8,14 @@ export const ListItemStyle = ({
 	$isHighlighted,
 	$disabled,
 	size,
+	isCustom,
 }: {
 	$theme: typeof Theme;
 	$isHighlighted: boolean;
 	size?: string;
 	$disabled?: boolean;
 	$selected: boolean;
+	isCustom?: boolean;
 }) => {
 	const {
 		list: { listItemHoverBorder, listItemBorderRadius, listItemTransparentBorder },
@@ -23,15 +26,17 @@ export const ListItemStyle = ({
 	return {
 		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 		height:
-			size === 'large'
-				? 'var(--epods--list-item-large-height)'
-				: size === 'compact'
-					? 'var(--epods--list-item-compact-height)'
-					: size === 'mini'
-						? 'var(--epods--list-item-mini-height)'
-						: 'var(--epods--list-item-default-height)',
+			isCustom ? 'var(--epods--list-item-custom-height)'
+				: size === 'large'
+					? 'var(--epods--list-item-large-height)'
+					: size === 'compact'
+						? 'var(--epods--list-item-compact-height)'
+						: size === 'mini'
+							? 'var(--epods--list-item-mini-height)'
+							: 'var(--epods--list-item-default-height)',
 		display: 'flex',
-		alignContent: 'center',
+		alignItems: 'center',
+		justifyContent: 'space-between',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: '100',
 		fontSize:
@@ -72,5 +77,5 @@ export const ListItemStyle = ({
 			backgroundColor: 'none',
 			color: 'var(--epods--color-text-disabled)',
 		},
-	};
+	} as StyleObject;
 };

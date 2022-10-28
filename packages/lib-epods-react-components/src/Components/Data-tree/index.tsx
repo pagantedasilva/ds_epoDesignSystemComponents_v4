@@ -90,7 +90,7 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 	const showPaginator = alwaysShowPaginator || customRows < totalFilteredRecords;
 
 	return (
-		<>
+		<div {...props.rootProps}>
 			<View
 				rootref={ref}
 				paginatorTemplate={paginator ? ItemsLabel : undefined}
@@ -114,6 +114,6 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 					onPageChange={onCustomPageChange}
 				/>
 			)}
-		</>
+		</div>
 	);
 });

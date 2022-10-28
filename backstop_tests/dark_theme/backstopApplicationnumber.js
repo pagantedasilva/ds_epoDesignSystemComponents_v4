@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens phase dropdown',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
 			clickSelectors: ['[value="search"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,9 +76,7 @@ module.exports = {
 		},
 		{
 			label: 'displays dossier number and hover search phase',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui9__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -89,9 +85,7 @@ module.exports = {
 		},
 		{
 			label: 'displays and hover application number',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui10__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -100,9 +94,7 @@ module.exports = {
 		},
 		{
 			label: 'displays and hover dossier number',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
 			hoverSelectors: ['#bui12__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

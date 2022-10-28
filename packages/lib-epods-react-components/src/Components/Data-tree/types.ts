@@ -366,6 +366,7 @@ export interface ISmartOwnProps {
 	 * Number of rows to display per page.
 	 */
 	rowsPerPage?: number;
+	rootProps?: any;
 }
 
 export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
