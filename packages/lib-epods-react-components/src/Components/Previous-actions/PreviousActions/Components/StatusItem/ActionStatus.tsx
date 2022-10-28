@@ -6,33 +6,34 @@ import { MIcon } from '../../../../../Components/Icon';
 import TaskKeys from '../../../ActionStatusLabels';
 
 const ActionStatus = ({
-  action,
-  taskKey,
+	action,
+	taskKey,
 }: {
-  action?: string | null | undefined;
-  taskKey?: string | null | undefined;
+	action?: string | null | undefined;
+	taskKey?: string | null | undefined;
 }) => {
-  const info =
-    action && taskKey && TaskKeys[taskKey] && TaskKeys[taskKey][action]
-      ? TaskKeys[taskKey][action]
-      : null;
+	// TODO: Review typing
+	const info: any =
+		action && taskKey && (TaskKeys as any)[taskKey] && (TaskKeys as any)[taskKey][action]
+			? (TaskKeys as any)[taskKey][action]
+			: null;
 
-  return info && info.label ? (
-    <ActionStatusWrapper>
-      <span>{info.label}</span>
-      <MIcon icon={info.icon} color={info.color} size="medium" />
-    </ActionStatusWrapper>
-  ) : null;
+	return info && info.label ? (
+		<ActionStatusWrapper>
+			<span>{info.label}</span>
+			<MIcon icon={info.icon} color={info.color} size="medium" />
+		</ActionStatusWrapper>
+	) : null;
 };
 
-const ActionStatusWrapper: StyletronComponent<any> =  styled('div', {
+const ActionStatusWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  alignItems: 'center',
-  // span {
-  //   font-size: 12px;
-  //   font-weight: 600;
-  //   margin-right: 4px;
-  // }
+	alignItems: 'center',
+	// span {
+	//   font-size: 12px;
+	//   font-weight: 600;
+	//   margin-right: 4px;
+	// }
 });
 
 export default ActionStatus;
