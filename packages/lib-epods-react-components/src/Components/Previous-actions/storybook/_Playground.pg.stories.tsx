@@ -1,16 +1,17 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { RoleIndicator } from '../../Role-indicator';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { argTypes } from './config/argTypes'
-import { useStyletron } from 'styletron-react';
-
+import { argTypes } from './config/argTypes';
+import Timeline from '../index';
+import { SortOrder, TimelineMode, TimelineEvent } from '../types';
+import * as orderEvents from '../MockData/timelineData.json';
 export default {
 	title: 'EPO/PreviousActions',
 	component: RoleIndicator,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
 		docs: {
@@ -25,14 +26,51 @@ export default {
 	},
 };
 
+const makeSelectEvents = orderEvents.entries.map(
+	({ id, author, creationTime, comment, type, dissenting, action, taskKey }) => ({
+		id,
+		role: 'NA', // Use placeholder until available.
+		date: new Date(),
+		type,
+		icon: type,
+		latest: true,
+		name: `${author?.firstName || ''} ${author?.lastName || ''}`,
+		isCurrentUser: true,
+		note: comment,
+		dissenting,
+		action,
+		taskKey,
+		viewed: new Date(),
+	}),
+) as TimelineEvent[];
+
 export const PlaygroundLite = ({ ...args }: any) => {
-	const [css] = useStyletron()
+	const isHistory: boolean = true;
+	const [sortOrderDirection, setCurrentSortOrder] = useState('asc' as SortOrder);
+	const [displayMode, setDisplayMode] = useState('list' as TimelineMode);
+	const accessTime: number = Date.now();
+	const expanded: boolean = false;
+	const events: TimelineEvent[] = [...makeSelectEvents].reverse();
+	const onSortOrder = useCallback(() => {
+		setCurrentSortOrder(sortOrderDirection === 'asc' ? 'desc' : 'asc');
+	}, [sortOrderDirection]);
+	const onDisplayMode = useCallback((mode: TimelineMode) => {
+		setDisplayMode(mode);
+	}, []);
+	const onToggleTimeline = useCallback(() => null, []);
 	return (
 		<>
-
+			<Timeline
+				isHistory={isHistory}
+				events={events}
+				accessTime={accessTime}
+				sortOrderDirection={sortOrderDirection}
+				displayMode={displayMode}
+				expanded={expanded}
+				onSortOrder={onSortOrder}
+				onDisplayMode={onDisplayMode}
+				onToggle={onToggleTimeline}
+			/>
 		</>
 	);
 };
-
-
-

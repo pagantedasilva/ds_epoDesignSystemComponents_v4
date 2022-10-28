@@ -1,19 +1,19 @@
-import styled from '../../styles/styled-components';
+import { styled } from 'styletron-react';
 
 export default styled('div', (props: any) => ({
-  backgroundColor: '${props => props.theme.epo.colors.baseWhite}',
-  //display: ${({ mode }) => (mode === 'list' ? 'flex' : mode)};
-  gridGap: '0px',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(384px, 1fr))',
-  // gridAutoRows: 'minmax(
-  //   calc(${props => props.theme.epo.spacing.bigger} * 4),
-  //   auto
-  // )',
-  flexDirection: 'column',
-  overflowY: 'auto',
-  padding: '${props => props.theme.epo.spacing.medium}',
-  paddingTop: '0',
-  position: 'relative'
+	// backgroundColor: '${props => props.theme.epo.colors.baseWhite}',
+	//display: ${({ mode }) => (mode === 'list' ? 'flex' : mode)};
+	gridGap: '0px',
+	gridTemplateColumns: 'repeat(auto-fill, minmax(384px, 1fr))',
+	// gridAutoRows: 'minmax(
+	//   calc(${props => props.theme.epo.spacing.bigger} * 4),
+	//   auto
+	// )',
+	flexDirection: 'column',
+	overflowY: 'auto',
+	// padding: '${props => props.theme.epo.spacing.medium}',
+	paddingTop: '0',
+	position: 'relative',
 }));
 
 // styled.div<{ mode: 'grid' | 'list' }>`
