@@ -1734,15 +1734,15 @@
 
 .resizable {
 	resize: both;
-	overflow: auto;
+	overflow: auto !important;
 }
 .resizable-x {
 	resize: horizontal;
-	overflow: auto;
+	overflow: auto !important;
 }
 .resizable-y {
 	resize: vertical;
-	overflow: auto;
+	overflow: auto !important;
 }
 
 .text-ellipsis-1 {

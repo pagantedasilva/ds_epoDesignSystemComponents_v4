@@ -1,29 +1,15 @@
-import React from 'react';
-import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';
-import { StringWithMatches } from './StringWithMatches';
 import { styled } from 'baseui';
-import { MIcon } from '../../../Components/Icon';
-import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
+import { Select, SelectProps, SIZE, TYPE } from 'baseui/select';
+import Fuse from 'fuse.js';
+import React from 'react';
 import { StyleObject } from 'styletron-standard';
 import { dialogBackdropStyles } from '../../../Components/Dialog/styles';
-import { Button } from '../../../Components';
-import {
-	Select,
-	SIZE,
-	TYPE,
-	SelectProps,
-	StyledIconsContainer,
-	StyledPlaceholder,
-	//StyledInputContainer,
-} from 'baseui/select';
-import { ButtonProps } from '../../../Components/Button';
-import { KeyboardShortcutState } from '../redux/types';
 import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
-import { VOICE_SHORTCUTS } from '../voice-shortcuts';
-import Fuse from 'fuse.js';
-//import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
-const SpeechRecognition = require('react-speech-recognition').default;
-const { useSpeechRecognition } = require('react-speech-recognition');
+import { MIcon } from '../../../Components/Icon';
+import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
+import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';
+import { KeyboardShortcutState } from '../redux/types';
+import { StringWithMatches } from './StringWithMatches';
 
 const Container = styled('div', {
 	position: 'relative',
@@ -44,6 +30,7 @@ const Aside = styled('aside', {
 	justifyContent: 'center',
 	zIndex: 100,
 });
+
 const Backdrop = styled('div', {
 	position: 'absolute',
 	top: 0,
@@ -53,18 +40,18 @@ const Backdrop = styled('div', {
 	...dialogBackdropStyles,
 });
 
-const Transcript = styled('span', {
-	position: 'absolute',
-	left: '36px',
-	right: '48px',
-	top: '50%',
-	transform: 'translateY(-50%)',
-	display: 'block',
-	whiteSpace: 'nowrap',
-	overflow: 'hidden',
-	textOverflow: 'ellipsis',
-	zIndex: 1600,
-});
+// const Transcript = styled('span', {
+// 	position: 'absolute',
+// 	left: '36px',
+// 	right: '48px',
+// 	top: '50%',
+// 	transform: 'translateY(-50%)',
+// 	display: 'block',
+// 	whiteSpace: 'nowrap',
+// 	overflow: 'hidden',
+// 	textOverflow: 'ellipsis',
+// 	zIndex: 1600,
+// });
 
 const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 	return (
@@ -162,7 +149,7 @@ export const ShortcutsSpotlight: React.FC<{
 	const [results, setResults] = React.useState<Array<Fuse.FuseResult<KeyboardShortcutState>>>([]);
 	// TODO: stackoverflow.com/questions/63288798/typescript-error-on-importing-fuse-js-library
 
-	const [isLoading, setIsLoading] = React.useState(false); // TODO: review 3.0 @Joao
+	// const [isLoading, setIsLoading] = React.useState(false); // TODO: review 3.0 @Joao
 	/* React.useEffect(() => {
 		if (transcript.indexOf('stop') !== -1) {
 			resetTranscript();

@@ -18,6 +18,8 @@ export default {
 		onIsCollapsedChange: { table: { disable: true } },
 		hideCollapseButton: { table: { category: 'Theme and layout' }, defaultValue: false },
 		asOverlay: { table: { category: 'Theme and layout' }, defaultValue: false },
+		fixable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
+		resizable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
 		size: {
 			table: { category: 'Theme and layout' },
 			control: {
@@ -71,11 +73,11 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 			>
 				<Sidebar
 					{...args}
-					className=" resizable "
+					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
 					bottomGroup={
-						<SidebarGroup aria-label="Actions" className={`${args.collapseButtonPlacement == "bottom" && "border-bottom"} border-top border-light`}>
+						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
@@ -91,7 +93,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						</SidebarGroup>
 					}
 				>
-					<SidebarGroup aria-label="Primary" className={`${args.collapseButtonPlacement == "top" && "border-top"} border-bottom border-light`}>
+					<SidebarGroup aria-label="Primary" className={`border-bottom border-light`}>
 						<SidebarItem icon="mode_edit" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
