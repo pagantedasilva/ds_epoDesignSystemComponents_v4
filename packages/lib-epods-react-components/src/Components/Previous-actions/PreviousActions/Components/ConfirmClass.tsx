@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
@@ -13,11 +13,8 @@ const ConfirmClass = () => {
   );
 };
 
-const ConfirmClassWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-
-`;
+const ConfirmClassWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default ConfirmClass;

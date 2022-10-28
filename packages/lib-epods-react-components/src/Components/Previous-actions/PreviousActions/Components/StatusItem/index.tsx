@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 
 import ActionStatus from './ActionStatus';
 import ThumbsUpDown from './ThumbsUpDown';
@@ -25,9 +25,9 @@ const StatusItem = ({
     );
 };
 
-const StatusWrapper = styled.div`
-  display: flex;
-  align-items: center;
-`;
+const StatusWrapper: StyletronComponent<any> = styled('div', {
+  display: 'flex',
+  alignItems: 'center'
+});
 
 export default StatusItem;

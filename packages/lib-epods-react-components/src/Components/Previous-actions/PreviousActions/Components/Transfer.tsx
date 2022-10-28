@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
@@ -37,10 +37,8 @@ const Transfer = ({
   );
 };
 
-const TransferWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-`;
+const TransferWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default Transfer;

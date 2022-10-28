@@ -1,7 +1,3 @@
-import { theme } from '../../styles/theme';
-
-const colors = theme.epo.colors;
-
 const labels = {
   cancelled: {
     label: 'Cancelled',

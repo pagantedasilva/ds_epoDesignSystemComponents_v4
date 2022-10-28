@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
@@ -16,10 +16,8 @@ const ChangeLeadClass = () => {
   );
 };
 
-const ChangeLeadClassWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-`;
+const ChangeLeadClassWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default ChangeLeadClass;

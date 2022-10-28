@@ -1,5 +1,5 @@
 import * as React from 'react';
-import styled from '../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 
 import { TimelineActions } from './types';
 import { Button } from '../../Components/Button';
@@ -79,12 +79,12 @@ function ActionBar({
   );
 }
 
-export default styled(ActionBar)`
-  display: flex;
-  margin-left: auto;
-  align-items: center;
+export default styled(ActionBar, {
+  display: 'flex',
+  marginLeft: 'auto',
+  alignItems: 'center',
 
-  & > * {
-    margin-left: ${props => props.theme.epo.spacing.extraSmall};
+  '& > *' : {
+    marginLeft: '${props => props.theme.epo.spacing.extraSmall}'
   }
-`;
+});

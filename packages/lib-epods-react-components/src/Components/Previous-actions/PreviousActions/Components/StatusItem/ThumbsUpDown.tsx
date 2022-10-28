@@ -1,6 +1,5 @@
 import React from 'react';
-import styled from '../../styles/styled-components';
-import { theme } from '../../styles/theme';
+import { styled, StyletronComponent } from 'styletron-react';
 
 import { ThumbDown } from '../../../../../Icons/ThumbDown';
 import { ThumbUp } from '../../../../../Icons/ThumbUp';
@@ -21,8 +20,8 @@ const ThumbsUpDown = ({
   </ThumbsUpDownWrapper>
 );
 
-const ThumbsUpDownWrapper = styled.span`
-  margin-left: ${props => props.theme.epo.spacing.extraSmall};
-`;
+const ThumbsUpDownWrapper: StyletronComponent<any> = styled('span', {
+  marginLeft: '${props => props.theme.epo.spacing.extraSmall}'
+});
 
 export default ThumbsUpDown;

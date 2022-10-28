@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
@@ -43,11 +43,9 @@ const DivisionAllocation = ({
   );
 };
 
-const DivisionAllocationWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-  width: 100%;
-`;
+const DivisionAllocationWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+  width: '100%'
+});
 
 export default DivisionAllocation;

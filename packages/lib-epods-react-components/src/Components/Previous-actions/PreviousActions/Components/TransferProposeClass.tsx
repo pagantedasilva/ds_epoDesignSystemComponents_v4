@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
@@ -45,14 +45,12 @@ const TransferProposeClass = ({
   );
 };
 
-const VerticalSeperator = styled.div`
-  border-left: 1px solid var(--epods--color-bluegrey-500);
-`;
+const VerticalSeperator: StyletronComponent<any> = styled('div', {
+  borderLeft: '1px solid var(--epods--color-bluegrey-500)'
+});
 
-const TransferProposeClassWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-`;
+const TransferProposeClassWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default TransferProposeClass;

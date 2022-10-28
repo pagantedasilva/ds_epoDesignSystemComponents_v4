@@ -1,5 +1,6 @@
 import React from 'react';
-import styled from '../../styles/styled-components';
+
+import { styled, StyletronComponent } from 'styletron-react';
 
 import { MIcon } from '../../../../../Components/Icon';
 import TaskKeys from '../../../ActionStatusLabels';
@@ -24,14 +25,14 @@ const ActionStatus = ({
   ) : null;
 };
 
-export const ActionStatusWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  span {
-    font-size: ${props => props.theme.epo.fontSize.medium};
-    font-weight: 600;
-    margin-right: ${props => props.theme.epo.spacing.small};
-  }
-`;
+const ActionStatusWrapper: StyletronComponent<any> =  styled('div', {
+	display: 'flex',
+  alignItems: 'center',
+  // span {
+  //   font-size: ${props => props.theme.epo.fontSize.medium};
+  //   font-weight: 600;
+  //   margin-right: ${props => props.theme.epo.spacing.small};
+  // }
+});
 
 export default ActionStatus;

@@ -1,4 +1,4 @@
-import styled from '../../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
@@ -13,10 +13,8 @@ const RemoveClassConfirmation = () => {
   );
 };
 
-const RemoveClassWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-`;
+const RemoveClassWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default RemoveClassConfirmation;

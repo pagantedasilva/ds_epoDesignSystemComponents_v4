@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from '../../../styles/styled-components';
+import { styled, StyletronComponent } from 'styletron-react';
 
 import ChangeLeadClass from './Components/ChangeLeadClass';
 import ConfirmClass from './Components/ConfirmClass';
@@ -22,7 +22,7 @@ const PreviousAction = ({
 }) => {
 
   return action ? (
-    <PreviousActionWrapper isGrid={grid}>
+    <PreviousActionWrapper>
       {
         {
           'ALLOCATE': <DivisionAllocation grid={grid} />,
@@ -43,10 +43,8 @@ const PreviousAction = ({
   ) : null;
 };
 
-export const PreviousActionWrapper = styled.div<{
-  isGrid?: boolean;
-}>`
-  display: flex;
-`;
+export const PreviousActionWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex'
+});
 
 export default PreviousAction;
