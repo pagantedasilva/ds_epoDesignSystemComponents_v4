@@ -643,6 +643,36 @@ const Sizes = (args: ISmartProps) => {
 	);
 };
 
+export const LongOptionLabelText = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css] = useStyletron();
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					Dropdown example <span className="regular">(optional)</span>
+				</>
+			}
+		>
+			<Dropdown
+				className={css({ width: '400px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={[
+					{ label: 'AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure', id: '#F0FFFF' },
+					{ label: 'Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige', id: '#F5F5DC' },
+				]}
+				{...args}
+			></Dropdown>
+		</FormControl>
+	);
+};
+
 export const RefOverrides = () => {
 	const [, setIsOpen] = useState(false);
 	const myRef = React.createRef();
