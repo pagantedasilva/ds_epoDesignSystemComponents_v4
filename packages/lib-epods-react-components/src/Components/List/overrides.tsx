@@ -123,6 +123,7 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
+	isCustom,
 	onClickOutside,
 	onCloseList,
 	customItem
@@ -132,6 +133,7 @@ export const RenderChildComponents = ({
 	items: any;
 	size?: string;
 	styleListContainer?: any;
+	isCustom?: boolean;
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
 	customItem?: (item: any) => React.ReactNode
@@ -182,13 +184,14 @@ export const RenderChildComponents = ({
 										onCloseList={onCloseList}
 										onClickOutside={onClickOutside}
 										customItem={customItem}
+										isCustom={isCustom}
 									/>
 								) : null;
 							},
 							overrides: {
 								ListItem: {
 									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
 								},
 							},
 						}
@@ -199,11 +202,11 @@ export const RenderChildComponents = ({
 	);
 };
 
-const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, children, ...props }: any) => {
+const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, isCustom, children, ...props }: any) => {
 	const [css] = useStyletron();
 	return (
 		<li {...props}>
-			<div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }))}>
+			<div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }))}>
 				{children}
 			</div>
 		</li>
@@ -216,6 +219,7 @@ export const overrides = (props: IDummyProps) => {
 			width: '300px',
 		},
 		size = 'default',
+		isCustom,
 		hideFocusRing = false,
 		onCloseList,
 		customItem
@@ -262,6 +266,7 @@ export const overrides = (props: IDummyProps) => {
 							size={size}
 							onCloseList={onCloseList}
 							customItem={customItem}
+							isCustom={isCustom}
 						/>
 					) : null;
 				},
@@ -270,7 +275,7 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
 						},
 					},
 					ChildMenuPopover: {

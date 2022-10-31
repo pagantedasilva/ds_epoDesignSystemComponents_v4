@@ -81,6 +81,7 @@ export const barrel = {
 		'src/Components/Upload/index.tsx',
 		'src/Components/Role-indicator/index.tsx',
 		'src/Components/Previous-actions/index.tsx',
+		'src/Components/Aside/index.tsx',
 
 		// OTHERS
 		'src/Components/SidebarLegacy/index.tsx',

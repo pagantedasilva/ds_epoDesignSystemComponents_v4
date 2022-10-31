@@ -134,4 +134,6 @@ describe('Button-group component', () => {
 		expect(screen.getByText('Item Four')).toBeInTheDocument();
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'true');
 	});
+
+	//test keys arroww left/right/tab and focus goes to another child
 });

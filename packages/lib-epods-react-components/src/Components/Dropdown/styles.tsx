@@ -1,4 +1,5 @@
 import React from 'react';
+import { styled } from '../../Themes';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import {
 	borderColor,
@@ -407,3 +408,13 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 	}
 	return {};
 };
+
+export const OptionLabel = styled('span', () => {
+	return {
+		fontFamily: 'inherit',
+		flex: '1 1 auto',
+		whiteSpace: 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+	};
+});

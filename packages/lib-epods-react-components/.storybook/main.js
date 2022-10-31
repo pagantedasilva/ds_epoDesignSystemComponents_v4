@@ -71,6 +71,7 @@ module.exports = {
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Previous-actions/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 
 	],
 	addons: [
