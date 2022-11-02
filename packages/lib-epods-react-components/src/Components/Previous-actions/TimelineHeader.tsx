@@ -1,7 +1,7 @@
 import { styled } from 'styletron-react';
 
 export default styled('div',{
-    backgroundColor:'#ffffff',
+    backgroundColor:'var(--epods--color-grey-0)',
     display: 'flex',
     position: 'sticky',
     top: 0,

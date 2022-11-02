@@ -29,11 +29,11 @@ const ActionStatus = ({
 const ActionStatusWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
-	// span {
-	//   font-size: 12px;
-	//   font-weight: 600;
-	//   margin-right: 4px;
-	// }
+	'span': {
+	  fontSize: '12px',
+	  fontWeight: '600',
+	  marginRight: '4px'
+	}
 });
 
 export default ActionStatus;

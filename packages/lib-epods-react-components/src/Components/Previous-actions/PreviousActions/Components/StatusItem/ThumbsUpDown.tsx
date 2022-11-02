@@ -13,9 +13,9 @@ const ThumbsUpDown = ({
 }) => (
   <ThumbsUpDownWrapper data-qa={dataQa}>
     {isUp ? (
-      <ThumbUp color="#2E7D32" />
+      <ThumbUp color="var(--epods--color-green-800)" />
     ) : (
-      <ThumbDown color="#be0f05" />
+      <ThumbDown color="var(--epods--color-red-900)" />
     )}
   </ThumbsUpDownWrapper>
 );

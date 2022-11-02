@@ -32,10 +32,9 @@ export const BottomContainer: StyletronComponent<any> = styled('div', (props: an
 	display: 'flex',
   justifyContent: 'space-between',
   marginTop: 'auto',
-    // props.isGridItem &&
-    // alignItems: 'center',
-    // paddingTop: '12px',
-    // borderTop: '1px solid #dddddd'
+  alignItems: props.isGridItem && 'center',
+  paddingTop: props.isGridItem && '12px',
+  borderTop: props.isGridItem && '1px solid #dddddd'
 }));
 
 export const TopLeft: StyletronComponent<any> = styled('div', {
@@ -57,12 +56,11 @@ export const BottomRight: StyletronComponent<any> = styled('div', {
 });
 
 export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
-  fontSize: '16px'
-    // props.ellipsis &&
-    //   overflowX: 'hidden',
-    //   textOverflow: 'ellipsis',
-    //   whiteSpace: 'nowrap',
-    // !props.ellipsis && props.gridItem && `marginBottom: '14px'
+  fontSize: '16px',
+  overflowX: props.ellipsis ? 'hidden' : 'initial',
+  textOverflow: props.ellipsis ? 'ellipsis' : 'initial',
+  whiteSpace: props.ellipsis ? 'nowrap' : 'initial',
+  marginBottom: !props.ellipsis && props.gridItem ? '14px' : ''
 }));
 
 export const EventDate: StyletronComponent<any> = styled('span', {

@@ -68,15 +68,9 @@ export default function TimelineItem({
     }
   }, [ref]);
 
-  // TODO: To remove after integration with backend service
-  // const CodeItem = (
-  //   <CodeCircle status={status} code={role} icon={role ? null : 'person'} />
-  // );
-  // const NameItem = <Name data-qa="timeline-label">{name}</Name>;
-  // const DateItem = <EventDate data-qa="timeline-date">{eventDate}</EventDate>;
-
   return mode === 'grid' ? (
-    <Card 
+    <Card
+      tabIndex={0}
       className="m-xs" 
       hideSeparator
       header={
@@ -112,7 +106,7 @@ export default function TimelineItem({
       </TimelineItemGridWrapper>
     </Card>
   ) : (
-    <TimelineItemWrapper>
+    <TimelineItemWrapper tabIndex={0}>
       <TopContainer>
         <TopLeft>
           <RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name="Maierean Florinel" code="1E"/>

@@ -7,6 +7,7 @@ import TimelineActions from './TimelineActions';
 import { TimelineProps, TimelineMode } from './types';
 import { Badge } from '../../Components/Badge';
 import { H3 } from '../Typography';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 
 export default function Timeline(props: TimelineProps) {
   const {
@@ -25,7 +26,7 @@ export default function Timeline(props: TimelineProps) {
   return (
     <TimelineContainer expanded={expanded ? 1 : 0}>
       <TimelineHeader>
-        <H3 id="timeline-label" className="label">
+        <H3 id="timeline-label" style={{ marginBottom: 'auto', marginTop: 'auto'}}>
           Previous actions
         </H3>
         {events && <Badge className="mt-auto mb-auto ml-s">{events.length}</Badge>}
@@ -38,18 +39,20 @@ export default function Timeline(props: TimelineProps) {
           isTimelineExpanded={expanded}
         />
       </TimelineHeader>
-      <TimelineWrapper mode={displayMode}>
-        {events.map(item => (
-          <TimelineItem
-            {...item}
-            key={item.id}
-            mode={displayMode}
-            sort={sortOrderDirection}
-            status={item.isCurrentUser ? 'secondary' : 'outline'}
-            viewed={viewed}
-          />
-        ))}
-      </TimelineWrapper>
+      <FocusManager direction={displayMode === 'list' ? ArrowDirection.UpDown :  ArrowDirection.LeftRight}>
+        <TimelineWrapper mode={displayMode}>
+            {events.map(item => (
+                <TimelineItem
+                  {...item}
+                  key={item.id}
+                  mode={displayMode}
+                  sort={sortOrderDirection}
+                  status={item.isCurrentUser ? 'secondary' : 'outline'}
+                  viewed={viewed}
+                />
+              ))}
+        </TimelineWrapper>
+      </FocusManager>
     </TimelineContainer>
   );
 }
