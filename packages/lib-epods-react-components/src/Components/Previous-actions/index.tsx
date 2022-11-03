@@ -27,7 +27,7 @@ export default function Timeline(props: TimelineProps) {
 		<TimelineContainer expanded={expanded ? 1 : 0}>
 			<TimelineHeader>
 				<H3 id="timeline-label" style={{ marginBottom: 'auto', marginTop: 'auto', fontWeight: '600' }}>
-					Previous actions
+					Comments and timeline
 				</H3>
 				{events && <Badge className="mt-auto mb-auto ml-s mr-m">{events.length}</Badge>}
 				<TimelineActions
