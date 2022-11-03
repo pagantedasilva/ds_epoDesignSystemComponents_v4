@@ -29,7 +29,7 @@ export default function Timeline(props: TimelineProps) {
         <H3 id="timeline-label" style={{ marginBottom: 'auto', marginTop: 'auto'}}>
           Previous actions
         </H3>
-        {events && <Badge className="mt-auto mb-auto ml-s">{events.length}</Badge>}
+        {events && <Badge className="mt-auto mb-auto ml-s mr-m">{events.length}</Badge>}
         <TimelineActions
           onChange={(mode: TimelineMode) => onDisplayMode(mode)}
           mode={displayMode}

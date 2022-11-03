@@ -66,7 +66,7 @@ function ActionBar({
 				<Button shape="last" iconBefore="sort_down"></Button>
 			</ButtonGroup>
 
-      <Tooltip content="Toggle" placement="top">
+      {/* <Tooltip content="Toggle" placement="top"> */}
         <Button
             theme="toggle"
             aria-label="Toggle previous actions"
@@ -74,7 +74,7 @@ function ActionBar({
             onClick={onToggle}
             startEnhancer={ isTimelineExpanded ? <Collapsed /> : <Expand /> }
           />
-      </Tooltip>
+      {/* </Tooltip> */}
     </div>
   );
 }
