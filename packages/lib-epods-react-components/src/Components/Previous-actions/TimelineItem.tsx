@@ -81,7 +81,11 @@ export default function TimelineItem({
 					<TopLeft>
 						{showBlue && <BlueDot />}
 						<RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name={name} code={role} />
-						<H5 className="mt-auto mb-auto mr-s text-bold" data-qa="timeline-label">
+						<H5
+							className="mt-auto mb-auto mr-s text-bold"
+							data-qa="timeline-label"
+							style={{ fontWeight: '600' }}
+						>
 							{name}
 						</H5>
 					</TopLeft>
@@ -129,6 +133,7 @@ export default function TimelineItem({
 							whiteSpace: 'nowrap',
 							overflow: 'hidden',
 							textOverflow: 'ellipsis',
+							fontWeight: '600',
 						}}
 						data-qa="timeline-label"
 					>
