@@ -80,3 +80,4 @@ export const withTooltip = (WrapperComponent: any) => {
 		}
 	};
 };
+export default withTooltip;

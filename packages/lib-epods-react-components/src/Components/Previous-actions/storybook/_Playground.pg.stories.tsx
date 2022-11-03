@@ -6,6 +6,7 @@ import { argTypes } from './config/argTypes';
 import Timeline from '../index';
 import { SortOrder, TimelineMode, TimelineEvent } from '../types';
 import * as orderEvents from '../MockData/timelineData.json';
+import { H3 } from '../../Typography';
 export default {
 	title: 'EPO/PreviousActions',
 	component: RoleIndicator,
@@ -45,21 +46,33 @@ const makeSelectEvents = orderEvents.entries.map(
 ) as TimelineEvent[];
 
 export const PlaygroundLite = ({ ...args }: any) => {
-	const isHistory: boolean = true;
 	const [sortOrderDirection, setCurrentSortOrder] = useState('asc' as SortOrder);
 	const [displayMode, setDisplayMode] = useState('list' as TimelineMode);
+	const [expanded, setExpanded] = useState(false);
+
+	const isHistory: boolean = true;
 	const accessTime: number = Date.now();
-	const expanded: boolean = false;
 	const events: TimelineEvent[] = [...makeSelectEvents].reverse();
+
 	const onSortOrder = useCallback(() => {
 		setCurrentSortOrder(sortOrderDirection === 'asc' ? 'desc' : 'asc');
 	}, [sortOrderDirection]);
+
 	const onDisplayMode = useCallback((mode: TimelineMode) => {
 		setDisplayMode(mode);
-	}, []);
-	const onToggleTimeline = useCallback(() => null, []);
+	}, [displayMode]);
+
+	const onToggleTimeline = useCallback(() => {
+		setExpanded(!expanded);
+	}, [expanded]);
+
 	return (
-		<>
+		<div style={{ border: '1px solid var(--epods--color-border-light)'}}>
+			{!expanded && (
+				<div style={{ height: '250px', display: 'flex', justifyContent: 'center', border: '1px solid var(--epods--color-border-light)' }}>
+					<H3 style={{ marginBottom: 'auto', marginTop: 'auto' }}>This is a Form</H3>
+				</div>
+      		)}
 			<Timeline
 				isHistory={isHistory}
 				events={events}
@@ -71,6 +84,6 @@ export const PlaygroundLite = ({ ...args }: any) => {
 				onDisplayMode={onDisplayMode}
 				onToggle={onToggleTimeline}
 			/>
-		</>
+		</div>
 	);
 };

@@ -1,95 +1,94 @@
 import { styled, StyletronComponent } from 'styletron-react';
+import { focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const TimelineItemWrapper: StyletronComponent<any> = styled('div', {
-  border: '1px solid var(--epods--color-border-light)',
-  borderRadius: '4px',
-  paddingTop: '8px',
-  paddingBottom: '8px',
-  paddingLeft: '12px',
-  paddingRight: '12px',
-  marginBottom: '8px',
-  display: 'flex',
-  flexDirection: 'column',
-  lineHeight: 'var(--epods--line-height-p) !important',
-  fontSize: 'var(--epods--font-size-p) !important',
-  backgroundColor: 'white',
-  bordercolor: 'var(--epods--color-border-light)',
-  overflowX: 'auto'
+	border: '1px solid var(--epods--color-border-light)',
+	borderRadius: '4px',
+	paddingTop: '8px',
+	paddingBottom: '8px',
+	paddingLeft: '12px',
+	paddingRight: '12px',
+	marginBottom: '5px',
+	display: 'flex',
+	flexDirection: 'column',
+	lineHeight: 'var(--epods--line-height-p) !important',
+	fontSize: 'var(--epods--font-size-p) !important',
+	backgroundColor: 'white',
+	bordercolor: 'var(--epods--color-border-light)',
+	overflowX: 'auto',
+	':focus-visible': focusRingNoGap,
 });
 
 export const TimelineItemGridWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  flexDirection: 'column',
-  marginTop: '-20px'
+	flexDirection: 'column',
+	height: '100%',
 });
 
 export const TopContainer: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  justifyContent: 'space-between'
+	justifyContent: 'space-between',
 });
 
 export const BottomContainer: StyletronComponent<any> = styled('div', (props: any) => ({
 	display: 'flex',
-  justifyContent: 'space-between',
-  marginTop: 'auto',
-    // props.isGridItem &&
-    // alignItems: 'center',
-    // paddingTop: '12px',
-    // borderTop: '1px solid #dddddd'
+	justifyContent: 'space-between',
+	marginTop: 'auto',
+	alignItems: props.isGridItem && 'center',
+	paddingTop: props.isGridItem && '12px',
+	borderTop: props.isGridItem && '1px solid #dddddd',
 }));
 
 export const TopLeft: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  minWidth: '30px',
-  '.text-bold' : {
-    fontWeight: '600'
-  }
+	minWidth: '30px',
+	'.text-bold': {
+		fontWeight: '600',
+	},
 });
 
 export const TopRight: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  justifyContent: 'flex-end'
+	justifyContent: 'flex-end',
 });
 
 export const BottomRight: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  justifyContent: 'flex-end'
+	justifyContent: 'flex-end',
 });
-
 export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
-  fontSize: '16px'
-    // props.ellipsis &&
-    //   overflowX: 'hidden',
-    //   textOverflow: 'ellipsis',
-    //   whiteSpace: 'nowrap',
-    // !props.ellipsis && props.gridItem && `marginBottom: '14px'
+	fontSize: '16px',
+	overflowX: props.ellipsis ? 'hidden' : 'initial',
+	textOverflow: props.ellipsis ? 'ellipsis' : 'initial',
+	whiteSpace: props.ellipsis ? 'nowrap' : 'initial',
+	marginBottom: !props.ellipsis && props.gridItem ? '14px' : '',
 }));
 
 export const EventDate: StyletronComponent<any> = styled('span', {
-  fontSize: '16px'
+	fontSize: '16px',
 });
 
 export const Name: StyletronComponent<any> = styled('span', {
-  fontWeight: '600',
-  fontSize: '16px',
-  marginTop: 'auto',
-  marginBottom: 'auto'
+	fontWeight: '600',
+	fontSize: '16px',
+	marginTop: 'auto',
+	marginBottom: 'auto',
 });
 
 export const NoComments: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-  flex: '1',
-  justifyContent: 'center',
-  fontStyle: 'italic',
-  color: '#546E7A',
-  marginBottom: '14px'
+	flex: '1',
+	justifyContent: 'center',
+	fontStyle: 'italic',
+	color: '#546E7A',
+	marginBottom: '14px',
 });
 
 export const BlueDot: StyletronComponent<any> = styled('div', {
-  height: '8px',
-  width: '8px',
-  borderRadius: '100%',
-  background: 'var(--epods--color-blue-a-700)',
-  position: 'absolute',
-  left: '21px'
+	height: '8px',
+	width: '8px',
+	borderRadius: '100%',
+	background: 'var(--epods--color-blue-a-700)',
+	position: 'absolute',
+	left: '21px',
 });
