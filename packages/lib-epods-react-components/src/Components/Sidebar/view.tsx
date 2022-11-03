@@ -12,6 +12,7 @@ import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth, CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
+//import { props } from 'cypress/types/bluebird';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
 	React.cloneElement(child, { ...prop });
