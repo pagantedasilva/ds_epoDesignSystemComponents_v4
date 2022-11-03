@@ -87,32 +87,35 @@ export default function TimelineItem({
 					</TopLeft>
 				</TopContainer>
 			}
+			overrides={{
+				Body: {
+					style: { paddingTop: 0 },
+				},
+			}}
 		>
 			<TimelineItemGridWrapper>
 				{note ? (
 					<>
-						<Comment ref={ref} ellipsis={showMore} gridItem={true}>
+						<Comment ref={ref} ellipsis={showMore} gridItem={true} className={css({ flexGrow: 1 })}>
 							{CheckIfNoteIsNull(note)}
 						</Comment>
-						{showLink && (
-							<Link
-								as="button"
-								className="w-fit-content mt-s mb-s"
-								onClick={() => setShowMore(!showMore)}
-							>
-								{showMore ? 'Show more' : 'Show less'}
-							</Link>
-						)}
 					</>
 				) : (
 					<NoComments>- No Comments -</NoComments>
 				)}
-				<BottomContainer isGridItem>
-					<PreviousAction action={action} taskKey={taskKey} grid />
-					<BottomRight className="ml-s">
-						<EventDate data-qa="timeline-date">{eventDate}</EventDate>
-					</BottomRight>
-				</BottomContainer>
+				<div>
+					{showLink && (
+						<Link as="button" className="w-fit-content mt-s mb-s" onClick={() => setShowMore(!showMore)}>
+							{showMore ? 'Show more' : 'Show less'}
+						</Link>
+					)}
+					<BottomContainer isGridItem>
+						<PreviousAction action={action} taskKey={taskKey} grid />
+						<BottomRight className="ml-s">
+							<EventDate data-qa="timeline-date">{eventDate}</EventDate>
+						</BottomRight>
+					</BottomContainer>
+				</div>
 			</TimelineItemGridWrapper>
 		</Card>
 	) : (

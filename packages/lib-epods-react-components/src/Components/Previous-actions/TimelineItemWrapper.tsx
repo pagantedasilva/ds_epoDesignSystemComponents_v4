@@ -22,7 +22,7 @@ export const TimelineItemWrapper: StyletronComponent<any> = styled('div', {
 export const TimelineItemGridWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
-	marginTop: '-20px',
+	height: '100%',
 });
 
 export const TopContainer: StyletronComponent<any> = styled('div', {
@@ -56,7 +56,6 @@ export const BottomRight: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
-
 export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
 	fontSize: '16px',
 	overflowX: props.ellipsis ? 'hidden' : 'initial',
