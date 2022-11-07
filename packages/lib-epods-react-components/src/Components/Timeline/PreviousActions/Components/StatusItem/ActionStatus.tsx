@@ -2,8 +2,8 @@ import React from 'react';
 
 import { styled, StyletronComponent } from 'styletron-react';
 
+import TaskKeys from '../../../Components/ActionStatusLabels';
 import { MIcon } from '../../../../../Components/Icon';
-import TaskKeys from '../../../ActionStatusLabels';
 
 const ActionStatus = ({
 	action,
@@ -29,11 +29,11 @@ const ActionStatus = ({
 const ActionStatusWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
-	'span': {
-	  fontSize: '12px',
-	  fontWeight: '600',
-	  marginRight: '4px'
-	}
+	span: {
+		fontSize: '12px',
+		fontWeight: '600',
+		marginRight: '4px',
+	},
 });
 
 export default ActionStatus;

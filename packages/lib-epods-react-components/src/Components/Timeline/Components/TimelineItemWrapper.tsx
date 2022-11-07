@@ -1,5 +1,5 @@
-import { styled, StyletronComponent } from 'styletron-react';
-import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingNoGap } from '../../../Themes/base/focusRing';
+import { StyletronComponent, styled } from 'styletron-react';
 
 export const TimelineItemWrapper: StyletronComponent<any> = styled('div', {
 	border: '1px solid var(--epods--color-border-light)',
