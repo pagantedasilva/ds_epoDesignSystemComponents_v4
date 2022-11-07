@@ -1,29 +1,26 @@
-import * as React from 'react';
 import moment from 'moment/moment';
-import { TimelineEvent } from './types';
-
+import React from 'react';
+import { useStyletron } from 'styletron-react';
+import { focusRingNoGap } from '../../../Themes/base/focusRing';
+import { Card } from '../../Card';
+import { Link } from '../../Link';
+import { RoleIndicator } from '../../Role-indicator';
+import { H5 } from '../../Typography';
+import PreviousAction from '../PreviousActions';
+import { TimelineEvent } from '../types';
 import {
-	TimelineItemWrapper,
-	TopContainer,
+	BlueDot,
 	BottomContainer,
-	TopLeft,
-	TopRight,
 	BottomRight,
 	Comment,
-	Name,
 	EventDate,
 	NoComments,
 	TimelineItemGridWrapper,
-	BlueDot,
+	TimelineItemWrapper,
+	TopContainer,
+	TopLeft,
+	TopRight,
 } from './TimelineItemWrapper';
-import PreviousAction from './PreviousActions';
-import { useStyletron } from '../../Themes';
-
-import { Link } from '../../Components/Link';
-import { Card } from '../../Components/Card';
-import { RoleIndicator } from '../../Components/Role-indicator';
-import { H5 } from '../../Components/Typography';
-import { focusRingNoGap } from '../../Themes/base/focusRing';
 
 export default function TimelineItem({
 	role,

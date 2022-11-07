@@ -1,15 +1,15 @@
 import * as React from 'react';
-import TimelineHeader from './TimelineHeader';
-import TimelineContainer from './TimelineContainer';
-import TimelineWrapper from './TimelineWrapper';
-import TimelineItem from './TimelineItem';
-import TimelineActions from './TimelineActions';
-import { TimelineProps, TimelineMode } from './types';
 import { Badge } from '../../Components/Badge';
-import { H3 } from '../Typography';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+import { H3 } from '../Typography';
+import TimelineActions from './Components/TimelineActions';
+import TimelineContainer from './Components/TimelineContainer';
+import TimelineHeader from './Components/TimelineHeader';
+import TimelineItem from './Components/TimelineItem';
+import TimelineWrapper from './Components/TimelineWrapper';
+import { TimelineMode, TimelineProps } from './types';
 
-export default function Timeline(props: TimelineProps) {
+export const View = (props: TimelineProps) => {
 	const {
 		isHistory,
 		events,
@@ -55,4 +55,4 @@ export default function Timeline(props: TimelineProps) {
 			</FocusManager>
 		</TimelineContainer>
 	);
-}
+};

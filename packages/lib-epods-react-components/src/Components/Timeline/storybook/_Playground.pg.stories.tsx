@@ -3,12 +3,12 @@ import { RoleIndicator } from '../../Role-indicator';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes';
-import Timeline from '../index';
+import { Timeline } from '../index';
 import { SortOrder, TimelineMode, TimelineEvent } from '../types';
 import * as orderEvents from '../MockData/timelineData.json';
 import { H3 } from '../../Typography';
 export default {
-	title: 'EPO/PreviousActions',
+	title: 'EPO/Timeline',
 	component: RoleIndicator,
 	argTypes: argTypes,
 	args: {
@@ -60,19 +60,26 @@ export const PlaygroundLite = ({ ...args }: any) => {
 
 	const onDisplayMode = useCallback((mode: TimelineMode) => {
 		setDisplayMode(mode);
-	}, [displayMode]);
+	}, []);
 
 	const onToggleTimeline = useCallback(() => {
 		setExpanded(!expanded);
 	}, [expanded]);
 
 	return (
-		<div style={{ border: '1px solid var(--epods--color-border-light)'}}>
+		<div style={{ border: '1px solid var(--epods--color-border-light)' }}>
 			{!expanded && (
-				<div style={{ height: '250px', display: 'flex', justifyContent: 'center', border: '1px solid var(--epods--color-border-light)' }}>
+				<div
+					style={{
+						height: '250px',
+						display: 'flex',
+						justifyContent: 'center',
+						border: '1px solid var(--epods--color-border-light)',
+					}}
+				>
 					<H3 style={{ marginBottom: 'auto', marginTop: 'auto' }}>This is a Form</H3>
 				</div>
-      		)}
+			)}
 			<Timeline
 				isHistory={isHistory}
 				events={events}
