@@ -140,7 +140,7 @@ export const decorators = [
 							// className="-vw-100 -ff-base"
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
-							<div
+							{/* <div
 								style={{
 									position: 'absolute',
 									top: '126px',
@@ -170,7 +170,7 @@ export const decorators = [
 									target="_blank"
 									href="#"
 								></Button>
-							</div>
+							</div> */}
 							<div
 								style={{
 									position: 'absolute',

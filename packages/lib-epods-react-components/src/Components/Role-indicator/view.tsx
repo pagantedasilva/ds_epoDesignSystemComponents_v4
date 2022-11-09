@@ -31,7 +31,9 @@ type NameProps = {
 	tooltipDelay?: number,
 	letterBreak?: boolean,
 	size?: string,
-	asBadge?: boolean
+	asBadge?: boolean,
+	minLength?: number,
+	getText?: any,
 } & Omit<React.ComponentProps<'p'>, 'ref'>;
 
 const Name = (
@@ -47,6 +49,8 @@ const Name = (
 		letterBreak = false,
 		size,
 		asBadge = false,
+		minLength = 3,
+		getText,
 		...props
 	}: NameProps) => {
 
@@ -59,6 +63,7 @@ const Name = (
 	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
 	const elementToAdd = "...";
 	const [isTruncated, setIsTruncated] = React.useState(false);
+	const [showName, setShowName] = React.useState(true);
 
 	const getTextAndLength = (nodeObj: any, text: any = null) => {
 		if (nodeObj === null) {
@@ -77,6 +82,8 @@ const Name = (
 		for (let index = textAndLength.length; index > 1; index--) {
 			let slicedString = textAndLength.text.slice(0, index);
 			let _isTextFitsOnGivenLine = isTextFitsOnGivenLine(slicedString, nodeObj, (textAndLength.length == slicedString.length));
+			//setShowName(slicedString.length >= minLength)
+			getText && getText(slicedString)
 			if (_isTextFitsOnGivenLine.break) {
 				return _isTextFitsOnGivenLine.isTruncated
 			}
@@ -121,6 +128,8 @@ const Name = (
 	}, []);
 
 	React.useEffect(() => {
+		
+		//console.log("FINAL TEXT: ", slicedString, slicedString.length, slicedString.length > minLength)
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
 			intervalID = setInterval(() => {
@@ -130,11 +139,14 @@ const Name = (
 		if (truncateOnSignal) {
 			truncateText()
 		}
+
+			console.log( myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
+			//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
 	}, [myRef, truncateOnSignal]);
 
 	return (
-		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', alignItems: 'center' })}>
-			{((truncateOnIntervals || truncateOnSignal) && isTruncated) ?
+		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', opacity: showName ? '1' : '0', alignItems: 'center' })}>
+			{((truncateOnIntervals || truncateOnSignal) && showName && isTruncated) ?
 				<Tooltip content={isTruncated ? children : undefined} placement="auto" triggerType='hover' ignoreBoundary onMouseEnterDelay={1500}>
 					<p
 						{...restNameProps}
@@ -173,6 +185,7 @@ export const View = (
 		letterBreak,
 		asBadge = false,
 		onlyAvatar,
+		minLength,
 		...props
 	}: RoleIndicatorProps, ref: any) => {
 
@@ -210,14 +223,18 @@ export const View = (
 							letterBreak={letterBreak}
 							truncateOnSignal={truncateOnSignal || resizeSignal}
 							size={size}
-							asBadge={asBadge}>
+							asBadge={asBadge}
+							minLength={minLength}
+							getText={(t: string) => {
+								//console.log(t)
+							}}>
 							{name}
 						</Name>}
 				</Container>
 			}
 			{!truncateOnResize &&
 				<>
-					<LayerTooltip content={<Paragraph size={size} className={"my-xs " + css({ color: 'inherit !important' })}>{code}:  {name}</Paragraph>} placement="auto" triggerType='hover'>
+					<Tooltip content={code + ": " + name} size={size} placement="auto" triggerType='hover' onMouseEnterDelay={500}>
 						<div>
 							<Avatar
 								avatarProps={avatarProps}
@@ -226,7 +243,7 @@ export const View = (
 								outlined={outlined}
 							/>
 						</div>
-					</LayerTooltip>
+					</Tooltip>
 					{
 						!onlyAvatar &&
 						<Name
@@ -239,7 +256,11 @@ export const View = (
 							letterBreak={letterBreak}
 							truncateOnSignal={truncateOnSignal}
 							size={size}
-							asBadge={asBadge}>
+							asBadge={asBadge}
+							minLength={minLength}
+							getText={(t: string) => {
+								//console.log(t)
+							}}>
 							{name}
 						</Name>
 					}

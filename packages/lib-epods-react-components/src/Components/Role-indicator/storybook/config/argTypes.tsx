@@ -11,6 +11,35 @@ export const argTypes = {
         control: { type: 'text' },
         defaultValue: 'Exa',
     },
+    
+    asBadge: {
+        table: { category: 'Content' },
+        control: { type: 'boolean' },
+        defaultValue: false
+    },
+    
+    size: {
+        table: { category: 'Content' },
+        control: {
+            type: 'select',
+            options: ['mini', 'compact', 'default', 'large'],
+        },
+        defaultValue: 'mini'
+    },
+    
+    outlined: {
+        table: { category: 'Content' },
+        control: { type: 'boolean' },
+        defaultValue: false
+    },
+    
+    onlyAvatar: {
+        table: { category: 'Content' },
+        control: { type: 'boolean' },
+        defaultValue: false
+    },
+
+
     avatarProps: {
         table: { category: 'Content' },
         control: { type: 'object' },
@@ -27,7 +56,7 @@ export const argTypes = {
     truncateOnSignal: {
         table: { category: 'Content' },
         control: { type: 'boolean' },
-        defaultValue: false
+        defaultValue: true
     },
     truncateOnIntervals: {
         table: { category: 'Content' },
@@ -40,14 +69,19 @@ export const argTypes = {
         defaultValue: false
     },
     clampHeight: {
-        table: { category: 'Content' },
+        table: { disable: true },
         control: { type: 'number' },
         defaultValue: 40
     },
     clampLine: {
         table: { category: 'Content' },
         control: { type: 'number' },
-        defaultValue: 2
+        defaultValue: 1
+    },
+    minLength: {
+        table: { category: 'Content' },
+        control: { type: 'number' },
+        defaultValue: 3
     },
     tooltipDelay: {
         table: { category: 'Content' },

@@ -18,6 +18,7 @@ export type RoleIndicatorProps = {
     size?: string,
     outlined?: boolean,
     onlyAvatar?: boolean,
+    minLength?: number,
 } & Omit<Omit<React.ComponentProps<'div'>, 'ref'>, 'css'>;
 
 export const RoleIndicator = React.forwardRef(View);
