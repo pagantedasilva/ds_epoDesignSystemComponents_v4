@@ -5,7 +5,7 @@ import { focusRingNoGap } from '../../../Themes/base/focusRing';
 import { Card } from '../../Card';
 import { Link } from '../../Link';
 import { RoleIndicator } from '../../Role-indicator';
-import { H5 } from '../../Typography';
+import { H4 } from '../../Typography';
 import PreviousAction from '../PreviousActions';
 import { TimelineEvent } from '../types';
 import {
@@ -78,13 +78,13 @@ export default function TimelineItem({
 					<TopLeft>
 						{showBlue && <BlueDot />}
 						<RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name={name} code={role} />
-						<H5
+						<H4
 							className="mt-auto mb-auto mr-s text-bold"
 							data-qa="timeline-label"
 							style={{ fontWeight: '600' }}
 						>
 							{name}
-						</H5>
+						</H4>
 					</TopLeft>
 				</TopContainer>
 			}
@@ -106,7 +106,12 @@ export default function TimelineItem({
 				)}
 				<div>
 					{showLink && (
-						<Link as="button" className="w-fit-content mt-s mb-s" onClick={() => setShowMore(!showMore)}>
+						<Link
+							as="button"
+							data-qa="show-more"
+							className="w-fit-content mt-s mb-s"
+							onClick={() => setShowMore(!showMore)}
+						>
 							{showMore ? 'Show more' : 'Show less'}
 						</Link>
 					)}
@@ -124,7 +129,7 @@ export default function TimelineItem({
 			<TopContainer>
 				<TopLeft>
 					<RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name="Maierean Florinel" code="1E" />
-					<H5
+					<H4
 						className="mt-auto mb-auto mr-s text-bold"
 						style={{
 							whiteSpace: 'nowrap',
@@ -135,7 +140,7 @@ export default function TimelineItem({
 						data-qa="timeline-label"
 					>
 						{name}
-					</H5>
+					</H4>
 				</TopLeft>
 				<TopRight>
 					<PreviousAction action={action} taskKey={taskKey} />

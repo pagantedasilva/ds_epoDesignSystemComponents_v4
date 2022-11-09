@@ -2,7 +2,7 @@ import React from 'react';
 import { styled } from 'styletron-react';
 import { Collapsed } from '../../../Icons/Collapsed';
 import { Expand } from '../../../Icons/Expand';
-import { Button } from '../../Button';
+import { TButton } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
 import { TimelineActions } from '../types';
 
@@ -44,8 +44,26 @@ function ActionBar({
 				}}
 				selected={selectedMode}
 			>
-				<Button shape="first" iconBefore="list"></Button>
-				<Button shape="last" iconBefore="grid_on"></Button>
+				<TButton
+					shape="first"
+					iconBefore="list"
+					data-qa="display-list"
+					aria-label="Display list"
+					tooltip={{
+						content: 'Display list',
+						placement: 'bottom',
+					}}
+				></TButton>
+				<TButton
+					shape="last"
+					iconBefore="grid_on"
+					data-qa="display-grid"
+					aria-label="Display grid"
+					tooltip={{
+						content: 'Display grid',
+						placement: 'bottom',
+					}}
+				></TButton>
 			</ButtonGroup>
 
 			<ButtonGroup
@@ -60,19 +78,39 @@ function ActionBar({
 				}}
 				selected={selectedSort}
 			>
-				<Button shape="first" iconBefore="sort"></Button>
-				<Button shape="last" iconBefore="sort_down"></Button>
+				<TButton
+					shape="first"
+					iconBefore="sort"
+					aria-label="Sort Ascending"
+					data-qa="sort-asc"
+					tooltip={{
+						content: 'Sort Ascending',
+						placement: 'bottom',
+					}}
+				></TButton>
+				<TButton
+					shape="last"
+					iconBefore="sort_down"
+					data-qa="sort-desc"
+					aria-label="Sort Descending"
+					tooltip={{
+						content: 'Sort Descending',
+						placement: 'bottom',
+					}}
+				></TButton>
 			</ButtonGroup>
 
-			{/* <Tooltip content="Toggle" placement="top"> */}
-			<Button
+			<TButton
 				theme="toggle"
 				aria-label="Toggle previous actions"
 				data-qa="timeline-toggle"
 				onClick={onToggle}
+				tooltip={{
+					content: 'Toggle screen',
+					placement: 'bottom',
+				}}
 				startEnhancer={isTimelineExpanded ? <Collapsed /> : <Expand />}
 			/>
-			{/* </Tooltip> */}
 		</div>
 	);
 }
