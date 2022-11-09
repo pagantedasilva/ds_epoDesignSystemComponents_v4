@@ -2,7 +2,6 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { act } from 'react-dom/test-utils';
-import userEvent from '@testing-library/user-event';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -77,7 +76,6 @@ const DataTreeComponent = (props: any) => {
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
-
 		>
 			<Column
 				field="text"

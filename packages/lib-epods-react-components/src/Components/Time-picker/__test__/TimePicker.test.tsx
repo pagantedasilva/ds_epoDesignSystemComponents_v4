@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
-import { Dropdown } from '../../Dropdown';
-
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { MIcon } from '../../Icon';
 import { Label } from '../../Typography';
-import { TimePicker, TimePickerProps } from '../';
+import { TimePicker } from '../';
 import { TYPE, SIZE } from '../types';
 import { overrides as customOverrides } from '../overrides';
-
 
 describe('TimePicker component', () => {
 
@@ -32,18 +27,14 @@ describe('TimePicker component', () => {
         const TimePickerDefault = wrappedWithTheme(
             <div style={{ maxWidth: '450px', height: '250px' }}>
                 <Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
-                <TimePicker
-                    id="tp-example"
-                />
+                <TimePicker id="tp-example"/>
             </div>
-
         );
         render(<TimePickerDefault />);
     });
 
     test('should be rendered with 24 hour format', () => {
         const { container } = render(<TimePicker24Format />);
-
         // element where aria-label CONTAINS *= 24-hour format is in document
         expect(container.querySelector('[aria-label*="24-hour format"]')).toBeInTheDocument();
     });
@@ -53,7 +44,8 @@ describe('TimePicker component', () => {
         expect(container.querySelector('[aria-expanded="false"]')).toBeInTheDocument();
         expect(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeInTheDocument();
     });
-
+    
+//FIXME
     xtest('should expand dropdown when clicked and arrow up icon', async () => {
         render(<TimePicker24Format />);
         await fireEvent.click(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_down')[0]);

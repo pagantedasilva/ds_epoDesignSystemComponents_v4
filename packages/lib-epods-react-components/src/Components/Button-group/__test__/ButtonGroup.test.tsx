@@ -43,7 +43,7 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-disabled')).toMatchSnapshot();
 	});
 
-	xtest('is rendered with tooltip', () => {
+	test('is rendered with tooltip', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
 		);
@@ -72,6 +72,7 @@ describe('Button-group component', () => {
 	});
 
 	xtest('move with arrows', () => {
+		//FIXME
 		// THIS TEST IS NOT CORRECT
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,

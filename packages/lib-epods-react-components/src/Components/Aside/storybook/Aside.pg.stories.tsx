@@ -51,7 +51,6 @@ export const PlaygroundLite = ({ defaultIsCollapsed = false, ...args }: SideBarP
 	const [css] = useStyletron();
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
 
-
 	return (
 		<>
 			<Header
@@ -90,5 +89,48 @@ export const PlaygroundLite = ({ defaultIsCollapsed = false, ...args }: SideBarP
 				</div>
 			</div>
 		</>
+	);
+};
+export const Testin = ({ defaultIsCollapsed = false, ...args }: SideBarProps) => {
+	const [css] = useStyletron();
+	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
+
+	return (
+		<>
+            <Header
+                leftLayout={
+                <Button theme={"toggle"}
+                    isSelected={!isCollapsed}
+                    onClick={() => { setIsCollapsed(!isCollapsed) }}>
+                    Show TOC
+                </Button>}>
+            </Header>
+            <div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
+                <div className={css({
+                        backgroundColor: 'var(--epods--color-bg)',
+                        height: '100%',
+                    })}
+                >
+                    <Sidebar data-testId="aside-test"
+                        //props
+                        defaultIsCollapsed={isCollapsed}
+                        onChange={({ isCollapsed }: any) => setIsCollapsed(isCollapsed)}
+                    >
+                        <Example />
+                    </Sidebar>
+                </div>
+                <div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
+                    <div className={`p-m m-m bg border border-light rounded`}>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                            et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                            aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+                            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                            culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </>
 	);
 };

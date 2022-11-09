@@ -169,11 +169,11 @@ export default {
 };
 
 export const Example = () => {
-	const [products, setProducts] = useState([]);
-	const [selectedColumns, setSelectedColumns] = useState([]);
-	const [vars, setVars] = useState({})
+	const [products, setProducts] = useState<any[]>([]);
+	const [selectedColumns, setSelectedColumns] = useState<any[]>([]);
+	const [vars, setVars] = useState<any>({})
 	const [size, setSize] = useState(0)
-	const [expandedRows, setExpandedRows] = useState();
+	const [expandedRows, setExpandedRows] = useState<any>();
 
 
 	const columns = [
