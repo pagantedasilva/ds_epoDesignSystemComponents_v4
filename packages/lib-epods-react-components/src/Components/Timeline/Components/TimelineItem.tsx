@@ -31,7 +31,7 @@ export default function TimelineItem({
 	type,
 	mode,
 	sort = 'asc',
-	status,
+	isCurrentUser,
 	colour,
 	latest,
 	viewed,
@@ -77,7 +77,14 @@ export default function TimelineItem({
 				<TopContainer>
 					<TopLeft>
 						{showBlue && <BlueDot />}
-						<RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name={name} code={role} />
+						<RoleIndicator
+							size="mini"
+							className="w-auto mr-s"
+							onlyAvatar
+							name={name}
+							code={role}
+							outlined={!isCurrentUser}
+						/>
 						<H4
 							className="mt-auto mb-auto mr-s text-bold"
 							data-qa="timeline-label"
@@ -128,7 +135,14 @@ export default function TimelineItem({
 		<TimelineItemWrapper tabIndex={0} className="mt-xs">
 			<TopContainer>
 				<TopLeft>
-					<RoleIndicator size="mini" className="w-auto mr-s" onlyAvatar name="Maierean Florinel" code="1E" />
+					<RoleIndicator
+						size="mini"
+						className="w-auto mr-s"
+						onlyAvatar
+						name={name}
+						code={role}
+						outlined={!isCurrentUser}
+					/>
 					<H4
 						className="mt-auto mb-auto mr-s text-bold"
 						style={{

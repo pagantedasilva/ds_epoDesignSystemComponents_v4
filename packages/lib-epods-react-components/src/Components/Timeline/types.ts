@@ -10,7 +10,7 @@ interface ISharedOwnProps {
 	 */
 	events: TimelineEvent[];
 	/**
-	 *
+	 * Time of access in unix time or as a Date
 	 */
 	accessTime: number | Date;
 	/**

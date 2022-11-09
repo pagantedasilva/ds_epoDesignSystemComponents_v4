@@ -30,12 +30,7 @@ const PreviousAction = ({
 					REASSIGN_LEAD_CLASS: <TransferProposeClass grid={grid} />,
 					TRANSFER_MANAGER: <Transfer />,
 					TRANSFER_LEAD_CLASS: <ChangeLeadClass />,
-					CLAIM: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-					UNCLAIM: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-					SEND: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-					HOLD: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-					BACK: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-					DEFAULT: <></>,
+					DEFAULT: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
 				} as any)[action || 'DEFAULT'] // TODO: Review typing
 			}
 		</PreviousActionWrapper>

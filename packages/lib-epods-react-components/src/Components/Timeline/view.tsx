@@ -53,7 +53,7 @@ export const View = (props: TimelineProps) => {
 							key={item.id}
 							mode={displayMode}
 							sort={sortOrderDirection}
-							status={item.isCurrentUser ? 'secondary' : 'outline'}
+							isCurrentUser={item.isCurrentUser}
 							viewed={viewed}
 						/>
 					))}
