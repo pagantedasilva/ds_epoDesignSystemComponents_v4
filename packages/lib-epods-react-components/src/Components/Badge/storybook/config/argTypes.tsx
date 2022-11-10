@@ -7,7 +7,7 @@ export const argTypes = {
         table: { category: 'Theme and layout' },
         control: {
             type: 'select',
-            options: ['green', 'red', 'grey', 'test', 'pct']
+            options: ['green', 'red', 'grey', 'default','indigo','purple','blue','neutral','amber','outline', 'test', 'pct']
         },
     },
     size: {

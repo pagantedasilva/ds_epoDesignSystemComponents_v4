@@ -45,11 +45,10 @@ const borderColorsDisabled: { [key: string]: string } = {
 const paddingSize: any = {
 	default: 'var(--epods--badge-default-paddingX)',
 	compact: 'var(--epods--badge-compact-paddingX)',
-	large: 'var(--epods--badge-large-paddingX)'
-}
+	large: 'var(--epods--badge-large-paddingX)',
+};
 
 const themes: any = {
-
 	green: {
 		borderStyle: 'solid',
 		borderColor: 'var(--epods--color-border-badge-green)',
@@ -98,6 +97,77 @@ const themes: any = {
 		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
 	},
 
+	indigo: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-indigo)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-indigo)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-indigo)',
+		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+	},
+
+	purple: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-purple)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-purple)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-purple)',
+		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+	},
+
+	blue: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-blue)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-blue)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-blue)',
+		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+	},
+
+	neutral: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-neutral)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-neutral)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-neutral)',
+		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+	},
+
+	amber: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-amber)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-amber)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-amber)',
+		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
+	},
+
+	outline: {
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-badge-outline)',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: 'var(--epods--border-radius)',
+		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
+		backgroundColor: 'var(--epods--color-bg-badge-outline)',
+		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
+		textColor: 'var(--epods--color-text-badge-grey)',
+		disabledTextColor: 'var(--epods--color-text-badge-outline-disabled)',
+	},
 	pct: {
 		borderStyle: 'dashed',
 		borderColor: 'var(--epods--color-signal-warning-border)',
@@ -123,41 +193,41 @@ const themes: any = {
 		textColor: 'black',
 		disabledTextColor: 'gray',
 	},
-}
+};
 
 const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: BadgeProps) => {
 	const _borderColor = _disabled
 		? { ...bColor(rest.disabledBorderColor || themes[theme].disabledBorderColor) }
-		: { ...bColor(rest.borderColor || themes[theme].borderColor) }
+		: { ...bColor(rest.borderColor || themes[theme].borderColor) };
 
 	const _color = _disabled
 		? { color: rest.disabledTextColor || themes[theme].disabledTextColor }
-		: { color: rest.textColor || themes[theme].textColor }
+		: { color: rest.textColor || themes[theme].textColor };
 
 	const _background = _disabled
 		? { backgroundColor: rest.disabledBackgroundColor || themes[theme].disabledBackgroundColor }
-		: { backgroundColor: rest.backgroundColor || themes[theme].backgroundColor }
+		: { backgroundColor: rest.backgroundColor || themes[theme].backgroundColor };
 
 	const _borderRadius = {
-		'square': '0px',
-		'rounded': '4px',
+		square: '0px',
+		rounded: '4px',
 		'rounded-sm': '2px',
-		'rounded-lg': '6px'
-	}
+		'rounded-lg': '6px',
+	};
 
-	const _fontSize = size === 'default' ? 'default' : 'compact'
+	const _fontSize = size === 'default' ? 'default' : 'compact';
 	// No mandatory at theme level
 	const _fontSizeFinal = rest.fontSize
 		? 'var(--epods--badge-' + rest.fontSize + '-font-size)'
 		: themes[theme].fontSize
-			? 'var(--epods--badge-' + themes[theme].fontSize + '-font-size)'
-			: 'var(--epods--badge-' + _fontSize + '-font-size)'
+		? 'var(--epods--badge-' + themes[theme].fontSize + '-font-size)'
+		: 'var(--epods--badge-' + _fontSize + '-font-size)';
 	// No mandatory at theme level
 	const _fontWeightFinal = rest.fontWeight
 		? 'var(--epods--font-base-' + rest.fontWeight + ')'
 		: themes[theme].fontWeight
-			? 'var(--epods--font-base-' + themes[theme].fontWeight + ')'
-			: 'var(--epods--font-base-semibold)'
+		? 'var(--epods--font-base-' + themes[theme].fontWeight + ')'
+		: 'var(--epods--font-base-semibold)';
 
 	return {
 		borderStyle: rest.borderStyle || themes[theme].borderStyle,
@@ -168,11 +238,15 @@ const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: Bad
 		..._background,
 		fontSize: _fontSizeFinal,
 		fontFamily: _fontWeightFinal,
-	}
-}
+	};
+};
 
-export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', disabled = false, size: TSize, rest: BadgeProps) => {
-
+export const BadgeStyles = (
+	theme: keyof IBadgeColors | 'default' = 'default',
+	disabled = false,
+	size: TSize,
+	rest: BadgeProps,
+) => {
 	/* const _fontSize = size === 'default' ? 'default' : 'compact'
 	const _fontSizeFinal = rest.fontSize
 		? 'var(--epods--badge-' + rest.fontSize + '-font-size)'
@@ -189,18 +263,11 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', d
 		alignItems: 'center',
 		paddingRight: paddingSize[size],
 		paddingLeft: paddingSize[size],
-		height:
-			size === 'default'
-				? 'var(--epods--badge-default-height)'
-				: 'var(--epods--badge-compact-height)',
+		height: size === 'default' ? 'var(--epods--badge-default-height)' : 'var(--epods--badge-compact-height)',
 		lineHeight:
-			size === 'default'
-				? 'var(--epods--badge-default-line-height)'
-				: 'var(--epods--badge-compact-line-height)',
+			size === 'default' ? 'var(--epods--badge-default-line-height)' : 'var(--epods--badge-compact-line-height)',
 		minWidth:
-			size === 'default'
-				? 'var(--epods--badge-default-min-width)'
-				: 'var(--epods--badge-compact-min-width)',
+			size === 'default' ? 'var(--epods--badge-default-min-width)' : 'var(--epods--badge-compact-min-width)',
 		/* fontSize: _fontSizeFinal,
 		fontFamily: _fontWeightFinal, */
 	};
