@@ -9,17 +9,31 @@ import StatusItem from './Components/StatusItem';
 import Transfer from './Components/Transfer';
 import TransferProposeClass from './Components/TransferProposeClass';
 
+export enum ACTIONS {
+    ALLOCATE,
+    CONFIRM_LEAD_CLASS,
+    REVERT_LEAD_CLASS,
+    REASSIGN_LEAD_CLASS,
+	TRANSFER_MANAGER,
+	TRANSFER_LEAD_CLASS
+};
+
 const PreviousAction = ({
 	action,
 	taskKey,
 	grid,
 	dissenting,
+	actionStatusDetails
 }: {
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
-	dissenting?: boolean;
+	dissenting?: boolean | null;
 	grid?: boolean;
+	actionStatusDetails: any;
 }) => {
+
+	const actionStatus = action && (action in ACTIONS) ? action : 'DEFAULT';
+
 	return action ? (
 		<PreviousActionWrapper>
 			{
@@ -30,8 +44,8 @@ const PreviousAction = ({
 					REASSIGN_LEAD_CLASS: <TransferProposeClass grid={grid} />,
 					TRANSFER_MANAGER: <Transfer />,
 					TRANSFER_LEAD_CLASS: <ChangeLeadClass />,
-					DEFAULT: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} />,
-				} as any)[action || 'DEFAULT'] // TODO: Review typing
+					DEFAULT: <StatusItem dissenting={dissenting} action={action} taskKey={taskKey} actionStatusDetails={actionStatusDetails} />,
+				} as any)[actionStatus] // TODO: Review typing
 			}
 		</PreviousActionWrapper>
 	) : null;

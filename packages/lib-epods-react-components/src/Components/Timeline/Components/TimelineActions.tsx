@@ -21,10 +21,6 @@ function ActionBar({
 	const [selectedMode, setSelectedMode] = React.useState<any>(0);
 	const [selectedSort, setSelectedSort] = React.useState<any>(0);
 
-	const onClickHandle = (_event: MouseEvent, index: number) => {
-		setSelectedMode(index);
-	};
-
 	return (
 		<div className={className}>
 			<ButtonGroup

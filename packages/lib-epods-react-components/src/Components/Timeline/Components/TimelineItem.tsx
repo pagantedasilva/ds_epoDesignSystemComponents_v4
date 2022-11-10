@@ -38,6 +38,7 @@ export default function TimelineItem({
 	dissenting,
 	action,
 	taskKey,
+	actionStatusDetails
 }: TimelineEvent) {
 	const ref = React.createRef<HTMLSpanElement>();
 	const [showMore, setShowMore] = React.useState(false);
@@ -123,7 +124,7 @@ export default function TimelineItem({
 						</Link>
 					)}
 					<BottomContainer isGridItem>
-						<PreviousAction action={action} taskKey={taskKey} grid />
+						<PreviousAction action={action} taskKey={taskKey} dissenting={dissenting} actionStatusDetails={actionStatusDetails} grid />
 						<BottomRight className="ml-s">
 							<EventDate data-qa="timeline-date">{eventDate}</EventDate>
 						</BottomRight>
@@ -157,7 +158,7 @@ export default function TimelineItem({
 					</H4>
 				</TopLeft>
 				<TopRight>
-					<PreviousAction action={action} taskKey={taskKey} />
+					<PreviousAction action={action} taskKey={taskKey} dissenting={dissenting} actionStatusDetails={actionStatusDetails} />
 					<EventDate data-qa="timeline-date" className="ml-s">
 						{eventDate}
 					</EventDate>

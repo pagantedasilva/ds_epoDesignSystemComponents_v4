@@ -19,6 +19,7 @@ export const View = (props: TimelineProps) => {
 		displayMode,
 		expanded,
 		onToggle,
+		actionStatusDetails,
 		timelineTitle = 'Comments and timeline',
 	} = props;
 	const viewed =
@@ -55,6 +56,7 @@ export const View = (props: TimelineProps) => {
 							sort={sortOrderDirection}
 							isCurrentUser={item.isCurrentUser}
 							viewed={viewed}
+							actionStatusDetails={actionStatusDetails}
 						/>
 					))}
 				</TimelineWrapper>

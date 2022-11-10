@@ -41,6 +41,10 @@ interface ISharedOwnProps {
 	 * Title of the timeline 'Comments and timeline' by default
 	 */
 	timelineTitle?: string;
+	/**
+	 * The action status details of the 'Comments and timeline'
+	 */
+	actionStatusDetails: any;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -119,6 +123,7 @@ export interface TimelineEvent {
 	isCurrentUser?: boolean | null | undefined;
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
+	actionStatusDetails: any;
 }
 
 export interface TimelineProps extends TimelineSort {
@@ -130,6 +135,7 @@ export interface TimelineProps extends TimelineSort {
 	displayMode: TimelineMode;
 	accessTime: number;
 	timelineTitle?: string;
+	actionStatusDetails: any;
 }
 
 export interface TimelineActions extends TimelineSort {
