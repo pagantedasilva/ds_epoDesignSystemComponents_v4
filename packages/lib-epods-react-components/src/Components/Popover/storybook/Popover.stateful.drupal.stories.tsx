@@ -23,7 +23,11 @@ export default {
 		popperOptions: { table: { category: 'Control' } },
 		renderAll: { table: { category: 'Control' } },
 		isOpen: { table: { category: 'Control' } },
-		triggerType: { table: { category: 'Content' }, control: { type: 'select', options: ['hover', 'click'] }, defaultValue: "hover" },
+		triggerType: {
+			table: { category: 'Content' },
+			control: { type: 'select', options: ['hover', 'click'] },
+			defaultValue: 'hover',
+		},
 		initialState: { table: { category: 'Control' } },
 		stateReducer: { table: { disable: true } },
 		onMouseEnterDelay: { table: { disable: true } },
@@ -69,8 +73,8 @@ export default {
 			</StatefulPopover>
 		</div>
 	);
-}`
-			}
+}`,
+			},
 		},
 	},
 };
@@ -81,10 +85,11 @@ export const Example = ({
 	dismissOnEsc = true,
 	dismissOnClickOutside = true,
 	ignoreBoundary = true,
-	triggerType = 'hover'
-	...args }: StatefulPopoverProps) => {
+	triggerType = 'hover',
+	...args
+}: StatefulPopoverProps) => {
 	return (
-		<div style={{ height: "70px" }} className="mt-l p-m">
+		<div style={{ height: '70px' }} className="mt-l p-m">
 			<StatefulPopover
 				placement={placement}
 				initialState={initialState}
@@ -101,11 +106,10 @@ export const Example = ({
 							</Button>
 						</div>
 					</>
-				)}>
-				<Button>
-					Stateful popover
-				</Button>
+				)}
+			>
+				<Button>Stateful popover</Button>
 			</StatefulPopover>
 		</div>
 	);
-}
+};

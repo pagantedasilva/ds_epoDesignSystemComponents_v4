@@ -15,6 +15,8 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				size="mini"
 				name="Maierean Florinel"
 				code="1E"
+				nameTooltipPlacement="right"
+				tooltipPlacement="right"
 			/>
 			<RoleIndicator
 				className="mr-s w-auto"
@@ -25,6 +27,8 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				size="mini"
 				name="Maierean Florinel"
 				code="2E"
+				nameTooltipPlacement="right"
+				tooltipPlacement="right"
 			/>
 			<RoleIndicator
 				className="w-auto"
@@ -35,6 +39,8 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				size="mini"
 				name="Maierean Florinel"
 				code="CH"
+				nameTooltipPlacement="right"
+				tooltipPlacement="right"
 			/>
 		</DivisionAllocationWrapper>
 	);
