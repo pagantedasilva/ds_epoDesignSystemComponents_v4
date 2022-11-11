@@ -8,16 +8,21 @@ const StatusItem = ({
 	action,
 	taskKey,
 	dissenting,
-	actionStatusDetails
+	actionStatusDetails,
 }: {
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
 	dissenting?: boolean | null;
-	actionStatusDetails: any
+	actionStatusDetails: any;
 }) => {
 	return (
 		<StatusWrapper>
-			<ActionStatus action={action} taskKey={taskKey} actionStatusDetails={actionStatusDetails} />
+			<ActionStatus
+				className={typeof dissenting === 'boolean' ? 'mr-xs' : ''}
+				action={action}
+				taskKey={taskKey}
+				actionStatusDetails={actionStatusDetails}
+			/>
 			{typeof dissenting === 'boolean' && <ThumbsUpDown data-qa="timeline-dissenting" isUp={!dissenting} />}
 		</StatusWrapper>
 	);

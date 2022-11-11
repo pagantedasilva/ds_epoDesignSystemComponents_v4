@@ -6,11 +6,13 @@ import { MIcon } from '../../../../../Components/Icon';
 const ActionStatus = ({
 	action,
 	taskKey,
-	actionStatusDetails
+	actionStatusDetails,
+	className,
 }: {
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
 	actionStatusDetails: any;
+	className: string;
 }) => {
 	// TODO: Review typing
 	const info: any =
@@ -19,8 +21,10 @@ const ActionStatus = ({
 			: null;
 
 	return info && info.label ? (
-		<ActionStatusWrapper>
-			<span>{info.label}</span>
+		<ActionStatusWrapper className={className}>
+			<span className={info.icon && 'mr-xs'} style={{ fontWeight: 600 }}>
+				{info.label}
+			</span>
 			<MIcon icon={info.icon} color={info.color} size="medium" />
 		</ActionStatusWrapper>
 	) : null;
