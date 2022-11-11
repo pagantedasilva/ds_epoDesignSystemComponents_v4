@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-timeline",
-	"version": "3.0.47",
+	"version": "3.0.48",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
