@@ -123,7 +123,7 @@ export interface TimelineEvent {
 	isCurrentUser?: boolean | null | undefined;
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
-	actionStatusDetails: any;
+	actionStatusDetails?: any;
 }
 
 export interface TimelineProps extends TimelineSort {
