@@ -126,42 +126,69 @@
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
 	--epods--color-bg-badge-grey: var(--epods--color-bluegrey-50);
-	--epods--color-bg-badge-green: var(--epods--color-lightgreen-800);
-	--epods--color-bg-badge-indigo: var(--epods--color-indigo-50);
-	--epods--color-bg-badge-purple: var(--epods--color-deeppurple-50);
-	--epods--color-bg-badge-blue: var(--epods--color-blue-50);
-	--epods--color-bg-badge-neutral: var(--epods--color-bluegrey-200);
-	--epods--color-bg-badge-amber: var(--epods--color-yellow-50);
-	// --epods--color-bg-badge-outline: var(--epods--color-bluegrey-200);
+	--epods--color-bg-badge-green: var(--epods--color-lightgreen-900);
+	--epods--color-bg-badge-blue: var(--epods--color-blue-a-700);
+	--epods--color-bg-badge-lightindigo: var(--epods--color-indigo-50);
+	--epods--color-bg-badge-lightpurple: var(--epods--color-deeppurple-50);
+	--epods--color-bg-badge-lightblue: var(--epods--color-blue-50);
+	--epods--color-bg-badge-lightneutral: var(--epods--color-grey-0);
+	--epods--color-bg-badge-lightamber: var(--epods--color-yellow-50);
+	--epods--color-bg-badge-outline: var(--epods--color-bg-transparent);
 	--epods--color-bg-badge-red-disabled: var(--epods--color-red-100);
 	--epods--color-bg-badge-grey-disabled: var(--epods--color-grey-100);
 	--epods--color-bg-badge-green-disabled: var(--epods--color-lightgreen-100);
+	--epods--color-bg-badge-blue-disabled: var(--epods--color-blue-100);
+	// No disabled state for PWB badges
+	--epods--color-bg-badge-lightindigo-disabled: var(--epods--color-indigo-50);
+	--epods--color-bg-badge-lightpurple-disabled: var(--epods--color-deeppurple-50);
+	--epods--color-bg-badge-lightblue-disabled: var(--epods--color-blue-50);
+	--epods--color-bg-badge-lightneutral-disabled: var(--epods--color-grey-0);
+	--epods--color-bg-badge-lightamber-disabled: var(--epods--color-yellow-50);
+	--epods--color-bg-badge-outline-disabled: var(--epods--color-bg-transparent);
 
 	--epods--color-text-badge-red: var(--epods--color-grey-0);
 	--epods--color-text-badge-grey: var(--epods--color-bluegrey-600);
 	--epods--color-text-badge-green: var(--epods--color-grey-0);
-	--epods--color-text-badge-indigo: var(--epods--color-grey-950);
-	--epods--color-text-badge-purple: var(--epods--color-grey-950);
-	--epods--color-text-badge-blue: var(--epods--color-grey-950);
-	--epods--color-text-badge-neutral: var(--epods--color-grey-950);
-	--epods--color-text-badge-amber: var(--epods--color-grey-950);
+	--epods--color-text-badge-blue: var(--epods--color-grey-0);
+	--epods--color-text-badge-lightindigo: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightpurple: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightblue: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightneutral: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightamber: var(--epods--color-grey-950);
 	--epods--color-text-badge-outline: var(--epods--color-grey-950);
 	--epods--color-text-badge-red-disabled: var(--epods--color-grey-0);
 	--epods--color-text-badge-grey-disabled: var(--epods--color-bluegrey-200);
 	--epods--color-text-badge-green-disabled: var(--epods--color-grey-0);
+	--epods--color-text-badge-blue-disabled: var(--epods--color-grey-0);
+	// No disabled state for PWB badges
+	--epods--color-text-badge-lightindigo-disabled: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightpurple-disabled: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightblue-disabled: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightneutral-disabled: var(--epods--color-grey-950);
+	--epods--color-text-badge-lightamber-disabled: var(--epods--color-grey-950);
+	--epods--color-text-badge-outline-disabled: var(--epods--color-grey-950);
 
 	--epods--color-border-badge-red: var(--epods--color-grey-0);
 	--epods--color-border-badge-grey: var(--epods--color-bluegrey-500);
 	--epods--color-border-badge-green: var(--epods--color-grey-0);
-	--epods--color-border-badge-indigo: var(--epods--color-indigo-700);
-	--epods--color-border-badge-purple: var(--epods--color-deeppurple-700);
-	--epods--color-border-badge-blue: var(--epods--color-blue-700);
-	--epods--color-border-badge-neutral: var(--epods--color-grey-0);
-	--epods--color-border-badge-amber: var(--epods--color-yellow-900);
-	--epods--color-border-badge-outline: var(--epods--color-grey-0);
+	--epods--color-border-badge-blue: var(--epods--color-grey-0);
+	--epods--color-border-badge-lightindigo: var(--epods--color-indigo-700);
+	--epods--color-border-badge-lightpurple: var(--epods--color-deeppurple-700);
+	--epods--color-border-badge-lightblue: var(--epods--color-blue-700);
+	--epods--color-border-badge-lightneutral: var(--epods--color-bluegrey-200);
+	--epods--color-border-badge-lightamber: var(--epods--color-yellow-900);
+	--epods--color-border-badge-outline: var(--epods--color-grey-950);
 	--epods--color-border-badge-red-disabled: var(--epods--color-grey-0);
 	--epods--color-border-badge-grey-disabled: var(--epods--color-bluegrey-100);
 	--epods--color-border-badge-green-disabled: var(--epods--color-grey-0);
+	--epods--color-border-badge-blue-disabled: var(--epods--color-grey-0);
+	// No disabled state for PWB badges
+	--epods--color-border-badge-lightindigo-disabled: var(--epods--color-indigo-700);
+	--epods--color-border-badge-lightpurple-disabled: var(--epods--color-deeppurple-700);
+	--epods--color-border-badge-lightblue-disabled: var(--epods--color-blue-700);
+	--epods--color-border-badge-lightneutral-disabled: var(--epods--color-bluegrey-200);
+	--epods--color-border-badge-lightamber-disabled: var(--epods--color-yellow-900);
+	--epods--color-border-badge-outline-disabled: var(--epods--color-grey-950);
 
 	/* Skeleton colors
 	bad name conventions 
