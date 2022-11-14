@@ -30,12 +30,8 @@ function ActionBar({
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
 						setSelectedMode(selected);
-
-						if (selected === 0) {
-							onChange(LIST);
-						} else {
-							onChange(GRID);
-						}
+						const listOrGrid = selected === 0 ? LIST : GRID;
+						onChange(listOrGrid);
 					}
 				}}
 				selected={selectedMode}

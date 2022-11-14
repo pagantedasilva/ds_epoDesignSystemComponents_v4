@@ -10,7 +10,6 @@ const Transfer = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				// onlyAvatar={grid}
 				clampLine={1}
 				letterBreak
 				size="mini"
@@ -24,7 +23,6 @@ const Transfer = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				// onlyAvatar={grid}
 				clampLine={1}
 				letterBreak
 				size="mini"

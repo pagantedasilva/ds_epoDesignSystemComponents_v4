@@ -85,7 +85,7 @@ const Name = ({
 			let _isTextFitsOnGivenLine = isTextFitsOnGivenLine(
 				slicedString,
 				nodeObj,
-				textAndLength.length == slicedString.length,
+				textAndLength.length === slicedString.length,
 			);
 			if (_isTextFitsOnGivenLine.break) {
 				return _isTextFitsOnGivenLine.isTruncated;
@@ -134,6 +134,7 @@ const Name = ({
 	React.useEffect(() => {
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
+			// eslint-disable-next-line react-hooks/exhaustive-deps
 			intervalID = setInterval(() => {
 				truncateText();
 			}, refreshInterval);

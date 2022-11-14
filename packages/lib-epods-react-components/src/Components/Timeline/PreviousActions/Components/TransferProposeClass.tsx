@@ -11,7 +11,6 @@ const TransferProposeClass = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				// onlyAvatar={grid}
 				clampLine={1}
 				letterBreak
 				size="mini"
@@ -25,7 +24,6 @@ const TransferProposeClass = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				// onlyAvatar={grid}
 				clampLine={1}
 				letterBreak
 				size="mini"
