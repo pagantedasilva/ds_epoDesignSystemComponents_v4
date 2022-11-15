@@ -3,8 +3,6 @@ html body {
 	font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 	font-weight: 400;
-	outline: 2px solid var(--epods--color-border-focus); // default focus style
-	outline-offset: 2px; // default focus offset to avoid content cropping
 }
 
 .h1, .h3 {

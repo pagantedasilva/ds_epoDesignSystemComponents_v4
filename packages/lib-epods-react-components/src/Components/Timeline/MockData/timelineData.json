@@ -1,0 +1,436 @@
+{
+	"entries": [
+		{
+			"id": "61c4e803-6112-63d3-8ac7-fc8d2f85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Completed",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "SEND",
+			"taskKey": "Default"
+		},
+		{
+			"id": "62c4e803-6112-63d3-`ac7-fc8d2f85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Cancelled",
+			"dissenting": null,
+			"isGeneratedBySystem": false,
+			"action": "CANCELLED",
+			"taskKey": "Default"
+		},
+		{
+			"id": "32c4e803-6112-63d3-`ac7-fc8d2r85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Hold",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "HOLD",
+			"taskKey": "Default"
+		},
+		{
+			"id": "12r4e603-6112-63d3-`ac7-fc8d2r85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Back..",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "BACK",
+			"taskKey": "Default"
+		},
+		{
+			"id": "62c4e803-6112-63d3-`ac7-fc8d2f85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Cancelled",
+			"dissenting": true,
+			"isGeneratedBySystem": false,
+			"action": "CANCELLED",
+			"taskKey": "Default"
+		},
+		{
+			"id": "61c4e803-7112-43d3-8ac7-fc8d2f85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Division allocation",
+			"dissenting": true,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb2",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Division allocation",
+			"dissenting": true,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61f6da42-f2bf-4b58-9a1a-9337bd604547",
+			"type": "comment",
+			"author": {
+				"id": "DY51493",
+				"firstName": "Dilek",
+				"lastName": "Rambaud",
+				"role": "CHAIRPERSON"
+			},
+			"creationTime": "2022-08-10T12:45:13.614+0000",
+			"comment": "Confirm lead class",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "CONFIRM_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
+		},
+		{
+			"id": "fdd0e8e234-4bab-4b31-a71b-52f67dabc7c7",
+			"type": "comment",
+			"author": {
+				"id": "EQ50388",
+				"firstName": "Eric",
+				"lastName": "Quertemont",
+				"role": "MANAGER"
+			},
+			"creationTime": "2022-08-16T07:45:17.688+0000",
+			"comment": "Remove class confirmation",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REVERT_LEAD_CLASS",
+			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb3",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Change lead class",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REASSIGN_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb4",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Transfer team manager",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_MANAGER",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb5",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Transfer lead class",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeba",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Allocate division",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abebs",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": true,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61f6da41232-f2bf-4b58-9a1a-9337bd604547",
+			"type": "comment",
+			"author": {
+				"id": "DY51493",
+				"firstName": "Dilek",
+				"lastName": "Rambaud",
+				"role": "CHAIRPERSON"
+			},
+			"creationTime": "2022-08-10T12:45:13.614+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "CONFIRM_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
+		},
+		{
+			"id": "fdd0e8e4-4bab-4b31-a7231b-52f67dabc7c7",
+			"type": "comment",
+			"author": {
+				"id": "EQ50388",
+				"firstName": "Eric",
+				"lastName": "Quertemont",
+				"role": "MANAGER"
+			},
+			"creationTime": "2022-08-16T07:45:17.688+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REVERT_LEAD_CLASS",
+			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abebf",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REASSIGN_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abegb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_MANAGER",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e8asdf03-7222-43d3-8ac7-fc8d2f85abeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7er-fc8d2f85abeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43erd3-8ac7-fc8d2f85abeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "",
+			"dissenting": true,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61f6da42-f2bf-4b58-9a1a-9337bd604asd547",
+			"type": "comment",
+			"author": {
+				"id": "DY51493",
+				"firstName": "Dilek",
+				"lastName": "Rambaud",
+				"role": "CHAIRPERSON"
+			},
+			"creationTime": "2022-08-10T12:45:13.614+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "CONFIRM_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
+		},
+		{
+			"id": "fdd0e8e4-4bab-4b31-a71b-52f67dasdfabc7c7",
+			"type": "comment",
+			"author": {
+				"id": "EQ50388",
+				"firstName": "Eric",
+				"lastName": "Quertemont",
+				"role": "MANAGER"
+			},
+			"creationTime": "2022-08-16T07:45:17.688+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REVERT_LEAD_CLASS",
+			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85jgtabeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "REASSIGN_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85asfbeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_MANAGER",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2asf85abeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
+			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb12",
+			"type": "comment",
+			"author": {
+				"id": "JB50247",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "ALLOCATE",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		}
+	]
+}

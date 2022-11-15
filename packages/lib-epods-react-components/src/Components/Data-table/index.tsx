@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ISmartProps } from './types';
+
 import { Dropdown } from '../Dropdown';
-import { View } from './view';
 import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
 import { PaginatorTemplate } from '../Paginator/types';
 import { useStyletron } from '../../Themes';
+import { ISmartProps } from './types';
+import { View } from './view';
+import { TableWrapper, fixedPaginatorStyles } from './styles';
 
 export { Column, Row, ColumnGroup };
 
@@ -23,6 +25,8 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 		paginator,
 		paginatorTemplate = 'GoToLabel',
 		alwaysShowPaginator,
+		paginatorPosition = 'bottom',
+		fixedPaginator,
 		...rest
 	} = props;
 
@@ -139,7 +143,19 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 	const showPaginator = alwaysShowPaginator || customRows < totalRecords;
 
 	return (
-		<>
+		<TableWrapper>
+			{paginator && !!value?.length && showPaginator && (paginatorPosition === 'top' || paginatorPosition === 'both') && (
+				<Paginator
+					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
+					first={firstPage}
+					page={page}
+					rows={customRows}
+					totalRecords={totalRecords}
+					setCurrentPage={handleChangeCurrentPage}
+					setCustomFirst={setFirstPage}
+					onPageChange={onCustomPageChange}
+				/>
+			)}
 			<View
 				rootref={ref}
 				value={value}
@@ -155,7 +171,7 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 				{props.children}
 				{columnComponents}
 			</View>
-			{paginator && !!value?.length && showPaginator && (
+			{paginator && !!value?.length && showPaginator && (paginatorPosition === 'bottom' || paginatorPosition === 'both') && (
 				<Paginator
 					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
 					first={firstPage}
@@ -165,8 +181,9 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 					setCurrentPage={handleChangeCurrentPage}
 					setCustomFirst={setFirstPage}
 					onPageChange={onCustomPageChange}
+					className={fixedPaginator ? css(fixedPaginatorStyles) : ''}
 				/>
 			)}
-		</>
+		</TableWrapper>
 	);
 });
