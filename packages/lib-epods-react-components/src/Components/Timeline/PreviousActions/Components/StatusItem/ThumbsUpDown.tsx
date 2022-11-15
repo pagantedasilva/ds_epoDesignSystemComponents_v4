@@ -4,24 +4,14 @@ import { styled, StyletronComponent } from 'styletron-react';
 import { ThumbDown } from '../../../../../Icons/ThumbDown';
 import { ThumbUp } from '../../../../../Icons/ThumbUp';
 
-const ThumbsUpDown = ({
-  isUp,
-  dataQa,
-}: {
-  isUp?: boolean;
-  dataQa?: string;
-}) => (
-  <ThumbsUpDownWrapper data-qa={dataQa}>
-    {isUp ? (
-      <ThumbUp color="var(--epods--color-green-800)" />
-    ) : (
-      <ThumbDown color="var(--epods--color-red-900)" />
-    )}
-  </ThumbsUpDownWrapper>
+const ThumbsUpDown = ({ isUp, dataQa }: { isUp?: boolean; dataQa?: string }) => (
+	<>
+		{isUp ? (
+			<ThumbUp data-qa={dataQa} style={{ color: 'var(--epods--color-green-800)' }} />
+		) : (
+			<ThumbDown data-qa={dataQa} style={{ color: 'var(--epods--color-red-900)' }} />
+		)}
+	</>
 );
-
-const ThumbsUpDownWrapper: StyletronComponent<any> = styled('span', {
-  marginLeft: '4px'
-});
 
 export default ThumbsUpDown;

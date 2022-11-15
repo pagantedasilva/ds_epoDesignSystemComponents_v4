@@ -7,6 +7,8 @@ import { Timeline } from '../index';
 import { SortOrder, TimelineMode, TimelineEvent } from '../types';
 import * as orderEvents from '../MockData/timelineData.json';
 import { H3 } from '../../Typography';
+import TaskKeys from './../MockData/ActionStatusLabels'; 
+
 export default {
 	title: 'EPO/Timeline',
 	component: RoleIndicator,
@@ -90,6 +92,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 				onSortOrder={onSortOrder}
 				onDisplayMode={onDisplayMode}
 				onToggle={onToggleTimeline}
+				actionStatusDetails={TaskKeys}
 			/>
 		</div>
 	);

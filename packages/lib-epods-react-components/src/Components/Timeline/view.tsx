@@ -11,7 +11,6 @@ import { TimelineMode, TimelineProps } from './types';
 
 export const View = (props: TimelineProps) => {
 	const {
-		isHistory,
 		events,
 		accessTime,
 		onSortOrder,
@@ -20,14 +19,19 @@ export const View = (props: TimelineProps) => {
 		displayMode,
 		expanded,
 		onToggle,
+		actionStatusDetails,
+		timelineTitle = 'Comments and timeline',
 	} = props;
-	const viewed = new Date(accessTime);
+	const viewed =
+		Object.prototype.toString.call(accessTime) === '[object Date]'
+			? ((accessTime as unknown) as Date)
+			: new Date(accessTime);
 
 	return (
 		<TimelineContainer expanded={expanded ? 1 : 0}>
 			<TimelineHeader>
 				<H3 id="timeline-label" style={{ marginBottom: 'auto', marginTop: 'auto', fontWeight: '600' }}>
-					Comments and timeline
+					{timelineTitle}
 				</H3>
 				{events && <Badge className="mt-auto mb-auto ml-s mr-m">{events.length}</Badge>}
 				<TimelineActions
@@ -39,7 +43,10 @@ export const View = (props: TimelineProps) => {
 					isTimelineExpanded={expanded}
 				/>
 			</TimelineHeader>
-			<FocusManager direction={displayMode === 'list' ? ArrowDirection.UpDown : ArrowDirection.LeftRight}>
+			<FocusManager
+				whitelistSelector={displayMode === 'list' ? 'div' : 'section'}
+				direction={displayMode === 'list' ? ArrowDirection.UpDown : ArrowDirection.LeftRight}
+			>
 				<TimelineWrapper mode={displayMode}>
 					{events.map(item => (
 						<TimelineItem
@@ -47,8 +54,9 @@ export const View = (props: TimelineProps) => {
 							key={item.id}
 							mode={displayMode}
 							sort={sortOrderDirection}
-							status={item.isCurrentUser ? 'secondary' : 'outline'}
+							isCurrentUser={item.isCurrentUser}
 							viewed={viewed}
+							actionStatusDetails={actionStatusDetails}
 						/>
 					))}
 				</TimelineWrapper>
