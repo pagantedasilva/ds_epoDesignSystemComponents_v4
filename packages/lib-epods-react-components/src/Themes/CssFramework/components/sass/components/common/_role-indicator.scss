@@ -1,0 +1,8 @@
+.eporolename {
+    display: none !important;
+}
+@container eporolename (min-width: 45px) {
+    .eporolename {
+        display: block !important;
+    }
+}
