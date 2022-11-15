@@ -87,17 +87,13 @@ const Name = ({
 		}
 		for (let index = textAndLength.length; index > 1; index--) {
 			let slicedString = textAndLength.text.slice(0, index);
-<<<<<<< HEAD
-			let _isTextFitsOnGivenLine = isTextFitsOnGivenLine(slicedString, nodeObj, (textAndLength.length == slicedString.length));
-			//setShowName(slicedString.length >= minLength)
-			getText && getText(slicedString)
-=======
 			let _isTextFitsOnGivenLine = isTextFitsOnGivenLine(
 				slicedString,
 				nodeObj,
 				textAndLength.length === slicedString.length,
 			);
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
+			
+			getText && getText(slicedString)
 			if (_isTextFitsOnGivenLine.break) {
 				return _isTextFitsOnGivenLine.isTruncated;
 			}
@@ -161,13 +157,8 @@ const Name = ({
 	}, [myRef, truncateOnSignal]);
 
 	return (
-<<<<<<< HEAD
 		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', opacity: showName ? '1' : '0', alignItems: 'center' })}>
-			{((truncateOnIntervals || truncateOnSignal) && showName && isTruncated) ?
-				<Tooltip content={isTruncated ? children : undefined} placement="auto" triggerType='hover' ignoreBoundary onMouseEnterDelay={1500}>
-=======
-		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', alignItems: 'center' })}>
-			{(truncateOnIntervals || truncateOnSignal) && isTruncated ? (
+			{((truncateOnIntervals || truncateOnSignal) && showName && isTruncated )? (
 				<Tooltip
 					content={isTruncated ? children : undefined}
 					placement={tooltipPlacement}
@@ -175,7 +166,6 @@ const Name = ({
 					ignoreBoundary
 					onMouseEnterDelay={1500}
 				>
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 					<p
 						{...restNameProps}
 						className={`${className} ${css(
@@ -231,19 +221,13 @@ export const View = (
 		letterBreak,
 		asBadge = false,
 		onlyAvatar,
-<<<<<<< HEAD
-		minLength,
-		...props
-	}: RoleIndicatorProps, ref: any) => {
-
-=======
 		nameTooltipPlacement = 'auto',
 		truncateTooltipPlacement = 'auto',
 		tooltipPlacement = 'auto',
+		minLength,
 	}: RoleIndicatorProps,
 	ref: any,
 ) => {
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 	const [css] = useStyletron();
 	const [resizeSignal, setResizeSignal] = React.useState(false);
 
@@ -281,15 +265,12 @@ export const View = (
 							truncateOnSignal={truncateOnSignal || resizeSignal}
 							size={size}
 							asBadge={asBadge}
-<<<<<<< HEAD
 							minLength={minLength}
 							getText={(t: string) => {
 								//console.log(t)
-							}}>
-=======
+							}}
 							tooltipPlacement={nameTooltipPlacement}
 						>
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 							{name}
 						</Name>
 					)}
@@ -297,9 +278,6 @@ export const View = (
 			)}
 			{!truncateOnResize && (
 				<>
-<<<<<<< HEAD
-					<Tooltip content={code + ": " + name} size={size} placement="auto" triggerType='hover' onMouseEnterDelay={500}>
-=======
 					<LayerTooltip
 						content={
 							<Paragraph size={size} className={'my-xs ' + css({ color: 'inherit !important' })}>
@@ -309,18 +287,11 @@ export const View = (
 						placement={tooltipPlacement}
 						triggerType="hover"
 					>
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 						<div>
 							<Avatar avatarProps={avatarProps} code={code} size={size} outlined={outlined} />
 						</div>
-<<<<<<< HEAD
-					</Tooltip>
-					{
-						!onlyAvatar &&
-=======
 					</LayerTooltip>
 					{!onlyAvatar && (
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 						<Name
 							{...nameProps}
 							truncateOnIntervals={truncateOnIntervals}
@@ -332,15 +303,12 @@ export const View = (
 							truncateOnSignal={truncateOnSignal}
 							size={size}
 							asBadge={asBadge}
-<<<<<<< HEAD
 							minLength={minLength}
 							getText={(t: string) => {
 								//console.log(t)
-							}}>
-=======
+							}}
 							tooltipPlacement={nameTooltipPlacement}
 						>
->>>>>>> 542fd8d56e391f0ad147c9bb0f9d772f2bc4141c
 							{name}
 						</Name>
 					)}

@@ -22,6 +22,8 @@ export type RoleIndicatorProps = {
 	nameTooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	truncateTooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	minLength?: number;
+	getText?: any;
 } & Omit<Omit<React.ComponentProps<'div'>, 'ref'>, 'css'>;
 
 export const RoleIndicator = React.forwardRef(View);
