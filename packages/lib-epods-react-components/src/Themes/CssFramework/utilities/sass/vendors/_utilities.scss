@@ -1085,6 +1085,19 @@
 	margin-left: var(--epods--space-inset-negative-xl) !important;
 }
 
+.p-gutter {
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+.p-gutter-left {
+	padding-left: 12px;
+}
+
+.p-gutter-right {
+	padding-right: 12px;
+}
+
 .p-0 {
 	padding: 0 !important;
 }

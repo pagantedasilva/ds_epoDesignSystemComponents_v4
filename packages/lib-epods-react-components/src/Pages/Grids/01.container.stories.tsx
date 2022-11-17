@@ -152,7 +152,7 @@ export const Container = () => {
 						}
 						{(selected2 == 2 || selected2 == 1) &&
 							<>
-								<div className={`col-xs-3 h-100 `}>
+								<div className={`col-xs-3 d-md-block d-none h-100 `}>
 									<div className={`${!selected3.includes(2) ? "d-none" : ""} mb-l`}>
 										<CardExample />
 									</div>

@@ -77,6 +77,7 @@ export const overrides = (props: any, ref: any) => {
 			props: {
 				'data-epo': `epo-card-${meta.version}`,
 				part: `epo-card-${meta.version}`,
+				className: props.className,
 				ref: ref,
 			},
 		},
