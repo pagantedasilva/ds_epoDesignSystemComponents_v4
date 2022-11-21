@@ -70,8 +70,8 @@ module.exports = {
 		'../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Timeline/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
-
 	],
 	addons: [
 		'@storybook/addon-links',
