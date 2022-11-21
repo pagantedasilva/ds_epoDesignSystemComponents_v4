@@ -65,7 +65,6 @@ export const Themes = ({
 		'lightamber',
 		'outline',
 	];
-	const themesDisabled: BadgeColors[] = ['green', 'red', 'blue', 'grey'];
 	return (
 		<>
 			<div className="d-flex flex-wrap">
@@ -77,20 +76,6 @@ export const Themes = ({
 						</Badge>
 					</div>
 				))}
-			</div>
-
-			<div className="d-flex flex-column">
-				<h2>Disabled</h2>
-				<div className="d-flex flex-wrap">
-					{themesDisabled.map(theme => (
-						<div key={theme}>
-							<p className="mt-s mb-s">{theme}</p>
-							<Badge className="mr-l  mb-m" size={size} theme={theme} disabled={true} {...args}>
-								{children}
-							</Badge>
-						</div>
-					))}
-				</div>
 			</div>
 		</>
 	);
