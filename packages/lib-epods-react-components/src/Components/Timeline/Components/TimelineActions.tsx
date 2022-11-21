@@ -18,8 +18,11 @@ function ActionBar({
 	sortOrderDirection,
 	isTimelineExpanded,
 }: TimelineActions) {
-	const [selectedMode, setSelectedMode] = React.useState<any>(0);
-	const [selectedSort, setSelectedSort] = React.useState<any>(0);
+	const defaultModeOption = mode === GRID ? 1 : 0;
+	const defaultSortOption = sortOrderDirection === 'desc' ? 0 : 1;
+
+	const [selectedMode, setSelectedMode] = React.useState<number>(defaultModeOption);
+	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
 
 	return (
 		<div className={className}>
@@ -29,9 +32,10 @@ function ActionBar({
 				onClick={(_, selected) => {
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
+						const selectedOption = selected === 0 ? LIST : GRID;
+						
+						onChange(selectedOption);
 						setSelectedMode(selected);
-						const listOrGrid = selected === 0 ? LIST : GRID;
-						onChange(listOrGrid);
 					}
 				}}
 				selected={selectedMode}
@@ -76,7 +80,7 @@ function ActionBar({
 					aria-label="Sort Ascending"
 					data-qa="sort-asc"
 					tooltip={{
-						content: 'Sort Ascending',
+						content: 'Oldest first',
 						placement: 'bottom',
 					}}
 				></TButton>
@@ -86,7 +90,7 @@ function ActionBar({
 					data-qa="sort-desc"
 					aria-label="Sort Descending"
 					tooltip={{
-						content: 'Sort Descending',
+						content: 'Most recent first',
 						placement: 'bottom',
 					}}
 				></TButton>
