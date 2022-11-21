@@ -97,6 +97,10 @@
 	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
 }
 
+.shadow-border {
+	box-shadow: 0 0 1px 1px lightgrey inset !important;
+}
+
 .shadow-none {
 	box-shadow: none !important;
 }
@@ -1079,6 +1083,19 @@
 
 .ml-n-xl {
 	margin-left: var(--epods--space-inset-negative-xl) !important;
+}
+
+.p-gutter {
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+.p-gutter-left {
+	padding-left: 12px;
+}
+
+.p-gutter-right {
+	padding-right: 12px;
 }
 
 .p-0 {

@@ -126,6 +126,30 @@ export const Disabled = (args: IPropTypes) => {
 	);
 };
 
+export const RangePlaceholder = (args: IPropTypes) => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	return (
+		<div>
+			<FormControl label={'label'} caption={() => 'caption'}>
+				<_Datepicker
+					{...args}
+					range
+					overrides={{
+						Input: {
+							props: {
+								placeholder: "dd.mm.yyyy"
+							}
+						}
+					}}
+					value={value}
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				/>
+			</FormControl>
+		</div>
+	);
+};
+
 export const Error = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
 	const ref = React.useRef();
