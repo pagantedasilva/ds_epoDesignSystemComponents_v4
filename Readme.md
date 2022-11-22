@@ -43,7 +43,7 @@ It´s highly recommended to also install following plugins in your VS Code:
 
 ### NodeJs Version
 
-Make sure you have NodeJs version v12 or v14 installed.
+Make sure you have NodeJs version minimum v14.21.1 (older versions are not supported as they are not considered secured)
 
 ### Install the app
 
@@ -64,6 +64,14 @@ Initial step:
   
 Development: 
 * Run _npm run lib-react-ui:storybook_
+
+### Deploying storybook on drupal
+* Get the code from https://git.epo.org/web/ds_epoDesignSystemDrupal
+* Go to DsRepo/sites folder
+* Change the CSS from preview.js and manager.js from serve to build (meaning to uncomment and comment the appropriate one)
+* Run the storybook command on your local machine depending on your target branch
+* Copy storybook-v3 folder + logo + upload.php
+* Login in CI, https://ci.internal.epo.org/master01/job/DesignSystem/job/Drupal/
 
 ## Testing
 

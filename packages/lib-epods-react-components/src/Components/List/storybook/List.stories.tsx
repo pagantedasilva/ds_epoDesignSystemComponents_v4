@@ -1,9 +1,15 @@
 import * as React from 'react';
 
 import { StatefulMenu } from 'baseui/menu';
-import { List } from '../';
+import { useStyletron } from 'styletron-react';
+import { List } from '../index';
+import { Button } from '../../Button';
+import { Badge } from '../../Badge';
+import { TreeView, TreeItem, LabelArrow, Label, LabelActions, LabelContainer } from '../../Treeview';
+import { flattenTree } from '../../Treeview/TreeView/utils';
 import { TItem } from '../types';
 import { MIcon } from '../../Icon';
+import { size } from 'lodash';
 
 export default {
 	title: 'Information/List',
@@ -293,5 +299,118 @@ export const ListWithCustomLabels = () => {
 				)
 			}
 		</div>}
+	/>)
+}
+
+const folder = {
+	name: '',
+	children: [
+		{
+			name: 'Fruits',
+			extra: 'extra',
+			children: [
+				{ name: 'Avocados', id: 'Avocados' },
+				{ name: 'Bananas' },
+				{ name: 'Berries' },
+				{ name: 'Oranges' },
+				{ name: 'Pears' },
+			],
+		},
+		{
+			name: 'Drinks',
+			children: [
+				{ name: 'Apple Juice' },
+				{ name: 'Chocolate' },
+				{ name: 'Coffee' },
+				{
+					name: 'Tea',
+					children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
+				},
+			],
+		},
+		{
+			name: 'Vegetables',
+			children: [
+				{ name: 'Beets' },
+				{ name: 'Carrots' },
+				{ name: 'Celery' },
+				{ name: 'Lettuce' },
+				{ name: 'Onions' },
+			],
+		},
+	],
+};
+
+const data = flattenTree(folder);
+
+export const ListWithCustomComponents = () => {
+	const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+	const [text, setText] = React.useState('');
+
+	return (<List
+		isCustom
+		styleListContainer={{
+			width: '350px',
+			height: 'fit-content',
+			backgroundColor: 'var(--epods--color-bg)',
+		}}
+		items={[{
+			label: 'L1: Element 1',
+			subList: [{
+				label: 'L2: Element 1',
+				subList: [
+					{ label: 'L3: Element 1', }
+				]
+			}],
+		}]}
+		customItem={(item: any) => (
+			<>
+				<div className="qb-autosuggestion-submenu">
+					<div className="qb-concept-tree__wrapper">
+						<TreeView
+							data={data}
+							multiSelect
+							propagateSelect
+							propagateSelectUpwards
+							togglableSelect
+							className="basic"
+							aria-label="basic example tree"
+							onSelect={({ treeState, element, isSelected, ...rest }) => {
+								isSelected && setText(element.name);
+							}}
+							nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
+								<TreeItem {...getNodeProps()}>
+									<LabelContainer>
+										<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+										<Label>{element.name}</Label>
+										<LabelActions>
+											100{' '}
+											<Badge className="ml-s" theme="green">
+												1
+											</Badge>
+										</LabelActions>
+									</LabelContainer>
+								</TreeItem>
+							)}
+						/>
+					</div>
+					<div className="qb-autosuggestion-menu__footer">
+						<div className="concept-popup__action">
+							<Button theme="secondary" size="compact" >
+								Replace
+							</Button>
+							<Button type="button" size="compact" >
+								Add
+							</Button>
+						</div>
+					</div>
+				</div>
+				{
+					hasListSubItems(item) && (
+						<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+					)
+				}</>
+		)
+		}
 	/>)
 }

@@ -2,7 +2,7 @@ import React from 'react';
 import { Badge, BadgeProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { argTypes } from './config/argTypes'
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Drupal/Information/Badge',
@@ -20,10 +20,21 @@ export default {
 		},
 	},
 };
-export const PlaygroundLite = ({ children = <><b>Badge - </b>123</>, theme, disabled, size, ...args }: BadgeProps) => {
+export const PlaygroundLite = ({
+	children = (
+		<>
+			<b>Badge - </b>123
+		</>
+	),
+	theme,
+	size,
+	...args
+}: BadgeProps) => {
 	return (
 		<div className="p-m">
-			<Badge theme={theme} disabled={disabled} size={size} {...args}>{children}</Badge>
+			<Badge theme={theme} disabled={false} size={size} {...args}>
+				{children}
+			</Badge>
 		</div>
 	);
 };

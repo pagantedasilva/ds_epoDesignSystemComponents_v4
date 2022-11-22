@@ -9,10 +9,9 @@ import { STYLES, itemStyles, SidebarSizes } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
-import { borderColor, borderWidth, CloseIconComponent } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
-import { props } from 'cypress/types/bluebird';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) => React.cloneElement(child, { ...prop })
 
@@ -155,8 +154,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	asOverlay = false,
 	onChange,
 	size = "default",
-	fixable,
-	resizable,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -198,11 +195,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	const onMouseLeave = (event: any) => {
 		if (!isContentPushed) {
-			if (!fixable) {
-				setIsCollapsed(true);
-				setIsHoverActive(false);
-				onChange && onChange({ isCollapsed: true, ...event })
-			}
+			setIsCollapsed(true);
+			setIsHoverActive(false);
+			onChange && onChange({ isCollapsed: true, ...event })
 		}
 	};
 
@@ -257,7 +252,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
 	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
 	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
-	const _resizable = resizable ? " resizable-x " : " "
 
 	return (
 		<SidebarContext.Provider
@@ -268,7 +262,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div data-epo={cssVersion} className={parentClassName}>
 					<div
-						className={_resizable +
+						className={" resiza-ble-x " +
 							css({
 								...STYLES.CONTAINER,
 								width: isCollapsed ? 'auto' : widthExpanded,
@@ -285,7 +279,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						{...restWithoutClassName}
 					>
 						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
-							<div ref={collapseButton} className={css({ ...STYLES.COLLAPSE_BUTTON_CONTAINER, borderBottom: "1px solid var(--epods--color-border-light) !important" })}>
+							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
 									asOverlay={asOverlay}
 									isContentPushed={isContentPushed}
@@ -305,21 +299,12 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								</SidebarItem>
 							</div>
 						)}
-						{asOverlay && fixable && !isCollapsed && (
-							<div className={css({ display: 'flex' })}>
-								<CloseIconComponent style={{ marginTop: '4px', marginBottom: '4px', marginRight: '4px', marginLeft: 'auto' }} onClick={(event: any) => {
-									setIsCollapsed(true);
-									setIsHoverActive(false);
-									onChange && onChange({ isCollapsed: true, ...event })
-								}}></CloseIconComponent>
-							</div>
-						)}
 						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{renderChildrenWithProps(children, { size })}
 						</div>
 						<div className={css(STYLES.LAST_GROUP)}>
 							{renderChildrenWithProps(bottomGroup, { size })}
 							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
-								<div ref={collapseButton} className={css({ ...STYLES.COLLAPSE_BUTTON_CONTAINER, borderTop: "1px solid var(--epods--color-border-light) !important" })}>
+								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 									<SidebarItem
 										asOverlay={asOverlay}
 										isContentPushed={isContentPushed}

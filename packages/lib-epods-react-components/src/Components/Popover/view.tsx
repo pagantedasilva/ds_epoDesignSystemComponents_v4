@@ -20,6 +20,7 @@ export const _UncontrolledPopover = (props: Omit<IDummyProps, 'isOpen'> & { onCh
                 isOpen={_isOpen}
                 ref={ref}
                 showArrow={showArrow}
+                triggerType={triggerType}
                 onClickOutside={() => {
                     props.onChange && props.onChange(false)
                     setIsOpen(false)

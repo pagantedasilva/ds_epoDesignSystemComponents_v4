@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 import { useStyletron } from 'baseui';
 import { Button } from '../Button';
+import { SplitButton } from '../Split-button';
 import { STYLES } from './styles';
 import { IDummyProps, TPinMode } from './types';
-import { borderColor, borderWidth, CloseIconComponent } from '../../Utilities/utils/Theming';
-import { EpoIcon } from '../Icon';
 
 const hasContainerSizes = (sizes: string[] | undefined) =>
   Array.isArray(sizes) && sizes.length === 3;
@@ -153,7 +152,7 @@ export const Aside: React.FC<IDummyProps> = ({
                     onClick={() => {
                       setIsPinned(!isPinned);
                     }}
-                    startEnhancer={<EpoIcon icon='pin'/>} 
+                    iconBefore="pin"
                   />
                 )}
                 {closeable && (
@@ -171,13 +170,6 @@ export const Aside: React.FC<IDummyProps> = ({
                     theme="toggle-phantom"
                     iconBefore="close"
                   />
-
-                  // <CloseIconComponent
-									// 		style={{ marginTop: '4px', marginBottom: '4px', marginRight: '4px', marginLeft: 'auto' }}
-									// 		onClick={(event: any) => {
-									// 			setIsOpen(true);
-									// 		  onChange && onChange({ isOpen: true, ...event });
-									// 		}} />
                 )}
               </div>
             </div>
