@@ -141,6 +141,7 @@ export const decorators = [
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
 							<div
+								id="epods-openinnew-indicator"
 								style={{
 									position: 'absolute',
 									top: '126px',
@@ -172,6 +173,7 @@ export const decorators = [
 								></Button>
 							</div>
 							<div
+								id="epods-version-indicator"
 								style={{
 									position: 'absolute',
 									top: '80px',

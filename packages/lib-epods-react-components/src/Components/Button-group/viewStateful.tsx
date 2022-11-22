@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatefulButtonGroup } from 'baseui/button-group';
+import { StatefulButtonGroup, StatefulButtonGroupProps } from 'baseui/button-group';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { useStyletron } from '../../Themes';
@@ -8,7 +8,8 @@ import { mergeOverrides } from 'baseui';
 import * as meta from '../../meta-data.json';
 import { ToolbarButton } from './view';
 
-export const StatefulView = (props: IDummyProps) => {
+export const StatefulView = (props: IDummyProps &
+	Omit<Omit<StatefulButtonGroupProps, 'kind'>, 'children'>) => {
 	const { children, overrides, disableKeyboardSupport, initialState, ...rest } = props;
 	const [css] = useStyletron();
 	let shape;
@@ -33,7 +34,7 @@ export const StatefulView = (props: IDummyProps) => {
 						shape = item.props.shape || props.shape || 'last';
 					}
 				}
-				
+
 				return (
 					<ToolbarButton
 						item={item}
@@ -44,7 +45,7 @@ export const StatefulView = (props: IDummyProps) => {
 						size={props.size}
 						tabIndex="0" // TODO - ask Joao
 						buttongroupShape={shape}
-						className={ `${item?.props?.className} ${css({ ...buttonClassName  })}` }
+						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
 						disableKeyboardSupport={disableKeyboardSupport}
 					/>
 				);
