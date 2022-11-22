@@ -5,7 +5,6 @@ export default styled('div', {
 	display: 'flex',
 	position: 'sticky',
 	top: 0,
-	zIndex: 100,
 	padding: '19px 16px 19px 16px',
 
 	'& > h2.label & > h3.label': {

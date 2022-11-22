@@ -6,6 +6,14 @@ export interface ISharedOwnProps {
 	 * Defines if the corporate EPO logo should be shown
 	 */
 	epoLogo?: boolean;
+		/**
+	* Defines logo source path
+	*/
+	epoLogoSrcPath?: string;
+	/**
+	 * Defines logo target URL
+	 */
+	epoLogoTargetUrl?: string;
 	/**
 	 * Defines the onClick event for EPO logo
 	 */
