@@ -21,8 +21,9 @@ export const TimelineItemWrapper: StyletronComponent<any> = styled('div', {
 
 export const TimelineItemGridWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
+	flexGrow: 1,
 	flexDirection: 'column',
-	height: '100%',
+	height: '100%'
 });
 
 export const TopContainer: StyletronComponent<any> = styled('div', {
