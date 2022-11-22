@@ -121,9 +121,12 @@ import { Timelapse } from './Timelapse'
 import { TimeToLeave } from './TimeToLeave'
 import { TimeIndicatorLimit } from './TimeIndicatorLimit'
 import { Time } from './Time'
+import { ThumbsUpDownOutline } from './ThumbsUpDownOutline'
 import { ThumbsUpDown } from './ThumbsUpDown'
 import { ThumbnailsView } from './ThumbnailsView'
+import { ThumbUpOutline } from './ThumbUpOutline'
 import { ThumbUp } from './ThumbUp'
+import { ThumbDownOutline } from './ThumbDownOutline'
 import { ThumbDown } from './ThumbDown'
 import { Theaters } from './Theaters'
 import { Texture } from './Texture'
@@ -1225,6 +1228,7 @@ import { Audiotrack } from './Audiotrack'
 import { Attachment } from './Attachment'
 import { AttachMoney } from './AttachMoney'
 import { AttachFile } from './AttachFile'
+import { Asterisk } from './Asterisk'
 import { AssistantPhoto } from './AssistantPhoto'
 import { Assistant } from './Assistant'
 import { AssignmentTurnedIn } from './AssignmentTurnedIn'
@@ -1462,9 +1466,12 @@ export const data = [
 { data: { title: 'TimeToLeave', text: 'TimeToLeave', tag: <TimeToLeave />, description: 'import { TimeToLeave } from "@epo/epods-react-components/lib/Icons/TimeToLeave"', }, },
 { data: { title: 'TimeIndicatorLimit', text: 'TimeIndicatorLimit', tag: <TimeIndicatorLimit />, description: 'import { TimeIndicatorLimit } from "@epo/epods-react-components/lib/Icons/TimeIndicatorLimit"', }, },
 { data: { title: 'Time', text: 'Time', tag: <Time />, description: 'import { Time } from "@epo/epods-react-components/lib/Icons/Time"', }, },
+{ data: { title: 'ThumbsUpDownOutline', text: 'ThumbsUpDownOutline', tag: <ThumbsUpDownOutline />, description: 'import { ThumbsUpDownOutline } from "@epo/epods-react-components/lib/Icons/ThumbsUpDownOutline"', }, },
 { data: { title: 'ThumbsUpDown', text: 'ThumbsUpDown', tag: <ThumbsUpDown />, description: 'import { ThumbsUpDown } from "@epo/epods-react-components/lib/Icons/ThumbsUpDown"', }, },
 { data: { title: 'ThumbnailsView', text: 'ThumbnailsView', tag: <ThumbnailsView />, description: 'import { ThumbnailsView } from "@epo/epods-react-components/lib/Icons/ThumbnailsView"', }, },
+{ data: { title: 'ThumbUpOutline', text: 'ThumbUpOutline', tag: <ThumbUpOutline />, description: 'import { ThumbUpOutline } from "@epo/epods-react-components/lib/Icons/ThumbUpOutline"', }, },
 { data: { title: 'ThumbUp', text: 'ThumbUp', tag: <ThumbUp />, description: 'import { ThumbUp } from "@epo/epods-react-components/lib/Icons/ThumbUp"', }, },
+{ data: { title: 'ThumbDownOutline', text: 'ThumbDownOutline', tag: <ThumbDownOutline />, description: 'import { ThumbDownOutline } from "@epo/epods-react-components/lib/Icons/ThumbDownOutline"', }, },
 { data: { title: 'ThumbDown', text: 'ThumbDown', tag: <ThumbDown />, description: 'import { ThumbDown } from "@epo/epods-react-components/lib/Icons/ThumbDown"', }, },
 { data: { title: 'Theaters', text: 'Theaters', tag: <Theaters />, description: 'import { Theaters } from "@epo/epods-react-components/lib/Icons/Theaters"', }, },
 { data: { title: 'Texture', text: 'Texture', tag: <Texture />, description: 'import { Texture } from "@epo/epods-react-components/lib/Icons/Texture"', }, },
@@ -2566,6 +2573,7 @@ export const data = [
 { data: { title: 'Attachment', text: 'Attachment', tag: <Attachment />, description: 'import { Attachment } from "@epo/epods-react-components/lib/Icons/Attachment"', }, },
 { data: { title: 'AttachMoney', text: 'AttachMoney', tag: <AttachMoney />, description: 'import { AttachMoney } from "@epo/epods-react-components/lib/Icons/AttachMoney"', }, },
 { data: { title: 'AttachFile', text: 'AttachFile', tag: <AttachFile />, description: 'import { AttachFile } from "@epo/epods-react-components/lib/Icons/AttachFile"', }, },
+{ data: { title: 'Asterisk', text: 'Asterisk', tag: <Asterisk />, description: 'import { Asterisk } from "@epo/epods-react-components/lib/Icons/Asterisk"', }, },
 { data: { title: 'AssistantPhoto', text: 'AssistantPhoto', tag: <AssistantPhoto />, description: 'import { AssistantPhoto } from "@epo/epods-react-components/lib/Icons/AssistantPhoto"', }, },
 { data: { title: 'Assistant', text: 'Assistant', tag: <Assistant />, description: 'import { Assistant } from "@epo/epods-react-components/lib/Icons/Assistant"', }, },
 { data: { title: 'AssignmentTurnedIn', text: 'AssignmentTurnedIn', tag: <AssignmentTurnedIn />, description: 'import { AssignmentTurnedIn } from "@epo/epods-react-components/lib/Icons/AssignmentTurnedIn"', }, },
