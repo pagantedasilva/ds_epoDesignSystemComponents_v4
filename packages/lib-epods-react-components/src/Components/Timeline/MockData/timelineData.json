@@ -305,6 +305,22 @@
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
+			"id": "61c0e8asdf03-7222-43a3-8ac7-fc8d1f85abeb",
+			"type": "comment",
+			"author": {
+				"id": "JB50217",
+				"firstName": "Jean-François",
+				"lastName": "Bourhis",
+				"role": "SECOND_EXAMINER"
+			},
+			"creationTime": "2022-08-01T06:47:55.408+0000",
+			"comment": "Lorem Ipsum",
+			"dissenting": false,
+			"isGeneratedBySystem": false,
+			"action": "TRANSFER_LEAD_CLASS",
+			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+		},
+		{
 			"id": "61c0e803-7222-43d3-8ac7er-fc8d2f85abeb",
 			"type": "comment",
 			"author": {

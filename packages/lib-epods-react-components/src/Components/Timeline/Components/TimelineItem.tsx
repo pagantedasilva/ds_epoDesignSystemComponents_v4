@@ -106,38 +106,34 @@ export default function TimelineItem({
 		>
 			<TimelineItemGridWrapper>
 				{note ? (
-					<>
-						<Comment ref={ref} ellipsis={showMore} gridItem={true} className={css({ flexGrow: 1 })}>
-							{CheckIfNoteIsNull(note)}
-						</Comment>
-					</>
+					<Comment ref={ref} ellipsis={showMore} gridItem={true}>
+						{CheckIfNoteIsNull(note)}
+					</Comment>
 				) : (
 					<NoComments>- No Comments -</NoComments>
 				)}
-				<div>
-					{showLink && (
-						<Link
-							as="button"
-							data-qa="show-more"
-							className="w-fit-content mt-s mb-s"
-							onClick={() => setShowMore(!showMore)}
-						>
-							{showMore ? 'Show more' : 'Show less'}
-						</Link>
-					)}
-					<BottomContainer isGridItem>
-						<PreviousAction
-							action={action}
-							taskKey={taskKey}
-							dissenting={dissenting}
-							actionStatusDetails={actionStatusDetails}
-							grid
-						/>
-						<BottomRight className="ml-s">
-							<EventDate data-qa="timeline-date">{eventDate}</EventDate>
-						</BottomRight>
-					</BottomContainer>
-				</div>
+				{showLink && (
+					<Link
+						as="button"
+						data-qa="show-more"
+						className="w-fitcontent mt-s mb-s"
+						onClick={() => setShowMore(!showMore)}
+					>
+						{showMore ? 'Show more' : 'Show less'}
+					</Link>
+				)}
+				<BottomContainer isGridItem>
+					<PreviousAction
+						action={action}
+						taskKey={taskKey}
+						dissenting={dissenting}
+						actionStatusDetails={actionStatusDetails}
+						grid
+					/>
+					<BottomRight className="ml-s">
+						<EventDate data-qa="timeline-date">{eventDate}</EventDate>
+					</BottomRight>
+				</BottomContainer>
 			</TimelineItemGridWrapper>
 		</Card>
 	) : (
