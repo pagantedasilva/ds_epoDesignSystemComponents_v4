@@ -32,6 +32,7 @@ import { WbAuto } from './WbAuto'
 import { WatchLater } from './WatchLater'
 import { Watch } from './Watch'
 import { WarningOutline } from './WarningOutline'
+import { WarningApplication } from './WarningApplication'
 import { WarningAmber } from './WarningAmber'
 import { Warning } from './Warning'
 import { Wallpaper } from './Wallpaper'
@@ -79,6 +80,7 @@ import { UserTray } from './UserTray'
 import { UserSubscribed } from './UserSubscribed'
 import { Usb } from './Usb'
 import { Update } from './Update'
+import { UnitaryPatternRegister } from './UnitaryPatternRegister'
 import { UnfoldMore } from './UnfoldMore'
 import { UnfoldLess } from './UnfoldLess'
 import { Undo } from './Undo'
@@ -87,6 +89,8 @@ import { Tv } from './Tv'
 import { TurnedInNot } from './TurnedInNot'
 import { TurnedIn } from './TurnedIn'
 import { Tune } from './Tune'
+import { TriangleToolbar } from './TriangleToolbar'
+import { TriangleDropdown } from './TriangleDropdown'
 import { TrendingUp } from './TrendingUp'
 import { TrendingFlat } from './TrendingFlat'
 import { TrendingDown } from './TrendingDown'
@@ -99,6 +103,10 @@ import { Traffic } from './Traffic'
 import { TrackChanges } from './TrackChanges'
 import { Toys } from './Toys'
 import { TouchApp } from './TouchApp'
+import { ToolbarPositionTop } from './ToolbarPositionTop'
+import { ToolbarPositionRight } from './ToolbarPositionRight'
+import { ToolbarPositionLeft } from './ToolbarPositionLeft'
+import { ToolbarPositionBottom } from './ToolbarPositionBottom'
 import { Tonality } from './Tonality'
 import { Toll } from './Toll'
 import { Today } from './Today'
@@ -113,9 +121,12 @@ import { Timelapse } from './Timelapse'
 import { TimeToLeave } from './TimeToLeave'
 import { TimeIndicatorLimit } from './TimeIndicatorLimit'
 import { Time } from './Time'
+import { ThumbsUpDownOutline } from './ThumbsUpDownOutline'
 import { ThumbsUpDown } from './ThumbsUpDown'
 import { ThumbnailsView } from './ThumbnailsView'
+import { ThumbUpOutline } from './ThumbUpOutline'
 import { ThumbUp } from './ThumbUp'
+import { ThumbDownOutline } from './ThumbDownOutline'
 import { ThumbDown } from './ThumbDown'
 import { Theaters } from './Theaters'
 import { Texture } from './Texture'
@@ -124,13 +135,17 @@ import { TextTool } from './TextTool'
 import { TextSnippet } from './TextSnippet'
 import { TextFormat } from './TextFormat'
 import { TextFields } from './TextFields'
+import { TextCategoriser } from './TextCategoriser'
 import { TextBoxPlus } from './TextBoxPlus'
+import { Text } from './Text'
 import { Terrain } from './Terrain'
+import { Terminal } from './Terminal'
 import { TeamTasks } from './TeamTasks'
 import { TeamManagerFil } from './TeamManagerFil'
 import { TeamManager } from './TeamManager'
 import { TeamGroupFilled } from './TeamGroupFilled'
 import { TeamGroup } from './TeamGroup'
+import { TaskUntilDate } from './TaskUntilDate'
 import { TapAndPlay } from './TapAndPlay'
 import { TagOultine } from './TagOultine'
 import { TagFaces } from './TagFaces'
@@ -148,11 +163,13 @@ import { Sync } from './Sync'
 import { SwitchVideo } from './SwitchVideo'
 import { SwitchCamera } from './SwitchCamera'
 import { SwitchAccount } from './SwitchAccount'
+import { SwitchAccessShortcuts } from './SwitchAccessShortcuts'
 import { SwapVerticalCircle } from './SwapVerticalCircle'
 import { SwapVert } from './SwapVert'
 import { SwapHoriz } from './SwapHoriz'
 import { SwapCalls } from './SwapCalls'
 import { SurroundSound } from './SurroundSound'
+import { SupportAgent } from './SupportAgent'
 import { SupervisorAccount } from './SupervisorAccount'
 import { SupervisedUserCircle } from './SupervisedUserCircle'
 import { Subway } from './Subway'
@@ -170,6 +187,7 @@ import { StoreMallDirectory } from './StoreMallDirectory'
 import { Store } from './Store'
 import { Storage } from './Storage'
 import { StopScreenShare } from './StopScreenShare'
+import { StopCercle } from './StopCercle'
 import { Stop } from './Stop'
 import { StickyNote } from './StickyNote'
 import { StayPrimaryPortrait } from './StayPrimaryPortrait'
@@ -182,6 +200,7 @@ import { StarBorder } from './StarBorder'
 import { Star } from './Star'
 import { StandardClauses } from './StandardClauses'
 import { StackedNoti } from './StackedNoti'
+import { StackedBarChartHorizontal } from './StackedBarChartHorizontal'
 import { SportsBasketball } from './SportsBasketball'
 import { Spellcheck } from './Spellcheck'
 import { Speed } from './Speed'
@@ -193,6 +212,7 @@ import { Speaker } from './Speaker'
 import { SpaceBar } from './SpaceBar'
 import { Spa } from './Spa'
 import { SortingNone } from './SortingNone'
+import { SortDown } from './SortDown'
 import { SortByAlpha } from './SortByAlpha'
 import { Sort } from './Sort'
 import { SofaOutline } from './SofaOutline'
@@ -218,6 +238,8 @@ import { SignalCellularNull } from './SignalCellularNull'
 import { SignalCellularNoSim } from './SignalCellularNoSim'
 import { SignalCellularConnectedNoInternetDBar } from './SignalCellularConnectedNoInternetDBar'
 import { SignalCellularDBar } from './SignalCellularDBar'
+import { SignOut } from './SignOut'
+import { SignIn } from './SignIn'
 import { Shuffle } from './Shuffle'
 import { ShowChart } from './ShowChart'
 import { ShowAnnotations } from './ShowAnnotations'
@@ -257,6 +279,7 @@ import { SentimentDissatisfied } from './SentimentDissatisfied'
 import { Send } from './Send'
 import { SelectAll } from './SelectAll'
 import { Security } from './Security'
+import { SearchPhase } from './SearchPhase'
 import { SearchConcept } from './SearchConcept'
 import { Search } from './Search'
 import { SdStorage } from './SdStorage'
@@ -266,7 +289,9 @@ import { ScreenRotation } from './ScreenRotation'
 import { ScreenLockRotation } from './ScreenLockRotation'
 import { ScreenLockPortrait } from './ScreenLockPortrait'
 import { ScreenLockLandscape } from './ScreenLockLandscape'
+import { Science } from './Science'
 import { School } from './School'
+import { Scheme } from './Scheme'
 import { Schedule } from './Schedule'
 import { Scanner } from './Scanner'
 import { Save } from './Save'
@@ -288,7 +313,12 @@ import { RestorePage } from './RestorePage'
 import { Restore } from './Restore'
 import { RestaurantMenu } from './RestaurantMenu'
 import { Restaurant } from './Restaurant'
+import { RestartAlt } from './RestartAlt'
 import { ResizeBottomRight } from './ResizeBottomRight'
+import { Reset } from './Reset'
+import { ResearchA } from './ResearchA'
+import { Research } from './Research'
+import { ReportsStatistics } from './ReportsStatistics'
 import { ReportProblem } from './ReportProblem'
 import { Report } from './Report'
 import { ReplyAll } from './ReplyAll'
@@ -311,6 +341,7 @@ import { Refresh } from './Refresh'
 import { Redo } from './Redo'
 import { Redeem } from './Redeem'
 import { RecordVoiceOver } from './RecordVoiceOver'
+import { Record } from './Record'
 import { RecentActors } from './RecentActors'
 import { Receipt } from './Receipt'
 import { RateReview } from './RateReview'
@@ -331,6 +362,7 @@ import { PriorArt } from './PriorArt'
 import { Print } from './Print'
 import { PresentToAll } from './PresentToAll'
 import { PregnantWoman } from './PregnantWoman'
+import { PreSearch } from './PreSearch'
 import { PowerpointDoc } from './PowerpointDoc'
 import { PowerSettingsNew } from './PowerSettingsNew'
 import { PowerInput } from './PowerInput'
@@ -530,6 +562,7 @@ import { MedicalBag } from './MedicalBag'
 import { MedalOutline } from './MedalOutline'
 import { MarkunreadMailbox } from './MarkunreadMailbox'
 import { Markunread } from './Markunread'
+import { MarkersOff } from './MarkersOff'
 import { Map } from './Map'
 import { ManageAccounts } from './ManageAccounts'
 import { MailboxOpenOutline } from './MailboxOpenOutline'
@@ -547,6 +580,7 @@ import { LooksE } from './LooksE'
 import { LooksD } from './LooksD'
 import { LooksC } from './LooksC'
 import { Looks } from './Looks'
+import { LockReset } from './LockReset'
 import { LockOutline } from './LockOutline'
 import { LockOpen } from './LockOpen'
 import { Lock } from './Lock'
@@ -600,6 +634,9 @@ import { LineStyle } from './LineStyle'
 import { Limitation } from './Limitation'
 import { LightbulbOutline } from './LightbulbOutline'
 import { LightbulbOn } from './LightbulbOn'
+import { LightModeOutline } from './LightModeOutline'
+import { LightModeFilled } from './LightModeFilled'
+import { LightMode } from './LightMode'
 import { License } from './License'
 import { LibraryMusic } from './LibraryMusic'
 import { LibraryBooks } from './LibraryBooks'
@@ -642,6 +679,7 @@ import { Iso } from './Iso'
 import { IpcRecla } from './IpcRecla'
 import { InvertColorsOff } from './InvertColorsOff'
 import { InvertColors } from './InvertColors'
+import { Inventory } from './Inventory'
 import { InternalBullet } from './InternalBullet'
 import { InsertPhotoOutline } from './InsertPhotoOutline'
 import { InsertPhoto } from './InsertPhoto'
@@ -721,6 +759,7 @@ import { GpsFixed } from './GpsFixed'
 import { GoogleClassroom } from './GoogleClassroom'
 import { GolfCourse } from './GolfCourse'
 import { Goat } from './Goat'
+import { GlobalTime } from './GlobalTime'
 import { Gif } from './Gif'
 import { GetApp } from './GetApp'
 import { Gesture } from './Gesture'
@@ -728,6 +767,8 @@ import { Gavel } from './Gavel'
 import { Games } from './Games'
 import { Gamepad } from './Gamepad'
 import { GTranslate } from './GTranslate'
+import { FunnelOutlineOff } from './FunnelOutlineOff'
+import { FunnelOff } from './FunnelOff'
 import { Functions } from './Functions'
 import { FullscreenExit } from './FullscreenExit'
 import { Fullscreen } from './Fullscreen'
@@ -803,7 +844,9 @@ import { FilterTiltShift } from './FilterTiltShift'
 import { FilterNone } from './FilterNone'
 import { FilterList } from './FilterList'
 import { FilterHdr } from './FilterHdr'
+import { FilterFunnelOutlineOff } from './FilterFunnelOutlineOff'
 import { FilterFunnelOutline } from './FilterFunnelOutline'
+import { FilterFunnelOff } from './FilterFunnelOff'
 import { FilterFunnel } from './FilterFunnel'
 import { FilterFrames } from './FilterFrames'
 import { FilterDrama } from './FilterDrama'
@@ -833,9 +876,12 @@ import { FiberPin } from './FiberPin'
 import { FiberNew } from './FiberNew'
 import { FiberManualRecord } from './FiberManualRecord'
 import { FiberDvr } from './FiberDvr'
+import { FeedbackErrorOutline } from './FeedbackErrorOutline'
+import { FeedbackError } from './FeedbackError'
 import { Feedback } from './Feedback'
 import { FeaturedVideo } from './FeaturedVideo'
 import { FeaturedPlayList } from './FeaturedPlayList'
+import { FeatureTable } from './FeatureTable'
 import { FeatureSearch } from './FeatureSearch'
 import { FavoriteOutline } from './FavoriteOutline'
 import { Favorite } from './Favorite'
@@ -877,6 +923,7 @@ import { EuroSymbol } from './EuroSymbol'
 import { ErrorOutline } from './ErrorOutline'
 import { Error } from './Error'
 import { Equalizer } from './Equalizer'
+import { EqualizeViewers } from './EqualizeViewers'
 import { EpoDossierOutline } from './EpoDossierOutline'
 import { EpoDossier } from './EpoDossier'
 import { EnhancedEncryption } from './EnhancedEncryption'
@@ -886,6 +933,7 @@ import { EmoticonSick } from './EmoticonSick'
 import { EmailNewsletterA } from './EmailNewsletterA'
 import { EmailNewsletter } from './EmailNewsletter'
 import { EmailInfo } from './EmailInfo'
+import { EmailConfigurationOutline } from './EmailConfigurationOutline'
 import { Email } from './Email'
 import { Elderly } from './Elderly'
 import { Eject } from './Eject'
@@ -895,6 +943,7 @@ import { Edit } from './Edit'
 import { Ecp } from './Ecp'
 import { Dvr } from './Dvr'
 import { DriveEta } from './DriveEta'
+import { DragIndicator } from './DragIndicator'
 import { DragHandle } from './DragHandle'
 import { Drafts } from './Drafts'
 import { DossierPhaseChange } from './DossierPhaseChange'
@@ -915,6 +964,7 @@ import { DoNotDisturbOff } from './DoNotDisturbOff'
 import { DoNotDisturbAlt } from './DoNotDisturbAlt'
 import { DoNotDisturb } from './DoNotDisturb'
 import { Dns } from './Dns'
+import { Dna } from './Dna'
 import { DivisionTeamUser } from './DivisionTeamUser'
 import { DivisionTeamNotUser } from './DivisionTeamNotUser'
 import { DiscFull } from './DiscFull'
@@ -943,13 +993,18 @@ import { Details } from './Details'
 import { DesktopWindows } from './DesktopWindows'
 import { DesktopMac } from './DesktopMac'
 import { Desk } from './Desk'
+import { DesignServices } from './DesignServices'
+import { Design } from './Design'
 import { DescriptionOutline } from './DescriptionOutline'
 import { Description } from './Description'
+import { Delivery } from './Delivery'
 import { DeleteSweep } from './DeleteSweep'
 import { DeleteOutline } from './DeleteOutline'
 import { DeleteForever } from './DeleteForever'
 import { Delete } from './Delete'
 import { Dehaze } from './Dehaze'
+import { Definition } from './Definition'
+import { DeficiencyOutline } from './DeficiencyOutline'
 import { Deficiency } from './Deficiency'
 import { DateRange } from './DateRange'
 import { DateLegal } from './DateLegal'
@@ -958,6 +1013,10 @@ import { DateCommitted } from './DateCommitted'
 import { DatabaseLockOutline } from './DatabaseLockOutline'
 import { DataUsage } from './DataUsage'
 import { Dashboard } from './Dashboard'
+import { DarkModeOutline } from './DarkModeOutline'
+import { DarkMode } from './DarkMode'
+import { DangerousOutline } from './DangerousOutline'
+import { Dangerous } from './Dangerous'
 import { CubeConcept } from './CubeConcept'
 import { CsvDoc } from './CsvDoc'
 import { Cross } from './Cross'
@@ -979,6 +1038,7 @@ import { Create } from './Create'
 import { CpcRecla } from './CpcRecla'
 import { CpcBrowser } from './CpcBrowser'
 import { Cpc } from './Cpc'
+import { CorrespondingClaims } from './CorrespondingClaims'
 import { Copyright } from './Copyright'
 import { ControlPointDuplicate } from './ControlPointDuplicate'
 import { Contributions } from './Contributions'
@@ -1000,6 +1060,7 @@ import { CommentTextOutline } from './CommentTextOutline'
 import { CommentDots } from './CommentDots'
 import { CommentAccount } from './CommentAccount'
 import { Comment } from './Comment'
+import { Combi } from './Combi'
 import { Colorize } from './Colorize'
 import { ColorLens } from './ColorLens'
 import { CollectionsBookmarkOutline } from './CollectionsBookmarkOutline'
@@ -1025,13 +1086,16 @@ import { Clear } from './Clear'
 import { Classify } from './Classify'
 import { Class } from './Class'
 import { Claims } from './Claims'
+import { ClaimTree } from './ClaimTree'
 import { CityVariant } from './CityVariant'
 import { CitedDocuments } from './CitedDocuments'
+import { Circle } from './Circle'
 import { ChromeReaderMode } from './ChromeReaderMode'
 import { ChildFriendly } from './ChildFriendly'
 import { ChildCare } from './ChildCare'
 import { ChevronRight } from './ChevronRight'
 import { ChevronLeft } from './ChevronLeft'
+import { CheckList } from './CheckList'
 import { CheckCircle } from './CheckCircle'
 import { CheckBoxOutlineBlank } from './CheckBoxOutlineBlank'
 import { CheckBox } from './CheckBox'
@@ -1082,6 +1146,7 @@ import { CallMade } from './CallMade'
 import { CallEnd } from './CallEnd'
 import { Call } from './Call'
 import { CalendarToday } from './CalendarToday'
+import { CalendarStar } from './CalendarStar'
 import { CalendarMonth } from './CalendarMonth'
 import { CalendarCursor } from './CalendarCursor'
 import { CalendarClock } from './CalendarClock'
@@ -1093,6 +1158,7 @@ import { Business } from './Business'
 import { BurstMode } from './BurstMode'
 import { BullhornOutline } from './BullhornOutline'
 import { Bullhorn } from './Bullhorn'
+import { BulkEdit } from './BulkEdit'
 import { BugReport } from './BugReport'
 import { BubbleChart } from './BubbleChart'
 import { Brush } from './Brush'
@@ -1143,6 +1209,7 @@ import { BluetoothConnected } from './BluetoothConnected'
 import { BluetoothAudio } from './BluetoothAudio'
 import { Bluetooth } from './Bluetooth'
 import { Block } from './Block'
+import { Biotech } from './Biotech'
 import { Biblio } from './Biblio'
 import { Beenhere } from './Beenhere'
 import { BeachAccess } from './BeachAccess'
@@ -1161,6 +1228,7 @@ import { Audiotrack } from './Audiotrack'
 import { Attachment } from './Attachment'
 import { AttachMoney } from './AttachMoney'
 import { AttachFile } from './AttachFile'
+import { Asterisk } from './Asterisk'
 import { AssistantPhoto } from './AssistantPhoto'
 import { Assistant } from './Assistant'
 import { AssignmentTurnedIn } from './AssignmentTurnedIn'
@@ -1175,21 +1243,26 @@ import { ArtTrack } from './ArtTrack'
 import { ArrowUpward } from './ArrowUpward'
 import { ArrowSplitVertical } from './ArrowSplitVertical'
 import { ArrowSplitHorizontal } from './ArrowSplitHorizontal'
+import { ArrowSplit } from './ArrowSplit'
 import { ArrowSelect } from './ArrowSelect'
+import { ArrowJoin } from './ArrowJoin'
 import { ArrowForward } from './ArrowForward'
 import { ArrowExpandRight } from './ArrowExpandRight'
 import { ArrowDropUp } from './ArrowDropUp'
 import { ArrowDropDownCircle } from './ArrowDropDownCircle'
 import { ArrowDropDown } from './ArrowDropDown'
+import { ArrowDraw } from './ArrowDraw'
 import { ArrowDownward } from './ArrowDownward'
 import { ArrowBack } from './ArrowBack'
 import { ArchiveVariant } from './ArchiveVariant'
+import { ArchiveOutline } from './ArchiveOutline'
 import { ArchiveLock } from './ArchiveLock'
 import { Archive } from './Archive'
 import { Apps } from './Apps'
 import { ApplicationCog } from './ApplicationCog'
 import { Application } from './Application'
 import { Announcement } from './Announcement'
+import { AnnotationsOff } from './AnnotationsOff'
 import { Annotations } from './Annotations'
 import { Android } from './Android'
 import { Analyse } from './Analyse'
@@ -1216,6 +1289,8 @@ import { AirlineSeatIndividualSuite } from './AirlineSeatIndividualSuite'
 import { AirlineSeatFlatAngled } from './AirlineSeatFlatAngled'
 import { AirlineSeatFlat } from './AirlineSeatFlat'
 import { Adjust } from './Adjust'
+import { AddedMatterCheck } from './AddedMatterCheck'
+import { AddTray } from './AddTray'
 import { AddToQueue } from './AddToQueue'
 import { AddToPhotos } from './AddToPhotos'
 import { AddStickyNote } from './AddStickyNote'
@@ -1227,6 +1302,8 @@ import { AddHighlighter } from './AddHighlighter'
 import { AddCircleOutline } from './AddCircleOutline'
 import { AddCircle } from './AddCircle'
 import { AddBox } from './AddBox'
+import { AddBasketOutline } from './AddBasketOutline'
+import { AddBasket } from './AddBasket'
 import { AddAlert } from './AddAlert'
 import { AddAlarm } from './AddAlarm'
 import { AddAPhoto } from './AddAPhoto'
@@ -1264,6 +1341,7 @@ import { Accessibility } from './Accessibility'
 import { AcUnit } from './AcUnit'
 import { Abstract } from './Abstract'
 import { CMLogo } from './CMLogo'
+import { BMCDLogo } from './BMCDLogo'
 import { CdRotation } from './CdRotation'
 export const data = [
 { data: { title: 'ZoomOutMap', text: 'ZoomOutMap', tag: <ZoomOutMap />, description: 'import { ZoomOutMap } from "@epo/epods-react-components/lib/Icons/ZoomOutMap"', }, },
@@ -1299,6 +1377,7 @@ export const data = [
 { data: { title: 'WatchLater', text: 'WatchLater', tag: <WatchLater />, description: 'import { WatchLater } from "@epo/epods-react-components/lib/Icons/WatchLater"', }, },
 { data: { title: 'Watch', text: 'Watch', tag: <Watch />, description: 'import { Watch } from "@epo/epods-react-components/lib/Icons/Watch"', }, },
 { data: { title: 'WarningOutline', text: 'WarningOutline', tag: <WarningOutline />, description: 'import { WarningOutline } from "@epo/epods-react-components/lib/Icons/WarningOutline"', }, },
+{ data: { title: 'WarningApplication', text: 'WarningApplication', tag: <WarningApplication />, description: 'import { WarningApplication } from "@epo/epods-react-components/lib/Icons/WarningApplication"', }, },
 { data: { title: 'WarningAmber', text: 'WarningAmber', tag: <WarningAmber />, description: 'import { WarningAmber } from "@epo/epods-react-components/lib/Icons/WarningAmber"', }, },
 { data: { title: 'Warning', text: 'Warning', tag: <Warning />, description: 'import { Warning } from "@epo/epods-react-components/lib/Icons/Warning"', }, },
 { data: { title: 'Wallpaper', text: 'Wallpaper', tag: <Wallpaper />, description: 'import { Wallpaper } from "@epo/epods-react-components/lib/Icons/Wallpaper"', }, },
@@ -1346,6 +1425,7 @@ export const data = [
 { data: { title: 'UserSubscribed', text: 'UserSubscribed', tag: <UserSubscribed />, description: 'import { UserSubscribed } from "@epo/epods-react-components/lib/Icons/UserSubscribed"', }, },
 { data: { title: 'Usb', text: 'Usb', tag: <Usb />, description: 'import { Usb } from "@epo/epods-react-components/lib/Icons/Usb"', }, },
 { data: { title: 'Update', text: 'Update', tag: <Update />, description: 'import { Update } from "@epo/epods-react-components/lib/Icons/Update"', }, },
+{ data: { title: 'UnitaryPatternRegister', text: 'UnitaryPatternRegister', tag: <UnitaryPatternRegister />, description: 'import { UnitaryPatternRegister } from "@epo/epods-react-components/lib/Icons/UnitaryPatternRegister"', }, },
 { data: { title: 'UnfoldMore', text: 'UnfoldMore', tag: <UnfoldMore />, description: 'import { UnfoldMore } from "@epo/epods-react-components/lib/Icons/UnfoldMore"', }, },
 { data: { title: 'UnfoldLess', text: 'UnfoldLess', tag: <UnfoldLess />, description: 'import { UnfoldLess } from "@epo/epods-react-components/lib/Icons/UnfoldLess"', }, },
 { data: { title: 'Undo', text: 'Undo', tag: <Undo />, description: 'import { Undo } from "@epo/epods-react-components/lib/Icons/Undo"', }, },
@@ -1354,6 +1434,8 @@ export const data = [
 { data: { title: 'TurnedInNot', text: 'TurnedInNot', tag: <TurnedInNot />, description: 'import { TurnedInNot } from "@epo/epods-react-components/lib/Icons/TurnedInNot"', }, },
 { data: { title: 'TurnedIn', text: 'TurnedIn', tag: <TurnedIn />, description: 'import { TurnedIn } from "@epo/epods-react-components/lib/Icons/TurnedIn"', }, },
 { data: { title: 'Tune', text: 'Tune', tag: <Tune />, description: 'import { Tune } from "@epo/epods-react-components/lib/Icons/Tune"', }, },
+{ data: { title: 'TriangleToolbar', text: 'TriangleToolbar', tag: <TriangleToolbar />, description: 'import { TriangleToolbar } from "@epo/epods-react-components/lib/Icons/TriangleToolbar"', }, },
+{ data: { title: 'TriangleDropdown', text: 'TriangleDropdown', tag: <TriangleDropdown />, description: 'import { TriangleDropdown } from "@epo/epods-react-components/lib/Icons/TriangleDropdown"', }, },
 { data: { title: 'TrendingUp', text: 'TrendingUp', tag: <TrendingUp />, description: 'import { TrendingUp } from "@epo/epods-react-components/lib/Icons/TrendingUp"', }, },
 { data: { title: 'TrendingFlat', text: 'TrendingFlat', tag: <TrendingFlat />, description: 'import { TrendingFlat } from "@epo/epods-react-components/lib/Icons/TrendingFlat"', }, },
 { data: { title: 'TrendingDown', text: 'TrendingDown', tag: <TrendingDown />, description: 'import { TrendingDown } from "@epo/epods-react-components/lib/Icons/TrendingDown"', }, },
@@ -1366,6 +1448,10 @@ export const data = [
 { data: { title: 'TrackChanges', text: 'TrackChanges', tag: <TrackChanges />, description: 'import { TrackChanges } from "@epo/epods-react-components/lib/Icons/TrackChanges"', }, },
 { data: { title: 'Toys', text: 'Toys', tag: <Toys />, description: 'import { Toys } from "@epo/epods-react-components/lib/Icons/Toys"', }, },
 { data: { title: 'TouchApp', text: 'TouchApp', tag: <TouchApp />, description: 'import { TouchApp } from "@epo/epods-react-components/lib/Icons/TouchApp"', }, },
+{ data: { title: 'ToolbarPositionTop', text: 'ToolbarPositionTop', tag: <ToolbarPositionTop />, description: 'import { ToolbarPositionTop } from "@epo/epods-react-components/lib/Icons/ToolbarPositionTop"', }, },
+{ data: { title: 'ToolbarPositionRight', text: 'ToolbarPositionRight', tag: <ToolbarPositionRight />, description: 'import { ToolbarPositionRight } from "@epo/epods-react-components/lib/Icons/ToolbarPositionRight"', }, },
+{ data: { title: 'ToolbarPositionLeft', text: 'ToolbarPositionLeft', tag: <ToolbarPositionLeft />, description: 'import { ToolbarPositionLeft } from "@epo/epods-react-components/lib/Icons/ToolbarPositionLeft"', }, },
+{ data: { title: 'ToolbarPositionBottom', text: 'ToolbarPositionBottom', tag: <ToolbarPositionBottom />, description: 'import { ToolbarPositionBottom } from "@epo/epods-react-components/lib/Icons/ToolbarPositionBottom"', }, },
 { data: { title: 'Tonality', text: 'Tonality', tag: <Tonality />, description: 'import { Tonality } from "@epo/epods-react-components/lib/Icons/Tonality"', }, },
 { data: { title: 'Toll', text: 'Toll', tag: <Toll />, description: 'import { Toll } from "@epo/epods-react-components/lib/Icons/Toll"', }, },
 { data: { title: 'Today', text: 'Today', tag: <Today />, description: 'import { Today } from "@epo/epods-react-components/lib/Icons/Today"', }, },
@@ -1380,9 +1466,12 @@ export const data = [
 { data: { title: 'TimeToLeave', text: 'TimeToLeave', tag: <TimeToLeave />, description: 'import { TimeToLeave } from "@epo/epods-react-components/lib/Icons/TimeToLeave"', }, },
 { data: { title: 'TimeIndicatorLimit', text: 'TimeIndicatorLimit', tag: <TimeIndicatorLimit />, description: 'import { TimeIndicatorLimit } from "@epo/epods-react-components/lib/Icons/TimeIndicatorLimit"', }, },
 { data: { title: 'Time', text: 'Time', tag: <Time />, description: 'import { Time } from "@epo/epods-react-components/lib/Icons/Time"', }, },
+{ data: { title: 'ThumbsUpDownOutline', text: 'ThumbsUpDownOutline', tag: <ThumbsUpDownOutline />, description: 'import { ThumbsUpDownOutline } from "@epo/epods-react-components/lib/Icons/ThumbsUpDownOutline"', }, },
 { data: { title: 'ThumbsUpDown', text: 'ThumbsUpDown', tag: <ThumbsUpDown />, description: 'import { ThumbsUpDown } from "@epo/epods-react-components/lib/Icons/ThumbsUpDown"', }, },
 { data: { title: 'ThumbnailsView', text: 'ThumbnailsView', tag: <ThumbnailsView />, description: 'import { ThumbnailsView } from "@epo/epods-react-components/lib/Icons/ThumbnailsView"', }, },
+{ data: { title: 'ThumbUpOutline', text: 'ThumbUpOutline', tag: <ThumbUpOutline />, description: 'import { ThumbUpOutline } from "@epo/epods-react-components/lib/Icons/ThumbUpOutline"', }, },
 { data: { title: 'ThumbUp', text: 'ThumbUp', tag: <ThumbUp />, description: 'import { ThumbUp } from "@epo/epods-react-components/lib/Icons/ThumbUp"', }, },
+{ data: { title: 'ThumbDownOutline', text: 'ThumbDownOutline', tag: <ThumbDownOutline />, description: 'import { ThumbDownOutline } from "@epo/epods-react-components/lib/Icons/ThumbDownOutline"', }, },
 { data: { title: 'ThumbDown', text: 'ThumbDown', tag: <ThumbDown />, description: 'import { ThumbDown } from "@epo/epods-react-components/lib/Icons/ThumbDown"', }, },
 { data: { title: 'Theaters', text: 'Theaters', tag: <Theaters />, description: 'import { Theaters } from "@epo/epods-react-components/lib/Icons/Theaters"', }, },
 { data: { title: 'Texture', text: 'Texture', tag: <Texture />, description: 'import { Texture } from "@epo/epods-react-components/lib/Icons/Texture"', }, },
@@ -1391,13 +1480,17 @@ export const data = [
 { data: { title: 'TextSnippet', text: 'TextSnippet', tag: <TextSnippet />, description: 'import { TextSnippet } from "@epo/epods-react-components/lib/Icons/TextSnippet"', }, },
 { data: { title: 'TextFormat', text: 'TextFormat', tag: <TextFormat />, description: 'import { TextFormat } from "@epo/epods-react-components/lib/Icons/TextFormat"', }, },
 { data: { title: 'TextFields', text: 'TextFields', tag: <TextFields />, description: 'import { TextFields } from "@epo/epods-react-components/lib/Icons/TextFields"', }, },
+{ data: { title: 'TextCategoriser', text: 'TextCategoriser', tag: <TextCategoriser />, description: 'import { TextCategoriser } from "@epo/epods-react-components/lib/Icons/TextCategoriser"', }, },
 { data: { title: 'TextBoxPlus', text: 'TextBoxPlus', tag: <TextBoxPlus />, description: 'import { TextBoxPlus } from "@epo/epods-react-components/lib/Icons/TextBoxPlus"', }, },
+{ data: { title: 'Text', text: 'Text', tag: <Text />, description: 'import { Text } from "@epo/epods-react-components/lib/Icons/Text"', }, },
 { data: { title: 'Terrain', text: 'Terrain', tag: <Terrain />, description: 'import { Terrain } from "@epo/epods-react-components/lib/Icons/Terrain"', }, },
+{ data: { title: 'Terminal', text: 'Terminal', tag: <Terminal />, description: 'import { Terminal } from "@epo/epods-react-components/lib/Icons/Terminal"', }, },
 { data: { title: 'TeamTasks', text: 'TeamTasks', tag: <TeamTasks />, description: 'import { TeamTasks } from "@epo/epods-react-components/lib/Icons/TeamTasks"', }, },
 { data: { title: 'TeamManagerFil', text: 'TeamManagerFil', tag: <TeamManagerFil />, description: 'import { TeamManagerFil } from "@epo/epods-react-components/lib/Icons/TeamManagerFil"', }, },
 { data: { title: 'TeamManager', text: 'TeamManager', tag: <TeamManager />, description: 'import { TeamManager } from "@epo/epods-react-components/lib/Icons/TeamManager"', }, },
 { data: { title: 'TeamGroupFilled', text: 'TeamGroupFilled', tag: <TeamGroupFilled />, description: 'import { TeamGroupFilled } from "@epo/epods-react-components/lib/Icons/TeamGroupFilled"', }, },
 { data: { title: 'TeamGroup', text: 'TeamGroup', tag: <TeamGroup />, description: 'import { TeamGroup } from "@epo/epods-react-components/lib/Icons/TeamGroup"', }, },
+{ data: { title: 'TaskUntilDate', text: 'TaskUntilDate', tag: <TaskUntilDate />, description: 'import { TaskUntilDate } from "@epo/epods-react-components/lib/Icons/TaskUntilDate"', }, },
 { data: { title: 'TapAndPlay', text: 'TapAndPlay', tag: <TapAndPlay />, description: 'import { TapAndPlay } from "@epo/epods-react-components/lib/Icons/TapAndPlay"', }, },
 { data: { title: 'TagOultine', text: 'TagOultine', tag: <TagOultine />, description: 'import { TagOultine } from "@epo/epods-react-components/lib/Icons/TagOultine"', }, },
 { data: { title: 'TagFaces', text: 'TagFaces', tag: <TagFaces />, description: 'import { TagFaces } from "@epo/epods-react-components/lib/Icons/TagFaces"', }, },
@@ -1415,11 +1508,13 @@ export const data = [
 { data: { title: 'SwitchVideo', text: 'SwitchVideo', tag: <SwitchVideo />, description: 'import { SwitchVideo } from "@epo/epods-react-components/lib/Icons/SwitchVideo"', }, },
 { data: { title: 'SwitchCamera', text: 'SwitchCamera', tag: <SwitchCamera />, description: 'import { SwitchCamera } from "@epo/epods-react-components/lib/Icons/SwitchCamera"', }, },
 { data: { title: 'SwitchAccount', text: 'SwitchAccount', tag: <SwitchAccount />, description: 'import { SwitchAccount } from "@epo/epods-react-components/lib/Icons/SwitchAccount"', }, },
+{ data: { title: 'SwitchAccessShortcuts', text: 'SwitchAccessShortcuts', tag: <SwitchAccessShortcuts />, description: 'import { SwitchAccessShortcuts } from "@epo/epods-react-components/lib/Icons/SwitchAccessShortcuts"', }, },
 { data: { title: 'SwapVerticalCircle', text: 'SwapVerticalCircle', tag: <SwapVerticalCircle />, description: 'import { SwapVerticalCircle } from "@epo/epods-react-components/lib/Icons/SwapVerticalCircle"', }, },
 { data: { title: 'SwapVert', text: 'SwapVert', tag: <SwapVert />, description: 'import { SwapVert } from "@epo/epods-react-components/lib/Icons/SwapVert"', }, },
 { data: { title: 'SwapHoriz', text: 'SwapHoriz', tag: <SwapHoriz />, description: 'import { SwapHoriz } from "@epo/epods-react-components/lib/Icons/SwapHoriz"', }, },
 { data: { title: 'SwapCalls', text: 'SwapCalls', tag: <SwapCalls />, description: 'import { SwapCalls } from "@epo/epods-react-components/lib/Icons/SwapCalls"', }, },
 { data: { title: 'SurroundSound', text: 'SurroundSound', tag: <SurroundSound />, description: 'import { SurroundSound } from "@epo/epods-react-components/lib/Icons/SurroundSound"', }, },
+{ data: { title: 'SupportAgent', text: 'SupportAgent', tag: <SupportAgent />, description: 'import { SupportAgent } from "@epo/epods-react-components/lib/Icons/SupportAgent"', }, },
 { data: { title: 'SupervisorAccount', text: 'SupervisorAccount', tag: <SupervisorAccount />, description: 'import { SupervisorAccount } from "@epo/epods-react-components/lib/Icons/SupervisorAccount"', }, },
 { data: { title: 'SupervisedUserCircle', text: 'SupervisedUserCircle', tag: <SupervisedUserCircle />, description: 'import { SupervisedUserCircle } from "@epo/epods-react-components/lib/Icons/SupervisedUserCircle"', }, },
 { data: { title: 'Subway', text: 'Subway', tag: <Subway />, description: 'import { Subway } from "@epo/epods-react-components/lib/Icons/Subway"', }, },
@@ -1437,6 +1532,7 @@ export const data = [
 { data: { title: 'Store', text: 'Store', tag: <Store />, description: 'import { Store } from "@epo/epods-react-components/lib/Icons/Store"', }, },
 { data: { title: 'Storage', text: 'Storage', tag: <Storage />, description: 'import { Storage } from "@epo/epods-react-components/lib/Icons/Storage"', }, },
 { data: { title: 'StopScreenShare', text: 'StopScreenShare', tag: <StopScreenShare />, description: 'import { StopScreenShare } from "@epo/epods-react-components/lib/Icons/StopScreenShare"', }, },
+{ data: { title: 'StopCercle', text: 'StopCercle', tag: <StopCercle />, description: 'import { StopCercle } from "@epo/epods-react-components/lib/Icons/StopCercle"', }, },
 { data: { title: 'Stop', text: 'Stop', tag: <Stop />, description: 'import { Stop } from "@epo/epods-react-components/lib/Icons/Stop"', }, },
 { data: { title: 'StickyNote', text: 'StickyNote', tag: <StickyNote />, description: 'import { StickyNote } from "@epo/epods-react-components/lib/Icons/StickyNote"', }, },
 { data: { title: 'StayPrimaryPortrait', text: 'StayPrimaryPortrait', tag: <StayPrimaryPortrait />, description: 'import { StayPrimaryPortrait } from "@epo/epods-react-components/lib/Icons/StayPrimaryPortrait"', }, },
@@ -1449,6 +1545,7 @@ export const data = [
 { data: { title: 'Star', text: 'Star', tag: <Star />, description: 'import { Star } from "@epo/epods-react-components/lib/Icons/Star"', }, },
 { data: { title: 'StandardClauses', text: 'StandardClauses', tag: <StandardClauses />, description: 'import { StandardClauses } from "@epo/epods-react-components/lib/Icons/StandardClauses"', }, },
 { data: { title: 'StackedNoti', text: 'StackedNoti', tag: <StackedNoti />, description: 'import { StackedNoti } from "@epo/epods-react-components/lib/Icons/StackedNoti"', }, },
+{ data: { title: 'StackedBarChartHorizontal', text: 'StackedBarChartHorizontal', tag: <StackedBarChartHorizontal />, description: 'import { StackedBarChartHorizontal } from "@epo/epods-react-components/lib/Icons/StackedBarChartHorizontal"', }, },
 { data: { title: 'SportsBasketball', text: 'SportsBasketball', tag: <SportsBasketball />, description: 'import { SportsBasketball } from "@epo/epods-react-components/lib/Icons/SportsBasketball"', }, },
 { data: { title: 'Spellcheck', text: 'Spellcheck', tag: <Spellcheck />, description: 'import { Spellcheck } from "@epo/epods-react-components/lib/Icons/Spellcheck"', }, },
 { data: { title: 'Speed', text: 'Speed', tag: <Speed />, description: 'import { Speed } from "@epo/epods-react-components/lib/Icons/Speed"', }, },
@@ -1460,6 +1557,7 @@ export const data = [
 { data: { title: 'SpaceBar', text: 'SpaceBar', tag: <SpaceBar />, description: 'import { SpaceBar } from "@epo/epods-react-components/lib/Icons/SpaceBar"', }, },
 { data: { title: 'Spa', text: 'Spa', tag: <Spa />, description: 'import { Spa } from "@epo/epods-react-components/lib/Icons/Spa"', }, },
 { data: { title: 'SortingNone', text: 'SortingNone', tag: <SortingNone />, description: 'import { SortingNone } from "@epo/epods-react-components/lib/Icons/SortingNone"', }, },
+{ data: { title: 'SortDown', text: 'SortDown', tag: <SortDown />, description: 'import { SortDown } from "@epo/epods-react-components/lib/Icons/SortDown"', }, },
 { data: { title: 'SortByAlpha', text: 'SortByAlpha', tag: <SortByAlpha />, description: 'import { SortByAlpha } from "@epo/epods-react-components/lib/Icons/SortByAlpha"', }, },
 { data: { title: 'Sort', text: 'Sort', tag: <Sort />, description: 'import { Sort } from "@epo/epods-react-components/lib/Icons/Sort"', }, },
 { data: { title: 'SofaOutline', text: 'SofaOutline', tag: <SofaOutline />, description: 'import { SofaOutline } from "@epo/epods-react-components/lib/Icons/SofaOutline"', }, },
@@ -1485,6 +1583,8 @@ export const data = [
 { data: { title: 'SignalCellularNoSim', text: 'SignalCellularNoSim', tag: <SignalCellularNoSim />, description: 'import { SignalCellularNoSim } from "@epo/epods-react-components/lib/Icons/SignalCellularNoSim"', }, },
 { data: { title: 'SignalCellularConnectedNoInternetDBar', text: 'SignalCellularConnectedNoInternetDBar', tag: <SignalCellularConnectedNoInternetDBar />, description: 'import { SignalCellularConnectedNoInternetDBar } from "@epo/epods-react-components/lib/Icons/SignalCellularConnectedNoInternetDBar"', }, },
 { data: { title: 'SignalCellularDBar', text: 'SignalCellularDBar', tag: <SignalCellularDBar />, description: 'import { SignalCellularDBar } from "@epo/epods-react-components/lib/Icons/SignalCellularDBar"', }, },
+{ data: { title: 'SignOut', text: 'SignOut', tag: <SignOut />, description: 'import { SignOut } from "@epo/epods-react-components/lib/Icons/SignOut"', }, },
+{ data: { title: 'SignIn', text: 'SignIn', tag: <SignIn />, description: 'import { SignIn } from "@epo/epods-react-components/lib/Icons/SignIn"', }, },
 { data: { title: 'Shuffle', text: 'Shuffle', tag: <Shuffle />, description: 'import { Shuffle } from "@epo/epods-react-components/lib/Icons/Shuffle"', }, },
 { data: { title: 'ShowChart', text: 'ShowChart', tag: <ShowChart />, description: 'import { ShowChart } from "@epo/epods-react-components/lib/Icons/ShowChart"', }, },
 { data: { title: 'ShowAnnotations', text: 'ShowAnnotations', tag: <ShowAnnotations />, description: 'import { ShowAnnotations } from "@epo/epods-react-components/lib/Icons/ShowAnnotations"', }, },
@@ -1524,6 +1624,7 @@ export const data = [
 { data: { title: 'Send', text: 'Send', tag: <Send />, description: 'import { Send } from "@epo/epods-react-components/lib/Icons/Send"', }, },
 { data: { title: 'SelectAll', text: 'SelectAll', tag: <SelectAll />, description: 'import { SelectAll } from "@epo/epods-react-components/lib/Icons/SelectAll"', }, },
 { data: { title: 'Security', text: 'Security', tag: <Security />, description: 'import { Security } from "@epo/epods-react-components/lib/Icons/Security"', }, },
+{ data: { title: 'SearchPhase', text: 'SearchPhase', tag: <SearchPhase />, description: 'import { SearchPhase } from "@epo/epods-react-components/lib/Icons/SearchPhase"', }, },
 { data: { title: 'SearchConcept', text: 'SearchConcept', tag: <SearchConcept />, description: 'import { SearchConcept } from "@epo/epods-react-components/lib/Icons/SearchConcept"', }, },
 { data: { title: 'Search', text: 'Search', tag: <Search />, description: 'import { Search } from "@epo/epods-react-components/lib/Icons/Search"', }, },
 { data: { title: 'SdStorage', text: 'SdStorage', tag: <SdStorage />, description: 'import { SdStorage } from "@epo/epods-react-components/lib/Icons/SdStorage"', }, },
@@ -1533,7 +1634,9 @@ export const data = [
 { data: { title: 'ScreenLockRotation', text: 'ScreenLockRotation', tag: <ScreenLockRotation />, description: 'import { ScreenLockRotation } from "@epo/epods-react-components/lib/Icons/ScreenLockRotation"', }, },
 { data: { title: 'ScreenLockPortrait', text: 'ScreenLockPortrait', tag: <ScreenLockPortrait />, description: 'import { ScreenLockPortrait } from "@epo/epods-react-components/lib/Icons/ScreenLockPortrait"', }, },
 { data: { title: 'ScreenLockLandscape', text: 'ScreenLockLandscape', tag: <ScreenLockLandscape />, description: 'import { ScreenLockLandscape } from "@epo/epods-react-components/lib/Icons/ScreenLockLandscape"', }, },
+{ data: { title: 'Science', text: 'Science', tag: <Science />, description: 'import { Science } from "@epo/epods-react-components/lib/Icons/Science"', }, },
 { data: { title: 'School', text: 'School', tag: <School />, description: 'import { School } from "@epo/epods-react-components/lib/Icons/School"', }, },
+{ data: { title: 'Scheme', text: 'Scheme', tag: <Scheme />, description: 'import { Scheme } from "@epo/epods-react-components/lib/Icons/Scheme"', }, },
 { data: { title: 'Schedule', text: 'Schedule', tag: <Schedule />, description: 'import { Schedule } from "@epo/epods-react-components/lib/Icons/Schedule"', }, },
 { data: { title: 'Scanner', text: 'Scanner', tag: <Scanner />, description: 'import { Scanner } from "@epo/epods-react-components/lib/Icons/Scanner"', }, },
 { data: { title: 'Save', text: 'Save', tag: <Save />, description: 'import { Save } from "@epo/epods-react-components/lib/Icons/Save"', }, },
@@ -1555,7 +1658,12 @@ export const data = [
 { data: { title: 'Restore', text: 'Restore', tag: <Restore />, description: 'import { Restore } from "@epo/epods-react-components/lib/Icons/Restore"', }, },
 { data: { title: 'RestaurantMenu', text: 'RestaurantMenu', tag: <RestaurantMenu />, description: 'import { RestaurantMenu } from "@epo/epods-react-components/lib/Icons/RestaurantMenu"', }, },
 { data: { title: 'Restaurant', text: 'Restaurant', tag: <Restaurant />, description: 'import { Restaurant } from "@epo/epods-react-components/lib/Icons/Restaurant"', }, },
+{ data: { title: 'RestartAlt', text: 'RestartAlt', tag: <RestartAlt />, description: 'import { RestartAlt } from "@epo/epods-react-components/lib/Icons/RestartAlt"', }, },
 { data: { title: 'ResizeBottomRight', text: 'ResizeBottomRight', tag: <ResizeBottomRight />, description: 'import { ResizeBottomRight } from "@epo/epods-react-components/lib/Icons/ResizeBottomRight"', }, },
+{ data: { title: 'Reset', text: 'Reset', tag: <Reset />, description: 'import { Reset } from "@epo/epods-react-components/lib/Icons/Reset"', }, },
+{ data: { title: 'ResearchA', text: 'ResearchA', tag: <ResearchA />, description: 'import { ResearchA } from "@epo/epods-react-components/lib/Icons/ResearchA"', }, },
+{ data: { title: 'Research', text: 'Research', tag: <Research />, description: 'import { Research } from "@epo/epods-react-components/lib/Icons/Research"', }, },
+{ data: { title: 'ReportsStatistics', text: 'ReportsStatistics', tag: <ReportsStatistics />, description: 'import { ReportsStatistics } from "@epo/epods-react-components/lib/Icons/ReportsStatistics"', }, },
 { data: { title: 'ReportProblem', text: 'ReportProblem', tag: <ReportProblem />, description: 'import { ReportProblem } from "@epo/epods-react-components/lib/Icons/ReportProblem"', }, },
 { data: { title: 'Report', text: 'Report', tag: <Report />, description: 'import { Report } from "@epo/epods-react-components/lib/Icons/Report"', }, },
 { data: { title: 'ReplyAll', text: 'ReplyAll', tag: <ReplyAll />, description: 'import { ReplyAll } from "@epo/epods-react-components/lib/Icons/ReplyAll"', }, },
@@ -1578,6 +1686,7 @@ export const data = [
 { data: { title: 'Redo', text: 'Redo', tag: <Redo />, description: 'import { Redo } from "@epo/epods-react-components/lib/Icons/Redo"', }, },
 { data: { title: 'Redeem', text: 'Redeem', tag: <Redeem />, description: 'import { Redeem } from "@epo/epods-react-components/lib/Icons/Redeem"', }, },
 { data: { title: 'RecordVoiceOver', text: 'RecordVoiceOver', tag: <RecordVoiceOver />, description: 'import { RecordVoiceOver } from "@epo/epods-react-components/lib/Icons/RecordVoiceOver"', }, },
+{ data: { title: 'Record', text: 'Record', tag: <Record />, description: 'import { Record } from "@epo/epods-react-components/lib/Icons/Record"', }, },
 { data: { title: 'RecentActors', text: 'RecentActors', tag: <RecentActors />, description: 'import { RecentActors } from "@epo/epods-react-components/lib/Icons/RecentActors"', }, },
 { data: { title: 'Receipt', text: 'Receipt', tag: <Receipt />, description: 'import { Receipt } from "@epo/epods-react-components/lib/Icons/Receipt"', }, },
 { data: { title: 'RateReview', text: 'RateReview', tag: <RateReview />, description: 'import { RateReview } from "@epo/epods-react-components/lib/Icons/RateReview"', }, },
@@ -1598,6 +1707,7 @@ export const data = [
 { data: { title: 'Print', text: 'Print', tag: <Print />, description: 'import { Print } from "@epo/epods-react-components/lib/Icons/Print"', }, },
 { data: { title: 'PresentToAll', text: 'PresentToAll', tag: <PresentToAll />, description: 'import { PresentToAll } from "@epo/epods-react-components/lib/Icons/PresentToAll"', }, },
 { data: { title: 'PregnantWoman', text: 'PregnantWoman', tag: <PregnantWoman />, description: 'import { PregnantWoman } from "@epo/epods-react-components/lib/Icons/PregnantWoman"', }, },
+{ data: { title: 'PreSearch', text: 'PreSearch', tag: <PreSearch />, description: 'import { PreSearch } from "@epo/epods-react-components/lib/Icons/PreSearch"', }, },
 { data: { title: 'PowerpointDoc', text: 'PowerpointDoc', tag: <PowerpointDoc />, description: 'import { PowerpointDoc } from "@epo/epods-react-components/lib/Icons/PowerpointDoc"', }, },
 { data: { title: 'PowerSettingsNew', text: 'PowerSettingsNew', tag: <PowerSettingsNew />, description: 'import { PowerSettingsNew } from "@epo/epods-react-components/lib/Icons/PowerSettingsNew"', }, },
 { data: { title: 'PowerInput', text: 'PowerInput', tag: <PowerInput />, description: 'import { PowerInput } from "@epo/epods-react-components/lib/Icons/PowerInput"', }, },
@@ -1797,6 +1907,7 @@ export const data = [
 { data: { title: 'MedalOutline', text: 'MedalOutline', tag: <MedalOutline />, description: 'import { MedalOutline } from "@epo/epods-react-components/lib/Icons/MedalOutline"', }, },
 { data: { title: 'MarkunreadMailbox', text: 'MarkunreadMailbox', tag: <MarkunreadMailbox />, description: 'import { MarkunreadMailbox } from "@epo/epods-react-components/lib/Icons/MarkunreadMailbox"', }, },
 { data: { title: 'Markunread', text: 'Markunread', tag: <Markunread />, description: 'import { Markunread } from "@epo/epods-react-components/lib/Icons/Markunread"', }, },
+{ data: { title: 'MarkersOff', text: 'MarkersOff', tag: <MarkersOff />, description: 'import { MarkersOff } from "@epo/epods-react-components/lib/Icons/MarkersOff"', }, },
 { data: { title: 'Map', text: 'Map', tag: <Map />, description: 'import { Map } from "@epo/epods-react-components/lib/Icons/Map"', }, },
 { data: { title: 'ManageAccounts', text: 'ManageAccounts', tag: <ManageAccounts />, description: 'import { ManageAccounts } from "@epo/epods-react-components/lib/Icons/ManageAccounts"', }, },
 { data: { title: 'MailboxOpenOutline', text: 'MailboxOpenOutline', tag: <MailboxOpenOutline />, description: 'import { MailboxOpenOutline } from "@epo/epods-react-components/lib/Icons/MailboxOpenOutline"', }, },
@@ -1814,6 +1925,7 @@ export const data = [
 { data: { title: 'LooksD', text: 'LooksD', tag: <LooksD />, description: 'import { LooksD } from "@epo/epods-react-components/lib/Icons/LooksD"', }, },
 { data: { title: 'LooksC', text: 'LooksC', tag: <LooksC />, description: 'import { LooksC } from "@epo/epods-react-components/lib/Icons/LooksC"', }, },
 { data: { title: 'Looks', text: 'Looks', tag: <Looks />, description: 'import { Looks } from "@epo/epods-react-components/lib/Icons/Looks"', }, },
+{ data: { title: 'LockReset', text: 'LockReset', tag: <LockReset />, description: 'import { LockReset } from "@epo/epods-react-components/lib/Icons/LockReset"', }, },
 { data: { title: 'LockOutline', text: 'LockOutline', tag: <LockOutline />, description: 'import { LockOutline } from "@epo/epods-react-components/lib/Icons/LockOutline"', }, },
 { data: { title: 'LockOpen', text: 'LockOpen', tag: <LockOpen />, description: 'import { LockOpen } from "@epo/epods-react-components/lib/Icons/LockOpen"', }, },
 { data: { title: 'Lock', text: 'Lock', tag: <Lock />, description: 'import { Lock } from "@epo/epods-react-components/lib/Icons/Lock"', }, },
@@ -1867,6 +1979,9 @@ export const data = [
 { data: { title: 'Limitation', text: 'Limitation', tag: <Limitation />, description: 'import { Limitation } from "@epo/epods-react-components/lib/Icons/Limitation"', }, },
 { data: { title: 'LightbulbOutline', text: 'LightbulbOutline', tag: <LightbulbOutline />, description: 'import { LightbulbOutline } from "@epo/epods-react-components/lib/Icons/LightbulbOutline"', }, },
 { data: { title: 'LightbulbOn', text: 'LightbulbOn', tag: <LightbulbOn />, description: 'import { LightbulbOn } from "@epo/epods-react-components/lib/Icons/LightbulbOn"', }, },
+{ data: { title: 'LightModeOutline', text: 'LightModeOutline', tag: <LightModeOutline />, description: 'import { LightModeOutline } from "@epo/epods-react-components/lib/Icons/LightModeOutline"', }, },
+{ data: { title: 'LightModeFilled', text: 'LightModeFilled', tag: <LightModeFilled />, description: 'import { LightModeFilled } from "@epo/epods-react-components/lib/Icons/LightModeFilled"', }, },
+{ data: { title: 'LightMode', text: 'LightMode', tag: <LightMode />, description: 'import { LightMode } from "@epo/epods-react-components/lib/Icons/LightMode"', }, },
 { data: { title: 'License', text: 'License', tag: <License />, description: 'import { License } from "@epo/epods-react-components/lib/Icons/License"', }, },
 { data: { title: 'LibraryMusic', text: 'LibraryMusic', tag: <LibraryMusic />, description: 'import { LibraryMusic } from "@epo/epods-react-components/lib/Icons/LibraryMusic"', }, },
 { data: { title: 'LibraryBooks', text: 'LibraryBooks', tag: <LibraryBooks />, description: 'import { LibraryBooks } from "@epo/epods-react-components/lib/Icons/LibraryBooks"', }, },
@@ -1909,6 +2024,7 @@ export const data = [
 { data: { title: 'IpcRecla', text: 'IpcRecla', tag: <IpcRecla />, description: 'import { IpcRecla } from "@epo/epods-react-components/lib/Icons/IpcRecla"', }, },
 { data: { title: 'InvertColorsOff', text: 'InvertColorsOff', tag: <InvertColorsOff />, description: 'import { InvertColorsOff } from "@epo/epods-react-components/lib/Icons/InvertColorsOff"', }, },
 { data: { title: 'InvertColors', text: 'InvertColors', tag: <InvertColors />, description: 'import { InvertColors } from "@epo/epods-react-components/lib/Icons/InvertColors"', }, },
+{ data: { title: 'Inventory', text: 'Inventory', tag: <Inventory />, description: 'import { Inventory } from "@epo/epods-react-components/lib/Icons/Inventory"', }, },
 { data: { title: 'InternalBullet', text: 'InternalBullet', tag: <InternalBullet />, description: 'import { InternalBullet } from "@epo/epods-react-components/lib/Icons/InternalBullet"', }, },
 { data: { title: 'InsertPhotoOutline', text: 'InsertPhotoOutline', tag: <InsertPhotoOutline />, description: 'import { InsertPhotoOutline } from "@epo/epods-react-components/lib/Icons/InsertPhotoOutline"', }, },
 { data: { title: 'InsertPhoto', text: 'InsertPhoto', tag: <InsertPhoto />, description: 'import { InsertPhoto } from "@epo/epods-react-components/lib/Icons/InsertPhoto"', }, },
@@ -1988,6 +2104,7 @@ export const data = [
 { data: { title: 'GoogleClassroom', text: 'GoogleClassroom', tag: <GoogleClassroom />, description: 'import { GoogleClassroom } from "@epo/epods-react-components/lib/Icons/GoogleClassroom"', }, },
 { data: { title: 'GolfCourse', text: 'GolfCourse', tag: <GolfCourse />, description: 'import { GolfCourse } from "@epo/epods-react-components/lib/Icons/GolfCourse"', }, },
 { data: { title: 'Goat', text: 'Goat', tag: <Goat />, description: 'import { Goat } from "@epo/epods-react-components/lib/Icons/Goat"', }, },
+{ data: { title: 'GlobalTime', text: 'GlobalTime', tag: <GlobalTime />, description: 'import { GlobalTime } from "@epo/epods-react-components/lib/Icons/GlobalTime"', }, },
 { data: { title: 'Gif', text: 'Gif', tag: <Gif />, description: 'import { Gif } from "@epo/epods-react-components/lib/Icons/Gif"', }, },
 { data: { title: 'GetApp', text: 'GetApp', tag: <GetApp />, description: 'import { GetApp } from "@epo/epods-react-components/lib/Icons/GetApp"', }, },
 { data: { title: 'Gesture', text: 'Gesture', tag: <Gesture />, description: 'import { Gesture } from "@epo/epods-react-components/lib/Icons/Gesture"', }, },
@@ -1995,6 +2112,8 @@ export const data = [
 { data: { title: 'Games', text: 'Games', tag: <Games />, description: 'import { Games } from "@epo/epods-react-components/lib/Icons/Games"', }, },
 { data: { title: 'Gamepad', text: 'Gamepad', tag: <Gamepad />, description: 'import { Gamepad } from "@epo/epods-react-components/lib/Icons/Gamepad"', }, },
 { data: { title: 'GTranslate', text: 'GTranslate', tag: <GTranslate />, description: 'import { GTranslate } from "@epo/epods-react-components/lib/Icons/GTranslate"', }, },
+{ data: { title: 'FunnelOutlineOff', text: 'FunnelOutlineOff', tag: <FunnelOutlineOff />, description: 'import { FunnelOutlineOff } from "@epo/epods-react-components/lib/Icons/FunnelOutlineOff"', }, },
+{ data: { title: 'FunnelOff', text: 'FunnelOff', tag: <FunnelOff />, description: 'import { FunnelOff } from "@epo/epods-react-components/lib/Icons/FunnelOff"', }, },
 { data: { title: 'Functions', text: 'Functions', tag: <Functions />, description: 'import { Functions } from "@epo/epods-react-components/lib/Icons/Functions"', }, },
 { data: { title: 'FullscreenExit', text: 'FullscreenExit', tag: <FullscreenExit />, description: 'import { FullscreenExit } from "@epo/epods-react-components/lib/Icons/FullscreenExit"', }, },
 { data: { title: 'Fullscreen', text: 'Fullscreen', tag: <Fullscreen />, description: 'import { Fullscreen } from "@epo/epods-react-components/lib/Icons/Fullscreen"', }, },
@@ -2070,7 +2189,9 @@ export const data = [
 { data: { title: 'FilterNone', text: 'FilterNone', tag: <FilterNone />, description: 'import { FilterNone } from "@epo/epods-react-components/lib/Icons/FilterNone"', }, },
 { data: { title: 'FilterList', text: 'FilterList', tag: <FilterList />, description: 'import { FilterList } from "@epo/epods-react-components/lib/Icons/FilterList"', }, },
 { data: { title: 'FilterHdr', text: 'FilterHdr', tag: <FilterHdr />, description: 'import { FilterHdr } from "@epo/epods-react-components/lib/Icons/FilterHdr"', }, },
+{ data: { title: 'FilterFunnelOutlineOff', text: 'FilterFunnelOutlineOff', tag: <FilterFunnelOutlineOff />, description: 'import { FilterFunnelOutlineOff } from "@epo/epods-react-components/lib/Icons/FilterFunnelOutlineOff"', }, },
 { data: { title: 'FilterFunnelOutline', text: 'FilterFunnelOutline', tag: <FilterFunnelOutline />, description: 'import { FilterFunnelOutline } from "@epo/epods-react-components/lib/Icons/FilterFunnelOutline"', }, },
+{ data: { title: 'FilterFunnelOff', text: 'FilterFunnelOff', tag: <FilterFunnelOff />, description: 'import { FilterFunnelOff } from "@epo/epods-react-components/lib/Icons/FilterFunnelOff"', }, },
 { data: { title: 'FilterFunnel', text: 'FilterFunnel', tag: <FilterFunnel />, description: 'import { FilterFunnel } from "@epo/epods-react-components/lib/Icons/FilterFunnel"', }, },
 { data: { title: 'FilterFrames', text: 'FilterFrames', tag: <FilterFrames />, description: 'import { FilterFrames } from "@epo/epods-react-components/lib/Icons/FilterFrames"', }, },
 { data: { title: 'FilterDrama', text: 'FilterDrama', tag: <FilterDrama />, description: 'import { FilterDrama } from "@epo/epods-react-components/lib/Icons/FilterDrama"', }, },
@@ -2100,9 +2221,12 @@ export const data = [
 { data: { title: 'FiberNew', text: 'FiberNew', tag: <FiberNew />, description: 'import { FiberNew } from "@epo/epods-react-components/lib/Icons/FiberNew"', }, },
 { data: { title: 'FiberManualRecord', text: 'FiberManualRecord', tag: <FiberManualRecord />, description: 'import { FiberManualRecord } from "@epo/epods-react-components/lib/Icons/FiberManualRecord"', }, },
 { data: { title: 'FiberDvr', text: 'FiberDvr', tag: <FiberDvr />, description: 'import { FiberDvr } from "@epo/epods-react-components/lib/Icons/FiberDvr"', }, },
+{ data: { title: 'FeedbackErrorOutline', text: 'FeedbackErrorOutline', tag: <FeedbackErrorOutline />, description: 'import { FeedbackErrorOutline } from "@epo/epods-react-components/lib/Icons/FeedbackErrorOutline"', }, },
+{ data: { title: 'FeedbackError', text: 'FeedbackError', tag: <FeedbackError />, description: 'import { FeedbackError } from "@epo/epods-react-components/lib/Icons/FeedbackError"', }, },
 { data: { title: 'Feedback', text: 'Feedback', tag: <Feedback />, description: 'import { Feedback } from "@epo/epods-react-components/lib/Icons/Feedback"', }, },
 { data: { title: 'FeaturedVideo', text: 'FeaturedVideo', tag: <FeaturedVideo />, description: 'import { FeaturedVideo } from "@epo/epods-react-components/lib/Icons/FeaturedVideo"', }, },
 { data: { title: 'FeaturedPlayList', text: 'FeaturedPlayList', tag: <FeaturedPlayList />, description: 'import { FeaturedPlayList } from "@epo/epods-react-components/lib/Icons/FeaturedPlayList"', }, },
+{ data: { title: 'FeatureTable', text: 'FeatureTable', tag: <FeatureTable />, description: 'import { FeatureTable } from "@epo/epods-react-components/lib/Icons/FeatureTable"', }, },
 { data: { title: 'FeatureSearch', text: 'FeatureSearch', tag: <FeatureSearch />, description: 'import { FeatureSearch } from "@epo/epods-react-components/lib/Icons/FeatureSearch"', }, },
 { data: { title: 'FavoriteOutline', text: 'FavoriteOutline', tag: <FavoriteOutline />, description: 'import { FavoriteOutline } from "@epo/epods-react-components/lib/Icons/FavoriteOutline"', }, },
 { data: { title: 'Favorite', text: 'Favorite', tag: <Favorite />, description: 'import { Favorite } from "@epo/epods-react-components/lib/Icons/Favorite"', }, },
@@ -2144,6 +2268,7 @@ export const data = [
 { data: { title: 'ErrorOutline', text: 'ErrorOutline', tag: <ErrorOutline />, description: 'import { ErrorOutline } from "@epo/epods-react-components/lib/Icons/ErrorOutline"', }, },
 { data: { title: 'Error', text: 'Error', tag: <Error />, description: 'import { Error } from "@epo/epods-react-components/lib/Icons/Error"', }, },
 { data: { title: 'Equalizer', text: 'Equalizer', tag: <Equalizer />, description: 'import { Equalizer } from "@epo/epods-react-components/lib/Icons/Equalizer"', }, },
+{ data: { title: 'EqualizeViewers', text: 'EqualizeViewers', tag: <EqualizeViewers />, description: 'import { EqualizeViewers } from "@epo/epods-react-components/lib/Icons/EqualizeViewers"', }, },
 { data: { title: 'EpoDossierOutline', text: 'EpoDossierOutline', tag: <EpoDossierOutline />, description: 'import { EpoDossierOutline } from "@epo/epods-react-components/lib/Icons/EpoDossierOutline"', }, },
 { data: { title: 'EpoDossier', text: 'EpoDossier', tag: <EpoDossier />, description: 'import { EpoDossier } from "@epo/epods-react-components/lib/Icons/EpoDossier"', }, },
 { data: { title: 'EnhancedEncryption', text: 'EnhancedEncryption', tag: <EnhancedEncryption />, description: 'import { EnhancedEncryption } from "@epo/epods-react-components/lib/Icons/EnhancedEncryption"', }, },
@@ -2153,6 +2278,7 @@ export const data = [
 { data: { title: 'EmailNewsletterA', text: 'EmailNewsletterA', tag: <EmailNewsletterA />, description: 'import { EmailNewsletterA } from "@epo/epods-react-components/lib/Icons/EmailNewsletterA"', }, },
 { data: { title: 'EmailNewsletter', text: 'EmailNewsletter', tag: <EmailNewsletter />, description: 'import { EmailNewsletter } from "@epo/epods-react-components/lib/Icons/EmailNewsletter"', }, },
 { data: { title: 'EmailInfo', text: 'EmailInfo', tag: <EmailInfo />, description: 'import { EmailInfo } from "@epo/epods-react-components/lib/Icons/EmailInfo"', }, },
+{ data: { title: 'EmailConfigurationOutline', text: 'EmailConfigurationOutline', tag: <EmailConfigurationOutline />, description: 'import { EmailConfigurationOutline } from "@epo/epods-react-components/lib/Icons/EmailConfigurationOutline"', }, },
 { data: { title: 'Email', text: 'Email', tag: <Email />, description: 'import { Email } from "@epo/epods-react-components/lib/Icons/Email"', }, },
 { data: { title: 'Elderly', text: 'Elderly', tag: <Elderly />, description: 'import { Elderly } from "@epo/epods-react-components/lib/Icons/Elderly"', }, },
 { data: { title: 'Eject', text: 'Eject', tag: <Eject />, description: 'import { Eject } from "@epo/epods-react-components/lib/Icons/Eject"', }, },
@@ -2162,6 +2288,7 @@ export const data = [
 { data: { title: 'Ecp', text: 'Ecp', tag: <Ecp />, description: 'import { Ecp } from "@epo/epods-react-components/lib/Icons/Ecp"', }, },
 { data: { title: 'Dvr', text: 'Dvr', tag: <Dvr />, description: 'import { Dvr } from "@epo/epods-react-components/lib/Icons/Dvr"', }, },
 { data: { title: 'DriveEta', text: 'DriveEta', tag: <DriveEta />, description: 'import { DriveEta } from "@epo/epods-react-components/lib/Icons/DriveEta"', }, },
+{ data: { title: 'DragIndicator', text: 'DragIndicator', tag: <DragIndicator />, description: 'import { DragIndicator } from "@epo/epods-react-components/lib/Icons/DragIndicator"', }, },
 { data: { title: 'DragHandle', text: 'DragHandle', tag: <DragHandle />, description: 'import { DragHandle } from "@epo/epods-react-components/lib/Icons/DragHandle"', }, },
 { data: { title: 'Drafts', text: 'Drafts', tag: <Drafts />, description: 'import { Drafts } from "@epo/epods-react-components/lib/Icons/Drafts"', }, },
 { data: { title: 'DossierPhaseChange', text: 'DossierPhaseChange', tag: <DossierPhaseChange />, description: 'import { DossierPhaseChange } from "@epo/epods-react-components/lib/Icons/DossierPhaseChange"', }, },
@@ -2182,6 +2309,7 @@ export const data = [
 { data: { title: 'DoNotDisturbAlt', text: 'DoNotDisturbAlt', tag: <DoNotDisturbAlt />, description: 'import { DoNotDisturbAlt } from "@epo/epods-react-components/lib/Icons/DoNotDisturbAlt"', }, },
 { data: { title: 'DoNotDisturb', text: 'DoNotDisturb', tag: <DoNotDisturb />, description: 'import { DoNotDisturb } from "@epo/epods-react-components/lib/Icons/DoNotDisturb"', }, },
 { data: { title: 'Dns', text: 'Dns', tag: <Dns />, description: 'import { Dns } from "@epo/epods-react-components/lib/Icons/Dns"', }, },
+{ data: { title: 'Dna', text: 'Dna', tag: <Dna />, description: 'import { Dna } from "@epo/epods-react-components/lib/Icons/Dna"', }, },
 { data: { title: 'DivisionTeamUser', text: 'DivisionTeamUser', tag: <DivisionTeamUser />, description: 'import { DivisionTeamUser } from "@epo/epods-react-components/lib/Icons/DivisionTeamUser"', }, },
 { data: { title: 'DivisionTeamNotUser', text: 'DivisionTeamNotUser', tag: <DivisionTeamNotUser />, description: 'import { DivisionTeamNotUser } from "@epo/epods-react-components/lib/Icons/DivisionTeamNotUser"', }, },
 { data: { title: 'DiscFull', text: 'DiscFull', tag: <DiscFull />, description: 'import { DiscFull } from "@epo/epods-react-components/lib/Icons/DiscFull"', }, },
@@ -2210,13 +2338,18 @@ export const data = [
 { data: { title: 'DesktopWindows', text: 'DesktopWindows', tag: <DesktopWindows />, description: 'import { DesktopWindows } from "@epo/epods-react-components/lib/Icons/DesktopWindows"', }, },
 { data: { title: 'DesktopMac', text: 'DesktopMac', tag: <DesktopMac />, description: 'import { DesktopMac } from "@epo/epods-react-components/lib/Icons/DesktopMac"', }, },
 { data: { title: 'Desk', text: 'Desk', tag: <Desk />, description: 'import { Desk } from "@epo/epods-react-components/lib/Icons/Desk"', }, },
+{ data: { title: 'DesignServices', text: 'DesignServices', tag: <DesignServices />, description: 'import { DesignServices } from "@epo/epods-react-components/lib/Icons/DesignServices"', }, },
+{ data: { title: 'Design', text: 'Design', tag: <Design />, description: 'import { Design } from "@epo/epods-react-components/lib/Icons/Design"', }, },
 { data: { title: 'DescriptionOutline', text: 'DescriptionOutline', tag: <DescriptionOutline />, description: 'import { DescriptionOutline } from "@epo/epods-react-components/lib/Icons/DescriptionOutline"', }, },
 { data: { title: 'Description', text: 'Description', tag: <Description />, description: 'import { Description } from "@epo/epods-react-components/lib/Icons/Description"', }, },
+{ data: { title: 'Delivery', text: 'Delivery', tag: <Delivery />, description: 'import { Delivery } from "@epo/epods-react-components/lib/Icons/Delivery"', }, },
 { data: { title: 'DeleteSweep', text: 'DeleteSweep', tag: <DeleteSweep />, description: 'import { DeleteSweep } from "@epo/epods-react-components/lib/Icons/DeleteSweep"', }, },
 { data: { title: 'DeleteOutline', text: 'DeleteOutline', tag: <DeleteOutline />, description: 'import { DeleteOutline } from "@epo/epods-react-components/lib/Icons/DeleteOutline"', }, },
 { data: { title: 'DeleteForever', text: 'DeleteForever', tag: <DeleteForever />, description: 'import { DeleteForever } from "@epo/epods-react-components/lib/Icons/DeleteForever"', }, },
 { data: { title: 'Delete', text: 'Delete', tag: <Delete />, description: 'import { Delete } from "@epo/epods-react-components/lib/Icons/Delete"', }, },
 { data: { title: 'Dehaze', text: 'Dehaze', tag: <Dehaze />, description: 'import { Dehaze } from "@epo/epods-react-components/lib/Icons/Dehaze"', }, },
+{ data: { title: 'Definition', text: 'Definition', tag: <Definition />, description: 'import { Definition } from "@epo/epods-react-components/lib/Icons/Definition"', }, },
+{ data: { title: 'DeficiencyOutline', text: 'DeficiencyOutline', tag: <DeficiencyOutline />, description: 'import { DeficiencyOutline } from "@epo/epods-react-components/lib/Icons/DeficiencyOutline"', }, },
 { data: { title: 'Deficiency', text: 'Deficiency', tag: <Deficiency />, description: 'import { Deficiency } from "@epo/epods-react-components/lib/Icons/Deficiency"', }, },
 { data: { title: 'DateRange', text: 'DateRange', tag: <DateRange />, description: 'import { DateRange } from "@epo/epods-react-components/lib/Icons/DateRange"', }, },
 { data: { title: 'DateLegal', text: 'DateLegal', tag: <DateLegal />, description: 'import { DateLegal } from "@epo/epods-react-components/lib/Icons/DateLegal"', }, },
@@ -2225,6 +2358,10 @@ export const data = [
 { data: { title: 'DatabaseLockOutline', text: 'DatabaseLockOutline', tag: <DatabaseLockOutline />, description: 'import { DatabaseLockOutline } from "@epo/epods-react-components/lib/Icons/DatabaseLockOutline"', }, },
 { data: { title: 'DataUsage', text: 'DataUsage', tag: <DataUsage />, description: 'import { DataUsage } from "@epo/epods-react-components/lib/Icons/DataUsage"', }, },
 { data: { title: 'Dashboard', text: 'Dashboard', tag: <Dashboard />, description: 'import { Dashboard } from "@epo/epods-react-components/lib/Icons/Dashboard"', }, },
+{ data: { title: 'DarkModeOutline', text: 'DarkModeOutline', tag: <DarkModeOutline />, description: 'import { DarkModeOutline } from "@epo/epods-react-components/lib/Icons/DarkModeOutline"', }, },
+{ data: { title: 'DarkMode', text: 'DarkMode', tag: <DarkMode />, description: 'import { DarkMode } from "@epo/epods-react-components/lib/Icons/DarkMode"', }, },
+{ data: { title: 'DangerousOutline', text: 'DangerousOutline', tag: <DangerousOutline />, description: 'import { DangerousOutline } from "@epo/epods-react-components/lib/Icons/DangerousOutline"', }, },
+{ data: { title: 'Dangerous', text: 'Dangerous', tag: <Dangerous />, description: 'import { Dangerous } from "@epo/epods-react-components/lib/Icons/Dangerous"', }, },
 { data: { title: 'CubeConcept', text: 'CubeConcept', tag: <CubeConcept />, description: 'import { CubeConcept } from "@epo/epods-react-components/lib/Icons/CubeConcept"', }, },
 { data: { title: 'CsvDoc', text: 'CsvDoc', tag: <CsvDoc />, description: 'import { CsvDoc } from "@epo/epods-react-components/lib/Icons/CsvDoc"', }, },
 { data: { title: 'Cross', text: 'Cross', tag: <Cross />, description: 'import { Cross } from "@epo/epods-react-components/lib/Icons/Cross"', }, },
@@ -2246,6 +2383,7 @@ export const data = [
 { data: { title: 'CpcRecla', text: 'CpcRecla', tag: <CpcRecla />, description: 'import { CpcRecla } from "@epo/epods-react-components/lib/Icons/CpcRecla"', }, },
 { data: { title: 'CpcBrowser', text: 'CpcBrowser', tag: <CpcBrowser />, description: 'import { CpcBrowser } from "@epo/epods-react-components/lib/Icons/CpcBrowser"', }, },
 { data: { title: 'Cpc', text: 'Cpc', tag: <Cpc />, description: 'import { Cpc } from "@epo/epods-react-components/lib/Icons/Cpc"', }, },
+{ data: { title: 'CorrespondingClaims', text: 'CorrespondingClaims', tag: <CorrespondingClaims />, description: 'import { CorrespondingClaims } from "@epo/epods-react-components/lib/Icons/CorrespondingClaims"', }, },
 { data: { title: 'Copyright', text: 'Copyright', tag: <Copyright />, description: 'import { Copyright } from "@epo/epods-react-components/lib/Icons/Copyright"', }, },
 { data: { title: 'ControlPointDuplicate', text: 'ControlPointDuplicate', tag: <ControlPointDuplicate />, description: 'import { ControlPointDuplicate } from "@epo/epods-react-components/lib/Icons/ControlPointDuplicate"', }, },
 { data: { title: 'Contributions', text: 'Contributions', tag: <Contributions />, description: 'import { Contributions } from "@epo/epods-react-components/lib/Icons/Contributions"', }, },
@@ -2267,6 +2405,7 @@ export const data = [
 { data: { title: 'CommentDots', text: 'CommentDots', tag: <CommentDots />, description: 'import { CommentDots } from "@epo/epods-react-components/lib/Icons/CommentDots"', }, },
 { data: { title: 'CommentAccount', text: 'CommentAccount', tag: <CommentAccount />, description: 'import { CommentAccount } from "@epo/epods-react-components/lib/Icons/CommentAccount"', }, },
 { data: { title: 'Comment', text: 'Comment', tag: <Comment />, description: 'import { Comment } from "@epo/epods-react-components/lib/Icons/Comment"', }, },
+{ data: { title: 'Combi', text: 'Combi', tag: <Combi />, description: 'import { Combi } from "@epo/epods-react-components/lib/Icons/Combi"', }, },
 { data: { title: 'Colorize', text: 'Colorize', tag: <Colorize />, description: 'import { Colorize } from "@epo/epods-react-components/lib/Icons/Colorize"', }, },
 { data: { title: 'ColorLens', text: 'ColorLens', tag: <ColorLens />, description: 'import { ColorLens } from "@epo/epods-react-components/lib/Icons/ColorLens"', }, },
 { data: { title: 'CollectionsBookmarkOutline', text: 'CollectionsBookmarkOutline', tag: <CollectionsBookmarkOutline />, description: 'import { CollectionsBookmarkOutline } from "@epo/epods-react-components/lib/Icons/CollectionsBookmarkOutline"', }, },
@@ -2292,13 +2431,16 @@ export const data = [
 { data: { title: 'Classify', text: 'Classify', tag: <Classify />, description: 'import { Classify } from "@epo/epods-react-components/lib/Icons/Classify"', }, },
 { data: { title: 'Class', text: 'Class', tag: <Class />, description: 'import { Class } from "@epo/epods-react-components/lib/Icons/Class"', }, },
 { data: { title: 'Claims', text: 'Claims', tag: <Claims />, description: 'import { Claims } from "@epo/epods-react-components/lib/Icons/Claims"', }, },
+{ data: { title: 'ClaimTree', text: 'ClaimTree', tag: <ClaimTree />, description: 'import { ClaimTree } from "@epo/epods-react-components/lib/Icons/ClaimTree"', }, },
 { data: { title: 'CityVariant', text: 'CityVariant', tag: <CityVariant />, description: 'import { CityVariant } from "@epo/epods-react-components/lib/Icons/CityVariant"', }, },
 { data: { title: 'CitedDocuments', text: 'CitedDocuments', tag: <CitedDocuments />, description: 'import { CitedDocuments } from "@epo/epods-react-components/lib/Icons/CitedDocuments"', }, },
+{ data: { title: 'Circle', text: 'Circle', tag: <Circle />, description: 'import { Circle } from "@epo/epods-react-components/lib/Icons/Circle"', }, },
 { data: { title: 'ChromeReaderMode', text: 'ChromeReaderMode', tag: <ChromeReaderMode />, description: 'import { ChromeReaderMode } from "@epo/epods-react-components/lib/Icons/ChromeReaderMode"', }, },
 { data: { title: 'ChildFriendly', text: 'ChildFriendly', tag: <ChildFriendly />, description: 'import { ChildFriendly } from "@epo/epods-react-components/lib/Icons/ChildFriendly"', }, },
 { data: { title: 'ChildCare', text: 'ChildCare', tag: <ChildCare />, description: 'import { ChildCare } from "@epo/epods-react-components/lib/Icons/ChildCare"', }, },
 { data: { title: 'ChevronRight', text: 'ChevronRight', tag: <ChevronRight />, description: 'import { ChevronRight } from "@epo/epods-react-components/lib/Icons/ChevronRight"', }, },
 { data: { title: 'ChevronLeft', text: 'ChevronLeft', tag: <ChevronLeft />, description: 'import { ChevronLeft } from "@epo/epods-react-components/lib/Icons/ChevronLeft"', }, },
+{ data: { title: 'CheckList', text: 'CheckList', tag: <CheckList />, description: 'import { CheckList } from "@epo/epods-react-components/lib/Icons/CheckList"', }, },
 { data: { title: 'CheckCircle', text: 'CheckCircle', tag: <CheckCircle />, description: 'import { CheckCircle } from "@epo/epods-react-components/lib/Icons/CheckCircle"', }, },
 { data: { title: 'CheckBoxOutlineBlank', text: 'CheckBoxOutlineBlank', tag: <CheckBoxOutlineBlank />, description: 'import { CheckBoxOutlineBlank } from "@epo/epods-react-components/lib/Icons/CheckBoxOutlineBlank"', }, },
 { data: { title: 'CheckBox', text: 'CheckBox', tag: <CheckBox />, description: 'import { CheckBox } from "@epo/epods-react-components/lib/Icons/CheckBox"', }, },
@@ -2349,6 +2491,7 @@ export const data = [
 { data: { title: 'CallEnd', text: 'CallEnd', tag: <CallEnd />, description: 'import { CallEnd } from "@epo/epods-react-components/lib/Icons/CallEnd"', }, },
 { data: { title: 'Call', text: 'Call', tag: <Call />, description: 'import { Call } from "@epo/epods-react-components/lib/Icons/Call"', }, },
 { data: { title: 'CalendarToday', text: 'CalendarToday', tag: <CalendarToday />, description: 'import { CalendarToday } from "@epo/epods-react-components/lib/Icons/CalendarToday"', }, },
+{ data: { title: 'CalendarStar', text: 'CalendarStar', tag: <CalendarStar />, description: 'import { CalendarStar } from "@epo/epods-react-components/lib/Icons/CalendarStar"', }, },
 { data: { title: 'CalendarMonth', text: 'CalendarMonth', tag: <CalendarMonth />, description: 'import { CalendarMonth } from "@epo/epods-react-components/lib/Icons/CalendarMonth"', }, },
 { data: { title: 'CalendarCursor', text: 'CalendarCursor', tag: <CalendarCursor />, description: 'import { CalendarCursor } from "@epo/epods-react-components/lib/Icons/CalendarCursor"', }, },
 { data: { title: 'CalendarClock', text: 'CalendarClock', tag: <CalendarClock />, description: 'import { CalendarClock } from "@epo/epods-react-components/lib/Icons/CalendarClock"', }, },
@@ -2360,6 +2503,7 @@ export const data = [
 { data: { title: 'BurstMode', text: 'BurstMode', tag: <BurstMode />, description: 'import { BurstMode } from "@epo/epods-react-components/lib/Icons/BurstMode"', }, },
 { data: { title: 'BullhornOutline', text: 'BullhornOutline', tag: <BullhornOutline />, description: 'import { BullhornOutline } from "@epo/epods-react-components/lib/Icons/BullhornOutline"', }, },
 { data: { title: 'Bullhorn', text: 'Bullhorn', tag: <Bullhorn />, description: 'import { Bullhorn } from "@epo/epods-react-components/lib/Icons/Bullhorn"', }, },
+{ data: { title: 'BulkEdit', text: 'BulkEdit', tag: <BulkEdit />, description: 'import { BulkEdit } from "@epo/epods-react-components/lib/Icons/BulkEdit"', }, },
 { data: { title: 'BugReport', text: 'BugReport', tag: <BugReport />, description: 'import { BugReport } from "@epo/epods-react-components/lib/Icons/BugReport"', }, },
 { data: { title: 'BubbleChart', text: 'BubbleChart', tag: <BubbleChart />, description: 'import { BubbleChart } from "@epo/epods-react-components/lib/Icons/BubbleChart"', }, },
 { data: { title: 'Brush', text: 'Brush', tag: <Brush />, description: 'import { Brush } from "@epo/epods-react-components/lib/Icons/Brush"', }, },
@@ -2410,6 +2554,7 @@ export const data = [
 { data: { title: 'BluetoothAudio', text: 'BluetoothAudio', tag: <BluetoothAudio />, description: 'import { BluetoothAudio } from "@epo/epods-react-components/lib/Icons/BluetoothAudio"', }, },
 { data: { title: 'Bluetooth', text: 'Bluetooth', tag: <Bluetooth />, description: 'import { Bluetooth } from "@epo/epods-react-components/lib/Icons/Bluetooth"', }, },
 { data: { title: 'Block', text: 'Block', tag: <Block />, description: 'import { Block } from "@epo/epods-react-components/lib/Icons/Block"', }, },
+{ data: { title: 'Biotech', text: 'Biotech', tag: <Biotech />, description: 'import { Biotech } from "@epo/epods-react-components/lib/Icons/Biotech"', }, },
 { data: { title: 'Biblio', text: 'Biblio', tag: <Biblio />, description: 'import { Biblio } from "@epo/epods-react-components/lib/Icons/Biblio"', }, },
 { data: { title: 'Beenhere', text: 'Beenhere', tag: <Beenhere />, description: 'import { Beenhere } from "@epo/epods-react-components/lib/Icons/Beenhere"', }, },
 { data: { title: 'BeachAccess', text: 'BeachAccess', tag: <BeachAccess />, description: 'import { BeachAccess } from "@epo/epods-react-components/lib/Icons/BeachAccess"', }, },
@@ -2428,6 +2573,7 @@ export const data = [
 { data: { title: 'Attachment', text: 'Attachment', tag: <Attachment />, description: 'import { Attachment } from "@epo/epods-react-components/lib/Icons/Attachment"', }, },
 { data: { title: 'AttachMoney', text: 'AttachMoney', tag: <AttachMoney />, description: 'import { AttachMoney } from "@epo/epods-react-components/lib/Icons/AttachMoney"', }, },
 { data: { title: 'AttachFile', text: 'AttachFile', tag: <AttachFile />, description: 'import { AttachFile } from "@epo/epods-react-components/lib/Icons/AttachFile"', }, },
+{ data: { title: 'Asterisk', text: 'Asterisk', tag: <Asterisk />, description: 'import { Asterisk } from "@epo/epods-react-components/lib/Icons/Asterisk"', }, },
 { data: { title: 'AssistantPhoto', text: 'AssistantPhoto', tag: <AssistantPhoto />, description: 'import { AssistantPhoto } from "@epo/epods-react-components/lib/Icons/AssistantPhoto"', }, },
 { data: { title: 'Assistant', text: 'Assistant', tag: <Assistant />, description: 'import { Assistant } from "@epo/epods-react-components/lib/Icons/Assistant"', }, },
 { data: { title: 'AssignmentTurnedIn', text: 'AssignmentTurnedIn', tag: <AssignmentTurnedIn />, description: 'import { AssignmentTurnedIn } from "@epo/epods-react-components/lib/Icons/AssignmentTurnedIn"', }, },
@@ -2442,21 +2588,26 @@ export const data = [
 { data: { title: 'ArrowUpward', text: 'ArrowUpward', tag: <ArrowUpward />, description: 'import { ArrowUpward } from "@epo/epods-react-components/lib/Icons/ArrowUpward"', }, },
 { data: { title: 'ArrowSplitVertical', text: 'ArrowSplitVertical', tag: <ArrowSplitVertical />, description: 'import { ArrowSplitVertical } from "@epo/epods-react-components/lib/Icons/ArrowSplitVertical"', }, },
 { data: { title: 'ArrowSplitHorizontal', text: 'ArrowSplitHorizontal', tag: <ArrowSplitHorizontal />, description: 'import { ArrowSplitHorizontal } from "@epo/epods-react-components/lib/Icons/ArrowSplitHorizontal"', }, },
+{ data: { title: 'ArrowSplit', text: 'ArrowSplit', tag: <ArrowSplit />, description: 'import { ArrowSplit } from "@epo/epods-react-components/lib/Icons/ArrowSplit"', }, },
 { data: { title: 'ArrowSelect', text: 'ArrowSelect', tag: <ArrowSelect />, description: 'import { ArrowSelect } from "@epo/epods-react-components/lib/Icons/ArrowSelect"', }, },
+{ data: { title: 'ArrowJoin', text: 'ArrowJoin', tag: <ArrowJoin />, description: 'import { ArrowJoin } from "@epo/epods-react-components/lib/Icons/ArrowJoin"', }, },
 { data: { title: 'ArrowForward', text: 'ArrowForward', tag: <ArrowForward />, description: 'import { ArrowForward } from "@epo/epods-react-components/lib/Icons/ArrowForward"', }, },
 { data: { title: 'ArrowExpandRight', text: 'ArrowExpandRight', tag: <ArrowExpandRight />, description: 'import { ArrowExpandRight } from "@epo/epods-react-components/lib/Icons/ArrowExpandRight"', }, },
 { data: { title: 'ArrowDropUp', text: 'ArrowDropUp', tag: <ArrowDropUp />, description: 'import { ArrowDropUp } from "@epo/epods-react-components/lib/Icons/ArrowDropUp"', }, },
 { data: { title: 'ArrowDropDownCircle', text: 'ArrowDropDownCircle', tag: <ArrowDropDownCircle />, description: 'import { ArrowDropDownCircle } from "@epo/epods-react-components/lib/Icons/ArrowDropDownCircle"', }, },
 { data: { title: 'ArrowDropDown', text: 'ArrowDropDown', tag: <ArrowDropDown />, description: 'import { ArrowDropDown } from "@epo/epods-react-components/lib/Icons/ArrowDropDown"', }, },
+{ data: { title: 'ArrowDraw', text: 'ArrowDraw', tag: <ArrowDraw />, description: 'import { ArrowDraw } from "@epo/epods-react-components/lib/Icons/ArrowDraw"', }, },
 { data: { title: 'ArrowDownward', text: 'ArrowDownward', tag: <ArrowDownward />, description: 'import { ArrowDownward } from "@epo/epods-react-components/lib/Icons/ArrowDownward"', }, },
 { data: { title: 'ArrowBack', text: 'ArrowBack', tag: <ArrowBack />, description: 'import { ArrowBack } from "@epo/epods-react-components/lib/Icons/ArrowBack"', }, },
 { data: { title: 'ArchiveVariant', text: 'ArchiveVariant', tag: <ArchiveVariant />, description: 'import { ArchiveVariant } from "@epo/epods-react-components/lib/Icons/ArchiveVariant"', }, },
+{ data: { title: 'ArchiveOutline', text: 'ArchiveOutline', tag: <ArchiveOutline />, description: 'import { ArchiveOutline } from "@epo/epods-react-components/lib/Icons/ArchiveOutline"', }, },
 { data: { title: 'ArchiveLock', text: 'ArchiveLock', tag: <ArchiveLock />, description: 'import { ArchiveLock } from "@epo/epods-react-components/lib/Icons/ArchiveLock"', }, },
 { data: { title: 'Archive', text: 'Archive', tag: <Archive />, description: 'import { Archive } from "@epo/epods-react-components/lib/Icons/Archive"', }, },
 { data: { title: 'Apps', text: 'Apps', tag: <Apps />, description: 'import { Apps } from "@epo/epods-react-components/lib/Icons/Apps"', }, },
 { data: { title: 'ApplicationCog', text: 'ApplicationCog', tag: <ApplicationCog />, description: 'import { ApplicationCog } from "@epo/epods-react-components/lib/Icons/ApplicationCog"', }, },
 { data: { title: 'Application', text: 'Application', tag: <Application />, description: 'import { Application } from "@epo/epods-react-components/lib/Icons/Application"', }, },
 { data: { title: 'Announcement', text: 'Announcement', tag: <Announcement />, description: 'import { Announcement } from "@epo/epods-react-components/lib/Icons/Announcement"', }, },
+{ data: { title: 'AnnotationsOff', text: 'AnnotationsOff', tag: <AnnotationsOff />, description: 'import { AnnotationsOff } from "@epo/epods-react-components/lib/Icons/AnnotationsOff"', }, },
 { data: { title: 'Annotations', text: 'Annotations', tag: <Annotations />, description: 'import { Annotations } from "@epo/epods-react-components/lib/Icons/Annotations"', }, },
 { data: { title: 'Android', text: 'Android', tag: <Android />, description: 'import { Android } from "@epo/epods-react-components/lib/Icons/Android"', }, },
 { data: { title: 'Analyse', text: 'Analyse', tag: <Analyse />, description: 'import { Analyse } from "@epo/epods-react-components/lib/Icons/Analyse"', }, },
@@ -2483,6 +2634,8 @@ export const data = [
 { data: { title: 'AirlineSeatFlatAngled', text: 'AirlineSeatFlatAngled', tag: <AirlineSeatFlatAngled />, description: 'import { AirlineSeatFlatAngled } from "@epo/epods-react-components/lib/Icons/AirlineSeatFlatAngled"', }, },
 { data: { title: 'AirlineSeatFlat', text: 'AirlineSeatFlat', tag: <AirlineSeatFlat />, description: 'import { AirlineSeatFlat } from "@epo/epods-react-components/lib/Icons/AirlineSeatFlat"', }, },
 { data: { title: 'Adjust', text: 'Adjust', tag: <Adjust />, description: 'import { Adjust } from "@epo/epods-react-components/lib/Icons/Adjust"', }, },
+{ data: { title: 'AddedMatterCheck', text: 'AddedMatterCheck', tag: <AddedMatterCheck />, description: 'import { AddedMatterCheck } from "@epo/epods-react-components/lib/Icons/AddedMatterCheck"', }, },
+{ data: { title: 'AddTray', text: 'AddTray', tag: <AddTray />, description: 'import { AddTray } from "@epo/epods-react-components/lib/Icons/AddTray"', }, },
 { data: { title: 'AddToQueue', text: 'AddToQueue', tag: <AddToQueue />, description: 'import { AddToQueue } from "@epo/epods-react-components/lib/Icons/AddToQueue"', }, },
 { data: { title: 'AddToPhotos', text: 'AddToPhotos', tag: <AddToPhotos />, description: 'import { AddToPhotos } from "@epo/epods-react-components/lib/Icons/AddToPhotos"', }, },
 { data: { title: 'AddStickyNote', text: 'AddStickyNote', tag: <AddStickyNote />, description: 'import { AddStickyNote } from "@epo/epods-react-components/lib/Icons/AddStickyNote"', }, },
@@ -2494,6 +2647,8 @@ export const data = [
 { data: { title: 'AddCircleOutline', text: 'AddCircleOutline', tag: <AddCircleOutline />, description: 'import { AddCircleOutline } from "@epo/epods-react-components/lib/Icons/AddCircleOutline"', }, },
 { data: { title: 'AddCircle', text: 'AddCircle', tag: <AddCircle />, description: 'import { AddCircle } from "@epo/epods-react-components/lib/Icons/AddCircle"', }, },
 { data: { title: 'AddBox', text: 'AddBox', tag: <AddBox />, description: 'import { AddBox } from "@epo/epods-react-components/lib/Icons/AddBox"', }, },
+{ data: { title: 'AddBasketOutline', text: 'AddBasketOutline', tag: <AddBasketOutline />, description: 'import { AddBasketOutline } from "@epo/epods-react-components/lib/Icons/AddBasketOutline"', }, },
+{ data: { title: 'AddBasket', text: 'AddBasket', tag: <AddBasket />, description: 'import { AddBasket } from "@epo/epods-react-components/lib/Icons/AddBasket"', }, },
 { data: { title: 'AddAlert', text: 'AddAlert', tag: <AddAlert />, description: 'import { AddAlert } from "@epo/epods-react-components/lib/Icons/AddAlert"', }, },
 { data: { title: 'AddAlarm', text: 'AddAlarm', tag: <AddAlarm />, description: 'import { AddAlarm } from "@epo/epods-react-components/lib/Icons/AddAlarm"', }, },
 { data: { title: 'AddAPhoto', text: 'AddAPhoto', tag: <AddAPhoto />, description: 'import { AddAPhoto } from "@epo/epods-react-components/lib/Icons/AddAPhoto"', }, },
@@ -2531,5 +2686,6 @@ export const data = [
 { data: { title: 'AcUnit', text: 'AcUnit', tag: <AcUnit />, description: 'import { AcUnit } from "@epo/epods-react-components/lib/Icons/AcUnit"', }, },
 { data: { title: 'Abstract', text: 'Abstract', tag: <Abstract />, description: 'import { Abstract } from "@epo/epods-react-components/lib/Icons/Abstract"', }, },
 { data: { title: 'CMLogo', text: 'CMLogo', tag: <CMLogo />, description: 'import { CMLogo } from "@epo/epods-react-components/lib/Icons/CMLogo"', }, },
+{ data: { title: 'BMCDLogo', text: 'BMCDLogo', tag: <BMCDLogo />, description: 'import { BMCDLogo } from "@epo/epods-react-components/lib/Icons/BMCDLogo"', }, },
 { data: { title: 'CdRotation', text: 'CdRotation', tag: <CdRotation />, description: 'import { CdRotation } from "@epo/epods-react-components/lib/Icons/CdRotation"', }, },
 ];
