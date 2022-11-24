@@ -39,6 +39,15 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...r
 const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
 const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
 
+export const SidebarMultiItem = (props?: any) => {
+	const [css] = useStyletron();
+	return (
+		<div className={css({borderLeft: '5px solid tomato'})}>
+			{props.children}
+		</div>
+	)
+}
+
 const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) => as === 'button'
 	? StyledSidebarItemAsButton
 	: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
