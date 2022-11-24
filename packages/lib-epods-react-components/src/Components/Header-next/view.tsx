@@ -216,6 +216,8 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => {
 	const {
 		epoLogo,
+		epoLogoSrcPath,
+		epoLogoTargetUrl,
 		onClickEpoLogo,
 		hamburgerMenu,
 		onHamburgerMenu,
@@ -308,7 +310,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 							onUtilityClick={onHamburgerMenu}
 						/>
 					}
-					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} />}
+					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} srcPath={epoLogoSrcPath} targetUrl={epoLogoTargetUrl} />}
 					{neutralLogo}
 					{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
 					{leftLayout}

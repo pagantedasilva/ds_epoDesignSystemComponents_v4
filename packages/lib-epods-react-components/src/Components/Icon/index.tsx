@@ -66,11 +66,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 
-<<<<<<< HEAD
-// export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
-=======
 /* 
-
 class ErrorBoundary extends React.Component {
 	constructor(props) {
 	  super(props);
@@ -94,39 +90,17 @@ class ErrorBoundary extends React.Component {
 	  return this.props.children; 
 	}
   }
-
   export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
->>>>>>> f0082f9a9ec0791ce4b35014a87da0b57c77d7e3
-
-// 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
-// 	const sizeDefinition = isPresetSize ? sizes[size] : size;
-
-// 	const pascalCase = (s: string) => {
-// 		const _camelCase = s.replace(/([-_][a-z])/ig, ($1) => {
-// 			return $1.toUpperCase()
-// 				.replace('-', '')
-// 				.replace('_', '');
-// 		});
-// 		return _camelCase.charAt(0).toUpperCase() + _camelCase.slice(1);
-// 	};
-
-<<<<<<< HEAD
-// 	let MyComponent;
-// 	//	try {
-// 	MyComponent = lazy(() => import('@epo/epods-react-components/lib/Icons/' + pascalCase(icon) + '/default'));
-// 	/* }
-// 	catch (e) {
-// 		MyComponent = lazy(() => import('@epo/epods-react-components-testing/lib/Icons/Warning/default'));
-// 		console.error("Icon not found: " + icon)
-// 	} */
-
-// 	return (
-// 		<Suspense fallback={<span style={{ display: 'inline-block', width: sizeDefinition, height: sizeDefinition }}></span>}>
-// 			<MyComponent fontSize={size} {...rest} />
-// 		</Suspense>
-// 	)
-// }
-=======
+	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
+	const sizeDefinition = isPresetSize ? sizes[size] : size;
+	const pascalCase = (s: string) => {
+		const _camelCase = s.replace(/([-_][a-z])/ig, ($1) => {
+			return $1.toUpperCase()
+				.replace('-', '')
+				.replace('_', '');
+		});
+		return _camelCase.charAt(0).toUpperCase() + _camelCase.slice(1);
+	};
 	let MyComponent;
 	//	try {
 	MyComponent = lazy(() => import('@epo/epods-react-components/lib/Icons/' + pascalCase(icon) + '/default'));
@@ -135,7 +109,6 @@ class ErrorBoundary extends React.Component {
 		MyComponent = lazy(() => import('@epo/epods-react-components-testing/lib/Icons/Warning/default'));
 		console.error("Icon not found: " + icon)
 	} * /
-
 	return (
 		
         <ErrorBoundary>
@@ -145,4 +118,3 @@ class ErrorBoundary extends React.Component {
         </ErrorBoundary>
 	)
 } */
->>>>>>> f0082f9a9ec0791ce4b35014a87da0b57c77d7e3
