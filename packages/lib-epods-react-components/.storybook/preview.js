@@ -140,7 +140,7 @@ export const decorators = [
 							// className="-vw-100 -ff-base"
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
-							<div
+							{/* <div
 								id="epods-openinnew-indicator"
 								style={{
 									position: 'absolute',
@@ -171,7 +171,7 @@ export const decorators = [
 									target="_blank"
 									href="#"
 								></Button>
-							</div>
+							</div> */}
 							<div
 								id="epods-version-indicator"
 								style={{
