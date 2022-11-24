@@ -1,34 +1,20 @@
-import { StatefulPopover } from '../../Popover';
 import React from 'react';
-import { useUID } from 'react-uid';
-import { Sidebar, SideBarProps } from '..';
+import { Aside, AsideProps } from '..';
 import { Button } from '../../Button';
-import { Header } from '../../Header-next';
-import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories'
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
+
 export default {
 	title: 'Drupal/Navigation/Aside',
-	component: Sidebar,
+	component: Aside,
 	argTypes: {
-		defaultIsCollapsed: { table: { category: 'Theme and layout' }, defaultValue: true },
-		fit: { table: { disable: true } },
-		items: { table: { disable: true } },
-		bottomGroup: { table: { disable: true } },
-		onIsCollapsedChange: { table: { disable: true } },
-		// -----------------------------------
-		/* id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } }, */
+		defaultIsOpen: { table: { category: 'Theme and layout' }, defaultValue: true },
+		pinMode: { table: { category: 'Theme and layout' }, defaultValue: false },
+		closeable: { table: { category: 'Theme and layout' }, defaultValue: false },
+		headerStyle: { table: { disable: true } },
+		bodyStyle: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -47,20 +33,13 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ defaultIsCollapsed = false, ...args }: SideBarProps) => {
+export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) => {
 	const [css] = useStyletron();
-	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
-
+	const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
 
 	return (
 		<>
-			<Header
-				leftLayout={<Button theme={"toggle"}
-					isSelected={!isCollapsed}
-					onClick={() => { setIsCollapsed(!isCollapsed) }}>
-					Show TOC
-				</Button>}>
-			</Header>
+			<Button theme={"toggle"} onClick={() => { setIsOpen(!isOpen); }}>Show TOC</Button>
 			<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
 				<div
 					className={css({
@@ -68,14 +47,15 @@ export const PlaygroundLite = ({ defaultIsCollapsed = false, ...args }: SideBarP
 						height: '100%',
 					})}
 				>
-					<Sidebar
-						{...args}
-						className="  "
-						defaultIsCollapsed={isCollapsed}
-						onChange={({ isCollapsed }: any) => setIsCollapsed(isCollapsed)}
+					<Aside
+						defaultIsOpen={!isOpen}
+						onChange={() => setIsOpen(!isOpen)}
+						pinMode={{ default: true }}
+						containerSizes={['500px', '800px', '1200px']}
+						closeable
 					>
 						<Example />
-					</Sidebar>
+					</Aside>
 				</div>
 				<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
 					<div className={`p-m m-m bg border border-light rounded`}>

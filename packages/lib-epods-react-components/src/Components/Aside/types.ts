@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+export type TPinMode = { default: boolean } | undefined;
 
 /**
  * ---------------------------------
@@ -6,8 +6,30 @@ import { ReactNode } from 'react'
  * ----------------------------------
  */
 interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
-	defaultIsCollapsed?: boolean;
+  /**
+   * Is open by default
+   */
+  defaultIsOpen?: boolean;
+  /**
+   * Customisable sizes of the container. Default values are 400px, 800px, 1200px
+   */
+  containerSizes?: string[];
+  /**
+   * Display pin mode and it has a default value as object
+   */
+  pinMode?: TPinMode;
+  /**
+   * Display close button
+   */
+  closeable?: boolean;
+  /**
+   * Classname applied for header
+   */
+  headerStyle?: any;
+  /**
+   * Classname applied for body
+   */
+  bodyStyle?: any;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -39,7 +61,11 @@ interface ISmartOwnStateToDummyProps {}
  * ---------------------------------
  */
 
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+export type IDummyProps = IDummyOwnProps &
+  ISmartOwnStateToDummyProps &
+  ISharedProps &
+  ISharedExternalProps &
+  IHandlers;
 
 interface IDummyOwnProps {}
 
@@ -48,6 +74,4 @@ interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	onIsCollapsedChange?: (isCollansed: boolean) => void;
-}
+export interface IHandlers {}

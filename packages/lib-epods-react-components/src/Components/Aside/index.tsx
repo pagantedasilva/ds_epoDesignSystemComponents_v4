@@ -1,8 +1,6 @@
 import React from 'react';
 import { ISmartProps } from './types';
-import { CustomSidebar } from './view';
+import { Aside as AsideView } from './view';
 
-export type SideBarProps = Omit<ISmartProps, 'css'>;
-
-export const Sidebar = CustomSidebar;
-export const SideBar = CustomSidebar;
+export type AsideProps = Omit<ISmartProps, 'css'>;
+export const Aside = AsideView;
