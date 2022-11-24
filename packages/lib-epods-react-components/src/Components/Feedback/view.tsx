@@ -18,6 +18,8 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { StatefulTooltip } from '../Tooltip';
 import { mergeOverrides } from 'baseui';
+import { FeedbackError } from '../../Icons/FeedbackError';
+import { Warning } from '../../Icons/Warning';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'info', theme, displayTitleOnTooltip, overrides, ...rest } = props;
@@ -82,11 +84,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									ignoreBoundary
 									content={props.title || automaticTitles[kind]}
 								>
-									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+									{ kindIcon == "error" 
+										? <FeedbackError tabindex="0"  color={colorIcon} size={'28px'} />
+										: <MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+									}									
 								</StatefulTooltip>
 							)}
 							{!props.hideIcon && !props.displayTitleOnTooltip && (
-								<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+								<>
+									{ kindIcon == "error" 
+										? <FeedbackError color={colorIcon} size={'28px'} aria-hidden="true" />
+										: <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+									}	
+								</>
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
