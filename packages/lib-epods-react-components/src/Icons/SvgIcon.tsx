@@ -26,7 +26,7 @@ const SvgIconRoot = styled('svg', ({ $theme, size = "small", color = 'inherit' }
     flexShrink: 0,
     fontSize: sizeDefinition,
     transform: 'rotateX(180deg)',
-    margin: '-2px -2px 0px 0px'
+    margin: '-1px -2px 0px 0px'
   };
 });
 
