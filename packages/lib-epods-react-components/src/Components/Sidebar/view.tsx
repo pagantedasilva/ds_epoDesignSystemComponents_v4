@@ -42,7 +42,20 @@ const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Them
 export const SidebarMultiItem = (props?: any) => {
 	const [css] = useStyletron();
 	return (
-		<div className={css({borderLeft: '5px solid tomato'})}>
+		<div className={css({
+			position: 'relative', 
+			":before": {
+				display: 'block',
+				position: 'absolute',
+				content: '" "',
+				background:  props.active ? 'var(--epods--color-bg-overlays)' : 'var(--epods--color-bg-secondary-active)' , //: 'var(--epods--color-bg-inactive-boxes-disabled)',
+				height: '100%',
+				width: '4px',
+				top: '0',
+				left: '0',
+				zIndex: '1'
+			}
+			})}>
 			{props.children}
 		</div>
 	)
@@ -71,9 +84,19 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			? StyledSidebarItem
 			: renderAsButtonOrNot(as)
 
+	const itemRef = React.useRef<any>();
+		
+	useEffect(() => {
+		// @ts-ignore
+		if (isactive == "true") {
+			console.log(isactive)
+			itemRef.current?.focus();
+		}
+	}, [isactive]);
+
 	const Item: React.FC = props => (
 		<Component
-			// ref={ref}
+			ref={itemRef}
 			icon={icon}
 			isactive={isactive}
 			size={size}
@@ -111,15 +134,16 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				</div>
 			) : null}
 
-			<span
+			<div
 				// a11y-todo: ...if isCollapsed then add class "sr-only")
 				className={`${isCollapsed && 'sr-only'} ${css({
 					...STYLES.LABEL,
+					flexGrow: '1',
 					color: 'inherit',
 				})}`}
 			>
 				{children}
-			</span>
+			</div>
 		</Component>
 	);
 
@@ -213,7 +237,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	useDidUpdateEffect(() => {
 		if (collapseButton.current) {
 			// @ts-ignore
-			Array.from(collapseButton.current.childNodes)[0]?.focus();
+			//Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);

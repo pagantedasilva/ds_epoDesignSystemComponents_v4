@@ -1,5 +1,7 @@
 [data-epo='epo-sidebar-#{$version}'],
-:root ::part(epo-sidebar-#{$version}) {
+:root ::part(epo-sidebar-#{$version}),
+[data-epo='epo-popover-#{$version}'],
+:root ::part(epo-popover-#{$version}) {
 	/**
 	SIDEBAR ICONS SIZING
 	*/
