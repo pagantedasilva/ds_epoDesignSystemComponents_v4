@@ -1,13 +1,13 @@
 import React from 'react';
 import { styled } from '../Themes';
 
-const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
+const SvgIconRoot = styled('svg', ({ $theme, size = "small", color = 'inherit' }: any) => {
 
   const SizesMap: { [key: string]: string } = {
     'x-small': 'var(--epods--icon-x-small)',
-    small: 'var(--epods--icon-small)',
-    medium: 'var(--epods--icon-medium)',
-    large: 'var(--epods--icon-large)',
+    small: '21px',
+    medium: '27px',
+    large: '39px',
     'x-large': 'var(--epods--icon-x-large)',
   };
   let sizeDefinition: string = size;
@@ -21,11 +21,12 @@ const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
     height: sizeDefinition,
     display: 'inline-block',
     fill: 'currentColor',
-    color: 'inherit',
-    padding: '1px 0 0 1px',
+    color: color,
+    padding: '0px 0 0 0px',
     flexShrink: 0,
     fontSize: sizeDefinition,
-    transform: 'rotateX(180deg)'
+    transform: 'rotateX(180deg)',
+    margin: '-2px -2px 0px 0px'
   };
 });
 
