@@ -136,7 +136,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 			<div
 				// a11y-todo: ...if isCollapsed then add class "sr-only")
-				className={`${isCollapsed && 'sr-only'} ${css({
+				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
 					...STYLES.LABEL,
 					flexGrow: '1',
 					color: 'inherit',
