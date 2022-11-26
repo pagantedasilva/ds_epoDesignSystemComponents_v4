@@ -1,0 +1,77 @@
+export type TPinMode = { default: boolean } | undefined;
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+interface ISharedOwnProps {
+  /**
+   * Is open by default
+   */
+  defaultIsOpen?: boolean;
+  /**
+   * Customisable sizes of the container. Default values are 400px, 800px, 1200px
+   */
+  containerSizes?: string[];
+  /**
+   * Display pin mode and it has a default value as object
+   */
+  pinMode?: TPinMode;
+  /**
+   * Display close button
+   */
+  closeable?: boolean;
+  /**
+   * Classname applied for header
+   */
+  headerStyle?: any;
+  /**
+   * Classname applied for body
+   */
+  bodyStyle?: any;
+}
+
+type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+
+export type IDummyProps = IDummyOwnProps &
+  ISmartOwnStateToDummyProps &
+  ISharedProps &
+  ISharedExternalProps &
+  IHandlers;
+
+interface IDummyOwnProps {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers {}

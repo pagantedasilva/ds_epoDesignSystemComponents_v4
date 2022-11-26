@@ -8,7 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
-import { props } from 'cypress/types/bluebird';
+import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -84,7 +84,7 @@ const HeaderSubContainerRight = ({ className, ...props }: any) => {
  * onClick & href ?
  * @param onClickEpoLogo
  */
-const HeaderLogo = ({ onClickEpoLogo }: { onClickEpoLogo?: (event: any) => void }) => {
+ const HeaderLogo = ({ onClickEpoLogo, targetUrl, srcPath }: any) => {
 	const onClick = (event: MouseEvent) => {
 		if (onClickEpoLogo) {
 			onClickEpoLogo(event);
@@ -93,13 +93,14 @@ const HeaderLogo = ({ onClickEpoLogo }: { onClickEpoLogo?: (event: any) => void 
 
 	return (
 		<a
-			href="[targetURL]" // Were does the target URL come from?
-			title="Go to EPO Homepage"
-			aria-label="Go to EPO Homepage" // todo-a11y: dynamic labeling depending on URL?
+			href={targetUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			title={targetUrl}
+			aria-label={targetUrl}
 			onClick={(event: any) => onClick(event)}
 		>
-			{/* EPO logo SVG / IMG ? Where is it stored? */}
-			<img src="images/epo-logo_colored.png" alt="Logo of the European Patent Office" />
+			<img src={srcPath} alt="Logo of the European Patent Office" width={125} height={60} />
 		</a>
 	);
 };
@@ -212,9 +213,11 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 	);
 };
 
-export const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => {
 	const {
 		epoLogo,
+		epoLogoSrcPath,
+		epoLogoTargetUrl,
 		onClickEpoLogo,
 		hamburgerMenu,
 		onHamburgerMenu,
@@ -257,6 +260,7 @@ export const View = (props: IDummyProps) => {
 		settings: false,
 		help: false,
 		userProfile: false,
+		globalNavigation: false,
 	};
 
 	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
@@ -280,6 +284,11 @@ export const View = (props: IDummyProps) => {
 		setActiveKeyDrawer({ ...activeKeyDrawer, 'help': true });
 	};
 
+	const handleGlobalNavigationClick = () => {
+		setActiveKey('globalNavigation');
+		setActiveKeyDrawer({ ...activeKeyDrawer, 'globalNavigation': true });
+	};
+
 	const handleDrawerClose = () => {
 		setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 	};
@@ -301,7 +310,7 @@ export const View = (props: IDummyProps) => {
 							onUtilityClick={onHamburgerMenu}
 						/>
 					}
-					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} />}
+					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} srcPath={epoLogoSrcPath} targetUrl={epoLogoTargetUrl} />}
 					{neutralLogo}
 					{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
 					{leftLayout}
@@ -425,7 +434,7 @@ export const View = (props: IDummyProps) => {
 					{keyboardShortcut && (
 						<UtilityComponent
 							icon="keyboard"
-							tooltip="keyboard shortcut"
+							tooltip="Keyboard shortcut"
 							ariaLabel="keyboard shortcut"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickKeyboardShortcut && onClickKeyboardShortcut(event);
@@ -458,10 +467,11 @@ export const View = (props: IDummyProps) => {
 					{globalNavigation && (
 						<UtilityComponent
 							icon="apps"
-							tooltip="global navigation"
+							tooltip="Global navigation"
 							ariaLabel="global navigation"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickGlobalNavigation && onClickGlobalNavigation(event);
+								handleGlobalNavigationClick();
 							}}
 						/>
 					)}
@@ -473,6 +483,7 @@ export const View = (props: IDummyProps) => {
 				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
 				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
+				{activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />}
 			</DrawerContainer>
 		</Container>
 	);

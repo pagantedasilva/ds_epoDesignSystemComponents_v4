@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'List light visual tests',
+	id: 'List light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,52 +41,53 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with base mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-base&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['#bui1val-2'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['#bui1val-1'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with checkboxes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
-			clickSelector: 'li[id="bui-2"] span[role="checkbox"]',
+			clickSelector: '#bui1val-0',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with nested mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
-			clickSelectors: ['li[id="bui-3"] i[title="chevron_right"]'],
+				baseUrl +
+				'iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+			clickSelectors: ["li[id='bui1val-2'] i[title='navigate_next']"],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
-			selectors: ['#root i'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

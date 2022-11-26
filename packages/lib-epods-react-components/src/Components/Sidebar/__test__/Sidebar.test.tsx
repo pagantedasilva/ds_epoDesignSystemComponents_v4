@@ -48,7 +48,7 @@ describe('Sidebar component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered', () => {
+	xtest('is rendered', () => {
 		render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();
@@ -59,7 +59,7 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const { container } = render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();
@@ -74,4 +74,10 @@ describe('Sidebar component', () => {
 		await fireEvent.click(screen.getByText('Expand'));
 		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
 	});
+
+	//test has tooltip?
+
+	//test is collapsed and tooltip has placement right
+
+	//test Sidebar needs to have either one of `children` or `bottomGroup` passed as prop
 });

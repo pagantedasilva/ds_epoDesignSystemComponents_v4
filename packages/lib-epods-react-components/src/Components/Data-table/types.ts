@@ -520,6 +520,14 @@ export interface ISharedExternalProps {
 	 * 
 	 */
 	verticalCellAligment?: 'top' | 'middle' | 'bottom';
+	/**
+	 *
+	 */
+	paginatorPosition?: 'top' | 'bottom' | 'both';
+	/**
+	 *
+	 */
+	fixedPaginator?: boolean;
 
 	rootClassName?: any;
 } // = DataTableProps; // External libraries props shared between smart and dummy

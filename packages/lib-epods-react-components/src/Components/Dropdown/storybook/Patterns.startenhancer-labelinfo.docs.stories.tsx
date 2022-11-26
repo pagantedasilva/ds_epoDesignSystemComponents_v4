@@ -99,6 +99,7 @@ export const StartEnhancerLabelInfo = (args: ISmartProps) => {
 						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
+					id='dynamicId-101'
 					valueKey="id"
 					searchable={false}
 					clearable={false}

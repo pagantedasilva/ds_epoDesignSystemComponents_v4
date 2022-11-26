@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Slider light visual tests',
+	id: 'Slider light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,42 +41,50 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
-		{
-			label: 'with default mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with range mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with default mode',
+			url:
+				baseUrl +
+				'iframe.html?id=form-slider--default&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with circle mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-slider--circle&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

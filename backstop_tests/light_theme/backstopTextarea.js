@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Textarea light visual tests',
+	id: 'Textarea light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,62 +41,92 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'writing without error',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
-			keyPressSelectors: [{ selector: '#textarea', keyPress: 'test input' }],
+			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input' }],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'writing with error',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
-			keyPressSelectors: [{ selector: '#textarea', keyPress: 'test input in textarea field' }],
+			keyPressSelectors: [
+				{
+					selector: '#root textarea',
+					keyPress: 'test input in textarea field with more than 50 characters',
+				},
+			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--disabled&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--error&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--positive&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--positive&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with readonly mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-textarea--readonly&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with focus and ref',
+			url:
+				baseUrl +
+				'iframe.html?id=form-textarea--focus-and-ref&args=&viewMode=story',
+			selectors: ['#root'],
+			// clickSelectors: ['div#root div.m-xl.p-l.border.rounded > button'],
+			postInteractionWait: 1000,
+			clickSelectors: ['#root .m-xl > button'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -71,6 +71,10 @@ module.exports = {
 		'../src/Components/Calendar-base/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Toolbar/**/*.docs.stories.@(tsx|mdx)',
 		'../src/Components/Toaster/**/*.docs.stories.@(tsx|mdx)',
+		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Timeline/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

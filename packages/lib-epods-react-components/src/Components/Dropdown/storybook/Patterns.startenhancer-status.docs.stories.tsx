@@ -95,6 +95,7 @@ export const StartEnhancerStatus = (args: ISmartProps) => {
 			>
 				<Dropdown
 					labelKey="label"
+					id='dynamicId-201'
 					valueKey="id"
 					searchable={false}
 					clearable={false}

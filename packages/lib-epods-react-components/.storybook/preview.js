@@ -137,6 +137,36 @@ export const decorators = [
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
 					<Story style={{ height: '100%' }} />
+					{/* {options.args.epo === 'noDecorator' ? (
+						<div id="theme-switcher-control">
+							<Story style={{ height: '100%' }} />
+						</div>
+					) : (
+						<div
+							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
+						>
+							<div
+								id="epods-version-indicator"
+								style={{
+									position: 'absolute',
+									top: '80px',
+									right: '18px',
+									top: '11px',
+									right: '22px',
+									fontSize: '14px',
+									minHeight: '32px !important',
+									maxHeight: '32px !important',
+									minWidth: '42px !important',
+									maxWidth: '52px !important',
+								}}
+							>
+								{pjson.version}
+							</div>
+							<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
+								<Story style={{ height: '100%' }} />
+							</ThemeSwitcher>
+						</div>
+					)} */}
 				</BaseProvider>
 			</StyletronProvider>
 		);

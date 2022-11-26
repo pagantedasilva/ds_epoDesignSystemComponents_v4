@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Dropdown light visual tests',
+	id: 'Dropdown light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,69 +41,83 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--info&args=&viewMode=story',
-			clickSelector: '.material-icons',
+				baseUrl +
+				'iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			clickSelector: '.icon-keyboard_arrow_down',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with preset combo mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
-			clickSelector: '.material-icons',
+				baseUrl +
+				'iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+			clickSelector: '.icon-keyboard_arrow_down',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with multi-select mode after adding option',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
-			clickSelectors: ['div#root div:last-child', "li[id='bui-4'] span:nth-child(3)"],
+				baseUrl +
+				'iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down', "li[id='bui6val-2'] span:nth-child(3)"],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with multi-select-search mode after applying tags',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with items after depending on label',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
-			clickSelector: '.material-icons',
+				baseUrl +
+				'iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+			clickSelector: '.icon-keyboard_arrow_down',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with different variants',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'check if icons exist',
+			label: 'with base component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
-			selectors: ['#root i'],
+				baseUrl +
+				'iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
+			clickSelectors: ['svg[title="open"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

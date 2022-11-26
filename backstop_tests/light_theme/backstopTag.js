@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Tag light visual tests',
+	id: 'Tag light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,61 +41,74 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with differents variants',
+			label: 'with differents themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--variants&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--themes&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with differents colors',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--color&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--color&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--disabled&args=&viewMode=story',
-			selectors: ['span[data-baseweb="tag"]'],
-			// hoverSelector: 'span[data-baseweb="tag"]',
+				baseUrl +
+				'iframe.html?id=information-tag--disabled&args=&viewMode=story',
+			selectors: ['#root'],
+			hoverSelectors: ["span[data-epo='epo-tag-text']"],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clicking close button',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--closeable&args=&viewMode=story',
-			clickSelector: "span[role='presentation']",
+				baseUrl +
+				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['[data-testid=tag-close-button]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with non-closeable mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

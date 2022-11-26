@@ -69,6 +69,32 @@
 	--epods--line-height-c5: 22px;
 	--epods--line-height-c5s: 19.5px;
 	--epods--line-height-c6: 18px;
+	
+	/**/
+	/* FONT WEIGHTS */
+	/* -------------------------------- */
+	--epods--text-regular-font-weight: 400;
+	--epods--text-semibold-font-weight: 600;
+	--epods--text-bold-font-weight: 700;
+
+	--epods--text-strong-font-weight: var(--epods--text-bold-font-weight);
+	--epods--text-pre-font-weight: var(--epods--text-bold-font-weight);
+
+	--epods--text-h1-font-weight: 700;
+	--epods--text-h2-font-weight: 600;
+	--epods--text-h3-font-weight: 700;
+	--epods--text-h4-font-weight: 600;
+	--epods--text-h5-font-weight: 600;
+	--epods--text-h6-font-weight: 600;
+
+	--epods--text-strong-custom-font-weight: 400;
+
+	--epods--text-h1-custom-font-weight: 400;
+	--epods--text-h2-custom-font-weight: 400;
+	--epods--text-h3-custom-font-weight: 400;
+	--epods--text-h4-custom-font-weight: 400;
+	--epods--text-h5-custom-font-weight: 400;
+	--epods--text-h6-custom-font-weight: 400;
 
 	/***/
 	/* Max width headers and paragraphs */

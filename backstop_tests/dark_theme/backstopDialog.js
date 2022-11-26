@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Dialog dark visual tests',
+	id: 'Dialog dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,30 +41,46 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'opens in default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
-			misMatchThreshold: 0,
+				baseUrl +
+				'iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with footer',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child', '#root button:nth-child(2)'],
-			misMatchThreshold: 0,
+				baseUrl +
+				'iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button', '#root button:nth-child(2)'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with custom header',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
-			misMatchThreshold: 0,
+				baseUrl +
+				'iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with base component',
+			url:
+				baseUrl +
+				'iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
+			clickSelectors: ['#theme-switcher-control > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

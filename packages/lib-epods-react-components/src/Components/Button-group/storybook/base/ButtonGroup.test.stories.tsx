@@ -1,9 +1,12 @@
 import React from 'react';
 
-import { Button } from '../../../Button';
-import { StatefulTooltip } from '../../../Tooltip';
-import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
-import { ButtonGroup, ButtonGroupProps as BGProps } from '../..';
+import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { Button } from '../../Button';
+import { StatefulTooltip } from '../../Tooltip';
+import { Popover } from '../../Popover';
+import { StatefulMenu } from 'baseui/menu';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../../Textarea';
 import { useStyletron } from '../../../../Themes';
@@ -82,11 +85,9 @@ export const Info = (args: BGProps) => {
 
 	return (
 		<ButtonGroup
-			id="id-group"
 			aria-label="asdf"
 			root-ref={myRef}
-			className="mr-xs"
-			onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+			onClick={onClickHandle}
 			selected={selected}
 			{...args}
 		>
@@ -124,8 +125,7 @@ export const Variants = (args: BGProps) => {
 				{...args}
 				mode={args.mode}
 				theme="secondary"
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Secondary</Button>
@@ -142,8 +142,7 @@ export const Variants = (args: BGProps) => {
 				{...args}
 				mode={args.mode}
 				theme={'tertiary'}
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Tertiary</Button>
@@ -160,8 +159,7 @@ export const Variants = (args: BGProps) => {
 				{...args}
 				mode={args.mode}
 				theme="toggle"
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Toggle</Button>
@@ -257,8 +255,7 @@ export const Size = (args: BGProps) => {
 				{...args}
 				mode={args.mode}
 				size="compact"
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Compact</Button>
@@ -274,8 +271,7 @@ export const Size = (args: BGProps) => {
 			<ButtonGroup
 				{...args}
 				mode={args.mode}
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Default</Button>
@@ -293,8 +289,7 @@ export const Size = (args: BGProps) => {
 				aria-label="edit"
 				mode={args.mode}
 				size="large"
-				className="mt-m"
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				onClick={onClickHandle}
 				selected={selected}
 			>
 				<Button>Large</Button>

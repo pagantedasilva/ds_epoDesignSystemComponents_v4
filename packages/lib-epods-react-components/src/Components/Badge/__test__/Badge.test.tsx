@@ -1,11 +1,12 @@
 import React from 'react';
-import { render, cleanup, getByTestId } from '@testing-library/react';
+import { render, cleanup, getByTestId, getAllByText } from '@testing-library/react';
 
 import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.docs.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { BadgeColors } from '../types';
 
 describe('Badge Component Tests', () => {
 	const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
@@ -38,11 +39,8 @@ describe('Badge Component Tests', () => {
 	});
 
 	test('is rendered with themes', () => {
-		const { getByText } = render(<BadgeWithTheme />);
-
-		expect(getByText('5')).toBeInTheDocument();
-		expect(getByText('20')).toBeInTheDocument();
-		expect(getByText('400')).toBeInTheDocument();
+		const badge = render(<BadgeWithTheme />);
+		expect(badge.getAllByText('Badge -').length).toBe(11); // One for each theme
 	});
 
 	test('it has correct color', () => {

@@ -2,32 +2,33 @@ import { css } from 'cypress/types/jquery';
 import React from 'react';
 import { styled, useStyletron } from '../Themes';
 
-const _SvgIconRoot = styled('svg', ({ size = "small" }: any) => {
+const SvgIconRoot = styled('svg', ({ $theme, size = "small", color = 'inherit' }: any) => {
 
-    const SizesMap: { [key: string]: string } = {
-        'x-small': 'var(--epods--icon-x-small)',
-        small: 'var(--epods--icon-small)',
-        medium: 'var(--epods--icon-medium)',
-        large: 'var(--epods--icon-large)',
-        'x-large': 'var(--epods--icon-x-large)',
-    };
-    let sizeDefinition: string = size;
-    if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(size)) {
-        sizeDefinition = SizesMap[size];
-    }
+  const SizesMap: { [key: string]: string } = {
+    'x-small': 'var(--epods--icon-x-small)',
+    small: '21px',
+    medium: '27px',
+    large: '39px',
+    'x-large': 'var(--epods--icon-x-large)',
+  };
+  let sizeDefinition: string = size;
+  if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(size)) {
+    sizeDefinition = SizesMap[size];
+  }
 
-    return {
-        userSelect: 'none',
-        width: sizeDefinition,
-        height: sizeDefinition,
-        display: 'inline-block',
-        fill: 'currentColor',
-        color: 'inherit',
-        padding: '1px 0 0 1px',
-        flexShrink: 0,
-        fontSize: sizeDefinition,
-        transform: 'rotateX(180deg)'
-    };
+  return {
+    userSelect: 'none',
+    width: sizeDefinition,
+    height: sizeDefinition,
+    display: 'inline-block',
+    fill: 'currentColor',
+    color: color,
+    padding: '0px 0 0 0px',
+    flexShrink: 0,
+    fontSize: sizeDefinition,
+    transform: 'rotateX(180deg)',
+    margin: '-1px -2px 0px 0px'
+  };
 });
 
 

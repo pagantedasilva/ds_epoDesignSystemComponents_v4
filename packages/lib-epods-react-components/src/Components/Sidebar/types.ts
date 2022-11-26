@@ -30,6 +30,8 @@ interface ISharedOwnProps {
 	collapseButtonPlacement?: 'top' | 'bottom';
 	hideCollapseButton?: boolean;
 	asOverlay?: boolean;
+	fixable?: boolean;
+	resizable?: boolean;
 	size?: TSize;
 }
 

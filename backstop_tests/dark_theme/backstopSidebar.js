@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Sidebar dark visual tests',
+	id: 'Sidebar dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,54 +41,64 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with only top links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with only bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with multiple top and bottom links',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: 'button[aria-label="collapse"]',
+			clickSelectors: ['button[aria-label="collapse"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with links and buttons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: 'button[aria-label="collapse"]',
+			clickSelectors: ['button[aria-label="collapse"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with menu item',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: 'button[aria-label="collapse"]',
+			clickSelectors: ['button[aria-label="collapse"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Header light visual tests',
+	id: 'Header light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,52 +41,74 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with utility component',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with utility component after clicking edit',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+			clickSelectors: ['.icon-mode_edit'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with logo, drawer and brand name',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
-			selectors: ['#root header'],
+				baseUrl +
+				'iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with brand name and drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
-			selectors: ['#root header'],
+				baseUrl +
+				'iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['button[aria-label="Global menu"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with only drawer menu',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'check if icons exist',
+			label: 'without flex layout after opening notifications',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
-			selectors: ['.material-icons'],
+				baseUrl +
+				'iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-notifications'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

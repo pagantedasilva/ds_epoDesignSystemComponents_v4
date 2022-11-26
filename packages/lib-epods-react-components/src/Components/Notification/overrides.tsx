@@ -3,7 +3,7 @@ import { notificationBaseStyle, notificationCloseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { CloseButtonComponent } from '../../Utilities/utils/Theming';
+import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {

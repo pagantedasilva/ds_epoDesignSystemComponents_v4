@@ -123,16 +123,20 @@ export const RenderChildComponents = ({
 	styleListContainer = {
 		width: '300px',
 	},
+	isCustom,
 	onClickOutside,
-	onCloseList
+	onCloseList,
+	customItem
 }: {
 	close?: any;
 	onItemSelect: any;
 	items: any;
 	size?: string;
 	styleListContainer?: any;
+	isCustom?: boolean;
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
+	customItem?: (item: any) => React.ReactNode
 }) => {
 	/**
 	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
@@ -167,7 +171,7 @@ export const RenderChildComponents = ({
 						props: {
 							'data-size': size,
 							getItemLabel: (item: any) => {
-								return <RenderBasicItemsList {...item} />
+								return customItem ? customItem(item) : <RenderBasicItemsList {...item} />
 							},
 							getChildMenu: (item: any) => {
 								return item && item?.subList ? (
@@ -179,13 +183,15 @@ export const RenderChildComponents = ({
 										items={item.subList}
 										onCloseList={onCloseList}
 										onClickOutside={onClickOutside}
+										customItem={customItem}
+										isCustom={isCustom}
 									/>
 								) : null;
 							},
 							overrides: {
 								ListItem: {
 									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
+										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
 								},
 							},
 						}
@@ -196,11 +202,11 @@ export const RenderChildComponents = ({
 	);
 };
 
-const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, children, ...props }: any) => {
+const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, isCustom, children, ...props }: any) => {
 	const [css] = useStyletron();
 	return (
 		<li {...props}>
-			<div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }))}>
+			<div className={css(ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }))}>
 				{children}
 			</div>
 		</li>
@@ -213,8 +219,10 @@ export const overrides = (props: IDummyProps) => {
 			width: '300px',
 		},
 		size = 'default',
+		isCustom,
 		hideFocusRing = false,
 		onCloseList,
+		customItem
 	} = props;
 
 	const _focus = hideFocusRing
@@ -241,11 +249,13 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				'data-size': size,
 				getItemLabel: (item: any) => {
-					return props.multiselect ? (
-						<RenderCheckboxItemsList {...item} />
-					) : (
-						<RenderBasicItemsList {...item} />
-					);
+					return customItem ? customItem(item)
+						: props.multiselect
+							? (
+								<RenderCheckboxItemsList {...item} />
+							) : (
+								<RenderBasicItemsList {...item} />
+							);
 				},
 				getChildMenu: (item: any) => {
 					return item.subList ? (
@@ -255,6 +265,8 @@ export const overrides = (props: IDummyProps) => {
 							items={item.subList}
 							size={size}
 							onCloseList={onCloseList}
+							customItem={customItem}
+							isCustom={isCustom}
 						/>
 					) : null;
 				},
@@ -263,7 +275,7 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
 						},
 					},
 					ChildMenuPopover: {

@@ -27,7 +27,6 @@ export default {
 		tableStyle: { table: { disable: true } },
 		tableClassName: { table: { disable: true } },
 		//paginator: { table: { disable: false } },
-		paginatorPosition: { table: { disable: true } },
 		//alwaysShowPaginator: { table: { disable: false } },
 		//paginatorTemplate: { table: { disable: false } },
 		paginatorLeft: { table: { disable: true } },
@@ -131,6 +130,8 @@ export default {
 		selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
+		paginatorPosition: { table: { category: 'Pagination' }, control: { type: 'select', options: ['top', 'bottom', 'both'], defaultValue: 'bottom' } },
+		fixedPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: false },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
 		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
 		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' } },
@@ -157,6 +158,8 @@ export const PlaygroundLite = ({
 	size,
 	verticalCellAligment,
 	paginatorTemplate,
+	paginatorPosition,
+	fixedPaginator,
 	rowsPerPage,
 	alwaysShowPaginator,
 	paginator }: any) => {
@@ -265,15 +268,16 @@ export const PlaygroundLite = ({
 	};
 
 	const placeholder = 'Filtered by...';
-	const [css] = useStyletron();
 
 	return (
-		<div style={{ minHeight: '350px' }}>
+		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
 				paginatorTemplate={paginatorTemplate}
 				rowsPerPage={rowsPerPage}
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
+				paginatorPosition={paginatorPosition}
+				fixedPaginator={fixedPaginator}
 				header={header && headerBar}
 				footer={footer && footerBar}
 				bordered={bordered}

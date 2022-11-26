@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Spinner light visual tests',
+	id: 'Spinner light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,43 +41,42 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	//this tests need revision because the snapshots will change in every execution so the tests will always fail
 	scenarios: [
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with different themes',
+			label: 'with Information Spinner - themes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--themes&args=&viewMode=story',
-			selectors: ['#root'],
+				baseUrl +
+				'iframe.html?id=information-spinner--themes&viewMode=story',
+			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
+			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with preset size',
+			label: 'with Information Spinner - sizes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--preset-size&args=&viewMode=story',
-			selectors: ['#root'],
+				baseUrl +
+				'iframe.html?id=information-spinner--sizes&viewMode=story',
+			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
+			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom size',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-spinner--custom-size&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 9,
 			requireSameDimensions: true,
 		},
 	],

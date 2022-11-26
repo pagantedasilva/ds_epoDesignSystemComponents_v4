@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Dossierinput light visual tests',
+	id: 'Dossierinput light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,71 +41,121 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
+
 	scenarios: [
 		{
 			label: 'with results found',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--info&args=&viewMode=story',
-			clickSelectors: ['.material-icons'],
+				baseUrl +
+				'iframe.html?id=form-dossierinput--info&args=&viewMode=story',
+			clickSelectors: ['span > i'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'in disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ['#root input'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'in positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'in error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dossierinput--error&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'in readonly mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'without results found',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
-			clickSelectors: ['.material-icons'],
+				baseUrl +
+				'iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
+			clickSelectors: ['i.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with first user',
+			label: 'Form Dossier Input - default',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dossierinput--first-user&args=&viewMode=story',
-			clickSelectors: ['.material-icons'],
+				baseUrl +
+				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - open',
+			url:
+				baseUrl +
+				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - selected',
+			url:
+				baseUrl +
+				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i', 'ul[role="listbox"] li:last-child'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'Form Dossier Input - selected and open',
+			url:
+				baseUrl +
+				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/formDossierInputSelectedAndOpen.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

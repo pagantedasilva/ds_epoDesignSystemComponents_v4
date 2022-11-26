@@ -1,54 +1,34 @@
-import { borderRadius, borderColor, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { styled, StyletronComponent } from 'styletron-react';
+import { borderRadius, borderColor, paddingSize, marginSize } from "../../../Utilities/utils/Theming";
+import { ButtonGroup } from '../../Button-group';
 
-export const COLOR_OPTIONS = {
-	primary: 'var(--epods--color-grey-0)',
-	secondary: 'var(--epods--color-grey-700)',
-	tertiary: 'var(--epods--color-bluegrey-500)',
-	toggle: 'var(--epods--color-bluegrey-500)',
+export const NestedComponentWrapper: StyletronComponent<any> = styled('div', {
+    backgroundColor: 'var(--epods--color-bg-heading)',
+    ...borderRadius('var(--epods--border-radius)'),
+    ...paddingSize('0', 'var(--epods--space-inset-s)', '0', 'var(--epods--space-inset-s)'),
+    width: '200px',
+});
+
+export const StyledButtonGroup: StyletronComponent<any> = styled(ButtonGroup, {
+    ...marginSize('var(--epods--space-inset-xs)', '0', 'var(--epods--space-inset-xs)', '0'),
+    display: 'flex',
+    flexDirection: 'column',
+});
+
+export const dropdownNestedButtonStyle = () => {
+    return {
+        justifyContent: 'start',
+        ...borderRadius('var(--epods--border-radius)'),
+        ...borderColor('var(--epods--color-border-light)'),
+        height: 'var(--epods--toolbar-dropdown-button-height)',
+        margin: '0 !important',
+        width: '100%',
+    };
 };
 
-export const popoverStyle = () => {
-	return {
-		paddingTop: 0,
-		paddingBottom: 0,
-	}
-};
-
-export const popoverInnerStyle = () => {
-	return {
-		paddingTop: 0,
-		paddingBottom: 0,
-		paddingRight: 0,
-		paddingLeft: 0,
-		backgroundColor: 'var(--epods--color-bg)',
-	};
-};
-
-export const popoverArrow = () => {
-	return {
-		display: 'none',
-	};
-};
-
-
-
-export const popOverBodyStyle = () => {
-	return {
-		// width: '900px',
-		zIndex: 100,
-		marginTop: 'var(--epods--space-inset-s)',
-		boxShadow: 'var(--epods--box-shadow-third-bottom)',
-		...borderRadius('var(--epods--border-radius)'),
-		...borderWidth("var(--epods--border-width)"),
-		borderStyle: "solid",
-		...borderColor("var(--epods--color-border-light)"),
-		backgroundColor: 'var(--epods--color-bg-third-elevation)',
-		overflow: 'hidden',
-		...paddingSize(
-			'var(--epods--dropdown-popover-padding-v)',
-			'0',
-			'calc(var(--epods--dropdown-popover-padding-v) - 5px)',
-			'0',
-		),
-	};
+export const dropdownNestedButtonIconStyle = () => {
+    return {
+        height: 'var(--epods--toolbar-dropdown-button-icon-size)',
+        ...marginSize('0', 'var(--epods--space-inset-s)', '0', '0'),
+    };
 };

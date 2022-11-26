@@ -146,9 +146,10 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 				const key = `${item.label}_${index}`;
 
 				if (item.ellipsis) {
+					// todo-a11y: add tooltip with text equal aria-label
 					return (
 						<StatefulPopover content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>} placement="bottomLeft" inverted>
-							<Button key={key} theme="tertiary" iconBefore='more_horiz' size="compact" />
+							<Button aria-label='Expand breadcrumb' key={key} theme="tertiary" iconBefore='more_horiz' size="compact" />
 						</StatefulPopover>
 					);
 				}

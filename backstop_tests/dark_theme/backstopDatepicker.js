@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Datepicker dark visual tests',
+	id: 'Datepicker dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,82 +41,94 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with disabled mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with error mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--error&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with positive mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=form-datepicker--positive&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clearing date',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', 'i[title="Clear value"]'],
+				baseUrl +
+				'iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+			clickSelectors: ['i[title="Clear value"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after opening min/max dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy"]'],
+				baseUrl +
+				'iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after opening exclude dates',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy"]'],
+				baseUrl +
+				'iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after selecting range',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--range&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', 'input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+				baseUrl +
+				'iframe.html?id=form-datepicker--range&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

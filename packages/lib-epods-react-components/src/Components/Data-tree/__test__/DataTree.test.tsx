@@ -1,7 +1,8 @@
 import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
+import { act } from 'react-dom/test-utils';
+import userEvent from '@testing-library/user-event';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -58,15 +59,25 @@ const DataTreeComponent = (props: any) => {
 		</>
 	);
 
+	const footerBar = <h6 className="my-s">Showing {5} items</h6>;
+
 	return (
 		<DataTree
+			rootProps={props.rootProps}
+			paginator={props.paginator}
+			alwaysShowPaginator={props.alwaysShowPaginator}
+			rowsPerPage={props.rowsPerPage}
+			paginatorTemplate="Label"
 			value={data}
 			testId={props.testId}
 			data-epo="epo-data-tree"
 			header={header}
+			footer={footerBar}
+			stripped={true}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
+
 		>
 			<Column
 				field="text"
@@ -161,7 +172,7 @@ describe('DataTree component', () => {
 		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
 
-	test('filters the data', () => {
+	xtest('filters the data', () => {
 		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
 		const { container } = render(<DataTreeWithTheme />);
 
@@ -175,4 +186,75 @@ describe('DataTree component', () => {
 		expect(screen.getByText('Desktop text')).toBeInTheDocument();
 		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
+
+	test('should show header when given prop', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-header`} header />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-header').getElementsByClassName('p-treetable-header')[0]).toBeInTheDocument();
+	});
+
+	test('should show footer when given prop', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-footer`} footer />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-footer').getElementsByClassName('p-treetable-footer')[0]).toBeInTheDocument();
+	});
+
+	test('should be sortable', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-sort`} />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-sort').getElementsByClassName('p-sortable-column')[0]).toBeInTheDocument();
+	});
+
+	test('should be filterable', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
+		render(<DataTreeWithTheme />);
+		expect(screen.getByTestId('epo-data-tree-filter').getElementsByClassName('p-filter-column')[0]).toBeInTheDocument();
+	});
+
+	test('should have stripped class', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent stripped />);
+		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('p-treetable-striped')[0]).toBeInTheDocument();
+	});
+
+	test('should show paginator with Label template', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent alwaysShowPaginator paginator paginatorTemplate="Label"
+				rowsPerPage={5}
+				rootProps={{
+					'testId': testId + '-paginator'
+				}}
+			/>);
+		const { container } = render(<DataTreeWithTheme />);
+		expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
+	});
+
+	test('should show only number of rows defined', () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />);
+		const { container } = render(<DataTreeWithTheme />);
+		var numberOfRows = container.querySelectorAll('tr').length - 2; // subtract header and placeholder rows
+		expect(numberOfRows).toEqual(4);
+	});
+
+	test('should change page number when next page icon button is clicked', async () => {
+		const DataTreeWithTheme = wrappedWithTheme(
+			<DataTreeComponent
+				paginator
+				paginatorTemplate="Label"
+				rowsPerPage={2}
+				rootProps={{
+					'testId': testId + '-paginator'
+				}}
+			/>);
+		render(<DataTreeWithTheme />);
+
+		await act(async () => {
+			fireEvent.click(await screen.findByLabelText('Next'));
+		})
+		expect(await screen.findByText('2 of 2', { selector: "span[class='p-paginator-current']" })).toBeInTheDocument();
+	});
+
 });

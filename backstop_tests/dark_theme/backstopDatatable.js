@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'DataTable dark visual tests',
+	id: 'DataTable dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,56 +41,524 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
-		{
-			label: 'with base mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--base&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with filter',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 		{
 			label: 'after selecting filters',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&args=&viewMode=story',
 			keyPressSelectors: [
 				{
-					selector: 'input[placeholder="Vin starts with"]',
-					keyPress: 'greg',
+					selector: "input[placeholder='Year contains']",
+					keyPress: '1',
 				},
 				{
-					selector: 'input[placeholder="Year contains"]',
-					keyPress: '20',
+					selector: "input[placeholder='Brand contains']",
+					keyPress: 'a',
 				},
 			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with responsive columns width and boundaries',
+			label: 'with template',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-reponsive-columns-width-with-boundaries&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-datatable--template&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with responsive columns width with boundaries',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Info - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--info&viewMode=story',
+			readySelector: 'table[role="grid"]',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Info - hover table line',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--info&viewMode=story',
+			readySelector: 'table[role="grid"]',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableInfoHoverTableLine.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Scroll - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--scroll&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Scroll - scroll bottom right',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--scroll&viewMode=story',
+			readySelector: 'div.p-datatable',
+			scrollToSelector: 'tr:nth-child(40) > td:nth-child(3)',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Scroll - hover table line',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--scroll&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableScrollHoverTableLine.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Scroll - hover table line scrolling to right',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--scroll&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableScrollHoverTableLineScrollingToRight.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - hover table line',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterHoverTableLine.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for valid year',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForValidYear.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for valid brand',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForValidBrand.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for valid color',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForValidColor.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for invalid year',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForInvalidYear.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for invalid brand',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForInvalidBrand.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Filter - search for invalid color',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable--filter&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableFilterSearchForInvalidColor.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableStickyColumnsHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - resized table',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableStickyColumnsResizedTable.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Sticky Columns - resized table and hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-columnsticky--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableStickyColumnsResizedTableWithHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableExpandsHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - open',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tr:nth-child(3) button'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - close',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(3) button[aria-expanded="true"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Expands - open two',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-expands--expand&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tr:nth-child(3) button', 'tr:nth-child(1) button'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Groups - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Groups - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableGroupsHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Basic - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Basic - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionBasicHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Basic - select',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2)'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		,
+		{
+			label: 'with DataTable Selection Basic - select two',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionbasic--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2)', 'tbody > tr:nth-child(4)'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionCheckboxHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - select one',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Checkbox - select three',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(1) div[role="checkbox"]',
+				'tbody > tr:nth-child(2) div[role="checkbox"]',
+				'tbody > tr:nth-child(4) div[role="checkbox"]',
+			],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		,
+		{
+			label: 'with DataTable Selection Checkbox - select & unselect',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectioncheckbox--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2) div[role="checkbox"]', 'tbody > tr:nth-child(2) div.p-highlight'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - hover',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			onReadyScript: 'puppet/custom/dark_theme/dataTableSelectionRadioHover.js',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - one selected',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: ['tbody > tr:nth-child(2) td.p-selection-column'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - two selected',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(2) td.p-selection-column',
+				'tbody > tr:nth-child(4) td.p-selection-column',
+			],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Selection Radio - select and unselect',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-selectionradio--example&viewMode=story',
+			readySelector: 'div.p-datatable',
+			clickSelectors: [
+				'tbody > tr:nth-child(4) td.p-selection-column',
+				'tbody > tr.p-highlight:nth-child(4) td.p-selection-column',
+			],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DataTable Variants - default',
+			url:
+				baseUrl +
+				'iframe.html?id=information-datatable-variants--examples&viewMode=story',
+			readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

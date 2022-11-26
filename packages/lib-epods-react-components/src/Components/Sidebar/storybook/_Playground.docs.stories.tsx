@@ -37,10 +37,11 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 			>
 				<Sidebar
 					{...args}
+					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
 					bottomGroup={
-						<SidebarGroup aria-label="Actions" className={`${args.collapseButtonPlacement == "bottom" && "border-bottom"} border-top border-light`}>
+						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
@@ -56,7 +57,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						</SidebarGroup>
 					}
 				>
-					<SidebarGroup aria-label="Primary" className={`${args.collapseButtonPlacement == "top" && "border-top"} border-bottom border-light`}>
+					<SidebarGroup aria-label="Primary" className={`border-bottom border-light`}>
 						<SidebarItem icon="mode_edit" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>

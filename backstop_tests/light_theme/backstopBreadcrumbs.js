@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Breadcrumbs light visual tests',
+	id: 'Breadcrumbs light visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,43 +41,51 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default form',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
-			selectors: ['#root ol'],
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with icons',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
-			selectors: ['#root ol'],
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with colapsed mode',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
-			selectors: ['#root ol'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after removing colapsed mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
-			selectors: ['#root ol'],
-			clickSelector: '#root button',
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: 'li:nth-child(3) > a',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with ELIS',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

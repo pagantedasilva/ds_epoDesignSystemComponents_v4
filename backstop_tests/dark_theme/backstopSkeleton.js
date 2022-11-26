@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Skeleton dark visual tests',
+	id: 'Skeleton dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,42 +41,54 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with default mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--info&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-skeleton--info&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with animated mode',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--animated&args=&viewMode=story',
-			selectors: ['#root'],
+				baseUrl +
+				'iframe.html?id=information-skeleton--animated&args=&viewMode=story',
+			readySelector: ['div[testid=loader]'],
+			selectors: ['div[testid=loader]'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 11,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with different shapes',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with different combinations',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
-			selectors: ['#root'],
+				baseUrl +
+				'iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
+			selectors: [
+				'#theme-switcher-control > div > div:nth-child(3)',
+				'#theme-switcher-control > div > div:nth-child(4)',
+			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0,
+			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 	],

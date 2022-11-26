@@ -1,5 +1,8 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
 module.exports = {
-	id: 'Notification dark visual tests',
+	id: 'Notification dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -38,63 +41,77 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReady.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
 			label: 'with success',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--success&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--success&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with warning',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--warning&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--warning&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with error',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--error&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--error&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with neutral',
+			label: 'in neutral',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--neutral&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--neutral&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with max lenght',
+			label: 'with max lenght 200 characters',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with autohide after 12 seconds',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--autohide&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--autohide&args=&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
 			delay: 12000,
-			misMatchThreshold: 0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with no actions',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-notification--no-actions&args=&viewMode=story',
+				baseUrl +
+				'iframe.html?id=overlays-notification--no-actions&args=&viewMode=story',
 			selectors: ['#root'],
-			misMatchThreshold: 0,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],

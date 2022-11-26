@@ -125,6 +125,7 @@ export const Example = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
 		<Dropdown
+			aria-label='Dropdown with many items'
 			options={options}
 			labelKey="id"
 			valueKey="label"

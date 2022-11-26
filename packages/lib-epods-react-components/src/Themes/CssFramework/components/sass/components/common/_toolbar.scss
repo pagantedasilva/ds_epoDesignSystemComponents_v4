@@ -5,10 +5,17 @@
 	--epods--toolbar-compact-child-margin: 7px;
 	--epods--toolbar-default-child-margin: 11px;
 	--epods--toolbar-large-child-margin: 14px;
+	--epods--toolbar-dropdown-button-height: var(--epods--button-large-height);
+	--epods--toolbar-dropdown-button-icon-size: var(--epods--icon-size-small);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--toolbar-compact-child-margin: 8px;
 		--epods--toolbar-default-child-margin: 11px;
 		--epods--toolbar-large-child-margin: 16px;
+	}
+
+	@media (hover: none) {
+		--epods--toolbar-dropdown-button-height: 40px;
+		--epods--toolbar-dropdown-button-icon-size: var(--epods--icon-medium);
 	}
 }

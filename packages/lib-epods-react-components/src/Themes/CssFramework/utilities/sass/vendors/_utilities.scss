@@ -1,3 +1,10 @@
+.font-serif {
+	font-family: var(--epods--font-serif) !important; 
+}
+.font-ansera {
+	font-family: var(--epods--font-ansera) !important;
+}
+
 .align-baseline {
 	vertical-align: baseline !important;
 }
@@ -88,6 +95,10 @@
 
 .shadow-lg {
 	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
+}
+
+.shadow-border {
+	box-shadow: 0 0 1px 1px lightgrey inset !important;
 }
 
 .shadow-none {
@@ -1305,6 +1316,19 @@
 	margin-left: var(--epods--space-inset-negative-xl) !important;
 }
 
+.p-gutter {
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+.p-gutter-left {
+	padding-left: 12px;
+}
+
+.p-gutter-right {
+	padding-right: 12px;
+}
+
 .p-0 {
 	padding: 0 !important;
 }
@@ -1606,15 +1630,18 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-base) !important;
+	font-family: var(--epods--font-base);
+	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-semibold {
-	font-family: var(--epods--font-base-semibold) !important;
+	font-family: var(--epods--font-base-semibold);
+	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-bold {
-	font-family: var(--epods--font-base-semibold) !important;
+	font-family: var(--epods--font-base-bold);
+	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-lowercase {
@@ -2054,17 +2081,17 @@
 
 .resizable {
 	resize: both;
-	overflow: auto;
+	overflow: auto !important;
 }
 
 .resizable-x {
 	resize: horizontal;
-	overflow: auto;
+	overflow: auto !important;
 }
 
 .resizable-y {
 	resize: vertical;
-	overflow: auto;
+	overflow: auto !important;
 }
 
 .text-ellipsis-1 {

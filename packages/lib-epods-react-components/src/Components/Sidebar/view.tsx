@@ -262,7 +262,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div data-epo={cssVersion} className={parentClassName}>
 					<div
-						className={
+						className={" resiza-ble-x " +
 							css({
 								...STYLES.CONTAINER,
 								width: isCollapsed ? 'auto' : widthExpanded,

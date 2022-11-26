@@ -22,6 +22,10 @@ export type TItem = {
 	size?: 'mini' | 'compact' | 'default' | 'large';
 	tooltip?: React.ReactNode | string;
 	isHighlighted?: boolean;
+	/**
+	 * Sets the className property for the List item
+	 */
+	className?: object;
 };
 
 export type ItemT = TItem;
@@ -49,8 +53,10 @@ export interface ISharedOwnProps {
 	multiselect?: boolean;
 	disabled?: boolean;
 	hideFocusRing?: boolean;
+	isCustom?: boolean;
 	onClickOutside?: (event: MouseEvent) => void;
 	onCloseList?: () => void;
+	customItem?: (item: any) => React.ReactNode;
 }
 
 // External libraries props shared between smart and dummy

@@ -104,7 +104,7 @@ type IParagraph = {
     limitWidth?: boolean;
 } & React.ComponentProps<'p'>
 
-const BaseParagraph = ({ ...props }: { styles: "P" | "C5" | "C5s" | "C6" } & IParagraph) => {
+export const BaseParagraph = ({ ...props }: { styles: "P" | "C5" | "C5s" | "C6" } & IParagraph) => {
     const { className, styles, ...rest } = props;
 
     const [css] = useStyletron();
@@ -185,6 +185,12 @@ export const H6 = (props: IParagraph) => {
         <h6 data-epo={`epo-h6-${meta.version}`} className={`${css(_type["H6"])} ${className}`} {...rest}>
             {props.children}
         </h6>
+    );
+};
+
+export const P = (props: IParagraph) => {
+    return (
+        <BaseParagraph styles="P" {...props} />
     );
 };
 
