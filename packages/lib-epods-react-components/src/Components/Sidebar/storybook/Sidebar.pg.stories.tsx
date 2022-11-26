@@ -1,7 +1,9 @@
 import { StatefulPopover } from '../../Popover';
+import { Button } from '../../Button';
+import { MIcon } from '../../Icon';
 import React from 'react';
 import { useUID } from 'react-uid';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../';
+import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps, SidebarMultiItem } from '../';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -59,7 +61,64 @@ export default {
 };
 
 export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
+	const [selected, setSelected] = React.useState(3);
 	const [css] = useStyletron();
+	const boxShadow = '3px 0px 3px -3px gray';
+	const sideBarContainerStyle = {
+		background: '#fafafa',
+		height: '600px',
+		display: 'flex',
+		color: 'var(--epods--color-grey-950)',
+	};
+
+	type SidebarMenuItemProps = {
+		id: string;
+		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+	} & React.ComponentProps<typeof SidebarItem>;
+
+	function SidebarMenuItem(props: SidebarMenuItemProps) {
+		const menuId = useUID();
+		//const [isOpened, setIsOpened] = React.useState(false);
+
+		return (
+			<StatefulPopover
+				inverted
+				ignoreBoundary
+				autoFocus
+				focusLock
+				renderAll
+				content={() =>
+					props.subItems({
+						groupProps: {
+							id: menuId,
+						},
+					})
+				}
+				placement="rightTop"
+				accessibilityType={'none'}
+				triggerType={'click'}
+				//onOpen={() => setIsOpened(true)}
+				//onClose={() => setIsOpened(false)}
+
+			>
+				{/* for some reason, we do need a div in here,
+					otherwise, baseweb doesn't correctly position
+					the layer */}
+
+				<div>
+					<SidebarItem
+						as="button"
+						{...props}
+						//aria-expanded={isOpened}
+						aria-controls={menuId}
+						icon={props.icon}
+					>
+						{props.children}
+					</SidebarItem>
+				</div>
+			</StatefulPopover>
+		);
+	}
 
 	return (
 		<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
@@ -67,6 +126,8 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 				className={css({
 					backgroundColor: 'var(--epods--color-bg)',
 					height: '100%',
+					postion: 'relative',
+					zIndex: '2'
 					/* overflowX: 'hidden',
 					overflowY: 'hidden', */
 				})}
@@ -76,35 +137,54 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
-					bottomGroup={
-						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
-							<SidebarItem icon="mode_edit" href="javascript:void(0)">
-								Menu item
-							</SidebarItem>
-							<SidebarItem icon="mode_edit" href="javascript:void(0)">
-								Medium menu item
-							</SidebarItem>
-							<SidebarItem icon="mode_edit" href="javascript:void(0)">
-								This is a long menu item
-							</SidebarItem>
-							<SidebarItem icon="mode_edit" href="javascript:void(0)">
-								This is a very very long menu item, This is a very very long menu item
-							</SidebarItem>
-						</SidebarGroup>
-					}
 				>
-					<SidebarGroup aria-label="Primary" className={`border-bottom border-light`}>
-						<SidebarItem icon="mode_edit" href="javascript:void(0)">
-							Menu item
+					<SidebarGroup aria-label="Primary" className={`border-top border-light`}>
+						<SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(1)}   isactive={(selected == 1).toString()}>
+							Item 1
 						</SidebarItem>
-						<SidebarItem icon="mode_edit" href="javascript:void(0)" isactive="true">
-							Medium menu item
+						<SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(2)}  isactive={(selected == 2).toString()}>
+						Item 2
 						</SidebarItem>
-						<SidebarItem icon="mode_edit" href="javascript:void(0)">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="mode_edit" href="javascript:void(0)">
-							This is a very very long menu item, This is a very very long menu item
+						<SidebarMultiItem active={(selected == 4 || selected == 3 || selected == 51 || selected == 52 || selected == 53)}>								
+							<SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(3)}  isactive={(selected == 3).toString()}>
+							Item 3
+							</SidebarItem>
+							<SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(4)}   isactive={(selected == 4).toString()}>
+							Item 4
+							</SidebarItem>
+							<SidebarMenuItem
+								icon="mode_edit"
+								hasTooltip={true}
+								id="sidebar-item-1-item-trigger"
+								isactive={((selected == 51) || (selected == 52) || (selected == 53)).toString()}
+								subItems={({ groupProps }) => (
+									<div className={css({ width: '250px' })}>
+										<SidebarGroup {...groupProps} aria-label={'sub group'}>
+											<SidebarItem hasTooltip={false} isCollapsible={false} as="button" onClick={() => setSelected(51)}  isactive={(selected == 51).toString()}>
+											Item 5.1
+											</SidebarItem>
+											<SidebarItem hasTooltip={false} isCollapsible={false} as="button" onClick={() => setSelected(52)}  isactive={(selected == 52).toString()} >
+											Item 5.2
+											</SidebarItem>
+											<SidebarItem hasTooltip={false} isCollapsible={false} as="button" onClick={() => setSelected(53)}  isactive={(selected == 53).toString()}>
+											Item 5.3
+											</SidebarItem>
+										</SidebarGroup>
+									</div>
+								)}
+							>
+								<div className="d-flex justify-content-between">
+									<div>
+									Item 5
+									</div>
+									<div>
+										<MIcon icon="navigate_next" />
+									</div>
+								</div>
+							</SidebarMenuItem>
+						</SidebarMultiItem>
+						<SidebarItem icon="mode_edit" as="button" onClick={() => setSelected(6)}   isactive={(selected == 6).toString()}>
+						Item 6
 						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
@@ -118,6 +198,14 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
 						culpa qui officia deserunt mollit anim id est laborum.
 					</p>
+					<Button className="mb-s" theme="secondary" onClick={() => setSelected(1)}>Set 1</Button><br/>
+					<Button className="mb-s" theme="secondary" onClick={() => setSelected(2)}>Set 2</Button><br/>
+					<Button className="mb-s" theme="secondary" onClick={() => setSelected(3)}>Set 3</Button><br/>
+					<Button className="mb-s" theme="secondary" onClick={() => setSelected(4)}>Set 4</Button><br/>
+					<Button className="mb-s ml-m" theme="secondary" onClick={() => setSelected(51)}>Set 5.1</Button><br/>
+					<Button className="mb-s ml-m" theme="secondary" onClick={() => setSelected(52)}>Set 5.2</Button><br/>
+					<Button className="mb-s ml-m" theme="secondary" onClick={() => setSelected(53)}>Set 5.3</Button><br/>
+					<Button className="mb-s" theme="secondary" onClick={() => setSelected(6)}>Set 6</Button><br/>
 				</div>
 			</div>
 		</div>

@@ -1,0 +1,8 @@
+.eporolename {
+    opacity: 0 !important;
+}
+@container eporolename (min-width: 45px) {
+    .eporolename {
+        opacity: 1 !important;
+    }
+}

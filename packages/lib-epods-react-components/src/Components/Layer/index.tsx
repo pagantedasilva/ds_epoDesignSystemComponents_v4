@@ -75,10 +75,32 @@ export class LayerTooltip extends React.Component<
 
         let newPos = normalizedOffsets.arrow
         if (_placement?.includes('top')) {
-            newPos = { top: newPos.top + this.innerRef1.current.offsetHeight - 13, left: newPos.left }
+            newPos = { 
+                top: newPos.top + this.innerRef1.current.offsetHeight - 13, 
+                left: newPos.left,
+                borderBottomLeftRadius: '12px', 
+                borderTopRightRadius: '12px', 
+            }
+        }
+        if (_placement?.includes('bottom')) {
+            newPos = { 
+                borderBottomLeftRadius: '12px', 
+                borderTopRightRadius: '12px', 
+            }
         }
         if (_placement?.includes('left')) {
-            newPos = { top: newPos.top, left: newPos.left + this.innerRef1.current.offsetWidth - 5 }
+            newPos = { 
+                top: newPos.top, 
+                left: newPos.left + this.innerRef1.current.offsetWidth - 5,
+                borderBottomRightRadius: '12px', 
+                borderTopLeftRadius: '12px', 
+             }
+        }
+        if (_placement?.includes('right')) {
+            newPos = { 
+                borderBottomRightRadius: '12px', 
+                borderTopLeftRadius: '12px', 
+             }
         }
 
         this.setState({
