@@ -42,7 +42,7 @@ import './CSS/utilities.min.css';
 import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
 //*/
-import { ThemeSwitcher } from './ThemeSwitcher';
+import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 import { overArgs } from 'lodash';
 
 const pjson = require('../package.json');
@@ -136,15 +136,14 @@ export const decorators = [
 		return (
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-					<Story style={{ height: '100%' }} />
-					{/* {options.args.epo === 'noDecorator' ? (
-						<div id="theme-switcher-control">
-							<Story style={{ height: '100%' }} />
-						</div>
-					) : (
+				{ options?.parameters?.epo === 'drupal-playground' 
+					? (
 						<div
 							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 						>
+							<style>
+								{`.docs-story > div { padding: 0;}`}
+							</style>
 							<div
 								id="epods-version-indicator"
 								style={{
@@ -162,11 +161,13 @@ export const decorators = [
 							>
 								{pjson.version}
 							</div>
-							<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
+							<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
 								<Story style={{ height: '100%' }} />
-							</ThemeSwitcher>
+							</ThemeSwitcherPG>
 						</div>
-					)} */}
+					)
+					: (<Story style={{ height: '100%' }} />)
+				}
 				</BaseProvider>
 			</StyletronProvider>
 		);

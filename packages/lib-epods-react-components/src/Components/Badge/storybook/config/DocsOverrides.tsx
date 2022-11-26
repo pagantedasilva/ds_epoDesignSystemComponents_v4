@@ -1,5 +1,5 @@
 import React from "react";
-import { ButtonGroup } from "../..";
+import { ButtonGroup } from "../../../Button-group";
 import { Button } from "../../../Button";
 import { Checkbox } from "../../../Checkbox";
 import { Toggle } from "../../../Toggle";

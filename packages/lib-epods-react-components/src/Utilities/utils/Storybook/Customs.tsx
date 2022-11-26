@@ -119,7 +119,13 @@ label[title="Change to false"] {
 label[title="Change to false"] , 
 label[title="Change to true"] {
     height: 22px;
+    width: 46px
   }
+
+  input[type="checkbox"] + span + span:last-child {
+    right: 0;
+  }
+
 
 input[type="checkbox"] + span,
 input[type="checkbox"] + span + span {
@@ -129,8 +135,7 @@ input[type="checkbox"] + span + span {
     border-radius: 50%;
     width: 20px;
     padding: 0 !important;
-    position: relative;
-    top: -15px;
+    position: absolute;
 }
 
 table.docblock-argstable tbody *, 

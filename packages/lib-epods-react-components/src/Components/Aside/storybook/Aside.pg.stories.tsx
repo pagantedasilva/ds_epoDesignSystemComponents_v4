@@ -4,7 +4,7 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
+//import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
 
 export default {
 	title: 'Drupal/Navigation/Aside',
@@ -17,6 +17,7 @@ export default {
 		bodyStyle: { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			/* source: {
 				type: 'code',
@@ -54,7 +55,7 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 						containerSizes={['500px', '800px', '1200px']}
 						closeable
 					>
-						<Example />
+						{/* <Example /> */}HELLO
 					</Aside>
 				</div>
 				<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>

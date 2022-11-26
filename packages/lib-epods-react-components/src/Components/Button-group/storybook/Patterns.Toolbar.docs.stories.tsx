@@ -11,7 +11,7 @@ import { MoreHoriz } from '../../../Icons/MoreHoriz';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { ContextMenuItem } from '../../Contextmenu-next';
 import { BasicItem } from '../../List';
-import { ToolbarMoreButton } from '../Dropdown-button/view';
+import { ToolbarMoreButton } from '../../Dropdown-button/view';
 
 export default {
     title: 'Basics/ButtonGroup/Patterns/Toolbar',
