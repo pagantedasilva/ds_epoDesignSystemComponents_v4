@@ -15,7 +15,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'MasterComponents/Filters/FilterOnOverlayDialog',
+	title: 'Filters/FilterOnOverlayDialog',
 	component: Dialog,
 	parameters: {
 		docs: {

@@ -11,7 +11,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'MasterComponents/Filters/ExternalPanelFilter',
+	title: 'Filters/ExternalPanelFilter',
 	component: Card,
 	parameters: {
 		docs: {
