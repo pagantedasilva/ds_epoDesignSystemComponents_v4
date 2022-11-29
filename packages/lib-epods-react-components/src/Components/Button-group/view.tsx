@@ -85,7 +85,7 @@ export const ToolbarButton = (props: any) => {
 };
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, disableKeyboardSupport, ...rest } = props;
+	const { children, overrides, disableKeyboardSupport, orientation = "horizontal", ...rest } = props;
 	const [css] = useStyletron();
 	let shape;
 	let buttonClassName;
@@ -97,15 +97,15 @@ export const View = (props: IDummyProps) => {
 		>
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
-				buttonClassName = buttonBaseStyles(props.theme, props.orientation);
+				buttonClassName = buttonBaseStyles(props.theme, orientation);
 
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
-						shape = item.props.shape || props.shape || props.orientation == 'vertical' ? 'first-vertical' : 'first';
+						shape = item.props.shape || props.shape || orientation == 'vertical' ? 'first-vertical' : 'first';
 						buttonClassName = firstButtonStyles(props.theme);
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
-						shape = item.props.shape || props.shape || props.orientation == 'vertical' ? 'last-vertical' : 'last';
+						shape = item.props.shape || props.shape || orientation == 'vertical' ? 'last-vertical' : 'last';
 					}
 				}
 
