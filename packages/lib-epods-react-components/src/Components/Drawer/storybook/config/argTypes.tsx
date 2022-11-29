@@ -10,6 +10,16 @@ export const argTypes = {
             },
         }
     },
+    dettachable: {
+        description: 'Sets the status of the drawer',
+        table: {
+            category: 'Control',
+            type: {
+                summary: "boolean'",
+            },
+        },
+        control: { type: 'boolean' },
+    },
     anchor: {
         description: 'Window side from which the drawer originates',
         table: {
