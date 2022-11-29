@@ -74,34 +74,70 @@ export class LayerTooltip extends React.Component<
         const _placement = this.fromPopperPlacement(data.placement) || 'top';
 
         let newPos = normalizedOffsets.arrow
-        if (_placement?.includes('top')) {
-            newPos = { 
-                top: newPos.top + this.innerRef1.current.offsetHeight - 13, 
-                left: newPos.left,
-                borderBottomLeftRadius: '12px', 
-                borderTopRightRadius: '12px', 
-            }
-        }
+        
+        /** TODO: TOP and RIGHT need mediaQueries */
+
         if (_placement?.includes('bottom')) {
             newPos = { 
-                borderBottomLeftRadius: '12px', 
-                borderTopRightRadius: '12px', 
+                width: "16px",
+                height: "16px",
+                borderWidth: "8px",
+                borderStyle: "solid",
+                borderColor: "transparent",
+                borderBottomColor: "var(--epods--color-bg-overlays)",
+                transform: "none",
+                background: "transparent",
+                top: newPos.top - 16,
+                left: newPos.left,
             }
         }
-        if (_placement?.includes('left')) {
+
+        if (_placement?.includes('top')) {
             newPos = { 
-                top: newPos.top, 
-                left: newPos.left + this.innerRef1.current.offsetWidth - 5,
-                borderBottomRightRadius: '12px', 
-                borderTopLeftRadius: '12px', 
-             }
+                width: "16px",
+                height: "16px",
+                borderWidth: "8px",
+                borderStyle: "solid",
+                borderColor: "transparent",
+                borderTopColor: "var(--epods--color-bg-overlays)",
+                transform: "none",
+                background: "transparent",
+                top: newPos.top  + this.innerRef1.current.offsetHeight + 6,
+                left: newPos.left,
+            }
         }
+
         if (_placement?.includes('right')) {
             newPos = { 
-                borderBottomRightRadius: '12px', 
-                borderTopLeftRadius: '12px', 
-             }
+                width: "16px",
+                height: "16px",
+                borderWidth: "8px",
+                borderStyle: "solid",
+                borderColor: "transparent",
+                borderRightColor: "var(--epods--color-bg-overlays)",
+                transform: "none",
+                background: "transparent",
+                top: newPos.top,
+                left: newPos.left - 16,
+            }
         }
+
+        if (_placement?.includes('left')) {
+            newPos = { 
+                width: "16px",
+                height: "16px",
+                borderWidth: "8px",
+                borderStyle: "solid",
+                borderColor: "transparent",
+                borderLeftColor: "var(--epods--color-bg-overlays)",
+                transform: "none",
+                background: "transparent",
+                top: newPos.top,
+                left: newPos.left + this.innerRef1.current.offsetWidth + 14,
+            }
+        }
+
+        console.log(_placement, newPos, this.innerRef1.current.offsetHeight)
 
         this.setState({
             'arrow': newPos,
