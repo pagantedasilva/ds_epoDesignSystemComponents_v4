@@ -83,7 +83,6 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 			<Button
 				{...actionButtonProps}
 				isSelected={selected}
-				shape="first"
 				{..._iconB}
 				text={_label}
 				aria-label={labeledBy == 'icon' ? _label : undefined}
