@@ -74,7 +74,7 @@ export const ListItemStyle = ({
 					: 'transparent',
 		},
 		':disabled, [aria-disabled="true"]': {
-			backgroundColor: 'none',
+			backgroundColor: 'transparent !important',
 			color: 'var(--epods--color-text-disabled)',
 		},
 	} as StyleObject;

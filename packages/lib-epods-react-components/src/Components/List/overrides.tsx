@@ -108,7 +108,14 @@ export const RenderCheckboxItemsList = (item: TItem) => {
 	return (
 		<Popover isOpen={(!!item.isHighlighted && !!item.tooltip)} content={item.tooltip || ""}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} />
+				<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} 
+				overrides={{
+					Input: {
+						style: {
+							display: 'none'
+						}
+					}
+				}}/>
 				{item.label}
 			</div>
 		</Popover>
