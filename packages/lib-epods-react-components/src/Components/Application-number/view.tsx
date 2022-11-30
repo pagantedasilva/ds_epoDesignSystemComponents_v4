@@ -29,7 +29,12 @@ function ViewLocal(props: IDummyProps) {
 		dossierNumberProps = {},
 		languageProps = {},
 	} = props;
-	const { className: appNumberClassName, onClick: onClickAppNumber, onKeyDown: onKeyDownAppNumber, ...restPhaseProps } = phaseProps;
+	const {
+		className: appNumberClassName,
+		onClick: onClickAppNumber,
+		onKeyDown: onKeyDownAppNumber,
+		...restPhaseProps
+	} = phaseProps;
 	const {
 		className: dossierClassNames,
 		onClick: onClickDossier,
@@ -144,8 +149,8 @@ function ViewLocal(props: IDummyProps) {
 							{labelApplicationNumber}
 						</button>
 					</Tooltip>
-					<Tooltip content="Procedural language" placement="top">
-						{language && (
+					{language && (
+						<Tooltip content="Procedural language" placement="top">
 							<button
 								className={css(applicationLanguageStyle(procedureCode, theme))}
 								data-epo="epo-language-application-number"
@@ -153,14 +158,14 @@ function ViewLocal(props: IDummyProps) {
 							>
 								{language}
 							</button>
-						)}
-					</Tooltip>
+						</Tooltip>
+					)}
 				</div>
 				<span ref={ref}></span>
 				{contextMenu}
 			</div>
-			<Tooltip content="Click to copy the dossier number" placement="bottom">
-				{dossierNumber && (
+			{dossierNumber && (
+				<Tooltip content="Click to copy the dossier number" placement="bottom">
 					<div className={css({ display: 'flex', position: 'relative' })}>
 						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 						<button
@@ -173,8 +178,8 @@ function ViewLocal(props: IDummyProps) {
 							{dossierNumber}
 						</button>
 					</div>
-				)}
-			</Tooltip>
+				</Tooltip>
+			)}
 		</div>
 	);
 }
