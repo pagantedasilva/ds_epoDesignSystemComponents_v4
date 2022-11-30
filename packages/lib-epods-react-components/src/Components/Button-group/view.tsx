@@ -41,7 +41,6 @@ export const ToolbarButton = (props: any) => {
 					break;
 				case 'Tab':
 					newPosition = _buttongroupTarget.childNodes.length - 1;
-					console.log("_buttongroupTarget.childNodes.length", _buttongroupTarget.childNodes.length)
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
