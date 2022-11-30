@@ -1827,13 +1827,13 @@
 	letter-spacing: -0.225px !important;
 }
 
-.force-square-width-based {
+.force-square-height-based {
 	aspect-ratio: 1 / 1 !important;
 	min-width: unset;
 	overflow-x: hidden;
 }
 
-.force-square-height-based {
+.force-square-width-based {
 	aspect-ratio: 1 / 1 !important;
 	min-height: unset;
 	overflow-y: hidden;
