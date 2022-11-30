@@ -41,7 +41,7 @@ export const View = (props: IDummyProps) => {
 
 		return props.mode === 'basic'
 			? languageProvider.en.chooseLabel
-			: languageProvider.en.chooseManyLabel
+			: props.auto ? languageProvider.en.chooseManyLabelAuto : languageProvider.en.chooseManyLabel
 	}
 
 	return (
@@ -58,7 +58,7 @@ export const View = (props: IDummyProps) => {
 				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
 				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
 				emptyTemplate={() => (
-					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} auto={props.auto} />
+					<EmptyTemplate dragDropLabel={props.dragDropLabel || props.auto ? languageProvider.en.dragdropAreaAuto : languageProvider.en.dragdropArea} auto={props.auto} />
 				)}
 				//multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
