@@ -4,7 +4,6 @@ import { sizes, colors } from './styles';
 import { IIcon } from './types';
 import { useStyletron } from '../../Themes';
 
-
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
 	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
 	const [css] = useStyletron();
@@ -67,11 +66,33 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 
-export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
-
+/* 
+class ErrorBoundary extends React.Component {
+	constructor(props) {
+	  super(props);
+	  this.state = { hasError: false };
+	}
+  
+	static getDerivedStateFromError(error) {
+	  return { hasError: true };
+	}
+  
+	componentDidCatch(error, errorInfo) {
+	  console.log(error, errorInfo);
+	}
+  
+	render() {
+	  if (this.state.hasError) {
+		//return <MIcon title="Icon not found" icon="warning" color="red" />;
+		return <Warning />
+	  }
+  
+	  return this.props.children; 
+	}
+  }
+  export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
-
 	const pascalCase = (s: string) => {
 		const _camelCase = s.replace(/([-_][a-z])/ig, ($1) => {
 			return $1.toUpperCase()
@@ -80,7 +101,6 @@ export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
 		});
 		return _camelCase.charAt(0).toUpperCase() + _camelCase.slice(1);
 	};
-
 	let MyComponent;
 	//	try {
 	MyComponent = lazy(() => import('@epo/epods-react-components/lib/Icons/' + pascalCase(icon) + '/default'));
@@ -88,11 +108,13 @@ export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
 	catch (e) {
 		MyComponent = lazy(() => import('@epo/epods-react-components-testing/lib/Icons/Warning/default'));
 		console.error("Icon not found: " + icon)
-	} */
-
+	} * /
 	return (
-		<Suspense fallback={<span style={{ display: 'inline-block', width: sizeDefinition, height: sizeDefinition }}></span>}>
-			<MyComponent fontSize={size} {...rest} />
-		</Suspense>
+		
+        <ErrorBoundary>
+			<Suspense fallback={<span style={{ display: 'inline-block', width: sizeDefinition, height: sizeDefinition }}></span>}>
+				<MyComponent fontSize={size} {...rest} />
+			</Suspense>
+        </ErrorBoundary>
 	)
-}
+} */

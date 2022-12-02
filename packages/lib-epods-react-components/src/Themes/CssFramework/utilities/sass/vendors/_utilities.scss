@@ -1824,5 +1824,18 @@
 	cursor: pointer !important;
 	background: var(--epods--color-bg-hover) !important;
 	font-family: var(--epods--font-base-semibold) !important;
-	letter-spacing: -0.25px !important;
+	letter-spacing: -0.225px !important;
 }
+
+.force-square-height-based {
+	aspect-ratio: 1 / 1 !important;
+	min-width: unset;
+	overflow-x: hidden;
+}
+
+.force-square-width-based {
+	aspect-ratio: 1 / 1 !important;
+	min-height: unset;
+	overflow-y: hidden;
+}
+
