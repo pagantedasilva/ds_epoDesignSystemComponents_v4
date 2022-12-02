@@ -8,6 +8,7 @@ import { SortOrder, TimelineMode, TimelineEvent } from '../types';
 import * as orderEvents from '../MockData/timelineData.json';
 import { H3 } from '../../Typography';
 import TaskKeys from './../MockData/ActionStatusLabels'; 
+
 import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
 import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
 import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
@@ -47,7 +48,7 @@ const makeSelectEvents = orderEvents.entries.map(
 		isCurrentUser: true,
 		note: comment,
 		dissenting,
-		action,
+		action: action === 'TRANSFER' && actionData && !actionData.leadClass ? 'TRANSFER_MANAGER' : action,
 		taskKey,
 		viewed: new Date(),
 		actionData

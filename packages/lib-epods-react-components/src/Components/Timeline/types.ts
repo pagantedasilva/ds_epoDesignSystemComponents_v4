@@ -46,7 +46,7 @@ interface ISharedOwnProps {
 	/**
 	 * The action status details of the 'Comments and timeline'
 	 */
-	actionStatusDetails: any;
+	actionStatusDetails?: any;
 	/**
 	 * Adding new custom action components 'Comments and timeline'
 	 */
@@ -143,7 +143,7 @@ export interface TimelineProps extends TimelineSort {
 	displayMode: TimelineMode;
 	accessTime: number;
 	timelineTitle?: string;
-	actionStatusDetails: any;
+	actionStatusDetails?: any;
 	customActionComponents?: CustomActionComponents;
 }
 
