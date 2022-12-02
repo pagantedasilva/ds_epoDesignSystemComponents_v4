@@ -8,6 +8,12 @@ import { SortOrder, TimelineMode, TimelineEvent } from '../types';
 import * as orderEvents from '../MockData/timelineData.json';
 import { H3 } from '../../Typography';
 import TaskKeys from './../MockData/ActionStatusLabels'; 
+import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
+import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
+import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
+import TransferProposeClass from '../PreviousActions/Components/TransferProposeClass';
+import Transfer from '../PreviousActions/Components/Transfer';
+import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
 
 export default {
 	title: 'EPO/Timeline',
@@ -30,7 +36,7 @@ export default {
 };
 
 const makeSelectEvents = orderEvents.entries.map(
-	({ id, author, creationTime, comment, type, dissenting, action, taskKey }) => ({
+	({ id, author, creationTime, comment, type, dissenting, action, taskKey, actionData }) => ({
 		id,
 		role: 'NA', // Use placeholder until available.
 		date: new Date(),
@@ -44,6 +50,7 @@ const makeSelectEvents = orderEvents.entries.map(
 		action,
 		taskKey,
 		viewed: new Date(),
+		actionData
 	}),
 ) as TimelineEvent[];
 
@@ -67,6 +74,15 @@ export const PlaygroundLite = ({ ...args }: any) => {
 	const onToggleTimeline = useCallback(() => {
 		setExpanded(!expanded);
 	}, [expanded]);
+
+	const customActionComponents = {
+		ALLOCATE: <DivisionAllocation />,
+		CONFIRM_LEAD_CLASS: <ConfirmClass />,
+		REMOVE_LEAD_CLASS_CONFIRMATION: <RemoveClassConfirmation />,
+		TRANSFER: <TransferProposeClass />,
+		TRANSFER_MANAGER: <Transfer />,
+		REASSIGN_LEAD_CLASS: <ChangeLeadClass />,
+	}
 
 	return (
 		<div style={{ border: '1px solid var(--epods--color-border-light)' }}>
@@ -93,6 +109,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 				onDisplayMode={onDisplayMode}
 				onToggle={onToggleTimeline}
 				actionStatusDetails={TaskKeys}
+				customActionComponents={customActionComponents}
 			/>
 		</div>
 	);

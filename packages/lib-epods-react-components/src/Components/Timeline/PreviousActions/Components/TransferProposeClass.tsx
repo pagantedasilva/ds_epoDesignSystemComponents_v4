@@ -5,7 +5,7 @@ import { Badge } from '../../../../Components/Badge';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-const TransferProposeClass = ({ grid }: { grid?: boolean }) => {
+const TransferProposeClass = ({ teamManager, newTeamManager, leadClass, newLeadClass } : { teamManager?: any, newTeamManager?: any, leadClass?: any, newLeadClass?: any }) => {
 	return (
 		<TransferProposeClassWrapper>
 			<RoleIndicator
@@ -14,7 +14,7 @@ const TransferProposeClass = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name="Maierean Florinel"
+				name={`${teamManager.firstName} ${teamManager.lastName}`}
 				code="LM"
 				outlined={false}
 				nameTooltipPlacement="right"
@@ -27,16 +27,16 @@ const TransferProposeClass = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name="Maierean Florinel"
+				name={`${newTeamManager.firstName} ${newTeamManager.lastName}`}
 				code="LM"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
 			/>
 			<VerticalSeperator className="mr-s ml-s" />
 			<div className="d-inline-flex">
-				<Badge backgroundColor="var(--epods--color-white)">A01G31/02</Badge>
+				<Badge backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
 				<ArrowForward style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-				<Badge backgroundColor="var(--epods--color-white)">A01G31/04</Badge>
+				<Badge backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>
 			</div>
 		</TransferProposeClassWrapper>
 	);
