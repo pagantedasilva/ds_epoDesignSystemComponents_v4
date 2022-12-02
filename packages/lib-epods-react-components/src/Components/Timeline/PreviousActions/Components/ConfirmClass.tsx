@@ -4,11 +4,11 @@ import React from 'react';
 import { Badge } from '../../../../Components/Badge';
 import { Check } from '../../../../Icons/Check';
 
-const ConfirmClass = () => {
+const ConfirmClass = ({ leadClass } : { leadClass?: any }) => {
   return (
     <ConfirmClassWrapper>
       <Check className="text-success" />
-      <Badge backgroundColor="var(--epods--color-white)">A01G31/04</Badge>
+      <Badge backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
     </ConfirmClassWrapper>
   );
 };

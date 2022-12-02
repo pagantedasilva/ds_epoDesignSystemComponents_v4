@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -44,7 +46,11 @@ interface ISharedOwnProps {
 	/**
 	 * The action status details of the 'Comments and timeline'
 	 */
-	actionStatusDetails: any;
+	actionStatusDetails?: any;
+	/**
+	 * Adding new custom action components 'Comments and timeline'
+	 */
+	customActionComponents?: CustomActionComponents;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -124,6 +130,8 @@ export interface TimelineEvent {
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
 	actionStatusDetails?: any;
+	customActionComponents?: CustomActionComponents;
+	actionData?: any
 }
 
 export interface TimelineProps extends TimelineSort {
@@ -135,7 +143,8 @@ export interface TimelineProps extends TimelineSort {
 	displayMode: TimelineMode;
 	accessTime: number;
 	timelineTitle?: string;
-	actionStatusDetails: any;
+	actionStatusDetails?: any;
+	customActionComponents?: CustomActionComponents;
 }
 
 export interface TimelineActions extends TimelineSort {
@@ -145,3 +154,7 @@ export interface TimelineActions extends TimelineSort {
 	mode: TimelineMode;
 	isTimelineExpanded: boolean;
 }
+
+export interface CustomActionComponents {
+	[key: string]: ReactNode;
+ }

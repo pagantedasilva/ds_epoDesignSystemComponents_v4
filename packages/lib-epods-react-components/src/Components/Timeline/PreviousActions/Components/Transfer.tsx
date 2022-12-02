@@ -4,7 +4,7 @@ import React from 'react';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-const Transfer = ({ grid }: { grid?: boolean }) => {
+const Transfer = ({ teamManager, newTeamManager } : { teamManager?: any, newTeamManager?: any }) => {
 	return (
 		<TransferWrapper>
 			<RoleIndicator
@@ -13,7 +13,7 @@ const Transfer = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name="Maierean Florinel"
+				name={`${teamManager.firstName} ${teamManager.lastName}`}
 				code="LM"
 				outlined={false}
 				nameTooltipPlacement="right"
@@ -26,7 +26,7 @@ const Transfer = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name="Maierean Florinel"
+				name={`${newTeamManager.firstName} ${newTeamManager.lastName}`}
 				code="LM"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"

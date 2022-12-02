@@ -4,11 +4,11 @@ import React from 'react';
 import { Badge } from '../../../../Components/Badge';
 import { Close } from '../../../../Icons/Close';
 
-const RemoveClassConfirmation = () => {
+const RemoveClassConfirmation = ({ leadClass } : { leadClass?: any }) => {
   return (
     <RemoveClassWrapper>
       <Close className="text-danger" />
-      <Badge backgroundColor="var(--epods--color-white)">A01G31/04</Badge>
+      <Badge backgroundColor="var(--epods--color-white)">{ leadClass }</Badge>
     </RemoveClassWrapper>
   );
 };

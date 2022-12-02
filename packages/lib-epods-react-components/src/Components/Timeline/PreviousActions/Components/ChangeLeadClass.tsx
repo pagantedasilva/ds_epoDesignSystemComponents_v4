@@ -5,13 +5,13 @@ import { Badge } from '../../../../Components/Badge';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 import { Check } from '../../../../Icons/Check';
 
-const ChangeLeadClass = () => {
+const ChangeLeadClass = ({ leadClass, newLeadClass } : { leadClass?: any, newLeadClass?: any }) => {
   return (
     <ChangeLeadClassWrapper>
-      <Badge backgroundColor="var(--epods--color-white)">A01G31/02</Badge>
+      <Badge backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
       <ArrowForward style={{ color: 'var(--epods--color-bluegrey-600)' }} />
       <Check className="text-success" />
-      <Badge backgroundColor="var(--epods--color-white)">A01G31/04</Badge>
+      <Badge backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>
     </ChangeLeadClassWrapper>
   );
 };

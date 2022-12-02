@@ -3,7 +3,7 @@ import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 
-const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
+const DivisionAllocation = ({ firstExaminer, secondExaminer, chairperson } : { firstExaminer?: any, secondExaminer?: any, chairperson?: any }) => {
 	return (
 		<DivisionAllocationWrapper>
 			<RoleIndicator
@@ -13,7 +13,7 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
 				code="1E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
@@ -25,7 +25,7 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
 				code="2E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
@@ -37,7 +37,7 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${chairperson.firstName} ${chairperson.lastName}`}
 				code="CH"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"

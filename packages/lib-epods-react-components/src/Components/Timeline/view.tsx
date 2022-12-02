@@ -20,6 +20,7 @@ export const View = (props: TimelineProps) => {
 		expanded,
 		onToggle,
 		actionStatusDetails,
+		customActionComponents,
 		timelineTitle = 'Comments and timeline',
 	} = props;
 	const viewed =
@@ -57,6 +58,8 @@ export const View = (props: TimelineProps) => {
 							isCurrentUser={item.isCurrentUser}
 							viewed={viewed}
 							actionStatusDetails={actionStatusDetails}
+							customActionComponents={customActionComponents}
+							actionData={item?.actionData}
 						/>
 					))}
 				</TimelineWrapper>
