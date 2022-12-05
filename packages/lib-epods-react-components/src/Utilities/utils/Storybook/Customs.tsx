@@ -100,7 +100,7 @@ input[class*="css-"],
 select[class*="css-"], 
 select[class*="css-"] option, option {
     background: var(--epods--color-bg-input) !important;
-    box-shadow: 0 0 0 1px var(--epods--color-border) inset !important;
+    box-shadow: 0 0 0 1px var(--epods--color-bluegrey-300) inset !important;
     color: var(--epods--color-text-primary) !important;
     font-size: 15px !important;
     font-family: var(--epods--font-secondary) !important;
