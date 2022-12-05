@@ -11,6 +11,7 @@ export default {
 	component: Button,
 
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

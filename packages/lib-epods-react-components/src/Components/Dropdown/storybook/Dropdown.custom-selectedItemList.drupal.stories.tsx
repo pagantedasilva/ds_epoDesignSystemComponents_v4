@@ -9,6 +9,7 @@ export default {
     title: 'Drupal/Forms/Dropdown/CustomSelectedItemList',
     component: Dropdown,
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

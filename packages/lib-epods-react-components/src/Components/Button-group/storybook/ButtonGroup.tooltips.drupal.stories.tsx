@@ -17,6 +17,7 @@ export default {
 	title: 'Drupal/Basics/Button-group/Tooltips',
 	component: ButtonGroup,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -9,6 +9,7 @@ export default {
     title: 'Drupal/Overlays/Notification/MaxLength',
     component: Notification,
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

@@ -8,7 +8,7 @@ import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
-	title: 'Drupal/Navigation/Sidebar',
+	title: 'Navigation/Sidebar/Patterns/Connected Items',
 	component: Sidebar,
 	argTypes: {
 		widthExpanded: { table: { category: 'Theme and layout' }, defaultValue: '300px' },
@@ -51,16 +51,17 @@ export default {
 			}, */
 			page: () => (
 				<div className="docstable">
-					<style>{playgroundStyles}</style>
+					<style>
+						{playgroundStyles}
+					</style>
 					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
 		},
 	},
 };
 
-export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
+export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
 	const [selected, setSelected] = React.useState(3);
 	const [css] = useStyletron();
 	const boxShadow = '3px 0px 3px -3px gray';

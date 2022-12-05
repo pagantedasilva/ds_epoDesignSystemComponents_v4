@@ -157,7 +157,7 @@ const Name = ({
 	}, [myRef, truncateOnSignal]);
 
 	return (
-		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', opacity: showName ? '1' : '0', alignItems: 'center' })}>
+		<div ref={myRef} className={"eporolename " + css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', opacity: showName ? '1' : '0', alignItems: 'center' })}>
 			{((truncateOnIntervals || truncateOnSignal) && showName && isTruncated )? (
 				<Tooltip
 					content={isTruncated ? children : undefined}

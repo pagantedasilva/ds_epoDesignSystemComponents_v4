@@ -40,6 +40,7 @@ export default {
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

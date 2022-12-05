@@ -19,6 +19,7 @@ export default {
 		story: "prod"
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

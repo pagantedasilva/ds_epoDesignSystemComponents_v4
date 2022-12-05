@@ -140,6 +140,7 @@ export default {
 		verticalCellAligment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } }
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			source: {
 				// 				type: 'code',

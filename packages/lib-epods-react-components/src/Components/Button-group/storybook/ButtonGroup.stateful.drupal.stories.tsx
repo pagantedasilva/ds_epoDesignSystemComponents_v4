@@ -8,6 +8,7 @@ export default {
 	title: 'Drupal/Basics/Button-group/Stateful',
 	component: StatefulButtonGroup,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

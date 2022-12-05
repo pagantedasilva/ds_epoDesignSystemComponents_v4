@@ -9,7 +9,7 @@ import { FormControl } from '../../Form-control';
 import { Panel as ViewPanel } from 'baseui/accordion';
 
 export default {
-	title: 'Experimental/Accordion Demo',
+	title: 'Experimental/Accordion/Demo',
 	component: Accordion,
 	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
@@ -26,7 +26,7 @@ export default {
 		},
 	},
 };
-export const AccordionDemo = ({ accordion, onChange, ...args }: any) => {
+export const Demo = ({ accordion, onChange, ...args }: any) => {
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={accordion} {...args}>

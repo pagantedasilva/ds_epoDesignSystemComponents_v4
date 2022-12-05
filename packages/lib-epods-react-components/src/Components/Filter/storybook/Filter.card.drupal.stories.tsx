@@ -13,6 +13,7 @@ export default {
 	title: 'Filters/FilterOnCard',
 	component: Card,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

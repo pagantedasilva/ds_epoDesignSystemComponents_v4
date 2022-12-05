@@ -10,6 +10,7 @@ export default {
 	title: 'Drupal/Overlays/Dialog/DialogFooter',
 	component: Dialog,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

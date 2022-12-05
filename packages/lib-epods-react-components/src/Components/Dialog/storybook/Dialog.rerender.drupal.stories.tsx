@@ -9,6 +9,7 @@ export default {
 	title: 'Drupal/Overlays/Dialog/Rerender',
 	component: Dialog,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -11,6 +11,7 @@ export default {
 	title: 'Drupal/Forms/Dropdown/CustomSelectedLabel',
 	component: Dropdown,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

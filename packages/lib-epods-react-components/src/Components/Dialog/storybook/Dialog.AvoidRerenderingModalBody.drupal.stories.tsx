@@ -10,6 +10,7 @@ export default {
     title: 'Drupal/Overlays/Dialog/AvoidRerenderingModal',
     component: Dialog,
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">
