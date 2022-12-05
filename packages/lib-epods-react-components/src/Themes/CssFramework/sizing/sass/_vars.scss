@@ -284,4 +284,14 @@
 	@media only screen and (min-width: $epo-laptop-xl2) {
 		--epods--sidebar-item-height: 50px;
 	}
+
+	--epods--breakpoint-smartphone-xs: 1px;
+	--epods--breakpoint-smartphone-plus-xs: 414px;
+	--epods--breakpoint-tablet-portrait-md: 768px;
+	--epods--breakpoint-tablet-landscape-lg: 960px;
+	--epods--breakpoint-epo-laptop-small-xl: 1280px;
+	--epods--breakpoint-epo-laptop-xl2: 1600px;
+	--epods--breakpoint-epo-desktop-2017-xxl: 1921px;
+	--epods--breakpoint-ultrawide-4k-xxxl: 2600px;
+	--epods--breakpoint-super-ultrawide-5k-xxxl2: 5120px;
 }

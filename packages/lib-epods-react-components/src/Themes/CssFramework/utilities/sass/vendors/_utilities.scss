@@ -2208,15 +2208,17 @@
 	letter-spacing: -0.225px !important;
 }
 
-.force-square-width-based {
-	aspect-ratio: 1 / 1 !important;
-	min-width: unset;
-	overflow-x: hidden;
-}
-
 .force-square-height-based {
 	aspect-ratio: 1 / 1 !important;
-	min-height: unset;
-	overflow-y: hidden;
+	min-width: unset !important;
+	overflow: hidden;
+	width: auto !important;
+}
+
+.force-square-width-based {
+	aspect-ratio: 1 / 1 !important;
+	min-height: unset !important;
+	overflow: hidden;
+	height: auto !important;
 }
 

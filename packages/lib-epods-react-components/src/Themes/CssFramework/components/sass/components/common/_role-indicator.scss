@@ -1,8 +1,16 @@
-.eporolename {
-    opacity: 0 !important;
+.eporolename-timeline-list {
+    container-type: inline-size;
+    container-name: eporolename;
 }
-@container eporolename (min-width: 45px) {
-    .eporolename {
-        opacity: 1 !important;
+
+.eporolename-timeline-list .eporolename {
+    opacity: 1;
+    display: flex;
+}
+
+@container eporolename (max-width: 500px) {
+    .eporolename-timeline-list .eporolename {
+        opacity: 0 !important;
+        display: none !important;
     }
 }
