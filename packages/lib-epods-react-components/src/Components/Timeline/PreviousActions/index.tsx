@@ -11,6 +11,7 @@ const PreviousAction = ({
 	actionStatusDetails,
 	customActionComponents,
 	actionData,
+	isCurrentUser
 }: {
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
@@ -19,6 +20,7 @@ const PreviousAction = ({
 	actionStatusDetails: any;
 	actionData: any
 	customActionComponents: CustomActionComponents | undefined;
+	isCurrentUser?: boolean | null | undefined;
 }) => {
 	const actionStatus = action && customActionComponents && customActionComponents[action] ? action : 'DEFAULT';
 
@@ -31,7 +33,7 @@ const PreviousAction = ({
 				}
 
 				const customAction = React.cloneElement(
-					value as ReactElement, { ...actionData }
+					value as ReactElement, { ...actionData, isCurrentUser }
 				);
 				customActions[key] = customAction;
 			}

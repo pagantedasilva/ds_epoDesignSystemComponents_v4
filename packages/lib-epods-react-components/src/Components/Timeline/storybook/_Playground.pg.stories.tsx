@@ -45,7 +45,7 @@ const makeSelectEvents = orderEvents.entries.map(
 		icon: type,
 		latest: true,
 		name: `${author?.firstName || ''} ${author?.lastName || ''}`,
-		isCurrentUser: true,
+		isCurrentUser: false,
 		note: comment,
 		dissenting,
 		action: action === 'TRANSFER' && actionData && !actionData.leadClass ? 'TRANSFER_MANAGER' : action,
