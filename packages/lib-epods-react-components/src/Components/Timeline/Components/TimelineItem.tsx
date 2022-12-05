@@ -132,6 +132,7 @@ export default function TimelineItem({
 						actionStatusDetails={actionStatusDetails}
 						customActionComponents={customActionComponents}
 						actionData={actionData}
+						isCurrentUser={isCurrentUser}
 						grid
 					/>
 					<BottomRight className="ml-s">
@@ -174,6 +175,7 @@ export default function TimelineItem({
 						actionStatusDetails={actionStatusDetails}
 						customActionComponents={customActionComponents}
 						actionData={actionData}
+						isCurrentUser={isCurrentUser}
 					/>
 					<EventDate data-qa="timeline-date" className="ml-s">
 						{eventDate}

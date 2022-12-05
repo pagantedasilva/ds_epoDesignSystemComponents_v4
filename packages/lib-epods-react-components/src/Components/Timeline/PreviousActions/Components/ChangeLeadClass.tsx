@@ -8,10 +8,10 @@ import { Check } from '../../../../Icons/Check';
 const ChangeLeadClass = ({ leadClass, newLeadClass } : { leadClass?: any, newLeadClass?: any }) => {
   return (
     <ChangeLeadClassWrapper>
-      <Badge backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
-      <ArrowForward style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-      <Check className="text-success" />
-      <Badge backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>
+      <Badge className="my-auto" backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
+      <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+      <Check size="24px" className="text-success" />
+      <Badge className="my-auto" backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>
     </ChangeLeadClassWrapper>
   );
 };
