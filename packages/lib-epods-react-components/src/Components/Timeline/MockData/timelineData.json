@@ -1,7 +1,7 @@
 {
 	"entries": [
 		{
-			"id": "61c4e803-6112-63d3-8ac7-fc8d2f85abeb2",
+			"id": "61c4e803-6112-63d3-8ac7-fc8d2f85abeb52",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -17,7 +17,7 @@
 			"taskKey": "Default"
 		},
 		{
-			"id": "62c4e803-6112-63d3-`ac7-fc8d2f85abeb2",
+			"id": "62c4e803-6112-63d3-ac7-f5c8d2f85abeb2",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -33,7 +33,7 @@
 			"taskKey": "Default"
 		},
 		{
-			"id": "32c4e803-6112-63d3-`ac7-fc8d2r85abeb2",
+			"id": "32c4e803-6112-63d3-ac7-fc8d2r85abeb2",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -65,7 +65,7 @@
 			"taskKey": "Default"
 		},
 		{
-			"id": "62c4e803-6112-63d3-`ac7-fc8d2f85abeb2",
+			"id": "62c4e803-6112-63d3-ac7-5fc8d2f85abeb23",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -81,7 +81,7 @@
 			"taskKey": "Default"
 		},
 		{
-			"id": "61c4e803-7112-43d3-8ac7-fc8d2f85abeb2",
+			"id": "61c4e803-7112-43d3-8ac7-fc8d2f85ab7eb2",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -94,10 +94,27 @@
 			"dissenting": true,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
-			"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeb2",
+			"id": "61c0e803-7222-43d3-8ac7-fc8d42f85abeb2",
 			"type": "comment",
 			"author": {
 				"id": "JB50247",
@@ -110,6 +127,23 @@
 			"dissenting": true,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -126,6 +160,9 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "CONFIRM_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -141,7 +178,10 @@
 			"comment": "Remove class confirmation",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "REVERT_LEAD_CLASS",
+			"action": "REMOVE_LEAD_CLASS_CONFIRMATION",
+			"actionData": {
+				"leadClass": "A01G31/02"
+			},
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -158,6 +198,10 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "REASSIGN_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/02",
+				"newLeadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -173,7 +217,21 @@
 			"comment": "Transfer team manager",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_MANAGER",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"leadClass": "A01G31/02",
+				"newLeadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -189,7 +247,19 @@
 			"comment": "Transfer lead class",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_LEAD_CLASS",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -206,6 +276,23 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -222,6 +309,23 @@
 			"dissenting": true,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -237,7 +341,9 @@
 			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "CONFIRM_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -253,7 +359,10 @@
 			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "REVERT_LEAD_CLASS",
+			"action": "REMOVE_LEAD_CLASS_CONFIRMATION",
+			"actionData": {
+				"leadClass": "A01G31/02"
+			},
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -270,6 +379,10 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "REASSIGN_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/02",
+				"newLeadClass": "A01G31/04"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -285,7 +398,21 @@
 			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_MANAGER",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"leadClass": "A01G31/06",
+				"newLeadClass": "A01G31/07"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -301,7 +428,19 @@
 			"comment": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_LEAD_CLASS",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -317,7 +456,19 @@
 			"comment": "Lorem Ipsum",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_LEAD_CLASS",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -334,6 +485,23 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -350,6 +518,23 @@
 			"dissenting": true,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -366,6 +551,9 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "CONFIRM_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/01"
+			},
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -381,7 +569,10 @@
 			"comment": "",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "REVERT_LEAD_CLASS",
+			"action": "REMOVE_LEAD_CLASS_CONFIRMATION",
+			"actionData": {
+				"leadClass": "A01G31/01"
+			},
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -398,6 +589,10 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "REASSIGN_LEAD_CLASS",
+			"actionData": {
+				"leadClass": "A01G31/01",
+				"newLeadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -413,7 +608,21 @@
 			"comment": "",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_MANAGER",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"leadClass": "A01G31/02",
+				"newLeadClass": "A01G31/02"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -429,7 +638,19 @@
 			"comment": "",
 			"dissenting": false,
 			"isGeneratedBySystem": false,
-			"action": "TRANSFER_LEAD_CLASS",
+			"action": "TRANSFER",
+			"actionData": {
+				"teamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"newTeamManager": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -446,6 +667,23 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -462,6 +700,23 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "ALLOCATE",
+			"actionData": {
+				"firstExaminer": {
+					"userId": "id1",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"secondExaminer" : {
+					"userId": "id2",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				},
+				"chairperson": {
+					"userId": "id3",
+					"firstName": "Jan",
+					"lastName": "Cremer"
+				}
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		}
 	]

@@ -179,8 +179,8 @@ export const DisplayDossierNumber = () => {
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
-					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
-					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+					formatApplicationNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
 				/>
 			</div>
 		</div>
@@ -303,12 +303,14 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			content={({ close }) => <SampleMenu items={props.items} onItemSelect={onItemSelect} close={close} />}
 			mountNode={ref.current}
 		>
-			<Button
-				className="ml-s h-auto p-xs"
-				theme="tertiary"
-				endEnhancer={() => <MoreVert size="small" title="Open menu" />}
-			/>
-			<span ref={ref}></span>
+			<>
+				<Button
+					className="ml-s h-auto p-xs"
+					theme="tertiary"
+					endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+				/>
+				<span ref={ref}></span>
+			</>
 		</StatefulPopover>
 	);
 };
@@ -361,8 +363,8 @@ export const ApplicationNumberWithMenu = () => {
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
-					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
-					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
+					formatApplicationNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
 					contextMenu={
 						<SamplePopover
 							items={menuItems}
@@ -458,8 +460,9 @@ export const ApplyCustomFormatValueBeforeCopy = () => {
 					number={appNumberValue[0].number}
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
-					formatApplicationNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')}
-					formatDossierNumberBeforeCopyCallback={(value) => value.replace(/\s/g, '')} />
+					formatApplicationNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
+					formatDossierNumberBeforeCopyCallback={value => value.replace(/\s/g, '')}
+				/>
 			</div>
 		</div>
 	);

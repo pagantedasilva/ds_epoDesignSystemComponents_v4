@@ -137,8 +137,6 @@ export class LayerTooltip extends React.Component<
             }
         }
 
-        console.log(_placement, newPos, this.innerRef1.current.offsetHeight)
-
         this.setState({
             'arrow': newPos,
             [`offset${order}`]: normalizedOffsets.popper,

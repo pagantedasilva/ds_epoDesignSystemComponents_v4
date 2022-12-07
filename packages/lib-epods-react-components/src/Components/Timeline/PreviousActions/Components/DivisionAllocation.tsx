@@ -3,17 +3,32 @@ import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 
-const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
+const DivisionAllocation = (
+	{ 
+		firstExaminer, 
+		secondExaminer, 
+		chairperson, 
+		isCurrentUser 
+	} : 
+	{ 
+		firstExaminer?: any, 
+		secondExaminer?: any, 
+		chairperson?: any, 
+		isCurrentUser?: boolean 
+	}) => {
+	const isOutlined = isCurrentUser !== undefined && isCurrentUser !== null && !isCurrentUser;
+
 	return (
 		<DivisionAllocationWrapper>
 			<RoleIndicator
 				className="mr-s w-auto"
 				asBadge
+				outlined={isOutlined}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
 				code="1E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
@@ -21,11 +36,12 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="mr-s w-auto"
 				asBadge
+				outlined={isOutlined}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${secondExaminer.firstName} ${secondExaminer.lastName}`}
 				code="2E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
@@ -33,11 +49,12 @@ const DivisionAllocation = ({ grid }: { grid?: boolean }) => {
 			<RoleIndicator
 				className="w-auto"
 				asBadge
+				outlined={isOutlined}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name="Maierean Florinel"
+				name={`${chairperson.firstName} ${chairperson.lastName}`}
 				code="CH"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
