@@ -19,12 +19,14 @@ const cloneWithProp = (
 
 export const Aside: React.FC<IDummyProps> = ({
   defaultIsOpen = true,
-  onChange,
+  onClose,
   containerSizes,
   pinMode,
   closeable = false,
   headerStyle,
   bodyStyle,
+  onPinModeChanged,
+  onSizeChanged,
   children,
   ...rest
 }) => {
@@ -119,7 +121,10 @@ export const Aside: React.FC<IDummyProps> = ({
                       theme="toggle"
                       shape="first"
                       isSelected={width == 0}
-                      onClick={() => setWidth(0)}
+                      onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                        setWidth(0); 
+                        onSizeChanged && onSizeChanged(event);
+                      }}
                     >
                       S
                     </Button>
@@ -128,7 +133,10 @@ export const Aside: React.FC<IDummyProps> = ({
                       className={css({ marginLeft: '-1px' })}
                       shape="square"
                       isSelected={width == 1}
-                      onClick={() => setWidth(1)}
+                      onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                        setWidth(1); 
+                        onSizeChanged && onSizeChanged(event);
+                      }}
                     >
                       M
                     </Button>
@@ -137,7 +145,10 @@ export const Aside: React.FC<IDummyProps> = ({
                       className={css({ marginLeft: '-1px' })}
                       shape="last"
                       isSelected={width == 2}
-                      onClick={() => setWidth(2)}
+                      onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                        setWidth(2);
+                        onSizeChanged && onSizeChanged(event);
+                      }}
                     >
                       L
                     </Button>
@@ -149,8 +160,9 @@ export const Aside: React.FC<IDummyProps> = ({
                   <Button
                     theme="toggle-phantom"
                     isSelected={isPinned}
-                    onClick={() => {
+                    onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                       setIsPinned(!isPinned);
+                      onPinModeChanged && onPinModeChanged(event)
                     }}
                     iconBefore="pin"
                   />
@@ -165,7 +177,7 @@ export const Aside: React.FC<IDummyProps> = ({
                     }}
                     onClick={(event: any) => {
                       setIsOpen(true);
-                      onChange && onChange({ isOpen: true, ...event });
+                      onClose && onClose({ isOpen: true, ...event });
                     }}
                     theme="toggle-phantom"
                     iconBefore="close"

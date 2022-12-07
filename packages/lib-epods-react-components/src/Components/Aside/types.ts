@@ -30,6 +30,18 @@ interface ISharedOwnProps {
    * Classname applied for body
    */
   bodyStyle?: any;
+  /**
+   * Callback for close event
+   */
+  onClose?: () => void
+    /**
+   * Callback for pin mode change event
+   */
+  onPinModeChanged?: (event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
+    /**
+   * Callback for sizing change event
+   */
+  onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
