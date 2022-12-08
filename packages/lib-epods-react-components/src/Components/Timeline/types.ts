@@ -104,7 +104,7 @@ export type TimelineMode = 'list' | 'grid';
 export type SortOrder = 'asc' | 'desc';
 
 export interface TimelineSort {
-	onSortOrder: () => void;
+	onSortOrder: (sortDirection: SortOrder) => void;
 	sortOrderDirection: SortOrder;
 }
 
