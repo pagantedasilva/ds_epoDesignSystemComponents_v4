@@ -135,7 +135,7 @@ export const overrides = (
 						display: 'block',
 						height: '18px',
 						lineHeight: 'var(--epods--font-size-p)',
-						marginLeft: '2px'
+						marginLeft: 'var(--epods--dropdown-action-icon-spacing)',
 					})}
 				>
 					<MIcon
@@ -173,6 +173,7 @@ export const overrides = (
 							display: 'block',
 							height: '18px',
 							lineHeight: 'var(--epods--font-size-p)',
+							marginLeft: 'var(--epods--dropdown-action-icon-spacing)',
 						}}
 						onKeyPress={onKeyPress}
 						placement="left"
