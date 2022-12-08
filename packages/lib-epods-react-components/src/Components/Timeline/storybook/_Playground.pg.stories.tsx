@@ -64,8 +64,8 @@ export const PlaygroundLite = ({ ...args }: any) => {
 	const accessTime: number = Date.now();
 	const events: TimelineEvent[] = [...makeSelectEvents].reverse();
 
-	const onSortOrder = useCallback(() => {
-		setCurrentSortOrder(sortOrderDirection === 'asc' ? 'desc' : 'asc');
+	const onSortOrder = useCallback((sortOrder: SortOrder) => {
+		setCurrentSortOrder(sortOrder);
 	}, [sortOrderDirection]);
 
 	const onDisplayMode = useCallback((mode: TimelineMode) => {
