@@ -35,7 +35,7 @@ export const Aside: React.FC<IDummyProps> = ({
   const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
   const [isPinned, setIsPinned] = React.useState(initialPinState(pinMode));
 
-  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 &&  defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0;
+  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 &&  defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
 
   const [width, setWidth] = React.useState(defaultSizeValue);
 
