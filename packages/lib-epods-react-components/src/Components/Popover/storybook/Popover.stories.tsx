@@ -116,12 +116,9 @@ export const PopoverLink = (args: StatefulPopoverProps) => {
 };
 
 export const CustomPopoverWithClosingButton = (args: StatefulPopoverProps) => {
-	const [triggerType, setTriggerType] = React.useState<"click"|"hover">("click");
-
 	return (
 		<p>
 			<StatefulPopover
-				triggerType={triggerType}
 				placement="right"
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
@@ -134,9 +131,9 @@ export const CustomPopoverWithClosingButton = (args: StatefulPopoverProps) => {
 						<Button theme="tertiary" onClick={close}>
 							Close
 						</Button>
-						<Button theme="tertiary" onClick={() => setTriggerType("hover")}>Change the triggertype</Button>
 					</div>
-				)}>
+				)}
+			>
 				<Button theme="tertiary">Stateful popover example</Button>
 			</StatefulPopover>
 		</p>
