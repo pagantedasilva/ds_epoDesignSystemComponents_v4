@@ -125,11 +125,24 @@ export default {
 		selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
-		paginatorPosition: { table: { category: 'Pagination' }, control: { type: 'select', options: ['top', 'bottom', 'both'], defaultValue: 'bottom' } },
+		paginatorPosition: {
+			table: { category: 'Pagination' },
+			control: { type: 'select', options: ['top', 'bottom', 'both'], defaultValue: 'bottom' },
+		},
 		fixedPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: false },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
-		size: { table: { category: 'Experimental (non-validated)' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' } },
+		paginatorTemplate: {
+			table: { category: 'Pagination' },
+			control: {
+				type: 'select',
+				options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'],
+				defaultValue: 'Label',
+			},
+		},
+		size: {
+			table: { category: 'Experimental (non-validated)' },
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' },
+		},
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
@@ -287,13 +300,15 @@ export const PlagroundLite = ({
 	filter,
 	selectable,
 	size,
+	verticalHeaderAlignment,
 	verticalCellAligment,
 	paginatorTemplate,
 	paginatorPosition,
 	fixedPaginator,
 	rowsPerPage,
 	alwaysShowPaginator,
-	paginator }: any) => {
+	paginator,
+}: any) => {
 	const [items, setItems] = useState([]);
 
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
@@ -329,9 +344,23 @@ export const PlagroundLite = ({
 				<span className="hr mx-n-s d-block my-0" />
 				<div className="py-s  px-l">
 					<b>{selectedCars3?.length || 0} Selected </b>
-					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
-					<Button size={size} className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button>
+					<Button size={size} className="ml-m" shape="first" disabled={!_selectable} theme="secondary">
+						Bulk action
+					</Button>
+					<Button size={size} shape="last" disabled={!_selectable} theme="secondary">
+						Bulk action
+					</Button>
+					<Button
+						size={size}
+						className="ml-m"
+						theme="toggle"
+						isSelected={!_selectable}
+						onClick={() => {
+							_setSelectable(!_selectable);
+						}}
+					>
+						Reordenable
+					</Button>
 				</div>
 				<span className="hr mx-n-s d-block my-0" />
 			</div>
@@ -351,9 +380,7 @@ export const PlagroundLite = ({
 					</>
 				);
 			} else {
-				return (
-					<Tag closeable={false}>{data?.data?.tag}</Tag>
-				);
+				return <Tag closeable={false}>{data?.data?.tag}</Tag>;
 			}
 		}
 	};
@@ -369,33 +396,43 @@ export const PlagroundLite = ({
 	};
 
 	const textBodyTemplate = value => {
-		return <>
-			<span className="p-column-title">Title</span>
-			<p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>{value.data.text}</p>
-		</>
+		return (
+			<>
+				<span className="p-column-title">Title</span>
+				<p className="text-semibold" style={{ whiteSpace: 'break-spaces' }}>
+					{value.data.text}
+				</p>
+			</>
+		);
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <>
-			<span className="p-column-title">Description</span>
-			<p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>
-		</>
+		return (
+			<>
+				<span className="p-column-title">Description</span>
+				<p style={{ whiteSpace: 'break-spaces' }}>{value.data.description.substring(0, 150)}</p>
+			</>
+		);
 	};
 
 	const badgeBodyTemplate = value => {
-		return <>
-			<span className="p-column-title">Number</span>
-			<Badge theme="grey">{value.data.badge}</Badge>
-		</>
+		return (
+			<>
+				<span className="p-column-title">Number</span>
+				<Badge theme="grey">{value.data.badge}</Badge>
+			</>
+		);
 	};
 
 	const buttonBodyTemplate = value => {
-		return <>
-			<span className="p-column-title">Action</span>
-			<Button onClick={() => console.log(dt)} theme="tertiary">
-				{value.data.button}
-			</Button>
-		</>
+		return (
+			<>
+				<span className="p-column-title">Action</span>
+				<Button onClick={() => console.log(dt)} theme="tertiary">
+					{value.data.button}
+				</Button>
+			</>
+		);
 	};
 
 	const placeholder = 'Filtered by...';
@@ -413,6 +450,7 @@ export const PlagroundLite = ({
 				footer={footer && footerBar}
 				bordered={bordered}
 				stripped={stripped}
+				verticalHeaderAlignment={verticalHeaderAlignment}
 				verticalCellAligment={verticalCellAligment}
 				size={size}
 				ref={dt}

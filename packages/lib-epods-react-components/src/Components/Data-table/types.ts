@@ -519,6 +519,10 @@ export interface ISharedExternalProps {
 	/**
 	 * 
 	 */
+	verticalHeaderAlignment?: 'top' | 'middle' | 'bottom';
+	/**
+	 * 
+	 */
 	verticalCellAligment?: 'top' | 'middle' | 'bottom';
 	/**
 	 *
