@@ -7,7 +7,7 @@ import { ButtonGroup } from '../../../Components/Button-group';
 import { Widget } from './KeyboardShortcuts.stories';
 
 export default {
-	title: 'Experimental/VoicePrototype',
+	title: 'Experimental/VoicePrototype2',
 	argTypes: {},
 	parameters: {
 		layout: 'fullscreen',
