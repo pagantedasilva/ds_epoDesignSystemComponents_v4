@@ -1,4 +1,4 @@
-export type TPinMode = { default: boolean } | undefined;
+export type TPinMode = { default: boolean } | false | undefined;
 
 /**
  * ---------------------------------
@@ -10,6 +10,10 @@ interface ISharedOwnProps {
    * Is open by default
    */
   defaultIsOpen?: boolean;
+  /**
+   * Sets the index of the default size from containerSizes array
+   */
+  defaultSizeIndex?: number;
   /**
    * Customisable sizes of the container. Default values are 400px, 800px, 1200px
    */
@@ -33,7 +37,7 @@ interface ISharedOwnProps {
   /**
    * Callback for close event
    */
-  onClose?: () => void
+  onClose?: (event:  {isOpen: boolean & (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>}) => void
     /**
    * Callback for pin mode change event
    */
