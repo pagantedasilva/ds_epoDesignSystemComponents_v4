@@ -38,11 +38,15 @@ interface ISharedOwnProps {
    * Callback for close event
    */
   onClose?: (event:  {isOpen: boolean & (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>}) => void
+<<<<<<< HEAD
     /**
+=======
+   /**
+>>>>>>> 9d800de6e0ca996d588be62298697402b3af9e97
    * Callback for pin mode change event
    */
   onPinModeChanged?: (event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
-    /**
+   /**
    * Callback for sizing change event
    */
   onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
