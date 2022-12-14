@@ -50,11 +50,12 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 					<Aside
 						defaultIsOpen={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
-						pinMode={{ default: true }}
+						pinMode={false}
 						containerSizes={['500px', '800px', '1200px']}
 						closeable
 						onSizeChanged={() => console.log('size changed....')}
 						onPinModeChanged={() => console.log('pin changed....')}
+						defaultSizeIndex={-1}
 					>
 						<Example />
 					</Aside>

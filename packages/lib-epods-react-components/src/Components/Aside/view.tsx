@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useStyletron } from 'baseui';
 import { Button } from '../Button';
-import { SplitButton } from '../Split-button';
 import { STYLES } from './styles';
 import { IDummyProps, TPinMode } from './types';
 
@@ -27,15 +26,18 @@ export const Aside: React.FC<IDummyProps> = ({
   bodyStyle,
   onPinModeChanged,
   onSizeChanged,
+  defaultSizeIndex=0,
   children,
   ...rest
 }) => {
   const [css] = useStyletron();
   const { className, ...restWithoutClassName } = rest;
   const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
-  const [isOverlay, setIsOverlay] = React.useState(true); // isOverlay
   const [isPinned, setIsPinned] = React.useState(initialPinState(pinMode));
-  const [width, setWidth] = React.useState(0);
+
+  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 &&  defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0;
+
+  const [width, setWidth] = React.useState(defaultSizeValue);
 
   const defaultWidths = ['400px', '800px', '1200px'];
   const isContainerSizeMode = hasContainerSizes(containerSizes);
@@ -61,8 +63,7 @@ export const Aside: React.FC<IDummyProps> = ({
     ? css(asideContainerHeight)
     : css({ position: 'relative', width: '0', ...asideContainerHeight });
 
-  const contentShadow =
-    isOverlay && !isOpen ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none';
+  const contentShadow =!isOpen ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none';
 
   const overShadow = () => {
     return isPinned ? 'none' : contentShadow;
