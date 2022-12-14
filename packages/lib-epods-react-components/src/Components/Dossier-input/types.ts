@@ -1,6 +1,4 @@
 import { Overrides } from 'baseui/overrides';
-import { SelectProps } from 'baseui/select';
-import { ReactNode } from 'react';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface DossierOption {
