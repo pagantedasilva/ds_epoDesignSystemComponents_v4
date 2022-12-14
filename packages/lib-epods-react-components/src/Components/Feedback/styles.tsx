@@ -10,7 +10,10 @@ export const snackbarBaseStylesInline = {
 	width: '100%',
 };
 
-export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
+export const snackbarColor = (
+	kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
+	$theme: any,
+) => {
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.colors.toastPositiveBackground,
@@ -26,6 +29,11 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			backgroundColor: $theme.colors.toastNegativeBackground,
 			...borderColor($theme.feedback.borderColorNegative),
 		};
+	} else if (kind === 'phantom') {
+		return {
+			backgroundColor: $theme.colors.toastPhantomBackground,
+			...borderColor($theme.feedback.borderColorPhantom),
+		};
 	} else {
 		return {
 			backgroundColor: $theme.colors.toastInfoBackground,
@@ -35,7 +43,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 };
 
 export const snackbarBaseStyle = (
-	kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
+	kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
 	$theme: any,
 	displayBlock: boolean,
 ) => {

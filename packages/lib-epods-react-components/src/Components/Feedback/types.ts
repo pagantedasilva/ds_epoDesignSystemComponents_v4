@@ -6,6 +6,7 @@ export interface KIND {
 	positive: 'positive';
 	warning: 'warning';
 	negative: 'negative';
+	phantom: 'phantom';
 }
 
 /**
@@ -41,7 +42,7 @@ export interface ISharedOwnProps {
 	 * A ref to access to the close button element.
 	 */
 	ref?: any;
-	
+
 	theme?: KIND[keyof KIND];
 }
 

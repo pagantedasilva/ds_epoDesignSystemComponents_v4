@@ -8,6 +8,7 @@ export interface KIND {
 	positive: 'positive';
 	warning: 'warning';
 	negative: 'negative';
+	phantom: 'phantom';
 }
 export interface IPropTypes extends ISmartCustomProps {
 	/**

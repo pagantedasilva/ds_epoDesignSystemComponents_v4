@@ -54,20 +54,21 @@ export const Container = ({ ...args }: IPropTypes) => {
 	const [toastKey, setToastKey] = React.useState<INullableReactText>(null);
 
 	const showToast = () => {
-
 		if (toastKey) {
 			toaster.clear(toastKey);
 			setToastKey(null);
 		} else {
-			setToastKey(toaster.show('This is the message.', {
-				onClose: () => {
-					toaster.clear(toastKey);
-					setToastKey(null);
-				},
-				overrides: feedbackOverrides(args, "negative", { Body: { style: { marginBottom: '16px' } } })
-			}));
+			setToastKey(
+				toaster.show('This is the message.', {
+					onClose: () => {
+						toaster.clear(toastKey);
+						setToastKey(null);
+					},
+					overrides: feedbackOverrides(args, 'negative', { Body: { style: { marginBottom: '16px' } } }),
+				}),
+			);
 		}
-	}
+	};
 
 	return (
 		<>
@@ -99,6 +100,10 @@ export const Link = ({ ...args }: IPropTypes) => (
 	/>
 );
 
+export const Phantom = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="phantom" className="w-100" />
+);
+
 const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
 export const Autohide = ({ ...args }: IPropTypes) => (
 	<>
@@ -109,6 +114,8 @@ export const Autohide = ({ ...args }: IPropTypes) => (
 		<Feedback text={feedbackLongText} kind="warning" autoHideDuration={10000} className="w-100" />
 		<br />
 		<Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
+		<br />
+		<Feedback text={feedbackLongText} kind="phantom" autoHideDuration={20000} className="w-100" />
 	</>
 );
 
@@ -161,7 +168,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function (k: any, v: any) {
+	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
