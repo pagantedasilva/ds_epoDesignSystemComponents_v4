@@ -68,7 +68,7 @@ function ActionBar({
 				onClick={(_, selected) => {
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
-						const selectedOption = selected === 0 ? 'asc' : 'desc';
+						const selectedOption = selected === 0 ? 'desc' : 'asc';
 						
 						onSortOrder(selectedOption);
 						setSelectedSort(selected);

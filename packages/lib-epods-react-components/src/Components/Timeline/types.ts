@@ -18,7 +18,7 @@ interface ISharedOwnProps {
 	/**
 	 * Function to execute when sorting
 	 */
-	onSortOrder: () => void;
+	onSortOrder: (sortOrder: SortOrder) => void;
 	/**
 	 * Initial sort direction
 	 */
