@@ -1,5 +1,6 @@
 import { Overrides } from 'baseui/overrides';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { ReactNode } from 'react';
 
 export interface DossierOption {
 	readonly id?: string | number;
@@ -30,6 +31,10 @@ export interface ISharedOwnProps {
 	 * Renders component as a first user
 	 */
 	firstUsage?: boolean;
+	/**
+	 * Node to display when no results are found
+	 */
+	noResultMsg?: ReactNode;
 	/**
 	 * Input default value
 	 */
