@@ -57,21 +57,21 @@ export const Link = () => {
 				<Button $as="a"
 					target="_blank"
 					href={'#'}
-					endEnhancer={<OpenInNew />}
+					endEnhancer={<OpenInNew size="small" />}
 					className="mr-s">
 					Primary link
 				</Button>
 				<Button $as="a"
 					target="_blank"
 					href={'#'}
-					theme="secondary" endEnhancer={<OpenInNew />}
+					theme="secondary" endEnhancer={<OpenInNew size="small" />}
 					className="mr-s">
 					Secondary link
 				</Button>
 				<Button $as="a"
 					target="_blank"
 					href={'#'}
-					theme="tertiary" endEnhancer={<OpenInNew />}
+					theme="tertiary" endEnhancer={<OpenInNew size="small" />}
 					className="mr-s">
 					Tertiary link
 				</Button>

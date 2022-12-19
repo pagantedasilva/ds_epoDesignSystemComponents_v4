@@ -16,7 +16,7 @@ export interface IPropTypes {
 	disabled?: boolean;
 	onItemSelect?: (item: any) => void;
 	onClickActionButton?: (selected: boolean, actionButton: { id?: string; label?: string; icon?: React.ReactNode | boolean; }) => void;
-	items: { id?: string; label?: string; icon?: React.ReactNode | boolean; }[];
+	items: { id?: string; label?: string; icon?: React.ReactNode | boolean; custom?: any }[]; //TODO: TItem[]
 	hideSelected?: boolean;
 	actionButtonProps?: any;
 	optionsButtonProps?: any;
