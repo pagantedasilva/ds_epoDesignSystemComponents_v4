@@ -1,9 +1,12 @@
 import React from 'react';
 
 import { DossierInput, DossierInputProps } from '..';
-
+import { Button } from '../../Button';
+import { FormControl } from '../../Form-control';
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Tooltip } from '../../Tooltip';
+import { Help } from '../../../Icons/Help';
 
 export default {
 	title: 'Form/DossierInput',
@@ -38,7 +41,7 @@ export default {
 };
 
 const searchResults: DossierOption[] = [
-	{ label: 'EP123124', id: 1 },
+	{ label: 'EP1231240', id: 1 },
 	{ label: 'EX1231321', id: 2 },
 	{ label: 'EX1231323', id: 3 },
 	{ label: 'EX1231324', id: 4 },
@@ -49,35 +52,136 @@ const searchResults: DossierOption[] = [
 	{ label: 'EX1231329', id: 9 },
 ];
 
-export const Info = (args: DossierInputProps) => {
-	const [value, setValue] = React.useState();
+export const Info = () => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
 			onSelectDossier={value => {
 				console.log('Dossier selected: ', value);
-				setValue(value);
 			}}
 			onSearchTrigger={value => {
 				console.log('onSearchTrigger', value);
 			}}
 			data-testid="epo-dossier-input"
-			{...args}
 		/>
 	);
 };
 
-export const Disabled = (args: DossierInputProps) => {
-	return <DossierInput searchResult={searchResults} disabled {...args} />;
-};
+export const OpenButton = () => {
+	const [dossierId, setDossierId] = React.useState<string>('');
+	const [dossierInputHasError, setDossierInputHasError] = React.useState<boolean>(false);
+	const results: DossierOption[] = [
+		{ label: 'EP12345678', id: 1 },
+		{ label: 'EX12324723', id: 2 },
+		{ label: 'EX12313233', id: 3 },
+		{ label: 'EX12313241', id: 4 },
+		{ label: 'EX12313254', id: 5 },
+		{ label: 'EX12313265', id: 6 },
+		{ label: 'EX12313278', id: 7 },
+		{ label: 'EX12313289', id: 8 },
+		{ label: 'EX12313293.2', id: 9 },
+	];
 
-export const Positive = (args: DossierInputProps) => {
+	const handleTextFieldChange = value => {
+		setDossierId(value?.label);
+	};
+
+	const handleSubmit = (e: any) => {
+		e.preventDefault();
+		alert(`Dossier selected: ${dossierId}`);
+	};
+
+	const checkValidity = (value: string) => {
+		setDossierInputHasError(!/(\D*\d){8}/.test(value));
+	};
+	const noResultsMsgTemplate = () => {
+		return (
+			<div>
+				<p>No results found</p>
+			</div>
+		);
+	};
+
 	return (
-		<DossierInput searchResult={searchResults} positive initialValue={{ label: 'EX1231321', id: 2 }} {...args} />
+		<>
+			<FormControl
+				error={dossierInputHasError}
+				caption={
+					dossierInputHasError && (
+						<>
+							<div className="d-flex align-items-center">
+								<p className="mr-s mt-0 mb-0">Correct the format.</p>
+								<Tooltip
+									content={
+										<p className="m-0">
+											Supported formats:
+											<br />
+											12345678 (minimum format)
+											<br />
+											EP12345678
+											<br />
+											EP12345678.9
+										</p>
+									}
+									placement="bottom"
+								>
+									<Help
+										size="small"
+										style={{ cursor: 'pointer', color: 'var(--epods--color-bluegrey-700)' }}
+									/>
+								</Tooltip>
+							</div>
+						</>
+					)
+				}
+			>
+				<form className="d-flex align-items-center" onSubmit={handleSubmit}>
+					<DossierInput
+						placeholder="Enter dossier number"
+						name="dossier"
+						searchResult={results}
+						onSelectDossier={handleTextFieldChange}
+						onSearchTrigger={value => {
+							setDossierId(value);
+							checkValidity(value);
+						}}
+						onChange={value => {
+							if (!!value) setDossierInputHasError(false);
+						}}
+						noResultMsg={noResultsMsgTemplate()}
+						error={dossierInputHasError}
+					/>
+					<Button className="ml-s" type="submit">
+						Open
+					</Button>
+				</form>
+			</FormControl>
+		</>
 	);
 };
 
-export const Error = (args: DossierInputProps) => {
+export const Disabled = () => {
+	return (
+		<DossierInput
+			disabled
+			searchResult={searchResults}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const Positive = () => {
+	return (
+		<DossierInput
+			positive
+			searchResult={searchResults}
+			initialValue={{ label: 'EX1231321', id: 2 }}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const Error = () => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
@@ -88,7 +192,7 @@ export const Error = (args: DossierInputProps) => {
 	);
 };
 
-export const ReadOnly = (args: DossierInputProps) => {
+export const ReadOnly = () => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
@@ -99,7 +203,7 @@ export const ReadOnly = (args: DossierInputProps) => {
 	);
 };
 
-export const NoResults = (args: DossierInputProps) => {
+export const NoResults = () => {
 	return (
 		<DossierInput
 			searchResult={[]}
@@ -109,8 +213,12 @@ export const NoResults = (args: DossierInputProps) => {
 	);
 };
 
-export const firstUsage = (args: DossierInputProps) => {
+export const firstUsage = () => {
 	return (
-		<DossierInput searchResult={[]} firstUsage onSelectDossier={value => console.log('Dossier selected: ', value)} />
+		<DossierInput
+			searchResult={[]}
+			firstUsage
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
 	);
 };
