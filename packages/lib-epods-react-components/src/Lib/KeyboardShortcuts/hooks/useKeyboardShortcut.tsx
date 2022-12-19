@@ -8,6 +8,7 @@ type UseKeyboardShortcutConfig = {
 	handler?: Function;
 	deps?: any[];
 	focusedScope?: React.MutableRefObject<HTMLElement | null>;
+	disableDefault? : boolean;
 };
 type UseKeyboardShortcutReturnedValue = {
 	keys: string;
@@ -20,6 +21,7 @@ export function useKeyboardShortcut({
 	handler,
 	deps = [],
 	focusedScope,
+	disableDefault,
 }: UseKeyboardShortcutConfig): UseKeyboardShortcutReturnedValue {
 	const context = React.useContext(KeyboardShortcutsContext);
 
@@ -58,6 +60,10 @@ export function useKeyboardShortcut({
 			if (!handler) {
 				return;
 			}
+			if (!disableDefault) {
+				event.preventDefault();
+			}
+			
 			if (focusedScope) {
 				const activeElement = document.activeElement?.shadowRoot
 					? document.activeElement.shadowRoot.activeElement
