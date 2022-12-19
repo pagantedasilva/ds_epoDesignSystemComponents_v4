@@ -129,6 +129,8 @@ export const ToggleTrackInnerLabelStyles = ({ $theme, $checked }: any, props: IS
 				// Note: what comes after "/" is the alternative text
 				content: props.innerLabels && '"' + props.innerLabels[0] + '"',
 				opacity: $checked ? 1 : 0,
+				color: 'var(--epods--color-text-inverted)',
+				transition: 'opacity 200ms ease-out',
 			},
 			'::after': {
 				position: 'absolute',
@@ -138,10 +140,6 @@ export const ToggleTrackInnerLabelStyles = ({ $theme, $checked }: any, props: IS
 				// Note: what comes after "/" is the alternative text
 				content: props.innerLabels && '"' + props.innerLabels[1] + '"',
 				opacity: $checked ? 0 : 1,
-			},
-			'::before, ::after': {
-				color: 'var(--epods--color-text-inverted)',
-				transition: 'opacity 200ms ease-out',
 			},
 		}
 		: {};
