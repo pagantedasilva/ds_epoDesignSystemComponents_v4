@@ -468,6 +468,25 @@ button {
 	overflow: hidden;
 }
 
+.p-datatable-header-top .p-datatable-thead > tr > th {
+	vertical-align: top;
+	.p-column-title {
+		vertical-align: top;
+	}
+}
+.p-datatable-header-bottom .p-datatable-thead > tr > th {
+	vertical-align: bottom;
+	.p-column-title {
+		vertical-align: bottom;
+	}
+}
+.p-datatable-header-middle .p-datatable-thead > tr > th {
+	vertical-align: middle;
+	.p-column-title {
+		vertical-align: middle;
+	}
+}
+
 .p-datatable-cell-top .p-datatable-tbody > tr > td {
 	vertical-align: top;
 }
