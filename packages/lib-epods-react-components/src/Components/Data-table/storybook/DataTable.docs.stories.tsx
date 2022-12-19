@@ -140,10 +140,14 @@ export default {
 export const Info = (props: any) => {
 	return (
 		<DataTable value={dataCars} {...props}>
-			<Column field="vin" header="Vin" />
-			<Column field="year" header="Year" />
-			<Column field="brand" header="Brand" />
-			<Column field="color" header="Color" />
+			<Column
+				field="vin"
+				header="Lorem Ipsum is simply dummy text of the printing and typesetting industry"
+				sortable={true}
+			/>
+			<Column field="year" header="Year" sortable={true} />
+			<Column field="brand" header="Brand" sortable={true} />
+			<Column field="color" header="Color" sortable={true} />
 		</DataTable>
 	);
 };
@@ -160,7 +164,6 @@ export const Default = (props: any) => {
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 
-	//const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [value, setValue] = useState<any>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const dt = useRef<any>(null);
@@ -476,10 +479,7 @@ export const MultipleFilters = (props: any) => {
 		);
 	};
 	const onStatusChange = (event: any) => {
-		if (event.value.length == 0) {
-			// dt.current.filter([], 'status', 'equals');
-		} else {
-			// dt.current.filter(event.value[0].id, 'status', 'equals');
+		if (event.value.length) {
 			setSelectedStatus([event.value[0]]);
 		}
 	};
@@ -710,7 +710,6 @@ export const Actions = (props: any) => {
 	);
 };
 
-
 export const ResizeAndReorderButtons = (props: any) => {
 	const items = leads;
 	const [isOpen, setIsOpen] = useState(false);
@@ -738,7 +737,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 	useEffect(() => {
 		setColumns(dynamicColumns());
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [])
+	}, []);
 
 	const header = (
 		<>
@@ -762,50 +761,48 @@ export const ResizeAndReorderButtons = (props: any) => {
 		</>
 	);
 
-
 	const swapPositions = (array, fromIndex, toIndex) => {
 		let element = array[fromIndex];
 		array[fromIndex] = array[toIndex];
 		array[toIndex] = element;
 		setColumnsArray(array);
-	}
+	};
 
-	const openResizeModal = (position) => {
+	const openResizeModal = position => {
 		setResizePosition(position);
-		setIsOpen(true)
-	}
+		setIsOpen(true);
+	};
 
-	const [_sortField, setSortField] = useState("");
+	const [_sortField, setSortField] = useState('');
 	const [_sortOrder, setSortOrder] = useState<0 | 1 | -1>(0);
 
 	const onSort = (e: any) => {
-		console.log("B", _sortField, _sortOrder)
 		setSortField(e.sortField);
 		setSortOrder(e.sortOrder);
-		console.log("C", _sortField, _sortOrder)
-	}
+	};
 
 	const CustomColumnHeader = ({ label, field, position, sortOrder }: any) => {
 		const items = [
 			{
 				label: 'Move column to...',
-				subList: movesSubmenu(position)
+				subList: movesSubmenu(position),
 			},
 			{
 				id: -1,
 				position: position,
 				label: 'Resize column',
-			}
+			},
 		];
-		console.log("D", sortOrder)
+
 		return (
 			<div className="d-flex justify-content-between">
-				<p className="pt-xs" onClick={() => {
-					//_onSort({ field: field })
-				}}>
+				<p
+					className="pt-xs"
+					onClick={() => {}}
+				>
 					{label}
 					{sortOrder}
-					<MIcon icon={sortOrder == 1 ? "apps" : "sorting_none"} />
+					<MIcon icon={sortOrder == 1 ? 'apps' : 'sorting_none'} />
 				</p>
 				<DropdownButton
 					theme="tertiary-phantom"
@@ -818,27 +815,25 @@ export const ResizeAndReorderButtons = (props: any) => {
 					buttonClassName={css({
 						':focus': focusRingInset,
 					})}
-					onItemSelect={
-						(selectedItem) => {
-							const item = selectedItem.item;
-							if (item?.id === -1) {
-								openResizeModal(position);
-							} else {
-								reorderColumn(item)
-							}
+					onItemSelect={selectedItem => {
+						const item = selectedItem.item;
+						if (item?.id === -1) {
+							openResizeModal(position);
+						} else {
+							reorderColumn(item);
 						}
-					}
+					}}
 				></DropdownButton>
 			</div>
-		)
-	}
+		);
+	};
 
-	const reorderColumn = (item) => {
+	const reorderColumn = item => {
 		let newWidthTrack = [...widthTracker.current];
 		const widthTo = newWidthTrack[item.to];
 		const widthFrom = newWidthTrack[item.from];
 
-		swapPositions(columnsArray, item.from, item.to)
+		swapPositions(columnsArray, item.from, item.to);
 		newWidth(item.from, widthTo);
 		newWidth(item.to, widthFrom);
 
@@ -846,10 +841,10 @@ export const ResizeAndReorderButtons = (props: any) => {
 		widthTracker.current[item.from] = widthTo;
 
 		setColumns(dynamicColumns());
-	}
+	};
 
 	const movesSubmenu = (position: number) => {
-		const subMenu: { id: number, to: number, from: number, label: string }[] = [];
+		const subMenu: { id: number; to: number; from: number; label: string }[] = [];
 		columnsArray.forEach((column, i) => {
 			if (i !== position) {
 				subMenu.push({
@@ -861,8 +856,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 			}
 		});
 		return subMenu;
-	}
-
+	};
 
 	const dynamicColumns = () => {
 		const cols = columnsArray.map((col, i) => {
@@ -872,38 +866,38 @@ export const ResizeAndReorderButtons = (props: any) => {
 					key={col.field}
 					columnKey={col.field}
 					field={col.field}
-					header={<CustomColumnHeader label={col.header} field={col.field} position={i} sortOrder={_sortOrder} />}
-					className={"example-col-" + [i + 1]}
+					header={
+						<CustomColumnHeader label={col.header} field={col.field} position={i} sortOrder={_sortOrder} />
+					}
+					className={'example-col-' + [i + 1]}
 				/>
 			);
 		});
 		return cols;
-	}
+	};
 
 	const newWidth = (position: number, width) => {
 		let _style = { ...widths.current };
-		_style[`--epods--example-col-${position + 1}`] = `${width}%`
+		_style[`--epods--example-col-${position + 1}`] = `${width}%`;
 		widths.current = _style;
-	}
+	};
 
-	const onChangeData = (value) => {
+	const onChangeData = value => {
 		columnWidth = value;
-	}
+	};
 
 	const onResize = () => {
 		newWidth(resizePosition, columnWidth);
 		let newWidthTrack: string[] = [...widthTracker.current];
 		newWidthTrack[resizePosition] = columnWidth;
 		widthTracker.current = newWidthTrack;
-		setIsOpen(false)
-	}
+		setIsOpen(false);
+	};
 
 	return (
-
 		<div className="datatable-responsive-demo">
 			<style>
-				{
-					`
+				{`
 						.example-col-0 {
 							width: 10px;
 						}
@@ -929,8 +923,7 @@ export const ResizeAndReorderButtons = (props: any) => {
 							width: 100%;
 							float: right;
 						}
-					`
-				}
+					`}
 			</style>
 			<div className="card" style={widths.current}>
 				<DataTable
@@ -956,7 +949,9 @@ export const ResizeAndReorderButtons = (props: any) => {
 				size="mini"
 				returnFocus
 				isOpen={isOpen}
-				onClose={() => { setIsOpen(false) }}
+				onClose={() => {
+					setIsOpen(false);
+				}}
 			>
 				<p className="mt-m">Enter desired column percentage width:</p>
 				<WidthInput
@@ -967,15 +962,14 @@ export const ResizeAndReorderButtons = (props: any) => {
 				<DialogFooter>
 					<div className="d-flex flex-end">
 						<Button
-							onClick={() => { onResize() }}
+							onClick={() => {
+								onResize();
+							}}
 							className="mr-s"
 						>
 							Resize
 						</Button>
-						<Button
-							onClick={() => setIsOpen(false)}
-							theme="tertiary"
-							className="mr-s ml-auto">
+						<Button onClick={() => setIsOpen(false)} theme="tertiary" className="mr-s ml-auto">
 							Cancel
 						</Button>
 					</div>
@@ -997,7 +991,6 @@ const WidthInput = ({ onChangeData }) => {
 		/>
 	);
 };
-
 
 const DragAndDropDemo = (props: any) => {
 	const [items, setItems] = useState(props.value);
