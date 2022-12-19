@@ -18,7 +18,7 @@ interface ISharedOwnProps {
 	/**
 	 * Function to execute when sorting
 	 */
-	onSortOrder: () => void;
+	onSortOrder: (sortOrder: SortOrder) => void;
 	/**
 	 * Initial sort direction
 	 */
@@ -135,7 +135,6 @@ export interface TimelineEvent {
 }
 
 export interface TimelineProps extends TimelineSort {
-	isHistory: boolean;
 	events: TimelineEvent[];
 	expanded: boolean;
 	onToggle: () => void;

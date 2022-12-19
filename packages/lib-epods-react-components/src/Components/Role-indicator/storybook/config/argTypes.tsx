@@ -1,5 +1,3 @@
-import React from "react";
-
 export const argTypes = {
     name: {
         table: { category: 'Content' },
@@ -58,6 +56,11 @@ export const argTypes = {
         table: { category: 'Content' },
         control: { type: 'number' },
         defaultValue: 2000
+    },
+    tooltipText: {
+        table: { category: 'Content' },
+        control: { type: 'text' },
+        defaultValue: ''
     },
     src: { table: { disable: true }, hide: true },
     theme: { table: { disable: true }, hide: true },
