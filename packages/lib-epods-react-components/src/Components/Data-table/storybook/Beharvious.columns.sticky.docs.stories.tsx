@@ -1,21 +1,12 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { ColumnGroup, DataTableProps as IPropTypes, Row } from '..';
+import React from 'react';
 import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Dropdown } from '../../Dropdown';
-import { dataCars, data, leads, sales, scrollData, statuses } from '../exampleData';
-import { useStyletron } from '../../../Themes';
+import { scrollData } from '../exampleData';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
-import { Datepicker } from '../../Datepicker';
+import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Information/DataTable/Beharvious/ColumnSticky',
+	title: 'Information/DataTable/HeaderAndColumnSticky',
 	component: DataTable,
 	argTypes: {},
 	parameters: {
@@ -31,7 +22,7 @@ export default {
 				code: `export const Example = () => {
 					const header = (
 						<div className="p-datatable-title p-datatable-divider">
-							<h3>Horizontal and Vertical</h3>
+							<h3>Horizontal and Vertical scrolling with fixed scroll</h3>
 						</div>
 					);
 				

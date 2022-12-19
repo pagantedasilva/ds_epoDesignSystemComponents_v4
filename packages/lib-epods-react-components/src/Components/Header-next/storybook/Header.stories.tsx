@@ -125,3 +125,11 @@ export const HeaderV2ALL = ({ ...args }) => {
 		</KeyboardShortcutsProvider>
 	);
 };
+
+export const HeaderV2DisabledDefault = ({ ...args }) => {
+	return (
+		<KeyboardShortcutsProvider allShortcuts={shortcuts} disableDefault>
+			<HeaderV2 {...args} />
+		</KeyboardShortcutsProvider>
+	);
+};

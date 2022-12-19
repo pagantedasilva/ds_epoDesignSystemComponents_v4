@@ -10,7 +10,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		Dropdown: {
 			style: {
 				...dropdownStyle(),
-				...borderRadius('var(--epods--border-radius)')
+				...borderRadius('var(--epods--border-radius)'),
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',
@@ -24,18 +24,6 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		IconsContainer: {
 			style: {
 				...pointerCursor(props),
-			},
-		},
-		ValueContainer: {
-			style: {
-				':before': {
-					color: props.disabled ? 'var(--epods--color-bg-primary-disabled)' : 'var(--epods--color-text-primary-action)',
-					content: "'epo_dossier_outline' !important",
-					display: 'inline-block',
-					fontFamily: "EPO-DS-Custom-Icon-Font-V2",
-					fontSize: '18px',
-					paddingRight: '3px',
-				},
 			},
 		},
 		SelectArrow: {
@@ -60,7 +48,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		},
 		DropdownContainer: {
 			style: {
-				borderRadius: 'var(--epods--border-radius)'
+				borderRadius: 'var(--epods--border-radius)',
 			},
 		},
 		Popover: {
@@ -78,7 +66,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 						style: {
 							...borderRadius('var(--epods--border-radius)'),
 						},
-					}
+					},
 				},
 			},
 		},

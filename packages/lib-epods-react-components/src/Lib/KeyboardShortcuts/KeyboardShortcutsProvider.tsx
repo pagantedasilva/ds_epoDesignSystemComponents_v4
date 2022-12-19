@@ -13,11 +13,12 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string }) {
+function KeyboardPanelController(props: { id?: string, disableDefault?: boolean }) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_PANEL',
+		disableDefault: props.disableDefault,
 		handler: () => {
 			setIsOpened(isOpened => !isOpened);
 		},
@@ -73,6 +74,7 @@ type Props = {
 	disableManagement?: boolean;
 	disableSpotlight?: boolean;
 	context?: 'root' | 'child';
+	disableDefault?: boolean;
 	// listenChildrenEvents?: boolean;
 	// listenParentEvents?: boolean;
 	mfeConfigUrls?: string[];
@@ -83,6 +85,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		allShortcuts,
 		disableManagement = false,
 		disableSpotlight = false,
+		disableDefault = false,
 		// listenChildrenEvents = false,
 		// listenParentEvents = true,
 		children,
@@ -191,7 +194,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			{disableManagement ? null : <KeyboardPanelController id={id} />}
+			{disableManagement ? null : <KeyboardPanelController id={id} disableDefault={disableDefault} />}
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

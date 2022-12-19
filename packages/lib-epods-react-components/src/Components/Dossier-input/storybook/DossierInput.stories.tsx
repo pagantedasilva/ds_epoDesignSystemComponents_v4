@@ -1,0 +1,224 @@
+import React from 'react';
+
+import { DossierInput, DossierInputProps } from '..';
+import { Button } from '../../Button';
+import { FormControl } from '../../Form-control';
+import { DossierOption } from '../types';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Tooltip } from '../../Tooltip';
+import { Help } from '../../../Icons/Help';
+
+export default {
+	title: 'Form/DossierInput',
+	component: DossierInput,
+	argTypes: {
+		readOnly: { table: { category: 'Options' } },
+		error: { table: { category: 'Options' } },
+		disabled: { table: { category: 'Options' } },
+		positive: { table: { category: 'Options' } },
+		firstUsage: { table: { category: 'Options' } },
+		searchValue: { table: { category: 'Options' } },
+		externalLink: { table: { category: 'Options' } },
+		externalLinkLabel: { table: { category: 'Options' } },
+		searchResult: { table: { category: 'Options' } },
+		recentOpenedDossiers: { table: { category: 'Options' } },
+		onSearchTrigger: { table: { category: 'Events' } },
+		onSelectDossier: { table: { category: 'Events' } },
+		...getStorybookBaseTableConfig,
+		...getStorybookFormTableConfig,
+	},
+	parameters: {
+		actions: {},
+		docs: {
+			source: {
+				type: 'code', // It shows all code of story not only the button definition
+			},
+			description: {
+				component: '',
+			},
+		},
+	},
+};
+
+const searchResults: DossierOption[] = [
+	{ label: 'EP1231240', id: 1 },
+	{ label: 'EX1231321', id: 2 },
+	{ label: 'EX1231323', id: 3 },
+	{ label: 'EX1231324', id: 4 },
+	{ label: 'EX1231325', id: 5 },
+	{ label: 'EX1231326', id: 6 },
+	{ label: 'EX1231327', id: 7 },
+	{ label: 'EX1231328', id: 8 },
+	{ label: 'EX1231329', id: 9 },
+];
+
+export const Info = () => {
+	return (
+		<DossierInput
+			searchResult={searchResults}
+			onSelectDossier={value => {
+				console.log('Dossier selected: ', value);
+			}}
+			onSearchTrigger={value => {
+				console.log('onSearchTrigger', value);
+			}}
+			data-testid="epo-dossier-input"
+		/>
+	);
+};
+
+export const OpenButton = () => {
+	const [dossierId, setDossierId] = React.useState<string>('');
+	const [dossierInputHasError, setDossierInputHasError] = React.useState<boolean>(false);
+	const results: DossierOption[] = [
+		{ label: 'EP12345678', id: 1 },
+		{ label: 'EX12324723', id: 2 },
+		{ label: 'EX12313233', id: 3 },
+		{ label: 'EX12313241', id: 4 },
+		{ label: 'EX12313254', id: 5 },
+		{ label: 'EX12313265', id: 6 },
+		{ label: 'EX12313278', id: 7 },
+		{ label: 'EX12313289', id: 8 },
+		{ label: 'EX12313293.2', id: 9 },
+	];
+
+	const handleTextFieldChange = value => {
+		setDossierId(value?.label);
+	};
+
+	const handleSubmit = (e: any) => {
+		e.preventDefault();
+		alert(`Dossier selected: ${dossierId}`);
+	};
+
+	const checkValidity = (value: string) => {
+		setDossierInputHasError(!/(\D*\d){8}/.test(value));
+	};
+	const noResultsMsgTemplate = () => {
+		return (
+			<div>
+				<p>No results found</p>
+			</div>
+		);
+	};
+
+	return (
+		<>
+			<FormControl
+				error={dossierInputHasError}
+				caption={
+					dossierInputHasError && (
+						<>
+							<div className="d-flex align-items-center">
+								<p className="mr-s mt-0 mb-0">Correct the format.</p>
+								<Tooltip
+									content={
+										<p className="m-0">
+											Supported formats:
+											<br />
+											12345678 (minimum format)
+											<br />
+											EP12345678
+											<br />
+											EP12345678.9
+										</p>
+									}
+									placement="bottom"
+								>
+									<Help
+										size="small"
+										style={{ cursor: 'pointer', color: 'var(--epods--color-bluegrey-700)' }}
+									/>
+								</Tooltip>
+							</div>
+						</>
+					)
+				}
+			>
+				<form className="d-flex align-items-center" onSubmit={handleSubmit}>
+					<DossierInput
+						placeholder="Enter dossier number"
+						name="dossier"
+						searchResult={results}
+						onSelectDossier={handleTextFieldChange}
+						onSearchTrigger={value => {
+							setDossierId(value);
+							checkValidity(value);
+						}}
+						onChange={value => {
+							if (!!value) setDossierInputHasError(false);
+						}}
+						noResultMsg={noResultsMsgTemplate()}
+						error={dossierInputHasError}
+					/>
+					<Button className="ml-s" type="submit">
+						Open
+					</Button>
+				</form>
+			</FormControl>
+		</>
+	);
+};
+
+export const Disabled = () => {
+	return (
+		<DossierInput
+			disabled
+			searchResult={searchResults}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const Positive = () => {
+	return (
+		<DossierInput
+			positive
+			searchResult={searchResults}
+			initialValue={{ label: 'EX1231321', id: 2 }}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const Error = () => {
+	return (
+		<DossierInput
+			searchResult={searchResults}
+			error
+			initialValue={{ label: 'EX1231321', id: 2 }}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const ReadOnly = () => {
+	return (
+		<DossierInput
+			searchResult={searchResults}
+			readOnly
+			initialValue={{ label: 'EX1231321', id: 2 }}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const NoResults = () => {
+	return (
+		<DossierInput
+			searchResult={[]}
+			recentOpenedDossiers={[]}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};
+
+export const firstUsage = () => {
+	return (
+		<DossierInput
+			searchResult={[]}
+			firstUsage
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
+};

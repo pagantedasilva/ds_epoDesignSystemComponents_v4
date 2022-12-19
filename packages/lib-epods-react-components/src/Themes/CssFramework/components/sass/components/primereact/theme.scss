@@ -2358,10 +2358,6 @@ display: inline-block;
 				color: var(--epods--color-text-primary);
 			}
 
-			div:nth-child(2) {
-				width: 100%;
-			}
-
 			.p-message {
 				margin-top: 0;
 				border-radius: var(--epods--border-radius);
@@ -2523,6 +2519,7 @@ display: inline-block;
 			}
 
 			div:nth-last-child(3) {
+				width: 100%;
 				flex: 1 1 auto;
 				color: var(--epods--color-text-primary);
 				flex-grow: 1;

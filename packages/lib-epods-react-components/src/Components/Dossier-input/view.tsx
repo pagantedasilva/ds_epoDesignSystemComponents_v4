@@ -64,7 +64,8 @@ const FirstUsageModalContent = ({ externalLink }: any) => {
 				</div>
 
 				<div className={css(firstUsageExamples())}>
-					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green, energy”
+					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green,
+					energy”
 				</div>
 				<div className={css(externalLinkLeft())}>
 					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink}>
@@ -91,6 +92,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		externalLink,
 		externalLinkLabel,
 		overrides,
+		noResultMsg,
 		...rest
 	} = props;
 
@@ -123,7 +125,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
-		!!!recentOpenedDossiers && updateRecentDossiers(selectedDossier);
+		!recentOpenedDossiers && updateRecentDossiers(selectedDossier);
 		onSelectDossier && onSelectDossier(selectedDossier);
 	};
 
@@ -132,9 +134,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const options = firstUsage
 		? []
 		: {
-			Recent: recentDossiers,
-			Search: searchResult,
-		};
+				Recent: recentDossiers,
+				Search: searchResult,
+		  };
 
 	const localOverrides = customOverrides(props, isExpanded, css) as any;
 
@@ -166,7 +168,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				positive={positive}
 				readOnly={readOnly}
 				noResultsMsg={
-					firstUsage ? (
+					noResultMsg ||
+					(firstUsage ? (
 						<FirstUsageModalContent externalLink={externalLink} />
 					) : (
 						<NoResultsModalContent
@@ -174,7 +177,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							externalLinkLabel={externalLinkLabel}
 							externalLink={externalLink}
 						/>
-					)
+					))
 				}
 				{...rest}
 			></Dropdown>
