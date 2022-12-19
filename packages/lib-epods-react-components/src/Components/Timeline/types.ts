@@ -135,7 +135,6 @@ export interface TimelineEvent {
 }
 
 export interface TimelineProps extends TimelineSort {
-	isHistory: boolean;
 	events: TimelineEvent[];
 	expanded: boolean;
 	onToggle: () => void;
