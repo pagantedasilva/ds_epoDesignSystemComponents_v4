@@ -6,6 +6,7 @@ import { Tabs } from '../../Components/Tabs';
 import { ThemeSwitcher } from "./DocsThemeSwitcher";
 import { TrackChanges } from '../../Icons/TrackChanges';
 import { Help } from '../../Icons/Help';
+import { Info } from '../../Icons/Info';
 import { C6 } from "../../Components/Typography";
 import { Link } from "../../Components/Link";
 import { StatefulPopover } from "../../Components/Popover";
@@ -43,8 +44,8 @@ export const UtilityComponent = ({ infoDescription }: any) => {
     return (
         <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
             <WithPopover
-                theme="toggle"
-                className="ml-s"
+                theme="toggle-phantom"
+                className="ml-xs"
                 size="compact"
                 startEnhancer={() => <Help size="small" color="inherit" />}
                 content={<div className="p-s">
@@ -83,8 +84,8 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                 </div>}
             />
             <Button
-                theme="toggle"
-                className="ml-s"
+                theme="toggle-phantom"
+                className="ml-xs"
                 size="compact"
                 startEnhancer={() => <TrackChanges size="small" color="inherit" />}
                 isSelected={activeKeyDrawer['changelog']}
@@ -94,9 +95,9 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                 }}
             />
             <Button
-                theme="toggle"
-                className="ml-s"
-                iconBefore="info"
+                theme="toggle-phantom"
+                className="ml-xs"
+                startEnhancer={() => <Info size="small" color="inherit" />}
                 size="compact"
                 isSelected={activeKeyDrawer['info']}
                 onClick={() => {
@@ -104,9 +105,9 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                     setActiveKeyDrawer({ ...activeKeyDrawer, info: !activeKeyDrawer.info })
                 }}
             />
-            <ThemeSwitcher
+            {/* <ThemeSwitcher
                 className="ml-s"
-                size="compact" />
+                size="compact" /> */}
         </div>
     );
 };
@@ -139,7 +140,7 @@ export const HeaderMenu = (props: any) => {
             onChange={({ activeKey }: any) => {
                 handleChange(activeKey);
             }}
-            className="ml-l h-100"
+            className="h-100"
             overrides={{
                 TabList: {
                     style: {
@@ -186,9 +187,9 @@ export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescripti
             rightSide={<UtilityComponent infoDescription={infoDescription} />} */
             zIndex={9999}
             size="compact"
-            className={"justify-content-between px-m"}
+            className={"justify-content-between px-m " + css({backgroundColor: '#f8f9fa !important'})}
         >
-            <div><h4>{componentName}</h4></div>
+            {/* <div><h4>{componentName}</h4></div> */}
             <div className="h-100">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
             <div><UtilityComponent infoDescription={infoDescription} /></div>
         </SubHeaderContainer>
