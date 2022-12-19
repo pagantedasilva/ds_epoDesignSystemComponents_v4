@@ -7,7 +7,7 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
 
     const SizesMap: { [key: string]: string } = {
         'x-small': 'var(--epods--icon-x-small)',
-        small: '21px',
+        small: '19px',
         medium: '27px',
         large: '39px',
         'x-large': 'var(--epods--icon-x-large)',
@@ -18,7 +18,7 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
     }
     return (<svg {...props} className={`${className} ${css({
         userSelect: 'none',
-        width: sizeDefinition,
+        width: 'calc(1px + ' + sizeDefinition + ')',
         height: sizeDefinition,
         display: 'inline-block',
         fill: 'currentColor',
