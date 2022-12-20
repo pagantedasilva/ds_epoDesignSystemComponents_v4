@@ -41,8 +41,10 @@ export interface ISharedOwnProps {
 	 * A ref to access to the close button element.
 	 */
 	ref?: any;
-	
+
 	theme?: KIND[keyof KIND];
+
+	phantom?: boolean;
 }
 
 // External libraries props shared between smart and dummy

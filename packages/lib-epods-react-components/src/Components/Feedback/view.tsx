@@ -22,12 +22,14 @@ import { FeedbackError } from '../../Icons/FeedbackError';
 import { Warning } from '../../Icons/Warning';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', theme, displayTitleOnTooltip, overrides, ...rest } = props;
+	const { kind = 'info', theme, phantom = false, displayTitleOnTooltip, overrides, ...rest } = props;
 
-	let _kind = theme || kind
+	let _kind = theme || kind;
+	let displayBlock = props.displayBlock;
 	const [css] = useStyletron();
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-signal-info-icon)';
+	let hideIcon = props.hideIcon;
 
 	if (_kind === 'positive') {
 		kindIcon = 'check_circle';
@@ -42,6 +44,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	if (_kind === 'negative') {
 		kindIcon = 'error';
 		colorIcon = 'var(--epods--color-signal-error-icon)';
+	}
+
+	if (phantom) {
+		displayBlock = true;
 	}
 
 	const automaticTitles: any = {
@@ -60,45 +66,51 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		textToShow = props.text.substring(0, limit) + '...';
 	}
 
-	const _overrides = overrides ? mergeOverrides(customOverrides({ ...props, kind: _kind }), overrides as any) : customOverrides({ ...props, kind: _kind })
+	const _overrides = overrides
+		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides as any)
+		: customOverrides({ ...props, displayBlock, kind: _kind, phantom });
 
 	return (
 		<span className={css(props.displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>
 			<div className={props.className}>
-				<Toast
-					ref={ref}
-					{...rest}
-					overrides={
-						_overrides
-					}
-				>
+				<Toast ref={ref} {...rest} overrides={_overrides}>
 					<div className={css(snackbarBodyStyle)}>
-						<div
-							className={css(
-								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
-							)}
-						>
-							{!props.hideIcon && props.displayTitleOnTooltip && (
-								<StatefulTooltip
-									placement={'bottom'}
-									ignoreBoundary
-									content={props.title || automaticTitles[kind]}
-								>
-									{ kindIcon == "error" 
-										? <FeedbackError tabindex="0"  color={colorIcon} size={'28px'} />
-										: <MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
-									}									
-								</StatefulTooltip>
-							)}
-							{!props.hideIcon && !props.displayTitleOnTooltip && (
-								<>
-									{ kindIcon == "error" 
-										? <FeedbackError color={colorIcon} size={'28px'} aria-hidden="true" />
-										: <MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
-									}	
-								</>
-							)}
-						</div>
+						{!hideIcon && (
+							<div
+								className={css(
+									props.noEllipsis
+										? { ...snackbarIconStyle, alignSelf: 'baseline' }
+										: snackbarIconStyle,
+								)}
+							>
+								{props.displayTitleOnTooltip ? (
+									<StatefulTooltip
+										placement={'bottom'}
+										ignoreBoundary
+										content={props.title || automaticTitles[kind]}
+									>
+										{kindIcon === 'error' ? (
+											<FeedbackError tabindex="0" color={colorIcon} size={'28px'} />
+										) : (
+											<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+										)}
+									</StatefulTooltip>
+								) : (
+									<>
+										{kindIcon === 'error' ? (
+											<FeedbackError color={colorIcon} size={'28px'} aria-hidden="true" />
+										) : (
+											<MIcon
+												icon={kindIcon}
+												color={colorIcon}
+												size={'24px'}
+												aria-hidden="true"
+											></MIcon>
+										)}
+									</>
+								)}
+							</div>
+						)}
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
 								{!props.displayTitleOnTooltip && (
