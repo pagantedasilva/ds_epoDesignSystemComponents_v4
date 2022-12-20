@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { DossierInput, DossierInputProps } from '..';
 import { Button } from '../../Button';
@@ -20,8 +20,12 @@ export default {
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
+		learnMoreLink: { table: { category: 'Options' } },
+		learnMoreLinkLabel: { table: { category: 'Options' } },
+		displayCheckboxValue: { table: { category: 'Options' } },
 		searchResult: { table: { category: 'Options' } },
 		recentOpenedDossiers: { table: { category: 'Options' } },
+		onChangeDisplayCheckbox: { table: { category: 'Events' } },
 		onSearchTrigger: { table: { category: 'Events' } },
 		onSelectDossier: { table: { category: 'Events' } },
 		...getStorybookBaseTableConfig,
@@ -209,16 +213,25 @@ export const NoResults = () => {
 			searchResult={[]}
 			recentOpenedDossiers={[]}
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			externalLink="https://example.com"
 		/>
 	);
 };
 
-export const firstUsage = () => {
+export const FirstUsage = (args: DossierInputProps) => {
+	const [value, setValue] = useState<any>(false);
+	
 	return (
 		<DossierInput
 			searchResult={[]}
 			firstUsage
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			displayCheckboxValue={value}
+			learnMoreLink="https://example.com"
+			onChangeDisplayCheckbox={e => {
+				setValue(e.target.checked);
+				console.log("Don't display checkbox changed: ", e.target.checked);
+			}}
 		/>
 	);
 };
