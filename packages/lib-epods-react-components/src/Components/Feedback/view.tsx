@@ -22,7 +22,7 @@ import { FeedbackError } from '../../Icons/FeedbackError';
 import { Warning } from '../../Icons/Warning';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', theme, displayTitleOnTooltip, overrides, ...rest } = props;
+	const { kind = 'info', theme, phantom = false, displayTitleOnTooltip, overrides, ...rest } = props;
 
 	let _kind = theme || kind;
 	let displayBlock = props.displayBlock;
@@ -46,8 +46,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		colorIcon = 'var(--epods--color-signal-error-icon)';
 	}
 
-	if (_kind === 'phantom') {
-		hideIcon = true;
+	if (phantom) {
 		displayBlock = true;
 	}
 
@@ -56,7 +55,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		positive: 'Success',
 		warning: 'Warning',
 		negative: 'Error',
-		phantom: 'Phantom',
 	};
 
 	const title = !props.displayTitleOnTooltip ? props.title || automaticTitles[kind] + ':' : '';
@@ -69,8 +67,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	const _overrides = overrides
-		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind }), overrides as any)
-		: customOverrides({ ...props, displayBlock, kind: _kind });
+		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides as any)
+		: customOverrides({ ...props, displayBlock, kind: _kind, phantom });
 
 	return (
 		<span className={css(props.displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>

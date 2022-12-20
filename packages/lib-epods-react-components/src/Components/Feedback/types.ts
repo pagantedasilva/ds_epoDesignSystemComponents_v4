@@ -6,7 +6,6 @@ export interface KIND {
 	positive: 'positive';
 	warning: 'warning';
 	negative: 'negative';
-	phantom: 'phantom';
 }
 
 /**
@@ -44,6 +43,8 @@ export interface ISharedOwnProps {
 	ref?: any;
 
 	theme?: KIND[keyof KIND];
+
+	phantom?: boolean;
 }
 
 // External libraries props shared between smart and dummy

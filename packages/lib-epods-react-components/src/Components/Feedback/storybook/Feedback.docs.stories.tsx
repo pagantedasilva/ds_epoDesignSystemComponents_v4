@@ -14,6 +14,7 @@ export default {
 	component: Feedback,
 	argTypes: {
 		kind: { table: { category: 'Theming and layout' } },
+		phantom: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
@@ -101,7 +102,7 @@ export const Link = ({ ...args }: IPropTypes) => (
 );
 
 export const Phantom = ({ ...args }: IPropTypes) => (
-	<Feedback {...args} text={feedbackSimpleText} kind="phantom" className="w-100" />
+	<Feedback {...args} text={feedbackSimpleText} kind="warning" phantom className="w-100" />
 );
 
 const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
@@ -115,7 +116,7 @@ export const Autohide = ({ ...args }: IPropTypes) => (
 		<br />
 		<Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
 		<br />
-		<Feedback text={feedbackLongText} kind="phantom" autoHideDuration={20000} className="w-100" />
+		<Feedback text={feedbackLongText} kind="info" phantom autoHideDuration={20000} className="w-100" />
 	</>
 );
 

@@ -12,8 +12,16 @@ export const snackbarBaseStylesInline = {
 
 export const snackbarColor = (
 	kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
+	phantom: boolean,
 	$theme: any,
 ) => {
+	if (phantom) {
+		return {
+			backgroundColor: $theme.colors.toastPhantomBackground,
+			...borderColor($theme.feedback.borderColorPhantom),
+		};
+	}
+
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.colors.toastPositiveBackground,
@@ -29,11 +37,6 @@ export const snackbarColor = (
 			backgroundColor: $theme.colors.toastNegativeBackground,
 			...borderColor($theme.feedback.borderColorNegative),
 		};
-	} else if (kind === 'phantom') {
-		return {
-			backgroundColor: $theme.colors.toastPhantomBackground,
-			...borderColor($theme.feedback.borderColorPhantom),
-		};
 	} else {
 		return {
 			backgroundColor: $theme.colors.toastInfoBackground,
@@ -43,7 +46,8 @@ export const snackbarColor = (
 };
 
 export const snackbarBaseStyle = (
-	kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
+	kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
+	phantom: boolean,
 	$theme: any,
 	displayBlock: boolean,
 ) => {
@@ -69,7 +73,7 @@ export const snackbarBaseStyle = (
 			$theme.feedback.feedbackBodyPaddingTopBottom,
 			$theme.feedback.feedbackBodyPaddingRightLeft,
 		),
-		...snackbarColor(kind, $theme),
+		...snackbarColor(kind, phantom, $theme),
 	};
 };
 
