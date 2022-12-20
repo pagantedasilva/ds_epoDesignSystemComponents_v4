@@ -232,6 +232,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 		connectivityStatus,
 		languageSelector,
 		voiceCommand,
+		onClickVoiceCommand,
 		themeSwitch,
 		onThemeSwitch,
 		secondWindow,
@@ -365,7 +366,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 										aria-label="english"
 										onClick={(event: any) => {
 											setDropdownLabel('En');
-											setEvent(event);
+											onClickLanguageSelector && onClickLanguageSelector(event);
 										}}
 									>
 										English
@@ -377,7 +378,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 										aria-label="français"
 										onClick={(event: any) => {
 											setDropdownLabel('Fr');
-											setEvent(event);
+											onClickLanguageSelector && onClickLanguageSelector(event);
 										}}
 									>
 										français
@@ -389,7 +390,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 										aria-label="deutsch"
 										onClick={(event: any) => {
 											setDropdownLabel('De');
-											setEvent(event);
+											onClickLanguageSelector && onClickLanguageSelector(event);
 										}}
 									>
 										Deutsch
@@ -406,7 +407,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 							tooltip="start/stop voice commands"
 							ariaLabel="start/stop voice command"
 							onUtilityClick={(event: MouseEvent) => {
-								onClickLanguageSelector && onClickLanguageSelector(event);
+								onClickVoiceCommand && onClickVoiceCommand(event);
 							}}
 						/>
 					)}
