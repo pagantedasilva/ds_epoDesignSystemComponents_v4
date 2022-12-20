@@ -24,8 +24,9 @@ import {
 	EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE,
 	NO_RESULTS_FROUND_MESSAGE,
 	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
-	FIRST_TIME_USAGE,
 } from './constants';
+
+import { Checkbox } from '../Checkbox/storybook/CheckboxDoc';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 
@@ -41,22 +42,28 @@ const NoResultsModalContent = ({ value = '', externalLinkLabel = 'Go to Ansera',
 					<div className={css(boldText())}>{`Do you want to do a search for "${value}"?`}</div>
 				</div>
 
-				<div className={css(externalLinkCenter())}>
-					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink} iconAfter={'open_in_new'}>
-						{externalLinkLabel}
-					</Link>
-				</div>
+				{externalLink && (
+					<div className={css(externalLinkCenter())}>
+						<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink} iconAfter={'open_in_new'}>
+							{externalLinkLabel}
+						</Link>
+					</div>
+				)}
 			</div>
 		</>
 	);
 };
 
-const FirstUsageModalContent = ({ externalLink }: any) => {
+const FirstUsageModalContent = ({
+	learnMoreLink,
+	learnMoreLinkLabel = 'Learn more',
+	displayCheckboxValue,
+	onChangeDisplayCheckbox,
+}: any) => {
 	const [css] = useStyletron();
 
 	return (
 		<>
-			<div className={css(modalHeaderText())}>{FIRST_TIME_USAGE}</div>
 			<div className={css(blueContainer())}>
 				<div className={css(subtitleContainer())}>
 					<MIcon size="48px" icon="search" color={'var(--epods--color-text-primary-action)'} />
@@ -64,14 +71,24 @@ const FirstUsageModalContent = ({ externalLink }: any) => {
 				</div>
 
 				<div className={css(firstUsageExamples())}>
-					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green,
-					energy”
+					12345678 (minimum 8digits)
+					<br />
+					EP12345678
+					<br />
+					EP12345678.9
 				</div>
-				<div className={css(externalLinkLeft())}>
-					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink}>
-						Learn more
-					</Link>
-				</div>
+				{learnMoreLink && (
+					<div className={css(externalLinkLeft())}>
+						<Link tabIndex={0} aria-label="Link to nowhere" href={learnMoreLink}>
+							{learnMoreLinkLabel}
+						</Link>
+					</div>
+				)}
+				{onChangeDisplayCheckbox && (
+					<Checkbox checked={displayCheckboxValue} onChange={onChangeDisplayCheckbox}>
+						Don't display again
+					</Checkbox>
+				)}
 			</div>
 		</>
 	);
@@ -91,6 +108,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		readOnly,
 		externalLink,
 		externalLinkLabel,
+		learnMoreLink,
+		learnMoreLinkLabel,
+		displayCheckboxValue,
+		onChangeDisplayCheckbox,
 		overrides,
 		noResultMsg,
 		...rest
@@ -148,7 +169,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				aria-label="Search dossier"
 				value={value}
 				options={options as any}
-				placeholder="Select or type..."
+				placeholder="EP12345678"
 				getOptionLabel={getLabel}
 				onChange={
 					((param: any) => {
@@ -170,7 +191,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				noResultsMsg={
 					noResultMsg ||
 					(firstUsage ? (
-						<FirstUsageModalContent externalLink={externalLink} />
+						<FirstUsageModalContent
+							learnMoreLink={learnMoreLink}
+							learnMoreLinkLabel={learnMoreLinkLabel}
+							displayCheckboxValue={displayCheckboxValue}
+							onChangeDisplayCheckbox={onChangeDisplayCheckbox}
+						/>
 					) : (
 						<NoResultsModalContent
 							value={inputValue}

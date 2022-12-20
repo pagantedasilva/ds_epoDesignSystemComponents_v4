@@ -48,6 +48,18 @@ export interface ISharedOwnProps {
 	 */
 	externalLinkLabel?: string;
 	/**
+	 * Learn More link
+	 */
+	learnMoreLink?: string;
+	/**
+	 * Learn More link label
+	 */
+	learnMoreLinkLabel?: string;
+	/**
+	 * Don't display checkbox value
+	 */
+	displayCheckboxValue?: boolean;
+	/**
 	 * The list of results
 	 */
 	searchResult: DossierOption[];
