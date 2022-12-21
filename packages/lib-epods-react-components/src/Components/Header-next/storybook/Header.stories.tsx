@@ -103,6 +103,7 @@ const HeaderV2all = ({ ...args }) => {
 			search={true}
 			searchButton={true}
 			languageSelector={true}
+			onClickLanguageSelector={(lng) => console.log('Language selected: ', lng)}
 			help={true}
 			globalNavigation={true}
 			{...args}

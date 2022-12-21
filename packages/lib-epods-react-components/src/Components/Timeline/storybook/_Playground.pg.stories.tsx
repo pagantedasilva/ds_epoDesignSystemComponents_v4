@@ -61,7 +61,6 @@ export const PlaygroundLite = ({ ...args }: any) => {
 	const [displayMode, setDisplayMode] = useState('list' as TimelineMode);
 	const [expanded, setExpanded] = useState(false);
 
-	const isHistory: boolean = true;
 	const accessTime: number = Date.now();
 	const events: TimelineEvent[] = [...makeSelectEvents].reverse();
 
@@ -101,7 +100,6 @@ export const PlaygroundLite = ({ ...args }: any) => {
 				</div>
 			)}
 			<Timeline
-				isHistory={isHistory}
 				events={events}
 				accessTime={accessTime}
 				sortOrderDirection={sortOrderDirection}

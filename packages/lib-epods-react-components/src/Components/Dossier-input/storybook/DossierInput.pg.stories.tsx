@@ -19,6 +19,9 @@ export default {
 		searchValue: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		externalLinkLabel: { table: { disable: true } },
+		learnMoreLink: { table: { disable: true } },
+		learnMoreLinkLabel: { table: { disable: true } },
+		displayCheckboxValue: { table: { disable: true } },
 		size: { table: { disable: true } },
 		searchResult: {
 			table: { disable: true },
@@ -36,6 +39,7 @@ export default {
 			],
 		},
 		recentOpenedDossiers: { table: { disable: true }, defaultValue: [{ label: 'EX1231321', id: 'r1' }] },
+		onChangeDisplayCheckbox: { table: { disable: true } },
 		onSearchTrigger: { table: { disable: true } },
 		onSelectDossier: { table: { disable: true } },
 		initialValue: { table: { disable: true } },
@@ -67,7 +71,7 @@ export default {
 export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, ...args }: DossierInputProps) => {
 	return (
 		<div style={{ height: '360px' }}>
-			<FormControl label="Dossier input">
+			<FormControl label="Enter dossier number">
 				<DossierInput
 					{...args}
 					searchResult={searchResult}

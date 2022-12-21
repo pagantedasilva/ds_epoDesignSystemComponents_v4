@@ -3,10 +3,11 @@
 :root ::part(epo-dropdown-#{$version}),
 [data-epo='epo-dropdownpanel-#{$version}'],
 :root ::part(epo-dropdownpanel-#{$version}) {
-	--epods--dropdown-large-height: 36px;
-	--epods--dropdown-default-height: 30px;
-	--epods--dropdown-compact-height: 26px;
-	--epods--dropdown-mini-height: 22px;
+	// all the size variant height sizes are reduced for 2px because of the top and bottom border size of 1px each
+	--epods--dropdown-large-height: 34px;
+	--epods--dropdown-default-height: 28px;
+	--epods--dropdown-compact-height: 24px;
+	--epods--dropdown-mini-height: 20px;
 	--epods--dropdown-action-icon-spacing: 2px;
 
 	--epods--dropdown-large-font-size: var(--epods--font-size-h4);

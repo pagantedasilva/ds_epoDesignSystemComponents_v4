@@ -16,7 +16,7 @@ export type RoleIndicatorProps = {
 	tooltipDelay?: number;
 	refreshInterval?: number;
 	letterBreak?: boolean;
-	size?: string;
+	size?: 'default' | 'large' | 'compact' | 'mini';
 	outlined?: boolean;
 	onlyAvatar?: boolean;
 	nameTooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
@@ -24,6 +24,7 @@ export type RoleIndicatorProps = {
 	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	minLength?: number;
 	getText?: any;
+	tooltipText?: string;
 } & Omit<Omit<React.ComponentProps<'div'>, 'ref'>, 'css'>;
 
 export const RoleIndicator = React.forwardRef(View);

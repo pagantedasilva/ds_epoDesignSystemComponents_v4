@@ -4,7 +4,6 @@ import { RoleIndicatorProps } from '.';
 import { Container } from '../../Lib/Container';
 import { useStyletron } from '../../Themes';
 import { LayerTooltip } from '../Layer';
-import { Tooltip } from '../Tooltip';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 import { Paragraph } from '../Typography';
 import { avatarStyles, nameStyles, rootStyles } from './styles';
@@ -156,15 +155,16 @@ const Name = ({
 			//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
 	}, [myRef, truncateOnSignal]);
 
+	const tooltipContent = isTruncated ? children : undefined;
+
 	return (
-		<div ref={myRef} className={"eporolename " + css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', opacity: showName ? '1' : '0', alignItems: 'center' })}>
-			{((truncateOnIntervals || truncateOnSignal) && showName && isTruncated )? (
-				<Tooltip
-					content={isTruncated ? children : undefined}
+		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', alignItems: 'center' })}>
+			{(truncateOnIntervals || truncateOnSignal) && isTruncated ? (
+				<LayerTooltip
+					content={tooltipContent}
 					placement={tooltipPlacement}
 					triggerType="hover"
-					ignoreBoundary
-					onMouseEnterDelay={1500}
+					mouseTooltipDelay={500}
 				>
 					<p
 						{...restNameProps}
@@ -181,7 +181,7 @@ const Name = ({
 					>
 						{children}
 					</p>
-				</Tooltip>
+				</LayerTooltip>
 			) : (
 				<p
 					{...restNameProps}
@@ -225,11 +225,13 @@ export const View = (
 		truncateTooltipPlacement = 'auto',
 		tooltipPlacement = 'auto',
 		minLength,
+		tooltipText,
 	}: RoleIndicatorProps,
 	ref: any,
 ) => {
 	const [css] = useStyletron();
 	const [resizeSignal, setResizeSignal] = React.useState(false);
+	const tooltipContent = tooltipText ? tooltipText : `${code}: ${name}`;
 
 	return (
 		<div className={`${className} ${css(rootStyles as StyleObject)}`} ref={ref}>
@@ -242,17 +244,17 @@ export const View = (
 						setResizeSignal(data);
 					}}
 				>
-					<Tooltip
-						content={code + ': ' + name}
+					<LayerTooltip
+						content={tooltipContent}
 						size={size}
 						placement={truncateTooltipPlacement}
 						triggerType="hover"
-						onMouseEnterDelay={500}
+						mouseTooltipDelay={500}
 					>
 						<div>
 							<Avatar avatarProps={avatarProps} code={code} size={size} outlined={outlined} />
 						</div>
-					</Tooltip>
+					</LayerTooltip>
 					{!onlyAvatar && (
 						<Name
 							{...nameProps}
@@ -270,6 +272,7 @@ export const View = (
 								//console.log(t)
 							}}
 							tooltipPlacement={nameTooltipPlacement}
+							tooltipText={tooltipContent}
 						>
 							{name}
 						</Name>
@@ -281,7 +284,7 @@ export const View = (
 					<LayerTooltip
 						content={
 							<Paragraph size={size} className={'my-xs ' + css({ color: 'inherit !important' })}>
-								{code}: {name}
+								{tooltipContent}
 							</Paragraph>
 						}
 						placement={tooltipPlacement}
@@ -308,6 +311,7 @@ export const View = (
 								//console.log(t)
 							}}
 							tooltipPlacement={nameTooltipPlacement}
+							tooltipText={tooltipContent}
 						>
 							{name}
 						</Name>

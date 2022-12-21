@@ -11,7 +11,7 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...snackbarBaseStyle(props.kind, $theme, props.displayBlock),
+					...snackbarBaseStyle(props.kind, props.phantom, $theme, props.displayBlock),
 					width: 'auto',
 				};
 			},
