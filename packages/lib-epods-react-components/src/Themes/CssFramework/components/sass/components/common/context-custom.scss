@@ -31,10 +31,16 @@
 	text-align: left;
 	transition: opacity 250ms ease;
 	box-shadow: var(--epods--box-shadow-third-bottom); // TODO: review why this CSS var
+	padding: 0.7rem 0.4rem;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;
 	}
+}
+
+.react-contextmenu::-webkit-scrollbar-track {
+    background: inherit;
+    border-radius: 0 var(--epods--border-radius) var(--epods--border-radius) 0;
 }
 
 .react-contextmenu.react-contextmenu--visible {
@@ -116,6 +122,14 @@
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item--active {
 	background-color: var(--epods--color-bg-hover);
 	border-color: transparent;
+}
+
+.react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
+    display: inline-block;
+    position: absolute;
+    right: 0.7rem;
+    font-family: 'EPO-DS-Custom-Icon-Font-V2';
+    content: "navigate_next";
 }
 
 .example-multiple-targets::after {
