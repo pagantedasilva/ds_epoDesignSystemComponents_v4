@@ -1,14 +1,14 @@
 import * as React from 'react';
 import debounce from 'lodash.debounce';
 
-import { Div } from './Components/Div';
+import * as meta from '../../meta-data.json';
 import { useToggleDropdownButton, useResizeObserver } from './Hooks';
-import { PriorityContainerProps, PriorityContainerState } from './types';
+import { IDummyProps, PriorityContainerState } from './types';
 import { reducer } from './utils';
 import { useStyletron } from '../../Themes';
 import { itemStyle, mainStyle, rootStyle } from './styles';
 
-export const PriorityContainerView: React.FC<PriorityContainerProps> = (props) => {
+export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
   const outerNav = React.useRef<HTMLDivElement>(null);
   const nav = React.useRef<HTMLDivElement>(null);
   const items = React.useRef(new Map<number, HTMLDivElement>()).current;
@@ -24,10 +24,10 @@ export const PriorityContainerView: React.FC<PriorityContainerProps> = (props) =
   const outerNavWidth = useResizeObserver(outerNav);
 
   React.useEffect(() => {
-    doesItFit();
+    isEnoughSpace();
   }, [state.children, state.dropdownItems, outerNavWidth]);
 
-  const doesItFit = debounce(() => {
+  const isEnoughSpace = debounce(() => {
     if (nav.current && outerNav.current) {
       const outerWidth = outerNav.current.offsetWidth;
       const totalWidth = nav.current.offsetWidth;
@@ -62,40 +62,38 @@ export const PriorityContainerView: React.FC<PriorityContainerProps> = (props) =
   };
 
   const { isOpen, ...buttonProps } = useToggleDropdownButton();
-  const cssVersion = 'epo-priority-container';
+  const cssVersion = `epo-priority-container-${meta.version}`;
 
   return (
-    <>
-      <Div
-        data-epo={cssVersion}
-        ref={outerNav}
-        className={`${props.className} ${css(rootStyle(props.minWidth))}`}
-      >
-        <Div ref={nav} className={`${props.className} ${css(mainStyle())}`}>
-          {React.Children.map(state.children, (child, i: number) => {
-            return (
-              <Div
-                ref={(s: HTMLDivElement) => {
-                  if (s) {
-                    items.set(i, s);
-                  }
-                }}
-                className={`${props.className} ${css(itemStyle(props.itemPadding))}`}
-                key={i}
-              >
-                {child}
-              </Div>
-            );
+    <div
+      data-epo={cssVersion}
+      ref={outerNav}
+      className={`${props.className} ${css(rootStyle(props.minWidth))}`}
+    >
+      <div ref={nav} className={`${props.className} ${css(mainStyle())}`}>
+        {React.Children.map(state.children, (child, i: number) => {
+          return (
+            <div
+              ref={(elem: HTMLDivElement) => {
+                if (elem) {
+                  items.set(i, elem);
+                }
+              }}
+              className={`${props.className} ${css(itemStyle(props.itemPadding))}`}
+              key={i}
+            >
+              {child}
+            </div>
+          );
+        })}
+        {state.dropdownItems.length > 0 &&
+          props.dropdown({
+            dropdownItems: state.dropdownItems as React.ReactElement[],
+            buttonProps,
+            isOpen,
           })}
-          {state.dropdownItems.length > 0 &&
-            props.dropdown({
-              dropdownItems: state.dropdownItems as React.ReactElement[],
-              buttonProps,
-              isOpen,
-            })}
-        </Div>
-      </Div>
-    </>
+      </div>
+    </div>
   );
 };
 
