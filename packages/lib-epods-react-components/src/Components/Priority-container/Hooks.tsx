@@ -26,7 +26,6 @@ export function useResizeObserver(ref: React.RefObject<HTMLElement>) {
         }
     }
 
-    // @ts-ignore
     React.useLayoutEffect(() => {
         const resizeObserver = new ResizeObserver(handleWidth);
         if (ref.current) {
