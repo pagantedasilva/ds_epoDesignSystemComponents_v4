@@ -16,8 +16,8 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
 
   const initialState: PriorityContainerState = {
     children: props.children as React.ReactElement[],
-    dropdownItems: [],
-    lastItemWidth: [],
+    dropdownItems: [] as any,
+    lastItemWidth: [] as any,
   };
   const [state, dispatch] = React.useReducer(reducer, initialState);
 
