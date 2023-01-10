@@ -24,7 +24,7 @@
 		// "noImplicitAny": false,
 		// extra configuration when using TypeScript in the project
 		"baseUrl": "./",
-		"types": ["node", "jest", "@testing-library/jest-dom"]
+		"types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
 	},
 	"include": ["src/**/*"],
 	// "include": ["."],
