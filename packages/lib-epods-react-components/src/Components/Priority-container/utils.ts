@@ -1,6 +1,6 @@
 import { PriorityContainerState } from "./types";
 
-export function reducer(state: PriorityContainerState, action: any) {
+export function reducer(state: any, action: any) {
   switch (action.type) {
     case 'move':
       const lastChild = state.children[state.children.length - 1];
