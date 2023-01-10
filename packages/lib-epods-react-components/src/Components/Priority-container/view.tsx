@@ -19,7 +19,7 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
     dropdownItems: [] as any,
     lastItemWidth: [] as any,
   };
-  const [state, dispatch] = React.useReducer(reducer, initialState);
+  const [state, dispatch] = React.useReducer(reducer, initialState as any);
 
   const outerNavWidth = useResizeObserver(outerNav);
 
