@@ -113,7 +113,6 @@ export const Themes = () => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-
 				disabled
 				theme="cyan"
 			>
@@ -130,7 +129,6 @@ export const Themes = () => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-
 				disabled
 				theme="outline"
 			>

@@ -47,5 +47,11 @@
 			"language": "typescriptreact"
 		}
 	],
-	"prettier.eslintIntegration": true
+	"prettier.eslintIntegration": true,
+	"workbench.colorCustomizations": {
+        "[Palenight (Mild Contrast)]": { 
+            "editorCursor.background": "#ffffff",
+            "editorCursor.foreground": "#ffffff",
+        }
+    },
 }
