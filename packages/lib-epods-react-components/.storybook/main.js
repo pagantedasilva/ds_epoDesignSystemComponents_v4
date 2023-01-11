@@ -73,6 +73,7 @@ module.exports = {
 		'../src/Components/Timeline/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Priority-container/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Drag-and-drop-new/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
