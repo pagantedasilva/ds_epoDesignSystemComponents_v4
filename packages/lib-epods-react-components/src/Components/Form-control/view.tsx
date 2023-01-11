@@ -44,7 +44,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<FormControl
 				ref={ref}
 				{...rest}
-				label={finalLabel || <>&nbsp;</>}
+				label={finalLabel}
 				// @ts-ignore
 				overrides={mergeOverrides(overrides(props), passedOverrides)}
 			>
