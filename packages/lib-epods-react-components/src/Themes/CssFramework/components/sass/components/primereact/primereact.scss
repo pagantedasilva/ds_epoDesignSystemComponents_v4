@@ -1240,6 +1240,25 @@ input.p-dropdown-label {
 	overflow: hidden;
 }
 
+.p-treetable-header-top .p-treetable-thead > tr > th {
+	vertical-align: top;
+	.p-column-title {
+		vertical-align: top;
+	}
+}
+.p-treetable-header-bottom .p-treetable-thead > tr > th {
+	vertical-align: bottom;
+	.p-column-title {
+		vertical-align: bottom;
+	}
+}
+.p-treetable-header-middle .p-treetable-thead > tr > th {
+	vertical-align: middle;
+	.p-column-title {
+		vertical-align: middle;
+	}
+}
+
 .p-treetable-cell-top .p-treetable-tbody > tr > td {
 	vertical-align: top;
 }

@@ -11,6 +11,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		stripped,
 		bordered,
 		size,
+		verticalHeaderAlignment = 'middle',
 		verticalCellAligment = 'middle',
 		...rest
 	} = props;
@@ -24,6 +25,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 	const _size = _sizesMap[size || 'default'];
 
+	const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment
 	const _cellAligment = 'p-treetable-cell-' + verticalCellAligment
 
 	return (
@@ -34,7 +36,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			className={`epo-data-tree-${meta.version}`}
 		>
 			<TreeTable ref={rootref} {...rest}
-				className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_cellAligment}`}
+				className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment}`}
 			></TreeTable>
 		</div>
 	);
