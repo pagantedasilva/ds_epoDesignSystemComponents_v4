@@ -126,6 +126,10 @@ export interface ISharedOwnProps {
 	 */
 	ignoreBoundary?: boolean;
 	buttonClassName?: any;
+	/**
+	 * Callback called when any close event happens
+	 */
+	onClose?: () => void;
 }
 
 // External libraries props shared between smart and dummy
