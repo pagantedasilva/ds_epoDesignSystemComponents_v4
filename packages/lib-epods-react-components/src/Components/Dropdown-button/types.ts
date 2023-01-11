@@ -126,6 +126,7 @@ export interface ISharedOwnProps {
 	 */
 	ignoreBoundary?: boolean;
 	buttonClassName?: any;
+	isCustomSizeList?: boolean;
 }
 
 // External libraries props shared between smart and dummy
