@@ -126,6 +126,13 @@ export interface ISharedOwnProps {
 	 */
 	ignoreBoundary?: boolean;
 	buttonClassName?: any;
+	/**
+	 * Callback called when any close event happens
+	 */
+	onClose?: () => void;
+	/**
+	 * Allows custom styles for the child List component
+	 */
 	isCustomSizeList?: boolean;
 }
 
