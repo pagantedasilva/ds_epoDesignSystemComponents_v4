@@ -71,7 +71,7 @@ const FirstUsageModalContent = ({
 				</div>
 
 				<div className={css(firstUsageExamples())}>
-					12345678 (minimum 8digits)
+					12345678 (minimum 8 digits)
 					<br />
 					EP12345678
 					<br />

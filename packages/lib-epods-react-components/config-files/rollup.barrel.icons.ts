@@ -157,6 +157,7 @@ export const iconsBarrel = {input: [
     'src/Icons/Tab/index.tsx',
     'src/Icons/SystemUpdateAlt/index.tsx',
     'src/Icons/SystemUpdate/index.tsx',
+    'src/Icons/SpecialCharacters/index.tsx',
     'src/Icons/SyncProblem/index.tsx',
     'src/Icons/SyncDisabled/index.tsx',
     'src/Icons/Sync/index.tsx',
