@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.0.60",
+	"version": "3.0.62",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -18,6 +18,7 @@
 		"element-is-visible": "1.0.0",
 		"fuse.js": "6.4.6",
 		"keycode": "2.2.0",
+		"lodash.debounce": "4.0.8",
 		"nanoid": "3.1.31",
 		"primeicons": "4.0.0",
 		"primereact": "6.6.0",
@@ -95,6 +96,7 @@
 		"@testing-library/react": "12.1.2",
 		"@testing-library/user-event": "13.5.0",
 		"@types/jest": "24.0.25",
+		"@types/lodash.debounce": "^4.0.7",
 		"@types/node": "12.12.22",
 		"@types/react": "17.0.2",
 		"@types/react-color": "^3.0.6",
@@ -102,6 +104,7 @@
 		"@types/react-speech-recognition": "3.6.1",
 		"@types/react-table": "7.0.29",
 		"@types/react-test-renderer": "17.0.1",
+		"@types/resize-observer-browser": "^0.1.7",
 		"@types/storybook__react": "*",
 		"@types/styletron-engine-atomic": "1.1.1",
 		"@types/styletron-react": "5.0.2",

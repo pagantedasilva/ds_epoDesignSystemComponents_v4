@@ -6,12 +6,6 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { EPOLogo } from '../EPOLogo';
 import { Header } from '../index';
 
-// https://stackoverflow.com/questions/56457935/typescript-error-property-x-does-not-exist-on-type-window
-declare global {
-	interface Window {
-		ResizeObserver: any;
-	}
-}
 describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
