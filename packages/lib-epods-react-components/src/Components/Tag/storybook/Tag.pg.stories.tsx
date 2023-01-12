@@ -11,7 +11,7 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout', disable: true } },
-		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
+		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline', 'outline-indigo', 'outline-cyan', 'outline-blue-grey'] },
 		kind: { table: { disable: true } },
 		size: {
 			table: { category: 'Theme and layout' },

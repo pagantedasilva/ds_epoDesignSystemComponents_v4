@@ -6,6 +6,9 @@ export interface Theme {
 	cyan: 'cyan';
 	'blue-grey': 'blue-grey';
 	outline: 'outline';
+	'outline-indigo': 'outline-indigo';
+	'outline-cyan': 'outline-cyan';
+	'outline-blue-grey': 'outline-blue-grey';
 }
 
 export type TSize = 'mini' | 'compact' | 'default' | 'large';
@@ -45,7 +48,7 @@ export interface ISmartOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline' | 'outline-indigo' | 'outline-cyan' | 'outline-blue-grey';
 	/**
 	 * Sizes of the tag - exposed to the client
 	 */
@@ -72,7 +75,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline' | 'outline-indigo' | 'outline-cyan' | 'outline-blue-grey';
 	/**
 	 * Sizes of the tag
 	 */
