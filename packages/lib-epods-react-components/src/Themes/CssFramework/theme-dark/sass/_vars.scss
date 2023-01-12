@@ -231,21 +231,25 @@
 	--epods--color-bg-tag-indigo: var(--epods--color-indigo-200);
 	--epods--color-bg-tag-cyan: var(--epods--color-cyan-200);
 	--epods--color-bg-tag-bluegrey: var(--epods--color-bluegrey-200);
-	--epods--color-bg-tag-outline: var(--epods--color-grey-0);
+	--epods--color-bg-tag-outline: var(--epods--color-bluegrey-900);
 	--epods--color-bg-tag-indigo-hover: var(--epods--color-indigo-300);
 	--epods--color-bg-tag-cyan-hover: var(--epods--color-cyan-300);
 	--epods--color-bg-tag-bluegrey-hover: var(--epods--color-bluegrey-300);
-	--epods--color-bg-tag-outline-hover: var(--epods--color-bluegrey-50);
+	--epods--color-bg-tag-outline-hover: var(--epods--color-bluegrey-800);
 	--epods--color-bg-tag-indigo-active: var(--epods--color-indigo-400);
 	--epods--color-bg-tag-cyan-active: var(--epods--color-cyan-400);
 	--epods--color-bg-tag-bluegrey-active: var(--epods--color-bluegrey-400);
 	--epods--color-bg-tag-outline-active: var(--epods--color-bluegrey-100);
-	--epods--color-bg-tag-disabled: var(--epods--color-grey-0);
-	--epods--color-bg-tag-outline-disabled: var(--epods--color-grey-0);
+	--epods--color-bg-tag-disabled: var(--epods--color-bg-secondary-disabled);
+	--epods--color-bg-tag-outline-disabled: var(--epods--color-bluegrey-900);
 	--epods--color-text-tag: var(--epods--color-grey-950);
 	--epods--color-text-tag-outline: var(--epods--color-grey-0);
 	--epods--color-text-tag-disabled: var(--epods--color-grey-950);
-	--epods--color-text-tag-outline-disabled: var(--epods--color-grey-600);
+	--epods--color-text-tag-outline-disabled: var(--epods--color-grey-400);
+	--epods--color-border-tag: var(--epods--color-bluegrey-900);
+	--epods--color-border-tag-outline: var(--epods--color-grey-0);
+	--epods--color-border-tag-disabled: var(--epods--color-bluegrey-900);
+	--epods--color-border-tag-outline-disabled: var(--epods--color-grey-400);
 
 	/**
 	- TOGGLE
