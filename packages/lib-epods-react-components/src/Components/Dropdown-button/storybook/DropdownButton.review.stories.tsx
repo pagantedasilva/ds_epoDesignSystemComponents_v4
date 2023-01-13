@@ -427,3 +427,25 @@ export const CustomLists = () => {
 		</>
 	);
 };
+
+export const OnCloseExample = () => {
+	const [item, setItem] = React.useState({ label: 'Item one', icon: 'mode_edit' });
+	return (
+		<DropdownButton
+			icon={item.icon}
+			theme="toggle"
+			aria-label="edit"
+			styleListContainer={{
+				width: '220px',
+			}}
+			onItemSelect={(item: any) => setItem(item.item)}
+			onClose={() => console.log('Main window closed')}
+			items={[
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
+			]}
+		/>
+	);
+};

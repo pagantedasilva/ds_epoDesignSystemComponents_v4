@@ -137,6 +137,7 @@ export default {
 		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		verticalHeaderAlignment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } },
 		verticalCellAligment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } }
 	},
 	parameters: {
@@ -268,6 +269,7 @@ export const PlaygroundLite = ({
 	stripped,
 	filter,
 	size,
+	verticalHeaderAlignment,
 	verticalCellAligment,
 	paginatorTemplate,
 	rowsPerPage,
@@ -337,6 +339,7 @@ export const PlaygroundLite = ({
 			footer={footer && footerBar}
 			bordered={bordered}
 			stripped={stripped}
+			verticalHeaderAlignment={verticalHeaderAlignment}
 			verticalCellAligment={verticalCellAligment}
 			size={size}
 		>

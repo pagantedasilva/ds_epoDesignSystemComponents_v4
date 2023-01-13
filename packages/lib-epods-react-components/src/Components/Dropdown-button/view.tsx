@@ -33,6 +33,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		callToClose,
 		closeOnScroll,
 		ignoreBoundary,
+		onClose,
 		...rest
 	} = props;
 
@@ -45,7 +46,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	// as the second argument
 	React.useImperativeHandle(ref, () => ({
 		setClose() {
-			setOpen(false)
+			setOpen(false);
+			if (onClose) {
+				onClose();
+			}
 		}
 	}));
 
@@ -61,11 +65,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const closeDropdownButton = () => {
 		setOpen(false);
+		if (onClose) {
+			onClose();
+		}
 	}
 
 	const handleScroll = React.useCallback(() => {
 		if (closeOnScroll) {
-			setOpen(false)
+			setOpen(false);
+			if (onClose) {
+				onClose();
+			}
 		}
 	}, [closeOnScroll]);
 
@@ -116,7 +126,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				onClickOutside={() => {
 					closeDropdownButton();
 				}}
-				onEsc={() => setOpen(false)}
+				onEsc={() => {
+					setOpen(false);
+					if (onClose) {
+						onClose();
+					}
+				}}
 				inverted
 				content={() =>
 					!props.nestedComponent ? (

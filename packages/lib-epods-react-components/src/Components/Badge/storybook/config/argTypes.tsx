@@ -18,8 +18,6 @@ export const argTypes = {
 				'lightneutral',
 				'lightamber',
 				'outline',
-				'test',
-				'pct',
 			],
 		},
 	},

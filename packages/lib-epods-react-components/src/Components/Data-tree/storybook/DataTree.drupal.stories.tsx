@@ -16,10 +16,10 @@ export default {
 	component: DataTree,
 };
 
-export const Info = () => {
+export const Info = (props: any) => {
 	return (
-		<DataTree value={folderStructureData}>
-			<Column field="name" header="Name" expander></Column>
+		<DataTree value={folderStructureData} {...props}>
+			<Column field="name" header="Lorem Ipsum is simply dummy text of the printing and typesetting industry" expander></Column>
 			<Column field="size" header="Size"></Column>
 			<Column field="type" header="Type"></Column>
 		</DataTree>

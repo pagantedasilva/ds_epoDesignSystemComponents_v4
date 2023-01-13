@@ -13,8 +13,6 @@ export interface IBadgeColors {
 	lightneutral: 'lightneutral';
 	lightamber: 'lightamber';
 	outline: 'outline';
-	test: 'test';
-	pct: 'pct';
 }
 
 export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
@@ -30,8 +28,6 @@ export type BadgeColors =
 	| 'lightneutral'
 	| 'lightamber'
 	| 'outline'
-	| 'test'
-	| 'pct'
 	| 'blue';
 export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	/**

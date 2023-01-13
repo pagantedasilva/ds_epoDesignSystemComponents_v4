@@ -14,7 +14,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
-				if (props.theme === 'outline') {
+				if (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') {
 					return {
 						...tagDefaultStyles(props, tagSize),
 						...tagOutlinedStyles(props, $theme),

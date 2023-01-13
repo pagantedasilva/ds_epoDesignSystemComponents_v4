@@ -8,24 +8,36 @@ const backgroundColors: { [key: string]: string } = {
 	cyan: 'var(--epods--color-bg-tag-cyan)',
 	'blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
 	outline: 'var(--epods--color-bg-tag-outline)',
+	'outline-indigo': 'var(--epods--color-bg-tag-indigo)',
+	'outline-cyan': 'var(--epods--color-bg-tag-cyan)',
+	'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
 };
 const borderColors: { [key: string]: string } = {
-	indigo: 'var(--epods--color-grey-0)',
-	cyan: 'var(--epods--color-grey-0)',
-	'blue-grey': 'var(--epods--color-grey-0)',
-	outline: 'var(--epods--color-grey-950)',
+	indigo: 'var(--epods--color-border-tag)',
+	cyan: 'var(--epods--color-border-tag)',
+	'blue-grey': 'var(--epods--color-border-tag)',
+	outline: 'var(--epods--color-border-tag-outline)',
+	'outline-indigo': 'var(--epods--color-border-tag-outline)',
+	'outline-cyan': 'var(--epods--color-border-tag-outline)',
+	'outline-blue-grey': 'var(--epods--color-border-tag-outline)',
 };
 const closableHoverColors: { [key: string]: string } = {
 	indigo: 'var(--epods--color-bg-tag-indigo-hover)',
 	cyan: 'var(--epods--color-bg-tag-cyan-hover)',
 	'blue-grey': 'var(--epods--color-bg-tag-bluegrey-hover)',
 	outline: 'var(--epods--color-bg-tag-outline-hover)',
+	'outline-indigo': 'var(--epods--color-bg-tag-indigo-hover)',
+	'outline-cyan': 'var(--epods--color-bg-tag-cyan-hover)',
+	'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey-hover)',
 };
 const closableClickColors: { [key: string]: string } = {
 	indigo: 'var(--epods--color-bg-tag-indigo-active)',
 	cyan: 'var(--epods--color-bg-tag-cyan-active)',
 	'blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
 	outline: 'var(--epods--color-bg-tag-outline-active)',
+	'outline-indigo': 'var(--epods--color-bg-tag-indigo-active)',
+	'outline-cyan': 'var(--epods--color-bg-tag-cyan-active)',
+	'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
 };
 
 export const getTextColor = (theme: string) => {
@@ -35,15 +47,22 @@ export const getTextColor = (theme: string) => {
 };
 
 export const getDisabledBackgroundColor = (theme: string) => {
-	if (theme === 'outline') return 'var(--epods--color-bg-tag-outline-disabled)';
+	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey') return 'var(--epods--color-bg-tag-outline-disabled)';
 
 	return 'var(--epods--color-bg-tag-disabled)';
 };
 
 export const getDisabledTextColor = (theme: string) => {
-	if (theme === 'outline') return 'var(--epods--color-text-tag-outline-disabled)';
+	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey') return 'var(--epods--color-text-tag-outline-disabled)';
 
 	return 'var(--epods--color-text-tag-disabled)';
+};
+
+export const getDisabledBorderColor = (theme: string) => {
+	console.log('theme', theme);
+	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey') return 'var(--epods--color-border-tag-outline-disabled)';
+
+	return 'var(--epods--color-border-tag-disabled)';
 };
 
 export const tagDefaultStyles = (props: IDummyProps, size: string) => {
@@ -103,11 +122,11 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 			backgroundColor: props.disabled
 				? getDisabledBackgroundColor(theme)
 				: props.hoverColor || closableHoverColors[theme],
-			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
+			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
 		},
 		':active': {
 			backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : closableClickColors[theme],
-			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
+			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
 		},
 		':focus': focusRing,
 	};
@@ -121,15 +140,15 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		justifyContent: 'center',
 		...paddingSize('0', 'var(--epods--tag-action-close-padding-right)', '0', 'var(--epods--tag-action-close-padding-left)'),
 		...marginSize('0', '0', '0', 'var(--epods--space-inset-xs2)'),
-		borderLeftWidth: props.theme === 'outline' ? '1px' : '0',
-		borderLeftStyle: props.theme === 'outline' ? 'solid' : 'unset',
-		borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : backgroundColors[theme],
-		borderTopWidth: props.theme === 'outline' ? '1px' : '0',
-		borderTopStyle: props.theme === 'outline' ? 'solid' : 'unset',
-		borderTopColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
-		borderBottomWidth: props.theme === 'outline' ? '1px' : '0',
-		borderBottomStyle: props.theme === 'outline' ? 'solid' : 'unset',
-		borderBottomColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
+		borderLeftWidth: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? '1px' : '0',
+		borderLeftStyle: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? 'solid' : 'unset',
+		borderLeftColor: props.disabled ? getDisabledBorderColor(theme) : backgroundColors[theme],
+		borderTopWidth: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? '1px' : '0',
+		borderTopStyle: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? 'solid' : 'unset',
+		borderTopColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
+		borderBottomWidth: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? '1px' : '0',
+		borderBottomStyle: (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') ? 'solid' : 'unset',
+		borderBottomColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
 		...BG,
 		...($isFocused ? focusRing : {}),
 	};

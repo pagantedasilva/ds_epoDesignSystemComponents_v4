@@ -180,20 +180,6 @@ const themes: any = {
 		textColor: 'var(--epods--color-text-badge-outline)',
 		disabledTextColor: 'var(--epods--color-text-badge-outline-disabled)',
 	},
-
-	/* pct: {
-		borderStyle: 'dashed',
-		borderColor: 'var(--epods--color-signal-warning-border)',
-		borderWidth: 'var(--epods--border-width)',
-		borderRadius: 'var(--epods--border-radius)',
-		disabledBorderColor: 'var(--epods--color-border-badge-grey-disabled)',
-		backgroundColor: 'var(--epods--color-bg-autofill)',
-		disabledBackgroundColor: 'var(--epods--color-bg-badge-grey-disabled)',
-		textColor: 'var(--epods--color-text-primary)',
-		disabledTextColor: 'var(--epods--color-text-badge-grey-disabled)',
-		fontSize: 'default',
-		fontWeight: 'regular',
-	}, */
 };
 
 const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: BadgeProps) => {

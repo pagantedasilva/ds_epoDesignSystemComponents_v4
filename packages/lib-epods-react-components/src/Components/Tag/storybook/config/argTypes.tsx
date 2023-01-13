@@ -26,7 +26,7 @@ export const argTypes = {
     },
     theme: {
         description: 'Defines the variant of the component',
-        table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline']
+        table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline', 'outline-indigo', 'outline-cyan', 'outline-blue-grey']
     },
     size: {
         description: 'Defines the size of the component based on a list of presets',

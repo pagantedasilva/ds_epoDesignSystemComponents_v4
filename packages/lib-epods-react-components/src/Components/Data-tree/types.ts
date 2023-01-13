@@ -345,6 +345,10 @@ export interface ISharedExternalProps {
 	 */
 	testId?: string;
 	/**
+	 * Align content into Datatree headers
+	 */
+	verticalHeaderAlignment?: 'top' | 'middle' | 'bottom';
+	/**
 	 * Align content into Datatree cells
 	 */
 	verticalCellAligment?: 'top' | 'middle' | 'bottom';
