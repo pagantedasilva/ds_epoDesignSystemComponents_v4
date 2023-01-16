@@ -25,7 +25,7 @@
 		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test:single": "lerna run test:single --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test:snapshot": "lerna run test:snapshot --scope=@epo/epods-react-components --stream",
-		"lib-react-ui:test:report": "lerna run test:single --scope=@epo/epods-react-components --stream && http-server ./packages/lib-epods-react-components/coverage/lcov-report",
+		"lib-react-ui:test:report": "lerna run test --scope=@epo/epods-react-components --stream && http-server ./packages/lib-epods-react-components/coverage/lcov-report",
 		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",

@@ -558,4 +558,3 @@ export const SidebarSizing = () => {
 		</div>
 	);
 };
-

@@ -235,3 +235,15 @@ export const FirstUsage = (args: DossierInputProps) => {
 		/>
 	);
 };
+export const test = (args: DossierInputProps) => {
+	const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
+	return (
+		<DossierInput
+			searchResult={searchResults}
+			recentOpenedDossiers={recentOpenedDossiers}
+			onSearchTrigger={value => console.log('searching...', value)}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			data-testid="epo-dossier-input"
+		/>
+	);
+};

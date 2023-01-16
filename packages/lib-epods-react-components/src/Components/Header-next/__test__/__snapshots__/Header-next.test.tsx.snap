@@ -33,13 +33,13 @@ exports[`Header-next component is rendered 1`] = `
        
     </button>
     <a
-      aria-label="Go to EPO Homepage"
-      href="[targetURL]"
-      title="Go to EPO Homepage"
+      rel="noopener noreferrer"
+      target="_blank"
     >
       <img
         alt="Logo of the European Patent Office"
-        src="images/epo-logo_colored.png"
+        height="60"
+        width="125"
       />
     </a>
     <a

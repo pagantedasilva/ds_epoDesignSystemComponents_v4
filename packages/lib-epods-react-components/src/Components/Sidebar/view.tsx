@@ -211,7 +211,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	useEffect(() => {
 		defaultIsCollapsed != isCollapsed && setIsCollapsed(defaultIsCollapsed)
-	}, [defaultIsCollapsed]);
+	}, [defaultIsCollapsed, isCollapsed]);
 
 	useEffect(() => {
 		setIsHoverActive(asOverlay)

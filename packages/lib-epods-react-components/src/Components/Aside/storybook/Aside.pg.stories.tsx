@@ -75,3 +75,39 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 		</>
 	);
 };
+export const TESTIN = ({ defaultIsOpen = false, ...args }: AsideProps) => {
+	const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
+
+	return (
+		<>
+			<Button theme={"toggle"} onClick={() => { setIsOpen(!isOpen); }}>Show TOC</Button>
+			<div>
+				<div>
+					<Aside
+						defaultIsOpen={false}
+						onClose={() => setIsOpen(!isOpen)}
+						pinMode={{default: false}}
+						containerSizes={['500px', '800px', '1200px']}
+						closeable
+						onSizeChanged={() => console.log('size changed....')}
+						onPinModeChanged={() => console.log('pin changed....')}
+						defaultSizeIndex={-1}
+					>
+						<p>This is a test! On this section there can be a variety of content, such as text, tables, images, videos, or what ever you can think and dream of.</p>
+					</Aside>
+				</div>
+				<div>
+					<div className={`p-m m-m bg border border-light rounded`}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+							et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+							aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+							cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+							culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</div>
+				</div>
+			</div>
+		</>
+	);
+};
