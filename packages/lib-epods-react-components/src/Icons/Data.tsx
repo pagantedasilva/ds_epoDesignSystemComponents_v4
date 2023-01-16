@@ -18,6 +18,7 @@ import { Wifi } from './Wifi'
 import { Widgets } from './Widgets'
 import { WheelchairPickup } from './WheelchairPickup'
 import { WheelchairAccessibility } from './WheelchairAccessibility'
+import { SpecialCharacters } from './SpecialCharacters'
 import { Whatshot } from './Whatshot'
 import { WeightLifter } from './WeightLifter'
 import { Weekend } from './Weekend'
@@ -1502,6 +1503,7 @@ export const data = [
 { data: { title: 'Tab', text: 'Tab', tag: <Tab />, description: 'import { Tab } from "@epo/epods-react-components/lib/Icons/Tab"', }, },
 { data: { title: 'SystemUpdateAlt', text: 'SystemUpdateAlt', tag: <SystemUpdateAlt />, description: 'import { SystemUpdateAlt } from "@epo/epods-react-components/lib/Icons/SystemUpdateAlt"', }, },
 { data: { title: 'SystemUpdate', text: 'SystemUpdate', tag: <SystemUpdate />, description: 'import { SystemUpdate } from "@epo/epods-react-components/lib/Icons/SystemUpdate"', }, },
+{ data: { title: 'SpecialCharacters', text: 'SpecialCharacters', tag: <SpecialCharacters />, description: 'import { SpecialCharacters } from "@epo/epods-react-components/lib/Icons/SpecialCharacters"', }, },
 { data: { title: 'SyncProblem', text: 'SyncProblem', tag: <SyncProblem />, description: 'import { SyncProblem } from "@epo/epods-react-components/lib/Icons/SyncProblem"', }, },
 { data: { title: 'SyncDisabled', text: 'SyncDisabled', tag: <SyncDisabled />, description: 'import { SyncDisabled } from "@epo/epods-react-components/lib/Icons/SyncDisabled"', }, },
 { data: { title: 'Sync', text: 'Sync', tag: <Sync />, description: 'import { Sync } from "@epo/epods-react-components/lib/Icons/Sync"', }, },

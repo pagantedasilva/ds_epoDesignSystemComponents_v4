@@ -86,8 +86,9 @@ export const OpenButton = () => {
 		{ label: 'EX12313293.2', id: 9 },
 	];
 
-	const handleTextFieldChange = value => {
-		setDossierId(value?.label);
+	const handleTextFieldChange = (value: DossierOption) => {
+		setDossierId(value?.label as string);
+		setDossierInputHasError(false);
 	};
 
 	const handleSubmit = (e: any) => {
@@ -142,15 +143,11 @@ export const OpenButton = () => {
 				<form className="d-flex align-items-center" onSubmit={handleSubmit}>
 					<DossierInput
 						placeholder="Enter dossier number"
-						name="dossier"
 						searchResult={results}
 						onSelectDossier={handleTextFieldChange}
 						onSearchTrigger={value => {
 							setDossierId(value);
 							checkValidity(value);
-						}}
-						onChange={value => {
-							if (!!value) setDossierInputHasError(false);
 						}}
 						noResultMsg={noResultsMsgTemplate()}
 						error={dossierInputHasError}
@@ -220,7 +217,7 @@ export const NoResults = () => {
 
 export const FirstUsage = (args: DossierInputProps) => {
 	const [value, setValue] = useState<any>(false);
-	
+
 	return (
 		<DossierInput
 			searchResult={[]}

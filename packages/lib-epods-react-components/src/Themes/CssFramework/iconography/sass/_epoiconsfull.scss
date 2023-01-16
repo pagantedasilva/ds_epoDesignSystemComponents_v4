@@ -26,6 +26,11 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
+
+.icon-special_characters:before {
+	content: "\edcf";
+}
+
 .icon-dashboard {
 	&:before {
 		content: $icon-dashboard;
