@@ -126,9 +126,9 @@ function ViewLocal(props: IDummyProps) {
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
 			<div
 				className={css({ display: 'flex' })}
-				onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
 			>
-				<div className={css(cssApplicationNumberContainer(theme))}>
+				<div className={css(cssApplicationNumberContainer(theme))}
+					onClick={() => { writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG); console.log('copied'); }}>
 					{isPhaseDisplayed && (
 						<Tooltip content={phaseTooltip} placement="top">
 							<button
@@ -164,23 +164,25 @@ function ViewLocal(props: IDummyProps) {
 				<span ref={ref}></span>
 				{contextMenu}
 			</div>
-			{dossierNumber && (
-				<Tooltip content="Click to copy the dossier number" placement="bottom">
-					<div className={css({ display: 'flex', position: 'relative' })}>
-						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
-						<button
-							className={css(applicationNumberDossierNumber(theme))}
-							onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
-							data-epo="epo-dossier-number"
-							onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
-							{...restDossierNumberProps}
-						>
-							{dossierNumber}
-						</button>
-					</div>
-				</Tooltip>
-			)}
-		</div>
+			{
+				dossierNumber && (
+					<Tooltip content="Click to copy the dossier number" placement="bottom">
+						<div className={css({ display: 'flex', position: 'relative' })}>
+							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
+							<button
+								className={css(applicationNumberDossierNumber(theme))}
+								onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
+								data-epo="epo-dossier-number"
+								onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
+								{...restDossierNumberProps}
+							>
+								{dossierNumber}
+							</button>
+						</div>
+					</Tooltip>
+				)
+			}
+		</div >
 	);
 }
 
