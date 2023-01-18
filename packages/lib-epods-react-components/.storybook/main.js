@@ -72,7 +72,6 @@ module.exports = {
 		'../src/Components/Toolbar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Toaster/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Timeline/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Priority-container/**/*.stories.@(tsx|mdx)',

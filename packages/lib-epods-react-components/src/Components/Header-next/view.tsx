@@ -8,7 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
-import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
+// import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -213,7 +213,7 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 	);
 };
 
-export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => {
+export const View = (props: IDummyProps) => {
 	const {
 		epoLogo,
 		epoLogoSrcPath,
@@ -484,7 +484,7 @@ export const View = (props: IDummyProps, appSwitcherProps: AppSwitcherProps) => 
 				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
 				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
-				{activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />}
+				{/* {activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />} */}
 			</DrawerContainer>
 		</Container>
 	);

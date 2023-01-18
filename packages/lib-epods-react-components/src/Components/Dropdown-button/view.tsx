@@ -34,6 +34,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		closeOnScroll,
 		ignoreBoundary,
 		onClose,
+		isCustomSizeList = false,
 		...rest
 	} = props;
 
@@ -141,6 +142,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							multiselect={multiselect}
 							items={items}
 							styleListContainer={styleListContainer}
+							isCustom={isCustomSizeList}
 							onItemSelect={(item: any) => {
 								item.event.stopPropagation();
 
