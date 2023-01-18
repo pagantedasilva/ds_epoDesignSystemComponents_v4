@@ -12,6 +12,7 @@ import {
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
+import * as meta from '../../meta-data.json';
 
 function ViewLocal(props: IDummyProps) {
 	const {
@@ -123,17 +124,17 @@ function ViewLocal(props: IDummyProps) {
 	const labelApplicationNumber = `${limitedAppNumber}`;
 
 	return (
-		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
+		<div data-epo={`epo-application-number-${meta.version}`} className={css({ display: 'inline-flex', flexDirection: 'column' })}>
 			<div
 				className={css({ display: 'flex' })}
 			>
 				<div className={css(cssApplicationNumberContainer(theme))}
-					onClick={() => { writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG); console.log('copied'); }}>
+					onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}>
 					{isPhaseDisplayed && (
 						<Tooltip content={phaseTooltip} placement="top">
 							<button
 								className={phaseCssRules}
-								data-epo="epo-phase-application-number"
+								data-epo={`epo-phase-application-number-${meta.version}`}
 								{...restPhaseProps}
 							>
 								{codePhase}
@@ -144,7 +145,7 @@ function ViewLocal(props: IDummyProps) {
 						<button
 							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
 							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
-							data-epo="epo-code-application-number"
+							data-epo={`"epo-code-application-number-${meta.version}`}
 						>
 							{labelApplicationNumber}
 						</button>
@@ -153,7 +154,7 @@ function ViewLocal(props: IDummyProps) {
 						<Tooltip content="Procedural language" placement="top">
 							<button
 								className={css(applicationLanguageStyle(procedureCode, theme))}
-								data-epo="epo-language-application-number"
+								data-epo={`epo-language-application-number-${meta.version}`}
 								{...restLanguageProps}
 							>
 								{language}
@@ -172,7 +173,7 @@ function ViewLocal(props: IDummyProps) {
 							<button
 								className={css(applicationNumberDossierNumber(theme))}
 								onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
-								data-epo="epo-dossier-number"
+								data-epo={`epo-dossier-number-${meta.version}`}
 								onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
 								{...restDossierNumberProps}
 							>
