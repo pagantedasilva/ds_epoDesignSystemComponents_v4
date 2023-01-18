@@ -59,7 +59,8 @@
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
 		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
+		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
+		"tsc": "tsc"
 	},
 	"eslintConfig": {
 		"extends": "react-app"
