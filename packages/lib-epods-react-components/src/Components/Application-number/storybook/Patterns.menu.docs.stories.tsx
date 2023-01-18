@@ -189,26 +189,6 @@ export const DisplayDossierNumber = () => {
 	);
 };
 
-/* const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean; $disabled: boolean }) => {
-	return {
-		color: $disabled ? 'var(--epods--color-grey-600)' : 'var(--epods--color-grey-950)',
-		marginLeft: '4px',
-		marginRight: '4px',
-		backgroundColor: $isHighlighted && !$disabled ? 'var(--epods--color-blue-50)' : 'none',
-		borderRadius: $disabled ? 0 : 'var(--epods--border-radius)',
-		border: 'var(--epods--border-width) solid transparent',
-		borderBottom: $disabled
-			? 'var(--epods--border-width) solid var(--epods--color-grey-600)'
-			: 'var(--epods--border-width) solid var(--epods--color-grey-0)',
-		':hover': {
-			border: $disabled
-				? 'var(--epods--border-width) solid transparent'
-				: '1px solid var(--epods--color-grey-950)',
-			backgroundColor: 'transparent',
-		},
-	};
-}; */
-
 const SampleMenu = props => {
 	const [css] = useStyletron();
 

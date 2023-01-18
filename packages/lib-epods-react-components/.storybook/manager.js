@@ -1,6 +1,6 @@
 import { addons } from '@storybook/addons';
 import EpoTheme from './epoTheme';
-//import './manager-head.css';
+
 //* SERVE
 import '../lib/CSS/sizing.min.css'; // root
 import '../lib/CSS/color-palette.min.css'; // root
@@ -25,15 +25,6 @@ addons.setConfig({
 	isToolshown: true,
 	selectedPanel: undefined,
 	initialActive: 'sidebar',
-	//showToolbar: true,
-	// toolbar: {
-	// 	title: { hidden: false },
-	// 	zoom: { hidden: false },
-	// 	eject: { hidden: false },
-	// 	copy: { hidden: false },
-	// 	fullscreen: { hidden: false },
-	// },
 	showRoots: true,
 	theme: EpoTheme,
-	//theme: themes.,
 });

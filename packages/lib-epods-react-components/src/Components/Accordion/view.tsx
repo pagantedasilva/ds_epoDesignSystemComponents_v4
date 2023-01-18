@@ -42,28 +42,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			const newPosition = 0;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
-			console.log("ARROW_DOWN", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 		if (e.keyCode === END) {
 			e.preventDefault();
 			const newPosition = _children?.length - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
-			console.log("ARROW_UP", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 		if (e.keyCode === ARROW_UP) {
 			e.preventDefault();
 			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
-			console.log("ARROW_UP", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 		if (e.keyCode === ARROW_DOWN) {
 			e.preventDefault();
 			const newPosition = (+dataKey + 1) % _children?.length;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
-			console.log("ARROW_DOWN", newPosition, focussableElements, parent.querySelector(focussableElements));
 		}
 	}
 
@@ -94,19 +90,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<Accordion {...rest} ref={myRef} accordion={accordion}
-				overrides={{
-					/* Root: {
-						props: ({ children }: any) => {
-							return {
-								children: <FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-panel']"}>{children}</FocusManager>
-							}
-						}
-					} */
-				}}>
-				{/* <FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-panel']"}> */}
+			<Accordion {...rest} ref={myRef} accordion={accordion} >
 				{getItems()}
-				{/* </FocusManager> */}
 			</Accordion>
 		</div>
 	);

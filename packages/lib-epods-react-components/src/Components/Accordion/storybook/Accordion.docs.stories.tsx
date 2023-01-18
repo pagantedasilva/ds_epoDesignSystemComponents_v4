@@ -11,7 +11,6 @@ import { Panel as ViewPanel } from 'baseui/accordion';
 export default {
 	title: 'Experimental/Accordion/Demo',
 	component: Accordion,
-	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
 		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
 	},

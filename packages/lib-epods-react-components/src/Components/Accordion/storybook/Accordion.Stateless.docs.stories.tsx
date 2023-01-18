@@ -11,7 +11,6 @@ import { Panel as ViewPanel } from 'baseui/accordion';
 export default {
 	title: 'Experimental/Accordion/Stateless',
 	component: StatelessAccordion,
-	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
 		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
 	},
@@ -43,10 +42,8 @@ export const Stateless = ({ accordion, onChange, ...args }: any) => {
 						if (index > -1) { // only splice array when item is found
 							_exp.splice(index, 1); // 2nd parameter means remove one item only
 						}
-						console.log(_exp, expanded);
 						setExpanded(_exp);
 					} else {
-						console.log([..._expanded, ...expanded], expanded);
 						setExpanded([..._expanded, ...expanded]);
 					}
 				}}
