@@ -107,4 +107,6 @@ describe('Role-Indicator component', () => {
 		expect(codeLetters).toHaveStyle('color: var(--epods--color-text-inverted);');
 		expect(codeLetters).toHaveStyle('background-color: var(--epods--color-bg-avatar);');
 	});
+
+	//QA role-indicator w no letters
 });
