@@ -84,7 +84,7 @@ interface SelectionParams {
 
 interface ColumnResizeEndParams {
 	element: HTMLElement;
-	column: Column.ColumnProps;
+	column: Column;
 	delta: number;
 }
 

@@ -1,15 +1,8 @@
 import { Feedback as BaseFeedback } from '../index';
 import React, { FC } from 'react';
 
-import { ISmartCustomProps } from '../types';
+import { ISmartCustomProps, KIND } from '../types';
 
-export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	warning: 'warning';
-	negative: 'negative';
-	phantom: 'phantom';
-}
 export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * The number of milliseconds to wait before automatically dismissing a notification. This behavior is disabled when the value is set to 0.

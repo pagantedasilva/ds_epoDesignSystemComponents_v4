@@ -75,7 +75,7 @@ interface RowToggleParams {
 
 interface ColumnResizeEndParams {
 	element: HTMLElement;
-	column: Column.ColumnProps;
+	column: Column;
 	delta: number;
 }
 

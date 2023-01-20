@@ -1,5 +1,5 @@
 import React from "react";
-import { ButtonGroup } from "../..";
+import { ButtonGroup } from "../../../Button-group";
 import { Button } from "../../../Button";
 import { Checkbox } from "../../../Checkbox";
 import { Toggle } from "../../../Toggle";
@@ -39,7 +39,7 @@ export const ButtonGroupOverrides = () => {
                     <p className="mt-0"><Checkbox size="mini" labelPlacement="right" checked={root} onChange={() => setRoot(!root)} >Root</Checkbox></p>
                 </div>
                 <span className="hr mx-n-m" />
-                <Toggle size="mini" labelPlacement="right" checked={showCode} onChange={() => setShowCode(!showCode)} >Show code</Toggle>
+                <Toggle labelPlacement="right" checked={showCode} onChange={() => setShowCode(!showCode)} >Show code</Toggle>
                 <span className="hr mx-n-m" />
                 <Link href="https://v9.baseweb.design/guides/understanding-overrides/" target="_blank">More about overrides</Link>
             </div>

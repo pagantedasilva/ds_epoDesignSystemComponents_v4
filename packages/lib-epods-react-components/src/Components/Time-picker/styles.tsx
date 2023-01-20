@@ -99,8 +99,17 @@ export const inputSizesStyle = (props: any) => {
 	};
 };
 
-
-
+export const inputPresetMultiStyle = (props: any) => {
+	let hideInput = {};
+	if (props.preset === 'multi' || props.preset === 'multi-tags') {
+		hideInput = {
+			height: '0px',
+			width: '0px',
+			position: 'absolute',
+		};
+	}
+	return hideInput;
+};
 
 export const defaultPaddingContainerStyles = {
 	minHeight: 'calc(var(--epods--dropdown-height-default) - 2px)',
@@ -200,4 +209,156 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			fontFamily: 'inherit',
 		},
 	};
+};
+
+/**
+ * TAGS OVERRIDES
+ */
+
+export const tagOverrideDropdown = (props: any) => {
+	const tagBorderColor = (disabled: boolean) => {
+		if (props.readOnly) {
+			return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');
+		}
+		if (disabled) {
+			return borderColor('var(--epods--dropdown-multi-tag-disabled-border-color)');
+		}
+		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
+	};
+
+	const _fontSize =
+		props.size === 'compact'
+			? 'var(--epods--tag-compact-font-size)'
+			: props.size === 'large'
+				? 'var(--epods--tag-default-font-size)'
+				: props.size === 'mini'
+					? 'var(--epods--tag-compact-font-size)'
+					: 'var(--epods--tag-default-font-size)';
+
+	const _height =
+		props.size === 'compact'
+			? 'var(--epods--tag-compact-height)'
+			: props.size === 'large'
+				? 'var(--epods--tag-default-height)'
+				: props.size === 'mini'
+					? 'var(--epods--tag-compact-height)'
+					: 'var(--epods--tag-default-height)';
+
+	return {
+		props: {
+			overrides: {
+				Root: {
+					props: {
+						tabIndex: -1,
+						role: 'presentation',
+						"aria-label": "tag",
+						"data-epo": "epo-dropdown-tag-override"
+					},
+					style: ({ $theme, $disabled }: any) => {
+						return {
+							paddingRight: $disabled ? '8px' : '0',
+							paddingLeft: '8px',
+							paddingTop: props.size === 'mini' || props.size === 'compact' ? '0' : '1px',
+							paddingBottom: props.size === 'mini' || props.size === 'compact' ? '0' : '1px',
+							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
+							...borderWidth('1px'),
+							...tagBorderColor($disabled),
+							color: props.readOnly
+								? 'var(--epods--color-text-tag)'
+								: $disabled
+									? 'var(--epods--color-text-tag-disabled)'
+									: 'var(--epods--color-text-tag)',
+							backgroundColor: props.readOnly
+								? 'var(--epods--color-bg-tag-indigo)'
+								: $disabled
+									? 'var(--epods--color-bg-tag-disabled)'
+									: 'var(--epods--color-bg-tag-indigo)',
+							display: props.preset == 'multi' ? 'none' : 'inherit',
+							marginTop: '0',
+							marginBottom: '0',
+							marginLeft: '0',
+							':focus': {
+								//boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
+								...focusRing
+							},
+							height: _height,
+						};
+					},
+				},
+				Action: {
+					props: {
+						tabIndex: 0,
+						role: "button",
+						onKeyPress: (e: any) => { e.stopPropagation(); e.target.click(); },
+						"aria-hidden": "false",
+						"aria-label": "Remove"
+					},
+					style: ({ $theme, $disabled }: any) => {
+						return {
+							display: $disabled ? 'none' : 'inherit',
+							borderBottomLeftRadius: '0',
+							borderBottomRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 1px)',
+							borderTopRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 1px)',
+							borderTopLeftRadius: '0',
+							paddingRight: '8px',
+							paddingLeft: '3px',
+							marginLeft: '2px',
+							color: 'var(--epods--color-text-tag)',
+							':hover': {
+								backgroundColor: props.readOnly
+									? 'inherit'
+									: 'var(--epods--color-bg-tag-indigo-hover)',
+							},
+							':active': {
+								backgroundColor: props.readOnly
+									? 'inherit'
+									: 'var(--epods--color-bg-tag-indigo-active)',
+							},
+							':selected': {
+								backgroundColor: props.readOnly
+									? 'inherit'
+									: 'var(--epods--color-bg-tag-indigo-active)',
+							},
+							':focus': {
+								backgroundColor: props.readOnly
+									? 'inherit'
+									: 'var(--epods--color-bg-tag-indigo-active)',
+								...focusRing
+							},
+							height: _height,
+						};
+					},
+				},
+				Text: {
+					style: {
+						fontFamily: 'var(--epods--font-base)',
+						lineHeight: props.size === 'mini' || props.size === 'compact' ? 'var(--epods--tag-compact-line-height)' : 'var(--epods--tag-default-line-height)',
+						fontSize: _fontSize,
+					},
+				},
+				ActionIcon: {
+					component: () => (
+						<MIcon
+							icon="close"
+							size={props.size === 'mini' ? '15px' : props.size === 'compact' ? '16px' : 'small'}
+							color="var(--epods--color-text-primary)"
+						/>
+					),
+				},
+			},
+		},
+	};
+};
+
+// dropdownInputBadge
+export const valueContainerInputBadge = (_props: IDummyProps) => {
+	if (_props.badge) {
+		return {
+			display: 'flex',
+			justifyContent: _props.multi ? 'space-between' : 'flex-end',
+			flexDirection: 'row-reverse',
+		};
+	} else {
+		return {};
+	}
 };
