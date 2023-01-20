@@ -76,13 +76,13 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 
 			return <></>;
 		},
-		FirstPageLink: () => <></>,
-		PrevPageLink: () => <></>,
-		PageLinks: () => <></>,
-		NextPageLink: () => <></>,
-		LastPageLink: () => <></>,
-		RowsPerPageDropdown: () => <></>,
-		JumpToPageInput: () => <></>,
+		FirstPageLink: undefined,
+		PrevPageLink: undefined,
+		PageLinks: undefined,
+		NextPageLink: undefined,
+		LastPageLink: undefined,
+		RowsPerPageDropdown: undefined,
+		JumpToPageInput: undefined
 	};
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;

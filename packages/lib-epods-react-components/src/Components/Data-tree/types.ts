@@ -1,4 +1,5 @@
-import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator/types';
+import { PaginatorTemplate } from '../Paginator/types';
+import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
 
 import { Column } from '../Column';
 import TreeNode from 'primereact/treenode';
@@ -322,7 +323,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when a column is resized.
 	 */
-	onColumnResizeEnd?(e: ColumnResizeEndParams): void;
+	onColumnResizeEnd? : any;
 	/**
 	 * Callback to invoke when a column is reordered.
 	 */
@@ -388,7 +389,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: PaginatorTemplateOptions;
+	paginatorTemplate?: PrimePaginatorTemplate;
 	/**
 	 * Index of the first row to be displayed.
 	 */
