@@ -1,4 +1,5 @@
-import { PaginatorTemplate } from '../Paginator/types';
+import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator/types';
+
 import { Column } from '../Column';
 import TreeNode from 'primereact/treenode';
 
@@ -387,7 +388,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: PaginatorTemplate;
+	paginatorTemplate?: PaginatorTemplateOptions;
 	/**
 	 * Index of the first row to be displayed.
 	 */
