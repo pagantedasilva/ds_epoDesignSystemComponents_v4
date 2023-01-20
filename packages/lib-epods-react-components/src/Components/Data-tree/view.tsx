@@ -4,7 +4,7 @@ import { TreeTable } from 'primereact/treetable';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
-export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View = (props: IDummyProps) => {
 	const {
 		rootref,
 		testId = 'epo-data-tree',
@@ -40,4 +40,4 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			></TreeTable>
 		</div>
 	);
-});
+};
