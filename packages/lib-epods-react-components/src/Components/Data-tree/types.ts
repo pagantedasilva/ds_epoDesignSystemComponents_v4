@@ -1,6 +1,5 @@
-import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
-import { Column } from '../Column';
 import { PaginatorTemplate } from '../Paginator/types';
+import { Column } from '../Column';
 import TreeNode from 'primereact/treenode';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
@@ -31,8 +30,6 @@ type FilterMatchModeType =
 type GlobalFilterType = string | undefined | null;
 
 type SelectionKeys = string | SelectionKeysType | undefined | null;
-
-type FilterModeType = 'lenient' | 'strict';
 
 interface SelectionKeysType {
 	[key: string]: boolean;
@@ -84,7 +81,7 @@ interface SelectionParams {
 
 interface ColumnResizeEndParams {
 	element: HTMLElement;
-	column: Column.ColumnProps;
+	column: Column;
 	delta: number;
 }
 
@@ -94,6 +91,8 @@ interface ColReorderParams {
 	dropIndex: number;
 	columns: React.ReactElement;
 }
+
+export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -358,7 +357,7 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
@@ -373,7 +372,7 @@ export interface ISmartOwnProps {
 	rootProps?: any;
 }
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+// export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
@@ -388,7 +387,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: PrimePaginatorTemplate;
+	paginatorTemplate?: PaginatorTemplate;
 	/**
 	 * Index of the first row to be displayed.
 	 */

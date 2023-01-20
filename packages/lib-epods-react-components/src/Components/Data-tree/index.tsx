@@ -13,7 +13,6 @@ export type DataTreeProps = Omit<ISmartProps, 'css'>;
 
 export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 	const {
-		forwardedRef,
 		value,
 		rowsPerPage = 5,
 		alwaysShowPaginator,
