@@ -3,7 +3,7 @@ import { DragAndDrop, DragAndDropProps } from '..';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
-    title: 'Experimental/DragAndDrop',
+    title: 'Experimental/DragAndDropNew',
     component: DragAndDrop,
     argTypes: {
         'aria-label': { table: { disable: true } },
@@ -28,14 +28,8 @@ export default {
     },
 };
 
-export const VerticalList = (args: DragAndDropProps) => {
+export const DndKitLists = (args: DragAndDropProps) => {
     return (
         <DragAndDrop {...args} />
-    );
-};
-
-export const HorizontalList = (args: DragAndDropProps) => {
-    return (
-        <DragAndDrop direction="horizontal" {...args} />
     );
 };

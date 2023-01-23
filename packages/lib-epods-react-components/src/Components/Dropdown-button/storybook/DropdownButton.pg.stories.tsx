@@ -32,6 +32,10 @@ export default {
 			table: { category: 'Control' },
 			control: { type: 'boolean' }
 		},
+		isCustomSizeList: {
+			table: { category: 'Control' },
+			control: { type: 'boolean' }
+		},
 		shape: { table: { category: 'Layout and content' } },
 		buttongroupShape: { table: { category: 'Layout and content' } },
 		items: { table: { category: 'Content', disable: true } },
@@ -95,6 +99,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		popoverPlacement,
 		closeOnScroll,
 		ignoreBoundary,
+		isCustomSizeList,
 		size = 'default',
 		exampleItems = 'iconItems',
 		...args
@@ -190,6 +195,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				size={size}
 				popoverPlacement={popoverPlacement}
 				ignoreBoundary={ignoreBoundary}
+				isCustomSizeList={isCustomSizeList}
 				disabled={disabled}
 				closeOnScroll={closeOnScroll}
 				theme={theme}

@@ -274,40 +274,10 @@ export const Base = ({ children = 50, ...args }: any) => {
 						<td></td>
 						<td></td>
 					</tr>
-					<tr><td colspan="3"><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
+					<tr><td colspan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
 					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
 					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
 					{[ /*
-					<tr><td colspan="3"><strong>group: 'Shortcut category title'</strong></td></tr>
-					<tr align="left"><td>This is a shortcut with a long title</td><td>shift+A</td><td></td></tr>
-					<tr align="left"><td>Shortcut title</td><td>shift+B</td><td></td></tr>
-					<tr align="left"><td>This shortcut can’t be deactivated by the user</td><td>shift+C</td><td></td></tr>
-					<tr align="left"><td>This shortcut can’t be changed by the user</td><td>shift+D</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 1'</td><td>meta+1</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 2'</td><td>meta+2</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 3'</td><td>meta+3</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 4'</td><td>meta+4</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 5'</td><td>meta+5</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 6'</td><td>meta+6</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 7'</td><td>meta+7</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 8'</td><td>meta+8</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 9'</td><td>meta+9</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 12'</td><td>meta+C</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 10'</td><td>meta+A</td><td></td></tr>
-					<tr align="left"><td>group: 'Miscellaneous'<br />
-						name: 'Shortcut title 11'</td><td>meta+B</td><td></td></tr>
-					*/ ]}
 				</tbody>
 			</table>
 			<AlertCurrentTime />

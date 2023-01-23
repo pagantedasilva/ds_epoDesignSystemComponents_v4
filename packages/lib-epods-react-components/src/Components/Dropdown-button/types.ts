@@ -130,6 +130,10 @@ export interface ISharedOwnProps {
 	 * Callback called when any close event happens
 	 */
 	onClose?: () => void;
+	/**
+	 * Allows custom styles for the child List component
+	 */
+	isCustomSizeList?: boolean;
 }
 
 // External libraries props shared between smart and dummy

@@ -71,7 +71,7 @@ interface RowReorderParams {
 }
 export interface ISmartState {}
 
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	stripped?: boolean;
 	bordered?: boolean;
@@ -497,7 +497,7 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+// Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {

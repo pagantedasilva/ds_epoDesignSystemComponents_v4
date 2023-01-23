@@ -1,7 +1,6 @@
 import { PaginatorTemplate } from '../Paginator/types';
 import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
 
-import { Column } from '../Column';
 import TreeNode from 'primereact/treenode';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
@@ -81,12 +80,6 @@ interface SelectionParams {
 	value: SelectionKeysType;
 }
 
-interface ColumnResizeEndParams {
-	element: HTMLElement;
-	column: Column;
-	delta: number;
-}
-
 interface ColReorderParams {
 	originalEvent: React.DragEvent<HTMLElement>;
 	dragIndex: number;
@@ -96,7 +89,7 @@ interface ColReorderParams {
 
 export interface ISmartState {}
 
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	stripped?: boolean;
 	bordered?: boolean;
@@ -357,7 +350,7 @@ export interface ISharedExternalProps {
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
-// // Smart Component types
+// Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -380,7 +373,7 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+// Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {
@@ -421,7 +414,7 @@ export interface IDummyOwnProps {
 	currentPageReportTemplate?: string;
 }
 
-// // Types for event handlings
+// Types for event handlings
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }
