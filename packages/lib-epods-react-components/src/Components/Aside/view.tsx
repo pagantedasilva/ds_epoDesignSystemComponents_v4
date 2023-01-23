@@ -26,7 +26,7 @@ export const Aside: React.FC<IDummyProps> = ({
   bodyStyle,
   onPinModeChanged,
   onSizeChanged,
-  defaultSizeIndex=0,
+  defaultSizeIndex = 0,
   children,
   ...rest
 }) => {
@@ -35,7 +35,7 @@ export const Aside: React.FC<IDummyProps> = ({
   const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
   const [isPinned, setIsPinned] = React.useState(initialPinState(pinMode));
 
-  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 &&  defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
+  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 && defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
 
   const [width, setWidth] = React.useState(defaultSizeValue);
 
@@ -59,11 +59,16 @@ export const Aside: React.FC<IDummyProps> = ({
     height: '100%',
   };
 
+  const sizesButtonSpace = {
+    paddingLeft: '7px',
+    paddingRight: '7px',
+  }
+
   const parentClassName = isPinned
     ? css(asideContainerHeight)
     : css({ position: 'relative', width: '0', ...asideContainerHeight });
 
-  const contentShadow =!isOpen ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none';
+  const contentShadow = !isOpen ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none';
 
   const overShadow = () => {
     return isPinned ? 'none' : contentShadow;
@@ -88,8 +93,8 @@ export const Aside: React.FC<IDummyProps> = ({
             width: isOpen
               ? 'auto'
               : containerSizes && Array.isArray(containerSizes)
-              ? containerSizes[width]
-              : defaultWidths[width],
+                ? containerSizes[width]
+                : defaultWidths[width],
             position: 'relative',
             overflow: 'visible',
             borderTopColor: 'var(--epods--color-bluegrey-100)',
@@ -119,11 +124,12 @@ export const Aside: React.FC<IDummyProps> = ({
                 {isContainerSizeMode && (
                   <>
                     <Button
+                      className={css(sizesButtonSpace)}
                       theme="toggle"
                       shape="first"
                       isSelected={width == 0}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                        setWidth(0); 
+                        setWidth(0);
                         onSizeChanged && onSizeChanged(event);
                       }}
                     >
@@ -131,11 +137,11 @@ export const Aside: React.FC<IDummyProps> = ({
                     </Button>
                     <Button
                       theme="toggle"
-                      className={css({ marginLeft: '-1px' })}
+                      className={css(sizesButtonSpace)}
                       shape="square"
                       isSelected={width == 1}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                        setWidth(1); 
+                        setWidth(1);
                         onSizeChanged && onSizeChanged(event);
                       }}
                     >
@@ -143,7 +149,7 @@ export const Aside: React.FC<IDummyProps> = ({
                     </Button>
                     <Button
                       theme="toggle"
-                      className={css({ marginLeft: '-1px' })}
+                      className={css(sizesButtonSpace)}
                       shape="last"
                       isSelected={width == 2}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -192,6 +198,6 @@ export const Aside: React.FC<IDummyProps> = ({
           </>
         )}
       </div>
-    </div>
+    </div >
   );
 };

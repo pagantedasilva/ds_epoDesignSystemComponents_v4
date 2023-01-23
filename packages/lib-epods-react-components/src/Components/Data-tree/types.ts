@@ -1,6 +1,6 @@
-import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
-import { Column } from '../Column';
 import { PaginatorTemplate } from '../Paginator/types';
+import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
+
 import TreeNode from 'primereact/treenode';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
@@ -31,8 +31,6 @@ type FilterMatchModeType =
 type GlobalFilterType = string | undefined | null;
 
 type SelectionKeys = string | SelectionKeysType | undefined | null;
-
-type FilterModeType = 'lenient' | 'strict';
 
 interface SelectionKeysType {
 	[key: string]: boolean;
@@ -82,12 +80,6 @@ interface SelectionParams {
 	value: SelectionKeysType;
 }
 
-interface ColumnResizeEndParams {
-	element: HTMLElement;
-	column: Column;
-	delta: number;
-}
-
 interface ColReorderParams {
 	originalEvent: React.DragEvent<HTMLElement>;
 	dragIndex: number;
@@ -95,7 +87,9 @@ interface ColReorderParams {
 	columns: React.ReactElement;
 }
 
-// // Dummy and Smart shared props
+export interface ISmartState {}
+
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	stripped?: boolean;
 	bordered?: boolean;
@@ -322,7 +316,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when a column is resized.
 	 */
-	onColumnResizeEnd?(e: ColumnResizeEndParams): void;
+	onColumnResizeEnd? : any;
 	/**
 	 * Callback to invoke when a column is reordered.
 	 */
@@ -356,9 +350,9 @@ export interface ISharedExternalProps {
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
-// // Smart Component types
+// Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
@@ -373,13 +367,13 @@ export interface ISmartOwnProps {
 	rootProps?: any;
 }
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+// export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+// Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {
@@ -420,7 +414,7 @@ export interface IDummyOwnProps {
 	currentPageReportTemplate?: string;
 }
 
-// // Types for event handlings
+// Types for event handlings
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

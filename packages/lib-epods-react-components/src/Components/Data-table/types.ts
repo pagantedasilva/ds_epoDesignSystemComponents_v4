@@ -1,17 +1,6 @@
-import { Column } from '../Column';
 import { PaginatorTemplate } from '../Paginator/types';
 
-type PaginatorPositionType = 'top' | 'bottom' | 'both';
-
-type SortModeType = 'single' | 'multiple';
-
 type SortOrderType = 1 | 0 | -1 | undefined | null;
-
-type EmptyMessageType = React.ReactNode | ((frozen: boolean) => React.ReactNode);
-
-type SelectionModeType = 'single' | 'multiple' | 'checkbox' | 'radiobutton';
-
-type ColumnResizeModeType = 'fit' | 'expand';
 
 type FilterMatchModeType =
 	| 'startsWith'
@@ -26,13 +15,8 @@ type FilterMatchModeType =
 	| 'gte'
 	| 'custom';
 
-type GlobalFilterType = string | undefined | null;
 
 type MultiSortMetaType = SortMeta[] | undefined | null;
-
-type CompareSelectionByType = 'deepEquals' | 'equals';
-
-type StateStorageType = 'session' | 'local' | 'custom';
 
 interface SortMeta {
 	field: string;
@@ -48,45 +32,14 @@ interface FilterMeta {
 	[key: string]: FilterMetaData;
 }
 
-interface ExpandedRows {
-	[key: string]: boolean;
-}
-
-interface EditingRows {
-	[key: string]: boolean;
-}
-
-interface ShowElementParams {
-	data: any;
-}
-
 interface EventParams {
 	originalEvent: React.SyntheticEvent;
-}
-
-interface PageParams {
-	first: number;
-	rows: number;
-}
-
-interface RowToggleParams {
-	data: any[];
-}
-
-interface ColumnResizeEndParams {
-	element: HTMLElement;
-	column: Column;
-	delta: number;
 }
 
 interface SortParams {
 	sortField: string;
 	sortOrder: SortOrderType;
 	multiSortMeta: MultiSortMetaType;
-}
-
-interface FilterParams {
-	filters: FilterMeta;
 }
 
 interface RowEventParams extends EventParams {
@@ -97,31 +50,10 @@ interface RowClickEventParams extends Omit<RowEventParams, 'originalEvent'> {
 	originalEvent: React.MouseEvent<HTMLElement>;
 }
 
-interface CellClickEventParams {
-	originalEvent: React.MouseEvent<HTMLElement>;
-	value: any;
-	field: string;
-	rowData: any;
-	rowIndex: number;
-	cellIndex: number;
-	selected: boolean;
-}
-
-interface RowEditSaveParams extends RowEventParams {
-	valid: boolean;
-}
-
 interface SelectParams {
 	originalEvent: React.SyntheticEvent;
 	data: any;
 	type: string;
-}
-
-interface UnselectParams extends SelectParams {}
-
-interface ExportFunctionParams {
-	data: any;
-	field: string;
 }
 
 interface ColReorderParams {
@@ -139,7 +71,7 @@ interface RowReorderParams {
 }
 export interface ISmartState {}
 
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	stripped?: boolean;
 	bordered?: boolean;
@@ -565,7 +497,7 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+// Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {
