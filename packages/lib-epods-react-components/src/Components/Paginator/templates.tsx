@@ -217,8 +217,13 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 	);
 };
 
+type TItem = {
+	label: number,
+	id: number,
+};
+
 const CurrentPageReportWithSearch = (props: any) => {
-	let items = [];
+	let items: TItem[] = [];
 	const totalPages = Math.ceil(props.totalRecords / props.rows);
 
 	for (let i = 1; i < totalPages + 1; i++) {

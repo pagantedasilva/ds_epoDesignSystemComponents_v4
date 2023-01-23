@@ -30,6 +30,7 @@
 		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:build-storybook-docs": "lerna run build-storybook-docs --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:ts": "lerna run tsc --scope=@epo/epods-react-components --stream",
 		"build-storybook": "build-storybook --scope=@epo/epods-react-components --stream",
 		"app-demo:start": "lerna  run start --scope=app-ds-demo --stream",
 		"app-demo:gulp": "lerna  run gulp --scope=app-ds-demo --stream",
@@ -129,7 +130,6 @@
 		"@types/lodash": "4.14.172",
 		"all": "0.0.0",
 		"react-use-uuid": "2.0.1",
-		"react-beautiful-dnd": "^13.1.1",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"
 	},

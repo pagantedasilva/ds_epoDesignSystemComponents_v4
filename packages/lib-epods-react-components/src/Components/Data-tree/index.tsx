@@ -13,7 +13,6 @@ export type DataTreeProps = Omit<ISmartProps, 'css'>;
 
 export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 	const {
-		forwardedRef,
 		value,
 		rowsPerPage = 5,
 		alwaysShowPaginator,
@@ -77,20 +76,20 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 
 			return <></>;
 		},
-		FirstPageLink: () => <></>,
-		PrevPageLink: () => <></>,
-		PageLinks: () => <></>,
-		NextPageLink: () => <></>,
-		LastPageLink: () => <></>,
-		RowsPerPageDropdown: () => <></>,
-		JumpToPageInput: () => <></>,
+		FirstPageLink: undefined,
+		PrevPageLink: undefined,
+		PageLinks: undefined,
+		NextPageLink: undefined,
+		LastPageLink: undefined,
+		RowsPerPageDropdown: undefined,
+		JumpToPageInput: undefined
 	};
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
 	const showPaginator = alwaysShowPaginator || customRows < totalFilteredRecords;
 
 	return (
-		<div {...props.rootProps}>
+		<div>
 			<View
 				rootref={ref}
 				paginatorTemplate={paginator ? ItemsLabel : undefined}
