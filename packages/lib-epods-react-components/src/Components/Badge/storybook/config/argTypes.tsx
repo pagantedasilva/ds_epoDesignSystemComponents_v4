@@ -26,7 +26,7 @@ export const argTypes = {
 		table: { category: 'Theme and layout' },
 		control: {
 			type: 'select',
-			options: ['default', 'compact', 'large'],
+			options: ['default', 'compact'],
 		},
 		defaultValue: 'default',
 	},
