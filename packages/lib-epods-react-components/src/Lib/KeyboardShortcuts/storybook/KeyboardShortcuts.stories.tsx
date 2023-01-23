@@ -1,10 +1,11 @@
 // import '../../../wdyr';
 import { styled } from 'baseui';
 import React from 'react';
+import { useStyletron } from 'styletron-react';
+import { StyleObject } from 'styletron-react';
 import { TButton } from '../../../Components/Button';
 import { Button } from '../../../Components';
 import { MIcon } from '../../../Components/Icon';
-import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
@@ -178,16 +179,16 @@ function AlertCurrentTime() {
 	return null;
 }
 
-function AlertColleagueTimezone() { // currently not used
-	useKeyboardShortcut({
-		id: 'xxx',
-		handler: () => {
-			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
-		},
-	});
+// function AlertColleagueTimezone() { // currently not used
+// 	useKeyboardShortcut({
+// 		id: 'xxx',
+// 		handler: () => {
+// 			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
+// 		},
+// 	});
 
-	return null;
-}
+// 	return null;
+// }
 
 function ShortcutPressed() { // currently static defined and not working properly. TODO: accept any id and display pressed shortcut
 	useKeyboardShortcut({
@@ -225,6 +226,16 @@ function currentShortcut(shortcutId2) { // TODO: make it work
 */
 
 export const Base = ({ children = 50, ...args }: any) => {
+    const [css] = useStyletron();
+
+    const trStyles = {
+        textAlign: "left",
+    } as StyleObject;
+
+    const tdStyles = {
+        width: "285px",
+    } as StyleObject;
+
 	return (
 		<div style={{ width: '90vw', height: '90vh' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
@@ -238,7 +249,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
 						placement: 'bottomLeft',
 					}}
-					onClick={() => { alert('Button not functional - used for autofocus only'); openShortcutManager() }}
+					onClick={() => { alert('Button not functional - used for autofocus only') }}
 				>Shortcuts manager
 				</TButton>
 			</div>
@@ -246,38 +257,38 @@ export const Base = ({ children = 50, ...args }: any) => {
 
 			<table vertical-align="left">
 				<thead>
-					<tr align="left">
-						<th width="285px">Function</th>
+					<tr className={css(trStyles)}>
+						<th className={css(tdStyles)}>Function</th>
 						<th>Shortcut</th>
 						<th>Comment</th>
 					</tr>
 				</thead>
 				<tbody>
-					<tr><td colspan="3"><strong>Defined via shortcuts.ts</strong></td></tr>
-					<tr align="left">
+					<tr><td colSpan={3}><strong>Defined via shortcuts.ts</strong></td></tr>
+					<tr className={css(trStyles)}>
 						<td>Open/Close shortcuts manager</td>
 						<td>Ctrl + h</td>
 						<td>Functional</td>
 					</tr>
-					<tr align="left">
+					<tr className={css(trStyles)}>
 						<td>Toggle Spotlight</td>
 						<td>Ctrl + SPACE</td>
 						<td>Not functional - opens blocking overlay</td>
 					</tr>
-					<tr align="left">
+					<tr className={css(trStyles)}>
 						<td>Enable/Disable voice commands</td>
 						<td>Ctrl + Shift + 6</td>
 						<td>Not functional - displays an alert.</td>
 					</tr>
-					<tr align="left">
+					<tr data-align="left">
 						<td>&nbsp;</td>
 						<td></td>
 						<td></td>
 					</tr>
-					<tr><td colspan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
-					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
-					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
-					{[ /*
+					<tr><td colSpan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
+					<tr className={css(trStyles)}><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
+					<tr className={css(trStyles)}><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
+				
 				</tbody>
 			</table>
 			<AlertCurrentTime />
@@ -288,98 +299,98 @@ export const Base = ({ children = 50, ...args }: any) => {
 };
 Base.decorators = [withProvider];
 
-const WidgetBase = styled('div', {
-	background: '#fdfdfd',
-	border: '1px solid #ddd',
-	borderRadius: '4px',
-	padding: '10px',
-	':focus-within': focusRing,
-});
+// const WidgetBase = styled('div', {
+// 	background: '#fdfdfd',
+// 	border: '1px solid #ddd',
+// 	borderRadius: '4px',
+// 	padding: '10px',
+// 	':focus-within': focusRing,
+// });
 
-export const Widget: React.FC<React.ComponentProps<'div'> & {
-	id: number;
-	title: string;
-}> & any = ({ id, title, children, ...rest }) => {
-	const ref = React.useRef<HTMLDivElement>();
-	const [isCollapsed, setIsCollapsed] = React.useState(false);
+// export const Widget: React.FC<React.ComponentProps<'div'> & {
+// 	id: number;
+// 	title: string;
+// }> & any = ({ id, title, children, ...rest }) => {
+// 	const ref = React.useRef<HTMLDivElement>();
+// 	const [isCollapsed, setIsCollapsed] = React.useState(false);
 
-	const { keys: keysCollapse } = useKeyboardShortcut({
-		id: 'widget-collapse',
-		focusedScope: ref,
-		handler: () => {
-			setIsCollapsed(true);
-		},
-	});
-	const { keys: keysExpand } = useKeyboardShortcut({
-		id: 'widget-expand',
-		focusedScope: ref,
-		handler: () => {
-			setIsCollapsed(false);
-		},
-	});
+// 	const { keys: keysCollapse } = useKeyboardShortcut({
+// 		id: 'widget-collapse',
+// 		focusedScope: ref,
+// 		handler: () => {
+// 			setIsCollapsed(true);
+// 		},
+// 	});
+// 	const { keys: keysExpand } = useKeyboardShortcut({
+// 		id: 'widget-expand',
+// 		focusedScope: ref,
+// 		handler: () => {
+// 			setIsCollapsed(false);
+// 		},
+// 	});
 
-	const { keys: keysFocus } = useKeyboardShortcut({
-		id: `W${id}`,
-		handler: () => {
-			ref.current?.focus();
-		},
-	});
+// 	const { keys: keysFocus } = useKeyboardShortcut({
+// 		id: `W${id}`,
+// 		handler: () => {
+// 			ref.current?.focus();
+// 		},
+// 	});
 
-	return (
-		<div {...rest}>
-			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
-				<div className="d-flex align-items-center mb-s">
-					<h2 className="h4">
-						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
-						<p>To use the available shortcuts, this area must have focus.</p>
-					</h2>
+// 	return (
+// 		<div {...rest}>
+// 			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
+// 				<div className="d-flex align-items-center mb-s">
+// 					<h2 className="h4">
+// 						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
+// 						<p>To use the available shortcuts, this area must have focus.</p>
+// 					</h2>
 
-					<div className="ml-auto">
-						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom" autoFocus>
-							<MIcon
-								aria-hidden="true"
-								size="1em"
-								icon={isCollapsed ? 'unfold_more' : 'unfold_less'}
-								className="mr-xs"
-							/>
-							{isCollapsed ? <>Expand ({keysExpand})</> : <>Collapse ({keysCollapse})</>}
-						</Button>
-					</div>
-				</div>
+// 					<div className="ml-auto">
+// 						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom" autoFocus>
+// 							<MIcon
+// 								aria-hidden="true"
+// 								size="1em"
+// 								icon={isCollapsed ? 'unfold_more' : 'unfold_less'}
+// 								className="mr-xs"
+// 							/>
+// 							{isCollapsed ? <>Expand ({keysExpand})</> : <>Collapse ({keysCollapse})</>}
+// 						</Button>
+// 					</div>
+// 				</div>
 
-				{isCollapsed ? null : children}
-			</WidgetBase>
-		</div>
-	);
-};
-Widget.decorators = [withProvider];
+// 				{isCollapsed ? null : children}
+// 			</WidgetBase>
+// 		</div>
+// 	);
+// };
+// Widget.decorators = [withProvider];
 
-export const MFE = () => {
+// export const MFE = () => {
 
-	const root = useKeyboardShortcut({
-		id: 'root',
-		handler: () => {
-			alert('root shortcut');
-		},
-	});
-	return (
-		<button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button> // TODO: check where this button is or should appear
-	);
-};
-MFE.decorators = [
-	Story => (
-		<KeyboardShortcutsProvider
-			allShortcuts={[
-				{
-					id: 'root',
-					name: `Root`,
-					initialKeys: 'fn+shift+x',
-				},
-			]}
-			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // TODO: if not available error message or alert required - should work somehow
-		>
-			<pre>decorator</pre>
-			<Story />
-		</KeyboardShortcutsProvider>
-	),
-];
+// 	const root = useKeyboardShortcut({
+// 		id: 'root',
+// 		handler: () => {
+// 			alert('root shortcut');
+// 		},
+// 	});
+// 	return (
+// 		<button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button> // TODO: check where this button is or should appear
+// 	);
+// };
+// MFE.decorators = [
+// 	Story => (
+// 		<KeyboardShortcutsProvider
+// 			allShortcuts={[
+// 				{
+// 					id: 'root',
+// 					name: `Root`,
+// 					initialKeys: 'fn+shift+x',
+// 				},
+// 			]}
+// 			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // TODO: if not available error message or alert required - should work somehow
+// 		>
+// 			<pre>decorator</pre>
+// 			<Story />
+// 		</KeyboardShortcutsProvider>
+// 	),
+// ];
