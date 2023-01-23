@@ -277,7 +277,6 @@ export const Base = ({ children = 50, ...args }: any) => {
 					<tr><td colspan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
 					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
 					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
-					{[ /*
 				</tbody>
 			</table>
 			<AlertCurrentTime />
