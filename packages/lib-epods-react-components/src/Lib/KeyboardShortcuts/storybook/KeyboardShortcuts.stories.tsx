@@ -1,4 +1,3 @@
-// import '../../../wdyr';
 import { styled } from 'baseui';
 import React from 'react';
 import { useStyletron } from 'styletron-react';
@@ -18,7 +17,7 @@ export default {
 		layout: 'fullscreen',
 		docs: {
 			source: {
-				// type: 'code' // It shows all code of story not only the badge definition
+				type: 'code'
 			},
 			description: {
 				component: '',
@@ -179,18 +178,7 @@ function AlertCurrentTime() {
 	return null;
 }
 
-// function AlertColleagueTimezone() { // currently not used
-// 	useKeyboardShortcut({
-// 		id: 'xxx',
-// 		handler: () => {
-// 			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
-// 		},
-// 	});
-
-// 	return null;
-// }
-
-function ShortcutPressed() { // currently static defined and not working properly. TODO: accept any id and display pressed shortcut
+function ShortcutPressed() {
 	useKeyboardShortcut({
 		id: 'C1',
 		handler: () => {
@@ -211,19 +199,6 @@ function StartVoiceRecognition() {
 
 	return null;
 }
-
-/*
-function currentShortcut(shortcutId2) { // TODO: make it work
-	 const { currentkeys } = useKeyboardShortcut({
-		id: shortcutId2,
-		 handler: () => alert('Hi user')
-	});
-
-	return (
-		'currentkeys'
-	)
-}
-*/
 
 export const Base = ({ children = 50, ...args }: any) => {
     const [css] = useStyletron();
@@ -280,7 +255,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 						<td>Ctrl + Shift + 6</td>
 						<td>Not functional - displays an alert.</td>
 					</tr>
-					<tr data-align="left">
+					<tr className={css(trStyles)}>
 						<td>&nbsp;</td>
 						<td></td>
 						<td></td>
@@ -298,99 +273,3 @@ export const Base = ({ children = 50, ...args }: any) => {
 	);
 };
 Base.decorators = [withProvider];
-
-// const WidgetBase = styled('div', {
-// 	background: '#fdfdfd',
-// 	border: '1px solid #ddd',
-// 	borderRadius: '4px',
-// 	padding: '10px',
-// 	':focus-within': focusRing,
-// });
-
-// export const Widget: React.FC<React.ComponentProps<'div'> & {
-// 	id: number;
-// 	title: string;
-// }> & any = ({ id, title, children, ...rest }) => {
-// 	const ref = React.useRef<HTMLDivElement>();
-// 	const [isCollapsed, setIsCollapsed] = React.useState(false);
-
-// 	const { keys: keysCollapse } = useKeyboardShortcut({
-// 		id: 'widget-collapse',
-// 		focusedScope: ref,
-// 		handler: () => {
-// 			setIsCollapsed(true);
-// 		},
-// 	});
-// 	const { keys: keysExpand } = useKeyboardShortcut({
-// 		id: 'widget-expand',
-// 		focusedScope: ref,
-// 		handler: () => {
-// 			setIsCollapsed(false);
-// 		},
-// 	});
-
-// 	const { keys: keysFocus } = useKeyboardShortcut({
-// 		id: `W${id}`,
-// 		handler: () => {
-// 			ref.current?.focus();
-// 		},
-// 	});
-
-// 	return (
-// 		<div {...rest}>
-// 			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
-// 				<div className="d-flex align-items-center mb-s">
-// 					<h2 className="h4">
-// 						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
-// 						<p>To use the available shortcuts, this area must have focus.</p>
-// 					</h2>
-
-// 					<div className="ml-auto">
-// 						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom" autoFocus>
-// 							<MIcon
-// 								aria-hidden="true"
-// 								size="1em"
-// 								icon={isCollapsed ? 'unfold_more' : 'unfold_less'}
-// 								className="mr-xs"
-// 							/>
-// 							{isCollapsed ? <>Expand ({keysExpand})</> : <>Collapse ({keysCollapse})</>}
-// 						</Button>
-// 					</div>
-// 				</div>
-
-// 				{isCollapsed ? null : children}
-// 			</WidgetBase>
-// 		</div>
-// 	);
-// };
-// Widget.decorators = [withProvider];
-
-// export const MFE = () => {
-
-// 	const root = useKeyboardShortcut({
-// 		id: 'root',
-// 		handler: () => {
-// 			alert('root shortcut');
-// 		},
-// 	});
-// 	return (
-// 		<button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button> // TODO: check where this button is or should appear
-// 	);
-// };
-// MFE.decorators = [
-// 	Story => (
-// 		<KeyboardShortcutsProvider
-// 			allShortcuts={[
-// 				{
-// 					id: 'root',
-// 					name: `Root`,
-// 					initialKeys: 'fn+shift+x',
-// 				},
-// 			]}
-// 			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // TODO: if not available error message or alert required - should work somehow
-// 		>
-// 			<pre>decorator</pre>
-// 			<Story />
-// 		</KeyboardShortcutsProvider>
-// 	),
-// ];
