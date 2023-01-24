@@ -1,5 +1,5 @@
 {
-	"extends": "../../tsconfig.json",
+	//"extends": "../../tsconfig.json",
 	"compilerOptions": {
 		"rootDir": "src",
 		"declaration": true,
@@ -29,5 +29,5 @@
 	},
 	"include": ["src/**/*"],
 	// "include": ["."],
-	"exclude": ["node_modules", ".storybook", "storybook-static", "src/Components/**/**/*.stories.tsx", "**/*.spec.ts", "src/Pages", "src/Lib/FocusManager"]
+	"exclude": ["node_modules", ".storybook", "storybook-static", "src/Components/**/**/*.stories.tsx", "**/*.spec.ts", "src/Pages", "src/Lib"]
 }
