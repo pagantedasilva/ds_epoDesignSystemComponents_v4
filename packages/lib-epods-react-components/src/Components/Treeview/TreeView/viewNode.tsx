@@ -69,7 +69,7 @@ export const Node = (props: NodeProps) => {
 				from: lastUserSelect,
 				to: element.id,
 				lastInteractedWith: element.id,
-			}).filter(id => !disabledIds.has(id));
+			}).filter((id: any) => !disabledIds.has(id));
 			ids = propagateSelect ? propagatedIds(data, ids, disabledIds) : ids;
 			dispatch({
 				type: treeTypes.exclusiveChangeSelectMany,
