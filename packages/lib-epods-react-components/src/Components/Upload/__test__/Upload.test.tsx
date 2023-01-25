@@ -56,7 +56,25 @@ describe('Upload component', () => {
 		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
 	});
 
-	xtest('upload list Delete All button is pressed', () => {
+	test('test chooselabel', () => {
+		render(<FileUpload chooseLabel='custom-label' name="defaultUpload" accept="image/*" url="./upload.php" />);
+		expect(screen.getByText('custom-label')).toBeInTheDocument();
+	})
+
+	test('mode basic', () => {
+		const { getByTestId } = render(<FileUpload
+			name="defaultUpload"
+			accept="image/*"
+			url="./upload.php"
+			multiple={false}
+			date-testid="epo-upload"
+			mode="basic" />);
+
+		expect(getByTestId('epo-upload')).toHaveAttribute('mode', 'basic');
+
+	})
+
+	test('upload list Delete All button is pressed', () => {
 		const onTemplateClear = jest.fn();
 
 		const UploadWithTheme = wrappedWithTheme(

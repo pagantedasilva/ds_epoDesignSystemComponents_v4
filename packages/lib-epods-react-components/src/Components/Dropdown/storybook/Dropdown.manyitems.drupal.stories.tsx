@@ -21,6 +21,7 @@ export default {
 	title: 'Drupal/Forms/Dropdown/WithManyItems',
 	component: Dropdown,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -19,6 +19,7 @@ export default {
 		story: "prod"
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -41,7 +42,7 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 				skipOnMount={true}
 				refreshRate={args.refreshInterval}
 				onChange={(data: any, width: any) => {
-					if (width < 160) {
+					/* if (width < 160) {
 						setonlyAvatar(undefined)
 						setonlyAvatar(true)
 					} else if (width < 500) {
@@ -49,13 +50,13 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 						setSignal(width)
 					} else {
 						setonlyAvatar(false)
-					}
+					} */
 					//setResizeSignal(data)
 				}}
 				className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
-				<RoleIndicator {...args} name={name} onlyAvatar={onlyAvatar} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} name={name} onlyAvatar={onlyAvatar} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} name={name} onlyAvatar={onlyAvatar} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
+				<RoleIndicator {...args} name={name}  className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
 			</Container>
 			<Button className="ml-s" theme="secondary" onClick={(e) => { setSignal(e) }} >Send signal</Button>
 		</>

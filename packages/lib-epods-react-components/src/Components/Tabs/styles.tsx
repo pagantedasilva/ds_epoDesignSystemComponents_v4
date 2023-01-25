@@ -113,12 +113,12 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 };
 
 export const IconContainerF = (props: any, pos: string) => {
-	return styled('div', ({ $theme }: any) => {
-		const posX = pos === 'left' ? { left: 0 } : { right: 0 };
-		const posY = props.reverse ? { bottom: 0 } : { top: 0 };
+	return styled('div', () => {
+		const posX = pos === 'left' ? { left: '0' } : { right: '0' };
+		const posY = props.reverse ? { bottom: '0' } : { top: '0' };
 		return {
 			...{
-				position: $theme?.tab?.icon?.position || 'absolute',
+				position: 'absolute',
 				width: '40px',
 				height:
 					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
@@ -137,7 +137,7 @@ export const iconContainerButton = {
 	backgroundColor: 'transparent',
 	display: 'block',
 	cursor: 'pointer',
-	borderWidth: 0,
+	borderWidth: '0',
 	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
 	paddingLeft: '4px',

@@ -61,15 +61,15 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		StartEnhancer: {
 			style: () => {
 				return !props.iconAfter && !props.children && !props.text
-					? { marginRight: '0' }
-					: { marginRight: _iconMargin };
+					? { marginRight: '0', color: 'inherit' }
+					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
 				return !props.iconBefore && !props.children && !props.text
-					? { marginLeft: '0' }
-					: { marginLeft: _iconMargin };
+					? { marginLeft: '0', color: 'inherit' }
+					: { marginLeft: _iconMargin, color: 'inherit' };
 			},
 		},
 		LoadingSpinner: {

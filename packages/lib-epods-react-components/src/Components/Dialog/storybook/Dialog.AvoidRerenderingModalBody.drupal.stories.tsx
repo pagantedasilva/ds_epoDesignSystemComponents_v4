@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -10,6 +10,7 @@ export default {
     title: 'Drupal/Overlays/Dialog/AvoidRerenderingModal',
     component: Dialog,
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

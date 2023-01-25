@@ -66,7 +66,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					<Tab
 						key={index}
 						title={item.title}
-						overrides={customTabOverrides(item, size)}
+						disabled={item.disabled}
+						overrides={customTabOverrides(item, size, props.headerColor)}
 						artwork={item.icon ? item.icon : null}
 					>
 						{item.content}
@@ -106,7 +107,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				)}
 			<Tabs
 				activeKey={activeKey}
-				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
+				onChange={({ activeKey, ...restparams }: { activeKey: React.Key }) => {
+					setActiveKey(activeKey);
+				}}
 				orientation={orientation}
 				fill={fill}
 				activateOnFocus={activateOnFocus}

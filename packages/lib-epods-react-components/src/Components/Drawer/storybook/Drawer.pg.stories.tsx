@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Drawer, IPropTypes } from './DrawerDoc';
+import { Drawer, DrawerProps } from '..';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -65,6 +65,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -93,7 +94,7 @@ export const PlaygroundLite = ({
 	subtitle = 'Subtitle',
 	showBackdrop = true,
 	...args
-}: IPropTypes) => {
+}: DrawerProps) => {
 	const [openDrawer1, setOpenDrawer1] = useState(false);
 	const [openDrawer2, setOpenDrawer2] = useState(true);
 	const [openDrawer3, setOpenDrawer3] = useState(false);

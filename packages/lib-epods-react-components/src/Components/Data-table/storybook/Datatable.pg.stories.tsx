@@ -147,6 +147,7 @@ export default {
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			source: {
 				type: 'code',

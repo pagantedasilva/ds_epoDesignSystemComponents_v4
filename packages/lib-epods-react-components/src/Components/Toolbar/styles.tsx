@@ -15,6 +15,6 @@ export const toolbarChildStyle = (size: string) => {
                     : size === 'large'
                         ? 'var(--epods--toolbar-large-child-margin)'
                         : 'var(--epods--toolbar-default-child-margin)',
-        marginBottom: '8px',
+        // marginBottom: '8px',
     };
 };

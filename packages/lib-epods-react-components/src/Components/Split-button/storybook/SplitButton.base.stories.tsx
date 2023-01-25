@@ -1,0 +1,74 @@
+import React from 'react';
+
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { SplitButton } from '..';
+
+export default {
+	title: 'Basics/SplitButton',
+	component: SplitButton,
+	argTypes: {},
+	parameters: {
+		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
+				</div>
+			),
+		},
+	},
+};
+
+const _items = [
+	{ id: "001-id", label: 'Send', icon: 'send' },
+	{ id: "002-id", label: 'Preview', icon: false },
+	{ id: "003-id", label: 'Save', icon: false },
+]
+
+export const Basic = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton label={label} items={items} />
+	</div>;
+};
+
+export const SizeMini = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton size="mini" label={label} items={items} />
+	</div>;
+};
+
+export const LabelFromOptions = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton labelFromOptions label={label} items={items} />
+	</div>;
+};
+
+export const ToogleActionButton = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton toogleActionButton label={label} items={items} />
+	</div>;
+};
+
+export const ThemeTertiary = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton theme="tertiary" label={label} items={items} />
+	</div>;
+};
+

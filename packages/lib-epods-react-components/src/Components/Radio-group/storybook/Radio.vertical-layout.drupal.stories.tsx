@@ -12,6 +12,7 @@ export default {
 	title: 'Drupal/Forms/Radio-group/VerticalLayout',
 	component: Radio,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -42,7 +42,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				'data-testid': 'tag-close-button',
 				'aria-hidden': undefined,
 				role: 'button',
-				tabIndex: 0
+				tabIndex: -1
 			},
 		},
 		ActionIcon: {
@@ -53,6 +53,10 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 						aria-label="Remove"
 						disabled={props.disabled}
 						tabIndex={0}
+						onClick={(e: any) => {
+							e.stopPropagation();
+							props.onActionClick && props.onActionClick(e)
+						}}
 						overrides={{
 							BaseButton: {
 								style: {

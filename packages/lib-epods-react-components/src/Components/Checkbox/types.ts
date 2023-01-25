@@ -8,7 +8,7 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 // Custom props shared between smart and dummy
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export type TSize = 'large' | 'default' | 'compact' | 'mini';
 export interface ISharedOwnProps {
 	/**
 	 * Defines custom icon to replace the check box
@@ -25,11 +25,11 @@ export interface ISharedOwnProps {
 	/**
 	 * Sizes of the checkbox
 	 */
-	size?: TSize;
+	size?: 'large' | 'default' | 'compact' | 'mini' | string;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = CheckboxProps;
+type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
 
 export type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &

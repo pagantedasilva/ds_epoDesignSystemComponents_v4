@@ -11,6 +11,7 @@ export default {
 	title: 'Drupal/Navigation/SideBar/SpecialOptions',
 	component: Sidebar,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

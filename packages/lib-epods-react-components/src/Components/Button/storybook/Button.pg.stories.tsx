@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -48,6 +48,7 @@ export default {
 		className: { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -64,7 +65,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children = 'Button', ...args }: IPropTypes) => (
+export const PlaygroundLite = ({ children = 'Button', ...args }: ButtonProps) => (
 	<div className="p-m">
 		<Button {...args}>{children}</Button>
 	</div>

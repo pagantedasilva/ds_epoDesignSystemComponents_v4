@@ -23,6 +23,7 @@ export default {
 		contextMenu: { table: { category: 'Layout' } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		actions: {},
 		docs: {
 			source: {},

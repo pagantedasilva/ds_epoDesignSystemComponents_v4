@@ -3,7 +3,8 @@ import { render, fireEvent, getByRole, getByText, cleanup, screen } from '@testi
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
-import { DefaultDisabled, SliderRange } from '../storybook/Slider.stories';
+import { CircleModeDisabled } from '../storybook/Behaviours.Disabled.docs.stories';
+import { Range } from '../storybook/Behaviours.Range.docs.stories';
 
 const DefaultSliderChange = (props: any) => {
 	const [value, setValue] = React.useState([15]);
@@ -45,14 +46,14 @@ describe('Slider component', () => {
 
 	test('is rendered and disabled', () => {
 		const SliderDisabledWithTheme = wrappedWithTheme(
-			<DefaultDisabled data-testid="epo-slider-disabled" disabled />,
+			<CircleModeDisabled data-testid="epo-slider-disabled" disabled />,
 		);
 		const { getByTestId } = render(<SliderDisabledWithTheme />);
 		expect(getByTestId('epo-slider-disabled')).toMatchSnapshot();
 	});
 
 	test('is rendered with range', () => {
-		const SliderRangeWithTheme = wrappedWithTheme(<SliderRange data-testid="epo-slider-range" />);
+		const SliderRangeWithTheme = wrappedWithTheme(<Range data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderRangeWithTheme />);
 		const sliderRange = getByTestId('epo-slider-range');
 

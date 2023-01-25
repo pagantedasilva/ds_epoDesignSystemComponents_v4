@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -11,6 +11,7 @@ export default {
 	title: 'Drupal/Forms/Dropdown/StartEnhancerStatus',
 	component: Dropdown,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

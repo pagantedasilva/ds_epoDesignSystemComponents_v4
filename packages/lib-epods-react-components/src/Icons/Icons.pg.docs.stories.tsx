@@ -8,7 +8,7 @@ import { Verified } from './Verified'
 import { data } from './Data';
 import { playgroundStyles } from '../Utilities/utils/Storybook/Customs';
 export default {
-	title: 'Drupal/Iconography/Icons',
+	title: 'Basics/Iconography/Icons',
 	component: Verified,
 	parameters: {
 		docs: {

@@ -4,7 +4,7 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
+//import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
 
 export default {
 	title: 'Drupal/Navigation/Aside',
@@ -17,6 +17,7 @@ export default {
 		bodyStyle: { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			/* source: {
 				type: 'code',
@@ -57,7 +58,13 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 						onPinModeChanged={() => console.log('pin changed....')}
 						defaultSizeIndex={-1}
 					>
-						<Example />
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+							et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+							aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+							cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+							culpa qui officia deserunt mollit anim id est laborum.
+						</p>
 					</Aside>
 				</div>
 				<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>

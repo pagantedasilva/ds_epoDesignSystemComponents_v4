@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button, IPropTypes } from './ButtonDoc';
+import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
@@ -14,6 +14,7 @@ export default {
 	component: Button,
 
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

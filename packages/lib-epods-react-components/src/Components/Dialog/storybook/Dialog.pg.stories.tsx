@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -43,6 +43,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -55,7 +56,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layout, kind, hideHeader, headerEllipsis, icon }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layout, kind, hideHeader, headerEllipsis, icon }: DialogProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>

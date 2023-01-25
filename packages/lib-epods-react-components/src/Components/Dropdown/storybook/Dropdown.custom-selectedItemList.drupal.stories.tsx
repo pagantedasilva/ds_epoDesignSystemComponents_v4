@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown } from './DropdownDoc';
+import { Dropdown } from '..';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
@@ -9,6 +9,7 @@ export default {
     title: 'Drupal/Forms/Dropdown/CustomSelectedItemList',
     component: Dropdown,
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

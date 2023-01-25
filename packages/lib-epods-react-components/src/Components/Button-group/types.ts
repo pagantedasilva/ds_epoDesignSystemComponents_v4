@@ -33,6 +33,7 @@ export interface ISharedOwnProps {
 	 */
 	disableKeyboardSupport?: boolean;
 	initialState?: { selected: number | number[] };
+	orientation?: 'vertical' | 'horizontal'
 }
 
 // External libraries props shared between smart and dummy
