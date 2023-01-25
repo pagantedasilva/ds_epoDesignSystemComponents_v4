@@ -11,6 +11,7 @@ export default {
 	component: Aside,
 	argTypes: {
 		defaultIsOpen: { table: { category: 'Theme and layout' }, defaultValue: true },
+		pinable: { table: { category: 'Theme and layout' }, defaultValue: true },
 		pinMode: { table: { category: 'Theme and layout' }, defaultValue: false },
 		closeable: { table: { category: 'Theme and layout' }, defaultValue: false },
 		headerStyle: { table: { disable: true } },
@@ -50,9 +51,10 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 					<Aside
 						defaultIsOpen={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
-						pinMode={{default: false}}
+						pinMode={{ default: true }}
 						containerSizes={['500px', '800px', '1200px']}
 						closeable
+						pinable={false}
 						onSizeChanged={() => console.log('size changed....')}
 						onPinModeChanged={() => console.log('pin changed....')}
 						defaultSizeIndex={-1}

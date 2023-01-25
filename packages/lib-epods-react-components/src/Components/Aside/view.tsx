@@ -27,13 +27,14 @@ export const Aside: React.FC<IDummyProps> = ({
   onPinModeChanged,
   onSizeChanged,
   defaultSizeIndex = 0,
+  pinable = true,
   children,
   ...rest
 }) => {
   const [css] = useStyletron();
   const { className, ...restWithoutClassName } = rest;
   const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
-  const [isPinned, setIsPinned] = React.useState(initialPinState(pinMode));
+  const [isPinned, setIsPinned] = React.useState(!pinable || initialPinState(pinMode));
 
   const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 && defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
 
@@ -163,7 +164,7 @@ export const Aside: React.FC<IDummyProps> = ({
                 )}
               </div>
               <div className={css({ display: 'flex', alignItems: 'center' })}>
-                {pinMode && (
+                {pinable && (
                   <Button
                     theme="toggle-phantom"
                     isSelected={isPinned}

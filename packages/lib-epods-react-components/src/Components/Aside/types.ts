@@ -19,6 +19,10 @@ interface ISharedOwnProps {
    */
   containerSizes?: string[];
   /**
+   * Display pin button
+   */
+  pinable?: boolean;
+  /**
    * Display pin mode and it has a default value as object
    */
   pinMode?: TPinMode;
@@ -37,8 +41,7 @@ interface ISharedOwnProps {
   /**
    * Callback for close event
    */
-  onClose?: 
-  (event:  {
+  onClose?: (event:  {
     isOpen: boolean & (React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>)}) => void
    /**
    * Callback for pin mode change event
