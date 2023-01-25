@@ -144,8 +144,8 @@ export const propagateSelectChange = (data: any, ids: any, selectedIds: any, dis
 };
 
 export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
-	const range = []; //let
-	const max_loop = Object.keys(data).length; //let
+	const range: any = [];
+	const max_loop = Object.keys(data).length;
 	let count = 0;
 	let currentId = from;
 	range.push(from);

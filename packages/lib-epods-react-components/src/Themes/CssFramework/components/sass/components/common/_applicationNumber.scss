@@ -1,4 +1,5 @@
-[data-epo='epo-application-number'] {
+[data-epo='epo-application-number-#{$version}'],
+:root ::part(epo-application-number-#{$version}) {
 	--epods--application-number-height: 36px;
 	--epods--application-number-font-size: var(--epods--font-size-h5);
 	--epods--application-number-line-height: var(--epods--line-height-h5);
