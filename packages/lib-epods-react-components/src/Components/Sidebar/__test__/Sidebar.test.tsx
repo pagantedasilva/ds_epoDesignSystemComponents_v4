@@ -1,10 +1,9 @@
 /* eslint-disable no-script-url */
 import React from 'react';
-import { render, screen, cleanup, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, waitFor, fireEvent, prettyDOM } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Sidebar, SidebarItem, SidebarGroup } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import userEvent from '@testing-library/user-event';
 
 describe('Sidebar with no children', () => {
 	afterEach(cleanup);
@@ -90,8 +89,8 @@ describe('Sidebar component with default settings', () => {
 
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		userEvent.click(screen.getByText('Expand'));
-		await waitFor(()=>expect(container.querySelector('.icon-collapse_area')).toBeInTheDocument())
+		fireEvent.click(screen.getByText('Expand'));
+		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument()
 	});
 
 	// test first item has button tag and others have a(link)
@@ -107,9 +106,14 @@ describe('Sidebar component with default settings', () => {
 	});
 });
 
+
 describe('Sidebar with Overlay style', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
+
+	//this can be found at packages\lib-epods-react-components\src\Components\Sidebar\view.tsx, line 151 and 268
+	//although, ideally, it should be done responsively
+	const sidebarExpandedWidth = '380px';
 
 	const SidebarOverlay = wrappedWithTheme(
 		<div>
@@ -132,46 +136,55 @@ describe('Sidebar with Overlay style', () => {
 			</div>
 		</div>,
 	);
+
 	test('render sidebar overlay', () => {
 		const { container } = render(<SidebarOverlay />);
-
+		
 		expect(screen.getByText('Button item')).toBeInTheDocument();
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
 	});
-
-	xtest('should expand when hover menu items', () => {
+	
+	test('should expand when hover menu items', () => {
 		const { container } = render(<SidebarOverlay />);
-
+		
 		expect(screen.getByText('Button item')).toBeInTheDocument();
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		userEvent.hover(screen.getByLabelText('Actions'));
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:380px');
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('box-shadow:var(--epods--box-shadow-fifth-right)');
+
+		fireEvent.mouseEnter(screen.getByLabelText('Actions'));
+		
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
 	});
 
-	xtest('should pin sidebar and icon-expand should change when expand button is clicked', () => {
+	//ADD SCENARIO: should collapse on mouseLeave sidebar menu items
+
+	test('should expand sidebar and icon-expand should change when expand button is clicked', () => {
 		const { container } = render(<SidebarOverlay />);
 
 		expect(screen.getByText('Button item')).toBeInTheDocument();
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
+
 		const buttons = screen.getAllByRole('button');
 		const expandButton = buttons[buttons.length - 1]; //verified it is this reference by console.log(buttons)
-		userEvent.click(expandButton);
+		fireEvent.click(expandButton);
+
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
 		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:380px');
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).not.toHaveStyle('box-shadow:var(--epods--box-shadow-fifth-right)');
 	});
+	
+	//ADD SCENARIO: should keep expanded if button expand is clicked and mouseLeave
 });
 
-describe('Sidebar with style variations', () => {
+
+describe('Sidebar with layout, prop & style variations', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
+	//LAYOUT bottomGroup items «««««««««««««««««««««««««««««««««««««««««««««««««««««
 	const SidebarBottomGroup = wrappedWithTheme(
 		<div>
 			<div>
@@ -194,6 +207,9 @@ describe('Sidebar with style variations', () => {
 			</div>
 		</div>,
 	);
+
+	const sidebarExpandedWidth = '380px';
+	
 	test('with sidebar items on bottomGroup', () => {
 		const { container } = render(<SidebarBottomGroup />);
 
@@ -202,6 +218,57 @@ describe('Sidebar with style variations', () => {
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 		expect(screen.getByLabelText('Actions').parentElement).toHaveStyle('margin-top: auto'); //to verify that it is actually at the bottom
 	});
+
+	// PROP defaultIsCollapsed «««««««««««««««««««««««««««««««««««««««««««««««««««««
+	const SidebarDefaultIsCollapsed = wrappedWithTheme(
+		<div>
+			<div>
+				<Sidebar data-testid="epo-sidebar" defaultIsCollapsed>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" as="button" data-testid="button-item">
+							Menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" isactive="true">
+							Medium menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" data-testid="alink-item">
+							This is a long menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance">
+							This is a very very long menu item, This is a very very long menu item
+						</SidebarItem>
+					</SidebarGroup>
+				</Sidebar>
+			</div>
+			<div className={'p-m'}>
+				<p>
+				Paragraph text.
+				</p>
+			</div>
+		</div>,
+	);
+	
+	test('with defaultIsCollapsed, should have width auto by default', () => {
+		const { container } = render(<SidebarDefaultIsCollapsed />);
+	
+		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
+		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
+	});
+	
+	test('with defaultIsCollapsed, should have fixed width when clicked expand and icon should change', () => {
+		const { container } = render(<SidebarDefaultIsCollapsed />);
+	
+		// expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: 'auto' })
+		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
+	
+		fireEvent.click(screen.getByText('Expand'));
+	
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
+		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
+	});
+	
+	//SIZES ««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««
 	
 	//QA not rendering with the right styles. Needs review from dev-team
 	//size("mini","compact","default","large")
@@ -418,61 +485,7 @@ describe('Sidebar with style variations', () => {
 		expect(alinkItem).toHaveStyle('padding-right: ' + compact.paddingRight);
 		expect(alinkItem).toHaveStyle('padding-left: ' + compact.paddingLeft); */
 	});
-// });
 
-// describe('Sidebar with prop variations', () => {
-// 	afterEach(cleanup);
-// 	expect.extend(toHaveNoViolations);
-// 	//w defaultIsCollapsed prop
-	const SidebarDefaultIsCollapsed = wrappedWithTheme(
-		<div>
-			<div>
-				<Sidebar data-testid="epo-sidebar" defaultIsCollapsed>
-					<SidebarGroup aria-label="Actions">
-						<SidebarItem icon="account_balance" as="button" data-testid="button-item">
-							Menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" isactive="true">
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" data-testid="alink-item">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance">
-							This is a very very long menu item, This is a very very long menu item
-						</SidebarItem>
-					</SidebarGroup>
-				</Sidebar>
-			</div>
-			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
-			</div>
-		</div>,
-	);
-
-	test('with defaultIsCollapsed, should have width auto by default', () => {
-		const { container } = render(<SidebarDefaultIsCollapsed />);
-
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
-		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-	});
-
-	xtest('with defaultIsCollapsed, should have fixed width when clicked expand', () => {
-		const { container } = render(<SidebarDefaultIsCollapsed />);
-
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
-		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		userEvent.click(screen.getByText('Expand'));
-		expect(screen.getByText('Menu item')).toBeInTheDocument();
-		expect(screen.getByText('Medium menu item')).toBeInTheDocument();
-		expect(screen.getByText('This is a long menu item')).toBeInTheDocument();
-		expect(screen.getByText('This is a very very long menu item, This is a very very long menu item')).toBeInTheDocument();
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width: 380px');
-		expect(container.querySelector('.icon-collapse_area')).toBeInTheDocument();
-	});
-	
 	// fixable, collapseButtonPlacement ("top","bottom"), hideCollapseButton, event onIsCollapsedChange (mock jest.fn)
 
 	// QA test has tooltip

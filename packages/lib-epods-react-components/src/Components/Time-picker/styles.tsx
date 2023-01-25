@@ -351,7 +351,8 @@ export const tagOverrideDropdown = (props: any) => {
 };
 
 // dropdownInputBadge
-export const valueContainerInputBadge = (_props: IDummyProps) => {
+// REVIEW: Should be IDummyProps (no prop 'multi') see line below
+export const valueContainerInputBadge = (_props: any) => { 
 	if (_props.badge) {
 		return {
 			display: 'flex',

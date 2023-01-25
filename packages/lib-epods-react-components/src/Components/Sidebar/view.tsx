@@ -211,7 +211,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	useEffect(() => {
 		defaultIsCollapsed != isCollapsed && setIsCollapsed(defaultIsCollapsed)
-	}, [defaultIsCollapsed, isCollapsed]);
+	// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [defaultIsCollapsed]);
 
 	useEffect(() => {
 		setIsHoverActive(asOverlay)

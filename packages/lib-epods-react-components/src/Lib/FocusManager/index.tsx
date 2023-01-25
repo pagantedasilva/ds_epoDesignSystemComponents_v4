@@ -44,8 +44,8 @@ function FocusScope(props: FocusScopeProps) {
 		}
 
 		// Find all rendered nodes between the sentinels and add them to the scope.
-		let node = startRef.current.nextSibling;
-		let nodes = [];
+		let node:any = startRef.current.nextSibling;
+		let nodes:any = [];
 		while (node && node !== endRef.current) {
 			nodes.push(node);
 			node = node.nextSibling;
