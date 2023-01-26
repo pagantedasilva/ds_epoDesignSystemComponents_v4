@@ -44,7 +44,7 @@ function createCSS(path, item, cls = false) {
 }
 
 export default [
-	/*
+	//*
 	{
 		input: [ // comented for UMD
 			...barrel.input,
