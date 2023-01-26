@@ -6,7 +6,8 @@ import { TreeView } from '../';
 import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem } from '../../';
 import { wrappedWithTheme } from '../../../../Utilities/test/test-utils';
 import { Badge } from '../../../Badge';
-import { BasicTreeview, DirectoryTreeView } from '../../storybook/Treeview.stories';
+import { Basic as BasicTreeview } from '../../storybook/ThemeAndLayout.basic.docs.stories';
+import { Directories as DirectoryTreeView } from '../../storybook/ThemeAndLayout.directory.docs.stories';
 
 describe('Treeview component', () => {
 	const folder = {

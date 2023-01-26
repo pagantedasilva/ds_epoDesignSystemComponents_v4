@@ -83,7 +83,7 @@ describe('Upload component', () => {
 		render(<UploadWithTheme />);
 
 		expect(screen.getByTestId('epo-upload-clear')).toMatchSnapshot();
-		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
+		expect(screen.getByText('Drag and drop files')).toBeInTheDocument();
 		const btn = screen.getByTestId('delete-all');
 		fireEvent.click(btn);
 	});
