@@ -61,14 +61,3 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 		</>
 	);
 };
-export const TESTIN = ({ name, ...args }: any) => {
-	return (
-		<RoleIndicator
-				id="epo-role"
-				data-testId="role-default"
-				name='Jane Doe'
-				code="JD"
-				onlyAvatar={false} >
-			</RoleIndicator>
-	);
-};

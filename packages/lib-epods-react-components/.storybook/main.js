@@ -78,12 +78,12 @@ module.exports = {
 		'@storybook/addon-links',
 		'@storybook/addon-viewport',
 		'@storybook/addon-a11y',
-		'@storybook/addon-essentials',
+		// '@storybook/addon-essentials', //tip from Florinel to deploy storybbok without issues with Timeline component
 		'@whitespace/storybook-addon-html',
 		'@storybook/addon-storysource',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
-		'@storybook/addon-docs',
+		// '@storybook/addon-docs', //from Florinel to deploy storybbok without issues with Timeline component
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

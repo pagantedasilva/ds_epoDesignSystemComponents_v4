@@ -65,7 +65,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 
 	const onSortOrder = useCallback((sortOrder: SortOrder) => {
 		setCurrentSortOrder(sortOrder);
-	}, [sortOrderDirection]);
+	}, []);
 
 	const onDisplayMode = useCallback((mode: TimelineMode) => {
 		setDisplayMode(mode);
