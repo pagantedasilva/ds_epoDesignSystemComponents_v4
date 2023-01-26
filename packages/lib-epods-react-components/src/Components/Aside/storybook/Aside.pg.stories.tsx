@@ -54,9 +54,9 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 						pinMode={{ default: true }}
 						containerSizes={['500px', '800px', '1200px']}
 						closeable
-						pinable={false}
-						onSizeChanged={() => console.log('size changed....')}
-						onPinModeChanged={() => console.log('pin changed....')}
+						pinable
+						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}
+						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
 						defaultSizeIndex={-1}
 					>
 						<Example />
