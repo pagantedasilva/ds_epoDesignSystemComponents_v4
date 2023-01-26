@@ -8,7 +8,7 @@ exports[`DataTree component is rendered 1`] = `
   part="epo-data-tree-30x"
 >
   <div
-    class="p-treetable p-component undefined p-treetable-striped    p-treetable-cell-middle"
+    class="p-treetable p-component undefined p-treetable-striped    p-treetable-header-middle p-treetable-cell-middle"
     data-scrollselectors=".p-treetable-scrollable-body"
   >
     <div
@@ -254,7 +254,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb "
+                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb  "
                 data-baseweb="tag"
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
@@ -326,7 +326,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb "
+                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb  "
                 data-baseweb="tag"
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
@@ -400,7 +400,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb "
+                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb  "
                 data-baseweb="tag"
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
@@ -474,7 +474,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb "
+                class="tag undefined epo_ax epo_el epo_em epo_en epo_bf epo_bm epo_eo epo_ep epo_eq epo_er epo_es epo_am epo_an epo_ao epo_ap epo_et epo_eu epo_ev epo_ew epo_ex epo_ey epo_ez epo_f0 epo_ae epo_f1 epo_cm epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_b6 epo_fa epo_cc epo_fb  "
                 data-baseweb="tag"
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"

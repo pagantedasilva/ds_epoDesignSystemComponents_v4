@@ -120,7 +120,7 @@ describe('Custom tab overrides', () => {
 			value: '',
 			title: undefined
 		},
-			undefined)
+			undefined, 'white')
 
 		expect(custTab).not.toEqual(null);
 
@@ -133,7 +133,7 @@ describe('Custom tab overrides', () => {
 			title: undefined,
 			content: "example"
 		},
-			undefined)
+			undefined, 'white')
 
 		expect(custTab).not.toEqual(null);
 	});
@@ -145,7 +145,7 @@ describe('Custom tab overrides', () => {
 			title: undefined,
 			content: "example"
 		},
-			undefined)
+			undefined, 'white')
 
 		expect(custTab).not.toEqual(null);
 	});
@@ -157,7 +157,7 @@ describe('Custom tab overrides', () => {
 			title: undefined,
 			size: 'default'
 		},
-			'default')
+			'default', 'white')
 
 		expect(custTab).not.toEqual(null);
 	});
@@ -169,7 +169,7 @@ describe('Custom tab overrides', () => {
 			title: undefined,
 			size: 'default'
 		},
-			'default')
+			'default', 'white')
 
 		expect(custTab).not.toEqual(null);
 		expect(custTab.TabPanel.component?.()).toBeNull();

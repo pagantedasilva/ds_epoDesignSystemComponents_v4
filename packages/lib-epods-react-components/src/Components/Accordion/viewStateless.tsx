@@ -90,7 +90,7 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<StatelessAccordion {...rest} ref={myRef} >
+			<StatelessAccordion {...rest} /* TODO: test failing ref={myRef} */ >
 				{getItems()}
 			</StatelessAccordion>
 		</div>

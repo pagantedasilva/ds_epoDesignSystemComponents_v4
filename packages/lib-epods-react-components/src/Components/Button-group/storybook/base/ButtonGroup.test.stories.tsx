@@ -1,14 +1,14 @@
 import React from 'react';
 
-import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
-import { Button } from '../../Button';
-import { StatefulTooltip } from '../../Tooltip';
-import { Popover } from '../../Popover';
+import { Button } from '../../../Button';
+import { StatefulTooltip } from '../../../Tooltip';
+import { Popover } from '../../../Popover';
 import { StatefulMenu } from 'baseui/menu';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { ButtonGroup as _ButtonGroup } from '../';
+import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
+import { ButtonGroup } from '../../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../../Textarea';
+import { FormControl } from '../../../Form-control';
 import { useStyletron } from '../../../../Themes';
 import { IDummyProps } from '../../types';
 import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../../base';
@@ -58,7 +58,7 @@ const clickControl = (args: IDummyProps | ButtonGroupProps, selected: number[], 
 	}
 };
 
-export const Info = (args: BGProps) => {
+export const Info = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 	const myRef = React.createRef<any>();
 
@@ -103,7 +103,7 @@ export const Info = (args: BGProps) => {
 	);
 };
 
-export const Variants = (args: BGProps) => {
+export const Variants = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -174,7 +174,7 @@ export const Variants = (args: BGProps) => {
 	);
 };
 
-export const Icon = (args: BGProps) => {
+export const Icon = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -189,7 +189,7 @@ export const Icon = (args: BGProps) => {
 	);
 };
 
-export const Disabled = (args: BGProps) => {
+export const Disabled = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -209,7 +209,7 @@ export const Disabled = (args: BGProps) => {
 	);
 };
 
-export const Tooltips = (args: BGProps) => {
+export const Tooltips = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -232,7 +232,7 @@ export const Tooltips = (args: BGProps) => {
 	);
 };
 
-export const Size = (args: BGProps) => {
+export const Size = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -305,7 +305,7 @@ export const Size = (args: BGProps) => {
 	);
 };
 
-export const Radio = (args: BGProps) => {
+export const Radio = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -326,7 +326,7 @@ export const Radio = (args: BGProps) => {
 	);
 };
 
-export const Checkbox = (args: BGProps) => {
+export const Checkbox = (args: any) => {
 	!args.mode && (args = { ...args, mode: 'checkbox' });
 
 	const [selected, setSelected] = React.useState<any>([0]);
@@ -348,7 +348,7 @@ export const Checkbox = (args: BGProps) => {
 	);
 };
 
-export const Dropdown = (args: BGProps) => {
+export const Dropdown = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([]);
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
@@ -377,7 +377,7 @@ export const Dropdown = (args: BGProps) => {
 	);
 };
 
-export const DisableKeyboardSupport = (args: BGProps) => {
+export const DisableKeyboardSupport = (args: any) => {
 	return (
 		<ButtonGroup {...args} disableKeyboardSupport>
 			<Button iconBefore="mode_edit">Primary</Button>
@@ -387,7 +387,7 @@ export const DisableKeyboardSupport = (args: BGProps) => {
 	);
 };
 
-export const Playground = (args: BGProps) => {
+export const Playground = (args: any) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {

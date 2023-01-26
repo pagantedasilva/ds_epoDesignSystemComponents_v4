@@ -7,7 +7,6 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
-import { css } from 'cypress/types/jquery';
 
 export default {
 	title: 'Forms/Input/Theme and layout/Captions',

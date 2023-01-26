@@ -5,6 +5,7 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	id?: string;
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

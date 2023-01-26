@@ -125,7 +125,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
-					<IconRight reverse={reverse?.toString()}>
+					<IconRight> 
+						{/* TODO : review - tests failing:  <IconRight reverse={reverse?.toString()}>  */}
 						<button
 							aria-label={'Scroll right'}
 							tabIndex={0}

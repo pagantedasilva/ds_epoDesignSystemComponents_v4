@@ -25,7 +25,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				ref={ref}
 				overrides={
 					overrides
-						? mergeOverrides(customOverrides(props, theme, css), overrides as any)
+						? mergeOverrides(customOverrides(props, theme, css, onDettach, isDettached), overrides as any)
 						: customOverrides(props, theme, css, onDettach, isDettached)
 				}
 				mountNode={myRef.current}

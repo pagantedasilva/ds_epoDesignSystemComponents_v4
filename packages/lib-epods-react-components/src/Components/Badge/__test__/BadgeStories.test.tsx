@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Info, Themes } from '../storybook/Badge.docs.stories';
+import { Info, Themes } from '../storybook/Badge.stories';
 import { render } from '@testing-library/react';
 
 describe('Badge component story tests', () => {

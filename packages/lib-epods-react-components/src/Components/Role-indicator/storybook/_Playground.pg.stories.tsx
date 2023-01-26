@@ -7,7 +7,6 @@ import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Button } from '../../Button';
-import { css } from '@storybook/theming';
 import { useStyletron } from 'styletron-react';
 import { Container } from '../../../Lib/Container';
 
@@ -54,6 +53,7 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 					//setResizeSignal(data)
 				}}
 				className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
+					
 				<RoleIndicator {...args} name={name}  className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
 				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
 				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >

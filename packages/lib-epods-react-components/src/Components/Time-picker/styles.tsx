@@ -355,7 +355,7 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 	if (_props.badge) {
 		return {
 			display: 'flex',
-			justifyContent: _props.multi ? 'space-between' : 'flex-end',
+			//justifyContent: _props.multi ? 'space-between' : 'flex-end',
 			flexDirection: 'row-reverse',
 		};
 	} else {

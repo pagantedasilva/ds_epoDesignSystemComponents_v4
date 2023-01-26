@@ -22,9 +22,9 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 					</div>
 					<div style={{position: 'relative', zIndex: '1'}}>
 						{props.dettachable && <Button
-							style={{ position: 'absolute', ...drawerCloseStyles(props), top: closeOffset, right: '3px' }}
+							style={{ position: 'absolute', ...drawerCloseStyles(props) as any, top: closeOffset, right: '3px' }}
 							theme="toggle-phantom"
-							isActive={dettached}
+							isSelected={dettached}
 							onClick={onDettach}
 							iconBefore="pin"
 						/>}

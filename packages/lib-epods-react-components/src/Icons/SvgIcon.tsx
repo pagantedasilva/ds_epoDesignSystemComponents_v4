@@ -1,4 +1,3 @@
-import { css } from 'cypress/types/jquery';
 import React from 'react';
 import { styled, useStyletron } from '../Themes';
 
