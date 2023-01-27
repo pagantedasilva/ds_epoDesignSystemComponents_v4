@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { PriorityContainer } from '..';
 
-import { ToggleDropdownButton } from '../Components/ToggleDropdownButton';
+import ToggleDropdownButton from '../Components/ToggleDropdownButton';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { ButtonGroup } from '../../Button-group';

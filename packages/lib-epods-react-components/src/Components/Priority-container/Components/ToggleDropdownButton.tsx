@@ -3,7 +3,7 @@ import { useStyletron } from '../../../Themes';
 import { DropdownButton } from '../../Dropdown-button';
 import { dropdownItem, dropdownItemContainer } from './styles';
 
-export const ToggleDropdownButton = (props: any) => {
+const ToggleDropdownButton = (props: any) => {
     const [css] = useStyletron();
 
     return (
@@ -25,3 +25,5 @@ export const ToggleDropdownButton = (props: any) => {
             }
         />)
 }
+
+export default ToggleDropdownButton;
