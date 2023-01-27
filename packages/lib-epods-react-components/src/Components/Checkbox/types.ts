@@ -29,7 +29,7 @@ export interface ISharedOwnProps {
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
+export type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
 
 export type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
@@ -45,7 +45,7 @@ export type ISmartProps = Omit<ISmartCustomProps & ISharedExternalProps, 'enterK
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
