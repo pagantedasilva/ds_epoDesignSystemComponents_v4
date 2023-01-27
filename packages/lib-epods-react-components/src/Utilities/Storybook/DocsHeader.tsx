@@ -1,16 +1,14 @@
 import React from "react";
-import { DecoratorProvider, useDecorator } from './decoratorContext'
-import { Button, ButtonProps } from '../../Components/Button';
-import { Header } from '../../Components/Header';
+import { useDecorator } from './decoratorContext'
+import { Button } from '../../Components/Button';
 import { Tabs } from '../../Components/Tabs';
-import { ThemeSwitcher } from "./DocsThemeSwitcher";
 import { TrackChanges } from '../../Icons/TrackChanges';
 import { Help } from '../../Icons/Help';
 import { Info } from '../../Icons/Info';
 import { C6 } from "../../Components/Typography";
 import { Link } from "../../Components/Link";
 import { StatefulPopover } from "../../Components/Popover";
-import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from "./Images/logos";
+import { DrupalImg, FigmaImg, GitHubImg } from "./Images/logos";
 import { SubHeaderContainer } from "../../Components/Header-next/view";
 import { useStyletron } from "styletron-react";
 

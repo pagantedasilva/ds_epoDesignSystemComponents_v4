@@ -9,7 +9,7 @@ import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 
-//* SERVE
+/* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -108,38 +108,38 @@ export const decorators = [
 		return (
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-				{ options?.parameters?.epo === 'drupal-playground' 
-					? (
-						<div
-							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
-						>
-							<style>
-								{`.docs-story > div { padding: 0;}`}
-							</style>
+					{options?.parameters?.epo === 'drupal-playground'
+						? (
 							<div
-								id="epods-version-indicator"
-								style={{
-									position: 'absolute',
-									top: '80px',
-									right: '18px',
-									top: '11px',
-									right: '22px',
-									fontSize: '14px',
-									minHeight: '32px !important',
-									maxHeight: '32px !important',
-									minWidth: '42px !important',
-									maxWidth: '52px !important',
-								}}
+								style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 							>
-								{pjson.version}
+								<style>
+									{`.docs-story > div { padding: 0;}`}
+								</style>
+								<div
+									id="epods-version-indicator"
+									style={{
+										position: 'absolute',
+										top: '80px',
+										right: '18px',
+										top: '11px',
+										right: '22px',
+										fontSize: '14px',
+										minHeight: '32px !important',
+										maxHeight: '32px !important',
+										minWidth: '42px !important',
+										maxWidth: '52px !important',
+									}}
+								>
+									{pjson.version}
+								</div>
+								<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
+									<Story style={{ height: '100%' }} />
+								</ThemeSwitcherPG>
 							</div>
-							<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
-								<Story style={{ height: '100%' }} />
-							</ThemeSwitcherPG>
-						</div>
-					)
-					: (<Story style={{ height: '100%' }} />)
-				}
+						)
+						: (<Story style={{ height: '100%' }} />)
+					}
 				</BaseProvider>
 			</StyletronProvider>
 		);

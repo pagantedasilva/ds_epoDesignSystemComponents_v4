@@ -15,7 +15,7 @@ const Avatar = (
 	const [css] = useStyletron();
 
 	return (<div {...restAvatarProps} className={`${className} ${css(avatarStyles as StyleObject)}`}>
-		{code.toUpperCase()}
+		{code && code.toUpperCase()}
 	</div>)
 }
 
@@ -59,8 +59,8 @@ const Name = (
 			return {};
 		}
 		return {
-			text: text ? text.trim() : nodeObj.textContent?.trim(),
-			length: text ? text.trim().length : nodeObj.textContent?.trim()?.length
+			text: text && text !== null ? (text as String).trim() : nodeObj.textContent?.trim(),
+			length: text && text !== null ? (text as String).trim().length : nodeObj.textContent?.trim()?.length
 		};
 	}
 
