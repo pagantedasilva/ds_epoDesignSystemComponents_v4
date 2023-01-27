@@ -29,7 +29,6 @@ export interface ISharedOwnProps {
 	 */
 	noLateralMargins?: boolean;
 	dettachable?: boolean;
-	dettached=: boolean
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy

@@ -1,10 +1,6 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React, { useEffect, useState } from 'react';
-import { getStorybookBaseTableConfig } from '../../Utilities/types/SharedProps';
-import { Avatar, AvatarProps } from '../../Components/Avatar';
-import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { focusRing } from '../../Themes/base/focusRing';
+import { Avatar } from '../../Components/Avatar';
 import { useStyletron } from '../../Themes';
 import { _colorOptions, _colorOptionsCtrl, _variables, _variablesDropdown, _variablesState } from './theme.designer.utils';
 import { Button } from '../../Components/Button';
@@ -14,23 +10,16 @@ import { Notification } from '../../Components/Notification';
 import { Toggle } from '../../Components/Toggle';
 import { Checkbox } from '../../Components/Checkbox';
 import { Undo } from '../../Icons/Undo';
-import { RadioGroup } from '../../Components/Radio-group';
-import { Radio } from '../../Components/Radio';
 import { StatefulButtonGroup } from '../../Components/Button-group';
 import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
 import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories'
 import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories'
-import { PlaygroundLite as CheckboxExample } from '../../Components/Checkbox/storybook/Checkbox.pg.stories'
 import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories'
-import { Base as InputExample } from '../../Components/Input/storybook/Input.stories'
 import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/Stepper.pg.stories'
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories'
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories'
 import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories'
-import { PlaygroundLite as BadgeExample } from '../../Components/Badge/storybook/Badge.pg.stories'
 import { PlaygroundLite as IconExample } from '../../Components/Icon/storybook/Icon.pg.stories'
-import { Sizes as SpinnerExample } from '../../Components/Spinner/storybook/Spinner.stories'
-import { Themes as SpinnerExample2 } from '../../Components/Spinner/storybook/Spinner.stories'
 import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'
 
 
