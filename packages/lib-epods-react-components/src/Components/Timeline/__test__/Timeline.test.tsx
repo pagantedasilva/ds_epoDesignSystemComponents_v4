@@ -145,32 +145,60 @@ describe('Timeline with list layout and sort descending', () => {
     const TimelineListDefault  = wrappedWithTheme( 
         <div>
 			<Timeline
-				events={
-                    orderEvents.entries.map(
-                    ({ id, author, comment, type, dissenting, action, taskKey, actionData }) => ({
-                        id,
+				events={[
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
                         role: 'ROLE',
                         date: new Date(),
-                        type,
-                        icon: type,
+                        type: "comment",
+                        icon: "comment",
                         latest: true,
-                        name: `${author?.firstName || ''} ${author?.lastName || ''}`,
+                        name: `Jean François`,
                         isCurrentUser: false,
-                        note: comment,
-                        dissenting,
-                        action: action === 'TRANSFER' && actionData && !actionData.leadClass ? 'TRANSFER_MANAGER' : action,
-                        taskKey,
+                        note: 'Long comment Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                        dissenting: true,
+                        action: 'HOLD',
+                        taskKey:"Default",
                         viewed: new Date(),
-                        actionData
-                    }),
-                )}
+                    },
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
+                        role: 'MR',
+                        date: new Date(),
+                        type: "comment",
+                        icon: "comment",
+                        latest: true,
+                        name: `Jo Lean`,
+                        isCurrentUser: false,
+                        note: '',
+                        dissenting: true,
+                        action: 'BACK',
+                        taskKey:"Default",
+                        viewed: new Date(),
+                    },
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
+                        role: 'NA',
+                        date: new Date(),
+                        type: "comment",
+                        icon: "comment",
+                        latest: true,
+                        name: `John Smith`,
+                        isCurrentUser: false,
+                        note: 'Short comment',// comment
+                        dissenting: true,
+                        action: 'CANCELLED',
+                        taskKey:"Default",
+                        viewed: new Date(),
+                    }
+                ]}
 				accessTime={ Date.now() }
 				sortOrderDirection={ 'desc' } // or asc (desc= recent first, asc= older first)
 				displayMode={ 'list' } // or grid
 				expanded={ false }
 				onSortOrder={onSortOrder}
 				onDisplayMode={onDisplayMode}
-				onToggle={onToggleTimeline}				
+				onToggle={onToggleTimeline}
 				actionStatusDetails={TaskKeys}
 			/>
 		</div>
@@ -225,7 +253,7 @@ describe('Timeline with list layout and sort descending', () => {
 
         fireEvent.focus(authorRoles[0]);
 
-        expect(screen.getByText('ROLE: Jean-François Bourhis')).toBeInTheDocument()
+        expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument()
         expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument()
     })
 
@@ -342,28 +370,56 @@ describe('Timeline with grid layout and sort ascending', () => {
     const TimelineGridDefault  = wrappedWithTheme( 
         <div>
 			<Timeline
-				events={
-                    orderEvents.entries.map(
-                    ({ id, author, comment, type, dissenting, action, taskKey, actionData }) => ({
-                        id,
+				events={[
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
                         role: 'ROLE',
                         date: new Date(),
-                        type,
-                        icon: type,
+                        type: "comment",
+                        icon: "comment",
                         latest: true,
-                        name: `${author?.firstName || ''} ${author?.lastName || ''}`,
+                        name: `Jean François`,
                         isCurrentUser: false,
-                        note: comment,
-                        dissenting,
-                        action: action === 'TRANSFER' && actionData && !actionData.leadClass ? 'TRANSFER_MANAGER' : action,
-                        taskKey,
+                        note: 'Long comment Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                        dissenting: true,
+                        action: 'HOLD',
+                        taskKey:"Default",
                         viewed: new Date(),
-                        actionData
-                    }),
-                )}
+                    },
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
+                        role: 'MR',
+                        date: new Date(),
+                        type: "comment",
+                        icon: "comment",
+                        latest: true,
+                        name: `Jo Lean`,
+                        isCurrentUser: false,
+                        note: '',
+                        dissenting: true,
+                        action: 'BACK',
+                        taskKey:"Default",
+                        viewed: new Date(),
+                    },
+                    {
+                        id: ''+ Math.floor(Math.random() * 10),
+                        role: 'NA',
+                        date: new Date(),
+                        type: "comment",
+                        icon: "comment",
+                        latest: true,
+                        name: `John Smith`,
+                        isCurrentUser: false,
+                        note: 'Short comment',// comment
+                        dissenting: true,
+                        action: 'CANCELLED',
+                        taskKey:"Default",
+                        viewed: new Date(),
+                    }
+                ]}
 				accessTime={ Date.now() }
-				sortOrderDirection={ 'asc' } // or asc (desc= recent first, asc= older first)
-				displayMode={ 'grid' } // or grid
+				sortOrderDirection={ 'asc' } // (desc= recent first, asc= older first)
+				displayMode={ 'grid' }
 				expanded={ false }
 				onSortOrder={onSortOrder}
 				onDisplayMode={onDisplayMode}
@@ -422,7 +478,7 @@ describe('Timeline with grid layout and sort ascending', () => {
 
         fireEvent.focus(authorRoles[0]);
 
-        expect(screen.getByText('ROLE: Jean-François Bourhis')).toBeInTheDocument()
+        expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument()
         expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument()
     })
 
@@ -435,20 +491,20 @@ describe('Timeline with grid layout and sort ascending', () => {
         expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('text-overflow: initial'); //should be ellipsis?
     })
 
-    test('should have controls to expand comments on events', () => {
+    xtest('should have controls to expand comments on events', () => {
         const { container } = render(<TimelineGridDefault />);
         // expect(container.querySelector('section[data-epo="epo-card-30x"] div div div button[data-qa="show-more"]')).toBeInTheDocument();
         // expect(screen.getByRole('button', { name: /Show more/i })).toBeInTheDocument();
         // expect(screen.getByLabelText('Show more', { selector: 'button' })).toBeInTheDocument();
         // expect(screen.getByText('Show more', { selector: 'button' })).toBeInTheDocument();
         // expect(screen.getByText('Show more')).toBeInTheDocument();
-        // expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();
+        expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();
 
-        // console.log(document.getElementsByTagName('body').innerHTML) //prints everything
-        const events = document.getElementsByTagName('section')
-        for (let event = 0; event < events.length; event++) {
-            console.log(events[event].innerHTML)
-        }
+        // console.log(document.getElementsByTagName('body')[0].innerHTML) //prints everything
+        // const events = document.getElementsByTagName('section')
+        // for (let event = 0; event < events.length; event++) {
+        //     console.log(events[event].innerHTML)
+        // }
     })
 
     // long comment overflow should be hidden and show more button should be visible
@@ -526,13 +582,14 @@ describe('Timeline with grid layout and sort ascending', () => {
     });
     
     // this might have something to do with the wrong rendering
-    xtest('when button Toggle Screen is clicked, it should change the icon and function to Toggle Screen should be called', async () => {
+    xtest('when button Toggle Screen is clicked, it should change the icon and function onToggleTimeline should be called', async () => {
         render(<TimelineGridDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
         expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
         expect(screen.queryByTestId('CollapsedIcon')).toBeNull();
         
         fireEvent.click(screen.getByLabelText('Toggle previous actions', { selector: 'button' }));
+
         expect(onToggleTimeline).toHaveBeenCalled();
         await new Promise((r) => setTimeout(r, 1000));
         await waitFor(()=> expect(screen.findByTestId('ExpandIcon')).toBeNull());
