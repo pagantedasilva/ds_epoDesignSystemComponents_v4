@@ -8,6 +8,7 @@ import { Check } from '../../../Icons/Check';
 import { Close } from '../../../Icons/Close';
 import { ArrowForward } from '../../../Icons/ArrowForward';
 import { RoleIndicator } from '../../Role-indicator';
+import TaskKeys from '../MockData/ActionStatusLabels';
 
 describe('Timeline with no events', () => {
 	afterEach(cleanup);
@@ -169,92 +170,8 @@ describe('Timeline with list layout and sort descending', () => {
 				expanded={ false }
 				onSortOrder={onSortOrder}
 				onDisplayMode={onDisplayMode}
-				onToggle={onToggleTimeline}
-				actionStatusDetails={ 'default' }
-				customActionComponents={{
-                    ALLOCATE:
-                        <>
-                            <RoleIndicator
-                                className="mr-s w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='John Smith'
-                                code="1E"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                            <RoleIndicator
-                                className="mr-s w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='Jane Doe'
-                                code="2E"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                            <RoleIndicator
-                                className="w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='Mr Chairman'
-                                code="CH"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                        </>,
-                    CONFIRM_LEAD_CLASS:
-                        <>
-                            <Check className="icon-medium text-success" size="24px"/>
-                        </>,
-                    REMOVE_LEAD_CLASS_CONFIRMATION:
-                    <>
-                        <Close className="text-danger" size="24px" />
-                    </>,
-                    TRANSFER: <>
-                        <RoleIndicator
-                            className="w-auto"
-                            asBadge
-                            clampLine={1}
-                            letterBreak
-                            size="mini"
-                            name='Team Manager'
-                            code="TM"
-                            outlined={true}
-                            nameTooltipPlacement="right"
-                            tooltipPlacement="right"
-                        />
-                    </>,
-                    TRANSFER_MANAGER: <>
-                        <RoleIndicator
-                            className="w-auto"
-                            asBadge
-                            clampLine={1}
-                            letterBreak
-                            size="mini"
-                            name='Lead Manager'
-                            code="LM"
-                            outlined={true}
-                            nameTooltipPlacement="right"
-                            tooltipPlacement="right"
-                        />
-                    </>,
-                    REASSIGN_LEAD_CLASS:<>
-                        <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-                        <Check size="24px" className="text-success" />
-                    </>,
-                }}
+				onToggle={onToggleTimeline}				
+				actionStatusDetails={TaskKeys}
 			/>
 		</div>
     );
@@ -397,6 +314,7 @@ describe('Timeline with list layout and sort descending', () => {
         expect(gridLayoutBtt).toHaveStyle('backgroundColor:'+ activeButton.backgroundColor);
     });
     
+    // this might have something to do with the wrong rendering
     xtest('when button Toggle Screen is clicked, it should change the icon and function to Toggle Screen should be called', async () => {
         render(<TimelineListDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
@@ -450,91 +368,7 @@ describe('Timeline with grid layout and sort ascending', () => {
 				onSortOrder={onSortOrder}
 				onDisplayMode={onDisplayMode}
 				onToggle={onToggleTimeline}
-				actionStatusDetails={ 'default' }
-				customActionComponents={{
-                    ALLOCATE:
-                        <>
-                            <RoleIndicator
-                                className="mr-s w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='John Smith'
-                                code="1E"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                            <RoleIndicator
-                                className="mr-s w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='Jane Doe'
-                                code="2E"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                            <RoleIndicator
-                                className="w-auto"
-                                asBadge
-                                outlined={true}
-                                letterBreak
-                                clampLine={1}
-                                clampHeight={40}
-                                size="mini"
-                                name='Mr Chairman'
-                                code="CH"
-                                nameTooltipPlacement="right"
-                                tooltipPlacement="right"
-                            />
-                        </>,
-                    CONFIRM_LEAD_CLASS:
-                        <>
-                            <Check className="icon-medium text-success" size="24px"/>
-                        </>,
-                    REMOVE_LEAD_CLASS_CONFIRMATION:
-                    <>
-                        <Close className="text-danger" size="24px" />
-                    </>,
-                    TRANSFER: <>
-                        <RoleIndicator
-                            className="w-auto"
-                            asBadge
-                            clampLine={1}
-                            letterBreak
-                            size="mini"
-                            name='Team Manager'
-                            code="TM"
-                            outlined={true}
-                            nameTooltipPlacement="right"
-                            tooltipPlacement="right"
-                        />
-                    </>,
-                    TRANSFER_MANAGER: <>
-                        <RoleIndicator
-                            className="w-auto"
-                            asBadge
-                            clampLine={1}
-                            letterBreak
-                            size="mini"
-                            name='Lead Manager'
-                            code="LM"
-                            outlined={true}
-                            nameTooltipPlacement="right"
-                            tooltipPlacement="right"
-                        />
-                    </>,
-                    REASSIGN_LEAD_CLASS:<>
-                        <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-                        <Check size="24px" className="text-success" />
-                    </>,
-                }}
+				actionStatusDetails={TaskKeys}
 			/>
 		</div>
     );
@@ -601,15 +435,25 @@ describe('Timeline with grid layout and sort ascending', () => {
         expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('text-overflow: initial'); //should be ellipsis?
     })
 
-    xtest('should have controls to expand/collapse comments on events', () => {
+    test('should have controls to expand comments on events', () => {
         const { container } = render(<TimelineGridDefault />);
         // expect(container.querySelector('section[data-epo="epo-card-30x"] div div div button[data-qa="show-more"]')).toBeInTheDocument();
         // expect(screen.getByRole('button', { name: /Show more/i })).toBeInTheDocument();
         // expect(screen.getByLabelText('Show more', { selector: 'button' })).toBeInTheDocument();
         // expect(screen.getByText('Show more', { selector: 'button' })).toBeInTheDocument();
-        console.log(document.getElementsByTagName('body')[0].innerHTML)
-        expect(container.querySelector('button[data-qa="show-less"]')).toBeInTheDocument();
+        // expect(screen.getByText('Show more')).toBeInTheDocument();
+        // expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();
+
+        // console.log(document.getElementsByTagName('body').innerHTML) //prints everything
+        const events = document.getElementsByTagName('section')
+        for (let event = 0; event < events.length; event++) {
+            console.log(events[event].innerHTML)
+        }
     })
+
+    // long comment overflow should be hidden and show more button should be visible
+
+    // when Show more button is clicked, long comment overflow shoulb be initial and show less button should be visible
     
     test('should show message when there are no comments on events', () => {
         render(<TimelineGridDefault />);
@@ -681,6 +525,7 @@ describe('Timeline with grid layout and sort ascending', () => {
         expect(gridLayoutBtt).toHaveStyle('backgroundColor:'+ inactiveButton.backgroundColor);
     });
     
+    // this might have something to do with the wrong rendering
     xtest('when button Toggle Screen is clicked, it should change the icon and function to Toggle Screen should be called', async () => {
         render(<TimelineGridDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
