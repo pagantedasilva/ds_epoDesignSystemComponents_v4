@@ -142,7 +142,7 @@ export const OpenButton = () => {
 			>
 				<form className="d-flex align-items-center" onSubmit={handleSubmit}>
 					<DossierInput
-						placeholder="Enter dossier number"
+						placeholder="Select/enter dossier number"
 						searchResult={results}
 						onSelectDossier={handleTextFieldChange}
 						onSearchTrigger={value => {
@@ -151,10 +151,8 @@ export const OpenButton = () => {
 						}}
 						noResultMsg={noResultsMsgTemplate()}
 						error={dossierInputHasError}
+						customButton
 					/>
-					<Button className="ml-s" type="submit">
-						Open
-					</Button>
 				</form>
 			</FormControl>
 		</>

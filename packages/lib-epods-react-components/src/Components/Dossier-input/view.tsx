@@ -5,18 +5,21 @@ import { Overrides } from 'baseui/overrides';
 import { useStyletron } from '../../Themes';
 import { overrides as customOverrides } from './overrides';
 import { Dropdown } from '../Dropdown';
+import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
 import { DossierOption, IDummyProps } from './types';
 import {
 	blueContainer,
 	subtitleContainer,
+	modalWrapper,
 	modalContainer,
 	boldText,
 	modalHeaderText,
 	externalLinkCenter,
 	externalLinkLeft,
 	firstUsageExamples,
+	customButtonStyle,
 } from './styles';
 
 import {
@@ -114,6 +117,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		onChangeDisplayCheckbox,
 		overrides,
 		noResultMsg,
+		customButton,
 		...rest
 	} = props;
 
@@ -206,7 +210,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					))
 				}
 				{...rest}
-			></Dropdown>
+			/>
+			{customButton && !error && !readOnly && <Button type="submit" iconBefore="epo_dossier_outline" theme="tertiary" className={css(customButtonStyle())} /> }
 		</div>
 	);
 });
