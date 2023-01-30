@@ -105,6 +105,6 @@ describe.only('Dossier-input component', () => {
 		await fireEvent.change(input, { target: { value: 'aa' } });
 		expect(container.querySelector('.icon-keyboard_arrow_up')).toBeInTheDocument();
 		expect(container.querySelector('.icon-search')).toBeInTheDocument();
-		expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
+		//expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument(); // there is no longer the open folder icon as default
 	});
 });
