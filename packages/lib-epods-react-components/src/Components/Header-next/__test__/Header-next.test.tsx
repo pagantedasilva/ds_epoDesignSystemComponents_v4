@@ -5,6 +5,8 @@ import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { EPOLogo } from '../EPOLogo';
 import { Header } from '../index';
+import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
+import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 
 describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
@@ -15,6 +17,13 @@ describe('Header-next component', () => {
 	const mockClickProductName = jest.fn();
 	const mockClickAvatar = jest.fn();
 	const mockClickGlobalMenu = jest.fn();
+	const mockClickVoiceCommand = jest.fn();
+	const mockClickGlobalSearch = jest.fn();
+	const mockClickSettings = jest.fn();
+	const mockClickSecondWindow = jest.fn();
+	const mockClickHelp = jest.fn();
+	const mockClickShortcuts = jest.fn();
+	const mockClickConnectivityStatus = jest.fn();
 
 	beforeEach(() => {
 		//@ts-ignore
@@ -36,6 +45,7 @@ describe('Header-next component', () => {
 
 	const HeaderNextDefault = wrappedWithTheme(
 		<div id="theme-switcher-control" className="light">
+			<KeyboardShortcutsProvider allShortcuts={shortcuts}>
 			<Header data-testId="epo-header-test"
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
@@ -51,16 +61,25 @@ describe('Header-next component', () => {
 				onClickProductName={() => mockClickProductName('test click product name')}
 				hamburgerMenu
 				languageSelector
+				onClickSettings = {() => mockClickSettings('test click settings')}
 				settings searchButton
 				globalNavigation search
-				onSearchType={() => mockTypeSearchBar()}
+				onSearchType={() => mockTypeSearchBar('test type search bar')}
+				onClickSearchButton={() => mockClickGlobalSearch('Test click search button')}
 				connectivityStatus help
+				onClickConnectivityStatus = {() => mockClickConnectivityStatus('test Connectivity Status')}
 				voiceCommand secondWindow
+				onClickSecondWindow = {() => mockClickSecondWindow('test click second window')}
+				onClickLanguageSelector = {() => mockClickVoiceCommand('test language selector')}
 				themeSwitch
 				username="John Doe"
 				onClickAvatar={() => mockClickAvatar('avatar test click')}
 				keyboardShortcut
-			/></div>);
+				onClickKeyboardShortcut = {() => mockClickShortcuts('test click Shortcuts')}
+				onClickHelp = {() => mockClickHelp('test click help')}
+			/>
+			</KeyboardShortcutsProvider>
+			</div>);
 
 	test('epo logo test', () => {
 		const DPComponentDefault = wrappedWithTheme(
@@ -172,21 +191,22 @@ describe('Header-next component', () => {
 		expect(mockClickProductName).toHaveBeenCalledWith('test click product name');
 	});
 
-	//FIXME
-	xtest('onKeyDown on search bar should trigger its function', () => {
+	test('onKeyDown on search bar should trigger its function', () => {
 		render(<HeaderNextDefault />);
 		const searchBar: HTMLElement = screen.getByLabelText('search text');
 		expect(searchBar).toBeDefined();
-		userEvent.keyboard(''); //keyboard WHERE?!
+		userEvent.type(searchBar, 'testquery{enter}');
 		expect(mockTypeSearchBar).toHaveBeenCalled();
 	});
 
-	test('should switch light theme to dark theme', () => {
+	test('should switch theme when button clicked', () => {
 		const { container } = render(<HeaderNextDefault />);
 		const themeSwitch: HTMLElement = screen.getByLabelText('switch to dark/light theme');
 		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('light');
 		userEvent.click(themeSwitch);
 		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('dark');
+		userEvent.click(themeSwitch);
+		expect(container.querySelector('div [id="theme-switcher-control"]')).toHaveClass('light');
 	});
 
 	test('click on avatar should trigger its function', () => {
@@ -197,4 +217,95 @@ describe('Header-next component', () => {
 		expect(mockClickAvatar).toHaveBeenCalledWith('avatar test click');
 	});
 
+	test('click on language from dropdown should trigger event', () => { 
+		render(<HeaderNextDefault />);
+		const langSwitcher: HTMLElement = screen.getByLabelText('switch language');
+		expect(langSwitcher).toBeDefined();		
+		userEvent.click(langSwitcher);
+		const frenchLang = screen.getByText('français');
+		expect(frenchLang).toBeInTheDocument();
+		userEvent.click(frenchLang);
+		expect(frenchLang).not.toBeInTheDocument();
+		expect(screen.getByText('Fr')).toBeInTheDocument();
+		userEvent.click(langSwitcher);
+		userEvent.click(screen.getByText('Deutsch'));
+		expect(screen.getByText('De')).toBeInTheDocument();
+		userEvent.click(langSwitcher);
+		userEvent.click(screen.getByText('English'));
+		expect(screen.getByText('En')).toBeInTheDocument();
+	});
+
+	test('click voiceCommand should trigger its function', () => { 
+		render(<HeaderNextDefault />);
+		const voiceCom: HTMLElement = screen.getByLabelText('start/stop voice command');
+		expect(voiceCom).toBeDefined();
+		userEvent.click(voiceCom);
+		expect(mockClickVoiceCommand).toHaveBeenCalled();
+	});
+
+	test('click global search should trigger its function', () => { 
+		render(<HeaderNextDefault />);
+		const globalSearch: HTMLElement = screen.getByLabelText('open/close global search');
+		expect(globalSearch).toBeDefined();
+		userEvent.click(globalSearch);
+		expect(mockClickGlobalSearch).toHaveBeenCalled();
+	});
+	
+	test('click second window should trigger its function', () => { 
+		render(<HeaderNextDefault />);
+		const secWind: HTMLElement = screen.getByLabelText('second window');
+		expect(secWind).toBeDefined();
+		userEvent.click(secWind);
+		expect(mockClickSecondWindow).toHaveBeenCalled();
+	});
+	
+	test('click help should trigger its function', () => { 
+		render(<HeaderNextDefault />);
+		const help: HTMLElement = screen.getByLabelText('help');
+		expect(help).toBeDefined();
+		userEvent.click(help);
+		expect(mockClickHelp).toHaveBeenCalled();
+	});
+
+	test('click settings button should trigger its function', () => { 
+		render(<HeaderNextDefault />);
+		const settings: HTMLElement = screen.getByLabelText('settings');
+		expect(settings).toBeDefined();
+		userEvent.click(settings);
+		expect(mockClickSettings).toHaveBeenCalled();
+	});
+
+	test('click on close icon should close settings drawer when drawer open', () => { 
+		const { container } = render(<HeaderNextDefault />);
+		const settings: HTMLElement = screen.getByLabelText('settings');
+		expect(settings).toBeDefined();
+		userEvent.click(settings);
+		expect(screen.getByText('Settings')).toBeInTheDocument();
+		expect(container.getElementsByClassName('drawer')[0]).toBeInTheDocument();
+		const closeButton: HTMLElement = screen.getByLabelText('Close');
+		expect(closeButton).toBeDefined();
+		userEvent.click(closeButton);
+		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();
+	});
+
+	test('should trigger events when shortcuts icon clicked', () => {
+		const { container } = render(<HeaderNextDefault />);
+		const shortcuts: HTMLElement = screen.getByLabelText('keyboard shortcut');
+		expect(shortcuts).toBeDefined();
+		userEvent.click(shortcuts);
+		expect(mockClickShortcuts).toHaveBeenCalled();
+		expect(screen.getByText('Keyboard Shortcuts')).toBeInTheDocument();
+		const closeButton: HTMLElement = screen.getByLabelText('Close');
+		expect(closeButton).toBeDefined();
+		userEvent.click(closeButton);
+		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();
+	});
+
+	test('click on connectivity status, triggers event', () => { 
+		render(<HeaderNextDefault />);
+		const connectivity: HTMLElement = screen.getByLabelText('connectivity status: whatstatus');
+		expect(connectivity).toBeDefined();
+		userEvent.click(connectivity);
+		expect(mockClickConnectivityStatus).toHaveBeenCalled();
+	});
 });
