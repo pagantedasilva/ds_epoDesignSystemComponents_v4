@@ -15,7 +15,7 @@ describe('TimePicker component', () => {
 			<Label for="tp-test" className="mb-s">
 				TimePicker Test:
 			</Label>
-			<TimePicker id="tp-test" format="24" data-testId="epo-time" />
+			<TimePicker id="tp-test" format="24" data-testid="epo-time" />
 		</div>,
 	);
 

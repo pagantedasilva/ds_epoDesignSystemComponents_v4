@@ -7,20 +7,12 @@ import { Sidebar, SidebarItem, SidebarGroup } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Sidebar component', () => {
-	const [css] = useStyletron();
 	const SidebarWithThemeDefault = wrappedWithTheme(
-		<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
-			<div
-				className={css({
-					backgroundColor: 'var(--epods--color-bg)',
-					height: '100%',
-					/* overflowX: 'hidden',
-					overflowY: 'hidden', */
-				})}
-			>
+		<div>
+			<div>
 				<Sidebar
-					widthExpanded='300px'
-					defaultIsCollapsed = {false}
+					widthExpanded="300px"
+					defaultIsCollapsed={false}
 					bottomGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
@@ -54,24 +46,24 @@ describe('Sidebar component', () => {
 					</SidebarGroup>
 				</Sidebar>
 			</div>
-			<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
+			<div>
 				<div className={`p-m m-m bg border border-light rounded`}>
 					<p>
-						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-						et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-						aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-						cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-						culpa qui officia deserunt mollit anim id est laborum.
+						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+						labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+						laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+						voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+						non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 					</p>
 				</div>
 			</div>
-		</div>
-	,);
+		</div>,
+	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<SidebarWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -105,7 +97,7 @@ describe('Sidebar component', () => {
 	});
 
 	//test has tooltip?
-	test('should have tooltip', () => { 
+	test('should have tooltip', () => {
 		render(<SidebarWithThemeDefault />);
 	});
 

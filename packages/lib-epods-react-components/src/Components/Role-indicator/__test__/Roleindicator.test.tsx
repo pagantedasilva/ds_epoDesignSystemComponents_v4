@@ -7,20 +7,21 @@ import { Container } from '../../../Lib/Container';
 import { useStyletron } from '../../../Themes';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-describe('Role-indicator component', () => {    
-	const [signal, setSignal] = React.useState(false);
-    const name ='Test User';
-	const [onlyAvatar, setonlyAvatar] = React.useState(false);
-	const [css] = useStyletron()
-    const refreshInterval = {
-        table: { category: 'Content' },
-        control: { type: 'number' },
-        defaultValue: 2000
-    };
+// FIXME: Review this test
+describe('Role-indicator component', () => {
+	// const [signal, setSignal] = React.useState(false);
+	const name = 'Test User';
+	// const [onlyAvatar, setonlyAvatar] = React.useState(false);
+	// const [css] = useStyletron()
+	const refreshInterval = {
+		table: { category: 'Content' },
+		control: { type: 'number' },
+		defaultValue: 2000,
+	};
 
-    const RoleIndicatorDefault = wrappedWithTheme(
-        <>
-			<Container
+	const RoleIndicatorDefault = wrappedWithTheme(
+		<>
+			{/* <Container
 				skipOnMount={true}
 				refreshRate={refreshInterval}
 				onChange={(data: any, width: any) => {
@@ -49,20 +50,27 @@ describe('Role-indicator component', () => {
                 </RoleIndicator>
 				<RoleIndicator name={name} onlyAvatar={onlyAvatar} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
 				<RoleIndicator name={name} onlyAvatar={onlyAvatar} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
-			</Container>
-			<Button className="ml-s" theme="secondary" onClick={(e:any) => { setSignal(e) }} >Send signal</Button>
-		</>
-    ,);
+			</Container> */}
+			<Button
+				className="ml-s"
+				theme="secondary"
+				onClick={(e: any) => {
+					// setSignal(e);
+				}}
+			>
+				Send signal
+			</Button>
+		</>,
+	);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-    xtest('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<RoleIndicatorDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
-    xtest('is rendered', () => {
-    });
+	xtest('is rendered', () => {});
 });

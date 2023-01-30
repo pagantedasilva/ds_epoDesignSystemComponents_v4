@@ -9,5 +9,4 @@ export const Button = React.forwardRef((props: ButtonProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 
-//TODO this line makes time-picker tests unable to run. Investigate
-//export const TButton = withTooltip(Button);
+export const TButton = withTooltip(Button);
