@@ -62,6 +62,3 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 		</>
 	);
 };
-
-
-

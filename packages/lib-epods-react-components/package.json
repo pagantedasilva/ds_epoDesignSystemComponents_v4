@@ -50,7 +50,7 @@
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test-u": "npm test -- -u",
-		"test:single": "jest --verbose --env=jsdom --passWithNoTests --updateSnapshot -i src/Components/Tabs/__test__/TabsMotion.test.tsx",
+		"test:single": "jest --verbose --env=jsdom --passWithNoTests --updateSnapshot -i src/Components/Timeline/__test__/Timeline.test.tsx",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
