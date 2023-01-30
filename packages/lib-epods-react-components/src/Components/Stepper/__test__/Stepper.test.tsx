@@ -1,10 +1,9 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Stepper } from '../../Stepper';
-import * as meta from '../../../meta-data.json';
 
 const StepperComponent = (props: any) => {
 	const [activeIndex, setActiveIndex] = React.useState(2);
