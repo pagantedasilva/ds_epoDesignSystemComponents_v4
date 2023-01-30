@@ -44,10 +44,10 @@ function FocusScope(props: FocusScopeProps) {
 		}
 
 		// Find all rendered nodes between the sentinels and add them to the scope.
-		let node:any = startRef.current.nextSibling;
-		let nodes:any = [];
+		let node = startRef.current.nextSibling;
+		let nodes: HTMLSpanElement[] = [];
 		while (node && node !== endRef.current) {
-			nodes.push(node);
+			nodes.push(node as HTMLSpanElement);
 			node = node.nextSibling;
 		}
 

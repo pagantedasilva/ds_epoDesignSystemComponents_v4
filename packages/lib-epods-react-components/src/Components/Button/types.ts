@@ -26,7 +26,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Text within the button
 	 */
-	text?: string;
+	text?: any;
 	/**
 	 * An icon rendered at the start of the button
 	 */
@@ -66,7 +66,7 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
+	/* BaseCustomProps & */
 	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>; //ISharedExternalProps
 
 /**

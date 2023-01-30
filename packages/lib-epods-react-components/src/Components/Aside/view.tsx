@@ -27,13 +27,14 @@ export const Aside: React.FC<IDummyProps> = ({
   onPinModeChanged,
   onSizeChanged,
   defaultSizeIndex = 0,
+  pinable = true,
   children,
   ...rest
 }) => {
   const [css] = useStyletron();
   const { className, ...restWithoutClassName } = rest;
   const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
-  const [isPinned, setIsPinned] = React.useState(initialPinState(pinMode));
+  const [isPinned, setIsPinned] = React.useState(!pinable || initialPinState(pinMode));
 
   const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 && defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
 
@@ -130,7 +131,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 0}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(0);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 0);
                       }}
                     >
                       S
@@ -142,7 +143,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 1}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(1);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 1);
                       }}
                     >
                       M
@@ -154,7 +155,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 2}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(2);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 2);
                       }}
                     >
                       L
@@ -163,13 +164,13 @@ export const Aside: React.FC<IDummyProps> = ({
                 )}
               </div>
               <div className={css({ display: 'flex', alignItems: 'center' })}>
-                {pinMode && (
+                {pinable && (
                   <Button
                     theme="toggle-phantom"
                     isSelected={isPinned}
                     onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                       setIsPinned(!isPinned);
-                      onPinModeChanged && onPinModeChanged(event)
+                      onPinModeChanged && onPinModeChanged(event, !isPinned)
                     }}
                     iconBefore="pin"
                   />

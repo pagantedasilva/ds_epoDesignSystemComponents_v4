@@ -85,7 +85,7 @@ const DialogHeader = styled('div', ({ $theme }: any) => {
 	return {
 		display: 'flex',
 		alignItems: 'center',
-		marginBottom: 'var(--epods--dialog-header-margin)',
+		marginBottom: 'var(--epods--space-inset-s2)',
 	};
 });
 

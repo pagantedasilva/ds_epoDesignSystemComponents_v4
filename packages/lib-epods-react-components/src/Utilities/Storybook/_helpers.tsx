@@ -3,6 +3,7 @@ import { ThemeSwitcher } from "./DocsThemeSwitcher";
 import { Button, ButtonProps } from '../../Components/Button';
 import { Story, Source } from '@storybook/addon-docs/blocks';
 import { OpenInNew } from '../../Icons/OpenInNew';
+import { Code } from '../../Icons/Code';
 import { LayerTooltip } from '../../Components/Layer';
 import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from './Images/logos';
 
@@ -21,7 +22,7 @@ export const ExampleItem = ({ title, description, storyId, cols, tags, story, on
             <div className="flex-grow-1 d-flex flex-column w-100">
                 <h4 className="mb-m mt-s">{title}</h4>
                 {description}
-                <div data-themeswitcher="theme-switcher-control" className={` bg-body text-primary border round border-light ${showCode ? '' : 'flex-grow-1'}`}>
+                <div data-themeswitcher="theme-switcher-control" className={` bg-body light text-primary border round border-light ${showCode ? '' : 'flex-grow-1'}`}>
                     <div className=" border-bottom border-light bg-heading p-s d-flex justify-content-between align-items-center">
                         <div className="d-flex flex-wrap align-items-center">
                             {tags.map((tag: any, i: number) => {
@@ -30,25 +31,26 @@ export const ExampleItem = ({ title, description, storyId, cols, tags, story, on
                         </div>
                         <div className="d-flex flex-grow-1 align-items-center justify-content-end">
                             <Button
-                                theme="toggle"
-                                size='mini'
+                                theme="toggle-phantom"
+                                size='compact'
+                                className="force-square-height-based"
                                 onClick={() => setShowCode(!showCode)}
                                 isSelected={showCode}
-                                iconBefore="code" />
+                                startEnhancer={<Code size="small" color="inherit" />} /> 
                             <Button
                                 //$as="a"
                                 // href={"/?path=/story/" + storyId}
                                 target="_black"
-                                theme="toggle"
-                                size='mini'
-                                className="ml-s"
+                                theme="toggle-phantom"
+                                size='compact'
+                                className="force-square-height-based ml-xs"
                                 onClick={() => onOpenStory && onOpenStory("/?nav=0&path=/story/" + storyId)}
                                 isSelected={showCode}
                                 startEnhancer={<OpenInNew size="small" color="inherit" />} />
                             <ThemeSwitcher
-                                theme="toggle"
-                                size='mini'
-                                className="ml-s" />
+                                theme="toggle-phantom"
+                                size='compact'
+                                className="force-square-height-based ml-xs" />
                         </div>
                     </div>
                     <div className="p-m">

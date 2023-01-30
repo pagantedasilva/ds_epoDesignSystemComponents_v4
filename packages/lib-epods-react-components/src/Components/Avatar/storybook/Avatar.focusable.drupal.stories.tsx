@@ -11,6 +11,7 @@ export default {
 	title: 'Drupal/Information/Avatar/Focusable',
 	component: Avatar,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

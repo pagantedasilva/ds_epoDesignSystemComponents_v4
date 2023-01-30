@@ -17,6 +17,7 @@ export default {
 		...getStorybookFormTableConfig,
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

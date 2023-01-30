@@ -19,7 +19,7 @@ export const StatefulView = (props: IDummyProps &
 		<StatefulButtonGroup
 			{...rest}
 			initialState={initialState}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+			overrides={overrides ? mergeOverrides(customOverrides(props) as any, overrides as any) : customOverrides(props) as any}
 		>
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';

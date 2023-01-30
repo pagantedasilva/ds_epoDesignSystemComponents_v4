@@ -55,7 +55,7 @@ export const overrides = (props: any, orientation: any) => {
 	};
 };
 
-export const customTabOverrides = (item: TItem, size: TSize) => {
+export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) => {
 	const TabPanelComponentOverride = item.content ? {} : { component: () => null };
 	const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
 
@@ -67,11 +67,11 @@ export const customTabOverrides = (item: TItem, size: TSize) => {
 			style: { marginRight: '2px' },
 		},
 		Tab: {
-			style: () => {
+			style: ({ $isActive, ...lalala }: any) => {
 				return {
 					...selectedSize,
 					flexShrink: '0',
-					background: 'var(--epods--color-bg-transparent)',
+					backgroundColor: $isActive && headerColor ? 'var(--epods--color-bg) !important' : 'var(--epods--color-bg-transparent)',
 					color: 'var(--epods--color-text-tab)',
 					fontFamily: 'var(--epods--font-base-semibold)',
 					paddingTop: 'var(--epods--tab-padding-y)',

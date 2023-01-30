@@ -51,6 +51,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			source: {
 				type: 'code',

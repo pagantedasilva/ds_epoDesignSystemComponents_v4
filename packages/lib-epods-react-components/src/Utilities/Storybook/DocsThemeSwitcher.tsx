@@ -8,14 +8,15 @@ import { BaseProvider, Theme, useStyletron } from '../../Themes/';
 
 
 export const ThemeSwitcher = ({ ...props }: any) => {
-    const [value, setValue] = React.useState("inherit");
+    const [value, setValue] = React.useState("light");
     const [css]: any = useStyletron();
 
     React.useEffect(() => {
         //("story :: ", story.name.toString())
         const themeSwitcherControls = document.querySelectorAll('[data-themeswitcher="theme-switcher-control"]');
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-            let targetClass = (event.matches) ? "dark" : "inherit";
+            //let targetClass = (event.matches) ? "dark" : "inherit";
+            let targetClass = (event.matches) ? "dark" : "light";
             themeSwitcherControls.forEach(function (_target) {
                 let targetClasses = _target.getAttribute('class') || "";
                 let _targetClass = targetClasses + ' ' + targetClass
@@ -34,11 +35,13 @@ export const ThemeSwitcher = ({ ...props }: any) => {
             targetClass = targetClasses.replace(' light', ' dark');
             setValue("dark");
         } else if (targetClasses && targetClasses.includes(" dark")) {
-            targetClass = targetClasses.replace(' dark', ' inherit');
+            targetClass = targetClasses.replace(' dark', ' light');
+            setValue("light");
+            /* targetClass = targetClasses.replace(' dark', ' inherit');
             setValue("inherit");
         } else if (targetClasses && targetClasses.includes(" inherit")) {
             targetClass = targetClasses.replace(' inherit', ' light');
-            setValue("light");
+            setValue("light"); */
         } else {
             targetClass = targetClasses + ' light';
             setValue("light");
@@ -49,14 +52,14 @@ export const ThemeSwitcher = ({ ...props }: any) => {
     return (
         <Button
             aria-label="theme switcher"
-            theme="toggle"
+            theme="toggle-phantom"
             size={props.size}
             //shape="pill"
             className={props.className}
             startEnhancer={
-                value == "inherit"
+                /* value == "inherit"
                     ? <Brush size="small" color="inherit" />
-                    : value == "light"
+                    : */ value == "light"
                         ? <WbSunny size="small" color="inherit" />
                         : <WbIncandescent size="small" color="inherit" />
             }

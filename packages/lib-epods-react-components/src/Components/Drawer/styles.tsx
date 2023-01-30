@@ -9,11 +9,23 @@ export const drawerCloseStyles = (props: any) => {
 		: 'var(--epods--drawer-close-spacing-top)';
 	return {
 		cursor: 'pointer',
-		position: 'absolute',
-		right: 'var(--epods--drawer-close-spacing-right)',
+		position: 'relative',
+		/* right: 'var(--epods--drawer-close-spacing-right)', */
 		top: closeOffset,
 		fill: 'var(--epods--color-text-primary) !important',
 		':focus': focusRing,
+	} as StyleObject;
+};
+
+export const drawerUtilitiesStyles = (props: any) => {
+	/* TODO review the properties forwarding */
+	const closeOffset = props.offset
+		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ')'
+		: 'var(--epods--drawer-close-spacing-top)';
+	return {
+		position: 'absolute',
+		right: '3px',
+		top: closeOffset,
 	} as StyleObject;
 };
 

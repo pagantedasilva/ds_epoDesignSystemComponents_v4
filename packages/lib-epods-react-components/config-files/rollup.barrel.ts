@@ -37,7 +37,6 @@ export const barrel = {
 		'src/Components/Drawer/index.tsx',
 		'src/Components/Dropdown/index.tsx',
 		'src/Components/Dropdown-button/index.tsx',
-		'src/Components/Dropdown-panel/index.tsx',
 		'src/Components/External-panel/index.tsx',
 		'src/Components/Feedback/index.tsx',
 		//'src/Components/Filter/index.tsx',

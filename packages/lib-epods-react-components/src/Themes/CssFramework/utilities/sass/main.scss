@@ -85,3 +85,45 @@
 [data-title]:focus {
     overflow: visible;
 }
+
+/* USAGE
+<div class="relative-wrap">
+    <div class="overflow-wrap">
+        <div class="respect-overflow">
+        </div>
+        <div class="fuck-overflow">  
+        </div>
+    </div>    
+</div>
+*/
+
+.relative-wrap {
+  /*relative on second parent*/
+  position: relative;
+}
+
+.overflow-wrap {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: lightblue;
+  
+  /*no relative on immediate parent*/
+}
+
+.respect-overflow {
+  position: relative;
+  top: 75px;
+  left: 225px;
+  height: 50px;
+  width: 50px;
+  background: green;    
+}
+.fuck-overflow {
+  position: absolute;
+  top: 150px;
+  left: 225px;
+  height: 50px;
+  width: 50px;
+  background: red;
+}

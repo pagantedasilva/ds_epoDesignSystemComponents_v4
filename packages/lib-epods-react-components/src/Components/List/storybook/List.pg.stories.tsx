@@ -44,6 +44,7 @@ export default {
 		styleListContainer: { table: { disable: true }, control: { type: "boolean" } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			/* source: {
 				// type: 'code' // It shows all code of story not only the button definition

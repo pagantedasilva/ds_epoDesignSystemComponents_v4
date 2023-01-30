@@ -9,4 +9,4 @@ export const List = (props: ListProps) => {
 };
 
 
-export { BasicItem, SplitItem, SubListItem } from './item'
+export { BasicItem, SplitItem, SubListItem } from '../Item'

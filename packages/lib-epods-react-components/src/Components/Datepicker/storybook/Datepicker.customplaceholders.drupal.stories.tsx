@@ -8,6 +8,7 @@ export default {
 	title: 'Drupal/Forms/Datepicker/CustomPlaceholders',
 	component: Datepicker,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
