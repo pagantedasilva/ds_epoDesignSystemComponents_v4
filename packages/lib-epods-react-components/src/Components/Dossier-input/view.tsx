@@ -6,6 +6,7 @@ import { useStyletron } from '../../Themes';
 import { overrides as customOverrides } from './overrides';
 import { Dropdown } from '../Dropdown';
 import { Button } from '../Button';
+import { Tooltip } from '../Tooltip';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
 import { DossierOption, IDummyProps } from './types';
@@ -211,7 +212,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 				{...rest}
 			/>
-			{customButton && !error && !readOnly && <Button type="submit" iconBefore="epo_dossier_outline" theme="tertiary" className={css(customButtonStyle())} /> }
+			{customButton && !error && !readOnly &&
+				<Tooltip content="Open dossier">
+					<Button type="submit" iconBefore="epo_dossier_outline" theme="tertiary" className={css(customButtonStyle())} aria-label="open dossier input" />
+				</Tooltip>
+			}
 		</div>
 	);
 });

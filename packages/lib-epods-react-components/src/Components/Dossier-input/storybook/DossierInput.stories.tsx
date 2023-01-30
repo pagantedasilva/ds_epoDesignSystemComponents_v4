@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { StyleObject } from 'styletron-standard';
 
 import { DossierInput, DossierInputProps } from '..';
 import { Button } from '../../Button';
@@ -6,6 +7,7 @@ import { FormControl } from '../../Form-control';
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Tooltip } from '../../Tooltip';
+import { MIcon } from '../../Icon';
 import { Help } from '../../../Icons/Help';
 
 export default {
@@ -102,7 +104,7 @@ export const OpenButton = () => {
 	const noResultsMsgTemplate = () => {
 		return (
 			<div>
-				<p>No results found</p>
+				<p className="mb-0 text-left" style={{ color: 'var(--epods--color-grey-950)', marginTop: 'var(--epods--space-inset-s)' }}>No matches found.</p>
 			</div>
 		);
 	};
@@ -115,7 +117,8 @@ export const OpenButton = () => {
 					dossierInputHasError && (
 						<>
 							<div className="d-flex align-items-center">
-								<p className="mr-s mt-0 mb-0">Correct the format.</p>
+								<MIcon icon="error" />
+								<p className="ml-s mr-s mt-0 mb-0">Correct the format</p>
 								<Tooltip
 									content={
 										<p className="m-0">
