@@ -119,25 +119,6 @@ export const OpenButton = () => {
 							<div className="d-flex align-items-center">
 								<MIcon icon="error" />
 								<p className="ml-s mr-s mt-0 mb-0">Correct the format</p>
-								<Tooltip
-									content={
-										<p className="m-0">
-											Supported formats:
-											<br />
-											12345678 (minimum format)
-											<br />
-											EP12345678
-											<br />
-											EP12345678.9
-										</p>
-									}
-									placement="bottom"
-								>
-									<Help
-										size="small"
-										style={{ cursor: 'pointer', color: 'var(--epods--color-bluegrey-700)' }}
-									/>
-								</Tooltip>
 							</div>
 						</>
 					)
