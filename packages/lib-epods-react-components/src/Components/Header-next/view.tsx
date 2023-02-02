@@ -8,7 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
-// import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
+import { AppSwitcher } from '../AppSwitcher';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -484,7 +484,7 @@ export const View = (props: IDummyProps) => {
 				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
 				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
-				{/* {activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />} */}
+				{activeKey === 'globalNavigation' && <AppSwitcher userId='qwe' />}
 			</DrawerContainer>
 		</Container>
 	);

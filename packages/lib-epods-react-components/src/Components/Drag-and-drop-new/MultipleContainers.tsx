@@ -299,7 +299,6 @@ export function MultipleContainers({
             recentlyMovedToNewContainer.current = false;
         });
     }, [items]);
-
     return (
         <DndContext
             sensors={sensors}

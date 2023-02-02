@@ -32,10 +32,11 @@ const HorizontalLayout = (itemCount: number) => {
 	);
 };
 
-const GridLayout = () => {
+const GridLayout = (itemCount: number, columns: number) => {
 	return (
 		<MultipleContainers
-            columns={4}
+            columns={columns}
+            itemCount={itemCount}
             strategy={rectSortingStrategy}
             wrapperStyle={() => ({
                 width: 84,
@@ -47,14 +48,31 @@ const GridLayout = () => {
 	);
 };
 
-const MultipleVerticalLayout = () => {
+const AppSwitcherLayout = (itemCount: number, items: {}) => {
 	return (
-		<MultipleContainers />
+		<MultipleContainers
+            columns={4}
+            itemCount={itemCount}
+            strategy={rectSortingStrategy}
+            items={items}
+            wrapperStyle={() => ({
+                width: 84,
+                height: 84,
+            })}
+            minimal
+            vertical
+        />
+	);
+};
+
+const MultipleVerticalLayout = (itemCount: number) => {
+	return (
+		<MultipleContainers itemCount={itemCount} />
 	);
 };
 
 export const getDndTemplate = (props: any) => {
-    const { itemCount } = props;
+    const { itemCount, columns, items } = props;
     let dndStyle: any;
 
     switch (props.dndTemplate) {
@@ -67,11 +85,15 @@ export const getDndTemplate = (props: any) => {
             break;
 
         case 'Grid':
-            dndStyle = GridLayout();
+            dndStyle = GridLayout(itemCount, columns);
+            break;
+
+        case 'AppSwitcher':
+            dndStyle = AppSwitcherLayout(itemCount, items);
             break;
 
         case 'MultipleVertical':
-            dndStyle = MultipleVerticalLayout();
+            dndStyle = MultipleVerticalLayout(itemCount);
             break;
 
         default:
