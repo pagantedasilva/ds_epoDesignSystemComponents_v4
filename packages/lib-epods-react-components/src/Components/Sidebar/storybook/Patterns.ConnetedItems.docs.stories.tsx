@@ -179,9 +179,6 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = f
 									<div>
 									Item 5
 									</div>
-									<div>
-										<MIcon icon="navigate_next" />
-									</div>
 								</div>
 							</SidebarMenuItem>
 						</SidebarMultiItem>
