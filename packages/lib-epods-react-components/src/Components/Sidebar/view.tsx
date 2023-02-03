@@ -146,7 +146,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				{children}
 			</div>
 			
-			{hasSubitems && <div style={isCollapsed ? {position: 'absolute', right: '3px'} : {} }>
+			{hasSubitems && <div style={isCollapsed ? {position: 'absolute', right: '3px', marginTop: '4px'} : {} }>
 				<MIcon icon="navigate_next" />
 			</div>}
 		
