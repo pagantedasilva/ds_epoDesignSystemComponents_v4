@@ -118,6 +118,7 @@ export const Submenus = () => {
 					<SidebarItem
 						as="button"
 						{...props}
+						hasSubitems
 						aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}

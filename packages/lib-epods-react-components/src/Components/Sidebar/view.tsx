@@ -75,6 +75,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	size = "default",
 	isContentPushed,
 	asOverlay,
+	hasSubitems,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -144,6 +145,11 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			>
 				{children}
 			</div>
+			
+			{hasSubitems && <div style={isCollapsed ? {position: 'absolute', right: '3px'} : {} }>
+				<MIcon icon="navigate_next" />
+			</div>}
+		
 		</Component>
 	);
 

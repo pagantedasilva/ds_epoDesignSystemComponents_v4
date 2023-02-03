@@ -9,6 +9,7 @@ export type SidebarItemProps = {
 	icononly?: string;
 	isactive?: string;
 	size?: TSize;
+	hasSubitems?: boolean;
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {

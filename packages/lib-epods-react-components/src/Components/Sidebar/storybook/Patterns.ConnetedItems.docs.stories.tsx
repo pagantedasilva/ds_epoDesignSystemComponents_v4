@@ -113,6 +113,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						//aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}
+						hasSubitems
 					>
 						{props.children}
 					</SidebarItem>
