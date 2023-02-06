@@ -2,6 +2,12 @@ export interface ISmartState { }
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps { }
+interface UserData {
+    userId: string,
+	userName: string,
+	allProjects: string[],
+	highlightedProjects: string[],
+}
 
 export interface ISharedExternalProps {
     /**
@@ -19,7 +25,7 @@ export interface ISharedExternalProps {
     /**
      * Template of the drag&drop.
      */
-    items?: {};
+    items?: UserData;
 
 } // External libraries props shared between smart and dummy
 

@@ -473,7 +473,8 @@ export function MultipleContainers({
                             unstyled={minimal}
                         // onRemove={() => handleRemove(containerId)}
                         >
-                            <SortableContext items={items[containerId]} strategy={strategy}>
+                            {items && items[containerId].length > 0 ? (
+                                <SortableContext items={items[containerId]} strategy={strategy}>
                                 {items[containerId].map((value, index) => {
                                     return (
                                         <SortableItem
@@ -491,6 +492,8 @@ export function MultipleContainers({
                                     );
                                 })}
                             </SortableContext>
+                            ) : <div>No items</div>}
+                            
                         </DroppableContainer>
                     ))}
                     {/* {minimal ? undefined : (
@@ -687,7 +690,8 @@ function SortableItem({
     const mountedWhileDragging = isDragging && !mounted;
 
     return (
-        <Item
+        (id && (id > 0 || id !== '')) ? (
+            <Item
             ref={disabled ? undefined : setNodeRef}
             value={id}
             dragging={isDragging}
@@ -711,6 +715,9 @@ function SortableItem({
             listeners={listeners}
             renderItem={renderItem}
         />
+        ) : (
+            <div>EMPTY</div>
+        )
     );
 }
 

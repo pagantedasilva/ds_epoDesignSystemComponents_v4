@@ -42,7 +42,7 @@ export const DnDHorizontal = (args: DragAndDropProps) => {
 
 export const DnDGrid = (args: DragAndDropProps) => {
     return (
-        <DragAndDrop dndTemplate="Grid" itemCount={9} />
+        <DragAndDrop dndTemplate="Grid" itemCount={0} columns={3} />
     );
 };
 

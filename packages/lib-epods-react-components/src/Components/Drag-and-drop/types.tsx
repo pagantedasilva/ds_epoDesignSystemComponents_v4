@@ -32,13 +32,17 @@ export interface ISharedExternalProps {
      */
     className?: string;
     /**
-     * 	Number of items in a D&D list.
-     */
-    itemCount: number;
-    /**
      * Template of the drag&drop.
      */
-    dndTemplate?: DndTemplateTypes;
+    dndTemplate: DndTemplateTypes;
+    /**
+     * 	Number of items in a D&D list.
+     */
+    itemCount?: number;
+    /**
+     * 	Number of columns in a D&D grid list.
+     */
+    columns?: number;
     /**
      * Template of the drag&drop.
      */

@@ -48,7 +48,7 @@ const GridLayout = (itemCount: number, columns: number) => {
 	);
 };
 
-const AppSwitcherLayout = (itemCount: number, items: {}) => {
+const AppSwitcherLayout = (itemCount: number, items: any) => {
 	return (
 		<MultipleContainers
             columns={4}
