@@ -40,15 +40,15 @@ interface ISharedOwnProps {
 	 */
 	onToggle: () => void;
 	/**
-	 * Title of the timeline 'Comments and timeline' by default
+	 * Title of the timeline 'Previous actions' by default
 	 */
 	timelineTitle?: string;
 	/**
-	 * The action status details of the 'Comments and timeline'
+	 * The action status details of the 'Previous actions'
 	 */
 	actionStatusDetails?: any;
 	/**
-	 * Adding new custom action components 'Comments and timeline'
+	 * Adding new custom action components 'Previous actions'
 	 */
 	customActionComponents?: CustomActionComponents;
 }

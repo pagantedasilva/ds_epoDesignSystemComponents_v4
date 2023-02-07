@@ -103,6 +103,7 @@ function ActionBar({
 					content: 'Toggle screen',
 					placement: 'bottom',
 				}}
+				isSelected={isTimelineExpanded}
 				startEnhancer={isTimelineExpanded ? <Collapsed /> : <Expand />}
 			/>
 		</div>
