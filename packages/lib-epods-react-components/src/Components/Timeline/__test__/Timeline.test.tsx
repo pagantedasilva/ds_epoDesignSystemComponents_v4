@@ -120,7 +120,7 @@ describe('Timeline with no events', () => {
 
     test('should render with base elements', () => { 
         const { container } = render(<TimelineNoEvent />);
-        expect(screen.getByText('Comments and timeline', { selector: 'h3' })).toBeInTheDocument();
+        expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
         const events = container.querySelectorAll('div[tabindex="0"]');
         expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent('' + events.length); //badge must contain the number of events
         expect(screen.getByLabelText('Display list', { selector: 'button' })).toBeInTheDocument(); //#bui1__anchor
@@ -212,7 +212,7 @@ describe('Timeline with list layout and sort descending', () => {
 
     test('should render with base elements', () => { 
         const { container } = render(<TimelineListDefault />);
-        expect(screen.getByText('Comments and timeline', { selector: 'h3' })).toBeInTheDocument();
+        expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
         expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument(); //badge with number of events
 
         expect(container.querySelector('h4[data-qa="timeline-label"]')).toBeInTheDocument(); //Event author
@@ -437,7 +437,7 @@ describe('Timeline with grid layout and sort ascending', () => {
 
     test('should render with base elements', () => { 
         const { container } = render(<TimelineGridDefault />);
-        expect(screen.getByText('Comments and timeline', { selector: 'h3' })).toBeInTheDocument();
+        expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
         expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument(); //badge with number of events
 
         expect(container.querySelector('h4[data-qa="timeline-label"]')).toBeInTheDocument(); //Event author

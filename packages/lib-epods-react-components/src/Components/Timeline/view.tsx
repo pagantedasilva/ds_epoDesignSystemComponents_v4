@@ -21,7 +21,7 @@ export const View = (props: TimelineProps) => {
 		onToggle,
 		actionStatusDetails,
 		customActionComponents,
-		timelineTitle = 'Comments and timeline',
+		timelineTitle = 'Previous actions',
 	} = props;
 	const viewed =
 		Object.prototype.toString.call(accessTime) === '[object Date]'
