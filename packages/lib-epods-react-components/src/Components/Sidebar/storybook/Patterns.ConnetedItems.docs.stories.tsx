@@ -113,6 +113,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						//aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}
+						hasSubitems
 					>
 						{props.children}
 					</SidebarItem>
@@ -177,9 +178,6 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = f
 								<div className="d-flex justify-content-between">
 									<div>
 									Item 5
-									</div>
-									<div>
-										<MIcon icon="navigate_next" />
 									</div>
 								</div>
 							</SidebarMenuItem>
