@@ -519,9 +519,9 @@ export const View = (props: IDummyProps) => {
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
 				{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
 			</DrawerContainer>
-			<Button onClick={() => setLoggedUserId('1')}>Pedro</Button>
-			  <Button onClick={() => setLoggedUserId('2')}>Manu</Button>
-			  <Button onClick={() => setLoggedUserId('3')}>Florinel</Button>
+				<Button onClick={() => setLoggedUserId('1')}>Pedro</Button>
+				<Button onClick={() => setLoggedUserId('2')}>Manu</Button>
+			  	<Button onClick={() => setLoggedUserId('3')}>Florinel</Button>
 		</Container>
 	);
 };

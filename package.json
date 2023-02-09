@@ -129,6 +129,8 @@
 		"@dnd-kit/sortable": "^7.0.1",
 		"@types/lodash": "4.14.172",
 		"all": "0.0.0",
+		"axios": "^1.3.2",
+		"axios-mock-adapter": "^1.21.2",
 		"react-use-uuid": "2.0.1",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"
