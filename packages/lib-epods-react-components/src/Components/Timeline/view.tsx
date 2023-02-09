@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useStyletron } from '../../Themes';
 import { Badge } from '../../Components/Badge';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { H3 } from '../Typography';
@@ -23,6 +24,7 @@ export const View = (props: TimelineProps) => {
 		customActionComponents,
 		timelineTitle = 'Previous actions',
 	} = props;
+	const [css]: any = useStyletron();
 	const viewed =
 		Object.prototype.toString.call(accessTime) === '[object Date]'
 			? ((accessTime as unknown) as Date)
@@ -31,10 +33,10 @@ export const View = (props: TimelineProps) => {
 	return (
 		<TimelineContainer expanded={expanded ? 1 : 0}>
 			<TimelineHeader>
-				<H3 id="timeline-label" style={{ marginBottom: 'auto', marginTop: 'auto', fontWeight: '600' }}>
+				<H3 id="timeline-label" className={`timeline-header ${css({ marginBottom: 'auto', marginTop: 'auto', fontWeight: '600' })}`}>
 					{timelineTitle}
 				</H3>
-				{events && <Badge className="mt-auto mb-auto ml-s mr-m">{events.length}</Badge>}
+				{events && <Badge className={`mt-auto mb-auto ml-s mr-m timeline-badge ${css({ minWidth: 'max-content !important' })}`}>{events.length}</Badge>}
 				<TimelineActions
 					onChange={(mode: TimelineMode) => onDisplayMode(mode)}
 					mode={displayMode}
