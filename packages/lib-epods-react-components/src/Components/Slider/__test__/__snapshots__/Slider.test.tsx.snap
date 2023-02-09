@@ -18,21 +18,22 @@ exports[`Slider component is rendered and disabled 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_am epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_c6 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd"
+        class="epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_am epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_c6 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_ce epo_bk"
         disabled=""
         draggable="false"
+        kind="circle"
         role="slider"
         style="position: absolute; z-index: 0; cursor: inherit; user-select: none; transform: translate(NaNpx, NaNpx);"
         tabindex="0"
         value="15"
       >
         <div
-          class="epo_bi epo_bj epo_ag epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_b6"
+          class="epo_bi epo_cf epo_ag epo_bk epo_bl epo_c5 epo_bn epo_cg epo_al epo_ak epo_ch epo_ci epo_bt epo_bu epo_bv epo_bw epo_bx epo_b6"
         >
           15
         </div>
         <div
-          class="epo_bi epo_c0 epo_c1 epo_bz epo_c2"
+          class="epo_bi epo_cj epo_ck epo_cl epo_cm epo_cn"
         />
       </div>
     </div>

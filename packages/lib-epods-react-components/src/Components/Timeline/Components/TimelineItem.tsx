@@ -142,7 +142,7 @@ export default function TimelineItem({
 			</TimelineItemGridWrapper>
 		</Card>
 	) : (
-		<TimelineItemWrapper tabIndex={0} className="mt-xs">
+		<TimelineItemWrapper tabIndex={0} className="mt-xs eporolename-timeline-list">
 			<TopContainer>
 				<TopLeft>
 					<RoleIndicator

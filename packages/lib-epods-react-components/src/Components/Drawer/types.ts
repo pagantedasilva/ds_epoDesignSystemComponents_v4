@@ -28,6 +28,7 @@ export interface ISharedOwnProps {
 	 * Remove paddings for full width content like navigation lists
 	 */
 	noLateralMargins?: boolean;
+	dettachable?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy

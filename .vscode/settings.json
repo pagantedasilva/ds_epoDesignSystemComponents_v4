@@ -1,6 +1,6 @@
 {
 	"[javascript]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.defaultFormatter": "vscode.typescript-language-features",
 		"editor.formatOnSave": true,
 		"editor.formatOnPaste": false
 	},
@@ -47,11 +47,5 @@
 			"language": "typescriptreact"
 		}
 	],
-	"prettier.eslintIntegration": true,
-	"workbench.colorCustomizations": {
-        "[Palenight (Mild Contrast)]": { 
-            "editorCursor.background": "#ffffff",
-            "editorCursor.foreground": "#ffffff",
-        }
-    },
+	"prettier.eslintIntegration": true
 }

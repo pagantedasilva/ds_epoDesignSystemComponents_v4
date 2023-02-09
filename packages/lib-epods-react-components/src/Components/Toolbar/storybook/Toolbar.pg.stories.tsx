@@ -24,6 +24,7 @@ export default {
         name: { table: { disable: true } },
     },
     parameters: {
+		epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

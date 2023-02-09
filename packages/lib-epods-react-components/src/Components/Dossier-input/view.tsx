@@ -30,7 +30,7 @@ import {
 	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
 } from './constants';
 
-import { Checkbox } from '../Checkbox/storybook/CheckboxDoc';
+import { Checkbox } from '../Checkbox';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 

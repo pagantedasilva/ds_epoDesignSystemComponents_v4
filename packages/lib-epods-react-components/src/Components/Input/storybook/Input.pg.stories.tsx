@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Input, IPropTypes } from './InputDoc';
+import { Input, InputProps } from '..';
 import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -58,6 +58,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			source: {
 				type: 'code',
@@ -115,7 +116,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...args }: InputProps) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (

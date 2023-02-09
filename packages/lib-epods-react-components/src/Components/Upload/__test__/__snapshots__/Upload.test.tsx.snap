@@ -122,7 +122,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
       >
         <i
           aria-hidden="false"
-          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-file_upload"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-add"
         />
         <span
           class="p-button-label p-c"
@@ -157,12 +157,12 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
       >
         <i
           aria-hidden="false"
-          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_at epo_ao epo-icons icon-file_upload"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_at epo_ao epo-icons icon-add"
         />
         <span
           class="epo_as"
         >
-          Drag and drop files here to upload
+          Drag and drop files
         </span>
       </div>
     </div>

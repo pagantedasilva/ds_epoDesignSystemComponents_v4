@@ -15,23 +15,174 @@ exports[`Badge component story tests Snapshot render Info successfully 1`] = `
 
 exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
 <div>
-  <span
-    class=" mr-l"
-    data-epo="epo-badge-30x"
+  <div
+    class="d-flex flex-wrap"
   >
-    5
-  </span>
-  <span
-    class=" mr-l"
-    data-epo="epo-badge-30x"
-  >
-    20
-  </span>
-  <span
-    class=" mr-l"
-    data-epo="epo-badge-30x"
-  >
-    400
-  </span>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        green
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        red
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        blue
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        grey
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        default
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        lightindigo
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        lightpurple
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        lightblue
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        lightneutral
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        lightamber
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+    <div>
+      <p
+        class="mt-s mb-s"
+      >
+        outline
+      </p>
+      <span
+        class=" mr-l mb-m"
+        data-epo="epo-badge-30x"
+      >
+        <div>
+          This is a div to test snapshots of the Badge component's story Themes.
+        </div>
+      </span>
+    </div>
+  </div>
 </div>
 `;

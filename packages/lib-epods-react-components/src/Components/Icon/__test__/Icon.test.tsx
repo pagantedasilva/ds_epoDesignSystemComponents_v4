@@ -4,7 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../';
-import { AlternativeText } from '../storybook/Icon.stories';
+import { AlternativeText } from '../storybook/Variants.docs.stories';
 import { Tooltip } from '../../../Components/Tooltip';
 
 describe('Icon component', () => {

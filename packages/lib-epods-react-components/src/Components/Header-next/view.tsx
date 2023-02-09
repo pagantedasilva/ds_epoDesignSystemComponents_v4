@@ -84,7 +84,7 @@ const HeaderSubContainerRight = ({ className, ...props }: any) => {
  * onClick & href ?
  * @param onClickEpoLogo
  */
- const HeaderLogo = ({ onClickEpoLogo, targetUrl, srcPath }: any) => {
+const HeaderLogo = ({ onClickEpoLogo, targetUrl, srcPath }: any) => {
 	const onClick = (event: MouseEvent) => {
 		if (onClickEpoLogo) {
 			onClickEpoLogo(event);
@@ -113,7 +113,7 @@ const SearchBar = ({ onSearchType, onSearch }: any) => {
 	};
 	return (
 		// hint: https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/search.html
-		<form role="search" aria-label='global search'>
+		<form role="search" aria-label="global search">
 			<Input
 				clearable
 				placeholder="Search"
@@ -130,11 +130,13 @@ const UtilityComponent = ({
 	icon,
 	tooltip,
 	ariaLabel,
+	testId,
 	onUtilityClick,
 }: {
 	icon: string;
 	tooltip: string;
 	ariaLabel?: string;
+	testId?: string;
 	onUtilityClick?: (event: any) => any;
 }) => {
 	return (
@@ -147,6 +149,7 @@ const UtilityComponent = ({
 				theme="toggle"
 				iconBefore={icon}
 				aria-label={ariaLabel}
+				data-testid={testId}
 				className="h-100 px-l border-0 rounded-0"
 				onClick={onUtilityClick}
 			/>
@@ -183,7 +186,13 @@ const switchTheme = (event: any) => {
 	target && target.setAttribute('class', targetClass);
 };
 
-const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKeyboardShortcutClick: any; onCloseClick: any; children: React.ReactNode }) => {
+const DrawerContainer = (props: {
+	activeKeyDrawer: any;
+	activeKey: string;
+	onKeyboardShortcutClick: any;
+	onCloseClick: any;
+	children: React.ReactNode;
+}) => {
 	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
 
 	return (
@@ -201,13 +210,11 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 			offset="75px"
 			noLateralMargins
 			zIndex={1}
-		// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
-		// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
+			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
+			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={({ width: '400px' })}>
-				<div className="flex-grow-1 scrollable-y">
-					{children}
-				</div>
+			<div className="d-flex flex-column h-100" style={{ width: '400px' }}>
+				<div className="flex-grow-1 scrollable-y">{children}</div>
 			</div>
 		</Drawer>
 	);
@@ -272,22 +279,22 @@ export const View = (props: IDummyProps) => {
 
 	const handleKeyboardShortcutsClick = () => {
 		setActiveKey('keyboardShortcuts');
-		setActiveKeyDrawer({ ...activeKeyDrawer, 'keyboardShortcuts': true });
+		setActiveKeyDrawer({ ...activeKeyDrawer, keyboardShortcuts: true });
 	};
 
 	const handleSettingsClick = () => {
 		setActiveKey('settings');
-		setActiveKeyDrawer({ ...activeKeyDrawer, 'settings': true });
+		setActiveKeyDrawer({ ...activeKeyDrawer, settings: true });
 	};
 
 	const handleHelpClick = () => {
 		setActiveKey('help');
-		setActiveKeyDrawer({ ...activeKeyDrawer, 'help': true });
+		setActiveKeyDrawer({ ...activeKeyDrawer, help: true });
 	};
 
 	const handleGlobalNavigationClick = () => {
 		setActiveKey('globalNavigation');
-		setActiveKeyDrawer({ ...activeKeyDrawer, 'globalNavigation': true });
+		setActiveKeyDrawer({ ...activeKeyDrawer, globalNavigation: true });
 	};
 
 	const handleDrawerClose = () => {
@@ -295,28 +302,36 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return (
-		<Container definition={[]}
+		<Container
+			definition={[]}
 			onChange={(_vars: any, _size: any) => {
 				setSize(_size);
-				console.log(size)
-			}}>
+				console.log(size);
+			}}
+		>
 			<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 				<HeaderSubContainerLeft>
 					{/* Hamburger menu should only shown in tablet & mobile */}
-					{
-						(hamburgerMenu && size <= 960) &&
-						<UtilityComponent icon="menu"
+					{hamburgerMenu && size <= 960 && (
+						<UtilityComponent
+							icon="menu"
 							tooltip="menu"
 							ariaLabel="open/close menu" // a11y-todo: fixed name vs dynamic label (depends on what´s inside)
 							onUtilityClick={onHamburgerMenu}
 						/>
-					}
-					{epoLogo && <HeaderLogo onClickEpoLogo={onClickEpoLogo} srcPath={epoLogoSrcPath} targetUrl={epoLogoTargetUrl} />}
+					)}
+					{epoLogo && (
+						<HeaderLogo
+							onClickEpoLogo={onClickEpoLogo}
+							srcPath={epoLogoSrcPath}
+							targetUrl={epoLogoTargetUrl}
+						/>
+					)}
 					{neutralLogo}
 					{productName && <HeaderTitle onClickProductName={onClickProductName}>{productName}</HeaderTitle>}
 					{leftLayout}
 				</HeaderSubContainerLeft>
-				{ /* todo-a11y: check if aria-label is required when tooltip is available */}
+				{/* todo-a11y: check if aria-label is required when tooltip is available */}
 				<HeaderSubContainerRight>
 					{rightLayout}
 					{search && <SearchBar onSearchType={onSearchType} />}
@@ -406,6 +421,7 @@ export const View = (props: IDummyProps) => {
 							icon="mic"
 							tooltip="start/stop voice commands"
 							ariaLabel="start/stop voice command"
+							testId="voiceCommand"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickVoiceCommand && onClickVoiceCommand(event);
 							}}
@@ -416,6 +432,7 @@ export const View = (props: IDummyProps) => {
 							icon="wb_sunny"
 							tooltip="switch to dark/light theme"
 							ariaLabel="switch to dark/light theme"
+							testId="themeSwitch"
 							onUtilityClick={(event: MouseEvent) => {
 								switchTheme(event);
 								onThemeSwitch && onThemeSwitch(event);
@@ -427,6 +444,7 @@ export const View = (props: IDummyProps) => {
 							icon="window_expand"
 							tooltip="second window"
 							ariaLabel="second window"
+							testId="secondWindow"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickSecondWindow && onClickSecondWindow(event);
 							}}
@@ -437,6 +455,7 @@ export const View = (props: IDummyProps) => {
 							icon="keyboard"
 							tooltip="Keyboard shortcut"
 							ariaLabel="keyboard shortcut"
+							testId="keyboardShortcut"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickKeyboardShortcut && onClickKeyboardShortcut(event);
 								handleKeyboardShortcutsClick();
@@ -448,6 +467,7 @@ export const View = (props: IDummyProps) => {
 							icon="settings"
 							tooltip="settings"
 							ariaLabel="settings"
+							testId="settings"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickSettings && onClickSettings(event);
 								handleSettingsClick();
@@ -459,6 +479,7 @@ export const View = (props: IDummyProps) => {
 							icon="help_outline"
 							tooltip="help"
 							ariaLabel="help"
+							testId="help"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickHelp && onClickHelp(event);
 								handleHelpClick();
@@ -470,6 +491,7 @@ export const View = (props: IDummyProps) => {
 							icon="apps"
 							tooltip="Global navigation"
 							ariaLabel="global navigation"
+							testId="globalNavigation"
 							onUtilityClick={(event: MouseEvent) => {
 								onClickGlobalNavigation && onClickGlobalNavigation(event);
 								handleGlobalNavigationClick();
@@ -479,13 +501,50 @@ export const View = (props: IDummyProps) => {
 					{username && <AvatarComponent username={username} onClickAvatar={onClickAvatar} />}
 				</HeaderSubContainerRight>
 			</HeaderContainer>
-			{ /* todo-a11y: dynamic labeling for <aside> via h2 */}
-			<DrawerContainer activeKeyDrawer={activeKeyDrawer} activeKey={activeKey} onKeyboardShortcutClick={handleKeyboardShortcutsClick} onCloseClick={handleDrawerClose}>
+			{/* todo-a11y: dynamic labeling for <aside> via h2 */}
+			<DrawerContainer
+				activeKeyDrawer={activeKeyDrawer}
+				activeKey={activeKey}
+				onKeyboardShortcutClick={handleKeyboardShortcutsClick}
+				onCloseClick={handleDrawerClose}
+			>
 				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
-				{activeKey === 'settings' && <h2 id="aside-label" className="h1">Settings</h2>}
-				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
+				{activeKey === 'settings' && (
+					<h2 id="aside-label" className="h1">
+						Settings
+					</h2>
+				)}
+				{activeKey === 'help' && (
+					<h2 id="aside-label" className="h1">
+						Help
+					</h2>
+				)}
 				{/* {activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />} */}
 			</DrawerContainer>
 		</Container>
+	);
+};
+
+export const SubHeaderContainer = (props: any) => {
+	const [css]: any = useStyletron();
+	const { size = 'default' } = props;
+	const _size: any = {
+		mini: '35px',
+		compact: '45px',
+		default: '55px',
+		large: '65px',
+	};
+	return (
+		<div
+			className={`${css({
+				backgroundColor: 'var(--epods--color-bg-heading)',
+				borderBottom: '1px solid var(--epods--color-border-light)',
+				height: _size[size],
+				display: 'flex',
+				alignItems: 'center',
+			})} ${props.className} `}
+		>
+			{props.children}
+		</div>
 	);
 };

@@ -10,9 +10,10 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'MasterComponents/Filters/FilterOnCard',
+	title: 'Filters/FilterOnCard',
 	component: Card,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

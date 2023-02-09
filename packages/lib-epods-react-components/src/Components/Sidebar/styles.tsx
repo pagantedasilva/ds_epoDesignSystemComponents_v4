@@ -17,6 +17,7 @@ export const SidebarSizes: {
 		paddingLeft: string
 	}
 } = {
+	//TODO these are not being implemented when rendering
 	large: {
 		fontSize: 'var(--epods--sidebar-large-font-size)',
 		lineHeight: 'var(--epods--sidebar-large-line-height-size)',

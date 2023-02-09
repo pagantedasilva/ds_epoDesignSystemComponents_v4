@@ -4,7 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ButtonGroup } from '..';
-import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/ButtonGroup.stories';
+import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/base/ButtonGroup.test.stories';
 import { Button } from '../../Button';
 
 describe('Button-group component', () => {
@@ -43,7 +43,7 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-disabled')).toMatchSnapshot();
 	});
 
-	xtest('is rendered with tooltip', () => {
+	test('is rendered with tooltip', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
 		);
@@ -72,6 +72,7 @@ describe('Button-group component', () => {
 	});
 
 	xtest('move with arrows', () => {
+		//FIXME
 		// THIS TEST IS NOT CORRECT
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,

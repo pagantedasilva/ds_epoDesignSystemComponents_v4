@@ -15,6 +15,7 @@ export default {
 	component: Panel,
 
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -20,6 +20,7 @@ export type TItem = {
 	value: string;
 	title: ReactNode;
 	allowed?: boolean;
+	disabled?: boolean;
 	size?: TSize;
 	icon?: ReactNode;
 };

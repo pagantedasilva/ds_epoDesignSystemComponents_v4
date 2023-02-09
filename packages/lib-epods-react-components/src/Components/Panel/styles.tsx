@@ -112,17 +112,17 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 	const _shadow = props.hideShadow || theme == 'phantom' ? {
 		boxShadow: 'none',
 	} : {
-			boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
-		}
+		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+	}
 	const _border = props.hideBorder || theme == 'phantom' ? {
 		...borderWidth('0px'),
 	} : {
-			...borderStyle('solid'),
-			borderTopWidth: props.hideBorderTop ? '0' : '1px',
-			borderBottomWidth: props.hideBorderBottom ? '0' : '1px',
-			borderRightWidth: '1px',
-			borderLeftWidth: '1px',
-		}
+		...borderStyle('solid'),
+		borderTopWidth: props.hideBorderTop ? '0' : '1px',
+		borderBottomWidth: props.hideBorderBottom ? '0' : '1px',
+		borderRightWidth: '1px',
+		borderLeftWidth: '1px',
+	}
 	return {
 		style: ({ $theme }: any) => {
 			return {
@@ -183,10 +183,10 @@ export const contentStyles = ({ rounded = 'rounded-0', size = 'default', ...prop
 	const _separator = props.hideSeparator ? {
 		borderTopWidth: '0px',
 	} : {
-			borderTopColor: 'var(--epods--color-border-light)',
-			borderTopStyle: 'solid',
-			borderTopWidth: '1px',
-		}
+		borderTopColor: 'var(--epods--color-border-light)',
+		borderTopStyle: 'solid',
+		borderTopWidth: '1px',
+	}
 	const verticalSpacing = props.hideVerticalSpacing ? '0' : (size == 'large') ? sizes['default'] : sizesDefinition;
 
 	return {

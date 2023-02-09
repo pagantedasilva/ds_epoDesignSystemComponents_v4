@@ -7,7 +7,7 @@ import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Checkbox } from '../../Checkbox';
 import { Input } from '../../Input';
-import { Dialog } from '../../Dialog/storybook/DialogDoc';
+import { Dialog } from '../../Dialog';
 import { DialogFooter } from '../../Dialog';
 import { useStyletron } from '../../../Themes';
 import items from './testData.json';
@@ -15,9 +15,10 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'MasterComponents/Filters/FilterOnOverlayDialog',
+	title: 'Filters/FilterOnOverlayDialog',
 	component: Dialog,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

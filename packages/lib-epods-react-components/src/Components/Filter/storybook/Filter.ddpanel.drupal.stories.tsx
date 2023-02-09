@@ -4,16 +4,17 @@ import { Button } from '../../Button';
 import { Badge } from '../../Badge';
 import { Card } from '../../Card';
 import { Tag } from '../../Tag';
-import { Checkbox as CheckboxDoc, IPropTypes } from '../../Checkbox/storybook/CheckboxDoc';
+import { Checkbox, CheckboxProps } from '../../Checkbox';
 import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
-import { DropdownPanel } from '../../Dropdown-panel';
+import { ExternalPanel } from '../../External-panel';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'MasterComponents/Filters/DropdownPanelFilter',
+	title: 'Filters/ExternalPanelFilter',
 	component: Card,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -23,7 +24,7 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `const CheckboxNestedGroup = (props, args: IPropTypes) => {
+				code: `const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 					const { checkedItems, checkItemA1, checkItemA2, checkItemB1, checkItemB2 } = props;
 				
 					const placement = () => {
@@ -43,7 +44,7 @@ export default {
 								</div>
 								<FocusManager whitelistSelector="div">
 									<div tabIndex={0}>
-										<CheckboxDoc
+										<Checkbox
 											aria-label="Checkbox label"
 											description={args.description || 'Optional text'}
 											onChange={(e: any) => {
@@ -55,11 +56,11 @@ export default {
 											checked={checkedItems[0] && checkedItems[1]}
 										>
 											Set A
-										</CheckboxDoc>
+										</Checkbox>
 										<div style={{ ...placement() }}>
 											<FocusManager whitelistSelector="div" direction={ArrowDirection.UpDown}>
 												<div tabIndex={0}>
-													<CheckboxDoc
+													<Checkbox
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[0]}
@@ -69,10 +70,10 @@ export default {
 														}}
 													>
 														Item A1
-													</CheckboxDoc>
+													</Checkbox>
 												</div>
 												<div tabIndex={0}>
-													<CheckboxDoc
+													<Checkbox
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[1]}
@@ -82,13 +83,13 @@ export default {
 														}}
 													>
 														Item A2
-													</CheckboxDoc>
+													</Checkbox>
 												</div>
 											</FocusManager>
 										</div>
 									</div>
 									<div tabIndex={0}>
-										<CheckboxDoc
+										<Checkbox
 											aria-label="Checkbox label"
 											description={args.description || 'Optional text'}
 											onChange={(e: any) => {
@@ -100,11 +101,11 @@ export default {
 											checked={checkedItems[2] && checkedItems[3]}
 										>
 											Set B
-										</CheckboxDoc>
+										</Checkbox>
 										<div style={{ ...placement() }}>
 											<FocusManager direction={ArrowDirection.UpDown}>
 												<div tabIndex={0}>
-													<CheckboxDoc
+													<Checkbox
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[2]}
@@ -114,10 +115,10 @@ export default {
 														}}
 													>
 														Item B1
-													</CheckboxDoc>
+													</Checkbox>
 												</div>
 												<div tabIndex={0}>
-													<CheckboxDoc
+													<Checkbox
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[3]}
@@ -127,7 +128,7 @@ export default {
 														}}
 													>
 														Item B2
-													</CheckboxDoc>
+													</Checkbox>
 												</div>
 											</FocusManager>
 										</div>
@@ -178,7 +179,7 @@ export default {
 								</Badge>
 							</Button>
 							<div style={{ width: '400px', marginTop: '25px' }}>
-								<DropdownPanel expanded={expanded}>
+								<ExternalPanel expanded={expanded}>
 									{CheckboxNestedGroup(
 										{
 											checkedItems: [checkA1, checkA2, checkB1, checkB2],
@@ -189,7 +190,7 @@ export default {
 										},
 										{},
 									)}
-								</DropdownPanel>
+								</ExternalPanel>
 							</div>
 							<div className="d-flex flex-column">
 								<div>
@@ -230,7 +231,7 @@ export default {
 };
 
 
-const CheckboxNestedGroup = (props, args: IPropTypes) => {
+const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 	const { checkedItems, checkItemA1, checkItemA2, checkItemB1, checkItemB2 } = props;
 
 	const placement = () => {
@@ -249,7 +250,7 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 					</Badge>
 				</div>
 				<div>
-					<CheckboxDoc
+					<Checkbox
 						description={args.description || 'Optional text'}
 						onChange={(e: any) => {
 							const target = e.target as HTMLInputElement;
@@ -260,10 +261,10 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 						checked={checkedItems[0] && checkedItems[1]}
 					>
 						Set A
-					</CheckboxDoc>
+					</Checkbox>
 					<div style={{ ...placement() }}>
 						<div>
-							<CheckboxDoc
+							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[0]}
 								onChange={(e: any) => {
@@ -272,10 +273,10 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 								}}
 							>
 								Item A1
-							</CheckboxDoc>
+							</Checkbox>
 						</div>
 						<div>
-							<CheckboxDoc
+							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[1]}
 								onChange={(e: any) => {
@@ -284,12 +285,12 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 								}}
 							>
 								Item A2
-							</CheckboxDoc>
+							</Checkbox>
 						</div>
 					</div>
 				</div>
 				<div>
-					<CheckboxDoc
+					<Checkbox
 						description={args.description || 'Optional text'}
 						onChange={(e: any) => {
 							const target = e.target as HTMLInputElement;
@@ -300,10 +301,10 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 						checked={checkedItems[2] && checkedItems[3]}
 					>
 						Set B
-					</CheckboxDoc>
+					</Checkbox>
 					<div style={{ ...placement() }}>
 						<div>
-							<CheckboxDoc
+							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[2]}
 								onChange={(e: any) => {
@@ -312,10 +313,10 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 								}}
 							>
 								Item B1
-							</CheckboxDoc>
+							</Checkbox>
 						</div>
 						<div>
-							<CheckboxDoc
+							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[3]}
 								onChange={(e: any) => {
@@ -324,7 +325,7 @@ const CheckboxNestedGroup = (props, args: IPropTypes) => {
 								}}
 							>
 								Item B2
-							</CheckboxDoc>
+							</Checkbox>
 						</div>
 					</div>
 				</div>
@@ -373,7 +374,7 @@ export const Example = () => {
 				</Badge>
 			</Button>
 			<div style={{ width: '400px', marginTop: '25px' }}>
-				<DropdownPanel expanded={expanded}>
+				<ExternalPanel expanded={expanded}>
 					{CheckboxNestedGroup(
 						{
 							checkedItems: [checkA1, checkA2, checkB1, checkB2],
@@ -384,7 +385,7 @@ export const Example = () => {
 						},
 						{},
 					)}
-				</DropdownPanel>
+				</ExternalPanel>
 			</div>
 			<div className="d-flex flex-column">
 				<div>

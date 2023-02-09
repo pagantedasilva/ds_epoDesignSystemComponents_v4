@@ -1,5 +1,5 @@
+import { MenuItem } from 'primereact/menuitem';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-import { MenuItem } from 'primereact/components/menuitem/MenuItem';
 
 interface VariantsProps {}
 

@@ -8,6 +8,7 @@ export default {
 	title: 'Drupal/Forms/Datepicker/MinMaxDates',
 	component: Datepicker,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

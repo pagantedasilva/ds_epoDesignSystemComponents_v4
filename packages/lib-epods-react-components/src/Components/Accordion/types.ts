@@ -5,14 +5,6 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	engine?: StandardEngine;
-	title?: string;
-	expanded?: boolean;
-	children?: any;
-	cover?: boolean;
-	action?: string;
-	onAction?: (e?: any) => void;
-	multiple?: boolean;
 	id?: string;
 }
 

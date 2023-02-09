@@ -17,119 +17,52 @@
 		padding: 2px 4px;
 	}
 
-	/* a.sidebar-item * {
-		font-size: 16px;
-		font-family: var(--epods--font-secondary);
-	} */
-
-	#docs-root .docstable {
-		width: calc(100% - 5px);
+	.table-tag.warning {
+		background-color: #fff7e2;
 	}
 
-	#docs-root .os-content pre {
-		background: var(--epods--color-bluegrey-800) !important;
-		box-shadow: 0px 6px 3px -4px rgba(0, 0, 0, 0.7) inset;
-		color: whitesmoke;
+	.table-tag.danger {
+		background-color: #ffe2e2;
 	}
 
-	#docs-root .os-content {
-		background: var(--epods--color-bg-heading);
-		border-bottom-color: var(--epods--color-border);
-		color: var(--epods--color-text-primary);
-		fill: var(--epods--color-text-primary);
+	.table-tag.positive {
+		background-color: #ecffe2;
 	}
 
-	#docs-root .os-content button {
-		color: var(--epods--color-text-primary);
-		display: none;
+	.table-tag.info {
+		background-color: #e2f3ff;
 	}
 
-	#docs-root .sbdocs.sbdocs-preview>.os-host {
-		display: none;
-	}
-
-	#docs-root .sbdocs.sbdocs-preview {
-		padding: 0;
-	}
-
-	#docs-root .sbdocs.sbdocs-content {
-		max-width: 1600px;
-	}
-
-
-	html,
-	body,
-	#root,
-	#root>div:first-child {
-		height: 100%;
-		padding: 0 !important;
-	}
-
-	.docs-story>div:nth-child(1) {
-		padding: 0 !important;
-	}
-
-	.docs-story>div:nth-child(2) {
-		top: 65px;
-		right: 9px;
-		bottom: auto;
-		background: white;
-	}
-
-	.docs-story>div:nth-child(2):focus {
-		box-shadow: 0 0px 0px 1px white, 0 0px 0px 3px #1EA7FD;
-	}
-
-
-	.docs-story>div:nth-child(2) button {
-		font-size: 0;
-		text-decoration: none !important;
-		background: var(--epods--color-bg) !important;
+	.table-tag {
+		line-height: 1;
+		margin: 0 2px;
+		padding: 2px 4px;
+		padding-top: 2px;
+		padding-bottom: 2px;
 		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		fill: var(--epods--color-text-primary);
-		min-width: 42px;
-		max-width: 42px;
-		min-height: 32px;
-		max-height: 32px;
-		position: relative;
-		vertical-align: middle;
-		width: auto;
-		background-color: var(--epods--color-bg) !important;
-		color: var(--epods--color-text-primary);
-		padding-right: var(--epods--space-inset-s);
-		padding-left: var(--epods--space-inset-s);
-		padding-bottom: var(--epods--space-inset-xs);
-		padding-top: var(--epods--space-inset-xs);
-		border-bottom-left-radius: var(--epods--border-radius);
-		border-top-left-radius: var(--epods--border-radius);
-		border-bottom-right-radius: var(--epods--border-radius);
-		border-top-right-radius: var(--epods--border-radius);
-		margin-bottom: 0px;
+		border-radius: 4px;
+		font-size: 12px !important;
+		background: #f7f7f7;
+		border: 1px solid #e2e2e2;
+		color: #333 !important;
+		flex: 0 0 auto;
+		font-family: "Operator Mono", "Fira Code Retina", "Fira Code", "FiraCode-Retina", "Andale Mono", "Lucida Console", Consolas, Monaco, monospace;
+		font-size: 12px;
+		word-break: break-word;
+		white-space: normal;
+		max-width: 100%;
+		margin: 0;
 		margin-right: 0px;
-		margin-top: 0px;
-		margin-left: 0px;
-		border-top-width: 0px !important;
-		border-left-width: 0px !important;
-		border-right-width: 0px !important;
-		border-bottom-width: 0px !important;
-		box-shadow: 0 0 0px 1px var(--epods--color-bluegrey-500) inset;
-		justify-content: center;
+		margin-bottom: 0px;
+		margin-right: 4px;
+		margin-bottom: 4px;
+		padding-top: 2px;
+		padding-bottom: 2px;
+		line-height: 13px;
 	}
 
-
-
-
-
-	.docs-story>div:nth-child(2) button::after {
-		content: 'code';
-		font-size: 16px;
-		color: var(--epods--color-text-primary);
-		background: var(--epods--color-bg);
-		font-family: EPO-DS-Custom-Icon-Font-V2 !important;
-		width: 18px;
-		height: 18px;
+	.docs-story {
+		height: 100% !important;
 	}
 
 	.docs-story>div:nth-child(1)>div {

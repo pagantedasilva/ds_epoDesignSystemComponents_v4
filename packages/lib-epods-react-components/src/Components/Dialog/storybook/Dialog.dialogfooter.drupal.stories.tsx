@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -10,6 +10,7 @@ export default {
 	title: 'Drupal/Overlays/Dialog/DialogFooter',
 	component: Dialog,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

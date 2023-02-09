@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Checkbox as _Checkbox, IPropTypes } from './CheckboxDoc';
+import { Checkbox, CheckboxProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Checkbox } from '..';
+
 export default {
 	title: 'Drupal/Forms/Checkbox',
-	component: _Checkbox,
+	component: Checkbox,
 	argTypes: {
 		checked: { table: { disable: true } },
 		disabled: { table: { category: 'Status' } },
@@ -54,6 +54,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -66,7 +67,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: CheckboxProps) => {
 	const [value, setValue] = useState(false);
 	return (
 		<div

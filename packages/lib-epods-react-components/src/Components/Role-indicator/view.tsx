@@ -39,6 +39,8 @@ type NameProps = {
 	letterBreak?: boolean;
 	size?: string;
 	asBadge?: boolean;
+	minLength?: number;
+	getText?: any;
 } & Omit<React.ComponentProps<'p'>, 'ref'>;
 
 const Name = ({
@@ -54,6 +56,8 @@ const Name = ({
 	letterBreak = false,
 	size,
 	asBadge = false,
+	minLength = 3,
+	getText
 }: NameProps) => {
 	const { className, ...restNameProps } = nameProps;
 	const [css] = useStyletron();
@@ -64,6 +68,7 @@ const Name = ({
 	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
 	const elementToAdd = '...';
 	const [isTruncated, setIsTruncated] = React.useState(false);
+	const [showName, setShowName] = React.useState(true);
 
 	const getTextAndLength = (nodeObj: any, text: any = null) => {
 		if (nodeObj === null) {
@@ -86,6 +91,8 @@ const Name = ({
 				nodeObj,
 				textAndLength.length === slicedString.length,
 			);
+			
+			getText && getText(slicedString)
 			if (_isTextFitsOnGivenLine.break) {
 				return _isTextFitsOnGivenLine.isTruncated;
 			}
@@ -131,6 +138,8 @@ const Name = ({
 	}, []);
 
 	React.useEffect(() => {
+		
+		//console.log("FINAL TEXT: ", slicedString, slicedString.length, slicedString.length > minLength)
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
 			// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -141,6 +150,9 @@ const Name = ({
 		if (truncateOnSignal) {
 			truncateText();
 		}
+
+			console.log( myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
+			//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
 	}, [myRef, truncateOnSignal]);
 
 	const tooltipContent = isTruncated ? children : undefined;
@@ -212,6 +224,7 @@ export const View = (
 		nameTooltipPlacement = 'auto',
 		truncateTooltipPlacement = 'auto',
 		tooltipPlacement = 'auto',
+		minLength,
 		tooltipText,
 	}: RoleIndicatorProps,
 	ref: any,
@@ -254,6 +267,10 @@ export const View = (
 							truncateOnSignal={truncateOnSignal || resizeSignal}
 							size={size}
 							asBadge={asBadge}
+							minLength={minLength}
+							getText={(t: string) => {
+								//console.log(t)
+							}}
 							tooltipPlacement={nameTooltipPlacement}
 							tooltipText={tooltipContent}
 						>
@@ -289,6 +306,10 @@ export const View = (
 							truncateOnSignal={truncateOnSignal}
 							size={size}
 							asBadge={asBadge}
+							minLength={minLength}
+							getText={(t: string) => {
+								//console.log(t)
+							}}
 							tooltipPlacement={nameTooltipPlacement}
 							tooltipText={tooltipContent}
 						>

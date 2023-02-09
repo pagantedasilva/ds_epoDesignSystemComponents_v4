@@ -37,6 +37,7 @@ export default {
 
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			source: {
 				type: 'code',

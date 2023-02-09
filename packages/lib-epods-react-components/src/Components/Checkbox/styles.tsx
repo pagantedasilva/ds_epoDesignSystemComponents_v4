@@ -77,16 +77,18 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 		const colorStatus = checked ? checkmarkiconactive || $theme.colors.tickFillSelected : 'var(--epods--checkbox-tickFill)';
 		return {
 			width: '16px',
-			height: '16px',
+			height: 'var(--epods--line-height-p)',
 			display: 'flex',
 			justifyContent: 'center',
 			alignItems: 'center',
 			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
 			fontSize: '22px',
+			fontFamily: 'EPO-DS-Custom-Icon-Font-V2 !important',
+			fontStyle: 'normal',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: disabled ? 'not-allowed' : 'pointer',
-			textShadow: isfocused
+			textShadow: isfocused === "true"
 				? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
 				: 'none',
 		};

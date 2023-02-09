@@ -11,6 +11,7 @@ export default {
 	title: 'Drupal/Navigation/Link/RouterConf',
 	component: Link,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

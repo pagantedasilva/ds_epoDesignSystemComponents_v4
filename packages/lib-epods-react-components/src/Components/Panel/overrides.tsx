@@ -69,5 +69,10 @@ export const PanelOverrides = (props: IDummyProps) => {
 				$as: 'section',
 			},
 		},
+		ContentAnimationContainer: {
+			style: {
+				transitionDuration: '0ms'
+			}
+		}
 	};
 };

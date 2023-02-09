@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -9,6 +9,7 @@ export default {
 	title: 'Drupal/Overlays/Dialog/Rerender',
 	component: Dialog,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -18,7 +19,7 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const AvoidRerender = ({ header = 'Dialog title', ...args }: IPropTypes) => {
+				code: `export const AvoidRerender = ({ header = 'Dialog title', ...args }: DialogProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
@@ -43,7 +44,7 @@ export default {
 	},
 };
 
-export const Example = ({ header = 'Dialog title', ...args }: IPropTypes) => {
+export const Example = ({ header = 'Dialog title', ...args }: DialogProps) => {
 	const [isOpenRenderer, setIsOpenRenderer] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
