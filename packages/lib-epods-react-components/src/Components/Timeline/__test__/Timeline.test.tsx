@@ -3,7 +3,6 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Timeline } from '../index';
-import * as orderEvents from '../MockData/timelineData.json';
 import { Check } from '../../../Icons/Check';
 import { Close } from '../../../Icons/Close';
 import { ArrowForward } from '../../../Icons/ArrowForward';
@@ -395,7 +394,7 @@ describe('Timeline with grid layout and sort ascending', () => {
                         latest: true,
                         name: `Jo Lean`,
                         isCurrentUser: false,
-                        note: '',
+                        note: '',// no comment
                         dissenting: true,
                         action: 'BACK',
                         taskKey:"Default",
@@ -410,7 +409,7 @@ describe('Timeline with grid layout and sort ascending', () => {
                         latest: true,
                         name: `John Smith`,
                         isCurrentUser: false,
-                        note: 'Short comment',// comment
+                        note: 'Short comment',
                         dissenting: true,
                         action: 'CANCELLED',
                         taskKey:"Default",
@@ -487,29 +486,41 @@ describe('Timeline with grid layout and sort ascending', () => {
         //found at packages\lib-epods-react-components\src\Components\Timeline\Components\TimelineItemWrapper.tsx
         expect(container.querySelector('h4[data-qa="timeline-label"]')).not.toHaveStyle('overflow: hidden');
         expect(container.querySelector('h4[data-qa="timeline-label"]')).not.toHaveStyle('text-overflow: ellipsis');
-        expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('overflow: initial'); //should be hidden?
-        expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('text-overflow: initial'); //should be ellipsis?
+        expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('overflow: hidden'); //should be hidden?
+        expect(container.querySelector('[tabindex="0"] span')).toHaveStyle('text-overflow: ellipsis'); //should be ellipsis?
     })
 
-    xtest('should have controls to expand comments on events', () => {
+    xtest('long comment overflow should have hidden style and "Show more" button should be visible', () => {
         const { container } = render(<TimelineGridDefault />);
-        // expect(container.querySelector('section[data-epo="epo-card-30x"] div div div button[data-qa="show-more"]')).toBeInTheDocument();
+
+        console.log(document.getElementsByTagName('body')[0].innerHTML) //prints everything
+        const events = document.getElementsByTagName('section')
+        for (let event = 0; event < events.length; event++) {
+            console.log(events[event].innerHTML)
+        }
+        const longComment = container.querySelector('div[mode="grid"] > section:first-child > div > div:nth-child3) > div > span')
+        expect(longComment).toBeInTheDocument();
+        // expect(longComment).toHaveStyle('white-space: nowrap');
+        // expect(longComment).toHaveStyle('text-overflow: ellipsis');
+        // expect(longComment).toHaveStyle('overflow-x: hidden');
+        
+        // expect(screen.getByText('Show more')).toBeInTheDocument();
+        // expect(screen.getByText('Show more', { selector: 'button' })).toBeInTheDocument();
         // expect(screen.getByRole('button', { name: /Show more/i })).toBeInTheDocument();
         // expect(screen.getByLabelText('Show more', { selector: 'button' })).toBeInTheDocument();
-        // expect(screen.getByText('Show more', { selector: 'button' })).toBeInTheDocument();
-        // expect(screen.getByText('Show more')).toBeInTheDocument();
-        expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();
-
-        // console.log(document.getElementsByTagName('body')[0].innerHTML) //prints everything
-        // const events = document.getElementsByTagName('section')
-        // for (let event = 0; event < events.length; event++) {
-        //     console.log(events[event].innerHTML)
-        // }
+        // expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();        
+        // expect(container.querySelector('section[data-epo="epo-card-30x"] div div div button[data-qa="show-more"]')).toBeInTheDocument();
     })
 
-    // long comment overflow should be hidden and show more button should be visible
-
-    // when Show more button is clicked, long comment overflow shoulb be initial and show less button should be visible
+    xtest('when Show More button is clicked, should change overflow style on comment and change button to Show less', () => {
+        const { container } = render(<TimelineGridDefault />);
+        fireEvent.click(screen.getByLabelText('Show more', { selector: 'button' }))
+        const longComment = container.querySelector('div[mode="grid"] > section:first-child > div > div:nth-child3) > div > span')
+        expect(longComment).toBeInTheDocument();
+        // expect(longComment).toHaveStyle('text-overflow: initial');
+        // expect(longComment).toHaveStyle('overflow-x: initial');
+        // expect(screen.getByText('Show less')).toBeInTheDocument();
+    })
     
     test('should show message when there are no comments on events', () => {
         render(<TimelineGridDefault />);

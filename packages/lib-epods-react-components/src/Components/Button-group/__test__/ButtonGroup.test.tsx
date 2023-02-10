@@ -3,9 +3,10 @@ import { fireEvent, getByText, render, screen, cleanup } from '@testing-library/
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ButtonGroup } from '..';
+import { ButtonGroup, StatefulButtonGroup } from '..';
 import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/base/ButtonGroup.test.stories';
 import { Button } from '../../Button';
+import { keyboard } from '@testing-library/user-event/dist/keyboard';
 
 describe('Button-group component', () => {
 	const ButtonGroupThemeDefault = wrappedWithTheme(
@@ -24,7 +25,7 @@ describe('Button-group component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<ButtonGroupThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -36,10 +37,10 @@ describe('Button-group component', () => {
 	});
 
 	test('is rendered with disabled state', () => {
-		const ButtonGroupWithTheme = wrappedWithTheme(
+		const ButtonGroupWithDisabledTheme = wrappedWithTheme(
 			<Disabled data-testid="epo-buttongroup-disabled">Disabled</Disabled>,
 		);
-		const { getByTestId } = render(<ButtonGroupWithTheme />);
+		const { getByTestId } = render(<ButtonGroupWithDisabledTheme />);
 		expect(getByTestId('epo-buttongroup-disabled')).toMatchSnapshot();
 	});
 
@@ -66,27 +67,9 @@ describe('Button-group component', () => {
 	});
 
 	test('is rendered with radio buttons', () => {
-		const ButtonGroupWithTheme = wrappedWithTheme(<Radio data-testid="epo-buttongroup-radio">Radio</Radio>);
-		const { getByTestId } = render(<ButtonGroupWithTheme />);
+		const ButtonGroupWithRadio = wrappedWithTheme(<Radio data-testid="epo-buttongroup-radio">Radio</Radio>);
+		const { getByTestId } = render(<ButtonGroupWithRadio />);
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
-	});
-
-	xtest('move with arrows', () => {
-		//FIXME
-		// THIS TEST IS NOT CORRECT
-		const ButtonGroupWithTheme = wrappedWithTheme(
-			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
-		);
-		const { container } = render(<ButtonGroupWithTheme />);
-		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
-		expect(container.querySelector('.btn01')).toHaveAttribute('aria-expanded', 'false');
-		fireEvent.keyDown(container, {
-			key: "ArrowRight",
-			code: "ArrowRight",
-			keyCode: 39,
-			charCode: 39
-		})
-		expect(container.querySelector('.btn01')).toHaveAttribute('aria-expanded', 'false');
 	});
 
 	test('is rendered with checkbox buttons', () => {
@@ -136,5 +119,95 @@ describe('Button-group component', () => {
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'true');
 	});
 
-	//test keys arroww left/right/tab and focus goes to another child
+	test('should change focus to next sibiling when pressed arrow right', async () => {
+		const { getByTestId } = render(<ButtonGroupThemeDefault />);
+		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button')
+		buttons[0].focus();
+		expect(buttons[0]).toHaveFocus();
+		keyboard('[ArrowRight]');
+		expect(buttons[1]).toHaveFocus();
+	});
+
+	//rest of keys
 });
+
+describe('Button-group with stateful variant', ()=>{
+	const ButtonGroupStateful = wrappedWithTheme(
+		<StatefulButtonGroup mode={'checkbox'} initialState={{ selected: 1 }}  data-testid="epo-buttongroup">
+			<Button>Label 1</Button>
+			<Button>Label 2</Button>
+			<Button>Label 3</Button>
+		</StatefulButtonGroup>)
+	
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+	
+	test('should render with stateful variant', () => {
+		const { getByTestId } = render(<ButtonGroupStateful />);
+		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
+	})
+	
+	test('should have shape default and border radius on first and last buttons', () => {
+		const { container } = render(<ButtonGroupStateful />);
+		const buttons = container.querySelectorAll('button')
+		//first button
+		expect(buttons[0]).toHaveAttribute('shape', 'default')
+		expect(buttons[0]).toHaveStyle('border-bottom-left-radius: var(--epods--border-radius)');
+		expect(buttons[0]).toHaveStyle('border-top-left-radius: var(--epods--border-radius)');
+		//last button
+		expect(buttons[buttons.length -1]).toHaveAttribute('shape', 'default')
+		expect(buttons[buttons.length -1]).toHaveStyle('border-bottom-right-radius: var(--epods--border-radius)');
+		expect(buttons[buttons.length -1]).toHaveStyle('border-top-right-radius: var(--epods--border-radius)');
+	})
+})
+
+describe('Button-group styles and layouts', () => {
+	const ButtonGroupThemeDefault = wrappedWithTheme(
+		<ButtonGroup data-testid="epo-buttongroup" id="id-group">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-label="edit" iconBefore="edit"></Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>,
+	);
+	
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('should render with shape default when no shape is provided', () => {
+		const { container } = render(<ButtonGroupThemeDefault />);
+		const buttons = container.querySelectorAll('button')
+		expect(buttons[0]).toHaveAttribute('shape', 'default')
+	})
+
+	test('should have shape default and border radius on first and last buttons', () => {
+		const { container } = render(<ButtonGroupThemeDefault />);
+		const buttons = container.querySelectorAll('button')
+		//first button
+		expect(buttons[0]).toHaveAttribute('shape', 'default')
+		expect(buttons[0]).toHaveStyle('border-bottom-left-radius: var(--epods--border-radius)');
+		expect(buttons[0]).toHaveStyle('border-top-left-radius: var(--epods--border-radius)');
+		//last button
+		expect(buttons[buttons.length -1]).toHaveAttribute('shape', 'default')
+		expect(buttons[buttons.length -1]).toHaveStyle('border-bottom-right-radius: var(--epods--border-radius)');
+		expect(buttons[buttons.length -1]).toHaveStyle('border-top-right-radius: var(--epods--border-radius)');
+	})
+
+	test('should render with vertical layout', () => {
+		const ButtonGroupVertical = wrappedWithTheme(
+			<ButtonGroup orientation="vertical" data-testid="button-group-vertical">
+				<Button aria-hidden="true" iconBefore='apps'></Button>
+				<Button aria-hidden="true" iconBefore="pin"></Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+			</ButtonGroup>
+		);
+		const { getByTestId } = render(<ButtonGroupVertical />);
+		expect(getByTestId('button-group-vertical')).toHaveAttribute('orientation', 'vertical');
+	})
+
+// sizes
+// themes - primary, secondary, terciary - colors
+
+})
