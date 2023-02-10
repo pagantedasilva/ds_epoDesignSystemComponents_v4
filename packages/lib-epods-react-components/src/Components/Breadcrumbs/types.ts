@@ -43,6 +43,7 @@ export interface ISmartOwnProps {
 	 * The breadcrumbs are collapsed on render
 	 */
 	collapse?: boolean;
+	collapsePopover?: boolean;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
