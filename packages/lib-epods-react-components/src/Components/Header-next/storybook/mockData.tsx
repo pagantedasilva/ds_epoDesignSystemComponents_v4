@@ -31,7 +31,7 @@ export interface UserData {
 	userName: string,
 	allProjects: string[],
 	highlightedProjects: string[],
-}
+}[];
 
 export const userData = [
 	{

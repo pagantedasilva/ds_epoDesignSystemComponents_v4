@@ -1,6 +1,4 @@
 import React, { Fragment, KeyboardEvent, useState } from 'react';
-import axios from 'axios';
-import MockAdapter from 'axios-mock-adapter';
 import { Avatar, Button, DropdownButton, Input } from '..';
 import { Container } from '../../Lib/Container';
 import * as meta from '../../meta-data.json';
@@ -11,7 +9,6 @@ import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
 import { AppSwitcher } from '../AppSwitcher';
-import { userData, UserData } from './mockData';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -207,7 +204,7 @@ const DrawerContainer = (props: { activeKeyDrawer: any; activeKey: string; onKey
 		// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 		// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={({ width: '400px' })}>
+			<div className="d-flex flex-column h-100" style={({ width: '400px', paddingTop: '40px' })}>
 				<div className="flex-grow-1 scrollable-y">
 					{children}
 				</div>
@@ -255,6 +252,7 @@ export const View = (props: IDummyProps) => {
 		onClickLanguageSelector,
 		onClickSettings,
 		backgroundColor = 'var(--epods--color-bg)',
+		loggedInUser,
 		...rest
 	} = props;
 
@@ -272,13 +270,6 @@ export const View = (props: IDummyProps) => {
 	const [dropdownLabel, setDropdownLabel] = useState('En');
 	const [event, setEvent] = useState(null);
 	const [size, setSize] = useState(0);
-	const [loggedUserId, setLoggedUserId] = React.useState('1');
-	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
-		userId: '0',
-		userName: '',
-		allProjects: [],
-		highlightedProjects: [],
-	  });
 
 	const handleKeyboardShortcutsClick = () => {
 		setActiveKey('keyboardShortcuts');
@@ -303,29 +294,6 @@ export const View = (props: IDummyProps) => {
 	const handleDrawerClose = () => {
 		setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 	};
-
-	var mock = new MockAdapter(axios);
-    mock.onGet("/user", { params: { loggedUserId } }).reply(200, {
-      user: userData.find(user => user.userId.toString() === loggedUserId),
-    });
-
-    const fetchUsers = async () => {
-      try {
-        const result = await axios.get("/user", { params: { loggedUserId } });
-        // console.log("user data from a user: ", result.data.user);
-        // console.log("highlightedProjects: ", result.data.user.highlightedProjects);
-        // console.log("allProjects: ", result.data.user.allProjects);
-        setLoggedInUser(result.data);
-		console.log('axios data result: ', result);
-      } catch (e) {
-        return [];
-      }
-    };
-
-    React.useEffect(() => {
-      fetchUsers();
-    //   console.log('loggedInUser....... ', loggedInUser);
-    }, [loggedUserId]);
 
 	return (
 		<Container definition={[]}
@@ -519,9 +487,6 @@ export const View = (props: IDummyProps) => {
 				{activeKey === 'help' && <h2 id="aside-label" className="h1">Help</h2>}
 				{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
 			</DrawerContainer>
-			<Button onClick={() => setLoggedUserId('1')}>Pedro</Button>
-			  <Button onClick={() => setLoggedUserId('2')}>Manu</Button>
-			  <Button onClick={() => setLoggedUserId('3')}>Florinel</Button>
 		</Container>
 	);
 };

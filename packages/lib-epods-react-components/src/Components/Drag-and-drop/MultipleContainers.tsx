@@ -83,7 +83,7 @@ function DroppableContainer({
         : false;
 
     return (
-        <div style={dndWrapperStyles(isDragging)}>
+        // <div style={dndWrapperStyles(isDragging)}>
             <Container
                 ref={disabled ? undefined : setNodeRef}
                 style={{
@@ -102,7 +102,7 @@ function DroppableContainer({
             >
                 {children}
             </Container>
-        </div>
+        // </div>
     );
 }
 
@@ -448,8 +448,8 @@ export function MultipleContainers({
             <div
                 style={{
                     display: 'inline-grid',
-                    boxSizing: 'border-box',
-                    padding: 20,
+                    // boxSizing: 'border-box',
+                    // padding: 20,
                     gridAutoFlow: vertical ? 'row' : 'column',
                 }}
             >
