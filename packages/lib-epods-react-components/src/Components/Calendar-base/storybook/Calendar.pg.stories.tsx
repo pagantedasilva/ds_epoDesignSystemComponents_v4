@@ -13,6 +13,7 @@ export default {
 	title: 'Drupal/Forms/Calendar',
 	component: Calendar,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

@@ -32,6 +32,7 @@ export const overrides = (props: any) => {
 			style: () => {
 				return {
 					overflow: 'hidden',
+					color: 'var(--epods--color-text-primary)'
 				};
 			},
 		},

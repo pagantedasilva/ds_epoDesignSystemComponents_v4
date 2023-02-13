@@ -131,7 +131,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 0}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(0);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 0);
                       }}
                     >
                       S
@@ -143,7 +143,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 1}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(1);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 1);
                       }}
                     >
                       M
@@ -155,7 +155,7 @@ export const Aside: React.FC<IDummyProps> = ({
                       isSelected={width == 2}
                       onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                         setWidth(2);
-                        onSizeChanged && onSizeChanged(event);
+                        onSizeChanged && onSizeChanged(event, 2);
                       }}
                     >
                       L
@@ -170,7 +170,7 @@ export const Aside: React.FC<IDummyProps> = ({
                     isSelected={isPinned}
                     onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                       setIsPinned(!isPinned);
-                      onPinModeChanged && onPinModeChanged(event)
+                      onPinModeChanged && onPinModeChanged(event, !isPinned)
                     }}
                     iconBefore="pin"
                   />

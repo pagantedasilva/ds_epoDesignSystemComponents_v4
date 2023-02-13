@@ -41,7 +41,6 @@ function ActionBar({
 				selected={selectedMode}
 			>
 				<TButton
-					shape="first"
 					iconBefore="list"
 					data-qa="display-list"
 					aria-label="Display list"
@@ -51,7 +50,6 @@ function ActionBar({
 					}}
 				></TButton>
 				<TButton
-					shape="last"
 					iconBefore="grid_on"
 					data-qa="display-grid"
 					aria-label="Display grid"
@@ -77,7 +75,6 @@ function ActionBar({
 				selected={selectedSort}
 			>
 				<TButton
-					shape="first"
 					iconBefore="sort"
 					aria-label="Sort Ascending"
 					data-qa="sort-asc"
@@ -87,7 +84,6 @@ function ActionBar({
 					}}
 				></TButton>
 				<TButton
-					shape="last"
 					iconBefore="sort_down"
 					data-qa="sort-desc"
 					aria-label="Sort Descending"
@@ -107,6 +103,7 @@ function ActionBar({
 					content: 'Toggle screen',
 					placement: 'bottom',
 				}}
+				isSelected={isTimelineExpanded}
 				startEnhancer={isTimelineExpanded ? <Collapsed /> : <Expand />}
 			/>
 		</div>

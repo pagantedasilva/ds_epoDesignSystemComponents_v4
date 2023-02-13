@@ -63,9 +63,10 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
             }
         }
     }
+    console.log(state)
 
     return (
-        <div data-themeswitcher="theme-switcher-control" className="vh-100 w-100 overflow-hidden bg-body text-primary">
+        <div data-themeswitcher="theme-switcher-control" className="vh-100 w-100 overflow-hidden text-primary light">
             <Container definition={[]} className="docstable fullArgs mx-auto h-100 d-flex flex-column"
                 onChange={(_vars: any, _size: any) => {
                     _size != size && setSize(_size);
@@ -78,7 +79,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                 </div>
 
                 {/** MAIN AREA */}
-                <div className="bg-canvas d-flex h-100 overflow-hidden flex-grow-1">
+                <div className={"d-flex h-100 overflow-hidden flex-grow-1 " + css({backgroundColor: '#f8f9fa'})}>
 
                     {/** EXAMPLES SIDEBAR */}
                     {/* <div className={`${state.page !== 'examples' ? 'd-none' : ''} bg-color h-100`} style={{ zIndex: "2" }} >
@@ -95,8 +96,8 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                     }
 
                     {/** BODY */}
-                    <div className='d-flex flex-grow-1 border border-light border-left-0' style={{ zIndex: "1", maxWidth: "100%" }}>
-                        <div className={`w-100 m-s d-flex position-relative`}>
+                    <div className='d-flex flex-grow-1 bord er bord er-light border-left-0' style={{ zIndex: "1", maxWidth: "100%" }}>
+                        <div className={`bg-body w-100 m-s d-flex position-relative`}>
 
                             {/** OVERRIDES PAGE */}
                             {state.page == 'overrides' &&
@@ -107,13 +108,13 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 
                             {/** NOT OVERRIDES PAGES */}
                             {state.page !== 'overrides' &&
-                                <Container className={`p-m scrollable-y flex-grow-1 border border-light rounded bg  position-absolute w-100 h-100`}
+                                <Container className={`p-m scrollable-y flex-grow-1 border border-light rounded bg  position-abso lute w-100 h-100`}
                                     onChange={(_vars: any, _size: any) => {
                                         _size != size2 && setSize2(_size);
                                     }}>
-                                    <h2 className="mt-m">
+                                   {/*  <h2 className="mt-m">
                                         {capitalizeFirstLetter(state.page)}
-                                    </h2>
+                                    </h2> */}
 
                                     {/** HOME */}
                                     <div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
@@ -170,7 +171,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
                             {(state.changelog || state.info) &&
                                 <div
                                     style={{ ...infoPanelDisplay() } as any}
-                                    className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-shrink-0 border border-light rounded bg p-absolute w-100`}>
+                                    className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-sh rink-0 border border-light rounded bg p-abs olute w-10 0`}>
                                     {state.info && <div style={{ width: '250px' }}>
                                         <H3>Info</H3>
                                         <span className="hr mx-xs" />

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
+import { Breadcrumbs, BreadcrumbsProps } from '..';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -29,6 +29,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -51,7 +52,7 @@ export const PlaygroundLite = ({
 	],
 	displayHomeIcon,
 	...args
-}: IPropTypes) => {
+}: BreadcrumbsProps) => {
 	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
 
 	return (

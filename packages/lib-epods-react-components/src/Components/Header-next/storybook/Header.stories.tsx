@@ -11,8 +11,14 @@ import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { userData, UserData } from './mockData';
 
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+import { argTypes } from './config/argTypes'
+
+
 export default {
-	title: 'Navigation/HeaderNext',
+	title: 'EPO/HeaderNext',
 	component: Header,
 	argTypes: {
 		epoLogo: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
@@ -58,16 +64,11 @@ export default {
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
 	},
-	parameters: {
-		actions: {},
-		docs: {
-			description: {
-				component: 'Header appears on the top of the page before the main region.',
-			},
-		},
-	},
 	args: {
-		epo: "noDecorator",
+		story: "prod"
+	},
+	parameters: {
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
 };
 

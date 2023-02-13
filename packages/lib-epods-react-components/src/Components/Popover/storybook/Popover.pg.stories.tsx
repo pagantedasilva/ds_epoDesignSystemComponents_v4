@@ -10,7 +10,7 @@ export default {
 	argTypes: {
 		accessibilityType: {
 			table: {
-				disable: true,
+				disable: false,
 				type: {
 					summary: "'tooltip' | 'menu' | 'none'",
 					//detail: 'something really really long',
@@ -191,7 +191,7 @@ export default {
 		showArrow: { table: { disable: true }, defaultValue: true },
 		inverted: { table: { disable: true } },
 		BgColor: { table: { disable: true } },
-		triggerType: { table: { disable: true } },
+		//triggerType: { table: { disable: true } },
 		stateReducer: { table: { disable: true } },
 		overrides: { table: { disable: true } },
 		anchorProps: { table: { disable: true } },
@@ -210,6 +210,7 @@ export default {
 		/* -------------------------------------------- */
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -280,7 +281,7 @@ export const PlaygroundLite = ({
 				onClickOutside={() => setIsOpenPPG(false)}
 				onClick={() => setIsOpenPPG(!isOpenPPG)}
 				onEsc={() => setIsOpenPPG(false)}
-				mountNode={spanRefPPG.current}
+				mountNode={spanRefPPG.current as any}
 				ignoreBoundary={ignoreBoundary}
 				content={
 					<div style={{ maxWidth: '250px' }}>

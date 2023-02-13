@@ -9,7 +9,7 @@ import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 
-//* SERVE
+/* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -33,7 +33,7 @@ import './CSS/color-palette.min.css'; // root
 import './CSS/theme-light.min.css'; // root
 import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons-full.min.css';	
+import './CSS/fontface-epoicons-full.min.css';
 import './CSS/typography.min.css';
 import './CSS/iconography-full.min.css';
 import './CSS/components.min.css';
@@ -42,7 +42,7 @@ import './CSS/utilities.min.css';
 import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
 //*/
-import { ThemeSwitcher } from './ThemeSwitcher';
+import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 import { overArgs } from 'lodash';
 
 const pjson = require('../package.json');
@@ -63,12 +63,9 @@ export const parameters = {
 		},
 	},
 	options: {
-		/* storySort: (a, b) =>
-        a[1].kind === b[1].kind ? 0 : a[1].id.localeCompare(b[1].id, undefined, { numeric: true }), */
 		storySort: {
 			order: [
 				'Intro',
-				'CssFramework',
 				'ComponentsLibrary',
 				['GettingStarted'],
 				['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
@@ -76,37 +73,22 @@ export const parameters = {
 				['CssFramework', 'Home', 'Login', 'Admin'],
 				'Components',
 				'Basics',
-				'Form',
+				['Button', 'ButtonGroup', 'DropdownButton', 'SplitButton', 'Iconography'],
+				'EPO',
+				['Header', 'ApplicationNumber', 'DossierInput', 'Examiner'],
+				'Forms',
+				['Input', 'Textarea', 'Checkbox', 'RadioGroup', 'Toggle', 'Dropdown', 'Datepicker', 'Slider', 'FileUpload'],
 				'Navigation',
 				'Information',
 				'Overlays',
-				'ToMigrate',
+				'Filters',
 				'Experimental',
+				'CssFramework',
+				'Drupal',
 			],
 		},
 	},
-	docs: {
-		theme: themes.default,
-		// TODO it is giving error to RUI
-		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
-	},
-	backgrounds: {
-		default: 'white',
-		values: [
-			{ name: 'white', value: '#fff' },
-			{ name: 'gray', value: '#f2f2f2' },
-			{ name: 'dark', value: '#333', default: true },
-		],
-	},
-
-	themes: {
-		default: 'corporate',
-		list: [
-			{ name: 'corporate', class: '', color: '#ffffff' },
-			{ name: 'dark', class: 'dark', color: '#2f3a40' },
-		],
-	},
-
+	controls: { expanded: true },
 	darkMode: {
 		// Override the corporate dark theme
 		dark: { ...themes.dark, appBg: '#2f3a40' },
@@ -118,11 +100,6 @@ export const parameters = {
 		classTarget: 'body',
 		stylePreview: true,
 	},
-	/*
-    layout: 'centered'
-        centered: center the component horizontally and vertically in the Canvas
-        fullscreen: allow the component to expand to the full width and height of the Canvas
-        padded: Add extra padding around the component */
 };
 
 export const decorators = [
@@ -131,69 +108,38 @@ export const decorators = [
 		return (
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>
-					{options.args.epo === 'noDecorator' ? (
-						<div id="theme-switcher-control">
-							<Story style={{ height: '100%' }} />
-						</div>
-					) : (
-						<div
-							// className="-vw-100 -ff-base"
-							style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
-						>
-							{/* <div
-								id="epods-openinnew-indicator"
-								style={{
-									position: 'absolute',
-									top: '126px',
-									right: '13px',
-									minHeight: '32px !important',
-									maxHeight: '32px !important',
-									minWidth: '42px !important',
-									maxWidth: '42px !important',
-									border: '1px solid #ccc',
-								}}
-							>
-								<Button
-									$as="a"
-									iconBefore="open_in_new"
-									aria-label="Open in new tab"
-									title="Open in new tab"
-									theme="tertiary-phantom"
-									className={
-										' ' +
-										css({
-											minHeight: '32px !important',
-											maxHeight: '32px !important',
-											minWidth: '42px !important',
-											maxWidth: '42px !important',
-										})
-									}
-									target="_blank"
-									href="#"
-								></Button>
-							</div> */}
+					{options?.parameters?.epo === 'drupal-playground'
+						? (
 							<div
-								id="epods-version-indicator"
-								style={{
-									position: 'absolute',
-									top: '80px',
-									right: '18px',
-									top: '11px',
-									right: '22px',
-									fontSize: '14px',
-									minHeight: '32px !important',
-									maxHeight: '32px !important',
-									minWidth: '42px !important',
-									maxWidth: '52px !important',
-								}}
+								style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}
 							>
-								{pjson.version}
+								<style>
+									{`.docs-story > div { padding: 0;}`}
+								</style>
+								<div
+									id="epods-version-indicator"
+									style={{
+										position: 'absolute',
+										top: '80px',
+										right: '18px',
+										top: '11px',
+										right: '22px',
+										fontSize: '14px',
+										minHeight: '32px !important',
+										maxHeight: '32px !important',
+										minWidth: '42px !important',
+										maxWidth: '52px !important',
+									}}
+								>
+									{pjson.version}
+								</div>
+								<ThemeSwitcherPG type="global" style={{ height: '100%' }} story={Story}>
+									<Story style={{ height: '100%' }} />
+								</ThemeSwitcherPG>
 							</div>
-							<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
-								<Story style={{ height: '100%' }} />
-							</ThemeSwitcher>
-						</div>
-					)}
+						)
+						: (<Story style={{ height: '100%' }} />)
+					}
 				</BaseProvider>
 			</StyletronProvider>
 		);

@@ -25,6 +25,10 @@ export interface ISharedOwnProps {
 	 * Sizes of the link
 	 */
 	size?: TSize;
+	/**
+	 * Add copatibility with reacct-router. as property not working as spected
+	 */
+	to?: string;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

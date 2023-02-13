@@ -8,7 +8,7 @@ export default styled('div', (props: any) => ({
 	gridAutoRows: 'minmax(calc(20px * 4),auto)',
 	flexDirection: 'column',
 	overflowY: 'auto',
-	padding: '12px',
+	margin: '12px',
 	paddingTop: '0',
 	position: 'relative',
 }));

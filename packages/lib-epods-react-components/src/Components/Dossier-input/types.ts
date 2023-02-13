@@ -74,6 +74,10 @@ export interface ISharedOwnProps {
 	 */
 	overrides?: Overrides<any>;
 	/**
+	 * Renders custom action button inside of the dropdown
+	 */
+	customButton?: boolean;
+	/**
 	 * The search callback.
 	 *
 	 * If this is empty, the 'searchResult' list will be filtered by the input value

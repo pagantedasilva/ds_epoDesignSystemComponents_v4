@@ -9,6 +9,7 @@ export default {
 	component: Badge,
 	argTypes: argTypes,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

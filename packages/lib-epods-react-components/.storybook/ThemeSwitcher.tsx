@@ -46,14 +46,13 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 			<div className={'bg-body text-primary position-relative ' + css({ height: '100%', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' })}>
 				<div className={"float-right position-absolute light " + css({ top: '50px', right: '-60px', zIndex: 9 })} ></div>
 			*/}
-			<div className={'bg-body text-primary position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
-				<div id="epods-theme-switcher-indicator" className="float-right position-absolute light" style={{ top: '25px', right: '-67px', zIndex: 9 }}>
+			<div className={'bg-body text-primary position-relative h-100 p-s border-right border-light'} style={{ marginRight: '60px' }}>
+				<div id="epods-theme-switcher-indicator" className="float-right position-absolute light" style={{ right: '-52px', zIndex: 9 }}>
 					<Button
 						title='theme switcher'
 						aria-label="theme switcher"
-						theme="secondary"
+						theme="tertiary"
 						//shape="pill"
-						className={"bg " + css({ minHeight: '32px !important', maxHeight: '32px !important', minWidth: '42px !important', maxWidth: '42px !important' })}
 						startEnhancer={value ? <WbIncandescent size="small" /> : <WbSunny size="small" />}
 						onClick={(e) => {
 							handleChange(!value, e);

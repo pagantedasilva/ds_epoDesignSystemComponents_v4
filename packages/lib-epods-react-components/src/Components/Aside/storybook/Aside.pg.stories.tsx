@@ -4,7 +4,7 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
+//import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
 
 export default {
 	title: 'Drupal/Navigation/Aside',
@@ -18,6 +18,7 @@ export default {
 		bodyStyle: { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			/* source: {
 				type: 'code',
@@ -40,8 +41,22 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 
 	return (
 		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen(!isOpen); }}>Show TOC</Button>
-			<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex', overflow: 'hidden' })}>
+			<Button
+				theme={'toggle'}
+				onClick={() => {
+					setIsOpen(!isOpen);
+				}}
+			>
+				Show TOC
+			</Button>
+			<div
+				className={css({
+					backgroundColor: 'var(--epods--color-bg-canvas)',
+					height: '600px',
+					display: 'flex',
+					overflow: 'hidden',
+				})}
+			>
 				<div
 					className={css({
 						backgroundColor: 'var(--epods--color-bg)',
@@ -54,22 +69,28 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 						pinMode={{ default: true }}
 						containerSizes={['500px', '800px', '1200px']}
 						closeable
-						pinable={false}
-						onSizeChanged={() => console.log('size changed....')}
-						onPinModeChanged={() => console.log('pin changed....')}
+						pinable
+						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}
+						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
 						defaultSizeIndex={-1}
 					>
-						<Example />
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
 					</Aside>
 				</div>
 				<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
 					<div className={`p-m m-m bg border border-light rounded`}>
 						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-							et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-							aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-							cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-							culpa qui officia deserunt mollit anim id est laborum.
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 						</p>
 					</div>
 				</div>

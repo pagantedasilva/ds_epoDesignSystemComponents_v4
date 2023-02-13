@@ -9,6 +9,7 @@ export default {
 	title: 'Drupal/Overlays/StatefulPopover/FocusSequence',
 	component: StatefulPopover,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

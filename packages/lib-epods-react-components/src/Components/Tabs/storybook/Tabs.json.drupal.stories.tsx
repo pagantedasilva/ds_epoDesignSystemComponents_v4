@@ -13,6 +13,7 @@ export default {
 	title: 'Drupal/Navigation/Tabs/JsonDefinitions',
 	component: Tabs,
 	parameters: {
+		epo: 'drupal-playground',
 		argTypes: {
 			disabled: { table: { category: 'Theme and layout' } },
 			reverse: { table: { category: 'Theme and layout' } },

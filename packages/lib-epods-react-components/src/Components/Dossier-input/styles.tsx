@@ -5,12 +5,14 @@ export const modalContainer = () => {
 	return {
 		backgroundColor: 'transparent',
 		width: 'var(--epods--dossier-input-width)',
+		position: 'relative',
 	} as StyleObject;
 };
 
 export const dropdownStyle = () => {
 	return {
 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
+		paddingRight: '30px !important',
 	} as StyleObject;
 };
 
@@ -76,8 +78,11 @@ export const firstUsageExamples = () => {
 };
 
 export const pointerCursor = (props: any) => {
-	const { disabled, readOnly } = props;
-	return { cursor: disabled || readOnly ? 'not-allowed' : 'pointer' } as StyleObject;
+	const { disabled, readOnly, error, customButton } = props;
+	return { 
+		cursor: disabled || readOnly ? 'not-allowed' : 'pointer',
+		paddingRight: (customButton && !readOnly && !error) ? 'var(--epods--dossier-input-padding-right-width-custom-button)' : '12px',
+	} as StyleObject;
 };
 
 export const popoverStyle = () => {
@@ -90,5 +95,21 @@ export const popoverStyle = () => {
 		...borderColor("var(--epods--color-border-light)"),
 		backgroundColor: 'transparent',
 		paddingBottom: '2px',
+	} as StyleObject;
+};
+
+export const customButtonStyle = () => {
+	return {
+		position: 'absolute',
+		right: '1px',
+		top: '1px',
+		zIndex: '1111',
+		borderWidth: '0px 0px 0px 1px',
+		borderTopLeftRadius: '0px',
+		borderBottomLeftRadius: '0px',
+		height: '28px',
+		':focus': {
+			zIndex: '1111',
+		},
 	} as StyleObject;
 };

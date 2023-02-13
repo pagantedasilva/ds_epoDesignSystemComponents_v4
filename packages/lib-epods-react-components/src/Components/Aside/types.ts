@@ -46,11 +46,11 @@ interface ISharedOwnProps {
    /**
    * Callback for pin mode change event
    */
-  onPinModeChanged?: (event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
+  onPinModeChanged?: (event:  React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, isPinned: boolean) => void
    /**
    * Callback for sizing change event
    */
-  onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
+  onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

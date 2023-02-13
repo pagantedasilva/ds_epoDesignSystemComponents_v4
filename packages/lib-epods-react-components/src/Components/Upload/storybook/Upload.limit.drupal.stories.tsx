@@ -9,6 +9,7 @@ export default {
 	title: 'Drupal/Forms/File-upload/LimitToOneFile',
 	component: FileUpload,
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

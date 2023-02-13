@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -86,6 +86,7 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	parameters: {
+		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -98,7 +99,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [

@@ -5,7 +5,6 @@ import { TimePicker } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Label } from '../../Typography';
 import { overrides as customOverrides } from '../overrides';
-import { SIZE, TYPE } from '../types';
 
 describe('TimePicker component', () => {
 	afterEach(cleanup);
@@ -16,7 +15,7 @@ describe('TimePicker component', () => {
 			<Label for="tp-test" className="mb-s">
 				TimePicker Test:
 			</Label>
-			<TimePicker id="tp-test" format="24" data-testId="epo-time" />
+			<TimePicker id="tp-test" format="24" data-testid="epo-time" />
 		</div>,
 	);
 
@@ -32,9 +31,20 @@ describe('TimePicker component', () => {
 		render(<TimePickerDefault />);
 	});
 
+	test('is rendered with default props', () => {
+		const TimePickerDefault = wrappedWithTheme(
+			<div style={{ maxWidth: '450px', height: '250px' }}>
+				<Label for="tp-example" className="mb-s">
+					Experimental TimePicker:
+				</Label>
+				<TimePicker id="tp-example" />
+			</div>,
+		);
+		render(<TimePickerDefault />);
+	});
+
 	test('should be rendered with 24 hour format', () => {
 		const { container } = render(<TimePicker24Format />);
-
 		// element where aria-label CONTAINS *= 24-hour format is in document
 		expect(container.querySelector('[aria-label*="24-hour format"]')).toBeInTheDocument();
 	});
@@ -47,6 +57,7 @@ describe('TimePicker component', () => {
 		).toBeInTheDocument();
 	});
 
+	//FIXME
 	xtest('should expand dropdown when clicked and arrow up icon', async () => {
 		render(<TimePicker24Format />);
 		await fireEvent.click(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_down')[0]);
@@ -54,23 +65,14 @@ describe('TimePicker component', () => {
 		// bugged, waiting for fix to test
 		expect(screen.getByTestId('epo-time').getElementsByClassName('icon-keyboard_arrow_up')[0]).toBeInTheDocument();
 
-		//expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
-	});
+		test('overrides', () => {
+			const props = {
+				searchable: true,
+				multi: true,
+				preset: 'multi',
+			};
 
-	test('types', () => {
-		const type = TYPE;
-		const size = SIZE;
-		console.log(type);
-		console.log(size);
-	});
-
-	test('overrides', () => {
-		const props = {
-			searchable: true,
-			multi: true,
-			preset: 'multi',
-		};
-
-		customOverrides(props, true, true, 'test', 'testcss');
+			customOverrides(props, true, true, 'test', 'testcss');
+		});
 	});
 });
