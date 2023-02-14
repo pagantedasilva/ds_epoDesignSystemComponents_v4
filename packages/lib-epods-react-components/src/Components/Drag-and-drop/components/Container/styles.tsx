@@ -10,7 +10,6 @@ export const containerStyles = (horizontal: any) => {
         appearance: 'none',
         outline: 'none',
         minWidth: '350px',
-        // margin: '10px',
         minHeight: '200px',
         transition: 'background-color 350ms ease',
         borderBottom: '1px solid var(--epods--color-bluegrey-100)',

@@ -1,30 +1,4 @@
-const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'
-	// {
-	// 	projectId: 1,
-	// 	name: 'Ansera',
-	// 	icon: '',
-	// },
-	// {
-	// 	projectId: 2,
-	// 	name: 'Classera',
-	// 	icon: '',
-	// },
-	// {
-	// 	projectId: 3,
-	// 	name: 'DFR',
-	// 	icon: '',
-	// },
-	// {
-	// 	projectId: 4,
-	// 	name: 'PWB',
-	// 	icon: '',
-	// },
-	// {
-	// 	projectId: 5,
-	// 	name: 'Search Platform',
-	// 	icon: '',
-	// }
-];
+const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'];
 
 export interface UserData {
     userId: string,
