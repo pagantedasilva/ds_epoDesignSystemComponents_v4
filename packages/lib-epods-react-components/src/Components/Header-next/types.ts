@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { UserData } from './storybook/mockData';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -158,6 +159,10 @@ export interface ISharedOwnProps {
 	 * Defines the additional class namea of the header
 	 */
 	className?: string;
+	/**
+	 * Defines the id of a logged user
+	 */
+	loggedInUser?: UserData,
 }
 
 /**

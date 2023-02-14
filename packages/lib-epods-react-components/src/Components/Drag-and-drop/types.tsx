@@ -1,16 +1,21 @@
 export type DndTemplateTypes =
     | 'Vertical'
     | 'Horizontal'
-    | 'Grid';
+    | 'Grid'
+    | 'AppSwitcher'
+    | 'MultipleVertical';
+export type LayoutType = React.ReactNode;
 
 export interface DndTemplateOptions {
-    layout?: string;
+    Layout?: LayoutType;
 }
 
 export type DndTemplate =
     | 'Vertical'
     | 'Horizontal'
-    | 'Grid';
+    | 'Grid'
+    | 'AppSwitcher'
+    | 'MultipleVertical';
 
 export interface ISmartState { }
 
@@ -29,7 +34,19 @@ export interface ISharedExternalProps {
     /**
      * Template of the drag&drop.
      */
-    dndTemplate?: DndTemplateTypes;
+    dndTemplate: DndTemplateTypes;
+    /**
+     * 	Number of items in a D&D list.
+     */
+    itemCount?: number;
+    /**
+     * 	Number of columns in a D&D grid list.
+     */
+    columns?: number;
+    /**
+     * Template of the drag&drop.
+     */
+    items?: {};
 
 } // External libraries props shared between smart and dummy
 

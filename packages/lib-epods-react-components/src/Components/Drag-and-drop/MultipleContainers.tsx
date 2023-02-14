@@ -83,26 +83,24 @@ function DroppableContainer({
         : false;
 
     return (
-        <div style={dndWrapperStyles(isDragging)}>
-            <Container
-                ref={disabled ? undefined : setNodeRef}
-                style={{
-                    ...style,
-                    transition,
-                    transform: CSS.Translate.toString(transform),
-                    opacity: isDragging ? 0.5 : undefined,
-                }}
-                hover={isOverContainer}
-                handleProps={{
-                    ...attributes,
-                    ...listeners,
-                }}
-                columns={columns}
-                {...props}
-            >
-                {children}
-            </Container>
-        </div>
+        <Container
+            ref={disabled ? undefined : setNodeRef}
+            style={{
+                ...style,
+                transition,
+                transform: CSS.Translate.toString(transform),
+                opacity: isDragging ? 0.5 : undefined,
+            }}
+            hover={isOverContainer}
+            handleProps={{
+                ...attributes,
+                ...listeners,
+            }}
+            columns={columns}
+            {...props}
+        >
+            {children}
+        </Container>
     );
 }
 
@@ -299,7 +297,6 @@ export function MultipleContainers({
             recentlyMovedToNewContainer.current = false;
         });
     }, [items]);
-
     return (
         <DndContext
             sensors={sensors}
@@ -449,8 +446,6 @@ export function MultipleContainers({
             <div
                 style={{
                     display: 'inline-grid',
-                    boxSizing: 'border-box',
-                    padding: 20,
                     gridAutoFlow: vertical ? 'row' : 'column',
                 }}
             >
@@ -472,9 +467,9 @@ export function MultipleContainers({
                             scrollable={scrollable}
                             style={containerStyle}
                             unstyled={minimal}
-                        // onRemove={() => handleRemove(containerId)}
                         >
-                            <SortableContext items={items[containerId]} strategy={strategy}>
+                            {items && items[containerId].length > 0 ? (
+                                <SortableContext items={items[containerId]} strategy={strategy}>
                                 {items[containerId].map((value, index) => {
                                     return (
                                         <SortableItem
@@ -492,19 +487,10 @@ export function MultipleContainers({
                                     );
                                 })}
                             </SortableContext>
+                            ) : <div>No items</div>}
+                            
                         </DroppableContainer>
                     ))}
-                    {/* {minimal ? undefined : (
-                        <DroppableContainer
-                            id={PLACEHOLDER_ID}
-                            disabled={isSortingContainer}
-                            items={empty}
-                            onClick={handleAddColumn}
-                            placeholder
-                        >
-                            + Add column
-                        </DroppableContainer>
-                    )} */}
                 </SortableContext>
             </div>
             {createPortal(
@@ -688,7 +674,8 @@ function SortableItem({
     const mountedWhileDragging = isDragging && !mounted;
 
     return (
-        <Item
+        (id && (id > 0 || id !== '')) ? (
+            <Item
             ref={disabled ? undefined : setNodeRef}
             value={id}
             dragging={isDragging}
@@ -712,6 +699,9 @@ function SortableItem({
             listeners={listeners}
             renderItem={renderItem}
         />
+        ) : (
+            <div>EMPTY</div>
+        )
     );
 }
 

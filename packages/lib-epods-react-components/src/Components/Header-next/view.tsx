@@ -8,7 +8,7 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
 import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
-// import { AppSwitcher, AppSwitcherProps } from '../App-switcher';
+import { AppSwitcher } from '../AppSwitcher';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -213,8 +213,10 @@ const DrawerContainer = (props: {
 			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={{ width: '400px' }}>
-				<div className="flex-grow-1 scrollable-y">{children}</div>
+			<div className="d-flex flex-column h-100" style={({ width: '400px', paddingTop: '40px' })}>
+				<div className="flex-grow-1 scrollable-y">
+					{children}
+				</div>
 			</div>
 		</Drawer>
 	);
@@ -259,6 +261,7 @@ export const View = (props: IDummyProps) => {
 		onClickLanguageSelector,
 		onClickSettings,
 		backgroundColor = 'var(--epods--color-bg)',
+		loggedInUser,
 		...rest
 	} = props;
 
@@ -519,7 +522,7 @@ export const View = (props: IDummyProps) => {
 						Help
 					</h2>
 				)}
-				{/* {activeKey === 'globalNavigation' && <AppSwitcher {...appSwitcherProps} />} */}
+				{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
 			</DrawerContainer>
 		</Container>
 	);
