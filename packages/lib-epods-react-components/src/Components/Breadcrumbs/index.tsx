@@ -48,7 +48,12 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
-		const newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsis: true }, ...itemsAfterEllipsis] : items;
+		let newItems = [];
+		if (props.collapsePopover) {
+			newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsisPopover: true }, ...itemsAfterEllipsis] : items;
+		} else {
+			newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsis: true }, ...itemsAfterEllipsis] : items;
+		}
 
 		updateDisplayedItems(newItems);
 	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
@@ -64,6 +69,14 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 						<Link key={key} role="button" onClick={onClickExpand}>
 							...
 						</Link>
+					);
+				}				
+				if (item.ellipsisPopover) {
+					// todo-a11y: add tooltip with text equal aria-label
+					return (
+						<StatefulPopover content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>} placement="bottomLeft" inverted>
+							<Button aria-label='Expand breadcrumb' key={key} theme="tertiary-phantom" iconBefore='more_horiz' size="compact" />
+						</StatefulPopover>
 					);
 				}
 				if (item.home || item.iconBefore === 'home') {
