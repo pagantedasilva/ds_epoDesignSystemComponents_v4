@@ -1,8 +1,10 @@
 import React from 'react';
-import { getByText, render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { getByText, render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { RoleIndicator } from '..';
+import { Button } from '../../Button';
+import { Container } from '../../../Lib/Container';
 
 describe('Role-Indicator component', () => {
 	afterEach(cleanup);
@@ -105,5 +107,83 @@ describe('Role-Indicator component', () => {
 		expect(codeLetters).toHaveStyle('font-size: 14px;');
 		expect(codeLetters).toHaveStyle('color: var(--epods--color-text-inverted);');
 		expect(codeLetters).toHaveStyle('background-color: var(--epods--color-bg-avatar);');
+	});
+
+	const RoleIndicatorTruncateSignal = ({ name, ...args }: any) => {
+		const [signal, setSignal] = React.useState(false);
+		return (
+			<>
+				<Container skipOnMount={true}
+					refreshRate={args.refreshInterval}
+					data-testid='wrapper' className="m-s mb-l p-m d-flex align-items-center resizable-x overflow-hidden">
+					{/* <RoleIndicator name={name} code={code} onlyAvatar={false} truncateOnSignal={signal} ></RoleIndicator> */}
+					<RoleIndicator name={name} code='EXA' truncateOnSignal={signal} ></RoleIndicator >
+				</Container>
+				<Button data-testid='signal' onClick={(e) => { setSignal(e) }} >Send signal</Button>
+			</>
+		)};
+	
+	xtest('should truncate when button is clicked', () => {
+		const RoleIndicatorWithThemeDeafult = wrappedWithTheme(<RoleIndicatorTruncateSignal name='Justin Sane Design System'/>);
+		const { container } = render(<RoleIndicatorWithThemeDeafult />);
+
+		const roleName = container.querySelector('p');
+		expect(roleName).toHaveTextContent('Design');
+		
+		// verifying that there was no width before
+		const roleDiv = screen.getByTestId('wrapper');
+		expect(window.getComputedStyle(roleDiv)["width"]).toBe('');
+		// window.getComputedStyle(roleDiv).getPropertyValue('width'); // same as previous line
+		// console.log('div width before: '+roleDiv.style.width.length); // does not show width
+		
+		
+		roleDiv.style.width = '38px'; // resizing div
+		
+		// expect not to be truncated yet
+		expect(roleName).toHaveTextContent('Justin Sane Design System');
+		expect(roleName).not.toHaveTextContent('...');
+
+
+		fireEvent.click(screen.getByTestId('signal'));
+		
+		// verifying there is a width after resizing
+		expect(window.getComputedStyle(roleDiv)["width"]).toBe(roleDiv.style.width);
+		// expect(roleDiv).toHaveStyle('width: '+roleDiv.style.width); // same as previous line
+
+		//expect(roleName).not.toHaveTextContent('Design');
+		//expect(roleName).toHaveTextContent('...');
+		console.log('role indicator text AFTER: '+container.querySelector('p')?.textContent+'\n');
+		// screen.debug();
+	});
+	
+	const RoleIndicatorTruncateResize = ({ ...args }: any) => {
+		return (
+			<>
+				<Container skipOnMount={true}
+					refreshRate={args.refreshInterval}
+					data-testid='wrapper' className="m-s mb-l p-m d-flex align-items-center resizable-x overflow-hidden">
+					<RoleIndicator name='Justin Sane Design System' code='EXA' ></RoleIndicator >
+				</Container>
+			</>
+		)};
+
+	xtest('should truncate when element is resized', async () => {
+		const RoleIndicatorWithThemeDeafult = wrappedWithTheme(<RoleIndicatorTruncateResize />);
+		const { container } = render(<RoleIndicatorWithThemeDeafult />);
+
+		const roleName = container.querySelector('p');
+		expect(roleName).toHaveTextContent('Design');
+		
+		// verifying that there was no width before
+		const roleDiv = screen.getByTestId('wrapper');
+		expect(window.getComputedStyle(roleDiv)["width"]).toBe('');
+
+		roleDiv.style.width = '60px'; // resizing div
+		await waitFor(() => expect(window.getComputedStyle(roleDiv)["width"]).toBe(roleDiv.style.width));
+		
+		// it should truncate now
+		screen.debug();
+		expect(roleName).not.toHaveTextContent('Design');
+		expect(roleName).toHaveTextContent('...');
 	});
 });
