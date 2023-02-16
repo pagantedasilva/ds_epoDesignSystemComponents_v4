@@ -1,40 +1,43 @@
 import { styled } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps, TSize } from './types';
+import { IDummyProps } from './types';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const CheckBoxFontSize: any = {
 	mini: 'var(--epods--checkbox-label-mini-font-size)',
 	compact: 'var(--epods--checkbox-label-compact-font-size)',
 	default: 'var(--epods--checkbox-label-default-font-size)',
-	large: 'var(--epods--checkbox-label-large-font-size)'
-}
+	large: 'var(--epods--checkbox-label-large-font-size)',
+};
 
 export const CheckBoxLineHeight: any = {
 	mini: 'var(--epods--checkbox-label-mini-line-height)',
 	compact: 'var(--epods--checkbox-label-compact-line-height)',
 	default: 'var(--epods--checkbox-label-default-line-height)',
-	large: 'var(--epods--checkbox-label-large-line-height)'
-}
+	large: 'var(--epods--checkbox-label-large-line-height)',
+};
 
 export const CaptionFontSize: any = {
 	mini: 'var(--epods--checkbox-caption-default-size)',
 	compact: 'var(--epods--checkbox-caption-default-size)',
 	default: 'var(--epods--checkbox-caption-default-size)',
-	large: 'var(--epods--checkbox-caption-large-size)'
-}
+	large: 'var(--epods--checkbox-caption-large-size)',
+};
 
 export const CaptionLineHeight: any = {
 	mini: 'var(--epods--checkbox-caption-default-line-height)',
 	compact: 'var(--epods--checkbox-caption-default-line-height)',
 	default: 'var(--epods--checkbox-caption-default-line-height)',
-	large: 'var(--epods--checkbox-caption-large-line-height)'
-}
+	large: 'var(--epods--checkbox-caption-large-line-height)',
+};
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement, size }) => {
 	return {
-		marginLeft: labelplacement === 'left' ? 'var(--epods--checkbox-label-horizontal-padding)' : 'var(--epods--checkbox-caption-margin)',
+		marginLeft:
+			labelplacement === 'left'
+				? 'var(--epods--checkbox-label-horizontal-padding)'
+				: 'var(--epods--checkbox-caption-margin)',
 		marginBottom: 'var(--epods--space-inset-s)',
 		marginRight: labelplacement === 'left' ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
@@ -74,7 +77,9 @@ interface ICheckboxCustomIcon {
 export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	'i',
 	({ checked, checkmarkiconactive, isfocused, disabled, $theme }) => {
-		const colorStatus = checked ? checkmarkiconactive || $theme.colors.tickFillSelected : 'var(--epods--checkbox-tickFill)';
+		const colorStatus = checked
+			? checkmarkiconactive || $theme.colors.tickFillSelected
+			: 'var(--epods--checkbox-tickFill)';
 		return {
 			width: '16px',
 			height: 'var(--epods--line-height-p)',
@@ -88,9 +93,10 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: disabled ? 'not-allowed' : 'pointer',
-			textShadow: isfocused === "true"
-				? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
-				: 'none',
+			textShadow:
+				isfocused === 'true'
+					? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
+					: 'none',
 		};
 	},
 );
@@ -102,7 +108,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 		...marginSize('0', 'var(--epods--checkbox-label-horizontal-padding)', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
 		...aligment,
-		position: 'relative' as any
+		position: 'relative' as any,
 	};
 };
 
@@ -127,7 +133,7 @@ export const CheckboxInput = ($theme: any, $disabled: boolean) => {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
 		height: 'var(--epods--checkbox-size-base)',
 		width: 'var(--epods--checkbox-size-base)',
-		zIndex: 2
+		zIndex: 2,
 	};
 };
 
@@ -165,7 +171,7 @@ export const ALL_STYLES: any = {
 				justifyContent: 'center',
 			},
 			[PseudoState.DISABLED]: {
-				backgroundColor: 'var(--epods--color-bg-primary-disabled)',
+				backgroundColor: 'var(--epods--checkbox-tickFillSelectedDisabled)',
 				...borderColor('var(--epods--color-border-light)'),
 				display: 'flex',
 				alignItems: 'center',
@@ -174,6 +180,8 @@ export const ALL_STYLES: any = {
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
+				backgroundColor: 'var(--epods--checkbox-tickFillError)',
+				...borderColor('var(--epods--checkbox-tickBorderError)'),
 				// not in DS
 				display: 'flex',
 				alignItems: 'center',
@@ -181,6 +189,8 @@ export const ALL_STYLES: any = {
 			},
 			[PseudoState.HOVER]: {
 				// not in DS
+				backgroundColor: 'var(--epods--checkbox-tickFillError)',
+				...borderColor('var(--epods--checkbox-tickBorderError)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
@@ -196,30 +206,30 @@ export const ALL_STYLES: any = {
 	[State.UNCHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
-				backgroundColor: 'var(--epods--color-bluegrey-200)',
-				...borderColor('var(--epods--color-bluegrey-500)'),
+				backgroundColor: 'var(--epods--checkbox-tickFill)',
+				...borderColor('var(--epods--checkbox-tickBorder)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
-				backgroundColor: 'var(--epods--color-bluegrey-100)',
-				...borderColor('var(--epods--color-bluegrey-500)'),
+				backgroundColor: 'var(--epods--checkbox-tickFillHover)',
+				...borderColor('var(--epods--checkbox-tickBorder)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
-				...borderColor('var(--epods--color-border-light)'),
+				...borderColor('var(--epods--checkbox-tickBorderDisabled)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
-				backgroundColor: 'var(--epods--color-bluegrey-200)',
-				...borderColor('var(--epods--color-bg-toggle-error)'),
+				backgroundColor: 'var(--epods--checkbox-tickFill)',
+				...borderColor('var(--epods--checkbox-tickBorderError)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
-				backgroundColor: 'var(--epods--color-bluegrey-100)',
-				...borderColor('var(--epods--color-bg-toggle-error)'),
+				backgroundColor: 'var(--epods--checkbox-tickFillHover)',
+				...borderColor('var(--epods--checkbox-tickBorderError)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
@@ -256,18 +266,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			}
+					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			  }
 			: {}),
 		...($isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				// shadow on the focusRingNGap
-				focusRing
+				  // shadow on the focusRingNGap
+				  focusRing
 				: {
-					...focusRingNoGap,
-					boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
-				}
+						...focusRingNoGap,
+						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
+				  }
 			: {}),
 	};
 };
