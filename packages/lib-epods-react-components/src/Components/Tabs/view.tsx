@@ -24,7 +24,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		reverse,
 		activateOnFocus = false,
 		overrides,
-		size = "default",
+		size = 'default',
 		arrows,
 		...rest
 	} = props;
@@ -34,7 +34,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
 	// TODO: move to index.tsx, and review the types if they are in the correct interface
 	useEffect(() => {
-		let defaultInitTab = 1;
+		let defaultInitTab = 0;
 		if (props.items) {
 			defaultInitTab = 0;
 		}
@@ -83,28 +83,32 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				'data-epo': `epo-tabs-${meta.version}`,
 				part: `epo-tabs-${meta.version}`,
 			}}
-			style={{
-				'--epods--tab-font-size': 'var(--epods--tabs-' + size + '-font-size)'
-			} as any}
-			className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
+			style={
+				{
+					'--epods--tab-font-size': 'var(--epods--tabs-' + size + '-font-size)',
+				} as any
+			}
+			className={`${css(tabWrapperStyles(props))} ${props.className}`}
+			ref={ref}
+		>
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
-					<IconLeft>
-						<button
-							aria-label={'Scroll left'}
-							tabIndex={0}
-							onMouseEnter={() => setColorIconLeft(colorIconActive)}
-							onMouseLeave={() => setColorIconLeft(colorIconDefault)}
-							className={css(iconContainerButton as StyleObject)}
-							onClick={() => {
-								setActiveKey(-activeKey === 0 ? 0 : +activeKey - 1);
-							}}
-						>
-							<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
-						</button>
-					</IconLeft>
-				)}
+						<IconLeft>
+							<button
+								aria-label={'Scroll left'}
+								tabIndex={0}
+								onMouseEnter={() => setColorIconLeft(colorIconActive)}
+								onMouseLeave={() => setColorIconLeft(colorIconDefault)}
+								className={css(iconContainerButton as StyleObject)}
+								onClick={() => {
+									setActiveKey(-activeKey === 0 ? 0 : +activeKey - 1);
+								}}
+							>
+								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
+							</button>
+						</IconLeft>
+				  )}
 			<Tabs
 				activeKey={activeKey}
 				onChange={({ activeKey, ...restparams }: { activeKey: React.Key }) => {
@@ -121,26 +125,26 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				}
 			>
 				{props.items ? renderAsItems() : props.children}
-			</Tabs >
+			</Tabs>
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
-					<IconRight> 
-						{/* TODO : review - tests failing:  <IconRight reverse={reverse?.toString()}>  */}
-						<button
-							aria-label={'Scroll right'}
-							tabIndex={0}
-							onMouseEnter={() => setColorIconRight(colorIconActive)}
-							onMouseLeave={() => setColorIconRight(colorIconDefault)}
-							style={iconContainerButton as CSSProperties}
-							onClick={() => {
-								setActiveKey(+activeKey === getMax() ? getMax() : +activeKey + 1);
-							}}
-						>
-							<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
-						</button>
-					</IconRight>
-				)}
-		</div >
+						<IconRight>
+							{/* TODO : review - tests failing:  <IconRight reverse={reverse?.toString()}>  */}
+							<button
+								aria-label={'Scroll right'}
+								tabIndex={0}
+								onMouseEnter={() => setColorIconRight(colorIconActive)}
+								onMouseLeave={() => setColorIconRight(colorIconDefault)}
+								style={iconContainerButton as CSSProperties}
+								onClick={() => {
+									setActiveKey(+activeKey === getMax() ? getMax() : +activeKey + 1);
+								}}
+							>
+								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
+							</button>
+						</IconRight>
+				  )}
+		</div>
 	);
 });
