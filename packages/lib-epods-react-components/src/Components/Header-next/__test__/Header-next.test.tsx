@@ -9,6 +9,7 @@ import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
 import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 
 describe('Header-next component', () => {
+	const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'];
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
 
@@ -88,6 +89,12 @@ describe('Header-next component', () => {
 					keyboardShortcut
 					onClickKeyboardShortcut={() => mockClickShortcuts('test click Shortcuts')}
 					onClickHelp={() => mockClickHelp('test click help')}
+					loggedInUser={{
+						userId: '1',
+						userName: 'Pedro Agante Da Silva',
+						allProjects: projects,
+						highlightedProjects: projects,
+					}}
 				/>
 			</KeyboardShortcutsProvider>
 		</div>,
