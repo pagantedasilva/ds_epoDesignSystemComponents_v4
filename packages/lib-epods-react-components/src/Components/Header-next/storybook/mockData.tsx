@@ -1,13 +1,7 @@
+import { UserData } from '../types';
 const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'];
 
-export interface UserData {
-    userId: string,
-	userName: string,
-	allProjects: string[],
-	highlightedProjects: string[],
-}[];
-
-export const userData = [
+export const userData: UserData[] = [
 	{
 		userId: '1',
 		userName: 'Pedro Agante Da Silva',
@@ -50,5 +44,4 @@ export const userData = [
 		allProjects: projects,
 		highlightedProjects: [],
 	},
-
 ];

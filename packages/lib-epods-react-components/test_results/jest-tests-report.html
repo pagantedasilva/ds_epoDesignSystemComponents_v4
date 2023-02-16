@@ -1,338 +1,232 @@
-<html>
+<html><head><meta charset="utf-8"/><title>Jest Unit Tests Report</title><style type="text/css">html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+body {
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+}
+#jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: #777;
+  margin-top: 0.5rem;
+}
 
-<head>
-  <meta charset="utf-8" />
-  <title>Jest Unit Tests Report</title>
-  <style type="text/css">
-    html,
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1rem;
-      margin: 0;
-      padding: 0;
-      color: #333;
-    }
+/** SUMMARY */
+#summary {
+  color: #333;
+  margin: 2rem 0;
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 2rem;
+  background: #eee;
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 2rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
 
-    body {
-      padding: 2rem 1rem;
-      font-size: 0.85rem;
-    }
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: #4f8a10;
+  border-left: 0.4rem solid #4f8a10;
+  padding-left: 0.5rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: #d8000c;
+  border-left: 0.4rem solid #d8000c;
+  padding-left: 0.5rem;
+}
+.summary-pending {
+  color: #9f6000;
+  border-left: 0.4rem solid #9f6000;
+  padding-left: 0.5rem;
+}
+.summary-empty {
+  color: #999;
+  border-left: 0.4rem solid #999;
+}
 
-    #jesthtml-content {
-      margin: 0 auto;
-      max-width: 70rem;
-    }
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: #dff2bf;
+  color: #4f8a10;
+}
+.test-result.failed {
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.test-result.pending {
+  background-color: #ffdf61;
+  color: #9f6000;
+}
 
-    header {
-      display: flex;
-      align-items: center;
-    }
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.75rem;
+}
 
-    #title {
-      margin: 0;
-      flex-grow: 1;
-    }
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed #d8000c;
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
 
-    #logo {
-      height: 4rem;
-    }
+.suite-container {
+  margin-bottom: 2rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: #eee;
+  color: #777;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.75rem;
+}
+.suite-info .suite-time.warn {
+  background-color: #d8000c;
+  color: #fff;
+}
 
-    #timestamp {
-      color: #777;
-      margin-top: 0.5rem;
-    }
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #efefef;
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: #777;
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
 
-    /** SUMMARY */
-    #summary {
-      color: #333;
-      margin: 2rem 0;
-      display: flex;
-      font-family: monospace;
-      font-size: 1rem;
-    }
-
-    #summary>div {
-      margin-right: 2rem;
-      background: #eee;
-      padding: 1rem;
-      min-width: 15rem;
-    }
-
-    #summary>div:last-child {
-      margin-right: 0;
-    }
-
-    @media only screen and (max-width: 720px) {
-      #summary {
-        flex-direction: column;
-      }
-
-      #summary>div {
-        margin-right: 0;
-        margin-top: 2rem;
-      }
-
-      #summary>div:first-child {
-        margin-top: 0;
-      }
-    }
-
-    .summary-total {
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-    }
-
-    .summary-passed {
-      color: #4f8a10;
-      border-left: 0.4rem solid #4f8a10;
-      padding-left: 0.5rem;
-    }
-
-    .summary-failed,
-    .summary-obsolete-snapshots {
-      color: #d8000c;
-      border-left: 0.4rem solid #d8000c;
-      padding-left: 0.5rem;
-    }
-
-    .summary-pending {
-      color: #9f6000;
-      border-left: 0.4rem solid #9f6000;
-      padding-left: 0.5rem;
-    }
-
-    .summary-empty {
-      color: #999;
-      border-left: 0.4rem solid #999;
-    }
-
-    .test-result {
-      padding: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .test-result:last-child {
-      border: 0;
-    }
-
-    .test-result.passed {
-      background-color: #dff2bf;
-      color: #4f8a10;
-    }
-
-    .test-result.failed {
-      background-color: #ffbaba;
-      color: #d8000c;
-    }
-
-    .test-result.pending {
-      background-color: #ffdf61;
-      color: #9f6000;
-    }
-
-    .test-info {
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .test-suitename {
-      width: 20%;
-      text-align: left;
-      font-weight: bold;
-      word-break: break-word;
-    }
-
-    .test-title {
-      width: 40%;
-      text-align: left;
-      font-style: italic;
-    }
-
-    .test-status {
-      width: 20%;
-      text-align: right;
-    }
-
-    .test-duration {
-      width: 10%;
-      text-align: right;
-      font-size: 0.75rem;
-    }
-
-    .failureMessages {
-      padding: 0 1rem;
-      margin-top: 1rem;
-      border-top: 1px dashed #d8000c;
-    }
-
-    .failureMessages.suiteFailure {
-      border-top: none;
-    }
-
-    .failureMsg {
-      white-space: pre-wrap;
-      white-space: -moz-pre-wrap;
-      white-space: -pre-wrap;
-      white-space: -o-pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .suite-container {
-      margin-bottom: 2rem;
-    }
-
-    .suite-info {
-      padding: 1rem;
-      background-color: #eee;
-      color: #777;
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.25rem;
-    }
-
-    .suite-info .suite-path {
-      word-break: break-all;
-      flex-grow: 1;
-      font-family: monospace;
-      font-size: 1rem;
-    }
-
-    .suite-info .suite-time {
-      margin-left: 0.5rem;
-      padding: 0.2rem 0.3rem;
-      font-size: 0.75rem;
-    }
-
-    .suite-info .suite-time.warn {
-      background-color: #d8000c;
-      color: #fff;
-    }
-
-    /* CONSOLE LOGS */
-    .suite-consolelog {
-      margin-bottom: 0.25rem;
-      padding: 1rem;
-      background-color: #efefef;
-    }
-
-    .suite-consolelog-header {
-      font-weight: bold;
-    }
-
-    .suite-consolelog-item {
-      padding: 0.5rem;
-    }
-
-    .suite-consolelog-item pre {
-      margin: 0.5rem 0;
-      white-space: pre-wrap;
-      white-space: -moz-pre-wrap;
-      white-space: -pre-wrap;
-      white-space: -o-pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .suite-consolelog-item-origin {
-      color: #777;
-      font-weight: bold;
-    }
-
-    .suite-consolelog-item-message {
-      color: #000;
-      font-size: 1rem;
-      padding: 0 0.5rem;
-    }
-
-    /* OBSOLETE SNAPSHOTS */
-    .suite-obsolete-snapshots {
-      margin-bottom: 0.25rem;
-      padding: 1rem;
-      background-color: #ffbaba;
-      color: #d8000c;
-    }
-
-    .suite-obsolete-snapshots-header {
-      font-weight: bold;
-    }
-
-    .suite-obsolete-snapshots-item {
-      padding: 0.5rem;
-    }
-
-    .suite-obsolete-snapshots-item pre {
-      margin: 0.5rem 0;
-      white-space: pre-wrap;
-      white-space: -moz-pre-wrap;
-      white-space: -pre-wrap;
-      white-space: -o-pre-wrap;
-      word-wrap: break-word;
-    }
-
-    .suite-obsolete-snapshots-item-message {
-      color: #000;
-      font-size: 1rem;
-      padding: 0 0.5rem;
-    }
-  </style>
-</head>
-
-<body>
-  <div id="jesthtml-content">
-    <header>
-      <h1 id="title">Jest Unit Tests Report</h1>
-    </header>
-    <div id="metadata-container">
-      <div id="timestamp">Started: 09-11-2022 11:34:45</div>
-      <div id="summary">
-        <div id="suite-summary">
-          <div class="summary-total">Suites (1)</div>
-          <div class="summary-passed summary-empty">0 passed</div>
-          <div class="summary-failed">1 failed</div>
-          <div class="summary-pending summary-empty">0 pending</div>
-        </div>
-        <div id="test-summary">
-          <div class="summary-total">Tests (3)</div>
-          <div class="summary-passed summary-empty">0 passed</div>
-          <div class="summary-failed">2 failed</div>
-          <div class="summary-pending">1 pending</div>
-        </div>
-      </div>
-    </div>
-    <div id="suite-1" class="suite-container">
-      <div class="suite-info">
-        <div class="suite-path">
-          C:\Users\rpereilo\ds_epoDesignSystemComponents\packages\lib-epods-react-components\src\Components\Aside\__test__\Aside.test.tsx
-        </div>
-        <div class="suite-time warn">9.958s</div>
-      </div>
-      <div class="suite-tests">
-        <div class="test-result pending">
-          <div class="test-info">
-            <div class="test-suitename">Aside component</div>
-            <div class="test-title">has no a11y errors</div>
-            <div class="test-status">pending</div>
-            <div class="test-duration">0s</div>
-          </div>
-        </div>
-        <div class="test-result failed">
-          <div class="test-info">
-            <div class="test-suitename">Aside component</div>
-            <div class="test-title">is rendered default collapsed</div>
-            <div class="test-status">failed</div>
-            <div class="test-duration">0.141s</div>
-          </div>
-        </div>
-        <div class="test-result failed">
-          <div class="test-info">
-            <div class="test-suitename">Aside component</div>
-            <div class="test-title">should expand Aside when button clicked</div>
-            <div class="test-status">failed</div>
-            <div class="test-duration">0.017s</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
-
-</html>
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><div id="jesthtml-content"><header><h1 id="title">Jest Unit Tests Report</h1></header><div id="metadata-container"><div id="timestamp">Started: 16-02-2023 15:51:13</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (1)</div><div class="summary-passed">1 passed</div><div class="summary-failed summary-empty">0 failed</div><div class="summary-pending summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (22)</div><div class="summary-passed">21 passed</div><div class="summary-failed summary-empty">0 failed</div><div class="summary-pending">1 pending</div></div></div></div><div id="suite-1" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/martinaugustinovic/Projects/Madocode/Everis/EPO/DesignSystem/NEW DS/ds_epoDesignSystemComponents/packages/lib-epods-react-components/src/Components/Header-next/__test__/Header-next.test.tsx</div><div class="suite-time warn">46.205s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">EPO logo has link to homepage</div><div class="test-status">passed</div><div class="test-duration">0.042s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click global search should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.111s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click help should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.511s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on EPO logo should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.082s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on avatar should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.071s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on close icon should close settings drawer when drawer open</div><div class="test-status">passed</div><div class="test-duration">0.539s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on connectivity status, triggers event</div><div class="test-status">passed</div><div class="test-duration">0.138s</div></div></div><div class="test-result pending"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on language from dropdown should trigger event</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click on product name should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.06s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click second window should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.112s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click settings button should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.412s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">click voiceCommand should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.11s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">epo logo test</div><div class="test-status">passed</div><div class="test-duration">0.119s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">global search tooltip is rendered on hover</div><div class="test-status">passed</div><div class="test-duration">0.613s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">has all props</div><div class="test-status">passed</div><div class="test-duration">0.078s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.906s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.051s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">menu tooltip is rendered on hover</div><div class="test-status">passed</div><div class="test-duration">0.642s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">onKeyDown on search bar should trigger its function</div><div class="test-status">passed</div><div class="test-duration">0.102s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">should open global navigation drawer when button clicked</div><div class="test-status">passed</div><div class="test-duration">1.302s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">should switch theme when button clicked</div><div class="test-status">passed</div><div class="test-duration">0.184s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header-next component</div><div class="test-title">should trigger events when shortcuts icon clicked</div><div class="test-status">passed</div><div class="test-duration">2.946s</div></div></div></div></div></div></body></html>
