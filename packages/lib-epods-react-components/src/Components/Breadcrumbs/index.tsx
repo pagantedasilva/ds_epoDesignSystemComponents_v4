@@ -48,14 +48,17 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
-		let newItems = [];
+		let newItems: any = [];
 		if (props.collapsePopover) {
-			newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsisPopover: true }, ...itemsAfterEllipsis] : items;
+			newItems = props.collapse
+				? [...itemsBeforeEllipsis, { ellipsisPopover: true }, ...itemsAfterEllipsis]
+				: items;
 		} else {
 			newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsis: true }, ...itemsAfterEllipsis] : items;
 		}
 
 		updateDisplayedItems(newItems);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
 
 	return (
@@ -70,12 +73,22 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 							...
 						</Link>
 					);
-				}				
+				}
 				if (item.ellipsisPopover) {
 					// todo-a11y: add tooltip with text equal aria-label
 					return (
-						<StatefulPopover content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>} placement="bottomLeft" inverted>
-							<Button aria-label='Expand breadcrumb' key={key} theme="tertiary-phantom" iconBefore='more_horiz' size="compact" />
+						<StatefulPopover
+							content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
+							placement="bottomLeft"
+							inverted
+						>
+							<Button
+								aria-label="Expand breadcrumb"
+								key={key}
+								theme="tertiary-phantom"
+								iconBefore="more_horiz"
+								size="compact"
+							/>
 						</StatefulPopover>
 					);
 				}
@@ -93,7 +106,11 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 					);
 				}
 				if (displayedItems && index === displayedItems.length - 1) {
-					return <span key={key} className={css(breadcrumbsLastItemStyle())} >{item.label}</span>;
+					return (
+						<span key={key} className={css(breadcrumbsLastItemStyle())}>
+							{item.label}
+						</span>
+					);
 				}
 				if (item.href) {
 					return (
@@ -102,13 +119,15 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 						</Link>
 					);
 				}
-				return <Link key={key} href="#">{item.label}</Link>;
+				return (
+					<Link key={key} href="#">
+						{item.label}
+					</Link>
+				);
 			})}
 		</View>
 	);
 });
-
-
 
 export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
@@ -147,7 +166,9 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
-		const newItems = props.collapse ? [/* ...itemsBeforeEllipsis,  */{ ellipsis: true }, ...itemsAfterEllipsis] : items;
+		const newItems = props.collapse
+			? [/* ...itemsBeforeEllipsis,  */ { ellipsis: true }, ...itemsAfterEllipsis]
+			: items;
 
 		updateDisplayedItems(newItems);
 	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
@@ -161,8 +182,18 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 				if (item.ellipsis) {
 					// todo-a11y: add tooltip with text equal aria-label
 					return (
-						<StatefulPopover content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>} placement="bottomLeft" inverted>
-							<Button aria-label='Expand breadcrumb' key={key} theme="tertiary" iconBefore='more_horiz' size="compact" />
+						<StatefulPopover
+							content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
+							placement="bottomLeft"
+							inverted
+						>
+							<Button
+								aria-label="Expand breadcrumb"
+								key={key}
+								theme="tertiary"
+								iconBefore="more_horiz"
+								size="compact"
+							/>
 						</StatefulPopover>
 					);
 				}
@@ -180,7 +211,11 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 					);
 				}
 				if (displayedItems && index === displayedItems.length - 1) {
-					return <span key={key} className={css(breadcrumbsLastItemStyle())} >{item.label}</span>;
+					return (
+						<span key={key} className={css(breadcrumbsLastItemStyle())}>
+							{item.label}
+						</span>
+					);
 				}
 				if (item.href) {
 					return (
@@ -189,7 +224,11 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 						</Link>
 					);
 				}
-				return <Link key={key} href="#">{item.label}</Link>;
+				return (
+					<Link key={key} href="#">
+						{item.label}
+					</Link>
+				);
 			})}
 		</View>
 	);
