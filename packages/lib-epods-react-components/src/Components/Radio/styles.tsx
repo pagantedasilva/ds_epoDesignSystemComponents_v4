@@ -1,7 +1,16 @@
 import { styled } from 'baseui';
 import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
-import { ALL_STYLES, State, FormState, PseudoState, CheckBoxFontSize, CheckBoxLineHeight, CaptionFontSize, CaptionLineHeight } from '../Checkbox/styles';
+import {
+	ALL_STYLES,
+	State,
+	FormState,
+	PseudoState,
+	CheckBoxFontSize,
+	CheckBoxLineHeight,
+	CaptionFontSize,
+	CaptionLineHeight,
+} from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
 
 interface ICheckboxIcon {
@@ -22,7 +31,7 @@ export const RadioRoot = ($theme: any) => {
 		alignItems: 'center',
 		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
-		position: 'relative' as any
+		position: 'relative' as any,
 	};
 };
 
@@ -60,11 +69,11 @@ export const RadioInput = ($theme: any, props: ISmartProps) => {
 	const marginBottom = props.description
 		? {}
 		: {
-			marginTop: '0',
-			marginRight: '0',
-			marginBottom: 'var(--epods--space-inset-s)',
-			marginLeft: '0',
-		}; // TODO: create new variable
+				marginTop: '0',
+				marginRight: '0',
+				marginBottom: 'var(--epods--space-inset-s)',
+				marginLeft: '0',
+		  }; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: 'var(--epods--checkbox-size-base)',
@@ -102,8 +111,8 @@ export const RadioCheckmark = (
 		...styles,
 		...(props.error
 			? {
-				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			}
+					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			  }
 			: {}),
 		...($isFocused ? focusRing : {}),
 	};
@@ -114,5 +123,7 @@ export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: b
 		? $checked
 			? { backgroundColor: 'var(--epods--color-text-inverted)' }
 			: { backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)' }
-		: {};
+		: $checked
+		? { backgroundColor: 'var(--epods--color-text-inverted)' }
+		: { backgroundColor: '--epods--checkbox-tickFill' };
 };

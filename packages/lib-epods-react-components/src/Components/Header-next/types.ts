@@ -1,14 +1,21 @@
 import { ReactNode } from 'react';
 
+export interface UserData {
+	userId: string;
+	userName: string;
+	allProjects: string[];
+	highlightedProjects: string[];
+}
+
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
 	 * Defines if the corporate EPO logo should be shown
 	 */
 	epoLogo?: boolean;
-		/**
-	* Defines logo source path
-	*/
+	/**
+	 * Defines logo source path
+	 */
 	epoLogoSrcPath?: string;
 	/**
 	 * Defines logo target URL
@@ -158,6 +165,10 @@ export interface ISharedOwnProps {
 	 * Defines the additional class namea of the header
 	 */
 	className?: string;
+	/**
+	 * Defines the id of a logged user
+	 */
+	loggedInUser?: UserData;
 }
 
 /**

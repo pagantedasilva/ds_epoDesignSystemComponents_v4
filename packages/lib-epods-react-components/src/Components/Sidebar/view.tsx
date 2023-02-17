@@ -91,7 +91,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	useEffect(() => {
 		// @ts-ignore
 		if (isactive == 'true') {
-			console.log(isactive);
 			itemRef.current?.focus();
 		}
 	}, [isactive]);

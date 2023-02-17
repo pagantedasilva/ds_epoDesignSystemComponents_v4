@@ -1,29 +1,48 @@
 import React from 'react';
+import axios from 'axios';
+import MockAdapter from 'axios-mock-adapter';
 import { Header } from '..';
+import { Button } from '../../Button';
+import { Dropdown } from '../../Dropdown';
+import { FormControl } from '../../Form-control';
+import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
 import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { userData } from './mockData';
+import { UserData } from '../types';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
-
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'EPO/HeaderNext',
 	component: Header,
 	argTypes: {
 		epoLogo: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		hamburgerMenu: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' }, defaultValue: true },
+		hamburgerMenu: {
+			table: { category: 'Custom layout properties' },
+			control: { type: 'boolean' },
+			defaultValue: true,
+		},
 		search: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		searchButton: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		connectivityStatus: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		languageSelector: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		voiceCommand: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		themeSwitch: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' }, defaultValue: true },
+		themeSwitch: {
+			table: { category: 'Custom layout properties' },
+			control: { type: 'boolean' },
+			defaultValue: true,
+		},
 		secondWindow: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		keyboardShortcut: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' }, defaultValue: true },
+		keyboardShortcut: {
+			table: { category: 'Custom layout properties' },
+			control: { type: 'boolean' },
+			defaultValue: true,
+		},
 		settings: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		help: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		globalNavigation: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
@@ -58,10 +77,10 @@ export default {
 		'input-props': { table: { disable: true } },
 	},
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -70,7 +89,6 @@ export default {
 const HeaderV2 = ({ ...args }) => {
 	return (
 		<div style={{ margin: 0 }}>
-
 			<Header
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
@@ -103,7 +121,7 @@ const HeaderV2all = ({ ...args }) => {
 			search={true}
 			searchButton={true}
 			languageSelector={true}
-			onClickLanguageSelector={(lng) => console.log('Language selected: ', lng)}
+			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
 			help={true}
 			globalNavigation={true}
 			{...args}
@@ -120,9 +138,70 @@ export const HeaderV2KS = ({ ...args }) => {
 };
 
 export const HeaderV2ALL = ({ ...args }) => {
+	const options = [
+		{ label: 'Pedro Agante Da Silva', id: '1' },
+		{ label: 'Manuel Calvo Catalan', id: '2' },
+		{ label: 'Florinel Maierean', id: '3' },
+		{ label: 'Ionut Pistol', id: '4' },
+		{ label: 'Enric Ruhi Velasco', id: '5' },
+		{ label: 'Martin Augustinovic', id: '6' },
+		{ label: 'Sara Martins', id: '7' },
+	];
+	const [loggedUserId, setLoggedUserId] = React.useState('1');
+	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
+		userId: '0',
+		userName: '',
+		allProjects: [],
+		highlightedProjects: [],
+	});
+	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+	const [css] = useStyletron();
+
+	var mock = new MockAdapter(axios);
+	mock.onGet('/user', { params: { loggedUserId } }).reply(
+		200,
+		userData.find(user => user.userId.toString() === loggedUserId),
+	);
+
+	const setUser = data => {
+		setDropdownValue(data);
+		setLoggedUserId(data[0].id);
+	};
+
+	React.useEffect(() => {
+		const fetchUsers = async () => {
+			try {
+				const result = await axios.get('/user', { params: { loggedUserId } });
+				setLoggedInUser(result.data);
+			} catch (e) {
+				return [];
+			}
+		};
+
+		fetchUsers();
+	}, [loggedUserId]);
+
 	return (
 		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
-			<HeaderV2all {...args} />
+			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<div className="p-m">
+				<FormControl
+					label={
+						<>
+							Select a <span className="regular">user</span>
+						</>
+					}
+				>
+					<Dropdown
+						className={css({ width: '400px' })}
+						id="epo-dropdown-appSwitcher"
+						value={dropdownValue}
+						onChange={params => setUser(params.value)}
+						options={options}
+						clearable={false}
+					></Dropdown>
+				</FormControl>
+			</div>
 		</KeyboardShortcutsProvider>
 	);
 };
