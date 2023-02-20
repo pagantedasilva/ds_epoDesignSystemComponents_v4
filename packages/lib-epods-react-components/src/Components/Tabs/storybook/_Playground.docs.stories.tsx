@@ -1,24 +1,22 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { Tabs, IPropTypes } from './TabsMotionDoc';
-import { Tab } from '../../Tab';
 import { OpenInNew } from '../../../Icons/OpenInNew';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
-
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { Tab } from '../../Tab';
 import { Paragraph } from '../../Typography';
+import { argTypes } from './config/argTypes';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { IPropTypes, Tabs } from './TabsMotionDoc';
+
 export default {
 	title: 'Navigation/Tabs',
 	component: Tabs,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -41,13 +39,27 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				<Tab title="First">
 					<Paragraph size={args.size}>Content 1</Paragraph>
 				</Tab>
-				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>
+				<Tab
+					title={
+						<>
+							Second
+							<OpenInNew className="m-0 ml-xs" />
+						</>
+					}
+				>
 					<Paragraph size={args.size}>Content 2</Paragraph>
 				</Tab>
-				<Tab title={(<><OpenInNew className="m-0 mr-xs" />Third</>)}>
+				<Tab
+					title={
+						<>
+							<OpenInNew className="m-0 mr-xs" />
+							Third
+						</>
+					}
+				>
 					<Paragraph size={args.size}>Content 3</Paragraph>
 				</Tab>
 			</Tabs>
-		</div >
+		</div>
 	);
 };
