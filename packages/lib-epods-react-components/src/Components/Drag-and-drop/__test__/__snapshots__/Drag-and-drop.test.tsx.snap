@@ -1,0 +1,929 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DragAndDrop Horizontal list is rendered 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      data-epo="epo-dragAndDrop-30x"
+    >
+      <div
+        class="epo_ae epo_bp epo_ai epo_bq epo_br"
+        style="background-color: white; border-radius: var(--epods--border-radius); box-shadow: var(--epods--box-shadow-third-bottom); overflow: auto; display: flex; padding: 9px 9px 6px 9px;"
+      >
+        <ul
+          class="epo_aq epo_ag epo_ai epo_al epo_bp epo_ar epo_bq epo_bs epo_bt epo_bu epo_am epo_an epo_as epo_bz epo_bv epo_bw epo_bx epo_by"
+          style="--columns: 1;"
+        >
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 0;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="1"
+              data-index="0"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              1
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 1;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="2"
+              data-index="1"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              2
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 2;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="3"
+              data-index="2"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              3
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 3;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="4"
+              data-index="3"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              4
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 4;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="5"
+              data-index="4"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              5
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 5;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="6"
+              data-index="5"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              6
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 6;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="7"
+              data-index="6"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              7
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 7;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="8"
+              data-index="7"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              8
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 8;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="9"
+              data-index="8"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              9
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 9;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-4"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="10"
+              data-index="9"
+              role="button"
+              style="height: 150px; width: 150px;"
+              tabindex="0"
+            >
+              10
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div
+        id="DndDescribedBy-4"
+        style="display: none;"
+      >
+        
+    To pick up a sortable item, press the space bar.
+    While sorting, use the arrow keys to move the item.
+    Press space again to drop the item in its new position, or press escape to cancel.
+  
+      </div>
+      <div
+        aria-atomic="true"
+        aria-live="assertive"
+        id="DndLiveRegion-4"
+        role="status"
+        style="position: fixed; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+      />
+    </div>
+  </div>
+  <div
+    class=""
+  />
+</div>
+`;
+
+exports[`DragAndDrop MultipleVertical list is rendered 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      data-epo="epo-dragAndDrop-30x"
+    >
+      <div
+        style="display: inline-grid; grid-auto-flow: column;"
+      >
+        <div
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+          style="--columns: 1;"
+        >
+          <div
+            class="epo_ae epo_c0 epo_c1 epo_b2 epo_c2 epo_b4 epo_c3 epo_c4 epo_c5"
+          >
+            Column A
+            <div
+              class="epo_ae"
+            >
+              <button
+                aria-describedby="DndDescribedBy-5"
+                aria-disabled="false"
+                aria-roledescription="sortable"
+                class=""
+                data-cypress="draggable-handle"
+                role="button"
+                style="cursor: grab;"
+                tabindex="0"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  width="12"
+                >
+                  <path
+                    d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <ul
+            class="epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+          >
+            <div>
+              No items
+            </div>
+          </ul>
+        </div>
+        <div
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+          style="--columns: 1;"
+        >
+          <div
+            class="epo_ae epo_c0 epo_c1 epo_b2 epo_c2 epo_b4 epo_c3 epo_c4 epo_c5"
+          >
+            Column B
+            <div
+              class="epo_ae"
+            >
+              <button
+                aria-describedby="DndDescribedBy-5"
+                aria-disabled="false"
+                aria-roledescription="sortable"
+                class=""
+                data-cypress="draggable-handle"
+                role="button"
+                style="cursor: grab;"
+                tabindex="0"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  width="12"
+                >
+                  <path
+                    d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <ul
+            class="epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+          >
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 0; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B1
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 1; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B2
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 2; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B3
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 3; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B4
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 4; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B5
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 5; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B6
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 6; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B7
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 7; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B8
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 8; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B9
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="--index: 9; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B10
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        id="DndDescribedBy-5"
+        style="display: none;"
+      >
+        
+    To pick up a draggable item, press the space bar.
+    While dragging, use the arrow keys to move the item.
+    Press space again to drop the item in its new position, or press escape to cancel.
+  
+      </div>
+      <div
+        aria-atomic="true"
+        aria-live="assertive"
+        id="DndLiveRegion-5"
+        role="status"
+        style="position: fixed; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+      />
+    </div>
+  </div>
+  <div
+    class=""
+  />
+</div>
+`;
+
+exports[`DragAndDrop Vertical list is rendered 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      data-epo="epo-dragAndDrop-30x"
+    >
+      <div
+        class="epo_ae epo_bp epo_ai epo_bq epo_br"
+        style="background-color: white; border-radius: var(--epods--border-radius); box-shadow: var(--epods--box-shadow-third-bottom); overflow: auto; display: flex; padding: 9px 9px 6px 9px;"
+      >
+        <ul
+          class="epo_aq epo_ag epo_ai epo_al epo_ar epo_bq epo_bs epo_bt epo_bu epo_am epo_an epo_as epo_at epo_bv epo_bw epo_bx epo_by"
+          style="--columns: 1;"
+        >
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 0;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="1"
+              data-index="0"
+              role="button"
+              tabindex="0"
+            >
+              1
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 1;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="2"
+              data-index="1"
+              role="button"
+              tabindex="0"
+            >
+              2
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 2;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="3"
+              data-index="2"
+              role="button"
+              tabindex="0"
+            >
+              3
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 3;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="4"
+              data-index="3"
+              role="button"
+              tabindex="0"
+            >
+              4
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 4;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="5"
+              data-index="4"
+              role="button"
+              tabindex="0"
+            >
+              5
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 5;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="6"
+              data-index="5"
+              role="button"
+              tabindex="0"
+            >
+              6
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 6;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="7"
+              data-index="6"
+              role="button"
+              tabindex="0"
+            >
+              7
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 7;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="8"
+              data-index="7"
+              role="button"
+              tabindex="0"
+            >
+              8
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 8;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="9"
+              data-index="8"
+              role="button"
+              tabindex="0"
+            >
+              9
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+          <li
+            class="epo_ae epo_ai epo_ax epo_ay epo_az"
+            style="--index: 9;"
+          >
+            <div
+              aria-describedby="DndDescribedBy-2"
+              aria-disabled="false"
+              aria-roledescription="sortable"
+              class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+              data-cypress="draggable-item"
+              data-id="10"
+              data-index="9"
+              role="button"
+              tabindex="0"
+            >
+              10
+              <span
+                class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+              />
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div
+        id="DndDescribedBy-2"
+        style="display: none;"
+      >
+        
+    To pick up a sortable item, press the space bar.
+    While sorting, use the arrow keys to move the item.
+    Press space again to drop the item in its new position, or press escape to cancel.
+  
+      </div>
+      <div
+        aria-atomic="true"
+        aria-live="assertive"
+        id="DndLiveRegion-2"
+        role="status"
+        style="position: fixed; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+      />
+    </div>
+  </div>
+  <div
+    class=""
+  />
+</div>
+`;
+
+exports[`DragAndDrop grid list is rendered 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      data-epo="epo-dragAndDrop-30x"
+    >
+      <div
+        style="display: inline-grid; grid-auto-flow: row;"
+      >
+        <div
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+          style="--columns: 3;"
+        >
+          <ul
+            class="epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+          >
+            <div>
+              No items
+            </div>
+          </ul>
+        </div>
+        <div
+          class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+          style="--columns: 3;"
+        >
+          <ul
+            class="epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+          >
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 0; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B1
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 1; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B2
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 2; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B3
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 3; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B4
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 4; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B5
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+            <li
+              class="epo_ae epo_ai epo_ax epo_ay epo_az"
+              style="width: 84px; height: 84px; --index: 5; --color: #ffda6c;"
+            >
+              <div
+                class="epo_b0 epo_ae epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_ak epo_b6 epo_b7 epo_ai epo_au epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj"
+                data-cypress="draggable-item"
+                tabindex="0"
+              >
+                B6
+                <span
+                  class="epo_ae epo_bk epo_bl epo_bm epo_bn epo_bo"
+                />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        id="DndDescribedBy-0"
+        style="display: none;"
+      >
+        
+    To pick up a draggable item, press the space bar.
+    While dragging, use the arrow keys to move the item.
+    Press space again to drop the item in its new position, or press escape to cancel.
+  
+      </div>
+      <div
+        aria-atomic="true"
+        aria-live="assertive"
+        id="DndLiveRegion-0"
+        role="status"
+        style="position: fixed; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
+      />
+    </div>
+  </div>
+  <div
+    class=""
+  />
+</div>
+`;

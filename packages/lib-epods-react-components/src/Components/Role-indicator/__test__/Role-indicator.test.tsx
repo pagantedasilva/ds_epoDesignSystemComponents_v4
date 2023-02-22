@@ -109,6 +109,13 @@ describe('Role-Indicator component', () => {
 		expect(codeLetters).toHaveStyle('background-color: var(--epods--color-bg-avatar);');
 	});
 
+
+	window.ResizeObserver = jest.fn().mockImplementation(() => ({
+		observe: jest.fn(),
+		unobserve: jest.fn(),
+		disconnect: jest.fn(),
+	}))
+
 	const RoleIndicatorTruncateSignal = ({ name, ...args }: any) => {
 		const [signal, setSignal] = React.useState(false);
 		return (
@@ -131,20 +138,20 @@ describe('Role-Indicator component', () => {
 		expect(roleName).toHaveTextContent('Design');
 		
 		// verifying that there was no width before
-		const roleDiv = screen.getByTestId('wrapper');
+		const roleDiv = container.querySelector('.resizable-x') as HTMLElement;
 		expect(window.getComputedStyle(roleDiv)["width"]).toBe('');
 		// window.getComputedStyle(roleDiv).getPropertyValue('width'); // same as previous line
 		// console.log('div width before: '+roleDiv.style.width.length); // does not show width
 		
 		
-		roleDiv.style.width = '38px'; // resizing div
+		roleDiv.style.width = '60px'; // resizing div
 		
 		// expect not to be truncated yet
 		expect(roleName).toHaveTextContent('Justin Sane Design System');
 		expect(roleName).not.toHaveTextContent('...');
 
 
-		fireEvent.click(screen.getByTestId('signal'));
+		fireEvent.click(screen.getByTestId('signal')); // how to verify if it was actually clicked?
 		
 		// verifying there is a width after resizing
 		expect(window.getComputedStyle(roleDiv)["width"]).toBe(roleDiv.style.width);
@@ -152,8 +159,8 @@ describe('Role-Indicator component', () => {
 
 		//expect(roleName).not.toHaveTextContent('Design');
 		//expect(roleName).toHaveTextContent('...');
-		console.log('role indicator text AFTER: '+container.querySelector('p')?.textContent+'\n');
-		// screen.debug();
+		console.log('role indicator text AFTER: '+roleName?.textContent+'\n');
+		screen.debug();
 	});
 	
 	const RoleIndicatorTruncateResize = ({ ...args }: any) => {
@@ -175,7 +182,7 @@ describe('Role-Indicator component', () => {
 		expect(roleName).toHaveTextContent('Design');
 		
 		// verifying that there was no width before
-		const roleDiv = screen.getByTestId('wrapper');
+		const roleDiv = container.querySelector('.resizable-x') as HTMLElement;
 		expect(window.getComputedStyle(roleDiv)["width"]).toBe('');
 
 		roleDiv.style.width = '60px'; // resizing div

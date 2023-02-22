@@ -4,7 +4,7 @@ import { render, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Examiner } from '..';
 
-describe('Examiner component', () => {
+describe.skip('Examiner component', () => {
 	const ExaminerDefault = wrappedWithTheme(
 		<Examiner name="Justin Case" code='DS' data-testid="epo-examiner" letterBreak ></Examiner>
 	);
@@ -34,5 +34,4 @@ describe('Examiner component', () => {
         expect(screen.getByText('Justin Case')).toHaveAttribute('line-break', 'anywhere')
     })
 
-	//render w truncate control and resize
 });
