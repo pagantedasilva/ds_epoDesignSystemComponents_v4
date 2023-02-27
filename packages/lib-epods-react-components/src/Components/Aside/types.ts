@@ -31,6 +31,10 @@ interface ISharedOwnProps {
    */
   closeable?: boolean;
   /**
+   * Minimum width in pixels for overlay
+   */
+  minimumOverlayWidth?: string;
+  /**
    * Classname applied for header
    */
   headerStyle?: any;
