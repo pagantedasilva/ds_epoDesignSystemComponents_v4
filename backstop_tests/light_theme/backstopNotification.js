@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with success',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification--success&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:positive&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -55,9 +53,7 @@ module.exports = {
 		},
 		{
 			label: 'with warning',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification--warning&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:warning&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -65,9 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with error',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification--error&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:negative&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -75,9 +69,7 @@ module.exports = {
 		},
 		{
 			label: 'in neutral',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification--neutral&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -87,7 +79,7 @@ module.exports = {
 			label: 'with max lenght 200 characters',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-notification--max-length&args=&viewMode=story',
+				'iframe.html?id=overlays-notification-theme-and-layout-max-length--max-length&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -95,9 +87,7 @@ module.exports = {
 		},
 		{
 			label: 'with autohide after 12 seconds',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-notification--autohide&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-notification-behaviours-autohide--autohide&args=&viewMode=story',
 			selectors: ['#root'],
 			delay: 12000,
 			postInteractionWait: 1000,
@@ -105,11 +95,17 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with no actions',
+			label: 'with basic theme',
+			url: baseUrl + 'iframe.html?id=overlays-notification-theme-and-layout-basic--basic&args=&viewMode=story',
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom content and footer',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-notification--no-actions&args=&viewMode=story',
-			selectors: ['#root'],
+				'iframe.html?id=overlays-notification-patterns-custom-content-and-footer--custom-content-and-footer&args=&viewMode=story',
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

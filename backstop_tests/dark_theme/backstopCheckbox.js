@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-checkbox--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-checkbox--playground&args=checked:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -58,7 +56,7 @@ module.exports = {
 			label: 'with horizontal layout',
 			url:
 				baseUrl +
-				'iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
+				'iframe.html?id=forms-checkbox-patterns-horizontal-layout--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -66,12 +64,11 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after clicking custom icon',
+			label: 'with vertical layout',
 			url:
 				baseUrl +
-				'iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
+				'iframe.html?id=forms-checkbox-patterns-vertical-layout--vertical-layout&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['input[aria-checked="false"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -79,11 +76,19 @@ module.exports = {
 		},
 		{
 			label: 'after selecting nested group layout',
-			url:
-				baseUrl +
-				'iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-checkbox-patterns-nested-groups--nested-groups&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root span:first-child'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with icon variant after clicking the first icon',
+			url: baseUrl + 'iframe.html?id=forms-checkbox-variants-icons--icons&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#root i:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

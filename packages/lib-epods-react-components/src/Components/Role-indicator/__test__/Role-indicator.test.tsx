@@ -161,6 +161,13 @@ describe('Role-Indicator component', () => {
 		//expect(roleName).toHaveTextContent('...');
 		console.log('role indicator text AFTER: '+roleName?.textContent+'\n');
 		screen.debug();
+
+		/* // FROM BACKSTOP
+		page.waitForSelector('div.resizable-x.border');
+    	page.evaluate(function () {
+        let box = document.querySelector('div.resizable-x.border');
+        let width = box.offsetWidth;
+        box.style.width = width * 0.75 + 'px'; */
 	});
 	
 	const RoleIndicatorTruncateResize = ({ ...args }: any) => {

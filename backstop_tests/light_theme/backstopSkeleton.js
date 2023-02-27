@@ -47,7 +47,7 @@ module.exports = {
 			label: 'with default mode',
 			url:
 				baseUrl +
-				'iframe.html?id=information-skeleton--info&args=&viewMode=story',
+				'iframe.html?id=information-skeleton--playground-lite&args=width:100px;animation:false&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -58,7 +58,7 @@ module.exports = {
 			label: 'with animated mode',
 			url:
 				baseUrl +
-				'iframe.html?id=information-skeleton--animated&args=&viewMode=story',
+				'iframe.html?id=information-skeleton--playground-lite&args=width:100px;borderRadius:50px&viewMode=story',
 			readySelector: ['div[testid=loader]'],
 			selectors: ['div[testid=loader]'],
 			postInteractionWait: 1000,
@@ -68,27 +68,11 @@ module.exports = {
 		},
 		{
 			label: 'with different shapes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-skeleton--shapes&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-skeleton-theme-and-layout-shapes--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different combinations',
-			url:
-				baseUrl +
-				'iframe.html?id=information-skeleton--combinations&args=&viewMode=story',
-			selectors: [
-				'#theme-switcher-control > div > div:nth-child(3)',
-				'#theme-switcher-control > div > div:nth-child(4)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 10,
 			requireSameDimensions: true,
 		},
 	],

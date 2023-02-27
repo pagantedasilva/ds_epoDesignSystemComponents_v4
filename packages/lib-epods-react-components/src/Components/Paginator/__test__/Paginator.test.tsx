@@ -256,7 +256,7 @@ describe('Paginator with LabelBorder template', () => { //----------------------
 
 		//current page indicator
 		expect(container.getElementsByClassName("p-paginator-current"));
-		expect(screen.getByText((page) + ' of ' + (totalRecords/rows)));
+		expect(screen.getByText((firstPage+1) + ' of ' + (totalRecords/rows)));
 		expect(container.querySelector('input')).not.toBeInTheDocument();
 
 		// next page button

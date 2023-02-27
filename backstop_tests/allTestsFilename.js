@@ -35,5 +35,6 @@ function getComponentId(componentName) {
 
 module.exports = {
 	getComponentId,
-	baseUrl: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/',
+	// baseUrl: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/', //PROD
+	baseUrl: 'http://localhost:63356/', //local
 };
