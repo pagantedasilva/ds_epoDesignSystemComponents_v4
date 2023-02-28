@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with alternative text',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			hoverSelectors: ['i[title="Global menu"]'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -56,9 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--sizes&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -67,9 +63,7 @@ module.exports = {
 		},
 		{
 			label: 'with different colors',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--colors&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--colors&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,10 +72,10 @@ module.exports = {
 		},
 		{
 			label: 'with tooltip',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/iconTooltipHover.js',
+			url: baseUrl + 'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
+			// QA delete
+			//onReadyScript: 'puppet/custom/dark_theme/iconTooltipHover.js',
+			hoverSelectors: ['.icon-warning'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

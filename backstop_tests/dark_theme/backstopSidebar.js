@@ -44,21 +44,8 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with only top links',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with only bottom links',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+			label: 'default mode',
+			url: baseUrl + 'iframe.html?id=navigation-sidebar--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -69,19 +56,7 @@ module.exports = {
 			label: 'with multiple top and bottom links',
 			url:
 				baseUrl +
-				'iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['button[aria-label="collapse"]'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with links and buttons',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+				'iframe.html?id=navigation-sidebar--playground-lite&args=defaultIsCollapsed:true;collapseButtonPlacement:bottom&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="collapse"]'],
 			postInteractionWait: 1000,
@@ -91,11 +66,43 @@ module.exports = {
 		},
 		{
 			label: 'with menu item',
+			url: baseUrl + 'iframe.html?id=navigation-sidebar-patterns-submenus--submenus&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['button[aria-label="collapse"]', '#sidebar-item-1-item-trigger'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with special options',
 			url:
 				baseUrl +
-				'iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+				'iframe.html?id=navigation-sidebar-behaviours-special-options--special-options&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['button[aria-label="collapse"]'],
+			clickSelectors: ['button[aria-label="collapse"]', 'button[data-epo="epo-sidebar-item"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with overlay mode and hover on sidebar',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-sidebar-theme-and-layout-overlay-mode--overlay-mode&args=&viewMode=story',
+			selectors: ['#root'],
+			hoverSelector: ['div[data-epo="epo-sidebar-30x"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with diferent menu sizing',
+			url: baseUrl + 'iframe.html?id=navigation-sidebar-theme-and-layout-sizing--sizing&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: ['button[aria-label="collapse"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

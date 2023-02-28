@@ -45,22 +45,9 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with icons',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelector: '#tabs-bui1-tab-2',
+			clickSelectors: ['#tabs-bui1-tab-0'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -68,9 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'with header color',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=headerColor:true&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 1000,
@@ -80,9 +65,7 @@ module.exports = {
 		},
 		{
 			label: 'with vertical layout',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-tabs-theme-and-layout-vertical--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 1000,
@@ -92,23 +75,8 @@ module.exports = {
 		},
 		{
 			label: 'with reverse layout',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-tabs-theme-and-layout-reverse--reverse&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '#tabs-bui1-tab-2',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with fill space',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -116,11 +84,26 @@ module.exports = {
 		},
 		{
 			label: 'to fit tabs',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=fill:fixed&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: '#tabs-bui1-tab-2',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with manage button',
+			url: baseUrl + 'iframe.html?id=navigation-tabs-variants-tabs-tab--tabs-tab&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'tabs tab',
+			url: baseUrl + 'iframe.html?id=navigation-tabs-variants-tabs-tab--tabs-tab&args=&viewMode=story',
+			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

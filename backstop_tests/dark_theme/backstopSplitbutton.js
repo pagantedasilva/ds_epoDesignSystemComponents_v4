@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Split Button - Basic - default',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,9 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button'],
 			postInteractionWait: 1000,
@@ -68,9 +64,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected and click outside',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 1000,
@@ -80,13 +74,11 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - send selected and unselect',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
-				'div[aria-label="button-group"] > button[data-active="false"]',
+				'div[aria-label="button-group"] > button[data-active="true"]',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -95,9 +87,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - dropdown open',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > div'],
 			postInteractionWait: 1000,
@@ -107,24 +97,20 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - dropdown option hovered',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
-			postInteractionWait: 2000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'Split Button - Basic - Send dropdown option selected directly',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -132,16 +118,15 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA XL2 viewport is failing. Why?
 			label: 'Split Button - Basic - Send dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
+				'div[aria-label="button-group"] > div span ul li:nth-child(3)',
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -150,9 +135,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Preview dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -165,9 +148,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Basic - Save dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-basics-split-button--playground-lite&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -180,9 +161,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - default',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -191,9 +170,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button'],
 			postInteractionWait: 1000,
@@ -203,9 +180,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected and click outside',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 1000,
@@ -215,13 +190,11 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - send selected and unselect',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
-				'div[aria-label="button-group"] > button[data-active="false"]',
+				'div[aria-label="button-group"] > button[data-active="true"]',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -230,9 +203,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - dropdown open',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > div'],
 			postInteractionWait: 1000,
@@ -242,9 +213,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - dropdown option hovered',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -253,30 +222,27 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Send dropdown option selected directly',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
-			postInteractionWait: 3000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
+			// QA doesn't work on XL2
 			label: 'Split Button - Size Mini - Send dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
 				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -285,9 +251,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Preview dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -300,279 +264,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Size Mini - Save dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--size-mini&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(3)',
-			],
-			postInteractionWait: 4000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - default',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - send selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > button'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - send selected and click outside',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > button', '#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - send selected and unselect',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > button[data-active="false"]',
-				'div[aria-label="button-group"] > button[data-active="false"]',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - dropdown open',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > div'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - dropdown option hovered',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
-			postInteractionWait: 2000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - Send dropdown option selected directly',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - Send dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - Preview dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Label From Options - Save dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--label-from-options&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(3)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - default',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - send selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > button'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - send selected and click outside',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > button', '#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - send selected and unselect',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > button[data-active="false"]',
-				'div[aria-label="button-group"] > button[data-active="true"]',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - dropdown open',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: ['div[aria-label="button-group"] > div'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - dropdown option hovered',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
-			postInteractionWait: 2000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - Send dropdown option selected directly',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - Send dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - Preview dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
-			clickSelectors: [
-				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
-			],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'Split Button - Toogle Action Button - Save dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--toogle-action-button&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=size:mini&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -585,9 +277,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - default',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -596,9 +286,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button'],
 			postInteractionWait: 1000,
@@ -608,9 +296,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected and click outside',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > button', '#root'],
 			postInteractionWait: 1000,
@@ -620,13 +306,11 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - send selected and unselect',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > button[data-active="false"]',
-				'div[aria-label="button-group"] > button[data-active="false"]',
+				'div[aria-label="button-group"] > button[data-active="true"]',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -635,9 +319,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - dropdown open',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: ['div[aria-label="button-group"] > div'],
 			postInteractionWait: 1000,
@@ -647,24 +329,20 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - dropdown option hovered',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/splitButtonDropdownOptionHovered.js',
-			postInteractionWait: 2000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Send dropdown option selected directly',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
-			readySelector: 'div[aria-label="button-group"]',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
+			readySelector: 'div[aria-label="button-group"] > div',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -672,16 +350,15 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA doesn't work on XL2
 			label: 'Split Button - Theme Tertiary - Send dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
 				'div[aria-label="button-group"] > div span ul li:nth-child(2)',
 				'div[aria-label="button-group"] > div',
-				'div[aria-label="button-group"] > div span ul li:nth-child(1)',
+				'div[aria-label="button-group"] > div span ul li:first-child',
 			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -690,9 +367,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Preview dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',
@@ -705,9 +380,7 @@ module.exports = {
 		},
 		{
 			label: 'Split Button - Theme Tertiary - Save dropdown option selected',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-split-button--theme-tertiary&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-splitbutton--playground-lite&args=theme:tertiary&viewMode=story',
 			readySelector: 'div[aria-label="button-group"]',
 			clickSelectors: [
 				'div[aria-label="button-group"] > div',

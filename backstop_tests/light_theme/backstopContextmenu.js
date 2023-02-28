@@ -45,31 +45,23 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base container - default',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		/* Commented because Context Menu is not being rendered when screenshot is taken
 		{
 			label: 'with base container - right click',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		*/
 		{
 			label: 'with base container - click to close context menu',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-basecontainer--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuBaseContainerRightClick.js',
 			clickSelectors: ['h4'],
 			postInteractionWait: 1000,
@@ -79,20 +71,15 @@ module.exports = {
 		},
 		{
 			label: 'with list component - default',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		/* Commented because Context Menu is not being rendered when screenshot is taken
 		{
 			label: 'with list component - right click',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClick.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -101,21 +88,16 @@ module.exports = {
 		},
 		{
 			label: 'with list component - right click and hover',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentRightClickAndHover.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		*/
 		{
 			label: 'with list component - selected item',
-			url:
-				baseUrl +
-				'iframe.html?id=drupal-overlays-contextmenu-listcomponent--example&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-contextmenu-patterns-list-component--list-component&viewMode=story',
 			onReadyScript: 'puppet/custom/light_theme/contextMenuListComponentSelectedItem.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,

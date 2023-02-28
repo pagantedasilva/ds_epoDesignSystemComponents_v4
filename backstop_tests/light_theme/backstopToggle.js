@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with off state and default label',
-			url:
-				baseUrl +
-				'iframe.html?id=form-toggle--default&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-toggle--playground-lite&args=labelPlacement:left&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -58,7 +56,7 @@ module.exports = {
 			label: 'with error mode',
 			url:
 				baseUrl +
-				'iframe.html?id=form-toggle--error&args=&viewMode=story',
+				'iframe.html?id=forms-toggle--playground-lite&args=error:true;labelPlacement:left&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -69,7 +67,7 @@ module.exports = {
 			label: 'with label/button disabled',
 			url:
 				baseUrl +
-				'iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+				'iframe.html?id=forms-toggle--playground-lite&args=disabled:true;labelPlacement:left&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -80,9 +78,19 @@ module.exports = {
 			label: 'with on state and inner label',
 			url:
 				baseUrl +
-				'iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+				'iframe.html?id=forms-toggle-theme-and-layout-inner-labels--inner-labels&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#toggle-trigger',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with justify label',
+			url: baseUrl + 'iframe.html?id=forms-toggle-pattern-justify-labels--justify-labels&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: '#root label:first-child',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

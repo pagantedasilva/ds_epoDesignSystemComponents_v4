@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with different variants and icons',
-			url:
-				baseUrl +
-				'iframe.html?id=form-input--icons&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-input-theme-and-layout-icons--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			postInteractionWait: 1000,
@@ -57,9 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'with type number',
-			url:
-				baseUrl +
-				'iframe.html?id=form-input--number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-input-types-number--number&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			postInteractionWait: 1000,
@@ -69,9 +65,7 @@ module.exports = {
 		},
 		{
 			label: 'with type password',
-			url:
-				baseUrl +
-				'iframe.html?id=form-input--password&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-input-types-password--password&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			postInteractionWait: 1000,
@@ -81,9 +75,7 @@ module.exports = {
 		},
 		{
 			label: 'with type color',
-			url:
-				baseUrl +
-				'iframe.html?id=form-input--colour&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-input-types-colour--colour&args=&viewMode=story',
 			clickSelector: '#root input',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -91,11 +83,26 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			label: 'with external value',
+			url: baseUrl + 'iframe.html?id=forms-input-behaviours-define-value--define-value&args=&viewMode=story',
+			clickSelector: '#root button',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with caption options',
-			url:
-				baseUrl +
-				'iframe.html?id=form-input--caption-options&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-input-theme-and-layout-captions--captions&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'caption' }],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with theme variants',
+			url: baseUrl + 'iframe.html?id=forms-input-theme-and-layout-themes--themes&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

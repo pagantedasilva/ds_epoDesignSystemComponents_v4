@@ -44,47 +44,19 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with differents themes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--themes&args=&viewMode=story',
-			selectors: ['#root'],
-
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with differents colors',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--color&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with disabled mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--disabled&args=&viewMode=story',
-			selectors: ['#root'],
-
-			postInteractionWait: 1000,
-			// hoverSelector: 'span[data-baseweb="tag"]',
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with closeable mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
 			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with default mode after hovering close icon',
+			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
+			selectors: ['#root'],
+			hoverSelector: ['i.icon-close'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -92,9 +64,8 @@ module.exports = {
 		},
 		{
 			label: 'after clicking close button',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
+			selectors: ['#root'],
 			clickSelectors: ['[data-testid=tag-close-button]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -103,15 +74,43 @@ module.exports = {
 		},
 		{
 			label: 'with non-closeable mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:false&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'with disabled mode',
+			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=disabled:true&viewMode=story',
+			selectors: ['#root'],
+			// hoverSelector: 'span[data-baseweb="tag"]',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with differents themes',
+			url: baseUrl + 'iframe.html?id=information-tag-theme-and-layout-themes--themes&args=&viewMode=story',
+			selectors: ['#root'],
+
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* //QA new tests for each color
+		{
+			label: 'with differents colors',
+			url: baseUrl + 'iframe.html?id=information-tag--color&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		}, */
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/tag_test/bitmaps_reference',

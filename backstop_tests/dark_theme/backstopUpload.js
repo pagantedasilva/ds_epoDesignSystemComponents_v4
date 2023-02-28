@@ -45,31 +45,27 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with label',
-			url:
-				baseUrl +
-				'iframe.html?id=form-upload--default&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-playgrounds--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
+		/* {
 			label: 'with max size exceeded',
-			url:
-				baseUrl +
-				'iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=form-upload--upload-max-size-exceeded&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		},
+		}, */
 		{
 			label: 'with error',
 			url:
 				baseUrl +
-				'iframe.html?id=form-upload--upload-with-error&args=&viewMode=story',
+				'iframe.html?id=forms-fileupload-patterns-upload-with-error--upload-with-error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,9 +74,16 @@ module.exports = {
 		},
 		{
 			label: 'with custom clear',
-			url:
-				baseUrl +
-				'iframe.html?id=form-upload--custom-clear&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-variants-custom-clear--example&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with clear method',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-behaviours-clear-method--clear-method&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

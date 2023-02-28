@@ -133,6 +133,7 @@
 		"axios-mock-adapter": "1.21.2",
 		"react-use-uuid": "2.0.1",
 		"rollup-plugin-modulepreload": "1.2.2",
+		"rollup-plugin-sass": "^1.12.17",
 		"yarn": "1.22.10"
 	},
 	"husky": {

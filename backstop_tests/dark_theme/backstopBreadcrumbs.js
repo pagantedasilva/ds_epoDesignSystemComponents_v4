@@ -45,9 +45,16 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'after removing colapsed mode',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=collapse:false;&viewMode=story',
+			clickSelector: 'li:nth-child(3) > a',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -57,18 +64,23 @@ module.exports = {
 			label: 'with icons',
 			url:
 				baseUrl +
-				'iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+				'iframe.html?id=navigation-breadcrumbs-behaviours-collapsable--collapsable&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after removing colapsed mode',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-breadcrumbs--collapse-children-items&args=&viewMode=story',
-			clickSelector: 'li:nth-child(3) > a',
+			label: 'with JSON',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs-themeandlayout-json--json&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with links',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs-themeandlayout-links--links&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -76,9 +88,7 @@ module.exports = {
 		},
 		{
 			label: 'with ELIS',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-breadcrumbs--elis&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs-variants-elis--elis&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

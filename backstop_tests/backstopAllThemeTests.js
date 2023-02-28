@@ -17,6 +17,7 @@ const myDarkThemeDropdown = require('./dark_theme/backstopDropdown');
 const myDarkThemeDropdownButton = require('./dark_theme/backstopDropdownButton');
 const myDarkThemeFeedback = require('./dark_theme/backstopFeedback');
 const myDarkThemeHeader = require('./dark_theme/backstopHeader');
+const myDarkThemeHeaderNext = require('./dark_theme/backstopHeadernext');
 const myDarkThemeIcon = require('./dark_theme/backstopIcon');
 const myDarkThemeInput = require('./dark_theme/backstopInput');
 const myDarkThemeLink = require('./dark_theme/backstopLink');
@@ -25,11 +26,11 @@ const myDarkThemeNotification = require('./dark_theme/backstopNotification');
 const myDarkThemePaginator = require('./dark_theme/backstopPaginator');
 const myDarkThemePanel = require('./dark_theme/backstopPanel');
 const myDarkThemePopover = require('./dark_theme/backstopPopover');
+const myDarkThemePriorityContainer = require('./dark_theme/backstopPriorityContainer');
 const myDarkThemeProgressBar = require('./dark_theme/backstopProgressBar');
-const myDarkThemeRadio = require('./dark_theme/backstopRadio');
 const myDarkThemeRadioGroup = require('./dark_theme/backstopRadiogroup');
+const myDarkThemeRoleIndicator = require('./dark_theme/backstopRoleIndicator');
 const myDarkThemeSidebar = require('./dark_theme/backstopSidebar');
-const myDarkThemeSidebarLegacy = require('./dark_theme/backstopSidebarLegacy');
 const myDarkThemeSkeleton = require('./dark_theme/backstopSkeleton');
 const myDarkThemeSlider = require('./dark_theme/backstopSlider');
 const myDarkThemeSpinner = require('./dark_theme/backstopSpinner');
@@ -37,6 +38,7 @@ const myDarkThemeSplitbutton = require('./dark_theme/backstopSplitbutton');
 const myDarkThemeTabs = require('./dark_theme/backstopTabs');
 const myDarkThemeTag = require('./dark_theme/backstopTag');
 const myDarkThemeTextarea = require('./dark_theme/backstopTextarea');
+const myDarkThemeTimeline = require('./dark_theme/backstopTimeline');
 const myDarkThemeToggle = require('./dark_theme/backstopToggle');
 const myDarkThemeTooltip = require('./dark_theme/backstopTooltip');
 const myDarkThemeTreeview = require('./dark_theme/backstopTreeview');
@@ -60,6 +62,7 @@ const myLightThemeDropdown = require('./light_theme/backstopDropdown');
 const myLightThemeDropdownButton = require('./light_theme/backstopDropdownButton');
 const myLightThemeFeedback = require('./light_theme/backstopFeedback');
 const myLightThemeHeader = require('./light_theme/backstopHeader');
+const myLightThemeHeaderNext = require('./light_theme/backstopHeadernext');
 const myLightThemeIcon = require('./light_theme/backstopIcon');
 const myLightThemeInput = require('./light_theme/backstopInput');
 const myLightThemeLink = require('./light_theme/backstopLink');
@@ -68,11 +71,11 @@ const myLightThemeNotification = require('./light_theme/backstopNotification');
 const myLightThemePaginator = require('./light_theme/backstopPaginator');
 const myLightThemePanel = require('./light_theme/backstopPanel');
 const myLightThemePopover = require('./light_theme/backstopPopover');
+const myLightThemePriorityContainer = require('./light_theme/backstopPriorityContainer');
 const myLightThemeProgressBar = require('./light_theme/backstopProgressBar');
-const myLightThemeRadio = require('./light_theme/backstopRadio');
 const myLightThemeRadioGroup = require('./light_theme/backstopRadiogroup');
+const myLightThemeRoleIndicator = require('./light_theme/backstopRoleIndicator');
 const myLightThemeSidebar = require('./light_theme/backstopSidebar');
-const myLightThemeSidebarLegacy = require('./light_theme/backstopSidebarLegacy');
 const myLightThemeSkeleton = require('./light_theme/backstopSkeleton');
 const myLightThemeSlider = require('./light_theme/backstopSlider');
 const myLightThemeSpinner = require('./light_theme/backstopSpinner');
@@ -80,6 +83,7 @@ const myLightThemeSplitbutton = require('./light_theme/backstopSplitbutton');
 const myLightThemeTabs = require('./light_theme/backstopTabs');
 const myLightThemeTag = require('./light_theme/backstopTag');
 const myLightThemeTextarea = require('./light_theme/backstopTextarea');
+const myLightThemeTimeline = require('./light_theme/backstopTimeline');
 const myLightThemeToggle = require('./light_theme/backstopToggle');
 const myLightThemeTooltip = require('./light_theme/backstopTooltip');
 const myLightThemeTreeview = require('./light_theme/backstopTreeview');
@@ -125,6 +129,7 @@ var allScenarios = [].concat(
 	),
 	getLabel(myDarkThemeFeedback.onReadyScript, myDarkThemeFeedback.scenarios, myDarkThemeFeedback.id),
 	getLabel(myDarkThemeHeader.onReadyScript, myDarkThemeHeader.scenarios, myDarkThemeHeader.id),
+	getLabel(myDarkThemeHeaderNext.onReadyScript, myDarkThemeHeaderNext.scenarios, myDarkThemeHeaderNext.id),
 	getLabel(myDarkThemeIcon.onReadyScript, myDarkThemeIcon.scenarios, myDarkThemeIcon.id),
 	getLabel(myDarkThemeInput.onReadyScript, myDarkThemeInput.scenarios, myDarkThemeInput.id),
 	getLabel(myDarkThemeLink.onReadyScript, myDarkThemeLink.scenarios, myDarkThemeLink.id),
@@ -133,11 +138,15 @@ var allScenarios = [].concat(
 	getLabel(myDarkThemePaginator.onReadyScript, myDarkThemePaginator.scenarios, myDarkThemePaginator.id),
 	getLabel(myDarkThemePanel.onReadyScript, myDarkThemePanel.scenarios, myDarkThemePanel.id),
 	getLabel(myDarkThemePopover.onReadyScript, myDarkThemePopover.scenarios, myDarkThemePopover.id),
+	getLabel(
+		myDarkThemePriorityContainer.onReadyScript,
+		myDarkThemePriorityContainer.scenarios,
+		myDarkThemePriorityContainer.id,
+	),
 	getLabel(myDarkThemeProgressBar.onReadyScript, myDarkThemeProgressBar.scenarios, myDarkThemeProgressBar.id),
-	getLabel(myDarkThemeRadio.onReadyScript, myDarkThemeRadio.scenarios, myDarkThemeRadio.id),
 	getLabel(myDarkThemeRadioGroup.onReadyScript, myDarkThemeRadioGroup.scenarios, myDarkThemeRadioGroup.id),
+	getLabel(myDarkThemeRoleIndicator.onReadyScript, myDarkThemeRoleIndicator.scenarios, myDarkThemeRoleIndicator.id),
 	getLabel(myDarkThemeSidebar.onReadyScript, myDarkThemeSidebar.scenarios, myDarkThemeSidebar.id),
-	getLabel(myDarkThemeSidebarLegacy.onReadyScript, myDarkThemeSidebarLegacy.scenarios, myDarkThemeSidebarLegacy.id),
 	getLabel(myDarkThemeSkeleton.onReadyScript, myDarkThemeSkeleton.scenarios, myDarkThemeSkeleton.id),
 	getLabel(myDarkThemeSlider.onReadyScript, myDarkThemeSlider.scenarios, myDarkThemeSlider.id),
 	getLabel(myDarkThemeSpinner.onReadyScript, myDarkThemeSpinner.scenarios, myDarkThemeSpinner.id),
@@ -145,6 +154,7 @@ var allScenarios = [].concat(
 	getLabel(myDarkThemeTabs.onReadyScript, myDarkThemeTabs.scenarios, myDarkThemeTabs.id),
 	getLabel(myDarkThemeTag.onReadyScript, myDarkThemeTag.scenarios, myDarkThemeTag.id),
 	getLabel(myDarkThemeTextarea.onReadyScript, myDarkThemeTextarea.scenarios, myDarkThemeTextarea.id),
+	getLabel(myDarkThemeTimeline.onReadyScript, myDarkThemeTimeline.scenarios, myDarkThemeTimeline.id),
 	getLabel(myDarkThemeToggle.onReadyScript, myDarkThemeToggle.scenarios, myDarkThemeToggle.id),
 	getLabel(myDarkThemeTooltip.onReadyScript, myDarkThemeTooltip.scenarios, myDarkThemeTooltip.id),
 	getLabel(myDarkThemeTreeview.onReadyScript, myDarkThemeTreeview.scenarios, myDarkThemeTreeview.id),
@@ -176,6 +186,7 @@ var allScenarios = [].concat(
 	),
 	getLabel(myLightThemeFeedback.onReadyScript, myLightThemeFeedback.scenarios, myLightThemeFeedback.id),
 	getLabel(myLightThemeHeader.onReadyScript, myLightThemeHeader.scenarios, myLightThemeHeader.id),
+	getLabel(myLightThemeHeaderNext.onReadyScript, myLightThemeHeaderNext.scenarios, myLightThemeHeaderNext.id),
 	getLabel(myLightThemeIcon.onReadyScript, myLightThemeIcon.scenarios, myLightThemeIcon.id),
 	getLabel(myLightThemeInput.onReadyScript, myLightThemeInput.scenarios, myLightThemeInput.id),
 	getLabel(myLightThemeLink.onReadyScript, myLightThemeLink.scenarios, myLightThemeLink.id),
@@ -184,15 +195,19 @@ var allScenarios = [].concat(
 	getLabel(myLightThemePaginator.onReadyScript, myLightThemePaginator.scenarios, myLightThemePaginator.id),
 	getLabel(myLightThemePanel.onReadyScript, myLightThemePanel.scenarios, myLightThemePanel.id),
 	getLabel(myLightThemePopover.onReadyScript, myLightThemePopover.scenarios, myLightThemePopover.id),
-	getLabel(myLightThemeProgressBar.onReadyScript, myLightThemeProgressBar.scenarios, myLightThemeProgressBar.id),
-	getLabel(myLightThemeRadio.onReadyScript, myLightThemeRadio.scenarios, myLightThemeRadio.id),
-	getLabel(myLightThemeRadioGroup.onReadyScript, myLightThemeRadioGroup.scenarios, myLightThemeRadioGroup.id),
-	getLabel(myLightThemeSidebar.onReadyScript, myLightThemeSidebar.scenarios, myLightThemeSidebar.id),
 	getLabel(
-		myLightThemeSidebarLegacy.onReadyScript,
-		myLightThemeSidebarLegacy.scenarios,
-		myLightThemeSidebarLegacy.id,
+		myLightThemePriorityContainer.onReadyScript,
+		myLightThemePriorityContainer.scenarios,
+		myLightThemePriorityContainer.id,
 	),
+	getLabel(myLightThemeProgressBar.onReadyScript, myLightThemeProgressBar.scenarios, myLightThemeProgressBar.id),
+	getLabel(myLightThemeRadioGroup.onReadyScript, myLightThemeRadioGroup.scenarios, myLightThemeRadioGroup.id),
+	getLabel(
+		myLightThemeRoleIndicator.onReadyScript,
+		myLightThemeRoleIndicator.scenarios,
+		myLightThemeRoleIndicator.id,
+	),
+	getLabel(myLightThemeSidebar.onReadyScript, myLightThemeSidebar.scenarios, myLightThemeSidebar.id),
 	getLabel(myLightThemeSkeleton.onReadyScript, myLightThemeSkeleton.scenarios, myLightThemeSkeleton.id),
 	getLabel(myLightThemeSlider.onReadyScript, myLightThemeSlider.scenarios, myLightThemeSlider.id),
 	getLabel(myLightThemeSpinner.onReadyScript, myLightThemeSpinner.scenarios, myLightThemeSpinner.id),
@@ -200,6 +215,7 @@ var allScenarios = [].concat(
 	getLabel(myLightThemeTabs.onReadyScript, myLightThemeTabs.scenarios, myLightThemeTabs.id),
 	getLabel(myLightThemeTag.onReadyScript, myLightThemeTag.scenarios, myLightThemeTag.id),
 	getLabel(myLightThemeTextarea.onReadyScript, myLightThemeTextarea.scenarios, myLightThemeTextarea.id),
+	getLabel(myLightThemeTimeline.onReadyScript, myLightThemeTimeline.scenarios, myLightThemeTimeline.id),
 	getLabel(myLightThemeToggle.onReadyScript, myLightThemeToggle.scenarios, myLightThemeToggle.id),
 	getLabel(myLightThemeTooltip.onReadyScript, myLightThemeTooltip.scenarios, myLightThemeTooltip.id),
 	getLabel(myLightThemeTreeview.onReadyScript, myLightThemeTreeview.scenarios, myLightThemeTreeview.id),
