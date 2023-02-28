@@ -1,15 +1,11 @@
-import React, { useState } from 'react';
-import { Tabs, TabsProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React from 'react';
+import { Tabs } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Label, Paragraph } from '../../Typography';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
+import { Paragraph } from '../../Typography';
+
 export default {
 	title: 'Navigation/Tabs/Behaviours/Manage Selected',
 	component: Tabs,
@@ -24,15 +20,15 @@ export default {
 					type: 'radio',
 					options: ['fixed', 'intrinsic'],
 				},
-				defaultValue: 'intrinsic'
+				defaultValue: 'intrinsic',
 			},
 			orientation: {
 				table: { category: 'Theme and layout' },
 				control: {
 					type: 'radio',
-					options: ['horizontal', 'vertical']
+					options: ['horizontal', 'vertical'],
 				},
-				defaultValue: 'horizontal'
+				defaultValue: 'horizontal',
 			},
 			arrows: { table: { disable: true, category: 'Theme and layout' } },
 			fitTabs: { table: { category: 'Theme and layout' } },
@@ -103,43 +99,75 @@ export default {
 				},
 			]} />
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-
-
 export const ManageSelected = () => {
 	const [activeTab, setActiveTab] = React.useState<React.Key>(0);
 	return (
-		<Tabs activeKey={activeTab} onChange={(params) => setActiveTab(params.activeKey)}
+		<Tabs
+			activeKey={activeTab}
+			onChange={params => setActiveTab(params.activeKey)}
 			items={[
 				{
-					content: <div>
-						<Paragraph >Content 1</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(1) }}>Next tab</Button>
-					</div>,
+					content: (
+						<div>
+							<Paragraph>Content 1</Paragraph>
+							<Button
+								className="ml-auto"
+								onClick={() => {
+									setActiveTab(1);
+								}}
+							>
+								Next tab
+							</Button>
+						</div>
+					),
 					value: '0',
 					title: 'First',
 				},
 				{
-					content: <div>
-						<Paragraph >Content 2</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(2) }}>Last tab</Button>
-					</div>,
+					content: (
+						<div>
+							<Paragraph>Content 2</Paragraph>
+							<Button
+								className="ml-auto"
+								onClick={() => {
+									setActiveTab(2);
+								}}
+							>
+								Last tab
+							</Button>
+						</div>
+					),
 					value: '1',
-					title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
+					title: (
+						<>
+							Second <OpenInNew className="m-0 ml-xs" />
+						</>
+					),
 				},
 				{
-					content: <div>
-						<Paragraph >Content 3</Paragraph>
-						<Button className="ml-auto" onClick={() => { setActiveTab(0) }}>First tab</Button>
-					</div>,
+					content: (
+						<div>
+							<Paragraph>Content 3</Paragraph>
+							<Button
+								className="ml-auto"
+								onClick={() => {
+									setActiveTab(0);
+								}}
+							>
+								First tab
+							</Button>
+						</div>
+					),
 					value: '2',
 					title: 'Tab without content',
 				},
-			]} />
+			]}
+		/>
 	);
 };
