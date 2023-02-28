@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens phase dropdown',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--basic&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-basic--basic&args=&viewMode=story',
 			clickSelectors: ['[value="search"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,9 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'opens application number dropdown',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-nophase--nophase&args=&viewMode=story',
 			clickSelectors: ['[value="pct"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -67,9 +63,7 @@ module.exports = {
 		},
 		{
 			label: 'without phase and hover procedural language',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--application-number-without-phase&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-nophase--nophase&args=&viewMode=story',
 			hoverSelectors: ['#bui6__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -78,9 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'displays dossier number and hover search phase',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-dossier--dossier&args=&viewMode=story',
 			hoverSelectors: ['#bui9__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -89,9 +81,7 @@ module.exports = {
 		},
 		{
 			label: 'displays and hover application number',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-dossier--dossier&args=&viewMode=story',
 			hoverSelectors: ['#bui10__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -100,9 +90,7 @@ module.exports = {
 		},
 		{
 			label: 'displays and hover dossier number',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--display-dossier-number&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-themeandlayout-dossier--dossier&args=&viewMode=story',
 			hoverSelectors: ['#bui12__anchor'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -111,9 +99,7 @@ module.exports = {
 		},
 		{
 			label: 'displays menu icon and list',
-			url:
-				baseUrl +
-				'iframe.html?id=information-applicationnumber--application-number-with-menu&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-applicationnumber-patterns-menu--menu&args=&viewMode=story',
 			clickSelectors: ["[title='Open menu']"],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

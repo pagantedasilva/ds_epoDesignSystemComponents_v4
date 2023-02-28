@@ -44,10 +44,16 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
-			label: 'simple card',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--simple-card&args=&viewMode=story',
+			label: 'with expanded mode',
+			url: baseUrl + 'iframe.html?id=information-card-behaviours-expanded-2--expanded-2&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom header',
+			url: baseUrl + 'iframe.html?id=information-card-patterns-header--header&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -55,51 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with no header',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--no-header&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with thumbnail and call to action',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
-			removeSelectors: ['div img'],
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with scroll and custom icon after unchecking checkboxes 2, 4 and 5',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelector: ['input[name="test-name-1"]', 'input[name="test-name-3"]', 'input[name="test-name-4"]'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with expanded mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--expanded&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom background',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--custom-background&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-card-variants-no-header--no-header&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -107,32 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with no separator',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--no-separator&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-card-variants-no-separator--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with predefined filter after highlighting burger',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelector: 'span:nth-child(3) span:nth-child(1)',
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with highlight filter after searching bmw',
-			url:
-				baseUrl +
-				'iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
-			selectors: ['#root'],
-			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

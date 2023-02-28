@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-list--list-base&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-list--playground-lite&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			hoverSelectors: ['#bui1val-2'],
 			postInteractionWait: 2000,
@@ -56,24 +54,10 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with icons',
-			url:
-				baseUrl +
-				'iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
-			selectors: ['ul[role="listbox"]'],
-			hoverSelectors: ['#bui1val-1'],
-			postInteractionWait: 2000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with checkboxes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-list-behaviours-checkboxes--checkboxesargs=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
-			clickSelector: '#bui1val-0',
+			clickSelectors: ['li[id="bui1val-1"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -81,11 +65,51 @@ module.exports = {
 		},
 		{
 			label: 'with nested mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-list-behaviours-nested-lists--nested-lists&args=&viewMode=story',
 			clickSelectors: ["li[id='bui1val-2'] i[title='navigate_next']"],
 			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with tooltips',
+			url: baseUrl + 'iframe.html?id=information-list-behaviours-tooltips--tooltips&args=&viewMode=story',
+			hoverSelectors: ['li[id="bui1val-0"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom items',
+			url:
+				baseUrl +
+				'iframe.html?id=information-list-theme-and-layout-custom-items--custom-items&args=&viewMode=story',
+			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['li[id="bui1val-2"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with grouped items',
+			url:
+				baseUrl +
+				'iframe.html?id=information-list-theme-and-layout-grouped-items--grouped-items&args=&viewMode=story',
+			clickSelectors: ['li[id="bui1val-2"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with icons',
+			url: baseUrl + 'iframe.html?id=information-list-theme-and-layout-icons--icons&args=&viewMode=story',
+			selectors: ['ul[role="listbox"]'],
+			hoverSelectors: ['#bui1val-1'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

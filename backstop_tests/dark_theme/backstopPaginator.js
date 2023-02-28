@@ -45,7 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default label',
-			url: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -54,7 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'with go to',
-			url: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			postInteractionWait: 1000,
@@ -65,8 +65,7 @@ module.exports = {
 		{
 			label: 'with go to label and border',
 			url:
-				baseUrl +
-				'iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
+				baseUrl + 'iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			postInteractionWait: 1000,
@@ -76,9 +75,7 @@ module.exports = {
 		},
 		{
 			label: 'with items label',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div[role="button"]', 'li[aria-label="20"]', 'button[aria-label="Next"]'],
 			postInteractionWait: 1000,
@@ -100,9 +97,20 @@ module.exports = {
 		},
 		{
 			label: 'with toolbar',
-			url: 'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-v3/iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_down', 'li[id="bui5val-4"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with buttons items and go to',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-paginator--playground-lite&args=paginatorTemplate:ButtonsItemsGoTo&viewMode=story',
+			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

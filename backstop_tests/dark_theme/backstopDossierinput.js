@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with results found',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=&viewMode=story',
 			clickSelectors: ['span > i'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,21 +54,17 @@ module.exports = {
 		},
 		{
 			label: 'in disabled mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--disabled&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?args=disabled:true&id=epo-dossierinput--playground-lite&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ['#root input'],
-			postInteractionWait: 2000,
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'in positive mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--positive&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=positive:true&viewMode=story',
 			postInteractionWait: 1000,
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -79,9 +73,7 @@ module.exports = {
 		},
 		{
 			label: 'in error mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--error&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=error:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -90,9 +82,7 @@ module.exports = {
 		},
 		{
 			label: 'in readonly mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--read-only&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=readOnly:true&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["input[aria-label='Search dossier']"],
 			postInteractionWait: 2000,
@@ -102,10 +92,13 @@ module.exports = {
 		},
 		{
 			label: 'without results found',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--no-results&args=&viewMode=story',
-			clickSelectors: ['i.icon-keyboard_arrow_down'],
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=&viewMode=story',
+			keyPressSelectors: [
+				{
+					selector: 'input[aria-label="Search dossier"]',
+					keyPress: '.',
+				},
+			],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -113,9 +106,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - default',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -124,9 +115,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - open',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
 			postInteractionWait: 1000,
@@ -136,9 +125,7 @@ module.exports = {
 		},
 		{
 			label: 'Form Dossier Input - selected',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--info&viewMode=story',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
 			readySelector: 'div[data-epo="epo-dossier-input"]',
 			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i', 'ul[role="listbox"] li:last-child'],
 			postInteractionWait: 1000,
@@ -147,11 +134,91 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA remove onreadyscript
 			label: 'Form Dossier Input - selected and open',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dossierinput--info&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/formDossierInputSelectedAndOpen.js',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
+			// onReadyScript: 'puppet/custom/dark_theme/formDossierInputSelectedAndOpen.js',
+			clickSelectors: [
+				'div[data-epo="epo-dossier-input"] > div span i',
+				'ul[role="listbox"] li:nth-child(2)',
+				'div[data-epo="epo-dossier-input"] > div span > i.icon-keyboard_arrow_down',
+			],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'first time usage hover',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=firstUsage:true&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			hoverSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'first time usage Input open',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=firstUsage:true&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button on hover',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			hoverSelectors: ['#bui2__anchor'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button after clicking',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			clickSelectors: ['#bui2__anchor'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button - Form Dossier Input hover',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			hoverSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button - Form Dossier Input open',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom button - Form Dossier Input selected',
+			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
+			readySelector: 'div[data-epo="epo-dossier-input"]',
+			clickSelectors: ['div[data-epo="epo-dossier-input"] > div span i', 'ul[role="listbox"] li:last-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
