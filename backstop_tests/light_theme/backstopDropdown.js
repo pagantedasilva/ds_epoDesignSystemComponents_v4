@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=&viewMode=story',
 			clickSelector: '.icon-keyboard_arrow_down',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,10 +54,62 @@ module.exports = {
 		},
 		{
 			label: 'with preset combo mode',
+			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=preset:combo&viewMode=story',
+			clickSelector: '.icon-keyboard_arrow_down',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//Themes
+		//QA clearable arg/prop not working
+		{
+			label: 'with error theme',
 			url:
 				baseUrl +
-				'iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
-			clickSelector: '.icon-keyboard_arrow_down',
+				'iframe.html?id=forms-dropdown--playground-lite&args=error:true;clearable:false;&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with positive theme',
+			url:
+				baseUrl +
+				'iframe.html?id=forms-dropdown--playground-lite&args=positive:true;clearable:false;&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//Sizes
+		{
+			label: 'with mini size',
+			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=size:mini&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with compact size',
+			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=size:compact&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//Variant(s)
+		{
+			label: 'with filter variant',
+			url: baseUrl + 'iframe.html?id=forms-dropdown-variants--filter&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: '#root input',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -67,9 +117,7 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select mode after adding option',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=preset:multi&viewMode=story',
 			clickSelectors: ['.icon-keyboard_arrow_down', "li[id='bui6val-2'] span:nth-child(3)"],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,10 +126,62 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select-search mode after applying tags',
+			url: baseUrl + 'iframe.html?id=forms-dropdown-variants--multi-search&args=&viewMode=story',
+			onReadyScript: 'puppet/custom/light_theme/dropdownMultiselectCustomTag.js',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom width item list',
+			url: baseUrl + 'iframe.html?id=forms-dropdown-variants--custom-width-item-list&args=&viewMode=story',
+			keyPressSelectors: [{ selector: '#root input', keyPress: 'e' }],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		// Patterns
+		{
+			label: 'with custom selected item list',
 			url:
 				baseUrl +
-				'iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
-			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
+				'iframe.html?id=forms-dropdown-patterns-custom-selected-item-list--custom-selected-item-list&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom selected label',
+			url:
+				baseUrl +
+				'iframe.html?id=forms-dropdown-patterns-custom-selected-label--custom-selected-label&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with start enhancer label info',
+			url:
+				baseUrl +
+				'iframe.html?id=forms-dropdown-patterns-start-enhancer-label-info--start-enhancer-label-info&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with start enhancer status',
+			url:
+				baseUrl +
+				'iframe.html?id=forms-dropdown-patterns-start-enhancer-status--start-enhancer-status&args=&viewMode=story',
+			clickSelectors: ['.icon-keyboard_arrow_down'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -91,30 +191,8 @@ module.exports = {
 			label: 'with items after depending on label',
 			url:
 				baseUrl +
-				'iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+				'iframe.html?id=forms-dropdown-patterns-end-enhancer-label-info--end-enhancer-label-info&args=&viewMode=story',
 			clickSelector: '.icon-keyboard_arrow_down',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different variants',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dropdown--variants&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with base component',
-			url:
-				baseUrl +
-				'iframe.html?id=form-dropdown--base-component&args=&viewMode=story',
-			clickSelectors: ['svg[title="open"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

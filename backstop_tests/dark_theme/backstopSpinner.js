@@ -42,13 +42,10 @@ module.exports = {
 	],
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
-	//this tests need revision because the snapshots will change in every execution so the tests will always fail
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-spinner--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-spinner--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,10 +53,30 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with Information Spinner - themes',
+			label: 'with error mode and medium size',
 			url:
 				baseUrl +
-				'iframe.html?id=information-spinner--themes&viewMode=story',
+				'iframe.html?id=information-spinner--playground-lite&args=size:medium;theme:error&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with warning mode and large size',
+			url:
+				baseUrl +
+				'iframe.html?id=information-spinner--playground-lite&args=size:large;theme:warning&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* {
+			label: 'with Information Spinner - themes',
+			url: baseUrl + 'iframe.html?id=information-spinner--themes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 1000,
@@ -69,16 +86,14 @@ module.exports = {
 		},
 		{
 			label: 'with Information Spinner - sizes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-spinner--sizes&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-spinner--sizes&viewMode=story',
 			readySelector: '#theme-switcher-control > div > div:nth-child(3)',
 			selectors: ['#theme-switcher-control > div > div:nth-child(3)'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 9,
 			requireSameDimensions: true,
-		},
+		}, */
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/spinner_test/bitmaps_reference',

@@ -45,70 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with hierarchy',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different themes',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--themes&args=&viewMode=story',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'clicked toggle button',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--toggle&args=&viewMode=story',
-			clickSelectors: ['div#root button.mr-s'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different sizes',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--sizes&args=&viewMode=story',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different shapes',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--shapes&args=&viewMode=story',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different icons',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--icons&args=&viewMode=story',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with phantom mode',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--phantom&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-button-patterns-hierarchy--hierarchy&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -116,10 +53,76 @@ module.exports = {
 		},
 		{
 			label: 'with loading mode',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-button--loading&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-button-states-loading--loading&args=&viewMode=story',
 			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'clicked toggle button',
+			url: baseUrl + 'iframe.html?id=basics-button-states-toggle--toggle&args=&viewMode=story',
+			clickSelectors: ['div#root button:first-child'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different icons',
+			url: baseUrl + 'iframe.html?id=basics-button-themeandlayout-icons--icons&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with phantom mode',
+			url: baseUrl + 'iframe.html?id=basics-button-themeandlayout-phantom--phantom&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different shapes',
+			url: baseUrl + 'iframe.html?id=basics-button-themeandlayout-shapes--shapes&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different sizes',
+			url: baseUrl + 'iframe.html?id=basics-button-themeandlayout-sizes--sizes&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different themes',
+			url: baseUrl + 'iframe.html?id=basics-button-themeandlayout-themes--themes&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//New storybook tests, no reference
+		{
+			label: 'with link',
+			url: baseUrl + 'iframe.html?id=basics-button-variants-link--link&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with tooltip',
+			url: baseUrl + 'iframe.html?id=basics-button-variants-tooltip--tooltip&args=&viewMode=story',
+			onReadyScript: 'puppet/custom/dark_theme/buttonHoverTooltip.js',
+			//hoverselectors: ['#root div div button#bui1__anchor'],
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

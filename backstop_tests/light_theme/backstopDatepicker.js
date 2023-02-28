@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-datepicker--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,9 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-datepicker--playground-lite&args=disabled:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -67,9 +63,7 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--error&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-datepicker--playground-lite&args=error:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,9 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'with positive mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-datepicker--playground-lite&args=positive:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -89,9 +81,7 @@ module.exports = {
 		},
 		{
 			label: 'after clearing date',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?args=clearable:true&id=forms-datepicker--playground-lite&viewMode=story',
 			clickSelectors: ['i[title="Clear value"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -102,7 +92,7 @@ module.exports = {
 			label: 'after opening min/max dates',
 			url:
 				baseUrl +
-				'iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+				'iframe.html?id=forms-datepicker-behaviours-min-and-max-dates--min-and-max-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -113,7 +103,7 @@ module.exports = {
 			label: 'after opening exclude dates',
 			url:
 				baseUrl +
-				'iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+				'iframe.html?id=forms-datepicker-behaviours-exclude-dates--exclude-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -122,10 +112,8 @@ module.exports = {
 		},
 		{
 			label: 'after selecting range',
-			url:
-				baseUrl +
-				'iframe.html?id=form-datepicker--range&args=&viewMode=story',
-			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			url: baseUrl + 'iframe.html?id=forms-datepicker-behaviours-range--range&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

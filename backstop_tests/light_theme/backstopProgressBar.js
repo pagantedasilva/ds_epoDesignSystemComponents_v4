@@ -44,10 +44,20 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with basic mode and no loading',
+			// QA rename reference from 'with basic mode and no loading' to 'with basic mode'
+			label: 'with basic mode',
 			url:
 				baseUrl +
-				'iframe.html?id=information-progressbar--info&viewMode=story',
+				'iframe.html?id=information-progressbar--playground-lite&args=size:small;showLabel:false&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			// QA rename reference from 'with label and 20% loading' to 'with label'
+			label: 'with label',
+			url: baseUrl + 'iframe.html?id=information-progressbar--playground-lite&args=size:small;&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -55,21 +65,8 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with label and 20% loading',
-			url:
-				baseUrl +
-				'iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom label',
-			url:
-				baseUrl +
-				'iframe.html?id=information-progressbar--custom-label&args=&viewMode=story',
+			label: 'with indicator',
+			url: baseUrl + 'iframe.html?id=information-progressbar--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -80,18 +77,7 @@ module.exports = {
 			label: 'with custom layout label',
 			url:
 				baseUrl +
-				'iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with indicator',
-			url:
-				baseUrl +
-				'iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
+				'iframe.html?id=information-progressbar-theme-and-layout-custom-label--custom-label&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

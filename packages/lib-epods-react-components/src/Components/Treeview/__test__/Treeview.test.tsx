@@ -114,36 +114,7 @@ describe('Treeview component', () => {
 		expect(screen.getAllByText('100')[0]).toBeInTheDocument();
 		expect(screen.getAllByText('Vegetables').length).toEqual(1);
 	});
-
-	// xtest('expands the content when users clicks on tree item', async () => {
-	// 	const TreeViewWithTheme = wrappedWithTheme(<Basic />);
-	// 	render(<TreeViewWithTheme />);
-
-	// 	await fireEvent.click(screen.getByText('Vegetables'));
-	// 	expect(screen.getAllByText('Vegetables').length).toEqual(2);
-	// });
-
-	// test('has the functionality of disabling the item tree', async () => {
-	// 	const TreeViewWithTheme = wrappedWithTheme(<Directories />);
-	// 	render(<TreeViewWithTheme />);
-
-	// 	await fireEvent.click(screen.getByText('Fruits'));
-	// 	await fireEvent.click(screen.getByText('Bananas'));
-
-	// 	expect(screen.getAllByText('Bananas').length).toEqual(2);
-	// 	await fireEvent.click(screen.getAllByText('Disable')[2]);
-
-	// 	expect(screen.getByText('Enable')).toBeInTheDocument();
-	// });
-
-	// xtest('expands the content when users clicks on tree item', async () => {
-	// 	const TreeViewWithTheme = wrappedWithTheme(<Basic />);
-	// 	render(<TreeViewWithTheme />);
-
-	// 	await fireEvent.click(screen.getByText('Vegetables'));
-	// 	expect(screen.getAllByText('Vegetables').length).toEqual(2);
-	// });
-
+	
 	test('is rendered with base icons', async () => {
 		const onSelect = jest.fn();
 
@@ -171,7 +142,39 @@ describe('Treeview component', () => {
 		);
 		const { container } = render(<TreeViewFlatComponent />);
 		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('Fruits'));
+		fireEvent.click(screen.getByText('Fruits'));
 		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 	});
+
+	test('expands the content when users clicks on tree item', async () => {
+		const TreeViewWithTheme = wrappedWithTheme(<TreeViewWithThemeBasic />);
+		render(<TreeViewWithTheme />);
+
+		expect(screen.getByText('Vegetables').parentElement?.children[0].classList.contains('icon-keyboard_arrow_right')).toBeTruthy();
+		expect(screen.queryByText('Beets')).not.toBeInTheDocument();
+		expect(screen.queryByText('Carrots')).not.toBeInTheDocument();
+		expect(screen.queryByText('Celery')).not.toBeInTheDocument();
+
+		fireEvent.click(screen.getByText('Vegetables'));
+		
+		expect(screen.getByText('Vegetables').parentElement?.children[0].classList.contains('icon-keyboard_arrow_down')).toBeTruthy();
+		expect(screen.getByText('Beets')).toBeInTheDocument();
+		expect(screen.getByText('Carrots')).toBeInTheDocument();
+		expect(screen.getByText('Celery')).toBeInTheDocument();
+	});
+
+	// disable button
+	/* xtest('has the functionality of disabling the item tree', async () => {
+		const TreeViewWithTheme = wrappedWithTheme(<Directories />);
+		render(<TreeViewWithTheme />);
+
+		fireEvent.click(screen.getByText('Fruits'));
+		fireEvent.click(screen.getByText('Bananas'));
+
+		expect(screen.getAllByText('Bananas').length).toEqual(2);
+		fireEvent.click(screen.getAllByText('Disable')[2]);
+
+		expect(screen.getByText('Enable')).toBeInTheDocument();
+	}); */
+
 });

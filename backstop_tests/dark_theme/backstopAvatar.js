@@ -45,9 +45,26 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-avatar--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-avatar-status-focusable--focusable&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with truncate mode',
+			url: baseUrl + 'iframe.html?id=information-avatar-responsive-truncate--truncate&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'focusable after clicking on name',
+			url: baseUrl + 'iframe.html?id=information-avatar-status-focusable--focusable&args=&viewMode=story',
+			clickSelector: ['#root div button.p-0'],
+			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

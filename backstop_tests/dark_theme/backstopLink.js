@@ -44,21 +44,8 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with default form',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-link--info&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with icons',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-link--icons&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-link--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -67,9 +54,18 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
+			url: baseUrl + 'iframe.html?id=navigation-link-theme-and-layout-sizes--sizes&args=&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with inherit sizes',
 			url:
 				baseUrl +
-				'iframe.html?id=navigation-link--sizes&args=&viewMode=story',
+				'iframe.html?id=navigation-link-theme-and-layout-inherit-sizes--inherit-sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -78,9 +74,7 @@ module.exports = {
 		},
 		{
 			label: 'with react router',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-link-variants-router-conf--router-conf&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

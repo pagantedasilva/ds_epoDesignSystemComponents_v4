@@ -46,8 +46,7 @@ module.exports = {
 		{
 			label: 'with info message',
 			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+				baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -58,7 +57,7 @@ module.exports = {
 			label: 'with success message',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--success&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:positive;args=text:Feedback+message;theme:warning;title:Success&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -69,7 +68,7 @@ module.exports = {
 			label: 'with warning message',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:warning;title:Warning&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -80,7 +79,18 @@ module.exports = {
 			label: 'with error message',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--error&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:negative;title:Error&viewMode=story',
+			selectors: ['#root'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{//QA correct this url
+			label: 'with phantom message',
+			url:
+				baseUrl +
+				'iframe.html?id=overlays-feedback--phantom', //overlays-feedback--playground-lite&args=;title:Warning;text:Feedback+message;phantom:true&viewMode=story
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -88,21 +98,41 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with link in message',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--link&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'with autohide info message after 12 seconds',
+			url: baseUrl + 'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=&viewMode=story',
 			postInteractionWait: 1000,
+			delay: 12000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with autohide message after 12 seconds',
+			label: 'with autohide negative message after 12 seconds',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=theme:negative&viewMode=story',
+			postInteractionWait: 1000,
+			delay: 12000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with autohide warning message after 12 seconds',
+			url:
+				baseUrl +
+				'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=theme:warning&viewMode=story',
+			postInteractionWait: 1000,
+			delay: 12000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with autohide positive message after 12 seconds',
+			url:
+				baseUrl +
+				'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=theme:positive&viewMode=story',
 			postInteractionWait: 1000,
 			delay: 12000,
 			selectorExpansion: true,
@@ -113,7 +143,7 @@ module.exports = {
 			label: 'with long text',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback-theme-and-layout-max-length--max-length&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -124,7 +154,7 @@ module.exports = {
 			label: 'with long text and no ellipsis',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
+				'iframe.html?id=overlays-feedback-theme-and-layout-multiline-with-no-ellipsis--multiline-with-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -132,12 +162,12 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA remove onreadyscript
 			label: 'with tooltip',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
-			postInteractionWait: 2000,
+			url: baseUrl + 'iframe.html?id=overlays-feedback-theme-and-layout-tooltip--tooltip&args=&viewMode=story',
+			//onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
+			hoverSelector: '#bui1__anchor',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=information-panel--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-panel--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,
@@ -56,12 +54,55 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with action button',
+			label: 'with accordion mode after opening two',
+			url: baseUrl + 'iframe.html?id=information-panel-patterns-accordion--accordion&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#root div:first-child div div:first-child', '#root div:first-child div div:nth-child(3)'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom header',
 			url:
 				baseUrl +
-				'iframe.html?id=information-panel--action-button&args=&viewMode=story',
+				'iframe.html?id=information-panel-theme-and-layout-custom-header--custom-header&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-keyboard_arrow_right'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom header after clicking',
+			url:
+				baseUrl +
+				'iframe.html?id=information-panel-theme-and-layout-custom-header--custom-header&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#root div:first-child div div'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DFR header after clicking',
+			url:
+				baseUrl +
+				'iframe.html?id=information-panel-theme-and-layout-dfr-header--dfr-header&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#root div:first-child div div'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with footer after clicking',
+			url: baseUrl + 'iframe.html?id=information-panel-theme-and-layout-footer--footer&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['#root div:first-child div div'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -69,9 +110,7 @@ module.exports = {
 		},
 		{
 			label: 'with variants',
-			url:
-				baseUrl +
-				'iframe.html?id=information-panel--variants&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-panel-variants-overlay--overlay&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['.icon-keyboard_arrow_right'],
 			postInteractionWait: 1000,

@@ -4,15 +4,16 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { Accordion } from '../';
 import { StatefulPanel } from '../../Panel';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { MIcon } from '../../Icon';
 
 describe('Accordion component', () => {
+	const onChange = jest.fn();
+
 	const AccordionComponent = wrappedWithTheme(
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<Accordion
 				id="epo-accordion"
 				data-testid="accordion-test"
-				onChange={({ expanded }: any) => console.log(expanded)}
+				onChange={onChange}
 				accordion={false}
 			>
 				<StatefulPanel accordionList title="Panel 1">
@@ -48,33 +49,45 @@ describe('Accordion component', () => {
 		expect(screen.queryByText('Content 3')).not.toBeInTheDocument();
 	});
 
-	xtest('should change arrow icon down to arrow up when clicked/expanded', async () => {
-		render(<AccordionComponent />);
-		// FIXME can't catch the arrows, the rest works :)
-		expect(
-			screen.getByTestId('accordion-test').getElementsByClassName('icon-keyboard_arrow_down')[0],
-		).toBeInTheDocument();
+	test('should change arrow icon right to arrow down when clicked/expanded', async () => {
+		const { container } = render(<AccordionComponent />);
+		const panels = container.querySelectorAll('div[tabindex="0"]');
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
+				
+		fireEvent.click(screen.getByText('Panel 1'));
+		
+		expect(screen.getByText('Content 1')).toBeInTheDocument();
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
+		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
+		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
+		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
+		expect(onChange).toHaveBeenCalledTimes(1)
+		onChange.mockClear() //this deletes mock function data, so it doesn't interfere with other tests
+	});
+	
+	test('should change arrow icon down to arrow right when clicked/collapsed', async () => {
+		const { container } = render(<AccordionComponent />);
+		const panels = container.querySelectorAll('div[tabindex="0"]');
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
+				
+		fireEvent.click(screen.getByText('Panel 1')); //expand
+		
+		expect(screen.getByText('Content 1')).toBeInTheDocument();
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
+		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
+		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
+		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
 
-		await fireEvent.click(screen.getByText('Panel 1'));
+		fireEvent.click(screen.getByText('Panel 1')); //collapse
 
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
-		expect(
-			screen.getByTestId('accordion-test').getElementsByClassName('icon-keyboard_arrow_up')[0],
-		).toBeInTheDocument();
-	});
-
-	xtest('should change arrow icon up to arrow down when clicked/closed', async () => {
-		render(<AccordionComponent />);
-		await fireEvent.click(screen.getByText('Panel 1'));
-		expect(
-			screen.getByTestId('accordion-test').getElementsByClassName('icon-keyboard_arrow_up')[0],
-		).toBeInTheDocument();
-
-		await fireEvent.click(screen.getByText('Panel 1'));
-
-		expect(screen.queryByText('Content 1')).not.toBeInTheDocument();
-		expect(
-			screen.getByTestId('accordion-test').getElementsByClassName('icon-keyboard_arrow_down')[0],
-		).toBeInTheDocument();
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
+		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
+		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
+		expect(onChange).toHaveBeenCalledTimes(2)
+		onChange.mockClear()
 	});
 });

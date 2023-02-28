@@ -102,7 +102,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				  )}
 			<Tabs
 				activeKey={activeKey}
-				onChange={({ activeKey, ...restparams }: { activeKey: React.Key }) => {
+				onChange={({ activeKey }: { activeKey: React.Key }) => {
 					setActiveKey(activeKey);
 				}}
 				orientation={orientation}

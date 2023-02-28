@@ -45,11 +45,9 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'writing without error',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input' }],
+			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input in textarea field' }],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -57,9 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'writing with error',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [
 				{
@@ -74,9 +70,7 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--disabled&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=disabled:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -85,9 +79,7 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--error&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=error:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -96,9 +88,7 @@ module.exports = {
 		},
 		{
 			label: 'with positive mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--positive&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=positive:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -107,9 +97,7 @@ module.exports = {
 		},
 		{
 			label: 'with readonly mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-textarea--readonly&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=readOnly:true&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -117,14 +105,24 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with focus and ref',
+			// QA add resize behaviour
+			label: 'with resizeable box',
 			url:
 				baseUrl +
-				'iframe.html?id=form-textarea--focus-and-ref&args=&viewMode=story',
+				'iframe.html?id=forms-textarea-behaviours-resizable--resizable&args=readOnly:true&viewMode=story',
 			selectors: ['#root'],
-			// clickSelectors: ['div#root div.m-xl.p-l.border.rounded > button'],
 			postInteractionWait: 1000,
-			clickSelectors: ['#root .m-xl > button'],
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with mini size and clearable',
+			url:
+				baseUrl + 'iframe.html?id=forms-textarea--playground-lite&args=size:mini;clearable:true&viewMode=story',
+			selectors: ['#root'],
+			keyPressSelectors: [{ selector: '#root textarea', keyPress: 'test input in textarea field' }],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

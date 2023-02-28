@@ -45,23 +45,9 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-radiogroup--info&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-radiogroup--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['input[value="3"]'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with custom descriptions',
-			url:
-				baseUrl +
-				'iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['input[value="2"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -71,9 +57,9 @@ module.exports = {
 			label: 'with vertical alignment',
 			url:
 				baseUrl +
-				'iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
+				'iframe.html?id=forms-radiogroup-theme-and-layout-vertical-layout--vertical-layout&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['input[value="2"]', 'input[value="3"][name="option"]'],
+			clickSelector: '#root label:last-child',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -83,9 +69,9 @@ module.exports = {
 			label: 'with horizontal alignment',
 			url:
 				baseUrl +
-				'iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
+				'iframe.html?id=forms-radiogroup-theme-and-layout-horizontal-layout--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['input[value="2"]', '#root label:first-child'],
+			clickSelector: '#root label:first-child',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
