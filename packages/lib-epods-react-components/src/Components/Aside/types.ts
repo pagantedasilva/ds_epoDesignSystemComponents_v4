@@ -9,7 +9,7 @@ interface ISharedOwnProps {
   /**
    * Is open by default
    */
-  defaultIsOpen?: boolean;
+  defaultIsExpanded?: boolean;
   /**
    * Sets the index of the default size from containerSizes array
    */
@@ -33,7 +33,11 @@ interface ISharedOwnProps {
   /**
    * Minimum width in pixels for overlay
    */
-  minimumOverlayWidth?: string;
+  minimumOverlayWidth?: number;
+  /**
+   * Minimum width in pixels for overlay
+   */
+  initialOverlayWidth?: number;
   /**
    * Classname applied for header
    */

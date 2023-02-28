@@ -35,9 +35,9 @@ export default {
 	},
 };
 
-export const AsideVersion = ({ defaultIsOpen = false, ...args }: AsideProps) => {
+export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) => {
 	const [css] = useStyletron();
-	const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
+	const [isOpen, setIsOpen] = React.useState(defaultIsExpanded);
 
 	return (
 		<>
@@ -64,7 +64,7 @@ export const AsideVersion = ({ defaultIsOpen = false, ...args }: AsideProps) => 
 					})}
 				>
 					<Aside
-						defaultIsOpen={!isOpen}
+						defaultIsExpanded={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
 						pinMode={{ default: false }}
 						containerSizes={['500px', '800px', '1200px']}
