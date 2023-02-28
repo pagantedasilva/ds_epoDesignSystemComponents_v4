@@ -26,6 +26,7 @@ export type TItem = {
 	 * Sets the className property for the List item
 	 */
 	className?: object;
+	noEllipsis?: boolean;
 };
 
 export type ItemT = TItem;

@@ -72,3 +72,21 @@ export const ThemeTertiary = ({
 	</div>;
 };
 
+export const DisableAction = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton actionButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
+	</div>;
+};
+
+export const DisableOptions = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton optionsButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
+	</div>;
+};
+
