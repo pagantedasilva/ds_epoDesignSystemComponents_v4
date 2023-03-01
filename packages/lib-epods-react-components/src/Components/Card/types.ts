@@ -40,6 +40,9 @@ export interface ISharedOwnProps {
 	 * Content of the card
 	 */
 	children?: ReactNode;
+	/**
+	 * Defines the density of the card
+	 */
 	size?: 'default' | 'compact';
 	contentProps?: any;
 	contentStyles?: any;
@@ -47,8 +50,9 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps &
-Omit<Omit<Omit<React.ComponentPropsWithRef<'div'>, 'onClick'>, 'onFocus'>, 'onBlur'>;
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	Omit<Omit<Omit<React.ComponentPropsWithRef<'div'>, 'onClick'>, 'onFocus'>, 'onBlur'>;
 
 /**
  * ---------------------------------

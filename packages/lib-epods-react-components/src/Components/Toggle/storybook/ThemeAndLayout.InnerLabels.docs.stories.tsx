@@ -1,11 +1,8 @@
+/* eslint-disable react/jsx-pascal-case */
 import React from 'react';
-import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Button } from '../../Button';
-import { Textarea } from '../../Textarea';
 import { Toggle as _Toggle } from '..';
-import { Toggle, IPropTypes } from './ToggleDoc';
-import { FormControl } from '../../Form-control';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { IPropTypes, Toggle } from './ToggleDoc';
 
 export default {
 	title: 'Forms/Toggle/Theme and layout/Inner Labels',
@@ -39,7 +36,6 @@ export default {
 	},
 };
 
-
 export const InnerLabels = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
@@ -55,4 +51,3 @@ export const InnerLabels = (onChange, checked, args: IPropTypes) => {
 		</_Toggle>
 	);
 };
-
