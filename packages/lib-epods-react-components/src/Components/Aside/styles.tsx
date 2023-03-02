@@ -20,13 +20,13 @@ export const STYLES: Record<string, StyleObject> = {
     height: '100%',
   },
   SLIDER: {
-    // backgroundColor: 'darkred',
     backgroundColor: '#ccc',
     width: '15px',
     height: '100%',
     position: 'relative',
     ':hover': {
       cursor: 'ew-resize',
+      backgroundColor: 'var(--epods--color-border-active)'
     },
   },
   CLOSE: {

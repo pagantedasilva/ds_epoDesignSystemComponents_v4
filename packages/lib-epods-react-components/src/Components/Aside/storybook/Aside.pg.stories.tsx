@@ -35,9 +35,9 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) => {
+export const PlaygroundLite = ({ defaultIsExpanded = false, ...args }: AsideProps) => {
 	const [css] = useStyletron();
-	const [isOpen, setIsOpen] = React.useState(defaultIsOpen);
+	const [isOpen, setIsOpen] = React.useState(defaultIsExpanded);
 
 	return (
 		<>
@@ -64,10 +64,10 @@ export const PlaygroundLite = ({ defaultIsOpen = false, ...args }: AsideProps) =
 					})}
 				>
 					<Aside
-						defaultIsOpen={!isOpen}
+						defaultIsExpanded={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
 						pinMode={{ default: false }}
-						containerSizes={['500px', '800px', '1200px']}
+						containerSizes={[500, 800, 1200]}
 						closeable
 						pinable
 						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}

@@ -4,7 +4,7 @@ import { Button } from '../Button';
 import { STYLES } from './styles';
 import { IDummyProps, TPinMode } from './types';
 
-const hasContainerSizes = (sizes: string[] | undefined) =>
+const hasContainerSizes = (sizes: number[] | undefined) =>
   Array.isArray(sizes) && sizes.length === 3;
 
 const initialPinState = (pinMode: TPinMode) => {
@@ -19,17 +19,18 @@ const cloneWithProp = (
 export const Aside: React.FC<IDummyProps> = ({
   defaultIsExpanded = true,
   onClose,
-  containerSizes,
+  containerSizes = [],
   pinMode,
   closeable = false,
-  headerStyle,
-  bodyStyle,
-  onPinModeChanged,
-  onSizeChanged,
   defaultSizeIndex = 0,
   pinable = true,
   minimumOverlayWidth = 200,
   initialOverlayWidth = 500,
+  headerStyle,
+  bodyStyle,
+  onPinModeChanged,
+  onSizeChanged,
+  onWidthChanged,
   children,
   ...rest
 }) => {
@@ -42,12 +43,11 @@ export const Aside: React.FC<IDummyProps> = ({
 
   const [width, setWidth] = React.useState(defaultSizeValue);
 
-  const defaultWidths = ['400px', '800px', '1200px'];
+  const defaultWidths = [400, 800, 1200];
   const isContainerSizeMode = hasContainerSizes(containerSizes);
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const placeholderOverlayRef = React.useRef<HTMLDivElement>(null);
   const resizerRef = React.useRef<HTMLDivElement>(null);
-  const overlayAttributes = React.useRef<{ width: number }>();
 
   if (!children) {
     throw new Error(
@@ -59,13 +59,13 @@ export const Aside: React.FC<IDummyProps> = ({
     if (overlayRef && overlayRef.current) {
       const element = overlayRef.current as HTMLDivElement;
       if (containerSizes && (index < containerSizes?.length)) {
-        element.style.width = containerSizes[index];
+        element.style.width = containerSizes[index] + 'px';
       }
     }
     if (placeholderOverlayRef && placeholderOverlayRef.current) {
       const element = placeholderOverlayRef.current as HTMLDivElement;
       if (containerSizes && (index < containerSizes?.length)) {
-        element.style.width = isPinned ? containerSizes[index] : 0 + 'px';
+        element.style.width = (isPinned ? containerSizes[index] : 0) + 'px';
       }
     }
   }
@@ -92,49 +92,61 @@ export const Aside: React.FC<IDummyProps> = ({
 
   useEffect(() => {
     const onMouseMove = event => {
-      let original_width = 0;
-      let original_mouse_x = 0;
-
       if (overlayRef && overlayRef.current) {
-        const element = overlayRef.current as HTMLDivElement;
-        const width = original_width + (event.pageX - original_mouse_x);
+        const overlayElement = overlayRef.current as HTMLDivElement;
+        const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
 
         if (width > minimumOverlayWidth) {
-          if (overlayAttributes && overlayAttributes.current) {
-            overlayAttributes.current.width = width;
-          }
-          element.style.width = width + 'px';
+          overlayElement.style.width = width + 'px';
         }
         if (placeholderOverlayRef && placeholderOverlayRef.current) {
-          const element1 = placeholderOverlayRef.current as HTMLDivElement;
-          const width = (event.pageX - original_mouse_x);
+          const placeholderElement = placeholderOverlayRef.current as HTMLDivElement;
+          const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
           if (width > minimumOverlayWidth) {
-            element1.style.width = (isPinned ? width : 0) + 'px';
+            placeholderElement.style.width = (isPinned ? width : 0) + 'px';
           }
         }
+        setWidth(-1);
+        onWidthChanged && onWidthChanged(width);
       }
     }
 
     const onMouseUp = () => {
       if (overlayRef && overlayRef.current) {
+        (overlayRef.current as HTMLDivElement).style.cursor = 'default';
+
         window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('touchmove', onMouseMove);
       }
     }
 
     const onMouseDownFunction = event => {
       event.preventDefault();
+
+      const element = overlayRef.current as HTMLDivElement
+      element.style.cursor = 'ew-resize';
+
       window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('touchmove', onMouseMove);
+
       window.addEventListener('mouseup', onMouseUp);
+      window.addEventListener('touchend', onMouseUp);
     }
 
     if (resizerRef && resizerRef.current) {
       resizerRef.current.addEventListener('mousedown', onMouseDownFunction);
+      resizerRef.current.addEventListener('touchstart', onMouseDownFunction);
     }
 
     return () => {
       resizerRef && resizerRef.current?.removeEventListener('mousedown', onMouseDownFunction);
+      resizerRef && resizerRef.current?.removeEventListener('touchstart', onMouseDownFunction);
+
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchmove', onMouseMove);
+
       window.removeEventListener('mouseup', onMouseUp);
+      window.removeEventListener('touchend', onMouseUp);
     }
   }, [resizerRef, isPinned])
 
@@ -153,11 +165,11 @@ export const Aside: React.FC<IDummyProps> = ({
       <div className={
         css({
           ...STYLES.PLACEHOLDER,
-          width: !isExpanded || !isPinned
+          width: (!isExpanded || !isPinned
             ? 0
             : containerSizes && Array.isArray(containerSizes)
               ? containerSizes[width]
-              : defaultWidths[width],
+              : defaultWidths[width]) + 'px',
         }) + ` ${className || ''}	`}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
@@ -236,7 +248,6 @@ export const Aside: React.FC<IDummyProps> = ({
                   onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
                     setIsPinned(() => {
                       const newPinState = !isPinned;
-                      console.log('calling setPin', newPinState);
                       const element1 = placeholderOverlayRef.current as HTMLDivElement;
                       if (newPinState) {
                         const element2 = overlayRef.current as HTMLDivElement;

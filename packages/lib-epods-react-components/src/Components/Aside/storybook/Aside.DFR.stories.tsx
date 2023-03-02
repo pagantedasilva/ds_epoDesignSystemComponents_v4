@@ -67,12 +67,13 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 						defaultIsExpanded={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
 						pinMode={{ default: false }}
-						containerSizes={['500px', '800px', '1200px']}
+						containerSizes={[500, 800, 1200]}
 						closeable
 						pinable
 						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}
 						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
 						defaultSizeIndex={-1}
+						onWidthChanged={width => console.log('last width is', width)}
 					>
 						<p>
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
