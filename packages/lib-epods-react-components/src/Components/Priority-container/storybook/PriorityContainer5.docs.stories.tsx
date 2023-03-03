@@ -14,7 +14,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-    title: 'Navigation/PriorityContainer/Responsive General Components',
+    title: 'Navigation/PriorityContainer/Pattern/Responsive General Components',
     component: PriorityContainer,
     argTypes: {},
     parameters: {
@@ -38,6 +38,7 @@ export default {
 
 export const ResponsiveGeneralComponents = () => {
     return (
+        <div className="resizable border border-dashed rounded p-m" style={{maxWidth: '800px', minHeight: '250px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
@@ -48,5 +49,6 @@ export const ResponsiveGeneralComponents = () => {
             <Badge className="mx-s">Short Badge</Badge>
             <div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
         </PriorityContainer>
+        </div>
     );
 };

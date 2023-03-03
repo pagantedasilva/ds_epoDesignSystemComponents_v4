@@ -7,7 +7,7 @@ import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Drupal/Navigation/PriorityContainer',
+	title: 'Drupal/Navigation/Pattern/PriorityContainer',
 	component: PriorityContainer,
 	argTypes: {},
 	parameters: {
@@ -25,6 +25,7 @@ export default {
 
 export const PlaygroundLite = () => {
 	return (
+        <div className="resizable border border-dashed rounded p-m" style={{maxWidth: '800px', minHeight: '250px'}}>
 		<PriorityContainer
 			minWidth="0"
 			dropdown={({ dropdownItems }) => (
@@ -35,5 +36,6 @@ export const PlaygroundLite = () => {
 			<Badge className="mx-s">Short Badge</Badge>
 			<div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
 		</PriorityContainer>
+        </div>
 	);
 };

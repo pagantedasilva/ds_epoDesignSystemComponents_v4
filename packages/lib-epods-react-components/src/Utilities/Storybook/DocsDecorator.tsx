@@ -63,7 +63,6 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
             }
         }
     }
-    console.log(state)
 
     return (
         <div data-themeswitcher="theme-switcher-control" className="vh-100 w-100 overflow-hidden text-primary light">

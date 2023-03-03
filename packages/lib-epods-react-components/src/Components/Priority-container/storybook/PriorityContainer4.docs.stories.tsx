@@ -14,7 +14,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-    title: 'Navigation/PriorityContainer/Responsive Radio Groups Components',
+    title: 'Navigation/PriorityContainer/Pattern/Responsive Radio Groups Components',
     component: PriorityContainer,
     argTypes: {},
     parameters: {
@@ -44,6 +44,7 @@ export const ResponsiveRadioGroupsComponents = () => {
     };
 
     return (
+        <div className="resizable border border-dashed rounded p-m" style={{maxWidth: '800px', minHeight: '250px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
@@ -74,5 +75,6 @@ export const ResponsiveRadioGroupsComponents = () => {
                 </Radio>
             </RadioGroup>
         </PriorityContainer>
+        </div>
     );
 };

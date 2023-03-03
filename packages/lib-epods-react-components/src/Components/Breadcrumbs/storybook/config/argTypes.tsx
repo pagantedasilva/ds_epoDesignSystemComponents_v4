@@ -13,7 +13,7 @@ export const argTypes = {
     collapsePopover: {
         table: { category: 'Options' },
         control: { type: 'boolean' },
-        defaultValue: true
+        defaultValue: false
     },
     uncollapsedItems: {
         table: { category: 'Options' }, defaultValue: 2

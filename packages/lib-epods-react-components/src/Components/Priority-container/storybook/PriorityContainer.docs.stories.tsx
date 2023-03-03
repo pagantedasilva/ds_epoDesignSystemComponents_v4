@@ -12,7 +12,7 @@ import { Radio } from '../../Radio';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
-    title: 'Navigation/PriorityContainer/Responsive Button Groups Horizontal Components',
+    title: 'Navigation/PriorityContainer/Pattern/Responsive Button Groups Horizontal Components',
     component: PriorityContainer,
     argTypes: {},
     parameters: {
@@ -29,7 +29,7 @@ export default {
 
 export const ResponsiveButtonGroupsHorizontalComponents = () => {
     return (
-        <div className="resizable">
+        <div className="resizable border border-dashed rounded p-m" style={{maxWidth: '800px', minHeight: '250px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
