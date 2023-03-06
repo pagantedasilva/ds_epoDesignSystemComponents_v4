@@ -21,7 +21,7 @@ export const STYLES: Record<string, StyleObject> = {
   },
   SLIDER: {
     backgroundColor: '#ccc',
-    width: '8px',
+    width: '7px',
     height: '100%',
     position: 'relative',
     ':hover': {

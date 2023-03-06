@@ -180,14 +180,14 @@ export const Aside: React.FC<IDummyProps> = ({
         ...STYLES.OVERLAY,
         width: (initialOverlayWidth || containerSizes[0] || defaultWidths[0]) + 'px',
         minWidth: minimumOverlayWidth + 'px',
-        boxShadow: isExpanded && !isPinned ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none',
+        boxShadow: isExpanded && !isPinned ? 'var(--epods--box-shadow-forth-right)' : 'none',
         visibility: isExpanded ? 'visible' : 'hidden',
       })}
         ref={overlayRef}
         data-epo="overlay"
       >
         {/* Check the width of the resizer in style.tsx */}
-        <div className={css({ width: 'calc(100% - 8px)', ...overlayContainerStyle })}>
+        <div className={css({ width: 'calc(100% - 7px)', ...overlayContainerStyle })}>
           <div
             className={css({
               display: 'flex',
