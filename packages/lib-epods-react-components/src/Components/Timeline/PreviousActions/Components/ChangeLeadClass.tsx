@@ -17,7 +17,9 @@ const ChangeLeadClass = ({ leadClass, newLeadClass } : { leadClass?: any, newLea
 };
 
 const ChangeLeadClassWrapper: StyletronComponent<any> = styled('div', {
-	display: 'flex'
+	display: 'flex',
+  alignItems: 'center',
+	minWidth: 'max-content',
 });
 
 export default ChangeLeadClass;
