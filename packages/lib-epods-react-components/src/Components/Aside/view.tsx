@@ -25,9 +25,10 @@ export const Aside: React.FC<IDummyProps> = ({
   defaultSizeIndex = 0,
   pinable = true,
   minimumOverlayWidth = 200,
-  initialOverlayWidth = 500,
+  initialOverlayWidth,
   headerStyle,
   bodyStyle,
+  overlayContainerStyle,
   onPinModeChanged,
   onSizeChanged,
   onWidthChanged,
@@ -167,9 +168,9 @@ export const Aside: React.FC<IDummyProps> = ({
           ...STYLES.PLACEHOLDER,
           width: (!isExpanded || !isPinned
             ? 0
-            : containerSizes && Array.isArray(containerSizes)
+            : (initialOverlayWidth || containerSizes && Array.isArray(containerSizes)
               ? containerSizes[width]
-              : defaultWidths[width]) + 'px',
+              : defaultWidths[width])) + 'px',
         }) + ` ${className || ''}	`}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
@@ -177,7 +178,7 @@ export const Aside: React.FC<IDummyProps> = ({
       </div>
       <div className={css({
         ...STYLES.OVERLAY,
-        width: initialOverlayWidth + 'px',
+        width: (initialOverlayWidth || containerSizes[0] || defaultWidths[0]) + 'px',
         minWidth: minimumOverlayWidth + 'px',
         boxShadow: isExpanded && !isPinned ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none',
         visibility: isExpanded ? 'visible' : 'hidden',
@@ -185,7 +186,8 @@ export const Aside: React.FC<IDummyProps> = ({
         ref={overlayRef}
         data-epo="overlay"
       >
-        <div >
+        {/* Check the width of the resizer in style.tsx */}
+        <div className={css({ width: 'calc(100% - 8px)', ...overlayContainerStyle })}>
           <div
             className={css({
               display: 'flex',

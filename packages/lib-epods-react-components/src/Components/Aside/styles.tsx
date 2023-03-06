@@ -21,12 +21,12 @@ export const STYLES: Record<string, StyleObject> = {
   },
   SLIDER: {
     backgroundColor: '#ccc',
-    width: '15px',
+    width: '8px',
     height: '100%',
     position: 'relative',
     ':hover': {
       cursor: 'ew-resize',
-      backgroundColor: 'var(--epods--color-border-active)'
+      backgroundColor: 'var(--epods--color-bluegrey-200)'
     },
   },
   CLOSE: {
