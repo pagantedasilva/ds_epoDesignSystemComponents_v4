@@ -9,15 +9,15 @@ interface ISharedOwnProps {
   /**
    * Is open by default
    */
-  defaultIsOpen?: boolean;
+  defaultIsExpanded?: boolean;
   /**
    * Sets the index of the default size from containerSizes array
    */
   defaultSizeIndex?: number;
   /**
-   * Customisable sizes of the container. Default values are 400px, 800px, 1200px
+   * Customisable sizes of the container. Default values are 400, 800, 1200 (in pixels)
    */
-  containerSizes?: string[];
+  containerSizes?: number[];
   /**
    * Display pin button
    */
@@ -31,13 +31,25 @@ interface ISharedOwnProps {
    */
   closeable?: boolean;
   /**
-   * Classname applied for header
+   * Minimum width in pixels for overlay
+   */
+  minimumOverlayWidth?: number;
+  /**
+   * Minimum width in pixels for overlay
+   */
+  initialOverlayWidth?: number;
+  /**
+   * Styles applied for header of the overlay
    */
   headerStyle?: any;
   /**
-   * Classname applied for body
+   * Styles applied for body of the overlay (rendered children)
    */
   bodyStyle?: any;
+  /**
+   * Styles applied for container of the overlay (inside the body)
+   */
+  overlayContainerStyle?: any;
   /**
    * Callback for close event
    */
@@ -51,6 +63,10 @@ interface ISharedOwnProps {
    * Callback for sizing change event
    */
   onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void
+     /**
+   * Callback for overlay width change event
+   */
+  onWidthChanged?: (width: number) => void;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
