@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens twice basic menu',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-treeview--basic-treeview&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-treeview-theme-and-layout-basic--basic&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
 			postInteractionWait: 1000,
@@ -59,7 +57,7 @@ module.exports = {
 			label: 'click disable button and opens directory menu',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-treeview--directory-tree-view&args=&viewMode=story',
+				'iframe.html?id=navigation-treeview-theme-and-layout-directories--directories&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:nth-child(2) button:first-child', '#root li:nth-child(3)'],
 			postInteractionWait: 1000,
@@ -71,7 +69,7 @@ module.exports = {
 			label: 'multiselect with disable button',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-treeview--multiselect&args=&viewMode=story',
+				'iframe.html?id=navigation-treeview-theme-and-layout-multiselect-option-01--multiselect-option-01&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'#root li:nth-child(2) i:first-child',
@@ -87,7 +85,7 @@ module.exports = {
 			label: 'multiselect with edit button',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-treeview--multiselect-2&args=&viewMode=story',
+				'iframe.html?id=navigation-treeview-theme-and-layout-multiselect-option-02--multiselect-option-02&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: [
 				'#root li:nth-child(3) i:first-child',
@@ -104,7 +102,7 @@ module.exports = {
 			label: 'multiselect with coloured numbers',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-treeview--multiselect-3&args=&viewMode=story',
+				'iframe.html?id=navigation-treeview-theme-and-layout-select-and-multiselect-option--select-and-multiselect-option&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root li:first-child i:first-child', '#root li:nth-child(5) i:first-child'],
 			postInteractionWait: 1000,

@@ -67,6 +67,8 @@ export const Comment: StyletronComponent<any> = styled('span', (props: any) => (
 
 export const EventDate: StyletronComponent<any> = styled('span', {
 	fontSize: '16px',
+	alignItems: 'center',
+	minWidth: 'max-content',
 });
 
 export const Name: StyletronComponent<any> = styled('span', {

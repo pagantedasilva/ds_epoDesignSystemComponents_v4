@@ -34,17 +34,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
 	// TODO: move to index.tsx, and review the types if they are in the correct interface
 	useEffect(() => {
-		let defaultInitTab = 0;
-		if (props.items) {
-			defaultInitTab = 0;
-		}
-
-		setActiveKey(initTab || defaultInitTab);
-	}, [initTab, props.items]);
-
-	useEffect(() => {
-		props.initTab && setActiveKey(props.initTab);
-	}, [props.initTab]);
+		setActiveKey(initTab);
+	}, [initTab]);
 
 	const getMax = () => {
 		let max = 0;
@@ -111,7 +102,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				  )}
 			<Tabs
 				activeKey={activeKey}
-				onChange={({ activeKey, ...restparams }: { activeKey: React.Key }) => {
+				onChange={({ activeKey }: { activeKey: React.Key }) => {
 					setActiveKey(activeKey);
 				}}
 				orientation={orientation}

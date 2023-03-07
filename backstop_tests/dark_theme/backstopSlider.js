@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with disabled mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-slider--playground-lite&args=disabled:true;max:100&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -56,9 +54,7 @@ module.exports = {
 		},
 		{
 			label: 'with range mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-slider--slider-range&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-slider-behaviours-range--range&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -67,9 +63,7 @@ module.exports = {
 		},
 		{
 			label: 'with default mode',
-			url:
-				baseUrl +
-				'iframe.html?id=form-slider--default&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-slider--playground-lite&args=max:100&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -80,7 +74,7 @@ module.exports = {
 			label: 'with circle mode',
 			url:
 				baseUrl +
-				'iframe.html?id=form-slider--circle&args=&viewMode=story',
+				'iframe.html?id=forms-slider-behaviours-circle-mode-disabled--circle-mode-disabled&args=disabled:false&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

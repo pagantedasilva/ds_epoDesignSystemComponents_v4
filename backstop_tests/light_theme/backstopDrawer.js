@@ -45,59 +45,50 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'on the top',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-drawer--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root div:nth-child(3) > div > button'],
+			clickSelectors: ['#root div > div > button:nth-child(1)'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 1.5,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the bottom',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-drawer--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root div:nth-child(3) > div > button'],
+			clickSelectors: ['#root div > div > button:nth-child(4)'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the right',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-drawer--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root div:nth-child(3) > div > button'],
+			clickSelectors: ['#root div > div > button:nth-child(3)'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'on the left',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-drawer--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root div:nth-child(3) > div > button'],
+			clickSelectors: ['#root div > div > button:nth-child(2)'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with offset',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-drawer-patterns-offset--offset&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['#root div:nth-child(3) > div > button'],
+			clickSelectors: ['#root div > div> div > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		// sizes?
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/drawer_test/bitmaps_reference',

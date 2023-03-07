@@ -25,11 +25,11 @@ var myNotificationScenarios = require('./backstopNotification').scenarios;
 var myPaginatorScenarios = require('./backstopPaginator').scenarios;
 var myPanelScenarios = require('./backstopPanel').scenarios;
 var myPopoverScenarios = require('./backstopPopover').scenarios;
+var myPriorityContainerScenarios = require('./backstopPriorityContainer').scenarios;
 var myProgressBarScenarios = require('./backstopProgressBar').scenarios;
-var myRadioScenarios = require('./backstopRadio').scenarios;
 var myRadioGroupScenarios = require('./backstopRadiogroup').scenarios;
+var myRoleIndicatorScenarios = require('./backstopRoleIndicator').scenarios;
 var mySidebarScenarios = require('./backstopSidebar').scenarios;
-var mySidebarLegacyScenarios = require('./backstopSidebarLegacy').scenarios;
 var mySkeletonScenarios = require('./backstopSkeleton').scenarios;
 var mySliderScenarios = require('./backstopSlider').scenarios;
 var mySpinnerScenarios = require('./backstopSpinner').scenarios;
@@ -37,6 +37,7 @@ var mySplitbuttonScenarios = require('./backstopSplitbutton').scenarios;
 var myTabsScenarios = require('./backstopTabs').scenarios;
 var myTagScenarios = require('./backstopTag').scenarios;
 var myTextareaScenarios = require('./backstopTextarea').scenarios;
+var myTimelineScenarios = require('./backstopTimeline').scenarios;
 var myToggleScenarios = require('./backstopToggle').scenarios;
 var myTooltipScenarios = require('./backstopTooltip').scenarios;
 var myTreeviewScenarios = require('./backstopTreeview').scenarios;
@@ -71,10 +72,10 @@ var allScenarios = [].concat(
 	myPanelScenarios,
 	myPopoverScenarios,
 	myProgressBarScenarios,
-	myRadioScenarios,
+	myPriorityContainerScenarios,
 	myRadioGroupScenarios,
+	myRoleIndicatorScenarios,
 	mySidebarScenarios,
-	mySidebarLegacyScenarios,
 	mySkeletonScenarios,
 	mySliderScenarios,
 	mySpinnerScenarios,
@@ -82,6 +83,7 @@ var allScenarios = [].concat(
 	myTabsScenarios,
 	myTagScenarios,
 	myTextareaScenarios,
+	myTimelineScenarios,
 	myToggleScenarios,
 	myTooltipScenarios,
 	myTreeviewScenarios,

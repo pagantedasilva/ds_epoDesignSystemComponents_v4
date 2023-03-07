@@ -44,73 +44,26 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with utility component',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
-			selectors: ['#root'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with utility component after clicking edit',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
-			clickSelectors: ['.icon-mode_edit'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with logo, drawer and brand name',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
-			selectors: ['#root header'],
+			url: baseUrl + 'iframe.html?id=epo-header--playground-lite&args=&viewMode=story',
+			selectors: ['header'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		// mess with props
 		{
-			label: 'with brand name and drawer menu',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
-			selectors: ['#root header'],
+			label: 'with neutral header',
+			url: baseUrl + 'iframe.html?id=epo-header-variants-neutral--header-neutral-demo&args=&viewMode=story',
+			selectors: ['header'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'with only drawer menu',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
-			selectors: ['#root'],
-			onReadyScript: 'puppet/custom/dark_theme/backstopHeaderWithOnlyDrawerMenu.js',
-			postInteractionWait: 2000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'without flex layout after opening notifications',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-header--sample-header-without-flex-layout&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['.icon-notifications'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
+		// QA do a only left/right test, where right you have to scroll to the furthest element
+		// QA when possible, click on menus
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/header_test/bitmaps_reference',

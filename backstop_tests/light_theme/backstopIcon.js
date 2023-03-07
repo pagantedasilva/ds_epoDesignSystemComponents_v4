@@ -45,9 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with alternative text',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelectors: ["i[title='Global menu']"],
 			postInteractionWait: 2000,
@@ -57,9 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--sizes&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -68,9 +64,7 @@ module.exports = {
 		},
 		{
 			label: 'with different colors',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--colors&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--colors&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -79,9 +73,7 @@ module.exports = {
 		},
 		{
 			label: 'with tooltip',
-			url:
-				baseUrl +
-				'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
 			hoverSelectors: ['.icon-warning'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

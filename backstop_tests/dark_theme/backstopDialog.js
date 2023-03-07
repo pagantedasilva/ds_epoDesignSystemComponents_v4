@@ -45,40 +45,84 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'opens in default mode',
+			url: baseUrl + 'iframe.html?id=overlays-dialog--playground-lite&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with info theme',
+			url: baseUrl + 'iframe.html?&id=overlays-dialog--playground-lite&args=kind:info&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with positive theme',
+			url: baseUrl + 'iframe.html?&id=overlays-dialog--playground-lite&args=kind:positive&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with warning theme and full layout',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['#theme-switcher-control > div > button'],
+				'iframe.html?&id=overlays-dialog--playground-lite&args=layout:full;kind:warning&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with negative theme and auto layout',
+			url:
+				baseUrl +
+				'iframe.html?&id=overlays-dialog--playground-lite&args=layout:auto;kind:negative&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'opens with footer',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: ['#theme-switcher-control > div > button', '#root button:nth-child(2)'],
+			url: baseUrl + 'iframe.html?id=overlays-dialog-dialogfooter--example&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'opens with custom header',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['#theme-switcher-control > div > button'],
+			label: 'opens with mini size',
+			url: baseUrl + 'iframe.html?id=overlays-dialog-themeandlayout-sizes--sizes&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > div:first-child > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'opens with base component',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-dialog--base-component&args=&viewMode=story',
-			clickSelectors: ['#theme-switcher-control > div > button'],
+			label: 'opens with compact size',
+			url: baseUrl + 'iframe.html?id=overlays-dialog-themeandlayout-sizes--sizes&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > div:nth-child(2) > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with default size',
+			url: baseUrl + 'iframe.html?id=overlays-dialog-themeandlayout-sizes--sizes&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > div:nth-child(3) > button'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'opens with large size',
+			url: baseUrl + 'iframe.html?id=overlays-dialog-themeandlayout-sizes--sizes&args=&viewMode=story',
+			clickSelectors: ['#root > div > div > div:nth-child(4) > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

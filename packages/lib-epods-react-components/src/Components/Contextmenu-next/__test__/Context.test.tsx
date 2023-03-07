@@ -4,6 +4,9 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ContextFooter, ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '../';
+
+// QA create/review tests
+
 /* import { ContextMenu, ContextMenuTrigger } from '../';
 import { Info, NestedComponents, NestedDisabled } from '../storybook/Context.stories';
 

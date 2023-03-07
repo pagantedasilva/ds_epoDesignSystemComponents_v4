@@ -1,0 +1,152 @@
+// get Base URL from allTestsFilename.js
+const baseUrl = require('../allTestsFilename.js').baseUrl;
+
+module.exports = {
+	id: 'Headernext light visual tests_',
+	viewports: [
+		{
+			label: 'XS',
+			width: 320,
+			height: 480,
+		},
+		{
+			label: 'SM',
+			width: 576,
+			height: 667,
+			deviceScaleFactor: 2.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+		},
+		{
+			label: 'MD',
+			width: 768,
+			height: 1024,
+		},
+		{
+			label: 'LG',
+			width: 960,
+			height: 1280,
+			deviceScaleFactor: 1.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+		},
+		{
+			label: 'XL2',
+			width: 1920,
+			height: 1080,
+		},
+	],
+	onBeforeScript: 'puppet/onBefore.js',
+	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
+	scenarios: [
+		{
+			label: 'v2 All',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* QA Doesn't catch français to hover. Separate file?
+		{
+			label: 'v2 All when clicked on language switcher and français hover',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			clickSelector: ['button[aria-label="switch language"]'],
+			hoverSelector: [
+				'section[aria-label="utilities - global controls"] div[data-epo="epo-dropdownpanel-30x"] span div #bui3 div div button:nth-child(2)',
+			],
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		}, */
+		{
+			label: 'v2 All when language switched to deutsch',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			clickSelectors: ['button[aria-label="switch language"]', 'button[aria-label="deutsch"]'],
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2 All when clicked on keyboard shortcuts',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			clickSelector: ['#bui5__anchor'],
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2 All when clicked on help then global navigation',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			clickSelectors: ['#bui6__anchor', '#bui7__anchor'],
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2All without hamburger menu',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=hamburgerMenu:false&viewMode=story',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2All without EPOlogo',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=epoLogo:false&viewMode=story',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2 KS with custom username',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=username:Jane+Doe&viewMode=story',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2 KS with hover on luminosity',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=&viewMode=story',
+			hoverSelector: ['#bui2__anchor'],
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'v2 disabled default',
+			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-disabled-default&viewMode=story',
+			postInteractionWait: 2000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+	],
+	paths: {
+		bitmaps_reference: 'backstop_data/light_theme/headernext_test/bitmaps_reference',
+		bitmaps_test: 'backstop_data/light_theme/headernext_test/bitmaps_test',
+		engine_scripts: 'backstop_data/engine_scripts',
+		html_report: 'backstop_data/light_theme/headernext_test/html_report',
+		ci_report: 'backstop_data/light_theme/headernext_test/ci_report',
+	},
+	report: ['browser'],
+	engine: 'puppeteer',
+	engineOptions: {
+		args: ['--no-sandbox'],
+	},
+	asyncCaptureLimit: 5,
+	asyncCompareLimit: 50,
+	debug: false,
+	debugWindow: false,
+};

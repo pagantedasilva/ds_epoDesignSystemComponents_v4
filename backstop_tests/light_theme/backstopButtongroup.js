@@ -44,21 +44,8 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with different variants',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			postInteractionWait: 1000,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'with disabled variant',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--disabled&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup--playground-lite&args=disabled:true&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			postInteractionWait: 1000,
@@ -66,21 +53,18 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after hovering right button tooltip',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
-			hoverSelector: '.icon-collections_bookmark',
-			postInteractionWait: 2000,
+			label: 'after clicking checkboxes',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-beharviours-checkbox--checkbox&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['button:nth-child(3)', 'button:nth-child(4)'],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'after clicking radio button',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--radio&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-beharviours-radio--radio&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root button:nth-child(3)',
 			postInteractionWait: 1000,
@@ -89,22 +73,8 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after clicking checkboxes',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelectors: ['button:nth-child(4)', 'button:nth-child(5)'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
 			label: 'after clicking dropdown',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-dropdown--dropdown&args=&viewMode=story',
 			clickSelector: '.icon-keyboard_arrow_down',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -112,14 +82,88 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with base component',
-			url:
-				baseUrl +
-				'iframe.html?id=basics-buttongroup--base-component&args=&viewMode=story',
-			selectors: ['#root'],
-			clickSelector: '#root button:nth-child(2)',
+			label: 'with toolbar',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-toolbar--toolbar&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with tooltip after clicking and hovering the first button',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-tooltips--tooltips&args=&viewMode=story',
+			clickSelector: ['#bui1__anchor'],
+			hoverSelector: ['#bui1__anchor'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			// QA tooltip doesn't show with only 1 click
+			label: 'with tooltip after clicking and hovering the second button',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-tooltips--tooltips&args=&viewMode=story',
+			clickSelector: ['#bui2__anchor'],
+			hoverSelector: ['#bui2__anchor'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with tooltip after clicking and hovering the third button',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-tooltips--tooltips&args=&viewMode=story',
+			clickSelectors: ['button[data-title="Press to open the popover"]'],
+			hoverSelector: ['button[data-title="Press to open the popover"]'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different shapes',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-themeandlayout-shapes--shapes&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different sizes',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-themeandlayout-sizes--sizes&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different variants',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-variants-keyboard--keyboard&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with variant keyboard',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-variants-keyboard--keyboard&args=&viewMode=story',
+			selectors: ['#root'],
+			selectorExpansion: true,
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with variant stateful',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-variants-stateful--stateful&args=&viewMode=story',
+			clickSelectors: [
+				'div[role="radio"] > button:nth-child(3)',
+				'div[mode="checkbox"] button:nth-child(3)',
+				'#root',
+			],
+			selectorExpansion: true,
+			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},

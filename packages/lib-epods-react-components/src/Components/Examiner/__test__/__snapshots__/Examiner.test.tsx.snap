@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Examiner component is rendered 1`] = `
+<div>
+  <div
+    class=""
+  >
+    <div
+      class="undefined epo_ae epo_af epo_ag epo_ah"
+    >
+      <div
+        class=" epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3"
+      >
+        DS
+      </div>
+      <div
+        class="epo_b4 epo_b5"
+      >
+        <p
+          class=" epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_ay epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn"
+        >
+          Justin Case
+        </p>
+      </div>
+    </div>
+  </div>
+  <div
+    class=""
+  />
+</div>
+`;

@@ -45,24 +45,20 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with themes',
-			url:
-				baseUrl +
-				'iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-badge-themeandlayout-themes--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 2.0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with placement',
-			url:
-				baseUrl +
-				'iframe.html?id=information-badge--placement&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-badge-patterns-indicator--indicator&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 2.0,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 	],
