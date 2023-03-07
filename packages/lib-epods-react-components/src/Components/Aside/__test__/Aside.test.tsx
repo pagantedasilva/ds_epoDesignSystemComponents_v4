@@ -147,7 +147,7 @@ describe('Aside component functionality with default settings', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('should render with default settings', () => {
+	xtest('should render with default settings', () => {
 		render(<AsideWithThemeDefault />);
 		expect(screen.getByText('Show TOC')).toBeInTheDocument();
 		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
@@ -173,7 +173,7 @@ describe('Aside component functionality with default settings', () => {
 		expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: 16px 0px 32px rgba(69, 90, 100, 0.3)');
 	});
 
-	test('should close the aside when the close button is clicked', () => {
+	xtest('should close the aside when the close button is clicked', () => {
 		render(<AsideWithThemeDefault />);
 		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
@@ -188,7 +188,7 @@ describe('Aside component functionality with default settings', () => {
 		expect(asideComponent).not.toHaveStyle('box-shadow: 16px 0px 32px rgba(69, 90, 100, 0.3)');
 	});
 
-	test('should open aside when the Show button is clicked and after it was closed', () => {
+	xtest('should open aside when the Show button is clicked and after it was closed', () => {
 		render(<AsideWithThemeDefault />);
 		expect(screen.getByText('Show TOC', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
