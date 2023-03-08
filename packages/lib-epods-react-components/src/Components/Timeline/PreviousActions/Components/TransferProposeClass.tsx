@@ -52,11 +52,11 @@ const TransferProposeClass = (
 				<VerticalSeperator className="mr-xs ml-xs" />
 			</>}
 
-			<div className="d-inline-flex">
+			<ChangeLeadClass>
 				<Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">{leadClass}</Badge>
 				<ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
 				<Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>
-			</div>
+			</ChangeLeadClass>
 		</TransferProposeClassWrapper>
 	);
 };
@@ -67,6 +67,12 @@ const VerticalSeperator: StyletronComponent<any> = styled('div', {
 
 const TransferProposeClassWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
+});
+
+const ChangeLeadClass: StyletronComponent<any> = styled('div', {
+	display: 'inline-flex',
+	alignItems: 'center',
+	minWidth: 'max-content',
 });
 
 export default TransferProposeClass;
