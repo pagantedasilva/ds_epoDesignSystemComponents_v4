@@ -51,12 +51,13 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 		},
 		Toggle: {
 			style: ({ $theme, $error, $checked, $isHovered, $isFocused }: any) => {
-				const styles = ToggleCircleStyles({ $theme, $error, $checked, $isHovered, $isFocused }) as StyleObject;
+				const styles = ToggleCircleStyles(
+					{ $theme, $error, $checked, $isHovered, $isFocused },
+					props.toggleSize,
+				) as StyleObject;
 				return {
 					...styles,
-					...(props.innerLabels
-						? ToggleInnerLabelStyles({ $theme, $error, $checked, $isFocused }, props)
-						: {}),
+					...ToggleInnerLabelStyles({ $theme, $error, $checked, $isFocused }, props),
 				};
 			},
 			// TODO see if we can remove this
@@ -70,7 +71,7 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled, $isFocused);
 				return {
 					...toggleProps,
-					...ToggleTrackBaseStyles,
+					...ToggleTrackBaseStyles(props),
 					...(props.innerLabels
 						? ToggleTrackInnerLabelStyles({ $theme, $checked, $isHovered, $error, $disabled }, props)
 						: {}),
