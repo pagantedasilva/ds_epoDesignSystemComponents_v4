@@ -1,6 +1,7 @@
 import { CheckboxProps } from 'baseui/checkbox';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export type Size = 'mini' | 'compact' | 'default' | 'large';
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -9,6 +10,10 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
 	innerLabels?: [string, string];
+	/**
+	 * Defines the size of the component based on a list of presets
+	 */
+	toggleSize?: Size;
 }
 
 // External libraries props shared between smart and dummy
