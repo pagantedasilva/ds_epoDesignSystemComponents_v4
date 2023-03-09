@@ -172,7 +172,7 @@ export const StandardClausesContent = ({
 					})}
 				</div>
 				{selected && (
-					<div style={{ padding: '25px 25px 15px', boxShadow: 'inset 0px 6px 6px -8px #000' }}>
+					<div className="py-l" style={{ boxShadow: 'inset 0px 6px 6px -8px #000' }}>
 						{/* t(selected.description) */}
 						<div
 							style={{
