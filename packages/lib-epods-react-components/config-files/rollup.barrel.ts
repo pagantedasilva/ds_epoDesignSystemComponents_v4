@@ -83,7 +83,7 @@ export const barrel = {
 		'src/Components/Aside/index.tsx',
 		'src/Components/Priority-container/index.tsx',
 		// 'src/Components/Editor/index.tsx',
-		'src/Components/Plugins/index.ts',
+		'src/Components/Plugins/Standard Clauses/index.ts',
 
 		// OTHERS
 		'src/Components/SidebarLegacy/index.tsx',
