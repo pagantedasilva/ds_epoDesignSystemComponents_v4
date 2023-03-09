@@ -3,7 +3,7 @@ import { Editor } from '..';
 import { StandardClausesDialog } from '../../Plugins/Standard Clauses/StandardClausesDialog';
 //import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 // import { Editor as ClassicEditor } from '../../../../../ckeditor5/build/ckeditor';
-import { Editor as ClassicEditor } from '@epo/epods-react-ckeditor5';
+// import { Editor as ClassicEditor } from '@epo/epods-react-ckeditor5';
 
 export default {
 	title: 'Forms/Editor',
@@ -17,12 +17,12 @@ export default {
 	// },
 };
 
-export const PlaygroundLite = () => {
-	const editorConfiguration = undefined; /* {
-		toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'numberedList', 'bulletedList'],
-	}; */
-	return <Editor editor={ClassicEditor} data="<p>test</p>" editorConfiguration={editorConfiguration}></Editor>;
-};
+// export const PlaygroundLite = () => {
+// 	const editorConfiguration = undefined; /* {
+// 		toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'numberedList', 'bulletedList'],
+// 	}; */
+// 	return <Editor editor={ClassicEditor} data="<p>test</p>" editorConfiguration={editorConfiguration}></Editor>;
+// };
 
 export const StandardClauses = () => {
 	const dataSC: any = [
