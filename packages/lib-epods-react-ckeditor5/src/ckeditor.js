@@ -74,7 +74,7 @@ import WordCount from '@ckeditor/ckeditor5-word-count/src/wordcount.js';
 import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
 
 //CUSTOM PLUGINS
-import {Timestamp} from './Plugins/Timestamp.js';
+import { Timestamp } from './Plugins/Timestamp.js';
 /* class Timestamp extends Plugin {
 	init() {
 		const editor = this.editor;
@@ -177,7 +177,7 @@ Editor.builtinPlugins = [
 	TodoList,
 	Underline,
 	WordCount,
-	Timestamp
+	Timestamp,
 ];
 
 // Editor configuration.
@@ -225,9 +225,9 @@ Editor.defaultConfig = {
 			'code',
 			'codeBlock',
 			'|',
-			'findAndReplace'
+			'findAndReplace',
 		],
-		shouldNotGroupWhenFull: true
+		shouldNotGroupWhenFull: true,
 	},
 	language: 'en-gb',
 	image: {
@@ -237,18 +237,12 @@ Editor.defaultConfig = {
 			'imageStyle:inline',
 			'imageStyle:block',
 			'imageStyle:side',
-			'linkImage'
-		]
+			'linkImage',
+		],
 	},
 	table: {
-		contentToolbar: [
-			'tableColumn',
-			'tableRow',
-			'mergeTableCells',
-			'tableCellProperties',
-			'tableProperties'
-		]
-	}
+		contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableCellProperties', 'tableProperties'],
+	},
 };
 
 export default { Editor, EditorWatchdog };

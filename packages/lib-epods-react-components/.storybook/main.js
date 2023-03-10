@@ -2,6 +2,10 @@ const path = require('path');
 
 // Export a function. Accept the base config as the only param.
 module.exports = {
+	// opt in webpack5 (https://gist.github.com/shilman/8856ea1786dcd247139b47b270912324?ref=storybook-blog#upgrade)
+	core: {
+		builder: 'webpack5',
+	},
 	stories: [
 		'../src/Components/Avatar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Pages/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
