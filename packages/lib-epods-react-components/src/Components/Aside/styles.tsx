@@ -29,6 +29,9 @@ export const STYLES: Record<string, StyleObject> = {
       backgroundColor: 'var(--epods--color-bluegrey-200)'
     },
   },
+  GRABBING_CURSOR: {
+    cursor: 'ew-resize',
+  },
   CLOSE: {
     marginTop: '4px',
     marginBottom: '4px',
