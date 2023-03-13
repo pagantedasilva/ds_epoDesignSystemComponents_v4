@@ -55,7 +55,6 @@ export const Aside: React.FC<IDummyProps> = ({
   const isContainerSizeMode = hasContainerSizes(containerSizes);
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const placeholderOverlayRef = React.useRef<HTMLDivElement>(null);
-  const resizerRef = React.useRef<HTMLDivElement>(null);
 
   if (!children) {
     throw new Error(
@@ -260,7 +259,6 @@ export const Aside: React.FC<IDummyProps> = ({
           </div>
         </div>
         <div className={css({ ...STYLES.SLIDER, cursor: isSlidingInProgress ? 'context-menu' : 'default' })}
-          ref={resizerRef}
           draggable
           onDragStart={onDragStart}
           onTouchStart={onDragStart}
