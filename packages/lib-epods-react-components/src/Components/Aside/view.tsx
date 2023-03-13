@@ -55,7 +55,6 @@ export const Aside: React.FC<IDummyProps> = ({
   const isContainerSizeMode = hasContainerSizes(containerSizes);
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const placeholderOverlayRef = React.useRef<HTMLDivElement>(null);
-  const resizerRef = React.useRef<HTMLDivElement>(null);
 
   if (!children) {
     throw new Error(
@@ -107,18 +106,17 @@ export const Aside: React.FC<IDummyProps> = ({
     if (overlayRef && overlayRef.current) {
       const overlayElement = overlayRef.current as HTMLDivElement;
       const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
+      const intermediateWidthDependingOnLimit = width > minimumOverlayWidth ? width : isPinned ? minimumOverlayWidth : 0;
 
-      if (width > minimumOverlayWidth) {
-        overlayElement.style.width = width + 'px';
-      }
+      overlayElement.style.width = intermediateWidthDependingOnLimit + 'px';
       if (placeholderOverlayRef && placeholderOverlayRef.current) {
         const placeholderElement = placeholderOverlayRef.current as HTMLDivElement;
         const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
+        const intermediatePlaceholderWidthDependingOnLimit = width > minimumOverlayWidth ? width : minimumOverlayWidth;
 
-        if (width > minimumOverlayWidth) {
-          placeholderElement.style.width = (isPinned ? width : 0) + 'px';
-        }
+        placeholderElement.style.width = (isPinned ? intermediatePlaceholderWidthDependingOnLimit : 0) + 'px';
       }
+
       setIsSlidingInProgress(false);
       if (widthRef) {
         widthRef.current = width;
@@ -127,7 +125,7 @@ export const Aside: React.FC<IDummyProps> = ({
       if (overlayRef && overlayRef.current) {
         (overlayRef.current as HTMLDivElement).style.cursor = 'default';
       }
-    }    
+    }
   }
 
   const cssVersion = 'epo-aside';
@@ -260,14 +258,13 @@ export const Aside: React.FC<IDummyProps> = ({
             {renderChildrenWithProps(children, {})}
           </div>
         </div>
-        <div className={css({ ...STYLES.SLIDER, cursor: isSlidingInProgress ? 'context-menu' : 'default' })} 
-            ref={resizerRef} 
-            draggable 
-            onDragStart={onDragStart}
-            onTouchStart={onDragStart}
-            onDragEnd={onDragEnd} 
-            onTouchEnd={onDragEnd}
-            ></div>
+        <div className={css({ ...STYLES.SLIDER, cursor: isSlidingInProgress ? 'context-menu' : 'default' })}
+          draggable
+          onDragStart={onDragStart}
+          onTouchStart={onDragStart}
+          onDragEnd={onDragEnd}
+          onTouchEnd={onDragEnd}
+        ></div>
       </div>
       {isSlidingInProgress && <div data-epo="capture-event" className={css({ position: 'absolute', top: 0, left: widthRef.current + 7 + 'px', width: '100vw', height: '100%', backgroundColor: 'transparent' })}></div>}
     </div >
