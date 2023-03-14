@@ -90,7 +90,6 @@
 		"@ckeditor/ckeditor5-paragraph": "^36.0.1",
 		"@ckeditor/ckeditor5-react": "^5.0.6",
 		"@ckeditor/ckeditor5-theme-lark": "^36.0.1",
-		"@epo/epods-react-ckeditor5": "*",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@storybook/addon-a11y": "6.5.9",
