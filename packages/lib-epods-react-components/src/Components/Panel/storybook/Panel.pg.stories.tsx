@@ -12,14 +12,14 @@ export default {
 	argTypes: {
 		title: {
 			table: {
-				category: 'Content'
+				category: 'Content',
 			},
-			defaultValue: 'Panel header '
+			defaultValue: 'Panel header ',
 		},
 		headerEllipsis: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -27,7 +27,7 @@ export default {
 		hideSeparator: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -35,7 +35,7 @@ export default {
 		hideBorder: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -43,7 +43,7 @@ export default {
 		hideBorderTop: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -51,7 +51,7 @@ export default {
 		hideBorderBottom: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -59,7 +59,15 @@ export default {
 		hideShadow: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
+			},
+			type: 'boolean',
+			defaultValue: false,
+		},
+		hideHorizontalSpacing: {
+			table: {
+				category: 'Content',
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -67,7 +75,7 @@ export default {
 		hideVerticalSpacing: {
 			table: {
 				category: 'Content',
-				disable: false
+				disable: false,
 			},
 			type: 'boolean',
 			defaultValue: false,
@@ -75,24 +83,26 @@ export default {
 		rounded: {
 			description: 'Defines the variant of the component',
 			defaultValue: 'rounded',
-			name: <>
-				<h5 className="m-0 mb-xs">rounded</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">rounded</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'rounded',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
@@ -109,157 +119,167 @@ export default {
 					'rounded-lg-last',
 					'rounded-first',
 					'rounded-sm-first',
-					'rounded-lg-first'
-				]
-			}
+					'rounded-lg-first',
+				],
+			},
 		},
 		theme: {
 			description: 'Defines the variant of the component',
 			defaultValue: 'default',
-			name: <>
-				<h5 className="m-0 mb-xs">theme</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">theme</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'default',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
 			},
 			control: {
 				type: 'select',
-				options: ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom']
-			}
+				options: ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom'],
+			},
 		},
 		size: {
 			description: 'Defines the size of the component',
 			defaultValue: 'default',
-			name: <>
-				<h5 className="m-0 mb-xs">size</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">size</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'default',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
 			},
 			control: {
 				type: 'select',
-				options: ['mini', 'compact', 'default', 'large']
-			}
+				options: ['mini', 'compact', 'default', 'large'],
+			},
 		},
 		headerBackground: {
 			description: 'Defines the variant of the component',
 			defaultValue: 'transparent',
-			name: <>
-				<h5 className="m-0 mb-xs">headerBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">headerBackground</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'transparent',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
 			},
 			control: {
 				type: 'text',
-			}
+			},
 		},
 		contentBackground: {
 			description: 'Defines the variant of the component',
 			defaultValue: 'transparent',
-			name: <>
-				<h5 className="m-0 mb-xs">contentBackground</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">contentBackground</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'transparent',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
 			},
 			control: {
 				type: 'text',
-			}
+			},
 		},
 		chevronPlacement: {
 			description: 'Defines the variant of the component',
 			defaultValue: 'left',
-			name: <>
-				<h5 className="m-0 mb-xs">chevronPlacement</h5>
-				<div>
-					<span className="table-tag tag-danger">v2.0</span>
-					<span className="table-tag tag-success">v3.0</span>
-				</div>
-			</>,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">chevronPlacement</h5>
+					<div>
+						<span className="table-tag tag-danger">v2.0</span>
+						<span className="table-tag tag-success">v3.0</span>
+					</div>
+				</>
+			),
 			table: {
 				category: 'Theme',
 				disable: false,
 				type: {
-					summary: "String",
+					summary: 'String',
 					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'left',
 					//detail: 'Something'
-				}
+				},
 			},
 			type: {
 				required: false,
 			},
 			control: {
 				type: 'select',
-				options: ['left', 'right']
-			}
+				options: ['left', 'right'],
+			},
 		},
 		children: { table: { disable: true } },
 		//action: { table: { category: 'Content' } },
@@ -311,7 +331,6 @@ export const PlaygroundLite = ({
 	onKeyDown,
 	...args
 }: PanelProps) => {
-
 	return (
 		<div
 			className="p-m my-0"
@@ -320,10 +339,7 @@ export const PlaygroundLite = ({
 				height: '250px',
 			}}
 		>
-			<StatefulPanel
-				{...args}
-				title={title}
-			>
+			<StatefulPanel {...args} title={title}>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</StatefulPanel>
 		</div>
