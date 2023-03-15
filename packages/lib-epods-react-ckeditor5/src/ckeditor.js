@@ -75,7 +75,6 @@ import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
 
 //CUSTOM PLUGINS
 import { Timestamp } from './Plugins/Timestamp.js';
-import { StandardClauses } from './Plugins/StandardClauses/standarclauses.js';
 
 /* class Timestamp extends Plugin {
 	init() {
@@ -180,14 +179,12 @@ Editor.builtinPlugins = [
 	Underline,
 	WordCount,
 	Timestamp,
-	StandardClauses,
 ];
 
 // Editor configuration.
 Editor.defaultConfig = {
 	toolbar: {
 		items: [
-			'standardClauses',
 			'undo',
 			'redo',
 			'|',
@@ -250,3 +247,9 @@ Editor.defaultConfig = {
 };
 
 export default { Editor, EditorWatchdog };
+
+export const Builder = (plugin, pluginname) => {
+	Editor.builtinPlugins.push(plugin);
+	Editor.defaultConfig.toolbar.items.push(pluginname);
+	return { Editor, EditorWatchdog };
+};
