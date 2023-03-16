@@ -215,7 +215,7 @@ export const AnseraAccordion = () => {
 									onClick={onClickHandleSP}
 									selected={selectedSP}
 									size="mini"
-									theme="primary"
+									theme="tertiary"
 									className="my-n-s"
 								>
 									<Button>SS (1)</Button>
