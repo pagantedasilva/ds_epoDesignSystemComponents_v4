@@ -129,6 +129,9 @@
 	.ck.ck-button,
 	a.ck.ck-button {
 		border: 1px solid var(--epods--color-border);
+		&_with-text {
+			height: 32.1875px;
+		}
 	}
 
 	.ck.ck-button > .ck-icon {
@@ -183,6 +186,17 @@
 
 	.ck.ck-toolbar__separator {
 		opacity: 0;
+	}
+
+	.ck.ck-splitbutton>.ck-splitbutton__arrow:not(:focus) {
+		border-top-width: 1px !important;
+		border-bottom-width: 1px !important;
+	}
+	
+	.ck-dropdown__panel-visible {
+		.ck.ck-button_with-text {
+			height: auto;
+		}
 	}
 
 	.ck.ck-list__item {

@@ -7,7 +7,7 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	editorConfiguration: any;
-	data: string;
+	data?: string;
 	editor: any;
 }
 

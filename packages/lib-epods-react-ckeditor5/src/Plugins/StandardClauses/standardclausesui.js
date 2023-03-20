@@ -21,7 +21,7 @@ export default class StandardClausesUI extends Plugin {
 			const button = new ButtonView(locale);
 
 			button.set({
-				label: 'Standard clauses',
+				label: 'Add Standard clause',
 				icon: standardClauses,
 				tooltip: true,
 			});
@@ -47,7 +47,6 @@ export default class StandardClausesUI extends Plugin {
 								id: 'ckrapgyzk000001mw8lls0jex4',
 								title: 'Deficiencies (with time-limit)',
 								description:
-									// eslint-disable-next-line @typescript-eslint/quotes
 									"Your application does not meet the requirements of the European Patent Convention. The reasons for this are set out in the enclosed minutes.  /n/n  You're invited to remedy the indicated deficiencies within a period of XX months from notification of this communication. /n/n If you don't reply to this communication in time, your application will be deemed to be withdrawn (Article 94(4) EPC).",
 							},
 						],

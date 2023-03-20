@@ -67,7 +67,7 @@ import TableProperties from '@ckeditor/ckeditor5-table/src/tableproperties';
 import TableToolbar from '@ckeditor/ckeditor5-table/src/tabletoolbar.js';
 import TextPartLanguage from '@ckeditor/ckeditor5-language/src/textpartlanguage.js';
 import TextTransformation from '@ckeditor/ckeditor5-typing/src/texttransformation.js';
-import Title from '@ckeditor/ckeditor5-heading/src/title.js';
+// import Title from '@ckeditor/ckeditor5-heading/src/title.js';
 import TodoList from '@ckeditor/ckeditor5-list/src/todolist';
 import Underline from '@ckeditor/ckeditor5-basic-styles/src/underline.js';
 import WordCount from '@ckeditor/ckeditor5-word-count/src/wordcount.js';
@@ -75,6 +75,7 @@ import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
 
 //CUSTOM PLUGINS
 import { Timestamp } from './Plugins/Timestamp.js';
+import StandardClauses from './Plugins/StandardClauses/standardclauses.js';
 
 /* class Timestamp extends Plugin {
 	init() {
@@ -174,17 +175,23 @@ Editor.builtinPlugins = [
 	TableToolbar,
 	TextPartLanguage,
 	TextTransformation,
-	Title,
+	/**
+	 * Removed since we want an empty editor by default
+	 * https://ckeditor.com/docs/ckeditor5/latest/features/title.html
+	 */
+	// Title,
 	TodoList,
 	Underline,
 	WordCount,
 	Timestamp,
+	StandardClauses,
 ];
 
 // Editor configuration.
 Editor.defaultConfig = {
 	toolbar: {
 		items: [
+			'standardClauses',
 			'undo',
 			'redo',
 			'|',
@@ -248,8 +255,8 @@ Editor.defaultConfig = {
 
 export default { Editor, EditorWatchdog };
 
-export const Builder = (plugin, pluginname) => {
-	Editor.builtinPlugins.push(plugin);
-	Editor.defaultConfig.toolbar.items.push(pluginname);
-	return { Editor, EditorWatchdog };
-};
+// export const Builder = (plugin, pluginname) => {
+// 	Editor.builtinPlugins.push(plugin);
+// 	Editor.defaultConfig.toolbar.items.push(pluginname);
+// 	return { Editor, EditorWatchdog };
+// };

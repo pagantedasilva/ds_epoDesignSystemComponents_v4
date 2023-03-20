@@ -1,45 +1,41 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
+import { Radio } from '../../Radio';
+import { RadioGroup } from '../../Radio-group';
 import { Tooltip } from '../../Tooltip';
-import { MIcon } from '../../Icon';
-// import { useTranslation } from 'react-i18next';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import { useStyletron } from 'styletron-react';
+import { useStyletron } from '../../../Themes';
 
 export const StandardClausesContent = ({
 	handleClose,
 	handleSave,
 	standardCausesData,
 }: StandardClausesContentProps) => {
-	const itemEls = useRef<any[]>([]);
-	const [css] = useStyletron();
-
-	// const { t } = useTranslation();
+	// const itemEls = useRef<any[]>([]);
+	const [value, setValue] = useState(undefined);
 
 	const [searchText, setSearchText] = useState<string>('');
 	const [selected, setSelected] = useState<StandardClauseItems>();
 
 	const [standardClauses, setStandardClauses] = useState(standardCausesData);
+	const [css]: any = useStyletron();
 
 	const handleSaveText = () => {
 		if (!selected) return;
-
 		handleSave(selected.description);
-		// handleSave(t(selected.description));
 	};
 
-	const handleSelectStandartClause = (value: StandardClauseItems, index: number) => {
-		setSelected(value);
-		// REVIEW:
-		// itemEls.current[index].scrollIntoView({
-		// 	behavior: 'smooth',
-		// 	block: 'start',
-		// 	inline: 'start',
-		// });
-	};
+	// const handleSelectStandartClause = (value: StandardClauseItems, index: number) => {
+	// 	setSelected(value);
+	// 	itemEls.current[index].scrollIntoView({
+	// 		behavior: 'smooth',
+	// 		block: 'start',
+	// 		inline: 'start',
+	// 	});
+	// };
 
 	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
 		const subStr = input.target.value;
@@ -53,9 +49,7 @@ export const StandardClausesContent = ({
 
 		const sc = standardClauses.filter(item => {
 			const values = item.clauses.filter(row => {
-				return row.title // t(row.title)
-					.toLowerCase()
-					.includes(subStr);
+				return row.title.toLowerCase().includes(subStr);
 			});
 			return !!values.length;
 		});
@@ -63,29 +57,38 @@ export const StandardClausesContent = ({
 		setStandardClauses([...sc]);
 	};
 
+	const radioHandler = (e, index) => {
+		const selectedClause = standardClauses[index].clauses.filter(clause => clause.id === e.target.value)[0];
+		setSelected(selectedClause);
+		setValue(e.target.value);
+	};
+
 	return (
-		<div id="standard-clause-parent">
-			<div>
+		<div id="standard-clause-parent" className="h-100">
+			<div className="d-flex flex-column h-100">
 				<div className="pb-m">
-					<div>
-						{/* 
-							placeholder={t('STANDARD_CLAUSES::SEARCH')}
-						 */}
-						<Input
-							id="standard-clause-search-input"
-							placeholder={'Search'}
-							onChange={handleChangeSearchInput}
-							tabIndex={0}
-							value={searchText}
-						/>
-					</div>
+					<Input
+						id="standard-clause-search-input"
+						placeholder={'Search standard clauses'}
+						onChange={handleChangeSearchInput}
+						tabIndex={0}
+						value={searchText}
+						iconBefore="search"
+					/>
 				</div>
-				<div className="pb-l" id="accardionId">
+				<div
+					className={
+						'pb-l pt-xs px-xs ' +
+						css({
+							overflow: 'auto',
+						})
+					}
+					id="accardionId"
+				>
 					{standardClauses.map((item, index) => {
 						return (
 							<div key={index}>
 								<StatefulPanel
-									size="compact"
 									rounded={
 										index === 0
 											? 'rounded-lg-first'
@@ -93,16 +96,11 @@ export const StandardClausesContent = ({
 											? 'rounded-lg-last'
 											: 'rounded-0'
 									}
-									hideBorderBottom
-									title={item.name} // t(item.name)
+									hideShadow
+									theme="phantom"
+									title={item.name}
 								>
-									<ul
-										style={{
-											listStyleType: 'none',
-											padding: 0,
-											margin: 0,
-										}}
-									>
+									<RadioGroup name="radio-g" value={value} onChange={e => radioHandler(e, index)}>
 										{item.clauses.map((row, innerIndex) => {
 											if (row.isDisabled) {
 												return (
@@ -111,101 +109,70 @@ export const StandardClausesContent = ({
 														content="No translation in procedural language available"
 														key={`disabled-${innerIndex}`}
 													>
-														{/*  t(row.title) */}
 														<div>{row.title}</div>
 													</Tooltip>
 												);
 											} else {
 												return (
-													<li
-														onClick={() => {
-															handleSelectStandartClause(row, innerIndex);
-														}}
-														id={`details-link_${index}`}
-														key={`selected-${innerIndex}`}
-														className={
-															'px-m2 py-s ' +
-															css({
-																':hover': {
-																	border:
-																		'2px solid var(--epods--color-border-focus) !important',
-																	borderRadius: '4px !important',
+													<Radio
+														className="py-xs"
+														overrides={{
+															Root: {
+																style: {
+																	alignItems: 'flex-start',
+																	display: 'flex',
 																},
-															})
-														}
-														style={{
-															border: '2px solid transparent',
-															cursor: 'pointer',
+															},
+															Label: {
+																style: {
+																	whiteSpace: 'normal',
+																},
+															},
+															RadioMarkOuter: {
+																style: {
+																	marginTop: '3px',
+																},
+															},
 														}}
+														key={row.id}
+														value={row.id}
 													>
-														<div className="d-flex align-items-center">
-															{selected?.id === row.id && (
-																<MIcon
-																	title="Global menu"
-																	color="information"
-																	icon="check"
-																	className="ml-n-m2"
-																/>
-															)}
-															{/* {t(row.title)} */}
-															<span
-																className={selected?.id === row.id ? 'ml-s' : 'ml-xs'}
-																style={
-																	selected?.id === row.id
-																		? {
-																				borderLeft: '2px solid transparent',
-																		  }
-																		: {}
-																}
-															>
-																{row.title}
-															</span>
-														</div>
-													</li>
+														{row.title}
+													</Radio>
 												);
 											}
 										})}
-									</ul>
+									</RadioGroup>
 								</StatefulPanel>
 							</div>
 						);
 					})}
 				</div>
-				{selected && (
-					<div className="py-l" style={{ boxShadow: 'inset 0px 6px 6px -8px #000' }}>
-						{/* t(selected.description) */}
-						<div
-							style={{
-								border: '1px solid #dfe5e9',
-								borderRadius: '3px',
-								color: '#525252',
-								height: '250px',
-								padding: '5px',
-								overflowY: 'auto',
-							}}
-						>
-							{selected.description}
-						</div>
-					</div>
-				)}
-			</div>
-			<DialogFooter id="standard-clause-dialog">
-				<div></div>
-				<div>
-					<Button className="mr-s" onClick={handleClose} theme="secondary">
-						{/* 
-						{t('STANDARD_CLAUSES::CANCEL')}
-						 */}
-						{'Cancel'}
-					</Button>
-					<Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
-						{/* 
-						{t('STANDARD_CLAUSES::INSERT')}
-						 */}
-						{'Insert'}
-					</Button>
+				<div
+					style={{
+						border: '1px solid var(--epods--color-bluegrey-500)',
+						borderRadius: '4px',
+						color: 'var(--epods--color-text-secondary)',
+						padding: '5px 10px',
+						overflowY: 'auto',
+						minHeight: '60px',
+						flexGrow: 1,
+						fontFamily: 'var(--epods--font-secondary)',
+					}}
+				>
+					{selected?.description}
 				</div>
-			</DialogFooter>
+				<DialogFooter id="standard-clause-dialog">
+					<div>
+						<Button className="mr-s" onClick={handleClose} theme="secondary">
+							{'Cancel'}
+						</Button>
+						<Button id="standard-clause-insertBtn" onClick={handleSaveText} disabled={!selected}>
+							{'Insert'}
+						</Button>
+					</div>
+				</DialogFooter>
+			</div>
 		</div>
 	);
 };

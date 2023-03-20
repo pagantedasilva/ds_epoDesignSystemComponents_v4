@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { DialogFooter, Dialog } from '../../Dialog';
+import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
 import { StandardClausesDialogProps } from './types';
 
@@ -16,7 +16,20 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	);
 
 	return (
-		<Dialog data-testid="dialog" header={null} closeable={false} isOpen={true} onClose={() => handleClose}>
+		<Dialog
+			data-testid="dialog"
+			closeable={false}
+			isOpen={true}
+			hideHeader={true}
+			onClose={() => handleClose}
+			overrides={{
+				Dialog: {
+					style: () => {
+						return { height: '95vh', overflow: 'auto', minHeight: 'fit-content' };
+					},
+				},
+			}}
+		>
 			<StandardClausesContent
 				handleClose={handleClose}
 				handleSave={onHandleSave}
