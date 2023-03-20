@@ -56,8 +56,8 @@ module.exports = {
 			raw: true,
 		}),
 		// Replace iconography
-		new webpack.NormalModuleReplacementPlugin(/bold\.svg/, path.resolve(__dirname, './src/assets/icons/bold.svg')),
-		new webpack.NormalModuleReplacementPlugin(/undo\.svg/, path.resolve(__dirname, './src/assets/icons/undo.svg')),
+		// new webpack.NormalModuleReplacementPlugin(/bold\.svg/, path.resolve(__dirname, './src/assets/icons/bold.svg')),
+		// new webpack.NormalModuleReplacementPlugin(/undo\.svg/, path.resolve(__dirname, './src/assets/icons/undo.svg')),
 	],
 
 	module: {

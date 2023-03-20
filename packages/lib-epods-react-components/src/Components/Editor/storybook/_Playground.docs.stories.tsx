@@ -1,7 +1,7 @@
 import React from 'react';
 import { Editor } from '..';
 //import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import { Editor as ClassicEditor } from '../../../../../lib-epods-react-ckeditor5/dist';
+// import { Editor as ClassicEditor } from '../../../../../lib-epods-react-ckeditor5/dist';
 import { StandardClausesDialog } from '../../Plugins/Standard Clauses/StandardClausesDialog';
 // import { Editor as ClassicEditor } from '@epo/epods-react-ckeditor5';
 
@@ -17,64 +17,64 @@ export default {
 	// },
 };
 
-export const PlaygroundLite = () => {
-	const editorConfiguration = {
-		toolbar: {
-			items: [
-				'standardClauses',
-				'|',
-				'undo',
-				'redo',
-				'|',
-				'heading',
-				'fontFamily',
-				'fontSize',
-				'|',
-				'removeFormat',
-				'bold',
-				'italic',
-				'underline',
-				'strikethrough',
-				'fontColor',
-				'fontBackgroundColor',
-				'subscript',
-				'superscript',
-				'highlight',
-				'link',
-				'bulletedList',
-				'numberedList',
-				'|',
-				'outdent',
-				'indent',
-				'alignment',
-				'-',
-				'style',
-				'|',
-				'todoList',
-				'horizontalLine',
-				'imageUpload',
-				'blockQuote',
-				'insertTable',
-				'pageBreak',
-				'mediaEmbed',
-				'specialCharacters',
-				'|',
-				'sourceEditing',
-				'code',
-				'codeBlock',
-				'|',
-				'findAndReplace',
-			],
-			shouldNotGroupWhenFull: true,
-		},
-		placeholder: 'Enter text here',
-	};
-	// const { Editor } = Builder(StandardClauses, 'standardClauses');
-	/* {
-		toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'numberedList', 'bulletedList'],
-	}; */
-	return <Editor editor={ClassicEditor} data={undefined} editorConfiguration={editorConfiguration}></Editor>;
-};
+// export const PlaygroundLite = () => {
+// 	const editorConfiguration = {
+// 		toolbar: {
+// 			items: [
+// 				'standardClauses',
+// 				'|',
+// 				'undo',
+// 				'redo',
+// 				'|',
+// 				'heading',
+// 				'fontFamily',
+// 				'fontSize',
+// 				'|',
+// 				'removeFormat',
+// 				'bold',
+// 				'italic',
+// 				'underline',
+// 				'strikethrough',
+// 				'fontColor',
+// 				'fontBackgroundColor',
+// 				'subscript',
+// 				'superscript',
+// 				'highlight',
+// 				'link',
+// 				'bulletedList',
+// 				'numberedList',
+// 				'|',
+// 				'outdent',
+// 				'indent',
+// 				'alignment',
+// 				'-',
+// 				'style',
+// 				'|',
+// 				'todoList',
+// 				'horizontalLine',
+// 				'imageUpload',
+// 				'blockQuote',
+// 				'insertTable',
+// 				'pageBreak',
+// 				'mediaEmbed',
+// 				'specialCharacters',
+// 				'|',
+// 				'sourceEditing',
+// 				'code',
+// 				'codeBlock',
+// 				'|',
+// 				'findAndReplace',
+// 			],
+// 			shouldNotGroupWhenFull: true,
+// 		},
+// 		placeholder: 'Enter text here',
+// 	};
+// 	// const { Editor } = Builder(StandardClauses, 'standardClauses');
+// 	/* {
+// 		toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'numberedList', 'bulletedList'],
+// 	}; */
+// 	return <Editor editor={ClassicEditor} data={undefined} editorConfiguration={editorConfiguration}></Editor>;
+// };
 
 export const StandardClausesExample = () => {
 	const dataSC: any = [
