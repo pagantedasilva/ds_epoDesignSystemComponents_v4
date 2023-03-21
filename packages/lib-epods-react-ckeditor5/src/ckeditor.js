@@ -71,7 +71,7 @@ import TextTransformation from '@ckeditor/ckeditor5-typing/src/texttransformatio
 import TodoList from '@ckeditor/ckeditor5-list/src/todolist';
 import Underline from '@ckeditor/ckeditor5-basic-styles/src/underline.js';
 import WordCount from '@ckeditor/ckeditor5-word-count/src/wordcount.js';
-import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
+// import EditorWatchdog from '@ckeditor/ckeditor5-watchdog/src/editorwatchdog.js';
 
 //CUSTOM PLUGINS
 import { Timestamp } from './Plugins/Timestamp.js';
@@ -253,7 +253,8 @@ Editor.defaultConfig = {
 	},
 };
 
-export default { Editor, EditorWatchdog };
+export default Editor;
+/*, EditorWatchdog => The React integration comes with the watchdog feature already integrated into the core.*/
 
 // export const Builder = (plugin, pluginname) => {
 // 	Editor.builtinPlugins.push(plugin);
