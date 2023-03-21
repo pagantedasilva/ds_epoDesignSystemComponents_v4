@@ -45,6 +45,7 @@
 		"@ckeditor/ckeditor5-table": "^36.0.1",
 		"@ckeditor/ckeditor5-theme-lark": "^36.0.1",
 		"@ckeditor/ckeditor5-typing": "^36.0.1",
+		"@ckeditor/ckeditor5-watchdog": "^36.0.1",
 		"@ckeditor/ckeditor5-word-count": "^36.0.1",
 		"@epo/epods-react-components-ckeditor-alpha": "*"
 	},
