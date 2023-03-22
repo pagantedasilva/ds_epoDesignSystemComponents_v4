@@ -40,10 +40,10 @@ export default {
 			targets: '../node_modules',
 			hook: 'buildEnd',
 		}),
-		clear({
+		/* clear({
 			targets: ['lib'], // required, point out which directories should be cleared.
 			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-		}),
+		}), */
 		json(),
 	],
 };

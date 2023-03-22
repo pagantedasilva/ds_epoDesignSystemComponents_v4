@@ -6,6 +6,7 @@
 	"main": "index.js",
 	"private": true,
 	"scripts": {
+		"test-app": "lerna run start --scope=test-app --stream",
 		"install-all-ci": "npm ci && npm run lerna-ci",
 		"postBootstrap-ci": "lerna run postBootstrap-ci --stream",
 		"install-all": "npm install && lerna bootstrap --hoist",
@@ -20,6 +21,7 @@
 		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
 		"server": "http-server ./packages/lib-epods-react-components/.out",
 		"lib-ckeditor-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-ckeditor5 --stream",
+		"lib-ckeditor-react:build-prod": "lerna run build-prod --scope=@epo/epods-react-ckeditor --stream",
 		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-ckeditor-alpha --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-ckeditor-alpha --stream",
 		"lib-react-ui:storybook-docs": "lerna run storybook-docs --scope=@epo/epods-react-components-ckeditor-alpha --stream",
