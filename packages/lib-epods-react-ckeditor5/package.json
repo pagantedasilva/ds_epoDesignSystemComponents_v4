@@ -1,7 +1,7 @@
 {
 	"name": "@epo/epods-react-ckeditor5",
 	"description": "A custom CKEditor 5 build made by the CKEditor 5 online builder.",
-	"version": "1.0.7",
+	"version": "1.0.8",
 	"license": "SEE LICENSE IN LICENSE.md",
 	"private": false,
 	"main": "dist/ckeditor.js",
@@ -60,6 +60,7 @@
 	},
 	"scripts": {
 		"build-dev": "webpack --mode development",
-		"build-prod": "webpack --mode production"
+		"build-prod": "webpack --mode production",
+		"prepublishOnly": "npm run build-prod"
 	}
 }
