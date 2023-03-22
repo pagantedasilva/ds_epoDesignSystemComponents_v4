@@ -1,0 +1,228 @@
+/* CKEditor */
+[data-epo='epo-editor'],
+:root ::part(epo-editor) {
+	/* Overrides the border radius setting in the theme. */
+	--ck-border-radius: 4px;
+
+	/* Overrides the default font size in the theme. */
+	--ck-font-size-base: 14px;
+
+	/* Helper variables to avoid duplication in the colors. */
+	--ck-custom-background: var(--epods--color-bg-heading);
+	--ck-custom-foreground: hsl(240, 34%, 50%);
+	--ck-custom-border: var(--epods--color-border);
+	--ck-custom-white: hsl(0, 0%, 100%);
+
+	/* -- Generic base colors ------------------------------------------------------------------- */
+
+	--ck-color-base-foreground: hsl(0, 0%, 98%);
+	--ck-color-base-background: var(--epods--color-bg-tertiary);
+	--ck-color-base-border: var(--epods--color-border);
+	--ck-color-base-action: hsl(104, 50.2%, 42.5%);
+	--ck-color-base-focus: hsl(209, 92%, 70%);
+	--ck-color-base-text: hsl(0, 0%, 20%);
+	--ck-color-base-active: hsl(218.1, 100%, 58%);
+	--ck-color-base-active-focus: hsl(218.2, 100%, 52.5%);
+	--ck-color-base-error: hsl(15, 100%, 43%);
+
+	/* -- Generic colors ------------------------------------------------------------------------ */
+
+	--ck-color-focus-border-coordinates: 218, 81.8%, 56.9%;
+	--ck-color-focus-border: hsl(var(--ck-color-focus-border-coordinates));
+	--ck-color-focus-outer-shadow: hsl(212.4, 89.3%, 89%);
+	--ck-color-focus-disabled-shadow: hsla(209, 90%, 72%, 0.3);
+	--ck-color-focus-error-shadow: hsla(9, 100%, 56%, 0.3);
+	--ck-color-text: var(--epods--color-text-primary);
+	--ck-color-shadow-drop: hsla(0, 0%, 0%, 0.15);
+	--ck-color-shadow-drop-active: hsla(0, 0%, 0%, 0.2);
+	--ck-color-shadow-inner: hsla(0, 0%, 0%, 0.1);
+
+	/* -- Buttons ------------------------------------------------------------------------------- */
+
+	--ck-color-button-default-background: var(--epods--color-bg-toggle);
+	--ck-color-button-default-hover-background: var(--epods--color-bg-toggle-hover);
+	--ck-color-button-default-active-background: var(--epods--color-bg-toggle-active);
+	--ck-color-button-default-disabled-background: var(--epods--color-bg-toggle-disabled);
+	--ck-color-button-default-active-shadow: var(--epods--color-bg-toggle-active);
+
+	--ck-color-button-on-background: var(--epods--color-bg-toggle-active);
+	--ck-color-button-on-hover-background: var(--epods--color-bg-toggle-hover);
+	--ck-color-button-on-active-background: var(--epods--color-bg-toggle-active);
+	--ck-color-button-on-disabled-background: var(--epods--color-bg-disabled-hover);
+	--ck-color-button-on-color: var(--epods--color-text-primary);
+
+	--ck-color-button-action-background: var(--ck-color-base-action);
+	--ck-color-button-action-hover-background: hsl(104, 53.2%, 40.2%);
+	--ck-color-button-action-active-background: hsl(104, 53.2%, 40.2%);
+	--ck-color-button-action-disabled-background: hsl(104, 44%, 58%);
+	--ck-color-button-action-text: var(--ck-color-base-background);
+
+	--ck-color-button-save: hsl(120, 100%, 27%);
+	--ck-color-button-cancel: hsl(15, 100%, 43%);
+
+	--ck-color-switch-button-off-background: hsl(0, 0%, 57.6%);
+	--ck-color-switch-button-off-hover-background: hsl(0, 0%, 49%);
+	--ck-color-switch-button-on-background: var(--ck-color-button-action-background);
+	--ck-color-switch-button-on-hover-background: hsl(104, 53.2%, 40.2%);
+	--ck-color-switch-button-inner-background: var(--ck-color-base-background);
+	--ck-color-switch-button-inner-shadow: hsla(0, 0%, 0%, 0.1);
+
+	/* -- Dropdown ------------------------------------------------------------------------------ */
+
+	--ck-color-dropdown-panel-background: var(--ck-color-base-background);
+	--ck-color-dropdown-panel-border: var(--ck-color-base-border);
+
+	/* -- Input --------------------------------------------------------------------------------- */
+
+	--ck-color-input-background: var(--ck-color-base-background);
+	--ck-color-input-border: var(--epods--color-border);
+	--ck-color-input-error-border: var(--ck-color-base-error);
+	--ck-color-input-text: var(--ck-color-base-text);
+	--ck-color-input-disabled-background: hsl(0, 0%, 95%);
+	--ck-color-input-disabled-border: var(--ck-color-base-border);
+	--ck-color-input-disabled-text: hsl(0, 0%, 46%);
+
+	/* -- List ---------------------------------------------------------------------------------- */
+
+	--ck-color-list-background: var(--ck-color-base-background);
+	--ck-color-list-button-hover-background: transparent;
+	--ck-color-list-button-on-background: var(--ck-color-list-background);
+	--ck-color-list-button-on-background-focus: var(--ck-color-list-background);
+	--ck-color-list-button-on-text: var(--epods--color-text-primary);
+
+	/* -- Panel --------------------------------------------------------------------------------- */
+
+	--ck-color-panel-background: var(--ck-color-base-background);
+	--ck-color-panel-border: var(--ck-color-base-border);
+
+	/* -- Toolbar ------------------------------------------------------------------------------- */
+
+	--ck-color-toolbar-background: var(--epods--color-bg-heading);
+	--ck-color-toolbar-border: var(--ck-color-base-border);
+
+	/* -- Tooltip ------------------------------------------------------------------------------- */
+
+	--ck-color-tooltip-background: var(--ck-color-base-text);
+	--ck-color-tooltip-text: var(--ck-color-base-background);
+
+	/* -- Engine -------------------------------------------------------------------------------- */
+
+	--ck-color-engine-placeholder-text: hsl(0, 0%, 44%);
+
+	/* -- Upload -------------------------------------------------------------------------------- */
+
+	--ck-color-upload-bar-background: hsl(209, 92%, 70%);
+
+	/* -- Link ---------------------------------------------------------------------------------- */
+
+	--ck-color-link-default: hsl(240, 100%, 47%);
+	--ck-color-link-selected-background: hsla(201, 100%, 56%, 0.1);
+	--ck-color-link-fake-selection: hsla(201, 100%, 56%, 0.3);
+
+	/* -- Search result highlight ---------------------------------------------------------------- */
+
+	--ck-color-highlight-background: hsl(60, 100%, 50%);
+}
+
+/* -- Extra styling -------------------------------------------------------------------------- */
+[data-epo*='epo-editor-'] {
+	.ck.ck-button,
+	a.ck.ck-button {
+		border: 1px solid var(--epods--color-border);
+		&_with-text {
+			height: 32.1875px;
+		}
+	}
+
+	.ck.ck-button > .ck-icon {
+		color: var(--epods--color-text-primary);
+	}
+
+	.ck-content {
+		color: var(--epods--color-text-secondary);
+	}
+
+	.ck.ck-button:has(+ .ck.ck-button) {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+		margin-right: 0;
+	}
+
+	.ck.ck-dropdown:has(+ .ck.ck-button) {
+		margin-right: 0;
+	}
+
+	.ck.ck-dropdown:has(+ .ck.ck-button) .ck.ck-button {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.ck.ck-dropdown:has(+ .ck.ck-dropdown) {
+		margin-right: 0;
+	}
+
+	.ck.ck-dropdown:has(+ .ck.ck-dropdown) .ck.ck-button {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.ck.ck-button + .ck.ck-button {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		border-left-width: 0;
+	}
+
+	.ck.ck-dropdown + .ck.ck-button {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		border-left-width: 0;
+	}
+
+	.ck.ck-dropdown + .ck.ck-dropdown .ck.ck-button {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		border-left-width: 0;
+	}
+
+	.ck.ck-toolbar__separator {
+		opacity: 0;
+	}
+
+	.ck.ck-splitbutton>.ck-splitbutton__arrow:not(:focus) {
+		border-top-width: 1px !important;
+		border-bottom-width: 1px !important;
+	}
+	
+	.ck-dropdown__panel-visible {
+		.ck.ck-button_with-text {
+			height: auto;
+		}
+	}
+
+	.ck.ck-list__item {
+		> .ck.ck-button {
+			padding: 0px;
+			border: none;
+			&.ck-on {
+				> .ck.ck-button__label {
+					background-color: var(--epods--color-bg-active) !important;
+				}
+			}
+			&:focus {
+				box-shadow: none;
+			}
+			&:hover {
+				> .ck.ck-button__label {
+					border: 1px solid var(--epods--color-border-active);
+				}
+			}
+			> .ck.ck-button__label {
+				border: 1px solid transparent;
+				border-radius: 4px;
+				margin: 5px;
+				padding: 0 9px;
+				width: 100%;
+			}
+		}
+	}
+}

@@ -96,7 +96,7 @@ export const StandardClausesContent = ({
 											? 'rounded-lg-last'
 											: 'rounded-0'
 									}
-									hideShadow
+									hideVerticalSpacing
 									theme="phantom"
 									title={item.name}
 								>
