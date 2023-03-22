@@ -3,6 +3,7 @@ import external from 'rollup-plugin-peer-deps-external';
 import json from '@rollup/plugin-json';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
+import del from 'rollup-plugin-delete';
 import typescript from 'rollup-plugin-typescript2';
 
 const clear = require('rollup-plugin-clear');
@@ -22,20 +23,27 @@ export default {
 	preserveModules: true,
 	plugins: [
 		peerDepsExternal(),
-		commonjs(),
-		typescript({
-			clean: true,
-			useTsconfigDeclarationDir: true,
-		}),
 		postcss({
 			extract: false,
 			modules: true,
 			use: ['sass'],
 		}),
-		json(),
+		commonjs(),
+		typescript({
+			clean: true,
+			useTsconfigDeclarationDir: true,
+		}),
+		sass({
+			insert: true,
+		}),
+		del({
+			targets: '../node_modules',
+			hook: 'buildEnd',
+		}),
 		clear({
 			targets: ['lib'], // required, point out which directories should be cleared.
 			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
 		}),
+		json(),
 	],
 };

@@ -1,9 +1,16 @@
 {
 	"name": "@epo/epods-react-ckeditor",
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"description": "",
 	"private": false,
 	"main": "lib/index.js",
+	"files": [
+		"lib"
+	],
+	"browser": {
+		"index.js": "lib/index.js"
+	},
+	"types": "lib/index.d.ts",
 	"scripts": {
 		"build-prod": "rollup --config rollup.config.js "
 	},
