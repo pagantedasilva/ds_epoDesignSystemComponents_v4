@@ -1,20 +1,19 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Toggle, IPropTypes } from './ToggleDoc';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { argTypes } from './config/argTypes';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { Toggle } from './ToggleDoc';
 
 export default {
 	title: 'Forms/Toggle',
 	component: Toggle,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -24,24 +23,24 @@ export const PlaygroundLite = (args: any) => {
 
 	return (
 		<div className="p-m" style={{ width: '300px' }}>
-			<Toggle {...args}
-				className={args.justifyContentBetween
-					? "justify-content-between w100 d-flex"
-					: "d-flex"}
+			<Toggle
+				{...args}
+				className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
 				checked={isCheckedLargeLabel}
 				innerLabels={args.innerLabels && ['On', 'Off']}
-				onChange={(e: any) => setCheckedLargeLabel(e.target.checked)}>
+				onChange={(e: any) => setCheckedLargeLabel(e.target.checked)}
+			>
 				Toggle with large label
 			</Toggle>
-			<Toggle {...args}
-				className={args.justifyContentBetween
-					? "justify-content-between w100 d-flex"
-					: "d-flex"}
+			<Toggle
+				{...args}
+				className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
 				checked={!isChecked}
 				innerLabels={args.innerLabels && ['On', 'Off']}
-				onChange={(e: any) => setChecked(!e.target.checked)}>
+				onChange={(e: any) => setChecked(!e.target.checked)}
+			>
 				Toggle label
 			</Toggle>
 		</div>
-	)
+	);
 };

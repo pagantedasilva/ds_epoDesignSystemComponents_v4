@@ -25,9 +25,10 @@ export const Aside: React.FC<IDummyProps> = ({
   defaultSizeIndex = 0,
   pinable = true,
   minimumOverlayWidth = 200,
-  initialOverlayWidth = 500,
+  initialOverlayWidth,
   headerStyle,
   bodyStyle,
+  overlayContainerStyle,
   onPinModeChanged,
   onSizeChanged,
   onWidthChanged,
@@ -38,16 +39,22 @@ export const Aside: React.FC<IDummyProps> = ({
   const { className, ...restWithoutClassName } = rest;
   const [isExpanded, setIsExpanded] = React.useState(defaultIsExpanded);
   const [isPinned, setIsPinned] = React.useState(!pinable || initialPinState(pinMode));
+  const [isSlidingInProgress, setIsSlidingInProgress] = React.useState(false);
 
   const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 && defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
-
-  const [width, setWidth] = React.useState(defaultSizeValue);
-
+  const [widthIndex, setWidthIndex] = React.useState(defaultSizeValue);
   const defaultWidths = [400, 800, 1200];
+
+  const initialWidth = (initialOverlayWidth ||
+    containerSizes && Array.isArray(containerSizes)
+    ? containerSizes[widthIndex]
+    : defaultWidths[widthIndex]);
+
+  const widthRef = React.useRef(initialWidth);
+
   const isContainerSizeMode = hasContainerSizes(containerSizes);
   const overlayRef = React.useRef<HTMLDivElement>(null);
   const placeholderOverlayRef = React.useRef<HTMLDivElement>(null);
-  const resizerRef = React.useRef<HTMLDivElement>(null);
 
   if (!children) {
     throw new Error(
@@ -90,65 +97,36 @@ export const Aside: React.FC<IDummyProps> = ({
     }
   }, [defaultIsExpanded]);
 
-  useEffect(() => {
-    const onMouseMove = event => {
-      if (overlayRef && overlayRef.current) {
-        const overlayElement = overlayRef.current as HTMLDivElement;
-        const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
+  const onDragStart = () => {
+    setWidthIndex(-1);
+    setIsSlidingInProgress(true);
+  }
 
-        if (width > minimumOverlayWidth) {
-          overlayElement.style.width = width + 'px';
-        }
-        if (placeholderOverlayRef && placeholderOverlayRef.current) {
-          const placeholderElement = placeholderOverlayRef.current as HTMLDivElement;
-          const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
-          if (width > minimumOverlayWidth) {
-            placeholderElement.style.width = (isPinned ? width : 0) + 'px';
-          }
-        }
-        setWidth(-1);
+  const onDragEnd = (event: React.DragEvent<HTMLDivElement> & React.TouchEvent<HTMLDivElement>) => {
+    if (overlayRef && overlayRef.current) {
+      const overlayElement = overlayRef.current as HTMLDivElement;
+      const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
+      const intermediateWidthDependingOnLimit = width > minimumOverlayWidth ? width : isPinned ? minimumOverlayWidth : 0;
+
+      overlayElement.style.width = intermediateWidthDependingOnLimit + 'px';
+      if (placeholderOverlayRef && placeholderOverlayRef.current) {
+        const placeholderElement = placeholderOverlayRef.current as HTMLDivElement;
+        const width = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].pageX : event.pageX;
+        const intermediatePlaceholderWidthDependingOnLimit = width > minimumOverlayWidth ? width : minimumOverlayWidth;
+
+        placeholderElement.style.width = (isPinned ? intermediatePlaceholderWidthDependingOnLimit : 0) + 'px';
+      }
+
+      setIsSlidingInProgress(false);
+      if (widthRef) {
+        widthRef.current = width;
         onWidthChanged && onWidthChanged(width);
       }
-    }
-
-    const onMouseUp = () => {
       if (overlayRef && overlayRef.current) {
         (overlayRef.current as HTMLDivElement).style.cursor = 'default';
-
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('touchmove', onMouseMove);
       }
     }
-
-    const onMouseDownFunction = event => {
-      event.preventDefault();
-
-      const element = overlayRef.current as HTMLDivElement
-      element.style.cursor = 'ew-resize';
-
-      window.addEventListener('mousemove', onMouseMove);
-      window.addEventListener('touchmove', onMouseMove);
-
-      window.addEventListener('mouseup', onMouseUp);
-      window.addEventListener('touchend', onMouseUp);
-    }
-
-    if (resizerRef && resizerRef.current) {
-      resizerRef.current.addEventListener('mousedown', onMouseDownFunction);
-      resizerRef.current.addEventListener('touchstart', onMouseDownFunction);
-    }
-
-    return () => {
-      resizerRef && resizerRef.current?.removeEventListener('mousedown', onMouseDownFunction);
-      resizerRef && resizerRef.current?.removeEventListener('touchstart', onMouseDownFunction);
-
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('touchmove', onMouseMove);
-
-      window.removeEventListener('mouseup', onMouseUp);
-      window.removeEventListener('touchend', onMouseUp);
-    }
-  }, [resizerRef, isPinned])
+  }
 
   const cssVersion = 'epo-aside';
 
@@ -167,9 +145,9 @@ export const Aside: React.FC<IDummyProps> = ({
           ...STYLES.PLACEHOLDER,
           width: (!isExpanded || !isPinned
             ? 0
-            : containerSizes && Array.isArray(containerSizes)
-              ? containerSizes[width]
-              : defaultWidths[width]) + 'px',
+            : (initialOverlayWidth || containerSizes && Array.isArray(containerSizes)
+              ? containerSizes[widthIndex]
+              : defaultWidths[widthIndex])) + 'px',
         }) + ` ${className || ''}	`}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
@@ -177,15 +155,16 @@ export const Aside: React.FC<IDummyProps> = ({
       </div>
       <div className={css({
         ...STYLES.OVERLAY,
-        width: initialOverlayWidth + 'px',
+        width: (initialOverlayWidth || containerSizes[0] || defaultWidths[0]) + 'px',
         minWidth: minimumOverlayWidth + 'px',
-        boxShadow: isExpanded && !isPinned ? '16px 0px 32px rgba(69, 90, 100, 0.3)' : 'none',
+        boxShadow: isExpanded && !isPinned ? 'var(--epods--box-shadow-forth-right)' : 'none',
         visibility: isExpanded ? 'visible' : 'hidden',
       })}
         ref={overlayRef}
         data-epo="overlay"
       >
-        <div >
+        {/* Check the width of the resizer in style.tsx */}
+        <div className={css({ width: 'calc(100% - 7px)', ...overlayContainerStyle })}>
           <div
             className={css({
               display: 'flex',
@@ -202,9 +181,9 @@ export const Aside: React.FC<IDummyProps> = ({
                     className={css({ ...STYLES.SIZES_ACTION })}
                     theme="toggle"
                     shape="first"
-                    isSelected={width == 0}
+                    isSelected={widthIndex == 0}
                     onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                      setWidth(0);
+                      setWidthIndex(0);
                       setStandardWidthForOverlay(0);
                       onSizeChanged && onSizeChanged(event, 0);
                     }}
@@ -215,9 +194,9 @@ export const Aside: React.FC<IDummyProps> = ({
                     theme="toggle"
                     className={css({ ...STYLES.SIZES_ACTION })}
                     shape="square"
-                    isSelected={width == 1}
+                    isSelected={widthIndex == 1}
                     onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                      setWidth(1);
+                      setWidthIndex(1);
                       setStandardWidthForOverlay(1);
                       onSizeChanged && onSizeChanged(event, 1);
                     }}
@@ -228,9 +207,9 @@ export const Aside: React.FC<IDummyProps> = ({
                     theme="toggle"
                     className={css({ ...STYLES.SIZES_ACTION })}
                     shape="last"
-                    isSelected={width == 2}
+                    isSelected={widthIndex == 2}
                     onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                      setWidth(2);
+                      setWidthIndex(2);
                       setStandardWidthForOverlay(2);
                       onSizeChanged && onSizeChanged(event, 2);
                     }}
@@ -279,8 +258,15 @@ export const Aside: React.FC<IDummyProps> = ({
             {renderChildrenWithProps(children, {})}
           </div>
         </div>
-        <div className={css({ ...STYLES.SLIDER })} ref={resizerRef}></div>
+        <div className={css({ ...STYLES.SLIDER, cursor: isSlidingInProgress ? 'context-menu' : 'default' })}
+          draggable
+          onDragStart={onDragStart}
+          onTouchStart={onDragStart}
+          onDragEnd={onDragEnd}
+          onTouchEnd={onDragEnd}
+        ></div>
       </div>
+      {isSlidingInProgress && <div data-epo="capture-event" className={css({ position: 'absolute', top: 0, left: widthRef.current + 7 + 'px', width: '100vw', height: '100%', backgroundColor: 'transparent' })}></div>}
     </div >
   );
 };

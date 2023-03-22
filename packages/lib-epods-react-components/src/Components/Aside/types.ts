@@ -39,13 +39,17 @@ interface ISharedOwnProps {
    */
   initialOverlayWidth?: number;
   /**
-   * Classname applied for header
+   * Styles applied for header of the overlay
    */
   headerStyle?: any;
   /**
-   * Classname applied for body
+   * Styles applied for body of the overlay (rendered children)
    */
   bodyStyle?: any;
+  /**
+   * Styles applied for container of the overlay (inside the body)
+   */
+  overlayContainerStyle?: any;
   /**
    * Callback for close event
    */
@@ -60,7 +64,7 @@ interface ISharedOwnProps {
    */
   onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void
      /**
-   * Callback for sizing change event
+   * Callback for overlay width change event
    */
   onWidthChanged?: (width: number) => void;
 }

@@ -41,6 +41,8 @@ const Transfer = ({ teamManager, newTeamManager, isCurrentUser } : { teamManager
 
 const TransferWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
+	alignItems: 'center',
+	minWidth: 'max-content',
 });
 
 export default Transfer;

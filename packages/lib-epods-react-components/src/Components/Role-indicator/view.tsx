@@ -91,7 +91,7 @@ const Name = ({
 				nodeObj,
 				textAndLength.length === slicedString.length,
 			);
-			
+
 			getText && getText(slicedString)
 			if (_isTextFitsOnGivenLine.break) {
 				return _isTextFitsOnGivenLine.isTruncated;
@@ -138,7 +138,7 @@ const Name = ({
 	}, []);
 
 	React.useEffect(() => {
-		
+
 		//console.log("FINAL TEXT: ", slicedString, slicedString.length, slicedString.length > minLength)
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
@@ -150,9 +150,7 @@ const Name = ({
 		if (truncateOnSignal) {
 			truncateText();
 		}
-
-			console.log( myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
-			//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
+		//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
 	}, [myRef, truncateOnSignal]);
 
 	const tooltipContent = isTruncated ? children : undefined;

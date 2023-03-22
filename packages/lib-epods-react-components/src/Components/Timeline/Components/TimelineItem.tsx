@@ -8,6 +8,7 @@ import { RoleIndicator } from '../../Role-indicator';
 import { H4 } from '../../Typography';
 import PreviousAction from '../PreviousActions';
 import { TimelineEvent } from '../types';
+import { injectData } from '../utils';
 import {
 	BlueDot,
 	BottomContainer,
@@ -27,28 +28,27 @@ export default function TimelineItem({
 	date,
 	note,
 	name,
-	icon,
-	type,
 	mode,
-	sort = 'asc',
 	isCurrentUser,
-	colour,
-	latest,
 	viewed,
 	dissenting,
 	action,
 	taskKey,
 	actionStatusDetails,
 	customActionComponents,
-	actionData
+	actionData,
+	enhancedTimelineBody,
+	enhancedTimelineBodyProps,
 }: TimelineEvent) {
 	const ref = React.createRef<HTMLSpanElement>();
 	const [showMore, setShowMore] = React.useState(false);
 	const [showLink, setShowLink] = React.useState(false);
+	const [css]: any = useStyletron();
 	const eventDate = moment(date).format('DD.MM.YYYY');
 	const created = new Date(date);
 	const showBlue = created > viewed;
-	const [css]: any = useStyletron();
+	const SHOW_MORE = 'Show more';
+	const SHOW_LESS = 'Show less';
 
 	const CheckIfNoteIsNull = (note: string): any => {
 		const searchNulls = note.replace('null;', '');
@@ -121,7 +121,7 @@ export default function TimelineItem({
 						className="w-fitcontent mt-s mb-s"
 						onClick={() => setShowMore(!showMore)}
 					>
-						{showMore ? 'Show more' : 'Show less'}
+						{showMore ? SHOW_MORE : SHOW_LESS}
 					</Link>
 				)}
 				<BottomContainer isGridItem>
@@ -142,7 +142,7 @@ export default function TimelineItem({
 			</TimelineItemGridWrapper>
 		</Card>
 	) : (
-		<TimelineItemWrapper tabIndex={0} className="mt-xs eporolename-timeline-list">
+		<TimelineItemWrapper tabIndex={0} className={`mt-xs eporolename-timeline-list ${css({ marginRight: '3px', marginLeft: '3px' })}`}>
 			<TopContainer>
 				<TopLeft>
 					<RoleIndicator
@@ -182,7 +182,25 @@ export default function TimelineItem({
 					</EventDate>
 				</TopRight>
 			</TopContainer>
-			{note && <Comment style={{ marginTop: '8px' }}>{CheckIfNoteIsNull(note)}</Comment>}
+
+			<TimelineItemGridWrapper>
+				{note && (
+					<Comment ref={ref} ellipsis={showMore} gridItem={true} className={css({ marginTop: '8px' })}>
+						{CheckIfNoteIsNull(note)}
+					</Comment>
+				)}
+				{showLink && (
+					<Link
+						as="button"
+						data-qa="show-more"
+						className="w-fitcontent mt-s mb-s"
+						onClick={() => setShowMore(!showMore)}
+					>
+						{showMore ? SHOW_MORE : SHOW_LESS}
+					</Link>
+				)}
+				{enhancedTimelineBodyProps && React.isValidElement(enhancedTimelineBody) && injectData(enhancedTimelineBody, enhancedTimelineBodyProps)}
+			</TimelineItemGridWrapper>
 		</TimelineItemWrapper>
 	);
 }

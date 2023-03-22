@@ -14,7 +14,11 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "SEND",
-			"taskKey": "Default"
+			"taskKey": "Default",
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			}
 		},
 		{
 			"id": "62c4e803-6112-63d3-ac7-f5c8d2f85abeb2",
@@ -30,7 +34,11 @@
 			"dissenting": null,
 			"isGeneratedBySystem": false,
 			"action": "CANCELLED",
-			"taskKey": "Default"
+			"taskKey": "Default",
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			}
 		},
 		{
 			"id": "32c4e803-6112-63d3-ac7-fc8d2r85abeb2",
@@ -46,7 +54,11 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "HOLD",
-			"taskKey": "Default"
+			"taskKey": "Default",
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			}
 		},
 		{
 			"id": "12r4e603-6112-63d3-`ac7-fc8d2r85abeb2",
@@ -62,7 +74,11 @@
 			"dissenting": false,
 			"isGeneratedBySystem": false,
 			"action": "BACK",
-			"taskKey": "Default"
+			"taskKey": "Default",
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			}
 		},
 		{
 			"id": "62c4e803-6112-63d3-ac7-5fc8d2f85abeb23",
@@ -78,7 +94,11 @@
 			"dissenting": true,
 			"isGeneratedBySystem": false,
 			"action": "CANCELLED",
-			"taskKey": "Default"
+			"taskKey": "Default",
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			}
 		},
 		{
 			"id": "61c4e803-7112-43d3-8ac7-fc8d2f85ab7eb2",
@@ -111,6 +131,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -144,6 +165,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -163,6 +185,7 @@
 			"actionData": {
 				"leadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -182,6 +205,7 @@
 			"actionData": {
 				"leadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -202,6 +226,7 @@
 				"leadClass": "A01G31/02",
 				"newLeadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -232,6 +257,7 @@
 				"leadClass": "A01G31/02",
 				"newLeadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -260,6 +286,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -293,6 +320,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -326,6 +354,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -344,6 +373,7 @@
 			"actionData": {
 				"leadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -363,6 +393,7 @@
 			"actionData": {
 				"leadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -383,6 +414,7 @@
 				"leadClass": "A01G31/02",
 				"newLeadClass": "A01G31/04"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -413,6 +445,7 @@
 				"leadClass": "A01G31/06",
 				"newLeadClass": "A01G31/07"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -441,6 +474,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -469,6 +503,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -502,6 +537,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -535,6 +571,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -554,6 +591,7 @@
 			"actionData": {
 				"leadClass": "A01G31/01"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalByChairpersonTask"
 		},
 		{
@@ -573,6 +611,7 @@
 			"actionData": {
 				"leadClass": "A01G31/01"
 			},
+			"extraData": null,
 			"taskKey": "QualityCheckOfIntentionToGrantByLineManagerTask"
 		},
 		{
@@ -593,6 +632,7 @@
 				"leadClass": "A01G31/01",
 				"newLeadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -623,6 +663,7 @@
 				"leadClass": "A01G31/02",
 				"newLeadClass": "A01G31/02"
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -651,6 +692,7 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": null,
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -684,6 +726,10 @@
 					"lastName": "Cremer"
 				}
 			},
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
+			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		},
 		{
@@ -716,6 +762,10 @@
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
+			},
+			"extraData": {
+				"requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+				"extraComment": "Requested document DG5"
 			},
 			"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
 		}

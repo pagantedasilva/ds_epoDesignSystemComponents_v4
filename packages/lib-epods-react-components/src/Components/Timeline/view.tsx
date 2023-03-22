@@ -16,13 +16,15 @@ export const View = (props: TimelineProps) => {
 		accessTime,
 		onSortOrder,
 		sortOrderDirection,
-		onDisplayMode,
-		displayMode,
+		onDisplayMode = () => { },
+		displayMode = 'list',
 		expanded,
 		onToggle,
 		actionStatusDetails,
 		customActionComponents,
 		timelineTitle = 'Previous actions',
+		enhancedTimelineBody,
+		hideMultipleViews = false,
 	} = props;
 	const [css]: any = useStyletron();
 	const viewed =
@@ -33,7 +35,7 @@ export const View = (props: TimelineProps) => {
 	return (
 		<TimelineContainer expanded={expanded ? 1 : 0}>
 			<TimelineHeader>
-				<H3 id="timeline-label" className={`timeline-header ${css({ marginBottom: 'auto', marginTop: 'auto', fontWeight: '600' })}`}>
+				<H3 id="timeline-label" className={`timeline-header ${css({ marginBottom: 'auto !important', fontWeight: '600 !important' })}`}>
 					{timelineTitle}
 				</H3>
 				{events && <Badge className={`mt-auto mb-auto ml-s mr-m timeline-badge ${css({ minWidth: 'max-content !important' })}`}>{events.length}</Badge>}
@@ -44,6 +46,7 @@ export const View = (props: TimelineProps) => {
 					sortOrderDirection={sortOrderDirection}
 					onToggle={onToggle}
 					isTimelineExpanded={expanded}
+					hideMultipleViews={hideMultipleViews}
 				/>
 			</TimelineHeader>
 			<FocusManager
@@ -62,6 +65,8 @@ export const View = (props: TimelineProps) => {
 							actionStatusDetails={actionStatusDetails}
 							customActionComponents={customActionComponents}
 							actionData={item?.actionData}
+							enhancedTimelineBody={enhancedTimelineBody}
+							enhancedTimelineBodyProps={item?.enhancedTimelineBodyProps}
 						/>
 					))}
 				</TimelineWrapper>
