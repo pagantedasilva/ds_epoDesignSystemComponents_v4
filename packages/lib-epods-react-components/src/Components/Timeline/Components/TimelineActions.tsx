@@ -17,6 +17,7 @@ function ActionBar({
 	onToggle,
 	sortOrderDirection,
 	isTimelineExpanded,
+	hideMultipleViews,
 }: TimelineActions) {
 	const defaultModeOption = mode === GRID ? 1 : 0;
 	const defaultSortOption = sortOrderDirection === 'desc' ? 0 : 1;
@@ -26,39 +27,40 @@ function ActionBar({
 
 	return (
 		<div className={className}>
-			<ButtonGroup
-				theme="toggle"
-				className="mr-m"
-				onClick={(_, selected) => {
-					// onClick is fired twice, second time being undefined
-					if (typeof selected === 'number') {
-						const selectedOption = selected === 0 ? LIST : GRID;
-						
-						onChange(selectedOption);
-						setSelectedMode(selected);
-					}
-				}}
-				selected={selectedMode}
-			>
-				<TButton
-					iconBefore="list"
-					data-qa="display-list"
-					aria-label="Display list"
-					tooltip={{
-						content: 'Display list',
-						placement: 'bottom',
+			{!hideMultipleViews &&
+				<ButtonGroup
+					theme="toggle"
+					className="mr-m"
+					onClick={(_, selected) => {
+						// onClick is fired twice, second time being undefined
+						if (typeof selected === 'number') {
+							const selectedOption = selected === 0 ? LIST : GRID;
+
+							onChange(selectedOption);
+							setSelectedMode(selected);
+						}
 					}}
-				></TButton>
-				<TButton
-					iconBefore="grid_on"
-					data-qa="display-grid"
-					aria-label="Display grid"
-					tooltip={{
-						content: 'Display grid',
-						placement: 'bottom',
-					}}
-				></TButton>
-			</ButtonGroup>
+					selected={selectedMode}
+				>
+					<TButton
+						iconBefore="list"
+						data-qa="display-list"
+						aria-label="Display list"
+						tooltip={{
+							content: 'Display list',
+							placement: 'bottom',
+						}}
+					></TButton>
+					<TButton
+						iconBefore="grid_on"
+						data-qa="display-grid"
+						aria-label="Display grid"
+						tooltip={{
+							content: 'Display grid',
+							placement: 'bottom',
+						}}
+					></TButton>
+				</ButtonGroup>}
 
 			<ButtonGroup
 				theme="toggle"
@@ -67,7 +69,7 @@ function ActionBar({
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
 						const selectedOption = selected === 0 ? 'desc' : 'asc';
-						
+
 						onSortOrder(selectedOption);
 						setSelectedSort(selected);
 					}
