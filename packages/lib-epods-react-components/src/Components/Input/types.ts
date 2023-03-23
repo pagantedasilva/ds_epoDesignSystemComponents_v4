@@ -32,6 +32,10 @@ export interface ISharedOwnProps {
 	 * Size
 	 */
 	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+	/**
+	 * Set the phantom input kind
+	 */
+	phantom?: boolean;
 }
 
 // External libraries props shared between smart and dummy
