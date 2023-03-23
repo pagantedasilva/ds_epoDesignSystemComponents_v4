@@ -51,6 +51,14 @@ interface ISharedOwnProps {
 	 * Adding new custom action components 'Previous actions'
 	 */
 	customActionComponents?: CustomActionComponents;
+	/**
+	 * Renders a new component inside the 'Previous actions' body
+	 */
+	enhancedTimelineBody?: EnhancedTimelineBodyType;
+	/**
+	 * Hides the list / grid button group
+	 */
+	hideMultipleViews?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -66,15 +74,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -84,14 +92,14 @@ interface ISmartOwnStateToDummyProps {}
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {}
+interface IDummyOwnProps { }
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {}
+export interface IHandlers { }
 
 /**
  * Possible display modes for the Timeline component
@@ -131,19 +139,23 @@ export interface TimelineEvent {
 	taskKey?: string | null | undefined;
 	actionStatusDetails?: any;
 	customActionComponents?: CustomActionComponents;
-	actionData?: any
+	actionData?: any;
+	enhancedTimelineBody?: EnhancedTimelineBodyType;
+	enhancedTimelineBodyProps?: any;
 }
 
 export interface TimelineProps extends TimelineSort {
 	events: TimelineEvent[];
 	expanded: boolean;
 	onToggle: () => void;
-	onDisplayMode: (mode: TimelineMode) => void;
-	displayMode: TimelineMode;
+	onDisplayMode?: (mode: TimelineMode) => void;
+	displayMode?: TimelineMode;
 	accessTime: number;
 	timelineTitle?: string;
 	actionStatusDetails?: any;
 	customActionComponents?: CustomActionComponents;
+	enhancedTimelineBody?: EnhancedTimelineBodyType;
+	hideMultipleViews?: boolean;
 }
 
 export interface TimelineActions extends TimelineSort {
@@ -152,8 +164,11 @@ export interface TimelineActions extends TimelineSort {
 	onToggle: () => void;
 	mode: TimelineMode;
 	isTimelineExpanded: boolean;
+	hideMultipleViews: boolean;
 }
 
 export interface CustomActionComponents {
 	[key: string]: ReactNode;
- }
+}
+
+export type EnhancedTimelineBodyType = React.ReactNode;
