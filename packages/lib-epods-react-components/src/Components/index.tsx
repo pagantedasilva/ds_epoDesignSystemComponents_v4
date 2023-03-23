@@ -83,3 +83,4 @@ export { SplitButton } from './Split-button';
  */
 //export { Shell } from './Shell';
 //export { EpoFlexlayout } from './Flexlayout';
+export * from './Plugins';

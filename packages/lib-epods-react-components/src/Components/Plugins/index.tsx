@@ -1,0 +1,1 @@
+export { StandardClausesDialog } from './StandardClauses';

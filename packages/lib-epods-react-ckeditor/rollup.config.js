@@ -1,11 +1,12 @@
 import commonjs from '@rollup/plugin-commonjs';
-import external from 'rollup-plugin-peer-deps-external';
 import json from '@rollup/plugin-json';
+import del from 'rollup-plugin-delete';
 import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
-import del from 'rollup-plugin-delete';
+import sass from 'rollup-plugin-sass';
 import typescript from 'rollup-plugin-typescript2';
 
+const external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 
 export default {
