@@ -8,8 +8,6 @@ export { TreeView };
 export { flattenTree };
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
-	console.log('TreeItem: ', props.size);
-
 	const isSelected =
 		props['aria-selected'] || props['data-selected'] || props.className.indexOf('tree-node--selected') >= 0;
 	const verticalPadding =
@@ -32,7 +30,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
 		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: 'var(--epods--treeview-border-style)',
 		borderRightWidth: 'var(--epods--treeview-border-width)',
-		borderRightColor: isSelected ? 'var(--epods--color-bg-highlight-active)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--color-bg-primary)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
