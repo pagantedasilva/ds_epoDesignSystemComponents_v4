@@ -8,18 +8,24 @@ export { TreeView };
 export { flattenTree };
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
-	const isSelected = props['aria-selected'] || props['data-selected'] || props.className.indexOf('tree-node--selected') >= 0;
+	console.log('TreeItem: ', props.size);
+
+	const isSelected =
+		props['aria-selected'] || props['data-selected'] || props.className.indexOf('tree-node--selected') >= 0;
+	const verticalPadding =
+		props.size && props.size !== 'default'
+			? `var(--epods--treeview-${props.size}-item-padding-v)`
+			: 'var(--epods--treeview-item-padding-v)';
+	const horizontalPadding =
+		props.size && props.size !== 'default'
+			? `var(--epods--treeview-${props.size}-item-padding-h)`
+			: 'var(--epods--treeview-item-padding-h)';
 	return {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
-		...paddingSize(
-			'var(--epods--treeview-item-padding-v)',
-			'var(--epods--treeview-item-padding-h)',
-			'var(--epods--treeview-item-padding-v)',
-			'var(--epods--treeview-item-padding-h)',
-		),
+		...paddingSize(verticalPadding, horizontalPadding, verticalPadding, horizontalPadding),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
 		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
@@ -136,17 +142,17 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 	}
 	const clickProps = onClick
 		? {
-			onClick: (e: any) => {
-				e.stopPropagation();
-				onClick(e);
-			},
-			tabIndex: 0,
-			role: 'button',
-			onKeyDown: (e: any) => {
-				e.stopPropagation();
-				onClick(e);
-			},
-		}
+				onClick: (e: any) => {
+					e.stopPropagation();
+					onClick(e);
+				},
+				tabIndex: 0,
+				role: 'button',
+				onKeyDown: (e: any) => {
+					e.stopPropagation();
+					onClick(e);
+				},
+		  }
 		: {};
 	return isOpen ? (
 		<MIcon
