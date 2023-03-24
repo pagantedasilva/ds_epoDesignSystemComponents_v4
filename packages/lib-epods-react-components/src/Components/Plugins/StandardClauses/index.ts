@@ -1,2 +1,2 @@
-export * from './StandardClausesDialog';
+export { StandardClausesDialog } from './StandardClausesDialog';
 export * from './types';

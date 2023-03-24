@@ -1,6 +1,6 @@
 import Plugin from '@ckeditor/ckeditor5-core/src/plugin';
 import ButtonView from '@ckeditor/ckeditor5-ui/src/button/buttonview';
-import { StandardClausesDialog, BaseProvider, Theme } from '@epo/epods-react-components-ckeditor-alpha';
+import { BaseProvider, StandardClausesDialog, Theme } from '@epo/epods-react-components-ckeditor-alpha';
 import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -153,6 +153,7 @@ export default class StandardClausesUI extends Plugin {
 				dialogWrapper.id = 'root-standard-clauses';
 				document.body.appendChild(dialogWrapper);
 				const SCInput = {
+					openModal: true,
 					handleClose: () => dialogWrapper.remove(),
 					handleSave: text => {
 						model.change(writer => {

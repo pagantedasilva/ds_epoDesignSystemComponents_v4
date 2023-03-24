@@ -16,6 +16,7 @@ interface StandardClausesContentProps {
   standardCausesData: StandardClause[]
 }
 interface StandardClausesDialogProps {
+  openModal: boolean
   handleClose: () => void
   handleSave: (text: string) => void
   standardCauses: StandardClause[]
