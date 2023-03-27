@@ -34,6 +34,7 @@ export const Node = (props: NodeProps) => {
 		togglableSelect,
 		clickAction,
 		state,
+		size,
 	} = props;
 
 	const handleExpand = (event: any) => {
@@ -145,6 +146,7 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				multiSelect,
 			}),
+			size: size,
 			disabled: disabledIds.has(element.id),
 			'aria-disabled': disabledIds.has(element.id),
 			...{ 'data-elementid': element.id, 'data-elementname': element.name },
@@ -163,6 +165,7 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				multiSelect,
 			}),
+			size: size,
 			disabled: disabledIds.has(element.id),
 			'data-disabled': disabledIds.has(element.id),
 			...{ 'data-elementid': element.id, 'data-elementname': element.name },

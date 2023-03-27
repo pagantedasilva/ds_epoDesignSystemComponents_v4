@@ -1,11 +1,10 @@
-import React, { ReactNode, useRef } from 'react';
-import { Node } from './viewNode';
-import PropTypes from 'prop-types';
-import { onComponentBlur } from './utils';
-import { baseClassNames, clickActions, treeTypes, TreeviewProps } from './types';
+import React, { useRef } from 'react';
+import * as meta from '../../../meta-data.json';
 import { handleKeyDown } from './keyEvents';
 import { useTree } from './reducer';
-import * as meta from '../../../meta-data.json';
+import { baseClassNames, clickActions, treeTypes, TreeviewProps } from './types';
+import { onComponentBlur } from './utils';
+import { Node } from './viewNode';
 
 export const TreeView = React.forwardRef(function TreeView(
 	{
@@ -25,6 +24,7 @@ export const TreeView = React.forwardRef(function TreeView(
 		defaultDisabledIds = [],
 		clickAction,
 		onBlur,
+		size,
 		...other
 	}: TreeviewProps,
 	ref,
@@ -102,6 +102,7 @@ export const TreeView = React.forwardRef(function TreeView(
 					multiSelect={multiSelect}
 					togglableSelect={togglableSelect}
 					clickAction={clickAction || clickActions.select}
+					size={size}
 				/>
 			))}
 		</ul>
