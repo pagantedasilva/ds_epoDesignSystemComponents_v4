@@ -75,6 +75,7 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
 						defaultSizeIndex={-1}
 						onWidthChanged={width => console.log('last width is', width)}
+						onClickOutside={() => setIsOpen(!isOpen)}
 					>
 						<p>
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut

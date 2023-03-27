@@ -3,6 +3,7 @@ import { useStyletron } from 'baseui';
 import { Button } from '../Button';
 import { STYLES } from './styles';
 import { IDummyProps, TPinMode } from './types';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 
 const hasContainerSizes = (sizes: number[] | undefined) =>
   Array.isArray(sizes) && sizes.length === 3;
@@ -32,17 +33,20 @@ export const Aside: React.FC<IDummyProps> = ({
   onPinModeChanged,
   onSizeChanged,
   onWidthChanged,
+  onClickOutside,
   children,
   ...rest
 }) => {
   const [css] = useStyletron();
+  const cssVersion = 'epo-aside';
+
   const { className, ...restWithoutClassName } = rest;
   const [isExpanded, setIsExpanded] = React.useState(defaultIsExpanded);
   const [isPinned, setIsPinned] = React.useState(!pinable || initialPinState(pinMode));
   const [isSlidingInProgress, setIsSlidingInProgress] = React.useState(false);
 
-  const defaultSizeValue = Array.isArray(containerSizes) ? defaultSizeIndex > 0 && defaultSizeIndex <= containerSizes.length ? defaultSizeIndex : 0 : 0;
-  const [widthIndex, setWidthIndex] = React.useState(defaultSizeValue);
+  const defaultWidthSize = Array.isArray(containerSizes) ? defaultSizeIndex > -1 && defaultSizeIndex < containerSizes.length ? defaultSizeIndex : -1 : 0;
+  const [widthIndex, setWidthIndex] = React.useState(defaultWidthSize);
   const defaultWidths = [400, 800, 1200];
 
   const initialWidth = (initialOverlayWidth ||
@@ -128,8 +132,6 @@ export const Aside: React.FC<IDummyProps> = ({
     }
   }
 
-  const cssVersion = 'epo-aside';
-
   const renderChildrenWithProps = (children: any, props: any) =>
     React.Children.map(children, (child) => {
       if (React.isValidElement(child)) {
@@ -138,8 +140,16 @@ export const Aside: React.FC<IDummyProps> = ({
       return child;
     });
 
+  const onClickOutsideInternalHandler = () => {
+    if (!isPinned && onClickOutside && isExpanded) {
+      onClickOutside();
+    }
+  }
+
+  const { ref:refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler);
+
   return (
-    <div data-epo={cssVersion} className={css({ ...STYLES.CONTAINER })} {...restWithoutClassName}>
+    <div ref={refOnClickOutside} data-epo={cssVersion} className={css({ ...STYLES.CONTAINER })} {...restWithoutClassName}>
       <div className={
         css({
           ...STYLES.PLACEHOLDER,
@@ -148,6 +158,7 @@ export const Aside: React.FC<IDummyProps> = ({
             : (initialOverlayWidth || containerSizes && Array.isArray(containerSizes)
               ? containerSizes[widthIndex]
               : defaultWidths[widthIndex])) + 'px',
+          transform: isExpanded ? 'scale(0)' : 'scale(1)'
         }) + ` ${className || ''}	`}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
@@ -155,8 +166,8 @@ export const Aside: React.FC<IDummyProps> = ({
       </div>
       <div className={css({
         ...STYLES.OVERLAY,
-        width: (initialOverlayWidth || containerSizes[0] || defaultWidths[0]) + 'px',
-        minWidth: minimumOverlayWidth + 'px',
+        width: (isExpanded ? (initialOverlayWidth || containerSizes[0] || defaultWidths[0]) : 0) + 'px',
+        minWidth: (isExpanded ? minimumOverlayWidth : 0) + 'px',
         boxShadow: isExpanded && !isPinned ? 'var(--epods--box-shadow-forth-right)' : 'none',
         visibility: isExpanded ? 'visible' : 'hidden',
       })}
