@@ -71,8 +71,6 @@ export const PlaygroundLite = (args: any) => {
 		],
 	};
 	const data = flattenTree(folder);
-	console.log(args.size);
-
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
 	const [css] = useStyletron();
