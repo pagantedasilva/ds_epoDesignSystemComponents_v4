@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Editor } from '..';
-//import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 // import { Editor as ClassicEditor } from '../../../../../lib-epods-react-ckeditor5/dist';
-import { StandardClausesDialog } from '../../Plugins/Standard Clauses/StandardClausesDialog';
+import { StandardClausesDialog } from '../../Plugins/StandardClauses/StandardClausesDialog';
+import { Button } from 'baseui/button';
 // import { Editor as ClassicEditor } from '@epo/epods-react-ckeditor5';
 
 export default {
@@ -199,13 +199,25 @@ export const StandardClausesExample = () => {
 			],
 		},
 	];
-	const handleClose = () => {};
+
+	const [isOpen, setIsOpen] = useState(false);
+
+	const handleClose = () => {
+		setIsOpen(false);
+	};
 	const handleSave = e => {
 		console.log(e);
 	};
+
 	return (
 		<div>
-			<StandardClausesDialog standardCauses={dataSC} handleClose={handleClose} handleSave={handleSave} />
+			<Button onClick={() => setIsOpen(true)}>Open standard clauses</Button>
+			<StandardClausesDialog
+				openModal={isOpen}
+				standardCauses={dataSC}
+				handleClose={handleClose}
+				handleSave={handleSave}
+			/>
 		</div>
 	);
 };

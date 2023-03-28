@@ -47,7 +47,7 @@ export const StandardClausesContent = ({
 			return;
 		}
 
-		const sc = standardClauses.filter(item => {
+		const sc = standardCausesData.filter(item => {
 			const values = item.clauses.filter(row => {
 				return row.title.toLowerCase().includes(subStr);
 			});
@@ -115,7 +115,7 @@ export const StandardClausesContent = ({
 											} else {
 												return (
 													<Radio
-														className="py-xs"
+														className="py-xs ml-xs"
 														overrides={{
 															Root: {
 																style: {
