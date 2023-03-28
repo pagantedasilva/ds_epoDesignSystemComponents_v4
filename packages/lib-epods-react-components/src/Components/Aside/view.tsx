@@ -146,19 +146,31 @@ export const Aside: React.FC<IDummyProps> = ({
     }
   }
 
-  const { ref:refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler);
+  const { ref: refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler);
+
+  const getWidth = (index: number) => containerSizes && Array.isArray(containerSizes)
+    ? containerSizes.at(index)
+    : defaultWidths.at(index);
+
+  const getInitialWidth = () => {
+    /**
+     * User opens the overlay with no size selected (previously changed the width by sliding) and clicks pin button
+     */
+    const index = isPinned && widthIndex < 0 ? 0 : widthIndex;
+
+    if (isPinned && widthIndex < 0) {
+      return getWidth(index) + 'px';
+    }
+
+    return (!isExpanded || !isPinned ? 0 : (initialOverlayWidth || getWidth(index))) + 'px';
+  }
 
   return (
     <div ref={refOnClickOutside} data-epo={cssVersion} className={css({ ...STYLES.CONTAINER })} {...restWithoutClassName}>
       <div className={
         css({
           ...STYLES.PLACEHOLDER,
-          width: (!isExpanded || !isPinned
-            ? 0
-            : (initialOverlayWidth || containerSizes && Array.isArray(containerSizes)
-              ? containerSizes[widthIndex]
-              : defaultWidths[widthIndex])) + 'px',
-          transform: isExpanded ? 'scale(0)' : 'scale(1)'
+          width: getInitialWidth(),
         }) + ` ${className || ''}	`}
         ref={placeholderOverlayRef}
         data-epo="placeholder"
