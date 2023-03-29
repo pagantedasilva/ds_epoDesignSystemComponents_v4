@@ -16,6 +16,7 @@ export default {
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		warning: { table: { category: 'Theme and layout' } },
+		phantom: { table: { category: 'Theme and layout' } },
 		clearable: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },

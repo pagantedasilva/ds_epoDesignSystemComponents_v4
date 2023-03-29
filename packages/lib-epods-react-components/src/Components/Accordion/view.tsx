@@ -9,7 +9,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	let itemRefs: any[] = [];
 
 	const handleKeyDown = (e: any, dataKey: number) => {
-
 		if (props.disabled) {
 			return;
 		}
@@ -35,7 +34,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		const ARROW_UP = 38;
 		const ARROW_DOWN = 40;
 
-		const _children: any = children
+		const _children: any = children;
 
 		if (e.keyCode === HOME) {
 			e.preventDefault();
@@ -61,11 +60,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
-	}
-
+	};
 
 	const getItems = () => {
-
 		return React.Children.map(children, (child: any, index) => {
 			if (!child) return;
 
@@ -78,19 +75,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			const props = {
 				key,
 				ref: itemRef,
-				"data-key": index,
+				'data-key': index,
 				onKeyDown: (e: any) => handleKeyDown(e, index),
-				...child.props
+				...child.props,
 			};
 			return React.cloneElement(child, props);
 		});
-	}
+	};
 
 	let myRef = React.useRef<any>();
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<Accordion {...rest} ref={myRef} accordion={accordion} >
+			<Accordion {...rest} ref={myRef} accordion={accordion}>
 				{getItems()}
 			</Accordion>
 		</div>

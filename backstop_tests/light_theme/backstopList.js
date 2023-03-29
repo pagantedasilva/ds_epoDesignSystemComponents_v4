@@ -55,7 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'with checkboxes',
-			url: baseUrl + 'iframe.html?id=information-list-behaviours-checkboxes--checkboxesargs=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-list-behaviours-checkboxes--checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelectors: ['li[id="bui1val-1"]'],
 			postInteractionWait: 1000,

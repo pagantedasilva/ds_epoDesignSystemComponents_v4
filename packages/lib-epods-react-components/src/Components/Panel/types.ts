@@ -57,6 +57,10 @@ export interface ISharedOwnProps {
 	 */
 	hideVerticalSpacing?: boolean;
 	/**
+	 * Hide the horizontal spacing for the selected container
+	 */
+	hideHorizontalSpacing?: boolean;
+	/**
 	 * Hide the separator between the header and the body
 	 */
 	rounded?:
@@ -79,9 +83,9 @@ export interface ISharedOwnProps {
 	 */
 	chevronPlacement?: 'left' | 'right';
 	/**
-	 * Hide the separator between the header and the body
+	 * Sets the size density for the panel
 	 */
-	size?: 'mini' | 'compact' | 'default' | 'large';
+	size?: 'large' | 'default' | 'compact' | 'mini' | string | undefined;
 	/**
 	 * Set the header background color
 	 */
@@ -94,6 +98,14 @@ export interface ISharedOwnProps {
 	 * Set the header background color
 	 */
 	cardBackground?: string;
+	/**
+	 * Set a panel as the second level panel
+	 */
+	secondLevel?: boolean;
+	/**
+	 * Set a content background to transparent
+	 */
+	transparentContent?: boolean;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
