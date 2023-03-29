@@ -18,6 +18,12 @@ export const PanelOverrides = (props: IDummyProps) => {
 		};
 	});
 
+	const StyledMIcon: StyletronComponent<any> = styled(MIcon, () => {
+		return {
+			verticalAlign: 'bottom',
+		};
+	});
+
 	const uniqueIdHeader = `panel-header-${useUID()}`;
 	const uniqueIdContent = `panel-content-${useUID()}`;
 
@@ -39,7 +45,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
-				'data-subcomponent': "panel-header",
+				'data-subcomponent': 'panel-header',
 				part: `epo-panel-${meta.version}`,
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
@@ -47,14 +53,16 @@ export const PanelOverrides = (props: IDummyProps) => {
 				'aria-controls': uniqueIdContent,
 				tabIndex: props.tabIndex || 0,
 				...props['header-props'],
-
 			},
 		},
 		ToggleIcon: {
 			component: ({ $expanded }: any) => {
 				return (
 					<StyledIconOverrides>
-						<MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
+						<StyledMIcon
+							icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}
+							aria-hidden="true"
+						/>
 					</StyledIconOverrides>
 				);
 			},
@@ -71,8 +79,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 		},
 		ContentAnimationContainer: {
 			style: {
-				transitionDuration: '0ms'
-			}
-		}
+				transitionDuration: '0ms',
+			},
+		},
 	};
 };
