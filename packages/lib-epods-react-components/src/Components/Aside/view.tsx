@@ -159,7 +159,7 @@ export const Aside: React.FC<IDummyProps> = ({
     const index = isPinned && widthIndex < 0 ? 0 : widthIndex;
 
     if (isPinned && widthIndex < 0) {
-      return getWidth(index) + 'px';
+      return (initialOverlayWidth || getWidth(index)) + 'px';
     }
 
     return (!isExpanded || !isPinned ? 0 : (initialOverlayWidth || getWidth(index))) + 'px';
