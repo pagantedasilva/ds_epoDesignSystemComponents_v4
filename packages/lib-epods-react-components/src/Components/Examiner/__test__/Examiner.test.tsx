@@ -4,7 +4,7 @@ import { render, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Examiner } from '..';
 
-describe.skip('Examiner component', () => {
+describe('Examiner component', () => {
 	const ExaminerDefault = wrappedWithTheme(
 		<Examiner name="Justin Case" code='DS' data-testid="epo-examiner" letterBreak ></Examiner>
 	);
@@ -25,13 +25,7 @@ describe.skip('Examiner component', () => {
     
 	test('is rendered empty', ()=>{
         render(<Examiner data-testid="epo-examiner" ></Examiner>);
-		expect(screen.getByText('EXA')).not.toBeInTheDocument();
-    })
-
-    xtest('should have line-break style when letterBreak is true', ()=>{
-        const { container } = render(<ExaminerDefault />);        
-        console.log(container.querySelector('p')?.outerHTML)
-        expect(screen.getByText('Justin Case')).toHaveAttribute('line-break', 'anywhere')
+		expect(screen.queryByText('EXA')).not.toBeInTheDocument();
     })
 
 });
