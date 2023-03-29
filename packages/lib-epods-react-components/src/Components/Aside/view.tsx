@@ -149,8 +149,8 @@ export const Aside: React.FC<IDummyProps> = ({
   const { ref: refOnClickOutside } = useOnClickOutside(onClickOutsideInternalHandler);
 
   const getWidth = (index: number) => containerSizes && Array.isArray(containerSizes)
-    ? containerSizes.at(index)
-    : defaultWidths.at(index);
+    ? containerSizes[index]
+    : defaultWidths[index];
 
   const getInitialWidth = () => {
     /**
