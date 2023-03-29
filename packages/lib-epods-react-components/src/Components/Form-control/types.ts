@@ -18,6 +18,18 @@ export interface ISharedOwnProps {
 	 * Enables the warning text color
 	 */
 	warning?: boolean;
+	/**
+	 * Caption will show as an overlay
+	 */
+	isCaptionOverlay?: boolean;
+	/**
+	 * Caption max width
+	 */
+	overlayCaptionMaxWidth?: string;
+	/**
+	 * Caption min width
+	 */
+	overlayCaptionMinWidth?: string;
 }
 
 // External libraries props shared between smart and dummy
