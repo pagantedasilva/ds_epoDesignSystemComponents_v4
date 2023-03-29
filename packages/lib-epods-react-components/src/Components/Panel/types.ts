@@ -83,9 +83,9 @@ export interface ISharedOwnProps {
 	 */
 	chevronPlacement?: 'left' | 'right';
 	/**
-	 * Hide the separator between the header and the body
+	 * Sets the size density for the panel
 	 */
-	size?: 'mini' | 'compact' | 'default' | 'large';
+	size?: 'large' | 'default' | 'compact' | 'mini' | string | undefined;
 	/**
 	 * Set the header background color
 	 */
