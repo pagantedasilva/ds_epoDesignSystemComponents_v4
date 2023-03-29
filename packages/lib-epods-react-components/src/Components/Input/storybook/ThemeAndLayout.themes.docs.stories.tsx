@@ -1,11 +1,6 @@
-import React, { useState } from 'react';
-
+import React from 'react';
 import { Input, InputProps } from '..';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -28,7 +23,6 @@ export default {
 	},
 };
 
-
 export const Themes = (args: InputProps) => {
 	return (
 		<div className="d-flex flex-wrap">
@@ -48,7 +42,7 @@ export const Themes = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} error caption="Error Message">
+				<FormControl label={'Error'} error isCaptionOverlay caption="Error Message">
 					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>

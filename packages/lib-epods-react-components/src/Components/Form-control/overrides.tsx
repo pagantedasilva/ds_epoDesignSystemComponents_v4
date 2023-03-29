@@ -9,10 +9,17 @@ export const overrides = (props: any) => {
 				'data-epo': `epo-formcontrol-${meta.version}`,
 			},
 		},
-		Label: {
-			style: ({ $theme, $disabled, $error, $positive }: any) => {
+		ControlContainer: {
+			style: () => {
 				return {
-					...LabelBase($theme, $disabled, $error, $positive, props.size),
+					position: props.isCaptionOverlay ? 'relative' : '',
+				};
+			},
+		},
+		Label: {
+			style: ({ $disabled, $error, $positive }: any) => {
+				return {
+					...LabelBase($disabled, $error, $positive, props.size),
 					marginBottom: '5px',
 				};
 			},
@@ -21,10 +28,19 @@ export const overrides = (props: any) => {
 			},
 		},
 		Caption: {
-			style: ({ $theme, $disabled, $error, $positive }: any) => {
+			style: ({ $disabled, $error, $positive }: any) => {
 				return {
-					...CaptionBase($theme, $disabled, $error, $positive, props.size, props.warning),
-					marginTop: '5px',
+					...CaptionBase(
+						$disabled,
+						$error,
+						$positive,
+						props.size,
+						props.warning,
+						props.isCaptionOverlay,
+						props.overlayCaptionMinWidth,
+						props.overlayCaptionMaxWidth,
+					),
+					marginTop: props.isCaptionOverlay ? '0' : '5px',
 				};
 			},
 			props: {

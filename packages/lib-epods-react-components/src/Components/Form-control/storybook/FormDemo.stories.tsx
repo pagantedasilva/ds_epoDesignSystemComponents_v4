@@ -1,14 +1,14 @@
 import React from 'react';
-import { Button } from '../Button';
-import { FormControl, FormControlFieldset } from '.';
-import { Input } from '../Input';
-import { Tooltip } from '../Tooltip';
-import { Dropdown } from '../Dropdown';
-import { Datepicker } from '../Datepicker';
-import { Feedback } from '../Feedback';
-import { Checkbox } from '../Checkbox';
-import { Textarea } from '../Textarea';
-import { IDummyProps } from './types';
+import { Button } from '../../Button';
+import { FormControl, FormControlFieldset } from '..';
+import { Input } from '../../Input';
+import { Tooltip } from '../../Tooltip';
+import { Dropdown } from '../../Dropdown';
+import { Datepicker } from '../../Datepicker';
+import { Feedback } from '../../Feedback';
+import { Checkbox } from '../../Checkbox';
+import { Textarea } from '../../Textarea';
+import { IDummyProps } from '../types';
 
 export default {
 	title: 'Experimental/FormDemo',
@@ -16,8 +16,8 @@ export default {
 		size: {
 			table: { category: 'Layout and content' },
 			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
-		}
+			defaultValue: 'default',
+		},
 	},
 	parameters: {
 		layout: 'centered',
@@ -59,14 +59,14 @@ type FormData = {
 };
 type FormDataError =
 	| {
-		[key in keyof Required<FormData>]: string | false;
-	}
+			[key in keyof Required<FormData>]: string | false;
+	  }
 	| null;
 
 type FormDataTouched =
 	| {
-		[key in keyof Partial<FormData>]: boolean;
-	}
+			[key in keyof Partial<FormData>]: boolean;
+	  }
 	| null;
 function isValidEmail(email) {
 	const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -261,7 +261,11 @@ export function FormDemo(props: IDummyProps) {
 				margin: '10vh auto auto auto',
 			}}
 		>
-			<FormControl size={props.size} label={'Email'} error={(showErrors || touched.email) && errors && errors.email}>
+			<FormControl
+				size={props.size}
+				label={'Email'}
+				error={(showErrors || touched.email) && errors && errors.email}
+			>
 				<Input
 					inputRef={emailRef}
 					name="email"
@@ -300,7 +304,11 @@ export function FormDemo(props: IDummyProps) {
 					placeholder="John"
 				/>
 			</FormControl>
-			<FormControl size={props.size} label={<>Lastname</>} error={(showErrors || touched.lastname) && errors && errors.lastname}>
+			<FormControl
+				size={props.size}
+				label={<>Lastname</>}
+				error={(showErrors || touched.lastname) && errors && errors.lastname}
+			>
 				<Input
 					inputRef={lastnameRef}
 					name="lastname"
@@ -318,7 +326,11 @@ export function FormDemo(props: IDummyProps) {
 				/>
 			</FormControl>
 
-			<FormControl size={props.size} label="Country" error={(showErrors || touched.country) && errors && errors.country}>
+			<FormControl
+				size={props.size}
+				label="Country"
+				error={(showErrors || touched.country) && errors && errors.country}
+			>
 				<Dropdown
 					ref={countryRef}
 					name="country"
@@ -326,11 +338,11 @@ export function FormDemo(props: IDummyProps) {
 					value={
 						country
 							? [
-								{
-									label: country.name,
-									id: country.code,
-								},
-							]
+									{
+										label: country.name,
+										id: country.code,
+									},
+							  ]
 							: []
 					}
 					options={COUNTRIES.map(({ name, code }) => ({
@@ -375,13 +387,17 @@ export function FormDemo(props: IDummyProps) {
 				/>
 			</FormControl>
 
-			<FormControl size={props.size} label={<>Birthdate</>} error={(showErrors || touched.birthdate) && errors && errors.birthdate}>
+			<FormControl
+				size={props.size}
+				label={<>Birthdate</>}
+				error={(showErrors || touched.birthdate) && errors && errors.birthdate}
+			>
 				<Datepicker
 					ref={birthdateRef}
 					// inputRef={birthdateRef}
 					clearable
 					trapTabbing
-					value={birthdate as Date ?? null}
+					value={(birthdate as Date) ?? null}
 					onChange={({ date }) => {
 						if (!date) {
 							setBirthdate('');
@@ -481,9 +497,7 @@ export function FormDemo(props: IDummyProps) {
 					</Button>
 				</span>
 			</Tooltip>
-			{hasSubmitted ? (
-				<Feedback ref={feedbackRef} text={'User was added.'} kind="positive" />
-			) : null}
+			{hasSubmitted ? <Feedback ref={feedbackRef} text={'User was added.'} kind="positive" /> : null}
 		</form>
 	);
 }

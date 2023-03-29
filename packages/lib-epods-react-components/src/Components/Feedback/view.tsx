@@ -1,25 +1,23 @@
-import React from 'react';
-import { useStyletron } from 'baseui';
+import { mergeOverrides, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
-import { Link } from '../Link';
+import React from 'react';
+import { FeedbackError } from '../../Icons/FeedbackError';
 import { MIcon } from '../Icon';
+import { Link } from '../Link';
+import { StatefulTooltip } from '../Tooltip';
+import { overrides as customOverrides } from './overrides';
 import {
-	snackbarBaseStyles,
-	snackbarLinkStyle,
-	snackbarIconStyle,
-	snackbarBodyStyle,
-	snackbarTitleStyle,
 	fluidBodyContentStyle,
 	fluidBodyStyle,
-	staticBodyContentStyle,
+	snackbarBaseStyles,
 	snackbarBaseStylesInline,
+	snackbarBodyStyle,
+	snackbarIconStyle,
+	snackbarLinkStyle,
+	snackbarTitleStyle,
+	staticBodyContentStyle,
 } from './styles';
 import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
-import { StatefulTooltip } from '../Tooltip';
-import { mergeOverrides } from 'baseui';
-import { FeedbackError } from '../../Icons/FeedbackError';
-import { Warning } from '../../Icons/Warning';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'info', theme, phantom = false, displayTitleOnTooltip, overrides, ...rest } = props;
@@ -62,9 +60,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
-
-	!props.multiline || (props.multiline && !props.noEllipsis)
-
 
 	if (contentLength > 150 && (!props.multiline || (props.multiline && !props.noEllipsis))) {
 		textToShow = props.text.substring(0, limit) + '...';
