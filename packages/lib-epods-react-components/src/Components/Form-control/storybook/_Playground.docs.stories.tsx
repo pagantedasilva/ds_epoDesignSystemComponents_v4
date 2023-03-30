@@ -23,7 +23,7 @@ export const PlaygroundLite = ({ ...args }: FormGroupProps) => {
 	return (
 		<div style={{ width: '200px' }}>
 			<FormControl {...args}>
-				<Input />
+				<Input aria-label="Input label" />
 			</FormControl>
 		</div>
 	);
