@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
-import { Tabs, TabsProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab';
-import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React from 'react';
+import { Tabs } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Label } from '../../Typography';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Label, Paragraph } from '../../Typography';
 export default {
 	title: 'Navigation/Tabs/Patterns/Navigation',
 	component: Tabs,
@@ -23,15 +18,15 @@ export default {
 					type: 'radio',
 					options: ['fixed', 'intrinsic'],
 				},
-				defaultValue: 'intrinsic'
+				defaultValue: 'intrinsic',
 			},
 			orientation: {
 				table: { category: 'Theme and layout' },
 				control: {
 					type: 'radio',
-					options: ['horizontal', 'vertical']
+					options: ['horizontal', 'vertical'],
 				},
-				defaultValue: 'horizontal'
+				defaultValue: 'horizontal',
 			},
 			arrows: { table: { disable: true, category: 'Theme and layout' } },
 			fitTabs: { table: { category: 'Theme and layout' } },
@@ -92,40 +87,51 @@ export default {
 			</Tabs>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-
 export const Navigation = () => {
 	return (
-		<div
-			style={{ width: '400px', height: '80%', minHeight: '300px' }}
-			className="m-s border border-light rouded">
-			<Tabs headerColor fill={'fixed'}
+		<div style={{ width: '400px', height: '80%', minHeight: '300px' }} className="m-s border border-light rouded">
+			<Tabs
+				headerColor
+				fill={'fixed'}
 				items={[
 					{
-						content: <><Label>First: </Label>
-							<PlaceholderComponent /></>,
+						content: (
+							<>
+								<Label>First: </Label>
+								<PlaceholderComponent />
+							</>
+						),
 						value: '0',
 						title: 'First',
 					},
 					{
-						content: <><Label>Second: </Label>
-							<PlaceholderComponent /></>,
+						content: (
+							<>
+								<Label>Second: </Label>
+								<PlaceholderComponent />
+							</>
+						),
 						value: '1',
-						title: ('Second'),
+						title: 'Second',
 					},
 					{
-						content: <><Label>Third: </Label>
-							<PlaceholderComponent /></>,
+						content: (
+							<>
+								<Label>Third: </Label>
+								<PlaceholderComponent />
+							</>
+						),
 						value: '2',
 						title: 'Third',
 					},
-				]}>
-			</Tabs>
+				]}
+			></Tabs>
 		</div>
 	);
 };

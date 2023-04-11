@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
-import { Tabs, TabsProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React from 'react';
+import { Tabs } from '..';
 import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Paragraph } from '../../Typography';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Label, Paragraph } from '../../Typography';
 export default {
 	title: 'Navigation/Tabs/Theme and layout/Reverse',
 	component: Tabs,
@@ -23,15 +19,15 @@ export default {
 					type: 'radio',
 					options: ['fixed', 'intrinsic'],
 				},
-				defaultValue: 'intrinsic'
+				defaultValue: 'intrinsic',
 			},
 			orientation: {
 				table: { category: 'Theme and layout' },
 				control: {
 					type: 'radio',
-					options: ['horizontal', 'vertical']
+					options: ['horizontal', 'vertical'],
 				},
-				defaultValue: 'horizontal'
+				defaultValue: 'horizontal',
 			},
 			arrows: { table: { disable: true, category: 'Theme and layout' } },
 			fitTabs: { table: { category: 'Theme and layout' } },
@@ -92,31 +88,36 @@ export default {
 			</Tabs>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-
 export const Reverse = () => {
 	return (
-		<Tabs reverse
+		<Tabs
+			reverse
 			items={[
 				{
-					content: <Paragraph >Content 1</Paragraph>,
+					content: <Paragraph>Content 1</Paragraph>,
 					value: '0',
 					title: 'First',
 				},
 				{
-					content: <Paragraph >Content 2</Paragraph>,
+					content: <Paragraph>Content 2</Paragraph>,
 					value: '1',
-					title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
+					title: (
+						<>
+							Second <OpenInNew className="m-0 ml-xs" />
+						</>
+					),
 				},
 				{
 					value: '2',
 					title: 'Tab without content',
 				},
-			]} />
+			]}
+		/>
 	);
 };

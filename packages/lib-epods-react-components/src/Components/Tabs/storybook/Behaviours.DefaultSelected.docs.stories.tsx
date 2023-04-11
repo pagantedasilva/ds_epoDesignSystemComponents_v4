@@ -71,7 +71,7 @@ export default {
 				code: `export const ManageSelected = () => {
 	const [activeTab, setActiveTab] = React.useState<React.Key>(0);
 	return (
-		<Tabs activeKey={activeTab} onChange={(params) => setActiveTab(params.activeKey)}
+		<Tabs activeKey={activeTab} onTabChange={(params) => setActiveTab(params.activeKey)}
 			items={[
 				{
 					content: <div>
@@ -110,7 +110,7 @@ export const ManageSelected = () => {
 	return (
 		<Tabs
 			activeKey={activeTab}
-			onChange={params => setActiveTab(params.activeKey)}
+			onTabChange={params => setActiveTab(params.activeKey)}
 			items={[
 				{
 					content: (
