@@ -63,10 +63,14 @@ interface ISharedOwnProps {
    * Callback for sizing change event
    */
   onSizeChanged?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | React.MouseEvent<HTMLButtonElement, MouseEvent>, selectedIndex: Number) => void
-     /**
+  /**
    * Callback for overlay width change event
    */
   onWidthChanged?: (width: number) => void;
+  /**
+   * Callback for overlay width change event
+   */
+  onClickOutside?: () => void;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

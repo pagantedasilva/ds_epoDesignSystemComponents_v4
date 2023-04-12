@@ -1,26 +1,24 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
-
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '..';
-import { TreeView } from '../TreeView';
-import { Card } from '../../Card';
-import { Badge } from '../../Badge';
+import { flattenTree, LabelArrow, LabelCheckBox, LabelIcon, TreeItem } from '..';
 import { useStyletron } from '../../../Themes';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { Badge } from '../../Badge';
+import { Card } from '../../Card';
+import { TreeView } from '../TreeView';
+import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { argTypes } from './config/argTypes';
+import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
 	title: 'Navigation/Treeview',
 	component: TreeView,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -29,7 +27,8 @@ export const PlaygroundLite = (args: any) => {
 		name: '',
 		children: [
 			{
-				icon: 'folder', name: 'Fruits',
+				icon: 'folder',
+				name: 'Fruits',
 				extra: 'extra',
 				children: [
 					{ icon: 'mode_edit', name: 'Avocados', id: 'Avocados' },
@@ -40,13 +39,15 @@ export const PlaygroundLite = (args: any) => {
 				],
 			},
 			{
-				icon: 'folder', name: 'Drinks',
+				icon: 'folder',
+				name: 'Drinks',
 				children: [
 					{ icon: 'mode_edit', name: 'Apple Juice' },
 					{ icon: 'mode_edit', name: 'Chocolate' },
 					{ icon: 'mode_edit', name: 'Coffee' },
 					{
-						icon: 'folder', name: 'Tea',
+						icon: 'folder',
+						name: 'Tea',
 						children: [
 							{ icon: 'mode_edit', name: 'Black Tea' },
 							{ icon: 'mode_edit', name: 'Green Tea' },
@@ -57,7 +58,8 @@ export const PlaygroundLite = (args: any) => {
 				],
 			},
 			{
-				icon: 'folder', name: 'Vegetables',
+				icon: 'folder',
+				name: 'Vegetables',
 				children: [
 					{ icon: 'mode_edit', name: 'Beets' },
 					{ icon: 'mode_edit', name: 'Carrots' },
@@ -69,7 +71,6 @@ export const PlaygroundLite = (args: any) => {
 		],
 	};
 	const data = flattenTree(folder);
-
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
 	const [css] = useStyletron();
@@ -89,6 +90,7 @@ export const PlaygroundLite = (args: any) => {
 				}}
 			>
 				<TreeView
+					size={args.size}
 					data={data}
 					aria-label="Checkbox tree"
 					multiSelect
@@ -124,21 +126,25 @@ export const PlaygroundLite = (args: any) => {
 							>
 								<LabelContainer>
 									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} />}
-									{args.showCheckboxes && <LabelCheckBox
-										onClick={e => {
-											handleSelect(e);
-											e.stopPropagation();
-										}}
-										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
-									/>}
+									{args.showCheckboxes && (
+										<LabelCheckBox
+											onClick={e => {
+												handleSelect(e);
+												e.stopPropagation();
+											}}
+											variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
+										/>
+									)}
 									{args.showIcons && <LabelIcon icon={element.icon} />}
 									<Label>{element.name}</Label>
-									{args.showExtraInfo && <LabelActions>
-										100{' '}
-										<Badge className="ml-s" theme="green">
-											1
-										</Badge>
-									</LabelActions>}
+									{args.showExtraInfo && (
+										<LabelActions>
+											100{' '}
+											<Badge className="ml-s" theme="green">
+												1
+											</Badge>
+										</LabelActions>
+									)}
 								</LabelContainer>
 							</TreeItem>
 						);

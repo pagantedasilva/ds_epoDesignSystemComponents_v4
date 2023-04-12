@@ -10,9 +10,9 @@ export const BaseComponentStyling = (props: any) => {
 			},
 		},
 		Label: {
-			style: ({ $theme, $disabled, $error, $positive }: any) => {
+			style: ({ $disabled, $error, $positive }: any) => {
 				return {
-					...LabelBase($theme, $disabled, $error, $positive, props.size),
+					...LabelBase($disabled, $error, $positive, props.size),
 					marginBottom: '5px',
 				};
 			},
@@ -21,9 +21,18 @@ export const BaseComponentStyling = (props: any) => {
 			},
 		},
 		Caption: {
-			style: ({ $theme, $disabled, $error, $positive }: any) => {
+			style: ({ $disabled, $error, $positive }: any) => {
 				return {
-					...CaptionBase($theme, $disabled, $error, $positive, props.size, props.warning),
+					...CaptionBase(
+						$disabled,
+						$error,
+						$positive,
+						props.size,
+						props.warning,
+						props.isCaptionOverlay,
+						props.overlayCaptionMinWidth,
+						props.overlayCaptionMaxWidth,
+					),
 					marginTop: '5px',
 					backgroundColor: 'red',
 				};

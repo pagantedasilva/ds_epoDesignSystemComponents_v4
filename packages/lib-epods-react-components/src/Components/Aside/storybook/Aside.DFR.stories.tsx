@@ -70,10 +70,12 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 						containerSizes={[500, 800, 1200]}
 						closeable
 						pinable
+						minimumOverlayWidth={450}
 						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}
 						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
 						defaultSizeIndex={-1}
 						onWidthChanged={width => console.log('last width is', width)}
+					// onClickOutside={() => setIsOpen(!isOpen)}
 					>
 						<p>
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -87,7 +89,7 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 				<div className={css({ display: 'flex', flex: '1' }) + ' border border-light border-left-0 '}>
 					<div className={`p-m m-m bg border border-light rounded`}>
 						<p>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmo|<span style={{ color: 'red' }}>->>>></span>d tempor incididunt ut
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
 							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat

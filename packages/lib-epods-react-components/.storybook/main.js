@@ -93,6 +93,7 @@ module.exports = {
 		'storybook-dark-mode',
 		'storybook-addon-themes',
 		'@storybook/addon-queryparams',
+		'storybook-addon-designs',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
