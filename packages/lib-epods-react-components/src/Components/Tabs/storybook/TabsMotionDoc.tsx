@@ -20,7 +20,11 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	fill?: 'fixed' | 'intrinsic';
 	/**
-	 * Calls a onChange event
+	 * Triggers when there is a tab change
+	 */
+	onTabChange?: (params: { activeKey: React.Key }) => void;
+	/**
+	 * DEPRECATED, replaced by onTabChange
 	 */
 	onChange?: (params: { activeKey: React.Key }) => void;
 	/**

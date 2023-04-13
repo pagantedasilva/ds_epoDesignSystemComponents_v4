@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React from 'react';
 import { Tabs, TabsProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab';
 import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Paragraph } from '../../Typography';
+
 export default {
 	title: 'Drupal/Navigation/Tabs/JsonDefinitions',
 	component: Tabs,
@@ -24,15 +20,15 @@ export default {
 					type: 'radio',
 					options: ['fixed', 'intrinsic'],
 				},
-				defaultValue: 'intrinsic'
+				defaultValue: 'intrinsic',
 			},
 			orientation: {
 				table: { category: 'Theme and layout' },
 				control: {
 					type: 'radio',
-					options: ['horizontal', 'vertical']
+					options: ['horizontal', 'vertical'],
 				},
-				defaultValue: 'horizontal'
+				defaultValue: 'horizontal',
 			},
 			arrows: { table: { disable: true, category: 'Theme and layout' } },
 			fitTabs: { table: { category: 'Theme and layout' } },
@@ -96,8 +92,8 @@ export default {
 			<PlaceholderComponent />
 		</>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
@@ -116,7 +112,11 @@ export const Example = (args: TabsProps) => {
 					{
 						content: <Paragraph size={args.size}>Content 2</Paragraph>,
 						value: '1',
-						title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
+						title: (
+							<>
+								Second <OpenInNew className="m-0 ml-xs" />
+							</>
+						),
 					},
 					{
 						value: '2',
