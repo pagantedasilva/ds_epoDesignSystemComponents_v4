@@ -82,6 +82,7 @@ export const barrel = {
 		'src/Components/Timeline/index.tsx',
 		'src/Components/Aside/index.tsx',
 		'src/Components/Priority-container/index.tsx',
+		'src/Components/Timeline-v2/index.tsx',
 		// 'src/Components/Editor/index.tsx',
 
 		// OTHERS

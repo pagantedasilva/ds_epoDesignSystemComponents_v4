@@ -1,5 +1,4 @@
 import { ButtonProps } from 'baseui/button';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
 	default: 'default',
@@ -66,8 +65,7 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	/* BaseCustomProps & */
-	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>; //ISharedExternalProps
+	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>,
 
 /**
  * ---------------------------------
