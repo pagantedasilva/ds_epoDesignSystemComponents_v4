@@ -65,14 +65,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 				if (!containsNode(localRef.anchor.current, target as HTMLElement)) {
 					/**
-					 * There is no need to reset the input value 
-					 * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187 
+					 * There is no need to reset the input value
+					 * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187
 					 * */
 					localRef.props.onClose();
 				}
 			};
 
-			localRef.handleClickOutside = function (event: MouseEvent) {
+			localRef.handleClickOutside = function(event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (localRef.justSelected) {
 					localRef.justSelected = false;
@@ -115,7 +115,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one
-					is bold and the global styles for the span override this :( */}
+                    is bold and the global styles for the span override this :( */}
 					<OptionLabel>{option.label}</OptionLabel>
 					<span>{option.after}</span>
 				</div>
