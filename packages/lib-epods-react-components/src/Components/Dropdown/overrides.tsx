@@ -51,7 +51,7 @@ export const overrides = (
 				className: props.className,
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
-				"data-epo": "epo-dropdown-root"
+				'data-epo': 'epo-dropdown-root',
 			},
 		},
 		/* BORDES AND COLORS */
@@ -60,7 +60,7 @@ export const overrides = (
 				return {
 					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
 					...props.ControlContainerStyle,
-					cursor: 'pointer'
+					cursor: 'pointer',
 				};
 			},
 			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
@@ -71,8 +71,8 @@ export const overrides = (
 				return { ...inputSizesStyle(props) };
 			},
 			props: {
-				"data-epo": "epo-dropdown-single-value"
-			}
+				'data-epo': 'epo-dropdown-single-value',
+			},
 		},
 		Input: {
 			style: () => {
@@ -88,7 +88,7 @@ export const overrides = (
 				autoComplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
-				"data-epo": "epo-dropdown-input"
+				'data-epo': 'epo-dropdown-input',
 			},
 		},
 		Placeholder: {
@@ -101,8 +101,8 @@ export const overrides = (
 				};
 			},
 			props: {
-				"data-epo": "epo-dropdown-placeholder"
-			}
+				'data-epo': 'epo-dropdown-placeholder',
+			},
 		},
 		ValueContainer: {
 			style: ({ $theme }: any) => {
@@ -114,16 +114,20 @@ export const overrides = (
 				};
 			},
 			props: {
-				"data-epo": "epo-dropdown-value-container",
+				'data-epo': 'epo-dropdown-value-container',
 				onClick: (e: any) => {
+					if (e.detail === 2) {
+						e.preventDefault();
+						e.stopPropagation();
+					}
 					if (props.preset === 'multi') {
 						e.preventDefault();
 						e.stopPropagation();
 						e.target.closest('[part="epo-dropdown-30x"]').click();
 						return false;
 					}
-				}
-			}
+				},
+			},
 		},
 		/* CHEVRON */
 		SelectArrow: {
@@ -191,8 +195,8 @@ export const overrides = (
 				};
 			},
 			props: {
-				"data-epo": "epo-dropdown-icons-container"
-			}
+				'data-epo': 'epo-dropdown-icons-container',
+			},
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
@@ -201,7 +205,14 @@ export const overrides = (
 					props.size === 'large'
 						? 'var(--epods--dropdown-large-icon-size)'
 						: 'var(--epods--dropdown-default-icon-size)';
-				return <MIcon icon={icon} size={_iconSize} color={'var(--epods--color-text-primary)'} data-epo="epo-dropdown-search-icon" />;
+				return (
+					<MIcon
+						icon={icon}
+						size={_iconSize}
+						color={'var(--epods--color-text-primary)'}
+						data-epo="epo-dropdown-search-icon"
+					/>
+				);
 			},
 		},
 		/* DROPDOWN */
@@ -210,7 +221,7 @@ export const overrides = (
 			props: {
 				...props.PopoverProps,
 				mountNode: ref.current,
-				"data-epo": "epo-dropdown-popover",
+				'data-epo': 'epo-dropdown-popover',
 				overrides: {
 					Body: {
 						style: () => ({
@@ -222,18 +233,18 @@ export const overrides = (
 							part: `epo-dropdown-${meta.version}`,
 						},
 						/* component: (bodyProps: any) => {///TODO: test after v3.0
-							return (<div style={{
-								...popOverBodyStyle(),
-							}} {...{
-								...props.PopoverBodyProps,
-								'data-epo': `epo-dropdown-${meta.version}`,
-								part: `epo-dropdown-${meta.version}`,
-							}}>
-								<div>{props.beforeList}asdf asdf</div>
-								<div {...bodyProps}></div>
-								<div>{props.afterList}asdf asdf </div>
-							</div>)
-						} */
+                            return (<div style={{
+                                ...popOverBodyStyle(),
+                            }} {...{
+                                ...props.PopoverBodyProps,
+                                'data-epo': `epo-dropdown-${meta.version}`,
+                                part: `epo-dropdown-${meta.version}`,
+                            }}>
+                                <div>{props.beforeList}asdf asdf</div>
+                                <div {...bodyProps}></div>
+                                <div>{props.afterList}asdf asdf </div>
+                            </div>)
+                        } */
 					},
 				},
 			},
@@ -243,8 +254,8 @@ export const overrides = (
 				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any) };
 			},
 			props: {
-				"data-epo": "epo-dropdown-option-content"
-			}
+				'data-epo': 'epo-dropdown-option-content',
+			},
 		},
 		DropdownListItem: {
 			style: () => {
@@ -287,15 +298,15 @@ export const overrides = (
 		InputContainer: {
 			...multiSumaryDropdown(props, css),
 			// ...{ TODO: check with Marcus
-			// 	props: props.searchable
-			// 		? {}
-			// 		: {
-			// 				...getFormCustomProps(props),
-			// 				...props.InputProps,
-			// 				...HTMLAttrs.dataProps,
-			// 				// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-			// 				tabIndex: props.tabIndex || 0,
-			// 		  },
+			//  props: props.searchable
+			//      ? {}
+			//      : {
+			//              ...getFormCustomProps(props),
+			//              ...props.InputProps,
+			//              ...HTMLAttrs.dataProps,
+			//              // TODO check :: readonly: props.multi && props.searchable ? true : undefined,
+			//              tabIndex: props.tabIndex || 0,
+			//        },
 			// },
 		},
 		/* INPUT AND VALUES */
