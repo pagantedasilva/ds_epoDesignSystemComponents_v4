@@ -26,6 +26,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		overrides,
 		size = 'default',
 		arrows,
+		onChange,
+		onTabChange,
 		...rest
 	} = props;
 	const IconRight = IconContainerF({ reverse: reverse }, 'right');
@@ -103,7 +105,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			<Tabs
 				activeKey={activeKey}
 				onChange={({ activeKey }: { activeKey: React.Key }) => {
-					setActiveKey(activeKey);
+					if (onTabChange) {
+						onTabChange({ activeKey });
+					} else {
+						setActiveKey(activeKey);
+					}
 				}}
 				orientation={orientation}
 				fill={fill}

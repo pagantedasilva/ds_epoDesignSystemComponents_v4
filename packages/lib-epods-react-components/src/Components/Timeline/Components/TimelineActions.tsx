@@ -27,7 +27,7 @@ function ActionBar({
 
 	return (
 		<div className={className}>
-			{!hideMultipleViews &&
+			{!hideMultipleViews && (
 				<ButtonGroup
 					theme="toggle"
 					className="mr-m"
@@ -49,6 +49,7 @@ function ActionBar({
 						tooltip={{
 							content: 'Display list',
 							placement: 'bottom',
+							ignoreBoundary: true,
 						}}
 					></TButton>
 					<TButton
@@ -58,9 +59,11 @@ function ActionBar({
 						tooltip={{
 							content: 'Display grid',
 							placement: 'bottom',
+							ignoreBoundary: true,
 						}}
 					></TButton>
-				</ButtonGroup>}
+				</ButtonGroup>
+			)}
 
 			<ButtonGroup
 				theme="toggle"
@@ -83,6 +86,7 @@ function ActionBar({
 					tooltip={{
 						content: 'Oldest first',
 						placement: 'bottom',
+						ignoreBoundary: true,
 					}}
 				></TButton>
 				<TButton
@@ -92,6 +96,7 @@ function ActionBar({
 					tooltip={{
 						content: 'Most recent first',
 						placement: 'bottom',
+						ignoreBoundary: true,
 					}}
 				></TButton>
 			</ButtonGroup>
@@ -104,6 +109,7 @@ function ActionBar({
 				tooltip={{
 					content: 'Toggle screen',
 					placement: 'bottom',
+					ignoreBoundary: true,
 				}}
 				isSelected={isTimelineExpanded}
 				startEnhancer={isTimelineExpanded ? <Collapsed /> : <Expand />}

@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
-import { Tabs, TabsProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab';
-import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Label, Paragraph } from '../../Typography';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import React from 'react';
+import { Tabs } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { MIcon } from '../../Icon';
+import { Tab } from '../../Tab';
+
 export default {
 	title: 'Navigation/Tabs/Theme and layout/Vertical',
 	component: Tabs,
@@ -24,15 +19,15 @@ export default {
 					type: 'radio',
 					options: ['fixed', 'intrinsic'],
 				},
-				defaultValue: 'intrinsic'
+				defaultValue: 'intrinsic',
 			},
 			orientation: {
 				table: { category: 'Theme and layout' },
 				control: {
 					type: 'radio',
-					options: ['horizontal', 'vertical']
+					options: ['horizontal', 'vertical'],
 				},
-				defaultValue: 'horizontal'
+				defaultValue: 'horizontal',
 			},
 			arrows: { table: { disable: true, category: 'Theme and layout' } },
 			fitTabs: { table: { category: 'Theme and layout' } },
@@ -93,12 +88,11 @@ export default {
 			</Tabs>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
-
 
 export const Vertical = () => {
 	return (
