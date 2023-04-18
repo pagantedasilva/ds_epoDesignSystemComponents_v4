@@ -65,7 +65,6 @@ export const Item = React.memo(
       },
       ref
     ) => {
-
       const [css]: any = useStyletron();
 
       return renderItem ? (

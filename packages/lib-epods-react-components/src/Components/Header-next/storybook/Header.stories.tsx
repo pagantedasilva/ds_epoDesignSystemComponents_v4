@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { Header } from '..';
@@ -146,6 +146,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 		{ label: 'Martin Augustinovic', id: '6' },
 		{ label: 'Sara Martins', id: '7' },
 	];
+
 	const [loggedUserId, setLoggedUserId] = React.useState('1');
 	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
 		userId: '0',
@@ -183,7 +184,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
-			<div className="p-m">
+			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
 					label={
 						<>
@@ -203,7 +204,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 					></Dropdown>
 				</FormControl>
 			</div>
-		</KeyboardShortcutsProvider >
+		</KeyboardShortcutsProvider>
 	);
 };
 
