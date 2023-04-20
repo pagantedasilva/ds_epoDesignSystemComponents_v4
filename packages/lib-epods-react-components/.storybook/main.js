@@ -92,6 +92,14 @@ module.exports = {
     'storybook-addon-themes',
     '@storybook/addon-queryparams',
     'storybook-addon-designs',
+    {
+      name: '@storybook/addon-postcss',
+      options: {
+        postcssLoaderOptions: {
+          implementation: require('postcss'),
+        },
+      },
+    },
   ],
   webpackFinal: async (config, { configType }) => {
     // `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
