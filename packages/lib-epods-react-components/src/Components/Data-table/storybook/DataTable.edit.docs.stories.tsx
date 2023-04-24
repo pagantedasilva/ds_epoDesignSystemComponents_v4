@@ -6,7 +6,7 @@ import { Input } from '../../Input';
 import { Dropdown } from '../../Dropdown';
 
 export default {
-	title: 'Information/DataTable/Edit',
+	title: 'Information/DataTable',
 	component: DataTable,
 	parameters: {
 		docs: {
