@@ -17,7 +17,7 @@ export default {
 	},
 };
 
-export const CollEditing = () => {
+export const Edit = () => {
 	const [products, setProducts] = useState<any>(null);
 
 	const statuses = [
