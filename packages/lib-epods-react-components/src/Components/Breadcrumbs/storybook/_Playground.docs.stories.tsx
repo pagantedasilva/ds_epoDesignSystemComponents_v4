@@ -19,11 +19,11 @@ export default {
 };
 export const PlaygroundLite = ({
 	items = [
-		{ label: 'Home' },
-		{ label: 'Services' },
-		{ label: 'Technologies' },
-		{ label: 'Prices' },
-		{ label: 'Offers' },
+		{ label: 'Home', href: 'javascript:void(0)' },
+		{ label: 'Services', href: 'javascript:void(0)' },
+		{ label: 'Technologies', href: 'javascript:void(0)' },
+		{ label: 'Prices', href: 'javascript:void(0)' },
+		{ label: 'Offers', href: 'javascript:void(0)' },
 		{ label: 'Current' },
 	],
 	displayHomeIcon,
@@ -33,7 +33,7 @@ export const PlaygroundLite = ({
 
 	return (
 		<div className="p-s">
-			<Breadcrumbs items={newItems} {...args}></Breadcrumbs>
+			<Breadcrumbs {...args} items={newItems}></Breadcrumbs>
 		</div>
 	);
 };
