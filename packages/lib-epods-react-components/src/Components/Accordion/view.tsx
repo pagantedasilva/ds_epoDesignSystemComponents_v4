@@ -1,7 +1,6 @@
-import React from 'react';
 import { Accordion } from 'baseui/accordion';
+import React from 'react';
 import { IDummyProps } from './types';
-import { FocusManager, ArrowDirection } from '../../Lib/FocusManager';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, accordion = false, ...rest } = props;
@@ -26,8 +25,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		};
 
 		let parent = findButtonGroup(e.target, 0);
-
-		const _itemRefs = itemRefs;
 
 		const HOME = 36;
 		const END = 35;
@@ -72,13 +69,35 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			// If there is no key provided use the panel order as a default key
 			const key = child.key || String(index);
 
+			let _rounded = 'rounded-0';
+
+			if (index === 0) {
+				_rounded = rest.rounded ? rest.rounded + '-first' : _rounded;
+			}
+
+			if (index === React.Children.toArray(children).length - 1) {
+				_rounded = rest.rounded ? rest.rounded + '-last' : _rounded;
+			}
+
+			let _hideBorderBottom = false;
+
+			if (index !== React.Children.toArray(children).length - 1) {
+				_hideBorderBottom = true;
+			}
+
 			const props = {
+				...rest,
 				key,
 				ref: itemRef,
 				'data-key': index,
 				onKeyDown: (e: any) => handleKeyDown(e, index),
+				size: rest.size,
+				theme: rest.theme,
+				rounded: _rounded,
+				hideBorderBottom: _hideBorderBottom,
 				...child.props,
 			};
+			console.log(props);
 			return React.cloneElement(child, props);
 		});
 	};
