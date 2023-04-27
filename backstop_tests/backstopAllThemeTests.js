@@ -16,6 +16,7 @@ const myDarkThemeDrawer = require('./dark_theme/backstopDrawer');
 const myDarkThemeDropdown = require('./dark_theme/backstopDropdown');
 const myDarkThemeDropdownButton = require('./dark_theme/backstopDropdownButton');
 const myDarkThemeFeedback = require('./dark_theme/backstopFeedback');
+const myDarkThemeFormControl = require('./dark_theme/backstopFormControl');
 const myDarkThemeHeader = require('./dark_theme/backstopHeader');
 const myDarkThemeHeaderNext = require('./dark_theme/backstopHeadernext');
 const myDarkThemeIcon = require('./dark_theme/backstopIcon');
@@ -61,6 +62,7 @@ const myLightThemeDrawer = require('./light_theme/backstopDrawer');
 const myLightThemeDropdown = require('./light_theme/backstopDropdown');
 const myLightThemeDropdownButton = require('./light_theme/backstopDropdownButton');
 const myLightThemeFeedback = require('./light_theme/backstopFeedback');
+const myLightThemeFormControl = require('./light_theme/backstopFormControl');
 const myLightThemeHeader = require('./light_theme/backstopHeader');
 const myLightThemeHeaderNext = require('./light_theme/backstopHeadernext');
 const myLightThemeIcon = require('./light_theme/backstopIcon');
@@ -128,6 +130,7 @@ var allScenarios = [].concat(
 		myDarkThemeDropdownButton.id,
 	),
 	getLabel(myDarkThemeFeedback.onReadyScript, myDarkThemeFeedback.scenarios, myDarkThemeFeedback.id),
+	getLabel(myDarkThemeFormControl.onReadyScript, myDarkThemeFormControl.scenarios, myDarkThemeFormControl.id),
 	getLabel(myDarkThemeHeader.onReadyScript, myDarkThemeHeader.scenarios, myDarkThemeHeader.id),
 	getLabel(myDarkThemeHeaderNext.onReadyScript, myDarkThemeHeaderNext.scenarios, myDarkThemeHeaderNext.id),
 	getLabel(myDarkThemeIcon.onReadyScript, myDarkThemeIcon.scenarios, myDarkThemeIcon.id),
@@ -185,6 +188,7 @@ var allScenarios = [].concat(
 		myLightThemeDropdownButton.id,
 	),
 	getLabel(myLightThemeFeedback.onReadyScript, myLightThemeFeedback.scenarios, myLightThemeFeedback.id),
+	getLabel(myLightThemeFormControl.onReadyScript, myLightThemeFormControl.scenarios, myLightThemeFormControl.id),
 	getLabel(myLightThemeHeader.onReadyScript, myLightThemeHeader.scenarios, myLightThemeHeader.id),
 	getLabel(myLightThemeHeaderNext.onReadyScript, myLightThemeHeaderNext.scenarios, myLightThemeHeaderNext.id),
 	getLabel(myLightThemeIcon.onReadyScript, myLightThemeIcon.scenarios, myLightThemeIcon.id),

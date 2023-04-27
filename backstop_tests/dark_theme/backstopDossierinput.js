@@ -134,10 +134,8 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			// QA remove onreadyscript
 			label: 'Form Dossier Input - selected and open',
 			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
-			// onReadyScript: 'puppet/custom/dark_theme/formDossierInputSelectedAndOpen.js',
 			clickSelectors: [
 				'div[data-epo="epo-dossier-input"] > div span i',
 				'ul[role="listbox"] li:nth-child(2)',
@@ -188,7 +186,7 @@ module.exports = {
 		{
 			label: 'with custom button after clicking',
 			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
-			clickSelectors: ['#bui2__anchor'],
+			clickSelectors: ['i.icon-epo_dossier_outline'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
