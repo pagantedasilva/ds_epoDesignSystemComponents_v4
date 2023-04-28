@@ -88,7 +88,7 @@ export const View = React.memo((props: TimelineProps) => {
 						</TimelineHeader>
 					}
 				>
-					{timeline?.currentAction && (
+					{timeline.currentAction && timeline.currentAction.entryList?.length > 0 && (
 						<Panel
 							hideBorder
 							hideSeparator
@@ -138,7 +138,7 @@ export const View = React.memo((props: TimelineProps) => {
 								</TimelineHeader>
 							}
 						>
-							{timeline.currentAction?.entryList.map(entry => (
+							{timeline.currentAction.entryList.map(entry => (
 								<TimelineItem
 									{...entry}
 									key={entry.id}
