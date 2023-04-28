@@ -58,8 +58,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 		}
 
 		updateDisplayedItems(newItems);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
+	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis, props.collapsePopover]);
 
 	return (
 		<View {...rest} ref={ref}>

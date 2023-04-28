@@ -122,7 +122,6 @@ const Name = ({
 	React.useEffect(() => {
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
-			// eslint-disable-next-line react-hooks/exhaustive-deps
 			intervalID = setInterval(() => {
 				truncateText();
 			}, refreshInterval);
