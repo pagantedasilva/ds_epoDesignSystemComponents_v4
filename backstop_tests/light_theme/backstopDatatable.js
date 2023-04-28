@@ -43,7 +43,6 @@ module.exports = {
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
-		//QA delete all onreadyscripts from scenarios
 		{
 			label: 'with DataTable Info - default',
 			url: baseUrl + 'iframe.html?id=information-datatable--info&viewMode=story',
@@ -144,7 +143,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for valid year',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidYear.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Year contains']",
@@ -159,7 +157,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for valid brand',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidBrand.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Brand contains']",
@@ -174,7 +171,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for valid color',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForValidColor.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Color contains']",
@@ -189,7 +185,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for invalid year',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidYear.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Year contains']",
@@ -204,7 +199,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for invalid brand',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidBrand.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Brand contains']",
@@ -219,7 +213,6 @@ module.exports = {
 		{
 			label: 'with DataTable Filter - search for invalid color',
 			url: baseUrl + 'iframe.html?id=information-datatable--filter&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/dataTableFilterSearchForInvalidColor.js',
 			keyPressSelectors: [
 				{
 					selector: "input[placeholder='Color contains']",
@@ -234,7 +227,7 @@ module.exports = {
 		{
 			label: 'with template',
 			url: baseUrl + 'iframe.html?id=information-datatable--template&args=&viewMode=story',
-			selectors: ['#root'],
+			selectors: 'viewport',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -245,7 +238,7 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatable--responsive-columns-width-with-boundaries&args=&viewMode=story',
-			selectors: ['#root'],
+			selectors: 'viewport',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -283,9 +276,9 @@ module.exports = {
 		},
 		{
 			label: 'with DataTable Sticky Columns - resized table and hover',
+			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTableWithHover.js',
 			url: baseUrl + 'iframe.html?id=information-datatable-beharvious-columnsticky--example&viewMode=story',
 			readySelector: 'div.p-datatable',
-			onReadyScript: 'puppet/custom/light_theme/dataTableStickyColumnsResizedTableWithHover.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

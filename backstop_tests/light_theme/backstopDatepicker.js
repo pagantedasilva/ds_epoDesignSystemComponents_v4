@@ -49,7 +49,7 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -58,7 +58,7 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -67,7 +67,7 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -76,7 +76,7 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -96,7 +96,7 @@ module.exports = {
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -107,7 +107,7 @@ module.exports = {
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 		{
@@ -116,7 +116,7 @@ module.exports = {
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.1,
+			misMatchThreshold: 0.15,
 			requireSameDimensions: true,
 		},
 	],

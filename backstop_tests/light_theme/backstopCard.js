@@ -44,6 +44,14 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
+			label: 'with compact mode',
+			url: baseUrl + 'iframe.html?id=information-card--playground-lite&args=size:compact&viewMode=story',
+			selectors: ['viewport'],
+			postInteractionWait: 1000,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with expanded mode',
 			url: baseUrl + 'iframe.html?id=information-card-behaviours-expanded-2--expanded-2&args=&viewMode=story',
 			selectors: ['#root'],
