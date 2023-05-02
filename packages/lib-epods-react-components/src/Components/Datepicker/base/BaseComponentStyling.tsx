@@ -105,7 +105,7 @@ export const BaseComponentStyling = (props: any) => ({
 						$required,
 						$adjoined,
 						...args
-					}: any) => <CloseIconComponent {...args} />,
+					}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
 				},
 			},
 		},
