@@ -65,7 +65,6 @@ module.exports = {
 		{
 			label: 'after clicking close button',
 			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
-			selectors: ['#root'],
 			clickSelectors: ['[data-testid=tag-close-button]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -95,7 +94,6 @@ module.exports = {
 			label: 'with differents themes',
 			url: baseUrl + 'iframe.html?id=information-tag-theme-and-layout-themes--themes&args=&viewMode=story',
 			selectors: ['#root'],
-
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

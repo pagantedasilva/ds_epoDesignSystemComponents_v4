@@ -135,10 +135,8 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			// QA remove onreadyscript
 			label: 'Form Dossier Input - selected and open',
 			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&viewMode=story',
-			// onReadyScript: 'puppet/custom/light_theme/formDossierInputSelectedAndOpen.js',
 			clickSelectors: [
 				'div[data-epo="epo-dossier-input"] > div span i',
 				'ul[role="listbox"] li:nth-child(2)',

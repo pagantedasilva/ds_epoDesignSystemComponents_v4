@@ -47,7 +47,6 @@ module.exports = {
 			label: 'with info message',
 			url:
 				baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -58,7 +57,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:positive;args=text:Feedback+message;theme:warning;title:Success&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -69,7 +67,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:warning;title:Warning&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -80,17 +77,16 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:negative;title:Error&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{//QA correct this url
+		{
 			label: 'with phantom message',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--phantom', //overlays-feedback--playground-lite&args=;title:Warning;text:Feedback+message;phantom:true&viewMode=story
+				'iframe.html?id=overlays-feedback--playground-lite&args=title:Warning;text:Feedback+message;link:!null;phantom:true;theme:warning&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -162,10 +158,8 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			// QA remove onreadyscript
 			label: 'with tooltip',
 			url: baseUrl + 'iframe.html?id=overlays-feedback-theme-and-layout-tooltip--tooltip&args=&viewMode=story',
-			//onReadyScript: 'puppet/custom/dark_theme/feedbackTooltipHover.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 1000,
 			selectorExpansion: true,

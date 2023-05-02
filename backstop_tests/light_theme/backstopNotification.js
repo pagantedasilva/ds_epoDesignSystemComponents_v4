@@ -46,7 +46,6 @@ module.exports = {
 		{
 			label: 'with success',
 			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:positive&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -54,7 +53,6 @@ module.exports = {
 		{
 			label: 'with warning',
 			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:warning&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -62,7 +60,6 @@ module.exports = {
 		{
 			label: 'with error',
 			url: baseUrl + 'iframe.html?id=overlays-notification--playground-lite&args=theme:negative&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

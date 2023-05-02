@@ -43,7 +43,6 @@ module.exports = {
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
-		// QA remove/delete onReadyScripts
 		{
 			label: 'displays text on left',
 			url:
@@ -94,7 +93,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-tooltip-behaviours-tooltip-on-disabled-items--tooltip-on-disabled-items&args=&viewMode=story',
-			//onReadyScript: 'puppet/custom/light_theme/tooltipHoverAnchor.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 2000,
 			selectorExpansion: true,

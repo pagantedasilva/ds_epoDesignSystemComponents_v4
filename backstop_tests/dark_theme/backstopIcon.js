@@ -73,8 +73,6 @@ module.exports = {
 		{
 			label: 'with tooltip',
 			url: baseUrl + 'iframe.html?id=information-micon--with-tooltip&args=&viewMode=story',
-			// QA delete
-			//onReadyScript: 'puppet/custom/dark_theme/iconTooltipHover.js',
 			hoverSelectors: ['.icon-warning'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

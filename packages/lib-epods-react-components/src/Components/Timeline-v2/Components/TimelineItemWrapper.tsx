@@ -66,7 +66,6 @@ export const Comment: StyletronComponent<any> = styled('span', (props: any) => (
 	overflowX: props.ellipsis ? 'hidden' : 'initial',
 	textOverflow: props.ellipsis ? 'ellipsis' : 'initial',
 	whiteSpace: props.ellipsis ? 'nowrap' : 'break-spaces',
-	marginBottom: !props.ellipsis ? '14px' : '',
 }));
 
 export const EventDate: StyletronComponent<any> = styled('span', {
