@@ -28,7 +28,7 @@ export const Edit = () => {
 
 	useEffect(() => {
 		setProducts(editData);
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 	const onEditorValueChange = (props, value) => {
 		let updatedProducts = [...props.value];

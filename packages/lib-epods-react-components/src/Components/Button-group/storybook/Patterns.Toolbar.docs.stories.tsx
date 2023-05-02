@@ -11,7 +11,7 @@ import { MoreHoriz } from '../../../Icons/MoreHoriz';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { ContextMenuItem } from '../../Contextmenu-next';
 import { BasicItem } from '../../List';
-import { ToolbarMoreButton } from '../../Dropdown-button/view';
+import { ToolbarMoreButton } from '../../Toolbar/Dropdown-button/view';
 
 export default {
     title: 'Basics/ButtonGroup/Patterns/Toolbar',
@@ -43,7 +43,7 @@ const ButtonWrapperStyle = {
 const breakpoint1 = 460;
 const breakpoint2 = 370;
 
-export const Toolbar = () => {
+export const ToolbarBasicPattern = (props: {children: React.ReactNode}) => {
     const [css] = useStyletron();
     const [size, setSize] = React.useState(0);
     const [selected, setSelected] = React.useState<any>(null);
@@ -53,7 +53,6 @@ export const Toolbar = () => {
             <Container definition={[]} refreshRate={50} className="card resizable border border-light p-m"
                 onChange={(_vars: any, _size: any) => {
                     setSize(_size);
-                    console.log(size)
                 }}>
                 <div className="d-flex">
                     <div className="mr-m">
@@ -142,7 +141,7 @@ export const Toolbar = () => {
     );
 };
 
-export const Responsive = (args: ToolbarProps) => {
+export const Responsive = () => {
     const [size, setSize] = React.useState(0);
     return (
         <div>
@@ -150,8 +149,10 @@ export const Responsive = (args: ToolbarProps) => {
                 onChange={(_vars: any, _size: any) => {
                     setSize(_size);
                 }}>
-                <Toolbar {...args} className="px-m">
-                    <ButtonGroup mode={'checkbox'}
+                 <div className="d-flex">
+                    <ButtonGroup 
+                        className="mr-m"
+                        mode={'checkbox'}
                         theme="toggle">
                         <Button>One</Button>
                         <Button>Two</Button>
@@ -168,7 +169,7 @@ export const Responsive = (args: ToolbarProps) => {
                     <div className={size <= breakpoint1 ? 'd-none' : ''}>
                         <ToolbarMoreButton />
                     </div>
-                </Toolbar>
+                </div>
             </Container>
         </div>
     );
