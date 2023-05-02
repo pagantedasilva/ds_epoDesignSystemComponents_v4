@@ -94,8 +94,7 @@ export default {
 					useEffect(() => {
 						setProducts(dataCars)
 						setSelectedColumns(initialColumns)
-					}, []); // eslint-disable-line react-hooks/exhaustive-deps
-				
+					}, []); 
 				
 					const dynamicColumns = selectedColumns.map((col, i) => {
 						let _newIndex = size < 600 ? i + 2 : i + 1
@@ -234,7 +233,7 @@ export const ResizeDetector = () => {
 	useEffect(() => {
 		setProducts(dataCars)
 		setSelectedColumns(initialColumns)
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 
 	const dynamicColumns = selectedColumns.map((col, i) => {
