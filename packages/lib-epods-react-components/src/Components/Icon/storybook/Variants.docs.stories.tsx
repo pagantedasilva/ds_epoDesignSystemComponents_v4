@@ -1,9 +1,10 @@
 import React from 'react';
-import { MIcon } from '..';
+import { MIcon, DIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';
 import { Tooltip } from '../../Tooltip';
+import { Search } from '../../../Icons/Search';
 
 export default {
 	title: 'Information/MIcon',
@@ -44,11 +45,23 @@ export const AlternativeText = ({ ...args }: IIcon) => {
 export const Sizes = ({ ...args }: IIcon) => {
 	return (
 		<>
-			<MIcon {...args} title="Global menu" icon="search" size="x-small" />
-			<MIcon {...args} title="Global menu" icon="search" size="small" />
-			<MIcon {...args} title="Global menu" icon="search" size="medium" />
-			<MIcon {...args} title="Global menu" icon="search" size="large" />
-			<MIcon {...args} title="Global menu" icon="search" size="x-large" />
+			<MIcon {...args} icon="search" size="x-small" />
+			<MIcon {...args} icon="search" size="small" />
+			<MIcon {...args} icon="search" size="medium" />
+			<Search {...args} size="large" />
+			<Search {...args} size="x-large" />
+		</>
+	);
+};
+
+export const LazyIcons = ({ ...args }: IIcon) => {
+	return (
+		<>
+			<DIcon {...args} icon="search" size="x-small" path="../../../Icons/" />
+			<DIcon {...args} icon="search" size="small" path="../../../Icons/" />
+			<DIcon {...args} icon="search" size="medium" path="../../../Icons/" />
+			<DIcon {...args} icon="search" size="large" path="../../../Icons/" />
+			<DIcon {...args} icon="search" size="x-large" path="../../../Icons/" />
 		</>
 	);
 };

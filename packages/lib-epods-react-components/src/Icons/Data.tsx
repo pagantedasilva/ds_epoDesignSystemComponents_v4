@@ -18,7 +18,6 @@ import { Wifi } from './Wifi'
 import { Widgets } from './Widgets'
 import { WheelchairPickup } from './WheelchairPickup'
 import { WheelchairAccessibility } from './WheelchairAccessibility'
-import { SpecialCharacters } from './SpecialCharacters'
 import { Whatshot } from './Whatshot'
 import { WeightLifter } from './WeightLifter'
 import { Weekend } from './Weekend'
@@ -205,6 +204,7 @@ import { StackedBarChartHorizontal } from './StackedBarChartHorizontal'
 import { SportsBasketball } from './SportsBasketball'
 import { Spellcheck } from './Spellcheck'
 import { Speed } from './Speed'
+import { SpecialCharacters } from './SpecialCharacters'
 import { SpeakerPhone } from './SpeakerPhone'
 import { SpeakerNotesOff } from './SpeakerNotesOff'
 import { SpeakerNotes } from './SpeakerNotes'
@@ -241,6 +241,14 @@ import { SignalCellularConnectedNoInternetDBar } from './SignalCellularConnected
 import { SignalCellularDBar } from './SignalCellularDBar'
 import { SignOut } from './SignOut'
 import { SignIn } from './SignIn'
+import { SidebarResultsDocuments } from './SidebarResultsDocuments'
+import { SidebarResults } from './SidebarResults'
+import { SidebarDrawersDocuments } from './SidebarDrawersDocuments'
+import { SidebarDrawers } from './SidebarDrawers'
+import { SidebarDocuments } from './SidebarDocuments'
+import { SidebarApplicationDrawers } from './SidebarApplicationDrawers'
+import { SidebarApplicationDocuments } from './SidebarApplicationDocuments'
+import { SidebarApplication } from './SidebarApplication'
 import { Shuffle } from './Shuffle'
 import { ShowChart } from './ShowChart'
 import { ShowAnnotations } from './ShowAnnotations'
@@ -295,6 +303,7 @@ import { School } from './School'
 import { Scheme } from './Scheme'
 import { Schedule } from './Schedule'
 import { Scanner } from './Scanner'
+import { SaveZoom } from './SaveZoom'
 import { Save } from './Save'
 import { Satellite } from './Satellite'
 import { SamplingPool } from './SamplingPool'
@@ -315,6 +324,7 @@ import { Restore } from './Restore'
 import { RestaurantMenu } from './RestaurantMenu'
 import { Restaurant } from './Restaurant'
 import { RestartAlt } from './RestartAlt'
+import { ResourcesSupport } from './ResourcesSupport'
 import { ResizeBottomRight } from './ResizeBottomRight'
 import { Reset } from './Reset'
 import { ResearchA } from './ResearchA'
@@ -776,6 +786,7 @@ import { Fullscreen } from './Fullscreen'
 import { FrenchLanguage } from './FrenchLanguage'
 import { FreeDrawing } from './FreeDrawing'
 import { FreeBreakfast } from './FreeBreakfast'
+import { Foundations } from './Foundations'
 import { ForwardE } from './ForwardE'
 import { ForwardCO } from './ForwardCO'
 import { ForwardAO } from './ForwardAO'
@@ -955,6 +966,7 @@ import { DonutLarge } from './DonutLarge'
 import { DoneAll } from './DoneAll'
 import { Done } from './Done'
 import { Domain } from './Domain'
+import { DocxDoc } from './DocxDoc'
 import { DocumentScannOutline } from './DocumentScannOutline'
 import { DocumentScann } from './DocumentScann'
 import { DockRight } from './DockRight'
@@ -1052,6 +1064,7 @@ import { ContactMail } from './ContactMail'
 import { ConnectWithoutContact } from './ConnectWithoutContact'
 import { ConfirmationNumber } from './ConfirmationNumber'
 import { Computer } from './Computer'
+import { ComponentsPatterns } from './ComponentsPatterns'
 import { CompareArrows } from './CompareArrows'
 import { Compare } from './Compare'
 import { Commute } from './Commute'
@@ -1269,6 +1282,7 @@ import { Android } from './Android'
 import { Analyse } from './Analyse'
 import { Alphabetical } from './Alphabetical'
 import { AllOut } from './AllOut'
+import { AllInclusiveBox } from './AllInclusiveBox'
 import { AllInclusive } from './AllInclusive'
 import { AlertRhombus } from './AlertRhombus'
 import { Album } from './Album'
@@ -1294,6 +1308,7 @@ import { AddedMatterCheck } from './AddedMatterCheck'
 import { AddTray } from './AddTray'
 import { AddToQueue } from './AddToQueue'
 import { AddToPhotos } from './AddToPhotos'
+import { AddToDrawer } from './AddToDrawer'
 import { AddStickyNote } from './AddStickyNote'
 import { AddShoppingCart } from './AddShoppingCart'
 import { AddMarker } from './AddMarker'
@@ -1503,7 +1518,6 @@ export const data = [
 { data: { title: 'Tab', text: 'Tab', tag: <Tab />, description: 'import { Tab } from "@epo/epods-react-components/lib/Icons/Tab"', }, },
 { data: { title: 'SystemUpdateAlt', text: 'SystemUpdateAlt', tag: <SystemUpdateAlt />, description: 'import { SystemUpdateAlt } from "@epo/epods-react-components/lib/Icons/SystemUpdateAlt"', }, },
 { data: { title: 'SystemUpdate', text: 'SystemUpdate', tag: <SystemUpdate />, description: 'import { SystemUpdate } from "@epo/epods-react-components/lib/Icons/SystemUpdate"', }, },
-{ data: { title: 'SpecialCharacters', text: 'SpecialCharacters', tag: <SpecialCharacters />, description: 'import { SpecialCharacters } from "@epo/epods-react-components/lib/Icons/SpecialCharacters"', }, },
 { data: { title: 'SyncProblem', text: 'SyncProblem', tag: <SyncProblem />, description: 'import { SyncProblem } from "@epo/epods-react-components/lib/Icons/SyncProblem"', }, },
 { data: { title: 'SyncDisabled', text: 'SyncDisabled', tag: <SyncDisabled />, description: 'import { SyncDisabled } from "@epo/epods-react-components/lib/Icons/SyncDisabled"', }, },
 { data: { title: 'Sync', text: 'Sync', tag: <Sync />, description: 'import { Sync } from "@epo/epods-react-components/lib/Icons/Sync"', }, },
@@ -1551,6 +1565,7 @@ export const data = [
 { data: { title: 'SportsBasketball', text: 'SportsBasketball', tag: <SportsBasketball />, description: 'import { SportsBasketball } from "@epo/epods-react-components/lib/Icons/SportsBasketball"', }, },
 { data: { title: 'Spellcheck', text: 'Spellcheck', tag: <Spellcheck />, description: 'import { Spellcheck } from "@epo/epods-react-components/lib/Icons/Spellcheck"', }, },
 { data: { title: 'Speed', text: 'Speed', tag: <Speed />, description: 'import { Speed } from "@epo/epods-react-components/lib/Icons/Speed"', }, },
+{ data: { title: 'SpecialCharacters', text: 'SpecialCharacters', tag: <SpecialCharacters />, description: 'import { SpecialCharacters } from "@epo/epods-react-components/lib/Icons/SpecialCharacters"', }, },
 { data: { title: 'SpeakerPhone', text: 'SpeakerPhone', tag: <SpeakerPhone />, description: 'import { SpeakerPhone } from "@epo/epods-react-components/lib/Icons/SpeakerPhone"', }, },
 { data: { title: 'SpeakerNotesOff', text: 'SpeakerNotesOff', tag: <SpeakerNotesOff />, description: 'import { SpeakerNotesOff } from "@epo/epods-react-components/lib/Icons/SpeakerNotesOff"', }, },
 { data: { title: 'SpeakerNotes', text: 'SpeakerNotes', tag: <SpeakerNotes />, description: 'import { SpeakerNotes } from "@epo/epods-react-components/lib/Icons/SpeakerNotes"', }, },
@@ -1587,6 +1602,14 @@ export const data = [
 { data: { title: 'SignalCellularDBar', text: 'SignalCellularDBar', tag: <SignalCellularDBar />, description: 'import { SignalCellularDBar } from "@epo/epods-react-components/lib/Icons/SignalCellularDBar"', }, },
 { data: { title: 'SignOut', text: 'SignOut', tag: <SignOut />, description: 'import { SignOut } from "@epo/epods-react-components/lib/Icons/SignOut"', }, },
 { data: { title: 'SignIn', text: 'SignIn', tag: <SignIn />, description: 'import { SignIn } from "@epo/epods-react-components/lib/Icons/SignIn"', }, },
+{ data: { title: 'SidebarResultsDocuments', text: 'SidebarResultsDocuments', tag: <SidebarResultsDocuments />, description: 'import { SidebarResultsDocuments } from "@epo/epods-react-components/lib/Icons/SidebarResultsDocuments"', }, },
+{ data: { title: 'SidebarResults', text: 'SidebarResults', tag: <SidebarResults />, description: 'import { SidebarResults } from "@epo/epods-react-components/lib/Icons/SidebarResults"', }, },
+{ data: { title: 'SidebarDrawersDocuments', text: 'SidebarDrawersDocuments', tag: <SidebarDrawersDocuments />, description: 'import { SidebarDrawersDocuments } from "@epo/epods-react-components/lib/Icons/SidebarDrawersDocuments"', }, },
+{ data: { title: 'SidebarDrawers', text: 'SidebarDrawers', tag: <SidebarDrawers />, description: 'import { SidebarDrawers } from "@epo/epods-react-components/lib/Icons/SidebarDrawers"', }, },
+{ data: { title: 'SidebarDocuments', text: 'SidebarDocuments', tag: <SidebarDocuments />, description: 'import { SidebarDocuments } from "@epo/epods-react-components/lib/Icons/SidebarDocuments"', }, },
+{ data: { title: 'SidebarApplicationDrawers', text: 'SidebarApplicationDrawers', tag: <SidebarApplicationDrawers />, description: 'import { SidebarApplicationDrawers } from "@epo/epods-react-components/lib/Icons/SidebarApplicationDrawers"', }, },
+{ data: { title: 'SidebarApplicationDocuments', text: 'SidebarApplicationDocuments', tag: <SidebarApplicationDocuments />, description: 'import { SidebarApplicationDocuments } from "@epo/epods-react-components/lib/Icons/SidebarApplicationDocuments"', }, },
+{ data: { title: 'SidebarApplication', text: 'SidebarApplication', tag: <SidebarApplication />, description: 'import { SidebarApplication } from "@epo/epods-react-components/lib/Icons/SidebarApplication"', }, },
 { data: { title: 'Shuffle', text: 'Shuffle', tag: <Shuffle />, description: 'import { Shuffle } from "@epo/epods-react-components/lib/Icons/Shuffle"', }, },
 { data: { title: 'ShowChart', text: 'ShowChart', tag: <ShowChart />, description: 'import { ShowChart } from "@epo/epods-react-components/lib/Icons/ShowChart"', }, },
 { data: { title: 'ShowAnnotations', text: 'ShowAnnotations', tag: <ShowAnnotations />, description: 'import { ShowAnnotations } from "@epo/epods-react-components/lib/Icons/ShowAnnotations"', }, },
@@ -1641,6 +1664,7 @@ export const data = [
 { data: { title: 'Scheme', text: 'Scheme', tag: <Scheme />, description: 'import { Scheme } from "@epo/epods-react-components/lib/Icons/Scheme"', }, },
 { data: { title: 'Schedule', text: 'Schedule', tag: <Schedule />, description: 'import { Schedule } from "@epo/epods-react-components/lib/Icons/Schedule"', }, },
 { data: { title: 'Scanner', text: 'Scanner', tag: <Scanner />, description: 'import { Scanner } from "@epo/epods-react-components/lib/Icons/Scanner"', }, },
+{ data: { title: 'SaveZoom', text: 'SaveZoom', tag: <SaveZoom />, description: 'import { SaveZoom } from "@epo/epods-react-components/lib/Icons/SaveZoom"', }, },
 { data: { title: 'Save', text: 'Save', tag: <Save />, description: 'import { Save } from "@epo/epods-react-components/lib/Icons/Save"', }, },
 { data: { title: 'Satellite', text: 'Satellite', tag: <Satellite />, description: 'import { Satellite } from "@epo/epods-react-components/lib/Icons/Satellite"', }, },
 { data: { title: 'SamplingPool', text: 'SamplingPool', tag: <SamplingPool />, description: 'import { SamplingPool } from "@epo/epods-react-components/lib/Icons/SamplingPool"', }, },
@@ -1661,6 +1685,7 @@ export const data = [
 { data: { title: 'RestaurantMenu', text: 'RestaurantMenu', tag: <RestaurantMenu />, description: 'import { RestaurantMenu } from "@epo/epods-react-components/lib/Icons/RestaurantMenu"', }, },
 { data: { title: 'Restaurant', text: 'Restaurant', tag: <Restaurant />, description: 'import { Restaurant } from "@epo/epods-react-components/lib/Icons/Restaurant"', }, },
 { data: { title: 'RestartAlt', text: 'RestartAlt', tag: <RestartAlt />, description: 'import { RestartAlt } from "@epo/epods-react-components/lib/Icons/RestartAlt"', }, },
+{ data: { title: 'ResourcesSupport', text: 'ResourcesSupport', tag: <ResourcesSupport />, description: 'import { ResourcesSupport } from "@epo/epods-react-components/lib/Icons/ResourcesSupport"', }, },
 { data: { title: 'ResizeBottomRight', text: 'ResizeBottomRight', tag: <ResizeBottomRight />, description: 'import { ResizeBottomRight } from "@epo/epods-react-components/lib/Icons/ResizeBottomRight"', }, },
 { data: { title: 'Reset', text: 'Reset', tag: <Reset />, description: 'import { Reset } from "@epo/epods-react-components/lib/Icons/Reset"', }, },
 { data: { title: 'ResearchA', text: 'ResearchA', tag: <ResearchA />, description: 'import { ResearchA } from "@epo/epods-react-components/lib/Icons/ResearchA"', }, },
@@ -2122,6 +2147,7 @@ export const data = [
 { data: { title: 'FrenchLanguage', text: 'FrenchLanguage', tag: <FrenchLanguage />, description: 'import { FrenchLanguage } from "@epo/epods-react-components/lib/Icons/FrenchLanguage"', }, },
 { data: { title: 'FreeDrawing', text: 'FreeDrawing', tag: <FreeDrawing />, description: 'import { FreeDrawing } from "@epo/epods-react-components/lib/Icons/FreeDrawing"', }, },
 { data: { title: 'FreeBreakfast', text: 'FreeBreakfast', tag: <FreeBreakfast />, description: 'import { FreeBreakfast } from "@epo/epods-react-components/lib/Icons/FreeBreakfast"', }, },
+{ data: { title: 'Foundations', text: 'Foundations', tag: <Foundations />, description: 'import { Foundations } from "@epo/epods-react-components/lib/Icons/Foundations"', }, },
 { data: { title: 'ForwardE', text: 'ForwardE', tag: <ForwardE />, description: 'import { ForwardE } from "@epo/epods-react-components/lib/Icons/ForwardE"', }, },
 { data: { title: 'ForwardCO', text: 'ForwardCO', tag: <ForwardCO />, description: 'import { ForwardCO } from "@epo/epods-react-components/lib/Icons/ForwardCO"', }, },
 { data: { title: 'ForwardAO', text: 'ForwardAO', tag: <ForwardAO />, description: 'import { ForwardAO } from "@epo/epods-react-components/lib/Icons/ForwardAO"', }, },
@@ -2301,6 +2327,7 @@ export const data = [
 { data: { title: 'DoneAll', text: 'DoneAll', tag: <DoneAll />, description: 'import { DoneAll } from "@epo/epods-react-components/lib/Icons/DoneAll"', }, },
 { data: { title: 'Done', text: 'Done', tag: <Done />, description: 'import { Done } from "@epo/epods-react-components/lib/Icons/Done"', }, },
 { data: { title: 'Domain', text: 'Domain', tag: <Domain />, description: 'import { Domain } from "@epo/epods-react-components/lib/Icons/Domain"', }, },
+{ data: { title: 'DocxDoc', text: 'DocxDoc', tag: <DocxDoc />, description: 'import { DocxDoc } from "@epo/epods-react-components/lib/Icons/DocxDoc"', }, },
 { data: { title: 'DocumentScannOutline', text: 'DocumentScannOutline', tag: <DocumentScannOutline />, description: 'import { DocumentScannOutline } from "@epo/epods-react-components/lib/Icons/DocumentScannOutline"', }, },
 { data: { title: 'DocumentScann', text: 'DocumentScann', tag: <DocumentScann />, description: 'import { DocumentScann } from "@epo/epods-react-components/lib/Icons/DocumentScann"', }, },
 { data: { title: 'DockRight', text: 'DockRight', tag: <DockRight />, description: 'import { DockRight } from "@epo/epods-react-components/lib/Icons/DockRight"', }, },
@@ -2398,6 +2425,7 @@ export const data = [
 { data: { title: 'ConnectWithoutContact', text: 'ConnectWithoutContact', tag: <ConnectWithoutContact />, description: 'import { ConnectWithoutContact } from "@epo/epods-react-components/lib/Icons/ConnectWithoutContact"', }, },
 { data: { title: 'ConfirmationNumber', text: 'ConfirmationNumber', tag: <ConfirmationNumber />, description: 'import { ConfirmationNumber } from "@epo/epods-react-components/lib/Icons/ConfirmationNumber"', }, },
 { data: { title: 'Computer', text: 'Computer', tag: <Computer />, description: 'import { Computer } from "@epo/epods-react-components/lib/Icons/Computer"', }, },
+{ data: { title: 'ComponentsPatterns', text: 'ComponentsPatterns', tag: <ComponentsPatterns />, description: 'import { ComponentsPatterns } from "@epo/epods-react-components/lib/Icons/ComponentsPatterns"', }, },
 { data: { title: 'CompareArrows', text: 'CompareArrows', tag: <CompareArrows />, description: 'import { CompareArrows } from "@epo/epods-react-components/lib/Icons/CompareArrows"', }, },
 { data: { title: 'Compare', text: 'Compare', tag: <Compare />, description: 'import { Compare } from "@epo/epods-react-components/lib/Icons/Compare"', }, },
 { data: { title: 'Commute', text: 'Commute', tag: <Commute />, description: 'import { Commute } from "@epo/epods-react-components/lib/Icons/Commute"', }, },
@@ -2615,6 +2643,7 @@ export const data = [
 { data: { title: 'Analyse', text: 'Analyse', tag: <Analyse />, description: 'import { Analyse } from "@epo/epods-react-components/lib/Icons/Analyse"', }, },
 { data: { title: 'Alphabetical', text: 'Alphabetical', tag: <Alphabetical />, description: 'import { Alphabetical } from "@epo/epods-react-components/lib/Icons/Alphabetical"', }, },
 { data: { title: 'AllOut', text: 'AllOut', tag: <AllOut />, description: 'import { AllOut } from "@epo/epods-react-components/lib/Icons/AllOut"', }, },
+{ data: { title: 'AllInclusiveBox', text: 'AllInclusiveBox', tag: <AllInclusiveBox />, description: 'import { AllInclusiveBox } from "@epo/epods-react-components/lib/Icons/AllInclusiveBox"', }, },
 { data: { title: 'AllInclusive', text: 'AllInclusive', tag: <AllInclusive />, description: 'import { AllInclusive } from "@epo/epods-react-components/lib/Icons/AllInclusive"', }, },
 { data: { title: 'AlertRhombus', text: 'AlertRhombus', tag: <AlertRhombus />, description: 'import { AlertRhombus } from "@epo/epods-react-components/lib/Icons/AlertRhombus"', }, },
 { data: { title: 'Album', text: 'Album', tag: <Album />, description: 'import { Album } from "@epo/epods-react-components/lib/Icons/Album"', }, },
@@ -2640,6 +2669,7 @@ export const data = [
 { data: { title: 'AddTray', text: 'AddTray', tag: <AddTray />, description: 'import { AddTray } from "@epo/epods-react-components/lib/Icons/AddTray"', }, },
 { data: { title: 'AddToQueue', text: 'AddToQueue', tag: <AddToQueue />, description: 'import { AddToQueue } from "@epo/epods-react-components/lib/Icons/AddToQueue"', }, },
 { data: { title: 'AddToPhotos', text: 'AddToPhotos', tag: <AddToPhotos />, description: 'import { AddToPhotos } from "@epo/epods-react-components/lib/Icons/AddToPhotos"', }, },
+{ data: { title: 'AddToDrawer', text: 'AddToDrawer', tag: <AddToDrawer />, description: 'import { AddToDrawer } from "@epo/epods-react-components/lib/Icons/AddToDrawer"', }, },
 { data: { title: 'AddStickyNote', text: 'AddStickyNote', tag: <AddStickyNote />, description: 'import { AddStickyNote } from "@epo/epods-react-components/lib/Icons/AddStickyNote"', }, },
 { data: { title: 'AddShoppingCart', text: 'AddShoppingCart', tag: <AddShoppingCart />, description: 'import { AddShoppingCart } from "@epo/epods-react-components/lib/Icons/AddShoppingCart"', }, },
 { data: { title: 'AddMarker', text: 'AddMarker', tag: <AddMarker />, description: 'import { AddMarker } from "@epo/epods-react-components/lib/Icons/AddMarker"', }, },
