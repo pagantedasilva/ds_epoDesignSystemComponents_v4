@@ -1,9 +1,7 @@
 import React from 'react';
-import { FormControl } from '../../Form-control';
 import { Calendar, CalendarProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Contributions } from '../../../Icons/Contributions';
@@ -74,7 +72,8 @@ export const PlaygroundLite = ({ ...args }: CalendarProps) => {
 					})}
 					onClick={() => {
 						console.log("propsDay :: ", propsDayLayout.$date);
-					}} isSelected={isToday(propsDayLayout.$date)}>
+					}} 
+					isSelected={isToday(propsDayLayout.$date)}>
 					<Contributions size="large" />
 				</Button></div>}
 			{_teleworkData[buildYear(propsDayLayout.$date)]?.vacation
@@ -128,13 +127,11 @@ export const PlaygroundLite = ({ ...args }: CalendarProps) => {
 				}
 				trapTabbing
 				value={value}
-				onDayClick={({ date, event }: any) => {
-					console.log(date)
+				onDayClick={({ date }: any) => {
+					console.log(`${date} was clicked`);
 				}}
-
-				onChange={({ date }) => {
-					setValue(Array.isArray(date) ? date : [date]);
-					console.log('changed');
+				onChange={({ date } : {date: any}) => {
+					setValue(date);
 				}}
 			/>
 		</div>
@@ -252,13 +249,12 @@ export const PlaygroundLite2 = ({ ...args }: CalendarProps) => {
 				}
 				trapTabbing
 				value={value}
-				onDayClick={({ date, event }: any) => {
-					console.log(date)
+				onDayClick={({ date }: any) => {
+					console.log(`${date} was clicked`);
 				}}
 
 				onChange={({ date }) => {
-					setValue(Array.isArray(date) ? date : [date]);
-					console.log('changed');
+					setValue(date)
 				}}
 			/>
 		</div>
