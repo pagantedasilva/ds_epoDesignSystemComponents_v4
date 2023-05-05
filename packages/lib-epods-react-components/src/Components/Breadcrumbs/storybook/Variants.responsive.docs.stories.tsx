@@ -1,7 +1,7 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { Breadcrumbs, BreadcrumbsResponsive } from '..';
+import { Breadcrumbs, BreadcrumbsProps } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
@@ -9,7 +9,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'Experimental/Breadcrumbs Responsive Demo',
+	title: 'Navigation/Breadcrumbs/Variants/Breadcrumbs Responsive',
 	component: Breadcrumbs,
 	argTypes: {
 		collapse: { table: { category: 'Options' }, defaultValue: true },
@@ -45,19 +45,23 @@ export default {
 	},
 };
 
-export const BreadcrumbsResponsiveDemo = () => {
-
-	const values: IItems[] = [
-		{ home: true, href: 'javascript:void(0)' },
+export const BreadcrumbsResponsive = () => ({
+	items = [
+		{ label: 'Home', href: 'javascript:void(0)' },
 		{ label: 'Services', href: 'javascript:void(0)' },
-		{ label: 'Platforms', href: 'javascript:void(0)' },
 		{ label: 'Technologies', href: 'javascript:void(0)' },
-		{ label: 'Whats so hard to add an aria-label?', href: 'javascript:void(0)' },
-	];
+		{ label: 'Prices', href: 'javascript:void(0)' },
+		{ label: 'Offers', href: 'javascript:void(0)' },
+		{ label: 'Current' },
+	],
+	displayHomeIcon,
+	...args
+}: BreadcrumbsProps & { displayHomeIcon?: boolean }) => {
+	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
 
 	return (
 		<div className="p-s">
-			<BreadcrumbsResponsive items={values} collapse uncollapsedItems={2} />
+			<Breadcrumbs collapsePopover collapse items={newItems}></Breadcrumbs>
 		</div>
 	);
 };

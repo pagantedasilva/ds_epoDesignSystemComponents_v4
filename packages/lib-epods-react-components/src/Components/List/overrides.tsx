@@ -72,7 +72,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 					{enhancer}
 					<div
 						data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
-						style={(typeof item.label === 'string')
+						style={(typeof item.label === 'string' && !item.noEllipsis)
 							? {
 								textOverflow: 'ellipsis',
 								overflow: 'hidden',
