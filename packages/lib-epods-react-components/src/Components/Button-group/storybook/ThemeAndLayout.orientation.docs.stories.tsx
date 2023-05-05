@@ -29,59 +29,34 @@ export default {
 		}
 	};
 	return (
-		<div className="p-s">
-			<FormControl label="Square:">
+	<div className="p-s">
 				<ButtonGroup
-					mode={"checkbox"}
-					shape="square"
-					onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-					selected={selected}
-				>
-					<Button>Button</Button>
-					<Button iconBefore="mode_edit">Button</Button>
-					<Button iconAfter="mode_edit">Button</Button>
-					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
-				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Round:">
-				<ButtonGroup
-					mode={"checkbox"}
-					shape="round"
-					onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-					selected={selected}
-				>
-					<Button>Button</Button>
-					<Button iconBefore="mode_edit">Button</Button>
-					<Button iconAfter="mode_edit">Button</Button>
-					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
-				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Pill:">
-				<ButtonGroup
-					mode={"checkbox"}
-					shape="pill"
-					onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-					selected={selected}
-				>
-					<Button aria-hidden="true" iconBefore='apps'></Button>
-					<Button aria-hidden="true" iconBefore="pin"></Button>
-					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
-					<Button aria-hidden="true" iconBefore="tune"></Button>
-				</ButtonGroup>
-			</FormControl>
-			<FormControl label="Individual buttons:">
-				<ButtonGroup
-					aria-label="edit"
+					theme="toggle"
 					mode={"checkbox"}
 					onClick={(_event: any, index: any) => onClickHandle(_event, index)}
 					selected={selected}
+					orientation="vertical"
+					size="mini"
 				>
-					<Button>Button</Button>
-					<Button iconBefore="mode_edit" shape="last">Button</Button>
-					<Button iconAfter="mode_edit" shape="first">Button</Button>
-					<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+					<Button aria-hidden="true" iconBefore='apps' className="force-square-width-based"></Button>
+					<Button aria-hidden="true" iconBefore="pin" className="force-square-width-based"></Button>
+					<Button aria-hidden="true" iconBefore="mode_edit" className="force-square-width-based"></Button>
+					<DropdownButton
+						buttonClassName="force-square-width-based"
+						buttongroupShape="last"
+						onItemSelect={(item: any) => console.log('\$\{item\} is selected in the dropdown')}
+						popoverPlacement="rightTop"
+						iconChevron="keyboard_arrow_right"
+						items={[
+							{ label: 'Item One', icon: 'create' },
+							{ label: 'Item Two', icon: 'search' },
+							{ label: 'Item Three', icon: 'home' },
+							{ label: 'Item Four', icon: 'create' },
+						]}
+					>						
+					</DropdownButton>
+					<Button aria-hidden="true" iconBefore="tune" className="force-square-width-based"></Button>
 				</ButtonGroup>
-			</FormControl>
 		</div>
 	);
 };`
@@ -93,7 +68,6 @@ export default {
 
 export const Orientation = () => {
 	const [selected, setSelected] = React.useState<any>([0]);
-	const [css]: any = useStyletron();
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		if (index >= -1) {
@@ -120,7 +94,7 @@ export const Orientation = () => {
 					<DropdownButton
 						buttonClassName="force-square-width-based"
 						buttongroupShape="last"
-						onItemSelect={(item: any) => console.log('selected item', item)}
+						onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
 						popoverPlacement="rightTop"
 						iconChevron="keyboard_arrow_right"
 						items={[

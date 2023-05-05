@@ -4,7 +4,7 @@ import { Button } from '../../../Button';
 import { StatefulTooltip } from '../../../Tooltip';
 import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
 import { ButtonGroup, ButtonGroupProps as BGProps } from '../..';
-import { useFocusManager } from '@react-aria/focus';
+import { useFocusManager } from '../../../../Lib/FocusManager';
 import { Textarea } from '../../../Textarea';
 import { useStyletron } from '../../../../Themes';
 import { IDummyProps } from '../../types';
@@ -367,7 +367,7 @@ export const Dropdown = (args: BGProps) => {
 				<DropdownButton
 					className={css({ marginLeft: '1px' })}
 					buttongroupShape="last"
-					onItemSelect={(item: any) => console.log('selected item', item)}
+					onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
 					items={[
 						{ label: 'Item One', icon: 'create' },
 						{ label: 'Item Two', icon: 'search' },
