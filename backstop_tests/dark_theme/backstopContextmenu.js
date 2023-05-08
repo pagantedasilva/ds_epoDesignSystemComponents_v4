@@ -55,6 +55,7 @@ module.exports = {
 			label: 'with base container - right click',
 			url: baseUrl + 'iframe.html?id=overlays-contextmenu--playground&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/contextMenuBaseContainerRightClick.js',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

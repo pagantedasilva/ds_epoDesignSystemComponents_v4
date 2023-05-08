@@ -47,7 +47,7 @@ export const CaptionBase = (
 		? 'var(--epods--color-signal-success-text)'
 		: warning
 		? 'var(--epods--color-signal-warning-text)'
-		: 'var(--epods--color-text-rprimary) ';
+		: 'var(--epods--color-text-primary) ';
 	const _size = size ? size : isOverlay ? 'large' : 'default';
 	const fontDef = {
 		fontSize: isOverlay
@@ -65,8 +65,9 @@ export const CaptionBase = (
 				paddingRight: 'var(--epods--space-inset-s)',
 				paddingBottom: 'var(--epods--space-inset-s2)',
 				paddingLeft: 'var(--epods--space-inset-s)',
-				zIndex: 'var(--epods--zindex-overlay)',
+				zIndex: 'var(--epods--zindex-dropdown)',
 				border: '1px solid var(--epods--color-bluegrey-100)',
+				backgroundColor: 'var(--epods--color-bg)',
 				display: 'block',
 				position: 'absolute',
 				width: 'max-content',

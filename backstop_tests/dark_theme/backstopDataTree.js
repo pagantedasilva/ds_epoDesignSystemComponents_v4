@@ -45,10 +45,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with reorderable columns',
-			url:
-				baseUrl +
+			url: baseUrl +
 				'iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
@@ -63,7 +61,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatree--templating&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			clickSelectors: [
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
@@ -78,7 +75,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatree--paginator&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.icon-navigate_next'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -90,7 +86,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatree--sort&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['th:nth-child(2) > span.p-sortable-column-icon'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -101,7 +96,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatree--filter&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.p-treetable-toggler'],
 			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
 			postInteractionWait: 1000,
@@ -114,7 +108,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=information-datatree--column-group&args=&viewMode=story',
-			selectors: ['.p-treetable.p-component'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

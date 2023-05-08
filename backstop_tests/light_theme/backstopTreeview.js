@@ -44,6 +44,16 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
 	scenarios: [
 		{
+			label: 'with compact size',
+			url: baseUrl + 'iframe.html?id=navigation-treeview--playground-lite&args=size:compact&viewMode=story',
+			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
+			selectors: ['viewport'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'opens twice basic menu',
 			url: baseUrl + 'iframe.html?id=navigation-treeview-theme-and-layout-basic--basic&args=&viewMode=story',
 			selectors: ['#root'],

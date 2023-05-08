@@ -43,14 +43,12 @@ module.exports = {
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
-		// QA remove/delete onReadyScripts
 		{
 			label: 'displays text on left',
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-tooltip--playground-lite&args=placement:left;position:left&viewMode=story',
 			selectors: ['#root'],
-			// onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -61,7 +59,6 @@ module.exports = {
 			label: 'displays text on right',
 			url: baseUrl + 'iframe.html?id=overlays-tooltip--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
-			//onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -73,8 +70,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-tooltip--playground-lite&args=placement:top;position:top&viewMode=story',
-			// delay: 5000,
-			// onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 5000,
 			selectorExpansion: true,
@@ -86,7 +81,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-tooltip--playground-lite&args=placement:bottom;position:bottom&viewMode=story',
-			//onReadyScript: 'puppet/custom/dark_theme/tooltipHoverText.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 5000,
 			selectorExpansion: true,
@@ -98,7 +92,6 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=overlays-tooltip-behaviours-tooltip-on-disabled-items--tooltip-on-disabled-items&args=&viewMode=story',
-			//onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 2000,
 			selectorExpansion: true,
@@ -108,7 +101,6 @@ module.exports = {
 		{
 			label: 'displays text with anchor',
 			url: baseUrl + 'iframe.html?id=overlays-tooltip-patterns-define-anchor--define-anchor&args=&viewMode=story',
-			//onReadyScript: 'puppet/custom/dark_theme/tooltipHoverAnchor.js',
 			hoverSelector: '#bui1__anchor',
 			postInteractionWait: 2000,
 			selectorExpansion: true,

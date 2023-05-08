@@ -128,6 +128,7 @@ module.exports = {
 			label: 'with multi-select-search mode after applying tags',
 			url: baseUrl + 'iframe.html?id=forms-dropdown-variants--multi-search&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/dropdownMultiselectCustomTag.js',
+			readySelector: 'ul',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

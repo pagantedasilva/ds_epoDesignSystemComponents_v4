@@ -244,6 +244,7 @@ describe('Header-next component', () => {
 		const frenchLang = screen.getByText('français');
 		expect(frenchLang).toBeInTheDocument();
 		userEvent.click(frenchLang);
+		expect(mockClickLangSelector).toHaveBeenCalled();
 		expect(frenchLang).not.toBeInTheDocument();
 		expect(screen.getByText('Fr')).toBeInTheDocument();
 		userEvent.click(langSwitcher);
