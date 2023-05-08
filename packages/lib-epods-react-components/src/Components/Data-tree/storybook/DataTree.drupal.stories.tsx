@@ -932,7 +932,9 @@ export const Bmcd = () => {
 	};
 
 	const countColumnBody = (node: BMCDParent) => {
-		let template: ReactNode;
+		// By default we have " - " when we don't know what COUNT of the element
+
+		let template: ReactNode = node?.children ? '' : '-';
 
 		const canBeAssociated = !node?.children && canRollBeAssociated(node.data.role as string);
 		// Check for role can never be associated to a case
