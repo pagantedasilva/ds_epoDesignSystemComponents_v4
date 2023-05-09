@@ -27,5 +27,5 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
         cache-dependency-path: "packages/lib-epods-react-components/package-lock.json"
-    - run: npm run install
+    - run: npm install
     # - run: npm run build-prod
