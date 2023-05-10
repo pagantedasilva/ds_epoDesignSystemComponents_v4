@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { BaseCustomProps, colourPalette } from '../../Utilities/types/SharedProps';
+import { colourPalette } from '../../Utilities/types/SharedProps';
 
 export interface IBadgeColors {
 	green: 'green';
@@ -46,6 +46,11 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	 * Sizes of the badge
 	 */
 	size?: TSize;
+	/**
+	 * Defines if the badge is a "dot/notification" badge
+	 * or a classic badge (with label)
+	 */
+	isDot?: boolean;
 	borderStyle?: 'solid' | 'dashed' | 'dotted';
 	borderColor?: colourPalette | string;
 	borderWidth?: string;
