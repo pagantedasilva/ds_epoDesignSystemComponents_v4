@@ -1,9 +1,9 @@
 build:
   dir: .
   buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
-docker:
-  - imageName: 2.249.3.3.node14.35
-    dir: .
+# docker:
+#   - imageName: 2.249.3.3.node14.35
+#     dir: .
 # helm:
 #   - dir: helm/exam-mfe-ui-new
 # integrationTests:
