@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { colourPalette } from '../../Utilities/types/SharedProps';
+import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 export interface IBadgeColors {
 	green: 'green';
@@ -47,10 +48,15 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	 */
 	size?: TSize;
 	/**
-	 * Defines if the badge is a "dot/notification" badge
+	 * Defines if the badge is a "notification" badge
 	 * or a classic badge (with label)
 	 */
-	isDot?: boolean;
+	isNotification?: boolean;
+	/**
+	 * Direction where the tooltip of a "notification" badge
+	 * will be shown
+	 */
+	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	borderStyle?: 'solid' | 'dashed' | 'dotted';
 	borderColor?: colourPalette | string;
 	borderWidth?: string;

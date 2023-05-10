@@ -2,7 +2,7 @@ import { useStyletron } from 'baseui';
 import React from 'react';
 import * as meta from '../../meta-data.json';
 import { Tooltip } from '../Tooltip';
-import { BadgeStyles, DotBadgeStyles } from './styles';
+import { BadgeStyles, NotificationBadgeStyles } from './styles';
 import { IBadgeProps } from './types';
 
 export const View = (props: IBadgeProps & { rootref: any }) => {
@@ -22,14 +22,16 @@ export const View = (props: IBadgeProps & { rootref: any }) => {
 	);
 };
 
-export const DotBadge = (props: IBadgeProps & { rootref: any }) => {
-	const { rootref, className, size = 'default' } = props;
+export const NotificationBadge = (props: IBadgeProps & { rootref: any }) => {
+	const { rootref, className, size = 'default', tooltipPlacement = 'auto' } = props;
 	const [css] = useStyletron();
 
-	const classNames = className ? css(DotBadgeStyles(size)) + ' ' + className : css(DotBadgeStyles(size));
+	const classNames = className
+		? css(NotificationBadgeStyles(size)) + ' ' + className
+		: css(NotificationBadgeStyles(size));
 
 	return (
-		<Tooltip content={props.children} placement="top">
+		<Tooltip content={props.children} placement={tooltipPlacement}>
 			<span data-epo={`epo-dot-badge-${meta.version}`} ref={rootref} className={classNames}></span>
 		</Tooltip>
 	);

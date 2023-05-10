@@ -55,7 +55,7 @@ export const Themes = () => {
 	);
 };
 
-export const DotBadge = () => {
+export const NotificationBadge = () => {
 	return (
 		<>
 			<div
@@ -63,7 +63,7 @@ export const DotBadge = () => {
 				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
 			>
 				Large
-				<Badge isDot size="large" className="ml-s">
+				<Badge isNotification size="large" className="ml-s">
 					Tooltip example text
 				</Badge>
 			</div>
@@ -72,7 +72,7 @@ export const DotBadge = () => {
 				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
 			>
 				Default
-				<Badge isDot className="ml-s">
+				<Badge isNotification className="ml-s">
 					Tooltip example text
 				</Badge>
 			</div>
@@ -81,7 +81,7 @@ export const DotBadge = () => {
 				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
 			>
 				Compact
-				<Badge isDot size="compact" className="ml-s">
+				<Badge isNotification size="compact" className="ml-s">
 					Tooltip example text
 				</Badge>
 			</div>
@@ -90,7 +90,7 @@ export const DotBadge = () => {
 				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
 			>
 				Mini
-				<Badge isDot size="mini" className="ml-s">
+				<Badge isNotification size="mini" className="ml-s">
 					Tooltip example text
 				</Badge>
 			</div>
