@@ -7,12 +7,44 @@ export interface UserData {
 	highlightedProjects: string[];
 }
 
-// Dummy and Smart shared props
-export interface ISharedOwnProps {
+export type LanguageItemType = {
+	label: string,
+	classname: string,
+	iconBefore: string,
+	ariaLabel: string,
+	shortLanguage: string
+}
+
+export type ActiveDrawerType = {
+	keyboardShortcuts: boolean,
+	settings: boolean,
+	help: boolean,
+	userProfile: boolean,
+	globalNavigation: boolean,
+}
+
+export type LeftContainerHeaderType = {
+	/**
+	 * Defines if the hamburger menu should be shown
+	 */
+	hamburgerMenu?: boolean,
 	/**
 	 * Defines if the corporate EPO logo should be shown
 	 */
-	epoLogo?: boolean;
+	epoLogo?: boolean,
+	/**
+	 * Defines the Neutral Logo as ReactNode
+	 */
+	neutralLogo?: ReactNode,
+	/**
+	 * Defines the brand name as string
+	 */
+	productName?: string,
+	/**
+	 * Defines the left side of the brand area (e.g. navigation)
+	 */
+	leftLayout?: ReactNode;
+	size: number;
 	/**
 	 * Defines logo source path
 	 */
@@ -22,37 +54,20 @@ export interface ISharedOwnProps {
 	 */
 	epoLogoTargetUrl?: string;
 	/**
-	 * Defines the onClick event for EPO logo
-	 */
-	onClickEpoLogo?: (event: MouseEvent) => void;
-	/**
-	 * Defines the Neutral Logo as ReactNode
-	 */
-	neutralLogo?: ReactNode;
-	/**
-	 * Defines the brand name as string
-	 */
-	productName?: string;
-	/**
-	 * Defines the onClick event for the product name
-	 */
-	onClickProductName?: (event: MouseEvent) => void;
-	/**
-	 * Defines if the hamburger menu should be shown
-	 */
-	hamburgerMenu?: boolean;
-	/**
 	 * Defines the onClick event for EPO the hamburger menu
 	 */
 	onHamburgerMenu?: (event: MouseEvent) => void;
 	/**
-	 * Defines the left side of the brand area (e.g. navigation)
+	 * Defines the onClick event for EPO logo
 	 */
-	leftLayout?: ReactNode;
+	onClickEpoLogo?: (event: MouseEvent) => void;
 	/**
-	 * Defines the right side of the utilities (e.g. search, action bar, alerts, user profile)
+	 * Defines the onClick event for the product name
 	 */
-	rightLayout?: ReactNode;
+	onClickProductName?: (event: MouseEvent) => void;
+}
+
+export type RightContainerHeaderType = {
 	/**
 	 * Defines if the search should be shown
 	 */
@@ -61,6 +76,10 @@ export interface ISharedOwnProps {
 	 * Defines onKeyDown event for search
 	 */
 	onSearchType?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+	/**
+	 * Defines an array of Utilities
+	 */
+	customUtilities?: Utility[];
 	/**
 	 * Defines if the search button should be shown
 	 */
@@ -142,10 +161,6 @@ export interface ISharedOwnProps {
 	 */
 	onClickGlobalNavigation?: (event: MouseEvent) => void;
 	/**
-	 * Defines an array of Utilities
-	 */
-	customUtilities?: Utility[];
-	/**
 	 * Defines if the username for the avatar
 	 */
 	username?: string;
@@ -153,6 +168,14 @@ export interface ISharedOwnProps {
 	 * Defines event for avatar click
 	 */
 	onClickAvatar?: (event: MouseEvent) => void;
+	/**
+	 * Defines the right side of the utilities (e.g. search, action bar, alerts, user profile)
+	 */
+	rightLayout?: ReactNode;
+}
+
+// Dummy and Smart shared props
+export interface IRestOwnProps {
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
@@ -170,6 +193,8 @@ export interface ISharedOwnProps {
 	 */
 	loggedInUser?: UserData;
 }
+
+export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType & IRestOwnProps;
 
 /**
  * ---------------------------------

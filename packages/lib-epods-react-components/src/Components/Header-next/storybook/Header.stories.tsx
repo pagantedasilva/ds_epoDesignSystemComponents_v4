@@ -2,7 +2,6 @@ import React from 'react';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { Header } from '..';
-import { Button } from '../../Button';
 import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
