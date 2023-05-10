@@ -12,6 +12,7 @@ import LanguageSelector from './components/LanguageSelector';
 import TooltipButton from './components/TooltipButton';
 import SearchBar from './components/SearchBar';
 import LeftContainer from './components/LeftContainer';
+import RightContainer from './components/RightContainer';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -165,7 +166,7 @@ export const View = (props: IDummyProps) => {
 		globalNavigation: false,
 	};
 
-	const [activeKeyDrawer, setActiveKeyDrawer] = useState<ActiveDrawerType>(defaultConfig);
+	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
 	const [activeKey, setActiveKey] = useState('create');
 
 	const [event, setEvent] = useState(null);
@@ -216,7 +217,35 @@ export const View = (props: IDummyProps) => {
 					epoLogoTargetUrl={epoLogoTargetUrl}
 					onClickProductName={onClickProductName} />
 				{/* todo-a11y: check if aria-label is required when tooltip is available */}
-				<HeaderSubContainerRight>
+				<RightContainer
+					rightLayout={rightLayout}
+					search={search}
+					onSearchType={onSearchType}
+					customUtilities={customUtilities}
+					searchButton={searchButton}
+					onClickSearchButton={onClickSearchButton}
+					connectivityStatus={connectivityStatus}
+					onClickConnectivityStatus={onClickConnectivityStatus}
+					languageSelector={languageSelector}
+					onClickLanguageSelector={onClickLanguageSelector}
+					voiceCommand={voiceCommand}
+					onClickVoiceCommand={onClickVoiceCommand}
+					themeSwitch={themeSwitch}
+					onThemeSwitch={onThemeSwitch}
+					secondWindow={secondWindow}
+					onClickSecondWindow={onClickSecondWindow}
+					keyboardShortcut={keyboardShortcut}
+					onClickKeyboardShortcut={onClickKeyboardShortcut}
+					settings={settings}
+					onClickSettings={onClickSettings}
+					help={help}
+					onClickHelp={onClickHelp}
+					globalNavigation={globalNavigation}
+					onClickGlobalNavigation={onClickGlobalNavigation}
+					username={username}
+					onClickAvatar={onClickAvatar}
+					setActiveKeyDrawer={setActiveKeyDrawer} />
+				{/* <HeaderSubContainerRight>
 					{rightLayout}
 					{search && <SearchBar onSearchType={onSearchType} />}
 					{customUtilities &&
@@ -328,7 +357,7 @@ export const View = (props: IDummyProps) => {
 						/>
 					)}
 					{username && <AvatarComponent username={username} onClickAvatar={onClickAvatar} />}
-				</HeaderSubContainerRight>
+				</HeaderSubContainerRight> */}
 			</HeaderContainer>
 			{/* todo-a11y: dynamic labeling for <aside> via h2 */}
 			<DrawerContainer

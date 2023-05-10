@@ -28,7 +28,7 @@ const HeaderSubContainerRight = ({ className, ...props }: any) => {
 };
 
 type ActiveKeyDrawerType = {
-    setActiveKeyDrawer: (arg: ActiveDrawerType) => void;
+    setActiveKeyDrawer: (arg: any) => void;
 }
 
 function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
@@ -66,7 +66,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 
     const handleKeyboardShortcutsClick = () => {
         setActiveKey('keyboardShortcuts');
-        setActiveKeyDrawer(((state: ActiveDrawerType) => ({ ...state, keyboardShortcuts: true }));
+        setActiveKeyDrawer(state => {
+            return { ...state, keyboardShortcuts: true }
+        });
     };
 
     const handleSettingsClick = () => {
