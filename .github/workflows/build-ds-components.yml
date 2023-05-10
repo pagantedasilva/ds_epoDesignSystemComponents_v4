@@ -1,30 +1,85 @@
-# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
-
-name: Node.js CI
+name: Pipeline
 
 on:
-  push:
-    branches: [ "develop" ]
+  push: { }
+  workflow_dispatch:
   pull_request:
-    branches: [ "develop" ]
+    types: [ opened, reopened, synchronize ]
 
 jobs:
   build:
-
-    runs-on: [ self-hosted ]
-
-    strategy:
-      matrix:
-        node-version: [14.x, 16.x, 18.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+    # The type of runner that the job will run on. Should always be self-hosted
+    runs-on: [self-hosted, default]
+    env:
+      buildTool: npm
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Setup Node
       uses: actions/setup-node@v3
       with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-    - run: npm run install-all
-    - run: npm run lib-react-ui:build-prod
+        node-version: '14'
+
+    - uses: actions/checkout@v3
+      with:
+        # fetch the entire repo. Otherwise, "git info" fails
+        fetch-depth: 0
+
+    # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+    - name: Private EPO actions checkout
+      uses: actions/checkout@v3
+      with:
+        repository: platform/gh-actions
+        ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+        path: ./.github/epo
+
+    - name: Cleanup gh-actions files
+      shell: bash
+      run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
+
+    - name: Prepare environment variables
+      uses: ./.github/epo/actions/prepare-env-vars
+      id: setup
+      with:
+        build-tool: ${{env.buildTool}}
+        strict-sem-ver: false
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Build
+      uses: ./.github/epo/composite/build
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm i npx && git stash && npm run install-all"
+          keepMavenVersion: false
+        build-tool: ${{env.buildTool}}
+
+#     - name: Static Analysis
+#       id: static-analysis
+#       uses: ./.github/epo/composite/static-analysis
+#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
+#       with:
+#         build-tool: ${{env.buildTool}}
+#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
+        
+#     - name: Publish package
+#       uses: ./.github/epo/actions/release-npm
+#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
+#       with:
+#         branches: |
+#           release: master
+#           candidate: develop
+#         build-dir: .
+#         release-dir: ./dist
+
+    #optional. Send notification to a slack channel, if the workflow run failed
+#     - uses: 8398a7/action-slack@v3.15.1
+#       name: Notify
+#       if: ${{ steps.setup.outputs.pr-running != 'true' && failure() }}
+#       with:
+#         github_base_url: https://git.epo.org
+#         status: ${{ job.status }}
+#         fields: repo,message,author,eventName,ref,workflow,pullRequest
+#         author_name: GitHub Workflow
+#       env:
+#         SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
