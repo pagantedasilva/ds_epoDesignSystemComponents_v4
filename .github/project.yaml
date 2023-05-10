@@ -1,0 +1,70 @@
+build:
+  dir: .
+  buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+docker:
+  - imageName: 2.249.3.3.node14.35
+    dir: .
+# helm:
+#   - dir: helm/exam-mfe-ui-new
+# integrationTests:
+#   junit: integration-tests/junit.xml
+#   dir: integration-tests
+#   testCmds: npm install && npm run test:ci
+#   s3:
+#     bucket: exam-mfe-ui-tests
+#     destDir: '{{ env.GITHUB_RUN_ID }}'
+#     sourceDir: integration-tests/test-report
+#     indexFile: index.html
+# staticAnalysis:
+#   enabled:
+#   - develop
+#   - onPullRequest
+#   - onRelease
+#   failOnSonarQube: true
+#   projectKey: exam-mfe-ui-new
+#   projectName: PEP - Exam Process MFE UI
+# deployments:
+#   namespace: process-engine-platform
+#   dynamic:
+#     clusterName: endurance
+#     helmParameters: --set image.tag={{env.PROJECT_VERSION}} --set springProfilesActive=test
+#   managed:
+#     gitRepo: https://git.epo.org/pwb/kd-aewf-process-engine-platform.git
+#     modify:
+#       exam-mfe-ui-new: |
+#         source:
+#           targetRevision: '{{github.context.sha}}'
+#         helmValues:
+#           image:
+#             tag: {{env.PROJECT_VERSION}}
+#           application:
+#             version: {{env.PROJECT_VERSION}}
+#     branches:
+#       develop:
+#         - clusterName: endurance
+#           instance: test
+#           targetRevision: '{{env.GIT_COMMIT}}'
+#           helmParameters:
+#             - image.tag={{env.PROJECT_VERSION}}
+#         - clusterName: endurance
+#           instance: intg
+#           targetRevision: '{{env.GIT_COMMIT}}'
+#           helmParameters:
+#             - image.tag={{env.PROJECT_VERSION}}
+#         - clusterName: endurance
+#           instance: osa
+#           targetRevision: '{{env.GIT_COMMIT}}'
+#           helmParameters:
+#             - image.tag={{env.PROJECT_VERSION}}
+#       master:
+#         - clusterName: batavia
+#           instance: prod
+#           targetRevision: '{{env.GIT_COMMIT}}'
+#           helmParameters:
+#             - image.tag={{env.PROJECT_VERSION}}
+#         - clusterName: endurance
+#           instance: osa
+#           targetRevision: '{{env.GIT_COMMIT}}'
+#           helmParameters:
+#             - image.tag={{env.PROJECT_VERSION}}
+# # Carefully check the yaml for correctness and consistency with original Jenkinsfile!!!
