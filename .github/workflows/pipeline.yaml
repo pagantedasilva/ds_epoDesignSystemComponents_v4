@@ -58,13 +58,13 @@ jobs:
           keepMavenVersion: false
         build-tool: ${{env.buildTool}}
 
-#     - name: Static Analysis
-#       id: static-analysis
-#       uses: ./.github/epo/composite/static-analysis
-#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
-#       with:
-#         build-tool: ${{env.buildTool}}
-#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
+    - name: Static Analysis
+      id: static-analysis
+      uses: ./.github/epo/composite/static-analysis
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      with:
+        build-tool: ${{env.buildTool}}
+        static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "design-system-library", "failOnSonarQube: false"}'
         
 #     - name: Publish package
 #       uses: ./.github/epo/actions/release-npm
