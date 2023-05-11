@@ -69,7 +69,16 @@ jobs:
           dir: "."
           buildCmds: "npm i npx && git stash && npm run install-all"
         build-tool: ${{env.buildTool}}
-        
+    
+    - name: Bump up DS version
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish == 'true' }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch"
+        build-tool: ${{env.buildTool}}
+      
     - name: Publish
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish == 'true' }}
