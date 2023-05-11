@@ -13,8 +13,7 @@ on:
         default: '14'
       publish:
         required: true
-        default: false
-        type: boolean
+        default: 'false'
         description: 'Publish in Nexus repository'
   pull_request:
     types: [ opened, reopened, synchronize ]
@@ -72,7 +71,7 @@ jobs:
     
     - name: Bump up DS version
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish == true }}
+      if: ${{ inputs.publish == 'true' }}
       with:
         build-config: |
           dir: "."
@@ -87,14 +86,6 @@ jobs:
           dir: "."
           buildCmds: "npm run lerna-publish"
         build-tool: ${{env.buildTool}}
-
-    - name: Static Analysis
-      id: static-analysis
-      uses: ./.github/epo/composite/static-analysis
-      if: ${{ steps.setup.outputs.pr-running != 'true' }}
-      with:
-        build-tool: ${{env.buildTool}}
-        static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "design-system-library", "failOnSonarQube: false"}'
 
 #     - name: Static Analysis
 #       id: static-analysis
