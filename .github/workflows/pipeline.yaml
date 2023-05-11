@@ -14,6 +14,7 @@ on:
       publish:
         required: true
         default: 'false'
+        type: boolean
         description: 'Publish in Nexus repository'
   pull_request:
     types: [ opened, reopened, synchronize ]
@@ -80,7 +81,7 @@ jobs:
       
     - name: Publish
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish == true }}
+      if: ${{ inputs.publish == 'true' }}
       with:
         build-config: |
           dir: "."
