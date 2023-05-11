@@ -15,7 +15,7 @@ on:
         required: true
         default: 'false'
         type: boolean
-        description: 'Publish in Nexus repository
+        description: 'Publish in Nexus repository'
   pull_request:
     types: [ opened, reopened, synchronize ]
 
