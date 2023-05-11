@@ -13,7 +13,7 @@ on:
         default: '14'
       publish:
         required: true
-        default: 'false'
+        default: false
         type: boolean
         description: 'Publish in Nexus repository'
   pull_request:
@@ -72,7 +72,7 @@ jobs:
     
     - name: Bump up DS version
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish == 'true' }}
+      if: ${{ inputs.publish == true }}
       with:
         build-config: |
           dir: "."
@@ -81,7 +81,7 @@ jobs:
       
     - name: Publish
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish == 'true' }}
+      if: ${{ inputs.publish == true }}
       with:
         build-config: |
           dir: "."
