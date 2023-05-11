@@ -44,7 +44,7 @@ export type LeftContainerHeaderType = {
 	 * Defines the left side of the brand area (e.g. navigation)
 	 */
 	leftLayout?: ReactNode;
-	size: number;
+	size?: number;
 	/**
 	 * Defines logo source path
 	 */

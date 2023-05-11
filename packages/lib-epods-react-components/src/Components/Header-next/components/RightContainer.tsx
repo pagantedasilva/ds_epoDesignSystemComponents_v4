@@ -73,17 +73,17 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 
     const handleSettingsClick = () => {
         setActiveKey('settings');
-        // setActiveKeyDrawer(state => ({ ...state, settings: true }));
+        setActiveKeyDrawer(state => ({ ...state, settings: true }));
     };
 
     const handleHelpClick = () => {
         setActiveKey('help');
-        // setActiveKeyDrawer(state => ({ ...state, help: true }));
+        setActiveKeyDrawer(state => ({ ...state, help: true }));
     };
 
     const handleGlobalNavigationClick = () => {
         setActiveKey('globalNavigation');
-        // setActiveKeyDrawer(state => ({ ...state, globalNavigation: true }));
+        setActiveKeyDrawer(state => ({ ...state, globalNavigation: true }));
     };
 
     const switchTheme = (event: any) => {
