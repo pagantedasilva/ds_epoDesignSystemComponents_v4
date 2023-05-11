@@ -1,8 +1,16 @@
-name: Pipeline
+name: Deployment Pipeline
+
+env:
+  NODE_VERSION: '14'
 
 on:
   push: { }
   workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '14'
   pull_request:
     types: [ opened, reopened, synchronize ]
 
@@ -21,7 +29,7 @@ jobs:
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
-        node-version: 14
+        node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
     - uses: actions/checkout@v3
       with:
@@ -65,6 +73,14 @@ jobs:
       with:
         build-tool: ${{env.buildTool}}
         static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "design-system-library", "failOnSonarQube: false"}'
+
+#     - name: Static Analysis
+#       id: static-analysis
+#       uses: ./.github/epo/composite/static-analysis
+#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
+#       with:
+#         build-tool: ${{env.buildTool}}
+#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
         
 #     - name: Publish package
 #       uses: ./.github/epo/actions/release-npm
