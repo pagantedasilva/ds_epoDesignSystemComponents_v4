@@ -30,11 +30,6 @@ jobs:
 #       matrix:
 #         node-version: [14.x, 16.x, 18.x]
 
-    steps:
-    - name: Setup Node
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ inputs.node_version || env.NODE_VERSION }}
-        
+    steps:        
     - name: Test params
       run: echo  'node is ${{ inputs.node_version }} and ... ${{ inputs.publish }}
