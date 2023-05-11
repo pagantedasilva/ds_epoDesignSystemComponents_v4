@@ -11,6 +11,10 @@ on:
         description: 'Node version'
         required: true
         default: '14'
+      publish:
+        description: 'Publish the DS library to nexus'
+        required: true
+        default: 'false'
   pull_request:
     types: [ opened, reopened, synchronize ]
 
@@ -62,8 +66,16 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
-          keepMavenVersion: false
+          buildCmds: "npm i npx && git stash && npm run install-all"
+        build-tool: ${{env.buildTool}}
+        
+    - name: Publish
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish == 'true' }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
