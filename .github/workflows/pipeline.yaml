@@ -33,3 +33,15 @@ jobs:
     steps:        
     - name: Test params
       run: echo  node is ${{ inputs.node_version }} and ... ${{ inputs.publish }} 1st {{ inputs.publish == 'true' }} and 2 {{ inputs.publish == true }}
+    
+    - name: Publish True 1
+      if: ${{ inputs.publish }}
+      run: echo no comparison
+
+    - name: Publish True 2
+      if: ${{ inputs.publish == true }}
+      run: echo no comparison
+
+    - name: Publish True 3
+      if: ${{ inputs.publish == 'true' }}
+      run: echo no comparison
