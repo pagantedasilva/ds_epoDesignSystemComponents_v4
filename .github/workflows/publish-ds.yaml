@@ -1,5 +1,8 @@
 name: Deployment Pipeline
 
+env:
+  node_version: '14'
+
 on:
   push: { }
   workflow_dispatch:
@@ -26,7 +29,7 @@ jobs:
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
-        node-version: ${{ inputs.node_version }}
+        node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
     - uses: actions/checkout@v3
       with:
