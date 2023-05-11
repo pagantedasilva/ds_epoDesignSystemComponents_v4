@@ -32,4 +32,4 @@ jobs:
 
     steps:        
     - name: Test params
-      run: echo  'node is ${{ inputs.node_version }} and ... ${{ inputs.publish }}
+      run: echo  node is ${{ inputs.node_version }} and ... ${{ inputs.publish }} 1st {{ inputs.publish == 'true' }} and 2 {{ inputs.publish == true }}
