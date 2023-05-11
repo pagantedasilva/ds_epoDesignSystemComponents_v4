@@ -38,6 +38,7 @@ jobs:
     - name: Publish True 2
       if: ${{ inputs.publish == true }}
       run: echo true without quotes
+      
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
@@ -121,46 +122,3 @@ jobs:
 #       with:
 #         build-tool: ${{env.buildTool}}
 #         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
-
-
-
--------------------------
-
-
-name: Deployment Pipeline
-
-env:
-  NODE_VERSION: '14'
-
-on:
-  push: { }
-  workflow_dispatch:
-    inputs:
-      node_version:
-        description: 'Node version'
-        required: true
-        default: '14'
-      publish:
-        required: true
-        default: 'false'
-        type: boolean
-        description: 'Publish in Nexus repository'
-  pull_request:
-    types: [ opened, reopened, synchronize ]
-
-jobs:
-  build:
-    # The type of runner that the job will run on. Should always be self-hosted
-    runs-on: [self-hosted, default]
-    env:
-      buildTool: npm
-      
-#     strategy:
-#       matrix:
-#         node-version: [14.x, 16.x, 18.x]
-
-    steps:        
-    - name: Test params
-      run: echo  node is ${{ inputs.node_version }} and ... ${{ inputs.publish }} 1st {{ inputs.publish == 'true' }} and 2 {{ inputs.publish == true }}
-    
-
