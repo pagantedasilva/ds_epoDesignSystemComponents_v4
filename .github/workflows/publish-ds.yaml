@@ -3,6 +3,11 @@ name: Deployment Pipeline
 on:
   push: { }
   workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '14'
   pull_request:
     types: [ opened, reopened, synchronize ]
 
@@ -21,7 +26,7 @@ jobs:
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
-        node-version: 14
+        node-version: ${{ inputs.node_version }}
 
     - uses: actions/checkout@v3
       with:
