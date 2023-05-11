@@ -87,13 +87,13 @@ jobs:
           buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin develop"
         build-tool: ${{env.buildTool}}
       
-    - name: Publish
+    - name: Build and Publish
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
       with:
         build-config: |
           dir: "."
-          buildCmds: "buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+          buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
