@@ -12,9 +12,10 @@ on:
         required: true
         default: '14'
       publish:
-        description: 'Publish the DS library to nexus'
         required: true
         default: 'false'
+        type: boolean
+        description: 'Publish in Nexus repository
   pull_request:
     types: [ opened, reopened, synchronize ]
 
