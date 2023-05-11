@@ -1,7 +1,7 @@
 name: Deployment Pipeline
 
 env:
-  node_version: '14'
+  NODE_VERSION: '14'
 
 on:
   push: { }
