@@ -33,8 +33,6 @@ const DrawerContainer = (props: {
 }) => {
 	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
 
-	console.log('props on drawer', props);
-
 	return (
 		<Drawer
 			autoFocus={true} // todo-a11y: improve autofocus > first relevant UI-control instead of close icon ?
@@ -42,7 +40,7 @@ const DrawerContainer = (props: {
 			showBackdrop={false}
 			anchor="right"
 			size="compact"
-			isOpen
+			isOpen={activeKeyDrawer[activeKey]}
 			// todo-a11y: to close ESC needs to be pressed twice, should only be pressed once
 			onClose={() => {
 				onCloseClick();
@@ -175,7 +173,8 @@ export const View = (props: IDummyProps) => {
 					onClickGlobalNavigation={onClickGlobalNavigation}
 					username={username}
 					onClickAvatar={onClickAvatar}
-					setActiveKeyDrawer={setActiveKeyDrawer} />
+					setActiveKeyDrawer={setActiveKeyDrawer}
+					setActiveKey={setActiveKey} />
 			</HeaderContainer>
 			{/* todo-a11y: dynamic labeling for <aside> via h2 */}
 			<DrawerContainer

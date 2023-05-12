@@ -29,6 +29,7 @@ const HeaderSubContainerRight = ({ className, ...props }: any) => {
 
 type ActiveKeyDrawerType = {
     setActiveKeyDrawer: (arg: any) => void;
+    setActiveKey: (arg: string) => void;
 }
 
 function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
@@ -59,10 +60,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         onClickGlobalNavigation,
         username,
         onClickAvatar,
-        setActiveKeyDrawer
+        setActiveKeyDrawer,
+        setActiveKey
     } = props;
-
-    const [activeKey, setActiveKey] = React.useState('create');
 
     const handleKeyboardShortcutsClick = () => {
         setActiveKey('keyboardShortcuts');
