@@ -109,7 +109,7 @@ export const View = React.memo((props: TimelineProps) => {
 													color: 'var(--epods--color-bluegrey-600) !important',
 												})}`}
 											>
-												{`${timeline.currentAction?.processName} (Current)`}
+												{`${timeline.currentAction?.processName} (Selected)`}
 											</H5>
 											{timeline.currentAction?.entryList && (
 												<Badge

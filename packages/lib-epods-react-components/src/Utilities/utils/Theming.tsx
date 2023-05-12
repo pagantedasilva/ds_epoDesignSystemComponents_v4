@@ -1,7 +1,7 @@
 import React from 'react';
 import { MIcon } from '../../Components/Icon';
 import { StatefulTooltip } from '../../Components/Tooltip';
-import { useStyletron } from '../../Themes';
+import { StyleObject, useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
 export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...args }: any) => {
@@ -14,37 +14,71 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...
 			size={size === 'large' ? '24px' : '18px'}
 			color="var(--epods--color-text-primary)"
 			className={css({ ...style })}
+			title={null}
 		/>
 	);
 };
 
-export const CloseIconComponent = ({
-	onClick,
-	onKeyPress,
-	style = {},
-	role = 'button',
-	placement = 'bottom',
-	tabIndex = 0,
-	$clearable,
-	$creatable,
-	$isLoading,
-	$isOpen,
-	$isPseudoFocused,
-	$multi,
-	$searchable,
-	$isEmpty,
-	$type,
-	clearable,
-	creatable,
-	isLoading,
-	isOpen,
-	isPseudoFocused,
-	multi,
-	searchable,
-	isEmpty,
-	type,
-	...args
-}: any) => {
+interface CloseIconComponentProps {
+	onClick?: any;
+	onHover?: any;
+	onKeyPress?: any;
+	style?: StyleObject;
+	role?: 'button';
+	placement?: 'bottom';
+	tabIndex?: 0;
+	$clearable?: any;
+	$creatable?: any;
+	$isLoading?: any;
+	$isOpen?: any;
+	$isPseudoFocused?: any;
+	$multi?: any;
+	$searchable?: any;
+	$isEmpty?: any;
+	$type?: any;
+	clearable?: any;
+	creatable?: any;
+	isLoading?: any;
+	isOpen?: any;
+	isPseudoFocused?: any;
+	multi?: any;
+	searchable?: any;
+	isEmpty?: any;
+	type?: any;
+	size?: string;
+	tooltipContent?: 'Close' | 'Clear' | undefined;
+}
+
+export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
+	const {
+		onClick,
+		onHover,
+		onKeyPress,
+		style = {},
+		role,
+		placement,
+		tabIndex,
+		$clearable,
+		$creatable,
+		$isLoading,
+		$isOpen,
+		$isPseudoFocused,
+		$multi,
+		$searchable,
+		$isEmpty,
+		$type,
+		clearable,
+		creatable,
+		isLoading,
+		isOpen,
+		isPseudoFocused,
+		multi,
+		searchable,
+		isEmpty,
+		type,
+		tooltipContent = 'Close',
+		...args
+	} = props;
 	const onKeyPressLocal = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -63,7 +97,7 @@ export const CloseIconComponent = ({
 	return (
 		<div ref={mountNode} className={css(style)}>
 			<StatefulTooltip
-				content="Close"
+				content={tooltipContent}
 				// @ts-ignore
 				mountNode={mountNode.current}
 				placement={placement}
@@ -74,7 +108,7 @@ export const CloseIconComponent = ({
 					tabIndex={0}
 					onClick={onClick}
 					onKeyPress={onKeyPressLocal}
-					aria-label="Close"
+					aria-label={tooltipContent}
 					className={css({
 						display: 'flex',
 						cursor: 'pointer',
@@ -88,45 +122,6 @@ export const CloseIconComponent = ({
 		</div>
 	);
 };
-
-/**
- * Used in Feedback and Notification components
- */
-// export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
-// 	const [css] = useStyletron();
-// 	const onKeyPress = (e: any) => {
-// 		const enterOrSpace =
-// 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-// 		if (enterOrSpace) {
-// 			e.preventDefault();
-// 			onClick(e);
-// 		}
-// 	};
-
-// 	return (
-// 		<div className={css(style)}>
-// 			<Tooltip content="Close">
-// 				<Button
-// 					onKeyPress={onKeyPress}
-// 					onClick={onClick}
-// 					theme="minimal"
-// 					aria-label="Close"
-// 					overrides={{
-// 						BaseButton: {
-// 							style: {
-// 								...paddingSize('0', '0', '0', '0'),
-// 								':hover': { backgroundColor: 'transparent' },
-// 								color: color || 'var(--epods--color-text-primary)',
-// 							},
-// 						},
-// 					}}
-// 				>
-// 					<CloseIcon size="large" />
-// 				</Button>
-// 			</Tooltip>
-// 		</div>
-// 	);
-// };
 
 export const borderWidth = (value: string) => {
 	return {
