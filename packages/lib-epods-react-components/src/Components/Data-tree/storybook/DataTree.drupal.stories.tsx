@@ -52,52 +52,6 @@ export const ReorderableColumns = () => {
 	);
 };
 
-// export const ContextMenu = (props: any) => {
-// 	const [expandedKeys, setExpandedKeys] = useState<any>({});
-// 	const [selectedNodeKey, setSelectedNodeKey] = useState<any>(null);
-// 	const toast = useRef<any>(null);
-// 	const cm = useRef<any>(null);
-
-// 	// const menu = [
-// 	// 	{
-// 	// 		label: 'View Key',
-// 	// 		icon: 'edit',
-// 	// 		command: () => {
-// 	// 			toast.current.show({ severity: 'success', summary: 'Node Key', detail: selectedNodeKey });
-// 	// 		},
-// 	// 	},
-// 	// 	{
-// 	// 		label: 'Toggle',
-// 	// 		icon: 'menu',
-// 	// 		command: () => {
-// 	// 			const _expandedKeys = { ...expandedKeys };
-// 	// 			if (_expandedKeys[selectedNodeKey]) delete _expandedKeys[selectedNodeKey];
-// 	// 			else _expandedKeys[selectedNodeKey] = true;
-// 	// 			setExpandedKeys(_expandedKeys);
-// 	// 		},
-// 	// 	},
-// 	// ];
-
-// 	return (
-// 		<div>
-// 			{/* <ContextMenu model={menu} ref={cm} onHide={() => setSelectedNodeKey(null)} /> */}
-
-// 			<DataTree
-// 				value={folderStructureData}
-// 				expandedKeys={expandedKeys}
-// 				onToggle={e => setExpandedKeys(e.value)}
-// 				contextMenuSelectionKey={selectedNodeKey}
-// 				onContextMenuSelectionChange={event => setSelectedNodeKey(e.value)}
-// 				onContextMenu={event => cm.current.show(event.originalEvent)}
-// 			>
-// 				<Column field="name" header="Name" expander></Column>
-// 				<Column field="size" header="Size"></Column>
-// 				<Column field="type" header="Type"></Column>
-// 			</DataTree>
-// 		</div>
-// 	);
-// };
-
 export const Responsive = (props: any) => {
 	const nameTemplate = (node: any) => {
 		return (
@@ -972,7 +926,7 @@ export const Bmcd = () => {
 			>
 				<Column field="app" header="App" expander style={{ width: '100px' }} />
 				<Column field="count" header="" style={{ width: '50px' }} body={countColumnBody} />
-				<Column field="name" header="Product name" body={nameColumnBody} />
+				<Column field="name" header="Name" body={nameColumnBody} />
 				<Column field="address" header={addressHeader()} body={addressColumnBody} />
 				<Column field="role" header="Role" body={roleColumnBody} />
 			</DataTree>
