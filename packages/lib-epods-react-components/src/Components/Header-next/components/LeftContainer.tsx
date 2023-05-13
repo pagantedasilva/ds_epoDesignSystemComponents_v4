@@ -30,7 +30,7 @@ function LeftContainer(props: LeftContainerHeaderType) {
         leftLayout,
         hamburgerMenu,
         epoLogo,
-        size,
+        size = 0,
         neutralLogo,
         productName,
         onHamburgerMenu,
