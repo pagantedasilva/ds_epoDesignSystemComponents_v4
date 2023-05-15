@@ -42,9 +42,13 @@ const LastEntryAction: React.FC<Props> = ({ entries, actionStatusDetails, custom
 				actionStatusDetails={actionStatusDetails}
 				customActionComponents={customActionComponents}
 				actionData={latestEntry.actionData}
-				isCurrentUser={latestEntry.isCurrentUser}
 			/>
-			<EventDate data-qa="timeline-date" className="ml-s m-auto">
+			<EventDate
+				data-qa="timeline-date"
+				className={`${css({
+					margin: 'auto auto auto var(--epods--space-inset-s)',
+				})}`}
+			>
 				{eventDate}
 			</EventDate>
 		</>
