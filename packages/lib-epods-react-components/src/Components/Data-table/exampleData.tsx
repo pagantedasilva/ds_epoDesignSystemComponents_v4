@@ -346,7 +346,7 @@ export const editData = [
 		price: 65,
 		category: 'Accessories',
 		quantity: 24,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 5,
 	},
 	{
@@ -358,7 +358,7 @@ export const editData = [
 		price: 72,
 		category: 'Accessories',
 		quantity: 61,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 4,
 	},
 	{
@@ -370,7 +370,7 @@ export const editData = [
 		price: 79,
 		category: 'Fitness',
 		quantity: 2,
-		inventoryStatus: { label: 'Low Stock', id: 'LOWSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 3,
 	},
 	{
@@ -382,7 +382,7 @@ export const editData = [
 		price: 29,
 		category: 'Clothing',
 		quantity: 25,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 5,
 	},
 	{
@@ -394,7 +394,7 @@ export const editData = [
 		price: 15,
 		category: 'Accessories',
 		quantity: 73,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 4,
 	},
 	{
@@ -406,7 +406,7 @@ export const editData = [
 		price: 120,
 		category: 'Accessories',
 		quantity: 0,
-		inventoryStatus: { label: 'Out of Stock', id: 'OUTOFSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 4,
 	},
 	{
@@ -418,7 +418,7 @@ export const editData = [
 		price: 32,
 		category: 'Accessories',
 		quantity: 5,
-		inventoryStatus: { label: 'Low Stock', id: 'LOWSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 3,
 	},
 	{
@@ -430,7 +430,7 @@ export const editData = [
 		price: 34,
 		category: 'Accessories',
 		quantity: 23,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 5,
 	},
 	{
@@ -442,7 +442,7 @@ export const editData = [
 		price: 99,
 		category: 'Electronics',
 		quantity: 2,
-		inventoryStatus: { label: 'Low Stock', id: 'LOWSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 4,
 	},
 	{
@@ -454,7 +454,7 @@ export const editData = [
 		price: 299,
 		category: 'Electronics',
 		quantity: 63,
-		inventoryStatus: { label: 'In Stock', id: 'INSTOCK' },
+		docCode: { id: 0, label: 'RO139' },
 		rating: 3,
 	},
 ];

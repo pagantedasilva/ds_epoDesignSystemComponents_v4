@@ -37,19 +37,19 @@ export interface ISharedOwnProps {
 	 */
 	hideSeparator?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Hide the shadow between the header and the body
 	 */
 	hideShadow?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Hide the all the borders
 	 */
 	hideBorder?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Hide the top border
 	 */
 	hideBorderTop?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Hide the bottom border
 	 */
 	hideBorderBottom?: boolean;
 	/**
@@ -61,7 +61,7 @@ export interface ISharedOwnProps {
 	 */
 	hideHorizontalSpacing?: boolean;
 	/**
-	 * Hide the separator between the header and the body
+	 * Rounding of the corners
 	 */
 	rounded?:
 		| 'rounded'
@@ -75,11 +75,11 @@ export interface ISharedOwnProps {
 		| 'rounded-sm-last'
 		| 'rounded-lg-last';
 	/**
-	 * Hide the separator between the header and the body
+	 * Themes attribute
 	 */
 	theme?: 'default' | 'neutral' | 'positive' | 'negative' | 'info' | 'warning' | 'phantom';
 	/**
-	 * Hide the separator between the header and the body
+	 * Defines the position of the chevron 
 	 */
 	chevronPlacement?: 'left' | 'right';
 	/**

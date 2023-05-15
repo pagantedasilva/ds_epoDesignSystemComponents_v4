@@ -52,7 +52,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 					...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
-					height: `var(--epods--input-${props.size}-height)`
+					height: `var(--epods--input-${props.size}-height)`,
 				};
 			},
 		},
@@ -67,7 +67,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent {...args} />,
+			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {

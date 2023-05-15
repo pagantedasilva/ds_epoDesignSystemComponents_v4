@@ -27,13 +27,7 @@ const getOverrideDropdownElement = (props: any) => {
 	});
 };
 
-export const overrides = (
-	props: any,
-	isExpanded: boolean,
-	positive: boolean,
-	icon: string,
-	css: any,
-) => {
+export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	return {
@@ -146,6 +140,7 @@ export const overrides = (
 						placement="left"
 						{...args}
 						aria-label={undefined}
+						tooltipContent="Clear"
 					/>
 				);
 			},
@@ -238,11 +233,9 @@ export const overrides = (
 			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* TAGS OVERRIDES */
-		MultiValue: {
-		},
+		MultiValue: {},
 		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
-		InputContainer: {
-		},
+		InputContainer: {},
 		/* INPUT AND VALUES */
 		LoadingIndicator: {},
 	};
