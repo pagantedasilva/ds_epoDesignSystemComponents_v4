@@ -142,7 +142,10 @@ export default function TimelineItem({
 			</TimelineItemGridWrapper>
 		</Card>
 	) : (
-		<TimelineItemWrapper tabIndex={0} className={`mt-xs eporolename-timeline-list ${css({ marginRight: '3px', marginLeft: '3px' })}`}>
+		<TimelineItemWrapper
+			tabIndex={0}
+			className={`mt-xs eporolename-timeline-list ${css({ marginRight: '3px', marginLeft: '3px' })}`}
+		>
 			<TopContainer>
 				<TopLeft>
 					<RoleIndicator
@@ -175,7 +178,6 @@ export default function TimelineItem({
 						actionStatusDetails={actionStatusDetails}
 						customActionComponents={customActionComponents}
 						actionData={actionData}
-						isCurrentUser={isCurrentUser}
 					/>
 					<EventDate data-qa="timeline-date" className="ml-s">
 						{eventDate}
@@ -199,7 +201,9 @@ export default function TimelineItem({
 						{showMore ? SHOW_MORE : SHOW_LESS}
 					</Link>
 				)}
-				{enhancedTimelineBodyProps && React.isValidElement(enhancedTimelineBody) && injectData(enhancedTimelineBody, enhancedTimelineBodyProps)}
+				{enhancedTimelineBodyProps &&
+					React.isValidElement(enhancedTimelineBody) &&
+					injectData(enhancedTimelineBody, enhancedTimelineBodyProps)}
 			</TimelineItemGridWrapper>
 		</TimelineItemWrapper>
 	);

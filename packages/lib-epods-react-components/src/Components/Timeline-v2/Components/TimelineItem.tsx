@@ -82,7 +82,6 @@ export default function TimelineItem({
 						actionStatusDetails={actionStatusDetails}
 						customActionComponents={customActionComponents}
 						actionData={actionData}
-						isCurrentUser={isCurrentUser}
 					/>
 					<EventDate data-qa="timeline-date" className="ml-s">
 						{eventDate}
