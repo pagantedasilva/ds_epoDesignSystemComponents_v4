@@ -31,16 +31,7 @@ jobs:
 #         node-version: [14.x, 16.x, 18.x]
 
     steps:
-    - name: Publish True 1
-      if: ${{ inputs.publish }}
-      run: echo no comparison {{ secrets.GITHUB_TOKEN }}
-
-    - name: Publish True 2
-      if: ${{ inputs.publish == true }}
-      run: echo true without quotes
-      
     - name: Get branch name
-      shell: bash
       run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
       id: get_branch
       
@@ -89,7 +80,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin bugfix/fix-header-next-component-v3"
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin  ${{ steps.get_branch.outputs.branch }}"
         build-tool: ${{env.buildTool}}
       
     - name: Build and Publish
