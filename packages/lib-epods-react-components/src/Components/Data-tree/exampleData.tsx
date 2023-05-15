@@ -1157,11 +1157,22 @@ export const dataBMCD: BMCDParent[] = [
 		data: {
 			name: 'Sony Semiconductor Corporation',
 			nameId: '123842315222',
-			address: '4-14-1 Asahi-cho Atsugi-si Kanagawa 243-0014',
-			addressId: '12305867215498',
+			address: undefined,
+			addressId: undefined,
 			role: ['APPR'],
 		},
-		children: [],
+		children: [
+			{
+				key: '20',
+				data: {
+					name: undefined,
+					nameId: undefined,
+					address: '4-14-1 Asahi-cho Atsugi-si Kanagawa 243-0014',
+					addressId: '12305867215498',
+					role: 'Applicant',
+				},
+			},
+		],
 	},
 ];
 
