@@ -39,6 +39,11 @@ jobs:
       if: ${{ inputs.publish == true }}
       run: echo true without quotes
       
+    - name: Get branch name
+      shell: bash
+      run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
+      id: get_branch
+      
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
