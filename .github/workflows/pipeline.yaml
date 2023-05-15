@@ -35,6 +35,10 @@ jobs:
       run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
       id: get_branch
       
+    - name: Print branch name
+      run: echo ${{ steps.get_branch.outputs.current_branch }}
+      id: print_branch
+      
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
