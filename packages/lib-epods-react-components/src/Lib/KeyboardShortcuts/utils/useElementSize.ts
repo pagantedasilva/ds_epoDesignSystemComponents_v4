@@ -28,7 +28,6 @@ export function useElementSize<T extends HTMLElement = HTMLDivElement>(elementRe
 	// Initial size on mount
 	useEffect(() => {
 		updateSize();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEventListener('resize', updateSize);
