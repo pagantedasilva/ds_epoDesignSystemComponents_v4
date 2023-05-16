@@ -24,11 +24,9 @@ jobs:
   analyze:
     name: Analyze
     runs-on: [ self-hosted ]
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-
+    timeout-minutes: 180
+    env:
+      ACTIONS_RUNNER_MEMORY: '16GB'
     strategy:
       fail-fast: false
       matrix:
