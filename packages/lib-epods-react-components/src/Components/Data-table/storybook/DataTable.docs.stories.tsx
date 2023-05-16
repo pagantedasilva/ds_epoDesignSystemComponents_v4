@@ -365,7 +365,7 @@ export const Template = () => {
 
 	useEffect(() => {
 		setCars(dataCars as []);
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 	const carCount = cars ? cars.length : 0;
 
@@ -514,7 +514,7 @@ export const MultipleFilters = (props: any) => {
 		}
 	};
 	const dateFilter = (
-		<Datepicker clearable onChange={(change: any) => onDateChange(change)} onClose={() => console.log('asdf')} />
+		<Datepicker clearable onChange={(change: any) => onDateChange(change)} onClose={() => console.log('Datepicker - onClose is called')} />
 	);
 	return (
 		<div className="datatable-responsive-demo">
@@ -736,7 +736,6 @@ export const ResizeAndReorderButtons = (props: any) => {
 
 	useEffect(() => {
 		setColumns(dynamicColumns());
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const header = (

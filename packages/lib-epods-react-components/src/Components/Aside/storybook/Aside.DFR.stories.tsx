@@ -71,11 +71,10 @@ export const AsideVersion = ({ defaultIsExpanded = true, ...args }: AsideProps) 
 						closeable
 						pinable
 						minimumOverlayWidth={450}
-						onSizeChanged={(event: any, index: Number) => console.log('selected size index', index)}
-						onPinModeChanged={(event: any, isPinned: boolean) => console.log('isPin', isPinned)}
+						onSizeChanged={(event: any, index: Number) => console.log(`Aside - selected size index changed at ${index}`)}
+						onPinModeChanged={(event: any, isPinned: boolean) => console.log(`Aside - pin state changed to ${isPinned}`)}
 						defaultSizeIndex={-1}
-						onWidthChanged={width => console.log('last width is', width)}
-					// onClickOutside={() => setIsOpen(!isOpen)}
+						onWidthChanged={width => console.log(`Aside - width of component is changed at ${width}px`)}
 					>
 						<p>
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut

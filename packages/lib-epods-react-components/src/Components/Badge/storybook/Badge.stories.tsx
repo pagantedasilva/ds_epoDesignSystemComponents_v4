@@ -115,7 +115,6 @@ export const RefOverrides = () => {
 					className="mb-l"
 					onClick={() => {
 						setValue('Check console log \n -------------------------\n\n' + JSON.stringify(myRef, f, 4));
-						console.log(myRef);
 					}}
 				>
 					Press to get the REF
