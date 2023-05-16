@@ -83,4 +83,4 @@ jobs:
     - name: Upload CodeQL analysis results 
       uses: github/codeql-action/upload-sarif@v2 
       with: 
-        sarif_file: /work/gh-action-runners/01/_work/ds_epoDesignSystemComponents/results/javascript.sarif
+        sarif_file: /home/vwibaut_epo_org/actions-runner/_work/ds_epoDesignSystemComponents/results/javascript.sarif
