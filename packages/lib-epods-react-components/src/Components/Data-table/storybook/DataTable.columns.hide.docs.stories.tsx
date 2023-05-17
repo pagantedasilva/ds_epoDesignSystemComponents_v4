@@ -81,7 +81,6 @@ export const Example = () => {
 	const [css] = useStyletron();
 
 	const onColumnToggle = (event: any) => {
-		console.log("MAP :: ONCHANGE")
 		const selectedColumns = event.value;
 		const orderedSelectedColumns =
 			columns &&
@@ -119,7 +118,7 @@ export const Example = () => {
 	useEffect(() => {
 		setProducts(dataCars)
 		setSelectedColumns(initialColumns)
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []); 
 
 	const dynamicColumns = selectedColumns.map((col, i) => {
 		return <Column key={col.field} field={col.field} header={col.header} />;

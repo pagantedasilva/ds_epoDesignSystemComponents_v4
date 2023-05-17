@@ -1,17 +1,8 @@
 import React from 'react';
-import { PLACEMENT } from 'baseui/popover';
-import { IDummyProps } from './types';
 import { Button, ButtonProps } from '../../Button';
-import { overrides as customOverrides, popoverOverrides } from './overrides';
-import { List } from '../../List';
 import { useStyletron } from 'baseui';
-import { Popover } from '../../Popover';
 
-import * as meta from '../../../meta-data.json';
 import { DropdownButton, DropdownButtonProps } from '../../Dropdown-button';
-import { List as StatefulMenu } from '../../List';
-import { TItem } from '../../Dropdown-button/types';
-import { MIcon } from '../../Icon';
 
 import { MoreHoriz } from '../../../Icons/MoreHoriz';
 import { ModeEdit } from '../../../Icons/ModeEdit';

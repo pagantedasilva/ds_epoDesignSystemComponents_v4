@@ -35,14 +35,10 @@ export const View = (props: EpoType) => {
 
 	useEffect(() => {
 		setSelected(props.itemSelected);
-		// TODO: fix lint error, disabled for the moment
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.itemSelected]);
 
 	useEffect(() => {
 		collapseHandler(props.isExpanded);
-		// TODO: fix lint error, disabled for the moment
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.isExpanded]);
 
 	const handleKeyDown = (e: any, item: any) => {

@@ -30,7 +30,7 @@ export const Edit = () => {
 
 	useEffect(() => {
 		setProducts(editData);
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 	const onCellClickAltCheck = event => {
 		if (!event?.altKey) {
