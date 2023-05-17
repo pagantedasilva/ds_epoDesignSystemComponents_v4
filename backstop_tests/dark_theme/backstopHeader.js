@@ -56,7 +56,6 @@ module.exports = {
 		{
 			label: 'with neutral header',
 			url: baseUrl + 'iframe.html?id=epo-header-variants-neutral--header-neutral-demo&args=&viewMode=story',
-			selectors: ['header'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

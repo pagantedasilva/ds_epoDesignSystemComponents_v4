@@ -416,7 +416,7 @@ export const ApplicationNumberCallbacks = () => {
 					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
 					applicationNumberCopyCallback={value => console.log('Application number copied value', value)}
-					dossierNumberCopyCallback={value => console.log('Dossier number copied value', value)}
+					dossierNumberCopyCallback={value => console.log('Application number - Dossier number copied value', value)}
 				/>
 			</div>
 		</div>

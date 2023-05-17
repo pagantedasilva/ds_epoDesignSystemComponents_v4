@@ -64,7 +64,6 @@ export default {
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
-			console.log(index);
 			if (args.mode === 'checkbox') {
 				if (!selected.includes(index)) {
 					setSelected([...selected, index]);

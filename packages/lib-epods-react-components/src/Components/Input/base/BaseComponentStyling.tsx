@@ -84,7 +84,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent {...args} />,
+			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {

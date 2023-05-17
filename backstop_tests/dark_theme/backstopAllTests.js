@@ -16,6 +16,7 @@ var myDrawerScenarios = require('./backstopDrawer').scenarios;
 var myDropdownScenarios = require('./backstopDropdown').scenarios;
 var myDropdownButtonScenarios = require('./backstopDropdownButton').scenarios;
 var myFeedbackScenarios = require('./backstopFeedback').scenarios;
+var myFormControlScenarios = require('./backstopFormControl').scenarios;
 var myHeaderScenarios = require('./backstopHeader').scenarios;
 var myIconScenarios = require('./backstopIcon').scenarios;
 var myInputScenarios = require('./backstopInput').scenarios;
@@ -62,6 +63,7 @@ var allScenarios = [].concat(
 	myDropdownScenarios,
 	myDropdownButtonScenarios,
 	myFeedbackScenarios,
+	myFormControlScenarios,
 	myHeaderScenarios,
 	myIconScenarios,
 	myInputScenarios,

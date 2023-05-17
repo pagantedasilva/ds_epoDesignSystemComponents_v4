@@ -10,6 +10,7 @@ export default {
 	argTypes: {
 		collapse: { table: { category: 'Options' }, defaultValue: true },
 		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
+		collapsePopover: { table: { category: 'Options' }, control: { type: 'boolean' }, defaultValue: false },
 		items: { table: { category: 'Content', disable: true } },
 		children: { table: { category: 'Content', disable: true } },
 		displayHomeIcon: {

@@ -116,13 +116,11 @@ const Name = ({
 		if (truncateOnIntervals || truncateOnSignal) {
 			truncateText();
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [truncateOnIntervals, truncateOnSignal]);
 
 	React.useEffect(() => {
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
-			// eslint-disable-next-line react-hooks/exhaustive-deps
 			intervalID = setInterval(() => {
 				truncateText();
 			}, refreshInterval);

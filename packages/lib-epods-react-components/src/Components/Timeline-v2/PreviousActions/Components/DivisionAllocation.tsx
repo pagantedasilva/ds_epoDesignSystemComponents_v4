@@ -3,27 +3,23 @@ import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 
-const DivisionAllocation = (
-	{ 
-		firstExaminer, 
-		secondExaminer, 
-		chairperson, 
-		isCurrentUser 
-	} : 
-	{ 
-		firstExaminer?: any, 
-		secondExaminer?: any, 
-		chairperson?: any, 
-		isCurrentUser?: boolean 
-	}) => {
-	const isOutlined = isCurrentUser !== undefined && isCurrentUser !== null && !isCurrentUser;
-
+const DivisionAllocation = ({
+	firstExaminer,
+	secondExaminer,
+	chairperson,
+	currentUserId,
+}: {
+	firstExaminer?: any;
+	secondExaminer?: any;
+	chairperson?: any;
+	currentUserId?: string;
+}) => {
 	return (
 		<DivisionAllocationWrapper>
 			<RoleIndicator
 				className="mr-s w-auto"
 				asBadge
-				outlined={isOutlined}
+				outlined={firstExaminer?.id !== currentUserId}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}
@@ -36,7 +32,7 @@ const DivisionAllocation = (
 			<RoleIndicator
 				className="mr-s w-auto"
 				asBadge
-				outlined={isOutlined}
+				outlined={secondExaminer?.id !== currentUserId}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}
@@ -49,7 +45,7 @@ const DivisionAllocation = (
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				outlined={isOutlined}
+				outlined={chairperson?.id !== currentUserId}
 				letterBreak
 				clampLine={1}
 				clampHeight={40}

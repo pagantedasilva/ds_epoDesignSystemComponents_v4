@@ -29,8 +29,7 @@ export default {
 		<Button
 			//tabIndex={0} role='button'
 			theme="minimal"
-			onClick={() => console.log("onclick event")}
-			//onKeyPress={() => console.log("onclick event")}
+			onClick={() => console.log("Avatar - click event triggered")}
 			className={\`d-inline-flex align-items-center\`
 			}>
 			<Avatar name={'Florinel Maierean'}></Avatar>
@@ -47,10 +46,8 @@ export const Example = () => {
 	const [css] = useStyletron();
 	return (
 		<Button
-			//tabIndex={0} role='button'
 			theme="minimal"
-			onClick={() => console.log("onclick event")}
-			//onKeyPress={() => console.log("onclick event")}
+			onClick={() => console.log("Avatar - click event triggered")}
 			ellipsis
 			className={`d-inline-flex align-items-center p-0`
 			}>

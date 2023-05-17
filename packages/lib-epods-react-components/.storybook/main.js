@@ -87,7 +87,7 @@ module.exports = {
 		'@storybook/addon-links',
 		'@storybook/addon-viewport',
 		'@storybook/addon-a11y',
-		'@storybook/addon-@(pg|docs|drupal)',
+		'@storybook/addon-docs',
 		'@storybook/addon-essentials',
 		'@whitespace/storybook-addon-html',
 		'@storybook/addon-storysource',

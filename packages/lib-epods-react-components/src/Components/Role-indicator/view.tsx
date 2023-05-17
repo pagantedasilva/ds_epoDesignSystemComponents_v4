@@ -68,7 +68,6 @@ const Name = ({
 	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
 	const elementToAdd = '...';
 	const [isTruncated, setIsTruncated] = React.useState(false);
-	const [showName, setShowName] = React.useState(true);
 
 	const getTextAndLength = (nodeObj: any, text: any = null) => {
 		if (nodeObj === null) {
@@ -134,15 +133,11 @@ const Name = ({
 		if (truncateOnIntervals || truncateOnSignal) {
 			truncateText();
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	React.useEffect(() => {
-
-		//console.log("FINAL TEXT: ", slicedString, slicedString.length, slicedString.length > minLength)
 		intervalID && clearInterval(intervalID);
 		if (truncateOnIntervals) {
-			// eslint-disable-next-line react-hooks/exhaustive-deps
 			intervalID = setInterval(() => {
 				truncateText();
 			}, refreshInterval);
@@ -150,7 +145,6 @@ const Name = ({
 		if (truncateOnSignal) {
 			truncateText();
 		}
-		//setShowName(myRef?.current?.children[0]?.textContent?.trim().length >= minLength + 3)
 	}, [myRef, truncateOnSignal]);
 
 	const tooltipContent = isTruncated ? children : undefined;
