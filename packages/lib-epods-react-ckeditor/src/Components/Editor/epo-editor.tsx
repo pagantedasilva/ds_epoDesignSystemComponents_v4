@@ -1,5 +1,4 @@
-import React from 'react';
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const EDITOR_ID = 'editor';
 
@@ -20,8 +19,8 @@ const html = `
 </body>
 </html>
 `;
-export function EPOEditor() {
-	const iframe: any = useRef('iframe');
+export const EPOEditor = () => {
+	const iframe = useRef<HTMLIFrameElement>(null);
 
 	useEffect(() => {
 		const contentWindow = iframe?.current?.contentWindow;
@@ -32,7 +31,7 @@ export function EPOEditor() {
 			contentWindow.document.write(html);
 			contentWindow.document.close();
 		}
-	}, [iframe.current.contentWindow]);
+	}, [iframe?.current?.contentWindow]);
 
 	return <iframe title="Rich editor CKEditor, EpoEditor" height="400" width="100%" ref={iframe}></iframe>;
-}
+};
