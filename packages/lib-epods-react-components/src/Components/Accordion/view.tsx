@@ -97,7 +97,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				hideBorderBottom: _hideBorderBottom,
 				...child.props,
 			};
-			console.log(props);
 			return React.cloneElement(child, props);
 		});
 	};
