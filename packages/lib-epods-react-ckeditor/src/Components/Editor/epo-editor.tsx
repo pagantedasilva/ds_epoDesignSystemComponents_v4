@@ -6,7 +6,6 @@ const EDITOR_ID = 'editor';
 const html = `
 <html>
 <head>
-<!--    <script src="https://cdn.ckeditor.com/ckeditor5/35.2.1/classic/ckeditor.js"></script>-->
     <script src="/editors/ckeditor.js"></script>
 </head>
 <body>

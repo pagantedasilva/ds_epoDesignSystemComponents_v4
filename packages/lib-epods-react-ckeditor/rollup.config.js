@@ -5,6 +5,7 @@ import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import postcss from 'rollup-plugin-postcss';
 import sass from 'rollup-plugin-sass';
 import typescript from 'rollup-plugin-typescript2';
+import copy from 'rollup-plugin-copy';
 
 const external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
@@ -40,6 +41,10 @@ export default {
 		del({
 			targets: '../node_modules',
 			hook: 'buildEnd',
+		}),
+		copy({
+			targets: [{ src: 'public', dest: 'lib' }],
+			verbose: true,
 		}),
 		/* clear({
 			targets: ['lib'], // required, point out which directories should be cleared.

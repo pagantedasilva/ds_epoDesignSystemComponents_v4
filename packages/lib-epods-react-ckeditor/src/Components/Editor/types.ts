@@ -5,11 +5,7 @@ import { BaseCustomProps } from '../../Utilities/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {
-	editorConfiguration: any;
-	data?: string;
-	editor: any;
-}
+export interface ISharedOwnProps {}
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
