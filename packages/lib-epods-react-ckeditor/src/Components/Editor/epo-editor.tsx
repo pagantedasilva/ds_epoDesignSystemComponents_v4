@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useRef } from 'react';
 
 const EDITOR_ID = 'editor';
@@ -21,7 +22,7 @@ const html = `
 </html>
 `;
 export function EPOEditor() {
-	const iframe = useRef('iframe');
+	const iframe: any = useRef('iframe');
 
 	useEffect(() => {
 		const contentWindow = iframe?.current?.contentWindow;
