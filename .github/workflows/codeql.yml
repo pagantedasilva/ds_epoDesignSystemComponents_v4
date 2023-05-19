@@ -1,14 +1,3 @@
-# For most projects, this workflow file will not need changing; you simply need
-# to commit it to your repository.
-#
-# You may wish to alter this file to override the set of languages analyzed,
-# or to provide custom queries or build logic.
-#
-# ******** NOTE ********
-# We have attempted to detect the languages in your repository. Please check
-# the `language` matrix defined below to confirm you have the correct set of
-# supported CodeQL languages.
-#
 name: "CodeQL"
 
 on:
@@ -21,41 +10,61 @@ on:
     - cron: '16 23 * * 5'
 
 jobs:
-  analyze:
-    name: Analyze
-    runs-on: [ self-hosted ]
-    timeout-minutes: 180
+  scan:
+    name: Scan
+    runs-on: [ self-hosted, security ]
     env:
-      ACTIONS_RUNNER_MEMORY: '16GB'
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [ 'javascript' ]
-        # CodeQL supports [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python', 'ruby' ]
-        # Use only 'java' to analyze code written in Java, Kotlin or both
-        # Use only 'javascript' to analyze code written in JavaScript, TypeScript or both
-        # Learn more about CodeQL language support at https://aka.ms/codeql-docs/language-support
+      buildTool: npm
 
     steps:
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
-          node-version: 14
-        
-    - name: Checkout repository
-      uses: actions/checkout@v3
+        node-version: '14'
 
-    # Initializes the CodeQL tools for scanning.
+    - name: Checkout Source Code
+      uses: actions/checkout@v3
+      with:
+        # fetch the entire repo. Otherwise, "git info" fails
+        fetch-depth: 0
+
+    - name: EPO actions checkout
+      uses: actions/checkout@v3
+      with:
+        repository: platform/gh-actions
+        ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+        path: ./.github/epo
+
+    - name: Cleanup gh-actions files
+      shell: bash
+      run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
+
+    - name: Prepare environment variables
+      uses: ./.github/epo/actions/prepare-env-vars
+      id: setup
+      with:
+        build-tool: ${{env.buildTool}}
+        strict-sem-ver: false
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v2
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
       with:
-        languages: ${{ matrix.language }}
-        # If you wish to specify custom queries, you can do so here or in a config file.
-        # By default, queries listed here will override any specified in a config file.
-        # Prefix the list here with "+" to use these queries and those in the config file.
+        config-file: ./.github/epo/configs/codeql-config.yaml
+        languages: javascript
 
-        # Details on CodeQL's query packs refer to : https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
-        # queries: security-extended,security-and-quality
+    - name: Build
+      uses: ./.github/epo/composite/build
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm i npx && git stash && npm run install-all"
+        build-tool: ${{env.buildTool}}
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v2
+    - name: Vulnerability Scan
+      uses: ./.github/epo/composite/vulnerability-scan
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      with:
+        docker-images-built: ${{ steps.package.outputs.docker-images-built }}
