@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-ckeditor",
-	"version": "0.0.8",
+	"version": "0.0.9",
 	"description": "",
 	"private": false,
 	"main": "lib/index.js",
@@ -13,7 +13,8 @@
 	"types": "lib/index.d.ts",
 	"scripts": {
 		"build-prod": "rollup --config rollup.config.js",
-		"prepublishOnly": "npm run build-prod"
+		"prepublishOnly": "npm run export-editor && npm run build-prod",
+		"export-editor": "node export-editor.js"
 	},
 	"devDependencies": {
 		"react-scripts": "3.4.4",

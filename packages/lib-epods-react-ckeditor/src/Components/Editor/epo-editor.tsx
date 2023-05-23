@@ -1,24 +1,8 @@
 import React, { useEffect, useRef } from 'react';
+import doc from '../../lib/ckeditor';
 
 const EDITOR_ID = 'editor';
 
-const html = `
-<html>
-<head>
-    <script src="/editors/ckeditor.js"></script>
-</head>
-<body>
-<h1>Classic editor</h1>
-<div id="editor">
-    <p>This is some sample content.</p>
-</div>
-<script>
-    CKSource
-        .create( document.querySelector( '#${EDITOR_ID}' ) )
-</script>
-</body>
-</html>
-`;
 export const EPOEditor = () => {
 	const iframe = useRef<HTMLIFrameElement>(null);
 
@@ -28,7 +12,7 @@ export const EPOEditor = () => {
 		// checking if the document is already created. If so, the document does not need to be created again
 		if (contentWindow && !contentWindow.document.getElementById(EDITOR_ID)) {
 			contentWindow.document.open();
-			contentWindow.document.write(html);
+			contentWindow.document.write(doc());
 			contentWindow.document.close();
 		}
 	}, [iframe?.current?.contentWindow]);
