@@ -105,7 +105,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
-		...marginSize('0', 'var(--epods--checkbox-label-horizontal-padding)', '0', '2px'),
+		...marginSize('0', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...aligment,
 		position: 'relative' as any,
@@ -269,7 +269,7 @@ export const CheckboxCheckmark = (
 					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
 			  }
 			: {}),
-		...($isFocused
+		...(!$disabled && $isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
 				  // shadow on the focusRingNGap

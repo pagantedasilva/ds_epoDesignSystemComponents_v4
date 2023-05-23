@@ -58,7 +58,10 @@ const makeSelectEvents = orderEvents.entries.map(
 		action: action === 'TRANSFER' && actionData && !actionData.leadClass ? 'TRANSFER_MANAGER' : action,
 		taskKey,
 		viewed: new Date(),
-		actionData,
+		actionData: {
+			...actionData,
+			currentUserId: 'MF1234',
+		},
 		enhancedTimelineBodyProps: extraData,
 	}),
 ) as TimelineEvent[];
@@ -70,7 +73,7 @@ const customActionComponents = {
 	TRANSFER: <TransferProposeClass />,
 	TRANSFER_MANAGER: <Transfer />,
 	REASSIGN_LEAD_CLASS: <ChangeLeadClass />,
-}
+};
 
 const ChangeRequest = (props: any) => {
 	const [status, setStatus] = React.useState(false);
@@ -88,7 +91,9 @@ const ChangeRequest = (props: any) => {
 		<div>
 			<div className="d-flex mt-xs">
 				<PdfDoc style={{ marginLeft: '-1px', height: '24px', width: '24px' }} />
-				<Link href={props.requestedDocumentUrl} className="ml-xs">Official request document</Link>
+				<Link href={props.requestedDocumentUrl} className="ml-xs">
+					Official request document
+				</Link>
 			</div>
 			<H5 className="mb-0">Change requested</H5>
 			<span>Change</span>
@@ -96,14 +101,17 @@ const ChangeRequest = (props: any) => {
 				title="View original change requested"
 				expanded={status}
 				onClick={(e: any) => handleClick(e)}
-				onKeyDown={(e: any) => handleClick(e)}>
+				onKeyDown={(e: any) => handleClick(e)}
+			>
 				<PlaceholderComponent className="mt-0 mb-0" />
 				<PanelFooter>
 					<Link as="button" onClick={() => null}>
 						Link as button
 					</Link>
 					<div>
-						<Button theme="secondary" className="mr-s" disabled>Button</Button>
+						<Button theme="secondary" className="mr-s" disabled>
+							Button
+						</Button>
 						<Button onClick={(e: any) => handleClick(e)}>Close</Button>
 					</div>
 				</PanelFooter>
@@ -124,11 +132,9 @@ export const DG5Timeline = () => {
 		setCurrentSortOrder(sortOrder);
 	}, []);
 
-
 	const onToggleTimeline = useCallback(() => {
 		setExpanded(!expanded);
 	}, [expanded]);
-
 
 	return (
 		<div className={css({ border: '1px solid var(--epods--color-border-light)' })}>
@@ -159,7 +165,6 @@ export const DG5Timeline = () => {
 		</div>
 	);
 };
-
 
 export const PlaygroundLite = () => {
 	const [sortOrderDirection, setCurrentSortOrder] = useState('asc' as SortOrder);
