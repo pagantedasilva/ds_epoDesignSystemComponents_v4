@@ -1,46 +1,6 @@
-import { borderColor as bColor, borderStyle as bStyle, borderWidth as bWidth } from '../../Utilities/utils/Theming';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { IBadgeColors, TSize } from './types';
 import { BadgeProps } from '.';
-
-/* const backgroundColors: { [key: string]: string } = {
-	red: 'var(--epods--color-bg-badge-red)',
-	green: 'var(--epods--color-bg-badge-green)',
-	grey: 'var(--epods--color-bg-badge-grey)',
-	default: 'var(--epods--color-bg-badge-grey)',
-};
-const backgroundColorsDisabled: { [key: string]: string } = {
-	red: 'var(--epods--color-bg-badge-red-disabled)',
-	green: 'var(--epods--color-bg-badge-green-disabled)',
-	grey: 'var(--epods--color-bg-badge-grey-disabled)',
-	default: 'var(--epods--color-bg-badge-grey-disabled)',
-};
-
-const textColors: { [key: string]: string } = {
-	red: 'var(--epods--color-text-badge-red)',
-	green: 'var(--epods--color-text-badge-green)',
-	grey: 'var(--epods--color-text-badge-grey)',
-	default: 'var(--epods--color-text-badge-grey)',
-};
-const textColorsDisabled: { [key: string]: string } = {
-	red: 'var(--epods--color-text-badge-red-disabled)',
-	green: 'var(--epods--color-text-badge-green-disabled)',
-	grey: 'var(--epods--color-text-badge-grey-disabled)',
-	default: 'var(--epods--color-text-badge-grey-disabled)',
-};
-
-const borderColors: { [key: string]: string } = {
-	red: 'var(--epods--color-border-badge-red)',
-	green: 'var(--epods--color-border-badge-green)',
-	grey: 'var(--epods--color-border-badge-grey)',
-	default: 'var(--epods--color-border-badge-grey)',
-};
-const borderColorsDisabled: { [key: string]: string } = {
-	red: 'var(--epods--color-border-badge-red-disabled)',
-	green: 'var(--epods--color-border-badge-green-disabled)',
-	grey: 'var(--epods--color-border-badge-grey-disabled)',
-	default: 'var(--epods--color-border-badge-grey-disabled)',
-}; */
+import { borderColor as bColor, borderWidth as bWidth, borderStyle } from '../../Utilities/utils/Theming';
+import { IBadgeColors, TSize } from './types';
 
 const paddingSize: any = {
 	default: 'var(--epods--badge-default-paddingX)',
@@ -234,15 +194,6 @@ export const BadgeStyles = (
 	size: TSize,
 	rest: BadgeProps,
 ) => {
-	/* const _fontSize = size === 'default' ? 'default' : 'compact'
-	const _fontSizeFinal = rest.fontSize
-		? 'var(--epods--badge-' + rest.fontSize + '-font-size)'
-		: 'var(--epods--badge-' + _fontSize + '-font-size)'
-
-	const _fontWeightFinal = rest.fontWeight
-		? 'var(--epods--font-base-' + rest.fontWeight + ')'
-		: 'var(--epods--font-base-semibold)' */
-
 	return {
 		...themeSelector(disabled, theme, size, rest),
 		textAlign: 'center' as const,
@@ -255,7 +206,26 @@ export const BadgeStyles = (
 			size === 'default' ? 'var(--epods--badge-default-line-height)' : 'var(--epods--badge-compact-line-height)',
 		minWidth:
 			size === 'default' ? 'var(--epods--badge-default-min-width)' : 'var(--epods--badge-compact-min-width)',
-		/* fontSize: _fontSizeFinal,
-		fontFamily: _fontWeightFinal, */
+	};
+};
+
+/** Notification Badge */
+
+const dotRadius = {
+	// NOTE: Sizes are [10,8,6,4] +2px for border
+	large: '12px',
+	default: '10px',
+	compact: '8px',
+	mini: '6px',
+};
+
+export const NotificationBadgeStyles = (size: TSize) => {
+	return {
+		backgroundColor: 'var(--epods--color-bg-badge-blue)',
+		border: '1px solid var(--epods--color-bg)',
+		borderRadius: '50%',
+		display: 'block',
+		height: dotRadius[size],
+		width: dotRadius[size],
 	};
 };
