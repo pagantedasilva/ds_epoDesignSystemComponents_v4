@@ -1,80 +1,16 @@
 import React, { useState } from 'react';
-import { Editor } from '..';
-// import { Editor as ClassicEditor } from '../../../../../lib-epods-react-ckeditor5/dist';
+import { Editor } from './lib/Components/Editor';
 import { StandardClausesDialog } from '../../Plugins/StandardClauses/StandardClausesDialog';
 import { Button } from 'baseui/button';
-// import { Editor as ClassicEditor } from '@epo/epods-react-ckeditor5';
 
 export default {
 	title: 'Forms/Editor',
 	component: Editor,
-	// argTypes: argTypes,
-	// args: {
-	// 	story: 'prod',
-	// },
-	// parameters: {
-	// 	...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
-	// },
 };
 
-// export const PlaygroundLite = () => {
-// 	const editorConfiguration = {
-// 		toolbar: {
-// 			items: [
-// 				'standardClauses',
-// 				'|',
-// 				'undo',
-// 				'redo',
-// 				'|',
-// 				'heading',
-// 				'fontFamily',
-// 				'fontSize',
-// 				'|',
-// 				'removeFormat',
-// 				'bold',
-// 				'italic',
-// 				'underline',
-// 				'strikethrough',
-// 				'fontColor',
-// 				'fontBackgroundColor',
-// 				'subscript',
-// 				'superscript',
-// 				'highlight',
-// 				'link',
-// 				'bulletedList',
-// 				'numberedList',
-// 				'|',
-// 				'outdent',
-// 				'indent',
-// 				'alignment',
-// 				'-',
-// 				'style',
-// 				'|',
-// 				'todoList',
-// 				'horizontalLine',
-// 				'imageUpload',
-// 				'blockQuote',
-// 				'insertTable',
-// 				'pageBreak',
-// 				'mediaEmbed',
-// 				'specialCharacters',
-// 				'|',
-// 				'sourceEditing',
-// 				'code',
-// 				'codeBlock',
-// 				'|',
-// 				'findAndReplace',
-// 			],
-// 			shouldNotGroupWhenFull: true,
-// 		},
-// 		placeholder: 'Enter text here',
-// 	};
-// 	// const { Editor } = Builder(StandardClauses, 'standardClauses');
-// 	/* {
-// 		toolbar: ['undo', 'redo', '|', 'heading', '|', 'bold', 'italic', '|', 'numberedList', 'bulletedList'],
-// 	}; */
-// 	return <Editor editor={ClassicEditor} data={undefined} editorConfiguration={editorConfiguration}></Editor>;
-// };
+export const PlaygroundLite = () => {
+	return <Editor></Editor>;
+};
 
 export const StandardClausesExample = () => {
 	const dataSC: any = [
