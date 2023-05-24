@@ -1,18 +1,12 @@
 import React from 'react';
-import { useReactToPrint } from 'react-to-print';
 import { useKeyboardManagerState } from '../../hooks/useKeyboardManagerState';
 import { KeyboardShortcutState } from '../../redux/types';
-import { InputCaptureKeyboardShortcut } from '../InputCaptureKeyboardShortcut';
 import { StringWithMatches } from '../StringWithMatches';
 import { groupBy } from '../../utils/groupBy';
 import { useFullTextSearch, ResultItem } from '../../hooks/useFullTextSearch';
-import { getPotencialConflict } from '../../redux/reducer';
 import { Conflict } from '../../redux/types';
 import { Shortcut } from '../Shortcut';
-import { Toggle } from '../../../../Components/Toggle';
-import { Input } from '../../../../Components/Input';
 import { Button } from '../../../../Components/Button';
-import { Feedback } from '../../../../Components/Feedback';
 import { MIcon } from '../../../../Components/Icon';
 import { Dialog, DialogFooter } from '../../../../Components/Dialog';
 import { StatelessAccordion, Panel, PanelProps } from 'baseui/accordion';
@@ -23,7 +17,9 @@ import { borderStyle, marginSize, paddingSize } from '../../../../Utilities/util
 import { StyleObject } from 'styletron-standard';
 import UpdateShortcut from './UpdateShortcuts';
 import KSMFeedback from './KSMFeedback';
-import { TResetShortcut } from '../types';
+import { itemStyle, labelStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
+import { useStyletron } from '../../../../Themes';
+import { TView } from '../types';
 
 const Aside = styled('aside', {
     overflowY: 'hidden',
@@ -35,17 +31,6 @@ const Aside = styled('aside', {
     height: '100%',
 });
 
-const ShortcutsScrollableContainer = styled('div', {
-    overflowY: 'auto',
-    flex: '1 1 auto',
-    borderBottom: '1px solid var(--epods--color-bluegrey-100)',
-    ...paddingSize('0', 'var(--epods--space-inset-m)', '0', 'var(--epods--space-inset-m)'),
-});
-
-const ShortcutsList = styled('div', {
-    borderTop: '1px solid var(--epods--color-bluegrey-100)'
-});
-
 const ShortcutsActions = styled('div', {
     display: 'flex',
     flexDirection: 'column',
@@ -55,20 +40,6 @@ const ShortcutsActions = styled('div', {
 });
 
 type GroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
-const UnstyledList = styled('ul', {
-    listStyleType: 'none',
-    ...marginSize('0', '0', '0', '0'),
-    ...paddingSize('0', '0', '0', '0'),
-});
-
-const StyledLabel = styled('label', {
-    color: 'var(--epods--color-text-primary)',
-    maxWidth: '151px',
-})
-
-const StyledHeading = styled('h2', {
-    color: 'var(--epods--color-text-primary)',
-});
 
 export const CustomStatelessAccordion: React.FC<{
     expanded: React.Key[];
@@ -184,15 +155,15 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 
 export const ShortcutsListView: React.FC<{
     id?: string;
-    onClose?: () => any;
+    defaultGroupTitle?: string,
+    viewMode?: string,
     children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
-}> = ({ id: parentId, onClose, children }) => {
-    const ref = React.useRef<HTMLInputElement | null>(null);
+}> = ({ id: parentId, defaultGroupTitle, children, viewMode = TView.READ }) => {
+    const [css] = useStyletron();
+
     const { state, dispatch } = useKeyboardManagerState();
     const selfRef = React.useRef<HTMLDivElement | null>(null);
-    const handlePrint = useReactToPrint({
-        content: () => selfRef.current,
-    });
+
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
 
     const shortcuts = Object.values(state.shortcuts);
@@ -212,23 +183,6 @@ export const ShortcutsListView: React.FC<{
 
         setExpanded(Object.keys(newGroupedResult));
     }, [results]);
-
-    // const resetAllShortcutsToDefault = () => {
-    //     dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
-    //     // @ts-ignore
-    //     document.dispatchEvent(
-    //         new CustomEvent('ds-keyboard-shortcuts-reset-all', {
-    //             bubbles: true, // bubble event to containing elements
-    //             composed: true, // let the event pass through the shadowDOM boundary
-    //             detail: {
-    //                 id: parentId,
-    //                 payload: {},
-    //             },
-    //         }),
-    //     );
-    //     setResetAllShortcuts(true);
-    //     setFeedbackType('resetAllShortcuts');
-    // };
 
     function conflictDiscard() {
         setConflict(null);
@@ -283,158 +237,32 @@ export const ShortcutsListView: React.FC<{
 
     const shortcutsList = (
         <>
-            <ShortcutsScrollableContainer className="py-m">
+            <div className={css(shortcutsScrollableContainerStyle)}>
                 {shortcuts.length > 0 ? (
-                    <ShortcutsList className="space-y-4 keyboard-shortcuts-list">
+                    <div className="space-y-4 keyboard-shortcuts-list">
                         <CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
-                            {groups.map((group, index) => (
-                                <CustomPanel key={group ?? 'General'} title={group ?? 'General'}>
-                                    <UnstyledList role="list" className="pb-m">
+                            {groups.map((group) => {
+                                const groupTitle = group || defaultGroupTitle || 'General'
+
+                                return <CustomPanel key={groupTitle} title={groupTitle}>
+                                    <div role="list" className={css(unstyledListStyle)}>
                                         {(groupedResults[group] ?? []).map(({ item, matches }) => {
-                                            const itemState = state.shortcuts[item.id];
-                                            const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
+                                            const { id, name, hasConflict } = item;
                                             return (
                                                 <li key={id} className="pt-xs pl-s pb-s d-block">
-                                                    <div className="d-flex align-items-center">
-                                                        <StyledLabel
-                                                            className={'flex-grow-1 line-clamp-2 mr-s'}
-                                                            // htmlFor={`shortcut-is-in-page-${id}`} - duplicated label
-                                                            title={name}
-                                                        >
+                                                    <div className={css(itemStyle)}>
+                                                        <label className={css(labelStyle)} title={name}>
                                                             {/* @ts-ignore */}
                                                             <StringWithMatches text={name} matches={matches} />
-                                                        </StyledLabel>
-                                                        <UpdateShortcut
-                                                            item={item}
-                                                            setSavedNotification={setSavedNotification}
-                                                            setFeedbackType={setFeedbackType}
-                                                            setResetShortcut={setResetShortcut}
-                                                            parentId={id}
-                                                        />
-                                                        <InputCaptureKeyboardShortcut
-                                                            state={state.shortcuts[item.id]}
-                                                            aria-label="Record shortcut now"
-                                                            aria-live="assertive"
-                                                            className="mr-m"
-                                                            isOverridable={isOverridable}
-                                                            hasConflict={
-                                                                conflict?.id === id ||
-                                                                conflict?.conflictingKey === id
-                                                            }
-                                                            resetButtonProps={{
-                                                                id: `input-capture-reset-${id}`,
-                                                                onClick: () => {
-                                                                    dispatch({
-                                                                        type: 'RESET_SHORTCUT_KEYS',
-                                                                        payload: { id },
-                                                                    });
-                                                                    // @ts-ignore
-                                                                    document.dispatchEvent(
-                                                                        new CustomEvent(
-                                                                            'ds-keyboard-shortcuts-reset-keys',
-                                                                            {
-                                                                                bubbles: true, // bubble event to containing elements
-                                                                                composed: true, // let the event pass through the shadowDOM boundary
-                                                                                detail: {
-                                                                                    id: parentId,
-                                                                                    payload: { id },
-                                                                                },
-                                                                            },
-                                                                        ),
-                                                                    );
-                                                                    const resetKey = { isReset: true, shortcutName: name }
-                                                                    setResetShortcut(prevState => ({
-                                                                        ...prevState,
-                                                                        ...resetKey
-                                                                    }));
-                                                                    setFeedbackType('resetShortcut');
-                                                                },
-                                                            }}
-                                                            onComplete={value => {
-                                                                const potencialConflict = getPotencialConflict(
-                                                                    state,
-                                                                    id,
-                                                                    value,
-                                                                );
-                                                                if (potencialConflict) {
-                                                                    setConflict({
-                                                                        type: 'KEYS',
-                                                                        id,
-                                                                        keys: value,
-                                                                        conflictingKey: potencialConflict,
-                                                                    });
-                                                                } else {
-                                                                    dispatch({
-                                                                        type: 'SET_SHORTCUT_KEYS',
-                                                                        payload: { id, keys: value },
-                                                                    });
-
-                                                                    // @ts-ignore
-                                                                    document.dispatchEvent(
-                                                                        new CustomEvent(
-                                                                            'ds-keyboard-shortcuts-set-keys',
-                                                                            {
-                                                                                bubbles: true, // bubble event to containing elements
-                                                                                composed: true, // let the event pass through the shadowDOM boundary
-                                                                                detail: {
-                                                                                    id: parentId,
-                                                                                    payload: {
-                                                                                        id,
-                                                                                        keys: value,
-                                                                                    },
-                                                                                },
-                                                                            },
-                                                                        ),
-                                                                    );
-                                                                    setSavedNotification(name);
-                                                                    setFeedbackType('changeShortcut');
-                                                                }
-                                                            }}
-                                                        />
-                                                        <Toggle
-                                                            id={`shortcut-is-in-page-${id}`}
-                                                            name={`${id}-isInPage`}
-                                                            // @ts-ignore
-                                                            aria-label={`Disable/Enable shortcut: ${name}`} // a11y-TODO: disable/enable depending on state
-                                                            disabled={isDesactivatable === false}
-                                                            onChange={() => {
-                                                                const potencialConflict = getPotencialConflict(
-                                                                    state,
-                                                                    id,
-                                                                );
-                                                                if (potencialConflict) {
-                                                                    setConflict({
-                                                                        type: 'ACTIVE',
-                                                                        id,
-                                                                        conflictingKey: potencialConflict,
-                                                                    });
-                                                                } else {
-                                                                    dispatch({
-                                                                        type: 'TOGGLE_IS_ACTIVE',
-                                                                        payload: { id },
-                                                                    });
-
-                                                                    // @ts-ignore
-                                                                    document.dispatchEvent(
-                                                                        new CustomEvent(
-                                                                            'ds-keyboard-shortcuts-toggle-is-active',
-                                                                            {
-                                                                                bubbles: true, // bubble event to containing elements
-                                                                                composed: true, // let the event pass through the shadowDOM boundary
-                                                                                detail: {
-                                                                                    id: parentId,
-                                                                                    payload: { id },
-                                                                                },
-                                                                            },
-                                                                        ),
-                                                                    );
-                                                                }
-                                                            }}
-                                                            checked={itemState.isActive}
-                                                            innerLabels={['On', 'Off']}
-                                                        >
-                                                            <span className="sr-only">Disable shortcut</span>
-                                                        </Toggle>
+                                                        </label>
+                                                        {viewMode === TView.READ ? <div>{shortcutToString(item.keys)}</div> :
+                                                            <UpdateShortcut
+                                                                item={item}
+                                                                setSavedNotification={setSavedNotification}
+                                                                setFeedbackType={setFeedbackType}
+                                                                setResetShortcut={setResetShortcut}
+                                                                parentId={id}
+                                                            />}
                                                     </div>
                                                     {hasConflict ? (
                                                         <p className="h6 px-m">
@@ -446,11 +274,11 @@ export const ShortcutsListView: React.FC<{
                                                 </li>
                                             );
                                         })}
-                                    </UnstyledList>
+                                    </div>
                                 </CustomPanel>
-                            ))}
+                            })}
                         </CustomStatelessAccordion>
-                    </ShortcutsList>
+                    </div>
                 ) : (
                     <p>No shortcuts</p>
                 )}
@@ -459,138 +287,107 @@ export const ShortcutsListView: React.FC<{
                         No shortcuts found with label <em>"{inputProps.value}"</em>.
                     </p>
                 ) : null}
-            </ShortcutsScrollableContainer>
+            </div>
 
-            {conflict ? (
-                <>
-                    <Dialog
-                        // we deal with it manually
-                        // @ts-ignore
-                        returnFocus={false}
-                        icon="warning"
-                        kind="warning"
-                        header={
-                            conflict.type === 'KEYS' ? (
+            {
+                conflict ? (
+                    <>
+                        <Dialog
+                            // we deal with it manually
+                            // @ts-ignore
+                            returnFocus={false}
+                            icon="warning"
+                            kind="warning"
+                            header={
+                                conflict.type === 'KEYS' ? (
+                                    <>
+                                        <Shortcut>{shortcutToString(conflict.keys)}</Shortcut> already used in another active shortcut.
+                                    </>
+                                ) : (
+                                    <>
+                                        A shortcut with keys{' '}
+                                        <Shortcut>{state.shortcuts[conflict.conflictingKey].keys}</Shortcut> is already
+                                        active.
+                                    </>
+                                )
+                            }
+                            isOpen={true}
+                            onClose={() => {
+                                setConflict(null);
+                            }}
+                        >
+                            {conflict.type === 'KEYS' ? (
                                 <>
-                                    <Shortcut>{shortcutToString(conflict.keys)}</Shortcut> already used in another active shortcut.
+                                    <p>
+                                        You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
+                                        <span className="font-semibold ">
+                                            "{state.shortcuts[conflict.id]?.name}"
+                                        </span>{' '}
+                                        are already defined for{' '}
+                                        <span className="font-semibold ">
+                                            "{state.shortcuts[conflict.conflictingKey]?.name}"
+                                        </span>
+                                        .
+                                    </p>
+                                    <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p>
                                 </>
                             ) : (
                                 <>
-                                    A shortcut with keys{' '}
-                                    <Shortcut>{state.shortcuts[conflict.conflictingKey].keys}</Shortcut> is already
-                                    active.
-                                </>
-                            )
-                        }
-                        isOpen={true}
-                        onClose={() => {
-                            setConflict(null);
-                        }}
-                    >
-                        {conflict.type === 'KEYS' ? (
-                            <>
-                                <p>
-                                    You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
-                                    <span className="font-semibold ">
-                                        "{state.shortcuts[conflict.id]?.name}"
-                                    </span>{' '}
-                                    are already defined for{' '}
-                                    <span className="font-semibold ">
-                                        "{state.shortcuts[conflict.conflictingKey]?.name}"
-                                    </span>
-                                    .
-                                </p>
-                                <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p>
-                            </>
-                        ) : (
-                            <>
-                                <p>
-                                    You can't have two active shortcuts with the same keys. You activated the{' '}
-                                    <span className="font-semibold ">
-                                        "{state.shortcuts[conflict.id]?.name}"
-                                    </span>
-                                    , which as the same keys as
-                                    <span className="font-semibold ">
-                                        "{state.shortcuts[conflict.conflictingKey]?.name}"
-                                    </span>
-                                    .
-                                </p>
-
-                                {state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? (
-                                    <>
-                                        <p>
-                                            As the shortcut{' '}
-                                            <span className="font-semibold ">
-                                                "{state.shortcuts[conflict.conflictingKey]?.name}"
-                                            </span>{' '}
-                                            can't be disabled, you need{' '}
-                                            <span className="font-semibold ">Discard changes</span>.
-                                        </p>
-
-                                        <p>
-                                            If you want to activate this shortcut, you first need to change its keys and
-                                            activate it after.
-                                        </p>
-                                    </>
-                                ) : (
                                     <p>
-                                        You can either{' '}
-                                        <span className="font-semibold ">discard changes</span> or{' '}
+                                        You can't have two active shortcuts with the same keys. You activated the{' '}
                                         <span className="font-semibold ">
-                                            disable "{state.shortcuts[conflict.conflictingKey]?.name}"
+                                            "{state.shortcuts[conflict.id]?.name}"
                                         </span>
+                                        , which as the same keys as
+                                        <span className="font-semibold ">
+                                            "{state.shortcuts[conflict.conflictingKey]?.name}"
+                                        </span>
+                                        .
                                     </p>
-                                )}
-                            </>
-                        )}
-                        <DialogFooter>
-                            <Button onClick={conflictDiscard} theme="secondary" className="mr-s ml-auto">
-                                Discard changes
-                            </Button>
-                            {state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? null : (
-                                <Button onClick={conflictResolve}>Disable conflicting shortcut</Button>
+
+                                    {state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? (
+                                        <>
+                                            <p>
+                                                As the shortcut{' '}
+                                                <span className="font-semibold ">
+                                                    "{state.shortcuts[conflict.conflictingKey]?.name}"
+                                                </span>{' '}
+                                                can't be disabled, you need{' '}
+                                                <span className="font-semibold ">Discard changes</span>.
+                                            </p>
+
+                                            <p>
+                                                If you want to activate this shortcut, you first need to change its keys and
+                                                activate it after.
+                                            </p>
+                                        </>
+                                    ) : (
+                                        <p>
+                                            You can either{' '}
+                                            <span className="font-semibold ">discard changes</span> or{' '}
+                                            <span className="font-semibold ">
+                                                disable "{state.shortcuts[conflict.conflictingKey]?.name}"
+                                            </span>
+                                        </p>
+                                    )}
+                                </>
                             )}
-                        </DialogFooter>
-                    </Dialog>
-                    <div className="fixed flex items-center justify-center top-0 left-0 right-0 bottom-0 bg-black bg-opacity-30">
-                        <div className="bg-gray-50 p-2 max-w-6xl bg-white shadow-md space-y-4"></div>
-                    </div>
-                </>
-            ) : null}
+                            <DialogFooter>
+                                <Button onClick={conflictDiscard} theme="secondary" className="mr-s ml-auto">
+                                    Discard changes
+                                </Button>
+                                {state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? null : (
+                                    <Button onClick={conflictResolve}>Disable conflicting shortcut</Button>
+                                )}
+                            </DialogFooter>
+                        </Dialog>
+                        <div className="fixed flex items-center justify-center top-0 left-0 right-0 bottom-0 bg-black bg-opacity-30">
+                            <div className="bg-gray-50 p-2 max-w-6xl bg-white shadow-md space-y-4"></div>
+                        </div>
+                    </>
+                ) : null}
         </>
     );
-
-    // const KSMFeedback = () => {
-    //     const title = feedbackType === 'changeShortcut' ? `${savedNotification}` : (feedbackType === 'resetShortcut' ? `${resetShortcut.shortcutName}` : undefined);
-    //     const text = feedbackType === 'resetAllShortcuts' ? 'All keyboard shorcuts have been reset to their default values.' : (feedbackType === 'resetShortcut' ? 'has been reset.' : (feedbackType === 'changeShortcut' ? 'has been changed.' : ''));
-    //     return (
-    //         <FeedbackWrapper>
-    //             <Feedback
-    //                 displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
-    //                 title={title}
-    //                 text={text}
-    //                 kind="positive"
-    //                 className="w-100"
-    //                 noEllipsis
-    //                 displayBlock
-    //                 autoHideDuration={4000}
-    //                 onClose={() => {
-    //                     if (feedbackType === 'changeShortcut') {
-    //                         setSavedNotification(null);
-    //                     } else if (feedbackType === 'resetShortcut') {
-    //                         setResetShortcut(prevState => ({
-    //                             ...prevState,
-    //                             ...{ isReset: false, shortcutName: '' }
-    //                         }));
-    //                     } else if (feedbackType === 'resetAllShortcuts') {
-    //                         setResetAllShortcuts(false);
-    //                     }
-    //                     setFeedbackType(null);
-    //                 }}
-    //             />
-    //         </FeedbackWrapper>
-    //     );
-    // };
 
     if (children) {
         return children({ shortcutsList });
@@ -610,7 +407,7 @@ export const ShortcutsListView: React.FC<{
                 </div> */}
 
                 {shortcutsList}
-                <div className="print-hide">
+                <div>
                     <ShortcutsActions>
                         {feedbackType && (
                             <KSMFeedback

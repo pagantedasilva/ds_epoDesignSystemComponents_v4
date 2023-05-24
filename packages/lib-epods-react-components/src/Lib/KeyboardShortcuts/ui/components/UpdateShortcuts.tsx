@@ -11,8 +11,6 @@ const commonEventProperties = {
     composed: true, // let the event pass through the shadowDOM boundary
 };
 
-
-
 function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut, setFeedbackType }: TUpdateShortcutView) {
     const { state, dispatch } = useKeyboardManagerState();
     const { id, name, isDesactivatable, isOverridable } = item;
@@ -80,6 +78,7 @@ function UpdateShortcut({ parentId, item, setSavedNotification, setResetShortcut
                         ),
                     );
                     const resetKey = { isReset: true, shortcutName: name }
+                    //@ts-ignore
                     setResetShortcut(prevState => ({
                         ...prevState,
                         ...resetKey

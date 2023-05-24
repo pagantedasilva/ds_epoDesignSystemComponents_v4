@@ -17,3 +17,8 @@ export type TUpdateShortcutView = {
 }
 
 export type TResetShortcut = { isReset: boolean, shortcutName: string }
+
+export enum TView { 
+    UPDATE="update", 
+    READ="read"
+};
