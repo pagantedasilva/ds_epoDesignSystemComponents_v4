@@ -183,7 +183,8 @@ export const overrides = (
 						placement="left"
 						{...args}
 						// aria-label={undefined}
-						aria-label="close"
+						tooltipContent="Clear"
+						aria-label="Clear"
 					/>
 				);
 			},

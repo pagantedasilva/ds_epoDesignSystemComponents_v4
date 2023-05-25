@@ -1,12 +1,6 @@
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Accordion } from '..';
-import { Panel, StatefulPanel } from '../../Panel';
-import { Button } from '../../Button';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Panel as ViewPanel } from 'baseui/accordion';
+import { Panel } from '../../Panel';
 
 export default {
 	title: 'Experimental/Accordion/Demo',
@@ -25,12 +19,49 @@ export default {
 		},
 	},
 };
+
 export const Demo = ({ accordion, onChange, ...args }: any) => {
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={accordion} {...args}>
+			<Accordion onChange={({ expanded }: any) => console.log(`Accordion expanded value=${expanded}`)} accordion={accordion} {...args}>
 				<Panel title="Panel 1">Content 1</Panel>
 				<Panel title="Panel 2">Content 2</Panel>
+				<Panel title="Panel 3">Content 3</Panel>
+			</Accordion>
+		</div>
+	);
+};
+
+export const AccordionProps = ({ accordion, onChange, ...args }: any) => {
+	return (
+		<div style={{ width: '400px', marginLeft: '40px' }}>
+			<Accordion
+				size="compact"
+				rounded="rounded-lg"
+				onChange={({ expanded }: any) => console.log(expanded)}
+				accordion={accordion}
+				chevronPlacement="right"
+				{...args}
+			>
+				<Panel title="Panel 1">Content 1</Panel>
+				<Panel title="Panel 2" hideHorizontalSpacing hideVerticalSpacing>
+					<Accordion
+						size="mini"
+						onChange={({ expanded }: any) => console.log(expanded)}
+						accordion={accordion}
+						{...args}
+						secondLevel
+						chevronPlacement="left"
+					>
+						<Panel title="Panel 2.1" secondLevel>
+							Content 1
+						</Panel>
+						<Panel chevronPlacement="right" theme="positive" title="Panel 2.2">
+							Content 2
+						</Panel>
+						<Panel title="Panel 2.3">Content 3</Panel>
+					</Accordion>
+				</Panel>
 				<Panel title="Panel 3">Content 3</Panel>
 			</Accordion>
 		</div>

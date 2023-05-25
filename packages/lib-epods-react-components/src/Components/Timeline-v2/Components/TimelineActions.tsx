@@ -13,7 +13,7 @@ function ActionBar({
 	sortOrderDirection,
 	isTimelineExpanded,
 }: TimelineHeaderActions) {
-	const defaultSortOption = sortOrderDirection === 'desc' ? 0 : 1;
+	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
 
 	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
 	const onToggleWindow = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -31,7 +31,7 @@ function ActionBar({
 
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
-						const selectedOption = selected === 0 ? 'desc' : 'asc';
+						const selectedOption = selected === 0 ? 'asc' : 'desc';
 
 						onSortOrder(selectedOption);
 						setSelectedSort(selected);

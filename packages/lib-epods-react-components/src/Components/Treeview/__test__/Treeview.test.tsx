@@ -1,80 +1,78 @@
 import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
 import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView, LabelCheckBox, LabelIcon } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
-import { focusRingOutline } from 'src/Themes/base/focusRing';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
-// import { Basic } from '../storybook/ThemeAndLayout.basic.docs.stories';
-// import { Directories } from '../storybook/ThemeAndLayout.directory.docs.stories';
+import { useStyletron } from 'styletron-react';
+
+const folder = {
+	name: '',
+	children: [
+		{
+			name: 'Fruits',
+			extra: 'extra',
+			children: [
+				{ name: 'Avocados', id: 'Avocados' },
+				{ name: 'Bananas' },
+				{ name: 'Berries' },
+				{ name: 'Oranges' },
+				{ name: 'Pears' },
+			],
+		},
+		{
+			name: 'Drinks',
+			children: [
+				{ name: 'Apple Juice' },
+				{ name: 'Chocolate' },
+				{ name: 'Coffee' },
+				{
+					name: 'Tea',
+					children: [
+						{ name: 'Black Tea' },
+						{ name: 'Green Tea' },
+						{ name: 'Red Tea' },
+						{ name: 'Matcha' },
+					],
+				},
+			],
+		},
+		{
+			name: 'Vegetables',
+			children: [
+				{ name: 'Beets' },
+				{ name: 'Carrots' },
+				{ name: 'Celery' },
+				{ name: 'Lettuce' },
+				{ name: 'Onions' },
+			],
+		},
+	],
+};
+
+const singleFolder = {
+	name: '',
+	children: [
+		{
+			name: 'Fruits',
+			extra: 'extra',
+			children: [
+				{ name: 'Avocados', id: 'Avocados' },
+				{ name: 'Bananas' },
+				{ name: 'Berries' },
+				{ name: 'Oranges' },
+				{ name: 'Pears' },
+			],
+		},
+	],
+};
+const data = flattenTree(folder);
+const dataFlat = flattenTree(singleFolder);
+
+const onSelect = jest.fn();
 
 describe('Treeview component', () => {
-	const folder = {
-		name: '',
-		children: [
-			{
-				name: 'Fruits',
-				extra: 'extra',
-				children: [
-					{ name: 'Avocados', id: 'Avocados' },
-					{ name: 'Bananas' },
-					{ name: 'Berries' },
-					{ name: 'Oranges' },
-					{ name: 'Pears' },
-				],
-			},
-			{
-				name: 'Drinks',
-				children: [
-					{ name: 'Apple Juice' },
-					{ name: 'Chocolate' },
-					{ name: 'Coffee' },
-					{
-						name: 'Tea',
-						children: [
-							{ name: 'Black Tea' },
-							{ name: 'Green Tea' },
-							{ name: 'Red Tea' },
-							{ name: 'Matcha' },
-						],
-					},
-				],
-			},
-			{
-				name: 'Vegetables',
-				children: [
-					{ name: 'Beets' },
-					{ name: 'Carrots' },
-					{ name: 'Celery' },
-					{ name: 'Lettuce' },
-					{ name: 'Onions' },
-				],
-			},
-		],
-	};
-
-	const singleFolder = {
-		name: '',
-		children: [
-			{
-				name: 'Fruits',
-				extra: 'extra',
-				children: [
-					{ name: 'Avocados', id: 'Avocados' },
-					{ name: 'Bananas' },
-					{ name: 'Berries' },
-					{ name: 'Oranges' },
-					{ name: 'Pears' },
-				],
-			},
-		],
-	};
-	const data = flattenTree(folder);
-	const dataFlat = flattenTree(singleFolder);
-
-	const onSelect = jest.fn();
 	const TreeViewWithThemeBasic = wrappedWithTheme(
 		<TreeView
 			data={data}
@@ -158,80 +156,11 @@ describe('Treeview component', () => {
 		expect(screen.queryByText('Celery')).not.toBeInTheDocument();
 	});
 
-
-	/* keyboard('[ArrowRight]'); class tree-node--focused
-	keyboard('[ArrowLeft]');
-	keyboard('[ArrowUp]');
-	keyboard('[ArrowDown]');
-	keyboard('{Tab}');
-	keyboard('{Shift>}{Tab}{/Shift}') */
 });
 
+// ########################################################################################################### -- Treeview with checkboxes
+
 describe('Treeview with checkboxes', () => {
-	const folder = {
-		name: '',
-		children: [
-			{
-				name: 'Fruits',
-				extra: 'extra',
-				children: [
-					{ name: 'Avocados', id: 'Avocados' },
-					{ name: 'Bananas' },
-					{ name: 'Berries' },
-					{ name: 'Oranges' },
-					{ name: 'Pears' },
-				],
-			},
-			{
-				name: 'Drinks',
-				children: [
-					{ name: 'Apple Juice' },
-					{ name: 'Chocolate' },
-					{ name: 'Coffee' },
-					{
-						name: 'Tea',
-						children: [
-							{ name: 'Black Tea' },
-							{ name: 'Green Tea' },
-							{ name: 'Red Tea' },
-							{ name: 'Matcha' },
-						],
-					},
-				],
-			},
-			{
-				name: 'Vegetables',
-				children: [
-					{ name: 'Beets' },
-					{ name: 'Carrots' },
-					{ name: 'Celery' },
-					{ name: 'Lettuce' },
-					{ name: 'Onions' },
-				],
-			},
-		],
-	};
-
-	const singleFolder = {
-		name: '',
-		children: [
-			{
-				name: 'Fruits',
-				extra: 'extra',
-				children: [
-					{ name: 'Avocados', id: 'Avocados' },
-					{ name: 'Bananas' },
-					{ name: 'Berries' },
-					{ name: 'Oranges' },
-					{ name: 'Pears' },
-				],
-			},
-		],
-	};
-	const data = flattenTree(folder);
-	const dataFlat = flattenTree(singleFolder);
-
-	const onSelect = jest.fn();
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
@@ -261,6 +190,65 @@ describe('Treeview with checkboxes', () => {
 		/>,
 	);
 
+	const TreeviewChecks = () => {
+		const [text, setText] = React.useState('');
+		const [selected, setSelected] = React.useState<any>(null);
+		const [css] = useStyletron();
+		const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+		return (
+			<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
+				<div style={{
+						width: '350px', height: '100%',
+						padding: '2px', margin: '-2px',
+						background: 'var(--epods--color-bg)',
+						boxShadow: '3px 0px 3px -3px gray',
+						overflowX: 'hidden', overflowY: 'auto', }}>
+					<TreeView
+						data={data}
+						aria-label="Checkbox tree"
+						multiSelect propagateSelect
+						propagateSelectUpwards
+						defaultSelectedIds={[]}
+						defaultDisabledIds={[]}
+						onClick={() => {}}
+						onFocus={() => {}}
+						onSelect={() => {}}
+						onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+						togglableSelect
+						nodeRenderer={({
+							element, isBranch,
+							isExpanded, isSelected,
+							isDisabled, isHalfSelected,
+							getNodeProps, level,
+							handleSelect, handleExpand, dispatch,
+						}) => {
+							return (
+								<TreeItem {...getNodeProps({ onClick: handleExpand })}
+									onFocus={() => setText(element.name)}
+								>
+									<LabelContainer>
+										<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+										<LabelCheckBox
+											onClick={(event: MouseEvent) => {
+												handleSelect(event);
+												event.stopPropagation(); }}
+											variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'} />
+										<LabelIcon icon="home" />
+										<Label>{element.name}</Label>
+										<LabelActions>
+											100{' '}
+											<Badge className="ml-s" theme="green">1</Badge>
+										</LabelActions>
+									</LabelContainer>
+								</TreeItem>
+							);
+						}}
+					/>
+				</div>
+			</div>
+		    );
+		}
+	
 	test('should show half selected icon when not all child items are selected', () => {
 		render(<TreeViewWithCheckboxes />);
 		const fruitsTreeNode = screen.getByText('Fruits').parentElement;		
@@ -341,153 +329,348 @@ describe('Treeview with checkboxes', () => {
 		}
 	});
 
-	xtest('should select all items when pressed "ctrl+a" after interacting with an item', () => {
-		render(<TreeViewWithCheckboxes />);
+	test('should select all items when pressed "ctrl+a" after expanding a branch', () => {
+		const TreeTest = wrappedWithTheme(<TreeviewChecks />);
+		render (<TreeTest />);
+
+		const fruitsBranch = screen.getByText('Fruits');
+		// console.log(fruitsBranch.parentElement?.parentElement?.getAttribute("aria-expanded"));
+		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+
+		const drinksBranch = screen.getByText('Drinks');
+		const drinkList = drinksBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		
+		const vegBranch = screen.getByText('Vegetables');
+		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+
+		// expanding branches to later check children
+		fireEvent.click(fruitsBranch);
+		fireEvent.click(drinksBranch);
+		fireEvent.click(vegBranch);
+		
+		keyboard('{Control>}a{/Control}');
+		
+		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]').length;
+		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]').length;
+		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]').length;
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(fruitsSelectedAfterKeys).toBe(5);
+		expect(drinksBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(drinksSelectedAfterKeys).toBe(4);
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(vegsSelectedAfterKeys).toBe(5);
+	});
+	
+	/* ctrl+shft+home select everything to 1st item
+	ctrl+shft+end select everything to last item */
+
+	test('should select Fruits branch when pressed "Shift + arrowUp" after expanding Drinks branch', () => {
+		render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 		const drinksBranch = screen.getByText('Drinks');
 		const vegBranch = screen.getByText('Vegetables');
 
-		console.log(fruitsBranch.parentElement?.parentElement?.outerHTML)
-		// fireEvent.click(fruitsBranch);
-		// const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
-		// const fruitsSelected = fruitsList.querySelectorAll('[aria-selected="true"]').length;
-		
-		fireEvent.click(drinksBranch);
-		// const drinkList = drinksBranch.nextElementSibling as HTMLElement;
-		// const drinkSelected = drinkList.querySelectorAll('[aria-selected="true"]').length;
-		
-		// fireEvent.click(vegBranch);
-		/* const vegList = vegBranch.nextElementSibling as HTMLElement;
-		const vegSelected = vegList.querySelectorAll('[aria-selected="true"]').length; */
-		
-		fruitsBranch.focus();
-		keyboard('{ControlLeft>}A{/ControlLeft}');
-		
-		console.log(fruitsBranch.parentElement?.parentElement?.outerHTML)
-		expect(fruitsBranch.parentElement?.parentElement as HTMLElement).toHaveAttribute('data-selected', 'true');
-		// expect(fruitsSelected).toBe(5);
-		expect(drinksBranch.parentElement?.parentElement as HTMLElement).toHaveAttribute('data-selected', 'true');
-		// expect(drinkSelected).toBe(4);
-		expect(vegBranch.parentElement?.parentElement as HTMLElement).toHaveAttribute('data-selected', 'true');
-		// expect(vegSelected).toBe(5);
-	});
-	
-	xtest('should select next tree item when pressed "Shift + arrowDown" after interacting with an item', () => {
-		render(<TreeViewWithCheckboxes />);
-		const fruitsBranch = screen.getByText('Fruits').parentElement?.parentElement as HTMLElement;
-		const drinksBranch = screen.getByText('Drinks').parentElement?.parentElement as HTMLElement;
-		const vegBranch = screen.getByText('Vegetables').parentElement?.parentElement as HTMLElement;
-
 		fireEvent.click(drinksBranch);
 		keyboard('{Shift>}[ArrowUp]{/Shift}');
-		expect(fruitsBranch).toHaveAttribute('data-selected', 'true');
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
 		
-		const drinkList = drinksBranch.nextElementSibling as HTMLElement;
-		const drinkSelected = drinkList.querySelectorAll('[aria-selected="true"]').length;
-		// expect(drinksBranch).toHaveAttribute('data-selected', 'false');
-		console.log(drinksBranch.outerHTML);
-		console.log('Selected drinks: '+drinkSelected);
-		expect(vegBranch).toHaveAttribute('data-selected', 'false');
+		// const drinkList = drinksBranch.nextElementSibling as HTMLElement;
+		// const drinkSelected = drinkList.querySelectorAll('[aria-selected="true"]').length;
+		// console.log(drinksBranch.parentElement?.parentElement?.parentElement?.outerHTML);
+		// console.log('Selected drinks: '+drinkSelected);
+		expect(drinksBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
 	});
 
-	const TreeViewWithDisabledCheckboxes = wrappedWithTheme(
-		<TreeView
-			data-testid='treecheck'
-			data={data}
-			className="basic"
-			aria-label="basic example tree"
-			onSelect={onSelect}
-			multiSelect togglableSelect propagateSelect propagateSelectUpwards
-			defaultSelectedIds={[1, 3, 17, 18, 19, 20, 21]}
-			defaultDisabledIds={[3, 7]}
-			nodeRenderer={({ element, getNodeProps, isExpanded, isBranch, isHalfSelected, isSelected }) => (
-				<TreeItem {...getNodeProps()}>
-					<LabelContainer showChevrons showCheckboxes>
-						<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
-						<LabelCheckBox variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'} />
-						<Label>{element.name}</Label>
-						<LabelActions>
-							100{' '}
-							<Badge className="ml-s" theme="green">
-								1
-							</Badge>
-						</LabelActions>
-					</LabelContainer>
-				</TreeItem>
-			)}
-		/>,
-	);
-	xtest('should not be able to select disabled branch', () => {
-		render(<TreeViewWithDisabledCheckboxes/>);
-		const fruitsBranch = screen.getByText('Fruits').parentElement?.parentElement as HTMLElement;
-		fireEvent.click(fruitsBranch);
-		const fruitsList = fruitsBranch.nextElementSibling as HTMLElement;
-		const fruitsSelected = fruitsList.querySelectorAll('[aria-selected="true"]').length;
+	{/* test('should do nothing when pressed "Shift + arrowUp" after expanding first branch', () => {
+		render(<TreeviewChecks />);
+		const fruitsBranch = screen.getByText('Fruits');
 		
-		const drinksBranch = screen.getByText('Drinks').parentElement?.parentElement as HTMLElement;
+		fireEvent.click(fruitsBranch); // expand
+		fireEvent.click(fruitsBranch); // colapse
+		keyboard('{Shift>}[ArrowUp]{/Shift}');
+		
+		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]');
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(fruitsSelectedAfterKeys.length).toBe(0);
+	});
+
+	 »»» NOT CODE COVERED
+	
+	TypeError: Cannot read property 'children' of undefined
+	packages\lib-epods-react-components\src\Components\Treeview\TreeView\utils.tsx
+		}
+		while (expandedIds.has(node.id) && isBranchNode(data, node.id)) {
+			node = data[node.children[node.children.length - 1]];
+		}
+		return node.id;
+		}; */}
+
+	test('should select Apple Juice leaf when pressed "Shift + arrowDown" after expanding Drinks branch', () => {
+		const {container} = render(<TreeviewChecks />);
+		const fruitsBranch = screen.getByText('Fruits');
+		const drinksBranch = screen.getByText('Drinks');
+		const vegBranch = screen.getByText('Vegetables');
+		
+		/* const selected1 = container.querySelector('[aria-selected="true"]') as HTMLElement;
+		if (selected1 != null) { console.log(selected1.outerHTML); } */
+		
 		fireEvent.click(drinksBranch);
-		const drinkList = drinksBranch.nextElementSibling as HTMLElement;
-		const drinkSelected = drinkList.querySelectorAll('[aria-selected="true"]').length;
-
-		const vegBranch = screen.getByText('Vegetables').parentElement?.parentElement as HTMLElement;
+		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		
+		// expanding branches to later check children
+		fireEvent.click(fruitsBranch);
 		fireEvent.click(vegBranch);
-		const vegList = vegBranch.nextElementSibling as HTMLElement;
-		const vegSelected = vegList.querySelectorAll('[aria-selected="true"]').length;
-		
-		// console.log(fruitsBranch.outerHTML);
-		/* <div class=" tree-node--expanded tree-node__branch epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at" data-selected="false" data-disabled="false" data-elementid="1" data-elementname="Fruits">
-			<div data-epo="treeview-label-container" part="treeview-label-container" style="flex-grow: 1; display: flex; align-items: center; overflow: hidden; padding: 2px; margin: -2px;">
-				<i aria-hidden="false" class="epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo-icons icon-keyboard_arrow_down" title="arrow_down"></i>
-				<span data-epo="epo-checkbox" part="epo-checkbox" class="epo_ae epo_ay epo_ax epo_b6 epo_b7 epo_av epo_b8 epo_an">
-					<i aria-hidden="false" class="undefined epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b9 epo_b5 epo-icons icon-check"></i>
-				</span>
-				<span data-epo="treeview-label-label" part="treeview-label-label" class="epo_ba epo_bb epo_bc epo_bd epo_am epo_be epo_bf undefined">Fruits</span>
-				<div data-epo="treeview-label-actions" part="treeview-label-actions" style="display: flex;">100 
-					<span data-epo="epo-badge-30x" class="epo_bg epo_b6 epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_am epo_bs epo_bt epo_af epo_bu epo_bv epo_bw epo_bx epo_by ml-s">1</span>
-				</div>
-			</div>
-		</div> */
-		console.log('No. selected fruits: '+fruitsSelected); // =4
-		expect(fruitsBranch).toHaveAttribute('data-selected', 'true');
 
-		// console.log(drinksBranch.outerHTML);
-		/* <div class=" tree-node--expanded tree-node__branch epo_ae epo_af epo_ag epo_c3 epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at" disabled="" data-disabled="true" data-elementid="7" data-elementname="Drinks">
-			<div data-epo="treeview-label-container" part="treeview-label-container" style="flex-grow: 1; display: flex; align-items: center; overflow: hidden; padding: 2px; margin: -2px;">
-				<i aria-hidden="false" class="epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo-icons icon-keyboard_arrow_down" title="arrow_down"></i>
-				<span data-epo="epo-checkbox" part="epo-checkbox" class="epo_ae epo_ay epo_ax epo_b6 epo_b7 epo_av epo_b8 epo_an">
-					<i aria-hidden="false" class="undefined epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b9 epo_b5 epo-icons icon-check"></i>
-				</span>
-				<span data-epo="treeview-label-label" part="treeview-label-label" class="epo_ba epo_bb epo_bc epo_bd epo_am epo_be epo_bf undefined">Drinks</span>
-				<div data-epo="treeview-label-actions" part="treeview-label-actions" style="display: flex;">100 
-					<span data-epo="epo-badge-30x" class="epo_bg epo_b6 epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_am epo_bs epo_bt epo_af epo_bu epo_bv epo_bw epo_bx epo_by ml-s">1</span>
-				</div>
-			</div>
-		</div> */
-		console.log('No. selected drinks: '+drinkSelected); // =0
-		// expect(drinksBranch).toHaveAttribute('data-disabled', 'true');
-		
-		// console.log(vegBranch.outerHTML);
-		/* <div class=" tree-node--expanded tree-node--focused tree-node--last tree-node__branch epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at" data-selected="false" data-disabled="false" data-elementid="16" data-elementname="Vegetables">
-			<div data-epo="treeview-label-container" part="treeview-label-container" style="flex-grow: 1; display: flex; align-items: center; overflow: hidden; padding: 2px; margin: -2px;">
-				<i aria-hidden="false" class="epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo-icons icon-keyboard_arrow_down" title="arrow_down"></i>
-				<span data-epo="epo-checkbox" part="epo-checkbox" class="epo_ae epo_ay epo_ax epo_b6 epo_b7 epo_av epo_b8 epo_an">
-					<i aria-hidden="false" class="undefined epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b9 epo_b5 epo-icons icon-check"></i>
-				</span>
-				<span data-epo="treeview-label-label" part="treeview-label-label" class="epo_ba epo_bb epo_bc epo_bd epo_am epo_be epo_bf undefined">Vegetables</span>
-				<div data-epo="treeview-label-actions" part="treeview-label-actions" style="display: flex;">100
-					<span data-epo="epo-badge-30x" class="epo_bg epo_b6 epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_am epo_bs epo_bt epo_af epo_bu epo_bv epo_bw epo_bx epo_by ml-s">1
-					</span>
-				</div>
-			</div>
-		</div> */
-		console.log('No. selected veggies: '+vegSelected); // =0
-		// expect(vegBranch).toHaveAttribute('data-selected', 'true');
+		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const drinkList = drinksBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]');
+		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]');
+		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]');
+
+		/* const selected2 = container.querySelector('[aria-selected="true"]') as HTMLElement;
+		if (selected2 != null) { console.log(selected2.outerHTML); } */
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(fruitsSelectedAfterKeys.length).toBe(0);
+
+		expect(drinksBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(drinksSelectedAfterKeys.length).toBe(1);
+		// console.log(drinksSelectedAfterKeys[0].outerHTML);
+		expect(drinksSelectedAfterKeys[0]).toHaveAttribute('data-elementname', 'Apple Juice');
+
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(vegsSelectedAfterKeys.length).toBe(0);
 	});
 
-	// test('should not be able to deselect disabled branch', () => { second });
-	// test('should not be able to select disabled leaf', () => { second });
-	// test('should not be able to deselect disabled leaf', () => { second });
+	test('should select Drinks branch when pressed "Shift + arrowDown" after expanding and collapsing Fruits branch', () => {
+		render(<TreeviewChecks />);
+		const fruitsBranch = screen.getByText('Fruits');
+		const drinksBranch = screen.getByText('Drinks');
+		const vegBranch = screen.getByText('Vegetables');
+		
+		fireEvent.click(fruitsBranch); //expand
+		fireEvent.click(fruitsBranch); // colapse
+		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		
+		// expanding branches to later check children
+		fireEvent.click(drinksBranch);
+		fireEvent.click(vegBranch);
 
+		const fruitList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const drinkList = drinksBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const fruitsSelectedAfterKeys = fruitList.querySelectorAll('[aria-selected="true"]');
+		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]');
+		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]');
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(fruitsSelectedAfterKeys.length).toBe(0);
+
+		expect(drinksBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(drinksSelectedAfterKeys.length).toBe(4);
+		// console.log(drinksSelectedAfterKeys[0].outerHTML);
+
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(vegsSelectedAfterKeys.length).toBe(0);
+	});
+
+	{/* test('should do nothing when pressed "Shift + arrowDown" after expanding and collapsing last branch', () => {
+		render(<TreeviewChecks />);
+		const vegBranch = screen.getByText('Vegetables');
+		
+		fireEvent.click(vegBranch); // expand
+		fireEvent.click(vegBranch); // colapse
+		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		
+		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]');
+
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(vegsSelectedAfterKeys.length).toBe(0);
+	}); 
+
+	 »»» NOT CODE COVERED
+
+		TypeError: Cannot read property 'children' of undefined
+		packages\lib-epods-react-components\src\Components\Treeview\TreeView\utils.tsx
+	82 |         }
+	83 |         while (expandedIds.has(node.id) && isBranchNode(data, node.id)) {
+	84 |                 node = data[node.children[node.children.length - 1]];
+	   |                                                                      ^
+	85 |         }
+	86 |         return node.id;
+	87 | };
+	
+	*/}
+
+	test('should focus Avocados leaf when pressed ArrowDown after expanding Fruits branch', () => {
+		const {container} = render(<TreeviewChecks />);
+		const fruitsBranch = screen.getByText('Fruits');
+		
+		fireEvent.click(fruitsBranch);
+		keyboard('[ArrowDown]');
+		
+		const focusedItems = container.querySelectorAll('div[class*="focused"]'); // find item with class containing focused
+		/* console.log('# focused items: '+focusedItems.length)
+		for (let i = 0; i < focusedItems.length; i++) {
+			const item = focusedItems[i] as HTMLElement;
+			console.log(item.outerHTML);
+		} */
+
+		expect(focusedItems.length).toBe(1);
+		expect(focusedItems[0].textContent).toContain('Avocados');
+	});
+
+	test('should focus Drinks branch when pressed ArrowDown after expanding and collapsing Fruits branch', () => {
+		const {container} = render(<TreeviewChecks />);
+		const fruitsBranch = screen.getByText('Fruits');
+		
+		fireEvent.click(fruitsBranch); //expand
+		fireEvent.click(fruitsBranch); //collapse
+		keyboard('[ArrowDown]');
+		
+		const focusedItems = container.querySelectorAll('div[class*="focused"]');
+		/* console.log('# focused items: '+focusedItems.length)
+		for (let i = 0; i < focusedItems.length; i++) {
+			const item = focusedItems[i] as HTMLElement;
+			console.log(item.outerHTML);
+		} */
+
+		expect(focusedItems.length).toBe(1);
+		expect(focusedItems[0].textContent).toContain('Drinks');
+	});
+
+	test('should keep focus on Vegetables branch when pressed ArrowDown and branch is collapsed', () => {
+		const {container} = render(<TreeviewChecks />);
+		const vegBranch = screen.getByText('Vegetables');
+		
+		fireEvent.click(vegBranch); //expand
+		fireEvent.click(vegBranch); //collapse
+		keyboard('[ArrowDown]');
+		
+		const focusedItems = container.querySelectorAll('div[class*="focused"]');
+		expect(focusedItems.length).toBe(1);
+		expect(focusedItems[0].textContent).toContain('Vegetables');
+	});
+
+	xtest('should focus leaf item when pressing ArrowRight after expanding branch', () => {
+		const {container} = render(<TreeviewChecks />);
+		const fruitsText = screen.getByText('Fruits');
+		const fruitsBranch = fruitsText.parentElement?.parentElement?.parentElement as HTMLElement;
+		
+		fireEvent.click(fruitsText);
+		
+		// console.log('------------------- Before Keys',fruitsBranch.outerHTML);
+		/* const focusedItemsBefore = fruitsBranch.querySelectorAll('div[class*="focused"]');
+		console.log('# focused items: '+focusedItemsBefore.length)
+		for (let i = 0; i < focusedItemsBefore.length; i++) {
+			const item = focusedItemsBefore[i] as HTMLElement;
+			console.log(item.outerHTML);
+		} */
+		// expect(focusedItemsBefore[0].textContent).toContain('Fruits');
+
+		keyboard('ArrowRight');
+		// console.log('------------------- After Keys',fruitsBranch.outerHTML);
+
+		const focusedItemsAfter = fruitsBranch.querySelectorAll('div[class*="focused"]');
+		/* console.log('# focused items: '+focusedItemsAfter.length)
+		for (let i = 0; i < focusedItemsAfter.length; i++) {
+			const item = focusedItemsAfter[i] as HTMLElement;
+			console.log(item.outerHTML);
+		} */
+		expect(focusedItemsAfter.length).toBe(1);
+		// expect(focusedItemsAfter[0].textContent).toContain('Avocados'); // but is Oranges instead!
+	});
+
+	test('should expand branch when pressed ArrowRight after expanding and collapsing branch', () => {
+		render(<TreeViewWithCheckboxes />);
+		// const vegsBranch = screen.getByText('Vegetables');
+		const vegsBranch = screen.getByText('Vegetables').parentElement?.parentElement as HTMLElement;
+		
+		expect(screen.queryByText('Beets')).not.toBeInTheDocument();
+		expect(screen.queryByText('Carrots')).not.toBeInTheDocument();
+		expect(screen.queryByText('Celery')).not.toBeInTheDocument();
+		
+		fireEvent.click(vegsBranch); // expand
+		fireEvent.click(vegsBranch); // collapse
+		keyboard('[ArrowRight]');
+		
+		expect(screen.queryByText('Beets')).toBeInTheDocument();
+		expect(screen.queryByText('Carrots')).toBeInTheDocument();
+		expect(screen.queryByText('Celery')).toBeInTheDocument();
+		
+	});
+	
+	/*
+	keyboard('[ArrowLeft]');
+	keyboard('[ArrowUp]');
+	keyboard('{Enter}');  OR  keyboard(' ');  OR  keyboard('{Spacebar}'); »»»» do the same
+	when pressed any letter, it finds the next item that starts with that letter. Ex. expand fruits to see Avocados, bananas, berries, etc, expand Drinks to see apple juie, chocolate, cofee, etc. When pressed letter 'a', it will focus apple juice*/
+
+	test('should expand all branches when focus on any branch, after press asterisk * key', () => {
+		render(<TreeViewWithCheckboxes />);
+	
+		fireEvent.click(screen.getByText('Drinks'));
+		
+		//Fruits
+		expect(screen.queryByText('Avocados')).not.toBeInTheDocument();
+		expect(screen.queryByText('Bananas')).not.toBeInTheDocument();
+		expect(screen.queryByText('Pears')).not.toBeInTheDocument();
+		// Vegetables
+		expect(screen.queryByText('Beets')).not.toBeInTheDocument();
+		expect(screen.queryByText('Carrots')).not.toBeInTheDocument();
+		expect(screen.queryByText('Celery')).not.toBeInTheDocument();
+		
+		keyboard('*');
+
+		expect(screen.queryByText('Avocados')).toBeInTheDocument();
+		expect(screen.queryByText('Bananas')).toBeInTheDocument();
+		expect(screen.queryByText('Pears')).toBeInTheDocument();
+		expect(screen.queryByText('Beets')).toBeInTheDocument();
+		expect(screen.queryByText('Carrots')).toBeInTheDocument();
+		expect(screen.queryByText('Celery')).toBeInTheDocument();
+		
+	});
+
+	test('should focus 1st branch when focus on another branch, after press Home key', () => {
+		const { container } = render(<TreeViewWithCheckboxes />);
+
+		fireEvent.click(screen.getByText('Drinks'));
+		
+		const focusedItems = container.querySelectorAll('div[class*="focused"]');
+		expect(focusedItems.length).toBe(1);
+		expect(focusedItems[0].textContent).toContain('Drinks');
+		
+		keyboard('[Home]');
+
+		const focusedItemsAfter = container.querySelectorAll('div[class*="focused"]');
+		expect(focusedItemsAfter.length).toBe(1);
+		expect(focusedItemsAfter[0].textContent).toContain('Fruits');
+	});
+	
+	test('should focus last branch when focus on another branch, after press End key', () => {
+		const { container } = render(<TreeViewWithCheckboxes />);
+
+		fireEvent.click(screen.getByText('Drinks'));
+		
+		const focusedItems = container.querySelectorAll('div[class*="focused"]');
+		expect(focusedItems.length).toBe(1);
+		expect(focusedItems[0].textContent).toContain('Drinks');
+		
+		keyboard('[End]');
+
+		const focusedItemsAfter = container.querySelectorAll('div[class*="focused"]');
+		expect(focusedItemsAfter.length).toBe(1);
+		expect(focusedItemsAfter[0].textContent).toContain('Vegetables');
+	});
+	
 	// disable button
 	/* xtest('has the functionality of disabling the item tree', async () => {
 		const TreeViewWithTheme = wrappedWithTheme(<Directories />);
@@ -501,4 +684,244 @@ describe('Treeview with checkboxes', () => {
 
 		expect(screen.getByText('Enable')).toBeInTheDocument();
 	}); */
+});
+
+// ######################################################################################## -- Treeview with checkboxes and Disabled items
+
+describe('Treeview with checkboxes and Disabled items', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	const TreeviewChecksWithDisabled = () => {
+		const [text, setText] = React.useState('');
+		const [selected, setSelected] = React.useState<any>(null);
+		const [css] = useStyletron();
+		const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+		return (
+			<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
+				<div style={{
+						width: '350px', height: '100%',
+						padding: '2px', margin: '-2px',
+						background: 'var(--epods--color-bg)',
+						boxShadow: '3px 0px 3px -3px gray',
+						overflowX: 'hidden', overflowY: 'auto', }}>
+					<TreeView
+						data={data}
+						aria-label="Checkbox tree"
+						multiSelect propagateSelect
+						propagateSelectUpwards
+						defaultSelectedIds={[15]}
+						defaultDisabledIds={[2, 11, 15]}
+						onClick={() => {}}
+						onFocus={() => {}}
+						onSelect={() => {}}
+						onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+						togglableSelect
+						nodeRenderer={({
+							element, isBranch,
+							isExpanded, isSelected,
+							isDisabled, isHalfSelected,
+							getNodeProps, level,
+							handleSelect, handleExpand, dispatch,
+						}) => {
+							return (
+								<TreeItem {...getNodeProps({ onClick: handleExpand })}
+									onFocus={() => setText(element.name)}
+								>
+									<LabelContainer>
+										<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+										<LabelCheckBox
+											onClick={(event: MouseEvent) => {
+												handleSelect(event);
+												event.stopPropagation(); }}
+											variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'} />
+										<LabelIcon icon="home" />
+										<Label>{element.name}</Label>
+										<LabelActions>
+											100{' '}
+											<Badge className="ml-s" theme="green">1</Badge>
+										</LabelActions>
+									</LabelContainer>
+								</TreeItem>
+							);
+						}}
+					/>
+				</div>
+			</div>
+			);
+		}
+	const TreeviewChecksWithDisabledThemed = wrappedWithTheme(<TreeviewChecksWithDisabled />);
+
+	test('should not be able to select disabled Tea branch and Avocados leaf', () => {
+		// Fruits > Avocados; & Drinks > Tea > *;
+		render(<TreeviewChecksWithDisabledThemed />);
+
+		const fruitsBranch = screen.getByText('Fruits').parentElement?.parentElement as HTMLElement;
+		// expanding to get the children
+		fireEvent.click(fruitsBranch);
+		const fruitsList = fruitsBranch.nextElementSibling as HTMLElement;
+		expect(fruitsList.querySelectorAll('[aria-selected="true"]').length).toBe(0); // when we expand the branch, items should not be selected
+
+		const fruitLeafsCheck = fruitsList.querySelectorAll('i.icon-check');
+		/* for (let index = 0; index < fruitLeafsCheck.length; index++) {
+			const leafCheck = fruitLeafsCheck[index]as HTMLElement;
+			console.log(index);
+			console.log(leafCheck.outerHTML);
+		} */
+		fireEvent.click(fruitLeafsCheck[4]); //Pears
+		fireEvent.click(fruitLeafsCheck[0]); //Avocados
+
+		expect(fruitsList.querySelectorAll('[aria-selected="true"]').length).toBe(1);
+		expect(fruitsList.querySelectorAll('[aria-selected="true"]')[0].textContent).not.toContain('Avocados');
+		expect(fruitsList.querySelectorAll('[aria-selected="true"]')[0].textContent).toContain('Pears');
+
+		const drinksBranch = screen.getByText('Drinks').parentElement?.parentElement as HTMLElement;
+		// expanding to get the children
+		fireEvent.click(drinksBranch);
+		const drinkList = drinksBranch.nextElementSibling as HTMLElement;
+		expect(drinkList.querySelectorAll('[aria-selected="true"]').length).toBe(0); // when we expand the branch, items should not be selected
+
+		const drinkLeafsCheck = drinkList.querySelectorAll('i.icon-check');
+		/* for (let index = 0; index < drinkLeafsCheck.length; index++) {
+			const leafCheck = drinkLeafsCheck[index]as HTMLElement;
+			console.log(index);
+			console.log(leafCheck.outerHTML);
+		} */
+		fireEvent.click(drinkLeafsCheck[2]); //Coffee
+		fireEvent.click(drinkLeafsCheck[3]); //Tea
+		
+		expect(drinkList.querySelectorAll('[aria-selected="true"]').length).toBe(1);
+		expect(drinkList.querySelectorAll('[aria-selected="true"]')[0].textContent).not.toContain('Tea');
+		expect(drinkList.querySelectorAll('[aria-selected="true"]')[0].textContent).toContain('Coffee');
+	});
+
+	test('should not be able to deselect pre-defined selected and disabled leaf', () => {
+		// Drinks > Tea > Matcha data-elementid="15"
+		render(<TreeviewChecksWithDisabledThemed />);
+
+		// ---------- open drink branch
+		const drinksBranch = screen.getByText('Drinks').parentElement?.parentElement as HTMLElement;
+		// expanding to get the children
+		fireEvent.click(drinksBranch);
+		const drinkList = drinksBranch.nextElementSibling as HTMLElement;
+		expect(drinkList.querySelectorAll('li[class*="selected"]').length).toBe(0); // when we expand the branch, items should not be selected
+
+		// ---------- open tea leaf-branch
+		const teaBranch = screen.getByText('Tea').parentElement?.parentElement as HTMLElement;
+		fireEvent.click(teaBranch);
+
+		const teaList = teaBranch.nextElementSibling as HTMLElement;
+		// console.log(teaList.outerHTML);
+		expect(teaList.querySelectorAll('li[class*="selected"]').length).toBe(1); // because I defined Matcha as Selected AND Disabled
+
+		const teaLeafsCheck = teaList.querySelectorAll('i.icon-check');
+		fireEvent.click(teaLeafsCheck[0]); //Black Tea
+		fireEvent.click(teaLeafsCheck[3]); //Matcha
+
+		const teasSelected = teaList.querySelectorAll('li[class*="selected"]');
+		expect(teasSelected.length).toBe(2);
+		expect(teasSelected[0].textContent).not.toContain('Green');
+		expect(teasSelected[1].textContent).not.toContain('Green');
+		expect(teasSelected[0].textContent).toContain('Black');
+		expect(teasSelected[1].textContent).toContain('Matcha');
+	});
+
+	test('should not select disabled leafs when parent item is selected', () => {
+		render(<TreeviewChecksWithDisabledThemed />);
+		const fruitsBranch = screen.getByText('Fruits').parentElement?.parentElement as HTMLElement;
+		const fruitsBranchCheck = fruitsBranch.querySelector('i.icon-check') as HTMLElement;
+		
+		fireEvent.click(fruitsBranch);
+		const fruitsList = fruitsBranch.nextElementSibling as HTMLElement;
+
+		fireEvent.click(fruitsBranchCheck);
+
+		// All selected
+		expect(fruitsBranch).toHaveAttribute('data-selected', 'true');
+		expect(fruitsBranchCheck).toHaveStyle('color: var(--epods--color-text-inverted)');
+		expect(fruitsBranchCheck.parentElement).toHaveStyle('background-color: var(--epods--color-bg-primary)');
+
+		expect(fruitsList.querySelectorAll('[aria-selected="true"]').length).toBe(4);
+
+		// disabled leaf
+		const fruitDisabled = fruitsList.querySelector('[aria-disabled="true"]') as HTMLElement;
+		// console.log(fruitDisabled.outerHTML);
+		// console.log(window.getComputedStyle(fruitDisabled));
+		expect(fruitDisabled).toHaveStyle('opacity: 0.5');
+		expect(fruitDisabled.querySelector('i.icon-check')).toHaveStyle('color: transparent');
+		expect(fruitDisabled.querySelector('i.icon-check')?.parentElement).toHaveStyle('background-color: var(--epods--color-bluegrey-200)');
+	});
+
+	test('should not select disabled items when pressed "ctrl+a" after expanding a branch', () => {
+		render(<TreeviewChecksWithDisabledThemed />);
+
+		const fruitsBranch = screen.getByText('Fruits');
+		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+
+		const drinksBranch = screen.getByText('Drinks');
+		const drinkList = drinksBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		
+		const vegBranch = screen.getByText('Vegetables');
+		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+
+		// expanding branches to later check children
+		fireEvent.click(fruitsBranch);
+		fireEvent.click(drinksBranch);
+		fireEvent.click(vegBranch);
+		
+		keyboard('{Control>}a{/Control}');
+		
+		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]').length;
+		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]').length;
+		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]').length;
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(fruitsSelectedAfterKeys).toBe(4);
+		// disabled leaf
+		const fruitDisabled = fruitsList.querySelector('[aria-disabled="true"]') as HTMLElement;
+		// console.log(fruitDisabled.outerHTML);
+		// console.log(window.getComputedStyle(fruitDisabled));
+		expect(fruitDisabled).toHaveStyle('opacity: 0.5');
+		expect(fruitDisabled.querySelector('i.icon-check')).toHaveStyle('color: transparent');
+		expect(fruitDisabled.querySelector('i.icon-check')?.parentElement).toHaveStyle('background-color: var(--epods--color-bluegrey-200)');
+		
+
+		expect(drinksBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(drinksSelectedAfterKeys).toBe(3);
+		// disabled branch-leaf
+		const drinkDisabled = drinkList.querySelector('[data-disabled="true"]') as HTMLElement;
+		// console.log(drinkDisabled.outerHTML);
+		expect(drinkDisabled).toHaveStyle('opacity: 0.5');
+		expect(drinkDisabled.querySelector('i.icon-check')).toHaveStyle('color: transparent');
+		expect(drinkDisabled.querySelector('i.icon-check')?.parentElement).toHaveStyle('background-color: var(--epods--color-bluegrey-200)');
+
+
+		expect(vegBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'true');
+		expect(vegsSelectedAfterKeys).toBe(5);
+	});
+
+	test('should not select disabled Avocados leaf when pressed "Shift + arrowDown" after expanding Fruits branch', () => {
+		render(<TreeviewChecksWithDisabledThemed />);
+		
+		const fruitsBranch = screen.getByText('Fruits');
+		
+		fireEvent.click(fruitsBranch);
+		keyboard('{Shift>}[ArrowDown]{/Shift}');
+
+		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
+		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]');
+
+		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute('aria-selected', 'false');
+		expect(fruitsSelectedAfterKeys.length).toBe(0);
+		// console.log(fruitsList.querySelector('div[data-elementname="Avocados"]')?.outerHTML)
+		const fruitDisabled = fruitsList.querySelector('[aria-disabled="true"]') as HTMLElement;
+		// console.log(fruitDisabled.outerHTML);
+		// console.log(window.getComputedStyle(fruitDisabled));
+		expect(fruitDisabled).toHaveAttribute('data-elementname','Avocados');
+		expect(fruitDisabled).toHaveStyle('opacity: 0.5');
+		expect(fruitDisabled.querySelector('i.icon-check')).toHaveStyle('color: transparent');
+		expect(fruitDisabled.querySelector('i.icon-check')?.parentElement).toHaveStyle('background-color: var(--epods--color-bluegrey-200)');
+		
+	});
+
 });

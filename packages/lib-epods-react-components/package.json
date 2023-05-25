@@ -1,6 +1,6 @@
 {
-	"name": "@epo/epods-react-components-node-18",
-	"version": "3.0.84",
+	"name": "@epo/epods-react-components",
+	"version": "3.0.95",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -50,7 +50,7 @@
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test-u": "npm test -- -u",
-		"test:single": "jest --verbose --env=jsdom --passWithNoTests --updateSnapshot -i src/Components/Treeview/__test__/Treeview.test.tsx",
+		"test:single": "jest --verbose --env=jsdom --passWithNoTests --updateSnapshot -i src/Components/Stepper/__test__/Stepper.test.tsx",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",

@@ -46,7 +46,6 @@ module.exports = {
 		{
 			label: 'with closeable mode',
 			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -55,7 +54,6 @@ module.exports = {
 		{
 			label: 'with default mode after hovering close icon',
 			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
-			selectors: ['#root'],
 			hoverSelector: ['i.icon-close'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -65,7 +63,6 @@ module.exports = {
 		{
 			label: 'after clicking close button',
 			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:true&viewMode=story',
-			selectors: ['#root'],
 			clickSelectors: ['[data-testid=tag-close-button]'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -75,7 +72,6 @@ module.exports = {
 		{
 			label: 'with non-closeable mode',
 			url: baseUrl + 'iframe.html?id=information-tag--playground-lite&args=closeable:false&viewMode=story',
-			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

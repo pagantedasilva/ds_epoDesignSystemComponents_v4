@@ -55,6 +55,7 @@ export const View = React.memo((props: TimelineProps) => {
 		<TimelineContainer expanded={expanded ? 1 : 0}>
 			{!noPreviousActions ? (
 				<Panel
+					size="mini"
 					expanded={expandedMainPanel}
 					onChange={() => setExpandedMainPanel(!expandedMainPanel)}
 					title={
@@ -63,7 +64,7 @@ export const View = React.memo((props: TimelineProps) => {
 								id="timeline-header"
 								className={`timeline-header my-auto ${css({
 									fontWeight: '600 !important',
-									color: 'var(--epods--color-bluegrey-800)',
+									color: 'var(--epods--color-bluegrey-800) !important',
 								})}`}
 							>
 								{timelineTitle}
@@ -87,69 +88,72 @@ export const View = React.memo((props: TimelineProps) => {
 						</TimelineHeader>
 					}
 				>
-					<Panel
-						hideBorder
-						hideSeparator
-						accordionList
-						theme="phantom"
-						expanded={currentPreviousActionsPanel}
-						onClick={() => setcurrentPreviousActionsPanel(!currentPreviousActionsPanel)}
-						title={
-							<TimelineHeader>
-								<TopContainer className="w-100">
-									<TopLeft>
-										<H5
-											id="timeline-current-action-label"
-											className={`timeline-current-action-label my-auto ${css({
-												marginBottom: 'auto !important',
-												fontWeight: '600 !important',
-												color: 'var(--epods--color-bluegrey-600)',
-											})}`}
-										>
-											{`${timeline.currentAction?.processName} (Current)`}
-										</H5>
-										{timeline.currentAction?.entryList && (
-											<Badge
-												id="timeline-current-action-badge"
-												size="compact"
-												className={`timeline-current-action-badge ml-s mr-m ${css({
-													minWidth: 'max-content !important',
-													marginTop: 'auto',
-													marginBottom: 'auto',
+					{timeline.currentAction && timeline.currentAction.entryList?.length > 0 && (
+						<Panel
+							hideBorder
+							hideSeparator
+							accordionList
+							theme="phantom"
+							size="compact"
+							expanded={currentPreviousActionsPanel}
+							onClick={() => setcurrentPreviousActionsPanel(!currentPreviousActionsPanel)}
+							title={
+								<TimelineHeader>
+									<TopContainer className="w-100">
+										<TopLeft>
+											<H5
+												id="timeline-current-action-label"
+												className={`timeline-current-action-label my-auto ${css({
+													marginBottom: 'auto !important',
+													fontWeight: '600 !important',
+													color: 'var(--epods--color-bluegrey-600) !important',
 												})}`}
 											>
-												{timeline.currentAction.entryList.length}
-											</Badge>
+												{`${timeline.currentAction?.processName} (Selected)`}
+											</H5>
+											{timeline.currentAction?.entryList && (
+												<Badge
+													id="timeline-current-action-badge"
+													size="compact"
+													className={`timeline-current-action-badge ml-s mr-m ${css({
+														minWidth: 'max-content !important',
+														marginTop: 'auto',
+														marginBottom: 'auto',
+													})}`}
+												>
+													{timeline.currentAction.entryList.length}
+												</Badge>
+											)}
+										</TopLeft>
+										{timeline.currentAction && !currentPreviousActionsPanel && (
+											<TopRight>
+												<LastEntryAction
+													entries={timeline.currentAction?.entryList}
+													actionStatusDetails={actionStatusDetails}
+													customActionComponents={customActionComponents}
+												/>
+											</TopRight>
 										)}
-									</TopLeft>
-									{timeline.currentAction && !currentPreviousActionsPanel && (
-										<TopRight>
-											<LastEntryAction
-												entries={timeline.currentAction?.entryList}
-												actionStatusDetails={actionStatusDetails}
-												customActionComponents={customActionComponents}
-											/>
-										</TopRight>
-									)}
-								</TopContainer>
-							</TimelineHeader>
-						}
-					>
-						{timeline.currentAction?.entryList.map(entry => (
-							<TimelineItem
-								{...entry}
-								key={entry.id}
-								sort={sortOrderDirection}
-								isCurrentUser={entry.isCurrentUser}
-								viewed={viewed}
-								actionStatusDetails={actionStatusDetails}
-								customActionComponents={customActionComponents}
-								actionData={entry?.actionData}
-								enhancedTimelineBody={enhancedTimelineBody}
-								enhancedTimelineBodyProps={entry?.enhancedTimelineBodyProps}
-							/>
-						))}
-					</Panel>
+									</TopContainer>
+								</TimelineHeader>
+							}
+						>
+							{timeline.currentAction.entryList.map(entry => (
+								<TimelineItem
+									{...entry}
+									key={entry.id}
+									sort={sortOrderDirection}
+									isCurrentUser={entry.isCurrentUser}
+									viewed={viewed}
+									actionStatusDetails={actionStatusDetails}
+									customActionComponents={customActionComponents}
+									actionData={entry?.actionData}
+									enhancedTimelineBody={enhancedTimelineBody}
+									enhancedTimelineBodyProps={entry?.enhancedTimelineBodyProps}
+								/>
+							))}
+						</Panel>
+					)}
 
 					{timeline?.pastActions &&
 						timeline.pastActions.map((pastAction, index) => (
@@ -160,6 +164,7 @@ export const View = React.memo((props: TimelineProps) => {
 								hideSeparator
 								accordionList
 								theme="phantom"
+								size="compact"
 								title={
 									<TimelineHeader>
 										<TopContainer className="w-100">
@@ -169,7 +174,7 @@ export const View = React.memo((props: TimelineProps) => {
 													className={`my-auto ${css({
 														marginBottom: 'auto !important',
 														fontWeight: '600 !important',
-														color: 'var(--epods--color-bluegrey-600)',
+														color: 'var(--epods--color-bluegrey-600) !important',
 													})}`}
 												>
 													{pastAction.processName}
@@ -224,7 +229,7 @@ export const View = React.memo((props: TimelineProps) => {
 						className={`timeline-header ${css({
 							marginBottom: 'auto !important',
 							fontWeight: '600 !important',
-							color: 'var(--epods--color-bluegrey-800)',
+							color: 'var(--epods--color-bluegrey-800) !important',
 						})}`}
 					>
 						{timelineTitle}

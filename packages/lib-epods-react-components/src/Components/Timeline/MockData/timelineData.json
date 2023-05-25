@@ -116,17 +116,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -150,17 +150,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -245,12 +245,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
@@ -276,12 +276,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -305,17 +305,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -339,17 +339,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "MF1234",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -433,12 +433,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
@@ -464,12 +464,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -493,12 +493,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -522,17 +522,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -556,17 +556,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -651,12 +651,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
@@ -682,12 +682,12 @@
 			"action": "TRANSFER",
 			"actionData": {
 				"teamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"newTeamManager": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -711,17 +711,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id",
+				"secondExaminer": {
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id",
+					"id": "id",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}
@@ -748,17 +748,17 @@
 			"action": "ALLOCATE",
 			"actionData": {
 				"firstExaminer": {
-					"userId": "id1",
+					"id": "id1",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
-				"secondExaminer" : {
-					"userId": "id2",
+				"secondExaminer": {
+					"id": "id2",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				},
 				"chairperson": {
-					"userId": "id3",
+					"id": "id3",
 					"firstName": "Jan",
 					"lastName": "Cremer"
 				}

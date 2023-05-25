@@ -362,7 +362,7 @@ export const Dropdown = (args: any) => {
 				<DropdownButton
 					className={css({ marginLeft: '1px' })}
 					buttongroupShape="last"
-					onItemSelect={(item: any) => console.log('selected item', item)}
+					onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
 					items={[
 						{ label: 'Item One', icon: 'create' },
 						{ label: 'Item Two', icon: 'search' },

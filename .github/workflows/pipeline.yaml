@@ -1,0 +1,113 @@
+name: Deployment Pipeline
+
+env:
+  NODE_VERSION: '14'
+
+on:
+  push: { }
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: 'Node version'
+        required: true
+        default: '14'
+      publish:
+        required: true
+        default: 'false'
+        type: boolean
+        description: 'Publish in Nexus repository'
+  pull_request:
+    types: [ opened, reopened, synchronize ]
+
+jobs:
+  build:
+    # The type of runner that the job will run on. Should always be self-hosted
+    runs-on: [self-hosted, default]
+    env:
+      buildTool: npm
+      
+#     strategy:
+#       matrix:
+#         node-version: [14.x, 16.x, 18.x]
+
+    steps:
+    - name: Publish True 1
+      if: ${{ inputs.publish }}
+      run: echo no comparison {{ secrets.GITHUB_TOKEN }}
+
+    - name: Publish True 2
+      if: ${{ inputs.publish == true }}
+      run: echo true without quotes
+      
+    - name: Setup Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+
+    - uses: actions/checkout@v3
+      with:
+        # fetch the entire repo. Otherwise, "git info" fails
+        fetch-depth: 0
+
+    # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+    - name: Private EPO actions checkout
+      uses: actions/checkout@v3
+      with:
+        repository: platform/gh-actions
+        ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+        path: ./.github/epo
+
+    - name: Cleanup gh-actions files
+      shell: bash
+      run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
+
+    - name: Prepare environment variables
+      uses: ./.github/epo/actions/prepare-env-vars
+      id: setup
+      with:
+        build-tool: ${{env.buildTool}}
+        strict-sem-ver: false
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Build
+      uses: ./.github/epo/composite/build
+      if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish != true }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm i npx && git stash && npm run install-all"
+        build-tool: ${{env.buildTool}}
+    
+    - name: Bump up DS version
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin develop"
+        build-tool: ${{env.buildTool}}
+      
+    - name: Build and Publish
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+        build-tool: ${{env.buildTool}}
+
+    - name: Static Analysis
+      id: static-analysis
+      uses: ./.github/epo/composite/static-analysis
+      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      with:
+          build-tool: ${{env.buildTool}}
+          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "design-system-library", "failOnSonarQube: false"}'
+
+#     - name: Static Analysis
+#       id: static-analysis
+#       uses: ./.github/epo/composite/static-analysis
+#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
+#       with:
+#         build-tool: ${{env.buildTool}}
+#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'

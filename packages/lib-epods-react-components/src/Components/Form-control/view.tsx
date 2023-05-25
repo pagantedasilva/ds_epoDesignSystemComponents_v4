@@ -40,12 +40,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		) : (
 			<Warning className="mr-xs" size={'18px'} />
 		);
-		finalCaption = (
-			<div className="d-flex align-items-center">
-				{icon}
-				<p className="m-0">{caption}</p>
-			</div>
-		);
+		// Check if caption is a function or ReactNode to prevent regression issues
+		if (typeof caption === 'function') {
+			finalCaption = (
+				<div className="d-flex align-items-center">
+					{icon}
+					<p className="m-0">{caption()}</p>
+				</div>
+			);
+		} else {
+			finalCaption = (
+				<div className="d-flex align-items-center">
+					{icon}
+					<p className="m-0">{caption}</p>
+				</div>
+			);
+		}
 	}
 
 	return (

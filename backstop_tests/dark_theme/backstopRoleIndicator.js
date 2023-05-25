@@ -95,7 +95,7 @@ module.exports = {
 		{
 			label: 'after resizing div and clicking on button to truncate',
 			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite',
-			onReadyScript: 'puppet/custom/light_theme/roleIndicatorResizeDivTruncateAndClick.js',
+			onReadyScript: 'puppet/custom/dark_theme/roleIndicatorResizeDivTruncateAndClick.js',
 			selectors: ['.bg-body'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
