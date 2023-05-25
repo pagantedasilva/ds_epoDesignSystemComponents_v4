@@ -1,14 +1,13 @@
+import { Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-
 import { Badge } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Information/Badge/ThemeAndLayout/Themes',
 	component: Badge,
 	args: {
-		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+		story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
 	},
 	parameters: {
 		docs: {
@@ -34,7 +33,7 @@ export default {
 			</Badge>
 		</>
 	);
-};`
+};`,
 			},
 		},
 	},
@@ -53,5 +52,48 @@ export const Themes = () => {
 				400
 			</Badge>
 		</div>
+	);
+};
+
+export const NotificationBadge = () => {
+	return (
+		<>
+			<div
+				className="d-flex align-items-center p-s"
+				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
+			>
+				Large
+				<Badge isNotification size="large" className="ml-s">
+					Tooltip example text
+				</Badge>
+			</div>
+			<div
+				className="d-flex align-items-center p-s"
+				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
+			>
+				Default
+				<Badge isNotification className="ml-s">
+					Tooltip example text
+				</Badge>
+			</div>
+			<div
+				className="d-flex align-items-center p-s"
+				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
+			>
+				Compact
+				<Badge isNotification size="compact" className="ml-s">
+					Tooltip example text
+				</Badge>
+			</div>
+			<div
+				className="d-flex align-items-center p-s"
+				style={{ backgroundColor: 'var(--epods--color-bluegrey-100)' }}
+			>
+				Mini
+				<Badge isNotification size="mini" className="ml-s">
+					Tooltip example text
+				</Badge>
+			</div>
+		</>
 	);
 };
