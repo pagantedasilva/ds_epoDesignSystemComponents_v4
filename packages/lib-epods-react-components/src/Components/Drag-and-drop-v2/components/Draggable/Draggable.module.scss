@@ -7,17 +7,11 @@
 	transition: transform 250ms ease;
 
 	> button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 54px;
-		flex-shrink: 1;
 		appearance: none;
 		outline: none;
 		border: 0;
-		padding: 8px 18px;
-		background-color: #181a22;
-		border-radius: 5px;
+		padding: 0;
+		background-color: transparent;
 		box-shadow: var(--box-shadow);
 		transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scale(var(--scale, 1));
 		transition: box-shadow 300ms ease;
@@ -48,12 +42,6 @@
 		}
 	}
 
-	img {
-		width: 140px;
-		user-select: none;
-		pointer-events: none;
-	}
-
 	label {
 		display: block;
 		flex-shrink: 1;
@@ -65,7 +53,6 @@
 		font-weight: 300;
 		color: #8d8d8d;
 		user-select: none;
-		cursor: url('/cursor.svg'), auto;
 
 		animation-name: pulse;
 		animation-duration: 1.5s;
