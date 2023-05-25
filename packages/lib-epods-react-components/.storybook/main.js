@@ -84,7 +84,7 @@ module.exports = {
     '@storybook/addon-links',
     '@storybook/addon-viewport',
     '@storybook/addon-a11y',
-    '@storybook/addon-@(pg|docs|drupal)',
+    '@storybook/addon-docs',
     '@storybook/addon-essentials',
     '@whitespace/storybook-addon-html',
     '@storybook/addon-storysource',
@@ -101,6 +101,7 @@ module.exports = {
       },
     },
   ],
+
   webpackFinal: async (config, { configType }) => {
     // `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
     // You can change the configuration based on that.
