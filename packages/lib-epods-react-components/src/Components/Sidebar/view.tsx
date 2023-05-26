@@ -156,9 +156,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					className={css(
 						isCollapsed
 							? {
-								position: 'absolute',
-								right: '2px',
-							}
+									position: 'absolute',
+									right: '2px',
+							  }
 							: {},
 					)}
 				/>
@@ -259,10 +259,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	}, [isCollapsed]);
 
 	useEffect(() => {
-		defaultIsCollapsed != isCollapsed && setIsCollapsed(defaultIsCollapsed);
-	}, [defaultIsCollapsed, isCollapsed]);
-
-	useEffect(() => {
 		setIsHoverActive(asOverlay);
 		setIsContentPushed(!asOverlay);
 	}, [asOverlay]);
@@ -276,10 +272,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
 		: css({
-			position: 'relative',
-			width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
-			...sidebarContainerHeight,
-		});
+				position: 'relative',
+				width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
+				...sidebarContainerHeight,
+		  });
 
 	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
