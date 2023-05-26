@@ -124,7 +124,7 @@ export const propagateSelectChange = (data: any, ids: any, selectedIds: any, dis
 		const keepLooping = true;
 		while (true === keepLooping) {
 			const parent = getParent(data, currentId);
-			if (parent === 0 || disabledIds.has(parent)) break;
+			if (!parent || parent === 0 || disabledIds.has(parent)) break;
 			const enabledChildren = data[parent].children.filter((x: any) => !disabledIds.has(x));
 			if (enabledChildren.length === 0) break;
 			const some = enabledChildren.some((x: any) => selectedIds.has(x));
@@ -167,11 +167,11 @@ export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
 	return range;
 };
 
-export const flattenTree = function (tree: any) {
+export const flattenTree = function(tree: any) {
 	let count = 0;
 	const flattenedTree: any[] = [];
 
-	const flattenTreeHelper = function (tree: any, parent: any) {
+	const flattenTreeHelper = function(tree: any, parent: any) {
 		tree.id = count;
 		tree.parent = parent;
 		flattenedTree[count] = tree;
