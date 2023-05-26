@@ -3,23 +3,26 @@ import { useKeyboardManagerState } from '../../hooks/useKeyboardManagerState';
 import { KeyboardShortcutState } from '../../redux/types';
 import { StringWithMatches } from '../StringWithMatches';
 import { groupBy } from '../../utils/groupBy';
-import { useFullTextSearch, ResultItem } from '../../hooks/useFullTextSearch';
+import { useFullTextSearch } from '../../hooks/useFullTextSearch';
 import { Conflict } from '../../redux/types';
 import { Shortcut } from '../Shortcut';
 import { Button } from '../../../../Components/Button';
 import { MIcon } from '../../../../Components/Icon';
 import { Dialog, DialogFooter } from '../../../../Components/Dialog';
-import { StatelessAccordion, Panel, PanelProps } from 'baseui/accordion';
+import { StatelessAccordion } from 'baseui/accordion';
 import { shortcutToString } from '../../utils/shortcutToString';
 
 import { styled } from 'baseui';
-import { borderStyle, marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
+import { borderStyle, paddingSize } from '../../../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 import UpdateShortcut from './UpdateShortcuts';
 import KSMFeedback from './KSMFeedback';
-import { itemStyle, labelStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
+import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
 import { useStyletron } from '../../../../Themes';
-import { TView } from '../types';
+import { TGroupedItem, TView } from '../types';
+import { CustomPanel } from '../components/CustomPanel';
+import { Input } from '../../../../Components/Input';
+import { useReactToPrint } from 'react-to-print';
 
 const Aside = styled('aside', {
     overflowY: 'hidden',
@@ -30,16 +33,6 @@ const Aside = styled('aside', {
     // TODO: this needs to be integrated with the header panels
     height: '100%',
 });
-
-const ShortcutsActions = styled('div', {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    ...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', '2px', 'var(--epods--space-inset-m)'),
-    position: 'relative',
-});
-
-type GroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
 
 export const CustomStatelessAccordion: React.FC<{
     expanded: React.Key[];
@@ -114,55 +107,22 @@ export const CustomStatelessAccordion: React.FC<{
     );
 };
 
-export const CustomPanel: React.FC<PanelProps> = props => (
-    <Panel
-        {...props}
-        onKeyDown={event => {
-            const selfItem = event.target as HTMLDivElement | null;
-            if (!selfItem) {
-                return;
-            }
-            const selfLi = selfItem.closest('li');
-
-            if (!selfLi) {
-                return;
-            }
-
-            let elementToFocus: HTMLButtonElement | null = null;
-
-            if (event.key === 'ArrowDown') {
-                elementToFocus = selfLi.nextSibling?.firstChild as HTMLButtonElement;
-            }
-            if (event.key === 'ArrowUp') {
-                elementToFocus = selfLi.previousSibling?.firstChild as HTMLButtonElement;
-            }
-
-            if (event.key === 'Home') {
-                elementToFocus = selfLi.parentElement?.firstChild?.firstChild as HTMLButtonElement;
-            }
-
-            if (event.key === 'End') {
-                elementToFocus = selfLi.parentElement?.lastChild?.firstChild as HTMLButtonElement;
-            }
-
-            if (elementToFocus) {
-                elementToFocus.focus();
-                event.preventDefault();
-            }
-        }}
-    />
-);
-
 export const ShortcutsListView: React.FC<{
     id?: string;
     defaultGroupTitle?: string,
     viewMode?: string,
+    offset?: string,
+    enableSearch?: boolean,
+    enableShortcutsActions?: boolean,
     children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
-}> = ({ id: parentId, defaultGroupTitle, children, viewMode = TView.READ }) => {
+}> = ({ id: parentId, defaultGroupTitle, children, viewMode = TView.READ, offset = '0px', enableSearch = false, enableShortcutsActions = false }) => {
     const [css] = useStyletron();
 
     const { state, dispatch } = useKeyboardManagerState();
     const selfRef = React.useRef<HTMLDivElement | null>(null);
+    const handlePrint = useReactToPrint({
+        content: () => selfRef.current,
+    });
 
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
 
@@ -172,7 +132,7 @@ export const ShortcutsListView: React.FC<{
         key: 'name',
     });
     const groups = Array.from(new Set(shortcuts.map(s => s.group || 'General')));
-    const [groupedResults, setGroupedResults] = React.useState<GroupedItem>({});
+    const [groupedResults, setGroupedResults] = React.useState<TGroupedItem>({});
     const [savedNotification, setSavedNotification] = React.useState<string | null>(null);
     const [resetShortcut, setResetShortcut] = React.useState({ isReset: false, shortcutName: '' });
     const [resetAllShortcuts, setResetAllShortcuts] = React.useState<Boolean>(false);
@@ -215,6 +175,23 @@ export const ShortcutsListView: React.FC<{
         );
         setConflict(null);
     }
+
+    const resetAllShortcutsToDefault = () => {
+        dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
+        // @ts-ignore
+        document.dispatchEvent(
+            new CustomEvent('ds-keyboard-shortcuts-reset-all', {
+                bubbles: true, // bubble event to containing elements
+                composed: true, // let the event pass through the shadowDOM boundary
+                detail: {
+                    id: parentId,
+                    payload: {},
+                },
+            }),
+        );
+        setResetAllShortcuts(true);
+        setFeedbackType('resetAllShortcuts');
+    };
 
     const [expanded, setExpanded] = React.useState<React.Key[]>(groups.map(group => group ?? 'General'));
 
@@ -264,13 +241,15 @@ export const ShortcutsListView: React.FC<{
                                                                 parentId={id}
                                                             />}
                                                     </div>
-                                                    {hasConflict ? (
-                                                        <p className="h6 px-m">
-                                                            <strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
-                                                            has been deactivated, as it conflicts with another
-                                                            shortcut.
-                                                        </p>
-                                                    ) : null}
+                                                    {
+                                                        hasConflict ? (
+                                                            <p className="h6 px-m">
+                                                                <strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
+                                                                has been deactivated, as it conflicts with another
+                                                                shortcut.
+                                                            </p>
+                                                        ) : null
+                                                    }
                                                 </li>
                                             );
                                         })}
@@ -395,36 +374,36 @@ export const ShortcutsListView: React.FC<{
 
     return (
         <>
-            <Aside ref={selfRef}>
-                {/* <div className="pb-m pb-m pt-0 px-m">
-                    <StyledHeading className="h3 mb-m mt-0">
+            {/* <Aside ref={selfRef} className={css({ position: 'relative', top: offset })}> */}
+            <Aside ref={selfRef} className={css({ position: 'relative', top: offset })}>
+                {enableSearch && <div className="pb-m pb-m pt-0 px-m">
+                    <h2 className="h3 mb-m mt-0">
                         Keyboard Shortcuts
                         <span className="screen-hide">{" "} - {parentId} </span>
-                    </StyledHeading>
+                    </h2>
                     <div className="print-hide">
                         <Input placeholder="Search shortcut actions" aria-label="Search shortcut actions" iconBefore="search" {...inputProps} />
                     </div>
-                </div> */}
+                </div>}
 
                 {shortcutsList}
-                <div>
-                    <ShortcutsActions>
-                        {feedbackType && (
-                            <KSMFeedback
-                                title={feedbackTitle}
-                                text={feedbackText}
-                                displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
-                                onClose={onCloseFeedback} />
-                        )}
-                        {/* <div>
-                            <Button className="mr-s" onClick={resetAllShortcutsToDefault} theme="tertiary" iconBefore="reset">
-                                Reset all
-                            </Button>
-                            <Button className="" onClick={handlePrint} theme="tertiary">
-                                Print
-                            </Button>
-                        </div> */}
-                    </ShortcutsActions>
+
+                <div className={css(shortcutActionsStyle)}>
+                    {feedbackType && (
+                        <KSMFeedback
+                            title={feedbackTitle}
+                            text={feedbackText}
+                            displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
+                            onClose={onCloseFeedback} />
+                    )}
+                    {enableShortcutsActions && <div>
+                        <Button className="mr-s" onClick={resetAllShortcutsToDefault} theme="tertiary" iconBefore="reset">
+                            Reset all
+                        </Button>
+                        <Button className="" onClick={handlePrint} theme="tertiary">
+                            Print
+                        </Button>
+                    </div>}
                 </div>
             </Aside>
         </>

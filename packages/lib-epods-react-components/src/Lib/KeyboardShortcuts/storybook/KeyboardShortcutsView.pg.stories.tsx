@@ -3,8 +3,7 @@ import { Button } from '../../../Components/Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
-import ShortcutsDrawer from '../ui/ShortcutsListDrawer';
-import { Drawer } from '../../../Components/Drawer';
+import ShortcutsListDrawer from '../ui/ShortcutsListDrawer';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 import { shortcuts } from '../ui/data/shortcuts';
 
@@ -50,12 +49,11 @@ export default {
 };
 
 export const ShortcutsListUsingDrawer = ({
-    title = 'Available shortcuts',
+    title = '',
     isOpen = false,
-}: { title: string, isOpen: boolean }) => {
+    showBackdrop = false
+}: { title: string, isOpen: boolean, showBackdrop: boolean }) => {
     const [openShortcutsList, setOpenShortcutsList] = useState(isOpen);
-
-    console.log('title', title);
 
     return (
         <div className="p-m" style={{ height: '400px', zIndex: 2 }}>
@@ -68,8 +66,10 @@ export const ShortcutsListUsingDrawer = ({
                 Open Shortcuts List
             </Button>
             <KeyboardShortcutsProvider allShortcuts={shortcuts}>
-                <ShortcutsDrawer
+                <ShortcutsListDrawer
+                    showBackdrop={showBackdrop}
                     title={title}
+                    zIndex={10}
                     isOpen={openShortcutsList}
                     onCloseShorcuts={() => {
                         setOpenShortcutsList(false);

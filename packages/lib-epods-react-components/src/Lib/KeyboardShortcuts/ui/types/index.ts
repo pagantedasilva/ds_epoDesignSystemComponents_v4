@@ -1,3 +1,4 @@
+import { ResultItem } from "../../hooks/useFullTextSearch";
 import { KeyboardShortcutState } from "../../redux/types";
 
 export type TItem = {
@@ -22,3 +23,19 @@ export enum TView {
     UPDATE="update", 
     READ="read"
 };
+
+export type TGroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
+
+export type TShortcutListDrawer = {
+    id?: string,
+    title?: string,
+    defaultGroupTitle?: string,
+    isOpen: boolean,
+    onCloseShorcuts: () => void,
+    viewMode?: "read" | "update",
+    showBackdrop: boolean,
+    zIndex?: number,
+    offset?: string,
+    enableShortcutsActions?: boolean,
+    enableSearch?: boolean,
+}

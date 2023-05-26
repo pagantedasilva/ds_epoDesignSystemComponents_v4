@@ -61,8 +61,11 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         username,
         onClickAvatar,
         setActiveKeyDrawer,
-        setActiveKey
+        setActiveKey,
+        enableKeyboardShortcuts
     } = props;
+
+    console.log('enableKeyboardShortcuts && ', keyboardShortcut)
 
     const handleKeyboardShortcutsClick = () => {
         setActiveKey('keyboardShortcuts');

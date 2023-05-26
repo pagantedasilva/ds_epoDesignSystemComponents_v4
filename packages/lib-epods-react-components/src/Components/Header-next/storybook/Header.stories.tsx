@@ -192,7 +192,9 @@ export const HeaderV2ALL = ({ ...args }) => {
 					}
 				>
 					<Dropdown
-						className={css({ width: '400px' })}
+						ControlContainerStyle={{ width: '300px' }}
+						DropdownContainerStyle={{ width: '300px' }}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-appSwitcher"
 						value={dropdownValue}
 						onChange={params => setUser(params.value)}
@@ -201,7 +203,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 					></Dropdown>
 				</FormControl>
 			</div>
-		</KeyboardShortcutsProvider>
+		</KeyboardShortcutsProvider >
 	);
 };
 

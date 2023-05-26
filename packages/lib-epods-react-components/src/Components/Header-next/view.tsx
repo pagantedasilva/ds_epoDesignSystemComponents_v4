@@ -5,7 +5,7 @@ import { useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import { Drawer } from '../Drawer';
-import { ShortcutsPanel } from '../../Lib/KeyboardShortcuts/ui/ShortcutsPanel';
+import ShortcutsListDrawer from '../../Lib/KeyboardShortcuts/ui/ShortcutsListDrawer';
 import { AppSwitcher } from '../AppSwitcher';
 import LeftContainer from './components/LeftContainer';
 import RightContainer from './components/RightContainer';
@@ -39,7 +39,7 @@ const DrawerContainer = (props: {
 			className="drawer"
 			showBackdrop={false}
 			anchor="right"
-			size="compact"
+			// size="compact"
 			isOpen={activeKeyDrawer[activeKey]}
 			// todo-a11y: to close ESC needs to be pressed twice, should only be pressed once
 			onClose={() => {
@@ -174,29 +174,36 @@ export const View = (props: IDummyProps) => {
 					username={username}
 					onClickAvatar={onClickAvatar}
 					setActiveKeyDrawer={setActiveKeyDrawer}
-					setActiveKey={setActiveKey} />
+					setActiveKey={setActiveKey}
+				/>
 			</HeaderContainer>
-			{/* todo-a11y: dynamic labeling for <aside> via h2 */}
-			<DrawerContainer
-				activeKeyDrawer={activeKeyDrawer}
-				activeKey={activeKey}
-				onKeyboardShortcutClick={handleKeyboardShortcutsClick}
-				onCloseClick={handleDrawerClose}
-			>
-				{activeKey === 'keyboardShortcuts' && <ShortcutsPanel />}
-				{activeKey === 'settings' && (
-					<h2 id="aside-label" className="h1">
-						Settings
-					</h2>
-				)}
-				{activeKey === 'help' && (
-					<h2 id="aside-label" className="h1">
-						Help
-					</h2>
-				)}
-				{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
-			</DrawerContainer>
-		</Container>
+			{activeKey === 'keyboardShortcuts' && <ShortcutsListDrawer
+				offset='65px'
+				isOpen={activeKey === 'keyboardShortcuts'}
+				showBackdrop={false}
+				onCloseShorcuts={() => {
+					setActiveKey('create');
+				}} />}
+			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') &&
+				<DrawerContainer
+					activeKeyDrawer={activeKeyDrawer}
+					activeKey={activeKey}
+					onKeyboardShortcutClick={handleKeyboardShortcutsClick}
+					onCloseClick={handleDrawerClose}
+				>
+					{activeKey === 'settings' && (
+						<h2 id="aside-label" className="h1">
+							Settings
+						</h2>
+					)}
+					{activeKey === 'help' && (
+						<h2 id="aside-label" className="h1 pl-m">
+							Help
+						</h2>
+					)}
+					{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
+				</DrawerContainer>}
+		</Container >
 	);
 };
 

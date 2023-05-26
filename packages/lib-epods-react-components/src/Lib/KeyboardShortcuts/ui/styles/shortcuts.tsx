@@ -1,4 +1,7 @@
+import React from "react";
 import { marginSize, paddingSize } from "../../../../Utilities/utils/Theming";
+import { TView } from "../types";
+import { StyleObject } from "src/Themes";
 
 export const asideStyling = {
     overflowY: 'hidden',
@@ -33,5 +36,13 @@ export const labelStyle = {
 
 export const itemStyle = {
     display: 'flex',
-    justifyContent: 'center'
+    justifyContent: 'space-between'
+}
+
+export const shortcutActionsStyle: StyleObject = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    ...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', '2px', 'var(--epods--space-inset-m)'),
+    position: 'relative',
 }
