@@ -8,7 +8,6 @@ import LanguageSelector from './LanguageSelector';
 import Avatar from './Avatar';
 import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts';
 import { Button } from '../../Button';
-import { Tooltip } from '../../Tooltip';
 
 const HeaderSubContainerRight = ({ className, ...props }: any) => {
     const [css]: any = useStyletron();
@@ -53,7 +52,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         onThemeSwitch,
         secondWindow,
         onClickSecondWindow,
-        keyboardShortcut,
+        keyboardShortcut = false,
         onClickKeyboardShortcut,
         settings,
         onClickSettings,
@@ -145,7 +144,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                 }}
             />
         )}
-        {languageSelector && <LanguageSelector onClickLanguageSelector={onClickLanguageSelector} />}
+        {languageSelector && <LanguageSelector onClickLanguageSelector={onClickLanguageSelector} keyboardShortcut={keyboardShortcut} />}
         {voiceCommand && (
             <TooltipButton
                 icon="mic"

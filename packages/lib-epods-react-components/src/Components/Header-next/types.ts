@@ -28,6 +28,7 @@ export type TTooltipButton = {
 	tooltip: string;
 	ariaLabel?: string;
 	testId?: string;
+	keyboardShortcut?: boolean;
 	onClickTooltipButton?: (event: any) => any;
 }
 

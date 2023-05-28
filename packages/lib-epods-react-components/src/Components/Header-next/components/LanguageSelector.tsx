@@ -29,19 +29,21 @@ const languageItems = [
     }
 ];
 
-function LanguageSelector(props: { onClickLanguageSelector?: (event: MouseEvent) => void }) {
-    const { onClickLanguageSelector, ...rest } = props;
+function LanguageSelector(props: { onClickLanguageSelector?: (event: MouseEvent) => void, keyboardShortcut: boolean }) {
+    const { onClickLanguageSelector, keyboardShortcut, ...rest } = props;
 
     const [dropdownLabel, setDropdownLabel] = React.useState('En');
     const languageRef = React.useRef<HTMLDivElement | null>(null);
 
-    useKeyboardShortcut({
-        id: 'HEADER_LANGUAGE',
-        handler: () => {
-            // languageRef.current?.click();
-            console.log('language ks clicked', languageRef);
-        },
-    });
+    if (keyboardShortcut) {
+        useKeyboardShortcut({
+            id: 'HEADER_LANGUAGE',
+            handler: () => {
+                // languageRef.current?.click();
+                console.log('language ks clicked', languageRef);
+            },
+        });
+    }
 
     return <div ref={languageRef}>
         <DropdownButton

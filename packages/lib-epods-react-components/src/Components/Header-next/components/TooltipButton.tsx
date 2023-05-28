@@ -13,19 +13,22 @@ export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) 
 		tooltip,
 		ariaLabel,
 		testId,
-		onClickTooltipButton
+		onClickTooltipButton,
+		keyboardShortcut
 	} = props;
 
 	const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
-	useKeyboardShortcut({
-		id: 'HEADER_HELP',
-		handler: () => {
-			// helpButtonRef.current?.click();
-			console.log('help ks clicked', helpButtonRef);
-		},
-	});
+	if (keyboardShortcut) {
+		useKeyboardShortcut({
+			id: 'HEADER_HELP',
+			handler: () => {
+				// helpButtonRef.current?.click();
+				console.log('help ks clicked', helpButtonRef);
+			},
+		});
+	}
 
 	// todo-a11y: improve tooltip positions - default bottom besides for last element (left)
 	// todo-a11y: improve tooltip text depending on state: <action> <element>
@@ -43,5 +46,3 @@ export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) 
 	</Tooltip>
 	);
 });
-
-// export default TooltipButton; 
