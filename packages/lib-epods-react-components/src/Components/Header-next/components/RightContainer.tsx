@@ -70,13 +70,15 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
     const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
-    useKeyboardShortcut({
-        id: 'HEADER_HELP',
-        handler: () => {
-            helpButtonRef.current?.click();
-            console.log('help ks clicked', helpButtonRef);
-        },
-    });
+    if (keyboardShortcut) {
+        useKeyboardShortcut({
+            id: 'HEADER_HELP',
+            handler: () => {
+                helpButtonRef.current?.click();
+                console.log('help ks clicked', helpButtonRef);
+            },
+        });
+    }
 
     const handleKeyboardShortcutsClick = () => {
         setActiveKey('keyboardShortcuts');
