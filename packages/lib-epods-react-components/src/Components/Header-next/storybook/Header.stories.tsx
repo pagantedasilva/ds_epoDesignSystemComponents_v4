@@ -6,7 +6,7 @@ import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
-import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
+import { headerShortcuts } from '../headerShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { userData } from './mockData';
 import { UserData } from '../types';
@@ -124,13 +124,14 @@ const HeaderV2all = ({ ...args }) => {
 			help={true}
 			globalNavigation={true}
 			{...args}
+			keyboardShortcut
 		/>
 	);
 };
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -181,7 +182,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m">
 				<FormControl
@@ -209,7 +210,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts} disableDefault>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

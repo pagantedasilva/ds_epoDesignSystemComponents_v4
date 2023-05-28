@@ -27,7 +27,7 @@ export const unstyledListStyle = {
 
 export const labelStyle = {
     color: 'var(--epods--color-text-primary)',
-    maxWidth: '151px',
+    maxWidth: '251px',
     marginRight: 'var(--epods--space-inset-s)',
     flexGrow: 1,
     lineClamp: 2,

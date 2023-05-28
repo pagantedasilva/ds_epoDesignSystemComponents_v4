@@ -1,8 +1,9 @@
 import React from 'react';
 
-import {Button} from '../../Button';
-import {DropdownButton} from '../../Dropdown-button';
+import { Button } from '../../Button';
+import { DropdownButton } from '../../Dropdown-button';
 import { LanguageItemType } from '../types';
+import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts/hooks/useKeyboardShortcut';
 
 const languageItems = [
     {
@@ -11,7 +12,7 @@ const languageItems = [
         iconBefore: 'english_language',
         ariaLabel: 'english',
         shortLanguage: 'En'
-    },    
+    },
     {
         label: 'Français',
         classname: 'my-m',
@@ -28,43 +29,54 @@ const languageItems = [
     }
 ];
 
-function LanguageSelector(props: {onClickLanguageSelector?: (event: MouseEvent) => void} ) {
-    const {onClickLanguageSelector, ...rest} = props;
-    
-    const [dropdownLabel, setDropdownLabel] = React.useState('En');
+function LanguageSelector(props: { onClickLanguageSelector?: (event: MouseEvent) => void }) {
+    const { onClickLanguageSelector, ...rest } = props;
 
-    return <DropdownButton
-                theme="tertiary-phantom"
-                aria-label="switch language"
-                buttonClassName="h-100"
-                className="h-100 d-flex align-items-center"
-                style={{ width: '60px' }}
-                styleListContainer={{
-                    width: '300px',
-                }}
-                callToClose={event}
-                onItemSelect={(item: any) => console.log('selected item', item)}
-                nestedComponent={
-                    <div className="bg px-s d-flex flex-column">
-                        {languageItems.map((item: LanguageItemType) => 
-                             <Button
-                                    className={item.classname}
-                                    theme="tertiary-phantom"
-                                    iconBefore={item.iconBefore}
-                                    aria-label={item.ariaLabel}
-                                    onClick={(event: any) => {
-                                        setDropdownLabel(item.shortLanguage);
-                                        onClickLanguageSelector && onClickLanguageSelector(event);
-                                    }}
-                                    >
-                                {item.label}
-                            </Button>)
-                        }
-                    </div>
-                }
-            >
-                {dropdownLabel}
-            </DropdownButton>
+    const [dropdownLabel, setDropdownLabel] = React.useState('En');
+    const languageRef = React.useRef<HTMLDivElement | null>(null);
+
+    useKeyboardShortcut({
+        id: 'HEADER_LANGUAGE',
+        handler: () => {
+            // languageRef.current?.click();
+            console.log('language ks clicked', languageRef);
+        },
+    });
+
+    return <div ref={languageRef}>
+        <DropdownButton
+            theme="tertiary-phantom"
+            aria-label="switch language"
+            buttonClassName="h-100"
+            className="h-100 d-flex align-items-center"
+            style={{ width: '60px' }}
+            styleListContainer={{
+                width: '300px',
+            }}
+            callToClose={event}
+            onItemSelect={(item: any) => console.log('selected item', item)}
+            nestedComponent={
+                <div className="bg px-s d-flex flex-column">
+                    {languageItems.map((item: LanguageItemType) =>
+                        <Button
+                            className={item.classname}
+                            theme="tertiary-phantom"
+                            iconBefore={item.iconBefore}
+                            aria-label={item.ariaLabel}
+                            onClick={(event: any) => {
+                                setDropdownLabel(item.shortLanguage);
+                                onClickLanguageSelector && onClickLanguageSelector(event);
+                            }}
+                        >
+                            {item.label}
+                        </Button>)
+                    }
+                </div>
+            }
+        >
+            {dropdownLabel}
+        </DropdownButton>
+    </div>
 }
 
 export default LanguageSelector;

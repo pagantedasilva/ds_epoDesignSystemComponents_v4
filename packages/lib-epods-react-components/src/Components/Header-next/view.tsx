@@ -9,6 +9,7 @@ import ShortcutsListDrawer from '../../Lib/KeyboardShortcuts/ui/ShortcutsListDra
 import { AppSwitcher } from '../AppSwitcher';
 import LeftContainer from './components/LeftContainer';
 import RightContainer from './components/RightContainer';
+import { useKeyboardShortcut } from '../../Lib/KeyboardShortcuts/hooks/useKeyboardShortcut';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();

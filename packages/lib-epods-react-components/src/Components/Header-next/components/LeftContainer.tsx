@@ -1,7 +1,7 @@
 import React from 'react';
 import { LeftContainerHeaderType } from '../types';
 import { useStyletron } from '../../../Themes';
-import TooltipButton from './TooltipButton';
+import { TooltipButton } from './TooltipButton';
 import Logo from './Logo';
 import Title from './Title';
 

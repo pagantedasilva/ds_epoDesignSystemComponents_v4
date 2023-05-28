@@ -1,11 +1,14 @@
 import React, { Fragment } from 'react';
 
 import { useStyletron } from '../../../Themes';
-import { ActiveDrawerType, RightContainerHeaderType } from '../types';
+import { RightContainerHeaderType } from '../types';
 import SearchBar from './SearchBar';
-import TooltipButton from './TooltipButton';
+import { TooltipButton } from './TooltipButton';
 import LanguageSelector from './LanguageSelector';
 import Avatar from './Avatar';
+import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts';
+import { Button } from '../../Button';
+import { Tooltip } from '../../Tooltip';
 
 const HeaderSubContainerRight = ({ className, ...props }: any) => {
     const [css]: any = useStyletron();
@@ -61,11 +64,19 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         username,
         onClickAvatar,
         setActiveKeyDrawer,
-        setActiveKey,
-        enableKeyboardShortcuts
+        setActiveKey
     } = props;
 
-    console.log('enableKeyboardShortcuts && ', keyboardShortcut)
+    const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
+    const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
+
+    useKeyboardShortcut({
+        id: 'HEADER_HELP',
+        handler: () => {
+            helpButtonRef.current?.click();
+            console.log('help ks clicked', helpButtonRef);
+        },
+    });
 
     const handleKeyboardShortcutsClick = () => {
         setActiveKey('keyboardShortcuts');
@@ -192,28 +203,52 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
             />
         )}
         {help && (
-            <TooltipButton
-                icon="help_outline"
-                tooltip="help"
-                ariaLabel="help"
-                testId="help"
-                onClickTooltipButton={(event: MouseEvent) => {
+            <>
+                {/* <Button
+                    theme="toggle"
+                    iconBefore="help"
+                    aria-label="help"
+                    className="h-100 px-l border-0 rounded-0"
+                    onClick={event => {
+                        onClickHelp && onClickHelp(event);
+                        handleHelpClick();
+                    }}
+                    ref={helpButtonRef}
+                /> */}
+                <TooltipButton
+                    icon="help"
+                    tooltip="Help"
+                    ariaLabel="help"
+                    testId="help"
+                    onClickTooltipButton={(event: MouseEvent) => {
+                        onClickHelp && onClickHelp(event);
+                        handleHelpClick();
+                    }}
+                />
+            </>
+        )}
+        {globalNavigation && (
+            <Button
+                theme="toggle"
+                iconBefore="apps"
+                aria-label="global navigation"
+                className="h-100 px-l border-0 rounded-0"
+                onClick={event => {
                     onClickHelp && onClickHelp(event);
                     handleHelpClick();
                 }}
+                ref={globalNavigationButtonRef}
             />
-        )}
-        {globalNavigation && (
-            <TooltipButton
-                icon="apps"
-                tooltip="Global navigation"
-                ariaLabel="global navigation"
-                testId="globalNavigation"
-                onClickTooltipButton={(event: MouseEvent) => {
-                    onClickGlobalNavigation && onClickGlobalNavigation(event);
-                    handleGlobalNavigationClick();
-                }}
-            />
+            // <TooltipButton
+            //     icon="apps"
+            //     tooltip="Global navigation"
+            //     ariaLabel="global navigation"
+            //     testId="globalNavigation"
+            //     onClickTooltipButton={(event: MouseEvent) => {
+            //         onClickGlobalNavigation && onClickGlobalNavigation(event);
+            //         handleGlobalNavigationClick();
+            //     }}
+            // />
         )}
         {username && <Avatar username={username} onClickAvatar={onClickAvatar} />}
     </HeaderSubContainerRight>

@@ -23,6 +23,14 @@ export type ActiveDrawerType = {
 	globalNavigation: boolean,
 }
 
+export type TTooltipButton = {
+	icon: string;
+	tooltip: string;
+	ariaLabel?: string;
+	testId?: string;
+	onClickTooltipButton?: (event: any) => any;
+}
+
 export type LeftContainerHeaderType = {
 	/**
 	 * Defines if the hamburger menu should be shown
