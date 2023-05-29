@@ -5,13 +5,14 @@ import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts/hooks/useKey
 function SearchBar({ onSearchType, keyboardShortcut }: { onSearchType?: (event: React.KeyboardEvent<HTMLInputElement>) => void, keyboardShortcut: boolean }) {
 
     const searchInputRef = React.useRef<HTMLInputElement | null>(null);
+    const [value, setValue] = React.useState('');
 
     if (keyboardShortcut) {
         useKeyboardShortcut({
             id: 'HEADER_SEARCH',
             handler: () => {
-                searchInputRef.current?.click();
-                console.log(searchInputRef, 'ref');
+                searchInputRef.current?.focus();
+                // console.log(searchInputRef, 'ref');
             },
         });
     }
@@ -32,6 +33,8 @@ function SearchBar({ onSearchType, keyboardShortcut }: { onSearchType?: (event: 
             className="w-22-24 mr-m"
             onKeyDown={onKeyDown}
             ref={searchInputRef}
+            value={value}
+            onChange={event => setValue(event.target.value)}
         />
     </form>
 

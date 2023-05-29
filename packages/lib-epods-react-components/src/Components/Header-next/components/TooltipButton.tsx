@@ -11,22 +11,11 @@ export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) 
 	// export const TooltipButton = (props: TTooltipButton) => {
 	const {
 		icon,
-		tooltip,
 		ariaLabel,
 		testId,
 		onClickTooltipButton,
-		keyboardShortcut,
 	} = props;
 
-	if (keyboardShortcut) {
-		useKeyboardShortcut({
-			id: 'HEADER_HELP',
-			handler: () => {
-				ref.current?.click();
-				console.log('help ks clicked', ref);
-			},
-		});
-	}
 
 	// todo-a11y: improve tooltip positions - default bottom besides for last element (left)
 	// todo-a11y: improve tooltip text depending on state: <action> <element>

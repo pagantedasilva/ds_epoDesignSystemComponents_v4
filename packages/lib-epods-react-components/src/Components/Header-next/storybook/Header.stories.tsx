@@ -109,12 +109,10 @@ const HeaderV2all = ({ ...args }) => {
 		<Header
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
-			neutralLogo={
-				<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
-					<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-				</a>
-			}
-			productName="EPO Product name"
+			epoLogo
+			epoLogoSrcPath="https://www.epo.org/images/logo.gif"
+			epoLogoTargetUrl="https://www.epo.org"
+			productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 			onHamburgerMenu={() => console.log('Menu clicked')}
 			search

@@ -92,13 +92,6 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                 globalNavigationButtonRef.current?.click();
             },
         });
-
-        useKeyboardShortcut({
-            id: 'HEADER_SEARCH',
-            handler: () => {
-                globalNavigationButtonRef.current?.click();
-            },
-        });
     }
 
     const handleKeyboardShortcutsClick = () => {
@@ -247,7 +240,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                 aria-label="global navigation"
                 className="h-100 px-l border-0 rounded-0"
                 onClick={event => {
-                    onClickHelp && onClickHelp(event);
+                    onClickGlobalNavigation && onClickGlobalNavigation(event);
                     handleGlobalNavigationClick();
                 }}
                 ref={globalNavigationButtonRef}
