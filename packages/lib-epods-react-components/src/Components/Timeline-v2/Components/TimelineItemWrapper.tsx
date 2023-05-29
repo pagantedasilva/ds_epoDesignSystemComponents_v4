@@ -60,12 +60,19 @@ export const BottomRight: StyletronComponent<any> = styled('div', {
 	justifyContent: 'flex-end',
 });
 
-export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
+export const Comment: StyletronComponent<any> = styled('span', ({ isExpanded, numberOfLines }) => ({
+	maxHeight: isExpanded ? 'none' : `calc(1.5em * ${numberOfLines})`,
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+	display: 'flex',
+	flexDirection: 'column',
+	WebkitBoxOrient: 'vertical',
+	MozBoxOrient: 'vertical',
+	msFlexDirection: 'column',
+	whiteSpace: 'pre-wrap',
+	overflowWrap: 'break-word',
 	fontSize: '16px',
-	marginTop: '8px',
-	overflowX: props.ellipsis ? 'hidden' : 'initial',
-	textOverflow: props.ellipsis ? 'ellipsis' : 'initial',
-	whiteSpace: props.ellipsis ? 'nowrap' : 'break-spaces',
+	marginTop: '6px',
 }));
 
 export const EventDate: StyletronComponent<any> = styled('span', {
