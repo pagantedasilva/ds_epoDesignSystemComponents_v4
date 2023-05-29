@@ -68,13 +68,35 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 
     const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
+    const settingsButtonRef = React.useRef<HTMLButtonElement | null>(null);
+    const keyboardShortcutButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
     if (keyboardShortcut) {
+        useKeyboardShortcut({
+            id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
+            handler: () => {
+                keyboardShortcutButtonRef.current?.click();
+            },
+        });
+
         useKeyboardShortcut({
             id: 'HEADER_HELP',
             handler: () => {
                 helpButtonRef.current?.click();
-                console.log('help ks clicked', helpButtonRef);
+            },
+        });
+
+        useKeyboardShortcut({
+            id: 'HEADER_GLOBAL_NAVIGATION',
+            handler: () => {
+                globalNavigationButtonRef.current?.click();
+            },
+        });
+
+        useKeyboardShortcut({
+            id: 'HEADER_SEARCH',
+            handler: () => {
+                globalNavigationButtonRef.current?.click();
             },
         });
     }
@@ -118,7 +140,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 
     return <HeaderSubContainerRight>
         {rightLayout}
-        {search && <SearchBar onSearchType={onSearchType} />}
+        {search && <SearchBar onSearchType={onSearchType} keyboardShortcut={keyboardShortcut} />}
         {customUtilities &&
             customUtilities.map((utility, i) => {
                 const key = new Date().toDateString() + i;
@@ -189,6 +211,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                     onClickKeyboardShortcut && onClickKeyboardShortcut(event);
                     handleKeyboardShortcutsClick();
                 }}
+                ref={keyboardShortcutButtonRef}
             />
         )}
         {settings && (
@@ -201,32 +224,21 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                     onClickSettings && onClickSettings(event);
                     handleSettingsClick();
                 }}
+                ref={settingsButtonRef}
             />
         )}
-        {help && (
-            <>
-                {/* <Button
-                    theme="toggle"
-                    iconBefore="help"
-                    aria-label="help"
-                    className="h-100 px-l border-0 rounded-0"
-                    onClick={event => {
-                        onClickHelp && onClickHelp(event);
-                        handleHelpClick();
-                    }}
-                    ref={helpButtonRef}
-                /> */}
-                <TooltipButton
-                    icon="help"
-                    tooltip="Help"
-                    ariaLabel="help"
-                    testId="help"
-                    onClickTooltipButton={(event: MouseEvent) => {
-                        onClickHelp && onClickHelp(event);
-                        handleHelpClick();
-                    }}
-                />
-            </>
+        {help && (<TooltipButton
+            icon="help"
+            tooltip="Help"
+            ariaLabel="help"
+            testId="help"
+            onClickTooltipButton={(event: MouseEvent) => {
+                onClickHelp && onClickHelp(event);
+                handleHelpClick();
+            }}
+            keyboardShortcut
+            ref={helpButtonRef}
+        />
         )}
         {globalNavigation && (
             <Button
@@ -236,20 +248,10 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
                 className="h-100 px-l border-0 rounded-0"
                 onClick={event => {
                     onClickHelp && onClickHelp(event);
-                    handleHelpClick();
+                    handleGlobalNavigationClick();
                 }}
                 ref={globalNavigationButtonRef}
             />
-            // <TooltipButton
-            //     icon="apps"
-            //     tooltip="Global navigation"
-            //     ariaLabel="global navigation"
-            //     testId="globalNavigation"
-            //     onClickTooltipButton={(event: MouseEvent) => {
-            //         onClickGlobalNavigation && onClickGlobalNavigation(event);
-            //         handleGlobalNavigationClick();
-            //     }}
-            // />
         )}
         {username && <Avatar username={username} onClickAvatar={onClickAvatar} />}
     </HeaderSubContainerRight>

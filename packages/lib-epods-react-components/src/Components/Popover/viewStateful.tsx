@@ -7,6 +7,8 @@ import { overrides as customOverrides } from './overrides';
 export const StatefulPopover = (props: IDummyProps, ref: any) => {
 	const { showArrow = true, anchorProps, overrides, triggerType, ...rest } = props;
 
+	console.log('ref in StatefulPopover', ref)
+
 	return (
 		<BWStatefulPopover
 			showArrow={showArrow}

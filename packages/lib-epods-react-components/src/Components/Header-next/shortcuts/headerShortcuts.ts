@@ -26,7 +26,7 @@ export const headerShortcuts = [
 	},
     {
 		id: 'HEADER_SEARCH',
-		name: 'Switch theme',
+		name: 'Search',
 		group: 'Settings panel',
 		initialKeys: 'alt+shift+2',
 		// isLocal: false,

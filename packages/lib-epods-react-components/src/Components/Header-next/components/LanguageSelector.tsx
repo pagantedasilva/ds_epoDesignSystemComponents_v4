@@ -39,46 +39,44 @@ function LanguageSelector(props: { onClickLanguageSelector?: (event: MouseEvent)
         useKeyboardShortcut({
             id: 'HEADER_LANGUAGE',
             handler: () => {
-                // languageRef.current?.click();
-                console.log('language ks clicked', languageRef);
+                languageRef.current?.click();
+                languageRef.current?.focus();
             },
         });
     }
 
-    return <div ref={languageRef}>
-        <DropdownButton
-            theme="tertiary-phantom"
-            aria-label="switch language"
-            buttonClassName="h-100"
-            className="h-100 d-flex align-items-center"
-            style={{ width: '60px' }}
-            styleListContainer={{
-                width: '300px',
-            }}
-            callToClose={event}
-            onItemSelect={(item: any) => console.log('selected item', item)}
-            nestedComponent={
-                <div className="bg px-s d-flex flex-column">
-                    {languageItems.map((item: LanguageItemType) =>
-                        <Button
-                            className={item.classname}
-                            theme="tertiary-phantom"
-                            iconBefore={item.iconBefore}
-                            aria-label={item.ariaLabel}
-                            onClick={(event: any) => {
-                                setDropdownLabel(item.shortLanguage);
-                                onClickLanguageSelector && onClickLanguageSelector(event);
-                            }}
-                        >
-                            {item.label}
-                        </Button>)
-                    }
-                </div>
-            }
-        >
-            {dropdownLabel}
-        </DropdownButton>
-    </div>
+    return <DropdownButton
+        theme="tertiary-phantom"
+        aria-label="switch language"
+        buttonClassName="h-100"
+        className="h-100 d-flex align-items-center"
+        style={{ width: '60px' }}
+        styleListContainer={{
+            width: '300px',
+        }}
+        callToClose={event}
+        onItemSelect={(item: any) => console.log('selected item', item)}
+        nestedComponent={
+            <div className="bg px-s d-flex flex-column">
+                {languageItems.map((item: LanguageItemType) =>
+                    <Button
+                        className={item.classname}
+                        theme="tertiary-phantom"
+                        iconBefore={item.iconBefore}
+                        aria-label={item.ariaLabel}
+                        onClick={(event: any) => {
+                            setDropdownLabel(item.shortLanguage);
+                            onClickLanguageSelector && onClickLanguageSelector(event);
+                        }}
+                    >
+                        {item.label}
+                    </Button>)
+                }
+            </div>
+        }
+    >
+        <div ref={languageRef}>{dropdownLabel}</div>
+    </DropdownButton>
 }
 
 export default LanguageSelector;

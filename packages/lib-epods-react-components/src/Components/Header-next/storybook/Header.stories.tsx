@@ -6,7 +6,7 @@ import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
-import { headerShortcuts } from '../headerShortcuts';
+import { headerShortcuts } from '../shortcuts/headerShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { userData } from './mockData';
 import { UserData } from '../types';
@@ -117,14 +117,15 @@ const HeaderV2all = ({ ...args }) => {
 			productName="EPO Product name"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 			onHamburgerMenu={() => console.log('Menu clicked')}
-			search={true}
-			searchButton={true}
+			search
+			searchButton={false}
 			languageSelector={true}
 			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
-			help={true}
-			globalNavigation={true}
+			help
+			globalNavigation
 			{...args}
 			keyboardShortcut
+			themeSwitch={false}
 		/>
 	);
 };
