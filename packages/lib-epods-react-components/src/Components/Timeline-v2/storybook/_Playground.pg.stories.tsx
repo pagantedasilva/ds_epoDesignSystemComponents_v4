@@ -83,6 +83,7 @@ export const PlaygroundLite = () => {
 				onToggle={onToggleTimeline}
 				actionStatusDetails={TaskKeys}
 				customActionComponents={customActionComponents}
+				numberOfLinesForComment={3}
 			/>
 		</div>
 	);
