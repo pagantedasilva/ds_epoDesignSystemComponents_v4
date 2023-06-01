@@ -36,25 +36,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		if (e.keyCode === HOME) {
 			e.preventDefault();
 			const newPosition = 0;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
+			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 		if (e.keyCode === END) {
 			e.preventDefault();
 			const newPosition = _children?.length - 1;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
+			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 		if (e.keyCode === ARROW_UP) {
 			e.preventDefault();
 			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
+			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
+			console.log(focussableElements	)
 		}
 		if (e.keyCode === ARROW_DOWN) {
 			e.preventDefault();
 			const newPosition = (+dataKey + 1) % _children?.length;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
+			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 	};
