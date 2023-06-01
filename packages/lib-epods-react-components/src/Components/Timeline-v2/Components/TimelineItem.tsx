@@ -1,10 +1,10 @@
 import moment from 'moment/moment';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from '../../Link';
 import { RoleIndicator } from '../../Role-indicator';
 import { H4 } from '../../Typography';
 import PreviousAction from '../PreviousActions';
-import { TimelineEvent } from '../types';
+import { ExtendedTimelineEvent } from '../types';
 import { getUserRole, injectData } from '../utils';
 import {
 	Comment,
@@ -30,10 +30,11 @@ export default function TimelineItem({
 	actionData,
 	enhancedTimelineBody,
 	enhancedTimelineBodyProps,
-}: TimelineEvent) {
-	const ref = React.createRef<HTMLSpanElement>();
-	const [showMore, setShowMore] = React.useState(false);
-	const [showLink, setShowLink] = React.useState(false);
+	numberOfLinesForComment,
+}: ExtendedTimelineEvent) {
+	const contentRef = useRef<HTMLSpanElement>(null);
+	const [showMore, setShowMore] = useState(false);
+	const [showLink, setShowLink] = useState(false);
 
 	//TODO: Check with PWB UX if we still show the blue dot on the item...
 	const eventDate = moment(creationTime).format('DD.MM.YYYY');
@@ -41,12 +42,20 @@ export default function TimelineItem({
 	const SHOW_MORE = 'Show more';
 	const SHOW_LESS = 'Show less';
 
-	React.useLayoutEffect(() => {
-		if (!showLink && ref.current && ref.current.clientHeight > 45) {
-			setShowLink(true);
-			setShowMore(true);
-		}
-	}, [ref, showLink]);
+	useEffect(() => {
+		const checkContentOverflow = () => {
+			if (contentRef.current) {
+				const { clientHeight, scrollHeight } = contentRef.current;
+				setShowLink(scrollHeight > clientHeight);
+			}
+		};
+
+		checkContentOverflow();
+		window.addEventListener('resize', checkContentOverflow);
+		return () => {
+			window.removeEventListener('resize', checkContentOverflow);
+		};
+	}, []);
 
 	return (
 		<TimelineItemWrapper tabIndex={0} className="mt-xs eporolename-timeline-list">
@@ -82,7 +91,6 @@ export default function TimelineItem({
 						actionStatusDetails={actionStatusDetails}
 						customActionComponents={customActionComponents}
 						actionData={actionData}
-						isCurrentUser={isCurrentUser}
 					/>
 					<EventDate data-qa="timeline-date" className="ml-s">
 						{eventDate}
@@ -92,7 +100,7 @@ export default function TimelineItem({
 
 			<TimelineItemGridWrapper>
 				{comment && (
-					<Comment ref={ref} ellipsis={showMore}>
+					<Comment ref={contentRef} isExpanded={showMore} numberOfLines={numberOfLinesForComment}>
 						{comment}
 					</Comment>
 				)}
@@ -103,7 +111,7 @@ export default function TimelineItem({
 						className="w-fitcontent mt-s mb-s"
 						onClick={() => setShowMore(!showMore)}
 					>
-						{showMore ? SHOW_MORE : SHOW_LESS}
+						{showMore ? SHOW_LESS : SHOW_MORE}
 					</Link>
 				)}
 				{enhancedTimelineBodyProps &&

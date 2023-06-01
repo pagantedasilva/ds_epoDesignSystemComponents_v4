@@ -47,6 +47,10 @@ interface ISharedOwnProps {
 	 * Renders a new component inside the 'Previous actions' body
 	 */
 	enhancedTimelineBody?: EnhancedTimelineBodyType;
+	/**
+	 * Specify how many lines the comment should have before collapsing and showing a 'Show More' link
+	 */
+	numberOfLinesForComment?: number;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -109,6 +113,10 @@ export interface TimelineEvent {
 	enhancedTimelineBodyProps?: any;
 }
 
+export interface ExtendedTimelineEvent extends TimelineEvent {
+	numberOfLinesForComment?: number;
+}
+
 export interface TimelineProps extends TimelineSort {
 	timeline: TimelineEvents;
 	expanded: boolean;
@@ -118,6 +126,7 @@ export interface TimelineProps extends TimelineSort {
 	actionStatusDetails?: any;
 	customActionComponents?: CustomActionComponents;
 	enhancedTimelineBody?: EnhancedTimelineBodyType;
+	numberOfLinesForComment?: number;
 }
 
 export interface TimelineEvents {

@@ -25,6 +25,7 @@ export const View = React.memo((props: TimelineProps) => {
 		customActionComponents,
 		timelineTitle = 'Previous activities',
 		enhancedTimelineBody,
+		numberOfLinesForComment = 4,
 	} = props;
 	const [expandedMainPanel, setExpandedMainPanel] = React.useState(true);
 	const [currentPreviousActionsPanel, setcurrentPreviousActionsPanel] = React.useState(true);
@@ -109,7 +110,7 @@ export const View = React.memo((props: TimelineProps) => {
 													color: 'var(--epods--color-bluegrey-600) !important',
 												})}`}
 											>
-												{`${timeline.currentAction?.processName} (Current)`}
+												{`${timeline.currentAction?.processName} (Selected)`}
 											</H5>
 											{timeline.currentAction?.entryList && (
 												<Badge
@@ -150,6 +151,7 @@ export const View = React.memo((props: TimelineProps) => {
 									actionData={entry?.actionData}
 									enhancedTimelineBody={enhancedTimelineBody}
 									enhancedTimelineBodyProps={entry?.enhancedTimelineBodyProps}
+									numberOfLinesForComment={numberOfLinesForComment}
 								/>
 							))}
 						</Panel>
@@ -217,6 +219,7 @@ export const View = React.memo((props: TimelineProps) => {
 										actionData={entry?.actionData}
 										enhancedTimelineBody={enhancedTimelineBody}
 										enhancedTimelineBodyProps={entry?.enhancedTimelineBodyProps}
+										numberOfLinesForComment={numberOfLinesForComment}
 									/>
 								))}
 							</StatefulPanel>

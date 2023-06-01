@@ -3,7 +3,7 @@ import React from 'react';
 import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { children, accordion = false, ...rest } = props;
+	const { children, accordion = false, onExpand, ...rest } = props;
 
 	let itemRefs: any[] = [];
 
@@ -15,7 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
-				if (target.parentElement.getAttribute('data-epo') == `epo-accordion`) {
+				if (target.parentElement.getAttribute('data-epo') === `epo-accordion`) {
 					return target.parentElement;
 				} else {
 					return findButtonGroup(target.parentElement, loop + 1);
@@ -98,7 +98,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				hideBorderBottom: _hideBorderBottom,
 				...child.props,
 			};
-			console.log(props);
 			return React.cloneElement(child, props);
 		});
 	};
@@ -107,7 +106,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<Accordion {...rest} ref={myRef} accordion={accordion}>
+			<Accordion
+				{...rest}
+				ref={myRef}
+				accordion={accordion}
+				// REVIEW: onChange not triggering as expected
+				onChange={({ expanded }) => {
+					if (onExpand) {
+						onExpand(expanded);
+					}
+				}}
+			>
 				{getItems()}
 			</Accordion>
 		</div>

@@ -4,15 +4,21 @@ import React from 'react';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-const Transfer = ({ teamManager, newTeamManager, isCurrentUser } : { teamManager?: any, newTeamManager?: any, isCurrentUser?: boolean }) => {
-	const isOutlined = isCurrentUser !== undefined && isCurrentUser !== null && !isCurrentUser;
-
+const Transfer = ({
+	teamManager,
+	newTeamManager,
+	currentUserId,
+}: {
+	teamManager?: any;
+	newTeamManager?: any;
+	currentUserId?: string;
+}) => {
 	return (
 		<TransferWrapper>
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				outlined={isOutlined}
+				outlined={teamManager?.id !== currentUserId}
 				clampLine={1}
 				letterBreak
 				size="mini"
@@ -26,7 +32,7 @@ const Transfer = ({ teamManager, newTeamManager, isCurrentUser } : { teamManager
 				className="w-auto"
 				style={{ marginLeft: '1px !important' }}
 				asBadge
-				outlined={isOutlined}
+				outlined={newTeamManager?.id !== currentUserId}
 				clampLine={1}
 				letterBreak
 				size="mini"

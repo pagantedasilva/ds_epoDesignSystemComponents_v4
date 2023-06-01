@@ -1,5 +1,6 @@
 import { AccordionProps, StatefulPanelProps } from 'baseui/accordion';
 import { StandardEngine } from 'styletron-react';
+import { ReactText } from 'react';
 
 export interface ISmartState {}
 
@@ -74,6 +75,10 @@ export interface ISharedOwnProps {
 	 * Set a content background to transparent
 	 */
 	transparentContent?: boolean;
+	/**
+	 * Returns an array of the nodes that are expanded
+	 */
+	onExpand?: (expandedTabs: ReactText[]) => any;
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
