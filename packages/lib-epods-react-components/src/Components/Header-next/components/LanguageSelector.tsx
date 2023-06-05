@@ -60,6 +60,7 @@ function LanguageSelector(props: { onClickLanguageSelector?: (event: MouseEvent)
             <div className="bg px-s d-flex flex-column">
                 {languageItems.map((item: LanguageItemType) =>
                     <Button
+                        key={item.label}
                         className={item.classname}
                         theme="tertiary-phantom"
                         iconBefore={item.iconBefore}

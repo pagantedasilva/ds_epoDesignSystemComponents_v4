@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { KeyboardShortcutDefinition } from '../../Lib';
 
 export interface UserData {
 	userId: string;
@@ -184,6 +185,10 @@ export type RightContainerHeaderType = {
 	 * Defines the right side of the utilities (e.g. search, action bar, alerts, user profile)
 	 */
 	rightLayout?: ReactNode;
+	/**
+	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true. 
+	 */
+	shortcuts?: KeyboardShortcutDefinition[];
 }
 
 // Dummy and Smart shared props
