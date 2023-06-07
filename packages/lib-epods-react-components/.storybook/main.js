@@ -77,6 +77,7 @@ module.exports = {
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Priority-container/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Drag-and-drop-v2/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
