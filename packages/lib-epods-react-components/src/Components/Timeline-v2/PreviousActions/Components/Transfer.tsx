@@ -5,12 +5,12 @@ import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
 const Transfer = ({
-	teamManager,
-	newTeamManager,
+	proposer,
+	newProposer,
 	currentUserId,
 }: {
-	teamManager?: any;
-	newTeamManager?: any;
+	proposer?: any;
+	newProposer?: any;
 	currentUserId?: string;
 }) => {
 	return (
@@ -18,11 +18,11 @@ const Transfer = ({
 			<RoleIndicator
 				className="w-auto"
 				asBadge
-				outlined={teamManager?.id !== currentUserId}
+				outlined={proposer?.id !== currentUserId}
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name={`${teamManager?.firstName} ${teamManager?.lastName}`}
+				name={`${proposer?.firstName} ${proposer?.lastName}`}
 				code="LM"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
@@ -32,11 +32,11 @@ const Transfer = ({
 				className="w-auto"
 				style={{ marginLeft: '1px !important' }}
 				asBadge
-				outlined={newTeamManager?.id !== currentUserId}
+				outlined={newProposer?.id !== currentUserId}
 				clampLine={1}
 				letterBreak
 				size="mini"
-				name={`${newTeamManager?.firstName} ${newTeamManager?.lastName}`}
+				name={`${newProposer?.firstName} ${newProposer?.lastName}`}
 				code="LM"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
