@@ -6,16 +6,11 @@ import { StatefulPanel } from '../../Panel';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Accordion component', () => {
-	const onChange = jest.fn();
+	const onExpand = jest.fn();
 
 	const AccordionComponent = wrappedWithTheme(
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<Accordion
-				id="epo-accordion"
-				data-testid="accordion-test"
-				onChange={onChange}
-				accordion={false}
-			>
+			<Accordion data-testid="accordion-test" onExpand={onExpand} accordion={false}>
 				<StatefulPanel accordionList title="Panel 1">
 					Content 1
 				</StatefulPanel>
@@ -54,26 +49,26 @@ describe('Accordion component', () => {
 		const panels = container.querySelectorAll('div[tabindex="0"]');
 		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
-				
+
 		fireEvent.click(screen.getByText('Panel 1'));
-		
+
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
 		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
 		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
 		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
-		expect(onChange).toHaveBeenCalledTimes(1)
-		onChange.mockClear() //this deletes mock function data, so it doesn't interfere with other tests
+		expect(onExpand).toHaveBeenCalledTimes(1);
+		onExpand.mockClear(); //this deletes mock function data, so it doesn't interfere with other tests
 	});
-	
+
 	test('should change arrow icon down to arrow right when clicked/collapsed', async () => {
 		const { container } = render(<AccordionComponent />);
 		const panels = container.querySelectorAll('div[tabindex="0"]');
 		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
-				
+
 		fireEvent.click(screen.getByText('Panel 1')); //expand
-		
+
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
 		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
@@ -87,7 +82,7 @@ describe('Accordion component', () => {
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
 		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
 		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
-		expect(onChange).toHaveBeenCalledTimes(2)
-		onChange.mockClear()
+		expect(onExpand).toHaveBeenCalledTimes(2);
+		onExpand.mockClear();
 	});
 });

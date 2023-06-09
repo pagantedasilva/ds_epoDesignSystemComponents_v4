@@ -29,6 +29,7 @@ module.exports = {
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
+		'!src/Components/**/types.{js,jsx,ts,tsx}',
 		'!src/Components/Patterns/**',
 		'!src/Components/Accordion/**',
 		'!src/Components/SidebarLegacy/**',
@@ -53,7 +54,8 @@ module.exports = {
 		'!src/Components/**/base/*.{js,jsx,ts,tsx}',
 		'!src/base/*.{js,jsx,ts,tsx}',
 		'!src/Components/**/exampleData.tsx',
-		'!src/Components/Data-tree/exampleData.tsx'
+		'!src/Components/Data-tree/exampleData.tsx',
+		'!src/Components/**/*.json',
 	],
 	// coverageThreshold: {
 	// 	global: {

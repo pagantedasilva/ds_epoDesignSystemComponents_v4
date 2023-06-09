@@ -1,10 +1,9 @@
-import React from 'react';
 import { Accordion } from 'baseui/accordion';
+import React from 'react';
 import { IDummyProps } from './types';
-import { FocusManager, ArrowDirection } from '../../Lib/FocusManager';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { children, accordion = false, ...rest } = props;
+	const { children, accordion = false, onExpand, ...rest } = props;
 
 	let itemRefs: any[] = [];
 
@@ -16,7 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
-				if (target.parentElement.getAttribute('data-epo') == `epo-accordion`) {
+				if (target.parentElement.getAttribute('data-epo') === `epo-accordion`) {
 					return target.parentElement;
 				} else {
 					return findButtonGroup(target.parentElement, loop + 1);
@@ -26,8 +25,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		};
 
 		let parent = findButtonGroup(e.target, 0);
-
-		const _itemRefs = itemRefs;
 
 		const HOME = 36;
 		const END = 35;
@@ -72,11 +69,32 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			// If there is no key provided use the panel order as a default key
 			const key = child.key || String(index);
 
+			let _rounded = 'rounded-0';
+
+			if (index === 0) {
+				_rounded = rest.rounded ? rest.rounded + '-first' : _rounded;
+			}
+
+			if (index === React.Children.toArray(children).length - 1) {
+				_rounded = rest.rounded ? rest.rounded + '-last' : _rounded;
+			}
+
+			let _hideBorderBottom = false;
+
+			if (index !== React.Children.toArray(children).length - 1) {
+				_hideBorderBottom = true;
+			}
+
 			const props = {
+				...rest,
 				key,
 				ref: itemRef,
 				'data-key': index,
 				onKeyDown: (e: any) => handleKeyDown(e, index),
+				size: rest.size,
+				theme: rest.theme,
+				rounded: _rounded,
+				hideBorderBottom: _hideBorderBottom,
 				...child.props,
 			};
 			return React.cloneElement(child, props);
@@ -87,7 +105,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<Accordion {...rest} ref={myRef} accordion={accordion}>
+			<Accordion
+				{...rest}
+				ref={myRef}
+				accordion={accordion}
+				// REVIEW: onChange not triggering as expected
+				onChange={({ expanded }) => {
+					if (onExpand) {
+						onExpand(expanded);
+					}
+				}}
+			>
 				{getItems()}
 			</Accordion>
 		</div>

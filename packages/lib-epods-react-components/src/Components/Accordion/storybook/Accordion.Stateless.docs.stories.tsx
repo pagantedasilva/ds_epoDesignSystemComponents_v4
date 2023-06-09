@@ -1,12 +1,6 @@
-import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { StatelessAccordion } from 'baseui/accordion';
-import { Panel, StatefulPanel } from '../../Panel';
-import { Button } from '../../Button';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { Panel as ViewPanel } from 'baseui/accordion';
+import React from 'react';
+import { Panel } from '../../Panel';
 
 export default {
 	title: 'Experimental/Accordion/Stateless',
@@ -26,20 +20,18 @@ export default {
 	},
 };
 export const Stateless = ({ accordion, onChange, ...args }: any) => {
-	const [_expanded, setExpanded] = React.useState<React.Key[]>([
-		'P1',
-		'P2',
-	  ]);
-	  
+	const [_expanded, setExpanded] = React.useState<React.Key[]>(['P1', 'P2']);
+
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<StatelessAccordion
 				expanded={_expanded}
-				onChange={({key, expanded}) => {
-					if (expanded.length == 0) {
-						let _exp = _expanded
+				onChange={({ key, expanded }) => {
+					if (expanded.length === 0) {
+						let _exp = _expanded;
 						const index = _exp.indexOf(key);
-						if (index > -1) { // only splice array when item is found
+						if (index > -1) {
+							// only splice array when item is found
 							_exp.splice(index, 1); // 2nd parameter means remove one item only
 						}
 						setExpanded(_exp);
@@ -47,7 +39,7 @@ export const Stateless = ({ accordion, onChange, ...args }: any) => {
 						setExpanded([..._expanded, ...expanded]);
 					}
 				}}
-				>
+			>
 				<Panel key="P1" title="Panel 1">
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 				</Panel>
@@ -57,7 +49,7 @@ export const Stateless = ({ accordion, onChange, ...args }: any) => {
 				<Panel key="P3" title="Panel 3">
 					Proin egestas dui sed semper iaculis.
 				</Panel>
-				</StatelessAccordion>
+			</StatelessAccordion>
 		</div>
 	);
 };
