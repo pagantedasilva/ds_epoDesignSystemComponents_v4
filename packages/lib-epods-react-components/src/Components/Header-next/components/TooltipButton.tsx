@@ -1,21 +1,14 @@
 import React from 'react';
-import { Button, TButton } from '../../Button';
-import { Tooltip } from '../../Tooltip';
+import { Button } from '../../Button';
 import { TTooltipButton } from '../types';
-import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts';
 
-// export const Button = 		 React.forwardRef((props: ButtonProps, ref: any) => {
-// 	return <View {...props} ref={ref} />;
-// });
 export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) => {
-	// export const TooltipButton = (props: TTooltipButton) => {
 	const {
 		icon,
 		ariaLabel,
 		testId,
 		onClickTooltipButton,
 	} = props;
-
 
 	// todo-a11y: improve tooltip positions - default bottom besides for last element (left)
 	// todo-a11y: improve tooltip text depending on state: <action> <element>

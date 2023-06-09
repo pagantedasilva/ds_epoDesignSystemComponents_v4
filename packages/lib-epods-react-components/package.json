@@ -1,10 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-<<<<<<< HEAD
 	"version": "3.0.99",
-=======
-	"version": "3.0.97",
->>>>>>> 478aaa0173f4194c2fd8e2cb5234d3cf81e2daa1
 	"private": false,
 	"main": "lib/index.js",
 	"files": [

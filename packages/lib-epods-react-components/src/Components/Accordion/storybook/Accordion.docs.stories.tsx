@@ -24,11 +24,7 @@ export const Demo = ({ accordion, onChange, ...args }: any) => {
 	const onExpand = expanded => console.log(`Accordion expanded value=${expanded}`);
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-<<<<<<< HEAD
 			<Accordion onChange={({ expanded }: any) => console.log(`Accordion expanded value=${expanded}`)} accordion={accordion} {...args}>
-=======
-			<Accordion onExpand={onExpand} accordion={accordion} {...args}>
->>>>>>> 478aaa0173f4194c2fd8e2cb5234d3cf81e2daa1
 				<Panel title="Panel 1">Content 1</Panel>
 				<Panel title="Panel 2">Content 2</Panel>
 				<Panel title="Panel 3">Content 3</Panel>
