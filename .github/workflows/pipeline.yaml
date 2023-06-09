@@ -84,7 +84,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin feature/ksm-drawer-component"
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin develop"
         build-tool: ${{env.buildTool}}
       
     - name: Build and Publish
