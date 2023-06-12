@@ -53,3 +53,5 @@ node_modules/
 # DEVS
 package-lock.json
 packages/lib-epods-react-components/package-lock.json
+
+.vscode

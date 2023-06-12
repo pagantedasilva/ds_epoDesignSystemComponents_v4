@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.0.97",
+	"version": "3.0.101",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,6 +11,9 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
+		"@dnd-kit/core": "^6.0.8",
+		"@dnd-kit/modifiers": "^6.0.1",
+		"@dnd-kit/sortable": "^7.0.2",
 		"@fontsource/open-sans": "4.5.0",
 		"@fontsource/source-sans-pro": "4.5.0",
 		"@react-aria/focus": "3.3.0",
@@ -50,7 +53,7 @@
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Timeline --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
+		"test:single": "jest PhoneInput --coverage --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -116,7 +119,7 @@
 		"@types/react-speech-recognition": "3.6.1",
 		"@types/react-table": "7.0.29",
 		"@types/react-test-renderer": "17.0.1",
-		"@types/resize-observer-browser": "^0.1.7",
+		"@types/resize-observer-browser": "0.1.7",
 		"@types/storybook__react": "*",
 		"@types/styletron-engine-atomic": "1.1.1",
 		"@types/styletron-react": "5.0.2",
