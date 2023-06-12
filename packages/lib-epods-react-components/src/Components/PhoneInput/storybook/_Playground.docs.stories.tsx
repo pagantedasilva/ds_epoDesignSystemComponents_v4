@@ -59,10 +59,7 @@ export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...ar
 					size={size}
 					warning={warning}
 					disabled={disabled}
-					onCountryChange={({ option }) => {
-						console.log(`Country selected: ${option?.label}`);
-						setCountry(option as any);
-					}}
+					onCountryChange={({ option }) => setCountry(option as any)}
 					onTextChange={e => setText(e.currentTarget.value)}
 				/>
 			</FormControl>
