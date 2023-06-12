@@ -18,7 +18,6 @@ function useCombinedRefs(...refs: any) {
 	React.useEffect(() => {
 		refs.forEach((ref: any) => {
 			if (!ref) return;
-
 			if (typeof ref === 'function') {
 				ref(targetRef.current);
 			} else {
@@ -61,13 +60,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<div data-epo={`epo-phone-input-${meta.version}`}>
 			<PhoneInputNext
-				inputRef={ref}
-				{...rest}
+				inputRef={combinedRef}
 				startEnhancer={
 					props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize} /> : props.startEnhancer
 				}
 				endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
 				overrides={overrides ? mergeOverrides(localOverrides, overrides as any) : localOverrides}
+				{...rest}
 			/>
 			<span ref={mountNodeRef}></span>
 		</div>
@@ -76,5 +75,5 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 const CustomFlag = (props: any) => {
 	const { children, ...rest } = props;
-	return <StyledFlag iso={props.$iso} {...rest} />;
+	return <StyledFlag iso={props.$iso} {...rest} data-testid="phone-input-flag" />;
 };

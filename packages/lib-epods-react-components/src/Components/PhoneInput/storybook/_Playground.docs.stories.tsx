@@ -55,20 +55,15 @@ export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...ar
 					{...args}
 					ref={myRef}
 					country={country}
-					name="name"
-					id="id-phone-input"
 					text={text}
 					size={size}
-					aria-label="Real label"
 					warning={warning}
 					disabled={disabled}
 					onCountryChange={({ option }) => {
-						console.log(`Country selected: ${option}`);
+						console.log(`Country selected: ${option?.label}`);
 						setCountry(option as any);
 					}}
-					onTextChange={e => {
-						setText(e.currentTarget.value);
-					}}
+					onTextChange={e => setText(e.currentTarget.value)}
 				/>
 			</FormControl>
 			<Button onClick={submitForm}>Submit</Button>

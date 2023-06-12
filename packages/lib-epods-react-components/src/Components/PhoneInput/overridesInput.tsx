@@ -44,6 +44,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			props: {
 				'data-epo': `epo-input-${meta.version}`,
 				part: `epo-input-${meta.version}`,
+				'data-testid': 'epo-phone-input-root',
 			},
 		},
 		InputContainer: {
@@ -78,7 +79,9 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
+			}: any) => (
+				<CloseIconComponent tooltipContent="Clear" data-testid="epods-clear-icon-phone-input" {...args} />
+			),
 		},
 		MaskToggleButton: {
 			style: () => {

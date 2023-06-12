@@ -33,7 +33,6 @@ export const overrides = (
 				overrides: {
 					...dropdownOverrides(
 						props,
-						false,
 						!!props.positive,
 						!!props.warning,
 						'search',
@@ -47,6 +46,7 @@ export const overrides = (
 		CountrySelectDropdownListItem: {
 			props: {
 				'data-epo': `epo-country-select-dropdown-item`,
+				'data-testid': `epo-country-select-dropdown-item`,
 			},
 			style: ({ children }) => {
 				return {
