@@ -15,7 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<Input
-			ref={ref}
+			inputRef={ref}
 			{...rest}
 			size={size}
 			overrides={

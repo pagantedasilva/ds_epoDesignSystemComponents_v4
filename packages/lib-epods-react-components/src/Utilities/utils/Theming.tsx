@@ -114,6 +114,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 						cursor: 'pointer',
 						borderRadius: '2px',
 						':focus': focusRing,
+						width: 'fit-content',
 					})}
 				>
 					<CloseIcon {...args} />
