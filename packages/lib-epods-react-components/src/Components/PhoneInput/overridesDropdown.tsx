@@ -115,7 +115,6 @@ export const overrides = (
 						}
 						size="small"
 					/>{' '}
-					{/* grey 950 */}
 				</span>
 			),
 		},
