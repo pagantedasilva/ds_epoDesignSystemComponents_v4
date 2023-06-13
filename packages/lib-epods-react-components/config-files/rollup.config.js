@@ -26,7 +26,7 @@ function createCSS(path, item, cls = false) {
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: 'lib/CSS/' + item + '.min.css',
+				extract: item + '.min.css',
 				minimize: true,
 				use: ['sass'],
 				plugins: [],
