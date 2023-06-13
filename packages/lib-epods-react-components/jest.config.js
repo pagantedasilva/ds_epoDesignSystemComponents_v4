@@ -60,6 +60,7 @@ module.exports = {
 		// Experimental components
 		'!src/Components/**/Drag-and-drop/**',
 		'!src/Components/Accordion/**',
+		'!src/Components/Editor/**',
 		// Failing components (Solve ASAP)
 		'!src/Components/Header-next/**',
 		'!src/Components/Timeline-v2/**',
