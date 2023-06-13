@@ -32,12 +32,6 @@ export const Edit = () => {
 		setProducts(editData);
 	}, []);
 
-	const onCellClickAltCheck = event => {
-		if (!event?.altKey) {
-			event.stopPropagation();
-		}
-	};
-
 	const onEditorValueChange = (props, value) => {
 		let updatedProducts = [...props.value];
 		updatedProducts[props.rowIndex][props.field] = value;
@@ -59,8 +53,15 @@ export const Edit = () => {
 			/>
 		);
 	};
+
 	const getDocCodeLabel = docCode => {
 		return docCode?.label || 'NA';
+	};
+
+	const onCellClickAltCheck = event => {
+		if (!event?.altKey) {
+			event.stopPropagation();
+		}
 	};
 
 	const LIST_ITEM_HEIGHT = 36;

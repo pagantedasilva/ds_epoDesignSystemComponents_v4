@@ -19,7 +19,7 @@ export const SHORTCUT_SPOTLIGHT_SHORTCUT: KeyboardShortcutDefinition = {
 export const SHORTCUT_VOICE_SHORTCUT: KeyboardShortcutDefinition = {
 	id: 'START_VOICE_SHORTCUT',
 	name: 'Start voice shortcut',
-	initialKeys: 'ctrl+shift+6',
+	initialKeys: 'ctrl+shift',
 	triggersInInputs: true,
 };
 export const SHORTCUT_MANAGER_SHORTCUTS: KeyboardShortcutDefinition[] = [
