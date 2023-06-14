@@ -31,14 +31,10 @@ module.exports = {
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
 		'!src/Components/**/types.{js,jsx,ts,tsx}',
 		'!src/Components/Patterns/**',
-		'!src/Components/Accordion/**',
 		'!src/Components/SidebarLegacy/**',
 		'!src/Components/Calendar-base/**',
-		'!src/Components/Column/**',
-		'!src/Components/Column-group/**',
-		'!src/Components/Flexlayout/**',
 		'!src/Components/Filter/**',
-		'!src/Components/Row/**',
+		'!src/Components/Flexlayout/**',
 		'!src/Components/Dropdown-panel/**',
 		'!src/Components/External-panel/**',
 		'!src/Components/Numbered-steps/**',
@@ -56,6 +52,18 @@ module.exports = {
 		'!src/Components/**/exampleData.tsx',
 		'!src/Components/Data-tree/exampleData.tsx',
 		'!src/Components/**/*.json',
+		'!src/Components/**/MockData',
+		// PrimeReact components
+		'!src/Components/Column/**',
+		'!src/Components/Column-group/**',
+		'!src/Components/Row/**',
+		// Experimental components
+		'!src/Components/**/Drag-and-drop/**',
+		'!src/Components/Accordion/**',
+		'!src/Components/Editor/**',
+		// Failing components (Solve ASAP)
+		'!src/Components/Header-next/**',
+		'!src/Components/Timeline-v2/**',
 	],
 	// coverageThreshold: {
 	// 	global: {

@@ -6,7 +6,7 @@ import postcss from 'rollup-plugin-postcss';
 import postcssUrl from 'postcss-url';
 import postcssImport from 'postcss-import';
 import resolve from 'rollup-plugin-node-resolve';
-import commonJs from 'rollup-plugin-commonjs';
+import commonjs from '@rollup/plugin-commonjs';
 
 import pkg from '../../package.json';
 
@@ -34,7 +34,7 @@ export default {
 		resolve({
 			// preferBuiltins: true,
 		}),
-		commonJs({
+		commonjs({
 			namedExports: {
 				// left-hand side can be an absolute path, a path
 				// relative to the current directory, or the name
