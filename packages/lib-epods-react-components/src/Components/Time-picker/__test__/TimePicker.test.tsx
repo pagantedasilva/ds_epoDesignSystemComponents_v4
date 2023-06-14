@@ -37,18 +37,6 @@ describe('TimePicker component', () => {
 		render(<TimePickerDefault />);
 	});
 
-	test('is rendered with default props', () => {
-		const TimePickerDefault = wrappedWithTheme(
-			<div style={{ maxWidth: '450px', height: '250px' }}>
-				<Label for="tp-example" className="mb-s">
-					Experimental TimePicker:
-				</Label>
-				<TimePicker id="tp-example" />
-			</div>,
-		);
-		render(<TimePickerDefault />);
-	});
-
 	test('should be rendered with 24 hour format', () => {
 		const { container } = render(<TimePicker24Format />);
 		// element where aria-label CONTAINS *= 24-hour format is in document
@@ -97,6 +85,30 @@ describe('TimePicker component', () => {
 		expect(timepicker).toHaveStyle('line-height: 28px');
 	});
 
+	test('should render with disabled theme', () => {
+		const TimePickerDisabled = wrappedWithTheme(
+			<div>				
+				<Label for="tp-test" className="mb-s">
+					TimePicker Test:
+				</Label>
+				<TimePicker id="tp-example" disabled/>
+			</div>,
+		);
+		const { container } = render(<TimePickerDisabled />);
+		const timepicker = container.querySelector('[data-epo*="epo-dropdown"]') as HTMLElement;
+		expect(timepicker).toHaveStyle('color: var(--epods--color-text-disabled);');
+		expect(timepicker).toHaveStyle('border-left-color: var(--epods--color-border-light);');
+		expect(timepicker).toHaveStyle('border-right-color: var(--epods--color-border-light);');
+		expect(timepicker).toHaveStyle('border-top-color: var(--epods--color-border-light);');
+		expect(timepicker).toHaveStyle('border-bottom-color: var(--epods--color-border-light);');
+
+		/* const computedStyles = getComputedStyle(timepicker);
+		const hasDisabledBorderColor = Object.values(computedStyles).some((value) => {
+			return value === 'var(--epods--color-border-light)';
+		});
+		expect(hasDisabledBorderColor).toBe(true); */
+	});
+
 	test('should have dropdown closed when rendered and arrow down icon', () => {
 		const { container } = render(<TimePicker24Format />);
 		expect(container.querySelector('[aria-expanded="false"]')).toBeInTheDocument();
@@ -124,4 +136,10 @@ describe('TimePicker component', () => {
 		customOverrides(props, true, true, 'test', 'testcss');
 	});
 	
+	test('forwards refs to child component', () => {
+		const ref = React.createRef();
+		render(<TimePicker ref={ref} />);
+		expect(ref.current).not.toBeNull();
+	});
+
 });

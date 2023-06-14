@@ -11,6 +11,8 @@ interface ISharedOwnProps extends Partial<DefaultProps> {
 	 * Class assigned to the parent container
 	 */
   className?: string;
+  mainClassName?: string;
+  itemClassName?: string;
   /**
 	 * Style object assigned to the parent container
 	 */
