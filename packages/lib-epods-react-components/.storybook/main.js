@@ -77,8 +77,10 @@ module.exports = {
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Priority-container/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
+		'../src/Components/PhoneInput/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
+
 	addons: [
 		'@storybook/addon-links',
 		'@storybook/addon-viewport',
@@ -91,7 +93,16 @@ module.exports = {
 		'storybook-addon-themes',
 		'@storybook/addon-queryparams',
 		'storybook-addon-designs',
+		{
+			name: '@storybook/addon-postcss',
+			options: {
+				postcssLoaderOptions: {
+					implementation: require('postcss'),
+				},
+			},
+		},
 	],
+
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
 		// You can change the configuration based on that.
@@ -106,5 +117,8 @@ module.exports = {
 
 		// Return the altered config
 		return config;
+	},
+	core: {
+		builder: 'webpack5',
 	},
 };

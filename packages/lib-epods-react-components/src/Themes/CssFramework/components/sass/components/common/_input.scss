@@ -1,8 +1,10 @@
 /* Textarea */
 [data-epo='epo-input-#{$version}'],
+[data-epo='epo-phone-input-#{$version}'],
 [data-epo='epo-table-#{$version}'],
 [data-epo='epo-data-table-#{$version}'],
 :root ::part(epo-input-#{$version}),
+:root ::part(epo-phone-input-#{$version}),
 :root ::part(epo-table-#{$version}),
 :root ::part(epo-data-table-#{$version}),
 [data-epo='epo-data-tree-#{$version}'],
@@ -54,4 +56,8 @@
 
 		--epods--input-large-height: 38px;
 	}
+}
+
+[data-baseweb='phone-input'] {
+	height: inherit;
 }
