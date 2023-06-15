@@ -66,14 +66,15 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
 
   return (
     <div
+      data-testid='epo-priority-container-outer'
       data-epo={cssVersion}
       ref={outerNav}
       className={`${props.containerClassName} ${css(rootStyle(props.minWidth))}`}
     >
-      <div ref={nav} className={`${props.parentClassName} ${css(mainStyle())}`}>
+      <div data-testid='epo-priority-container-nav' ref={nav} className={`${props.className} ${css(mainStyle())}`}>
         {React.Children.map(state.children, (child, i: number) => {
           return (
-            <div
+            <div data-testid='epo-priority-container-child'
               ref={(elem: HTMLDivElement) => {
                 if (elem) {
                   items.set(i, elem);
