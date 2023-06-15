@@ -2,12 +2,11 @@ import React from 'react';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { Header } from '..';
-import { Button } from '../../Button';
 import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
-import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
+import { headerShortcuts } from '../shortcuts/headerShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { userData } from './mockData';
 import { UserData } from '../types';
@@ -110,28 +109,28 @@ const HeaderV2all = ({ ...args }) => {
 		<Header
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
-			neutralLogo={
-				<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
-					<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-				</a>
-			}
-			productName="EPO Product name"
+			epoLogo
+			epoLogoSrcPath="https://www.epo.org/images/logo.gif"
+			epoLogoTargetUrl="https://www.epo.org"
+			productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 			onHamburgerMenu={() => console.log('Menu clicked')}
-			search={true}
-			searchButton={true}
+			search
+			searchButton={false}
 			languageSelector={true}
 			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
-			help={true}
-			globalNavigation={true}
+			help
+			globalNavigation
 			{...args}
+			keyboardShortcut
+			themeSwitch={false}
 		/>
 	);
 };
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -182,7 +181,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m">
 				<FormControl
@@ -193,7 +192,9 @@ export const HeaderV2ALL = ({ ...args }) => {
 					}
 				>
 					<Dropdown
-						className={css({ width: '400px' })}
+						ControlContainerStyle={{ width: '300px' }}
+						DropdownContainerStyle={{ width: '300px' }}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-appSwitcher"
 						value={dropdownValue}
 						onChange={params => setUser(params.value)}
@@ -202,13 +203,13 @@ export const HeaderV2ALL = ({ ...args }) => {
 					></Dropdown>
 				</FormControl>
 			</div>
-		</KeyboardShortcutsProvider>
+		</KeyboardShortcutsProvider >
 	);
 };
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts} disableDefault>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
