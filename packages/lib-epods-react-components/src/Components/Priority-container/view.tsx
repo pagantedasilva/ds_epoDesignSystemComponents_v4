@@ -69,7 +69,7 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
       data-testid='epo-priority-container-outer'
       data-epo={cssVersion}
       ref={outerNav}
-      className={`${props.className} ${css(rootStyle(props.minWidth))}`}
+      className={`${props.containerClassName} ${css(rootStyle(props.minWidth))}`}
     >
       <div data-testid='epo-priority-container-nav' ref={nav} className={`${props.className} ${css(mainStyle())}`}>
         {React.Children.map(state.children, (child, i: number) => {
@@ -80,7 +80,7 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
                   items.set(i, elem);
                 }
               }}
-              className={`${props.className} ${css(itemStyle(props.itemPadding))}`}
+              className={`${props.itemClassName} ${css(itemStyle(props.itemPadding))}`}
               key={i}
             >
               {child}
