@@ -8,10 +8,6 @@ import * as React from 'react';
 interface ISharedOwnProps extends Partial<DefaultProps> {
 	// Custom props shared between smart and dummy
 	/**
-	 * Class assigned to the main container
-	 */
-	className?: string;
-	/**
 	 * Class assigned to the root container
 	 */
 	containerClassName?: string;
