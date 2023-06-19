@@ -20,4 +20,63 @@ export const infoDescription = {
 	overridesID: <ButtonGroupOverrides />,
 };
 
-export const examplesJson = [];
+export const examplesJson = [
+	{
+		group: 'Patterns',
+		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		examples: [
+			{
+				title: 'Limit to one file',
+				storyId: 'forms-fileupload-patterns--limit-to-one-file',
+				cols: 'col-12',
+				tags: [
+					{ label: 'Basic', theme: 'info' },
+					{ label: 'v2.0', theme: 'danger' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+			{
+				title: 'Upload with error',
+				storyId: 'forms-fileupload-patterns--upload-with-error',
+				cols: 'col-12',
+				tags: [
+					{ label: 'Basic', theme: 'info' },
+					{ label: 'v2.0', theme: 'danger' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+		],
+	},
+	{
+		group: 'Behaviors',
+		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		examples: [
+			{
+				title: 'Clear method',
+				storyId: 'forms-fileupload-behaviors--clear-method',
+				cols: 'col-12',
+				tags: [
+					{ label: 'Basic', theme: 'info' },
+					{ label: 'v2.0', theme: 'warning' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+		],
+	},
+	{
+		group: 'Variants',
+		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		examples: [
+			{
+				title: 'Custom clear',
+				storyId: 'forms-fileupload-variants--custom-clear',
+				cols: 'col-12',
+				tags: [
+					{ label: 'Basic', theme: 'info' },
+					{ label: 'v2.0', theme: 'warning' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+		],
+	},
+];

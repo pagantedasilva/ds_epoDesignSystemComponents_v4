@@ -1,9 +1,6 @@
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
-import { ButtonGroupOverrides } from './DocsOverrides';
 import React from 'react';
+import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ButtonGroupOverrides } from './DocsOverrides';
 
 export const infoDescription = {
 	name: 'Toggle',
