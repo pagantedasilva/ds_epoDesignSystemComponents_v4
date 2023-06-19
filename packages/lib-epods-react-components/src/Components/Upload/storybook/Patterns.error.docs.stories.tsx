@@ -1,9 +1,8 @@
+import { Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { FileUpload } from './UploadDoc';
-import { Feedback } from '../../Feedback';
-import { FileUpload as _FileUpload } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Story } from '@storybook/addon-docs/blocks';
+import { Feedback } from '../../Feedback';
+import { FileUpload } from './UploadDoc';
 
 export default {
 	title: 'Forms/FileUpload/Patterns',
