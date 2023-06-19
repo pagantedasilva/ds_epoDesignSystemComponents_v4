@@ -7,7 +7,7 @@ import { Primary, Story } from '@storybook/addon-docs/blocks';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Forms/FileUpload/Behaviours/Clear Method',
+	title: 'Forms/FileUpload/Behaviors',
 	component: FileUpload,
 	parameters: {
 		docs: {
@@ -36,17 +36,16 @@ export default {
 			<Button onClick={() => myRefCustomClear.current.clear()}>clear</Button>
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
 };
 
-
 export const ClearMethod = () => {
 	const myRefCustomClear: any = React.createRef();
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', maxWidth: '700px' }}>
 			<div>
 				<FileUpload
 					ref={myRefCustomClear}
