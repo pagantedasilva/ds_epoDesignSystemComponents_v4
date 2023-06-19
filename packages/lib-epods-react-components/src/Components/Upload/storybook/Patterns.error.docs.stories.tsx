@@ -1,12 +1,11 @@
+import { Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { FileUpload } from './UploadDoc';
-import { Feedback } from '../../Feedback';
-import { FileUpload as _FileUpload } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Story } from '@storybook/addon-docs/blocks';
+import { Feedback } from '../../Feedback';
+import { FileUpload } from './UploadDoc';
 
 export default {
-	title: 'Forms/FileUpload/Patterns/Upload With Error',
+	title: 'Forms/FileUpload/Patterns',
 	component: FileUpload,
 	parameters: {
 		docs: {
@@ -76,7 +75,7 @@ export default {
 			</div>
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
@@ -90,7 +89,7 @@ export const UploadWithError = () => {
 	};
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', width: '700px' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', maxWidth: '700px' }}>
 			<FileUpload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
 			<div style={{ paddingTop: '18px' }}>
 				{isUploadError && (
