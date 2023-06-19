@@ -10,13 +10,13 @@ export const View = (props: any) => {
 		<div key={'Ansera'} className="w-100" style={{ textAlign: 'center', color: 'red' }}>
 			<h2>An</h2>
 		</div>,
-		<div key={'Clasera'} className="w-100" style={{ textAlign: 'center' }}>
+		<div key={'Clasera'} className="w-100" style={{ textAlign: 'center', color: 'purple' }}>
 			<h2>Cls</h2>
 		</div>,
-		<div key={'DFR'} className="w-100" style={{ textAlign: 'center' }}>
+		<div key={'DFR'} className="w-100" style={{ textAlign: 'center', color: 'blue' }}>
 			<h2>DFR</h2>
 		</div>,
-		<div key={'PWB'} className="w-100" style={{ textAlign: 'center' }}>
+		<div key={'PWB'} className="w-100" style={{ textAlign: 'center', color: 'green' }}>
 			<h2>PWB</h2>
 		</div>,
 		<div key={'Search Platform'} className="w-100" style={{ textAlign: 'center' }}>

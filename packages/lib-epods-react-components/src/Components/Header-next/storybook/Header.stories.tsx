@@ -128,6 +128,72 @@ const HeaderV2all = ({ ...args }) => {
 	);
 };
 
+export const PlaygroundLite = ({ ...args }) => {
+	const options = [
+		{ label: 'Pedro Agante Da Silva', id: '1' },
+		{ label: 'Manuel Calvo Catalan', id: '2' },
+		{ label: 'Florinel Maierean', id: '3' },
+		{ label: 'Ionut Pistol', id: '4' },
+		{ label: 'Enric Ruhi Velasco', id: '5' },
+		{ label: 'Martin Augustinovic', id: '6' },
+		{ label: 'Sara Martins', id: '7' },
+	];
+	const [loggedUserId, setLoggedUserId] = React.useState('1');
+	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
+		userId: '0',
+		userName: '',
+		allProjects: [],
+		highlightedProjects: [],
+	});
+	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+
+	var mock = new MockAdapter(axios);
+	mock.onGet('/user', { params: { loggedUserId } }).reply(
+		200,
+		userData.find(user => user.userId.toString() === loggedUserId),
+	);
+
+	const setUser = data => {
+		setDropdownValue(data);
+		setLoggedUserId(data[0].id);
+	};
+
+	React.useEffect(() => {
+		const fetchUsers = async () => {
+			try {
+				const result = await axios.get('/user', { params: { loggedUserId } });
+				setLoggedInUser(result.data);
+			} catch (e) {
+				return [];
+			}
+		};
+
+		fetchUsers();
+	}, [loggedUserId]);
+	return (
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<div className="p-m" style={{ width: '300px' }}>
+				<FormControl
+					label={
+						<>
+							Select a <span className="regular">user</span>
+						</>
+					}
+				>
+					<Dropdown
+						id="epo-dropdown-appSwitcher"
+						value={dropdownValue}
+						onChange={params => setUser(params.value)}
+						options={options}
+						clearable={false}
+					></Dropdown>
+				</FormControl>
+			</div>{' '}
+		</KeyboardShortcutsProvider>
+	);
+};
+
 export const HeaderV2KS = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
