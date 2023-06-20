@@ -16,11 +16,11 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 	return {
 		Close: {
 			component: ({ onClick }: any) => (
-				<div style={{width: '35px'}}>
-					<div style={{position: 'relative', zIndex: '2'}}> {/* drawerUtilitiesStyles(props) */}
-						<CloseIconComponent onClick={onClick} style={{ position: 'absolute', marginLeft: props.dettachable ? '5px' : '-5px', ...drawerCloseStyles(props), right: '0' }} />						
+				<div style={{ width: '35px' }}>
+					<div style={{ position: 'relative', zIndex: '2' }}> {/* drawerUtilitiesStyles(props) */}
+						<CloseIconComponent onClick={onClick} style={{ position: 'absolute', marginLeft: props.dettachable ? '5px' : '-5px', ...drawerCloseStyles(props), right: '5px' }} />
 					</div>
-					<div style={{position: 'relative', zIndex: '1'}}>
+					<div style={{ position: 'relative', zIndex: '1' }}>
 						{props.dettachable && <Button
 							style={{ position: 'absolute', ...drawerCloseStyles(props) as any, top: closeOffset, right: '3px' }}
 							theme="toggle-phantom"
@@ -63,14 +63,14 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 				let _shadow = 'var(--epods--box-shadow-forth-left)';
 				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
 
-				let _dettached = dettached 
-				? {
-					height: '80vh',
-					width: '80vw',
-					left: '10vw',
-					top: '10vh',
-				} 
-				: {}
+				let _dettached = dettached
+					? {
+						height: '80vh',
+						width: '80vw',
+						left: '10vw',
+						top: '10vh',
+					}
+					: {}
 				return {
 					...drawerContainerStyle(_shadow, $theme),
 					..._dettached,

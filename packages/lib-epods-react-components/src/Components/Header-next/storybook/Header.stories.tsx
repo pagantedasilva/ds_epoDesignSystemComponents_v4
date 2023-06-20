@@ -1,13 +1,12 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { Header } from '..';
-import { Button } from '../../Button';
 import { Dropdown } from '../../Dropdown';
 import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
-import { shortcuts } from '../../../Lib/SettingsMenu/keyboardShortcuts';
+import { headerShortcuts } from '../shortcuts/headerShortcuts';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { userData } from './mockData';
 import { UserData } from '../types';
@@ -110,28 +109,94 @@ const HeaderV2all = ({ ...args }) => {
 		<Header
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
-			neutralLogo={
-				<a href="https://www.epo.org" title="Go to EPO Homepage" aria-label="Go to EPO Homepage">
-					<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-				</a>
-			}
-			productName="EPO Product name"
+			epoLogo
+			epoLogoSrcPath="https://www.epo.org/images/logo.gif"
+			epoLogoTargetUrl="https://www.epo.org"
+			productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 			onHamburgerMenu={() => console.log('Menu clicked')}
-			search={true}
-			searchButton={true}
+			search
+			searchButton={false}
 			languageSelector={true}
 			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
-			help={true}
-			globalNavigation={true}
+			help
+			globalNavigation
 			{...args}
+			keyboardShortcut
+			themeSwitch={false}
 		/>
+	);
+};
+
+export const PlaygroundLite = ({ ...args }) => {
+	const options = [
+		{ label: 'Pedro Agante Da Silva', id: '1' },
+		{ label: 'Manuel Calvo Catalan', id: '2' },
+		{ label: 'Florinel Maierean', id: '3' },
+		{ label: 'Ionut Pistol', id: '4' },
+		{ label: 'Enric Ruhi Velasco', id: '5' },
+		{ label: 'Martin Augustinovic', id: '6' },
+		{ label: 'Sara Martins', id: '7' },
+	];
+	const [loggedUserId, setLoggedUserId] = React.useState('1');
+	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
+		userId: '0',
+		userName: '',
+		allProjects: [],
+		highlightedProjects: [],
+	});
+	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+
+	var mock = new MockAdapter(axios);
+	mock.onGet('/user', { params: { loggedUserId } }).reply(
+		200,
+		userData.find(user => user.userId.toString() === loggedUserId),
+	);
+
+	const setUser = data => {
+		setDropdownValue(data);
+		setLoggedUserId(data[0].id);
+	};
+
+	React.useEffect(() => {
+		const fetchUsers = async () => {
+			try {
+				const result = await axios.get('/user', { params: { loggedUserId } });
+				setLoggedInUser(result.data);
+			} catch (e) {
+				return [];
+			}
+		};
+
+		fetchUsers();
+	}, [loggedUserId]);
+	return (
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<div className="p-m" style={{ width: '300px' }}>
+				<FormControl
+					label={
+						<>
+							Select a <span className="regular">user</span>
+						</>
+					}
+				>
+					<Dropdown
+						id="epo-dropdown-appSwitcher"
+						value={dropdownValue}
+						onChange={params => setUser(params.value)}
+						options={options}
+						clearable={false}
+					></Dropdown>
+				</FormControl>
+			</div>{' '}
+		</KeyboardShortcutsProvider>
 	);
 };
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -147,6 +212,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 		{ label: 'Martin Augustinovic', id: '6' },
 		{ label: 'Sara Martins', id: '7' },
 	];
+
 	const [loggedUserId, setLoggedUserId] = React.useState('1');
 	const [loggedInUser, setLoggedInUser] = React.useState<UserData>({
 		userId: '0',
@@ -182,9 +248,9 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
-			<div className="p-m">
+			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
 					label={
 						<>
@@ -193,7 +259,9 @@ export const HeaderV2ALL = ({ ...args }) => {
 					}
 				>
 					<Dropdown
-						className={css({ width: '400px' })}
+						ControlContainerStyle={{ width: '300px' }}
+						DropdownContainerStyle={{ width: '300px' }}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-appSwitcher"
 						value={dropdownValue}
 						onChange={params => setUser(params.value)}
@@ -208,7 +276,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={shortcuts} disableDefault>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

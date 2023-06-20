@@ -4,23 +4,23 @@ import { render, screen, cleanup, waitFor, fireEvent, prettyDOM } from '@testing
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Sidebar, SidebarItem, SidebarGroup } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { debug } from 'console';
 
 describe('Sidebar with no children', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-	
+
 	//when there are no items, there should be an error
-	const SidebarNoItems = wrappedWithTheme(
-		<Sidebar data-testid="epo-sidebar" data-testId="sidebarNoItems">
-		</Sidebar>,
-	);
+	const SidebarNoItems = wrappedWithTheme(<Sidebar data-testid="epo-sidebar" data-testId="sidebarNoItems"></Sidebar>);
 	test('should throw an error when no children or bottomGroup are passed', () => {
-		expect(function(){ render(<SidebarNoItems />) }).toThrow(Error);
+		expect(function() {
+			render(<SidebarNoItems />);
+		}).toThrow(Error);
 		// OR expect().toThrow('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	});
 });
 
-describe('Sidebar component with default settings', () => {	
+describe('Sidebar component with default settings', () => {
 	const SidebarWithThemeDefault = wrappedWithTheme(
 		<div>
 			<div>
@@ -74,7 +74,9 @@ describe('Sidebar component with default settings', () => {
 		expect(screen.getByLabelText('collapse')).toBeInTheDocument();
 		// QA Needs Review: this is to test if the collapse button is placed at the bottom of the display, but not working
 		//expect(container.querySelector('div div div button[aria-label="collapse"]')).toHaveStyle('margin-top: auto');
-		expect(((screen.getByLabelText('collapse').parentElement)?.parentElement)?.parentElement).toHaveStyle('margin-top: auto');
+		expect(screen.getByLabelText('collapse').parentElement?.parentElement?.parentElement).toHaveStyle(
+			'margin-top: auto',
+		);
 	});
 
 	test('is rendered with base icons', async () => {
@@ -90,7 +92,7 @@ describe('Sidebar component with default settings', () => {
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 		fireEvent.click(screen.getByText('Expand'));
-		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument()
+		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
 	});
 
 	// test first item has button tag and others have a(link)
@@ -102,10 +104,9 @@ describe('Sidebar component with default settings', () => {
 		expect(screen.getByText('This is a long menu item')).toBeInTheDocument();
 		expect(container.querySelector('button[data-testid="button-item"]')).toBeInTheDocument();
 		//expect(container.querySelector('a[data-testid="alink-item"]')).toBeInTheDocument();
-		expect(container.querySelectorAll('a').length).toEqual(3); // count a links 
+		expect(container.querySelectorAll('a').length).toEqual(3); // count a links
 	});
 });
-
 
 describe('Sidebar with Overlay style', () => {
 	afterEach(cleanup);
@@ -119,44 +120,44 @@ describe('Sidebar with Overlay style', () => {
 		<div>
 			<div>
 				<Sidebar data-testid="epo-sidebar" asOverlay>
-						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" as="button" data-testid="button-item">
-								Button item
-							</SidebarItem>
-							<SidebarItem icon="account_balance" data-testid="alink-item">
-								Link item
-							</SidebarItem>
-						</SidebarGroup>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" as="button" data-testid="button-item">
+							Button item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" data-testid="alink-item">
+							Link item
+						</SidebarItem>
+					</SidebarGroup>
 				</Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 
 	test('render sidebar overlay', () => {
 		const { container } = render(<SidebarOverlay />);
-		
+
 		expect(screen.getByText('Button item')).toBeInTheDocument();
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
+		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
 	});
-	
+
 	test('should expand when hover menu items', () => {
 		const { container } = render(<SidebarOverlay />);
-		
+
 		expect(screen.getByText('Button item')).toBeInTheDocument();
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 
 		fireEvent.mouseEnter(screen.getByLabelText('Actions'));
-		
-		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
+
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({
+			width: '' + sidebarExpandedWidth,
+		});
 	});
 
 	//ADD SCENARIO: should collapse on mouseLeave sidebar menu items
@@ -172,13 +173,14 @@ describe('Sidebar with Overlay style', () => {
 		const expandButton = buttons[buttons.length - 1]; //verified it is this reference by console.log(buttons)
 		fireEvent.click(expandButton);
 
-		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({
+			width: '' + sidebarExpandedWidth,
+		});
 		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
 	});
-	
+
 	//ADD SCENARIO: should keep expanded if button expand is clicked and mouseLeave
 });
-
 
 describe('Sidebar with layout, prop & style variations', () => {
 	afterEach(cleanup);
@@ -188,7 +190,9 @@ describe('Sidebar with layout, prop & style variations', () => {
 	const SidebarBottomGroup = wrappedWithTheme(
 		<div>
 			<div>
-				<Sidebar data-testid="epo-sidebar" bottomGroup={
+				<Sidebar
+					data-testid="epo-sidebar"
+					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" as="button" data-testid="button-item">
 								Button item
@@ -197,19 +201,17 @@ describe('Sidebar with layout, prop & style variations', () => {
 								Link item
 							</SidebarItem>
 						</SidebarGroup>
-						} >
-				</Sidebar>
+					}
+				></Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 
 	const sidebarExpandedWidth = '380px';
-	
+
 	test('with sidebar items on bottomGroup', () => {
 		const { container } = render(<SidebarBottomGroup />);
 
@@ -241,35 +243,35 @@ describe('Sidebar with layout, prop & style variations', () => {
 				</Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
-	
+
 	test('with defaultIsCollapsed, should have width auto by default', () => {
 		const { container } = render(<SidebarDefaultIsCollapsed />);
-	
-		expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
+
+		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 	});
-	
+
 	test('with defaultIsCollapsed, should have fixed width when clicked expand and icon should change', () => {
 		const { container } = render(<SidebarDefaultIsCollapsed />);
-	
+
 		// expect((screen.getByLabelText('Actions').parentElement)?.parentElement).toHaveStyle('width:auto');
-		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: 'auto' })
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: 'auto' });
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-	
+
 		fireEvent.click(screen.getByText('Expand'));
-	
-		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({ width: ''+ sidebarExpandedWidth })
+
+		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({
+			width: '' + sidebarExpandedWidth,
+		});
 		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
 	});
-	
+
 	//SIZES ««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««««
-	
+
 	//QA not rendering with the right styles. Needs review from dev-team
 	//size("mini","compact","default","large")
 	const defaultAttr = {
@@ -280,7 +282,7 @@ describe('Sidebar with layout, prop & style variations', () => {
 		paddingBottom: 'var(--epods--sidebar-default-vertical-padding)',
 		paddingRight: 'var(--epods--sidebar-default-horizontal-padding)',
 		paddingLeft: 'var(--epods--sidebar-default-horizontal-padding)',
-	}
+	};
 	const large = {
 		fontSize: 'var(--epods--sidebar-large-font-size)',
 		lineHeight: 'var(--epods--sidebar-large-line-height-size)',
@@ -289,7 +291,7 @@ describe('Sidebar with layout, prop & style variations', () => {
 		paddingBottom: 'var(--epods--sidebar-large-vertical-padding)',
 		paddingRight: 'var(--epods--sidebar-large-horizontal-padding)',
 		paddingLeft: 'var(--epods--sidebar-large-horizontal-padding)',
-	} 
+	};
 	const compact = {
 		fontSize: 'var(--epods--sidebar-compact-font-size)',
 		lineHeight: 'var(--epods--sidebar-compact-line-height-size)',
@@ -298,7 +300,7 @@ describe('Sidebar with layout, prop & style variations', () => {
 		paddingBottom: 'var(--epods--sidebar-compact-vertical-padding)',
 		paddingRight: 'var(--epods--sidebar-compact-horizontal-padding)',
 		paddingLeft: 'var(--epods--sidebar-compact-horizontal-padding)',
-	}
+	};
 	const mini = {
 		fontSize: 'var(--epods--sidebar-mini-font-size)',
 		lineHeight: 'var(--epods--sidebar-mini-line-height-size)',
@@ -307,32 +309,32 @@ describe('Sidebar with layout, prop & style variations', () => {
 		paddingBottom: 'var(--epods--sidebar-mini-vertical-padding)',
 		paddingRight: 'var(--epods--sidebar-mini-horizontal-padding)',
 		paddingLeft: 'var(--epods--sidebar-mini-horizontal-padding)',
-	}
+	};
 
 	const SidebarSizeDefault = wrappedWithTheme(
 		<div>
 			<div>
-				<Sidebar data-testid="epo-sidebar" bottomGroup={
+				<Sidebar
+					data-testid="epo-sidebar"
+					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" size='default' as="button" data-testid="button-item">
+							<SidebarItem icon="account_balance" size="default" as="button" data-testid="button-item">
 								Button item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" size='default' data-testid="alink-item">
+							<SidebarItem icon="account_balance" size="default" data-testid="alink-item">
 								Link item
 							</SidebarItem>
 						</SidebarGroup>
-						} >
-				</Sidebar>
+					}
+				></Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 	test('with size Default', () => {
-		const {container} = render(<SidebarSizeDefault />);
+		const { container } = render(<SidebarSizeDefault />);
 		const buttonItem = container.querySelector('button[data-testid="button-item"]');
 		expect(buttonItem).toBeInTheDocument();
 		expect(buttonItem).toHaveStyle('font-size: ' + defaultAttr.fontSize);
@@ -356,27 +358,27 @@ describe('Sidebar with layout, prop & style variations', () => {
 	const SidebarSizeLarge = wrappedWithTheme(
 		<div>
 			<div>
-				<Sidebar data-testid="epo-sidebar" bottomGroup={
+				<Sidebar
+					data-testid="epo-sidebar"
+					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" size='large' as="button" data-testid="button-item">
+							<SidebarItem icon="account_balance" size="large" as="button" data-testid="button-item">
 								Button item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" size='large' data-testid="alink-item">
+							<SidebarItem icon="account_balance" size="large" data-testid="alink-item">
 								Link item
 							</SidebarItem>
 						</SidebarGroup>
-						} >
-				</Sidebar>
+					}
+				></Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 	test('with size Large', () => {
-		const {container} = render(<SidebarSizeLarge />);
+		const { container } = render(<SidebarSizeLarge />);
 		const buttonItem = container.querySelector('button[data-testid="button-item"]');
 		expect(buttonItem).toBeInTheDocument();
 		expect(buttonItem).toHaveStyle('font-size: ' + large.fontSize);
@@ -400,27 +402,27 @@ describe('Sidebar with layout, prop & style variations', () => {
 	const SidebarSizeMini = wrappedWithTheme(
 		<div>
 			<div>
-				<Sidebar data-testid="epo-sidebar" bottomGroup={
+				<Sidebar
+					data-testid="epo-sidebar"
+					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" size='mini' as="button" data-testid="button-item">
+							<SidebarItem icon="account_balance" size="mini" as="button" data-testid="button-item">
 								Button item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" size='mini' data-testid="alink-item">
+							<SidebarItem icon="account_balance" size="mini" data-testid="alink-item">
 								Link item
 							</SidebarItem>
 						</SidebarGroup>
-						} >
-				</Sidebar>
+					}
+				></Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 	test('with size Mini', () => {
-		const {container} = render(<SidebarSizeMini />);
+		const { container } = render(<SidebarSizeMini />);
 		const buttonItem = container.querySelector('button[data-testid="button-item"]');
 		expect(buttonItem).toBeInTheDocument();
 		expect(buttonItem).toHaveStyle('font-size: ' + mini.fontSize);
@@ -444,27 +446,27 @@ describe('Sidebar with layout, prop & style variations', () => {
 	const SidebarSizeCompact = wrappedWithTheme(
 		<div>
 			<div>
-				<Sidebar data-testid="epo-sidebar" bottomGroup={
+				<Sidebar
+					data-testid="epo-sidebar"
+					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" size='compact' as="button" data-testid="button-item">
+							<SidebarItem icon="account_balance" size="compact" as="button" data-testid="button-item">
 								Button item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" size='compact' data-testid="alink-item">
+							<SidebarItem icon="account_balance" size="compact" data-testid="alink-item">
 								Link item
 							</SidebarItem>
 						</SidebarGroup>
-						} >
-				</Sidebar>
+					}
+				></Sidebar>
 			</div>
 			<div className={'p-m'}>
-				<p>
-				Paragraph text.
-				</p>
+				<p>Paragraph text.</p>
 			</div>
 		</div>,
 	);
 	test('with size Compact', () => {
-		const {container} = render(<SidebarSizeCompact />);
+		const { container } = render(<SidebarSizeCompact />);
 		const buttonItem = container.querySelector('button[data-testid="button-item"]');
 		// screen.getByRole('button', { name: /Button Item/i })
 		expect(buttonItem).toBeInTheDocument();
@@ -492,5 +494,4 @@ describe('Sidebar with layout, prop & style variations', () => {
 	// wait/verify for the fix
 
 	//test is collapsed and tooltip has placement right
-	
 });

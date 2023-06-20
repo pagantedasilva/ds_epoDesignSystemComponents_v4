@@ -2,7 +2,7 @@
 import React from 'react';
 import { Toggle as _Toggle } from '..';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { IPropTypes, Toggle } from './ToggleDoc';
+import { Toggle } from './ToggleDoc';
 
 export default {
 	title: 'Forms/Toggle/Theme and layout/Toggle Size',
@@ -36,7 +36,7 @@ export default {
 	},
 };
 
-export const ToggleSize = (onChange, checked, args: IPropTypes) => {
+export const ToggleSize = () => {
 	const ExampleToggle = props => {
 		const [isChecked, setChecked] = React.useState(false);
 		return (

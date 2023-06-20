@@ -1,31 +1,30 @@
-import { document } from 'global';
-import React, { Fragment, useEffect } from 'react';
-import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
-import { Provider as StyletronProvider } from 'styletron-react';
+import { themes } from '@storybook/theming';
+import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-import { useStyletron } from '../src/Themes';
+import { Provider as StyletronProvider } from 'styletron-react';
 import { BaseProvider } from '../src/Themes/';
-import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
+import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 
 //* SERVE remove 1st slash to switch between SERVE or BUILD commented section
-import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
-import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
-import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
-import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
-import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
-import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
-import '../src/Themes/CssFramework/typography/sass/main.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
+import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
+import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
+import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
+import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
+import '../src/Themes/CssFramework/typography/sass/main.scss';
+import '../src/Themes/CssFramework/utilities/sass/container.scss';
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
 import '../src/Themes/CssFramework/utilities/sass/vendors/utilities_responsive.scss';
-import '../src/Themes/CssFramework/utilities/sass/container.scss';
+
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
 import './CSS/sizing.min.css'; // root
@@ -42,8 +41,6 @@ import './CSS/utilities.min.css';
 import './CSS/utilities-responsive.min.css';
 import './CSS/container.min.css';
 //*/
-import { ThemeSwitcherPG } from './ThemeSwitcherPG';
-import { overArgs } from 'lodash';
 
 const pjson = require('../package.json');
 
@@ -104,7 +101,6 @@ export const parameters = {
 
 export const decorators = [
 	(Story, options) => {
-		const [css, theme] = useStyletron();
 		return (
 			<StyletronProvider value={engine} style={{ height: '100%' }}>
 				<BaseProvider theme={Theme} style={{ height: '100%' }}>

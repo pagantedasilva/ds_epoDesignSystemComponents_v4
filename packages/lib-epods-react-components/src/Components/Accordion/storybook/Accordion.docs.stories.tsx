@@ -21,6 +21,7 @@ export default {
 };
 
 export const Demo = ({ accordion, onChange, ...args }: any) => {
+	const onExpand = expanded => console.log(`Accordion expanded value=${expanded}`);
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(`Accordion expanded value=${expanded}`)} accordion={accordion} {...args}>
@@ -33,12 +34,14 @@ export const Demo = ({ accordion, onChange, ...args }: any) => {
 };
 
 export const AccordionProps = ({ accordion, onChange, ...args }: any) => {
+	const onExpand = expanded => console.log(`Accordion expanded value=${expanded}`);
+
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<Accordion
 				size="compact"
 				rounded="rounded-lg"
-				onChange={({ expanded }: any) => console.log(expanded)}
+				onExpand={onExpand}
 				accordion={accordion}
 				chevronPlacement="right"
 				{...args}
@@ -47,7 +50,7 @@ export const AccordionProps = ({ accordion, onChange, ...args }: any) => {
 				<Panel title="Panel 2" hideHorizontalSpacing hideVerticalSpacing>
 					<Accordion
 						size="mini"
-						onChange={({ expanded }: any) => console.log(expanded)}
+						onExpand={onExpand}
 						accordion={accordion}
 						{...args}
 						secondLevel

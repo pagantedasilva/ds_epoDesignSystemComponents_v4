@@ -1,7 +1,7 @@
 name: Deployment Pipeline
 
 env:
-  NODE_VERSION: '14'
+  NODE_VERSION: '18'
 
 on:
   push: { }
@@ -31,13 +31,13 @@ jobs:
 #         node-version: [14.x, 16.x, 18.x]
 
     steps:
-    - name: Publish True 1
-      if: ${{ inputs.publish }}
-      run: echo no comparison {{ secrets.GITHUB_TOKEN }}
-
-    - name: Publish True 2
-      if: ${{ inputs.publish == true }}
-      run: echo true without quotes
+    - name: Get branch name
+      run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
+      id: get_branch
+      
+    - name: Print branch name
+      run: echo ${{ steps.get_branch.outputs.current_branch }}
+      id: print_branch
       
     - name: Setup Node
       uses: actions/setup-node@v3

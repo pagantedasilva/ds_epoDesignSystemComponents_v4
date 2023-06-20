@@ -1,15 +1,15 @@
+import { OptionListProps, StyledList, StyledEmptyState } from 'baseui/menu';
+import { StyledDropdownListItem } from 'baseui/select';
 import React, { useEffect, useState } from 'react';
+import { FixedSizeList } from 'react-window';
+import { withStyle } from 'styletron-react';
 import { DataTable } from '..';
 import { Column } from '../../Column';
 import { Dropdown } from '../../Dropdown';
+import { optionContentStyle } from '../../Dropdown/styles';
 import { Input } from '../../Input';
 import { editData } from '../exampleData';
 import { documentCodes } from './DFR_DOC_CODES';
-import { withStyle } from 'styletron-react';
-import { StyledDropdownListItem } from 'baseui/select';
-import { OptionListProps, StyledList, StyledEmptyState } from 'baseui/menu';
-import { optionContentStyle } from '../../Dropdown/styles';
-import { FixedSizeList } from 'react-window';
 
 export default {
 	title: 'Information/DataTable',
@@ -32,12 +32,6 @@ export const Edit = () => {
 		setProducts(editData);
 	}, []);
 
-	const onCellClickAltCheck = event => {
-		if (!event?.altKey) {
-			event.stopPropagation();
-		}
-	};
-
 	const onEditorValueChange = (props, value) => {
 		let updatedProducts = [...props.value];
 		updatedProducts[props.rowIndex][props.field] = value;
@@ -59,12 +53,20 @@ export const Edit = () => {
 			/>
 		);
 	};
+
 	const getDocCodeLabel = docCode => {
 		return docCode?.label || 'NA';
 	};
 
+	const onCellClickAltCheck = event => {
+		if (!event?.altKey) {
+			event.stopPropagation();
+		}
+	};
+
 	const LIST_ITEM_HEIGHT = 36;
 	const MAX_LIST_HEIGHT = 300;
+	const EMPTY_LIST_HEIGHT = 86;
 
 	const ListItem = withStyle(StyledDropdownListItem, {
 		paddingTop: 0,
@@ -86,7 +88,6 @@ export const Edit = () => {
 
 		return (
 			<ListItem
-				overrides={{}}
 				key={item.id}
 				style={{
 					boxSizing: 'border-box',
@@ -102,9 +103,18 @@ export const Edit = () => {
 	};
 
 	const VirtualDropdown = React.forwardRef((props: any, ref) => {
-		const children = React.Children.toArray(props.children);
+		const children: any = React.Children.toArray(props.children);
+
+		if (!children[0] || !children[0].props.item) {
+			return (
+				<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
+					<StyledEmptyState {...children[0].props} />
+				</StyledList>
+			);
+		}
 
 		const height = Math.min(MAX_LIST_HEIGHT, children.length * LIST_ITEM_HEIGHT);
+
 		return (
 			<StyledList ref={ref}>
 				<FixedSizeList

@@ -2,7 +2,9 @@
 [data-epo='epo-dropdown-#{$version}'],
 :root ::part(epo-dropdown-#{$version}),
 [data-epo='epo-dropdownpanel-#{$version}'],
-:root ::part(epo-dropdownpanel-#{$version}) {
+:root ::part(epo-dropdownpanel-#{$version}),
+[data-epo='epo-phone-input-#{$version}'],
+:root ::part(epo-phone-input-#{$version}) {
 	// all the size variant height sizes are reduced for 2px because of the top and bottom border size of 1px each
 	--epods--dropdown-large-height: 34px;
 	--epods--dropdown-default-height: 28px;
@@ -44,6 +46,11 @@
 	--epods--dropdown-popover-option-padding-h: 9px;
 	//--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
 
+	--epods--phone-dropdown-large-font-size: 32px;
+	--epods--phone-dropdown-default-font-size: 24px;
+	--epods--phone-dropdown-compact-font-size: 18px;
+	--epods--phone-dropdown-mini-font-size: 14px;
+
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/* Dropdown */
 		--epods--dropdown-input-size-default: 24px;
@@ -62,4 +69,29 @@
 
 [data-epo*='epo-dropdown-'] ul[data-baseweb='menu'] {
 	background-color: var(--epods--color-bg-third-elevation);
+}
+
+[data-epo='epo-phone-input-#{$version}'] [data-epo='epo-dropdown-single-value'] {
+	> span {
+		font-size: inherit;
+	}
+}
+
+[data-epo='epo-country-select-dropdown-item'] {
+	display: flex !important;
+	margin: 0 var(--epods--dropdown-popover-padding-h) 5px var(--epods--dropdown-popover-padding-h) !important;
+	padding: var(--epods--dropdown-popover-option-padding-v) var(--epods--dropdown-popover-option-padding-h)
+		var(--epods--dropdown-popover-option-padding-v) var(--epods--dropdown-popover-option-padding-h) !important;
+	> div {
+		padding: 0;
+		&:nth-child(2) {
+			flex-grow: 1;
+		}
+		&:nth-child(3) {
+			margin-left: 5px;
+		}
+		> span {
+			width: 36px;
+		}
+	}
 }
