@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-ckeditor5",
+	"name": "@epo/epods-ckeditor-build",
 	"description": "A custom CKEditor 5 build made by the CKEditor 5 online builder.",
 	"version": "1.0.8",
 	"license": "SEE LICENSE IN LICENSE.md",

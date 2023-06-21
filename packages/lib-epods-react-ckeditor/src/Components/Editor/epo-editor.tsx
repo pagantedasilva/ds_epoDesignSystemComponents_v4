@@ -1,21 +1,46 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import doc from '../../lib/ckeditor';
 
 const EDITOR_ID = 'editor';
+const EDITOR_LOCK = 'EPO Lock editor';
 
-export const EPOEditor = () => {
+export const EPOEditor = ({
+	config = {},
+	data = '',
+	disabled = false,
+	onReady = editor => {},
+	onChange = (event, editor) => {},
+	onFocus = (event, editor) => {},
+	onBlur = (event, editor) => {},
+	onError = (error, errorDetails) => {},
+}) => {
 	const iframe = useRef<HTMLIFrameElement>(null);
-
+	const [editor, setEditor] = useState<any>(null);
+	const onEditorReady = editorObj => {
+		setEditor(editorObj);
+		onReady(editorObj);
+	};
 	useEffect(() => {
-		const contentWindow = iframe?.current?.contentWindow;
-
+		const contentWindow: any = iframe?.current?.contentWindow;
 		// checking if the document is already created. If so, the document does not need to be created again
 		if (contentWindow && !contentWindow.document.getElementById(EDITOR_ID)) {
 			contentWindow.document.open();
 			contentWindow.document.write(doc());
 			contentWindow.document.close();
+			contentWindow.init(config, data, onEditorReady, onChange, onFocus, onBlur, onError, disabled, EDITOR_LOCK);
 		}
 	}, [iframe?.current?.contentWindow]);
+
+	useEffect(() => {
+		if (!editor) {
+			return;
+		}
+		if (disabled) {
+			editor.enableReadOnlyMode(EDITOR_LOCK);
+		} else {
+			editor.disableReadOnlyMode(EDITOR_LOCK);
+		}
+	}, [disabled]);
 
 	return <iframe title="Rich editor CKEditor, EpoEditor" height="400" width="100%" ref={iframe}></iframe>;
 };

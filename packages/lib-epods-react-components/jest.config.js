@@ -45,6 +45,8 @@ module.exports = {
 		'!src/Components/Flexlayout/**',
 		'!src/Components/Numbered-steps/**',
 		'!src/Components/Patterns/**',
+		'!src/Components/Plugins/**/MockData',
+		'!src/Components/Plugins/index.tsx',
 		'!src/Components/Progress-steps/**',
 		'!src/Components/Shell/**',
 		'!src/Components/Step/**',

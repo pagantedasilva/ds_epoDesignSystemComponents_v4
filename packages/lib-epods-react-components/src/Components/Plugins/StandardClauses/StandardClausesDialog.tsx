@@ -27,15 +27,11 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	return (
 		<>
 			<Dialog
-				data-testid="dialog"
+				data-testid="epods-standard-clauses-dialog"
 				closeable={false}
 				isOpen={isOpen}
-				mountNode={spanRef?.current as any}
+				mountNode={spanRef.current as any}
 				hideHeader={true}
-				onClose={() => {
-					handleClose();
-					setIsOpen(false);
-				}}
 				overrides={{
 					Dialog: {
 						style: () => {

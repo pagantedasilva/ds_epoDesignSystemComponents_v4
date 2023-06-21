@@ -14,7 +14,6 @@ export const StandardClausesContent = ({
 	handleSave,
 	standardCausesData,
 }: StandardClausesContentProps) => {
-	// const itemEls = useRef<any[]>([]);
 	const [value, setValue] = useState(undefined);
 
 	const [searchText, setSearchText] = useState<string>('');
@@ -24,18 +23,8 @@ export const StandardClausesContent = ({
 	const [css]: any = useStyletron();
 
 	const handleSaveText = () => {
-		if (!selected) return;
-		handleSave(selected.description);
+		handleSave(selected!.description);
 	};
-
-	// const handleSelectStandartClause = (value: StandardClauseItems, index: number) => {
-	// 	setSelected(value);
-	// 	itemEls.current[index].scrollIntoView({
-	// 		behavior: 'smooth',
-	// 		block: 'start',
-	// 		inline: 'start',
-	// 	});
-	// };
 
 	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
 		const subStr = input.target.value;
@@ -64,7 +53,7 @@ export const StandardClausesContent = ({
 	};
 
 	return (
-		<div id="standard-clause-parent" className="h-100">
+		<div id="standard-clause-parent" data-testid="epods-standard-clauses-context" className="h-100">
 			<div className="d-flex flex-column h-100">
 				<div className="pb-m">
 					<Input
@@ -84,6 +73,7 @@ export const StandardClausesContent = ({
 						})
 					}
 					id="accardionId"
+					data-testid="epods-sc-accordion"
 				>
 					{standardClauses.map((item, index) => {
 						return (
@@ -102,45 +92,33 @@ export const StandardClausesContent = ({
 								>
 									<RadioGroup name="radio-g" value={value} onChange={e => radioHandler(e, index)}>
 										{item.clauses.map((row, innerIndex) => {
-											if (row.isDisabled) {
-												return (
-													<Tooltip
-														id={`standard-tooltip-${innerIndex}`}
-														content="No translation in procedural language available"
-														key={`disabled-${innerIndex}`}
-													>
-														<div>{row.title}</div>
-													</Tooltip>
-												);
-											} else {
-												return (
-													<Radio
-														className="py-xs ml-xs"
-														overrides={{
-															Root: {
-																style: {
-																	alignItems: 'flex-start',
-																	display: 'flex',
-																},
+											return (
+												<Radio
+													className="py-xs ml-xs"
+													overrides={{
+														Root: {
+															style: {
+																alignItems: 'flex-start',
+																display: 'flex',
 															},
-															Label: {
-																style: {
-																	whiteSpace: 'normal',
-																},
+														},
+														Label: {
+															style: {
+																whiteSpace: 'normal',
 															},
-															RadioMarkOuter: {
-																style: {
-																	marginTop: '3px',
-																},
+														},
+														RadioMarkOuter: {
+															style: {
+																marginTop: '3px',
 															},
-														}}
-														key={row.id}
-														value={row.id}
-													>
-														{row.title}
-													</Radio>
-												);
-											}
+														},
+													}}
+													key={row.id}
+													value={row.id}
+												>
+													{row.title}
+												</Radio>
+											);
 										})}
 									</RadioGroup>
 								</StatefulPanel>

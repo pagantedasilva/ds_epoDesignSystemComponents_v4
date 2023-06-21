@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-ckeditor",
+	"name": "@epo/epods-ckeditor-component",
 	"version": "0.0.9",
 	"description": "",
 	"private": false,
@@ -28,6 +28,6 @@
 	},
 	"dependencies": {
 		"@ckeditor/ckeditor5-react": "^5.0.6",
-		"@epo/epods-react-ckeditor5": "*"
+		"@epo/epods-ckeditor-build": "*"
 	}
 }
