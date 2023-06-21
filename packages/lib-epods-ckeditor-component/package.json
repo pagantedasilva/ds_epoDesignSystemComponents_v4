@@ -14,7 +14,9 @@
 	"scripts": {
 		"build-prod": "rollup --config rollup.config.js",
 		"prepublishOnly": "npm run export-editor && npm run build-prod",
-		"export-editor": "node export-editor.js"
+		"export-editor": "node scripts/export-editor.js",
+		"import-editor-build": "node scripts/import-editor-build.js",
+		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod"
 	},
 	"devDependencies": {
 		"react-scripts": "3.4.4",
