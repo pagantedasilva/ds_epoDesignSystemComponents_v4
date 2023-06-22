@@ -38,7 +38,7 @@ var mySplitbuttonScenarios = require('./backstopSplitbutton').scenarios;
 var myTabsScenarios = require('./backstopTabs').scenarios;
 var myTagScenarios = require('./backstopTag').scenarios;
 var myTextareaScenarios = require('./backstopTextarea').scenarios;
-var myTimelineScenarios = require('./backstopTimeline').scenarios;
+var myHistoryScenarios = require('./backstopHistory').scenarios;
 var myToggleScenarios = require('./backstopToggle').scenarios;
 var myTooltipScenarios = require('./backstopTooltip').scenarios;
 var myTreeviewScenarios = require('./backstopTreeview').scenarios;
@@ -85,7 +85,7 @@ var allScenarios = [].concat(
 	myTabsScenarios,
 	myTagScenarios,
 	myTextareaScenarios,
-	myTimelineScenarios,
+	myHistoryScenarios,
 	myToggleScenarios,
 	myTooltipScenarios,
 	myTreeviewScenarios,

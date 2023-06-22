@@ -79,10 +79,10 @@ export const barrel = {
 		'src/Components/Treeview/index.tsx',
 		'src/Components/Upload/index.tsx',
 		'src/Components/Role-indicator/index.tsx',
-		'src/Components/Timeline/index.tsx',
+		'src/Components/History/index.tsx',
 		'src/Components/Aside/index.tsx',
 		'src/Components/Priority-container/index.tsx',
-		'src/Components/Timeline-v2/index.tsx',
+		'src/Components/History-v2/index.tsx',
 		'src/Components/PhoneInput/index.tsx',
 		// 'src/Components/Editor/index.tsx',
 
