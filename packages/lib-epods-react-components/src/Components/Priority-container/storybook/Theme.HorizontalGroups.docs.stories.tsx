@@ -12,7 +12,7 @@ import { Radio } from '../../Radio';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
-    title: 'Navigation/PriorityContainer/Responsive Button Groups Vertical Components',
+    title: 'Navigation/PriorityContainer/Theme/Button Groups Horizontal',
     component: PriorityContainer,
     argTypes: {},
     parameters: {
@@ -27,17 +27,16 @@ export default {
     },
 };
 
-
-export const ResponsiveButtonGroupsVerticalComponents = () => {
+export const ButtonGroupsHorizontal = () => {
     return (
-        <div className="resizable">
+        <div className="resizable border p-l rounded border-dashed" style={{minHeight: '200px', maxWidth: '600px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
-                <ToggleDropdownButton children={dropdownItems} />
+                <ToggleDropdownButton children={dropdownItems} size="default" />
             )}
         >
-            <ButtonGroup mode="checkbox" theme="toggle" className="mx-s" aria-orientation="vertical">
+            <ButtonGroup mode="checkbox" theme="toggle" className="mx-s">
                 <Button iconBefore="mode_edit">One</Button>
                 <Button iconBefore="search">Two</Button>
                 <Button iconBefore="chat">Three</Button>
@@ -58,3 +57,5 @@ export const ResponsiveButtonGroupsVerticalComponents = () => {
         </div>
     );
 };
+
+

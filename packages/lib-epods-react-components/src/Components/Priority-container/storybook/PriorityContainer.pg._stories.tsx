@@ -25,6 +25,7 @@ export default {
 
 export const PlaygroundLite = () => {
 	return (
+        <div className="resizable border p-l rounded border-dashed" style={{minHeight: '200px', maxWidth: '600px'}}>
 		<PriorityContainer
 			minWidth="0"
 			dropdown={({ dropdownItems }) => (
@@ -35,5 +36,6 @@ export const PlaygroundLite = () => {
 			<Badge className="mx-s">Short Badge</Badge>
 			<div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
 		</PriorityContainer>
+		</div>
 	);
 };

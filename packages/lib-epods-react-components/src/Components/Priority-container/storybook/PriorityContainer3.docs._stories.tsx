@@ -14,7 +14,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-    title: 'Navigation/PriorityContainer/Responsive General Components',
+    title: 'Navigation/PriorityContainer/Responsive General Components With Dropdown Button',
     component: PriorityContainer,
     argTypes: {},
     parameters: {
@@ -36,8 +36,9 @@ export default {
 };
 
 
-export const ResponsiveGeneralComponents = () => {
+export const ResponsiveGeneralComponentsWithDropdownButton = () => {
     return (
+        <div className="resizable border p-l rounded border-dashed" style={{minHeight: '200px', maxWidth: '600px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
@@ -46,7 +47,24 @@ export const ResponsiveGeneralComponents = () => {
         >
             <Link className="mx-s" href="www.epo.com" target="_blank">Short Link</Link>
             <Badge className="mx-s">Short Badge</Badge>
-            <div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
+            <p className="mx-m my-0">This is a paragraph</p>
+            <DropdownButton
+                icon="mode_edit"
+                aria-label="edit"
+                theme="secondary"
+                className="mx-s"
+                styleListContainer={{
+                    width: '300px',
+                }}
+                onItemSelect={(item: any) => console.log('selected item', item)}
+                items={[
+                    { label: 'Item One', icon: 'mode_edit' },
+                    { label: 'Item Two', icon: 'search' },
+                    { label: 'Item Three', icon: 'home' },
+                    { label: 'Item Four', icon: 'mode_edit' },
+                ]}
+            />
         </PriorityContainer>
+        </div>
     );
 };
