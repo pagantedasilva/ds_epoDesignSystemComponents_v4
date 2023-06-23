@@ -42,5 +42,5 @@ export const EPOEditor = ({
 		}
 	}, [disabled]);
 
-	return <iframe title="Rich editor CKEditor, EpoEditor" height="400" width="100%" ref={iframe}></iframe>;
+	return <iframe title="Rich editor CKEditor, EpoEditor" height="500" width="100%" ref={iframe}></iframe>;
 };

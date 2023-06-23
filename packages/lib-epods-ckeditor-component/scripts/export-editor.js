@@ -1,7 +1,7 @@
 const { readFile, writeFile, mkdir } = require('fs/promises');
 const { join } = require('path');
-
 const decodedEditor = '${decodeURIComponent(encodedEditor)}';
+const { dsStyles } = require('./ds-css');
 
 const exportHTML = encodedEditor => `
 const encodedEditor ="${encodedEditor}";
@@ -14,13 +14,45 @@ return \`
     <script>
     ${decodedEditor}
     </script>
+    <style>
+   ${dsStyles}
+    </style>
 </head>
 <body>
-    <h1>Classic editor</h1>
-    <div id="editor"><p>This is some sample content.</p></div>
+    <div data-epo="epo-editor">
+      <div id="editor"></div>
+    </div>
     <script>
+    function init(config, data, onReady, onChange, onFocus, onBlur, onError, disabled, editorLock) {
         CKSource
-            .create( document.querySelector( '#editor' ) )
+            .create( document.querySelector( '#editor' ), config )
+            .then(editor => {
+                if (disabled) {
+                    editor.enableReadOnlyMode(editorLock);
+                }
+                editor.setData(data);
+                                
+                editor.model.document.on('change:data', (evt) => {
+                    onChange(evt, editor)
+                });
+                
+                editor.editing.view.document.on('focus', (evt) => {
+                   onFocus(evt, editor)
+                });
+                
+                editor.editing.view.document.on('blur', (evt) => {
+                   onBlur(evt, editor)
+                });
+                
+                setTimeout(() => {
+                    onReady(editor);
+                })
+            })
+            .catch(error => {
+                const errorHandler = onError || console.error;
+                errorHandler(error, { phase: 'initialization', willEditorRestart: false } )
+            });       
+    }
     </script>
 </body>
 </html>

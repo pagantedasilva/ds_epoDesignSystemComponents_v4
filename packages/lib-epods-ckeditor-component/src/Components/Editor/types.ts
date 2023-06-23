@@ -5,7 +5,16 @@ import { BaseCustomProps } from '../../Utilities/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	config?: any;
+	data?: any;
+	disabled?: boolean;
+	onReady?: any;
+	onChange?: any;
+	onFocus?: any;
+	onBlur?: any;
+	onError?: any;
+}
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

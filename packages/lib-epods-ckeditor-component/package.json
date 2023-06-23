@@ -16,7 +16,8 @@
 		"prepublishOnly": "npm run export-editor && npm run build-prod",
 		"export-editor": "node scripts/export-editor.js",
 		"import-editor-build": "node scripts/import-editor-build.js",
-		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod"
+		"move-to-storybook": "node scripts/move-to-storybook.js",
+		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod && npm run move-to-storybook"
 	},
 	"devDependencies": {
 		"react-scripts": "3.4.4",
