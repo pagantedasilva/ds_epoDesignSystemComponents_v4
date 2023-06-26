@@ -233,18 +233,17 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
             ref={helpButtonRef}
         />
         )}
-        {globalNavigation && (
-            <Button
-                theme="toggle"
-                iconBefore="apps"
-                aria-label="global navigation"
-                className="h-100 px-l border-0 rounded-0"
-                onClick={event => {
-                    onClickGlobalNavigation && onClickGlobalNavigation(event);
-                    handleGlobalNavigationClick();
-                }}
-                ref={globalNavigationButtonRef}
-            />
+        {globalNavigation && (<TooltipButton
+            icon="apps"
+            tooltip="Global Navigation"
+            aria-label="global navigation"
+            testId="global-navigation"
+            onClickTooltipButton={event => {
+                onClickGlobalNavigation && onClickGlobalNavigation(event);
+                handleGlobalNavigationClick();
+            }}
+            ref={globalNavigationButtonRef}
+        />
         )}
         {username && <Avatar username={username} onClickAvatar={onClickAvatar} />}
     </HeaderSubContainerRight>
