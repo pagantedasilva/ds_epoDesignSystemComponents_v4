@@ -40,7 +40,7 @@
 		"react": ">= 16.8.0 < 18",
 		"react-dom": ">= 16.8.0 < 18",
 		"styletron-engine-atomic": "1.4.8",
-		"styletron-react": "6.1.0"
+		"styletron-react": "6.0.2"
 	},
 	"scripts": {
 		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
@@ -150,7 +150,7 @@
 		"storybook-addon-themes": "^6.1.0",
 		"storybook-dark-mode": "1.1.2",
 		"styletron-engine-atomic": "1.4.8",
-		"styletron-react": "6.1.0",
+		"styletron-react": "6.0.2",
 		"true-case-path": "*",
 		"ts-jest": "27.0.1",
 		"typescript": "^3.7.5",
