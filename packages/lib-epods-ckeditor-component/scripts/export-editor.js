@@ -1,7 +1,7 @@
 const { readFile, writeFile, mkdir } = require('fs/promises');
 const { join } = require('path');
 const decodedEditor = '${decodeURIComponent(encodedEditor)}';
-const { dsStyles } = require('./ds-css');
+const { dsStyles } = require('./assets/ds-css');
 
 const exportHTML = encodedEditor => `
 const encodedEditor ="${encodedEditor}";
@@ -59,7 +59,7 @@ return \`
 \`
 }
 `;
-const libDir = join(process.cwd(), 'src', 'lib');
+const libDir = join(process.cwd(), 'src', 'Components', 'Editor', 'lib');
 mkdir(libDir, { recursive: true })
 	.then(() => readFile(join(process.cwd(), '_build', 'ckeditor.js'), 'utf-8'))
 	.then(file => encodeURIComponent(file))

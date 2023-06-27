@@ -15,8 +15,6 @@ function copyFolderRecursiveSync(source, destination) {
 			fs.copyFileSync(sourcePath, destinationPath);
 		}
 	}
-
-	console.info(`Copied folder: ${source} to ${destination}`);
 }
 
 const sourcePath = path.resolve(__dirname, '..', './lib');

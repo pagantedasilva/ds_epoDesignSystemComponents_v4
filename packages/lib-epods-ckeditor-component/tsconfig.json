@@ -29,5 +29,15 @@
 	},
 	"include": ["src/**/*"],
 	// "include": ["."],
-	"exclude": ["node_modules", ".storybook", "storybook-static", "**/*.spec.ts", "src/Pages", "src/Lib"]
+	"exclude": [
+		"node_modules",
+		".storybook",
+		"storybook-static",
+		"**/*.spec.ts",
+		"src/Pages",
+		"src/Lib",
+		"lib",
+		"build",
+		"_build"
+	]
 }

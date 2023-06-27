@@ -20,7 +20,10 @@ function createFolder(folderPath) {
 	}
 }
 
-const sourcePath = path.resolve(__dirname, '..', '..', 'lib-epods-ckeditor-build', 'dist', 'ckeditor.js');
-const destinationPath = path.resolve(__dirname, '..', 'src', 'lib', 'ckeditor.js');
+const sourcePath = path.resolve(__dirname, '..', '..', 'lib-epods-ckeditor-build', 'dist', 'index.js');
+const destinationPath = path.resolve(__dirname, '..', 'src', 'build', 'ckeditor.js');
+
+// const sourcePath = path.resolve(__dirname, '..', 'node_modules', '@epo', 'epods-ckeditor-build', 'dist', 'index.js');
+// const destinationPath = path.resolve(__dirname, '..', 'src', 'build', 'ckeditor.js');
 
 copyFile(sourcePath, destinationPath);

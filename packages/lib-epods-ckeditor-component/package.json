@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-ckeditor-component",
-	"version": "0.0.9",
+	"version": "0.0.1",
 	"description": "",
 	"private": false,
 	"main": "lib/index.js",
@@ -16,8 +16,8 @@
 		"prepublishOnly": "npm run export-editor && npm run build-prod",
 		"export-editor": "node scripts/export-editor.js",
 		"import-editor-build": "node scripts/import-editor-build.js",
-		"move-to-storybook": "node scripts/move-to-storybook.js",
-		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod && npm run move-to-storybook"
+		"move-to-component-lib": "node scripts/move-to-component-lib.js",
+		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod && npm run move-to-component-lib"
 	},
 	"devDependencies": {
 		"react-scripts": "3.4.4",
@@ -30,7 +30,6 @@
 		"react-dom": ">= 16.8.0 < 18"
 	},
 	"dependencies": {
-		"@ckeditor/ckeditor5-react": "^5.0.6",
 		"@epo/epods-ckeditor-build": "*"
 	}
 }
