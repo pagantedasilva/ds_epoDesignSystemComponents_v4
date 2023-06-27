@@ -26,7 +26,7 @@ module.exports = {
 		/**
 		 * IGNORED FILES
 		 */
-		// Config / Mock / storybook / Misc
+		// Config / Mock / Storybook / Misc
 		'!src/Components/**/*.json',
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/MockData',
@@ -40,22 +40,11 @@ module.exports = {
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/types.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
+		'!src/Components/Filter/**',
+		'!src/Components/Patterns/**',
 		'!src/Components/Plugins/**/MockData',
 		'!src/Components/Plugins/index.tsx',
 		'!src/Components/index.tsx',
-		// To be reviewed
-		'!src/Components/Context-menu/**',
-		'!src/Components/Contextmenu-next/**',
-		'!src/Components/Dropdown-panel/**',
-		'!src/Components/External-panel/**',
-		'!src/Components/Filter/**',
-		'!src/Components/Flexlayout/**',
-		'!src/Components/Numbered-steps/**',
-		'!src/Components/Patterns/**',
-		'!src/Components/Progress-steps/**',
-		'!src/Components/Shell/**',
-		'!src/Components/Step/**',
-		'!src/Components/Toolbar/**',
 		// PrimeReact components
 		'!src/Components/Column-group/**',
 		'!src/Components/Column/**',
@@ -66,10 +55,20 @@ module.exports = {
 		'!src/Components/Calendar-base/**',
 		'!src/Components/Drag-and-drop/**',
 		'!src/Components/Editor/**',
+		'!src/Components/External-panel/**',
+		'!src/Components/Flexlayout/**',
+		'!src/Components/Shell/**',
+		'!src/Components/Toolbar/**',
 		// Legacy components (unmaintained)
+		'!src/Components/Numbered-steps/**',
+		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
+		'!src/Components/Step/**',
 		// Not final (Changing requirements)
 		'!src/Components/Timeline-v2/**',
+		// Needs testing
+		'!src/Components/Context-menu/**',
+		'!src/Components/Contextmenu-next/**',
 	],
 	// coverageThreshold: {
 	// 	global: {
