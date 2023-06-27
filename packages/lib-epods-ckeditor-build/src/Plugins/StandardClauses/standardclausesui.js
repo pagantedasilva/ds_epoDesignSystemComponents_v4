@@ -1,6 +1,6 @@
 import Plugin from '@ckeditor/ckeditor5-core/src/plugin';
 import ButtonView from '@ckeditor/ckeditor5-ui/src/button/buttonview';
-import { BaseProvider, StandardClausesDialog, Theme } from '@epo/epods-react-components-ckeditor-alpha';
+import { BaseProvider, StandardClauses, Theme } from '@epo/epods-react-components-ckeditor-alpha';
 import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -167,7 +167,7 @@ export default class StandardClausesUI extends Plugin {
 					value: engine,
 					children: React.createElement(BaseProvider, {
 						theme: Theme,
-						children: React.createElement(StandardClausesDialog, SCInput),
+						children: React.createElement(StandardClauses, SCInput),
 					}),
 				});
 				ReactDOM.render(el, dialogWrapper);

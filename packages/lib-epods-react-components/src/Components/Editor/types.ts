@@ -6,9 +6,14 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	editorConfiguration: any;
+	editorConfiguration?: any;
 	data?: string;
-	editor: any;
+	disabled?: boolean;
+	onReady?: any;
+	onChange?: any;
+	onFocus?: any;
+	onBlur?: any;
+	onError?: any;
 }
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;

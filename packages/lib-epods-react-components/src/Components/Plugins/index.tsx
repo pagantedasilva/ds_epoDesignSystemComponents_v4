@@ -1,1 +1,1 @@
-export { StandardClausesDialog } from './StandardClauses/StandardClausesDialog';
+export * from './StandardClauses';

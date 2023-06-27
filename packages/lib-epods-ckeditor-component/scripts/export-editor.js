@@ -24,7 +24,7 @@ return \`
     </div>
     <script>
     function init(config, data, onReady, onChange, onFocus, onBlur, onError, disabled, editorLock) {
-        CKSource
+        CKSource.Editor
             .create( document.querySelector( '#editor' ), config )
             .then(editor => {
                 if (disabled) {
@@ -61,7 +61,7 @@ return \`
 `;
 const libDir = join(process.cwd(), 'src', 'Components', 'Editor', 'lib');
 mkdir(libDir, { recursive: true })
-	.then(() => readFile(join(process.cwd(), '_build', 'ckeditor.js'), 'utf-8'))
+	.then(() => readFile(join(process.cwd(), 'src', 'build', 'ckeditor.js'), 'utf-8'))
 	.then(file => encodeURIComponent(file))
 	.then(encodedFile => exportHTML(encodedFile))
 	.then(exportedHTML => writeFile(join(libDir, 'ckeditor.js'), exportedHTML))

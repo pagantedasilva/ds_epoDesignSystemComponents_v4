@@ -3,7 +3,7 @@ import { BaseProvider } from 'baseui';
 import React, { useState } from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { StandardClausesDialog } from '../StandardClausesDialog';
+import { StandardClauses as StandardClausesComponent } from '..';
 import { Theme } from '../../../../Themes/themeProvider/ThemeProvider';
 import { Button } from '../../../Button';
 import { dataSC } from '../../MockData';
@@ -27,12 +27,12 @@ const StandardClauses = (props: { handleClose: () => void; handleSave: (text: st
 				<Button data-testid="open-sc-dialog" onClick={() => setIsOpen(true)}>
 					Open standard clauses
 				</Button>
-				<StandardClausesDialog
+				<StandardClausesComponent
 					openModal={isOpen}
 					standardCauses={dataSC}
 					handleClose={handleClose}
 					handleSave={handleSave}
-				></StandardClausesDialog>
+				></StandardClausesComponent>
 			</BaseProvider>
 		</StyletronProvider>
 	);

@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import { Editor } from './lib/Components/Editor';
-import { StandardClausesDialog } from '../../Plugins/StandardClauses/StandardClausesDialog';
-import { Button } from 'baseui/button';
+import { Button } from '../../Button';
 import { dataSC } from '../../Plugins/MockData';
-
+import { Editor } from '../index';
+import { StandardClauses } from '../../Plugins/index';
 export default {
 	title: 'Forms/Editor',
 	component: Editor,
 };
 
 export const PlaygroundLite = () => {
-	return <Editor></Editor>;
+	return <Editor data="test initial data" onReady={e => console.log(e)}></Editor>;
 };
 
 export const StandardClausesExample = () => {
@@ -26,7 +25,7 @@ export const StandardClausesExample = () => {
 	return (
 		<div>
 			<Button onClick={() => setIsOpen(true)}>Open standard clauses</Button>
-			<StandardClausesDialog
+			<StandardClauses
 				openModal={isOpen}
 				standardCauses={dataSC}
 				handleClose={handleClose}
