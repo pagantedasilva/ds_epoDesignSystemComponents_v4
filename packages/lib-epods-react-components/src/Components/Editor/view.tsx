@@ -1,7 +1,7 @@
 import React from 'react';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
-import { Editor } from './lib';
+import { Editor } from './_lib';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { editorConfiguration, data, ...rest } = props;
