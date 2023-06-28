@@ -1,7 +1,7 @@
 # **Windows 11**
 
 1. Download and install [Visual Studio code](https://code.visualstudio.com/)
-2. Download git credentials core (required for Epo git hub account with WSL)
+2. Download [git credentials core](https://gitforwindows.org/) (required for Epo git hub account with WSL)
 3. Setup WSL 
     1. Open command prompt or powershel 
     1. Run `wsl --install`
