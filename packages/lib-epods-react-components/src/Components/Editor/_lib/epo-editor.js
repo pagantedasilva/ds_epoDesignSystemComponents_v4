@@ -17,7 +17,7 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 var _tslib = require('./_virtual/_tslib.js');
 var React = require('react');
-var ckeditor = require('./lib/ckeditor.js');
+var ckeditor = require('./_lib/ckeditor.js');
 
 function _interopDefaultLegacy (e) { return e && typeof e === 'object' && 'default' in e ? e : { 'default': e }; }
 
