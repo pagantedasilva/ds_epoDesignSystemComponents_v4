@@ -64,8 +64,6 @@ module.exports = {
 		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
 		'!src/Components/Step/**',
-		// Not final (Changing requirements)
-		'!src/Components/History-v2/**',
 		// Needs testing
 		'!src/Components/Context-menu/**',
 		'!src/Components/Contextmenu-next/**',
