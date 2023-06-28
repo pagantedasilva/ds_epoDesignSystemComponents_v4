@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import doc from './lib/ckeditor';
+import doc from './_lib/ckeditor';
 
 const EDITOR_ID = 'editor';
 const EDITOR_LOCK = 'EPO Lock editor';
