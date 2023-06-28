@@ -9,13 +9,14 @@
 4. Login at wsl machine by typing the name of the wsl in windows search 
 5. Install nvm and nodeJS. Details [here](https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl?source=recommendations#install-nvm-nodejs-and-npm)
 6. Install Git
-7. Configure Git. Details [here](https://confluence-p.internal.epo.org/display/EA/Frontend+development+-+tips) and [here](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
-8. Clone DS library - git clone [DS repo](https://git.epo.org/web/ds_epoDesignSystemComponents/tree/develop)
-9. Setup DS library 
+    1. Generate a token in case you don't have. Folow the stesp from [here](https://git.epo.org/platform/docs/blob/master/gh-migration/individuals.md)
+    2. Configure Git. Details [here](https://confluence-p.internal.epo.org/display/EA/Frontend+development+-+tips) and [here](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git)
+9. Clone DS library - git clone [DS repo](https://git.epo.org/web/ds_epoDesignSystemComponents/tree/develop)
+10. Setup DS library 
     1. Go into the folder cloned before
     2. Run `npm run install-all`
     3. Run `npm run lib-react-ui:build-prod`
-10. Start the DS libray 
+11. Start the DS libray 
     1. Run `npm krun lib-react-ui:storybook`
 
 
