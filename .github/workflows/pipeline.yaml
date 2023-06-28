@@ -84,7 +84,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }"
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
         build-tool: ${{env.buildTool}}
       
     - name: Build and Publish
