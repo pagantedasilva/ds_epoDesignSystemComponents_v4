@@ -78,14 +78,30 @@ jobs:
           dir: "."
           buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
         build-tool: ${{env.buildTool}}
-      
-    - name: Build and Publish
+        
+    - name: Build 
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npm run build-ckeditor-component && npm run lerna-publish"
+          buildCmds: "npm i npx && git stash && npm run install-all"
+        build-tool: ${{env.buildTool}}
+
+    - name: Debug Step 1 (Package - ckeditor-build)
+      run: |
+          cd packages/lib-epods-ckeditor-build
+          echo "Current working directory: $(pwd)"
+          echo "Contents of node_modules directory: $(ls node_modules)"
+          echo "Contents of @epo directory: $(ls node_modules/@epo)"
+
+    - name: Publish
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run build-packages && npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
