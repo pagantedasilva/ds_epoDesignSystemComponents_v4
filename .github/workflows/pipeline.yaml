@@ -101,7 +101,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run build-packages && npm run lerna-publish"
+          buildCmds: "npm i npx && npm run build-packages && npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
