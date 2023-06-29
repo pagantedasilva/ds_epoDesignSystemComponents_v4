@@ -17,7 +17,7 @@
 		"export-editor": "node scripts/export-editor.js",
 		"import-editor-build": "node scripts/import-editor-build.js",
 		"move-to-component-lib": "node scripts/move-to-component-lib.js",
-		"full-editor-cycle": "npm run import-editor-build && npm run export-editor && npm run build-prod && npm run move-to-component-lib"
+		"editor-files-setup": "npm run import-editor-build && npm run export-editor && npm run build-prod && npm run move-to-component-lib"
 	},
 	"devDependencies": {
 		"react-scripts": "3.4.4",

@@ -10,7 +10,7 @@ on:
       node_version:
         description: 'Node version'
         required: true
-        default: '14'
+        default: '18'
       publish:
         required: true
         default: 'false'
@@ -31,14 +31,6 @@ jobs:
 #         node-version: [14.x, 16.x, 18.x]
 
     steps:
-    - name: Get branch name
-      run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
-      id: get_branch
-      
-    - name: Print branch name
-      run: echo ${{ steps.get_branch.outputs.current_branch }}
-      id: print_branch
-      
     - name: Setup Node
       uses: actions/setup-node@v3
       with:
@@ -93,7 +85,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
+          buildCmds: "npm i npx && git stash && npm run install-all && npm run lib-ckeditor-component:editor-files-setup && npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
