@@ -101,7 +101,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run build-ckeditor-component && npm run build-prod"
+          buildCmds: "npm rum lib-react-ui:build-prod && npm run build-ckeditor-component && npm run build-prod"
         build-tool: ${{env.buildTool}}         
           
     - name: Publish
