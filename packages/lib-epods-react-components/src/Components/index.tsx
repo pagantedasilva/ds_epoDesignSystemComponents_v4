@@ -25,7 +25,7 @@ export { Input } from './Input';
 export { Slider } from './Slider';
 export { FileUpload } from './Upload';
 export { PhoneInput } from './PhoneInput';
-export { Editor } from './Editor';
+// export { Editor } from './Editor';
 
 /**
  * INFORMATION
