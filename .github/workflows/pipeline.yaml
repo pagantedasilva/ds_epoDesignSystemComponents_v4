@@ -94,7 +94,16 @@ jobs:
           echo "Current working directory: $(pwd)"
           echo "Contents of node_modules directory: $(ls node_modules)"
           echo "Contents of @epo directory: $(ls node_modules/@epo)"
-
+          echo "Contents of epods-react-components-ckeditor-alpha directory: $(ls node_modules/@epo/epods-react-components-ckeditor-alpha)"
+          
+    - name: Debug Build
+      uses: ./.github/epo/composite/build
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run build-ckeditor-component && npm run build-prod"
+        build-tool: ${{env.buildTool}}         
+          
     - name: Publish
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
