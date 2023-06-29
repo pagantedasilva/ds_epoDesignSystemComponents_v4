@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, Story } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Forms/FileUpload/Patterns/Limit To One File',
+	title: 'Forms/FileUpload/Patterns',
 	component: FileUpload,
 	parameters: {
 		docs: {
@@ -76,13 +76,13 @@ export default {
 			</div>
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
 };
 
-export const Example = () => {
+export const LimitToOneFile = () => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
 	const [hasFiles, setHasFiles] = React.useState<any>(0);
 	const [chooseButton, setChooseButton] = React.useState<any>({});
@@ -96,24 +96,23 @@ export const Example = () => {
 
 	const onClearHandler = () => {
 		setHasFiles(0);
-		setSizeErrorMessage(undefined)
-		setSummaryErrorMessage(undefined)
-		setChooseButton({})
+		setSizeErrorMessage(undefined);
+		setSummaryErrorMessage(undefined);
+		setChooseButton({});
 	};
 
-	const onSelectHandler = (args) => {
-		console.log(myRefLimit.current)
+	const onSelectHandler = () => {
 		setHasFiles(0.001);
-		setSizeErrorMessage("")
-		setSummaryErrorMessage("You can only upload one file")
+		setSizeErrorMessage('');
+		setSummaryErrorMessage('You can only upload one file');
 		setChooseButton({
 			className: 'd-none',
-		})
-		return false
+		});
+		return false;
 	};
 
 	return (
-		<div className="d-flex mb-l justify-content-center" style={{ width: '700px' }} >
+		<div className="d-flex mb-l justify-content-center" style={{ maxWidth: '700px' }}>
 			<_FileUpload
 				name="defaultUpload"
 				onUpload={onUpload}
@@ -121,16 +120,17 @@ export const Example = () => {
 				url="./upload.php"
 				multiple={false}
 				onSelect={onSelectHandler}
+				onRemove={onClearHandler}
 				onClear={onClearHandler}
 				maxFileSize={hasFiles}
 				chooseLabel="Select file"
 				chooseOptions={chooseButton}
-				cancelOptions={{ label: "Delete" }}
+				cancelOptions={{ label: 'Delete' }}
 				invalidFileSizeMessageDetail={sizeErrorMessage}
 				invalidFileSizeMessageSummary={summaryErrorMessage}
 				ref={myRefLimit}
 			/>
-			<div className='pt-l'>
+			<div className="pt-l">
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
 						<div style={{ minWidth: '585px' }}>Files uploaded</div>

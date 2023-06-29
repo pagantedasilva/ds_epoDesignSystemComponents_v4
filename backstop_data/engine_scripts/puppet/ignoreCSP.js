@@ -22,9 +22,7 @@
 
 const fetch = require('node-fetch');
 const https = require('https');
-/* const agent = new https.Agent({ // removed for security report issues. Tested without and test and report was created without issues.
-  rejectUnauthorized: false
-}); */
+const agent = new https.Agent();
 
 module.exports = async function(page, scenario) {
 	const intercept = async (request, targetUrl) => {

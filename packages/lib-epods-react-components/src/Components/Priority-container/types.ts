@@ -6,52 +6,58 @@ import * as React from 'react';
  * ----------------------------------
  */
 interface ISharedOwnProps extends Partial<DefaultProps> {
-  // Custom props shared between smart and dummy
+	// Custom props shared between smart and dummy
 	/**
-	 * Class assigned to the parent container
+	 * Class assigned to the root container
 	 */
-  className?: string;
-  mainClassName?: string;
-  itemClassName?: string;
-  /**
+	containerClassName?: string;
+	/**
+	 * Class assigned to the parent of the items
+	 */
+	parentClassName?: string;
+	/**
+	 * Class assigned to the item
+	 */
+	itemClassName?: string;
+	/**
 	 * Style object assigned to the parent container
 	 */
-  style?: React.CSSProperties;
-  /**
+	style?: React.CSSProperties;
+	/**
 	 * All the child components wrapped by the container
 	 */
-  children: Array<React.ReactNode | React.ReactElement>;
-  /**
+	children: Array<React.ReactNode | React.ReactElement>;
+	/**
 	 * The dropdown handle
 	 */
-  dropdown: (dropdownProps: {
-    dropdownItems: Array<React.ReactElement>;
-    buttonProps: UseToggleButtonReturn;
-    isOpen: boolean;
-  }) => React.ReactNode;
+	dropdown: (dropdownProps: {
+		dropdownItems: Array<React.ReactElement>;
+		buttonProps: UseToggleButtonReturn;
+		isOpen: boolean;
+	}) => React.ReactNode;
 }
 
 export interface DefaultProps {
-  /**
-	 * The padding for each item 
+	/**
+	 * The padding for each item
 	 */
-  itemPadding: string | number;
-  /**
+	itemPadding: string | number;
+	/**
 	 * Min width of the container
 	 */
-  minWidth: string;
-  /**
+	minWidth: string;
+	/**
 	 * More width
 	 */
-  offset: number;
-  /**
-	 * Debounce of the component 
+	offset: number;
+	/**
+	 * Debounce of the component
 	 */
-  debounce: number;
-  /**
+	debounce: number;
+	/**
 	 * Dropdown open state
 	 */
-  isOpen: boolean;
+	isOpen: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -95,18 +101,15 @@ interface IDummyOwnProps {}
 export interface IHandlers {}
 
 export interface PriorityContainerState {
-  children: Array<React.ReactNode | React.ReactElement>;
-  dropdownItems: Array<React.ReactElement>;
-  lastItemWidth: number[];
+	children: Array<React.ReactNode | React.ReactElement>;
+	dropdownItems: Array<React.ReactElement>;
+	lastItemWidth: number[];
 }
 
 interface UseToggleButtonReturn {
-  bind: {
-    onClick: () => void;
-  };
+	bind: {
+		onClick: () => void;
+	};
 }
 
-export type DivElement = React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLDivElement>,
-  HTMLDivElement
->;
+export type DivElement = React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
