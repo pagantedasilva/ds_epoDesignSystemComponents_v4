@@ -79,7 +79,7 @@ jobs:
           buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
         build-tool: ${{env.buildTool}}
         
-    - name: Build 
+    - name: Build - install-all 
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
       with:
@@ -88,7 +88,7 @@ jobs:
           buildCmds: "npm i npx && git stash && npm run install-all"
         build-tool: ${{env.buildTool}}
 
-    - name: Debug Build react-ui
+    - name: Build - react-ui
       uses: ./.github/epo/composite/build
       with:
         build-config: |
@@ -96,7 +96,7 @@ jobs:
           buildCmds: "npm run lib-react-ui:build-prod"
         build-tool: ${{env.buildTool}}     
 
-    - name: Debug Build ckeditor-build
+    - name: Build - ckeditor-build
       uses: ./.github/epo/composite/build
       with:
         build-config: |
@@ -104,7 +104,7 @@ jobs:
           buildCmds: "npm run lib-ckeditor-build:build-prod"
         build-tool: ${{env.buildTool}} 
 
-    - name: Debug editor-files-setup
+    - name: Build - editor-files-setup
       uses: ./.github/epo/composite/build
       with:
         build-config: |
@@ -112,7 +112,7 @@ jobs:
           buildCmds: "npm run lib-ckeditor-component:editor-files-setup"
         build-tool: ${{env.buildTool}}                                                 
           
-    - name: Debug Build ckeditor-component
+    - name: Build - ckeditor-component
       uses: ./.github/epo/composite/build
       with:
         build-config: |
@@ -120,13 +120,13 @@ jobs:
           buildCmds: "npm run lib-ckeditor-component:build-prod"
         build-tool: ${{env.buildTool}} 
 
-    - name: Publish
+    - name: Publish package
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run build-ckeditor-component && npm run lerna-publish"
+          buildCmds: "npm run lerna-publish"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
