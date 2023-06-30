@@ -88,20 +88,13 @@ jobs:
           buildCmds: "npm i npx && git stash && npm run install-all"
         build-tool: ${{env.buildTool}}
 
-    - name: Debug Step 1 (Package - ckeditor-build)
-      run: |
-          cd packages/lib-epods-ckeditor-build
-          echo "Current working directory: $(pwd)"
-          echo "Contents of node_modules directory: $(ls node_modules)"
-          echo "Contents of @epo directory: $(ls node_modules/@epo)"
-          echo "Contents of epods-react-components-ckeditor-alpha directory: $(ls node_modules/@epo/epods-react-components-ckeditor-alpha)"
-          
+             
     - name: Debug Build
       uses: ./.github/epo/composite/build
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm rum lib-react-ui:build-prod && npm run build-ckeditor-component && npm run build-prod"
+          buildCmds: "npm run bootstrap && npm run lib-react-ui:build-prod && npm run build-ckeditor-component && npm run build-prod"
         build-tool: ${{env.buildTool}}         
           
     - name: Publish
@@ -110,7 +103,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run build-ckeditor-component && npm run lerna-publish"
+          buildCmds: "npm run build-ckeditor-component && npm run lerna-bootstrap"
         build-tool: ${{env.buildTool}}
 
     - name: Static Analysis
