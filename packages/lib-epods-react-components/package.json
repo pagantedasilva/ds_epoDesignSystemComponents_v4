@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-ckeditor-alpha",
-	"version": "3.0.97",
+	"version": "3.0.98",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
