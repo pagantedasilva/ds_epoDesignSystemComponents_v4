@@ -88,15 +88,38 @@ jobs:
           buildCmds: "npm i npx && git stash && npm run install-all"
         build-tool: ${{env.buildTool}}
 
-             
-    - name: Debug Build
+    - name: Debug Build react-ui
       uses: ./.github/epo/composite/build
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run lib-react-ui:build-prod && npm run build-ckeditor-component && npm run build-prod"
-        build-tool: ${{env.buildTool}}         
+          buildCmds: "npm run lib-react-ui:build-prod"
+        build-tool: ${{env.buildTool}}     
+
+    - name: Debug Build ckeditor-build
+      uses: ./.github/epo/composite/build
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run lib-ckeditor-build:build-prod"
+        build-tool: ${{env.buildTool}} 
+
+    - name: Debug editor-files-setup
+      uses: ./.github/epo/composite/build
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run lib-ckeditor-component:editor-files-setup"
+        build-tool: ${{env.buildTool}}                                                 
           
+    - name: Debug Build ckeditor-component
+      uses: ./.github/epo/composite/build
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "npm run lib-ckeditor-component:build-prod"
+        build-tool: ${{env.buildTool}} 
+
     - name: Publish
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish }}
