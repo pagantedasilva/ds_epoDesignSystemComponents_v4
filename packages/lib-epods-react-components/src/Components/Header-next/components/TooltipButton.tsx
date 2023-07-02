@@ -14,13 +14,10 @@ export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) 
 	// todo-a11y: improve tooltip text depending on state: <action> <element>
 	// <action>: open/close - switch to
 	// <element>: shortcut manager - dark theme/light theme
-	/**
-	 * We commented this part because there is an issue with Tooltip
-	 */
 	return <Tooltip
 		content={props.tooltip}
 		placement="bottom"
-		anchorProps={{ style: { height: '100%' } }}
+		anchorProps={{ style: { height: '100%', display: 'inline-flex' } }}
 	>
 		<Button
 			ref={ref}
@@ -28,7 +25,7 @@ export const TooltipButton = React.forwardRef((props: TTooltipButton, ref: any) 
 			iconBefore={icon}
 			aria-label={ariaLabel}
 			data-testid={testId}
-			className="h-100 px-l border-0 rounded-0"
+			className="p-0 h-100 px-l border-0 rounded-0"
 			onClick={onClickTooltipButton}
 		/>
 	</Tooltip>

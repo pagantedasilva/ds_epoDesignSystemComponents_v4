@@ -7,7 +7,6 @@ import { TooltipButton } from './TooltipButton';
 import LanguageSelector from './LanguageSelector';
 import Avatar from './Avatar';
 import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts';
-import { Button } from '../../Button';
 
 const HeaderSubContainerRight = ({ className, ...props }: any) => {
     const [css]: any = useStyletron();
@@ -236,9 +235,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         {globalNavigation && (<TooltipButton
             icon="apps"
             tooltip="Global Navigation"
-            aria-label="global navigation"
+            ariaLabel="global navigation"
             testId="global-navigation"
-            onClickTooltipButton={event => {
+            onClickTooltipButton={(event: MouseEvent) => {
                 onClickGlobalNavigation && onClickGlobalNavigation(event);
                 handleGlobalNavigationClick();
             }}

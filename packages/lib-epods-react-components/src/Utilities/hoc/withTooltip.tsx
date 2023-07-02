@@ -34,56 +34,11 @@ export interface withTooltipProps {
 	tooltip?: TooltipProps;
 	RootRef?: any;
 	anchor?: any;
+	ref?: any;
 }
 
-
-export function withT (WrapperComponent) {
-    return React.forwardRef((props: any, ref) => {
-        const { tooltip, anchor = {}, ...rest } = props;
-
-        const pos = tooltip?.placement ? tooltip.placement : 'auto';
-        const ignoreBoundary = tooltip?.ignoreBoundary ? tooltip.ignoreBoundary : false;
-        const { Anchor, anchorProps } = anchor;
-
-        if (tooltip?.content) {
-			console.log('ref', ref, rest.RootRef);
-
-            return (
-                <Tooltip
-                    showArrow
-                    placement={pos}
-                    content={tooltip?.content}
-                    accessibilityType={'tooltip'}
-                    returnFocus
-                    ignoreBoundary={ignoreBoundary}
-                    onMouseEnterDelay={tooltip?.onMouseEnterDelay}
-                    onMouseLeaveDelay={tooltip?.onMouseLeaveDelay}
-                    overrides={{
-                        Body: {
-                            style: {
-                                zIndex: 9,
-                                ...tooltip?.BodyStyle,
-                            },
-                        },
-                    }}
-                >
-                    {Anchor ? (
-                        <Anchor {...anchorProps}>
-                            <WrapperComponent {...rest} ref={ref} />
-                        </Anchor>
-                    ) : (
-                        <WrapperComponent {...rest} ref={ref} />
-                    )}
-                </Tooltip>
-            );
-        }
-
-        return <WrapperComponent {...rest} ref={ref} />;
-    });
-}
-
-export const withTooltip =  (WrapperComponent: any) => {
-	class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
+export const withTooltip = (WrapperComponent: any) => {
+	return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
 		render() {
 			const { tooltip, anchor = {}, ...rest } = this.props;
 
@@ -125,10 +80,4 @@ export const withTooltip =  (WrapperComponent: any) => {
 			return <WrapperComponent {...rest} />;
 		}
 	};
-
-	return React.forwardRef((props, ref) => 
-		<WithAuth RootRef={ref} {...props} />
-	)
 };
-
-export default withTooltip;

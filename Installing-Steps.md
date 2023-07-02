@@ -14,7 +14,7 @@
     2. Run `npm run install-all`
     3. Run `npm run lib-react-ui:build-prod`
 9. Start the DS libray 
-    1. Run `npm krun lib-react-ui:storybook`
+    1. Run `npm run lib-react-ui:storybook`
 
 
 
