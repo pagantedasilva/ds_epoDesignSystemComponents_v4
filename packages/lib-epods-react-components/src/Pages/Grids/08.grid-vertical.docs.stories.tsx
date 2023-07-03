@@ -2,14 +2,14 @@ import { spawn } from 'child_process';
 import React from 'react';
 import { Badge } from '../../Components/Badge';
 import { Toggle } from '../../Components/Toggle';
-import { Grid, CardBasicExample, DisplayIndicator } from './utils'
+import { Grid, CardBasicExample, DisplayIndicator } from './utils';
 
 export default {
 	title: 'CssFramework/Grid/Grid Vertical',
 	parameters: {
 		docs: {
 			page: () => (
-				<div className="">
+				<div className=''>
 					<style>
 						{`
 						#docs-root .sbdocs.sbdocs-wrapper {
@@ -36,9 +36,9 @@ export default {
 
 export const GridVertical = () => {
 	const [selected, setSelected] = React.useState<any>(false);
-	const containerClass = selected ? "container-region-active border" : "";
-	const rowClass = selected ? "row-region-active border" : "";
-	const colClass = selected ? "col-region-active border" : "";
+	const containerClass = selected ? 'container-region-active border' : '';
+	const rowClass = selected ? 'row-region-active border' : '';
+	const colClass = selected ? 'col-region-active border' : '';
 
 	return (
 		<DisplayIndicator>
@@ -62,60 +62,71 @@ export const GridVertical = () => {
 			}
 			`}
 			</style>
-			<main role="main" data-themeswitcher="theme-switcher-control" className="vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary">
-				<div className={"h-100 container-fluid position-relative " + containerClass}>
+			<main
+				role='main'
+				data-themeswitcher='theme-switcher-control'
+				className='vh-100 w-100 m-0 p-0 overflow-hidden bg-body text-primary'
+			>
+				<div className={'h-100 container-fluid position-relative ' + containerClass}>
 					<Grid />
 
-					<div className={"row position-relative " + rowClass}>
-						<div className={"col-xs-12 text-center " + colClass}>
-							<div className="h-100 d-flex flex-column">
+					<div className={'row position-relative ' + rowClass}>
+						<div className={'col-xs-12 text-center ' + colClass}>
+							<div className='h-100 d-flex flex-column'>
 								<h1>Title of the section</h1>
-								<p className="text-bold">This is the subtitle of the section with a lot of info and a link to it</p>
+								<p className='text-bold'>
+									This is the subtitle of the section with a lot of info and a link to it
+								</p>
 							</div>
 						</div>
 					</div>
-					<div className={"resizable-y row position-relative align-items-start row-region-active border mb-l flex-column" + rowClass} style={{ height: '400px' }} >
-
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+					<div
+						className={
+							'resizable-y row position-relative align-items-start row-region-active border mb-l flex-column' +
+							rowClass
+						}
+						style={{ height: '400px' }}
+					>
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 								<p>Line 02</p>
 								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 							</CardBasicExample>
 						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
-								<p>Line 01</p>
-								<p>Line 02</p>
-							</CardBasicExample>
-						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 								<p>Line 02</p>
-								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 								<p>Line 02</p>
 								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
+								<p>Line 01</p>
+								<p>Line 02</p>
+								<p>Line 03</p>
+							</CardBasicExample>
+						</div>
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 								<p>Line 02</p>
 							</CardBasicExample>
 						</div>
-						<div className={"p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m "}>
-							<CardBasicExample className="h-100" >
+						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100'>
 								<p>Line 01</p>
 							</CardBasicExample>
 						</div>
