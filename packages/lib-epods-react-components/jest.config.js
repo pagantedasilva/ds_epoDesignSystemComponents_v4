@@ -62,7 +62,7 @@ module.exports = {
 		// Legacy components (unmaintained)
 		'!src/Components/SidebarLegacy/**',
 		// Missing
-		'!src/Components/Timeline-v2/**',
+		'!src/Components/History-v2/**',
 	],
 	// coverageThreshold: {
 	// 	global: {
