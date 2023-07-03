@@ -10,6 +10,7 @@ import { Button, TButton } from '../../Button';
 import { RadioGroup } from '../../Radio-group';
 import { Radio } from '../../Radio';
 import { DropdownButton } from '../../Dropdown-button';
+import { useStyletron } from 'styletron-react';
 
 export default {
     title: 'Navigation/PriorityContainer/Theme/Customise Item Properties When Collapsed',
@@ -60,13 +61,23 @@ export default {
 
 
 export const CustomiseItemPropertiesWhenCollapsed = () => {
+	const [css]: any = useStyletron();
     return (
         <div className="resizable border p-l rounded border-dashed" style={{minHeight: '200px', maxWidth: '600px'}}>
         <PriorityContainer
             minWidth="0"
             dropdown={({ dropdownItems }) => (
-                <ToggleDropdownButton children={dropdownItems} size="default" itemProps={{orientation: "vertical", hideLabel: false, style: {width: '100%'}}}/>
+                <ToggleDropdownButton children={dropdownItems} size="default" itemProps={{orientation: "vertical", hideLabel: false, size: 'large', style: {width: '100%'}}}/>
             )}
+			containerClassName={`${css({
+				backgroundColor: 'var(--epods--color-bg-heading)',
+				borderBottom: '1px solid var(--epods--color-border-light)',
+				height: '45px',
+				display: 'flex',
+				alignItems: 'center',
+                paddingRight: "var(--epods--space-inset-s)",
+                paddingLeft: "var(--epods--space-inset-s)",
+			})}`}
             parentStyle={{columnGap: "var(--epods--space-inset-s)"}}
         >
             <ButtonGroup mode="checkbox" theme="toggle" hideLabel>
