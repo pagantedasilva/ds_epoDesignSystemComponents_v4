@@ -98,6 +98,35 @@ export const argTypes = {
             disable: true
         }
     }, */
+	hideLabel: {
+		description: 'Renders component in selected state',
+		defaultValue: undefined,
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">isSelected</h5>
+				{/* <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div> */}{' '}
+			</>
+		),
+		table: {
+			category: 'Status',
+			disable: false,
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
 	isSelected: {
 		description: 'Renders component in selected state',
 		defaultValue: undefined,

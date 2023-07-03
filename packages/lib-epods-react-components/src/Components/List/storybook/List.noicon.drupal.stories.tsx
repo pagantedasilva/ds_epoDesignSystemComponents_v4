@@ -39,7 +39,7 @@ export default {
 		styleListContainer: { table: { disable: true }, control: { type: "boolean" } },
 	},
 	parameters: {
-		epo: 'drupal-playground',
+		//epo: 'drupal-playground',
 		docs: {
 			source: {
 				type: 'code',

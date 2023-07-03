@@ -10,7 +10,8 @@ export const rootStyle = (minWidth: any) => {
 
 export const mainStyle = () => {
   return {
-    display: 'inline-block',
+    display: 'inline-flex',
+    alignItems: 'center',
   } as StyleObject;
 };
 
