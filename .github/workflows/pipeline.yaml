@@ -68,7 +68,7 @@ jobs:
 
     - name: Build
       uses: ./.github/epo/composite/build
-      if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && input.publish_editor != true}}
+      if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true}}
       with:
         build-config: |
           dir: "."
@@ -95,7 +95,7 @@ jobs:
          
     - name: Build - install-all 
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish_components || input.publish_editor }}
+      if: ${{ inputs.publish_components || inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
@@ -104,7 +104,7 @@ jobs:
 
     - name: Build - react-ui
       uses: ./.github/epo/composite/build
-      if: ${{ input.publish_editor }}
+      if: ${{ inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
@@ -113,7 +113,7 @@ jobs:
 
     - name: Build - ckeditor-build
       uses: ./.github/epo/composite/build
-      if: ${{ input.publish_editor }}
+      if: ${{ inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
@@ -122,7 +122,7 @@ jobs:
 
     - name: Build - editor-files-setup
       uses: ./.github/epo/composite/build
-      if: ${{ input.publish_editor }}
+      if: ${{ inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
@@ -131,7 +131,7 @@ jobs:
           
     - name: Build - ckeditor-component
       uses: ./.github/epo/composite/build
-      if: ${{ input.publish_editor }}
+      if: ${{ inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
@@ -140,7 +140,7 @@ jobs:
 
     - name: Publish package
       uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish_components || input.publish_editor }}
+      if: ${{ inputs.publish_components || inputs.publish_editor }}
       with:
         build-config: |
           dir: "."
