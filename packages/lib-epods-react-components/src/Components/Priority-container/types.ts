@@ -11,10 +11,12 @@ interface ISharedOwnProps extends Partial<DefaultProps> {
 	 * Class assigned to the root container
 	 */
 	containerClassName?: string;
+	containerStyle?: any;
 	/**
 	 * Class assigned to the parent of the items
 	 */
 	parentClassName?: string;
+	parentStyle?: any;
 	/**
 	 * Class assigned to the item
 	 */
@@ -35,6 +37,7 @@ interface ISharedOwnProps extends Partial<DefaultProps> {
 		buttonProps: UseToggleButtonReturn;
 		isOpen: boolean;
 	}) => React.ReactNode;
+
 }
 
 export interface DefaultProps {

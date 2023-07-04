@@ -619,6 +619,10 @@
 	&-#{$name}-#{'no-gutter-right'} {
 		padding-right: 0 !important;
 	}
+
+	&-#{$name}-#{'gutter'} {
+		@include gutter($grid-gutter);
+	}
 }
 // Columns Loop
 @mixin columns-loop-default($columns, $gutter) {

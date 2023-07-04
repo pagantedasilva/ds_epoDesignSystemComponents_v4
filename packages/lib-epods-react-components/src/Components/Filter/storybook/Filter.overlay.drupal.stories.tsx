@@ -18,7 +18,6 @@ export default {
 	title: 'Filters/FilterOnOverlayDialog',
 	component: Dialog,
 	parameters: {
-		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">

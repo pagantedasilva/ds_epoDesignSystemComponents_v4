@@ -1,42 +1,35 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
 import { PriorityContainer } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { ToggleDropdownButton } from '../Components/ToggleDropdownButton';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { ButtonGroup } from '../../Button-group';
-import { Button, TButton } from '../../Button';
-
-
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
+import { Badge } from '../../Badge';
+import { Link } from '../../Link';
+import ToggleDropdownButton from '../Components/ToggleDropdownButton';
+import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
-	title: 'Navigation/PriorityContainer/_Playground',
+	title: 'Navigation/PriorityContainer',
 	component: PriorityContainer,
 	argTypes: {},
-	
+
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {})
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
 	},
 };
 
-export const _Playground = () => {
+export const Playground = () => {
 	return (
-		<PriorityContainer
-			minWidth="0"
-			dropdown={({ dropdownItems }) => (
-				<ToggleDropdownButton children={dropdownItems} />
-			)}
-		>
-			<Link className="mx-s" href="www.epo.com" target="_blank">Short Link</Link>
-			<Badge className="mx-s">Short Badge</Badge>
-            <ButtonGroup mode="radio" theme="tertiary" size="mini" className="mx-s">
-                <TButton iconBefore="hdr_on" tooltip={{ content: "HDR on", placement: "bottom" }}></TButton>
-                <TButton iconBefore="hdr_off" tooltip={{ content: "HDR off", placement: "bottom" }}></TButton>
-                <TButton iconBefore="mode_edit" tooltip={{ content: "Edit", placement: "bottom" }}></TButton>
-            </ButtonGroup>
-		</PriorityContainer>
+		<div className="resizable border p-l rounded border-dashed" style={{ minHeight: '200px', maxWidth: '600px' }}>
+			<PriorityContainer
+				minWidth="0"
+				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} />}
+			>
+				<Link className="mx-s" href="www.epo.com" target="_blank">
+					Short Link
+				</Link>
+				<Badge className="mx-s">Short Badge</Badge>
+				<p className="mx-m my-0">This is a large paragraph</p>
+			</PriorityContainer>
+		</div>
 	);
 };

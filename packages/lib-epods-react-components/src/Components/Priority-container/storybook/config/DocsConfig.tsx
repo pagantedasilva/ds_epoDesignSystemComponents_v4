@@ -32,12 +32,12 @@ export const infoDescription = {
 // GROUPS: responsive (DevicesOther)
 export const examplesJson = [   
     {
-        group: "Patterns",
+        group: "Theme",
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
                 title: "Horizontal components",
-                storyId: "navigation-prioritycontainer-responsive-button-groups-horizontal-components--responsive-button-groups-horizontal-components",
+                storyId: "navigation-prioritycontainer-theme-button-groups-horizontal--button-groups-horizontal",
                 cols: "col-md-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -47,7 +47,7 @@ export const examplesJson = [
             },
             {
                 title: "Vertical components",
-                storyId: "navigation-prioritycontainer-responsive-button-groups-vertical-components--responsive-button-groups-vertical-components",
+                storyId: "navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed",
                 cols: "col-md-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -56,8 +56,8 @@ export const examplesJson = [
                 ]
             },
             {
-                title: "Vertical components",
-                storyId: "navigation-prioritycontainer-responsive-general-components-with-dropdown-button--responsive-general-components-with-dropdown-button",
+                title: "Show-more button props",
+                storyId: "navigation-prioritycontainer-theme-show-more-button-props--show-more-button-props",
                 cols: "col-md-12",
                 tags: [
                     { label: "Pattern", theme: "info" },
@@ -65,16 +65,6 @@ export const examplesJson = [
                     { label: "v3.0", theme: "positive" }
                 ]
             },
-            {
-                title: "Vertical components",
-                storyId: "navigation-prioritycontainer-responsive-radio-groups-components--responsive-radio-groups-components",
-                cols: "col-md-12",
-                tags: [
-                    { label: "Pattern", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            }
         ]
     }
 ]

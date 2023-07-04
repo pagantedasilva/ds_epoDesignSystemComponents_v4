@@ -300,4 +300,12 @@
 	--epods--box-shadow-fifth-top: 0px -16px 32px rgba(0, 0, 0, 0.3);
 	--epods--box-shadow-fifth-right: 16px 0px 32px rgba(0, 0, 0, 0.3);
 	--epods--box-shadow-fifth-left: -16px 0px 32px rgba(0, 0, 0, 0.3);
+
+	/**
+	Drag and drop
+	*/
+	--epods--color-draggable-overlay: var(--epods--color-bluegrey-700);
+	--epods--color-draggable-hover-background: var(--epods--color-bluegrey-900);
+	--epods--color-draggable-active-border: var(--epods--color-grey-0);
+	--epods--color-draggable-border-radius: 4px;
 }

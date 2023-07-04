@@ -70,7 +70,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 			ref={ref}
 		>
-			{props.children} {props.text}
+			{!props.hideLabel && props.children} {!props.hideLabel && props.text}
 		</Button>
 	);
 });
