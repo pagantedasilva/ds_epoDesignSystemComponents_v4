@@ -83,7 +83,16 @@ jobs:
           dir: "."
           buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
         build-tool: ${{env.buildTool}}
-        
+
+    - name: Bump up editor version
+      uses: ./.github/epo/composite/build
+      if: ${{ inputs.publish_editor }}
+      with:
+        build-config: |
+          dir: "."
+          buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
+        build-tool: ${{env.buildTool}}
+         
     - name: Build - install-all 
       uses: ./.github/epo/composite/build
       if: ${{ inputs.publish_components || input.publish_editor }}
