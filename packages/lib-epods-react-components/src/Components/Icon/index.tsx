@@ -117,6 +117,6 @@ export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components
 			>
 				<MyComponent fontSize={size} {...rest} />
 			</Suspense>
-		</ErrorBoundary>
-	);
-};
+        </ErrorBoundary>
+	)
+} 
