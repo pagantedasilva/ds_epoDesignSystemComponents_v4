@@ -4,9 +4,9 @@ import { View } from './view';
 
 export type ListProps = Omit<ISmartProps, 'css'>;
 
-export const List = (props: ListProps) => {
-	return <View {...props} />;
-};
+export const List = React.forwardRef((props: ListProps, ref: any) => {
+	return <View {...props} ref={ref}/>;
+});
 
 
 export { BasicItem, SplitItem, SubListItem } from '../Item'

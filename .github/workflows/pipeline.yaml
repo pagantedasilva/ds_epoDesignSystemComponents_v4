@@ -10,7 +10,7 @@ on:
       node_version:
         description: 'Node version'
         required: true
-        default: '14'
+        default: '18'
       publish:
         required: true
         default: 'false'
@@ -84,7 +84,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin develop"
+          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
         build-tool: ${{env.buildTool}}
       
     - name: Build and Publish
