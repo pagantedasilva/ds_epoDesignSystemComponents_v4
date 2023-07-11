@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { mergeOverrides } from 'baseui';
 import { StatefulPopover as BWStatefulPopover } from 'baseui/popover';
 import { IDummyProps } from './typesStateful';
 import { overrides as customOverrides } from './overrides';
 
-export const StatefulPopover = (props: IDummyProps, ref: any) => {
+export const StatefulPopover = (props: IDummyProps) => {
 	const { showArrow = true, anchorProps, overrides, triggerType, ...rest } = props;
 
 	return (
