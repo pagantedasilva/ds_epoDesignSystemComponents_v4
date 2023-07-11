@@ -5,7 +5,6 @@ import { Editor } from './lib';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { editorConfiguration, data, ...rest } = props;
-	console.log(<Editor />);
 	return (
 		<div ref={ref} data-epo={`epo-editor-${meta.version}`}>
 			<Editor data={data} config={editorConfiguration} {...rest}></Editor>

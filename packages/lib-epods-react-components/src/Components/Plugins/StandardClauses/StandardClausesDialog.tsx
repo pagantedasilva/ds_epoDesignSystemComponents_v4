@@ -35,7 +35,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 				overrides={{
 					Dialog: {
 						style: () => {
-							return { height: '95vh', overflow: 'auto', minHeight: 'fit-content' };
+							return { height: '85vh', overflow: 'auto', minHeight: 'fit-content', margin: '8px' };
 						},
 					},
 				}}

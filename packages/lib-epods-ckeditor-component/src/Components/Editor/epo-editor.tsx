@@ -28,6 +28,7 @@ export const EPOEditor = ({
 			contentWindow.document.write(doc());
 			contentWindow.document.close();
 			contentWindow.init(config, data, onEditorReady, onChange, onFocus, onBlur, onError, disabled, EDITOR_LOCK);
+			contentWindow.resizeIframe(iframe?.current);
 		}
 	}, [iframe?.current?.contentWindow]);
 
@@ -42,5 +43,7 @@ export const EPOEditor = ({
 		}
 	}, [disabled]);
 
-	return <iframe title="Rich editor CKEditor, EpoEditor" height="500" width="100%" ref={iframe}></iframe>;
+	return (
+		<iframe title="Rich editor CKEditor, EpoEditor" style={{ border: 'none' }} width="100%" ref={iframe}></iframe>
+	);
 };

@@ -12,14 +12,18 @@ return \`
 <head>
     <meta charset="UTF-8">
     <script>
-    ${decodedEditor}
+        ${decodedEditor}
     </script>
     <style>
-   ${dsStyles}
+        ${dsStyles}
+        body {
+            margin: 0px;
+            height: fit-content;
+        }
     </style>
 </head>
 <body>
-    <div data-epo="epo-editor">
+    <div id="epods-epo-editor" data-epo="epo-editor">
       <div id="editor"></div>
     </div>
     <script>
@@ -52,6 +56,14 @@ return \`
                 const errorHandler = onError || console.error;
                 errorHandler(error, { phase: 'initialization', willEditorRestart: false } )
             });       
+    }
+    function resizeIframe(iframe) {
+        if(iframe) {
+            const resizeObserver = new ResizeObserver((entries) => {
+                iframe.style.height = iframe.contentWindow.document.getElementById('epods-epo-editor').scrollHeight + 'px';
+            });
+            resizeObserver.observe(iframe.contentWindow.document.body);
+        }
     }
     </script>
 </body>
