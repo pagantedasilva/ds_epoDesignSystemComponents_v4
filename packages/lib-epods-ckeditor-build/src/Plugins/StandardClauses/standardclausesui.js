@@ -13,9 +13,27 @@ export default class StandardClausesUI extends Plugin {
 		const editor = this.editor;
 		const model = editor.model;
 		this.editor.commands.add('openStandardClauses', new OpenStandardClauses(this.editor));
-		const engine = new Styletron({ prefix: 'epo-cke5-StandardClauses-' });
-		const { standardClausesData } = this.editor.config.get('standardClauses');
+
+		// Setting inputs
+		const standardClausesData = this.editor.config.get('standardClauses.standardClausesData');
 		const dialogWrapperRef = this.editor.config.get('standardClauses.dialogWrapperRef');
+
+		// Check if we got an external ref to append the modal into
+		let dialogWrapper = null;
+
+		if (dialogWrapperRef) {
+			dialogWrapper = dialogWrapperRef.current;
+		} else {
+			dialogWrapper = document.createElement('div');
+			dialogWrapper.id = 'root-standard-clauses';
+			document.body.appendChild(dialogWrapper);
+		}
+
+		const engine = new Styletron({
+			prefix: 'epo-cke5-StandardClauses-',
+			container: dialogWrapper.getRootNode().head,
+		});
+
 		editor.ui.componentFactory.add('standardClauses', locale => {
 			// The button will be an instance of ButtonView
 			const button = new ButtonView(locale);
@@ -26,32 +44,37 @@ export default class StandardClausesUI extends Plugin {
 				tooltip: true,
 			});
 
-			//Execute a callback function when the button is clicked
-			button.on('execute', () => {
-				const dataSC = standardClausesData;
-				console.log('dialogWrapperRef: ', dialogWrapperRef.current);
-				const dialogWrapper = dialogWrapperRef.current || document.createElement('div');
-				dialogWrapper.id = 'root-standard-clauses';
-				document.body.appendChild(dialogWrapper);
-				const SCInput = {
-					openModal: true,
-					handleClose: () => dialogWrapper.remove(),
+			const SCInput = isOpen => {
+				return {
+					openModal: isOpen,
+					handleClose: () => {
+						renderComponent(SCInput(false));
+					},
 					handleSave: text => {
 						model.change(writer => {
 							const textNode = writer.createText(text);
 							model.insertContent(textNode, editor.model.document.getRoot(), 'end');
 						});
 					},
-					standardCauses: dataSC,
+					standardCauses: standardClausesData,
+					mountNode: dialogWrapper,
 				};
+			};
+
+			const renderComponent = props => {
 				const el = React.createElement(StyletronProvider, {
 					value: engine,
 					children: React.createElement(BaseProvider, {
 						theme: Theme,
-						children: React.createElement(StandardClauses, SCInput),
+						children: React.createElement(StandardClauses, props),
 					}),
 				});
 				ReactDOM.render(el, dialogWrapper);
+			};
+
+			//Execute a callback function when the button is clicked
+			button.on('execute', () => {
+				renderComponent(SCInput(true));
 			});
 			return button;
 		});

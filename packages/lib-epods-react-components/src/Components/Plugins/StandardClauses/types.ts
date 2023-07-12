@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 interface StandardClause {
   name: string
   clauses: StandardClauseItems[]
@@ -19,7 +21,8 @@ interface StandardClausesDialogProps {
   openModal: boolean
   handleClose: () => void
   handleSave: (text: string) => void
-  standardCauses: StandardClause[]
+  standardCauses: StandardClause[],
+  mountNode?: ReactNode,
 }
 
 export type {

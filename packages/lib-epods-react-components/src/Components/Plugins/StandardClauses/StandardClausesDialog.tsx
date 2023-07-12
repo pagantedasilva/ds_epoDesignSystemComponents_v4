@@ -8,6 +8,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	handleClose,
 	handleSave,
 	standardCauses,
+	mountNode,
 }) => {
 	const [isOpen, setIsOpen] = React.useState(false);
 
@@ -30,7 +31,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 				data-testid="epods-standard-clauses-dialog"
 				closeable={false}
 				isOpen={isOpen}
-				mountNode={spanRef.current as any}
+				mountNode={mountNode || (spanRef.current as any)}
 				hideHeader={true}
 				overrides={{
 					Dialog: {

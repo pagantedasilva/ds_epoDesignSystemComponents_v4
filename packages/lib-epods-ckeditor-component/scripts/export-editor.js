@@ -16,6 +16,8 @@ return \`
     </script>
     <style>
         ${dsStyles}
+    </style>
+    <style>
         body {
             margin: 0px;
             height: fit-content;
