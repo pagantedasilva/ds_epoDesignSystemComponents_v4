@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components-dossier-input",
+	"name": "@epo/epods-react-components",
 	"version": "3.0.104",
 	"private": false,
 	"main": "lib/index.js",
