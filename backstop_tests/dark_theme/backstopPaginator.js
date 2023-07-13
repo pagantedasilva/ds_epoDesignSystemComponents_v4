@@ -95,7 +95,7 @@ module.exports = {
 			label: 'with toolbar',
 			url: baseUrl + 'iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-keyboard_arrow_down', 'li[id="bui5val-4"]'],
+			clickSelectors: ['.icon-keyboard_arrow_down', 'li:nth-child(5)'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

@@ -108,6 +108,23 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'clearable',
+			url: baseUrl + 'iframe.html?id=forms-input--playground-lite&args=clearable:true&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'clearable with tooltip on icon',
+			url: baseUrl + 'iframe.html?id=forms-input--playground-lite&args=clearable:true&viewMode=story',
+			hoverSelectors: ['i'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/input_test/bitmaps_reference',
