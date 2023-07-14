@@ -102,42 +102,6 @@ jobs:
             buildCmds: "npm i npx && git stash && npm run install-all"
           build-tool: ${{env.buildTool}}
 
-      - name: Build - react-ui
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run lib-react-ui:build-prod"
-          build-tool: ${{env.buildTool}}
-
-      - name: Build - ckeditor-build
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run lib-ckeditor-build:build-prod"
-          build-tool: ${{env.buildTool}}
-
-      - name: Build - editor-files-setup
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run lib-ckeditor-component:editor-files-setup"
-          build-tool: ${{env.buildTool}}
-
-      - name: Build - ckeditor-component
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run lib-ckeditor-component:build-prod"
-          build-tool: ${{env.buildTool}}
-
       - name: Publish package
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_components || inputs.publish_editor }}
