@@ -13,11 +13,12 @@
 	"types": "lib/index.d.ts",
 	"scripts": {
 		"build-prod": "rollup --config rollup.config.js",
-		"prepublishOnly": "npm run export-editor && npm run build-prod",
 		"export-editor": "node scripts/export-editor.js",
 		"import-editor-build": "node scripts/import-editor-build.js",
 		"move-to-component-lib": "node scripts/move-to-component-lib.js",
-		"editor-files-setup": "npm run import-editor-build && npm run export-editor && npm run build-prod"
+		"editor-files-setup": "npm run import-editor-build && npm run export-editor && npm run build-prod",
+		"prepack": "npm run editor-files-setup",
+		"prepublishOnly": "npm run export-editor && npm run build-prod"
 	},
 	"devDependencies": {
 		"react-scripts": "5.0.1",

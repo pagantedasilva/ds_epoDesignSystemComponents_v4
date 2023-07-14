@@ -14,7 +14,7 @@ export const PlaygroundLite = () => {
 		<>
 			<div>----------------------------------Content TOP----------------------------------</div>
 			<Editor
-				data="Sprint review test initial data"
+				data="Initial test data"
 				editorConfiguration={{
 					toolbar: [
 						'undo',
