@@ -1,10 +1,5 @@
 name: Publish storybook documentation
 
-on:
-  pull_request:
-    branches:
-      - 'develop'
-
 jobs:
   publish-storybook-doc:
     runs-on: ubuntu-latest

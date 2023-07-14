@@ -7,7 +7,6 @@ import { TooltipButton } from './TooltipButton';
 import LanguageSelector from './LanguageSelector';
 import Avatar from './Avatar';
 import { useKeyboardShortcut } from '../../../Lib/KeyboardShortcuts';
-import { Button } from '../../Button';
 
 const HeaderSubContainerRight = ({ className, ...props }: any) => {
     const [css]: any = useStyletron();
@@ -233,18 +232,17 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
             ref={helpButtonRef}
         />
         )}
-        {globalNavigation && (
-            <Button
-                theme="toggle"
-                iconBefore="apps"
-                aria-label="global navigation"
-                className="h-100 px-l border-0 rounded-0"
-                onClick={event => {
-                    onClickGlobalNavigation && onClickGlobalNavigation(event);
-                    handleGlobalNavigationClick();
-                }}
-                ref={globalNavigationButtonRef}
-            />
+        {globalNavigation && (<TooltipButton
+            icon="apps"
+            tooltip="Global Navigation"
+            ariaLabel="global navigation"
+            testId="global-navigation"
+            onClickTooltipButton={(event: MouseEvent) => {
+                onClickGlobalNavigation && onClickGlobalNavigation(event);
+                handleGlobalNavigationClick();
+            }}
+            ref={globalNavigationButtonRef}
+        />
         )}
         {username && <Avatar username={username} onClickAvatar={onClickAvatar} />}
     </HeaderSubContainerRight>
