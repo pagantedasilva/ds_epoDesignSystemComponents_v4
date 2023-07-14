@@ -17,8 +17,7 @@
 		"import-editor-build": "node scripts/import-editor-build.js",
 		"move-to-component-lib": "node scripts/move-to-component-lib.js",
 		"editor-files-setup": "npm run import-editor-build && npm run export-editor && npm run build-prod",
-		"prepack": "npm run editor-files-setup",
-		"prepublishOnly": "npm run export-editor && npm run build-prod"
+		"prepublishOnly": "npm run editor-files-setup"
 	},
 	"devDependencies": {
 		"react": "17.0.2",
