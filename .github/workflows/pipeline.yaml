@@ -81,7 +81,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
+            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up editor version
@@ -90,7 +90,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
+            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump ckeditor component version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
       - name: Build - install-all
