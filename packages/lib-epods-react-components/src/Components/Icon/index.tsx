@@ -67,7 +67,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	constructor(props) {
 	  super(props);
 	  this.state = { hasError: false };

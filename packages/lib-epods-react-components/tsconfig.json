@@ -15,6 +15,7 @@
 		"downlevelIteration": true,
 		"allowSyntheticDefaultImports": true,
 		"strict": true,
+		"strictNullChecks": false,
 		"forceConsistentCasingInFileNames": false,
 		"module": "esnext",
 		"moduleResolution": "node",

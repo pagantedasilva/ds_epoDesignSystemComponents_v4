@@ -1,0 +1,47 @@
+.tabName {
+  font-size: var(--epods--font-size-h5);
+  line-height: var(--epods--font-size-h5);
+  margin-left: var(--epods--space-inset-m);
+  margin-right: 0;
+  width: inherit;
+  &.active {
+    color: var(--epods--color-primary);
+  }
+  &.edit {
+    margin-left: var(--epods--space-inset-xs);
+    margin-right: var(--epods--space-inset-s);
+    input {
+      padding: 0;
+    }
+    div {
+      padding-right: 0;
+    }
+  }
+  span {
+    width: auto;
+  }
+  .label {
+    display: block;
+    padding: 0 var(--epods--space-inset-xs);
+    user-select: none;
+  }
+}
+
+.infoIcon {
+  font-size: 20px;
+  color: var(--epods--color-grey-950);
+  opacity: 0;
+  margin-right: 0;
+  user-select: none;
+  vertical-align: text-bottom;
+  &.active {
+    opacity: 1;
+  }
+}
+
+.input {
+  background-color: yellow;
+  border: 1px solid red;
+  margin: 2px;
+  color: red;
+}
