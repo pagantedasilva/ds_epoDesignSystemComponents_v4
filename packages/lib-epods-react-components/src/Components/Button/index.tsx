@@ -1,7 +1,7 @@
 import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
-import withTooltip from './../../Utilities/hoc/withTooltip';
+import { withTooltip } from './../../Utilities/hoc/withTooltip';
 
 export type ButtonProps = Omit<Omit<ISmartProps, 'css'>, '$style'>;
 
