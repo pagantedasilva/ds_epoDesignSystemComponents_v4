@@ -56,10 +56,10 @@ export const AccordionProps = ({ accordion, onChange, ...args }: any) => {
 						secondLevel
 						chevronPlacement="left"
 					>
-						<Panel title="Panel 2.1" secondLevel>
+						<Panel title="Panel 2.1">
 							Content 1
 						</Panel>
-						<Panel chevronPlacement="right" theme="positive" title="Panel 2.2">
+						<Panel title="Panel 2.2">
 							Content 2
 						</Panel>
 						<Panel title="Panel 2.3">Content 3</Panel>

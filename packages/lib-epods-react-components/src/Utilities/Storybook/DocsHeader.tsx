@@ -41,7 +41,7 @@ export const UtilityComponent = ({ infoDescription }: any) => {
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
-            <WithPopover
+            {/* <WithPopover
                 theme="toggle-phantom"
                 className="ml-xs"
                 size="compact"
@@ -80,8 +80,8 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                         </Button>
                     </div>
                 </div>}
-            />
-            <Button
+            /> */}
+            {/* <Button
                 theme="toggle-phantom"
                 className="ml-xs"
                 size="compact"
@@ -102,7 +102,7 @@ export const UtilityComponent = ({ infoDescription }: any) => {
                     dispatch({ type: 'info', status: !activeKeyDrawer.info });
                     setActiveKeyDrawer({ ...activeKeyDrawer, info: !activeKeyDrawer.info })
                 }}
-            />
+            /> */}
             {/* <ThemeSwitcher
                 className="ml-s"
                 size="compact" /> */}

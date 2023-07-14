@@ -130,7 +130,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 
 									{/** HOME */}
 									<div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
-										<ComponentInfo infoDescription={infoDescription} />
+										{/* <ComponentInfo infoDescription={infoDescription} /> */}
 										<Subtitle />
 										<Description />
 										{infoDescription.mode == 'page' && ArgsTable}
@@ -216,7 +216,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 								</Container>
 							)}
 
-							{/** CHANELOG AND INFO PANELS */}
+							{/** CHANELOG AND INFO PANELS 
 							{(state.changelog || state.info) && (
 								<div
 									style={{ ...infoPanelDisplay() } as any}
@@ -309,7 +309,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 										</div>
 									)}
 								</div>
-							)}
+							)}*/}
 						</div>
 					</div>
 				</div>

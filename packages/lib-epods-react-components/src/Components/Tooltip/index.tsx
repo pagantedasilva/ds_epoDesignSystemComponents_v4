@@ -12,7 +12,6 @@ export const Tooltip = React.forwardRef(
 		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', onMouseEnterDelay = 500, ...props }: StatefulPopoverProps,
 		ref: any,
 	) => {
-
 		return <StatefulPopover
 			ref={ref}
 			triggerType={triggerType}

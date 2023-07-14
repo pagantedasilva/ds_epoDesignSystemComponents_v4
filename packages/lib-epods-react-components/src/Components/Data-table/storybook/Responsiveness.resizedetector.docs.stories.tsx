@@ -275,6 +275,7 @@ export const ResizeDetector = () => {
 	return (
 		<div>
 			<Container definition={definition} className="card resizable border border-light p-m"
+			refreshRate={500}
 				onChange={(_vars: any, _size: any) => {
 					setVars(_vars);
 					setSize(_size)

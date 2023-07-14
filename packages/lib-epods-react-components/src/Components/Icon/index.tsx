@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { sizes, colors } from './styles';
 import { IIcon } from './types';
 import { useStyletron } from '../../Themes';
+import { Warning } from '../../Icons/Warning';
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
 	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
@@ -66,8 +67,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 
-/* 
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	constructor(props) {
 	  super(props);
 	  this.state = { hasError: false };
@@ -90,7 +90,8 @@ class ErrorBoundary extends React.Component {
 	  return this.props.children; 
 	}
   }
-  export const DIcon = ({ icon, size = '18px', ...rest }: any) => {
+
+  export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
 	const pascalCase = (s: string) => {
@@ -101,14 +102,12 @@ class ErrorBoundary extends React.Component {
 		});
 		return _camelCase.charAt(0).toUpperCase() + _camelCase.slice(1);
 	};
-	let MyComponent;
-	//	try {
-	MyComponent = lazy(() => import('@epo/epods-react-components/lib/Icons/' + pascalCase(icon) + '/default'));
-	/* }
-	catch (e) {
-		MyComponent = lazy(() => import('@epo/epods-react-components-testing/lib/Icons/Warning/default'));
-		console.error("Icon not found: " + icon)
-	} * /
+
+	// Storybook not working, even giving a path "../../Icons/"
+	// TODO: Need to test on real app
+	// If not working, this DIcon component have to be copied and pasted into projects
+	let MyComponent = lazy(() => import(path + pascalCase(icon)));
+
 	return (
 		
         <ErrorBoundary>
@@ -117,4 +116,4 @@ class ErrorBoundary extends React.Component {
 			</Suspense>
         </ErrorBoundary>
 	)
-} */
+} 

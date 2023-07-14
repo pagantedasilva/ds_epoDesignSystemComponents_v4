@@ -8,7 +8,7 @@ import { mergeOverrides } from 'baseui';
 import * as meta from '../../meta-data.json';
 
 export const ToolbarButton = (props: any) => {
-	const { item, childrenProps, disableKeyboardSupport = false, dataKey, ...rest } = props;
+	const { item, childrenProps, disableKeyboardSupport = false, dataKey, hideLabel, ...rest } = props;
 
 	const focusNextElement = (e: any, _dataKey: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
@@ -68,6 +68,7 @@ export const ToolbarButton = (props: any) => {
 			...childrenProps,
 			...item?.props,
 			'data-key': dataKey,
+			hideLabel: hideLabel,
 			...rest,
 			disabled: item?.props?.disabled
 		}
@@ -75,6 +76,7 @@ export const ToolbarButton = (props: any) => {
 			...childrenProps,
 			...item?.props,
 			'data-key': dataKey,
+			hideLabel: hideLabel,
 			onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
 			...rest,
 			disabled: item?.props?.disabled
@@ -84,7 +86,7 @@ export const ToolbarButton = (props: any) => {
 };
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, disableKeyboardSupport, orientation = "horizontal", ...rest } = props;
+	const { children, overrides, disableKeyboardSupport, orientation = "horizontal", hideLabel, ...rest } = props;
 	const [css] = useStyletron();
 	let shape;
 	let buttonClassName;
@@ -110,6 +112,7 @@ export const View = (props: IDummyProps) => {
 
 				return (
 					<ToolbarButton
+						hideLabel={hideLabel}
 						item={item}
 						key={index}
 						dataKey={index}
