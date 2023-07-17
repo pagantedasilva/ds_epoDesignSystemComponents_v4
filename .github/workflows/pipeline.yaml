@@ -80,7 +80,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npm run build-prod && npm run lib-react-ui:test"
+          buildCmds: "npm i npx && git stash && npm run install-all && npm run build-prod && npx lerna clean --yes && npm run lib-react-ui:test"
         build-tool: ${{env.buildTool}}
     
     - name: Bump up DS version
@@ -117,7 +117,8 @@ jobs:
       with:
           build-tool: ${{env.buildTool}}
           static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
-
+          build-config: "{}"
+          
 #           static-analysis: |
 #             projectName: "DES - EPO Design System Develop"
 #             projectKey: "des:epo-design-system-develop"
