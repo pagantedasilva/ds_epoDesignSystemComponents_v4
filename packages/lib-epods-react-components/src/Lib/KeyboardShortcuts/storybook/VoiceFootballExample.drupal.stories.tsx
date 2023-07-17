@@ -4,10 +4,10 @@ import { useVoiceCommand } from '../hooks/useVoiceCommand.ts';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 import { VoiceCommandsProvider } from '../VoiceCommandsProvider.tsx';
 import { ButtonGroup } from '../../../Components/Button-group';
-import { Widget } from './KeyboardShortcuts.stories';
+import { Widget } from './KeyboardShortcuts.drupal.stories';
 
 export default {
-	title: 'Experimental/VoicePrototype2',
+	title: 'Experimental/KeyboardShortcuts/VoicePrototype2',
 	argTypes: {},
 	parameters: {
 		layout: 'fullscreen',
@@ -256,10 +256,9 @@ export const FootballExample = () => {
 						gridRow: '1 / -1',
 					}}
 					id={1}
-					title="Football Players"
+					title='Football Players'
 				>
 					<ul
-						role="list"
 						style={{
 							margin: 0,
 							padding: 0,
@@ -285,7 +284,7 @@ export const FootballExample = () => {
 					</ul>
 					{/* <Dictaphone /> */}
 				</Widget>
-				<Widget id={2} title="Player Details">
+				<Widget id={2} title='Player Details'>
 					{activePlayerName && players[activePlayerName] ? (
 						<>
 							<img src={players[activePlayerName].pic} alt={players[activePlayerName].name} />
@@ -311,17 +310,17 @@ export const FootballExample = () => {
 						<span>Select a player</span>
 					)}
 				</Widget>
-				<Widget id={3} title="Statistics">
+				<Widget id={3} title='Statistics'>
 					{activePlayerName && players[activePlayerName] ? (
 						<>
 							<dl>
 								<dt>passing</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.passing}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.PASSING, 1)
 												}
@@ -329,7 +328,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.PASSING, 5)
 												}
@@ -337,7 +336,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.PASSING, -1)
 												}
@@ -345,7 +344,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.PASSING, -5)
 												}
@@ -365,11 +364,11 @@ export const FootballExample = () => {
 								</dd>
 								<dt>finishing</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.finishing}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.FINISHING, 1)
 												}
@@ -377,7 +376,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.FINISHING, 5)
 												}
@@ -385,7 +384,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.FINISHING, -1)
 												}
@@ -393,7 +392,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.FINISHING, -5)
 												}
@@ -412,29 +411,29 @@ export const FootballExample = () => {
 								</dd>
 								<dt>speed</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.speed}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() => increaseAttribute(activePlayerName, Attribute.SPEED, 1)}
 											>
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() => increaseAttribute(activePlayerName, Attribute.SPEED, 5)}
 											>
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() => increaseAttribute(activePlayerName, Attribute.SPEED, -1)}
 											>
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() => increaseAttribute(activePlayerName, Attribute.SPEED, -5)}
 											>
 												-5
@@ -451,11 +450,11 @@ export const FootballExample = () => {
 								</dd>
 								<dt>tackling</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.tackling}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TACKLING, 1)
 												}
@@ -463,7 +462,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TACKLING, 5)
 												}
@@ -471,7 +470,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TACKLING, -1)
 												}
@@ -479,7 +478,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TACKLING, -5)
 												}
@@ -498,11 +497,11 @@ export const FootballExample = () => {
 								</dd>
 								<dt>teamwork</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.teamwork}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TEAMWORK, 1)
 												}
@@ -510,7 +509,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TEAMWORK, 5)
 												}
@@ -518,7 +517,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TEAMWORK, -1)
 												}
@@ -526,7 +525,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TEAMWORK, -5)
 												}
@@ -545,11 +544,11 @@ export const FootballExample = () => {
 								</dd>
 								<dt>technique</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.technique}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TECHNIQUE, 1)
 												}
@@ -557,7 +556,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TECHNIQUE, 5)
 												}
@@ -565,7 +564,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TECHNIQUE, -1)
 												}
@@ -573,7 +572,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.TECHNIQUE, -5)
 												}
@@ -592,11 +591,11 @@ export const FootballExample = () => {
 								</dd>
 								<dt>stamina</dt>
 								<dd>
-									<div className="d-flex justify-content-between mb-xs">
+									<div className='d-flex justify-content-between mb-xs'>
 										{players[activePlayerName].stats.stamina}
 										<div>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.STAMINA, 1)
 												}
@@ -604,7 +603,7 @@ export const FootballExample = () => {
 												+1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.STAMINA, 5)
 												}
@@ -612,7 +611,7 @@ export const FootballExample = () => {
 												+5
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.STAMINA, -1)
 												}
@@ -620,7 +619,7 @@ export const FootballExample = () => {
 												-1
 											</Button>
 											<Button
-												theme="tertiary"
+												theme='tertiary'
 												onClick={() =>
 													increaseAttribute(activePlayerName, Attribute.STAMINA, -5)
 												}
