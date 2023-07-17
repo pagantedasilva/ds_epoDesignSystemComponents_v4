@@ -16,6 +16,11 @@ on:
         default: 'false'
         type: boolean
         description: 'Publish in Nexus repository'
+      sonar_qube:
+        required: true
+        default: 'false'
+        type: boolean
+        description: 'Run sonarqube analysis'
   pull_request:
     types: [ opened, reopened, synchronize ]
 
@@ -99,10 +104,13 @@ jobs:
     - name: Static Analysis
       id: static-analysis
       uses: ./.github/epo/composite/static-analysis
-      if: ${{ steps.setup.outputs.pr-running != 'true' }}
+      if: ${{ inputs.sonar_qube }}
       with:
           build-tool: ${{env.buildTool}}
-          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "design-system-library", "failOnSonarQube: false"}'
+          static-analysis: |
+            projectName: "DES - EPO Design System Develop"
+            projectKey: "design-system-library"
+            failOnSonarQube: false 
 
 #     - name: Static Analysis
 #       id: static-analysis
