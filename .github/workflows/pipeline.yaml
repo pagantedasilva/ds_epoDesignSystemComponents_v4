@@ -118,7 +118,7 @@ jobs:
           build-tool: ${{env.buildTool}}
           static-analysis: |
             projectName: "DES - EPO Design System Develop"
-            projectKey: "design-system-library"
+            projectKey: "des:epo-design-system-develop"
             failOnSonarQube: false 
 
 #     - name: Static Analysis
