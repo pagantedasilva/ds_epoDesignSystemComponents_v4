@@ -71,7 +71,7 @@ jobs:
           strict-sem-ver: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build
+      - name: Install
         uses: ./.github/epo/composite/build
         if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true}}
         with:
@@ -116,6 +116,14 @@ jobs:
             buildCmds: "npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
+      - name: Unit Tests
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.sonar_qube }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "npm run test"
+          build-tool: ${{env.buildTool}}
 
       - name: Static Analysis
         id: static-analysis
@@ -125,7 +133,7 @@ jobs:
           build-tool: ${{env.buildTool}}
           static-analysis: |
             projectName: "DES - EPO Design System Develop"
-            projectKey: "design-system-library"
+            projectKey: "des:epo-design-system-develop"
             failOnSonarQube: false 
 
 #     - name: Static Analysis
