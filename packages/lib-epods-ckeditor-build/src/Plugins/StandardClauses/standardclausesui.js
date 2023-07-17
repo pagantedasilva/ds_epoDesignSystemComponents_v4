@@ -31,7 +31,7 @@ export default class StandardClausesUI extends Plugin {
 
 		const engine = new Styletron({
 			prefix: 'epo-cke5-StandardClauses-',
-			container: dialogWrapper.getRootNode().head,
+			container: dialogWrapper.getRootNode().head || dialogWrapper.getRootNode(), // If head element does not exist we deduce we are inside shadowDoM
 		});
 
 		editor.ui.componentFactory.add('standardClauses', locale => {
