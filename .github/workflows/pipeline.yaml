@@ -116,11 +116,14 @@ jobs:
       if: ${{ inputs.sonar_qube }}
       with:
           build-tool: ${{env.buildTool}}
-          static-analysis: |
-            projectName: "DES - EPO Design System Develop"
-            projectKey: "des:epo-design-system-develop"
-            failOnSonarQube: false 
+          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
 
+#           static-analysis: |
+#             projectName: "DES - EPO Design System Develop"
+#             projectKey: "des:epo-design-system-develop"
+#             failOnSonarQube: false 
+            
+          
 #     - name: Static Analysis
 #       id: static-analysis
 #       uses: ./.github/epo/composite/static-analysis
