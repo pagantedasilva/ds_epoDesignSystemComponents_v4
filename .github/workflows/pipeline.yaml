@@ -74,13 +74,13 @@ jobs:
         strict-sem-ver: false
         github-token: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Install
+    - name: Install Build & Unit Test
       uses: ./.github/epo/composite/build
       if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish != true }}
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all"
+          buildCmds: "npm i npx && git stash && npm run install-all && npm run build-prod && npm run lib-react-ui:test"
         build-tool: ${{env.buildTool}}
     
     - name: Bump up DS version
@@ -109,15 +109,6 @@ jobs:
 #           dir: "."
 #           buildCmds: "npm run lib-react-ui:test"
 #         build-tool: ${{env.buildTool}}
-
-    - name: Build
-      uses: ./.github/epo/composite/build
-      if: ${{ inputs.sonar_qube }}
-      with:
-        build-config: |
-          dir: "."
-          buildCmds: "npm i npx && git stash && npm run build-prod"
-        build-tool: ${{env.buildTool}}
         
     - name: Static Analysis
       id: static-analysis
