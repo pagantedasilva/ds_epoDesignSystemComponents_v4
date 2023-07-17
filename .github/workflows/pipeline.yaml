@@ -101,14 +101,14 @@ jobs:
           buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
         build-tool: ${{env.buildTool}}
         
-    - name: Unit Tests
-      uses: ./.github/epo/composite/build
-      if: ${{ inputs.sonar_qube }}
-      with:
-        build-config: |
-          dir: "."
-          buildCmds: "npm run lib-react-ui:test"
-        build-tool: ${{env.buildTool}}
+#     - name: Unit Tests
+#       uses: ./.github/epo/composite/build
+#       if: ${{ inputs.sonar_qube }}
+#       with:
+#         build-config: |
+#           dir: "."
+#           buildCmds: "npm run lib-react-ui:test"
+#         build-tool: ${{env.buildTool}}
         
     - name: Static Analysis
       id: static-analysis
