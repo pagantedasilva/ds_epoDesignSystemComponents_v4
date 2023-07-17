@@ -22,8 +22,8 @@ export const RenderBasicItemsList = (item: TItem) => {
 		enhancer = (
 			<MIcon
 				icon={item.icon}
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
+				size='var(--epods--icon-size-small)'
+				color='var(--epods--color-text-primary)'
 				title={item.icon}
 				className={css({
 					marginRight: 'var(--epods--space-inset-s)',
@@ -43,15 +43,13 @@ export const RenderBasicItemsList = (item: TItem) => {
 	}
 
 	if (!item.id) {
-		console.warn(
-			"DS components - The list has items without ids. It is recommended to add id on each item.",
-		);
+		console.warn('DS components - The list has items without ids. It is recommended to add id on each item.');
 	}
 
 	const itemId = item.id ? String(item?.id) : '';
 
 	return (
-		<Popover ignoreBoundary isOpen={(!!item.isHighlighted && !!item.tooltip)} content={item.tooltip || ""}>
+		<Popover ignoreBoundary isOpen={!!item.isHighlighted && !!item.tooltip} content={item.tooltip || ''}>
 			<div
 				className={css({
 					display: 'flex',
@@ -71,52 +69,58 @@ export const RenderBasicItemsList = (item: TItem) => {
 				>
 					{enhancer}
 					<div
-						data-epo="dropdown-button-item-list" // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
-						style={(typeof item.label === 'string' && !item.noEllipsis)
-							? {
-								textOverflow: 'ellipsis',
-								overflow: 'hidden',
-								whiteSpace: 'nowrap',
-								width: '100%',
-							} : {}}
+						data-epo='dropdown-button-item-list' // Be carefully when you delete this. it breaks the nested list behaviour (recursive lists)
+						style={
+							typeof item.label === 'string' && !item.noEllipsis
+								? {
+										textOverflow: 'ellipsis',
+										overflow: 'hidden',
+										whiteSpace: 'nowrap',
+										width: '100%',
+								  }
+								: {}
+						}
 					>
 						{item.label}
 					</div>
 				</div>
-				{
-					hasListSubItems(item) && (
-						<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
-					)
-				}
-				{
-					item.subItemContent && (
-						<div onClick={(e) => {
-							e.stopPropagation()
-						}}>
-							<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
-								<Button />
-							</StatefulPopover>
-						</div>
-					)
-				}
+				{hasListSubItems(item) && (
+					<MIcon icon='navigate_next' size='var(--epods--icon-size-small)' title='navigate_next' />
+				)}
+				{item.subItemContent && (
+					<div
+						onClick={e => {
+							e.stopPropagation();
+						}}
+					>
+						<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
+							<Button />
+						</StatefulPopover>
+					</div>
+				)}
 			</div>
 		</Popover>
 	);
 };
 
 export const RenderCheckboxItemsList = (item: TItem) => {
+	const [css] = useStyletron();
 	return (
-		<Popover isOpen={(!!item.isHighlighted && !!item.tooltip)} content={item.tooltip || ""}>
+		<Popover isOpen={!!item.isHighlighted && !!item.tooltip} content={item.tooltip || ''}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} 
-				overrides={{
-					Input: {
-						style: {
-							display: 'none'
-						}
-					}
-				}}/>
-				{item.label}
+				<Checkbox
+					aria-label='List Checkbox label'
+					name='test-name'
+					checked={item.checked}
+					overrides={{
+						Input: {
+							style: {
+								display: 'none',
+							},
+						},
+					}}
+				/>
+				<span className={css({ marginLeft: 'var(--epods--space-inset-s)' })}>{item.label}</span>
 			</div>
 		</Popover>
 	);
@@ -133,7 +137,7 @@ export const RenderChildComponents = ({
 	isCustom,
 	onClickOutside,
 	onCloseList,
-	customItem
+	customItem,
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -143,13 +147,16 @@ export const RenderChildComponents = ({
 	isCustom?: boolean;
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
-	customItem?: (item: any) => React.ReactNode
+	customItem?: (item: any) => React.ReactNode;
 }) => {
 	/**
-	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
+	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button.
 	 * So, clicking on any item from a list will close cause it is consider onClickOutside for the other list
 	 */
-	const { ref } = useOnClickOutside(onClickOutside, { epoDataAttribute: 'data-epo', epoDataAttributeValue: 'dropdown-button-item-list' });
+	const { ref } = useOnClickOutside(onClickOutside, {
+		epoDataAttribute: 'data-epo',
+		epoDataAttributeValue: 'dropdown-button-item-list',
+	});
 
 	return (
 		<div ref={ref}>
@@ -178,7 +185,7 @@ export const RenderChildComponents = ({
 						props: {
 							'data-size': size,
 							getItemLabel: (item: any) => {
-								return customItem ? customItem(item) : <RenderBasicItemsList {...item} />
+								return customItem ? customItem(item) : <RenderBasicItemsList {...item} />;
 							},
 							getChildMenu: (item: any) => {
 								return item && item?.subList ? (
@@ -201,7 +208,7 @@ export const RenderChildComponents = ({
 										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
 								},
 							},
-						}
+						},
 					},
 				}}
 			/>
@@ -217,8 +224,8 @@ const ListItem = ({ $theme, $selected, $isHighlighted, $disabled, size, isCustom
 				{children}
 			</div>
 		</li>
-	)
-}
+	);
+};
 
 export const overrides = (props: IDummyProps) => {
 	const {
@@ -229,12 +236,10 @@ export const overrides = (props: IDummyProps) => {
 		isCustom,
 		hideFocusRing = false,
 		onCloseList,
-		customItem
+		customItem,
 	} = props;
 
-	const _focus = hideFocusRing
-		? { ":focus": { outline: "none" } }
-		: { ":focus": { ...focusRing } }
+	const _focus = hideFocusRing ? { ':focus': { outline: 'none' } } : { ':focus': { ...focusRing } };
 
 	return {
 		List: {
@@ -242,10 +247,9 @@ export const overrides = (props: IDummyProps) => {
 				...styleListContainer,
 				boxShadow: '0 0 0 transparent',
 				..._focus,
-				paddingTop: "0",
-				paddingBottom: "0",
+				paddingTop: '0',
+				paddingBottom: '0',
 				...borderRadius('var(--epods--border-radius)'),
-
 			},
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
@@ -256,13 +260,13 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				'data-size': size,
 				getItemLabel: (item: any) => {
-					return customItem ? customItem(item)
-						: props.multiselect
-							? (
-								<RenderCheckboxItemsList {...item} />
-							) : (
-								<RenderBasicItemsList {...item} />
-							);
+					return customItem ? (
+						customItem(item)
+					) : props.multiselect ? (
+						<RenderCheckboxItemsList {...item} />
+					) : (
+						<RenderBasicItemsList {...item} />
+					);
 				},
 				getChildMenu: (item: any) => {
 					return item.subList ? (
@@ -287,9 +291,9 @@ export const overrides = (props: IDummyProps) => {
 					},
 					ChildMenuPopover: {
 						style: {
-							boxShadow: 'none'
+							boxShadow: 'none',
 						},
-					}
+					},
 				},
 			},
 		},
