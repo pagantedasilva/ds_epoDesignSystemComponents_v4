@@ -107,7 +107,7 @@ jobs:
       with:
         build-config: |
           dir: "."
-          buildCmds: "npm run test"
+          buildCmds: "npm run lib-react-ui:test"
         build-tool: ${{env.buildTool}}
         
     - name: Static Analysis
