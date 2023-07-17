@@ -26,7 +26,8 @@
 		"typescript": "3.9.10"
 	},
 	"dependencies": {
-		"@epo/epods-ckeditor-build": "*"
+		"@epo/epods-ckeditor-build": "*",
+		"@epo/epods-react-components-ckeditor-alpha": "*"
 	},
 	"peerDependencies": {
 		"react": ">= 16.8.0 < 18",
