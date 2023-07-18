@@ -1,12 +1,10 @@
-import {
-  SEARCHTYPE_COMBI,
-  SEARCHTYPE_ENHANCED_COMBI,
-  SEARCHTYPE_DDOC,
-  SEARCHTYPE_DRAWER,
-  SEARCHTYPE_FIGURE,
-  SEARCHTYPE_SELECTION,
-  SEARCHTYPE_SIMILARITY,
-} from '@epo/web-common';
+export const SEARCHTYPE_COMBI = 'COMBI_SEARCH';
+export const SEARCHTYPE_ENHANCED_COMBI = 'ENHANCED_COMBI_SEARCH';
+export const SEARCHTYPE_DDOC = 'DDOC_SEARCH';
+export const SEARCHTYPE_DRAWER = 'OPEN_DRAWER';
+export const SEARCHTYPE_FIGURE = 'FIGURE_SEARCH';
+export const SEARCHTYPE_SELECTION = 'SELECTION_SEARCH';
+export const SEARCHTYPE_SIMILARITY = 'FIND_SIMILAR';
 
 enum SessionEventTypes {
   SEARCHTYPE_MARKER = 'MARKER_SEARCH',
@@ -39,7 +37,8 @@ const EventsMap = Object.freeze({
   [SessionEventTypes.DOCUMENT_VIEW]: SessionEventTypes.DOCUMENT_VIEW,
 });
 
-export { EventItem, SessionEventTypes, EventsMap };
+export { SessionEventTypes, EventsMap };
+export type { EventItem };
 export type TStringFilterValue = string;
 export type TDateFilterValue = { gte: number; lte: number };
 export type TSizeFilterValue = { from: number; to: number };

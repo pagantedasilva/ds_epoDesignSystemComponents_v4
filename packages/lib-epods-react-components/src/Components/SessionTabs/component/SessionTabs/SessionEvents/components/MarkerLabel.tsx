@@ -14,7 +14,7 @@ const MarkerLabel = (props: Props) => {
   if (markers.data) {
     return (
       <span>
-        {markers.data.map((marker, index) => {
+        {markers.data?.map((marker, index) => {
           return (
             <span key={`signature_${marker.name}`} data-testid={`${testId}-marker-label`}>
               <span data-testid={`${testId}-marker-name`}>{marker.name}</span>

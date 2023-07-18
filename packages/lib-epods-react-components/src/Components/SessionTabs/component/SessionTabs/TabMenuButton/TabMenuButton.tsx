@@ -3,17 +3,28 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames/bind';
 import { observer } from 'mobx-react';
-import { Icon, Input } from 'src/Components';
 
-import { ContextMenu, ContextMenuTrigger, MenuItem } from 'react-contextmenu';
-import { ContextMenuLabel } from '@epo/web-common';
+// import { ContextMenu, ContextMenuTrigger, MenuItem } from 'react-contextmenu';
+// import ContextMenuLabel from '../../ContextMenuLabel';
 
 import SessionTab from '../SessionTab/SessionTab';
 import RemoveSession from '../RemoveSession/RemoveSession';
 import SessionEvents from '../SessionEvents';
 
 import styles from './TabMenuButton.scss';
-import EventsStoreContext from 'modules/Events/EventsStoreContext';
+import { Input, Icon } from '../../../../../Components';
+
+export interface EventsStoreContextProps {
+  smsEventsStore: any;
+  smsEventsService: any;
+  legacyUcsEventsStore: any;
+}
+
+const EventsStoreContext = React.createContext<EventsStoreContextProps>({
+  smsEventsStore: {},
+  smsEventsService: {},
+  legacyUcsEventsStore: {},
+} as EventsStoreContextProps);
 
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
@@ -190,7 +201,7 @@ class TabMenuButton extends Component {
 
         {
           <>
-            <ContextMenuTrigger
+            {/* <ContextMenuTrigger
               id={contextMenuId}
               holdToDisplay={0}
               attributes={{
@@ -202,7 +213,7 @@ class TabMenuButton extends Component {
             >
               {edit ? (
                 <span />
-              ) : (
+              ) : ( */}
                 <Icon
                   icon="more_vert"
                   className={classNames({
@@ -210,10 +221,10 @@ class TabMenuButton extends Component {
                     [styles.active]: isActive,
                   })}
                 />
-              )}
-            </ContextMenuTrigger>
+              {/* )}
+            </ContextMenuTrigger> */}
 
-            <ContextMenu
+            {/* <ContextMenu
               id={contextMenuId}
               onShow={this.handleMenuIsShown}
               onHide={this.handleMenuIsHidden}
@@ -268,7 +279,7 @@ class TabMenuButton extends Component {
                 removeActiveSession={this.handleRemoveActiveSession}
                 sessionsCount={sessionsCount}
               />
-            </ContextMenu>
+            </ContextMenu> */}
           </>
         }
       </SessionTab>

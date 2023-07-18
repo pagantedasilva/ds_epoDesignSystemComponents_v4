@@ -24,7 +24,7 @@ const TextChunks = (props: Props) => {
   const data = props.chunks.text ?? [];
   return (
     <div css={[chunkCss]} data-testid={testId}>
-      {data.map((chunk, index) => {
+      {data?.map((chunk, index) => {
         return (
           <div key={`text_chunk_${index}`}>
             <span data-testid={`${testId}-index}`}>Chunk {index + 1}: </span>

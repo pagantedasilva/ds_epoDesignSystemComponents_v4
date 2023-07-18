@@ -114,8 +114,8 @@ function JoinedFilterValue(props: JoinedFilterValueProps) {
   let values;
   if (Array.isArray(value)) {
     values = value
-      .filter((curValue) => curValue)
-      .map((curValue) => {
+      ?.filter((curValue) => curValue)
+      ?.map((curValue) => {
         if (name === TYPE.MARKERS || name === TYPE.BUCKET) {
           return <Marker marker={curValue as TStringFilterValue} />;
         } else if (name === TYPE.LANG) {
@@ -146,7 +146,7 @@ function JoinedFilterValue(props: JoinedFilterValueProps) {
         }
         return ((isString(curValue) && (curValue as TStringFilterValue)) || '').toUpperCase();
       })
-      .map((curValue, index) => {
+      ?.map((curValue, index) => {
         return (
           <React.Fragment key={`joined-filter-value-${index}`}>
             {!!index && <span>{name === TYPE.BUCKET ? '' : ' OR '}</span>}
@@ -174,7 +174,7 @@ const FilterValue = (props: FilterValueProps) => {
 
   const parsedFilterEntries = filterEntries
     .filter((entry) => entry.value)
-    .map((entry, index) => {
+    ?.map((entry, index) => {
       const entryKey = `filter-value-entry-${index}`;
       const value = entry.value;
       const isNot = entry.op === 'not';
@@ -207,7 +207,7 @@ const FilterValue = (props: FilterValueProps) => {
 
   return (
     <span css={filterValueStyle} data-testid="inner-submenu-filter-value">
-      {parsedFilterEntries.map((item, index) => {
+      {parsedFilterEntries?.map((item, index) => {
         return (
           <React.Fragment key={`filter-value-${index}`}>
             {!!index && <span> AND </span>}

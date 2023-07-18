@@ -1,0 +1,29 @@
+.root {
+  .closeButton {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .confirmButton {
+    margin-right: 12px;
+  }
+
+  .body {
+    display: flex;
+    align-items: center;
+    .icon {
+      font-size: 24px;
+      margin-right: 12px;
+    }
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sending {
+    margin-left: 5px;
+  }
+}

@@ -2,8 +2,8 @@
 /** @jsxFrag React.Fragment */
 import { css, jsx } from '@emotion/react';
 
-import { MenuItem } from 'react-contextmenu';
-import { ContextMenuLabel } from '@epo/web-common';
+// import { MenuItem } from 'react-contextmenu';
+// import ContextMenuLabel from '../../ContextMenuLabel';
 
 import { EventItem } from '../SessionEvents.types';
 
@@ -34,16 +34,17 @@ const DocumentMenuItem = (props: DocumentMenuItemProps) => {
   }
   const familyId = content.isNpl ? `NPL_${content.familyId}` : content.familyId;
   return (
-    <MenuItem
-      onClick={() => onClick(familyId)}
-      attributes={{ 'data-testid': `${testId}-document` }}
-    >
-      <ContextMenuLabel icon="visibility">
-        <span css={labelCss} data-testid={`${testId}-document-label`}>
-          {pubId}
-        </span>
-      </ContextMenuLabel>
-    </MenuItem>
+    <div></div>
+    // <MenuItem
+    //   onClick={() => onClick(familyId)}
+    //   attributes={{ 'data-testid': `${testId}-document` }}
+    // >
+    //   <ContextMenuLabel icon="visibility">
+    //     <span css={labelCss} data-testid={`${testId}-document-label`}>
+    //       {pubId}
+    //     </span>
+    //   </ContextMenuLabel>
+    // </MenuItem>
   );
 };
 

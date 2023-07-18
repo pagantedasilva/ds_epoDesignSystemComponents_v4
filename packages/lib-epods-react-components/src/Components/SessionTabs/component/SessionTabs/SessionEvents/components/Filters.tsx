@@ -14,7 +14,7 @@ const Filters = (props: Props) => {
 
   return (
     <>
-      {filtersSortByUiOrder(filters).map(([name, value]) => {
+      {filtersSortByUiOrder(filters)?.map(([name, value]) => {
         return (
           <div key={`${testId}-${name}`} data-testid={testId}>
             <div>

@@ -23,7 +23,7 @@ const testId = 'inner-submenu-markers';
 
 const Markers = (props: MarkersProps) => {
   const { queryId = '', markers } = props;
-  return markers.map((marker) => {
+  return markers?.map((marker) => {
     const key = `submenu-item-${queryId}-${marker.name}`;
     return (
       <div key={key} css={markerCss} data-testid={testId}>

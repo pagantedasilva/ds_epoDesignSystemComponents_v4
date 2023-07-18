@@ -1,12 +1,9 @@
-// @ts-nocheck
-/** @jsx jsx */
-/** @jsxFrag React.Fragment */
 import { css, jsx } from '@emotion/react';
 import PropTypes from 'prop-types';
 import React, { Component } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
-import { hotkeys } from 'services/shortcuts';
+// import { hotkeys } from 'services/shortcuts';
 
 import TabMenuButton from '../TabMenuButton';
 
@@ -104,18 +101,18 @@ class TabMenu extends Component {
 
   renderShortcuts = () => {
     return hotkeys([
-      {
-        name: 'CREATE_SESSION',
-        callback: this.onCreateSession,
-      },
-      {
-        name: 'DISPLAY_NEXT_SESSION',
-        callback: this.onActivateNextSession,
-      },
-      {
-        name: 'DISPLAY_PREVIOUS_SESSION',
-        callback: this.onActivatePrevSession,
-      },
+      // {
+      //   name: 'CREATE_SESSION',
+      //   callback: this.onCreateSession,
+      // },
+      // {
+      //   name: 'DISPLAY_NEXT_SESSION',
+      //   callback: this.onActivateNextSession,
+      // },
+      // {
+      //   name: 'DISPLAY_PREVIOUS_SESSION',
+      //   callback: this.onActivatePrevSession,
+      // },
     ]);
   };
 
@@ -223,7 +220,7 @@ class TabMenu extends Component {
                   snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
                 }
               >
-                {items.map((item, index) => {
+                {items?.map((item, index) => {
                   const isActive = item.id === activeItemId;
                   const alignDropdownToRight =
                     tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;

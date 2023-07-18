@@ -5,15 +5,28 @@ import classes from './SessionTabs.scss';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import { clamp } from 'lodash-es';
-import { Icon } from 'src/Components';
+import { Icon } from '../../../../Components';
 import TabMenu from './TabMenu/TabMenu';
 import NewTab from './NewTab/NewTab';
-import { passiveEventHandlerSupport } from 'services/events';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
+
+export function passiveEventHandlerSupport() {
+  let supported = false;
+  try {
+    const opts = Object.defineProperty({}, 'passive', {
+      get: function () {
+        supported = true;
+      },
+    });
+    window.addEventListener('test', null, opts);
+  } catch (e) {}
+
+  return supported;
+}
 
 @observer
 class SessionTabs extends Component {

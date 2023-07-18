@@ -3,6 +3,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { tabHighlightStyles, tabBorderStyles, tabRootStyles, isPresetTabsSize, tabsSizes, tabListStyles } from './styles';
 import * as meta from '../../meta-data.json';
 import { TItem, TSize } from './types';
+import React from 'react';
 
 export const overrides = (props: any, orientation: any) => {
 	const {
@@ -51,6 +52,13 @@ export const overrides = (props: any, orientation: any) => {
 					...tabListStyles(props),
 				};
 			},
+			// props: ({ ...tabsProps }) => {
+			// 	let { children, ...rest } = tabsProps;
+			// 	return {
+			// 		...rest,
+			// 		children: <>{children}<button>Add new tab</button></>
+			// 	}
+			// }
 		},
 	};
 };

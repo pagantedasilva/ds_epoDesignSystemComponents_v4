@@ -1,17 +1,14 @@
-// @ts-nocheck
-/** @jsx jsx */
-/** @jsxFrag React.Fragment */
 import { css, jsx } from '@emotion/react';
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 
-import { Link } from 'src/Components';
-import { MenuItem } from 'react-contextmenu';
-import { ContextMenuLabel } from '@epo/web-common';
-import { StatefulPopover as Popover } from 'src/Components';
+import { Link } from '../../../../Link';
+// import { MenuItem } from 'react-contextmenu';
+import { StatefulPopover as Popover } from '../../../../Popover';
 
-import SessionTemplatesStore from 'modules/SessionTemplates/stores/SessionTemplatesStore';
+// import SessionTemplatesStore from 'modules/SessionTemplates/stores/SessionTemplatesStore';
+import ContextMenuLabel from '../../ContextMenuLabel';
 
 const rootCss = css`
   position: relative;
@@ -89,63 +86,63 @@ const popoverOverrides = (totalLength) => ({
 
 const testIdPrefix = 'session-list-template';
 
-const TabMenuItem = observer(({ template, handleChangeDefaultSessionType }) => {
-  return (
-    <MenuItem
-      title={template.name}
-      key={`${template.id}-${template.shortName}`}
-      onClick={() => {
-        handleChangeDefaultSessionType(template);
-      }}
-      attributes={{ 'data-testid': `${testIdPrefix}-menu-item` }}
-    >
-      <ContextMenuLabel>
-        <span data-testid={`${testIdPrefix}-name`}>{template.shortName || template.name}</span>
-      </ContextMenuLabel>
-    </MenuItem>
-  );
-});
+// const TabMenuItem = observer(({ template, handleChangeDefaultSessionType }) => {
+//   return (
+//     <MenuItem
+//       title={template.name}
+//       key={`${template.id}-${template.shortName}`}
+//       onClick={() => {
+//         handleChangeDefaultSessionType(template);
+//       }}
+//       attributes={{ 'data-testid': `${testIdPrefix}-menu-item` }}
+//     >
+//       <ContextMenuLabel>
+//         <span data-testid={`${testIdPrefix}-name`}>{template.shortName || template.name}</span>
+//       </ContextMenuLabel>
+//     </MenuItem>
+//   );
+// });
 
-const TabContent = observer(({ templates, handleChangeDefaultSessionType }) => (
-  <div css={tabContentCss} data-testid={`${testIdPrefix}-menu-content`}>
-    {templates.system.length ? (
-      <>
-        <div className="header" />
-        <MenuItem attributes={{ 'data-testid': `${testIdPrefix}-header` }}>
-          <ContextMenuLabel>
-            <span data-testid={`${testIdPrefix}-header-name`}>System templates</span>
-          </ContextMenuLabel>
-        </MenuItem>
-        <div css={dividerCss} />
-      </>
-    ) : null}
-    {templates.system.map((template) => (
-      <TabMenuItem
-        key={template.id}
-        template={template}
-        handleChangeDefaultSessionType={handleChangeDefaultSessionType}
-      />
-    ))}
-    {templates.user.length ? (
-      <>
-        <div className="header" />
-        <MenuItem attributes={{ 'data-testid': `${testIdPrefix}-header` }}>
-          <ContextMenuLabel>
-            <span data-testid={`${testIdPrefix}-header-name`}>Custom templates</span>
-          </ContextMenuLabel>
-        </MenuItem>
-        <div css={hiddenDividerCss} />
-      </>
-    ) : null}
-    {templates.user.map((template) => (
-      <TabMenuItem
-        key={template.id}
-        template={template}
-        handleChangeDefaultSessionType={handleChangeDefaultSessionType}
-      />
-    ))}
-  </div>
-));
+// const TabContent = observer(({ templates, handleChangeDefaultSessionType }) => (
+//   <div css={tabContentCss} data-testid={`${testIdPrefix}-menu-content`}>
+//     {templates.system.length ? (
+//       <>
+//         <div className="header" />
+//         {/* <MenuItem attributes={{ 'data-testid': `${testIdPrefix}-header` }}>
+//           <ContextMenuLabel>
+//             <span data-testid={`${testIdPrefix}-header-name`}>System templates</span>
+//           </ContextMenuLabel>
+//         </MenuItem> */}
+//         <div css={dividerCss} />
+//       </>
+//     ) : null}
+//     {/* {templates.system.map((template) => (
+//       <TabMenuItem
+//         key={template.id}
+//         template={template}
+//         handleChangeDefaultSessionType={handleChangeDefaultSessionType}
+//       />
+//     ))} */}
+//     {templates.user.length ? (
+//       <>
+//         <div className="header" />
+//         {/* <MenuItem attributes={{ 'data-testid': `${testIdPrefix}-header` }}>
+//           <ContextMenuLabel>
+//             <span data-testid={`${testIdPrefix}-header-name`}>Custom templates</span>
+//           </ContextMenuLabel>
+//         </MenuItem> */}
+//         <div css={hiddenDividerCss} />
+//       </>
+//     ) : null}
+//     {/* {templates.user.map((template) => (
+//       <TabMenuItem
+//         key={template.id}
+//         template={template}
+//         handleChangeDefaultSessionType={handleChangeDefaultSessionType}
+//       />
+//     ))} */}
+//   </div>
+// ));
 
 const linkTestId = 'add-new-session';
 
@@ -167,11 +164,11 @@ class NewTab extends Component {
   render() {
     const { isNewSessionAllowed, getShortcutCombination } = this.props;
     const disabledTitle = "Can't create a session while another is in progress";
-    const templates = SessionTemplatesStore.menuTemplates;
+    // const templates = SessionTemplatesStore.menuTemplates;
     const titleCreate = isNewSessionAllowed
       ? `Add new session (${getShortcutCombination('CREATE_SESSION')}) from template`
       : disabledTitle;
-    const totalLength = templates.user.length + templates.system.length;
+    const totalLength = 0; //templates.user.length + templates.system.length;
     return (
       <div css={rootCss} data-testid={`${linkTestId}-link-container`}>
         <div>
@@ -182,13 +179,14 @@ class NewTab extends Component {
             ignoreBoundary={true}
             returnFocus={true}
             content={({ close }) => (
-              <TabContent
-                templates={templates}
-                handleChangeDefaultSessionType={(template) => {
-                  close();
-                  this.handleChangeDefaultSessionType(template);
-                }}
-              />
+              <></>
+              // <TabContent
+              //   templates={templates}
+              //   handleChangeDefaultSessionType={(template) => {
+              //     close();
+              //     this.handleChangeDefaultSessionType(template);
+              //   }}
+              // />
             )}
             overrides={popoverOverrides(totalLength)}
             data-testid={`${linkTestId}-popover`}

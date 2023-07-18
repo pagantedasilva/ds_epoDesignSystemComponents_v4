@@ -1,6 +1,4 @@
 // @ts-nocheck
-/** @jsx jsx */
-/** @jsxFrag React.Fragment */
 import { css, jsx } from '@emotion/react';
 import React, { useEffect, useState } from 'react';
 
