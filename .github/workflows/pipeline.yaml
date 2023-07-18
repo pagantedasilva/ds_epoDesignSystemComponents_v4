@@ -23,9 +23,9 @@ on:
         description: "Publish editor in Nexus repository"
       sonar_qube:
         required: true
-        default: 'false'
+        default: "false"
         type: boolean
-        description: 'Run sonarqube analysis'
+        description: "Run sonarqube analysis"
   pull_request:
     types: [opened, reopened, synchronize]
 
@@ -71,13 +71,13 @@ jobs:
           strict-sem-ver: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install
+      - name: Install & Unit Tests
         uses: ./.github/epo/composite/build
-        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true}}
+        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish != true }}
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all"
+            buildCmds: "npm i npx && git stash && npm run install-all && npx lerna clean --yes && npm run lib-react-ui:test"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up DS version
@@ -131,10 +131,12 @@ jobs:
         if: ${{ inputs.sonar_qube }}
         with:
           build-tool: ${{env.buildTool}}
-          static-analysis: |
-            projectName: "DES - EPO Design System Develop"
-            projectKey: "des:epo-design-system-develop"
-            failOnSonarQube: false 
+          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
+          build-config: "{}"
+#           static-analysis: |
+#             projectName: "DES - EPO Design System Develop"
+#             projectKey: "des:epo-design-system-develop"
+#             failOnSonarQube: false
 
 #     - name: Static Analysis
 #       id: static-analysis
