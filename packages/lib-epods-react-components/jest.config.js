@@ -58,11 +58,10 @@ module.exports = {
 		'!src/Components/Accordion/**',
 		'!src/Components/AppSwitcher/**',
 		'!src/Components/Drag-and-drop/**',
+		'!src/Components/Drag-and-drop-v2/**',
 		'!src/Components/Editor/**',
 		// Legacy components (unmaintained)
 		'!src/Components/SidebarLegacy/**',
-		// Missing
-		'!src/Components/History-v2/**',
 	],
 	// coverageThreshold: {
 	// 	global: {
