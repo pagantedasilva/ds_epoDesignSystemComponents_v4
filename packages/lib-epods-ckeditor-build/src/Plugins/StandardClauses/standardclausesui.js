@@ -1,6 +1,6 @@
 import Plugin from '@ckeditor/ckeditor5-core/src/plugin';
 import ButtonView from '@ckeditor/ckeditor5-ui/src/button/buttonview';
-import { BaseProvider, StandardClauses, Theme } from '@epo/epods-react-components-ckeditor-alpha';
+import { BaseProvider, StandardClauses, Theme } from '@epo/epods-react-components';
 import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';

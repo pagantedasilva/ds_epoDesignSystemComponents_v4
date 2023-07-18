@@ -17,6 +17,7 @@
 		"import-editor-build": "node scripts/import-editor-build.js",
 		"move-to-component-lib": "node scripts/move-to-component-lib.js",
 		"editor-files-setup": "npm run import-editor-build && npm run export-editor && npm run build-prod",
+		"local-setup": "npm run editor-files-setup && npm run move-to-component-lib",
 		"prepublishOnly": "npm run build-prod"
 	},
 	"devDependencies": {
@@ -25,7 +26,9 @@
 		"react-scripts": "5.0.1",
 		"typescript": "3.9.10"
 	},
-	"dependencies": {},
+	"dependencies": {
+		"@epo/epods-ckeditor-build": "*"
+	},
 	"peerDependencies": {
 		"react": ">= 16.8.0 < 18",
 		"react-dom": ">= 16.8.0 < 18"
