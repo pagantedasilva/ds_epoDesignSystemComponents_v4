@@ -98,13 +98,13 @@ jobs:
             buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump ckeditor component version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
-      - name: Build and Publish
+      - name: Build, Test and Publish
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_components || inputs.publish_editor }}
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all && npx lerna clean --yes && npm run lib-react-ui:test && npm run lerna-publish "
+            buildCmds: "npm i npx && git stash && npm run install-all && npx lerna clean --yes && npm run lib-react-ui:test && npm run bootstrap && npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
       - name: Static Analysis
