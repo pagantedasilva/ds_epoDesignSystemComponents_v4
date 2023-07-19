@@ -11,9 +11,9 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
-		"@dnd-kit/core": "^6.0.8",
-		"@dnd-kit/modifiers": "^6.0.1",
-		"@dnd-kit/sortable": "^7.0.2",
+		"@dnd-kit/core": "6.0.8",
+		"@dnd-kit/modifiers": "6.0.1",
+		"@dnd-kit/sortable": "7.0.2",
 		"@fontsource/open-sans": "4.5.0",
 		"@fontsource/source-sans-pro": "4.5.0",
 		"@react-aria/focus": "3.3.0",
@@ -51,7 +51,7 @@
 		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
 		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
-		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5",
+		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
 		"test:single": "jest StandardClauses --coverage --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
@@ -81,9 +81,9 @@
 		]
 	},
 	"devDependencies": {
-		"@babel/core": "^7.11.5",
-		"@babel/preset-env": "7.13.15",
-		"@babel/preset-react": "7.13.13",
+		"@babel/core": "7.21.4",
+		"@babel/preset-env": "7.21.4",
+		"@babel/preset-react": "7.18.6",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@storybook/addon-a11y": "6.5.9",
@@ -127,7 +127,7 @@
 		"jest-cucumber": "3.0.1",
 		"react": "17.0.2",
 		"react-dom": "17.0.2",
-		"react-scripts": "^5.0.1",
+		"react-scripts": "5.0.1",
 		"react-test-renderer": "17.0.2",
 		"rollup": "2.34.2",
 		"rollup-plugin-clear": "2.0.7",
@@ -147,7 +147,7 @@
 		"styletron-react": "6.0.2",
 		"true-case-path": "*",
 		"ts-jest": "27.0.1",
-		"typescript": "^3.7.5",
-		"webpack": "^5.80.0"
+		"typescript": "3.9.10",
+		"webpack": "5.80.0"
 	}
 }

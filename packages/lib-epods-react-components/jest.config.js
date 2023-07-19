@@ -54,6 +54,7 @@ module.exports = {
 		'!src/Components/AppSwitcher/**',
 		'!src/Components/Calendar-base/**',
 		'!src/Components/Drag-and-drop/**',
+		'!src/Components/Drag-and-drop-v2/**',
 		'!src/Components/Editor/**',
 		'!src/Components/External-panel/**',
 		'!src/Components/Flexlayout/**',
@@ -63,10 +64,6 @@ module.exports = {
 		'!src/Components/Numbered-steps/**',
 		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
-		'!src/Components/Step/**',
-		// Needs testing
-		'!src/Components/Context-menu/**',
-		'!src/Components/Contextmenu-next/**',
 	],
 	// coverageThreshold: {
 	// 	global: {

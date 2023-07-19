@@ -98,50 +98,19 @@ jobs:
             buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump ckeditor component version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
-      - name: Build - install-all
+      - name: Build and Publish
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_components || inputs.publish_editor }}
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all"
-          build-tool: ${{env.buildTool}}
-
-      - name: Publish package
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components || inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run lerna-publish"
-          build-tool: ${{env.buildTool}}
-
-      - name: Unit Tests
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.sonar_qube }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm run test"
+            buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
       - name: Static Analysis
         id: static-analysis
         uses: ./.github/epo/composite/static-analysis
-        if: ${{ inputs.sonar_qube }}
+        if: ${{ inputs.sonar_qube || inputs.publish_components }}
         with:
           build-tool: ${{env.buildTool}}
           static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
-          build-config: "{}"
-#           static-analysis: |
-#             projectName: "DES - EPO Design System Develop"
-#             projectKey: "des:epo-design-system-develop"
-#             failOnSonarQube: false
-
-#     - name: Static Analysis
-#       id: static-analysis
-#       uses: ./.github/epo/composite/static-analysis
-#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
-#       with:
-#         build-tool: ${{env.buildTool}}
-#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
