@@ -75,12 +75,10 @@ return \`
 `;
 const libDir = join(process.cwd(), 'src', 'Components', 'Editor', 'lib');
 mkdir(libDir, { recursive: true })
-	.then(() =>
-		readFile(join(process.cwd(), 'node_modules', '@epo', 'epods-ckeditor-build', 'dist', 'index.js'), 'utf-8'),
-	)
+	.then(() => readFile(join(process.cwd(), '..', 'epods-ckeditor-build', 'dist', 'index.js'), 'utf-8'))
 	.then(file => encodeURIComponent(file))
 	.then(encodedFile => exportHTML(encodedFile))
 	.then(exportedHTML => writeFile(join(libDir, 'ckeditor.js'), exportedHTML))
 	.catch(err => console.log(err));
 
-// .then(() => readFile(join(process.cwd(), 'src', 'build', 'ckeditor.js'), 'utf-8'))
+// .then(() => readFile(join(process.cwd(), 'src', 'build', 'ckeditor.js'), 'utf-8')) || readFile(join(process.cwd(), 'node_modules', '@epo', 'epods-ckeditor-build', 'dist', 'index.js'), 'utf-8'),
