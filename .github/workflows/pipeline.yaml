@@ -89,6 +89,15 @@ jobs:
             buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
+      - name: Build, Test and Publish Components
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_components }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lerna-publish"
+          build-tool: ${{env.buildTool}}
+
       - name: Bump up editor version
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_editor }}
@@ -98,9 +107,9 @@ jobs:
             buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump ckeditor component version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
-      - name: Build, Test and Publish
+      - name: Build & Publish Editor
         uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components || inputs.publish_editor }}
+        if: ${{ inputs.publish_editor }}
         with:
           build-config: |
             dir: "."
