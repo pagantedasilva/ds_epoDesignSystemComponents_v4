@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"license": "SEE LICENSE IN LICENSE.md",
 	"private": false,
-	"main": "dist/ckeditor.js",
+	"main": "dist/index.js",
 	"dependencies": {
 		"@ckeditor/ckeditor5-adapter-ckfinder": "^36.0.1",
 		"@ckeditor/ckeditor5-alignment": "^36.0.1",
@@ -60,7 +60,7 @@
 	},
 	"scripts": {
 		"build-dev": "webpack --mode development",
-		"build-prod": "webpack --mode production",
+		"build-prod": "webpack --mode production && node move-dist-to-component",
 		"prepublishOnly": "npm run build-prod"
 	}
 }
