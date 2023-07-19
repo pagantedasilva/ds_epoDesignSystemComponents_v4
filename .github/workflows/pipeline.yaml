@@ -104,7 +104,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm run bootstrap && npm run lib-react-ui:test && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
       - name: Static Analysis
