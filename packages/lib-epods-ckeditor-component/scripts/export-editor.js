@@ -80,5 +80,3 @@ mkdir(libDir, { recursive: true })
 	.then(encodedFile => exportHTML(encodedFile))
 	.then(exportedHTML => writeFile(join(libDir, 'ckeditor.js'), exportedHTML))
 	.catch(err => console.log(err));
-
-// .then(() => readFile(join(process.cwd(), 'src', 'build', 'ckeditor.js'), 'utf-8')) || readFile(join(process.cwd(), 'node_modules', '@epo', 'epods-ckeditor-build', 'dist', 'index.js'), 'utf-8'),

@@ -12,11 +12,9 @@
 	},
 	"types": "lib/index.d.ts",
 	"scripts": {
-		"build-prod": "npm run export-editor && rollup --config rollup.config.js",
+		"build-prod": "npm run export-editor && rollup --config rollup.config.js && npm run move-to-component-lib",
 		"export-editor": "node scripts/export-editor.js",
-		"import-editor-build": "node scripts/import-editor-build.js",
 		"move-to-component-lib": "node scripts/move-to-component-lib.js",
-		"local-setup": "npm run build-prod && npm run move-to-component-lib",
 		"prepublishOnly": "npm run build-prod"
 	},
 	"devDependencies": {

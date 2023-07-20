@@ -20,7 +20,4 @@ function copyFolderRecursiveSync(source, destination) {
 const sourcePath = path.resolve(__dirname, 'dist');
 const destinationPath = path.resolve(__dirname, '..', 'lib-epods-ckeditor-component', 'dist');
 
-console.log(sourcePath);
-console.log(destinationPath);
-
 copyFolderRecursiveSync(sourcePath, destinationPath);
