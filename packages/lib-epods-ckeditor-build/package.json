@@ -46,7 +46,7 @@
 		"@ckeditor/ckeditor5-typing": "^36.0.1",
 		"@ckeditor/ckeditor5-watchdog": "^36.0.1",
 		"@ckeditor/ckeditor5-word-count": "^36.0.1",
-		"@epo/epods-react-components-ckeditor-alpha": "*"
+		"@epo/epods-react-components": "*"
 	},
 	"devDependencies": {
 		"css-loader": "5.2.7",

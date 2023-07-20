@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components-ckeditor-alpha",
+	"name": "@epo/epods-react-components",
 	"version": "3.0.108",
 	"private": false,
 	"main": "lib/index.js",
