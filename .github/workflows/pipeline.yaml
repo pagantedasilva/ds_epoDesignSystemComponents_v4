@@ -95,7 +95,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
       # - name: Bump up editor version
