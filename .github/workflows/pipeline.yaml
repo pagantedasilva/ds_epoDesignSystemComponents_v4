@@ -16,11 +16,6 @@ on:
         default: "false"
         type: boolean
         description: "Publish components in Nexus repository"
-      publish_editor:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish editor in Nexus repository"
       sonar_qube:
         required: true
         default: "false"
@@ -35,11 +30,6 @@ jobs:
     runs-on: [self-hosted, default]
     env:
       buildTool: npm
-
-    #     strategy:
-    #       matrix:
-    #         node-version: [14.x, 16.x, 18.x]
-
     steps:
       - name: Setup Node
         uses: actions/setup-node@v3
@@ -73,11 +63,11 @@ jobs:
 
       - name: Install & Unit Tests
         uses: ./.github/epo/composite/build
-        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true }}
+        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true }}
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run install-all && npx lerna clean --yes && npm run lib-react-ui:test"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up DS version
@@ -95,31 +85,13 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lerna-publish"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lerna-publish"
           build-tool: ${{env.buildTool}}
 
-      # - name: Bump up editor version
-      #   uses: ./.github/epo/composite/build
-      #   if: ${{ inputs.publish_editor }}
-      #   with:
-      #     build-config: |
-      #       dir: "."
-      #       buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump ckeditor component version' && git push origin ${{ github.ref_name }}"
-      #     build-tool: ${{env.buildTool}}
-
-      # - name: Build & Publish Editor
-      #   uses: ./.github/epo/composite/build
-      #   if: ${{ inputs.publish_editor }}
-      #   with:
-      #     build-config: |
-      #       dir: "."
-      #       buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lerna-publish"
-      #     build-tool: ${{env.buildTool}}
-
-      # - name: Static Analysis
-      #   id: static-analysis
-      #   uses: ./.github/epo/composite/static-analysis
-      #   if: ${{ inputs.sonar_qube || inputs.publish_components }}
-      #   with:
-      #     build-tool: ${{env.buildTool}}
-      #     static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
+      - name: Static Analysis
+        id: static-analysis
+        uses: ./.github/epo/composite/static-analysis
+        if: ${{ inputs.sonar_qube || inputs.publish_components }}
+        with:
+          build-tool: ${{env.buildTool}}
+          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
