@@ -12,14 +12,7 @@ export { Column, Row, ColumnGroup };
 export type DataTreeProps = Omit<ISmartProps, 'css'>;
 
 export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
-	const {
-		value,
-		rowsPerPage = 5,
-		alwaysShowPaginator,
-		paginator,
-		paginatorTemplate = 'GoToLabel',
-		...rest
-	} = props;
+	const { value, rowsPerPage = 5, alwaysShowPaginator, paginator, paginatorTemplate = 'GoToLabel', ...rest } = props;
 
 	const [firstPage, setFirstPage] = useState<number>(0);
 	const [customRows, setCustomRows] = useState(rowsPerPage);
@@ -54,11 +47,11 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 		setData(
 			value && value.length
 				? value.map(item => {
-					return {
-						...item,
-						toEdit: false,
-					};
-				})
+						return {
+							...item,
+							toEdit: false,
+						};
+				  })
 				: [],
 		);
 	}, [value]);
@@ -82,7 +75,7 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 		NextPageLink: undefined,
 		LastPageLink: undefined,
 		RowsPerPageDropdown: undefined,
-		JumpToPageInput: undefined
+		JumpToPageInput: undefined,
 	};
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
@@ -94,14 +87,14 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 				rootref={ref}
 				paginatorTemplate={paginator ? ItemsLabel : undefined}
 				rows={customRows}
-				onPage={() => { }}
+				onPage={() => {}}
 				first={firstPage}
 				paginator={paginator}
 				value={value}
 				{...rest}
 			/>
 
-			{paginator && value?.length && showPaginator && (
+			{paginator && !!value?.length && showPaginator && (
 				<Paginator
 					paginatorTemplate={paginatorTemplate}
 					first={firstPage}
