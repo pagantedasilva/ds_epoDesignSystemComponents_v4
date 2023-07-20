@@ -89,6 +89,7 @@ export default {
 		onContextMenuSelectionChange: { table: { disable: true } },
 		onRowToggle: { table: { disable: true } },
 		onColumnResizeEnd: { table: { disable: true } },
+		onAllRowsSelect: { table: { disable: true } },
 		onSort: { table: { disable: true } },
 		onPage: { table: { disable: true } },
 		onFilter: { table: { disable: true } },
