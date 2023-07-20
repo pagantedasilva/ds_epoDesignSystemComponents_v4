@@ -23,12 +23,12 @@ function replaceStringInFile(filePath, searchString, replacementString) {
 }
 
 // Rollup
-const rollupFilePath = join(process.cwd(), 'lib-epods-react-components', 'config-files', 'rollup.barrel.ts');
+const rollupFilePath = join(process.cwd(), 'config-files', 'rollup.barrel.ts');
 const rollupSearchString = "// 'src/Components/Editor/index.tsx',";
 const rollupReplacementString = "'src/Components/Editor/index.tsx',";
 
 // index
-const indexFilePath = join(process.cwd(), 'lib-epods-react-components', 'src', 'Components', 'index.tsx');
+const indexFilePath = join(process.cwd(), 'src', 'Components', 'index.tsx');
 const indexSearchString = "// export { Editor } from './Editor'";
 const indexReplacementString = "export { Editor } from './Editor'";
 
