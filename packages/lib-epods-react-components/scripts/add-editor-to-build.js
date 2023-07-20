@@ -1,4 +1,5 @@
 const fs = require('fs');
+const { join } = require('path');
 
 function replaceStringInFile(filePath, searchString, replacementString) {
 	fs.readFile(filePath, 'utf8', (err, data) => {
