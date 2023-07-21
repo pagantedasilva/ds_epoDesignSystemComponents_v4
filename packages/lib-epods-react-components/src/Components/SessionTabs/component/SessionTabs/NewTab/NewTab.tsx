@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { css, jsx } from '@emotion/react';
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
@@ -10,13 +11,13 @@ import { StatefulPopover as Popover } from '../../../../Popover';
 // import SessionTemplatesStore from 'modules/SessionTemplates/stores/SessionTemplatesStore';
 import ContextMenuLabel from '../../ContextMenuLabel';
 
-const rootCss = css`
-  position: relative;
-  top: 6px;
-  margin-left: var(--epods--space-inset-l);
-  margin-right: var(--epods--space-inset-l);
-  user-select: none;
-`;
+// const rootCss = css`
+//   position: relative;
+//   top: 6px;
+//   margin-left: var(--epods--space-inset-l);
+//   margin-right: var(--epods--space-inset-l);
+//   user-select: none;
+// `;
 
 const linkCss = css`
   font-family: inherit;
@@ -170,7 +171,17 @@ class NewTab extends Component {
       : disabledTitle;
     const totalLength = 0; //templates.user.length + templates.system.length;
     return (
-      <div css={rootCss} data-testid={`${linkTestId}-link-container`}>
+      <div 
+        // css={rootCss} 
+        style={{
+          position: "relative",
+          top: "6px",
+          marginLeft: "var(--epods--space-inset-l)",
+          marginRight: "var(--epods--space-inset-l)",
+          userSelect: "none"
+        }}
+        data-testid={`${linkTestId}-link-container`}
+      >
         <div>
           <Popover
             inverted

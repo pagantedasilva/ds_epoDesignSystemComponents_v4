@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { css, jsx } from '@emotion/react';
 import PropTypes from 'prop-types';
 import React, { Component } from 'react';
@@ -7,6 +8,8 @@ import { observer } from 'mobx-react';
 
 import TabMenuButton from '../TabMenuButton';
 
+import './TabMenu.scss';
+
 const NATIVE_MOUSE_EVENT = 0;
 const CUSTOM_MOUSE_EVENT = 1;
 const MOUSE_MOVE_INACTIVE = 0;
@@ -15,57 +18,57 @@ const MOUSE_MOVE_IN_PROGRESS = 2;
 
 const testId = 'session-tabs';
 
-const dropBoxCss = css`
-  display: inline-block;
-`;
+// const dropBoxCss = css`
+//   display: inline-block;
+// `;
 
-const dropPlaceholderCss = css`
-  top: 0;
-  width: 0;
-  height: 0;
-`;
+// const dropPlaceholderCss = css`
+//   top: 0;
+//   width: 0;
+//   height: 0;
+// `;
 
-const menuCss = css`
-  position: relative;
-  display: inline-block;
-  list-style-type: none;
-  list-style-position: outside;
-  margin: 0;
-  padding: 0;
-  white-space: nowrap;
-  pointer-events: all;
-`;
+// const menuCss = css`
+//   position: relative;
+//   display: inline-block;
+//   list-style-type: none;
+//   list-style-position: outside;
+//   margin: 0;
+//   padding: 0;
+//   white-space: nowrap;
+//   pointer-events: all;
+// `;
 
-const menuItemCss = (isActive) => {
-  return css`
-    color: var(--epods--color-grey-950);
-    display: -ms-inline-flexbox;
-    display: inline-flex;
-    list-style-type: none;
-    margin-left: 0;
-    text-align: center;
-    vertical-align: bottom;
-    font-size: 100%;
-    height: 36px;
+// const menuItemCss = (isActive) => {
+//   return css`
+//     color: var(--epods--color-grey-950);
+//     display: -ms-inline-flexbox;
+//     display: inline-flex;
+//     list-style-type: none;
+//     margin-left: 0;
+//     text-align: center;
+//     vertical-align: bottom;
+//     font-size: 100%;
+//     height: 36px;
 
-    &:first-child {
-      > div {
-        border-left: 0;
-      }
-    }
+//     &:first-child {
+//       > div {
+//         border-left: 0;
+//       }
+//     }
 
-    &:hover {
-      color: var(--epods--color-bluegrey-700);
-    }
+//     &:hover {
+//       color: var(--epods--color-bluegrey-700);
+//     }
 
-    ${isActive &&
-    css`
-      &:hover {
-        color: var(--epods--color-bluegrey-700);
-      }
-    `}
-  `;
-};
+//     ${isActive &&
+//     css`
+//       &:hover {
+//         color: var(--epods--color-bluegrey-700);
+//       }
+//     `}
+//   `;
+// };
 
 @observer
 class TabMenu extends Component {
@@ -208,17 +211,30 @@ class TabMenu extends Component {
             <div
               ref={provided.innerRef}
               {...provided.droppableProps}
-              css={dropBoxCss}
+              // css={dropBoxCss}
+              style={{
+                display: "inline-block"
+              }}
               data-testid={`${testId}-dropbox`}
             >
               <ul
-                css={menuCss}
+                // css={menuCss}
+                style={{
+                  position: "relative",
+                  display: "inline-block",
+                  listStyleType: "none",
+                  listStylePosition: "outside",
+                  margin: "0",
+                  padding: "0",
+                  whiteSpace: "nowrap",
+                  pointerEvents: "all"
+                }}
                 ref={listRef}
                 data-name="sessions"
                 data-testid={`${testId}-list`}
-                style={
-                  snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
-                }
+                // style={
+                //   snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
+                // }
               >
                 {items?.map((item, index) => {
                   const isActive = item.id === activeItemId;
@@ -229,7 +245,8 @@ class TabMenu extends Component {
                       {(provided, snapshot) => (
                         <li
                           key={item.id}
-                          css={menuItemCss(isActive)}
+                          // css={menuItemCss(isActive)}
+                          className="menuItemCss"
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           {...provided.dragHandleProps}
@@ -274,7 +291,13 @@ class TabMenu extends Component {
                 })}
                 {this.renderShortcuts()}
               </ul>
-              <div css={dropPlaceholderCss}>{provided.placeholder}</div>
+              <div
+                style={{
+                  top: "0",
+                  width: "0",
+                  height: "0"
+                }}
+              >{provided.placeholder}</div>
             </div>
           )}
         </Droppable>

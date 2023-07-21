@@ -26,21 +26,21 @@ import {
   TStringFilterValue,
 } from '../SessionEvents.types';
 
-const markerStyle = css`
-  text-align: center;
-  align-items: center;
-  height: var(--epods--line-height-p);
-  width: var(--epods--line-height-p);
-  padding: 0;
-  display: inline-block;
-  line-height: var(--epods--line-height-p);
-  flex: none;
-  border: 1px solid #eee;
-`;
+// const markerStyle = css`
+//   text-align: center;
+//   align-items: center;
+//   height: var(--epods--line-height-p);
+//   width: var(--epods--line-height-p);
+//   padding: 0;
+//   display: inline-block;
+//   line-height: var(--epods--line-height-p);
+//   flex: none;
+//   border: 1px solid #eee;
+// `;
 
-const filterValueStyle = css`
-  color: var(--epods--color-grey-950);
-`;
+// const filterValueStyle = css`
+//   color: var(--epods--color-grey-950);
+// `;
 
 const capitalise = (value: string) => {
   return value.toLowerCase().replace(/\b\w/g, (matchedValue) => matchedValue.toUpperCase());
@@ -54,10 +54,19 @@ function Marker(props: MarkerProps) {
   const markerColor = colours[props.marker] ?? {};
   return (
     <span
-      css={markerStyle}
+      // css={markerStyle}
       style={{
         backgroundColor: `${markerColor.bgcolor}`,
         color: `${markerColor.color}`,
+        textAlign: "center",
+        alignItems: "center",
+        height: "var(--epods--line-height-p)",
+        width: "var(--epods--line-height-p)",
+        padding: "0",
+        display: "inline-block",
+        lineHeight: "var(--epods--line-height-p)",
+        flex: "none",
+        border: "1px solid #eee"
       }}
     >
       {props.marker.substring(1)}
@@ -206,7 +215,7 @@ const FilterValue = (props: FilterValueProps) => {
     });
 
   return (
-    <span css={filterValueStyle} data-testid="inner-submenu-filter-value">
+    <span style={{color: "var(--epods--color-grey-950)"}} data-testid="inner-submenu-filter-value">
       {parsedFilterEntries?.map((item, index) => {
         return (
           <React.Fragment key={`filter-value-${index}`}>

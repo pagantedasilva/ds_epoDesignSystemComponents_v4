@@ -21,11 +21,11 @@ export const PlaygroundLite = (args: any) => {
 			<SessionTabs
 				// ref={this.setSessionTabsRef}
 				// activateTab={this.activateTab}
-				items={[{id: "1", name: "TEST"}, {id: "2", name: "TSET"}]}
-				itemsLength={0}
+				items={[{id: "1", name: "TEST TAB 1"}, {id: "2", name: "TEST TAB 2"}, {id: "3", name: "TEST TAB 3"}]}
+				itemsLength={2}
 				// createTab={this.createSession}
-				// activeItem={sessionIndex}
-				// activeItemId={sessionId}
+				activeItem={1}
+				activeItemId={"2"}
 				// getShortcutCombination={preferencesStore.getShortcutCombination}
 				// isNewSessionAllowed={this.state.isNewSessionAllowed}
 				// sessionsCount={sessionStore.sessionsCount}

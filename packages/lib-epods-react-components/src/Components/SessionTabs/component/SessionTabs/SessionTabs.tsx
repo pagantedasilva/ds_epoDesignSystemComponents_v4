@@ -2,6 +2,7 @@
 import PropTypes from 'prop-types';
 import React, { Component } from 'react';
 import classes from './SessionTabs.scss';
+import './SessionTabs.scss';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import { clamp } from 'lodash-es';
@@ -321,7 +322,7 @@ class SessionTabs extends Component {
     const stopHandler = state === NAVIGATION_INACTIVE ? null : this.onNavigationStop;
     let retval = null;
     if (state !== NAVIGATION_HIDDEN) {
-      const disabledCls = state === NAVIGATION_INACTIVE ? ' ' + classes.disabled : '';
+      const disabledCls = state === NAVIGATION_INACTIVE ? ' ' + "disabled" : '';
       const cls = `${classes[type]}${disabledCls}`;
       retval = (
         <span
@@ -405,15 +406,15 @@ class SessionTabs extends Component {
     const minWidth = clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
 
     return (
-      <div className={`${classes.root} sessionTabsRoot`} ref={this.rootRef}>
+      <div className={`root sessionTabsRoot`} ref={this.rootRef}>
         <div
           className={classnames({
-            [classes.wrap]: true,
-            [classes.reordering]: isReordering,
+            ["wrap"]: true,
+            ["reordering"]: isReordering,
           })}
           ref={this.wrapRef}
         >
-          <div className={classes.nav}>
+          <div className="nav">
             {
               /* Left navigation button */
               this.sessionsLeftNav()
@@ -421,7 +422,7 @@ class SessionTabs extends Component {
           </div>
 
           <div
-            className={classes.sessionsWrap}
+            className={"sessionsWrap"}
             ref={this.scrollContainerRef}
             style={{ minWidth: `${minWidth}px` }}
           >
@@ -450,14 +451,14 @@ class SessionTabs extends Component {
             />
           </div>
 
-          <div className={classes.nav} ref={this.navRef}>
+          <div className="nav" ref={this.navRef}>
             {
               /* Right navigation button */
               this.sessionsRightNav()
             }
           </div>
 
-          <div className={classes.sessionNew} ref={this.newRef}>
+          <div className="sessionNew" ref={this.newRef}>
             <NewTab
               createTab={createTab}
               getShortcutCombination={getShortcutCombination}
