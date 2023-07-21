@@ -125,10 +125,7 @@ class TabMenuButton extends Component {
 
     return (
       <div
-        className={classNames({
-          [styles.tabName]: true,
-          [styles.edit]: edit,
-        })}
+        className={`tabName ${edit ? "edit": ""}`}
         data-testid={`${testId}-input-container`}
       >
         {edit ? (
@@ -216,10 +213,7 @@ class TabMenuButton extends Component {
               ) : ( */}
                 <Icon
                   icon="more_vert"
-                  className={classNames({
-                    [styles.infoIcon]: true,
-                    [styles.active]: isActive,
-                  })}
+                  className={`infoIcon ${isActive ? "active" : ""}`}
                 />
               {/* )}
             </ContextMenuTrigger> */}

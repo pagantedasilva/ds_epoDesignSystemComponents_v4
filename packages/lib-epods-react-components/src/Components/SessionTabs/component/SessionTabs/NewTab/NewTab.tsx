@@ -8,6 +8,8 @@ import { Link } from '../../../../Link';
 // import { MenuItem } from 'react-contextmenu';
 import { StatefulPopover as Popover } from '../../../../Popover';
 
+// import { useStyletron } from '../../../../../Themes';
+
 // import SessionTemplatesStore from 'modules/SessionTemplates/stores/SessionTemplatesStore';
 import ContextMenuLabel from '../../ContextMenuLabel';
 
@@ -163,6 +165,7 @@ class NewTab extends Component {
   };
 
   render() {
+    // const [css] = useStyletron();
     const { isNewSessionAllowed, getShortcutCombination } = this.props;
     const disabledTitle = "Can't create a session while another is in progress";
     // const templates = SessionTemplatesStore.menuTemplates;
@@ -171,7 +174,7 @@ class NewTab extends Component {
       : disabledTitle;
     const totalLength = 0; //templates.user.length + templates.system.length;
     return (
-      <div 
+      <div
         // css={rootCss} 
         style={{
           position: "relative",

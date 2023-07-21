@@ -408,10 +408,7 @@ class SessionTabs extends Component {
     return (
       <div className={`root sessionTabsRoot`} ref={this.rootRef}>
         <div
-          className={classnames({
-            ["wrap"]: true,
-            ["reordering"]: isReordering,
-          })}
+          className={`wrap ${isReordering ? "reordering" : ""}`}
           ref={this.wrapRef}
         >
           <div className="nav">
