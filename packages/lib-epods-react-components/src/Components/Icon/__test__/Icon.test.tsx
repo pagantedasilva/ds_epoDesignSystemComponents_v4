@@ -25,7 +25,9 @@ describe('Icon component', () => {
 	});
 
 	test('is rendered with alternative text', () => {
-		const IconWithTheme = wrappedWithTheme(<AlternativeText data-testid="epo-icon-alternative" icon="apps" aria-label="Global menu" />);
+		const IconWithTheme = wrappedWithTheme(
+			<AlternativeText data-testid="epo-icon-alternative" icon="apps" aria-label="Global menu" />,
+		);
 		const { getByTestId } = render(<IconWithTheme />);
 		const iconTestId = getByTestId('epo-icon-alternative');
 
@@ -34,7 +36,7 @@ describe('Icon component', () => {
 		expect(iconTestId).toHaveAttribute('title', 'Global menu');
 	});
 
-	xtest('is rendered with tooltip', () => {
+	test('is rendered with tooltip', () => {
 		const IconTooltipWithTheme = wrappedWithTheme(
 			<Tooltip content="Hello :)" placement="bottom">
 				<MIcon role="button" tabIndex={0} icon="warning" data-testid="epo-icon-tooltip"></MIcon>
@@ -45,12 +47,10 @@ describe('Icon component', () => {
 		expect(getByTestId('epo-icon-tooltip')).toBeInTheDocument();
 
 		const element = container.querySelector('span');
-		// .icon-warning
 		if (element) {
 			element.focus();
-			// fireEvent.focus(screen.getByTestId('epo-icon-tooltip').getElementsByClassName('icon-warning')[0]);
 			fireEvent.focus(screen.getByRole('button').getElementsByClassName('icon-warning')[0]);
-			expect(screen.getByText('Hello :)'));
+			expect(screen.getByText('Hello :)')).toBeDefined();
 		}
 	});
 });
