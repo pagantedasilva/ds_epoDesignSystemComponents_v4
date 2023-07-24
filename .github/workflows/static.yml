@@ -1,6 +1,7 @@
 # Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
-
+env:
+  NODE_VERSION: '18'
 on:
   # Runs on pushes targeting the default branch
   push:
@@ -28,6 +29,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: [ self-hosted ]
     steps:
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
       - uses: actions/checkout@v3
         with:
           # fetch the entire repo. Otherwise, "git info" fails
