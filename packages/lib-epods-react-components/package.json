@@ -43,14 +43,8 @@
 		"styletron-react": "6.0.2"
 	},
 	"scripts": {
-		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
+		"build-css": "rollup --config config-files/rollup-css-only.config.js",
 		"build-prod": "rollup --config config-files/rollup.config.js",
-		"build-css-init": "rollup --config config-files/css/rollup.config.js",
-		"build-css-components": "rollup --config config-files/css/rollup.components.config.js",
-		"build-css-base": "rollup --config config-files/css/rollup.base.config.js",
-		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
-		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
-		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
 		"test:single": "jest Accordion --coverage --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
@@ -62,7 +56,6 @@
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
 		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
 		"tsc": "tsc"
 	},
 	"eslintConfig": {

@@ -1,7 +1,7 @@
 # Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: "18"
 on:
   # Runs on pushes targeting the default branch
   push:
@@ -27,7 +27,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: [ self-hosted ]
+    runs-on: [self-hosted]
     steps:
       - name: Setup Node
         uses: actions/setup-node@v3
@@ -49,13 +49,13 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npx lerna clean --yes && npm run lib-react-ui:build-prod && npm run lib-react-ui:build-storybook"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npx lerna clean --yes && npm run lib-react-ui:build-css && npm run lib-react-ui:build-storybook"
           build-tool: ${{env.buildTool}}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v1
         with:
-          # Upload docs 
-          path: './packages/lib-epods-react-components/.out'
+          # Upload docs
+          path: "./packages/lib-epods-react-components/.out"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v1
