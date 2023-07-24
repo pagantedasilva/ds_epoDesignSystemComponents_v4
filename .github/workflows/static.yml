@@ -28,8 +28,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: [ self-hosted ]
     steps:
-      - name: Checkout
+      - uses: actions/checkout@v3
+        with:
+          # fetch the entire repo. Otherwise, "git info" fails
+          fetch-depth: 0
+      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+      - name: Private EPO actions checkout
         uses: actions/checkout@v3
+        with:
+          repository: platform/gh-actions
+          ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+          path: ./.github/epo
       - name: Setup Pages
         uses: ./.github/epo/composite/build
         with:
