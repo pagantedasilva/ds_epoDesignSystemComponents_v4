@@ -43,6 +43,7 @@
 		"styletron-react": "6.0.2"
 	},
 	"scripts": {
+		"build-css": "rollup --config config-files/rollup-css-only.config.js",
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",

@@ -47,13 +47,13 @@ describe('Accordion component', () => {
 	test('should change arrow icon right to arrow down when clicked/expanded', async () => {
 		const { container } = render(<AccordionComponent />);
 		const panels = container.querySelectorAll('div[tabindex="0"]');
-		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]).toBeDefined();
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
 
 		fireEvent.click(screen.getByText('Panel 1'));
 
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
-		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeDefined();
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
 		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
 		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
@@ -64,13 +64,13 @@ describe('Accordion component', () => {
 	test('should change arrow icon down to arrow right when clicked/collapsed', async () => {
 		const { container } = render(<AccordionComponent />);
 		const panels = container.querySelectorAll('div[tabindex="0"]');
-		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]).toBeDefined();
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
 
 		fireEvent.click(screen.getByText('Panel 1')); //expand
 
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
-		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]);
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_down')[0]).toBeDefined();
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'true');
 		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
 		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');
@@ -78,7 +78,7 @@ describe('Accordion component', () => {
 		fireEvent.click(screen.getByText('Panel 1')); //collapse
 
 		expect(screen.getByText('Content 1')).toBeInTheDocument();
-		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]);
+		expect(panels[0].getElementsByClassName('icon-keyboard_arrow_right')[0]).toBeDefined();
 		expect(panels[0]).toHaveAttribute('aria-expanded', 'false');
 		expect(panels[1]).not.toHaveAttribute('aria-expanded', 'true');
 		expect(panels[2]).not.toHaveAttribute('aria-expanded', 'true');

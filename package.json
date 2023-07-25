@@ -22,6 +22,7 @@
 		"lib-ckeditor-component:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-component --stream",
 		"build-ckeditor-component": "npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:editor-files-setup",
 		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:build-css": "lerna run build-css --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook-docs": "lerna run storybook-docs --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",

@@ -76,7 +76,7 @@ type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISharedOwnProps;
 
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
@@ -89,7 +89,7 @@ interface ISmartOwnStateToDummyProps {}
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
+export type IDummyProps = ISharedOwnProps & ISharedExternalProps; // & ISmartOwnStateToDummyProps & IHandlers
 
 // interface IDummyOwnProps = {}
 

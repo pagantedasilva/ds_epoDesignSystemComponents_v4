@@ -13,11 +13,11 @@ interface Props {
 }
 
 const LastEntryAction: React.FC<Props> = ({ entries, actionStatusDetails, customActionComponents }) => {
+	const [css]: any = useStyletron();
+
 	if (entries.length <= 0) {
 		return null;
 	}
-
-	const [css]: any = useStyletron();
 
 	const latestEntry = entries.reduce((a, b) => {
 		return new Date(a.creationTime) > new Date(b.creationTime) ? a : b;

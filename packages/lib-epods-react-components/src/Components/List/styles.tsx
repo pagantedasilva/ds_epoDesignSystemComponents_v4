@@ -37,7 +37,7 @@ export const ListItemStyle = ({
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-secondary)',
 		fontWeight: '100',
 		fontSize:
 			size === 'compact'
