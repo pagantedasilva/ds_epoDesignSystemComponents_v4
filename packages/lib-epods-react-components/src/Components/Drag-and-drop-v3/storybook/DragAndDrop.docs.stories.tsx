@@ -1,4 +1,4 @@
-import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors, useDraggable, CollisionDetection as CollisionDetectionType, UniqueIdentifier, Modifiers} from '@dnd-kit/core';
+import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors, useDraggable, CollisionDetection as CollisionDetectionType, UniqueIdentifier, Modifiers, CancelDrop} from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
 import React, { useState } from 'react';
 import { DragIndicator } from '../../../Icons/DragIndicator';
@@ -8,6 +8,11 @@ import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
 import { Wrapper } from '../components/Wrapper';
 import { GridContainer } from '../components/GridContainer';
 import { Droppable } from '../components/Droppable';
+
+///
+import {rectSortingStrategy} from '@dnd-kit/sortable';
+import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
+import { ConfirmModal } from '../components/ConfirmModal';
 
 export default {
 	title: 'Experimental/DragAndDropV3',
@@ -57,11 +62,15 @@ function DraggableItemNew({handle, id}: any) {
 			opacity: isDragging ? 0 : undefined,
 			}}
 			children={
-				<div>Children</div>
+				<DraggableChildren />
 			}
 		/>
 	);
-  }
+}
+
+const DraggableChildren = () => {
+	return <div>This is a children element</div>
+}
 
 function DroppableStory({
 	containers = ['A'],
@@ -206,3 +215,91 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 		</DndContext>
 	);
 };
+
+///
+
+export const BasicSetup = () => <MultipleContainers />;
+
+export const DragHandle = () => <MultipleContainers handle />;
+
+export const ManyItems = () => (
+  <MultipleContainers
+    containerStyle={{
+      maxHeight: '80vh',
+    }}
+    itemCount={15}
+    scrollable
+  />
+);
+
+export const Vertical = () => <MultipleContainers itemCount={5} vertical />;
+
+export const TrashableItems = ({confirmDrop}: {confirmDrop: boolean}) => {
+  const [activeId, setActiveId] = React.useState<UniqueIdentifier | null>(null);
+  const resolveRef = React.useRef<(value: boolean) => void>();
+
+  const cancelDrop: CancelDrop = async ({active, over}) => {
+    if (over?.id !== TRASH_ID) {
+      return true;
+    }
+
+    setActiveId(active.id);
+
+    const confirmed = await new Promise<boolean>((resolve) => {
+      resolveRef.current = resolve;
+    });
+
+    setActiveId(null);
+
+    return confirmed === false;
+  };
+
+  return (
+    <>
+      <MultipleContainers
+        cancelDrop={confirmDrop ? cancelDrop : undefined}
+        trashable
+      />
+      {activeId && (
+        <ConfirmModal
+          onConfirm={() => resolveRef.current?.(true)}
+          onDeny={() => resolveRef.current?.(false)}
+        >
+          Are you sure you want to delete "{activeId}"?
+        </ConfirmModal>
+      )}
+    </>
+  );
+};
+
+TrashableItems.argTypes = {
+  confirmDrop: {
+    name: 'Request user confirmation before deletion',
+    defaultValue: false,
+    control: {type: 'boolean'},
+  },
+};
+
+export const Grid = () => (
+  <MultipleContainers
+    columns={2}
+    strategy={rectSortingStrategy}
+    wrapperStyle={() => ({
+      width: 150,
+      height: 150,
+    })}
+  />
+);
+
+export const VerticalGrid = () => (
+  <MultipleContainers
+    columns={2}
+    itemCount={5}
+    strategy={rectSortingStrategy}
+    wrapperStyle={() => ({
+      width: 150,
+      height: 150,
+    })}
+    vertical
+  />
+);
