@@ -53,14 +53,14 @@ export const Example = () => {
 
 	const styles = `
 	.frozen-column-right {
-		width: 150px;
-		position: sticky;
-		right: 0px; 
+		width: 150px !important;
+		position: sticky !important;
+		right: 0px !important;
 		background: var(--epods--color-bg);
 		box-shadow: 0 -1px 0 0 var(--epods--color-border-light), 1px 0 0 0 var(--epods--color-border-light) inset
 	}
 	th.frozen-column-right {
-		right: 8px; 
+		right: 8px !important; 
 		background: var(--epods--color-bg-heading);
 		box-shadow: 0 -1px 0 0 var(--epods--color-border-light) inset;
 		top: 1px;
