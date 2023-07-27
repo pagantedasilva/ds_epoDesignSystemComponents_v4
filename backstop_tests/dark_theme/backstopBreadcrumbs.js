@@ -45,7 +45,18 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-breadcrumbs--playground-lite&args=collapsePopover:false&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with collapsePopover visible',
 			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=&viewMode=story',
+			clickSelector: 'i.icon-more_horiz',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

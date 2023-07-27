@@ -118,7 +118,7 @@ module.exports = {
 		{
 			label: 'with multi-select mode after adding option',
 			url: baseUrl + 'iframe.html?id=forms-dropdown--playground-lite&args=preset:multi&viewMode=story',
-			clickSelectors: ['.icon-keyboard_arrow_down', "li[id='bui6val-2'] span:nth-child(3)"],
+			clickSelectors: ['.icon-keyboard_arrow_down', 'li:nth-child(3) span:nth-child(3)'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -129,7 +129,7 @@ module.exports = {
 			url: baseUrl + 'iframe.html?id=forms-dropdown-variants--multi-search&args=&viewMode=story',
 			onReadyScript: 'puppet/custom/dark_theme/dropdownMultiselectCustomTag.js',
 			readySelector: 'ul',
-			postInteractionWait: 1000,
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

@@ -95,7 +95,7 @@ module.exports = {
 		{
 			label: 'with phantom tertiary mode on hover',
 			url: baseUrl + 'iframe.html?id=basics-button--playground-lite&args=theme:tertiary-phantom&viewMode=story',
-			hoverSelector: 'button',
+			hoverSelector: ['div#root button:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -112,7 +112,7 @@ module.exports = {
 		{
 			label: 'with phantom toggle mode on hover',
 			url: baseUrl + 'iframe.html?id=basics-button--playground-lite&args=theme:toggle-phantom&viewMode=story',
-			hoverSelector: 'button',
+			hoverSelector: ['div#root button:first-child'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

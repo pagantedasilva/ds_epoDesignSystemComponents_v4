@@ -82,7 +82,7 @@ module.exports = {
 		{
 			label: 'after clearing date',
 			url: baseUrl + 'iframe.html?id=forms-datepicker--playground-lite&args=clearable:true&viewMode=story',
-			clickSelectors: ['i[title="Clear value"]'],
+			clickSelectors: ['i.icon-close'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 1,

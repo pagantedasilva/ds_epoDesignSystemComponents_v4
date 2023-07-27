@@ -59,6 +59,14 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'as notification',
+			url: baseUrl + 'iframe.html?id=information-badge--playground&args=isNotification:true&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/badge_test/bitmaps_reference',

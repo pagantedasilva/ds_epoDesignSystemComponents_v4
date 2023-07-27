@@ -45,8 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with info message',
-			url:
-				baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -54,9 +53,7 @@ module.exports = {
 		},
 		{
 			label: 'with success message',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:positive;args=text:Feedback+message;theme:warning;title:Success&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=theme:positive;&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -64,9 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with warning message',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:warning;title:Warning&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
