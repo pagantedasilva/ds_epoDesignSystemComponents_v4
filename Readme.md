@@ -108,3 +108,43 @@ To learn React, check out the [React documentation](https://reactjs.org/).
 Max's notes:
 
 yarn config set network-timeout 600000 -g
+
+
+
+
+---
+
+
+## Setup VDI
+1. Download VSCode + git core (W:/EPM/Software)
+    - Download VSCode from here, https://code.visualstudio.com
+    - Install WSL in VSCode
+    - Install git credentials core https://gitforwindows.org/
+    - Search after git-credential-manager-core.exe (you need it later) and save the path [C:\Users\<USERNAME>\AppData\Local\GitHubDesktop\app-3.2.6\resources\app\git\mingw64\bin\git-credential-manager-core.exe]
+
+2. Setup wsl 
+    - If problems, go to: Enable WSL using the Turn Windows features on or off
+    - Open Terminal: wsl --install -d Ubuntu-22.04
+
+3. Setup git
+    - On WSL run sudo apt-get install git
+    - Then run:
+        - git config --global user.name "User Name"
+        - git config --global user.email "user-email@domain"
+        - git config --global credential.helper "/mnt/c/Users\<USERNAME>\AppData\Local\GitHubDesktop\app-3.2.6\resources\app\git\mingw64\bin\git-credential-manager-core.exe"
+
+4. Setup Node (https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl?source=recommendations#install-nvm-nodejs-and-npm)
+    - sudo apt-get install curl
+    - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+    - ("To verify installation, enter: command -v nvm ...this should return 'nvm', if you receive 'command not found' or no response at all, close your current terminal, reopen it, and try again.")
+    - nvm ls
+    - Install the current stable LTS release of Node.js (recommended for production applications): nvm install --lts OR nvm install 18.16.1
+
+5. Clone DS and start it
+    - git clone https://git.epo.org/web/ds_epoDesignSystemComponents.git
+
+6. Deploy Storybook
+    - npm run install-all
+    - npm run lib-react-ui:build-prod
+    - npm run lib-react-ui:storybook
+    - if Storybook doesn't show styles correctly, go to lib-epods-react-components > node_modules and remove/delete styletron dependecies
