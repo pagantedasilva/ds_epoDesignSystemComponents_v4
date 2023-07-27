@@ -20,7 +20,8 @@ The following guide will help developer to setup the keyboard shortcut library f
     An additional step is required for using keyboard shortcuts definitions:
 
     ```js
-    import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';```
+    import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
+    ```
 
  - The next step is not define the list of keyboards that you want to use in the application:
 
@@ -99,9 +100,6 @@ The following guide will help developer to setup the keyboard shortcut library f
     const onKeyDown = React.useCallback((event) => {
         if (event.altKey && event.key === 's') {
         trigger && trigger();
-        }
-        if (event.altKey && event.key === 'e') {
-        triggerEqualiseViewers && triggerEqualiseViewers();
         }
     }, []);
     ```
