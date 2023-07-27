@@ -41,13 +41,6 @@ import {Container, ContainerProps} from '../Container';
 
 const defaultInitializer = (index: number) => index;
 
-function createRange<T = number>(
-    length: number,
-    initializer: (index: number) => any = defaultInitializer
-  ): T[] {
-    return [...new Array(length)].map((_, index) => initializer(index));
-  }
-
 export default {
   title: 'Presets/Sortable/Multiple Containers',
 };
@@ -143,6 +136,7 @@ interface Props {
   wrapperStyle?(args: {index: number}): React.CSSProperties;
   itemCount?: number;
   items?: Items;
+  setItems?: any;
   handle?: boolean;
   renderItem?: any;
   strategy?: SortingStrategy;
@@ -163,7 +157,8 @@ export function MultipleContainers({
   cancelDrop,
   columns,
   handle = false,
-  items: initialItems,
+  items,
+  setItems,
   containerStyle,
   coordinateGetter = multipleContainersCoordinateGetter,
   getItemStyles = () => ({}),
@@ -176,15 +171,7 @@ export function MultipleContainers({
   vertical = false,
   scrollable,
 }: Props) {
-  const [items, setItems] = useState<Items>(
-    () =>
-      initialItems ?? {
-        A: createRange(itemCount, (index) => `A${index + 1}`),
-        B: createRange(itemCount, (index) => `B${index + 1}`),
-        C: createRange(itemCount, (index) => `C${index + 1}`),
-        D: createRange(itemCount, (index) => `D${index + 1}`),
-      }
-  );
+
   const [containers, setContainers] = useState(
     Object.keys(items) as UniqueIdentifier[]
   );
@@ -545,7 +532,6 @@ export function MultipleContainers({
           isDragging: true,
           isDragOverlay: true,
         })}
-        color={getColor(id)}
         wrapperStyle={wrapperStyle({index: 0})}
         renderItem={renderItem}
         dragOverlay
@@ -578,7 +564,6 @@ export function MultipleContainers({
               isSorting: false,
               isDragOverlay: false,
             })}
-            color={getColor(item)}
             wrapperStyle={wrapperStyle({index})}
             renderItem={renderItem}
           />
@@ -611,21 +596,6 @@ export function MultipleContainers({
 
     return String.fromCharCode(lastContainerId.charCodeAt(0) + 1);
   }
-}
-
-function getColor(id: UniqueIdentifier) {
-  switch (String(id)[0]) {
-    case 'A':
-      return '#7193f1';
-    case 'B':
-      return '#ffda6c';
-    case 'C':
-      return '#00bcd4';
-    case 'D':
-      return '#ef769f';
-  }
-
-  return undefined;
 }
 
 function Trash({id}: {id: UniqueIdentifier}) {
@@ -713,7 +683,6 @@ function SortableItem({
         overIndex: over ? getIndex(over.id) : overIndex,
         containerId,
       })}
-      color={getColor(id)}
       transition={transition}
       transform={transform}
       fadeIn={mountedWhileDragging}
@@ -723,6 +692,7 @@ function SortableItem({
   );
 }
 
+// TODO: Check its purpouse
 function useMountStatus() {
   const [isMounted, setIsMounted] = useState(false);
 

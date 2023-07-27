@@ -217,6 +217,44 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 };
 
 ///
+export const Vertical = () => {
+	const [items, setItems ] = useState({
+		"A": [
+			"A1",
+			"A2",
+			"A3",
+			"A4",
+			"A5"
+		],
+		"B": [
+			"B1",
+			"B2",
+			"B3",
+			"B4",
+			"B5"
+		],
+		"C": [
+			"C1",
+			"C2",
+			"C3",
+			"C4",
+			"C5"
+		],
+		"D": [
+			"D1",
+			"D2",
+			"D3",
+			"D4",
+			"D5"
+		]
+	});
+
+	console.log(items)
+	// TODO: Check why items are not removed properly
+
+	return <MultipleContainers items={items} setItems={setItems} vertical />
+};
+
 
 export const BasicSetup = () => <MultipleContainers />;
 
@@ -231,8 +269,6 @@ export const ManyItems = () => (
     scrollable
   />
 );
-
-export const Vertical = () => <MultipleContainers itemCount={5} vertical />;
 
 export const TrashableItems = ({confirmDrop}: {confirmDrop: boolean}) => {
   const [activeId, setActiveId] = React.useState<UniqueIdentifier | null>(null);
