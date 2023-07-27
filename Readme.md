@@ -148,3 +148,9 @@ yarn config set network-timeout 600000 -g
     - npm run lib-react-ui:build-prod
     - npm run lib-react-ui:storybook
     - if Storybook doesn't show styles correctly, go to lib-epods-react-components > node_modules and remove/delete styletron dependecies
+
+7. Reset WSL user password
+    - Open cmd.exe
+    - Type wsl -u root
+    - Type passwd username and change the password
+    - Type exit
