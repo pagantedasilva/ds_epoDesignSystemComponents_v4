@@ -1,8 +1,9 @@
 import React from 'react';
 import { MIcon } from 'src/Components/Icon';
+import { useStyletron } from 'styletron-react';
 
 interface ContextMenuLabelProps extends React.HTMLProps<HTMLLabelElement> {
-    icon: string;
+	icon: string;
 }
 
 /**
@@ -10,20 +11,21 @@ interface ContextMenuLabelProps extends React.HTMLProps<HTMLLabelElement> {
  * Should be removed when migrate to the Contextmenu-next
  */
 const ContextMenuLabel = (props: ContextMenuLabelProps) => {
-    const { children, icon } = props;
+	const [css] = useStyletron()
+	const { children, icon } = props;
 	return (
-		<div style={{ display: 'flex' }}>
-			<div style={{ flexShrink: 0, marginRight: 'var(--epods--space-inset-s)' }}>
+		<div className={css({ display: 'flex' })}>
+			<div className={css({ flexShrink: 0, marginRight: 'var(--epods--space-inset-s)' })}>
 				{icon && <MIcon icon={icon} />}
 			</div>
 			<div
-				style={{
+				className={css({
 					flex: '1 1 auto',
 					whiteSpace: 'nowrap',
 					overflow: 'hidden',
 					textOverflow: 'ellipsis',
 					paddingRight: '1.6rem',
-				}}
+				})}
 			>
 				{children}
 			</div>

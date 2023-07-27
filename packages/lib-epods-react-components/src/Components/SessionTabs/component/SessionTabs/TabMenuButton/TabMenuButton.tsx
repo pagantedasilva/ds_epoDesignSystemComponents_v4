@@ -12,7 +12,7 @@ import RemoveSession from '../RemoveSession/RemoveSession';
 import SessionEvents from '../SessionEvents';
 
 import styles from './TabMenuButton.scss';
-import { Input, Icon } from '../../../../../Components';
+import { Input, Icon, DropdownButton } from '../../../../../Components';
 
 export interface EventsStoreContextProps {
   smsEventsStore: any;
@@ -125,7 +125,7 @@ class TabMenuButton extends Component {
 
     return (
       <div
-        className={`tabName ${edit ? "edit": ""}`}
+        className={`tabName ${edit ? "edit" : ""}`}
         data-testid={`${testId}-input-container`}
       >
         {edit ? (
@@ -211,11 +211,26 @@ class TabMenuButton extends Component {
               {edit ? (
                 <span />
               ) : ( */}
-                <Icon
+            {/*  <Icon
                   icon="more_vert"
                   className={`infoIcon ${isActive ? "active" : ""}`}
+                /> */}
+            {edit ? (
+              <span />
+            ) : (
+              <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
+                <DropdownButton
+                  icon="more_vert"
+                  aria-label="tab options"
+                  iconChevron={false}
+                  theme="minimal"
+                  size="compact"
+                  onItemSelect={(item: any) => console.log('selected item', item)}
+                  items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
                 />
-              {/* )}
+              </div>
+            )}
+            {/* )}
             </ContextMenuTrigger> */}
 
             {/* <ContextMenu

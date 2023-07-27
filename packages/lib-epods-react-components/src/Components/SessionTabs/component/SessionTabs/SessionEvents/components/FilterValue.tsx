@@ -25,6 +25,8 @@ import {
   TSizeFilterValue,
   TStringFilterValue,
 } from '../SessionEvents.types';
+import { useStyletron } from 'styletron-react';
+
 
 // const markerStyle = css`
 //   text-align: center;
@@ -49,13 +51,15 @@ const capitalise = (value: string) => {
 interface MarkerProps {
   marker: string;
 }
+
 function Marker(props: MarkerProps) {
   const colours = sessionMarkerColours() ?? {};
   const markerColor = colours[props.marker] ?? {};
+  const [css] = useStyletron();
   return (
     <span
       // css={markerStyle}
-      style={{
+      className={css({
         backgroundColor: `${markerColor.bgcolor}`,
         color: `${markerColor.color}`,
         textAlign: "center",
@@ -67,7 +71,7 @@ function Marker(props: MarkerProps) {
         lineHeight: "var(--epods--line-height-p)",
         flex: "none",
         border: "1px solid #eee"
-      }}
+      })}
     >
       {props.marker.substring(1)}
     </span>

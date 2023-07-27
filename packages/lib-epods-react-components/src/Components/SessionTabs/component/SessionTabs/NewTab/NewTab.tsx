@@ -8,7 +8,7 @@ import { Link } from '../../../../Link';
 // import { MenuItem } from 'react-contextmenu';
 import { StatefulPopover as Popover } from '../../../../Popover';
 
-// import { useStyletron } from '../../../../../Themes';
+import { useStyletron } from '../../../../../Themes';
 
 // import SessionTemplatesStore from 'modules/SessionTemplates/stores/SessionTemplatesStore';
 import ContextMenuLabel from '../../ContextMenuLabel';
@@ -149,40 +149,18 @@ const testIdPrefix = 'session-list-template';
 
 const linkTestId = 'add-new-session';
 
-@observer
-class NewTab extends Component {
-  handleCreateSession = (template) => {
-    const { createTab, isNewSessionAllowed } = this.props;
-    if (isNewSessionAllowed) {
-      createTab(template);
-    }
-  };
-
-  handleChangeDefaultSessionType = (template) => {
-    this.props.changeDefaultSessionTemplate(template.id).then(() => {
-      this.handleCreateSession(template);
-    });
-  };
-
-  render() {
-    // const [css] = useStyletron();
-    const { isNewSessionAllowed, getShortcutCombination } = this.props;
-    const disabledTitle = "Can't create a session while another is in progress";
-    // const templates = SessionTemplatesStore.menuTemplates;
-    const titleCreate = isNewSessionAllowed
-      ? `Add new session (${getShortcutCombination('CREATE_SESSION')}) from template`
-      : disabledTitle;
-    const totalLength = 0; //templates.user.length + templates.system.length;
-    return (
+const NewTabRender = (totalLength = 0, titleCreate = "") => {
+  const [css] = useStyletron();
+  return (
       <div
         // css={rootCss} 
-        style={{
+        className={css({
           position: "relative",
           top: "6px",
           marginLeft: "var(--epods--space-inset-l)",
           marginRight: "var(--epods--space-inset-l)",
           userSelect: "none"
-        }}
+        })}
         data-testid={`${linkTestId}-link-container`}
       >
         <div>
@@ -211,6 +189,36 @@ class NewTab extends Component {
           </Popover>
         </div>
       </div>
+    );
+}
+
+@observer
+class NewTab extends Component {
+  handleCreateSession = (template) => {
+    const { createTab, isNewSessionAllowed } = this.props;
+    if (isNewSessionAllowed) {
+      createTab(template);
+    }
+  };
+
+  handleChangeDefaultSessionType = (template) => {
+    this.props.changeDefaultSessionTemplate(template.id).then(() => {
+      this.handleCreateSession(template);
+    });
+  };
+
+  // const [css] = useStyletron();
+
+  render() {
+    const { isNewSessionAllowed, getShortcutCombination } = this.props;
+    const disabledTitle = "Can't create a session while another is in progress";
+    // const templates = SessionTemplatesStore.menuTemplates;
+    const titleCreate = isNewSessionAllowed
+      ? `Add new session (${getShortcutCombination('CREATE_SESSION')}) from template`
+      : disabledTitle;
+    const totalLength = 0; //templates.user.length + templates.system.length;
+    return (
+      <NewTabRender totalLength={totalLength} titleCreate={titleCreate} />
     );
   }
 }
