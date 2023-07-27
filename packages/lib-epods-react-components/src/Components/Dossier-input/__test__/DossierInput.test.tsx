@@ -22,7 +22,7 @@ const searchResults: DossierOption[] = [
 
 const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
 
-describe.only('Dossier-input component', () => {
+describe('Dossier-input component', () => {
 	const DossierInputWithThemeDefault = wrappedWithTheme(
 		<DossierInput
 			searchResult={searchResults}
