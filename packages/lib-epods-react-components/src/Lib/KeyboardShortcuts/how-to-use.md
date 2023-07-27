@@ -27,23 +27,23 @@ The following guide will help developer to setup the keyboard shortcut library f
 
     ```js
     const KEYBOARD_SHORTCUTS: KeyboardShortcutDefinition[] = [
-    {
-        id: 'TOGGLE_USERS_LIST',
-        name: 'Show/Hide user lists',
-        initialKeys: 'alt+u',
-        triggersInInputs: true,
-    },
-    {
-        id: 'SELECT_ALL_DOCUMENTS',
-        name: 'Select/all documents',
-        initialKeys: 'ctrl+a',
-    },
-    {
-        id: 'TOGGLE_EQUALISE_VIEWERS',
-        name: 'Equalise preview or documents',
-        initialKeys: 'alt+e',
-        triggersInInputs: true,
-    },
+        {
+            id: 'TOGGLE_USERS_LIST',
+            name: 'Show/Hide user lists',
+            initialKeys: 'alt+u',
+            triggersInInputs: true,
+        },
+        {
+            id: 'SELECT_ALL_DOCUMENTS',
+            name: 'Select/all documents',
+            initialKeys: 'ctrl+a',
+        },
+        {
+            id: 'TOGGLE_EQUALISE_VIEWERS',
+            name: 'Equalise preview or documents',
+            initialKeys: 'alt+e',
+            triggersInInputs: true,
+        },
     ];
     ```
 
@@ -99,7 +99,7 @@ The following guide will help developer to setup the keyboard shortcut library f
     ```js
     const onKeyDown = React.useCallback((event) => {
         if (event.altKey && event.key === 's') {
-        trigger && trigger();
+            trigger && trigger();
         }
     }, []);
     ```
