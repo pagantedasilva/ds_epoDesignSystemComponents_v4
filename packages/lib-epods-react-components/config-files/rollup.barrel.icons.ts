@@ -1075,6 +1075,7 @@ export const iconsBarrel = {input: [
     'src/Icons/CommentAccount/index.tsx',
     'src/Icons/Comment/index.tsx',
     'src/Icons/Combi/index.tsx',
+    'src/Icons/CombiEnhanced/index.tsx',
     'src/Icons/Colorize/index.tsx',
     'src/Icons/ColorLens/index.tsx',
     'src/Icons/CollectionsBookmarkOutline/index.tsx',
