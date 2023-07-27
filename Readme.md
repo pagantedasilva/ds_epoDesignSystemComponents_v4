@@ -154,3 +154,7 @@ yarn config set network-timeout 600000 -g
     - Type wsl -u root
     - Type passwd username and change the password
     - Type exit
+
+8. Create a personal access toket for Github
+    - https://git.epo.org/platform/docs/blob/master/gh-migration/individuals.md
+    
