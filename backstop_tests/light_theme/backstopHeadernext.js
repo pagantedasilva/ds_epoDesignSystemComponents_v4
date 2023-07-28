@@ -76,7 +76,7 @@ module.exports = {
 		{
 			label: 'v2 All when clicked on keyboard shortcuts',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
-			clickSelector: ['#bui5__anchor'],
+			clickSelector: ['i.icon-keyboard'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -85,7 +85,7 @@ module.exports = {
 		{
 			label: 'v2 All when clicked on help then global navigation',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
-			clickSelectors: ['#bui6__anchor', '#bui7__anchor'],
+			clickSelectors: ['i.icon-help', 'i.icon-apps'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -118,7 +118,7 @@ module.exports = {
 		{
 			label: 'v2 KS with hover on luminosity',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=&viewMode=story',
-			hoverSelector: ['#bui2__anchor'],
+			hoverSelector: ['i.icon-wb_sunny'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

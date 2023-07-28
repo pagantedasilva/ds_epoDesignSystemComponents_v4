@@ -94,7 +94,10 @@ module.exports = {
 		},
 		{
 			label: 'with manage button',
-			url: baseUrl + 'iframe.html?id=navigation-tabs-variants-tabs-tab--tabs-tab&args=&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-tabs-behaviours-manage-selected--manage-selected&args=&viewMode=story',
+			clickSelectors: ['button:nth-child(2)'],
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -104,6 +107,7 @@ module.exports = {
 		{
 			label: 'tabs tab',
 			url: baseUrl + 'iframe.html?id=navigation-tabs-variants-tabs-tab--tabs-tab&args=&viewMode=story',
+			clickSelectors: ['button:nth-child(2)'],
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
