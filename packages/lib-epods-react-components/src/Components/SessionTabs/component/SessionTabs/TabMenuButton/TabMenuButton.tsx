@@ -1,18 +1,10 @@
 // @ts-nocheck
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames/bind';
 import { observer } from 'mobx-react';
-
-// import { ContextMenu, ContextMenuTrigger, MenuItem } from 'react-contextmenu';
-// import ContextMenuLabel from '../../ContextMenuLabel';
-
 import SessionTab from '../SessionTab/SessionTab';
-import RemoveSession from '../RemoveSession/RemoveSession';
-import SessionEvents from '../SessionEvents';
-
 import styles from './TabMenuButton.scss';
-import { Input, Icon, DropdownButton } from '../../../../../Components';
+import { Input, DropdownButton } from '../../../../../Components';
 
 export interface EventsStoreContextProps {
   smsEventsStore: any;
@@ -28,7 +20,6 @@ const EventsStoreContext = React.createContext<EventsStoreContextProps>({
 
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
-const contextMenuStyleOverrides = { maxWidth: '30rem' };
 
 @observer
 class TabMenuButton extends Component {
@@ -198,101 +189,22 @@ class TabMenuButton extends Component {
       >
         {this._renderInput()}
 
-        {
-          <>
-            {/* <ContextMenuTrigger
-              id={contextMenuId}
-              holdToDisplay={0}
-              attributes={{
-                onMouseDown: (e) => {
-                  e.clientX = this.tabRef.current.getBoundingClientRect().right - 18;
-                  e.clientY = 42;
-                },
-              }}
-            >
-              {edit ? (
-                <span />
-              ) : ( */}
-            {/*  <Icon
-                  icon="more_vert"
-                  className={`infoIcon ${isActive ? "active" : ""}`}
-                /> */}
-            {edit ? (
-              <span />
-            ) : (
-              <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
-                <DropdownButton
-                  icon="more_vert"
-                  aria-label="tab options"
-                  iconChevron={false}
-                  theme="minimal"
-                  size="compact"
-                  onItemSelect={(item: any) => onDropdownAction(item, id)}
-                  items={dropdownOptions}
-                />
-              </div>
-            )}
-            {/* )}
-            </ContextMenuTrigger> */}
-
-            {/* <ContextMenu
-              id={contextMenuId}
-              onShow={this.handleMenuIsShown}
-              onHide={this.handleMenuIsHidden}
-              className={testId}
-              style={contextMenuStyleOverrides}
-            >
-              <SessionEvents
-                events={this.context.legacyUcsEventsStore.sessionSearchEvents}
-                id={id}
-                loaded={loaded}
-                navigateToDejavuFamily={navigateToDejavuFamily}
-                alignRight={alignRight}
-                isActive={isActive}
-              />
-              {!!onRunATopUp && (
-                <MenuItem
-                  onClick={() => onRunATopUp({ isRunFromSession: true })}
-                  attributes={{ 'data-testid': `${testId}-item-run-top-up` }}
-                >
-                  <ContextMenuLabel>Run ATopUp</ContextMenuLabel>
-                </MenuItem>
-              )}
-
-              {!!onRunATopUp && (
-                <MenuItem
-                  disabled={!onEditATopUpSearchDate}
-                  onClick={() => onEditATopUpSearchDate()}
-                  attributes={{ 'data-testid': `${testId}-item-edit-top-up` }}
-                >
-                  <ContextMenuLabel>Search Date [{aTopUpSearchDate || 'Not Set'}]</ContextMenuLabel>
-                </MenuItem>
-              )}
-
-              <MenuItem divider={true} />
-              <MenuItem
-                onClick={this.handleCloneActiveSession}
-                attributes={{ 'data-testid': `${testId}-item-clone` }}
-              >
-                <ContextMenuLabel icon="content_copy">
-                  <span>Clone</span>
-                </ContextMenuLabel>
-              </MenuItem>
-              <MenuItem
-                onClick={this.handleEdit}
-                attributes={{ 'data-testid': `${testId}-item-rename` }}
-              >
-                <ContextMenuLabel icon="mode_edit">
-                  <span>Rename</span>
-                </ContextMenuLabel>
-              </MenuItem>
-              <RemoveSession
-                removeActiveSession={this.handleRemoveActiveSession}
-                sessionsCount={sessionsCount}
-              />
-            </ContextMenu> */}
-          </>
-        }
+        {edit ? (
+          <span />
+        ) : (
+          <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
+            <DropdownButton
+              icon="more_vert"
+              aria-label="tab options"
+              iconChevron={false}
+              theme="minimal"
+              size="compact"
+              ignoreBoundary={true}
+              onItemSelect={(item: any) => onDropdownAction(item, id)}
+              items={dropdownOptions}
+            />
+          </div>
+        )}
       </SessionTab>
     );
   }

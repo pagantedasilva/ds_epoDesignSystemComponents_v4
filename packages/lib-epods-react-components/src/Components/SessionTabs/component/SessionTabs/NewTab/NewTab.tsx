@@ -1,5 +1,4 @@
 // @ts-nocheck
-import { css, jsx } from '@emotion/react';
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
@@ -21,52 +20,52 @@ import ContextMenuLabel from '../../ContextMenuLabel';
 //   user-select: none;
 // `;
 
-const linkCss = css`
-  font-family: inherit;
-  font-size: var(--epods--font-size-p);
-  &:hover {
-    color: var(--epods--color-blue-800);
-  }
-`;
+// const linkCss = css`
+//   font-family: inherit;
+//   font-size: var(--epods--font-size-p);
+//   &:hover {
+//     color: var(--epods--color-blue-800);
+//   }
+// `;
 
-const dividerCss = css`
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+// const dividerCss = css`
+//   width: 100%;
+//   border: 0;
+//   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
 
-  &:hover {
-    cursor: unset;
-  }
-`;
+//   &:hover {
+//     cursor: unset;
+//   }
+// `;
 
-const hiddenDividerCss = css`
-  ${dividerCss};
-  border: 0;
-`;
+// const hiddenDividerCss = css`
+//   ${dividerCss};
+//   border: 0;
+// `;
 
-const tabContentCss = css`
-  .header + .react-contextmenu-item {
-    font-size: var(--epods--font-size-h5);
-    font-weight: bold;
-    background-color: transparent !important;
-    margin-top: 0;
+// const tabContentCss = css`
+//   .header + .react-contextmenu-item {
+//     font-size: var(--epods--font-size-h5);
+//     font-weight: bold;
+//     background-color: transparent !important;
+//     margin-top: 0;
 
-    &:hover {
-      border-color: transparent;
-    }
-  }
+//     &:hover {
+//       border-color: transparent;
+//     }
+//   }
 
-  .react-contextmenu-item {
-    background: transparent;
-    border: 1px solid transparent;
-    font-size: var(--epods--font-size-p);
-    margin-top: 0.5rem;
-    &:hover {
-      border-color: var(--epods--color-grey-950);
-      border-radius: 3px;
-    }
-  }
-`;
+//   .react-contextmenu-item {
+//     background: transparent;
+//     border: 1px solid transparent;
+//     font-size: var(--epods--font-size-p);
+//     margin-top: 0.5rem;
+//     &:hover {
+//       border-color: var(--epods--color-grey-950);
+//       border-radius: 3px;
+//     }
+//   }
+// `;
 
 const popoverCss = {
   zIndex: 100,
@@ -184,7 +183,11 @@ const NewTabRender = (props: any) => {
             overrides={popoverOverrides(totalLength)}
             data-testid={`${linkTestId}-popover`}
           > */}
-            <Link title={props.titleCreate} css={linkCss} data-testid={`${linkTestId}-link`}>
+            <Link 
+              title={props.titleCreate} 
+              // css={linkCss} 
+              data-testid={`${linkTestId}-link`}
+            >
               <span onClick={() => { props.handleCreateSession() }}>+ New session</span>
             </Link>
           {/* </Popover> */}

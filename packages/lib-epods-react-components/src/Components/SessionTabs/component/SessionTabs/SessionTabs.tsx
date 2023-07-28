@@ -6,7 +6,7 @@ import './SessionTabs.scss';
 import { observer } from 'mobx-react';
 import classnames from 'classnames';
 import { clamp } from 'lodash-es';
-import Icon from '../../../../Components/Icon';
+import { Icon } from '../../../../Components';
 import TabMenu from './TabMenu/TabMenu';
 import NewTab from './NewTab/NewTab';
 

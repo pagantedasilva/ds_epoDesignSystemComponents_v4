@@ -1,19 +1,18 @@
 // @ts-nocheck
-import { css, jsx } from '@emotion/react';
 import React, { useEffect, useState } from 'react';
 import './SessionTab.scss';
 
-const activeTabCss = css`
-  background-color: var(--epods--color-bluegrey-50);
-  border-top: 3px solid var(--epods--color-blue-a-100);
-`;
+// const activeTabCss = css`
+//   background-color: var(--epods--color-bluegrey-50);
+//   border-top: 3px solid var(--epods--color-blue-a-100);
+// `;
 
-// make menu invisible
-const closedTabCss = css`
-  > .react-contextmenu {
-    opacity: 0 !important;
-  }
-`;
+// // make menu invisible
+// const closedTabCss = css`
+//   > .react-contextmenu {
+//     opacity: 0 !important;
+//   }
+// `;
 
 interface SessionTabProps {
   isActive: boolean;
@@ -53,9 +52,9 @@ const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref
     }
   });
 
-  const widthCss = css`
-    ${edit && data.widthCss === WIDTH_AUTO_CSS ? `width: ${data.width}px` : data.widthCss}
-  `;
+  // const widthCss = css`
+  //   ${edit && data.widthCss === WIDTH_AUTO_CSS ? `width: ${data.width}px` : data.widthCss}
+  // `;
   return (
     <div
       onClick={onClick}

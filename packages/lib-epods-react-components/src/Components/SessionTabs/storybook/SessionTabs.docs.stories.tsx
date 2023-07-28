@@ -79,20 +79,20 @@ export const PlaygroundLite = (args: any) => {
 				// removeActiveSession={this.removeActiveSession}					// Remove tab
 				// cloneActiveSession={this.cloneActiveSession}						// Clone tab
 				// sessionTemplatesList={sessionStore.sessionTemplatesList}			// List of template tabs
-				// changeDefaultSessionTemplate={sessionStore.setDefaultTemplate}	// ¿?
-				// navigateToDejavuFamily={this.navigateToDejavuFamily}				// ¿?
-				// activeSessionId={applicationStore.activeSessionId}				// ¿?
-				// onRunATopUp={applicationStore.drawersStore.runATopUp}			// ¿?
-				// onEditATopUpSearchDate={											// ¿?
+				// changeDefaultSessionTemplate={sessionStore.setDefaultTemplate}	
+				// navigateToDejavuFamily={this.navigateToDejavuFamily}				
+				// activeSessionId={applicationStore.activeSessionId}				
+				// onRunATopUp={applicationStore.drawersStore.runATopUp}			
+				// onEditATopUpSearchDate={											
 				// 	aTopUpModel.isCustomSearchDate
 				// 		? aTopUpModel.showCustomSearchDateForm
 				// 		: null
 				// }
-				// aTopUpSearchDate={												// ¿?
+				// aTopUpSearchDate={												
 				// 	applicationStore.drawersStore.getDates(TIME_FORMAT.GUI)
 				// 		.aprsSearchDate
 				// }
-				// eventsStore={smsEventsStore}										// ¿?
+				// eventsStore={smsEventsStore}										
 				swapSession={swapElements}
 				dropdownOptions={dropdownOptions}
 				onDropdownAction={handleAction}
