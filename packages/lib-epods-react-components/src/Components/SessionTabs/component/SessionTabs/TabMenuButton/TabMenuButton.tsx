@@ -183,6 +183,8 @@ class TabMenuButton extends Component {
       onRunATopUp,
       onEditATopUpSearchDate,
       aTopUpSearchDate,
+      dropdownOptions,
+      onDropdownAction,
     } = this.props;
     const { open, edit, loaded } = this.state;
     const contextMenuId = `sessionTab_${id}`;
@@ -225,8 +227,8 @@ class TabMenuButton extends Component {
                   iconChevron={false}
                   theme="minimal"
                   size="compact"
-                  onItemSelect={(item: any) => console.log('selected item', item)}
-                  items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
+                  onItemSelect={(item: any) => onDropdownAction(item, id)}
+                  items={dropdownOptions}
                 />
               </div>
             )}

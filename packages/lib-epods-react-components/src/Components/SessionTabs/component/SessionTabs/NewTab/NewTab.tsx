@@ -149,7 +149,8 @@ const testIdPrefix = 'session-list-template';
 
 const linkTestId = 'add-new-session';
 
-const NewTabRender = (totalLength = 0, titleCreate = "") => {
+// const NewTabRender = (totalLength = 0, titleCreate = "") => {
+const NewTabRender = (props: any) => {
   const [css] = useStyletron();
   return (
       <div
@@ -164,7 +165,7 @@ const NewTabRender = (totalLength = 0, titleCreate = "") => {
         data-testid={`${linkTestId}-link-container`}
       >
         <div>
-          <Popover
+          {/* <Popover
             inverted
             showArrow={false}
             placement={'bottom'}
@@ -182,11 +183,11 @@ const NewTabRender = (totalLength = 0, titleCreate = "") => {
             )}
             overrides={popoverOverrides(totalLength)}
             data-testid={`${linkTestId}-popover`}
-          >
-            <Link title={titleCreate} css={linkCss} data-testid={`${linkTestId}-link`}>
-              <span>+ New session</span>
+          > */}
+            <Link title={props.titleCreate} css={linkCss} data-testid={`${linkTestId}-link`}>
+              <span onClick={() => { props.handleCreateSession() }}>+ New session</span>
             </Link>
-          </Popover>
+          {/* </Popover> */}
         </div>
       </div>
     );
@@ -207,18 +208,17 @@ class NewTab extends Component {
     });
   };
 
-  // const [css] = useStyletron();
-
   render() {
-    const { isNewSessionAllowed, getShortcutCombination } = this.props;
-    const disabledTitle = "Can't create a session while another is in progress";
-    // const templates = SessionTemplatesStore.menuTemplates;
-    const titleCreate = isNewSessionAllowed
-      ? `Add new session (${getShortcutCombination('CREATE_SESSION')}) from template`
-      : disabledTitle;
+    // const { isNewSessionAllowed, getShortcutCombination } = this.props;
+    // const disabledTitle = "Can't create a session while another is in progress";
+    // // const templates = SessionTemplatesStore.menuTemplates;
+    // const titleCreate = isNewSessionAllowed
+    //   ? `Add new session (${getShortcutCombination('CREATE_SESSION')}) from template`
+    //   : disabledTitle;
+    const titleCreate = "Add new session";
     const totalLength = 0; //templates.user.length + templates.system.length;
     return (
-      <NewTabRender totalLength={totalLength} titleCreate={titleCreate} />
+      <NewTabRender totalLength={totalLength} titleCreate={titleCreate} handleCreateSession={this.handleCreateSession} />
     );
   }
 }

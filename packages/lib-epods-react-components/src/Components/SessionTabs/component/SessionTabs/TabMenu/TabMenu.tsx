@@ -190,6 +190,8 @@ class TabMenu extends Component {
       onRunATopUp,
       onEditATopUpSearchDate,
       aTopUpSearchDate,
+      dropdownOptions,
+      onDropdownAction,
     } = this.props;
 
     return (
@@ -283,6 +285,8 @@ class TabMenu extends Component {
                             navigateToDejavuFamily={navigateToDejavuFamily}
                             activeSessionId={activeSessionId}
                             isReordering={isReordering}
+                            dropdownOptions={dropdownOptions}
+                            onDropdownAction={onDropdownAction}
                           />
                         </li>
                       )}

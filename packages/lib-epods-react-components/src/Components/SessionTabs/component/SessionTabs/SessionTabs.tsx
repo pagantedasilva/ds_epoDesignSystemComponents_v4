@@ -399,6 +399,8 @@ class SessionTabs extends Component {
       onRunATopUp,
       onEditATopUpSearchDate,
       aTopUpSearchDate,
+      dropdownOptions,
+      onDropdownAction,
     } = this.props;
     const isScrollable =
       this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
@@ -445,6 +447,8 @@ class SessionTabs extends Component {
               aTopUpSearchDate={aTopUpSearchDate}
               isReordering={this.state.isReordering}
               setReordering={this.setReordering}
+              dropdownOptions={dropdownOptions}
+              onDropdownAction={onDropdownAction}
             />
           </div>
 
