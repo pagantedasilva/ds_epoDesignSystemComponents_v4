@@ -95,7 +95,7 @@ jobs:
 
       - name: Build, Test and Publish Components
         uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components }}
+        if: ${{ inputs.publish_components || inputs.publish_editor}}
         with:
           build-config: |
             dir: "."
