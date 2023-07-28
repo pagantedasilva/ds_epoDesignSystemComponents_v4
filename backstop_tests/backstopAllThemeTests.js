@@ -26,6 +26,7 @@ const myDarkThemeList = require('./dark_theme/backstopList');
 const myDarkThemeNotification = require('./dark_theme/backstopNotification');
 const myDarkThemePaginator = require('./dark_theme/backstopPaginator');
 const myDarkThemePanel = require('./dark_theme/backstopPanel');
+const myDarkThemePhoneInput = require('./dark_theme/backstopPhoneInput');
 const myDarkThemePopover = require('./dark_theme/backstopPopover');
 const myDarkThemePriorityContainer = require('./dark_theme/backstopPriorityContainer');
 const myDarkThemeProgressBar = require('./dark_theme/backstopProgressBar');
@@ -72,6 +73,7 @@ const myLightThemeList = require('./light_theme/backstopList');
 const myLightThemeNotification = require('./light_theme/backstopNotification');
 const myLightThemePaginator = require('./light_theme/backstopPaginator');
 const myLightThemePanel = require('./light_theme/backstopPanel');
+const myLightThemePhoneInput = require('./dark_theme/backstopPhoneInput');
 const myLightThemePopover = require('./light_theme/backstopPopover');
 const myLightThemePriorityContainer = require('./light_theme/backstopPriorityContainer');
 const myLightThemeProgressBar = require('./light_theme/backstopProgressBar');
@@ -140,6 +142,7 @@ var allScenarios = [].concat(
 	getLabel(myDarkThemeNotification.onReadyScript, myDarkThemeNotification.scenarios, myDarkThemeNotification.id),
 	getLabel(myDarkThemePaginator.onReadyScript, myDarkThemePaginator.scenarios, myDarkThemePaginator.id),
 	getLabel(myDarkThemePanel.onReadyScript, myDarkThemePanel.scenarios, myDarkThemePanel.id),
+	getLabel(myDarkThemePhoneInput.onReadyScript, myDarkThemePhoneInput.scenarios, myDarkThemePhoneInput.id),
 	getLabel(myDarkThemePopover.onReadyScript, myDarkThemePopover.scenarios, myDarkThemePopover.id),
 	getLabel(
 		myDarkThemePriorityContainer.onReadyScript,
@@ -198,6 +201,7 @@ var allScenarios = [].concat(
 	getLabel(myLightThemeNotification.onReadyScript, myLightThemeNotification.scenarios, myLightThemeNotification.id),
 	getLabel(myLightThemePaginator.onReadyScript, myLightThemePaginator.scenarios, myLightThemePaginator.id),
 	getLabel(myLightThemePanel.onReadyScript, myLightThemePanel.scenarios, myLightThemePanel.id),
+	getLabel(myLightThemePhoneInput.onReadyScript, myLightThemePhoneInput.scenarios, myLightThemePhoneInput.id),
 	getLabel(myLightThemePopover.onReadyScript, myLightThemePopover.scenarios, myLightThemePopover.id),
 	getLabel(
 		myLightThemePriorityContainer.onReadyScript,
