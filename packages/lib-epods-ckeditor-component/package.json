@@ -12,7 +12,7 @@
 	},
 	"types": "lib/index.d.ts",
 	"scripts": {
-		"build-prod": "npm run export-editor && rollup --config rollup.config.json",
+		"build-prod": "npm run export-editor && rollup --config rollup.config.js",
 		"export-editor": "node scripts/export-editor.js",
 		"prepublishOnly": "npm run build-prod"
 	},

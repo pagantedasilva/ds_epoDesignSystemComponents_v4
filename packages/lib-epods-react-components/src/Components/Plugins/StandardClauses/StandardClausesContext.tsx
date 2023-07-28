@@ -20,7 +20,7 @@ export const StandardClausesContent = ({
 	const [selected, setSelected] = useState<StandardClauseItems>();
 
 	const [standardClauses, setStandardClauses] = useState(standardCausesData);
-	const [css]: any = useStyletron();
+	const [css] = useStyletron();
 
 	const handleSaveText = () => {
 		handleSave(selected!.description);
