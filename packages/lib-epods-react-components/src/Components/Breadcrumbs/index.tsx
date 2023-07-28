@@ -192,6 +192,7 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 								theme="tertiary"
 								iconBefore="more_horiz"
 								size="compact"
+								data-testid="epo-breadcrumb-collapsebtn"
 							/>
 						</StatefulPopover>
 					);
