@@ -5,7 +5,7 @@ const EDITOR_ID = 'editor';
 const EDITOR_LOCK = 'EPO Lock editor';
 
 export const EPOEditor = ({
-	config = {},
+	editorConfiguration = {},
 	data = '',
 	disabled = false,
 	onReady = editor => {},
@@ -27,7 +27,17 @@ export const EPOEditor = ({
 			contentWindow.document.open();
 			contentWindow.document.write(doc());
 			contentWindow.document.close();
-			contentWindow.init(config, data, onEditorReady, onChange, onFocus, onBlur, onError, disabled, EDITOR_LOCK);
+			contentWindow.init(
+				editorConfiguration,
+				data,
+				onEditorReady,
+				onChange,
+				onFocus,
+				onBlur,
+				onError,
+				disabled,
+				EDITOR_LOCK,
+			);
 			contentWindow.resizeIframe(iframe?.current);
 		}
 	}, [iframe?.current?.contentWindow]);

@@ -54,7 +54,7 @@
 		"storybook-docs": "start-storybook  --docs",
 		"build-storybook": "build-storybook  -c .storybook -o .out",
 		"build-storybook-docs": "build-storybook --docs",
-		"prepublishOnly": "node scripts/add-editor-to-build.js && npm run build-prod",
+		"prepublishOnly": "npm run build-prod",
 		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
 		"tsc": "tsc"
 	},

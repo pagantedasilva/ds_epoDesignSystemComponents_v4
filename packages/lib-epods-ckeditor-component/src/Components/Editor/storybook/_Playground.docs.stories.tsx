@@ -1,7 +1,4 @@
-import React, { useRef, useState } from 'react';
-import { Button } from '../../Button';
-import { StandardClauses } from '../../Plugins/index';
-import { dataSC } from '../../Plugins/MockData';
+import React, { useRef } from 'react';
 import { Editor } from '../index';
 export default {
 	title: 'Forms/Editor',
@@ -155,28 +152,5 @@ export const PlaygroundLite = () => {
 			<span ref={spanRef}></span>
 			<div>----------------------------------Content BOTTOM----------------------------------</div>
 		</>
-	);
-};
-
-export const StandardClausesExample = () => {
-	const [isOpen, setIsOpen] = useState(false);
-
-	const handleClose = () => {
-		setIsOpen(false);
-	};
-	const handleSave = e => {
-		console.log(e);
-	};
-
-	return (
-		<div>
-			<Button onClick={() => setIsOpen(true)}>Open standard clauses</Button>
-			<StandardClauses
-				openModal={isOpen}
-				standardCauses={dataSC}
-				handleClose={handleClose}
-				handleSave={handleSave}
-			/>
-		</div>
 	);
 };

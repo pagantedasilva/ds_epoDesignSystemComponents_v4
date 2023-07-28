@@ -6,14 +6,9 @@ import { BaseCustomProps } from '../../Utilities/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	config?: any;
+	editorConfiguration?: any;
 	data?: any;
 	disabled?: boolean;
-	onReady?: any;
-	onChange?: any;
-	onFocus?: any;
-	onBlur?: any;
-	onError?: any;
 }
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
@@ -53,5 +48,9 @@ export interface IDummyOwnProps {}
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+	onReady?: any;
+	onChange?: any;
+	onFocus?: any;
+	onBlur?: any;
+	onError?: any;
 }
