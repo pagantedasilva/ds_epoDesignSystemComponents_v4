@@ -77,7 +77,7 @@ export type TProcedureTypes =
 	| 'NS_TO'
 	| 'NS_default';
 
-export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber'
+export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber' | 'publicationNumber'
 
 export interface ISharedOwnProps {
 	/**
@@ -93,9 +93,13 @@ export interface ISharedOwnProps {
 	 */
 	number: string;
 	/**
-	 * Optinal ossier number
+	 * Optinal dossier number
 	 */
 	dossierNumber?: string;
+	/**
+	 * Optinal dossier number
+	 */
+	publicationNumber?: string;
 	/**
 	 * React Node of the context menu
 	 */
@@ -120,6 +124,10 @@ export interface ISharedOwnProps {
 	 * Used for dossier data-attributes
 	 */
 	dossierNumberProps?: any;
+	/**
+	 * Used for publication data-attributes
+	 */
+	publicationNumberProps?: any;
 	/**
 	 * Used for language data-attributes
 	 */

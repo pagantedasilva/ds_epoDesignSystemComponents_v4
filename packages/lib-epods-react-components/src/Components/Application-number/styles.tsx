@@ -110,6 +110,17 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
 	color: 'var(--epods--color-text-primary)',
 });
 
+export const applicationNumberPublicationNumber = (theme: typeof Theme) => ({
+	marginTop: '6px',
+	marginLeft: '4px',
+	fontSize: theme.applicationNumber.fontSize,
+	fontFamily: 'var(--epods--font-secondary)',
+	lineHeight: theme.applicationNumber.lineHeight,
+	border: 'none',
+	backgroundColor: 'transparent',
+	color: 'var(--epods--color-text-primary)',
+});
+
 const noneBorders = {
 	borderTopWidth: '0px',
 	borderRightWidth: '0px',

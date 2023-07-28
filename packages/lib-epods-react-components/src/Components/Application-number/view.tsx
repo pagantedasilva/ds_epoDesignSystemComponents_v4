@@ -8,6 +8,7 @@ import {
 	applicationNumberDossierNumber,
 	getPhaseDetails,
 	cssApplicationNumberContainer,
+	applicationNumberPublicationNumber,
 } from './styles';
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
@@ -21,6 +22,7 @@ function ViewLocal(props: IDummyProps) {
 		contextMenu,
 		number,
 		dossierNumber,
+		publicationNumber,
 		procedureType = 'ns_default',
 		applicationNumberCopyCallback,
 		dossierNumberCopyCallback,
@@ -28,6 +30,7 @@ function ViewLocal(props: IDummyProps) {
 		formatDossierNumberBeforeCopyCallback,
 		phaseProps = {},
 		dossierNumberProps = {},
+		publicationNumberProps = {},
 		languageProps = {},
 	} = props;
 	const {
@@ -54,6 +57,7 @@ function ViewLocal(props: IDummyProps) {
 
 	const APPLICATION_NUMBER_TAG = 'applicationNumber';
 	const DOSSIER_NUMBER_TAG = 'dossierNumber';
+	const PUBLICATION_NUMBER_TAG = 'publicationNumber';
 
 	const callCallbacksProp = (value: string | unknown, copiedValueLocation: TCopiedValueLocation) => {
 		if (applicationNumberCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
@@ -178,6 +182,24 @@ function ViewLocal(props: IDummyProps) {
 								{...restDossierNumberProps}
 							>
 								{dossierNumber}
+							</button>
+						</div>
+					</Tooltip>
+				)
+			}
+			{
+				publicationNumber && (
+					<Tooltip content="Click to copy the publication number" placement="bottom">
+						<div className={css({ display: 'flex', position: 'relative' })}>
+							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
+							<button
+								className={css(applicationNumberPublicationNumber(theme))}
+								onKeyDown={event => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
+								data-epo={`epo-publication-number-${meta.version}`}
+								onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
+								{...restDossierNumberProps}
+							>
+								{publicationNumber}
 							</button>
 						</div>
 					</Tooltip>
