@@ -4,12 +4,12 @@ import type {DraggableSyntheticListeners} from '@dnd-kit/core';
 import type {Transform} from '@dnd-kit/utilities';
 
 import {Handle, Remove} from './components';
+import { DndItem } from '../DndItem';
 
 import './Item.module.scss';
 
 export interface Props {
   dragOverlay?: boolean;
-  color?: string;
   disabled?: boolean;
   dragging?: boolean;
   handle?: boolean;
@@ -44,7 +44,6 @@ export const Item = React.memo(
   React.forwardRef<HTMLLIElement, Props>(
     (
       {
-        color,
         dragOverlay,
         dragging,
         disabled,
@@ -119,7 +118,6 @@ export const Item = React.memo(
                 ? `${transform.scaleY}`
                 : undefined,
               '--index': index,
-              '--color': color,
             } as React.CSSProperties
           }
           ref={ref}
@@ -130,8 +128,7 @@ export const Item = React.memo(
               dragging && 'dragging',
               handle && 'withHandle',
               dragOverlay && 'dragOverlay',
-              disabled && 'disabled',
-              color && 'color'
+              disabled && 'disabled'
             )}
             style={style}
             data-cypress="draggable-item"
@@ -139,6 +136,8 @@ export const Item = React.memo(
             {...props}
             tabIndex={!handle ? 0 : undefined}
           >
+
+            <DndItem />
             {value}
             <span className={'Actions'}>
               {onRemove ? (

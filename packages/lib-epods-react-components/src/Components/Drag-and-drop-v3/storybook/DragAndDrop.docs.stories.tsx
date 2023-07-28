@@ -5,9 +5,8 @@ import { DragIndicator } from '../../../Icons/DragIndicator';
 import { Work } from '../../../Icons/Work';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
-import { Wrapper } from '../components/Wrapper';
-import { GridContainer } from '../components/GridContainer';
 import { Droppable } from '../components/Droppable';
+import {useStyletron} from 'baseui';
 
 ///
 import {rectSortingStrategy} from '@dnd-kit/sortable';
@@ -77,6 +76,8 @@ function DroppableStory({
 	collisionDetection,
 	modifiers,
   }: Props) {
+	const [css] = useStyletron();
+
 	const [isDragging, setIsDragging] = useState(false);
 	const [parent, setParent] = useState<UniqueIdentifier | null>(null);
   
@@ -97,20 +98,28 @@ function DroppableStory({
 		}}
 		onDragCancel={() => setIsDragging(false)}
 	  >
-		<Wrapper>
-		  <Wrapper style={{width: 350, flexShrink: 0}}>
-			{parent === null ? item : null}
-			{parent === null ? item2 : null}
-			{parent === null ? item3 : null}
-		  </Wrapper>
-		  <GridContainer columns={2}>
+		<div className={css({
+			display: "flex",
+			flexDirection: "row",
+			gap: "48px",
+			padding: "48px"
+		})}>
+			<div className={css({
+				display: "flex",
+				alignItems: "center",
+			})}>
+				{parent === null ? item : null}
+			</div>
+			
+
 			{containers.map((id) => (
-			  <Droppable key={id} id={id} dragging={isDragging}>
+			<Droppable key={id} id={id} dragging={isDragging}>
 				{parent === id ? item : null}
-			  </Droppable>
+			</Droppable>
 			))}
-		  </GridContainer>
-		</Wrapper>
+		</div>
+
+
 	  </DndContext>
 	);
   }

@@ -50,7 +50,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
       outline: 'none',
       minWidth: '350px',
       margin: '10px',
-      borderRadius: '5px',
       minHeight: '200px',
       transition: 'background-color 350ms ease',
       border: '1px solid rgba(0, 0, 0, 0.05)',
