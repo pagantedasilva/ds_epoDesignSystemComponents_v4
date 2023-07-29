@@ -13,7 +13,6 @@ export interface Props {
   scrollable?: boolean;
   shadow?: boolean;
   placeholder?: boolean;
-  unstyled?: boolean;
   onClick?(): void;
   onRemove?(): void;
 }
@@ -33,7 +32,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
       style,
       scrollable,
       shadow,
-      unstyled,
       ...props
     }: Props,
     ref
@@ -53,7 +51,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
       minHeight: '200px',
       transition: 'background-color 350ms ease',
       border: '1px solid rgba(0, 0, 0, 0.05)',
-      fontSize: '1em',
       overflowY: scrollable ? 'auto' : 'visible',
       justifyContent: placeholder ? 'center' : undefined,
       alignItems: placeholder ? 'center' : undefined,
@@ -76,8 +73,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
       },
       ':last-child': {
         borderBottom: label ? '1px solid rgba(0, 0, 0, 0.08)' : undefined,
-        borderBottomLeftRadius: label ? '5px' : undefined,
-        borderBottomRightRadius: label ? '5px' : undefined,
       },
     };
 
@@ -110,11 +105,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
 
     const combinedStyles: StyleObject = {
       ...containerStyles,
-      ...(unstyled && {
-        overflow: 'visible',
-        backgroundColor: 'transparent',
-        border: 'none',
-      }),
       ...(horizontal && {
         width: '100%',
         ul: {

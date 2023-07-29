@@ -13,6 +13,8 @@ import {rectSortingStrategy} from '@dnd-kit/sortable';
 import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
 import { ConfirmModal } from '../components/ConfirmModal';
 
+import { DndItem } from '../components/DndItem';
+
 export default {
 	title: 'Experimental/DragAndDropV3',
 	component: Draggable,
@@ -261,7 +263,7 @@ export const Vertical = () => {
 	console.log(items)
 	// TODO: Check why items are not removed properly
 
-	return <MultipleContainers items={items} setItems={setItems} vertical />
+	return <MultipleContainers items={items} setItems={setItems} vertical children={<DndItem />}/>
 };
 
 

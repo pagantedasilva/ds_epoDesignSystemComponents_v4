@@ -1,3 +1,5 @@
+// TODO: Research if it is necessary
+
 import React, { ComponentProps } from 'react';
 import { createPortal } from 'react-dom';
 import { DragOverlay, useDndContext } from '@dnd-kit/core';
@@ -31,6 +33,7 @@ export function DraggableOverlay({ axis, dropAnimation = dropAnimationConfig }: 
 
 	return createPortal(
 		<DragOverlay dropAnimation={dropAnimation}>
+			DragOverlay TEST
 			{active ? <Draggable axis={axis} dragging dragOverlay /> : null}
 		</DragOverlay>,
 		document.body,

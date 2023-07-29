@@ -1,10 +1,16 @@
 import React from 'react';
+import { useStyletron } from 'styletron-react';
 
-export function DndItem({}: any) {
+export function DndItem({body}: any) {
+
+  const [css] = useStyletron();
 
   return (
-    <div>
-      DndItem children component
+    <div className={css({
+			backgroundColor: " #ccccff",
+      padding: "16px",
+		})}>
+      {`${body} DndItem children component`} 
     </div>
   );
 }

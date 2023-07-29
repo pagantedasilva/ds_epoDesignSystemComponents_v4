@@ -141,10 +141,10 @@ interface Props {
   renderItem?: any;
   strategy?: SortingStrategy;
   modifiers?: Modifiers;
-  minimal?: boolean;
   trashable?: boolean;
   scrollable?: boolean;
   vertical?: boolean;
+  children?: any;
 }
 
 export const TRASH_ID = 'void';
@@ -163,13 +163,13 @@ export function MultipleContainers({
   coordinateGetter = multipleContainersCoordinateGetter,
   getItemStyles = () => ({}),
   wrapperStyle = () => ({}),
-  minimal = false,
   modifiers,
   renderItem,
   strategy = verticalListSortingStrategy,
   trashable = false,
   vertical = false,
   scrollable,
+  children,
 }: Props) {
 
   const [containers, setContainers] = useState(
@@ -461,12 +461,11 @@ export function MultipleContainers({
             <DroppableContainer
               key={containerId}
               id={containerId}
-              label={minimal ? undefined : `Column ${containerId}`}
+              label={`Column ${containerId}`}
               columns={columns}
               items={items[containerId]}
               scrollable={scrollable}
               style={containerStyle}
-              unstyled={minimal}
               onRemove={() => handleRemove(containerId)}
             >
               <SortableContext items={items[containerId]} strategy={strategy}>
@@ -483,23 +482,24 @@ export function MultipleContainers({
                       renderItem={renderItem}
                       containerId={containerId}
                       getIndex={getIndex}
+                      children={children}
                     />
                   );
                 })}
               </SortableContext>
             </DroppableContainer>
           ))}
-          {minimal ? undefined : (
-            <DroppableContainer
-              id={PLACEHOLDER_ID}
-              disabled={isSortingContainer}
-              items={empty}
-              onClick={handleAddColumn}
-              placeholder
-            >
-              + Add column
-            </DroppableContainer>
-          )}
+
+          <DroppableContainer
+            id={PLACEHOLDER_ID}
+            disabled={isSortingContainer}
+            items={empty}
+            onClick={handleAddColumn}
+            placeholder
+          >
+            + Add column
+          </DroppableContainer>
+
         </SortableContext>
       </div>
       {createPortal(
@@ -535,6 +535,7 @@ export function MultipleContainers({
         wrapperStyle={wrapperStyle({index: 0})}
         renderItem={renderItem}
         dragOverlay
+        children={children}
       />
     );
   }
@@ -548,7 +549,6 @@ export function MultipleContainers({
           height: '100%',
         }}
         shadow
-        unstyled={false}
       >
         {items[containerId].map((item, index) => (
           <Item
@@ -566,6 +566,7 @@ export function MultipleContainers({
             })}
             wrapperStyle={wrapperStyle({index})}
             renderItem={renderItem}
+            children={children}
           />
         ))}
       </Container>
@@ -636,6 +637,7 @@ interface SortableItemProps {
   getIndex(id: UniqueIdentifier): number;
   renderItem(): React.ReactElement;
   wrapperStyle({index}: {index: number}): React.CSSProperties;
+  children: any;
 }
 
 function SortableItem({
@@ -648,6 +650,7 @@ function SortableItem({
   containerId,
   getIndex,
   wrapperStyle,
+  children,
 }: SortableItemProps) {
   const {
     setNodeRef,
@@ -688,6 +691,7 @@ function SortableItem({
       fadeIn={mountedWhileDragging}
       listeners={listeners}
       renderItem={renderItem}
+      children={children}
     />
   );
 }
