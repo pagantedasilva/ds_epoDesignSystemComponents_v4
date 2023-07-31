@@ -1,29 +1,41 @@
 // @ts-nocheck
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
-import { OpenInNew } from '../../../Icons/OpenInNew';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import SessionTabs from '../component/SessionTabs/SessionTabs';
+import { examplesJson, infoDescription } from './config/DocsConfig'
 
 export default {
 	title: 'Navigation/SessionTabs',
 	component: SessionTabs,
-	argTypes: {},
-	args: {
-		story: 'prod',
+	argTypes: {
+		activeItem: { description: "Item identifier of active tab." },
+		dropdownOptions: { description: "JSON to configure the actions of each tab." },
+		items: { description: "JSON to configure the tabs." },
+		createTab: { description: "This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab." },
+		activateTab: { description: "This method is called when user activates a different tab. It should update the 'activeItem'." },
+		swapSession: { description: "This method is called when user changes the tabs order. It should update 'items' property with the new order." },
+		onDropdownAction: { description: "This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier." },
 	},
-	parameters: {},
+	args: {
+		activeItem: 1,
+		dropdownOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }],
+		items: [
+			{ id: "0", name: "TEST TAB 1", editName: (newName) => { handleNameChange(newName, "0") } },
+			{ id: "1", name: "TEST TAB 2", editName: (newName) => { handleNameChange(newName, "1") } },
+			{ id: "2", name: "TEST TAB 3", editName: (newName) => { handleNameChange(newName, "2") } },
+		],
+	},
+	parameters: {
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {})
+	},
 };
 
 export const PlaygroundLite = (args: any) => {
 
-	const [tabs, setTabs] = useState([
-		{ id: "0", name: "TEST TAB 1", editName: (newName) => { handleNameChange(newName, "0") } },
-		{ id: "1", name: "TEST TAB 2", editName: (newName) => { handleNameChange(newName, "1") } },
-		{ id: "2", name: "TEST TAB 3", editName: (newName) => { handleNameChange(newName, "2") } },
-	]);
-	const [selectedTab, setSelectedTab] = useState(1);
-	const dropdownOptions = [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }];
+	const [tabs, setTabs] = useState(args.items);
+	const [selectedTab, setSelectedTab] = useState(args.activeItem);
+	const dropdownOptions = args.dropdownOptions;
 
 	const swapElements = (index1, index2) => {
 		let newTabs = Array.from(tabs);

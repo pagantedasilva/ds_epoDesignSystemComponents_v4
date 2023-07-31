@@ -1,18 +1,6 @@
 // @ts-nocheck
 import React, { useEffect, useState } from 'react';
-import './SessionTab.scss';
-
-// const activeTabCss = css`
-//   background-color: var(--epods--color-bluegrey-50);
-//   border-top: 3px solid var(--epods--color-blue-a-100);
-// `;
-
-// // make menu invisible
-// const closedTabCss = css`
-//   > .react-contextmenu {
-//     opacity: 0 !important;
-//   }
-// `;
+import { useStyletron } from 'styletron-react';
 
 interface SessionTabProps {
   isActive: boolean;
@@ -24,6 +12,7 @@ interface SessionTabProps {
 
 const WIDTH_AUTO_CSS = 'width: auto;';
 const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref) => {
+  const [css] = useStyletron();
   const { isActive, onClick, edit } = props;
   const [data, setData] = useState({
     width: 0,
@@ -52,18 +41,27 @@ const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref
     }
   });
 
-  // const widthCss = css`
-  //   ${edit && data.widthCss === WIDTH_AUTO_CSS ? `width: ${data.width}px` : data.widthCss}
-  // `;
   return (
     <div
       onClick={onClick}
-      // css={
-      //   isActive
-      //     ? [tabCss, activeTabCss, widthCss, !props.isOpen ? closedTabCss : {}]
-      //     : [tabCss, widthCss]
-      // }
-      className={`tabCss ${isActive ? "activeTabCss" : ""}`}
+      className={css(
+        {
+          backgroundColor: isActive ? "var(--epods--color-bg-secondary)" : "var(--epods--color-bg)",
+          color: "var(--epods--color-text-primary)",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          flexDirection: "row",
+          minWidth: "0",
+          position: "relative",
+          borderTop: isActive ? "3px solid var(--epods--color-blue-a-100)" : "3px solid transparent",
+          borderRight: "1px solid var(--epods--color-bluegrey-100)",
+          width: "auto",
+          ":hover": {
+              backgroundColor: "var(--epods--color-bg-secondary)",
+          }
+      }
+      )}
       ref={ref}
       data-testid="session-tabs-tab"
     >
