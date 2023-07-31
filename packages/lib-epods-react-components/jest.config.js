@@ -24,7 +24,7 @@ module.exports = {
 	collectCoverageFrom: [
 		'src/Components/**',
 		/**
-		 * IGNORED FILES
+		 * IGNORED FILES FOR COVERAGE COLLECTION
 		 */
 		// Config / Mock / Storybook / Misc
 		'!src/Components/**/*.json',

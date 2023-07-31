@@ -4,9 +4,7 @@
 		"rootDir": "src",
 		"declaration": true,
 		"declarationDir": "lib",
-		// "target": "es6",
 		"target": "es5",
-		// "lib": ["dom", "dom.iterable", "esnext"],
 		"lib": ["esnext", "dom"],
 		"sourceMap": true,
 		"allowJs": true,
@@ -22,12 +20,10 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"jsx": "react",
-		// "noImplicitAny": false,
 		// extra configuration when using TypeScript in the project
 		"baseUrl": "./",
 		"types": ["node"]
 	},
 	"include": ["src/**/*"],
-	// "include": ["."],
 	"exclude": ["node_modules", "src/Components/Editor/lib", "src/build", "_build", "_lib"]
 }

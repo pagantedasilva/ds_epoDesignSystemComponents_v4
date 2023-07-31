@@ -13,7 +13,6 @@ export default {
 	input: ['src/Components/Editor/index.tsx'],
 	output: [
 		{
-			//file: packageJson.main,
 			dir: 'lib',
 			format: 'cjs',
 			sourcemap: true,
@@ -41,10 +40,6 @@ export default {
 			targets: '../node_modules',
 			hook: 'buildEnd',
 		}),
-		/* clear({
-			targets: ['lib'], // required, point out which directories should be cleared.
-			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-		}), */
 		json(),
 	],
 };

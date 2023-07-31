@@ -14,7 +14,7 @@ export const StandardClausesPlugin = () => {
 		setIsOpen(false);
 	};
 	const handleSave = e => {
-		console.log(e);
+		console.log('Save event triggered: ', e);
 	};
 
 	return (
