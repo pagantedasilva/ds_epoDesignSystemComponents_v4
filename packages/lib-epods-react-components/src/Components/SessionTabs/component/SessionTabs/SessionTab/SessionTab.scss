@@ -1,5 +1,6 @@
 .tabCss {
-    background-color: var(--epods--color-grey-0);
+    background-color: var(--epods--color-bg); //var(--epods--color-grey-0);
+    color: var(--epods--color-text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -11,7 +12,7 @@
     width: auto;
 
     &:hover {
-        background-color: var(--epods--color-bluegrey-100);
+        background-color: var(--epods--color-bg-secondary); //var(--epods--color-bluegrey-100);
 
         i {
             opacity: 1;
@@ -102,6 +103,6 @@
 }
 
 .activeTabCss {
-    background-color: var(--epods--color-bluegrey-50);
+    background-color: var(--epods--color-bg-secondary); //var(--epods--color-bluegrey-50);
     border-top: 3px solid var(--epods--color-blue-a-100);
 }
