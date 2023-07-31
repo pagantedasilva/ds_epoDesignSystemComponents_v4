@@ -49,7 +49,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-react-ui:build-storybook"
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook"
           build-tool: ${{env.buildTool}}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v1
