@@ -29,7 +29,7 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
 				MaxHeight: sizeDefinition,
 				boxSizing: 'content-box',
 				color: colorDefinition,
-				display: "inline-block"
+				display: 'inline-block',
 			})} epo-icons icon-${icon}`}
 			{...rest}
 		/>
@@ -66,37 +66,36 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 	);
 });
 
-
 class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	constructor(props) {
-	  super(props);
-	  this.state = { hasError: false };
+		super(props);
+		this.state = { hasError: false };
 	}
-  
-	static getDerivedStateFromError(error) {
-	  return { hasError: true };
-	}
-  
-	componentDidCatch(error, errorInfo) {
-	  console.log(error, errorInfo);
-	}
-  
-	render() {
-	  if (this.state.hasError) {
-		//return <MIcon title="Icon not found" icon="warning" color="red" />;
-		return <Warning />
-	  }
-  
-	  return this.props.children; 
-	}
-  }
 
-  export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
+	static getDerivedStateFromError(error) {
+		return { hasError: true };
+	}
+
+	componentDidCatch(error, errorInfo) {
+		console.log(error, errorInfo);
+	}
+
+	render() {
+		if (this.state.hasError) {
+			return <Warning />;
+		}
+
+		return this.props.children;
+	}
+}
+
+export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
 	const pascalCase = (s: string) => {
-		const _camelCase = s.replace(/([-_][a-z])/ig, ($1) => {
-			return $1.toUpperCase()
+		const _camelCase = s.replace(/([-_][a-z])/gi, $1 => {
+			return $1
+				.toUpperCase()
 				.replace('-', '')
 				.replace('_', '');
 		});
@@ -109,11 +108,14 @@ class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	let MyComponent = lazy(() => import(path + pascalCase(icon)));
 
 	return (
-		
-        <ErrorBoundary>
-			<Suspense fallback={<span style={{ display: 'inline-block', width: sizeDefinition, height: sizeDefinition }}></span>}>
+		<ErrorBoundary>
+			<Suspense
+				fallback={
+					<span style={{ display: 'inline-block', width: sizeDefinition, height: sizeDefinition }}></span>
+				}
+			>
 				<MyComponent fontSize={size} {...rest} />
 			</Suspense>
-        </ErrorBoundary>
-	)
-} 
+		</ErrorBoundary>
+	);
+};

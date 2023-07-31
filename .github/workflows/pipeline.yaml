@@ -1,28 +1,33 @@
 name: Deployment Pipeline
 
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: "18"
 
 on:
-  push: { }
+  push: {}
   workflow_dispatch:
     inputs:
       node_version:
-        description: 'Node version'
+        description: "Node version"
         required: true
-        default: '18'
-      publish:
+        default: "18"
+      publish_components:
         required: true
-        default: 'false'
+        default: "false"
         type: boolean
-        description: 'Publish in Nexus repository'
+        description: "Publish components in Nexus repository"
+      publish_editor:
+        required: true
+        default: "false"
+        type: boolean
+        description: "Publish editor in Nexus repository"
       sonar_qube:
         required: true
-        default: 'false'
+        default: "false"
         type: boolean
-        description: 'Run sonarqube analysis'
+        description: "Run sonarqube analysis"
   pull_request:
-    types: [ opened, reopened, synchronize ]
+    types: [opened, reopened, synchronize]
 
 jobs:
   build:
@@ -30,104 +35,77 @@ jobs:
     runs-on: [self-hosted, default]
     env:
       buildTool: npm
-      
-#     strategy:
-#       matrix:
-#         node-version: [14.x, 16.x, 18.x]
-
     steps:
-    - name: Get branch name
-      run: echo "branch=$(echo ${GITHUB_REF#refs/heads/})" >>$GITHUB_OUTPUT
-      id: get_branch
-      
-    - name: Running branch name
-      run: echo ${{ github.ref_name }}
-      id: print_branch
-      
-    - name: Setup Node
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
-    - uses: actions/checkout@v3
-      with:
-        # fetch the entire repo. Otherwise, "git info" fails
-        fetch-depth: 0
+      - uses: actions/checkout@v3
+        with:
+          # fetch the entire repo. Otherwise, "git info" fails
+          fetch-depth: 0
 
-    # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
-    - name: Private EPO actions checkout
-      uses: actions/checkout@v3
-      with:
-        repository: platform/gh-actions
-        ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
-        path: ./.github/epo
+      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v3
+        with:
+          repository: platform/gh-actions
+          ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+          path: ./.github/epo
 
-    - name: Cleanup gh-actions files
-      shell: bash
-      run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
+      - name: Cleanup gh-actions files
+        shell: bash
+        run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
 
-    - name: Prepare environment variables
-      uses: ./.github/epo/actions/prepare-env-vars
-      id: setup
-      with:
-        build-tool: ${{env.buildTool}}
-        strict-sem-ver: false
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Install & Unit Tests 
-      uses: ./.github/epo/composite/build
-      if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish != true }}
-      with:
-        build-config: |
-          dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npx lerna clean --yes && npm run lib-react-ui:test"
-        build-tool: ${{env.buildTool}}
-    
-    - name: Bump up DS version
-      uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish }}
-      with:
-        build-config: |
-          dir: "."
-          buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump the version' && git push origin ${{ github.ref_name }}"
-        build-tool: ${{env.buildTool}}
-      
-    - name: Build and Publish
-      uses: ./.github/epo/composite/build
-      if: ${{ inputs.publish }}
-      with:
-        build-config: |
-          dir: "."
-          buildCmds: "npm i npx && git stash && npm run install-all && npm run lerna-publish"
-        build-tool: ${{env.buildTool}}
-        
-#     - name: Unit Tests
-#       uses: ./.github/epo/composite/build
-#       if: ${{ inputs.sonar_qube }}
-#       with:
-#         build-config: |
-#           dir: "."
-#           buildCmds: "npm run lib-react-ui:test"
-#         build-tool: ${{env.buildTool}}
-        
-    - name: Static Analysis
-      id: static-analysis
-      uses: ./.github/epo/composite/static-analysis
-      if: ${{ inputs.sonar_qube }}
-      with:
+      - name: Prepare environment variables
+        uses: ./.github/epo/actions/prepare-env-vars
+        id: setup
+        with:
           build-tool: ${{env.buildTool}}
-          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": "false"}'
-          
-#           static-analysis: |
-#             projectName: "DES - EPO Design System Develop"
-#             projectKey: "des:epo-design-system-develop"
-#             failOnSonarQube: false 
-            
-          
-#     - name: Static Analysis
-#       id: static-analysis
-#       uses: ./.github/epo/composite/static-analysis
-#       if: ${{ steps.setup.outputs.pr-running != 'true' }}
-#       with:
-#         build-tool: ${{env.buildTool}}
-#         static-analysis: '{"projectName": "EPO - js sample", "projectKey": "js-sample", "src": "js-app/src", "failOnSonarQube: true"}'
+          strict-sem-ver: false
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install & Unit Tests
+        uses: ./.github/epo/composite/build
+        if: ${{ steps.setup.outputs.pr-running != 'true' && inputs.publish_components != true && inputs.publish_editor != true }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test"
+          build-tool: ${{env.buildTool}}
+
+      - name: Bump up DS version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_components }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+          build-tool: ${{env.buildTool}}
+
+      - name: Bump up Editor version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_editor }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+          build-tool: ${{env.buildTool}}
+
+      - name: Build, Test and Publish Components
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_components || inputs.publish_editor}}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lerna-publish"
+          build-tool: ${{env.buildTool}}
+
+      - name: Static Analysis
+        id: static-analysis
+        uses: ./.github/epo/composite/static-analysis
+        if: ${{ inputs.sonar_qube || inputs.publish_components }}
+        with:
+          build-tool: ${{env.buildTool}}
+          static-analysis: '{"projectName": "DES - EPO Design System Develop", "projectKey": "des:epo-design-system-develop", "failOnSonarQube": false}'

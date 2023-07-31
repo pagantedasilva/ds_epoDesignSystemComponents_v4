@@ -129,8 +129,8 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 				...borderStyle('solid'),
 				borderTopWidth: props.hideBorderTop ? '0' : '1px',
 				borderBottomWidth: props.hideBorderBottom ? '0' : '1px',
-				borderRightWidth: '1px',
-				borderLeftWidth: '1px',
+				borderRightWidth: props.hideBorderRight ? '0' : '1px',
+				borderLeftWidth: props.hideBorderLeft ? '0' : '1px',
 		  };
 	return {
 		style: ({ $theme }: any) => {
@@ -272,7 +272,7 @@ export const panelHeaderStyles = (
 					: props.headerBackground
 					? props.headerBackground
 					: 'transparent',
-				...paddingSize(sizesDefinition, sizesDefinition, sizesDefinition, sizesDefinition),
+				...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
 				':hover': {
 					color: $theme.panel.panelTextColor,
 				},
