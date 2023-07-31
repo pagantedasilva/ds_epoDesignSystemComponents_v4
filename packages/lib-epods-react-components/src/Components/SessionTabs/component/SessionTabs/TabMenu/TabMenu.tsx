@@ -260,6 +260,11 @@ class TabMenu extends Component {
                               : provided.draggableProps.style
                           }
                           data-testid={`${testId}-list-item`}
+                          onKeyPress={e => {
+                            if (e.key === "Enter") {
+                              activateTab(item.id, item.index)
+                            }
+                          }}
                         >
                           <TabMenuButton
                             id={item.id}

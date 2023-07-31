@@ -4,7 +4,8 @@ import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 import SessionTab from '../SessionTab/SessionTab';
 import styles from './TabMenuButton.scss';
-import { Input, DropdownButton } from '../../../../../Components';
+import { Input, DropdownButton, List } from '../../../../../Components';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../../Components/Contextmenu-next';
 
 export interface EventsStoreContextProps {
   smsEventsStore: any;
@@ -50,16 +51,6 @@ class TabMenuButton extends Component {
     this.setState({
       open: false,
     });
-  };
-
-  handleRemoveActiveSession = () => {
-    this.handleClose();
-    this.props.removeActiveSession();
-  };
-
-  handleCloneActiveSession = () => {
-    this.handleClose();
-    this.props.cloneActiveSession();
   };
 
   handleNameChange = (e) => {
@@ -187,27 +178,56 @@ class TabMenuButton extends Component {
         ref={this.tabRef}
         edit={this.state.edit}
       >
-        {this._renderInput()}
+        <SessionTabRender tabId={id} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions}>
+          {this._renderInput()}
 
-        {edit ? (
-          <span />
-        ) : (
-          <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
-            <DropdownButton
-              icon="more_vert"
-              aria-label="tab options"
-              iconChevron={false}
-              theme="minimal"
-              size="compact"
-              ignoreBoundary={true}
-              onItemSelect={(item: any) => onDropdownAction(item, id)}
-              items={dropdownOptions}
-            />
-          </div>
-        )}
+          {edit ? (
+            <span />
+          ) : (
+            <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
+              <DropdownButton
+                icon="more_vert"
+                aria-label="tab options"
+                iconChevron={false}
+                theme="minimal"
+                size="compact"
+                ignoreBoundary={true}
+                onItemSelect={(item: any) => onDropdownAction(item, id)}
+                items={dropdownOptions}
+              />
+            </div>
+          )}
+        </SessionTabRender>
       </SessionTab>
     );
   }
+}
+
+const SessionTabRender = (props) => {
+  const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+
+  function onShow() { }
+  function onHide() { }
+
+  return (
+    <>
+      <div onContextMenu={onContextMenu} style={{ display: "flex", alignItems: "center" }}>
+        {props.children}
+      </div>
+      <ContextMenu {...menuProps} closeOnClick>
+        <ContextMenuItem>
+          <List
+            size={'compact' as any}
+            // styleListContainer={{ width: '250px' }}
+            styleListContainer={{ textAlign: "left" }}
+            hideFocusRing
+            items={props.dropdownOptions}
+            onItemSelect={(item: any) => { props.onDropdownAction(item, props.tabId) }}
+          />
+        </ContextMenuItem>
+      </ContextMenu>
+    </>
+  );
 }
 
 TabMenuButton.propTypes = {
