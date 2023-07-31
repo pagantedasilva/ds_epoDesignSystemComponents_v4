@@ -79,15 +79,12 @@ export const StandardClausesContent = ({
 						return (
 							<div key={index}>
 								<StatefulPanel
-									rounded={
-										index === 0
-											? 'rounded-lg-first'
-											: index === standardClauses.length - 1
-											? 'rounded-lg-last'
-											: 'rounded-0'
-									}
-									hideVerticalSpacing
-									theme="phantom"
+									hideSeparator
+									hideBorderRight
+									hideBorderLeft
+									hideBorderTop
+									hideShadow
+									hideHorizontalSpacing
 									title={item.name}
 								>
 									<RadioGroup name="radio-g" value={value} onChange={e => radioHandler(e, index)}>
