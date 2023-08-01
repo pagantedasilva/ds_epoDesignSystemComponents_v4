@@ -48,33 +48,51 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 	onClickAvatar
 	rightLayout
 	shortcuts
+	zIndex
+	backgroundColor
+	className
+	loggedInUser
 />
 ```
-	`hamburgerMenu` - enables the hamburger menu
-	`epoLogo` - internal project logo
-	`neutralLogo` - neutral project logo 
-	`productName` - project name
-	`leftLayout` - left side of the header component
-  `rightLayout` - left side of the header component
-	`size` - only default, compact and large sizes are accepted
-	`epoLogoSrcPath` - path to image logo. Skip epoLogo/neutralLogo when it is set
-	`epoLogoTargetUrl` - target url for logo
-	`onHamburgerMenu` - click event for hamburger menu
-	`onClickEpoLogo` - click event for EPO Logo menu
-	`onClickProductName` - click event for product name
-	`search` - enables the input search 
-	`onSearchType` - change event for search input
-	`searchButton` - enables search button
-	`onClickSearchButton` - click event for search button
-	`languageSelector` - enables language dropdown
-	`onClickLanguageSelector` - click event when language is clicked
-	`keyboardShortcut` - enables the keyboard shorcuts panel
-	`onClickKeyboardShortcut` - click event for keyboard shortcuts button
-	`settings` - enables settings panel 
-	`onClickSettings` - click event for settigns panel
-	`help` - enables help panel
-	`onClickHelp` - click event for help panel
-	`globalNavigation` - enables global navigation (switches between multiple project under the same host)
-	`onClickGlobalNavigation` - click event for global navigation panel
-	`username` - displays the username
-	`onClickAvatar` - click event for avatar
+
+
+- *hamburgerMenu* `boolean` - enables the hamburger menu
+- *epoLogo* `boolean` - internal project logo
+- *neutralLogo* `React.Node` - neutral project logo 
+- *productName* `string` - project name
+- *leftLayout* `React.Node`- left side of the header component
+- *rightLayout* `React.Node` - left side of the header component
+- *size* `number`- only default, compact and large sizes are accepted
+- *epoLogoSrcPath* `string`- path to image logo. Skip epoLogo/neutralLogo when it is set
+- *epoLogoTargetUrl* `string` - target url for logo
+- *onHamburgerMenu* - click event for hamburger menu
+- *onClickEpoLogo* `(event: MouseEvent) => void` - click event for EPO Logo menu
+- *onClickProductName* `(event: MouseEvent) => void` - click event for product name
+- *search* `boolean`- enables the input search 
+- *onSearchType* - change event for search input
+- *searchButton* `boolean` - enables search button
+- *onClickSearchButton* `(event: MouseEvent) => void` - click event for search button
+- *languageSelector* `boolean` - enables language dropdown
+- *onClickLanguageSelector* `(event: MouseEvent) => void` - click event when language is clicked
+- *keyboardShortcut* `boolean` - enables the keyboard shorcuts panel
+- *onClickKeyboardShortcut* `(event: MouseEvent) => void` - click event for keyboard shortcuts button
+- *settings* - `boolean` enables settings panel 
+- *onClickSettings* `(event: MouseEvent) => void` - click event for settigns panel
+- *help* `boolean` - enables help panel
+- *onClickHelp* `(event: MouseEvent) => void` - click event for help panel
+- *globalNavigation* `boolean` - enables global navigation (switches between multiple project under the same host)
+- *onClickGlobalNavigation* `(event: MouseEvent) => void` - click event for global navigation panel
+- *username* `string` - displays the username
+- *onClickAvatar* `(event: MouseEvent) => void` - click event for avatar
+- *zIndex* `number` - zIndex of the header
+- *backgroundColor* `string` - background color of the header
+- *className* `string` - custom classname of header
+- *loggedInUser* `UserData` - object with the following keys
+	```js
+	UserData {
+		userId: string;
+		userName: string;
+		allProjects: string[];
+		highlightedProjects: string[];
+	}
+	```
