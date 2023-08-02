@@ -3,11 +3,8 @@ import PropTypes from 'prop-types';
 import React, { Component } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
-// import { hotkeys } from 'services/shortcuts';
-
 import TabMenuButton from '../TabMenuButton';
-
-import './TabMenu.scss';
+import { useStyletron } from 'styletron-react';
 
 const NATIVE_MOUSE_EVENT = 0;
 const CUSTOM_MOUSE_EVENT = 1;
@@ -16,58 +13,6 @@ const MOUSE_MOVE_STARTED = 1;
 const MOUSE_MOVE_IN_PROGRESS = 2;
 
 const testId = 'session-tabs';
-
-// const dropBoxCss = css`
-//   display: inline-block;
-// `;
-
-// const dropPlaceholderCss = css`
-//   top: 0;
-//   width: 0;
-//   height: 0;
-// `;
-
-// const menuCss = css`
-//   position: relative;
-//   display: inline-block;
-//   list-style-type: none;
-//   list-style-position: outside;
-//   margin: 0;
-//   padding: 0;
-//   white-space: nowrap;
-//   pointer-events: all;
-// `;
-
-// const menuItemCss = (isActive) => {
-//   return css`
-//     color: var(--epods--color-grey-950);
-//     display: -ms-inline-flexbox;
-//     display: inline-flex;
-//     list-style-type: none;
-//     margin-left: 0;
-//     text-align: center;
-//     vertical-align: bottom;
-//     font-size: 100%;
-//     height: 36px;
-
-//     &:first-child {
-//       > div {
-//         border-left: 0;
-//       }
-//     }
-
-//     &:hover {
-//       color: var(--epods--color-bluegrey-700);
-//     }
-
-//     ${isActive &&
-//     css`
-//       &:hover {
-//         color: var(--epods--color-bluegrey-700);
-//       }
-//     `}
-//   `;
-// };
 
 @observer
 class TabMenu extends Component {
@@ -233,9 +178,9 @@ class TabMenu extends Component {
                 ref={listRef}
                 data-name="sessions"
                 data-testid={`${testId}-list`}
-                // style={
-                //   snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
-                // }
+              // style={
+              //   snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
+              // }
               >
                 {items?.map((item, index) => {
                   const isActive = item.id === activeItemId;
@@ -244,55 +189,23 @@ class TabMenu extends Component {
                   return (
                     <Draggable key={item.id} draggableId={`${item.id}`} index={index}>
                       {(provided, snapshot) => (
-                        <li
-                          key={item.id}
-                          // css={menuItemCss(isActive)}
-                          className="menuItemCss"
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                          style={
-                            snapshot.isDragging
-                              ? {
-                                  ...provided.draggableProps.style,
-                                  border: '1px solid var(--epods--color-blue-700)',
-                                }
-                              : provided.draggableProps.style
-                          }
-                          data-testid={`${testId}-list-item`}
-                          onKeyPress={e => {
-                            if (e.key === "Enter") {
-                              activateTab(item.id, item.index)
-                            }
-                          }}
-                        >
-                          <TabMenuButton
-                            id={item.id}
-                            name={item.name}
-                            template={item.template}
-                            onRunATopUp={item.isATopUp ? onRunATopUp : null}
-                            onEditATopUpSearchDate={item.isATopUp ? onEditATopUpSearchDate : null}
-                            aTopUpSearchDate={item.isATopUp ? aTopUpSearchDate : null}
-                            isActive={isActive}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              return !isActive ? activateTab(item.id, item.index) : null;
-                            }}
-                            editName={(name, tabElement) => {
-                              item.editName(name).finally(() => onTabRenamed(tabElement));
-                            }}
-                            alignRight={alignDropdownToRight}
-                            sessionsCount={sessionsCount}
-                            removeActiveSession={removeActiveSession}
-                            cloneActiveSession={cloneActiveSession}
-                            navigateToDejavuFamily={navigateToDejavuFamily}
-                            activeSessionId={activeSessionId}
-                            isReordering={isReordering}
-                            dropdownOptions={dropdownOptions}
-                            onDropdownAction={onDropdownAction}
-                          />
-                        </li>
+                        <TabMenuRenderer
+                          provided={provided}
+                          snapshot={snapshot}
+                          item={item}
+                          isActive={isActive}
+                          activateTab={activateTab}
+                          onTabRenamed={onTabRenamed}
+                          alignDropdownToRight={alignDropdownToRight}
+                          sessionsCount={sessionsCount}
+                          removeActiveSession={removeActiveSession}
+                          cloneActiveSession={cloneActiveSession}
+                          navigateToDejavuFamily={navigateToDejavuFamily}
+                          activeSessionId={activeSessionId}
+                          isReordering={isReordering}
+                          dropdownOptions={dropdownOptions}
+                          onDropdownAction={onDropdownAction}
+                        />
                       )}
                     </Draggable>
                   );
@@ -312,6 +225,70 @@ class TabMenu extends Component {
       </DragDropContext>
     );
   }
+}
+
+const TabMenuRenderer = ({ provided, snapshot, item, isActive, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, onDropdownAction, activateTab, onTabRenamed }) => {
+  const [css] = useStyletron();
+  return (
+    <li
+      key={item.id}
+      className={css({
+        color: "var(--epods--color-grey-950)",
+        display: "-ms-inline-flexbox",
+        display: "inline-flex",
+        listStyle: "type: none",
+        marginLeft: "0",
+        textAlign: "center",
+        verticalAlign: "bottom",
+        fontSize: "100%",
+        height: "36px",
+      })}
+      ref={provided.innerRef}
+      {...provided.draggableProps}
+      {...provided.dragHandleProps}
+      style={
+        snapshot.isDragging
+          ? {
+            ...provided.draggableProps.style,
+            border: '1px solid var(--epods--color-blue-700)',
+          }
+          : provided.draggableProps.style
+      }
+      data-testid={`${testId}-list-item`}
+      onKeyPress={e => {
+        if (e.key === "Enter") {
+          activateTab(item.id, item.index)
+        }
+      }}
+    >
+      <TabMenuButton
+        id={item.id}
+        name={item.name}
+        template={item.template}
+        onRunATopUp={item.isATopUp ? onRunATopUp : null}
+        // onEditATopUpSearchDate={item.isATopUp ? onEditATopUpSearchDate : null}
+        // aTopUpSearchDate={item.isATopUp ? aTopUpSearchDate : null}
+        isActive={isActive}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          return !isActive ? activateTab(item.id, item.index) : null;
+        }}
+        editName={(name, tabElement) => {
+          item.editName(name)?.finally(() => onTabRenamed(tabElement));
+        }}
+        alignRight={alignDropdownToRight}
+        sessionsCount={sessionsCount}
+        removeActiveSession={removeActiveSession}
+        cloneActiveSession={cloneActiveSession}
+        navigateToDejavuFamily={navigateToDejavuFamily}
+        activeSessionId={activeSessionId}
+        isReordering={isReordering}
+        dropdownOptions={dropdownOptions}
+        onDropdownAction={onDropdownAction}
+      />
+    </li>
+  );
 }
 
 TabMenu.propTypes = {

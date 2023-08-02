@@ -21,9 +21,9 @@ export default {
 		activeItem: 1,
 		dropdownOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }],
 		items: [
-			{ id: "0", name: "TEST TAB 1", editName: (newName) => { handleNameChange(newName, "0") } },
-			{ id: "1", name: "TEST TAB 2", editName: (newName) => { handleNameChange(newName, "1") } },
-			{ id: "2", name: "TEST TAB 3", editName: (newName) => { handleNameChange(newName, "2") } },
+			{ id: "0", name: "Test tab 1", editName: (newName) => { handleNameChange(newName, "0") } },
+			{ id: "1", name: "Test tab 2", editName: (newName) => { handleNameChange(newName, "1") } },
+			{ id: "2", name: "Test tab 3", editName: (newName) => { handleNameChange(newName, "2") } },
 		],
 	},
 	parameters: {
@@ -33,7 +33,11 @@ export default {
 
 export const PlaygroundLite = (args: any) => {
 
-	const [tabs, setTabs] = useState(args.items);
+	const [tabs, setTabs] = useState([
+		{ id: "0", name: "Test tab 1", editName: (newName) => { handleNameChange(newName, "0") } },
+		{ id: "1", name: "Test tab 2", editName: (newName) => { handleNameChange(newName, "1") } },
+		{ id: "2", name: "Test tab 3", editName: (newName) => { handleNameChange(newName, "2") } },
+	]);
 	const [selectedTab, setSelectedTab] = useState(args.activeItem);
 	const dropdownOptions = args.dropdownOptions;
 
@@ -62,7 +66,7 @@ export const PlaygroundLite = (args: any) => {
 
 	const handleCreateTab = (e) => {
 		const id = (tabs.length + 1).toString();
-		const newTab = { id: tabs.length.toString(), name: `TEST TAB ${id}`, editName: (newName) => { handleNameChange(newName, id) } };
+		const newTab = { id: tabs.length.toString(), name: `Test tab ${id}`, editName: (newName) => { handleNameChange(newName, id) } };
 		const newTabs = tabs.concat([newTab]);
 		setTabs(newTabs);
 	}
