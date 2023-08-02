@@ -13,7 +13,7 @@ interface SessionTabProps {
 const WIDTH_AUTO_CSS = 'width: auto;';
 const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref) => {
   const [css] = useStyletron();
-  const { isActive, onClick, edit } = props;
+  const { isActive, isDisabled, onClick, edit } = props;
   const [data, setData] = useState({
     width: 0,
     widthCss: WIDTH_AUTO_CSS,
@@ -46,19 +46,20 @@ const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref
       onClick={onClick}
       className={css(
         {
-          backgroundColor: isActive ? "var(--epods--color-bg-secondary)" : "var(--epods--color-bg)",
-          color: "var(--epods--color-text-primary)",
+          backgroundColor: isActive ? "var(--epods--color-bg-toggle-active)" : "var(--epods--color-bg)",
+          color: isActive ? "var(--epods--color-text-primary-action)" : isDisabled ? "var(--epods--color-text-disabled)" : "var(--epods--color-text-secondary)",
+          fontWeight: "600",
           cursor: "pointer",
           display: "flex",
           alignItems: "center",
           flexDirection: "row",
           minWidth: "0",
           position: "relative",
-          borderTop: isActive ? "3px solid var(--epods--color-blue-a-100)" : "3px solid transparent",
+          borderTop: isActive ? "3px solid var(--epods--color-bg-primary)" : "3px solid transparent",
           borderRight: "1px solid var(--epods--color-bluegrey-100)",
           width: "auto",
           ":hover": {
-              backgroundColor: "var(--epods--color-bg-secondary)",
+              backgroundColor: isDisabled ? "transparent" : "var(--epods--color-bg-secondary)",
           }
       }
       )}

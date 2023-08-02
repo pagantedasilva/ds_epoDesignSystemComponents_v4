@@ -1,7 +1,7 @@
 :root {
   --border: 1px solid #666;
   --lineheight: 1.93;
-  --separatorBorder: 1px solid var(--epods--color-bluegrey-100);
+  --separatorBorder: 1px solid var(--epods--color-border-light);
 }
 
 .wrap {
@@ -24,7 +24,7 @@
   .sessionsWrap {
     flex: 0 1 auto;
     border: 0;
-    overflow: hidden;
+    // overflow: hidden;
     min-height: 0;
     height: 90vh;
   }

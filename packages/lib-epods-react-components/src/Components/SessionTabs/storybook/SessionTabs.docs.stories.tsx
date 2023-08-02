@@ -11,6 +11,7 @@ export default {
 	argTypes: {
 		activeItem: { description: "Item identifier of active tab." },
 		dropdownOptions: { description: "JSON to configure the actions of each tab." },
+		contextMenuOptions: { description: "JSON to configure the actions of each tab." },
 		items: { description: "JSON to configure the tabs." },
 		createTab: { description: "This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab." },
 		activateTab: { description: "This method is called when user activates a different tab. It should update the 'activeItem'." },
@@ -20,6 +21,7 @@ export default {
 	args: {
 		activeItem: 1,
 		dropdownOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }],
+		contextMenuOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }, { label: 'Dummy action', actionId: "dummy" }],
 		items: [
 			{ id: "0", name: "Test tab 1", editName: (newName) => { handleNameChange(newName, "0") } },
 			{ id: "1", name: "Test tab 2", editName: (newName) => { handleNameChange(newName, "1") } },
@@ -36,10 +38,12 @@ export const PlaygroundLite = (args: any) => {
 	const [tabs, setTabs] = useState([
 		{ id: "0", name: "Test tab 1", editName: (newName) => { handleNameChange(newName, "0") } },
 		{ id: "1", name: "Test tab 2", editName: (newName) => { handleNameChange(newName, "1") } },
-		{ id: "2", name: "Test tab 3", editName: (newName) => { handleNameChange(newName, "2") } },
+		{ id: "2", name: "Test tab 3", disabled: true, editName: (newName) => { handleNameChange(newName, "2") } },
+		{ id: "3", name: "Test tab 4", editName: (newName) => { handleNameChange(newName, "2") } },
 	]);
 	const [selectedTab, setSelectedTab] = useState(args.activeItem);
 	const dropdownOptions = args.dropdownOptions;
+	const contextMenuOptions = args.contextMenuOptions;
 
 	const swapElements = (index1, index2) => {
 		let newTabs = Array.from(tabs);
@@ -74,7 +78,6 @@ export const PlaygroundLite = (args: any) => {
 	const handleNameChange = (newName, id) => {
 		const updatedTabIndex = tabs.findIndex(tab => tab.id == id);
 		let newTabs = Array.from(tabs);
-		console.log(newName, id, newTabs, updatedTabIndex);
 		newTabs[updatedTabIndex].name = newName;
 		setTabs(newTabs);
 	}
@@ -111,6 +114,7 @@ export const PlaygroundLite = (args: any) => {
 				// eventsStore={smsEventsStore}										
 				swapSession={swapElements}
 				dropdownOptions={dropdownOptions}
+				contextMenuOptions={contextMenuOptions}
 				onDropdownAction={handleAction}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>

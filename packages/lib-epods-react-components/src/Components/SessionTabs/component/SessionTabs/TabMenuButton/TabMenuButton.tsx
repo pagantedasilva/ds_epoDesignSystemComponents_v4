@@ -159,6 +159,7 @@ class TabMenuButton extends Component {
     const {
       id,
       isActive,
+      isDisabled,
       alignRight,
       navigateToDejavuFamily,
       sessionsCount,
@@ -166,6 +167,7 @@ class TabMenuButton extends Component {
       onEditATopUpSearchDate,
       aTopUpSearchDate,
       dropdownOptions,
+      contextMenuOptions,
       onDropdownAction,
     } = this.props;
     const { open, edit, loaded } = this.state;
@@ -173,16 +175,17 @@ class TabMenuButton extends Component {
     return (
       <SessionTab
         isActive={isActive}
+        isDisabled={isDisabled}
         onClick={this.handleClick}
         isOpen={open}
         ref={this.tabRef}
         edit={this.state.edit}
       >
-        <SessionTabRender tabId={id} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions}>
+        <SessionTabRender tabId={id} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions} contextMenuOptions={contextMenuOptions}>
           {this._renderInput()}
 
-          {edit ? (
-            <span />
+          {!dropdownOptions?.length ? (
+            <span style={{ width: "14px", display: "block" }} />
           ) : (
             <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
               <DropdownButton
@@ -190,6 +193,7 @@ class TabMenuButton extends Component {
                 aria-label="tab options"
                 iconChevron={false}
                 theme="minimal"
+                styleListContainer={{}}
                 size="compact"
                 ignoreBoundary={true}
                 onItemSelect={(item: any) => onDropdownAction(item, id)}
@@ -221,7 +225,7 @@ const SessionTabRender = (props) => {
             // styleListContainer={{ width: '250px' }}
             styleListContainer={{ textAlign: "left" }}
             hideFocusRing
-            items={props.dropdownOptions}
+            items={props.contextMenuOptions ?? props.dropdownOptions}
             onItemSelect={(item: any) => { props.onDropdownAction(item, props.tabId) }}
           />
         </ContextMenuItem>

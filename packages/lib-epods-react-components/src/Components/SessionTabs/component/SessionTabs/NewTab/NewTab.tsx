@@ -23,6 +23,13 @@ const NewTabRender = (props: any) => {
       <Link
         title={props.titleCreate}
         data-testid={`${linkTestId}-link`}
+        tabindex="0"
+        role="button"
+        onKeyPress={e => {
+          if (e.key === "Enter") {
+            props.handleCreateSession();
+          }
+        }}
       >
         <span onClick={() => { props.handleCreateSession() }}>+ New session</span>
       </Link>

@@ -399,6 +399,7 @@ class SessionTabs extends Component {
       onEditATopUpSearchDate,
       aTopUpSearchDate,
       dropdownOptions,
+      contextMenuOptions,
       onDropdownAction,
     } = this.props;
     const isScrollable =
@@ -447,6 +448,7 @@ class SessionTabs extends Component {
               isReordering={this.state.isReordering}
               setReordering={this.setReordering}
               dropdownOptions={dropdownOptions}
+              contextMenuOptions={contextMenuOptions}
               onDropdownAction={onDropdownAction}
             />
           </div>

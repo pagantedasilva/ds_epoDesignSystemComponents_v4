@@ -135,6 +135,7 @@ class TabMenu extends Component {
       onEditATopUpSearchDate,
       aTopUpSearchDate,
       dropdownOptions,
+      contextMenuOptions,
       onDropdownAction,
     } = this.props;
 
@@ -194,6 +195,7 @@ class TabMenu extends Component {
                           snapshot={snapshot}
                           item={item}
                           isActive={isActive}
+                          isDisabled={item.disabled}
                           activateTab={activateTab}
                           onTabRenamed={onTabRenamed}
                           alignDropdownToRight={alignDropdownToRight}
@@ -204,6 +206,7 @@ class TabMenu extends Component {
                           activeSessionId={activeSessionId}
                           isReordering={isReordering}
                           dropdownOptions={dropdownOptions}
+                          contextMenuOptions={contextMenuOptions}
                           onDropdownAction={onDropdownAction}
                         />
                       )}
@@ -227,13 +230,15 @@ class TabMenu extends Component {
   }
 }
 
-const TabMenuRenderer = ({ provided, snapshot, item, isActive, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, onDropdownAction, activateTab, onTabRenamed }) => {
+const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, contextMenuOptions, onDropdownAction, activateTab, onTabRenamed }) => {
   const [css] = useStyletron();
   return (
     <li
       key={item.id}
+      aria-disabled={item.disabled}
+      disabled={item.disabled}
       className={css({
-        color: "var(--epods--color-grey-950)",
+        color: isDisabled ? "var(--epods--color-text-disabled)" : "var(--epods--color-grey-950)",
         display: "-ms-inline-flexbox",
         display: "inline-flex",
         listStyle: "type: none",
@@ -256,7 +261,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, alignDropdownToRi
       }
       data-testid={`${testId}-list-item`}
       onKeyPress={e => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !item.disabled) {
           activateTab(item.id, item.index)
         }
       }}
@@ -269,10 +274,11 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, alignDropdownToRi
         // onEditATopUpSearchDate={item.isATopUp ? onEditATopUpSearchDate : null}
         // aTopUpSearchDate={item.isATopUp ? aTopUpSearchDate : null}
         isActive={isActive}
+        isDisabled={item.disabled}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          return !isActive ? activateTab(item.id, item.index) : null;
+          return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
         }}
         editName={(name, tabElement) => {
           item.editName(name)?.finally(() => onTabRenamed(tabElement));
@@ -285,6 +291,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, alignDropdownToRi
         activeSessionId={activeSessionId}
         isReordering={isReordering}
         dropdownOptions={dropdownOptions}
+        contextMenuOptions={contextMenuOptions}
         onDropdownAction={onDropdownAction}
       />
     </li>
