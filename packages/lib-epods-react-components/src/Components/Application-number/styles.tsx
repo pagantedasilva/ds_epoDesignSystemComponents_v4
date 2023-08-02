@@ -88,7 +88,7 @@ export const applicationNumberDossierLines = (procedureCode: string, theme: type
 	return {
 		position: 'relative',
 		width: '6px',
-		height: '19px',
+		height: '17px',
 		borderBottomWidth: '2px',
 		borderBottomStyle: 'solid',
 		borderBottomColor: procedureStyle.procedure.borderBottomColor,
@@ -100,8 +100,9 @@ export const applicationNumberDossierLines = (procedureCode: string, theme: type
 };
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
-	marginTop: '6px',
-	marginLeft: '4px',
+	marginTop: '2px',
+	marginLeft: '2px',
+	paddingLeft: '2px',
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
@@ -111,8 +112,9 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
 });
 
 export const applicationNumberPublicationNumber = (theme: typeof Theme) => ({
-	marginTop: '6px',
-	marginLeft: '4px',
+	marginTop: '2px',
+	marginLeft: '2px',
+	paddingLeft: '2px',
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,

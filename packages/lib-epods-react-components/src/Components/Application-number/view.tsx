@@ -26,8 +26,10 @@ function ViewLocal(props: IDummyProps) {
 		procedureType = 'ns_default',
 		applicationNumberCopyCallback,
 		dossierNumberCopyCallback,
+		publicationNumberCopyCallback,
 		formatApplicationNumberBeforeCopyCallback,
 		formatDossierNumberBeforeCopyCallback,
+		formatPublicationNumberBeforeCopyCallback,
 		phaseProps = {},
 		dossierNumberProps = {},
 		publicationNumberProps = {},
@@ -67,6 +69,10 @@ function ViewLocal(props: IDummyProps) {
 		if (dossierNumberCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
 			dossierNumberCopyCallback(value);
 		}
+
+		if (publicationNumberCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
+			publicationNumberCopyCallback(value);
+		}
 	};
 
 	const writeToClipboard = async (value: string, copiedValueLocation: TCopiedValueLocation) => {
@@ -79,6 +85,10 @@ function ViewLocal(props: IDummyProps) {
 
 				if (formatDossierNumberBeforeCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
 					appNumberBeforeCoping = formatDossierNumberBeforeCopyCallback(value);
+				}
+
+				if (formatPublicationNumberBeforeCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
+					appNumberBeforeCoping = formatPublicationNumberBeforeCopyCallback(value);
 				}
 
 				await navigator.clipboard.writeText(appNumberBeforeCoping);
@@ -172,7 +182,7 @@ function ViewLocal(props: IDummyProps) {
 			{
 				dossierNumber && (
 					<Tooltip content="Click to copy the dossier number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative' })}>
+						<div className={css({ display: 'flex', position: 'relative', border: '1px solid red' })}>
 							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 							<button
 								className={css(applicationNumberDossierNumber(theme))}
@@ -190,7 +200,7 @@ function ViewLocal(props: IDummyProps) {
 			{
 				publicationNumber && (
 					<Tooltip content="Click to copy the publication number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative' })}>
+						<div className={css({ display: 'flex', position: 'relative', border: '1px solid green' })}>
 							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 							<button
 								className={css(applicationNumberPublicationNumber(theme))}
