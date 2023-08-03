@@ -75,7 +75,7 @@ export const argTypes = {
             category: 'Layout',
             disable: false,
             type: {
-                summary: "boolean",
+                summary: "String",
             },
             defaultValue: {
                 summary: false,
@@ -92,7 +92,7 @@ export const argTypes = {
             category: 'Layout',
             disable: false,
             type: {
-                summary: "boolean",
+                summary: "String",
             },
             defaultValue: {
                 summary: false,
