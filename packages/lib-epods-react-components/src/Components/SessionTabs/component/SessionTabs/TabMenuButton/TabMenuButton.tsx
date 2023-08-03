@@ -181,7 +181,7 @@ class TabMenuButton extends Component {
         ref={this.tabRef}
         edit={this.state.edit}
       >
-        <SessionTabRender tabId={id} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions} contextMenuOptions={contextMenuOptions}>
+        <SessionTabRender tabId={id} isDisabled={isDisabled} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions} contextMenuOptions={contextMenuOptions}>
           {this._renderInput()}
 
           {!dropdownOptions?.length ? (
@@ -189,6 +189,8 @@ class TabMenuButton extends Component {
           ) : (
             <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
               <DropdownButton
+                tabIndex={isDisabled ? -1 : 0}
+                disabled={isDisabled}
                 icon="more_vert"
                 aria-label="tab options"
                 iconChevron={false}
@@ -215,7 +217,10 @@ const SessionTabRender = (props) => {
 
   return (
     <>
-      <div onContextMenu={onContextMenu} style={{ display: "flex", alignItems: "center" }}>
+      <div
+        onContextMenu={(props.isDisabled || !(props.contextMenuOptions?.length ?? props.dropdownOptions?.length)) ? undefined : onContextMenu}
+        style={{ display: "flex", alignItems: "center" }}
+      >
         {props.children}
       </div>
       <ContextMenu {...menuProps} closeOnClick>

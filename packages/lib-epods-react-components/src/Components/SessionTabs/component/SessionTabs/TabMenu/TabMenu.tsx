@@ -46,23 +46,6 @@ class TabMenu extends Component {
     }
   };
 
-  renderShortcuts = () => {
-    return hotkeys([
-      // {
-      //   name: 'CREATE_SESSION',
-      //   callback: this.onCreateSession,
-      // },
-      // {
-      //   name: 'DISPLAY_NEXT_SESSION',
-      //   callback: this.onActivateNextSession,
-      // },
-      // {
-      //   name: 'DISPLAY_PREVIOUS_SESSION',
-      //   callback: this.onActivatePrevSession,
-      // },
-    ]);
-  };
-
   onDragEnd = (result) => {
     const { isReordering, setReordering, swapSession } = this.props;
     if (isReordering) {
@@ -213,7 +196,6 @@ class TabMenu extends Component {
                     </Draggable>
                   );
                 })}
-                {this.renderShortcuts()}
               </ul>
               <div
                 style={{
@@ -247,6 +229,9 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
         verticalAlign: "bottom",
         fontSize: "100%",
         height: "36px",
+        ":focus": {
+          outline: "1px solid var(--epods--color-bg-primary) !important"
+        }
       })}
       ref={provided.innerRef}
       {...provided.draggableProps}
@@ -258,8 +243,9 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
             border: '1px solid var(--epods--color-blue-700)',
           }
           : provided.draggableProps.style
-      }
+        }
       data-testid={`${testId}-list-item`}
+      tabIndex={item.disabled ? -1 : 0}
       onKeyPress={e => {
         if (e.key === "Enter" && !item.disabled) {
           activateTab(item.id, item.index)
