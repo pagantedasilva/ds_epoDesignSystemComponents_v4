@@ -1,5 +1,11 @@
 import React from 'react';
 import { useStyletron } from 'styletron-react';
+import {Checkbox} from '../../../Checkbox';
+import {Button} from '../../../Button';
+import {Input} from '../../../Input';
+import { DragIndicator } from "../../../../Icons/DragIndicator";
+import { ContentCopy } from "../../../../Icons/ContentCopy";
+import { Close } from "../../../../Icons/Close";
 
 export function DndItem({
   body, 
@@ -15,27 +21,34 @@ export function DndItem({
 
   return (
     <div className={css({
+        backgroundColor: 'white',
       padding: "var(--epods--space-inset-m)",
       display: "flex",
       gap: "var(--epods--space-inset-s)",
-      width: '100%'
+      width: '100%',
+      alignItems: 'center',
 		})}>
       {/* first block: handler and checkbox  */}
-      <div>H</div>
+  
+      <DragIndicator />
+      <div>
       { selectable && (
-        <div onClick={handleSelection}>[{isSelected ? "x" : " "}]</div>
+          <Checkbox checked={isSelected}  onClick={handleSelection}/>
       )}
-      
+      </div>
       {/* second block: body  */}
-      <div className={css({flexGrow: "1"})}>{`${body ? body : ""} DndItem children component`} </div>
+      <div className={css({flexGrow: "1", fleDdirection: 'row', display: 'flex', alignItems: 'center',})}>
+        <Input value={body}  className={css({marginRight:"var(--epods--space-inset-s)", width: '200px' })} />
+        {`DndItem children component`} 
+        </div>
 
       {/* third  block: copy and delete buttons */}
       <div className={css({
         display: "flex",
         gap: "var(--epods--space-inset-s)",
       })}>
-        {isCopiable && <div onClick={handleCopy}>C</div> }
-        {isDeletable && <div onClick={handleDelete}>X</div> }
+        {isCopiable && <Button onClick={handleCopy} theme="minimal" startEnhancer={<ContentCopy />}></Button> }
+        {isDeletable && <Button onClick={handleDelete}  theme="minimal" startEnhancer={<Close />}></Button> }
       </div>
     </div>
   );
