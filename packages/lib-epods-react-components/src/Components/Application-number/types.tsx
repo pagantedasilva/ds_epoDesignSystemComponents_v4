@@ -93,11 +93,11 @@ export interface ISharedOwnProps {
 	 */
 	number: string;
 	/**
-	 * Optinal dossier number
+	 * Optional dossier number
 	 */
 	dossierNumber?: string;
 	/**
-	 * Optinal dossier number
+	 * Optional publication number
 	 */
 	publicationNumber?: string;
 	/**

@@ -86,6 +86,23 @@ export const argTypes = {
         },
         defaultValue: false
     },
+    publicationNumber: {
+        description: 'Renders publication number of the component',
+        table: {
+            category: 'Layout',
+            disable: false,
+            type: {
+                summary: "boolean",
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        type: {
+            required: false,
+        },
+        defaultValue: false
+    },
     applicationNumberCopyCallback: {
         description: 'TBD',
         table: { category: 'Control' }

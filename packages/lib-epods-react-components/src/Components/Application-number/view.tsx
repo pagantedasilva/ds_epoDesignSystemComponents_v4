@@ -48,6 +48,12 @@ function ViewLocal(props: IDummyProps) {
 		...restDossierNumberProps
 	} = dossierNumberProps;
 	const {
+		className: publicationClassNames,
+		onClick: onClickPublication,
+		onKeyDown: onKeyDownPublication,
+		...restPublicationNumberProps
+	} = publicationNumberProps;
+	const {
 		className: languageClassName,
 		onClick: onClickLanguage,
 		onKeyDown: onKeyDownLanguage,
@@ -182,7 +188,7 @@ function ViewLocal(props: IDummyProps) {
 			{
 				dossierNumber && (
 					<Tooltip content="Click to copy the dossier number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative', border: '1px solid red' })}>
+						<div className={css({ display: 'flex', position: 'relative' })}>
 							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 							<button
 								className={css(applicationNumberDossierNumber(theme))}
@@ -200,14 +206,14 @@ function ViewLocal(props: IDummyProps) {
 			{
 				publicationNumber && (
 					<Tooltip content="Click to copy the publication number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative', border: '1px solid green' })}>
+						<div className={css({ display: 'flex', position: 'relative' })}>
 							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
 							<button
 								className={css(applicationNumberPublicationNumber(theme))}
 								onKeyDown={event => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
 								data-epo={`epo-publication-number-${meta.version}`}
 								onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
-								{...restDossierNumberProps}
+								{...restPublicationNumberProps}
 							>
 								{publicationNumber}
 							</button>
