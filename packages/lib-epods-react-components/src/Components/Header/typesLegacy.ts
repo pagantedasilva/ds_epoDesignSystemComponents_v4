@@ -59,7 +59,7 @@ export interface ISharedOwnProps {
 	 */
 	//children?: ReactNode;
 	/**
-	 * Defines the additional class namea of the header
+	 * Defines the additional class name of the header
 	 */
 	className?: string;
 }
@@ -69,14 +69,11 @@ export interface ISharedOwnProps {
  * Smart Component types
  * ---------------------------------
  */
-// export type ISmartProps = ISmartOwnProps;
 type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 
 // Props to pass and be only used by smart component
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISharedOwnProps;
-
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}

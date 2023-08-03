@@ -1,4 +1,5 @@
 # CKEditor component
+
 Since CKEditor does not support the use of the component with WebComponents, there was a need for a custom solution. This component is the workaround used to the limitations of the CKEditor with WebComponents and MFEs.
 
 ## DS CKEditor component structure

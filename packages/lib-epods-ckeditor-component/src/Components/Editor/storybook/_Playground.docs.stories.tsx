@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { Editor } from '../index';
 export default {
 	title: 'Forms/Editor',
@@ -7,11 +7,20 @@ export default {
 
 export const PlaygroundLite = () => {
 	const spanRef = useRef(null);
+	const [isDarkTheme, setIsDarkTheme] = useState(false);
 	return (
 		<>
 			<div>----------------------------------Content TOP----------------------------------</div>
+			<button
+				onClick={() => {
+					setIsDarkTheme(isDarkTheme => !isDarkTheme);
+				}}
+			>
+				Change Theme
+			</button>
 			<Editor
 				data="Initial test data"
+				isDarkTheme={isDarkTheme}
 				editorConfiguration={{
 					toolbar: [
 						'undo',

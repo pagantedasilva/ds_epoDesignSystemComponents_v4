@@ -13,6 +13,7 @@ export const EPOEditor = ({
 	onFocus = (event, editor) => {},
 	onBlur = (event, editor) => {},
 	onError = (error, errorDetails) => {},
+	isDarkTheme = false,
 }) => {
 	const iframe = useRef<HTMLIFrameElement>(null);
 	const [editor, setEditor] = useState<any>(null);
@@ -41,6 +42,13 @@ export const EPOEditor = ({
 			contentWindow.resizeIframe(iframe?.current);
 		}
 	}, [iframe?.current?.contentWindow]);
+
+	useEffect(() => {
+		const contentWindow: any = iframe?.current?.contentWindow;
+		if (contentWindow?.document.getElementById(EDITOR_ID)) {
+			contentWindow.postMessage({ isDarkTheme }, '*');
+		}
+	}, [iframe?.current?.contentWindow, isDarkTheme]);
 
 	useEffect(() => {
 		if (!editor) {
