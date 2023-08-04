@@ -134,6 +134,9 @@ export const STYLES: Record<string, StyleObject> = {
 		marginTop: '1px',
 		//outline: `1px solid var(--epods--color-border-light)`,
 	},
+	MIDDLE_GROUP: {
+		marginTop: 'auto',
+	},
 	LAST_GROUP: {
 		marginTop: 'auto',
 	},
