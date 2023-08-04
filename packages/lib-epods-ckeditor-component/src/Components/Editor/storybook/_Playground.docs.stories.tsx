@@ -1,6 +1,6 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Editor } from '../index';
+import React, { useRef, useState } from 'react';
 import { dataSC } from '../../../../../lib-epods-react-components/src/Components/Plugins/MockData';
+import { Editor } from '../index';
 export default {
 	title: 'Forms/Editor',
 	component: Editor,
