@@ -155,6 +155,12 @@ class TabMenuButton extends Component {
     }
   }
 
+  componentWillReceiveProps = (nextProps) => {
+    if (nextProps.isTabEditing === true) {
+      this.handleEdit();
+    }
+  }
+
   render() {
     const {
       id,
@@ -169,6 +175,7 @@ class TabMenuButton extends Component {
       dropdownOptions,
       contextMenuOptions,
       onDropdownAction,
+      isTabEditing,
     } = this.props;
     const { open, edit, loaded } = this.state;
     const contextMenuId = `sessionTab_${id}`;

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import PropTypes from 'prop-types';
-import React, { Component } from 'react';
+import React, { Component, useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
 import TabMenuButton from '../TabMenuButton';
@@ -214,6 +214,7 @@ class TabMenu extends Component {
 
 const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, contextMenuOptions, onDropdownAction, activateTab, onTabRenamed }) => {
   const [css] = useStyletron();
+  const [tabEditing, setTabEditing] = useState(false);
   return (
     <li
       key={item.id}
@@ -248,7 +249,11 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
       tabIndex={item.disabled ? -1 : 0}
       onKeyPress={e => {
         if (e.key === "Enter" && !item.disabled) {
-          activateTab(item.id, item.index)
+          if (isActive) {
+            setTabEditing(true);
+          } else {
+            activateTab(item.id, item.index)
+          }
         }
       }}
     >
@@ -257,16 +262,16 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
         name={item.name}
         template={item.template}
         onRunATopUp={item.isATopUp ? onRunATopUp : null}
-        // onEditATopUpSearchDate={item.isATopUp ? onEditATopUpSearchDate : null}
-        // aTopUpSearchDate={item.isATopUp ? aTopUpSearchDate : null}
         isActive={isActive}
         isDisabled={item.disabled}
+        isTabEditing={tabEditing}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
           return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
         }}
         editName={(name, tabElement) => {
+          setTabEditing(false);
           item.editName(name)?.finally(() => onTabRenamed(tabElement));
         }}
         alignRight={alignDropdownToRight}
