@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useMemo, useState} from 'react';
 import {createPortal, unstable_batchedUpdates} from 'react-dom';
 import {
   CancelDrop,
@@ -135,7 +135,7 @@ interface Props {
   }): React.CSSProperties;
   wrapperStyle?(args: {index: number}): React.CSSProperties;
   itemCount?: number;
-  items?: Items;
+  items?: any;
   setItems?: any;
   handle?: boolean;
   renderItem?: any;
@@ -190,6 +190,8 @@ export function MultipleContainers({
    */
   const collisionDetectionStrategy: CollisionDetection = useCallback(
     (args) => {
+
+      // this triggers when moving CONTAINERS
       if (activeId && activeId in items) {
         return closestCenter({
           ...args,
@@ -226,7 +228,7 @@ export function MultipleContainers({
               droppableContainers: args.droppableContainers.filter(
                 (container) =>
                   container.id !== overId &&
-                  containerItems.includes(container.id)
+                  containerItems?.some((item) => item.itemId === container.id)
               ),
             })[0]?.id;
           }
@@ -262,18 +264,21 @@ export function MultipleContainers({
     if (id in items) {
       return id;
     }
+  
+    const containerFound = Object.keys(items).find((key) =>
+    items[key].some((item) => item.itemId === id));
 
-    return Object.keys(items).find((key) => items[key].includes(id));
+    return containerFound
   };
-
+  
   const getIndex = (id: UniqueIdentifier) => {
     const container = findContainer(id);
-
+    
     if (!container) {
       return -1;
     }
 
-    const index = items[container].indexOf(id);
+    const index = items[container].findIndex(item => item.itemId === id);
 
     return index;
   };
@@ -326,13 +331,16 @@ export function MultipleContainers({
           setItems((items) => {
             const activeItems = items[activeContainer];
             const overItems = items[overContainer];
-            const overIndex = overItems.indexOf(overId);
-            const activeIndex = activeItems.indexOf(active.id);
+            const overItem = overItems.find(item => item.itemId === overId);
+            const activeItem = activeItems.find(item => item.itemId === active.id);
+
+            const overIndex = overItem ? overItems.indexOf(overItem) : -1;
+            const activeIndex = activeItem ? activeItems.indexOf(activeItem) : -1;
 
             let newIndex: number;
 
-            if (overId in items) {
-              newIndex = overItems.length + 1;
+            if (overItems.some(item => item.itemId === overId)) {
+              newIndex = overItems.length;
             } else {
               const isBelowOverItem =
                 over &&
@@ -351,7 +359,7 @@ export function MultipleContainers({
             return {
               ...items,
               [activeContainer]: items[activeContainer].filter(
-                (item) => item !== active.id
+                (item) => item.itemId !== active.id
               ),
               [overContainer]: [
                 ...items[overContainer].slice(0, newIndex),
@@ -359,7 +367,7 @@ export function MultipleContainers({
                 ...items[overContainer].slice(
                   newIndex,
                   items[overContainer].length
-                ),
+                  ),
               ],
             };
           });
@@ -420,8 +428,8 @@ export function MultipleContainers({
         const overContainer = findContainer(overId);
 
         if (overContainer) {
-          const activeIndex = items[activeContainer].indexOf(active.id);
-          const overIndex = items[overContainer].indexOf(overId);
+          const activeIndex = items[activeContainer].findIndex(item => item.itemId === active.id);
+          const overIndex = items[overContainer].findIndex(item => item.itemId === overId);
 
           if (activeIndex !== overIndex) {
             setItems((items) => ({
@@ -468,13 +476,13 @@ export function MultipleContainers({
               style={containerStyle}
               onRemove={() => handleRemove(containerId)}
             >
-              <SortableContext items={items[containerId]} strategy={strategy}>
-                {items[containerId].map((value, index) => {
+              <SortableContext items={useMemo(() => items[containerId].map((item) => item.itemId), [items, containerId])} strategy={strategy}>
+                {items[containerId].map((item, index) => {
                   return (
                     <SortableItem
                       disabled={isSortingContainer}
-                      key={value}
-                      id={value}
+                      key={item.itemId}
+                      id={item.itemId}
                       index={index}
                       handle={handle}
                       style={getItemStyles}

@@ -229,7 +229,8 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 
 ///
 export const Vertical = () => {
-	const [items, setItems ] = useState({
+
+	const [itemsOld, setItemsOld ] = useState({
 		"A": [
 			"A1",
 			"A2",
@@ -259,13 +260,100 @@ export const Vertical = () => {
 			"D5"
 		]
 	});
-
-	console.log(items)
-	// TODO: Check why items are not removed properly
+	
+	const [items, setItems ] = useState({
+		"A": [
+			{
+				"itemId": "A1",
+				"isSelected": false,
+			},
+			{
+				"itemId": "A2",
+				"isSelected": false,
+			},
+			{
+				"itemId": "A3",
+				"isSelected": false,
+			},
+			{
+				"itemId": "A4",
+				"isSelected": false,
+			},
+			{
+				"itemId": "A5",
+				"isSelected": false,
+			}
+		],
+		"B": [
+			{
+				"itemId": "B1",
+				"isSelected": false,
+			},
+			{
+				"itemId": "B2",
+				"isSelected": false,
+			},
+			{
+				"itemId": "B3",
+				"isSelected": false,
+			},
+			{
+				"itemId": "B4",
+				"isSelected": false,
+			},
+			{
+				"itemId": "B5",
+				"isSelected": false,
+			}
+		],
+		"C": [
+			{
+				"itemId": "C1",
+				"isSelected": false,
+			},
+			{
+				"itemId": "C2",
+				"isSelected": false,
+			},
+			{
+				"itemId": "C3",
+				"isSelected": false,
+			},
+			{
+				"itemId": "C4",
+				"isSelected": false,
+			},
+			{
+				"itemId": "C5",
+				"isSelected": false,
+			}
+		],
+		"D": [
+			{
+				"itemId": "D1",
+				"isSelected": false,
+			},
+			{
+				"itemId": "D2",
+				"isSelected": false,
+			},
+			{
+				"itemId": "D3",
+				"isSelected": false,
+			},
+			{
+				"itemId": "D4",
+				"isSelected": false,
+			},
+			{
+				"itemId": "D5",
+				"isSelected": false,
+			}
+		]
+	});
 
 	return <MultipleContainers items={items} setItems={setItems} vertical children={<DndItem />}/>
 };
-
 
 export const BasicSetup = () => <MultipleContainers />;
 
