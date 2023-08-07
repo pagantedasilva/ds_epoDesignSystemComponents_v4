@@ -29,12 +29,10 @@ export function DndItem({
       alignItems: 'center',
 		})}>
       {/* first block: handler and checkbox */}
-      <div>
-        <DragIndicator />
-        { selectable && (
-            <Checkbox checked={isSelected} onChange={event => handleSelection(event, itemId)}/>
-        )}
-      </div>
+      <DragIndicator />
+      { selectable && (
+          <Checkbox checked={isSelected} onChange={event => handleSelection(event, itemId)}/>
+      )}
 
       {/* second block: body  */}
       <div className={css({flexGrow: "1", fleDdirection: 'row', display: 'flex', alignItems: 'center',})}>

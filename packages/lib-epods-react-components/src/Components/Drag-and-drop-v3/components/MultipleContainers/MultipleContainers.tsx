@@ -307,6 +307,25 @@ export function MultipleContainers({
     });
   }, [items]);
 
+  const handleSelection = (event, id) => {
+    
+    outerLoop: for (const container in items) {
+      for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
+        const itemPointer = items[container][itemIndex];
+
+        if (itemPointer.itemId === id) {
+          setItems((prevItems) => {
+            const updatedItems = { ...prevItems };
+            itemPointer.isSelected = !itemPointer.isSelected;
+            return updatedItems;
+          });
+          
+          break outerLoop;
+        }
+      }
+    }
+  }
+
   return (
     <DndContext
       sensors={sensors}
@@ -498,6 +517,8 @@ export function MultipleContainers({
                       containerId={containerId}
                       getIndex={getIndex}
                       children={children}
+                      isSelected={item.isSelected}
+                      handleSelection={handleSelection}
                     />
                   );
                 })}
@@ -653,6 +674,8 @@ interface SortableItemProps {
   renderItem(): React.ReactElement;
   wrapperStyle({index}: {index: number}): React.CSSProperties;
   children: any;
+  isSelected: boolean;
+  handleSelection?(event: any, id: any): void
 }
 
 function SortableItem({
@@ -666,6 +689,8 @@ function SortableItem({
   getIndex,
   wrapperStyle,
   children,
+  isSelected,
+  handleSelection,
 }: SortableItemProps) {
   const {
     setNodeRef,
@@ -707,7 +732,8 @@ function SortableItem({
       listeners={listeners}
       renderItem={renderItem}
       children={children}
-      handleSelection={(event, id) => console.log("handleSelection", id)}
+      isSelected={isSelected}
+      handleSelection={handleSelection}
     />
   );
 }

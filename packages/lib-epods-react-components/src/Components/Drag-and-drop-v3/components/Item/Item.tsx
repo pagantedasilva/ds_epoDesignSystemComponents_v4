@@ -24,6 +24,7 @@ export interface Props {
   transition?: string | null;
   wrapperStyle?: React.CSSProperties;
   value: React.ReactNode;
+  isSelected?: boolean;
   onRemove?(): void;
   handleSelection?(event: any, id: string): void;
   children: any;
@@ -64,6 +65,7 @@ export const Item = React.memo(
         transition,
         transform,
         value,
+        isSelected,
         wrapperStyle,
         ...props
       },
@@ -143,7 +145,8 @@ export const Item = React.memo(
             {/* Children element */}
             {/* <DndItem /> */}
             {children && React.cloneElement(children, { 
-              itemId: value, 
+              itemId: value,
+              isSelected,
               handleSelection})}
             <span className={'Actions'}>
               {onRemove ? (
