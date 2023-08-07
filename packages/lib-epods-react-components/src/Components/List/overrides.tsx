@@ -134,7 +134,6 @@ export const RenderChildComponents = ({
 	onClickOutside,
 	onCloseList,
 	customItem, 
-	tabIndex = 0,
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -145,7 +144,6 @@ export const RenderChildComponents = ({
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
 	customItem?: (item: any) => React.ReactNode
-	tabIndex?: string | number 
 }) => {
 	/**
 	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
