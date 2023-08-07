@@ -3,7 +3,16 @@ import { useStyletron } from '../../../Themes';
 import { DropdownButton } from '../../Dropdown-button';
 import { dropdownItem, dropdownItemContainer } from './styles';
 
-const ToggleDropdownButton = ({ theme = 'tertiary', size = 'compact', shape, className, itemProps, ...props }: any) => {
+const ToggleDropdownButton = ({
+	theme = 'tertiary',
+	size = 'compact',
+	shape,
+	className,
+	itemProps,
+	popoverPlacement = 'auto',
+	ignoreBoundary = false,
+	...props }: any) => {
+		
 	const [css] = useStyletron();
 
 	let isObject = function (a) {
@@ -21,9 +30,10 @@ const ToggleDropdownButton = ({ theme = 'tertiary', size = 'compact', shape, cla
 			theme={theme}
 			shape={shape}
 			size={size}
+			popoverPlacement={popoverPlacement}
 			className={className ? className + ' priority-dropdown' : 'priority-dropdown'}
 			styleListContainer={{ width: '300px' }}
-			/* ignoreBoundary */
+			ignoreBoundary
 			nestedComponent={
 				<ul className={`dropdown-item-container bg p-xs w-auto ${css(dropdownItemContainer())}`}>
 					{props.children?.map((item: any, i: any) => {
