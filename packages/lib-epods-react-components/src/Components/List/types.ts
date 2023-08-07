@@ -61,7 +61,6 @@ export interface ISharedOwnProps {
 	 * a11y - manage the navigation with keys
 	 */
 	tabIndex?: string | number
-
 }
 
 // External libraries props shared between smart and dummy

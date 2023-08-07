@@ -286,8 +286,6 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
-							console.log('args', args);
-
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
 						},
 					},
