@@ -133,7 +133,7 @@ export const RenderChildComponents = ({
 	isCustom,
 	onClickOutside,
 	onCloseList,
-	customItem
+	customItem, 
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -229,7 +229,8 @@ export const overrides = (props: IDummyProps) => {
 		isCustom,
 		hideFocusRing = false,
 		onCloseList,
-		customItem
+		customItem,
+		tabIndex = 0,
 	} = props;
 
 	const _focus = hideFocusRing
@@ -250,6 +251,7 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
 				part: `epo-list-${meta.version}`,
+				tabIndex,
 			},
 		},
 		Option: {
@@ -290,7 +292,7 @@ export const overrides = (props: IDummyProps) => {
 							boxShadow: 'none'
 						},
 					}
-				},
+				}
 			},
 		},
 	};
