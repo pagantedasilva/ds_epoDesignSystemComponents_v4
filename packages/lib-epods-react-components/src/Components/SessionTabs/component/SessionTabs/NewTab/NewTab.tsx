@@ -40,8 +40,8 @@ const NewTabRender = (props: any) => {
 @observer
 class NewTab extends Component {
   handleCreateSession = (template) => {
-    const { createTab, isNewSessionAllowed } = this.props;
-    if (isNewSessionAllowed) {
+    const { createTab, allowCreate } = this.props;
+    if (allowCreate) {
       createTab(template);
     }
   };
@@ -65,7 +65,7 @@ NewTab.propTypes = {
   createTab: PropTypes.func,
   changeDefaultSessionTemplate: PropTypes.func,
   getShortcutCombination: PropTypes.func,
-  isNewSessionAllowed: PropTypes.bool,
+  allowCreate: PropTypes.bool,
 };
 
 export default NewTab;

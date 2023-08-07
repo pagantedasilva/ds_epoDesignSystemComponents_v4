@@ -90,7 +90,9 @@ class TabMenuButton extends Component {
   };
 
   handleEdit = () => {
-    this.setState({ edit: true, open: false });
+    if (this.props.allowEdit) {
+      this.setState({ edit: true, open: false });
+    }
   };
 
   handleMenuIsShown = () => {

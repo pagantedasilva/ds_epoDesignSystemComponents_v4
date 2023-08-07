@@ -120,6 +120,8 @@ class TabMenu extends Component {
       dropdownOptions,
       contextMenuOptions,
       onDropdownAction,
+      allowEdit,
+      allowDnd,
     } = this.props;
 
     return (
@@ -171,7 +173,7 @@ class TabMenu extends Component {
                   const alignDropdownToRight =
                     tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
                   return (
-                    <Draggable key={item.id} draggableId={`${item.id}`} index={index}>
+                    <Draggable key={item.id} draggableId={`${item.id}`} index={index} isDragDisabled={!allowDnd}>
                       {(provided, snapshot) => (
                         <TabMenuRenderer
                           provided={provided}
@@ -191,6 +193,7 @@ class TabMenu extends Component {
                           dropdownOptions={dropdownOptions}
                           contextMenuOptions={contextMenuOptions}
                           onDropdownAction={onDropdownAction}
+                          allowEdit={allowEdit}
                         />
                       )}
                     </Draggable>
@@ -212,7 +215,7 @@ class TabMenu extends Component {
   }
 }
 
-const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, contextMenuOptions, onDropdownAction, activateTab, onTabRenamed }) => {
+const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, contextMenuOptions, onDropdownAction, activateTab, onTabRenamed, allowEdit }) => {
   const [css] = useStyletron();
   const [tabEditing, setTabEditing] = useState(false);
   return (
@@ -221,7 +224,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
       aria-disabled={item.disabled}
       disabled={item.disabled}
       className={css({
-        color: isDisabled ? "var(--epods--color-text-disabled)" : "var(--epods--color-grey-950)",
+        color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
         display: "-ms-inline-flexbox",
         display: "inline-flex",
         listStyle: "type: none",
@@ -284,6 +287,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
         dropdownOptions={dropdownOptions}
         contextMenuOptions={contextMenuOptions}
         onDropdownAction={onDropdownAction}
+        allowEdit={allowEdit}
       />
     </li>
   );

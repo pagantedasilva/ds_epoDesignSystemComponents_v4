@@ -23,7 +23,7 @@ export function passiveEventHandlerSupport() {
       },
     });
     window.addEventListener('test', null, opts);
-  } catch (e) {}
+  } catch (e) { }
 
   return supported;
 }
@@ -389,7 +389,9 @@ class SessionTabs extends Component {
       removeActiveSession,
       cloneActiveSession,
       sessionsCount,
-      isNewSessionAllowed,
+      allowCreate,
+      allowEdit,
+      allowDnd,
       navigateToDejavuFamily,
       getShortcutCombination,
       changeDefaultSessionTemplate,
@@ -432,7 +434,9 @@ class SessionTabs extends Component {
               items={items}
               activeItemId={activeItemId}
               isScrollable={isScrollable}
-              isNewSessionAllowed={isNewSessionAllowed}
+              allowCreate={allowCreate}
+              allowEdit={allowEdit}
+              allowDnd={allowDnd}
               sessionsCount={sessionsCount}
               removeActiveSession={removeActiveSession}
               cloneActiveSession={cloneActiveSession}
@@ -460,14 +464,16 @@ class SessionTabs extends Component {
             }
           </div>
 
-          <div className="sessionNew" ref={this.newRef}>
-            <NewTab
-              createTab={createTab}
-              getShortcutCombination={getShortcutCombination}
-              isNewSessionAllowed={isNewSessionAllowed}
-              changeDefaultSessionTemplate={changeDefaultSessionTemplate}
-            />
-          </div>
+          {allowCreate && (
+            <div className="sessionNew" ref={this.newRef}>
+              <NewTab
+                createTab={createTab}
+                getShortcutCombination={getShortcutCombination}
+                allowCreate={allowCreate}
+                changeDefaultSessionTemplate={changeDefaultSessionTemplate}
+              />
+            </div>
+          )}
         </div>
       </div>
     );
@@ -483,7 +489,7 @@ SessionTabs.propTypes = {
   getShortcutCombination: PropTypes.func.isRequired,
   removeActiveSession: PropTypes.func.isRequired,
   cloneActiveSession: PropTypes.func.isRequired,
-  isNewSessionAllowed: PropTypes.bool.isRequired,
+  allowCreate: PropTypes.bool.isRequired,
   sessionsCount: PropTypes.number,
   changeDefaultSessionTemplate: PropTypes.func,
   navigateToDejavuFamily: PropTypes.func.isRequired,

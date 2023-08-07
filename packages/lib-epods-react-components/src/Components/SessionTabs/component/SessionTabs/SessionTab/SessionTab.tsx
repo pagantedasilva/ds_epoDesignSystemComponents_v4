@@ -47,9 +47,9 @@ const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref
       className={css(
         {
           backgroundColor: isActive ? "var(--epods--color-bg-toggle-active)" : "var(--epods--color-bg)",
-          color: isActive ? "var(--epods--color-text-primary-action)" : isDisabled ? "var(--epods--color-text-disabled)" : "var(--epods--color-text-secondary)",
+          color: isActive ? "var(--epods--color-text-primary-action)" : isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-text-secondary)",
           fontWeight: "600",
-          cursor: "pointer",
+          cursor: isDisabled ? "not-allowed" : "pointer",
           display: "flex",
           alignItems: "center",
           flexDirection: "row",

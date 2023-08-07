@@ -12,6 +12,9 @@ export default {
 		activeItem: { description: "Item identifier of active tab." },
 		dropdownOptions: { description: "JSON to configure the actions of each tab." },
 		contextMenuOptions: { description: "JSON to configure the actions of each tab." },
+		allowCreate: { description: "Flag to show or hide the create new tab button." },
+		allowEdit: { description: "Flag to allow tab name changes." },
+		allowDnd: { description: "Flag to allow tab order changes." },
 		items: { description: "JSON to configure the tabs." },
 		createTab: { description: "This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab." },
 		activateTab: { description: "This method is called when user activates a different tab. It should update the 'activeItem'." },
@@ -20,6 +23,9 @@ export default {
 	},
 	args: {
 		activeItem: 1,
+		allowCreate: true,
+		allowEdit: true,
+		allowDnd: true,
 		dropdownOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }],
 		contextMenuOptions: [{ label: 'Clone', actionId: "clone" }, { label: 'Delete', actionId: "delete" }, { label: 'Dummy action', actionId: "dummy" }],
 		items: [
@@ -89,29 +95,12 @@ export const PlaygroundLite = (args: any) => {
 				activateTab={setSelectedTab}
 				items={tabs}
 				itemsLength={tabs.length}
-				createTab={handleCreateTab}											// Adds new tab
+				createTab={handleCreateTab}
 				activeItem={selectedTab}
 				activeItemId={selectedTab.toString()}
-				// getShortcutCombination={preferencesStore.getShortcutCombination} // Shortcut to create a new tab.
-				isNewSessionAllowed={true}											// Flag to indicate if new tabs are allowed
-				// sessionsCount={sessionStore.sessionsCount}						// Looks like it is only used to avoid deletion of tabs when only one is created. What's the difference between itemsLenght?
-				// removeActiveSession={this.removeActiveSession}					// Remove tab
-				// cloneActiveSession={this.cloneActiveSession}						// Clone tab
-				// sessionTemplatesList={sessionStore.sessionTemplatesList}			// List of template tabs
-				// changeDefaultSessionTemplate={sessionStore.setDefaultTemplate}	
-				// navigateToDejavuFamily={this.navigateToDejavuFamily}				
-				// activeSessionId={applicationStore.activeSessionId}				
-				// onRunATopUp={applicationStore.drawersStore.runATopUp}			
-				// onEditATopUpSearchDate={											
-				// 	aTopUpModel.isCustomSearchDate
-				// 		? aTopUpModel.showCustomSearchDateForm
-				// 		: null
-				// }
-				// aTopUpSearchDate={												
-				// 	applicationStore.drawersStore.getDates(TIME_FORMAT.GUI)
-				// 		.aprsSearchDate
-				// }
-				// eventsStore={smsEventsStore}										
+				allowCreate={args.allowCreate}
+				allowEdit={args.allowEdit}
+				allowDnd={args.allowDnd}
 				swapSession={swapElements}
 				dropdownOptions={dropdownOptions}
 				contextMenuOptions={contextMenuOptions}
