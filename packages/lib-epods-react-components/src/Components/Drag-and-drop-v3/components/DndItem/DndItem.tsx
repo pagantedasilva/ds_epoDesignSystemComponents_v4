@@ -8,7 +8,7 @@ import { ContentCopy } from "../../../../Icons/ContentCopy";
 import { Close } from "../../../../Icons/Close";
 
 export function DndItem({
-  body, 
+  itemId, 
   selectable = true, 
   isSelected = false, 
   handleSelection, 
@@ -28,19 +28,19 @@ export function DndItem({
       width: '100%',
       alignItems: 'center',
 		})}>
-      {/* first block: handler and checkbox  */}
-  
-      <DragIndicator />
+      {/* first block: handler and checkbox */}
       <div>
-      { selectable && (
-          <Checkbox checked={isSelected}  onClick={handleSelection}/>
-      )}
+        <DragIndicator />
+        { selectable && (
+            <Checkbox checked={isSelected} onChange={event => handleSelection(event, itemId)}/>
+        )}
       </div>
+
       {/* second block: body  */}
       <div className={css({flexGrow: "1", fleDdirection: 'row', display: 'flex', alignItems: 'center',})}>
-        <Input value={body}  className={css({marginRight:"var(--epods--space-inset-s)", width: '200px' })} />
+        <Input value={itemId}  className={css({marginRight:"var(--epods--space-inset-s)", width: '200px' })} />
         {`DndItem children component`} 
-        </div>
+      </div>
 
       {/* third  block: copy and delete buttons */}
       <div className={css({

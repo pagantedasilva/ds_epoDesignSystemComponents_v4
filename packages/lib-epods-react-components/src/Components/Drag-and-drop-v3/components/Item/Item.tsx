@@ -25,6 +25,7 @@ export interface Props {
   wrapperStyle?: React.CSSProperties;
   value: React.ReactNode;
   onRemove?(): void;
+  handleSelection?(event: any, id: string): void;
   children: any;
   renderItem?(args: {
     dragOverlay: boolean;
@@ -55,6 +56,7 @@ export const Item = React.memo(
         index,
         listeners,
         onRemove,
+        handleSelection,
         children,
         renderItem,
         sorting,
@@ -140,7 +142,9 @@ export const Item = React.memo(
           >
             {/* Children element */}
             {/* <DndItem /> */}
-            {children && React.cloneElement(children, { body: value })}
+            {children && React.cloneElement(children, { 
+              itemId: value, 
+              handleSelection})}
             <span className={'Actions'}>
               {onRemove ? (
                 <Remove className={'Remove'} onClick={onRemove} />

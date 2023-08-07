@@ -12,6 +12,7 @@ import {
   getFirstCollision,
   KeyboardSensor,
   MouseSensor,
+  PointerSensor,
   TouchSensor,
   Modifiers,
   useDroppable,
@@ -145,6 +146,7 @@ interface Props {
   scrollable?: boolean;
   vertical?: boolean;
   children?: any;
+  delayActivation?: boolean;
 }
 
 export const TRASH_ID = 'void';
@@ -170,6 +172,7 @@ export function MultipleContainers({
   vertical = false,
   scrollable,
   children,
+  delayActivation = false,
 }: Props) {
 
   const [containers, setContainers] = useState(
@@ -258,7 +261,11 @@ export function MultipleContainers({
     useSensor(TouchSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter,
-    })
+    }),
+    useSensor(PointerSensor, {
+      activationConstraint: delayActivation ?
+        { delay: 200, tolerance: 5 } : { distance: 10 },
+    }),
   );
   const findContainer = (id: UniqueIdentifier) => {
     if (id in items) {
@@ -700,6 +707,7 @@ function SortableItem({
       listeners={listeners}
       renderItem={renderItem}
       children={children}
+      handleSelection={(event, id) => console.log("handleSelection", id)}
     />
   );
 }
