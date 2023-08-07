@@ -90,7 +90,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
       - name: Build, Test and Publish Components
