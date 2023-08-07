@@ -134,13 +134,6 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 	const [displayedItems, updateDisplayedItems] = useState<any>([]);
 	const [css, theme]: any = useStyletron();
 
-	const onClickExpand = () => {
-		if (items) {
-			updateDisplayedItems(items);
-		}
-		return false; // prevent href
-	};
-
 	const items =
 		initialJsonItems ||
 		React.useMemo(() => {

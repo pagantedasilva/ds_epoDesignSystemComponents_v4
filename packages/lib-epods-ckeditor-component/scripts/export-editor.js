@@ -25,48 +25,62 @@ return \`
     </style>
 </head>
 <body>
-    <div id="epods-epo-editor" data-epo="epo-editor">
+    <div id="epods-epo-editor" data-epo="epo-editor" class="light">
       <div id="editor"></div>
     </div>
     <script>
-    function init(config, data, onReady, onChange, onFocus, onBlur, onError, disabled, editorLock) {
-        CKSource.Editor
-            .create( document.querySelector( '#editor' ), config )
-            .then(editor => {
-                if (disabled) {
-                    editor.enableReadOnlyMode(editorLock);
-                }
-                editor.setData(data);
-                                
-                editor.model.document.on('change:data', (evt) => {
-                    onChange(evt, editor)
-                });
-                
-                editor.editing.view.document.on('focus', (evt) => {
-                   onFocus(evt, editor)
-                });
-                
-                editor.editing.view.document.on('blur', (evt) => {
-                   onBlur(evt, editor)
-                });
-                
-                setTimeout(() => {
-                    onReady(editor);
+        function init(config, data, onReady, onChange, onFocus, onBlur, onError, disabled, editorLock) {
+            CKSource.Editor
+                .create(document.querySelector('#editor'), config)
+                .then(editor => {
+                    if (disabled) {
+                        editor.enableReadOnlyMode(editorLock);
+                    }
+                    editor.setData(data);
+        
+                    editor.model.document.on('change:data', (evt) => {
+                        onChange(evt, editor)
+                    });
+        
+                    editor.editing.view.document.on('focus', (evt) => {
+                        onFocus(evt, editor)
+                    });
+        
+                    editor.editing.view.document.on('blur', (evt) => {
+                        onBlur(evt, editor)
+                    });
+        
+                    setTimeout(() => {
+                        onReady(editor);
+                    })
                 })
-            })
-            .catch(error => {
-                const errorHandler = onError || console.error;
-                errorHandler(error, { phase: 'initialization', willEditorRestart: false } )
-            });       
-    }
-    function resizeIframe(iframe) {
-        if(iframe) {
-            const resizeObserver = new ResizeObserver((entries) => {
-                iframe.style.height = iframe.contentWindow.document.getElementById('epods-epo-editor').scrollHeight + 'px';
-            });
-            resizeObserver.observe(iframe.contentWindow.document.body);
+                .catch(error => {
+                    const errorHandler = onError || console.error;
+                    errorHandler(error, {
+                        phase: 'initialization',
+                        willEditorRestart: false
+                    })
+                });
         }
-    }
+        
+        function resizeIframe(iframe) {
+            if (iframe) {
+                const resizeObserver = new ResizeObserver((entries) => {
+                    iframe.style.height = iframe.contentWindow.document.getElementById('epods-epo-editor').scrollHeight + 'px';
+                });
+                resizeObserver.observe(iframe.contentWindow.document.body);
+            }
+        }
+
+        window.addEventListener("message", function (event) {
+            // Check if the themeChangeToDark is coming from the parent window
+            if (event.source !== window.parent) return;
+            let theme = 'light';
+            if (event.data.isDarkTheme) {
+                theme = 'dark';
+            }
+             event.currentTarget.document.getElementById('epods-epo-editor').className = theme;
+          });
     </script>
 </body>
 </html>

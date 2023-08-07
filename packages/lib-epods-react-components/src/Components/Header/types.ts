@@ -69,7 +69,6 @@ export interface ISharedOwnProps {
  * Smart Component types
  * ---------------------------------
  */
-// export type ISmartProps = ISmartOwnProps;
 type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 
 // Props to pass and be only used by smart component
