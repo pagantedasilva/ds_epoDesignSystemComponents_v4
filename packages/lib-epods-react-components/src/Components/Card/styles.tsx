@@ -80,7 +80,7 @@ export const CardGeneralStyles = {
 			...marginSize('0', '0', '0', '0'),
 			overflowY: 'hidden',
 			flex: '1 1',
-			position: 'relative',
+			position: 'static',
 			color: 'var(--epods--color-text-primary)',
 		} as StyleObject;
 	},
