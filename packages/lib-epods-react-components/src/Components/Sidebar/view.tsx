@@ -112,7 +112,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon && typeof icon == 'string' ? (
 				<MIcon
 					icon={icon}
-					size={'small'}
+					size={size === 'mini' ? 'x-small' : 'small'}
 					className={css({
 						...STYLES.ICON,
 						height:
@@ -389,7 +389,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onMouseLeave={onMouseLeave}
 						data-epo="epo-sidebar-30x"
 					>
-						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size="small" />
+						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size={size === 'mini' ? 'x-small' : 'small'} />
 					</OverlayButton>
 				) : (
 					<span></span>
