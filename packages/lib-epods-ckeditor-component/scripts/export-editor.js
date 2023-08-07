@@ -72,15 +72,15 @@ return \`
             }
         }
 
-        window.addEventListener("message", function (event) {
-            // Check if the themeChangeToDark is coming from the parent window
-            if (event.source !== window.parent) return;
-            let theme = 'light';
-            if (event.data.isDarkTheme) {
-                theme = 'dark';
+        function themeChange(isDarkMode, iframe) {
+            if(iframe) {
+                let theme = 'light';
+                if (isDarkMode) {
+                    theme = 'dark';
+                }
+                iframe.contentWindow.document.getElementById('epods-epo-editor').className = theme;
             }
-             event.currentTarget.document.getElementById('epods-epo-editor').className = theme;
-          });
+        }
     </script>
 </body>
 </html>
