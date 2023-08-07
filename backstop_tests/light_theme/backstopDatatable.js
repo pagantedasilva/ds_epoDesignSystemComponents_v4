@@ -287,7 +287,6 @@ module.exports = {
 		{
 			label: 'with DataTable Expands - default',
 			url: baseUrl + 'iframe.html?id=information-datatable-expands--expand&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -296,7 +295,6 @@ module.exports = {
 		{
 			label: 'with DataTable Expands - hover',
 			url: baseUrl + 'iframe.html?id=information-datatable-expands--expand&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			hoverSelector: '#root div:first-child div div div table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -306,7 +304,6 @@ module.exports = {
 		{
 			label: 'with DataTable Expands - open',
 			url: baseUrl + 'iframe.html?id=information-datatable-expands--expand&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelector: '#root div:first-child div div div table tbody tr:nth-child(3) button',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -316,7 +313,6 @@ module.exports = {
 		{
 			label: 'with DataTable Expands - close',
 			url: baseUrl + 'iframe.html?id=information-datatable-expands--expand&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div table tbody tr:nth-child(3) button',
 				'#root div:first-child div div div table tbody tr:nth-child(3) button[aria-expanded="true"]',
@@ -342,7 +338,6 @@ module.exports = {
 		{
 			label: 'with DataTable Groups - default',
 			url: baseUrl + 'iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -351,7 +346,6 @@ module.exports = {
 		{
 			label: 'with DataTable Groups - hover',
 			url: baseUrl + 'iframe.html?id=information-datatable-groups--row-groups&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			hoverSelector: '#root div:first-child div div div div div table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -361,7 +355,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Basic - default',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-basic--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -370,7 +363,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Basic - hover',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-basic--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			hoverSelector: '#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -380,7 +372,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Basic - select',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-basic--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelector: '#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -391,7 +382,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Basic - select two',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-basic--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(4)',
@@ -404,7 +394,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - default',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-checkbox--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			selectorExpansion: true,
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -413,7 +402,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - hover',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-checkbox--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			hoverSelector: '#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -423,7 +411,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select one',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-checkbox--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: ['#root div:first-child div div div div:first-child table tbody tr:nth-child(2)'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -433,7 +420,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select three',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-checkbox--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(1)',
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
@@ -448,7 +434,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Checkbox - select & unselect',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-checkbox--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
@@ -461,7 +446,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Radio - default',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-radio--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -470,7 +454,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Radio - hover',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-radio--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			hoverSelector: '#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -480,7 +463,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Radio - one selected',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-radio--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelector: '#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -490,7 +472,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Radio - two selected',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-radio--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(2)',
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(4)',
@@ -503,7 +484,6 @@ module.exports = {
 		{
 			label: 'with DataTable Selection Radio - select and unselect',
 			url: baseUrl + 'iframe.html?id=information-datatable-selection-radio--example&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			clickSelectors: [
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(4)',
 				'#root div:first-child div div div div:first-child table tbody tr:nth-child(4)',
@@ -516,7 +496,6 @@ module.exports = {
 		{
 			label: 'with DataTable Variants - sizes',
 			url: baseUrl + 'iframe.html?id=information-datatable-themeandlayout-sizes--sizes&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -525,7 +504,6 @@ module.exports = {
 		{
 			label: 'with DataTable Variants - borders',
 			url: baseUrl + 'iframe.html?id=information-datatable-themeandlayout-borders--borders&viewMode=story',
-			//readySelector: 'div.p-datatable',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -534,7 +512,25 @@ module.exports = {
 		{
 			label: 'with DataTable Variants - stripped',
 			url: baseUrl + 'iframe.html?id=information-datatable-themeandlayout-stripped--stripped&viewMode=story',
-			//readySelector: 'div.p-datatable',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with DragAndDrop rows',
+			url: baseUrl + 'iframe.html?id=information-datatable--drag-and-drop&viewMode=story',
+			selector: 'viewport',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		//after dragging row
+		{
+			label: 'resize and reorder buttons',
+			url: baseUrl + 'iframe.html?id=information-datatable--resize-and-reorder-buttons&viewMode=story',
+			selector: 'viewport',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

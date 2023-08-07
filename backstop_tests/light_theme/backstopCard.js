@@ -46,6 +46,7 @@ module.exports = {
 		{
 			label: 'with compact mode',
 			url: baseUrl + 'iframe.html?id=information-card--playground-lite&args=size:compact&viewMode=story',
+			hideSelectors: ['img'],
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,

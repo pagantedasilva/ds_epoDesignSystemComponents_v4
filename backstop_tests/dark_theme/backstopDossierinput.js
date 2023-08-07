@@ -177,7 +177,7 @@ module.exports = {
 		{
 			label: 'with custom button on hover',
 			url: baseUrl + 'iframe.html?id=epo-dossierinput--playground-lite&args=customButton:true&viewMode=story',
-			hoverSelectors: ['#bui2__anchor'],
+			hoverSelectors: ['i.icon-epo_dossier_outline'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

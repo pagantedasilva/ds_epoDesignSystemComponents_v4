@@ -46,7 +46,7 @@ module.exports = {
 		{
 			label: 'with compact size',
 			url: baseUrl + 'iframe.html?id=navigation-treeview--playground-lite&args=size:compact&viewMode=story',
-			clickSelectors: ['#root li:nth-child(2)', '#root li:nth-child(4)'],
+			clickSelectors: ['#root li:nth-child(2)'],
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

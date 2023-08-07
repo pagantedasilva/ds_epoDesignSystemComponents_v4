@@ -75,7 +75,24 @@ export const argTypes = {
             category: 'Layout',
             disable: false,
             type: {
-                summary: "boolean",
+                summary: "String",
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        type: {
+            required: false,
+        },
+        defaultValue: false
+    },
+    publicationNumber: {
+        description: 'Renders publication number of the component',
+        table: {
+            category: 'Layout',
+            disable: false,
+            type: {
+                summary: "String",
             },
             defaultValue: {
                 summary: false,

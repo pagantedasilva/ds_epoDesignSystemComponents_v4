@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.0.103",
+	"version": "3.0.110",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,9 +11,9 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
-		"@dnd-kit/core": "^6.0.8",
-		"@dnd-kit/modifiers": "^6.0.1",
-		"@dnd-kit/sortable": "^7.0.2",
+		"@dnd-kit/core": "6.0.8",
+		"@dnd-kit/modifiers": "6.0.1",
+		"@dnd-kit/sortable": "7.0.2",
 		"@fontsource/open-sans": "4.5.0",
 		"@fontsource/source-sans-pro": "4.5.0",
 		"@react-aria/focus": "3.3.0",
@@ -43,17 +43,11 @@
 		"styletron-react": "6.0.2"
 	},
 	"scripts": {
-		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
+		"build-css": "rollup --config config-files/rollup-css-only.config.js",
 		"build-prod": "rollup --config config-files/rollup.config.js",
-		"build-css-init": "rollup --config config-files/css/rollup.config.js",
-		"build-css-components": "rollup --config config-files/css/rollup.components.config.js",
-		"build-css-base": "rollup --config config-files/css/rollup.base.config.js",
-		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
-		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
-		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
-		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
+		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Accordion --coverage --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
+		"test:single": "jest Button-group --coverage --verbose --env=jsdom --passWithNoTests --updateSnapshot --watch",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -62,7 +56,6 @@
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
 		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
 		"tsc": "tsc"
 	},
 	"eslintConfig": {
@@ -81,15 +74,9 @@
 		]
 	},
 	"devDependencies": {
-		"@ckeditor/ckeditor5-basic-styles": "^36.0.1",
-		"@ckeditor/ckeditor5-build-classic": "^36.0.1",
-		"@ckeditor/ckeditor5-build-inline": "^36.0.1",
-		"@ckeditor/ckeditor5-dev-utils": "^33.0.1",
-		"@ckeditor/ckeditor5-editor-classic": "^36.0.1",
-		"@ckeditor/ckeditor5-essentials": "^36.0.1",
-		"@ckeditor/ckeditor5-paragraph": "^36.0.1",
-		"@ckeditor/ckeditor5-react": "^5.0.6",
-		"@ckeditor/ckeditor5-theme-lark": "^36.0.1",
+		"@babel/core": "7.21.4",
+		"@babel/preset-env": "7.21.4",
+		"@babel/preset-react": "7.18.6",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@storybook/addon-a11y": "6.5.9",
@@ -101,10 +88,10 @@
 		"@storybook/addon-storysource": "6.5.9",
 		"@storybook/addon-viewport": "6.5.9",
 		"@storybook/addons": "6.5.9",
-		"@storybook/builder-webpack5": "^6.5.9",
+		"@storybook/builder-webpack5": "6.5.9",
 		"@storybook/cli": "6.5.9",
 		"@storybook/core-server": "6.5.9",
-		"@storybook/manager-webpack5": "^6.5.9",
+		"@storybook/manager-webpack5": "6.5.9",
 		"@storybook/react": "6.5.9",
 		"@storybook/theming": "6.5.9",
 		"@testing-library/jest-dom": "5.16.1",
@@ -133,7 +120,7 @@
 		"jest-cucumber": "3.0.1",
 		"react": "17.0.2",
 		"react-dom": "17.0.2",
-		"react-scripts": "^5.0.1",
+		"react-scripts": "5.0.1",
 		"react-test-renderer": "17.0.2",
 		"rollup": "2.34.2",
 		"rollup-plugin-clear": "2.0.7",
@@ -153,7 +140,7 @@
 		"styletron-react": "6.0.2",
 		"true-case-path": "*",
 		"ts-jest": "27.0.1",
-		"typescript": "^3.7.5",
-		"webpack": "^5.80.0"
+		"typescript": "3.9.10",
+		"webpack": "5.80.0"
 	}
 }

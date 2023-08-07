@@ -34,6 +34,7 @@ export interface withTooltipProps {
 	tooltip?: TooltipProps;
 	RootRef?: any;
 	anchor?: any;
+	ref?: any;
 }
 
 export const withTooltip = (WrapperComponent: any) => {
@@ -80,4 +81,3 @@ export const withTooltip = (WrapperComponent: any) => {
 		}
 	};
 };
-export default withTooltip;

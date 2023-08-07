@@ -45,7 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with label',
-			url: baseUrl + 'iframe.html?id=forms-fileupload-playgrounds--playground-lite&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload--playground-lite&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -63,9 +63,7 @@ module.exports = {
 		}, */
 		{
 			label: 'with error',
-			url:
-				baseUrl +
-				'iframe.html?id=forms-fileupload-patterns-upload-with-error--upload-with-error&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-patterns--upload-with-error&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -74,7 +72,7 @@ module.exports = {
 		},
 		{
 			label: 'with custom clear',
-			url: baseUrl + 'iframe.html?id=forms-fileupload-variants-custom-clear--example&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-variants--custom-clear&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -83,7 +81,7 @@ module.exports = {
 		},
 		{
 			label: 'with clear method',
-			url: baseUrl + 'iframe.html?id=forms-fileupload-behaviours-clear-method--clear-method&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=forms-fileupload-behaviors--clear-method&args=&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

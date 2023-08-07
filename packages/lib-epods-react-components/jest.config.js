@@ -23,6 +23,10 @@ module.exports = {
 	snapshotSerializers: ['enzyme-to-json/serializer'],
 	collectCoverageFrom: [
 		'src/Components/**',
+		/**
+		 * IGNORED FILES FOR COVERAGE COLLECTION
+		 */
+		// Config / Mock / Storybook / Misc
 		'!src/Components/**/*.json',
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/MockData',
@@ -36,19 +40,10 @@ module.exports = {
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/types.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
-		'!src/Components/Calendar-base/**',
-		'!src/Components/Context-menu/**',
-		'!src/Components/Contextmenu-next/**',
-		'!src/Components/Dropdown-panel/**',
-		'!src/Components/External-panel/**',
 		'!src/Components/Filter/**',
-		'!src/Components/Flexlayout/**',
-		'!src/Components/Numbered-steps/**',
 		'!src/Components/Patterns/**',
-		'!src/Components/Progress-steps/**',
-		'!src/Components/Shell/**',
-		'!src/Components/Step/**',
-		'!src/Components/Toolbar/**',
+		'!src/Components/Plugins/**/MockData',
+		'!src/Components/Plugins/index.tsx',
 		'!src/Components/index.tsx',
 		// PrimeReact components
 		'!src/Components/Column-group/**',
@@ -57,12 +52,18 @@ module.exports = {
 		// Experimental components
 		'!src/Components/Accordion/**',
 		'!src/Components/AppSwitcher/**',
+		'!src/Components/Calendar-base/**',
 		'!src/Components/Drag-and-drop/**',
+		'!src/Components/Drag-and-drop-v2/**',
 		'!src/Components/Editor/**',
+		'!src/Components/External-panel/**',
+		'!src/Components/Flexlayout/**',
+		'!src/Components/Shell/**',
+		'!src/Components/Toolbar/**',
 		// Legacy components (unmaintained)
+		'!src/Components/Numbered-steps/**',
+		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
-		// Missing
-		'!src/Components/History-v2/**',
 	],
 	// coverageThreshold: {
 	// 	global: {

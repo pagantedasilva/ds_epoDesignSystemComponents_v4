@@ -11,7 +11,7 @@ export const Keyframes = (props: IProps) => {
       ? cssObject
       : Object.keys(cssObject).reduce((accumulator, key) => {
           const cssKey = key.replace(/[A-Z]/g, v => `-${v.toLowerCase()}`);
-          const cssValue = (cssObject as any)[key].toString().replaceAll("'", "");
+          const cssValue = (cssObject as any)[key].toString().replace(/'/g, "");
           return `${accumulator}${cssKey}:${cssValue};`;
         }, "");
 

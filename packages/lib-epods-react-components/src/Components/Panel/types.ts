@@ -53,6 +53,14 @@ export interface ISharedOwnProps {
 	 */
 	hideBorderBottom?: boolean;
 	/**
+	 * Hide the right border
+	 */
+	hideBorderRight?: boolean;
+	/**
+	 * Hide the left border
+	 */
+	hideBorderLeft?: boolean;
+	/**
 	 * Hide the vertical spacing between the header and the body
 	 */
 	hideVerticalSpacing?: boolean;
@@ -79,7 +87,7 @@ export interface ISharedOwnProps {
 	 */
 	theme?: 'default' | 'neutral' | 'positive' | 'negative' | 'info' | 'warning' | 'phantom';
 	/**
-	 * Defines the position of the chevron 
+	 * Defines the position of the chevron
 	 */
 	chevronPlacement?: 'left' | 'right';
 	/**
