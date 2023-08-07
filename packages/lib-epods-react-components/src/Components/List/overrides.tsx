@@ -133,7 +133,8 @@ export const RenderChildComponents = ({
 	isCustom,
 	onClickOutside,
 	onCloseList,
-	customItem
+	customItem, 
+	tabIndex = 0,
 }: {
 	close?: any;
 	onItemSelect: any;
@@ -144,6 +145,7 @@ export const RenderChildComponents = ({
 	onClickOutside?: () => void;
 	onCloseList?: () => void;
 	customItem?: (item: any) => React.ReactNode
+	tabIndex?: string | number 
 }) => {
 	/**
 	 * We need the 2nd parameter because we don't know how many nested lists will have the dropdown button. 
@@ -199,6 +201,9 @@ export const RenderChildComponents = ({
 								ListItem: {
 									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
 										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
+									// props: {
+									// 	onKeyDown: () => console.log('keydown render child')
+									// }
 								},
 							},
 						}
@@ -229,7 +234,8 @@ export const overrides = (props: IDummyProps) => {
 		isCustom,
 		hideFocusRing = false,
 		onCloseList,
-		customItem
+		customItem,
+		tabIndex = 0,
 	} = props;
 
 	const _focus = hideFocusRing
@@ -250,6 +256,12 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
 				part: `epo-list-${meta.version}`,
+				tabIndex,
+				onMouseEnter: (event:MouseEvent) => {
+					console.log('on mouse enter');
+					event.preventDefault();
+					event.stopPropagation();
+				}
 			},
 		},
 		Option: {
@@ -282,15 +294,20 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled, ...args }: any) => {
+							console.log('args', args);
+
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
 						},
+						// props: {
+						// 	onKeyDown: () => console.log('key item down main')
+						// }
 					},
 					ChildMenuPopover: {
 						style: {
 							boxShadow: 'none'
 						},
 					}
-				},
+				}
 			},
 		},
 	};
