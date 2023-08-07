@@ -26,8 +26,7 @@ export type TItem = {
 	 */
 	className?: object;
 	noEllipsis?: boolean;
-	onKeyDown?: (e: any) => any;
-} & Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'ul'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>
+};
 
 export type ItemT = TItem;
 export type ArrayItemsT = ItemT[];

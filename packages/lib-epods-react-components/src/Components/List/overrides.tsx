@@ -201,9 +201,6 @@ export const RenderChildComponents = ({
 								ListItem: {
 									style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
 										ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom }),
-									// props: {
-									// 	onKeyDown: () => console.log('keydown render child')
-									// }
 								},
 							},
 						}
@@ -257,11 +254,6 @@ export const overrides = (props: IDummyProps) => {
 				'data-epo': `epo-list-${meta.version}`,
 				part: `epo-list-${meta.version}`,
 				tabIndex,
-				onMouseEnter: (event:MouseEvent) => {
-					console.log('on mouse enter');
-					event.preventDefault();
-					event.stopPropagation();
-				}
 			},
 		},
 		Option: {
@@ -298,9 +290,6 @@ export const overrides = (props: IDummyProps) => {
 
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size, isCustom });
 						},
-						// props: {
-						// 	onKeyDown: () => console.log('key item down main')
-						// }
 					},
 					ChildMenuPopover: {
 						style: {
