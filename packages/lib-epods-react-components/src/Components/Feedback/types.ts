@@ -17,7 +17,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Feedback notification content.
 	 */
-	text: string;
+	text: any;
 	/**
 	 * Feedback notification title (bold text).
 	 */

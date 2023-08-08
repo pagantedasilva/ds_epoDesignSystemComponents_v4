@@ -82,7 +82,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										: snackbarIconStyle,
 								)}
 							>
-								{props.displayTitleOnTooltip ? (
+								{(props.displayTitleOnTooltip || typeof props.text !== "string") ? (
 									<StatefulTooltip
 										placement={'bottom'}
 										ignoreBoundary
@@ -111,12 +111,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							</div>
 						)}
 						<div className={css(fluidBodyContentStyle)}>
-							<div className={css(props.multiline ? {} : fluidBodyStyle)}>
-								{!props.displayTitleOnTooltip && (
-									<span className={css(snackbarTitleStyle)}>{title}</span>
-								)}
-								{textToShow}
-							</div>
+							{typeof props.text == "string" ?
+								<div className={css(props.multiline ? {} : fluidBodyStyle)}>
+									{!props.displayTitleOnTooltip && (
+										<span className={css(snackbarTitleStyle)}>{title}</span>
+									)}
+									{textToShow}
+								</div>
+								:  
+								<div>{props.text}</div>
+							 }
 						</div>
 						<div className={css(staticBodyContentStyle)}>
 							<div className={css(snackbarLinkStyle)}>
