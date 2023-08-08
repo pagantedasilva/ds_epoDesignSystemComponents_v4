@@ -33,6 +33,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		popoverPlacement,
 		closeOnScroll,
 		ignoreBoundary,
+		isLoading,
 		size = 'default',
 		exampleItems = 'iconItems',
 		...args
@@ -120,12 +121,13 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const myRef = React.useRef(null);
 
 	return (
-		<div style={{ height: '420px', padding: '220px 0 0 300px' }} className="resizable" ref={myRef}>
+		<div style={{ height: '420px', padding: '10px' }} className="resizable" ref={myRef}>
 
 			<DropdownButton
 				/* {...args} */
 				icon={icon}
 				size={size}
+				isLoading={isLoading}
 				popoverPlacement={popoverPlacement}
 				ignoreBoundary={ignoreBoundary}
 				disabled={disabled}
@@ -135,7 +137,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				styleListContainer={styleListContainer}
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
-			/><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+			/>
 		</div>
 	);
 };
