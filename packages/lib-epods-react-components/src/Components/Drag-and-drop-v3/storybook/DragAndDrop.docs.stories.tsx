@@ -1,6 +1,6 @@
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors, useDraggable, CollisionDetection as CollisionDetectionType, UniqueIdentifier, Modifiers, CancelDrop} from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { DragIndicator } from '../../../Icons/DragIndicator';
 import { Work } from '../../../Icons/Work';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -8,12 +8,15 @@ import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
 import { Droppable } from '../components/Droppable';
 import {useStyletron} from 'baseui';
 
-///
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
 import { ConfirmModal } from '../components/ConfirmModal';
 
 import { DndItem } from '../components/DndItem';
+import {Checkbox} from '../../Checkbox';
+import {Button} from '../../Button';
+import { MoreVert } from "../../../Icons/MoreVert";
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'Experimental/DragAndDropV3',
@@ -230,6 +233,8 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 ///
 export const Vertical = () => {
 
+	const [css] = useStyletron();
+
 	const [itemsOld, setItemsOld ] = useState({
 		"A": [
 			"A1",
@@ -352,89 +357,66 @@ export const Vertical = () => {
 		]
 	});
 
-	return <MultipleContainers items={items} setItems={setItems} vertical children={<DndItem />}/>
+	const [isChecked, setIsChecked] = useState(false);
+
+	const selectedCount = useMemo(() => {
+		let count = 0;
+		for (const container in items) {
+			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
+				const itemPointer = items[container][itemIndex];
+				if (itemPointer.isSelected) {
+					count++;
+				} else {
+					// TODO: set checkbox to isIndeterminate
+					setIsChecked(false)
+				}
+			}
+		}
+		if (count === 0) {
+
+		}
+		return count;
+	}, [items]);
+	
+
+	const handleSelecAll = (event) => {
+		setIsChecked(!isChecked)
+		for (const container in items) {
+			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
+			  	const itemPointer = items[container][itemIndex];
+				setItems((prevItems) => {
+					const updatedItems = { ...prevItems };
+					itemPointer.isSelected = !isChecked;
+					return updatedItems;
+				});
+			}
+		}
+	}
+
+	return (
+		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)'})}>
+			<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--epods--space-inset-s)'})}>
+				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
+					<Checkbox checked={isChecked} onChange={event => handleSelecAll(event)}/>
+					Selected items: {selectedCount}
+				</div>
+				
+				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
+					<DropdownButton
+						theme='secondary'
+						aria-label="bulk actions options"
+						styleListContainer={{ width: '300px'}}
+						onItemSelect={(item: any) => console.log('selected item', item)}
+						items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
+					>Send to marker</DropdownButton>
+					<Button theme='secondary'>Send to Class alloc</Button>
+					<Button theme='secondary'>Clear</Button>
+					<Button theme='secondary' startEnhancer={<MoreVert size="small" />}></Button>
+				</div>
+
+			</div>
+			<MultipleContainers items={items} setItems={setItems} children={<DndItem />}/>
+		</div>
+	)
 };
 
-export const BasicSetup = () => <MultipleContainers />;
-
-export const DragHandle = () => <MultipleContainers handle />;
-
-export const ManyItems = () => (
-  <MultipleContainers
-    containerStyle={{
-      maxHeight: '80vh',
-    }}
-    itemCount={15}
-    scrollable
-  />
-);
-
-export const TrashableItems = ({confirmDrop}: {confirmDrop: boolean}) => {
-  const [activeId, setActiveId] = React.useState<UniqueIdentifier | null>(null);
-  const resolveRef = React.useRef<(value: boolean) => void>();
-
-  const cancelDrop: CancelDrop = async ({active, over}) => {
-    if (over?.id !== TRASH_ID) {
-      return true;
-    }
-
-    setActiveId(active.id);
-
-    const confirmed = await new Promise<boolean>((resolve) => {
-      resolveRef.current = resolve;
-    });
-
-    setActiveId(null);
-
-    return confirmed === false;
-  };
-
-  return (
-    <>
-      <MultipleContainers
-        cancelDrop={confirmDrop ? cancelDrop : undefined}
-        trashable
-      />
-      {activeId && (
-        <ConfirmModal
-          onConfirm={() => resolveRef.current?.(true)}
-          onDeny={() => resolveRef.current?.(false)}
-        >
-          Are you sure you want to delete "{activeId}"?
-        </ConfirmModal>
-      )}
-    </>
-  );
-};
-
-TrashableItems.argTypes = {
-  confirmDrop: {
-    name: 'Request user confirmation before deletion',
-    defaultValue: false,
-    control: {type: 'boolean'},
-  },
-};
-
-export const Grid = () => (
-  <MultipleContainers
-    columns={2}
-    strategy={rectSortingStrategy}
-    wrapperStyle={() => ({
-      width: 150,
-      height: 150,
-    })}
-  />
-);
-
-export const VerticalGrid = () => (
-  <MultipleContainers
-    columns={2}
-    itemCount={5}
-    strategy={rectSortingStrategy}
-    wrapperStyle={() => ({
-      width: 150,
-      height: 150,
-    })}
-    vertical
-  />
-);

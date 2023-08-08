@@ -31,7 +31,6 @@ import {
   defaultAnimateLayoutChanges,
   verticalListSortingStrategy,
   SortingStrategy,
-  horizontalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import {CSS} from '@dnd-kit/utilities';
 import {coordinateGetter as multipleContainersCoordinateGetter} from './multipleContainersKeyboardCoordinates';
@@ -144,7 +143,6 @@ interface Props {
   modifiers?: Modifiers;
   trashable?: boolean;
   scrollable?: boolean;
-  vertical?: boolean;
   children?: any;
   delayActivation?: boolean;
   disabledContainer?: boolean;
@@ -170,7 +168,6 @@ export function MultipleContainers({
   renderItem,
   strategy = verticalListSortingStrategy,
   trashable = false,
-  vertical = false,
   scrollable,
   children,
   delayActivation = false,
@@ -479,19 +476,14 @@ export function MultipleContainers({
     >
       <div
         style={{
-          display: 'inline-grid',
-          boxSizing: 'border-box',
-          padding: 20,
-          gridAutoFlow: vertical ? 'row' : 'column',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--epods--space-inset-s)'
         }}
       >
         <SortableContext
           items={[...containers, PLACEHOLDER_ID]}
-          strategy={
-            vertical
-              ? verticalListSortingStrategy
-              : horizontalListSortingStrategy
-          }
+          strategy={verticalListSortingStrategy}
         >
           {containers.map((containerId) => (
             <DroppableContainer
