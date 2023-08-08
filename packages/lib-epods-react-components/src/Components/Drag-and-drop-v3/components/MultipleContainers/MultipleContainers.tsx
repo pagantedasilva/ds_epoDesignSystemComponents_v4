@@ -497,8 +497,8 @@ export function MultipleContainers({
               style={containerStyle}
               onRemove={() => handleRemove(containerId)}
             >
-              <SortableContext items={useMemo(() => items[containerId].map((item) => item.itemId), [items, containerId])} strategy={strategy}>
-                {items[containerId].map((item, index) => {
+              <SortableContext items={items[containerId]?.map((item) => item.itemId)} strategy={strategy}>
+                {items[containerId]?.map((item, index) => {
                   return (
                     <SortableItem
                       disabled={isSortingContainer}
@@ -608,6 +608,9 @@ export function MultipleContainers({
     setContainers((containers) =>
       containers.filter((id) => id !== containerID)
     );
+    const updatedItems = { ...items };
+    delete updatedItems[containerID];
+    setItems(updatedItems);
   }
 
   function handleAddColumn() {
