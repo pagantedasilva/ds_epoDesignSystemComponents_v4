@@ -147,6 +147,7 @@ interface Props {
   vertical?: boolean;
   children?: any;
   delayActivation?: boolean;
+  disabledContainer?: boolean;
 }
 
 export const TRASH_ID = 'void';
@@ -173,6 +174,7 @@ export function MultipleContainers({
   scrollable,
   children,
   delayActivation = false,
+  disabledContainer = false,
 }: Props) {
 
   const [containers, setContainers] = useState(
@@ -493,6 +495,7 @@ export function MultipleContainers({
         >
           {containers.map((containerId) => (
             <DroppableContainer
+              disabled={disabledContainer}
               key={containerId}
               id={containerId}
               label={`Column ${containerId}`}
