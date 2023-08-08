@@ -4,43 +4,64 @@ import React from 'react';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-const Transfer = ({
-	proposer,
-	newProposer,
-	currentUserId,
-}: {
+interface TransferProps {
 	proposer?: any;
 	newProposer?: any;
+	teamManager?: any;
+	newTeamManager?: any;
 	currentUserId?: string;
+}
+
+const Transfer: React.FC<TransferProps> = ({
+	proposer,
+	newProposer,
+	teamManager,
+	newTeamManager,
+	currentUserId,
 }) => {
+
+	const renderRoleIndicatorSource = (source: any) => (
+		<RoleIndicator
+			className="w-auto"
+			asBadge
+			outlined={source?.id !== currentUserId}
+			clampLine={1}
+			letterBreak
+			size="mini"
+			name={`${source?.firstName} ${source?.lastName}`}
+			code="LM"
+			nameTooltipPlacement="right"
+			tooltipPlacement="right"
+		/>
+	);
+
+	const renderRoleIndicatorDestination = (target: any) => (
+		<RoleIndicator
+			className="w-auto"
+			style={{ marginLeft: '1px !important' }}
+			asBadge
+			outlined={target?.id !== currentUserId}
+			clampLine={1}
+			letterBreak
+			size="mini"
+			name={`${target?.firstName} ${target?.lastName}`}
+			code="LM"
+			nameTooltipPlacement="right"
+			tooltipPlacement="right"
+		/>
+	);
+
 	return (
 		<TransferWrapper>
-			<RoleIndicator
-				className="w-auto"
-				asBadge
-				outlined={proposer?.id !== currentUserId}
-				clampLine={1}
-				letterBreak
-				size="mini"
-				name={`${proposer?.firstName} ${proposer?.lastName}`}
-				code="LM"
-				nameTooltipPlacement="right"
-				tooltipPlacement="right"
-			/>
-			<ArrowForward size="24px" className="my-auto mx-0" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-			<RoleIndicator
-				className="w-auto"
-				style={{ marginLeft: '1px !important' }}
-				asBadge
-				outlined={newProposer?.id !== currentUserId}
-				clampLine={1}
-				letterBreak
-				size="mini"
-				name={`${newProposer?.firstName} ${newProposer?.lastName}`}
-				code="LM"
-				nameTooltipPlacement="right"
-				tooltipPlacement="right"
-			/>
+			{proposer && (renderRoleIndicatorSource(proposer))}
+			{teamManager && (renderRoleIndicatorSource(teamManager))}
+			<ArrowForward size="24px"
+				style={{
+					color: 'var(--epods--color-bluegrey-600)',
+					margin: 'auto 0'
+				}} />
+			{newProposer && (renderRoleIndicatorDestination(newProposer))}
+			{newTeamManager && (renderRoleIndicatorDestination(newTeamManager))}
 		</TransferWrapper>
 	);
 };
