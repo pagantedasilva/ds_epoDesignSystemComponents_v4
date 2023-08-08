@@ -168,19 +168,11 @@ class TabMenuButton extends Component {
       id,
       isActive,
       isDisabled,
-      alignRight,
-      navigateToDejavuFamily,
-      sessionsCount,
-      onRunATopUp,
-      onEditATopUpSearchDate,
-      aTopUpSearchDate,
       dropdownOptions,
       contextMenuOptions,
       onDropdownAction,
-      isTabEditing,
     } = this.props;
-    const { open, edit, loaded } = this.state;
-    const contextMenuId = `sessionTab_${id}`;
+    const { open } = this.state;
     return (
       <SessionTab
         isActive={isActive}

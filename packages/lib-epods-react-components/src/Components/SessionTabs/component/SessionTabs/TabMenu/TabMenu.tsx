@@ -114,9 +114,6 @@ class TabMenu extends Component {
       onTabRenamed,
       isReordering,
       setReordering,
-      onRunATopUp,
-      onEditATopUpSearchDate,
-      aTopUpSearchDate,
       dropdownOptions,
       contextMenuOptions,
       onDropdownAction,
@@ -264,7 +261,6 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
         id={item.id}
         name={item.name}
         template={item.template}
-        onRunATopUp={item.isATopUp ? onRunATopUp : null}
         isActive={isActive}
         isDisabled={item.disabled}
         isTabEditing={tabEditing}
