@@ -2,10 +2,11 @@ import React from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { overrides as customOverrides, popoverOverrides } from './overrides';
+import { overrides as customOverrides, popoverOverrides as customPopoverOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
+import { mergeOverrides } from 'baseui';
 
 import * as meta from '../../meta-data.json';
 
@@ -35,6 +36,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		ignoreBoundary,
 		onClose,
 		isCustomSizeList = false,
+		popoverOverrides,
 		...rest
 	} = props;
 
@@ -160,7 +162,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						nestedComponent
 					)
 				}
-				overrides={popoverOverrides}
+				overrides={popoverOverrides ? mergeOverrides(customPopoverOverrides as any, popoverOverrides) : customPopoverOverrides}
 			>
 				<Button
 					disabled={disabled}

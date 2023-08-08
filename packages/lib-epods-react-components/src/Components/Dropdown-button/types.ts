@@ -134,6 +134,10 @@ export interface ISharedOwnProps {
 	 * Allows custom styles for the child List component
 	 */
 	isCustomSizeList?: boolean;
+	/**
+	 * Allows to override popover
+	 */
+	popoverOverrides?: any;
 }
 
 // External libraries props shared between smart and dummy
