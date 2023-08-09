@@ -360,22 +360,26 @@ export const Vertical = () => {
 	});
 
 	const [isChecked, setIsChecked] = useState(false);
+	const [isIndeterminate, setIsUndeterminate] = useState(false);
 
 	const selectedCount = useMemo(() => {
 		let count = 0;
+		let totalItems = 0;
 		for (const container in items) {
 			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
 				const itemPointer = items[container][itemIndex];
+				totalItems++;
 				if (itemPointer.isSelected) {
 					count++;
 				} else {
-					// TODO: set checkbox to isIndeterminate
 					setIsChecked(false)
 				}
 			}
 		}
-		if (count === 0) {
-
+		if (count > 0 && count < totalItems) {
+			setIsUndeterminate(true)
+		} else {
+			setIsUndeterminate(false)
 		}
 		return count;
 	}, [items]);
@@ -399,7 +403,7 @@ export const Vertical = () => {
 		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)'})}>
 			<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--epods--space-inset-s)'})}>
 				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
-					<Checkbox checked={isChecked} onChange={event => handleSelecAll(event)}/>
+					<Checkbox isIndeterminate={isIndeterminate} checked={isChecked} onChange={event => handleSelecAll(event)}/>
 					Selected items: {selectedCount}
 				</div>
 				

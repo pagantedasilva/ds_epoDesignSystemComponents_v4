@@ -55,7 +55,7 @@ export const Container = forwardRef<HTMLDivElement, Props>(
       alignItems: placeholder ? 'center' : undefined,
       cursor: placeholder ? 'pointer' : undefined,
       color: placeholder ? 'rgba(0, 0, 0, 0.5)' : undefined,
-      backgroundColor: placeholder ? 'orange' : 'rgba(246, 246, 246, 1)',
+      backgroundColor: placeholder ? 'rgb(235, 235, 235, 1)' : 'rgba(246, 246, 246, 1)',
       borderStyle: placeholder ? 'dashed' : undefined,
       borderColor: placeholder ? 'rgba(0, 0, 0, 0.08)' : undefined,
       ':hover': {
