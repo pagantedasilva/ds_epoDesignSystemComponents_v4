@@ -35,6 +35,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		ignoreBoundary,
 		onClose,
 		isCustomSizeList = false,
+		type = "button",
 		...rest
 	} = props;
 
@@ -172,6 +173,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					shape={buttongroupShape || shape}
 					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
+					type={type}
 				>
 					{children || (icon && ' ')}
 				</Button>
