@@ -125,21 +125,7 @@ export const EditableHeader = () => {
 							<Input
 								phantom
 								value={panelTitle}
-								className="text-bold h4"
-								overrides={{
-									Input: {
-										style: ({ $theme }) => ({
-											border: "0",
-											fontSize: "var(--epods--font-size-h4)",
-											lineHeight: "var(--epods--line-height-h4)",
-											marginBottom: "0px",
-											marginTop: "0px",
-											paddingLeft: "0px",
-											color: "var(--epods--color-text-ds-dark)",
-											fontFamily: "var(--epods--font-secondary-semibold)",
-										})
-									}
-								}}
+								asTitle='h4'
 								onChange={(e: any) => {
 									setPanelTitle(e.target.value);
 								}}

@@ -71,16 +71,29 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
-				return {
-					...InputBaseFontStyle($theme, rest),
-					...InputSpacing($theme, props),
-					...InputDisabledStyle($theme, props),
-					...InputColorStyle($theme, props),
-					color: 'inherit',
-					backgroundColor: 'transparent',
-					height: `var(--epods--input-${rest.size}-height)`,
-				};
+			style: ({ $theme, $isFocused }: any) => (!$isFocused && props.phantom && !!props.asTitle) ? {
+				...InputBaseFontStyle($theme, rest),
+				...InputSpacing($theme, props),
+				...InputDisabledStyle($theme, props),
+				...InputColorStyle($theme, props),
+				backgroundColor: 'transparent',
+				height: `var(--epods--input-${rest.size}-height)`,
+				border: "0",
+				fontSize: `var(--epods--font-size-${props.asTitle})`,
+				lineHeight: `var(--epods--line-height-${props.asTitle})`,
+				marginBottom: "0px",
+				marginTop: "0px",
+				paddingLeft: "0px",
+				color: "var(--epods--color-text-ds-dark)",
+				fontFamily: "var(--epods--font-secondary-semibold)",
+			} : {
+				...InputBaseFontStyle($theme, rest),
+				...InputSpacing($theme, props),
+				...InputDisabledStyle($theme, props),
+				...InputColorStyle($theme, props),
+				color: 'inherit',
+				backgroundColor: 'transparent',
+				height: `var(--epods--input-${rest.size}-height)`,
 			},
 			props: {
 				...getFormCustomProps(props),
