@@ -1,4 +1,5 @@
 import { MenuProps } from 'baseui/menu';
+import { PopoverOverrides } from 'baseui/popover';
 import React, { ReactNode } from 'react';
 
 export type TItem = {
@@ -137,7 +138,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Allows to override popover
 	 */
-	popoverOverrides?: any;
+	popoverOverrides?: PopoverOverrides;
 }
 
 // External libraries props shared between smart and dummy
