@@ -325,6 +325,34 @@ export function MultipleContainers({
     }
   }
 
+  const handleCopy = (event, id) => {
+    const newItems = { ...items };
+
+    for (const container in newItems) {
+      const itemToCopy = newItems[container].find(item => item.itemId === id);
+      
+      if (itemToCopy) {
+        const newItem = { ...itemToCopy, itemId: itemToCopy.itemId + "copy" };
+        newItems[container].push(newItem);
+        // TODO: handle if a copy already exists
+        // TODO: break loop
+      }
+    }
+
+    setItems(newItems);
+    
+  }
+
+  const handleDelete = (event, id) => {
+    const newItems = { ...items };
+
+    for (const container in newItems) {
+      newItems[container] = newItems[container].filter(item => item.itemId !== id);
+    }
+
+    setItems(newItems);
+  }
+
   return (
     <DndContext
       sensors={sensors}
@@ -514,6 +542,8 @@ export function MultipleContainers({
                       children={children}
                       isSelected={item.isSelected}
                       handleSelection={handleSelection}
+                      handleDelete={handleDelete}
+                      handleCopy={handleCopy}
                     />
                   );
                 })}
@@ -674,6 +704,8 @@ interface SortableItemProps {
   children: any;
   isSelected: boolean;
   handleSelection?(event: any, id: any): void
+  handleDelete?(event: any, id: any): void
+  handleCopy?(event: any, id: any): void
 }
 
 function SortableItem({
@@ -689,6 +721,9 @@ function SortableItem({
   children,
   isSelected,
   handleSelection,
+  handleDelete,
+  handleCopy,
+  ...restUserObjectProperties // {addingS: true, canAddS: true}
 }: SortableItemProps) {
   const {
     setNodeRef,
@@ -730,8 +765,14 @@ function SortableItem({
       listeners={listeners}
       renderItem={renderItem}
       children={children}
+      selectable={true}
       isSelected={isSelected}
       handleSelection={handleSelection}
+      isCopiable={true}
+      handleCopy={handleCopy}
+      isDeletable={true}
+      handleDelete={handleDelete}
+      restUserObjectProperties={restUserObjectProperties}
     />
   );
 }

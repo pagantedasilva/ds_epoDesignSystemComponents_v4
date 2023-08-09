@@ -24,10 +24,16 @@ export interface Props {
   transition?: string | null;
   wrapperStyle?: React.CSSProperties;
   value: React.ReactNode;
+  selectable?: boolean;
   isSelected?: boolean;
   onRemove?(): void;
   handleSelection?(event: any, id: string): void;
+  isCopiable?: boolean;
+  handleCopy?(event: any, id: string): void;
+  isDeletable?: boolean;
+  handleDelete?(event: any, id: string): void;
   children: any;
+  restUserObjectProperties?: any;
   renderItem?(args: {
     dragOverlay: boolean;
     dragging: boolean;
@@ -65,7 +71,12 @@ export const Item = React.memo(
         transition,
         transform,
         value,
+        selectable = false,
         isSelected,
+        isCopiable = false, 
+        handleCopy, 
+        isDeletable = false, 
+        handleDelete,
         wrapperStyle,
         ...props
       },
@@ -143,11 +154,16 @@ export const Item = React.memo(
             tabIndex={!handle ? 0 : undefined}
           >
             {/* Children element */}
-            {/* <DndItem /> */}
             {children && React.cloneElement(children, { 
               itemId: value,
+              selectable,
               isSelected,
-              handleSelection})}
+              handleSelection,
+              isCopiable, 
+              handleCopy, 
+              isDeletable, 
+              handleDelete,
+              })}
             <span className={'Actions'}>
               {onRemove ? (
                 <Remove className={'Remove'} onClick={onRemove} />

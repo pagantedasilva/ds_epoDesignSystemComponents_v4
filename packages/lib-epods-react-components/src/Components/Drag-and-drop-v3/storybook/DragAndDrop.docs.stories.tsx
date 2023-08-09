@@ -287,6 +287,8 @@ export const Vertical = () => {
 			{
 				"itemId": "A5",
 				"isSelected": false,
+				"addingS": true,
+				"canAddS": true
 			}
 		],
 		"B": [

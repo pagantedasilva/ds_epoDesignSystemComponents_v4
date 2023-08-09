@@ -9,12 +9,12 @@ import { Close } from "../../../../Icons/Close";
 
 export function DndItem({
   itemId, 
-  selectable = true, 
+  selectable, 
   isSelected = false, 
   handleSelection, 
-  isCopiable = true, 
+  isCopiable, 
   handleCopy, 
-  isDeletable = true, 
+  isDeletable, 
   handleDelete}: any) {
 
   const [css] = useStyletron();
@@ -37,16 +37,17 @@ export function DndItem({
       {/* second block: body  */}
       <div className={css({flexGrow: "1", fleDdirection: 'row', display: 'flex', alignItems: 'center',})}>
         <Input value={itemId}  className={css({marginRight:"var(--epods--space-inset-s)", width: '200px' })} />
+        
         {`DndItem children component`} 
       </div>
 
-      {/* third  block: copy and delete buttons */}
+      {/* third block: copy and delete buttons */}
       <div className={css({
         display: "flex",
         gap: "var(--epods--space-inset-s)",
       })}>
-        {isCopiable && <Button onClick={handleCopy} theme="minimal" startEnhancer={<ContentCopy />}></Button> }
-        {isDeletable && <Button onClick={handleDelete}  theme="minimal" startEnhancer={<Close />}></Button> }
+        {isCopiable && <Button onClick={event => handleCopy(event, itemId)} theme="minimal" startEnhancer={<ContentCopy />}></Button> }
+        {isDeletable && <Button onClick={event => handleDelete(event, itemId)}  theme="minimal" startEnhancer={<Close />}></Button> }
       </div>
     </div>
   );
