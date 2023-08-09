@@ -4,7 +4,7 @@ import React from 'react';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-interface TransferProps {
+export interface TransferProps {
 	proposer?: any;
 	newProposer?: any;
 	teamManager?: any;
@@ -12,13 +12,13 @@ interface TransferProps {
 	currentUserId?: string;
 }
 
-const Transfer: React.FC<TransferProps> = ({
+const Transfer = ({
 	proposer,
 	newProposer,
 	teamManager,
 	newTeamManager,
 	currentUserId,
-}) => {
+}: TransferProps) => {
 
 	const renderRoleIndicatorSource = (source: any) => (
 		<RoleIndicator
