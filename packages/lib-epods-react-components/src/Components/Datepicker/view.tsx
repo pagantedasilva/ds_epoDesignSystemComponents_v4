@@ -10,7 +10,7 @@ import { enGB } from 'date-fns/locale';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, size = 'default', formatString, locale = enGB, ...rest } = props;
+	const { overrides, size = 'default', formatString, locale = enGB, clearable, value, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let InputOverrides = { ...overrides?.Input };
 	let localOverrides = overrides;
@@ -37,6 +37,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
 				overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
 				locale={locale}
+				clearable={!!(clearable && value)}
 			/>
 			{formatString}
 		</>
