@@ -136,7 +136,7 @@ export const Container = forwardRef<HTMLDivElement, Props>(
             </div>
           </div>
         ) : null}
-        {placeholder ? children : <ul>{children}</ul>}
+        {placeholder ? children : <div>{children}</div>}
       </Component>
     );
   }
