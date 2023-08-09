@@ -37,6 +37,7 @@ import {coordinateGetter as multipleContainersCoordinateGetter} from './multiple
 
 import {Item} from '../Item';
 import {Container, ContainerProps} from '../Container';
+import { isNull } from 'lodash';
 
 
 const defaultInitializer = (index: number) => index;
@@ -580,6 +581,13 @@ export function MultipleContainers({
   );
 
   function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+
+    let item = null
+    for (const container in items) {
+      item = items[container].find((item) => item.itemId === id);
+      break;
+    }
+
     return (
       <Item
         value={id}
@@ -597,6 +605,11 @@ export function MultipleContainers({
         renderItem={renderItem}
         dragOverlay
         children={children}
+        selectable={true}
+        isSelected={item?.isSelected}
+        handleSelection={handleSelection}
+        isCopiable={true}
+        isDeletable={true}
       />
     );
   }
@@ -613,8 +626,8 @@ export function MultipleContainers({
       >
         {items[containerId].map((item, index) => (
           <Item
-            key={item}
-            value={item}
+            key={item.itemId}
+            value={item.itemId}
             handle={handle}
             style={getItemStyles({
               containerId,
@@ -628,6 +641,11 @@ export function MultipleContainers({
             wrapperStyle={wrapperStyle({index})}
             renderItem={renderItem}
             children={children}
+            selectable={true}
+            isSelected={item.isSelected}
+            handleSelection={handleSelection}
+            isCopiable={true}
+            isDeletable={true}
           />
         ))}
       </Container>
