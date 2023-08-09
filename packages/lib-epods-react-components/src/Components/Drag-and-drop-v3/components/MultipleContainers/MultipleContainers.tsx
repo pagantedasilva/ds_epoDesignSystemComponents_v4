@@ -354,6 +354,9 @@ export function MultipleContainers({
     setItems(newItems);
   }
 
+  console.log("items", items);
+  console.log("containers", containers);
+
   return (
     <DndContext
       sensors={sensors}
@@ -470,9 +473,12 @@ export function MultipleContainers({
             setItems((items) => ({
               ...items,
               [activeContainer]: items[activeContainer].filter(
-                (id) => id !== activeId
+                (item) => item.itemId !== activeId
               ),
-              [newContainerId]: [active.id],
+              [newContainerId]: [{
+                itemId: active.id,
+                isChecked: false
+              }],
             }));
             setActiveId(null);
           });
