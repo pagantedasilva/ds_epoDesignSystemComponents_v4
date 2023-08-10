@@ -8,6 +8,7 @@ import {
 	applicationNumberDossierNumber,
 	getPhaseDetails,
 	cssApplicationNumberContainer,
+	applicationNumberPublicationNumber,
 } from './styles';
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
@@ -21,13 +22,17 @@ function ViewLocal(props: IDummyProps) {
 		contextMenu,
 		number,
 		dossierNumber,
+		publicationNumber,
 		procedureType = 'ns_default',
 		applicationNumberCopyCallback,
 		dossierNumberCopyCallback,
+		publicationNumberCopyCallback,
 		formatApplicationNumberBeforeCopyCallback,
 		formatDossierNumberBeforeCopyCallback,
+		formatPublicationNumberBeforeCopyCallback,
 		phaseProps = {},
 		dossierNumberProps = {},
+		publicationNumberProps = {},
 		languageProps = {},
 	} = props;
 	const {
@@ -43,6 +48,12 @@ function ViewLocal(props: IDummyProps) {
 		...restDossierNumberProps
 	} = dossierNumberProps;
 	const {
+		className: publicationClassNames,
+		onClick: onClickPublication,
+		onKeyDown: onKeyDownPublication,
+		...restPublicationNumberProps
+	} = publicationNumberProps;
+	const {
 		className: languageClassName,
 		onClick: onClickLanguage,
 		onKeyDown: onKeyDownLanguage,
@@ -54,6 +65,7 @@ function ViewLocal(props: IDummyProps) {
 
 	const APPLICATION_NUMBER_TAG = 'applicationNumber';
 	const DOSSIER_NUMBER_TAG = 'dossierNumber';
+	const PUBLICATION_NUMBER_TAG = 'publicationNumber';
 
 	const callCallbacksProp = (value: string | unknown, copiedValueLocation: TCopiedValueLocation) => {
 		if (applicationNumberCopyCallback && copiedValueLocation === APPLICATION_NUMBER_TAG) {
@@ -62,6 +74,10 @@ function ViewLocal(props: IDummyProps) {
 
 		if (dossierNumberCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
 			dossierNumberCopyCallback(value);
+		}
+
+		if (publicationNumberCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
+			publicationNumberCopyCallback(value);
 		}
 	};
 
@@ -75,6 +91,10 @@ function ViewLocal(props: IDummyProps) {
 
 				if (formatDossierNumberBeforeCopyCallback && copiedValueLocation === DOSSIER_NUMBER_TAG) {
 					appNumberBeforeCoping = formatDossierNumberBeforeCopyCallback(value);
+				}
+
+				if (formatPublicationNumberBeforeCopyCallback && copiedValueLocation === PUBLICATION_NUMBER_TAG) {
+					appNumberBeforeCoping = formatPublicationNumberBeforeCopyCallback(value);
 				}
 
 				await navigator.clipboard.writeText(appNumberBeforeCoping);
@@ -178,6 +198,24 @@ function ViewLocal(props: IDummyProps) {
 								{...restDossierNumberProps}
 							>
 								{dossierNumber}
+							</button>
+						</div>
+					</Tooltip>
+				)
+			}
+			{
+				publicationNumber && (
+					<Tooltip content="Click to copy the publication number" placement="bottom">
+						<div className={css({ display: 'flex', position: 'relative' })}>
+							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
+							<button
+								className={css(applicationNumberPublicationNumber(theme))}
+								onKeyDown={event => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
+								data-epo={`epo-publication-number-${meta.version}`}
+								onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
+								{...restPublicationNumberProps}
+							>
+								{publicationNumber}
 							</button>
 						</div>
 					</Tooltip>

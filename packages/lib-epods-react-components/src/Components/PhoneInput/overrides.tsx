@@ -50,11 +50,11 @@ export const overrides = (
 			},
 			style: ({ children }) => {
 				return {
-					...optionContentStyle(props.size),
-					backgroundColor:
-						children?.props?.children?.key === props.country?.id
-							? 'var(--epods--color-bg-active)'
-							: 'transparent',
+					...optionContentStyle(
+						props.size,
+						children?.props?.children?.props?.$selected,
+						children?.props?.children?.props?.$isHighlighted,
+					),
 					':hover': {
 						...borderColor('var(--epods--color-border-active)'),
 					},
@@ -70,18 +70,19 @@ export const overrides = (
 	};
 };
 
-const optionContentStyle = (size = 'default') => {
+const optionContentStyle = (size = 'default', selected: boolean, highlighted: boolean) => {
 	return {
 		height: 'auto',
 		minHeight: `var(--epods--list-item-${size}-height)`,
 		display: 'flex',
 		alignContent: 'center',
+		backgroundColor: selected ? 'var(--epods--color-bg-active)' : 'transparent',
 		fontWeight: '100',
 		fontSize: `var(--epods--dropdown-${size}-font-size)`,
 		color: 'var(--epods--color-text-primary)',
 		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
-		...borderColor('transparent'),
+		...borderColor(highlighted ? 'var(--epods--color-border-active)' : 'transparent'),
 		...borderRadius('var(--epods--border-radius)'),
 		span: {
 			fontFamily: 'inherit',

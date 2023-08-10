@@ -1,13 +1,13 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
 import { PriorityContainer } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { ToggleDropdownButton } from '../Components/ToggleDropdownButton';
-import { Link } from '../../Link';
 import { Badge } from '../../Badge';
+import { Link } from '../../Link';
+import { ToggleDropdownButton } from '../Components/ToggleDropdownButton';
 
 export default {
-	title: 'Drupal/Navigation/PriorityContainer',
+	title: 'Drupal/Navigation/Pattern/PriorityContainer',
 	component: PriorityContainer,
 	argTypes: {},
 	parameters: {
@@ -25,17 +25,17 @@ export default {
 
 export const PlaygroundLite = () => {
 	return (
-        <div className="resizable border p-l rounded border-dashed" style={{minHeight: '200px', maxWidth: '600px'}}>
-		<PriorityContainer
-			minWidth="0"
-			dropdown={({ dropdownItems }) => (
-				<ToggleDropdownButton children={dropdownItems} />
-			)}
-		>
-			<Link className="mx-s" href="www.epo.com" target="_blank">Short Link</Link>
-			<Badge className="mx-s">Short Badge</Badge>
-			<div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
-		</PriorityContainer>
+		<div className="resizable border p-l rounded border-dashed" style={{ minHeight: '200px', maxWidth: '600px' }}>
+			<PriorityContainer
+				minWidth="0"
+				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} />}
+			>
+				<Link className="mx-s" href="www.epo.com" target="_blank">
+					Short Link
+				</Link>
+				<Badge className="mx-s">Short Badge</Badge>
+				<div className="mx-s">This is a verrrrryyyyy lllloonnnngggg div</div>
+			</PriorityContainer>
 		</div>
 	);
 };

@@ -1,0 +1,61 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+env:
+  NODE_VERSION: "18"
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["develop"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: [self-hosted]
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/checkout@v3
+        with:
+          # fetch the entire repo. Otherwise, "git info" fails
+          fetch-depth: 0
+      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v3
+        with:
+          repository: platform/gh-actions
+          ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+          path: ./.github/epo
+      - name: Setup Pages
+        uses: ./.github/epo/composite/build
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook"
+          build-tool: ${{env.buildTool}}
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          # Upload docs
+          path: "./packages/lib-epods-react-components/.out"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v1

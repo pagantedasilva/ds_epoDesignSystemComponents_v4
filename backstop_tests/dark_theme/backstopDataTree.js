@@ -45,8 +45,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with reorderable columns',
-			url: baseUrl +
-				'iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--reorderable-columns&args=&viewMode=story',
 			clickSelectors: [
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
@@ -58,9 +57,7 @@ module.exports = {
 		},
 		{
 			label: 'with responsive templating',
-			url:
-				baseUrl +
-				'iframe.html?id=information-datatree--templating&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--templating&args=&viewMode=story',
 			clickSelectors: [
 				'.pi-chevron-right',
 				'#root tr:nth-child(2) > td:nth-child(1) > button[type="button"] > i',
@@ -72,9 +69,7 @@ module.exports = {
 		},
 		{
 			label: 'with paginator changed page',
-			url:
-				baseUrl +
-				'iframe.html?id=information-datatree--paginator&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--paginator&args=&viewMode=story',
 			clickSelectors: ['.icon-navigate_next'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -83,9 +78,7 @@ module.exports = {
 		},
 		{
 			label: 'after sorting',
-			url:
-				baseUrl +
-				'iframe.html?id=information-datatree--sort&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--sort&args=&viewMode=story',
 			clickSelectors: ['th:nth-child(2) > span.p-sortable-column-icon'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
@@ -93,9 +86,7 @@ module.exports = {
 		},
 		{
 			label: 'after applying filters',
-			url:
-				baseUrl +
-				'iframe.html?id=information-datatree--filter&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--filter&args=&viewMode=story',
 			clickSelectors: ['.p-treetable-toggler'],
 			keyPressSelectors: [{ selector: "input[placeholder='Year contains']", keyPress: '1' }],
 			postInteractionWait: 1000,
@@ -105,9 +96,25 @@ module.exports = {
 		},
 		{
 			label: 'with column group',
-			url:
-				baseUrl +
-				'iframe.html?id=information-datatree--column-group&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=information-datatree--column-group&args=&viewMode=story',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with editable column',
+			url: baseUrl + 'iframe.html?id=information-datatree--edit&args=&viewMode=story',
+			clickSelectors: ['.p-editable-column'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'bmcd after selecting first checkbox and collapse 2nd row',
+			url: baseUrl + 'iframe.html?id=information-datatree--bmcd&args=&viewMode=story',
+			clickSelectors: ['.p-checkbox-box', 'tr:nth-child(6) > td:nth-child(1) > button > i'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

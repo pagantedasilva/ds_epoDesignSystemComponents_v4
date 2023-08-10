@@ -9,10 +9,9 @@
 	> button {
 		appearance: none;
 		outline: none;
-		border: 0;
 		padding: 0;
 		background-color: transparent;
-		border: var(--border);
+		border: var(--button-border);
 		border-radius: var(--border-radius);
 		transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scale(var(--scale, 1));
 	}
@@ -27,7 +26,7 @@
 			cursor: grab;
 
 			&:focus-visible:not(.active &) {
-				--border: 0;
+				--button-border: 0;
 				box-shadow: 0 0 0 2px var(--epods--color-border-focus);
 				border-radius: var(--epods--color-draggable-border-radius);
 			}
@@ -58,7 +57,7 @@
 
 		> button {
 			--scale: 1.06;
-			--border: 1px solid var(--epods--color-draggable-active-border);
+			--button-border: 1px solid var(--epods--color-draggable-active-border);
 			--border-radius: var(--epods--color-draggable-border-radius);
 		}
 	}
@@ -86,7 +85,7 @@
 	}
 	100% {
 		transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scale(var(--scale));
-		border: 1px solid var(--border);
+		border: 1px solid var(--button-border);
 		border-radius: var(--border-radius);
 	}
 }

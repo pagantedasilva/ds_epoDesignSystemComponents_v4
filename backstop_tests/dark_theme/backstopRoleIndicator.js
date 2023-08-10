@@ -85,7 +85,7 @@ module.exports = {
 		{
 			label: 'after resizing div',
 			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite',
-			onReadyScript: 'puppet/custom/light_theme/roleIndicatorResizeDivTruncate.js',
+			onReadyScript: 'puppet/custom/dark_theme/roleIndicatorResizeDivTruncate.js',
 			selectors: ['.bg-body'],
 			postInteractionWait: 3000,
 			selectorExpansion: true,
@@ -122,7 +122,7 @@ module.exports = {
 		},
 		{
 			label: 'outlined',
-			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite&args=outlined:false',
+			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite',
 			selectors: ['.bg-body'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -131,7 +131,7 @@ module.exports = {
 		},
 		{
 			label: 'only avatar',
-			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite&args=outlined:true',
+			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite&args=onlyAvatar:true',
 			selectors: ['.bg-body'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

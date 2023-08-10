@@ -80,6 +80,11 @@ export { Paginator } from './Paginator';
 export { SplitButton } from './Split-button';
 
 /**
+ * CKEDITOR PLUGINS
+ */
+export * from './Plugins';
+
+/**
  * PoC
  */
 //export { Shell } from './Shell';

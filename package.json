@@ -11,7 +11,6 @@
 		"install-all": "npm install && lerna bootstrap --hoist",
 		"bootstrap": "lerna bootstrap --hoist",
 		"postBootstrap": "lerna run postBootstrap --stream",
-		"build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
 		"build-prod": "lerna run build-prod",
 		"test": "lerna run test --stream",
 		"test:coverage": "react-scripts test --watchAll=false --coverage",
@@ -19,7 +18,11 @@
 		"fix": "stylelint ./**/*.scss --fix",
 		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
 		"server": "http-server ./packages/lib-epods-react-components/.out",
+		"lib-ckeditor-build:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-build --stream",
+		"lib-ckeditor-component:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-component --stream",
+		"build-ckeditor-component": "npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:editor-files-setup",
 		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:build-css": "lerna run build-css --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook-docs": "lerna run storybook-docs --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
@@ -29,14 +32,9 @@
 		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",
-		"lib-react-ui:force-css-build-import": "replace-in-file --configFile=force-css-build-import.js && copyfiles -u3 packages/lib-epods-react-components/lib/CSS/* packages/lib-epods-react-components/.storybook",
-		"lib-react-ui:copy-build-storybook": "copyfiles -u 3 packages/lib-epods-react-components/.out/* packages/lib-epods-react-components/lib/CSS/* docs",
 		"lib-react-ui:build-storybook-docs": "lerna run build-storybook-docs --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:ts": "lerna run tsc --scope=@epo/epods-react-components --stream",
-		"build-storybook": "build-storybook --scope=@epo/epods-react-components --stream",
-		"app-demo:start": "lerna  run start --scope=app-ds-demo --stream",
-		"app-demo:gulp": "lerna  run gulp --scope=app-ds-demo --stream",
-		"app-demo:build": "lerna  run build --scope=app-ds-demo --stream"
+		"build-storybook": "build-storybook --scope=@epo/epods-react-components --stream"
 	},
 	"repository": {
 		"type": "git",
@@ -138,11 +136,7 @@
 		"webpack-bundle-analyzer": "4.1.0"
 	},
 	"dependencies": {
-		"@dnd-kit/core": "6.0.7",
-		"@dnd-kit/modifiers": "6.0.1",
-		"@dnd-kit/sortable": "7.0.2",
 		"@types/lodash": "4.14.172",
-		"all": "0.0.0",
 		"axios": "1.3.2",
 		"axios-mock-adapter": "1.21.2",
 		"react-use-uuid": "2.0.1",
