@@ -55,6 +55,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 			>
 				<Dropdown
 					{...args}
+					error={error}
 					size={size}
 					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"

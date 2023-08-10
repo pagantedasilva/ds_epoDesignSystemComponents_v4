@@ -29,6 +29,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     disabled: {
@@ -42,6 +43,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     positive: {
@@ -55,6 +57,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     size: {
