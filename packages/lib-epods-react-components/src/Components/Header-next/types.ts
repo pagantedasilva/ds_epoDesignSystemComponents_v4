@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { KeyboardShortcutDefinition } from '../../Lib';
+import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
 export interface UserData {
 	userId: string;
@@ -9,20 +9,20 @@ export interface UserData {
 }
 
 export type LanguageItemType = {
-	label: string,
-	classname: string,
-	iconBefore: string,
-	ariaLabel: string,
-	shortLanguage: string
-}
+	label: string;
+	classname: string;
+	iconBefore: string;
+	ariaLabel: string;
+	shortLanguage: string;
+};
 
 export type ActiveDrawerType = {
-	keyboardShortcuts: boolean,
-	settings: boolean,
-	help: boolean,
-	userProfile: boolean,
-	globalNavigation: boolean,
-}
+	keyboardShortcuts: boolean;
+	settings: boolean;
+	help: boolean;
+	userProfile: boolean;
+	globalNavigation: boolean;
+};
 
 export type TTooltipButton = {
 	icon: string;
@@ -31,25 +31,25 @@ export type TTooltipButton = {
 	testId?: string;
 	keyboardShortcut?: boolean;
 	onClickTooltipButton?: (event: any) => any;
-}
+};
 
 export type LeftContainerHeaderType = {
 	/**
 	 * Defines if the hamburger menu should be shown
 	 */
-	hamburgerMenu?: boolean,
+	hamburgerMenu?: boolean;
 	/**
 	 * Defines if the corporate EPO logo should be shown
 	 */
-	epoLogo?: boolean,
+	epoLogo?: boolean;
 	/**
 	 * Defines the Neutral Logo as ReactNode
 	 */
-	neutralLogo?: ReactNode,
+	neutralLogo?: ReactNode;
 	/**
 	 * Defines the brand name as string
 	 */
-	productName?: string,
+	productName?: string;
 	/**
 	 * Defines the left side of the brand area (e.g. navigation)
 	 */
@@ -78,7 +78,7 @@ export type LeftContainerHeaderType = {
 	 * Defines the onClick event for the product name
 	 */
 	onClickProductName?: (event: MouseEvent) => void;
-}
+};
 
 export type RightContainerHeaderType = {
 	/**
@@ -186,10 +186,10 @@ export type RightContainerHeaderType = {
 	 */
 	rightLayout?: ReactNode;
 	/**
-	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true. 
+	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true.
 	 */
 	shortcuts?: KeyboardShortcutDefinition[];
-}
+};
 
 // Dummy and Smart shared props
 export interface IRestOwnProps {
@@ -218,7 +218,6 @@ export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType
  * Smart Component types
  * ---------------------------------
  */
-// export type ISmartProps = ISmartOwnProps;
 type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 
 // Props to pass and be only used by smart component
