@@ -354,9 +354,6 @@ export function MultipleContainers({
     setItems(newItems);
   }
 
-  console.log("items", items);
-  console.log("containers", containers);
-
   return (
     <DndContext
       sensors={sensors}
@@ -551,6 +548,7 @@ export function MultipleContainers({
                       handleSelection={handleSelection}
                       handleDelete={handleDelete}
                       handleCopy={handleCopy}
+                      {...item}
                     />
                   );
                 })}
@@ -747,7 +745,7 @@ function SortableItem({
   handleSelection,
   handleDelete,
   handleCopy,
-  ...restUserObjectProperties // {addingS: true, canAddS: true}
+  ...customProps
 }: SortableItemProps) {
   const {
     setNodeRef,
@@ -764,7 +762,6 @@ function SortableItem({
   });
   const mounted = useMountStatus();
   const mountedWhileDragging = isDragging && !mounted;
-
   return (
     <Item
       ref={disabled ? undefined : setNodeRef}
@@ -796,7 +793,7 @@ function SortableItem({
       handleCopy={handleCopy}
       isDeletable={true}
       handleDelete={handleDelete}
-      restUserObjectProperties={restUserObjectProperties}
+      {...customProps}
     />
   );
 }

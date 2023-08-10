@@ -15,7 +15,8 @@ export function DndItem({
   isCopiable, 
   handleCopy, 
   isDeletable, 
-  handleDelete}: any) {
+  handleDelete,
+  ...customProps}: any) {
 
   const [css] = useStyletron();
 

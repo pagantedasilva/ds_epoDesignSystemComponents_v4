@@ -78,7 +78,7 @@ export const Item = React.memo(
         isDeletable = false, 
         handleDelete,
         wrapperStyle,
-        ...props
+        ...customProps
       },
       ref
     ) => {
@@ -150,7 +150,7 @@ export const Item = React.memo(
             style={style}
             data-cypress="draggable-item"
             {...(!handle ? listeners : undefined)}
-            {...props}
+            {...customProps}
             tabIndex={!handle ? 0 : undefined}
           >
             {/* Children element */}
@@ -163,6 +163,7 @@ export const Item = React.memo(
               handleCopy, 
               isDeletable, 
               handleDelete,
+              ...customProps
               })}
             <span className={'Actions'}>
               {onRemove ? (

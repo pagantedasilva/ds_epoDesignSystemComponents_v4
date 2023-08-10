@@ -355,6 +355,8 @@ export const Vertical = () => {
 			{
 				"itemId": "D5",
 				"isSelected": false,
+				"addingS": true,
+				"canAddS": true,
 			}
 		]
 	});
@@ -400,7 +402,7 @@ export const Vertical = () => {
 	}
 
 	return (
-		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)'})}>
+		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)', maxWidth: '800px'})}>
 			<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--epods--space-inset-s)'})}>
 				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
 					<Checkbox isIndeterminate={isIndeterminate} checked={isChecked} onChange={event => handleSelecAll(event)}/>
