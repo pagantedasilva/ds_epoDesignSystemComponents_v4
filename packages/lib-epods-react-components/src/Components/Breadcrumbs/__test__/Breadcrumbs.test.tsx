@@ -91,15 +91,15 @@ describe('Breadcrumbs component', () => {
 		expect(screen.getByText('Platforms')).toBeInTheDocument();
 		expect(screen.getByText('Technologies')).toBeInTheDocument();
 	});
-	
-	test.only('should display home icon', () => {
+
+	test('should display home icon', () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} />);
 		render(<BreadcrumbsWithTheme />);
 		expect(screen.getByLabelText('Homepage')).toBeInTheDocument();
 	});
 
 	test.skip('should render with collapse popover', async () => {
-		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse/>);
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
 		render(<BreadcrumbsWithTheme />);
 		expect(screen.queryByText('...')).not.toBeInTheDocument();
 		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toBeInTheDocument();
@@ -108,13 +108,12 @@ describe('Breadcrumbs component', () => {
 	});
 
 	test.skip('should open collapse popover when clicked', async () => {
-		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse/>);
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
 		render(<BreadcrumbsWithTheme />);
 
 		await fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
-		
+
 		expect(screen.getByText('Link 1')).toBeInTheDocument();
 		expect(screen.getByText('Link 3')).toBeInTheDocument();
 	});
-
 });
