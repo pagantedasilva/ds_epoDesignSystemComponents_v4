@@ -21,7 +21,6 @@ export const Container = forwardRef<HTMLDivElement, Props>(
 	(
 		{
 			children,
-			columns = 1,
 			handleProps,
 			horizontal,
 			hover,
@@ -119,12 +118,7 @@ export const Container = forwardRef<HTMLDivElement, Props>(
 			<Component
 				{...props}
 				ref={ref}
-				style={
-					{
-						...style,
-						'--columns': columns,
-					} as React.CSSProperties
-				}
+				style={{ ...style } as React.CSSProperties}
 				className={css(combinedStyles)}
 				onClick={onClick}
 				tabIndex={onClick ? 0 : undefined}

@@ -145,12 +145,6 @@ export const Item = React.memo(
 								...customProps,
 							})
 						}
-						{/*
-						<span className={'Actions'}>
-							{onRemove ? <Remove className={'Remove'} onClick={onRemove} /> : null}
-							{handle ? <Handle {...handleProps} {...listeners} /> : null}
-						</span>
-						*/}
 					</div>
 				</li>
 			);

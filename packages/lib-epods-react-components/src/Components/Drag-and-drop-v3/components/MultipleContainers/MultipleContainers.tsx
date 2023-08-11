@@ -109,7 +109,6 @@ type Items = Record<UniqueIdentifier, UniqueIdentifier[]>;
 interface Props {
 	adjustScale?: boolean;
 	cancelDrop?: CancelDrop;
-	columns?: number;
 	containerStyle?: React.CSSProperties;
 	coordinateGetter?: KeyboardCoordinateGetter;
 	getItemStyles?(args: {
@@ -144,7 +143,6 @@ export function MultipleContainers({
 	adjustScale = false,
 	itemCount = 3,
 	cancelDrop,
-	columns,
 	items,
 	setItems,
 	containerStyle,
@@ -483,7 +481,6 @@ export function MultipleContainers({
 							key={containerId}
 							id={containerId}
 							label={`Column ${containerId}`}
-							columns={columns}
 							items={items[containerId]}
 							scrollable={scrollable}
 							style={containerStyle}
@@ -576,7 +573,6 @@ export function MultipleContainers({
 		return (
 			<Container
 				label={`Column ${containerId}`}
-				columns={columns}
 				style={{
 					height: '100%',
 				}}
@@ -719,7 +715,6 @@ function SortableItem({
 			value={id}
 			dragging={isDragging}
 			sorting={isSorting}
-			handle={handle}
 			handleProps={handle ? { ref: setActivatorNodeRef } : undefined}
 			index={index}
 			wrapperStyle={wrapperStyle({ index })}
