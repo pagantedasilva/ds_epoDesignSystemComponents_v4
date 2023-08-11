@@ -798,7 +798,6 @@ function SortableItem({
   );
 }
 
-// TODO: Check its purpouse
 function useMountStatus() {
   const [isMounted, setIsMounted] = useState(false);
 

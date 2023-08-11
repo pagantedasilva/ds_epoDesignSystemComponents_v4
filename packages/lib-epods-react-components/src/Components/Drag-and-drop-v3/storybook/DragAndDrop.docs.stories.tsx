@@ -1,6 +1,6 @@
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors, useDraggable, CollisionDetection as CollisionDetectionType, UniqueIdentifier, Modifiers, CancelDrop} from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { DragIndicator } from '../../../Icons/DragIndicator';
 import { Work } from '../../../Icons/Work';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -10,13 +10,9 @@ import {useStyletron} from 'baseui';
 
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
-import { ConfirmModal } from '../components/ConfirmModal';
 
 import { DndItem } from '../components/DndItem';
-import {Checkbox} from '../../Checkbox';
-import {Button} from '../../Button';
-import { MoreVert } from "../../../Icons/MoreVert";
-import { DropdownButton } from '../../Dropdown-button';
+import { BulkActionMenu } from '../components/BulkActionMenu'
 
 export default {
 	title: 'Experimental/DragAndDropV3',
@@ -230,41 +226,9 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 	);
 };
 
-///
 export const Vertical = () => {
 
 	const [css] = useStyletron();
-
-	const [itemsOld, setItemsOld ] = useState({
-		"A": [
-			"A1",
-			"A2",
-			"A3",
-			"A4",
-			"A5"
-		],
-		"B": [
-			"B1",
-			"B2",
-			"B3",
-			"B4",
-			"B5"
-		],
-		"C": [
-			"C1",
-			"C2",
-			"C3",
-			"C4",
-			"C5"
-		],
-		"D": [
-			"D1",
-			"D2",
-			"D3",
-			"D4",
-			"D5"
-		]
-	});
 	
 	const [items, setItems ] = useState({
 		"A": [
@@ -361,68 +325,9 @@ export const Vertical = () => {
 		]
 	});
 
-	const [isChecked, setIsChecked] = useState(false);
-	const [isIndeterminate, setIsUndeterminate] = useState(false);
-
-	const selectedCount = useMemo(() => {
-		let count = 0;
-		let totalItems = 0;
-		for (const container in items) {
-			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
-				const itemPointer = items[container][itemIndex];
-				totalItems++;
-				if (itemPointer.isSelected) {
-					count++;
-				} else {
-					setIsChecked(false)
-				}
-			}
-		}
-		if (count > 0 && count < totalItems) {
-			setIsUndeterminate(true)
-		} else {
-			setIsUndeterminate(false)
-		}
-		return count;
-	}, [items]);
-	
-
-	const handleSelecAll = (event) => {
-		setIsChecked(!isChecked)
-		for (const container in items) {
-			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
-			  	const itemPointer = items[container][itemIndex];
-				setItems((prevItems) => {
-					const updatedItems = { ...prevItems };
-					itemPointer.isSelected = !isChecked;
-					return updatedItems;
-				});
-			}
-		}
-	}
-
 	return (
 		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)', maxWidth: '800px'})}>
-			<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--epods--space-inset-s)'})}>
-				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
-					<Checkbox isIndeterminate={isIndeterminate} checked={isChecked} onChange={event => handleSelecAll(event)}/>
-					Selected items: {selectedCount}
-				</div>
-				
-				<div className={css({flexDirection: 'row', display: 'flex', alignItems: 'center', gap: 'var(--epods--space-inset-s)'})}>
-					<DropdownButton
-						theme='secondary'
-						aria-label="bulk actions options"
-						styleListContainer={{ width: '300px'}}
-						onItemSelect={(item: any) => console.log('selected item', item)}
-						items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
-					>Send to marker</DropdownButton>
-					<Button theme='secondary'>Send to Class alloc</Button>
-					<Button theme='secondary'>Clear</Button>
-					<Button theme='secondary' startEnhancer={<MoreVert size="small" />}></Button>
-				</div>
-
-			</div>
+			<BulkActionMenu items={items} setItems={setItems}/>
 			<MultipleContainers items={items} setItems={setItems} children={<DndItem />}/>
 		</div>
 	)
