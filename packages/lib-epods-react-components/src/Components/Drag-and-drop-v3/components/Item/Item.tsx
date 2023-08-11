@@ -3,17 +3,13 @@ import classNames from 'classnames';
 import type { DraggableSyntheticListeners } from '@dnd-kit/core';
 import type { Transform } from '@dnd-kit/utilities';
 
-import { Handle, Remove } from './components';
-
 import './Item.module.scss';
 
 export interface Props {
 	dragOverlay?: boolean;
 	disabled?: boolean;
 	dragging?: boolean;
-	handle?: boolean;
 	handleProps?: any;
-	height?: number;
 	index?: number;
 	fadeIn?: boolean;
 	transform?: Transform | null;
@@ -25,7 +21,6 @@ export interface Props {
 	value: React.ReactNode;
 	selectable?: boolean;
 	isSelected?: boolean;
-	onRemove?(): void;
 	handleSelection?(event: any, id: string): void;
 	isCopiable?: boolean;
 	handleCopy?(event: any, id: string): void;
@@ -56,12 +51,9 @@ export const Item = React.memo(
 				dragging,
 				disabled,
 				fadeIn,
-				handle,
 				handleProps,
-				height,
 				index,
 				listeners,
-				onRemove,
 				handleSelection,
 				children,
 				renderItem,
@@ -132,15 +124,12 @@ export const Item = React.memo(
 						className={classNames(
 							'Item',
 							dragging && 'dragging',
-							handle && 'withHandle',
 							dragOverlay && 'dragOverlay',
 							disabled && 'disabled',
 						)}
 						style={style}
-						data-cypress="draggable-item"
-						{...(!handle ? listeners : undefined)}
+						{...listeners}
 						{...customProps}
-						tabIndex={!handle ? 0 : undefined}
 					>
 						{/* Children element */}
 						{children &&
@@ -154,11 +143,14 @@ export const Item = React.memo(
 								isDeletable,
 								handleDelete,
 								...customProps,
-							})}
+							})
+						}
+						{/*
 						<span className={'Actions'}>
 							{onRemove ? <Remove className={'Remove'} onClick={onRemove} /> : null}
 							{handle ? <Handle {...handleProps} {...listeners} /> : null}
 						</span>
+						*/}
 					</div>
 				</li>
 			);

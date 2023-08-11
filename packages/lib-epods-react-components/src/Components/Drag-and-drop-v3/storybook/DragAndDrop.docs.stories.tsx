@@ -19,7 +19,7 @@ import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
 import { Droppable } from '../components/Droppable';
 import { useStyletron } from 'baseui';
 
-import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
+import { MultipleContainers } from '../components/MultipleContainers/MultipleContainers';
 
 import { DndItem } from '../components/DndItem';
 import { BulkActionMenu } from '../components/BulkActionMenu';

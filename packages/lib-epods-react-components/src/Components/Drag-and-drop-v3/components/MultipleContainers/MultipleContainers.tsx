@@ -145,7 +145,6 @@ export function MultipleContainers({
 	itemCount = 3,
 	cancelDrop,
 	columns,
-	handle = false,
 	items,
 	setItems,
 	containerStyle,
@@ -498,7 +497,6 @@ export function MultipleContainers({
 											key={item.itemId}
 											id={item.itemId}
 											index={index}
-											handle={handle}
 											style={getItemStyles}
 											wrapperStyle={wrapperStyle}
 											renderItem={renderItem}
@@ -552,7 +550,6 @@ export function MultipleContainers({
 		return (
 			<Item
 				value={id}
-				handle={handle}
 				style={getItemStyles({
 					containerId: findContainer(id) as UniqueIdentifier,
 					overIndex: -1,
@@ -589,7 +586,6 @@ export function MultipleContainers({
 					<Item
 						key={item.itemId}
 						value={item.itemId}
-						handle={handle}
 						style={getItemStyles({
 							containerId,
 							overIndex: -1,
