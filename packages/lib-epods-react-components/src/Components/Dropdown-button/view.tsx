@@ -162,7 +162,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						nestedComponent
 					)
 				}
-				overrides={popoverOverrides ? mergeOverrides(customPopoverOverrides as any, popoverOverrides) : customPopoverOverrides}
+				overrides={popoverOverrides ? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any) : customPopoverOverrides}
 			>
 				<Button
 					disabled={disabled}
