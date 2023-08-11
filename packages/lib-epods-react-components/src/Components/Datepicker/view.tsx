@@ -37,6 +37,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
 				overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults}
 				locale={locale}
+				value={value}
 				clearable={!!(clearable && value)}
 			/>
 			{formatString}
