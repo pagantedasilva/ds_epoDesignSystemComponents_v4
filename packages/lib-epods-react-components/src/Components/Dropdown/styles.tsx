@@ -33,8 +33,12 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 			backgroundColor: 'var(--epods--color-bg-input)',
-			...focusRingNoGap,
-			...borderColor('transparent !important'),
+			//...focusRingNoGap,
+			//...borderColor('transparent !important'),
+			":focus-within": {
+				...borderColor('transparent !important'),
+				...focusRingNoGap
+			}
 		}
 		: {};
 
@@ -76,9 +80,9 @@ export const dropdownStatusStyle = (
 		},
 		...defaultCrtl,
 		...positiveCrtl,
-		...errorCrtl,
 		...readonlyCtrl,
 		...focusCrtl,
+		...errorCrtl,
 	};
 };
 
