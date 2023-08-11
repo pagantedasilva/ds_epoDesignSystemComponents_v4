@@ -9,6 +9,7 @@ export interface ISharedOwnProps {
 	editorConfiguration?: any;
 	data?: any;
 	disabled?: boolean;
+	isDarkTheme?: boolean;
 }
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
@@ -19,28 +20,14 @@ type ISharedExternalProps = {};
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
-
-// Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
-
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
-
-// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
-
-// Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+export type ISmartProps = ISharedProps & ISharedExternalProps;
 
 /**
  * ---------------------------------
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
-
-export interface IDummyOwnProps {}
+export type IDummyProps = ISharedProps & ISharedExternalProps & IHandlers;
 
 /**
  * ---------------------------------

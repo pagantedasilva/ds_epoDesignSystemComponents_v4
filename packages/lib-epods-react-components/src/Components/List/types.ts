@@ -1,5 +1,4 @@
 import { MenuProps } from 'baseui/menu';
-import { String } from 'lodash';
 import React from 'react';
 import { StandardEngine } from 'styletron-react';
 import { TETHER_PLACEMENT } from '../Popover';
@@ -58,6 +57,10 @@ export interface ISharedOwnProps {
 	onClickOutside?: (event: MouseEvent) => void;
 	onCloseList?: () => void;
 	customItem?: (item: any) => React.ReactNode;
+	/**
+	 * a11y - manage the navigation with keys
+	 */
+	tabIndex?: string | number
 }
 
 // External libraries props shared between smart and dummy

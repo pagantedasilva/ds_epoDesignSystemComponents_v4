@@ -30,13 +30,13 @@ packages/
 
 ### File & folder contents
 
--   **`src`**
-    -   **`assets`**
-        -   **`icons`**: Contains all the icons used within our CKEditor build. Mainly the icons that will eventually show on the toolbar.
-    -   **`Plugins`**: Any plugin should be placed inside this folder.
-        -   **`XXXX`**: It is recommend to create a folder with the name of the plugin to have all your plugin logic & files centralized.
-    -   **`ckeditor.js`**: Root file on where the Editor component is built. It contains all the plugins, both custom and official ones from CKEditor, adds them to the Editor and sets the default configuration.
--   **`move-dist-to-component.js`**: Small script to move the bundled build to the component since import had issues in the build process with react versions & dependencies.
+- **`src`**
+  - **`assets`**
+    - **`icons`**: Contains all the icons used within our CKEditor build. Mainly the icons that will eventually show on the toolbar.
+  - **`Plugins`**: Any plugin should be placed inside this folder.
+    - **`XXXX`**: It is recommend to create a folder with the name of the plugin to have all your plugin logic & files centralized.
+  - **`ckeditor.js`**: Root file on where the Editor component is built. It contains all the plugins, both custom and official ones from CKEditor, adds them to the Editor and sets the default configuration.
+- **`move-dist-to-component.js`**: Small script to move the bundled build to the component since import had issues in the build process with react versions & dependencies.
 
 ## Initial setup
 
