@@ -1,152 +1,139 @@
-import React, {useCallback, useEffect, useRef, useMemo, useState} from 'react';
-import {createPortal, unstable_batchedUpdates} from 'react-dom';
+import React, { useCallback, useEffect, useRef, useMemo, useState } from 'react';
+import { createPortal, unstable_batchedUpdates } from 'react-dom';
 import {
-  CancelDrop,
-  closestCenter,
-  pointerWithin,
-  rectIntersection,
-  CollisionDetection,
-  DndContext,
-  DragOverlay,
-  DropAnimation,
-  getFirstCollision,
-  KeyboardSensor,
-  MouseSensor,
-  PointerSensor,
-  TouchSensor,
-  Modifiers,
-  useDroppable,
-  UniqueIdentifier,
-  useSensors,
-  useSensor,
-  MeasuringStrategy,
-  KeyboardCoordinateGetter,
-  defaultDropAnimationSideEffects,
+	CancelDrop,
+	closestCenter,
+	pointerWithin,
+	rectIntersection,
+	CollisionDetection,
+	DndContext,
+	DragOverlay,
+	DropAnimation,
+	getFirstCollision,
+	KeyboardSensor,
+	MouseSensor,
+	PointerSensor,
+	TouchSensor,
+	Modifiers,
+	useDroppable,
+	UniqueIdentifier,
+	useSensors,
+	useSensor,
+	MeasuringStrategy,
+	KeyboardCoordinateGetter,
+	defaultDropAnimationSideEffects,
 } from '@dnd-kit/core';
 import {
-  AnimateLayoutChanges,
-  SortableContext,
-  useSortable,
-  arrayMove,
-  defaultAnimateLayoutChanges,
-  verticalListSortingStrategy,
-  SortingStrategy,
+	AnimateLayoutChanges,
+	SortableContext,
+	useSortable,
+	arrayMove,
+	defaultAnimateLayoutChanges,
+	verticalListSortingStrategy,
+	SortingStrategy,
 } from '@dnd-kit/sortable';
-import {CSS} from '@dnd-kit/utilities';
-import {coordinateGetter as multipleContainersCoordinateGetter} from './multipleContainersKeyboardCoordinates';
+import { CSS } from '@dnd-kit/utilities';
+import { coordinateGetter as multipleContainersCoordinateGetter } from './multipleContainersKeyboardCoordinates';
 
-import {Item} from '../Item';
-import {Container, ContainerProps} from '../Container';
-import { isNull } from 'lodash';
-
+import { Item } from '../Item';
+import { Container, ContainerProps } from '../Container';
 
 const defaultInitializer = (index: number) => index;
 
 export default {
-  title: 'Presets/Sortable/Multiple Containers',
+	title: 'Presets/Sortable/Multiple Containers',
 };
 
-const animateLayoutChanges: AnimateLayoutChanges = (args) =>
-  defaultAnimateLayoutChanges({...args, wasDragging: true});
+const animateLayoutChanges: AnimateLayoutChanges = args => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
 
 function DroppableContainer({
-  children,
-  columns = 1,
-  disabled,
-  id,
-  items,
-  style,
-  ...props
+	children,
+	columns = 1,
+	disabled,
+	id,
+	items,
+	style,
+	...props
 }: ContainerProps & {
-  disabled?: boolean;
-  id: UniqueIdentifier;
-  items: UniqueIdentifier[];
-  style?: React.CSSProperties;
+	disabled?: boolean;
+	id: UniqueIdentifier;
+	items: UniqueIdentifier[];
+	style?: React.CSSProperties;
 }) {
-  const {
-    active,
-    attributes,
-    isDragging,
-    listeners,
-    over,
-    setNodeRef,
-    transition,
-    transform,
-  } = useSortable({
-    id,
-    data: {
-      type: 'container',
-      children: items,
-    },
-    animateLayoutChanges,
-  });
-  const isOverContainer = over
-    ? (id === over.id && active?.data.current?.type !== 'container') ||
-      items.includes(over.id)
-    : false;
+	const { active, attributes, isDragging, listeners, over, setNodeRef, transition, transform } = useSortable({
+		id,
+		data: {
+			type: 'container',
+			children: items,
+		},
+		animateLayoutChanges,
+	});
+	const isOverContainer = over
+		? (id === over.id && active?.data.current?.type !== 'container') || items.includes(over.id)
+		: false;
 
-  return (
-    <Container
-      ref={disabled ? undefined : setNodeRef}
-      style={{
-        ...style,
-        transition,
-        transform: CSS.Translate.toString(transform),
-        opacity: isDragging ? 0.5 : undefined,
-      }}
-      hover={isOverContainer}
-      handleProps={{
-        ...attributes,
-        ...listeners,
-      }}
-      columns={columns}
-      {...props}
-    >
-      {children}
-    </Container>
-  );
+	return (
+		<Container
+			ref={disabled ? undefined : setNodeRef}
+			style={{
+				...style,
+				transition,
+				transform: CSS.Translate.toString(transform),
+				opacity: isDragging ? 0.5 : undefined,
+			}}
+			hover={isOverContainer}
+			handleProps={{
+				...attributes,
+				...listeners,
+			}}
+			columns={columns}
+			{...props}
+		>
+			{children}
+		</Container>
+	);
 }
 
 const dropAnimation: DropAnimation = {
-  sideEffects: defaultDropAnimationSideEffects({
-    styles: {
-      active: {
-        opacity: '0.5',
-      },
-    },
-  }),
+	sideEffects: defaultDropAnimationSideEffects({
+		styles: {
+			active: {
+				opacity: '0.5',
+			},
+		},
+	}),
 };
 
 type Items = Record<UniqueIdentifier, UniqueIdentifier[]>;
 
 interface Props {
-  adjustScale?: boolean;
-  cancelDrop?: CancelDrop;
-  columns?: number;
-  containerStyle?: React.CSSProperties;
-  coordinateGetter?: KeyboardCoordinateGetter;
-  getItemStyles?(args: {
-    value: UniqueIdentifier;
-    index: number;
-    overIndex: number;
-    isDragging: boolean;
-    containerId: UniqueIdentifier;
-    isSorting: boolean;
-    isDragOverlay: boolean;
-  }): React.CSSProperties;
-  wrapperStyle?(args: {index: number}): React.CSSProperties;
-  itemCount?: number;
-  items?: any;
-  setItems?: any;
-  handle?: boolean;
-  renderItem?: any;
-  strategy?: SortingStrategy;
-  modifiers?: Modifiers;
-  trashable?: boolean;
-  scrollable?: boolean;
-  children?: any;
-  delayActivation?: boolean;
-  disabledContainer?: boolean;
+	adjustScale?: boolean;
+	cancelDrop?: CancelDrop;
+	columns?: number;
+	containerStyle?: React.CSSProperties;
+	coordinateGetter?: KeyboardCoordinateGetter;
+	getItemStyles?(args: {
+		value: UniqueIdentifier;
+		index: number;
+		overIndex: number;
+		isDragging: boolean;
+		containerId: UniqueIdentifier;
+		isSorting: boolean;
+		isDragOverlay: boolean;
+	}): React.CSSProperties;
+	wrapperStyle?(args: { index: number }): React.CSSProperties;
+	itemCount?: number;
+	items?: any;
+	setItems?: any;
+	handle?: boolean;
+	renderItem?: any;
+	strategy?: SortingStrategy;
+	modifiers?: Modifiers;
+	trashable?: boolean;
+	scrollable?: boolean;
+	children?: any;
+	delayActivation?: boolean;
+	disabledContainer?: boolean;
 }
 
 export const TRASH_ID = 'void';
@@ -154,658 +141,626 @@ const PLACEHOLDER_ID = 'placeholder';
 const empty: UniqueIdentifier[] = [];
 
 export function MultipleContainers({
-  adjustScale = false,
-  itemCount = 3,
-  cancelDrop,
-  columns,
-  handle = false,
-  items,
-  setItems,
-  containerStyle,
-  coordinateGetter = multipleContainersCoordinateGetter,
-  getItemStyles = () => ({}),
-  wrapperStyle = () => ({}),
-  modifiers,
-  renderItem,
-  strategy = verticalListSortingStrategy,
-  trashable = false,
-  scrollable,
-  children,
-  delayActivation = false,
-  disabledContainer = false,
+	adjustScale = false,
+	itemCount = 3,
+	cancelDrop,
+	columns,
+	handle = false,
+	items,
+	setItems,
+	containerStyle,
+	coordinateGetter = multipleContainersCoordinateGetter,
+	getItemStyles = () => ({}),
+	wrapperStyle = () => ({}),
+	modifiers,
+	renderItem,
+	strategy = verticalListSortingStrategy,
+	trashable = false,
+	scrollable,
+	children,
+	delayActivation = false,
+	disabledContainer = false,
 }: Props) {
+	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
+	const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
+	const lastOverId = useRef<UniqueIdentifier | null>(null);
+	const recentlyMovedToNewContainer = useRef(false);
+	const isSortingContainer = activeId ? containers.includes(activeId) : false;
 
-  const [containers, setContainers] = useState(
-    Object.keys(items) as UniqueIdentifier[]
-  );
-  const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
-  const lastOverId = useRef<UniqueIdentifier | null>(null);
-  const recentlyMovedToNewContainer = useRef(false);
-  const isSortingContainer = activeId ? containers.includes(activeId) : false;
+	/**
+	 * Custom collision detection strategy optimized for multiple containers
+	 *
+	 * - First, find any droppable containers intersecting with the pointer.
+	 * - If there are none, find intersecting containers with the active draggable.
+	 * - If there are no intersecting containers, return the last matched intersection
+	 *
+	 */
+	const collisionDetectionStrategy: CollisionDetection = useCallback(
+		args => {
+			// this triggers when moving CONTAINERS
+			if (activeId && activeId in items) {
+				return closestCenter({
+					...args,
+					droppableContainers: args.droppableContainers.filter(container => container.id in items),
+				});
+			}
 
-  /**
-   * Custom collision detection strategy optimized for multiple containers
-   *
-   * - First, find any droppable containers intersecting with the pointer.
-   * - If there are none, find intersecting containers with the active draggable.
-   * - If there are no intersecting containers, return the last matched intersection
-   *
-   */
-  const collisionDetectionStrategy: CollisionDetection = useCallback(
-    (args) => {
+			// Start by finding any intersecting droppable
+			const pointerIntersections = pointerWithin(args);
+			const intersections =
+				pointerIntersections.length > 0
+					? // If there are droppables intersecting with the pointer, return those
+					  pointerIntersections
+					: rectIntersection(args);
+			let overId = getFirstCollision(intersections, 'id');
 
-      // this triggers when moving CONTAINERS
-      if (activeId && activeId in items) {
-        return closestCenter({
-          ...args,
-          droppableContainers: args.droppableContainers.filter(
-            (container) => container.id in items
-          ),
-        });
-      }
+			if (overId != null) {
+				if (overId === TRASH_ID) {
+					// If the intersecting droppable is the trash, return early
+					// Remove this if you're not using trashable functionality in your app
+					return intersections;
+				}
 
-      // Start by finding any intersecting droppable
-      const pointerIntersections = pointerWithin(args);
-      const intersections =
-        pointerIntersections.length > 0
-          ? // If there are droppables intersecting with the pointer, return those
-            pointerIntersections
-          : rectIntersection(args);
-      let overId = getFirstCollision(intersections, 'id');
+				if (overId in items) {
+					const containerItems = items[overId];
 
-      if (overId != null) {
-        if (overId === TRASH_ID) {
-          // If the intersecting droppable is the trash, return early
-          // Remove this if you're not using trashable functionality in your app
-          return intersections;
-        }
+					// If a container is matched and it contains items (columns 'A', 'B', 'C')
+					if (containerItems.length > 0) {
+						// Return the closest droppable within that container
+						overId = closestCenter({
+							...args,
+							droppableContainers: args.droppableContainers.filter(
+								container =>
+									container.id !== overId &&
+									containerItems?.some(item => item.itemId === container.id),
+							),
+						})[0]?.id;
+					}
+				}
 
-        if (overId in items) {
-          const containerItems = items[overId];
+				lastOverId.current = overId;
 
-          // If a container is matched and it contains items (columns 'A', 'B', 'C')
-          if (containerItems.length > 0) {
-            // Return the closest droppable within that container
-            overId = closestCenter({
-              ...args,
-              droppableContainers: args.droppableContainers.filter(
-                (container) =>
-                  container.id !== overId &&
-                  containerItems?.some((item) => item.itemId === container.id)
-              ),
-            })[0]?.id;
-          }
-        }
+				return [{ id: overId }];
+			}
 
-        lastOverId.current = overId;
+			// When a draggable item moves to a new container, the layout may shift
+			// and the `overId` may become `null`. We manually set the cached `lastOverId`
+			// to the id of the draggable item that was moved to the new container, otherwise
+			// the previous `overId` will be returned which can cause items to incorrectly shift positions
+			if (recentlyMovedToNewContainer.current) {
+				lastOverId.current = activeId;
+			}
 
-        return [{id: overId}];
-      }
+			// If no droppable is matched, return the last match
+			return lastOverId.current ? [{ id: lastOverId.current }] : [];
+		},
+		[activeId, items],
+	);
+	const [clonedItems, setClonedItems] = useState<Items | null>(null);
+	const sensors = useSensors(
+		useSensor(MouseSensor),
+		useSensor(TouchSensor),
+		useSensor(KeyboardSensor, {
+			coordinateGetter,
+		}),
+		useSensor(PointerSensor, {
+			activationConstraint: delayActivation ? { delay: 200, tolerance: 5 } : { distance: 10 },
+		}),
+	);
+	const findContainer = (id: UniqueIdentifier) => {
+		if (id in items) {
+			return id;
+		}
 
-      // When a draggable item moves to a new container, the layout may shift
-      // and the `overId` may become `null`. We manually set the cached `lastOverId`
-      // to the id of the draggable item that was moved to the new container, otherwise
-      // the previous `overId` will be returned which can cause items to incorrectly shift positions
-      if (recentlyMovedToNewContainer.current) {
-        lastOverId.current = activeId;
-      }
+		const containerFound = Object.keys(items).find(key => items[key].some(item => item.itemId === id));
 
-      // If no droppable is matched, return the last match
-      return lastOverId.current ? [{id: lastOverId.current}] : [];
-    },
-    [activeId, items]
-  );
-  const [clonedItems, setClonedItems] = useState<Items | null>(null);
-  const sensors = useSensors(
-    useSensor(MouseSensor),
-    useSensor(TouchSensor),
-    useSensor(KeyboardSensor, {
-      coordinateGetter,
-    }),
-    useSensor(PointerSensor, {
-      activationConstraint: delayActivation ?
-        { delay: 200, tolerance: 5 } : { distance: 10 },
-    }),
-  );
-  const findContainer = (id: UniqueIdentifier) => {
-    if (id in items) {
-      return id;
-    }
-  
-    const containerFound = Object.keys(items).find((key) =>
-    items[key].some((item) => item.itemId === id));
+		return containerFound;
+	};
 
-    return containerFound
-  };
-  
-  const getIndex = (id: UniqueIdentifier) => {
-    const container = findContainer(id);
-    
-    if (!container) {
-      return -1;
-    }
+	const getIndex = (id: UniqueIdentifier) => {
+		const container = findContainer(id);
 
-    const index = items[container].findIndex(item => item.itemId === id);
+		if (!container) {
+			return -1;
+		}
 
-    return index;
-  };
+		const index = items[container].findIndex(item => item.itemId === id);
 
-  const onDragCancel = () => {
-    if (clonedItems) {
-      // Reset items to their original state in case items have been
-      // Dragged across containers
-      setItems(clonedItems);
-    }
+		return index;
+	};
 
-    setActiveId(null);
-    setClonedItems(null);
-  };
+	const onDragCancel = () => {
+		if (clonedItems) {
+			// Reset items to their original state in case items have been
+			// Dragged across containers
+			setItems(clonedItems);
+		}
 
-  useEffect(() => {
-    requestAnimationFrame(() => {
-      recentlyMovedToNewContainer.current = false;
-    });
-  }, [items]);
+		setActiveId(null);
+		setClonedItems(null);
+	};
 
-  const handleSelection = (event, id) => {
-    
-    outerLoop: for (const container in items) {
-      for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
-        const itemPointer = items[container][itemIndex];
+	useEffect(() => {
+		requestAnimationFrame(() => {
+			recentlyMovedToNewContainer.current = false;
+		});
+	}, [items]);
 
-        if (itemPointer.itemId === id) {
-          setItems((prevItems) => {
-            const updatedItems = { ...prevItems };
-            itemPointer.isSelected = !itemPointer.isSelected;
-            return updatedItems;
-          });
-          
-          break outerLoop;
-        }
-      }
-    }
-  }
+	const handleSelection = (event, id) => {
+		outerLoop: for (const container in items) {
+			for (let itemIndex = 0; itemIndex < items[container].length; itemIndex++) {
+				const itemPointer = items[container][itemIndex];
 
-  const handleCopy = (event, id) => {
-    const newItems = { ...items };
+				if (itemPointer.itemId === id) {
+					setItems(prevItems => {
+						const updatedItems = { ...prevItems };
+						itemPointer.isSelected = !itemPointer.isSelected;
+						return updatedItems;
+					});
 
-    for (const container in newItems) {
-      const itemToCopy = newItems[container].find(item => item.itemId === id);
-      
-      if (itemToCopy) {
-        const newItem = { ...itemToCopy, itemId: itemToCopy.itemId + "copy" };
-        newItems[container].push(newItem);
-        // TODO: handle if a copy already exists
-        // TODO: break loop
-      }
-    }
+					break outerLoop;
+				}
+			}
+		}
+	};
 
-    setItems(newItems);
-    
-  }
+	const handleCopy = (event, id) => {
+		const newItems = { ...items };
 
-  const handleDelete = (event, id) => {
-    const newItems = { ...items };
+		for (const container in newItems) {
+			const itemToCopy = newItems[container].find(item => item.itemId === id);
 
-    for (const container in newItems) {
-      newItems[container] = newItems[container].filter(item => item.itemId !== id);
-    }
+			if (itemToCopy) {
+				const newItem = { ...itemToCopy, itemId: itemToCopy.itemId + 'copy' };
+				newItems[container].push(newItem);
+				// TODO: handle if a copy already exists
+				// TODO: break loop
+			}
+		}
 
-    setItems(newItems);
-  }
+		setItems(newItems);
+	};
 
-  return (
-    <DndContext
-      sensors={sensors}
-      collisionDetection={collisionDetectionStrategy}
-      measuring={{
-        droppable: {
-          strategy: MeasuringStrategy.Always,
-        },
-      }}
-      onDragStart={({active}) => {
-        setActiveId(active.id);
-        setClonedItems(items);
-      }}
-      onDragOver={({active, over}) => {
-        const overId = over?.id;
+	const handleDelete = (event, id) => {
+		const newItems = { ...items };
 
-        if (overId == null || overId === TRASH_ID || active.id in items) {
-          return;
-        }
+		for (const container in newItems) {
+			newItems[container] = newItems[container].filter(item => item.itemId !== id);
+		}
 
-        const overContainer = findContainer(overId);
-        const activeContainer = findContainer(active.id);
+		setItems(newItems);
+	};
 
-        if (!overContainer || !activeContainer) {
-          return;
-        }
+	return (
+		<DndContext
+			sensors={sensors}
+			collisionDetection={collisionDetectionStrategy}
+			measuring={{
+				droppable: {
+					strategy: MeasuringStrategy.Always,
+				},
+			}}
+			onDragStart={({ active }) => {
+				setActiveId(active.id);
+				setClonedItems(items);
+			}}
+			onDragOver={({ active, over }) => {
+				const overId = over?.id;
 
-        if (activeContainer !== overContainer) {
-          setItems((items) => {
-            const activeItems = items[activeContainer];
-            const overItems = items[overContainer];
-            const overItem = overItems.find(item => item.itemId === overId);
-            const activeItem = activeItems.find(item => item.itemId === active.id);
+				if (overId == null || overId === TRASH_ID || active.id in items) {
+					return;
+				}
 
-            const overIndex = overItem ? overItems.indexOf(overItem) : -1;
-            const activeIndex = activeItem ? activeItems.indexOf(activeItem) : -1;
+				const overContainer = findContainer(overId);
+				const activeContainer = findContainer(active.id);
 
-            let newIndex: number;
+				if (!overContainer || !activeContainer) {
+					return;
+				}
 
-            if (overItems.some(item => item.itemId === overId)) {
-              newIndex = overItems.length;
-            } else {
-              const isBelowOverItem =
-                over &&
-                active.rect.current.translated &&
-                active.rect.current.translated.top >
-                  over.rect.top + over.rect.height;
+				if (activeContainer !== overContainer) {
+					setItems(items => {
+						const activeItems = items[activeContainer];
+						const overItems = items[overContainer];
+						const overItem = overItems.find(item => item.itemId === overId);
+						const activeItem = activeItems.find(item => item.itemId === active.id);
 
-              const modifier = isBelowOverItem ? 1 : 0;
+						const overIndex = overItem ? overItems.indexOf(overItem) : -1;
+						const activeIndex = activeItem ? activeItems.indexOf(activeItem) : -1;
 
-              newIndex =
-                overIndex >= 0 ? overIndex + modifier : overItems.length + 1;
-            }
+						let newIndex: number;
 
-            recentlyMovedToNewContainer.current = true;
+						if (overItems.some(item => item.itemId === overId)) {
+							newIndex = overItems.length;
+						} else {
+							const isBelowOverItem =
+								over &&
+								active.rect.current.translated &&
+								active.rect.current.translated.top > over.rect.top + over.rect.height;
 
-            return {
-              ...items,
-              [activeContainer]: items[activeContainer].filter(
-                (item) => item.itemId !== active.id
-              ),
-              [overContainer]: [
-                ...items[overContainer].slice(0, newIndex),
-                items[activeContainer][activeIndex],
-                ...items[overContainer].slice(
-                  newIndex,
-                  items[overContainer].length
-                  ),
-              ],
-            };
-          });
-        }
-      }}
-      onDragEnd={({active, over}) => {
-        if (active.id in items && over?.id) {
-          setContainers((containers) => {
-            const activeIndex = containers.indexOf(active.id);
-            const overIndex = containers.indexOf(over.id);
+							const modifier = isBelowOverItem ? 1 : 0;
 
-            return arrayMove(containers, activeIndex, overIndex);
-          });
-        }
+							newIndex = overIndex >= 0 ? overIndex + modifier : overItems.length + 1;
+						}
 
-        const activeContainer = findContainer(active.id);
+						recentlyMovedToNewContainer.current = true;
 
-        if (!activeContainer) {
-          setActiveId(null);
-          return;
-        }
+						return {
+							...items,
+							[activeContainer]: items[activeContainer].filter(item => item.itemId !== active.id),
+							[overContainer]: [
+								...items[overContainer].slice(0, newIndex),
+								items[activeContainer][activeIndex],
+								...items[overContainer].slice(newIndex, items[overContainer].length),
+							],
+						};
+					});
+				}
+			}}
+			onDragEnd={({ active, over }) => {
+				if (active.id in items && over?.id) {
+					setContainers(containers => {
+						const activeIndex = containers.indexOf(active.id);
+						const overIndex = containers.indexOf(over.id);
 
-        const overId = over?.id;
+						return arrayMove(containers, activeIndex, overIndex);
+					});
+				}
 
-        if (overId == null) {
-          setActiveId(null);
-          return;
-        }
+				const activeContainer = findContainer(active.id);
 
-        if (overId === TRASH_ID) {
-          setItems((items) => ({
-            ...items,
-            [activeContainer]: items[activeContainer].filter(
-              (id) => id !== activeId
-            ),
-          }));
-          setActiveId(null);
-          return;
-        }
+				if (!activeContainer) {
+					setActiveId(null);
+					return;
+				}
 
-        if (overId === PLACEHOLDER_ID) {
-          const newContainerId = getNextContainerId();
+				const overId = over?.id;
 
-          unstable_batchedUpdates(() => {
-            setContainers((containers) => [...containers, newContainerId]);
-            setItems((items) => ({
-              ...items,
-              [activeContainer]: items[activeContainer].filter(
-                (item) => item.itemId !== activeId
-              ),
-              [newContainerId]: [{
-                itemId: active.id,
-                isChecked: false
-              }],
-            }));
-            setActiveId(null);
-          });
-          return;
-        }
+				if (overId == null) {
+					setActiveId(null);
+					return;
+				}
 
-        const overContainer = findContainer(overId);
+				if (overId === TRASH_ID) {
+					setItems(items => ({
+						...items,
+						[activeContainer]: items[activeContainer].filter(id => id !== activeId),
+					}));
+					setActiveId(null);
+					return;
+				}
 
-        if (overContainer) {
-          const activeIndex = items[activeContainer].findIndex(item => item.itemId === active.id);
-          const overIndex = items[overContainer].findIndex(item => item.itemId === overId);
+				if (overId === PLACEHOLDER_ID) {
+					const newContainerId = getNextContainerId();
 
-          if (activeIndex !== overIndex) {
-            setItems((items) => ({
-              ...items,
-              [overContainer]: arrayMove(
-                items[overContainer],
-                activeIndex,
-                overIndex
-              ),
-            }));
-          }
-        }
+					unstable_batchedUpdates(() => {
+						setContainers(containers => [...containers, newContainerId]);
+						setItems(items => ({
+							...items,
+							[activeContainer]: items[activeContainer].filter(item => item.itemId !== activeId),
+							[newContainerId]: [
+								{
+									itemId: active.id,
+									isChecked: false,
+								},
+							],
+						}));
+						setActiveId(null);
+					});
+					return;
+				}
 
-        setActiveId(null);
-      }}
-      cancelDrop={cancelDrop}
-      onDragCancel={onDragCancel}
-      modifiers={modifiers}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 'var(--epods--space-inset-s)'
-        }}
-      >
-        <SortableContext
-          items={[...containers, PLACEHOLDER_ID]}
-          strategy={verticalListSortingStrategy}
-        >
-          {containers.map((containerId) => (
-            <DroppableContainer
-              disabled={disabledContainer}
-              key={containerId}
-              id={containerId}
-              label={`Column ${containerId}`}
-              columns={columns}
-              items={items[containerId]}
-              scrollable={scrollable}
-              style={containerStyle}
-              onRemove={() => handleRemove(containerId)}
-            >
-              <SortableContext items={items[containerId]?.map((item) => item.itemId)} strategy={strategy}>
-                {items[containerId]?.map((item, index) => {
-                  return (
-                    <SortableItem
-                      disabled={isSortingContainer}
-                      key={item.itemId}
-                      id={item.itemId}
-                      index={index}
-                      handle={handle}
-                      style={getItemStyles}
-                      wrapperStyle={wrapperStyle}
-                      renderItem={renderItem}
-                      containerId={containerId}
-                      getIndex={getIndex}
-                      children={children}
-                      isSelected={item.isSelected}
-                      handleSelection={handleSelection}
-                      handleDelete={handleDelete}
-                      handleCopy={handleCopy}
-                      {...item}
-                    />
-                  );
-                })}
-              </SortableContext>
-            </DroppableContainer>
-          ))}
+				const overContainer = findContainer(overId);
 
-          <DroppableContainer
-            id={PLACEHOLDER_ID}
-            disabled={isSortingContainer}
-            items={empty}
-            onClick={handleAddColumn}
-            placeholder
-          >
-            + Add column
-          </DroppableContainer>
+				if (overContainer) {
+					const activeIndex = items[activeContainer].findIndex(item => item.itemId === active.id);
+					const overIndex = items[overContainer].findIndex(item => item.itemId === overId);
 
-        </SortableContext>
-      </div>
-      {createPortal(
-        <DragOverlay adjustScale={adjustScale} dropAnimation={dropAnimation}>
-          {activeId
-            ? containers.includes(activeId)
-              ? renderContainerDragOverlay(activeId)
-              : renderSortableItemDragOverlay(activeId)
-            : null}
-        </DragOverlay>,
-        document.body
-      )}
-      {trashable && activeId && !containers.includes(activeId) ? (
-        <Trash id={TRASH_ID} />
-      ) : null}
-    </DndContext>
-  );
+					if (activeIndex !== overIndex) {
+						setItems(items => ({
+							...items,
+							[overContainer]: arrayMove(items[overContainer], activeIndex, overIndex),
+						}));
+					}
+				}
 
-  function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+				setActiveId(null);
+			}}
+			cancelDrop={cancelDrop}
+			onDragCancel={onDragCancel}
+			modifiers={modifiers}
+		>
+			<div
+				style={{
+					display: 'flex',
+					flexDirection: 'column',
+					gap: 'var(--epods--space-inset-s)',
+				}}
+			>
+				<SortableContext items={[...containers, PLACEHOLDER_ID]} strategy={verticalListSortingStrategy}>
+					{containers.map(containerId => (
+						<DroppableContainer
+							disabled={disabledContainer}
+							key={containerId}
+							id={containerId}
+							label={`Column ${containerId}`}
+							columns={columns}
+							items={items[containerId]}
+							scrollable={scrollable}
+							style={containerStyle}
+							onRemove={() => handleRemove(containerId)}
+						>
+							<SortableContext items={items[containerId]?.map(item => item.itemId)} strategy={strategy}>
+								{items[containerId]?.map((item, index) => {
+									return (
+										<SortableItem
+											disabled={isSortingContainer}
+											key={item.itemId}
+											id={item.itemId}
+											index={index}
+											handle={handle}
+											style={getItemStyles}
+											wrapperStyle={wrapperStyle}
+											renderItem={renderItem}
+											containerId={containerId}
+											getIndex={getIndex}
+											children={children}
+											isSelected={item.isSelected}
+											handleSelection={handleSelection}
+											handleDelete={handleDelete}
+											handleCopy={handleCopy}
+											{...item}
+										/>
+									);
+								})}
+							</SortableContext>
+						</DroppableContainer>
+					))}
 
-    let item = null
-    for (const container in items) {
-      item = items[container].find((item) => item.itemId === id);
-      break;
-    }
+					<DroppableContainer
+						id={PLACEHOLDER_ID}
+						disabled={isSortingContainer}
+						items={empty}
+						onClick={handleAddColumn}
+						placeholder
+					>
+						+ Add column
+					</DroppableContainer>
+				</SortableContext>
+			</div>
+			{createPortal(
+				<DragOverlay adjustScale={adjustScale} dropAnimation={dropAnimation}>
+					{activeId
+						? containers.includes(activeId)
+							? renderContainerDragOverlay(activeId)
+							: renderSortableItemDragOverlay(activeId)
+						: null}
+				</DragOverlay>,
+				document.body,
+			)}
+			{trashable && activeId && !containers.includes(activeId) ? <Trash id={TRASH_ID} /> : null}
+		</DndContext>
+	);
 
-    return (
-      <Item
-        value={id}
-        handle={handle}
-        style={getItemStyles({
-          containerId: findContainer(id) as UniqueIdentifier,
-          overIndex: -1,
-          index: getIndex(id),
-          value: id,
-          isSorting: true,
-          isDragging: true,
-          isDragOverlay: true,
-        })}
-        wrapperStyle={wrapperStyle({index: 0})}
-        renderItem={renderItem}
-        dragOverlay
-        children={children}
-        selectable={true}
-        isSelected={item?.isSelected}
-        handleSelection={handleSelection}
-        isCopiable={true}
-        isDeletable={true}
-      />
-    );
-  }
+	function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+		let item = null;
+		for (const container in items) {
+			item = items[container].find(item => item.itemId === id);
+			break;
+		}
 
-  function renderContainerDragOverlay(containerId: UniqueIdentifier) {
-    return (
-      <Container
-        label={`Column ${containerId}`}
-        columns={columns}
-        style={{
-          height: '100%',
-        }}
-        shadow
-      >
-        {items[containerId].map((item, index) => (
-          <Item
-            key={item.itemId}
-            value={item.itemId}
-            handle={handle}
-            style={getItemStyles({
-              containerId,
-              overIndex: -1,
-              index: getIndex(item),
-              value: item,
-              isDragging: false,
-              isSorting: false,
-              isDragOverlay: false,
-            })}
-            wrapperStyle={wrapperStyle({index})}
-            renderItem={renderItem}
-            children={children}
-            selectable={true}
-            isSelected={item.isSelected}
-            handleSelection={handleSelection}
-            isCopiable={true}
-            isDeletable={true}
-          />
-        ))}
-      </Container>
-    );
-  }
+		return (
+			<Item
+				value={id}
+				handle={handle}
+				style={getItemStyles({
+					containerId: findContainer(id) as UniqueIdentifier,
+					overIndex: -1,
+					index: getIndex(id),
+					value: id,
+					isSorting: true,
+					isDragging: true,
+					isDragOverlay: true,
+				})}
+				wrapperStyle={wrapperStyle({ index: 0 })}
+				renderItem={renderItem}
+				dragOverlay
+				children={children}
+				selectable={true}
+				isSelected={item?.isSelected}
+				handleSelection={handleSelection}
+				isCopiable={true}
+				isDeletable={true}
+			/>
+		);
+	}
 
-  function handleRemove(containerID: UniqueIdentifier) {
-    setContainers((containers) =>
-      containers.filter((id) => id !== containerID)
-    );
-    const updatedItems = { ...items };
-    delete updatedItems[containerID];
-    setItems(updatedItems);
-  }
+	function renderContainerDragOverlay(containerId: UniqueIdentifier) {
+		return (
+			<Container
+				label={`Column ${containerId}`}
+				columns={columns}
+				style={{
+					height: '100%',
+				}}
+				shadow
+			>
+				{items[containerId].map((item, index) => (
+					<Item
+						key={item.itemId}
+						value={item.itemId}
+						handle={handle}
+						style={getItemStyles({
+							containerId,
+							overIndex: -1,
+							index: getIndex(item),
+							value: item,
+							isDragging: false,
+							isSorting: false,
+							isDragOverlay: false,
+						})}
+						wrapperStyle={wrapperStyle({ index })}
+						renderItem={renderItem}
+						children={children}
+						selectable={true}
+						isSelected={item.isSelected}
+						handleSelection={handleSelection}
+						isCopiable={true}
+						isDeletable={true}
+					/>
+				))}
+			</Container>
+		);
+	}
 
-  function handleAddColumn() {
-    const newContainerId = getNextContainerId();
+	function handleRemove(containerID: UniqueIdentifier) {
+		setContainers(containers => containers.filter(id => id !== containerID));
+		const updatedItems = { ...items };
+		delete updatedItems[containerID];
+		setItems(updatedItems);
+	}
 
-    unstable_batchedUpdates(() => {
-      setContainers((containers) => [...containers, newContainerId]);
-      setItems((items) => ({
-        ...items,
-        [newContainerId]: [],
-      }));
-    });
-  }
+	function handleAddColumn() {
+		const newContainerId = getNextContainerId();
 
-  function getNextContainerId() {
-    const containerIds = Object.keys(items);
-    const lastContainerId = containerIds[containerIds.length - 1];
+		unstable_batchedUpdates(() => {
+			setContainers(containers => [...containers, newContainerId]);
+			setItems(items => ({
+				...items,
+				[newContainerId]: [],
+			}));
+		});
+	}
 
-    return String.fromCharCode(lastContainerId.charCodeAt(0) + 1);
-  }
+	function getNextContainerId() {
+		const containerIds = Object.keys(items);
+		const lastContainerId = containerIds[containerIds.length - 1];
+
+		return String.fromCharCode(lastContainerId.charCodeAt(0) + 1);
+	}
 }
 
-function Trash({id}: {id: UniqueIdentifier}) {
-  const {setNodeRef, isOver} = useDroppable({
-    id,
-  });
+function Trash({ id }: { id: UniqueIdentifier }) {
+	const { setNodeRef, isOver } = useDroppable({
+		id,
+	});
 
-  return (
-    <div
-      ref={setNodeRef}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'fixed',
-        left: '50%',
-        marginLeft: -150,
-        bottom: 20,
-        width: 300,
-        height: 60,
-        borderRadius: 5,
-        border: '1px solid',
-        borderColor: isOver ? 'red' : '#DDD',
-      }}
-    >
-      Drop here to delete
-    </div>
-  );
+	return (
+		<div
+			ref={setNodeRef}
+			style={{
+				display: 'flex',
+				alignItems: 'center',
+				justifyContent: 'center',
+				position: 'fixed',
+				left: '50%',
+				marginLeft: -150,
+				bottom: 20,
+				width: 300,
+				height: 60,
+				borderRadius: 5,
+				border: '1px solid',
+				borderColor: isOver ? 'red' : '#DDD',
+			}}
+		>
+			Drop here to delete
+		</div>
+	);
 }
 
 interface SortableItemProps {
-  containerId: UniqueIdentifier;
-  id: UniqueIdentifier;
-  index: number;
-  handle: boolean;
-  disabled?: boolean;
-  style(args: any): React.CSSProperties;
-  getIndex(id: UniqueIdentifier): number;
-  renderItem(): React.ReactElement;
-  wrapperStyle({index}: {index: number}): React.CSSProperties;
-  children: any;
-  isSelected: boolean;
-  handleSelection?(event: any, id: any): void
-  handleDelete?(event: any, id: any): void
-  handleCopy?(event: any, id: any): void
+	containerId: UniqueIdentifier;
+	id: UniqueIdentifier;
+	index: number;
+	handle: boolean;
+	disabled?: boolean;
+	style(args: any): React.CSSProperties;
+	getIndex(id: UniqueIdentifier): number;
+	renderItem(): React.ReactElement;
+	wrapperStyle({ index }: { index: number }): React.CSSProperties;
+	children: any;
+	isSelected: boolean;
+	handleSelection?(event: any, id: any): void;
+	handleDelete?(event: any, id: any): void;
+	handleCopy?(event: any, id: any): void;
 }
 
 function SortableItem({
-  disabled,
-  id,
-  index,
-  handle,
-  renderItem,
-  style,
-  containerId,
-  getIndex,
-  wrapperStyle,
-  children,
-  isSelected,
-  handleSelection,
-  handleDelete,
-  handleCopy,
-  ...customProps
+	disabled,
+	id,
+	index,
+	handle,
+	renderItem,
+	style,
+	containerId,
+	getIndex,
+	wrapperStyle,
+	children,
+	isSelected,
+	handleSelection,
+	handleDelete,
+	handleCopy,
+	...customProps
 }: SortableItemProps) {
-  const {
-    setNodeRef,
-    setActivatorNodeRef,
-    listeners,
-    isDragging,
-    isSorting,
-    over,
-    overIndex,
-    transform,
-    transition,
-  } = useSortable({
-    id,
-  });
-  const mounted = useMountStatus();
-  const mountedWhileDragging = isDragging && !mounted;
-  return (
-    <Item
-      ref={disabled ? undefined : setNodeRef}
-      value={id}
-      dragging={isDragging}
-      sorting={isSorting}
-      handle={handle}
-      handleProps={handle ? {ref: setActivatorNodeRef} : undefined}
-      index={index}
-      wrapperStyle={wrapperStyle({index})}
-      style={style({
-        index,
-        value: id,
-        isDragging,
-        isSorting,
-        overIndex: over ? getIndex(over.id) : overIndex,
-        containerId,
-      })}
-      transition={transition}
-      transform={transform}
-      fadeIn={mountedWhileDragging}
-      listeners={listeners}
-      renderItem={renderItem}
-      children={children}
-      selectable={true}
-      isSelected={isSelected}
-      handleSelection={handleSelection}
-      isCopiable={true}
-      handleCopy={handleCopy}
-      isDeletable={true}
-      handleDelete={handleDelete}
-      {...customProps}
-    />
-  );
+	const {
+		setNodeRef,
+		setActivatorNodeRef,
+		listeners,
+		isDragging,
+		isSorting,
+		over,
+		overIndex,
+		transform,
+		transition,
+	} = useSortable({
+		id,
+	});
+	const mounted = useMountStatus();
+	const mountedWhileDragging = isDragging && !mounted;
+	return (
+		<Item
+			ref={disabled ? undefined : setNodeRef}
+			value={id}
+			dragging={isDragging}
+			sorting={isSorting}
+			handle={handle}
+			handleProps={handle ? { ref: setActivatorNodeRef } : undefined}
+			index={index}
+			wrapperStyle={wrapperStyle({ index })}
+			style={style({
+				index,
+				value: id,
+				isDragging,
+				isSorting,
+				overIndex: over ? getIndex(over.id) : overIndex,
+				containerId,
+			})}
+			transition={transition}
+			transform={transform}
+			fadeIn={mountedWhileDragging}
+			listeners={listeners}
+			renderItem={renderItem}
+			children={children}
+			selectable={true}
+			isSelected={isSelected}
+			handleSelection={handleSelection}
+			isCopiable={true}
+			handleCopy={handleCopy}
+			isDeletable={true}
+			handleDelete={handleDelete}
+			{...customProps}
+		/>
+	);
 }
 
 function useMountStatus() {
-  const [isMounted, setIsMounted] = useState(false);
+	const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => setIsMounted(true), 500);
+	useEffect(() => {
+		const timeout = setTimeout(() => setIsMounted(true), 500);
 
-    return () => clearTimeout(timeout);
-  }, []);
+		return () => clearTimeout(timeout);
+	}, []);
 
-  return isMounted;
+	return isMounted;
 }

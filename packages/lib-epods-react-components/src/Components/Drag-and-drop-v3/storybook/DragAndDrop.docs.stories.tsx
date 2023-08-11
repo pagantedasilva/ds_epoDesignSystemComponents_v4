@@ -1,4 +1,15 @@
-import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors, useDraggable, CollisionDetection as CollisionDetectionType, UniqueIdentifier, Modifiers, CancelDrop} from '@dnd-kit/core';
+import {
+	DndContext,
+	KeyboardSensor,
+	MouseSensor,
+	TouchSensor,
+	useSensor,
+	useSensors,
+	useDraggable,
+	CollisionDetection as CollisionDetectionType,
+	UniqueIdentifier,
+	Modifiers,
+} from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
 import React, { useState } from 'react';
 import { DragIndicator } from '../../../Icons/DragIndicator';
@@ -6,13 +17,12 @@ import { Work } from '../../../Icons/Work';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
 import { Droppable } from '../components/Droppable';
-import {useStyletron} from 'baseui';
+import { useStyletron } from 'baseui';
 
-import {rectSortingStrategy} from '@dnd-kit/sortable';
 import { MultipleContainers, TRASH_ID } from '../components/MultipleContainers/MultipleContainers';
 
 import { DndItem } from '../components/DndItem';
-import { BulkActionMenu } from '../components/BulkActionMenu'
+import { BulkActionMenu } from '../components/BulkActionMenu';
 
 export default {
 	title: 'Experimental/DragAndDropV3',
@@ -47,11 +57,11 @@ interface Props {
 	value?: string;
 }
 
-function DraggableItemNew({handle, id}: any) {
-	const {isDragging, setNodeRef, listeners} = useDraggable({
-	  id: id,
+function DraggableItemNew({ handle, id }: any) {
+	const { isDragging, setNodeRef, listeners } = useDraggable({
+		id: id,
 	});
-  
+
 	return (
 		<Draggable
 			dragging={isDragging}
@@ -59,75 +69,68 @@ function DraggableItemNew({handle, id}: any) {
 			handle={handle}
 			listeners={listeners}
 			style={{
-			opacity: isDragging ? 0 : undefined,
+				opacity: isDragging ? 0 : undefined,
 			}}
-			children={
-				<DraggableChildren />
-			}
+			children={<DraggableChildren />}
 		/>
 	);
 }
 
 const DraggableChildren = () => {
-	return <div>This is a children element</div>
-}
+	return <div>This is a children element</div>;
+};
 
-function DroppableStory({
-	containers = ['A'],
-	collisionDetection,
-	modifiers,
-  }: Props) {
+function DroppableStory({ containers = ['A'], collisionDetection, modifiers }: Props) {
 	const [css] = useStyletron();
 
 	const [isDragging, setIsDragging] = useState(false);
 	const [parent, setParent] = useState<UniqueIdentifier | null>(null);
-  
-	const item = <DraggableItemNew id={"01"}/>
-	const item2 = <DraggableItemNew id={"02"}/>
-	const item3 = <DraggableItemNew id={"03"}/>
 
+	const item = <DraggableItemNew id={'01'} />;
+	const item2 = <DraggableItemNew id={'02'} />;
+	const item3 = <DraggableItemNew id={'03'} />;
 
-  
 	return (
-	  <DndContext
-		collisionDetection={collisionDetection}
-		modifiers={parent === null ? undefined : modifiers}
-		onDragStart={() => setIsDragging(true)}
-		onDragEnd={({over}) => {
-		  setParent(over ? over.id : null);
-		  setIsDragging(false);
-		}}
-		onDragCancel={() => setIsDragging(false)}
-	  >
-		<div className={css({
-			display: "flex",
-			flexDirection: "row",
-			gap: "48px",
-			padding: "48px"
-		})}>
-			<div className={css({
-				display: "flex",
-				alignItems: "center",
-			})}>
-				{parent === null ? item : null}
+		<DndContext
+			collisionDetection={collisionDetection}
+			modifiers={parent === null ? undefined : modifiers}
+			onDragStart={() => setIsDragging(true)}
+			onDragEnd={({ over }) => {
+				setParent(over ? over.id : null);
+				setIsDragging(false);
+			}}
+			onDragCancel={() => setIsDragging(false)}
+		>
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'row',
+					gap: '48px',
+					padding: '48px',
+				})}
+			>
+				<div
+					className={css({
+						display: 'flex',
+						alignItems: 'center',
+					})}
+				>
+					{parent === null ? item : null}
+				</div>
+
+				{containers.map(id => (
+					<Droppable key={id} id={id} dragging={isDragging}>
+						{parent === id ? item : null}
+					</Droppable>
+				))}
 			</div>
-			
-
-			{containers.map((id) => (
-			<Droppable key={id} id={id} dragging={isDragging}>
-				{parent === id ? item : null}
-			</Droppable>
-			))}
-		</div>
-
-
-	  </DndContext>
+		</DndContext>
 	);
-  }
+}
 
 export const DroppableComponent = () => {
-	return <DroppableStory />
-}
+	return <DroppableStory />;
+};
 
 export const DraggableComponent = ({ activationConstraint, axis, handle, modifiers, style, buttonStyle }) => {
 	const [{ x, y }, setCoordinates] = useState<Coordinates>({
@@ -227,109 +230,116 @@ export const DraggableComponent = ({ activationConstraint, axis, handle, modifie
 };
 
 export const Vertical = () => {
-
 	const [css] = useStyletron();
-	
-	const [items, setItems ] = useState({
-		"A": [
+
+	const [items, setItems] = useState({
+		A: [
 			{
-				"itemId": "A1",
-				"isSelected": false,
+				itemId: 'A1',
+				isSelected: false,
 			},
 			{
-				"itemId": "A2",
-				"isSelected": false,
+				itemId: 'A2',
+				isSelected: false,
 			},
 			{
-				"itemId": "A3",
-				"isSelected": false,
+				itemId: 'A3',
+				isSelected: false,
 			},
 			{
-				"itemId": "A4",
-				"isSelected": false,
+				itemId: 'A4',
+				isSelected: false,
 			},
 			{
-				"itemId": "A5",
-				"isSelected": false,
-				"addingS": true,
-				"canAddS": true
-			}
+				itemId: 'A5',
+				isSelected: false,
+				addingS: true,
+				canAddS: true,
+			},
 		],
-		"B": [
+		B: [
 			{
-				"itemId": "B1",
-				"isSelected": false,
+				itemId: 'B1',
+				isSelected: false,
 			},
 			{
-				"itemId": "B2",
-				"isSelected": false,
+				itemId: 'B2',
+				isSelected: false,
 			},
 			{
-				"itemId": "B3",
-				"isSelected": false,
+				itemId: 'B3',
+				isSelected: false,
 			},
 			{
-				"itemId": "B4",
-				"isSelected": false,
+				itemId: 'B4',
+				isSelected: false,
 			},
 			{
-				"itemId": "B5",
-				"isSelected": false,
-			}
+				itemId: 'B5',
+				isSelected: false,
+			},
 		],
-		"C": [
+		C: [
 			{
-				"itemId": "C1",
-				"isSelected": false,
+				itemId: 'C1',
+				isSelected: false,
 			},
 			{
-				"itemId": "C2",
-				"isSelected": false,
+				itemId: 'C2',
+				isSelected: false,
 			},
 			{
-				"itemId": "C3",
-				"isSelected": false,
+				itemId: 'C3',
+				isSelected: false,
 			},
 			{
-				"itemId": "C4",
-				"isSelected": false,
+				itemId: 'C4',
+				isSelected: false,
 			},
 			{
-				"itemId": "C5",
-				"isSelected": false,
-			}
+				itemId: 'C5',
+				isSelected: false,
+			},
 		],
-		"D": [
+		D: [
 			{
-				"itemId": "D1",
-				"isSelected": false,
+				itemId: 'D1',
+				isSelected: false,
 			},
 			{
-				"itemId": "D2",
-				"isSelected": false,
+				itemId: 'D2',
+				isSelected: false,
 			},
 			{
-				"itemId": "D3",
-				"isSelected": false,
+				itemId: 'D3',
+				isSelected: false,
 			},
 			{
-				"itemId": "D4",
-				"isSelected": false,
+				itemId: 'D4',
+				isSelected: false,
 			},
 			{
-				"itemId": "D5",
-				"isSelected": false,
-				"addingS": true,
-				"canAddS": true,
-			}
-		]
+				itemId: 'D5',
+				isSelected: false,
+				addingS: true,
+				canAddS: true,
+			},
+		],
 	});
 
 	return (
-		<div className={css({backgroundColor: '#E5E8EE', display: 'flex', flexDirection: 'column', gap: 'var(--epods--space-inset-m)', padding: 'var(--epods--space-inset-m)', maxWidth: '800px'})}>
-			<BulkActionMenu items={items} setItems={setItems}/>
-			<MultipleContainers items={items} setItems={setItems} children={<DndItem />}/>
+		<div
+			className={css({
+				backgroundColor: '#E5E8EE',
+				display: 'flex',
+				flexDirection: 'column',
+				gap: 'var(--epods--space-inset-m)',
+				padding: 'var(--epods--space-inset-m)',
+				maxWidth: '800px',
+			})}
+		>
+			<BulkActionMenu items={items} setItems={setItems} />
+			<MultipleContainers items={items} setItems={setItems} children={<DndItem />} />
 		</div>
-	)
+	);
 };
-
