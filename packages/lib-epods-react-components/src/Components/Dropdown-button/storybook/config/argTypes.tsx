@@ -317,5 +317,11 @@ export const argTypes = {
             width: '280px',
         },
     },
+    popoverOverrides: {
+        description: 'Overrides for Popover component',
+        table: {
+            category: 'Styling'
+        },
+    },
     story: { table: { disable: true }, hide: true },
 }

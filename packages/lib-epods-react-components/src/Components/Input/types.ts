@@ -36,6 +36,10 @@ export interface ISharedOwnProps {
 	 * Set the phantom input kind
 	 */
 	phantom?: boolean;
+	/**
+	 * Render as title
+	 */
+	asTitle?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5';
 }
 
 // External libraries props shared between smart and dummy

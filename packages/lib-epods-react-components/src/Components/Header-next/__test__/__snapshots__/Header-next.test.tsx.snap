@@ -176,6 +176,7 @@ exports[`Header-next component is rendered 1`] = `
         part="epo-button-30x"
         style="width: 60px;"
         theme="tertiary-phantom"
+        type="button"
       >
         <div>
           En
