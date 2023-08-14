@@ -24,7 +24,8 @@ May be modified if we finally decide to have multiple nested dnd sortable items
 
 -   [x] Implement a custom **children** via data argument
     -   [ ] POC to pass props to that children
--   [ ] Refactor all SASS to Styletron
+-   [-] Refactor SASS to Styletron (Still some minor components left -> /Item/components)
+-   [ ] Refactor dnd-kit icons to DS icons
 -   [ ] Performance optimization, it can be achieved by two ways:
     -   [ ] Optimize all recursive arrays
     -   [ ] Work inside a flatten array [like this story](https://github.com/clauderic/dnd-kit/tree/master/stories/3%20-%20Examples/Tree)
@@ -68,6 +69,6 @@ A copy of the original data object reference:
 }
 ```
 
-## References
+## More code references
 
 [Here](https://codesandbox.io/s/dnd-kit-nested-containers-kvdgn) is a simple example with nested dnd items inside rows and columns

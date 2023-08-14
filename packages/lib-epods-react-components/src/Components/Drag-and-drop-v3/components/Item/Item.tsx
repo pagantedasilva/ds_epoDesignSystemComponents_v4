@@ -3,14 +3,14 @@ import classNames from 'classnames';
 import { DraggableSyntheticListeners } from '@dnd-kit/core';
 import { Transform } from '@dnd-kit/utilities';
 
-import { Button } from '../../../Button';
 import { useStyletron } from 'styletron-react';
+import { styled } from 'styletron-react';
+
+import { Button } from '../../../Button';
 import { Checkbox } from '../../../Checkbox';
 import { DragIndicator } from '../../../../Icons/DragIndicator';
 import { ContentCopy } from '../../../../Icons/ContentCopy';
 import { Close } from '../../../../Icons/Close';
-
-import './Item.module.scss';
 
 export interface Props {
 	dragOverlay?: boolean;
@@ -110,12 +110,30 @@ export const Item = React.memo(
 				})
 			) : (
 				<li
-					className={classNames(
-						'Wrapper',
-						fadeIn && 'fadeIn',
-						sorting && 'sorting',
-						dragOverlay && 'dragOverlay',
-					)}
+					className={css({
+						display: 'flex',
+						boxSizing: 'border-box',
+						transform:
+							'translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scaleX(var(--scale-x, 1)) scaleY(var(--scale-y, 1))',
+						transformOrigin: '0 0',
+						touchAction: 'manipulation',
+						...(fadeIn && {
+							animationName: {
+								'0%': { opacity: 0 },
+								'100%': { opacity: 1 },
+							},
+							animationDuration: '500ms',
+							animationTimingFunction: 'ease',
+						}),
+						...(dragOverlay && {
+							'--scale': 1.05,
+							'--box-shadow':
+								'0 0 0 calc(1px / var(--scale-x, 1)) rgba(63, 63, 68, 0.05), 0 1px calc(3px / var(--scale-x, 1)) 0 rgba(34, 33, 81, 0.15)',
+							'--box-shadow-picked-up':
+								'0 0 0 calc(1px / var(--scale-x, 1)) rgba(63, 63, 68, 0.05), -1px 0 15px 0 rgba(34, 33, 81, 0.01), 0px 15px 15px 0 rgba(34, 33, 81, 0.25)',
+							zIndex: 999,
+						}),
+					})}
 					style={
 						{
 							...wrapperStyle,
@@ -130,12 +148,55 @@ export const Item = React.memo(
 					ref={ref}
 				>
 					<div
-						className={classNames(
-							'Item',
-							dragging && 'dragging',
-							dragOverlay && 'dragOverlay',
-							disabled && 'disabled',
-						)}
+						className={css({
+							position: 'relative',
+							display: 'flex',
+							flexGrow: 1,
+							alignItems: 'center',
+							backgroundColor: 'white',
+							outline: 'none',
+							boxSizing: 'border-box',
+							transformOrigin: '50% 50%',
+							padding: '8px',
+							gap: '8px',
+							cursor: 'grab',
+							justifyContent: 'space-between',
+							WebkitTapHighlightColor: 'transparent',
+							whiteSpace: 'nowrap',
+							transform: 'scale(var(--scale, 1))',
+							transition: 'box-shadow 200ms cubic-bezier(0.18, 0.67, 0.6, 1.22)',
+							...(dragging && {
+								opacity: 'var(--dragging-opacity, 0.5)',
+								zIndex: 0,
+								':focus': {
+									boxShadow: 'var(--box-shadow)',
+								},
+							}),
+							...(dragOverlay && {
+								cursor: 'inherit',
+								animationName: {
+									'0%': {
+										transform: 'scale(var(--scale))',
+										boxShadow: 'var(--box-shadow-picked-up)',
+									},
+									'100%': {
+										transform: 'scale(var(--scale))',
+										boxShadow: 'var(--box-shadow-picked-up)',
+									},
+								},
+								animationDuration: '200ms',
+								animationTimingFunction: 'cubic-bezier(0.18, 0.67, 0.6, 1.22)',
+								opacity: 1,
+							}),
+							...(disabled && {
+								color: '#999',
+								backgroundColor: '#f1f1f1',
+								cursor: 'not-allowed',
+								':focus': {
+									boxShadow: '0 0px 4px 1px rgba(0, 0, 0, 0.1), var(--box-shadow)',
+								},
+							}),
+						})}
 						style={style}
 						{...listeners}
 						{...customProps}
