@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/SharedProps';
 
 /**
@@ -7,7 +8,7 @@ import { BaseCustomProps } from '../../Utilities/SharedProps';
  */
 export interface ISharedOwnProps {
 	editorConfiguration?: any;
-	data?: any;
+	data?: ReactNode;
 	disabled?: boolean;
 	isDarkTheme?: boolean;
 }
