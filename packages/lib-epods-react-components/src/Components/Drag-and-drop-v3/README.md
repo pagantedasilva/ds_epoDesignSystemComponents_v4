@@ -22,6 +22,8 @@ May be modified if we finally decide to have multiple nested dnd sortable items
 
 ## Future action points
 
+-   [x] Implement a custom **children** via data argument
+    -   [ ] POC to pass props to that children
 -   [ ] Refactor all SASS to Styletron
 -   [ ] Performance optimization, it can be achieved by two ways:
     -   [ ] Optimize all recursive arrays

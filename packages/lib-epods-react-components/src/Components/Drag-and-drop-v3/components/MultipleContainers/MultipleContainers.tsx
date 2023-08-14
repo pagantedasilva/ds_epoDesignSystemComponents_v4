@@ -541,7 +541,7 @@ export function MultipleContainers({
 		let item = null;
 		for (const container in items) {
 			item = items[container].find(item => item.itemId === id);
-			break;
+			if (item) break;
 		}
 
 		return (
