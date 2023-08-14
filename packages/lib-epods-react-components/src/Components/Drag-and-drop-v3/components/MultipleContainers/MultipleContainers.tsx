@@ -499,7 +499,7 @@ export function MultipleContainers({
 											renderItem={renderItem}
 											containerId={containerId}
 											getIndex={getIndex}
-											children={children}
+											children={item.children ? item.children : children}
 											isSelected={item.isSelected}
 											handleSelection={handleSelection}
 											handleDelete={handleDelete}
@@ -559,7 +559,7 @@ export function MultipleContainers({
 				wrapperStyle={wrapperStyle({ index: 0 })}
 				renderItem={renderItem}
 				dragOverlay
-				children={children}
+				children={item?.children ? item.children : children}
 				selectable={true}
 				isSelected={item?.isSelected}
 				handleSelection={handleSelection}
@@ -593,7 +593,7 @@ export function MultipleContainers({
 						})}
 						wrapperStyle={wrapperStyle({ index })}
 						renderItem={renderItem}
-						children={children}
+						children={item.children ? item.children : children}
 						selectable={true}
 						isSelected={item.isSelected}
 						handleSelection={handleSelection}
@@ -671,6 +671,7 @@ interface SortableItemProps {
 	renderItem(): React.ReactElement;
 	wrapperStyle({ index }: { index: number }): React.CSSProperties;
 	children: any;
+	customChildren: any;
 	isSelected: boolean;
 	handleSelection?(event: any, id: any): void;
 	handleDelete?(event: any, id: any): void;
@@ -688,6 +689,7 @@ function SortableItem({
 	getIndex,
 	wrapperStyle,
 	children,
+	customChildren,
 	isSelected,
 	handleSelection,
 	handleDelete,
@@ -731,7 +733,7 @@ function SortableItem({
 			fadeIn={mountedWhileDragging}
 			listeners={listeners}
 			renderItem={renderItem}
-			children={children}
+			children={children ? children : children}
 			selectable={true}
 			isSelected={isSelected}
 			handleSelection={handleSelection}

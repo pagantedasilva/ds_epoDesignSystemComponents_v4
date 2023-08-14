@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import classNames from 'classnames';
-import type { DraggableSyntheticListeners } from '@dnd-kit/core';
-import type { Transform } from '@dnd-kit/utilities';
+import { DraggableSyntheticListeners } from '@dnd-kit/core';
+import { Transform } from '@dnd-kit/utilities';
 
 import { Button } from '../../../Button';
 import { useStyletron } from 'styletron-react';
@@ -149,7 +149,9 @@ export const Item = React.memo(
 							})}
 						>
 							<DragIndicator />
-							{selectable && <Checkbox checked={isSelected} onChange={event => handleSelection(event, value)} />}
+							{selectable && (
+								<Checkbox checked={isSelected} onChange={event => handleSelection(event, value)} />
+							)}
 						</div>
 
 						{/* second block: cloned children element */}
@@ -157,8 +159,7 @@ export const Item = React.memo(
 							React.cloneElement(children, {
 								itemId: value,
 								...customProps,
-							})
-						}
+							})}
 
 						{/* third block: copy and delete buttons */}
 						<div

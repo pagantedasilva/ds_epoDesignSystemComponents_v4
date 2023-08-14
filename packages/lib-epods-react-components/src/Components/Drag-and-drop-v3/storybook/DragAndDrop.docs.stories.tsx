@@ -236,6 +236,7 @@ export const Vertical = () => {
 		A: [
 			{
 				itemId: 'A1',
+				children: <p>Custom Item</p>,
 				isSelected: false,
 			},
 			{
@@ -276,6 +277,7 @@ export const Vertical = () => {
 			},
 			{
 				itemId: 'B5',
+				children: <p>Custom Item</p>,
 				isSelected: false,
 			},
 		],
@@ -304,6 +306,7 @@ export const Vertical = () => {
 		D: [
 			{
 				itemId: 'D1',
+				children: <p>Custom Item</p>,
 				isSelected: false,
 			},
 			{
@@ -316,6 +319,7 @@ export const Vertical = () => {
 			},
 			{
 				itemId: 'D4',
+				children: <p>Custom Item</p>,
 				isSelected: false,
 			},
 			{
