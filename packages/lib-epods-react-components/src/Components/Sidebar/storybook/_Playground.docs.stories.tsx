@@ -40,6 +40,16 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
+					middleGroup={
+						<SidebarGroup aria-label="Actions" className={`border-top border-bottom border-light`}>
+							<SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
+								Middle menu item 1
+							</SidebarItem>
+							<SidebarItem icon="mode_edit" href="javascript:void(0)">
+								Middle menu item 2
+							</SidebarItem>
+						</SidebarGroup>
+					}
 					bottomGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
