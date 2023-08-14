@@ -3,6 +3,13 @@ import classNames from 'classnames';
 import type { DraggableSyntheticListeners } from '@dnd-kit/core';
 import type { Transform } from '@dnd-kit/utilities';
 
+import { Button } from '../../../Button';
+import { useStyletron } from 'styletron-react';
+import { Checkbox } from '../../../Checkbox';
+import { DragIndicator } from '../../../../Icons/DragIndicator';
+import { ContentCopy } from '../../../../Icons/ContentCopy';
+import { Close } from '../../../../Icons/Close';
+
 import './Item.module.scss';
 
 export interface Props {
@@ -18,14 +25,14 @@ export interface Props {
 	style?: React.CSSProperties;
 	transition?: string | null;
 	wrapperStyle?: React.CSSProperties;
-	value: React.ReactNode;
+	value: string;
 	selectable?: boolean;
 	isSelected?: boolean;
-	handleSelection?(event: any, id: string): void;
+	handleSelection(event: any, id: string): void;
 	isCopiable?: boolean;
-	handleCopy?(event: any, id: string): void;
+	handleCopy(event: any, id: string): void;
 	isDeletable?: boolean;
-	handleDelete?(event: any, id: string): void;
+	handleDelete(event: any, id: string): void;
 	children: any;
 	restUserObjectProperties?: any;
 	renderItem?(args: {
@@ -73,6 +80,8 @@ export const Item = React.memo(
 			},
 			ref,
 		) => {
+			const [css] = useStyletron();
+
 			useEffect(() => {
 				if (!dragOverlay) {
 					return;
@@ -131,20 +140,48 @@ export const Item = React.memo(
 						{...listeners}
 						{...customProps}
 					>
-						{/* Children element */}
+						{/* first block: handler and checkbox */}
+						<div
+							className={css({
+								display: 'flex',
+								gap: 'var(--epods--space-inset-s)',
+								alignItems: 'center',
+							})}
+						>
+							<DragIndicator />
+							{selectable && <Checkbox checked={isSelected} onChange={event => handleSelection(event, value)} />}
+						</div>
+
+						{/* second block: cloned children element */}
 						{children &&
 							React.cloneElement(children, {
 								itemId: value,
-								selectable,
-								isSelected,
-								handleSelection,
-								isCopiable,
-								handleCopy,
-								isDeletable,
-								handleDelete,
 								...customProps,
 							})
 						}
+
+						{/* third block: copy and delete buttons */}
+						<div
+							className={css({
+								display: 'flex',
+								gap: 'var(--epods--space-inset-s)',
+							})}
+						>
+							{isCopiable && (
+								<Button
+									onClick={event => handleCopy(event, value)}
+									theme="minimal"
+									startEnhancer={<ContentCopy />}
+								></Button>
+							)}
+							{isDeletable && (
+								<Button
+									onClick={event => handleDelete(event, value)}
+									theme="minimal"
+									startEnhancer={<Close />}
+								></Button>
+							)}
+						</div>
 					</div>
 				</li>
 			);
