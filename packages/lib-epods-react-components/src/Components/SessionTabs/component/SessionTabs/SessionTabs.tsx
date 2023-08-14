@@ -92,11 +92,10 @@ class SessionTabs extends Component {
    * @memberOf SessionTabs
    */
   UNSAFE_componentWillUpdate(nextProps) {
-    const { itemsLength } = this.props;
-    if (itemsLength !== nextProps.itemsLength) {
+    if (this.props.items.length !== nextProps.items.length) {
       // Use setTimeout with 0 timeout, so remeasuring can take place out of original flow
       const timeout = setTimeout(() => {
-        this.remeasure(nextProps.itemsLength > itemsLength);
+        this.remeasure(nextProps.items.length > this.props.items.length);
         clearTimeout(timeout);
       }, 50);
     }

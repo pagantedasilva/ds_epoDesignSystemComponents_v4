@@ -9,7 +9,7 @@ export default {
 	title: 'Navigation/SessionTabs',
 	component: SessionTabs,
 	argTypes: {
-		activeItem: { description: "Item identifier of active tab." },
+		activeItemId: { description: "Item identifier of active tab." },
 		dropdownOptions: { description: "JSON to configure the actions of each tab." },
 		contextMenuOptions: { description: "JSON to configure the actions of each tab." },
 		allowCreate: { description: "Flag to show or hide the create new tab button." },
@@ -17,12 +17,12 @@ export default {
 		allowDnd: { description: "Flag to allow tab order changes." },
 		items: { description: "JSON to configure the tabs." },
 		createTab: { description: "This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab." },
-		activateTab: { description: "This method is called when user activates a different tab. It should update the 'activeItem'." },
+		activateTab: { description: "This method is called when user activates a different tab. It should update the 'activeItemId'." },
 		swapSession: { description: "This method is called when user changes the tabs order. It should update 'items' property with the new order." },
 		onDropdownAction: { description: "This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier." },
 	},
 	args: {
-		activeItem: 1,
+		activeItemId: "1",
 		allowCreate: true,
 		allowEdit: true,
 		allowDnd: true,
@@ -47,7 +47,7 @@ export const PlaygroundLite = (args: any) => {
 		{ id: "2", name: "Test tab 3", disabled: true, editName: (newName) => { handleNameChange(newName, "2") } },
 		{ id: "3", name: "Test tab 4", editName: (newName) => { handleNameChange(newName, "2") } },
 	]);
-	const [selectedTab, setSelectedTab] = useState(args.activeItem);
+	const [selectedTab, setSelectedTab] = useState(args.activeItemId);
 	const dropdownOptions = args.dropdownOptions;
 	const contextMenuOptions = args.contextMenuOptions;
 
@@ -94,9 +94,7 @@ export const PlaygroundLite = (args: any) => {
 				// ref={this.setSessionTabsRef}
 				activateTab={setSelectedTab}
 				items={tabs}
-				itemsLength={tabs.length}
 				createTab={handleCreateTab}
-				activeItem={selectedTab}
 				activeItemId={selectedTab.toString()}
 				allowCreate={args.allowCreate}
 				allowEdit={args.allowEdit}
