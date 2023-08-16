@@ -1075,6 +1075,7 @@ import { CommentDots } from './CommentDots'
 import { CommentAccount } from './CommentAccount'
 import { Comment } from './Comment'
 import { Combi } from './Combi'
+import { CombiEnhanced } from './CombiEnhanced'
 import { Colorize } from './Colorize'
 import { ColorLens } from './ColorLens'
 import { CollectionsBookmarkOutline } from './CollectionsBookmarkOutline'
@@ -2436,6 +2437,7 @@ export const data = [
 { data: { title: 'CommentAccount', text: 'CommentAccount', tag: <CommentAccount />, description: 'import { CommentAccount } from "@epo/epods-react-components/lib/Icons/CommentAccount"', }, },
 { data: { title: 'Comment', text: 'Comment', tag: <Comment />, description: 'import { Comment } from "@epo/epods-react-components/lib/Icons/Comment"', }, },
 { data: { title: 'Combi', text: 'Combi', tag: <Combi />, description: 'import { Combi } from "@epo/epods-react-components/lib/Icons/Combi"', }, },
+{ data: { title: 'CombiEnhanced', text: 'CombiEnhanced', tag: <CombiEnhanced />, description: 'import { CombiEnhanced } from "@epo/epods-react-components/lib/Icons/CombiEnhanced"', }, },
 { data: { title: 'Colorize', text: 'Colorize', tag: <Colorize />, description: 'import { Colorize } from "@epo/epods-react-components/lib/Icons/Colorize"', }, },
 { data: { title: 'ColorLens', text: 'ColorLens', tag: <ColorLens />, description: 'import { ColorLens } from "@epo/epods-react-components/lib/Icons/ColorLens"', }, },
 { data: { title: 'CollectionsBookmarkOutline', text: 'CollectionsBookmarkOutline', tag: <CollectionsBookmarkOutline />, description: 'import { CollectionsBookmarkOutline } from "@epo/epods-react-components/lib/Icons/CollectionsBookmarkOutline"', }, },
