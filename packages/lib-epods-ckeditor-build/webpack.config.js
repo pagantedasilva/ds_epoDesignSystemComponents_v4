@@ -78,7 +78,7 @@ module.exports = {
 		new webpack.NormalModuleReplacementPlugin(/indent\.svg/, path.resolve(__dirname, './src/assets/icons/indent.svg')),
 		new webpack.NormalModuleReplacementPlugin(/italic\.svg/, path.resolve(__dirname, './src/assets/icons/italic.svg')),
 		new webpack.NormalModuleReplacementPlugin(/link\.svg/, path.resolve(__dirname, './src/assets/icons/link.svg')),
-		// new webpack.NormalModuleReplacementPlugin(/marker\.svg/, path.resolve(__dirname, './src/assets/icons/marker.svg')),
+		new webpack.NormalModuleReplacementPlugin(/marker\.svg/, path.resolve(__dirname, './src/assets/icons/marker.svg')),
 		new webpack.NormalModuleReplacementPlugin(/media\.svg/, path.resolve(__dirname, './src/assets/icons/insert_media.svg')),
 		new webpack.NormalModuleReplacementPlugin(/numberedlist\.svg/, path.resolve(__dirname, './src/assets/icons/numbered_list.svg')),
 		new webpack.NormalModuleReplacementPlugin(/outdent\.svg/, path.resolve(__dirname, './src/assets/icons/outdent.svg')),
