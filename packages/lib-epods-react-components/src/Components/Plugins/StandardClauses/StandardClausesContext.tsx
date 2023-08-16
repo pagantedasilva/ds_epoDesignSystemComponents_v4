@@ -7,13 +7,15 @@ import { StatefulPanel } from '../../Panel';
 import { Radio } from '../../Radio';
 import { RadioGroup } from '../../Radio-group';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
+import { Textarea } from '../../Textarea';
+import { InputOverrides } from 'baseui/input';
 
 export const StandardClausesContent = ({
 	handleClose,
 	handleSave,
 	standardCausesData,
 }: StandardClausesContentProps) => {
-	const [value, setValue] = useState(undefined);
+	const [value, setValue] = useState('');
 
 	const [searchText, setSearchText] = useState<string>('');
 	const [selected, setSelected] = useState<StandardClauseItems>();
@@ -71,7 +73,6 @@ export const StandardClausesContent = ({
 							overflow: 'auto',
 						})
 					}
-					id="accardionId"
 					data-testid="epods-sc-accordion"
 				>
 					{standardClauses.map((item, index) => {
@@ -86,56 +87,36 @@ export const StandardClausesContent = ({
 									hideHorizontalSpacing
 									title={item.name}
 								>
-									<RadioGroup name="radio-g" value={value} onChange={e => radioHandler(e, index)}>
-										{item.clauses.map((row, innerIndex) => {
-											return (
-												<Radio
-													className="py-xs ml-xs"
-													overrides={{
-														Root: {
-															style: {
-																alignItems: 'flex-start',
-																display: 'flex',
-															},
-														},
-														Label: {
-															style: {
-																whiteSpace: 'normal',
-															},
-														},
-														RadioMarkOuter: {
-															style: {
-																marginTop: '3px',
-															},
-														},
-													}}
-													key={row.id}
-													value={row.id}
-												>
-													{row.title}
-												</Radio>
-											);
+									<RadioGroup
+										name="radio-g"
+										value={value}
+										onChange={e => radioHandler(e, index)}
+										className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
+										items={item.clauses.map(row => {
+											return {
+												value: row.id,
+												label: row.title,
+											};
 										})}
-									</RadioGroup>
+									/>
 								</StatefulPanel>
 							</div>
 						);
 					})}
 				</div>
-				<div
-					style={{
-						border: '1px solid var(--epods--color-bluegrey-500)',
-						borderRadius: '4px',
-						color: 'var(--epods--color-text-secondary)',
-						padding: '5px 10px',
-						overflowY: 'auto',
-						minHeight: '60px',
-						flexGrow: 1,
-						fontFamily: 'var(--epods--font-secondary)',
-					}}
-				>
-					{selected?.description}
-				</div>
+				<Textarea
+					readOnly
+					value={selected?.description}
+					overrides={
+						{
+							Root: {
+								style: {
+									flexGrow: 1,
+								},
+							},
+						} as InputOverrides
+					}
+				/>
 				<DialogFooter id="standard-clause-dialog">
 					<div>
 						<Button className="mr-s" onClick={handleClose} theme="secondary">
