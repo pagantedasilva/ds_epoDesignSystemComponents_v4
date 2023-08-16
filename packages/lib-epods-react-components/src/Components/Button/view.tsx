@@ -5,6 +5,7 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
+import { useStyletron } from '../../Themes';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
@@ -20,6 +21,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		ellipsis,
 		...rest
 	} = props;
+	const [css] = useStyletron();
 
 	const ariaChecked = props.isSelected
 		? props.mode === 'radio' || props.mode === 'checkbox'
@@ -54,7 +56,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 			ref={ref}
 		>
-			{!props.hideLabel && props.children} {!props.hideLabel && props.text}
+			{ props.ellipsis 
+				? <div className={css({flexGrow: '1', overflow: 'hidden',
+				whiteSpace: 'nowrap',
+				textOverflow: 'ellipsis',})}>{!props.hideLabel && props.children} {!props.hideLabel && props.text}</div>
+				: <>{!props.hideLabel && props.children} {!props.hideLabel && props.text}</>
+			}
+			
 		</Button>
 	);
 });
