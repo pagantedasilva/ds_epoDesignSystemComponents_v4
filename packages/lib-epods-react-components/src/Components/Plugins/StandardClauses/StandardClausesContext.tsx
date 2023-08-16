@@ -94,8 +94,10 @@ export const StandardClausesContent = ({
 										className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
 										items={item.clauses.map(row => {
 											return {
+												id: row.id,
 												value: row.id,
 												label: row.title,
+												className: 'pt-xs pb-xs',
 											};
 										})}
 									/>
