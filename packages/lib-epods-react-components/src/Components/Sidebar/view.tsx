@@ -7,7 +7,7 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
 import { STYLES, itemStyles, SidebarSizes } from './styles';
 import { IDummyProps } from './types';
-import { StatefulTooltip } from '../Tooltip';
+import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
@@ -112,7 +112,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon && typeof icon == 'string' ? (
 				<MIcon
 					icon={icon}
-					size={'small'}
+					size={size === 'mini' ? 'x-small' : 'small'}
 					className={css({
 						...STYLES.ICON,
 						height:
@@ -168,11 +168,11 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 	if (hasTooltip && isCollapsed) {
 		return (
-			<LayerTooltip content={children} placement="right">
+			<Tooltip content={children} placement="right">
 				<div>
 					<Item />
 				</div>
-			</LayerTooltip>
+			</Tooltip>
 		);
 	}
 
@@ -195,6 +195,7 @@ function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
+	middleGroup,
 	children,
 	onIsCollapsedChange,
 	widthExpanded = '380px',
@@ -348,6 +349,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>
 							{renderChildrenWithProps(children, { size })}
 						</div>
+						<div className={css(STYLES.MIDDLE_GROUP)}>
+							{renderChildrenWithProps(middleGroup, { size })}
+						</div>
 						<div className={css(STYLES.LAST_GROUP)}>
 							{renderChildrenWithProps(bottomGroup, { size })}
 							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
@@ -385,7 +389,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onMouseLeave={onMouseLeave}
 						data-epo="epo-sidebar-30x"
 					>
-						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size="small" />
+						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size={size === 'mini' ? 'x-small' : 'small'} />
 					</OverlayButton>
 				) : (
 					<span></span>

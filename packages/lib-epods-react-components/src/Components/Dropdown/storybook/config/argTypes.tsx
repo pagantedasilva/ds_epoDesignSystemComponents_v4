@@ -29,6 +29,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     disabled: {
@@ -42,6 +43,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     positive: {
@@ -55,6 +57,7 @@ export const argTypes = {
                 summary: false,
             }
         },
+        control: 'boolean',
         defaultValue: false
     },
     size: {
@@ -93,7 +96,8 @@ export const argTypes = {
     },
     textMultiSummary: {
         description: 'Special placeholder for the preset multi when the value is not empty',
-        table: { category: 'Theme and layout' }
+        table: { category: 'Theme and layout' },
+        control: { type: 'text' },
     },
     clearable: {
         description: 'Defines whether the select value can be cleared. If true, a clear icon is rendered when the value is set',

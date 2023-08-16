@@ -137,7 +137,12 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				styleListContainer={styleListContainer}
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
+<<<<<<< HEAD
 			/>
+=======
+				popoverOverrides={args.popoverOverrides}
+			/><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+>>>>>>> db22d89d1d2d3908d94028dcec44737b53e6b12e
 		</div>
 	);
 };
