@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
+import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
 import { Radio } from '../../Radio';
 import { RadioGroup } from '../../Radio-group';
-import { Tooltip } from '../../Tooltip';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import { useStyletron } from '../../../Themes';
 
 export const StandardClausesContent = ({
 	handleClose,
@@ -23,7 +22,7 @@ export const StandardClausesContent = ({
 	const [css] = useStyletron();
 
 	const handleSaveText = () => {
-		handleSave(selected!.description);
+		handleSave(selected?.description || '');
 	};
 
 	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,7 +76,7 @@ export const StandardClausesContent = ({
 				>
 					{standardClauses.map((item, index) => {
 						return (
-							<div key={index}>
+							<div key={item.name}>
 								<StatefulPanel
 									hideSeparator
 									hideBorderRight
