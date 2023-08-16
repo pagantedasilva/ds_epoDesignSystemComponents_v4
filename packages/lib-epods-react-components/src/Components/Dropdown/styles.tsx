@@ -76,9 +76,9 @@ export const dropdownStatusStyle = (
 		},
 		...defaultCrtl,
 		...positiveCrtl,
-		...errorCrtl,
 		...readonlyCtrl,
 		...focusCrtl,
+		...errorCrtl,
 	};
 };
 
