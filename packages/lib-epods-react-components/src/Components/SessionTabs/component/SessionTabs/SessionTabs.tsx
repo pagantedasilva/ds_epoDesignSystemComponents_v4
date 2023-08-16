@@ -1,13 +1,11 @@
-// @ts-nocheck
-import PropTypes from 'prop-types';
-import React, { Component } from 'react';
+import React, { Component, useEffect, useRef } from 'react';
 import classes from './SessionTabs.scss';
 import './SessionTabs.scss';
 import { observer } from 'mobx-react';
-import { clamp } from 'lodash-es';
 import { Icon } from '../../../../Components';
 import TabMenu from './TabMenu/TabMenu';
 import NewTab from './NewTab/NewTab';
+import { useResizeDetector } from 'react-resize-detector';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
@@ -29,7 +27,18 @@ export function passiveEventHandlerSupport() {
 }
 
 @observer
-class SessionTabs extends Component {
+class SessionTabs extends Component<any, any> {
+
+  scrollIncrement = 100;
+  scrollContainerRef: React.RefObject<any>;
+  rootRef: React.RefObject<any>;
+  wrapRef: React.RefObject<any>;
+  ulRef: React.RefObject<any>;
+  newRef: React.RefObject<any>;
+  navRef: React.RefObject<any>;
+  isSupportsPassiveEventHandler: boolean;
+  intervalObj: NodeJS.Timeout;
+
   /**
    * Creates an instance of SessionTabs.
    *
@@ -63,7 +72,7 @@ class SessionTabs extends Component {
    */
   componentDidMount() {
     const opts = this.isSupportsPassiveEventHandler ? { passive: true, capture: false } : false;
-    window.addEventListener('resize', this.windowResizeHandler, opts);
+    // window.addEventListener('resize', this.windowResizeHandler, opts);
     const timeout = setTimeout(() => {
       this.makeActiveTabVisible();
       clearTimeout(timeout);
@@ -83,7 +92,7 @@ class SessionTabs extends Component {
     // Double check to clear the interval counter
     this.onNavigationStop();
     const opts = this.isSupportsPassiveEventHandler ? { passive: true, capture: false } : false;
-    window.removeEventListener('resize', this.windowResizeHandler, opts);
+    // window.removeEventListener('resize', this.windowResizeHandler, opts);
   }
 
   /**
@@ -161,7 +170,7 @@ class SessionTabs extends Component {
       leftNav: leftNav,
       rightNav: rightNav,
       scrollLeft: scrollLeft,
-      clientWidth: clamp(ulWidth, 0, scrollContainerWidth),
+      clientWidth: this.clamp(ulWidth, 0, scrollContainerWidth),
     });
     this.changeTabAlignRightMenuIndex();
   };
@@ -271,75 +280,26 @@ class SessionTabs extends Component {
     }
   };
 
+  clamp(number, boundOne, boundTwo) {
+    if (!boundTwo) {
+      return Math.max(number, boundOne) === boundOne ? number : boundOne;
+    } else if (Math.min(number, boundOne) === number) {
+      return boundOne;
+    } else if (Math.max(number, boundTwo) === number) {
+      return boundTwo;
+    }
+    return number;
+  };
+
   /**
    * Handler for stopping navigation of hidden sessions in session bar.
    *
    * @param {any} e
    * @memberOf SessionTabs
    */
-  onNavigationStop = (e) => {
+  onNavigationStop = () => {
     clearInterval(this.intervalObj);
   };
-
-  /**
-   * Navigate left to display hidden sessions.
-   *
-   * @returns {React.Element}
-   * @memberOf SessionTabs
-   */
-  sessionsLeftNav() {
-    return this.sessionsNav('left');
-  }
-
-  /**
-   * Navigate right to display hidden sessions.
-   *
-   * @returns {React.Element}
-   * @memberOf SessionTabs
-   */
-  sessionsRightNav() {
-    return this.sessionsNav('right');
-  }
-
-  /**
-   * Navigate left/right to display hidden sessions.
-   *
-   * @param {string} direction - left or right
-   * @returns {React.Element}
-   * @memberOf SessionTabs
-   */
-  sessionsNav(direction) {
-    const type = `${direction}Nav`;
-    const arrowType = direction === 'left' ? 'backward' : 'forward';
-    const title = `Scroll sessions ${arrowType}`;
-    const state = this.state[type];
-    if (state < NAVIGATION_ACTIVE) {
-      this.onNavigationStop();
-    }
-    const startHandler = state === NAVIGATION_INACTIVE ? null : this.onNavigationStart;
-    const stopHandler = state === NAVIGATION_INACTIVE ? null : this.onNavigationStop;
-    let retval = null;
-    if (state !== NAVIGATION_HIDDEN) {
-      const disabledCls = state === NAVIGATION_INACTIVE ? ' ' + "disabled" : '';
-      const cls = `${classes[type]}${disabledCls}`;
-      retval = (
-        <span
-          className={cls}
-          title={title}
-          onMouseDown={startHandler}
-          onMouseUp={stopHandler}
-          data-dir={direction}
-          ref={type}
-        >
-          <Icon
-            icon={`keyboard_arrow_${direction}`}
-            style={{ verticalAlign: 'text-top', fontSize: '24px' }}
-          />
-        </span>
-      );
-    }
-    return retval;
-  }
 
   /**
    * Calculate the ordinal index of the tab, starting from which the tab dropdown menu should be aligned on the right side
@@ -355,7 +315,7 @@ class SessionTabs extends Component {
       const newNodeWidth = newRef.getBoundingClientRect().width;
       const tabNodes = ulRef.childNodes;
       // find the first tab with "invisible" border
-      const tabIndex = Array.from(tabNodes).findIndex((tabNode) => {
+      const tabIndex = Array.from(tabNodes).findIndex((tabNode: any) => {
         const tabNodeRect = tabNode.getBoundingClientRect();
         return tabNodeRect.right + navNodeWidth + newNodeWidth >= wrapRect.right;
       });
@@ -380,56 +340,150 @@ class SessionTabs extends Component {
   };
 
   render() {
-    const {
-      items,
-      activeItemId,
-      activateTab,
-      createTab,
-      removeActiveSession,
-      cloneActiveSession,
-      sessionsCount,
-      allowCreate,
-      allowEdit,
-      allowDnd,
-      navigateToDejavuFamily,
-      getShortcutCombination,
-      changeDefaultSessionTemplate,
-      activeSessionId,
-      swapSession,
-      onRunATopUp,
-      onEditATopUpSearchDate,
-      aTopUpSearchDate,
-      dropdownOptions,
-      contextMenuOptions,
-      onDropdownAction,
-    } = this.props;
-    const isScrollable =
-      this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
-    const { tabAlignRightMenuIndex, isReordering, clientWidth } = this.state;
-    const minWidth = clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
+    const isScrollable = this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
+    const { clientWidth } = this.state;
+    const minWidth = 0 // clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
 
     return (
-      <div className={`root sessionTabsRoot`} ref={this.rootRef}>
+      <SessionTabsRender
+        isScrollable={isScrollable}
+        state={this.state}
+        rootRef={this.rootRef}
+        wrapRef={this.wrapRef}
+        scrollContainerRef={this.scrollContainerRef}
+        onTabRenamed={this.onTabRenamed}
+        ulRef={this.ulRef}
+        makeTabVisible={this.makeTabVisible}
+        setReordering={this.setReordering}
+        navRef={this.navRef}
+        newRef={this.newRef}
+        onNavigationStart={this.onNavigationStart}
+        onNavigationStop={this.onNavigationStop}
+        windowResizeHandler={this.windowResizeHandler}
+        minWidth={minWidth}
+        {...this.props}
+      />
+    );
+  }
+}
+
+const SessionTabsRender = (props) => {
+  const {
+    items,
+    activeItemId,
+    activateTab,
+    createTab,
+    removeActiveSession,
+    cloneActiveSession,
+    sessionsCount,
+    allowCreate,
+    allowEdit,
+    allowDnd,
+    navigateToDejavuFamily,
+    getShortcutCombination,
+    changeDefaultSessionTemplate,
+    activeSessionId,
+    swapSession,
+    onRunATopUp,
+    onEditATopUpSearchDate,
+    aTopUpSearchDate,
+    dropdownOptions,
+    contextMenuOptions,
+    onDropdownAction,
+    state,
+    isScrollable,
+    rootRef,
+    wrapRef,
+    scrollContainerRef,
+    onTabRenamed,
+    ulRef,
+    makeTabVisible,
+    setReordering,
+    navRef,
+    newRef,
+    onNavigationStart,
+    onNavigationStop,
+    windowResizeHandler,
+    minWidth
+  } = props;
+
+  const { tabAlignRightMenuIndex, isReordering } = state;
+
+  const tabsNextPopoverRef = useRef(null);
+
+  const { width, height, ref } = useResizeDetector<HTMLDivElement>({ refreshMode: 'debounce', refreshRate: 500, skipOnMount: false });
+
+  const sessionsLeftNav = () => {
+    return sessionsNav('left');
+  }
+
+  const sessionsRightNav = () => {
+    return sessionsNav('right');
+  }
+
+  const sessionsNav = (direction) => {
+    const type = `${direction}Nav`;
+    const arrowType = direction === 'left' ? 'backward' : 'forward';
+    const title = `Scroll sessions ${arrowType}`;
+    if (state[type] < NAVIGATION_ACTIVE) {
+      onNavigationStop();
+    }
+    const startHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStart;
+    const stopHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStop;
+    let retval = null;
+    if (state[type] !== NAVIGATION_HIDDEN) {
+      const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + "disabled" : '';
+      const cls = `${classes[type]}${disabledCls}`;
+      retval = (
+        <span
+          className={cls}
+          title={title}
+          onMouseDown={startHandler}
+          onMouseUp={stopHandler}
+          data-dir={direction}
+        // ref={type}
+        >
+          <Icon
+            icon={`keyboard_arrow_${direction}`}
+            style={{ verticalAlign: 'text-top', fontSize: '24px' }}
+          />
+        </span>
+      );
+    }
+    return retval;
+  }
+
+  useEffect(() => {
+    if (width) {
+      windowResizeHandler();
+    }
+  }, [width]);
+
+  return (
+    <div ref={ref}>
+      <div className={`root sessionTabsRoot`} ref={rootRef}>
+        <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
         <div
           className={`wrap ${isReordering ? "reordering" : ""}`}
-          ref={this.wrapRef}
+          ref={wrapRef}
         >
           <div className="nav">
             {
               /* Left navigation button */
-              this.sessionsLeftNav()
+              sessionsLeftNav()
             }
           </div>
 
           <div
             className={"sessionsWrap"}
-            ref={this.scrollContainerRef}
+            ref={scrollContainerRef}
             style={{ minWidth: `${minWidth}px` }}
           >
             <TabMenu
+              popoverRef={tabsNextPopoverRef.current}
               createTab={createTab}
               activateTab={activateTab}
-              onTabRenamed={this.onTabRenamed}
+              onTabRenamed={onTabRenamed}
               items={items}
               activeItemId={activeItemId}
               isScrollable={isScrollable}
@@ -441,30 +495,30 @@ class SessionTabs extends Component {
               cloneActiveSession={cloneActiveSession}
               navigateToDejavuFamily={navigateToDejavuFamily}
               tabAlignRightMenuIndex={tabAlignRightMenuIndex}
-              ref={this.ulRef}
+              ref={ulRef}
               activeSessionId={activeSessionId}
-              makeTabVisible={this.makeTabVisible}
+              makeTabVisible={makeTabVisible}
               swapSession={swapSession}
               onRunATopUp={onRunATopUp}
               onEditATopUpSearchDate={onEditATopUpSearchDate}
               aTopUpSearchDate={aTopUpSearchDate}
-              isReordering={this.state.isReordering}
-              setReordering={this.setReordering}
+              isReordering={isReordering}
+              setReordering={setReordering}
               dropdownOptions={dropdownOptions}
               contextMenuOptions={contextMenuOptions}
               onDropdownAction={onDropdownAction}
             />
           </div>
 
-          <div className="nav" ref={this.navRef}>
+          <div className="nav" ref={navRef}>
             {
               /* Right navigation button */
-              this.sessionsRightNav()
+              sessionsRightNav()
             }
           </div>
 
           {allowCreate && (
-            <div className="sessionNew" ref={this.newRef}>
+            <div className="sessionNew" ref={newRef}>
               <NewTab
                 createTab={createTab}
                 getShortcutCombination={getShortcutCombination}
@@ -475,28 +529,8 @@ class SessionTabs extends Component {
           )}
         </div>
       </div>
-    );
-  }
+    </div>
+  );
 }
-
-SessionTabs.propTypes = {
-  items: PropTypes.object.isRequired,
-  itemsLength: PropTypes.number.isRequired,
-  activateTab: PropTypes.func.isRequired,
-  createTab: PropTypes.func,
-  activeItemId: PropTypes.number.isRequired,
-  getShortcutCombination: PropTypes.func.isRequired,
-  removeActiveSession: PropTypes.func.isRequired,
-  cloneActiveSession: PropTypes.func.isRequired,
-  allowCreate: PropTypes.bool.isRequired,
-  sessionsCount: PropTypes.number,
-  changeDefaultSessionTemplate: PropTypes.func,
-  navigateToDejavuFamily: PropTypes.func.isRequired,
-  activeSessionId: PropTypes.number.isRequired,
-  swapSession: PropTypes.func.isRequired,
-  onRunATopUp: PropTypes.func,
-  onEditATopUpSearchDate: PropTypes.func,
-  aTopUpSearchDate: PropTypes.string,
-};
 
 export default SessionTabs;

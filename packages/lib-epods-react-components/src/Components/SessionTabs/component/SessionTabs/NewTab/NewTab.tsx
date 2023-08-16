@@ -38,7 +38,7 @@ const NewTabRender = (props: any) => {
 }
 
 @observer
-class NewTab extends Component {
+class NewTab extends Component<any> {
   handleCreateSession = (template) => {
     const { createTab, allowCreate } = this.props;
     if (allowCreate) {

@@ -171,6 +171,7 @@ class TabMenuButton extends Component {
       dropdownOptions,
       contextMenuOptions,
       onDropdownAction,
+      popoverRef,
     } = this.props;
     const { open } = this.state;
     return (
@@ -201,6 +202,7 @@ class TabMenuButton extends Component {
                 ignoreBoundary={true}
                 onItemSelect={(item: any) => onDropdownAction(item, id)}
                 items={dropdownOptions}
+                popoverMountNode={popoverRef}
               />
             </div>
           )}

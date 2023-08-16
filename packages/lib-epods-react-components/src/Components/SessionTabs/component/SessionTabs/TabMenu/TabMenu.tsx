@@ -15,7 +15,7 @@ const MOUSE_MOVE_IN_PROGRESS = 2;
 const testId = 'session-tabs';
 
 @observer
-class TabMenu extends Component {
+class TabMenu extends Component<any> {
   onCreateSession = () => {
     this.props.createTab();
   };
@@ -119,6 +119,7 @@ class TabMenu extends Component {
       onDropdownAction,
       allowEdit,
       allowDnd,
+      popoverRef,
     } = this.props;
 
     return (
@@ -191,6 +192,7 @@ class TabMenu extends Component {
                           contextMenuOptions={contextMenuOptions}
                           onDropdownAction={onDropdownAction}
                           allowEdit={allowEdit}
+                          popoverRef={popoverRef}
                         />
                       )}
                     </Draggable>
@@ -212,7 +214,26 @@ class TabMenu extends Component {
   }
 }
 
-const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, alignDropdownToRight, sessionsCount, removeActiveSession, cloneActiveSession, navigateToDejavuFamily, activeSessionId, isReordering, dropdownOptions, contextMenuOptions, onDropdownAction, activateTab, onTabRenamed, allowEdit }) => {
+const TabMenuRenderer = ({
+  provided,
+  snapshot,
+  item,
+  isActive,
+  isDisabled,
+  alignDropdownToRight,
+  sessionsCount,
+  removeActiveSession,
+  cloneActiveSession,
+  navigateToDejavuFamily,
+  activeSessionId,
+  isReordering,
+  dropdownOptions,
+  contextMenuOptions,
+  onDropdownAction,
+  activateTab,
+  onTabRenamed,
+  allowEdit,
+  popoverRef }) => {
   const [css] = useStyletron();
   const [tabEditing, setTabEditing] = useState(false);
   return (
@@ -244,7 +265,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
             border: '1px solid var(--epods--color-blue-700)',
           }
           : provided.draggableProps.style
-        }
+      }
       data-testid={`${testId}-list-item`}
       tabIndex={item.disabled ? -1 : 0}
       onKeyPress={e => {
@@ -258,6 +279,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
       }}
     >
       <TabMenuButton
+        popoverRef={popoverRef}
         id={item.id}
         name={item.name}
         template={item.template}
@@ -290,6 +312,7 @@ const TabMenuRenderer = ({ provided, snapshot, item, isActive, isDisabled, align
 }
 
 TabMenu.propTypes = {
+  popoverRef: PropTypes.any,
   items: PropTypes.object.isRequired,
   activateTab: PropTypes.func.isRequired,
   activeItemId: PropTypes.number.isRequired,
@@ -312,4 +335,4 @@ TabMenu.propTypes = {
   setReordering: PropTypes.func.isRequired,
 };
 
-export default React.forwardRef((props, ref) => <TabMenu listRef={ref} {...props} />);
+export default React.forwardRef((props: any, ref) => <TabMenu listRef={ref} {...props} />);

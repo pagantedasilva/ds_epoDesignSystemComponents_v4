@@ -88,6 +88,10 @@ export interface ISharedOwnProps {
 		| 'left'
 		| 'leftTop';
 	/**
+	 * Alternative mount node
+	 */
+	popoverMountNode?: any;
+	/**
 	 * Renders the list items should be checkboxes
 	 */
 	multiselect?: boolean;
