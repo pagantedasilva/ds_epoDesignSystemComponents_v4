@@ -37,7 +37,7 @@ class SessionTabs extends Component<any, any> {
   newRef: React.RefObject<any>;
   navRef: React.RefObject<any>;
   isSupportsPassiveEventHandler: boolean;
-  intervalObj: NodeJS.Timeout;
+  intervalObj: number;
 
   /**
    * Creates an instance of SessionTabs.
