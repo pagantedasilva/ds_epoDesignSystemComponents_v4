@@ -28,6 +28,7 @@ export const PlaygroundLite = args => {
 				disabled={disabled}
 				isDarkTheme={isDarkTheme}
 				editorConfiguration={{
+					toolbar: { shouldNotGroupWhenFull: false },
 					standardClauses: {
 						standardClausesData: dataSC,
 						dialogWrapperRef: spanRef,
