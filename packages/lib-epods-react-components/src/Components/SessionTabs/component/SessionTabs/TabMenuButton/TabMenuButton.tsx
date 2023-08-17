@@ -1,9 +1,7 @@
-// @ts-nocheck
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import { observer } from 'mobx-react';
 import SessionTab from '../SessionTab/SessionTab';
-import styles from './TabMenuButton.scss';
+import './TabMenuButton.scss';
 import { Input, DropdownButton, List } from '../../../../../Components';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../../Components/Contextmenu-next';
 
@@ -23,8 +21,12 @@ const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
 
 @observer
-class TabMenuButton extends Component {
+class TabMenuButton extends Component<any, any> {
   static contextType = EventsStoreContext;
+
+  inputRef: React.RefObject<any>;
+  labelRef: React.RefObject<any>;
+  tabRef: React.RefObject<any>;
 
   constructor(props) {
     super(props);
@@ -121,7 +123,6 @@ class TabMenuButton extends Component {
             clearable={true}
             inputRef={this.inputRef}
             onBlur={this.handleInputBlur}
-            className={styles.input}
             onKeyDown={this.handleInput}
             id={`${testId}-input-${id}`}
             overrides={{
@@ -133,7 +134,7 @@ class TabMenuButton extends Component {
             }}
           />
         ) : (
-          <span ref={this.labelRef} className={styles.label} data-testid={`${testId}-input-label`}>
+          <span ref={this.labelRef} className="label" data-testid={`${testId}-input-label`}>
             {name}
           </span>
         )}
@@ -150,7 +151,7 @@ class TabMenuButton extends Component {
     if (edit && prevState.edit !== edit && this.inputRef?.current) {
       this.inputRef.current.focus({ preventScroll: true });
     } else if (edit && !isActive && this.inputRef?.current) {
-      this.handleInputBlur();
+      this.handleInputBlur(this.inputRef?.current);
     }
     if (this.props.isReordering && open) {
       this.handleClose();
@@ -178,6 +179,7 @@ class TabMenuButton extends Component {
       <SessionTab
         isActive={isActive}
         isDisabled={isDisabled}
+        // @ts-ignore
         onClick={this.handleClick}
         isOpen={open}
         ref={this.tabRef}
@@ -241,24 +243,5 @@ const SessionTabRender = (props) => {
     </>
   );
 }
-
-TabMenuButton.propTypes = {
-  id: PropTypes.number.isRequired,
-  name: PropTypes.string.isRequired,
-  template: PropTypes.object,
-  onRunATopUp: PropTypes.func,
-  onEditATopUpSearchDate: PropTypes.func,
-  aTopUpSearchDate: PropTypes.string,
-  isActive: PropTypes.bool.isRequired,
-  onClick: PropTypes.func.isRequired,
-  editName: PropTypes.func.isRequired,
-  removeActiveSession: PropTypes.func.isRequired,
-  cloneActiveSession: PropTypes.func.isRequired,
-  alignRight: PropTypes.bool.isRequired,
-  sessionsCount: PropTypes.number,
-  navigateToDejavuFamily: PropTypes.func.isRequired,
-  activeSessionId: PropTypes.number.isRequired,
-  isReordering: PropTypes.bool.isRequired,
-};
 
 export default TabMenuButton;

@@ -29,6 +29,7 @@ export function passiveEventHandlerSupport() {
 @observer
 class SessionTabs extends Component<any, any> {
 
+  maxSessionWrapWidth = 800;
   scrollIncrement = 100;
   scrollContainerRef: React.RefObject<any>;
   rootRef: React.RefObject<any>;
@@ -131,6 +132,8 @@ class SessionTabs extends Component<any, any> {
       return;
     }
 
+    this.rootRef.current.querySelector('.sessionsWrap').style.minWidth = '0px';
+
     const ulRef = this.ulRef.current;
     const scrollContainerRef = this.scrollContainerRef.current;
 
@@ -166,11 +169,15 @@ class SessionTabs extends Component<any, any> {
 
       scrollContainerRef.scrollLeft = scrollLeft;
     }
+    const clientWidth = this.clamp(ulWidth, 0, scrollContainerWidth);
+    if (leftNav === NAVIGATION_HIDDEN) {
+      this.rootRef.current.querySelector('.sessionsWrap').style.minWidth = `${clientWidth}px`;
+    }
     this.setState({
       leftNav: leftNav,
       rightNav: rightNav,
       scrollLeft: scrollLeft,
-      clientWidth: this.clamp(ulWidth, 0, scrollContainerWidth),
+      clientWidth: clientWidth,
     });
     this.changeTabAlignRightMenuIndex();
   };
@@ -342,8 +349,7 @@ class SessionTabs extends Component<any, any> {
   render() {
     const isScrollable = this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
     const { clientWidth } = this.state;
-    const minWidth = 0 // clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
-
+    const minWidth = this.clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
     return (
       <SessionTabsRender
         isScrollable={isScrollable}
@@ -411,7 +417,7 @@ const SessionTabsRender = (props) => {
 
   const tabsNextPopoverRef = useRef(null);
 
-  const { width, height, ref } = useResizeDetector<HTMLDivElement>({ refreshMode: 'debounce', refreshRate: 500, skipOnMount: false });
+  const { width, height, ref } = useResizeDetector<HTMLDivElement>({ refreshMode: 'debounce', refreshRate: 100, skipOnMount: false });
 
   const sessionsLeftNav = () => {
     return sessionsNav('left');
@@ -461,8 +467,8 @@ const SessionTabsRender = (props) => {
 
   return (
     <div ref={ref}>
+      <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
       <div className={`root sessionTabsRoot`} ref={rootRef}>
-        <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
         <div
           className={`wrap ${isReordering ? "reordering" : ""}`}
           ref={wrapRef}

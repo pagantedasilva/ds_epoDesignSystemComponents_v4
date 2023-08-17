@@ -1,14 +1,20 @@
-// @ts-nocheck
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { observer } from 'mobx-react';
+import React from 'react';
 import { Link } from '../../../../Link';
 import { useStyletron } from '../../../../../Themes';
 
 const linkTestId = 'add-new-session';
 
-const NewTabRender = (props: any) => {
+const NewTab = (props: any) => {
+  
   const [css] = useStyletron();
+
+  const handleCreateSession = (template = null) => {
+    const { createTab, allowCreate } = props;
+    if (allowCreate) {
+      createTab(template);
+    }
+  };
+
   return (
     <div
       className={css({
@@ -21,51 +27,21 @@ const NewTabRender = (props: any) => {
       data-testid={`${linkTestId}-link-container`}
     >
       <Link
-        title={props.titleCreate}
+        title="Add new session"
         data-testid={`${linkTestId}-link`}
+        // @ts-ignore
         tabindex="0"
         role="button"
         onKeyPress={e => {
           if (e.key === "Enter") {
-            props.handleCreateSession();
+            handleCreateSession();
           }
         }}
       >
-        <span onClick={() => { props.handleCreateSession() }}>+ New session</span>
+        <span onClick={() => { handleCreateSession() }}>+ New session</span>
       </Link>
     </div>
   );
 }
-
-@observer
-class NewTab extends Component<any> {
-  handleCreateSession = (template) => {
-    const { createTab, allowCreate } = this.props;
-    if (allowCreate) {
-      createTab(template);
-    }
-  };
-
-  handleChangeDefaultSessionType = (template) => {
-    this.props.changeDefaultSessionTemplate(template.id).then(() => {
-      this.handleCreateSession(template);
-    });
-  };
-
-  render() {
-    const titleCreate = "Add new session";
-    const totalLength = 0; //templates.user.length + templates.system.length;
-    return (
-      <NewTabRender totalLength={totalLength} titleCreate={titleCreate} handleCreateSession={this.handleCreateSession} />
-    );
-  }
-}
-
-NewTab.propTypes = {
-  createTab: PropTypes.func,
-  changeDefaultSessionTemplate: PropTypes.func,
-  getShortcutCombination: PropTypes.func,
-  allowCreate: PropTypes.bool,
-};
 
 export default NewTab;

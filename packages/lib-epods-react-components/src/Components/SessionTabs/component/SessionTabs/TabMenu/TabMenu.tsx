@@ -1,5 +1,3 @@
-// @ts-nocheck
-import PropTypes from 'prop-types';
 import React, { Component, useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
@@ -141,14 +139,12 @@ class TabMenu extends Component<any> {
             <div
               ref={provided.innerRef}
               {...provided.droppableProps}
-              // css={dropBoxCss}
               style={{
                 display: "inline-block"
               }}
               data-testid={`${testId}-dropbox`}
             >
               <ul
-                // css={menuCss}
                 style={{
                   position: "relative",
                   display: "inline-block",
@@ -162,9 +158,6 @@ class TabMenu extends Component<any> {
                 ref={listRef}
                 data-name="sessions"
                 data-testid={`${testId}-list`}
-              // style={
-              //   snapshot.isDraggingOver ? { backgroundColor: 'var(--epods--color-blue-100)' } : {}
-              // }
               >
                 {items?.map((item, index) => {
                   const isActive = item.id === activeItemId;
@@ -243,7 +236,6 @@ const TabMenuRenderer = ({
       disabled={item.disabled}
       className={css({
         color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
-        display: "-ms-inline-flexbox",
         display: "inline-flex",
         listStyle: "type: none",
         marginLeft: "0",
@@ -310,29 +302,5 @@ const TabMenuRenderer = ({
     </li>
   );
 }
-
-TabMenu.propTypes = {
-  popoverRef: PropTypes.any,
-  items: PropTypes.object.isRequired,
-  activateTab: PropTypes.func.isRequired,
-  activeItemId: PropTypes.number.isRequired,
-  createTab: PropTypes.func,
-  removeActiveSession: PropTypes.func.isRequired,
-  cloneActiveSession: PropTypes.func.isRequired,
-  isScrollable: PropTypes.bool.isRequired,
-  sessionsCount: PropTypes.number,
-  navigateToDejavuFamily: PropTypes.func.isRequired,
-  tabRightMenuIndex: PropTypes.number,
-  listRef: PropTypes.any.isRequired,
-  activeSessionId: PropTypes.number.isRequired,
-  onTabRenamed: PropTypes.func.isRequired,
-  makeTabVisible: PropTypes.func.isRequired,
-  swapSession: PropTypes.func.isRequired,
-  onRunATopUp: PropTypes.func,
-  onEditATopUpSearchDate: PropTypes.func,
-  aTopUpSearchDate: PropTypes.string,
-  isReordering: PropTypes.bool.isRequired,
-  setReordering: PropTypes.func.isRequired,
-};
 
 export default React.forwardRef((props: any, ref) => <TabMenu listRef={ref} {...props} />);

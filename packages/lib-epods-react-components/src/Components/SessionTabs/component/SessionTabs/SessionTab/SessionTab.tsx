@@ -1,9 +1,9 @@
-// @ts-nocheck
 import React, { useEffect, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 
 interface SessionTabProps {
   isActive: boolean;
+  isDisabled: boolean;
   isOpen: boolean;
   onClick: () => void;
   children: JSX.Element | JSX.Element[];
@@ -11,7 +11,7 @@ interface SessionTabProps {
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
-const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref) => {
+const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
   const [css] = useStyletron();
   const { isActive, isDisabled, onClick, edit } = props;
   const [data, setData] = useState({
