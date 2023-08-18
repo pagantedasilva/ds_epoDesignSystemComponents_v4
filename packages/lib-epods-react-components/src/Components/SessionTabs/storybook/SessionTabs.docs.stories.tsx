@@ -91,7 +91,6 @@ export const PlaygroundLite = (args: any) => {
 	return (
 		<div className="p-m">
 			<SessionTabs
-				// ref={this.setSessionTabsRef}
 				activateTab={setSelectedTab}
 				items={tabs}
 				createTab={handleCreateTab}

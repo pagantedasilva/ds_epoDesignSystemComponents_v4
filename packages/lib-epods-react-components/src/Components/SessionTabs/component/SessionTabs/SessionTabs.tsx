@@ -1,11 +1,10 @@
 import React, { Component, useEffect, useRef } from 'react';
-import classes from './SessionTabs.scss';
-import './SessionTabs.scss';
 import { observer } from 'mobx-react';
 import { Icon } from '../../../../Components';
 import TabMenu from './TabMenu/TabMenu';
 import NewTab from './NewTab/NewTab';
 import { useResizeDetector } from 'react-resize-detector';
+import { useStyletron } from '../../../../Themes';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
@@ -132,7 +131,7 @@ class SessionTabs extends Component<any, any> {
       return;
     }
 
-    this.rootRef.current.querySelector('.sessionsWrap').style.minWidth = '0px';
+    this.rootRef.current.querySelector('#sessionsWrap').style.minWidth = '0px';
 
     const ulRef = this.ulRef.current;
     const scrollContainerRef = this.scrollContainerRef.current;
@@ -171,7 +170,7 @@ class SessionTabs extends Component<any, any> {
     }
     const clientWidth = this.clamp(ulWidth, 0, scrollContainerWidth);
     if (leftNav === NAVIGATION_HIDDEN) {
-      this.rootRef.current.querySelector('.sessionsWrap').style.minWidth = `${clientWidth}px`;
+      this.rootRef.current.querySelector('#sessionsWrap').style.minWidth = `${clientWidth}px`;
     }
     this.setState({
       leftNav: leftNav,
@@ -413,6 +412,8 @@ const SessionTabsRender = (props) => {
     minWidth
   } = props;
 
+  const [css] = useStyletron();
+
   const { tabAlignRightMenuIndex, isReordering } = state;
 
   const tabsNextPopoverRef = useRef(null);
@@ -439,19 +440,47 @@ const SessionTabsRender = (props) => {
     let retval = null;
     if (state[type] !== NAVIGATION_HIDDEN) {
       const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + "disabled" : '';
-      const cls = `${classes[type]}${disabledCls}`;
       retval = (
         <span
-          className={cls}
+          className={css({
+            flex: "0 0 1.5em",
+            minWidth: "0",
+            minHeight: "0",
+            textAlign: "center",
+            cursor: "pointer",
+            lineHeight: "1.93",
+            verticalAlign: "middle",
+            position: "relative",
+            top: "1rem",
+            padding: "0.25rem",
+            display: "inline-block",
+            height: "100%",
+            zIndex: "1",
+            margin: type === "leftNav" ? "-1rem 0 0 0.5rem" : "-1rem 0.5rem 0 0",
+            borderRight: type === "leftNav" ? "1px solid var(--epods--color-border-light)" : undefined,
+            paddingRight: type === "leftNav" ? "5px" : undefined,
+            borderLeft: type === "rightNav" ? "1px solid var(--epods--color-border-light)" : undefined,
+            paddingLeft: type === "rightNav" ? "5px" : undefined,
+            color: state[type] === NAVIGATION_INACTIVE ? "#bbb" : undefined,
+            textShadow: state[type] === NAVIGATION_INACTIVE ? "1px 1px 0 #fff" : undefined,
+            ":hover": state[type] === NAVIGATION_INACTIVE ? {
+              backgroundImage: "inherit",
+              color: "#ccc",
+              cursor: "default",
+            } : {}
+          })}
           title={title}
           onMouseDown={startHandler}
           onMouseUp={stopHandler}
           data-dir={direction}
-        // ref={type}
         >
           <Icon
             icon={`keyboard_arrow_${direction}`}
-            style={{ verticalAlign: 'text-top', fontSize: '24px' }}
+            className={css({
+              position: "relative",
+              lineHeight: "normal",
+              marginTop: "8px",
+            })}
           />
         </span>
       );
@@ -468,12 +497,34 @@ const SessionTabsRender = (props) => {
   return (
     <div ref={ref}>
       <span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
-      <div className={`root sessionTabsRoot`} ref={rootRef}>
+      <div className={css({
+        display: "flex",
+        flex: "1 1 auto",
+        minWidth: "0",
+        minHeight: "0",
+        pointerEvents: "none",
+        height: "38px",
+      })} ref={rootRef}>
         <div
-          className={`wrap ${isReordering ? "reordering" : ""}`}
+          className={css({
+            display: "flex",
+            maxWidth: "100%",
+            border: isReordering ? "1px solid var(--epods--color-blue-700)" : "1px solid var(--epods--color-border-light)",
+          })}
           ref={wrapRef}
         >
-          <div className="nav">
+          <div className={css({
+            flex: "0 0 auto",
+            margin: "0",
+            padding: "0",
+            pointerEvents: "all",
+            backgroundColor: "var(--epods--color-white)",
+            zIndex: "1",
+            userSelect: "none",
+            ":hover": {
+              backgroundColor: "var(--epods--color-grey-100)"
+            }
+          })}>
             {
               /* Left navigation button */
               sessionsLeftNav()
@@ -481,7 +532,14 @@ const SessionTabsRender = (props) => {
           </div>
 
           <div
-            className={"sessionsWrap"}
+            id='sessionsWrap'
+            className={css({
+              flex: "0 1 auto",
+              border: "0",
+              overflow: "hidden",
+              minHeight: "0",
+              height: "90vh",
+            })}
             ref={scrollContainerRef}
             style={{ minWidth: `${minWidth}px` }}
           >
@@ -516,7 +574,18 @@ const SessionTabsRender = (props) => {
             />
           </div>
 
-          <div className="nav" ref={navRef}>
+          <div className={css({
+            flex: "0 0 auto",
+            margin: "0",
+            padding: "0",
+            pointerEvents: "all",
+            backgroundColor: "var(--epods--color-white)",
+            zIndex: "1",
+            userSelect: "none",
+            ":hover": {
+              backgroundColor: "var(--epods--color-grey-100)"
+            }
+          })} ref={navRef}>
             {
               /* Right navigation button */
               sessionsRightNav()
@@ -524,7 +593,16 @@ const SessionTabsRender = (props) => {
           </div>
 
           {allowCreate && (
-            <div className="sessionNew" ref={newRef}>
+            <div
+              className={css({
+                flex: "0 0 auto",
+                padding: "0",
+                pointerEvents: "all",
+                backgroundColor: "var(--epods--color-bg)",
+                borderLeft: "1px solid var(--epods--color-border-light)"
+              })}
+              ref={newRef}
+            >
               <NewTab
                 createTab={createTab}
                 getShortcutCombination={getShortcutCombination}
