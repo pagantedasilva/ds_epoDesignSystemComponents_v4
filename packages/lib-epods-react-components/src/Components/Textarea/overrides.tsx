@@ -74,7 +74,7 @@ export const overrides = (props: any, disabled: any) => {
 				'data-epo': `epo-textarea-${meta.version}`,
 				part: `epo-textarea-${meta.version}`,
 				key: props.key,
-				tabIndex: props.tabIndex || 0,
+				tabIndex: -1,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
