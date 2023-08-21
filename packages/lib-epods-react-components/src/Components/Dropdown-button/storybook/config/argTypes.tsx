@@ -84,6 +84,36 @@ export const argTypes = {
         },
         defaultValue: false
     },
+    showArrow: {
+        description: 'Renders the popover arrow',
+        table: {
+            category: 'Control',
+            type: {
+                summary: 'Boolean',
+                //detail: 'something really really long',
+            },
+            defaultValue: {
+                summary: false,
+                //detail: 'Something'
+            }
+        },
+        defaultValue: false
+    },
+    isLoading: {
+        description: 'Renders the button in loading mode',
+        table: {
+            category: 'Control',
+            type: {
+                summary: 'Boolean',
+                //detail: 'something really really long',
+            },
+            defaultValue: {
+                summary: false,
+                //detail: 'Something'
+            }
+        },
+        defaultValue: false
+    },
     popoverPlacement: {
         description: 'Defines the placement that the list of options is anchored',
         table: {

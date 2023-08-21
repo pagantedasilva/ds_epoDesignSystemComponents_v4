@@ -136,6 +136,14 @@ export interface ISharedOwnProps {
 	 */
 	isCustomSizeList?: boolean;
 	/**
+	 * Sets isLoading state
+	 */
+	isLoading?: boolean;
+	/**
+	 * shows the popover arrow
+	 */
+	showArrow?: boolean;
+	/**
 	 * Allows to override popover
 	 */
 	popoverOverrides?: PopoverOverrides;

@@ -31,10 +31,8 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
 				const _ellipsis = ellipsis ? {
-					overflow: 'hidden',
-					whiteSpace: 'nowrap',
-					textOverflow: 'ellipsis',
-					display: 'inline-block !important'
+					display: 'inline-flex !important',
+					justifyContent: 'start'
 				} : {}
 				return {
 					...buttonBaseStyle(props),

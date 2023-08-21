@@ -4,10 +4,10 @@ import { useVoiceCommand } from '../hooks/useVoiceCommand.ts';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 import { VoiceCommandsProvider } from '../VoiceCommandsProvider.tsx';
 import { ButtonGroup } from '../../../Components/Button-group';
-import { Widget } from './KeyboardShortcuts.stories';
+import { Widget } from './KeyboardShortcuts.drupal.stories';
 
 export default {
-	title: 'Experimental/VoicePrototype',
+	title: 'Experimental/KeyboardShortcuts/VoicePrototype',
 	argTypes: {},
 	parameters: {
 		layout: 'fullscreen',
@@ -315,9 +315,9 @@ export const TaskManagerExample = () => {
 					gridAutoFlow: 'column',
 				}}
 			>
-				<Widget id={1} title="Employees">
+				<Widget id={1} title='Employees'>
 					<ul
-						role="list"
+						role='list'
 						style={{
 							margin: 0,
 							padding: 0,
@@ -362,9 +362,9 @@ export const TaskManagerExample = () => {
 						))}
 					</ul>
 				</Widget>
-				<Widget id={2} title="Tasks">
+				<Widget id={2} title='Tasks'>
 					<ul
-						role="list"
+						role='list'
 						style={{
 							margin: 0,
 							padding: 0,
@@ -403,7 +403,7 @@ export const TaskManagerExample = () => {
 				</Widget>
 				<Widget
 					id={3}
-					title="Selection"
+					title='Selection'
 					style={{
 						gridRow: '1 / -1',
 					}}
@@ -417,7 +417,7 @@ export const TaskManagerExample = () => {
 									'No Tasks'
 								) : (
 									<ul
-										role="list"
+										role='list'
 										style={{
 											margin: 0,
 											padding: 0,
@@ -470,7 +470,7 @@ export const TaskManagerExample = () => {
 									'No Tasks'
 								) : (
 									<ul
-										role="list"
+										role='list'
 										style={{
 											margin: 0,
 											padding: 0,

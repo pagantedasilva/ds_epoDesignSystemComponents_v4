@@ -79,12 +79,17 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
-			...(isToday
-				? borderColor('var(--epods--color-border-active) !important')
-				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
-					? borderColor('transparent')
-					: borderColor('var(--epods--color-bg-primary)')),
 			...bgColor,
+		},
+		
+		':focus': {
+			':after': {
+				...(isToday
+					? borderColor('var(--epods--color-border-active) !important')
+					: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
+						? borderColor('transparent')
+						: borderColor('var(--epods--color-bg-primary)')),
+			},
 		},
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',

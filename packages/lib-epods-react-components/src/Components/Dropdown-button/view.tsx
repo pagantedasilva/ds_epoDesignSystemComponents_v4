@@ -38,6 +38,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		isCustomSizeList = false,
 		type = "button",
 		popoverOverrides,
+		showArrow = false,
 		...rest
 	} = props;
 
@@ -123,6 +124,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				placement={popoverPlacement}
 				mountNode={spanRef.current}
 				ignoreBoundary={ignoreBoundary}
+				showArrow={showArrow}
 				isOpen={isOpen}
 				onClick={event => {
 					setOpen(!isOpen)
