@@ -140,6 +140,10 @@ export interface ISharedOwnProps {
 	 */
 	isLoading?: boolean;
 	/**
+	 * shows the popover arrow
+	 */
+	showArrow?: boolean;
+	/**
 	 * Allows to override popover
 	 */
 	popoverOverrides?: PopoverOverrides;
