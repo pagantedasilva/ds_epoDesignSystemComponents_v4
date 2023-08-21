@@ -82,7 +82,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 			...bgColor,
 		},
 		
-		":focus": {
+		':focus': {
 			':after': {
 				...(isToday
 					? borderColor('var(--epods--color-border-active) !important')
