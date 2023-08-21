@@ -36,6 +36,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		isLoading,
 		size = 'default',
 		exampleItems = 'iconItems',
+		showArrow,
 		...args
 	} = props;
 	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
@@ -125,7 +126,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 
 			<DropdownButton
 				/* {...args} */
-				showArrow={false}
+				showArrow={showArrow}
 				icon={icon}
 				size={size}
 				isLoading={isLoading}
