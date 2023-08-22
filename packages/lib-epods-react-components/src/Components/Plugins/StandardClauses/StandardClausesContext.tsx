@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
+import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { DialogFooter } from '../../Dialog';
 import { Input } from '../../Input';
 import { StatefulPanel } from '../../Panel';
 import { Radio } from '../../Radio';
 import { RadioGroup } from '../../Radio-group';
-import { Tooltip } from '../../Tooltip';
 import { StandardClauseItems, StandardClausesContentProps } from './types';
-import { useStyletron } from '../../../Themes';
+import { Textarea } from '../../Textarea';
+import { InputOverrides } from 'baseui/input';
 
 export const StandardClausesContent = ({
 	handleClose,
 	handleSave,
 	standardCausesData,
 }: StandardClausesContentProps) => {
-	const [value, setValue] = useState(undefined);
+	const [value, setValue] = useState('');
 
 	const [searchText, setSearchText] = useState<string>('');
 	const [selected, setSelected] = useState<StandardClauseItems>();
@@ -23,7 +24,7 @@ export const StandardClausesContent = ({
 	const [css] = useStyletron();
 
 	const handleSaveText = () => {
-		handleSave(selected!.description);
+		handleSave(selected?.description || '');
 	};
 
 	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
@@ -58,6 +59,7 @@ export const StandardClausesContent = ({
 				<div className="pb-m">
 					<Input
 						id="standard-clause-search-input"
+						aria-label="Search standard clauses"
 						placeholder={'Search standard clauses'}
 						onChange={handleChangeSearchInput}
 						tabIndex={0}
@@ -72,12 +74,11 @@ export const StandardClausesContent = ({
 							overflow: 'auto',
 						})
 					}
-					id="accardionId"
 					data-testid="epods-sc-accordion"
 				>
 					{standardClauses.map((item, index) => {
 						return (
-							<div key={index}>
+							<div key={item.name}>
 								<StatefulPanel
 									hideSeparator
 									hideBorderRight
@@ -87,56 +88,39 @@ export const StandardClausesContent = ({
 									hideHorizontalSpacing
 									title={item.name}
 								>
-									<RadioGroup name="radio-g" value={value} onChange={e => radioHandler(e, index)}>
-										{item.clauses.map((row, innerIndex) => {
-											return (
-												<Radio
-													className="py-xs ml-xs"
-													overrides={{
-														Root: {
-															style: {
-																alignItems: 'flex-start',
-																display: 'flex',
-															},
-														},
-														Label: {
-															style: {
-																whiteSpace: 'normal',
-															},
-														},
-														RadioMarkOuter: {
-															style: {
-																marginTop: '3px',
-															},
-														},
-													}}
-													key={row.id}
-													value={row.id}
-												>
-													{row.title}
-												</Radio>
-											);
+									<RadioGroup
+										name="radio-g"
+										value={value}
+										onChange={e => radioHandler(e, index)}
+										className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
+										items={item.clauses.map(row => {
+											return {
+												id: row.id,
+												value: row.id,
+												label: row.title,
+												className: 'pt-xs pb-xs',
+											};
 										})}
-									</RadioGroup>
+									/>
 								</StatefulPanel>
 							</div>
 						);
 					})}
 				</div>
-				<div
-					style={{
-						border: '1px solid var(--epods--color-bluegrey-500)',
-						borderRadius: '4px',
-						color: 'var(--epods--color-text-secondary)',
-						padding: '5px 10px',
-						overflowY: 'auto',
-						minHeight: '60px',
-						flexGrow: 1,
-						fontFamily: 'var(--epods--font-secondary)',
-					}}
-				>
-					{selected?.description}
-				</div>
+				<Textarea
+					readOnly
+					value={selected?.description}
+					aria-label="Selected standard clause"
+					overrides={
+						{
+							Root: {
+								style: {
+									flexGrow: 1,
+								},
+							},
+						} as InputOverrides
+					}
+				/>
 				<DialogFooter id="standard-clause-dialog">
 					<div>
 						<Button className="mr-s" onClick={handleClose} theme="secondary">

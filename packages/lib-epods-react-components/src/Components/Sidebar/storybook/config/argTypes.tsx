@@ -38,6 +38,10 @@ export const argTypes = {
         description: 'Shows the sidebar as an overlay',
         table: { category: 'Theme and layout' }, defaultValue: false
     },
+    expandAsOverlay: {
+        description: 'Shows the sidebar as an overlay',
+        table: { category: 'Theme and layout' }, defaultValue: false
+    },
     size: {
         description: 'Defines the size of the component based on a list of presets',
         table: { category: 'Theme and layout' },

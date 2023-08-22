@@ -5,7 +5,7 @@ import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
-import standardClauses from '../../assets/icons/standardClauses.svg';
+import standardClauses from '../../assets/icons/standard_clauses.svg';
 import OpenStandardClauses from './openstandardclauses';
 
 export default class StandardClausesUI extends Plugin {
