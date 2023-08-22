@@ -46,7 +46,7 @@ export const EPOEditor = ({
 	useEffect(() => {
 		const contentWindow: any = iframe?.current?.contentWindow;
 		if (contentWindow?.document.getElementById(EDITOR_ID)) {
-			contentWindow.themeChange(isDarkTheme, iframe.current);
+			contentWindow && contentWindow.themeChange && contentWindow.themeChange(isDarkTheme, iframe.current);
 		}
 	}, [iframe?.current?.contentWindow, isDarkTheme]);
 

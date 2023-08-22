@@ -202,6 +202,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
+	expandAsOverlay = false,
 	onChange,
 	size = 'default',
 	...rest
@@ -209,8 +210,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
-	const [isHoverActive, setIsHoverActive] = React.useState(asOverlay);
+	const [isHoverActive, setIsHoverActive] = React.useState(!defaultIsCollapsed);
 	const [isContentPushed, setIsContentPushed] = React.useState(!asOverlay);
+	const [isContentPushedAsOverlay, setIsContentPushedAsOverlay] = React.useState(false);
 	const collapseButton = React.useRef<any>();
 
 	if (!children && !bottomGroup) {
@@ -230,7 +232,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		 * have overlay active. Content is pushed by default
 		 */
 		if (asOverlay) {
-			setIsContentPushed(!isContentPushed);
+			if (expandAsOverlay === false) {
+				setIsContentPushed(!isContentPushed);
+			} else {
+				setIsCollapsed(false);
+				setIsHoverActive(true);
+				setIsContentPushedAsOverlay(!isContentPushedAsOverlay);
+			}
 			onChange && onChange({ isCollapsed: isContentPushed, ...event });
 		}
 	};
@@ -244,7 +252,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	};
 
 	const onMouseLeave = (event: any) => {
-		if (!isContentPushed) {
+		if (!isContentPushed && !isContentPushedAsOverlay) {
 			setIsCollapsed(true);
 			setIsHoverActive(false);
 			onChange && onChange({ isCollapsed: true, ...event });
@@ -264,6 +272,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		setIsContentPushed(!asOverlay);
 	}, [asOverlay]);
 
+	
 	/**
 	 * To create space for Pin button
 	 */
@@ -298,7 +307,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
 	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
-	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
+	const iconType = isContentPushed || isContentPushedAsOverlay ? 'collapsed_area' : 'expand_area';
 
 	return (
 		<SidebarContext.Provider

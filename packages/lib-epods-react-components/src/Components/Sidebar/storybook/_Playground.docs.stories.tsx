@@ -22,7 +22,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
+export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed, ...args }: SideBarProps) => {
 	const [css] = useStyletron();
 
 	return (
