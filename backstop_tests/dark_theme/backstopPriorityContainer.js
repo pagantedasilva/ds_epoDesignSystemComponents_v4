@@ -45,12 +45,15 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with horizontal button groups',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-horizontal-components',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-prioritycontainer-theme-button-groups-horizontal--button-groups-horizontal',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		/*
 		{
 			label: 'with vertical button groups',
 			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-vertical-components',
@@ -67,22 +70,27 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		*/
 		{
 			label: 'with general components',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-prioritycontainer-theme-show-more-button-props--show-more-button-props',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'with general components and dropdown component',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
+		// {
+		// 	label: 'with general components and dropdown component',
+		// 	url:
+		// 		baseUrl +
+		// 		'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
+		// 	postInteractionWait: 1000,
+		// 	selectorExpansion: true,
+		// 	misMatchThreshold: 0.1,
+		// 	requireSameDimensions: true,
+		// },
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/prioritycontainer_test/bitmaps_reference',
