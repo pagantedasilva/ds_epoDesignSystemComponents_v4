@@ -28,6 +28,7 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	return (
 		<>
 			<Dialog
+				aria-label="" // We don't want aria-label on the Dialog
 				data-testid="epods-standard-clauses-dialog"
 				isOpen={isOpen}
 				onClose={handleClose}
