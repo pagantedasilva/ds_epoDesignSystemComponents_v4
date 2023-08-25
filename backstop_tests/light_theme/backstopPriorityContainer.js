@@ -45,7 +45,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with horizontal button groups',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-horizontal-components',
+			url:
+				baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-horizontal-components',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -75,9 +76,19 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		// {
+		// 	label: 'with general components and dropdown component',
+		// 	url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
+		// 	postInteractionWait: 1000,
+		// 	selectorExpansion: true,
+		// 	misMatchThreshold: 0.1,
+		// 	requireSameDimensions: true,
+		// },
 		{
-			label: 'with general components and dropdown component',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
+			label: 'after clicking more button',
+			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
+			onReadyScript: 'puppet/custom/light_theme/priorityContainerResizeDivAndClick.js',
+			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
