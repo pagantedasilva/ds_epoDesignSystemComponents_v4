@@ -1,6 +1,5 @@
 /* CKEditor */
-[data-epo='epo-editor'],
-:root ::part(epo-editor) {
+[data-epo*='epo-editor'] {
 	/* Overrides the border radius setting in the theme. */
 	--ck-border-radius: 4px;
 
@@ -177,8 +176,17 @@
 		border-bottom-left-radius: 0;
 		border-left-width: 0;
 	}
-	.ck.ck-button:has(+ .ck-dropdown) {
+
+	.ck.ck-button:has(+ .ck.ck-dropdown) {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
 		margin-right: 0;
+	}
+
+	.ck.ck-button + .ck.ck-dropdown .ck.ck-button {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		border-left-width: 0;
 	}
 
 	.ck.ck-button + .ck.ck-dropdown:has(+ .ck.ck-toolbar__separator) {
@@ -220,6 +228,16 @@
 		opacity: 0;
 	}
 
+	.ck.ck-toolbar__separator + .ck.ck-button {
+		border-left-width: 1px;
+	}
+
+	.ck.ck-toolbar__separator + .ck.ck-dropdown > .ck.ck-button {
+		border-left-width: 1px;
+		border-top-left-radius: 4px;
+		border-bottom-left-radius: 4px;
+	}
+
 	.ck.ck-splitbutton > .ck-splitbutton__arrow:not(:focus) {
 		border-top-width: 1px !important;
 		border-bottom-width: 1px !important;
@@ -255,6 +273,13 @@
 				padding: 0 9px;
 				width: 100%;
 			}
+		}
+	}
+
+	.ck-dropdown__panel_se,
+	.ck-dropdown__panel_sw .ck-dropdown__panel_sw {
+		.ck.ck-button {
+			border: 1px solid;
 		}
 	}
 }
