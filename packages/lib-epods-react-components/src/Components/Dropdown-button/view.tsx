@@ -39,7 +39,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		type = "button",
 		popoverOverrides,
 		showArrow = false,
-		popoverListOverrides,
+		popoverListOverrides = {},
 		...rest
 	} = props;
 
@@ -160,7 +160,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									onItemSelect(item);
 								}
 							}}
-							overrides={popoverListOverrides ? mergeOverrides(customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton }) as any, popoverListOverrides as any) : customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton })}
+							overrides={mergeOverrides(customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton }) as any, popoverListOverrides as any)}
 						/>
 					) : (
 						nestedComponent
