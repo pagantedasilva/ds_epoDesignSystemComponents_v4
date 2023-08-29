@@ -55,10 +55,9 @@ export const StyleTesting = args => {
 				'|',
 				'findAndReplace',
 			],
-			shouldNotGroupWhenFull: false,
-			standardClauses: {
-				standardClausesData: dataSC,
-			},
+		},
+		standardClauses: {
+			standardClausesData: dataSC,
 		},
 		language: 'en-gb',
 		image: {
@@ -78,7 +77,6 @@ export const StyleTesting = args => {
 
 	return (
 		<>
-			<div>----------------------------------Content TOP----------------------------------</div>
 			<div data-epo={`epo-editor`}>
 				<CKEditor
 					editor={Editor}
@@ -100,8 +98,6 @@ export const StyleTesting = args => {
 					}}
 				/>
 			</div>
-
-			<div>----------------------------------Content BOTTOM----------------------------------</div>
 		</>
 	);
 };
