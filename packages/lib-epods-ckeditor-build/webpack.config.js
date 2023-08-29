@@ -95,6 +95,7 @@ module.exports = {
 		new webpack.NormalModuleReplacementPlugin(/todolist\.svg/, path.resolve(__dirname, './src/assets/icons/to-do_list.svg')),
 		new webpack.NormalModuleReplacementPlugin(/underline\.svg/, path.resolve(__dirname, './src/assets/icons/underline.svg')),
 		new webpack.NormalModuleReplacementPlugin(/undo\.svg/, path.resolve(__dirname, './src/assets/icons/undo.svg')),
+		new webpack.NormalModuleReplacementPlugin(/three-vertical-dots\.svg/, path.resolve(__dirname, './src/assets/icons/ellipsis.svg')),
 		/* eslint-enable prettier/prettier */
 	],
 
