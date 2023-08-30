@@ -4,7 +4,7 @@ import { useStyletron } from '../../../../../Themes';
 
 const linkTestId = 'add-new-session';
 
-const NewTab = (props: any) => {
+export const NewTab = (props: any) => {
   
   const [css] = useStyletron();
 
@@ -43,5 +43,3 @@ const NewTab = (props: any) => {
     </div>
   );
 }
-
-export default NewTab;

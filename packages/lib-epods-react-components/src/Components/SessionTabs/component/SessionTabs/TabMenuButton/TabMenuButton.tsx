@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { observer } from 'mobx-react';
-import SessionTab from '../SessionTab/SessionTab';
+import { SessionTab } from '../SessionTab/SessionTab';
 import './TabMenuButton.scss';
 import { Input, DropdownButton, List } from '../../../../../Components';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../../Components/Contextmenu-next';
@@ -21,7 +21,7 @@ const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
 
 @observer
-class TabMenuButton extends Component<any, any> {
+export class TabMenuButton extends Component<any, any> {
   static contextType = EventsStoreContext;
 
   inputRef: React.RefObject<any>;
@@ -232,7 +232,6 @@ const SessionTabRender = (props) => {
         <ContextMenuItem>
           <List
             size={'compact' as any}
-            // styleListContainer={{ width: '250px' }}
             styleListContainer={{ textAlign: "left" }}
             hideFocusRing
             items={props.contextMenuOptions ?? props.dropdownOptions}
@@ -243,5 +242,3 @@ const SessionTabRender = (props) => {
     </>
   );
 }
-
-export default TabMenuButton;

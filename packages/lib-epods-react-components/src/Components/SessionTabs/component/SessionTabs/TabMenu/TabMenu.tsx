@@ -1,8 +1,8 @@
 import React, { Component, useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
-import TabMenuButton from '../TabMenuButton';
 import { useStyletron } from 'styletron-react';
+import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
 
 const NATIVE_MOUSE_EVENT = 0;
 const CUSTOM_MOUSE_EVENT = 1;
@@ -13,7 +13,7 @@ const MOUSE_MOVE_IN_PROGRESS = 2;
 const testId = 'session-tabs';
 
 @observer
-class TabMenu extends Component<any> {
+class _TabMenu extends Component<any> {
   onCreateSession = () => {
     this.props.createTab();
   };
@@ -303,4 +303,4 @@ const TabMenuRenderer = ({
   );
 }
 
-export default React.forwardRef((props: any, ref) => <TabMenu listRef={ref} {...props} />);
+export const TabMenu = React.forwardRef((props: any, ref) => <_TabMenu listRef={ref} {...props} />);

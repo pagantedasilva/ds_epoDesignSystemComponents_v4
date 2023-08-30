@@ -11,7 +11,7 @@ interface SessionTabProps {
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
-const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
+export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
   const [css] = useStyletron();
   const { isActive, isDisabled, onClick, edit } = props;
   const [data, setData] = useState({
@@ -70,5 +70,3 @@ const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref
     </div>
   );
 });
-
-export default SessionTab;

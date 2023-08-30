@@ -1,29 +1,15 @@
 import React, { Component, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react';
 import { Icon } from '../../../../Components';
-import TabMenu from './TabMenu/TabMenu';
-import NewTab from './NewTab/NewTab';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
+import { TabMenu } from './TabMenu/TabMenu';
+import { NewTab } from './NewTab/NewTab';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
-
-export function passiveEventHandlerSupport() {
-  let supported = false;
-  try {
-    const opts = Object.defineProperty({}, 'passive', {
-      get: function () {
-        supported = true;
-      },
-    });
-    window.addEventListener('test', null, opts);
-  } catch (e) { }
-
-  return supported;
-}
 
 @observer
 class SessionTabs extends Component<any, any> {
@@ -36,7 +22,6 @@ class SessionTabs extends Component<any, any> {
   ulRef: React.RefObject<any>;
   newRef: React.RefObject<any>;
   navRef: React.RefObject<any>;
-  isSupportsPassiveEventHandler: boolean;
   intervalObj: any;
 
   /**
@@ -62,7 +47,6 @@ class SessionTabs extends Component<any, any> {
       clientWidth: 0,
       isReordering: false,
     };
-    this.isSupportsPassiveEventHandler = passiveEventHandlerSupport();
   }
 
   /**
@@ -71,8 +55,6 @@ class SessionTabs extends Component<any, any> {
    * @memberOf SessionTabs
    */
   componentDidMount() {
-    const opts = this.isSupportsPassiveEventHandler ? { passive: true, capture: false } : false;
-    // window.addEventListener('resize', this.windowResizeHandler, opts);
     const timeout = setTimeout(() => {
       this.makeActiveTabVisible();
       clearTimeout(timeout);
@@ -91,8 +73,6 @@ class SessionTabs extends Component<any, any> {
   componentWillUnmount() {
     // Double check to clear the interval counter
     this.onNavigationStop();
-    const opts = this.isSupportsPassiveEventHandler ? { passive: true, capture: false } : false;
-    // window.removeEventListener('resize', this.windowResizeHandler, opts);
   }
 
   /**
@@ -437,7 +417,7 @@ const SessionTabsRender = (props) => {
     }
     const startHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStart;
     const stopHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStop;
-    let retval = null;
+    let retval: any = null;
     if (state[type] !== NAVIGATION_HIDDEN) {
       const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + "disabled" : '';
       retval = (
