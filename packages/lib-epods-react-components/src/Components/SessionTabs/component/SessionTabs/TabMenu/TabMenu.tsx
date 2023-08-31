@@ -1,8 +1,10 @@
 import React, { Component, useState } from 'react';
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { observer } from 'mobx-react';
 import { useStyletron } from 'styletron-react';
 import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
+import { DndContext } from '@dnd-kit/core';
+import { SortableContext, useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
 const NATIVE_MOUSE_EVENT = 0;
 const CUSTOM_MOUSE_EVENT = 1;
@@ -49,13 +51,14 @@ class _TabMenu extends Component<any> {
     if (isReordering) {
       setReordering(false);
     }
-    const itemId = parseInt(result.draggableId, 10);
-    if (!result.destination || result.destination.index === result.source.index) {
-      this.makeTabVisible(result.source.index + 1, itemId);
+    const oldIndex = this.props.items.findIndex(item => item.id === result.active.id);
+    const newIndex = this.props.items.findIndex(item => item.id === result.over.id);
+    if (!result.over || newIndex === oldIndex) {
+      this.makeTabVisible(oldIndex + 1, result.active.id);
       return;
     }
-    swapSession(result.source.index, result.destination.index);
-    this.makeTabVisible(result.destination.index + 1, itemId);
+    swapSession(oldIndex, newIndex);
+    this.makeTabVisible(newIndex + 1, result.active.id);
   };
 
   makeTabVisible = (tabIndex, itemId) => {
@@ -121,88 +124,73 @@ class _TabMenu extends Component<any> {
     } = this.props;
 
     return (
-      <DragDropContext
+      <DndContext
         onDragEnd={(result) => {
           this.onDragEnd(result);
           document.removeEventListener('mousemove', this.onMouseMove);
           this.moveAction = MOUSE_MOVE_INACTIVE;
         }}
-        onBeforeCapture={(draggable) => {
+        onDragStart={(draggable) => {
           setReordering(true, () => {
             this.moveAction = MOUSE_MOVE_STARTED;
             document.addEventListener('mousemove', this.onMouseMove);
           });
         }}
       >
-        <Droppable droppableId="session-dropbox-id" direction="horizontal">
-          {(provided, snapshot) => (
-            <div
-              ref={provided.innerRef}
-              {...provided.droppableProps}
+        <SortableContext items={items.map(item => item.id)}>
+          <div
+            style={{
+              display: "inline-block"
+            }}
+            data-testid={`${testId}-dropbox`}
+          >
+            <ul
               style={{
-                display: "inline-block"
+                position: "relative",
+                display: "inline-block",
+                listStyleType: "none",
+                listStylePosition: "outside",
+                margin: "0",
+                padding: "0",
+                whiteSpace: "nowrap",
+                pointerEvents: "all"
               }}
-              data-testid={`${testId}-dropbox`}
+              ref={listRef}
+              data-name="sessions"
+              data-testid={`${testId}-list`}
             >
-              <ul
-                style={{
-                  position: "relative",
-                  display: "inline-block",
-                  listStyleType: "none",
-                  listStylePosition: "outside",
-                  margin: "0",
-                  padding: "0",
-                  whiteSpace: "nowrap",
-                  pointerEvents: "all"
-                }}
-                ref={listRef}
-                data-name="sessions"
-                data-testid={`${testId}-list`}
-              >
-                {items?.map((item, index) => {
-                  const isActive = item.id === activeItemId;
-                  const alignDropdownToRight =
-                    tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
-                  return (
-                    <Draggable key={item.id} draggableId={`${item.id}`} index={index} isDragDisabled={!allowDnd}>
-                      {(provided, snapshot) => (
-                        <TabMenuRenderer
-                          provided={provided}
-                          snapshot={snapshot}
-                          item={item}
-                          isActive={isActive}
-                          isDisabled={item.disabled}
-                          activateTab={activateTab}
-                          onTabRenamed={onTabRenamed}
-                          alignDropdownToRight={alignDropdownToRight}
-                          sessionsCount={sessionsCount}
-                          removeActiveSession={removeActiveSession}
-                          cloneActiveSession={cloneActiveSession}
-                          navigateToDejavuFamily={navigateToDejavuFamily}
-                          activeSessionId={activeSessionId}
-                          isReordering={isReordering}
-                          dropdownOptions={dropdownOptions}
-                          contextMenuOptions={contextMenuOptions}
-                          onDropdownAction={onDropdownAction}
-                          allowEdit={allowEdit}
-                          popoverRef={popoverRef}
-                        />
-                      )}
-                    </Draggable>
-                  );
-                })}
-              </ul>
-              <div
-                style={{
-                  top: "0",
-                  width: "0",
-                  height: "0"
-                }}
-              >{provided.placeholder}</div>
-            </div>
-          )}
-        </Droppable>
-      </DragDropContext>
+              {items?.map((item, index) => {
+                const isActive = item.id === activeItemId;
+                const alignDropdownToRight =
+                  tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
+                return (
+                  <TabMenuRenderer
+                    provided={null}
+                    snapshot={null}
+                    item={item}
+                    isActive={isActive}
+                    isDisabled={item.disabled}
+                    activateTab={activateTab}
+                    onTabRenamed={onTabRenamed}
+                    alignDropdownToRight={alignDropdownToRight}
+                    sessionsCount={sessionsCount}
+                    removeActiveSession={removeActiveSession}
+                    cloneActiveSession={cloneActiveSession}
+                    navigateToDejavuFamily={navigateToDejavuFamily}
+                    activeSessionId={activeSessionId}
+                    isReordering={isReordering}
+                    dropdownOptions={dropdownOptions}
+                    contextMenuOptions={contextMenuOptions}
+                    onDropdownAction={onDropdownAction}
+                    allowEdit={allowEdit}
+                    popoverRef={popoverRef}
+                  />
+                );
+              })}
+            </ul>
+          </div>
+        </SortableContext>
+      </DndContext>
     );
   }
 }
@@ -229,11 +217,24 @@ const TabMenuRenderer = ({
   popoverRef }) => {
   const [css] = useStyletron();
   const [tabEditing, setTabEditing] = useState(false);
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id: item.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
   return (
     <li
       key={item.id}
-      aria-disabled={item.disabled}
-      disabled={item.disabled}
+      // aria-disabled={item.disabled}
+      // disabled={item.disabled}
       className={css({
         color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
         display: "inline-flex",
@@ -247,17 +248,21 @@ const TabMenuRenderer = ({
           outline: "1px solid var(--epods--color-bg-primary) !important"
         }
       })}
-      ref={provided.innerRef}
-      {...provided.draggableProps}
-      {...provided.dragHandleProps}
-      style={
-        snapshot.isDragging
-          ? {
-            ...provided.draggableProps.style,
-            border: '1px solid var(--epods--color-blue-700)',
-          }
-          : provided.draggableProps.style
-      }
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      // ref={provided.innerRef}
+      // {...provided.draggableProps}
+      // {...provided.dragHandleProps}
+      // style={
+      //   snapshot.isDragging
+      //     ? {
+      //       ...provided.draggableProps.style,
+      //       border: '1px solid var(--epods--color-blue-700)',
+      //     }
+      //     : provided.draggableProps.style
+      // }
       data-testid={`${testId}-list-item`}
       tabIndex={item.disabled ? -1 : 0}
       onKeyPress={e => {
