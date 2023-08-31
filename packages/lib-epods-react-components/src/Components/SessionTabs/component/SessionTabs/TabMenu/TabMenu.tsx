@@ -5,6 +5,8 @@ import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSen
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { coordinateGetter } from './KeyboardCoordinates';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
+import { List } from '../../../../List';
 
 const testId = 'session-tabs';
 
@@ -135,6 +137,7 @@ const _TabMenu = (props) => {
                   contextMenuOptions={contextMenuOptions}
                   onDropdownAction={onDropdownAction}
                   allowEdit={allowEdit}
+                  allowDnd={allowDnd}
                   popoverRef={popoverRef}
                 />
               );
@@ -163,6 +166,7 @@ const TabMenuRenderer = ({
   activateTab,
   onTabRenamed,
   allowEdit,
+  allowDnd,
   popoverRef }) => {
   const [css] = useStyletron();
   const [tabEditing, setTabEditing] = useState(false);
@@ -172,7 +176,12 @@ const TabMenuRenderer = ({
     setNodeRef,
     transform,
     transition,
-  } = useSortable({ id: item.id });
+  } = useSortable({ id: item.id, disabled: !allowDnd });
+
+  const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+
+  function onShow() { }
+  function onHide() { }
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -180,80 +189,80 @@ const TabMenuRenderer = ({
   };
 
   return (
-    <li
-      key={item.id}
-      // aria-disabled={item.disabled}
-      // disabled={isDisabled}
-      className={css({
-        color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
-        display: "inline-flex",
-        listStyle: "type: none",
-        marginLeft: "0",
-        textAlign: "center",
-        verticalAlign: "bottom",
-        fontSize: "100%",
-        height: "36px",
-        ":focus": {
-          outline: "1px solid var(--epods--color-bg-primary) !important"
-        }
-      })}
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      {...listeners}
-      // ref={provided.innerRef}
-      // {...provided.draggableProps}
-      // {...provided.dragHandleProps}
-      // style={
-      //   snapshot.isDragging
-      //     ? {
-      //       ...provided.draggableProps.style,
-      //       border: '1px solid var(--epods--color-blue-700)',
-      //     }
-      //     : provided.draggableProps.style
-      // }
-      data-testid={`${testId}-list-item`}
-      tabIndex={isDisabled ? -1 : 0}
-      onKeyPress={e => {
-        if (e.key === "Enter" && !item.disabled) {
-          if (isActive) {
-            setTabEditing(true);
-          } else {
-            activateTab(item.id, item.index)
+    <>
+      <li
+        onContextMenu={(isDisabled || !(contextMenuOptions?.length ?? dropdownOptions?.length)) ? undefined : onContextMenu}
+        key={item.id}
+        className={css({
+          color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
+          display: "inline-flex",
+          listStyle: "type: none",
+          marginLeft: "0",
+          textAlign: "center",
+          verticalAlign: "bottom",
+          fontSize: "100%",
+          height: "36px",
+          ":focus": {
+            outline: "1px solid var(--epods--color-bg-primary) !important"
           }
-        }
-      }}
-    >
-      <TabMenuButton
-        popoverRef={popoverRef}
-        id={item.id}
-        name={item.name}
-        template={item.template}
-        isActive={isActive}
-        isDisabled={isDisabled}
-        isTabEditing={tabEditing}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
+        })}
+        ref={setNodeRef}
+        style={style}
+        {...attributes}
+        {...listeners}
+        data-testid={`${testId}-list-item`}
+        tabIndex={isDisabled ? -1 : 0}
+        onKeyPress={e => {
+          if (e.key === "Enter" && !item.disabled) {
+            if (isActive) {
+              setTabEditing(true);
+            } else {
+              activateTab(item.id, item.index)
+            }
+          }
         }}
-        editName={(name, tabElement) => {
-          setTabEditing(false);
-          item.editName(name)?.finally(() => onTabRenamed(tabElement));
-        }}
-        alignRight={alignDropdownToRight}
-        sessionsCount={sessionsCount}
-        removeActiveSession={removeActiveSession}
-        cloneActiveSession={cloneActiveSession}
-        navigateToDejavuFamily={navigateToDejavuFamily}
-        activeSessionId={activeSessionId}
-        isReordering={isReordering}
-        dropdownOptions={dropdownOptions}
-        contextMenuOptions={contextMenuOptions}
-        onDropdownAction={onDropdownAction}
-        allowEdit={allowEdit}
-      />
-    </li>
+      >
+        <TabMenuButton
+          popoverRef={popoverRef}
+          id={item.id}
+          name={item.name}
+          template={item.template}
+          isActive={isActive}
+          isDisabled={isDisabled}
+          isTabEditing={tabEditing}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
+          }}
+          editName={(name, tabElement) => {
+            setTabEditing(false);
+            item.editName(name)?.finally(() => onTabRenamed(tabElement));
+          }}
+          alignRight={alignDropdownToRight}
+          sessionsCount={sessionsCount}
+          removeActiveSession={removeActiveSession}
+          cloneActiveSession={cloneActiveSession}
+          navigateToDejavuFamily={navigateToDejavuFamily}
+          activeSessionId={activeSessionId}
+          isReordering={isReordering}
+          dropdownOptions={dropdownOptions}
+          onDropdownAction={onDropdownAction}
+          allowEdit={allowEdit}
+        />
+      </li>
+      <ContextMenu {...menuProps} closeOnClick>
+        <ContextMenuItem>
+          <List
+            size={'compact' as any}
+            styleListContainer={{ textAlign: "left" }}
+            hideFocusRing
+            items={contextMenuOptions ?? dropdownOptions}
+            onItemSelect={(item: any) => { onDropdownAction(item, item.id) }}
+          />
+        </ContextMenuItem>
+      </ContextMenu>
+    </>
   );
 }
 

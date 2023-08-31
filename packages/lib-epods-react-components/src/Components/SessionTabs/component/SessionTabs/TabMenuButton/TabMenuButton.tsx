@@ -170,7 +170,6 @@ export class TabMenuButton extends Component<any, any> {
       isActive,
       isDisabled,
       dropdownOptions,
-      contextMenuOptions,
       onDropdownAction,
       popoverRef,
     } = this.props;
@@ -185,60 +184,29 @@ export class TabMenuButton extends Component<any, any> {
         ref={this.tabRef}
         edit={this.state.edit}
       >
-        <SessionTabRender tabId={id} isDisabled={isDisabled} onDropdownAction={onDropdownAction} dropdownOptions={dropdownOptions} contextMenuOptions={contextMenuOptions}>
-          {this._renderInput()}
+        {this._renderInput()}
 
-          {!dropdownOptions?.length ? (
-            <span style={{ width: "14px", display: "block" }} />
-          ) : (
-            <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
-              <DropdownButton
-                tabIndex={isDisabled ? -1 : 0}
-                disabled={isDisabled}
-                icon="more_vert"
-                aria-label="tab options"
-                iconChevron={false}
-                theme="minimal"
-                styleListContainer={{}}
-                size="compact"
-                ignoreBoundary={true}
-                onItemSelect={(item: any) => onDropdownAction(item, id)}
-                items={dropdownOptions}
-                popoverMountNode={popoverRef}
-              />
-            </div>
-          )}
-        </SessionTabRender>
+        {!dropdownOptions?.length ? (
+          <span style={{ width: "14px", display: "block" }} />
+        ) : (
+          <div onClick={(e) => e.stopPropagation()} style={{ textAlign: "left" }}> {/* TODO: check if needed after integrating the context menu */}
+            <DropdownButton
+              tabIndex={isDisabled ? -1 : 0}
+              disabled={isDisabled}
+              icon="more_vert"
+              aria-label="tab options"
+              iconChevron={false}
+              theme="minimal"
+              styleListContainer={{}}
+              size="compact"
+              ignoreBoundary={true}
+              onItemSelect={(item: any) => onDropdownAction(item, id)}
+              items={dropdownOptions}
+              popoverMountNode={popoverRef}
+            />
+          </div>
+        )}
       </SessionTab>
     );
   }
-}
-
-const SessionTabRender = (props) => {
-  const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
-
-  function onShow() { }
-  function onHide() { }
-
-  return (
-    <>
-      <div
-        onContextMenu={(props.isDisabled || !(props.contextMenuOptions?.length ?? props.dropdownOptions?.length)) ? undefined : onContextMenu}
-        style={{ display: "flex", alignItems: "center" }}
-      >
-        {props.children}
-      </div>
-      <ContextMenu {...menuProps} closeOnClick>
-        <ContextMenuItem>
-          <List
-            size={'compact' as any}
-            styleListContainer={{ textAlign: "left" }}
-            hideFocusRing
-            items={props.contextMenuOptions ?? props.dropdownOptions}
-            onItemSelect={(item: any) => { props.onDropdownAction(item, props.tabId) }}
-          />
-        </ContextMenuItem>
-      </ContextMenu>
-    </>
-  );
 }
