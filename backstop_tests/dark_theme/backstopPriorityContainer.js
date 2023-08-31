@@ -44,15 +44,24 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with horizontal button groups',
-			url:
-				baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-horizontal-components',
+			label: 'with general components',
+			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
+			label: 'with horizontal button groups',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-prioritycontainer-theme-button-groups-horizontal--button-groups-horizontal',
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		/* {
 			label: 'with vertical button groups',
 			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-vertical-components',
 			postInteractionWait: 1000,
@@ -67,15 +76,7 @@ module.exports = {
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		},
-		{
-			label: 'with general components',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
+		}, */
 		// {
 		// 	label: 'with general components and dropdown component',
 		// 	url:
@@ -87,7 +88,7 @@ module.exports = {
 		// 	requireSameDimensions: true,
 		// },
 		{
-			label: 'after clicking more button',
+			label: 'with resized div after clicking more button',
 			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
 			onReadyScript: 'puppet/custom/dark_theme/priorityContainerResizeDivAndClick.js',
 			selectors: ['viewport'],

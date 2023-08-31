@@ -10,8 +10,8 @@ module.exports = async page => {
 	await page.waitForSelector('div.resizable');
 	await page.evaluate(function() {
 		let box = document.querySelector('div.resizable');
-		let width = box.offsetWidth;
-		box.style.width = width / 2 + 'px';
+		box.style.width = '275px';
+		box.style.height = '450px';
 	});
 
 	await page.waitForSelector('div[data-testid="epo-dropdownpanel"]');

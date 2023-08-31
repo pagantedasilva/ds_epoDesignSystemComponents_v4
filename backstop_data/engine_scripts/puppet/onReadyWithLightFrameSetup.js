@@ -4,7 +4,14 @@ module.exports = async (page, scenario, vp) => {
 	// add more ready handlers here...
 
 	// Array of scenarios that have issues with hiding elements
-	const componentsToExclude = ['Contextmenu', 'DataTable', 'Dropdownbutton', 'Prioritycontainer', 'Splitbutton'];
+	const componentsToExclude = [
+		'Button',
+		'Contextmenu',
+		'DataTable',
+		'Dropdownbutton',
+		'Prioritycontainer',
+		'Splitbutton',
+	];
 
 	// if the scenario label does not include a componentToExclude, it will hide elements
 	if (!componentsToExclude.includes(scenario.label.split(' ')[0])) {
