@@ -200,7 +200,7 @@ Editor.defaultConfig = {
 			'|',
 			'findAndReplace',
 		],
-		shouldNotGroupWhenFull: true,
+		shouldNotGroupWhenFull: false,
 	},
 	language: 'en-gb',
 	image: {
