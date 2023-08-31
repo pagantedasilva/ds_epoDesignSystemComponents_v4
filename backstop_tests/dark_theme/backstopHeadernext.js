@@ -46,6 +46,7 @@ module.exports = {
 		{
 			label: 'v2 All',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -68,6 +69,7 @@ module.exports = {
 			label: 'v2 All when language switched to deutsch',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
 			clickSelectors: ['button[aria-label="switch language"]', 'button[aria-label="deutsch"]'],
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -77,6 +79,7 @@ module.exports = {
 			label: 'v2 All when clicked on keyboard shortcuts',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
 			clickSelector: ['i.icon-keyboard'],
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -86,6 +89,7 @@ module.exports = {
 			label: 'v2 All when clicked on help then global navigation',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
 			clickSelectors: ['i.icon-help', 'i.icon-apps'],
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -94,6 +98,7 @@ module.exports = {
 		{
 			label: 'v2All without hamburger menu',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=hamburgerMenu:false&viewMode=story',
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -102,6 +107,7 @@ module.exports = {
 		{
 			label: 'v2All without EPOlogo',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=epoLogo:false&viewMode=story',
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -110,6 +116,7 @@ module.exports = {
 		{
 			label: 'v2 KS with custom username',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=username:Jane+Doe&viewMode=story',
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -119,6 +126,7 @@ module.exports = {
 			label: 'v2 KS with hover on luminosity',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=&viewMode=story',
 			hoverSelector: ['i.icon-wb_sunny'],
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -127,6 +135,7 @@ module.exports = {
 		{
 			label: 'v2 disabled default',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-disabled-default&viewMode=story',
+			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
