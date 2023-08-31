@@ -87,7 +87,7 @@ export const coordinateGetter: KeyboardCoordinateGetter = (
             const newNode = newDroppable?.node.current;
             const newRect = newDroppable?.rect.current;
 
-            if (newNode && newRect) {
+            if (newDroppable && newNode && newRect) {
                 if (newDroppable.id === 'placeholder') {
                     return {
                         x: newRect.left + (newRect.width - collisionRect.width) / 2,

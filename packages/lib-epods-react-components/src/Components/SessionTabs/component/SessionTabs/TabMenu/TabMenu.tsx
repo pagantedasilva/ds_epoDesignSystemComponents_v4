@@ -23,8 +23,15 @@ const _TabMenu = (props) => {
     activationConstraint,
   });
 
+  const keyboardCodes = {
+    start: ['Space'],
+    cancel: ['Escape'],
+    end: ['Space'],
+  }
+
   const keyboardSensor = useSensor(KeyboardSensor, {
-    coordinateGetter
+    keyboardCodes,
+    coordinateGetter,
   });
 
   const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
