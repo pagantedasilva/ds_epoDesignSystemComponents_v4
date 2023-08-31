@@ -1,68 +1,51 @@
 import React, { Component, useState } from 'react';
-import { observer } from 'mobx-react';
 import { useStyletron } from 'styletron-react';
 import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
-import { DndContext } from '@dnd-kit/core';
+import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-
-const NATIVE_MOUSE_EVENT = 0;
-const CUSTOM_MOUSE_EVENT = 1;
-const MOUSE_MOVE_INACTIVE = 0;
-const MOUSE_MOVE_STARTED = 1;
-const MOUSE_MOVE_IN_PROGRESS = 2;
+import { coordinateGetter } from './KeyboardCoordinates';
 
 const testId = 'session-tabs';
 
-@observer
-class _TabMenu extends Component<any> {
-  onCreateSession = () => {
-    this.props.createTab();
-  };
+const _TabMenu = (props) => {
 
-  onActivateNextSession = () => {
-    this.onActivateSession();
-  };
+  const activationConstraint = {
+    delay: 150,
+    tolerance: 5,
+  }
 
-  onActivatePrevSession = () => {
-    this.onActivateSession(false);
-  };
+  const mouseSensor = useSensor(MouseSensor, {
+    activationConstraint,
+  });
 
-  onActivateSession = (isForwardWay = true) => {
-    const { items, activeItemId, activateTab } = this.props;
+  const touchSensor = useSensor(TouchSensor, {
+    activationConstraint,
+  });
 
-    let activeIndex = -1;
-    items.find((item, index) => {
-      activeIndex = index;
-      return item.id === activeItemId;
-    });
+  const keyboardSensor = useSensor(KeyboardSensor, {
+    coordinateGetter
+  });
 
-    if (activeIndex !== -1) {
-      let nextActiveIndex = activeIndex - 1 < 0 ? items.length - 1 : activeIndex - 1;
-      if (isForwardWay) {
-        nextActiveIndex = activeIndex + 1 >= items.length ? 0 : activeIndex + 1;
-      }
-      activateTab(items[nextActiveIndex].id, items[nextActiveIndex].index);
-    }
-  };
+  const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
-  onDragEnd = (result) => {
-    const { isReordering, setReordering, swapSession } = this.props;
+  const onDragEnd = (result) => {
+    const { items, isReordering, setReordering, swapSession } = props;
     if (isReordering) {
       setReordering(false);
     }
-    const oldIndex = this.props.items.findIndex(item => item.id === result.active.id);
-    const newIndex = this.props.items.findIndex(item => item.id === result.over.id);
+    const oldIndex = items.findIndex(item => item.id === result.active.id);
+    const newIndex = items.findIndex(item => item.id === result.over.id);
     if (!result.over || newIndex === oldIndex) {
-      this.makeTabVisible(oldIndex + 1, result.active.id);
+      makeTabVisible(oldIndex + 1, result.active.id);
       return;
     }
     swapSession(oldIndex, newIndex);
-    this.makeTabVisible(newIndex + 1, result.active.id);
+    makeTabVisible(newIndex + 1, result.active.id);
   };
 
-  makeTabVisible = (tabIndex, itemId) => {
-    const { items, activeItemId, activateTab, makeTabVisible } = this.props;
+  const makeTabVisible = (tabIndex, itemId) => {
+    const { items, activeItemId, activateTab, makeTabVisible } = props;
     const item = items.find((item) => item.id === itemId);
     const isActive = item.id === activeItemId;
     const timeout = setTimeout(() => {
@@ -74,130 +57,89 @@ class _TabMenu extends Component<any> {
     }, 0);
   };
 
-  eventType = NATIVE_MOUSE_EVENT;
-  moveAction = MOUSE_MOVE_INACTIVE;
-  mouseClientY = 0;
+  const {
+    items,
+    activeItemId,
+    activateTab,
+    removeActiveSession,
+    cloneActiveSession,
+    sessionsCount,
+    tabAlignRightMenuIndex,
+    navigateToDejavuFamily,
+    listRef,
+    activeSessionId,
+    onTabRenamed,
+    isReordering,
+    setReordering,
+    dropdownOptions,
+    contextMenuOptions,
+    onDropdownAction,
+    allowEdit,
+    allowDnd,
+    popoverRef,
+  } = props;
 
-  /**
-   * Handles mousemove event in order to keep only horizontal movements
-   * @param {MouseEvent} e
-   */
-  onMouseMove = (e) => {
-    if (!this.moveAction) return;
-    if (this.moveAction === MOUSE_MOVE_STARTED) {
-      this.mouseClientY = e.clientY;
-      this.moveAction = MOUSE_MOVE_IN_PROGRESS;
-    }
-    if (!this.eventType) {
-      const mouseEvent = new MouseEvent('mousemove', {
-        clientY: this.mouseClientY,
-        clientX: e.clientX,
-      });
-      this.eventType = CUSTOM_MOUSE_EVENT;
-      document.dispatchEvent(mouseEvent);
-    } else {
-      this.eventType = NATIVE_MOUSE_EVENT;
-    }
-  };
-
-  render() {
-    const {
-      items,
-      activeItemId,
-      activateTab,
-      removeActiveSession,
-      cloneActiveSession,
-      sessionsCount,
-      tabAlignRightMenuIndex,
-      navigateToDejavuFamily,
-      listRef,
-      activeSessionId,
-      onTabRenamed,
-      isReordering,
-      setReordering,
-      dropdownOptions,
-      contextMenuOptions,
-      onDropdownAction,
-      allowEdit,
-      allowDnd,
-      popoverRef,
-    } = this.props;
-
-    return (
-      <DndContext
-        onDragEnd={(result) => {
-          this.onDragEnd(result);
-          document.removeEventListener('mousemove', this.onMouseMove);
-          this.moveAction = MOUSE_MOVE_INACTIVE;
-        }}
-        onDragStart={(draggable) => {
-          setReordering(true, () => {
-            this.moveAction = MOUSE_MOVE_STARTED;
-            document.addEventListener('mousemove', this.onMouseMove);
-          });
-        }}
-      >
-        <SortableContext items={items.map(item => item.id)}>
-          <div
+  return (
+    <DndContext
+      onDragEnd={onDragEnd}
+      sensors={sensors}
+    >
+      <SortableContext items={items.map(item => item.id)}>
+        <div
+          style={{
+            display: "inline-block"
+          }}
+          data-testid={`${testId}-dropbox`}
+        >
+          <ul
             style={{
-              display: "inline-block"
+              position: "relative",
+              display: "inline-block",
+              listStyleType: "none",
+              listStylePosition: "outside",
+              margin: "0",
+              padding: "0",
+              whiteSpace: "nowrap",
+              pointerEvents: "all"
             }}
-            data-testid={`${testId}-dropbox`}
+            ref={listRef}
+            data-name="sessions"
+            data-testid={`${testId}-list`}
           >
-            <ul
-              style={{
-                position: "relative",
-                display: "inline-block",
-                listStyleType: "none",
-                listStylePosition: "outside",
-                margin: "0",
-                padding: "0",
-                whiteSpace: "nowrap",
-                pointerEvents: "all"
-              }}
-              ref={listRef}
-              data-name="sessions"
-              data-testid={`${testId}-list`}
-            >
-              {items?.map((item, index) => {
-                const isActive = item.id === activeItemId;
-                const alignDropdownToRight =
-                  tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
-                return (
-                  <TabMenuRenderer
-                    provided={null}
-                    snapshot={null}
-                    item={item}
-                    isActive={isActive}
-                    isDisabled={item.disabled}
-                    activateTab={activateTab}
-                    onTabRenamed={onTabRenamed}
-                    alignDropdownToRight={alignDropdownToRight}
-                    sessionsCount={sessionsCount}
-                    removeActiveSession={removeActiveSession}
-                    cloneActiveSession={cloneActiveSession}
-                    navigateToDejavuFamily={navigateToDejavuFamily}
-                    activeSessionId={activeSessionId}
-                    isReordering={isReordering}
-                    dropdownOptions={dropdownOptions}
-                    contextMenuOptions={contextMenuOptions}
-                    onDropdownAction={onDropdownAction}
-                    allowEdit={allowEdit}
-                    popoverRef={popoverRef}
-                  />
-                );
-              })}
-            </ul>
-          </div>
-        </SortableContext>
-      </DndContext>
-    );
-  }
+            {items?.map((item, index) => {
+              const isActive = item.id === activeItemId;
+              const alignDropdownToRight =
+                tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
+              return (
+                <TabMenuRenderer
+                  item={item}
+                  isActive={isActive}
+                  isDisabled={item.disabled}
+                  activateTab={activateTab}
+                  onTabRenamed={onTabRenamed}
+                  alignDropdownToRight={alignDropdownToRight}
+                  sessionsCount={sessionsCount}
+                  removeActiveSession={removeActiveSession}
+                  cloneActiveSession={cloneActiveSession}
+                  navigateToDejavuFamily={navigateToDejavuFamily}
+                  activeSessionId={activeSessionId}
+                  isReordering={isReordering}
+                  dropdownOptions={dropdownOptions}
+                  contextMenuOptions={contextMenuOptions}
+                  onDropdownAction={onDropdownAction}
+                  allowEdit={allowEdit}
+                  popoverRef={popoverRef}
+                />
+              );
+            })}
+          </ul>
+        </div>
+      </SortableContext>
+    </DndContext>
+  );
 }
 
 const TabMenuRenderer = ({
-  provided,
-  snapshot,
   item,
   isActive,
   isDisabled,
@@ -234,7 +176,7 @@ const TabMenuRenderer = ({
     <li
       key={item.id}
       // aria-disabled={item.disabled}
-      // disabled={item.disabled}
+      // disabled={isDisabled}
       className={css({
         color: isDisabled ? "var(--epods--color-text-tab-disabled)" : "var(--epods--color-grey-950)",
         display: "inline-flex",
@@ -264,7 +206,7 @@ const TabMenuRenderer = ({
       //     : provided.draggableProps.style
       // }
       data-testid={`${testId}-list-item`}
-      tabIndex={item.disabled ? -1 : 0}
+      tabIndex={isDisabled ? -1 : 0}
       onKeyPress={e => {
         if (e.key === "Enter" && !item.disabled) {
           if (isActive) {
@@ -281,7 +223,7 @@ const TabMenuRenderer = ({
         name={item.name}
         template={item.template}
         isActive={isActive}
-        isDisabled={item.disabled}
+        isDisabled={isDisabled}
         isTabEditing={tabEditing}
         onClick={(e) => {
           e.preventDefault();
