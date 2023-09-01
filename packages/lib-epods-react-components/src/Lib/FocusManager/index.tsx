@@ -10,6 +10,7 @@ export type FocusManagerProps = {
 	whitelistSelector?: string;
 	direction?: ArrowDirection;
 	includeHidden?: boolean;
+	allowLooping?: boolean;
 };
 
 interface FocusManagerOptions {}
@@ -31,9 +32,10 @@ interface FocusScopeProps {
 	children: React.ReactNode;
 	whitelistSelector?: string;
 	includeHidden?: boolean;
+	allowLooping?: boolean;
 }
 function FocusScope(props: FocusScopeProps) {
-	let { children } = props;
+	let { children, allowLooping = false } = props;
 	let startRef = React.useRef<HTMLSpanElement>(null);
 	let endRef = React.useRef<HTMLSpanElement>(null);
 	let scopeRef = React.useRef<HTMLElement[]>([]);
@@ -55,7 +57,7 @@ function FocusScope(props: FocusScopeProps) {
 		scopeRef.current = nodes;
 	}, [children]);
 
-	let focusManager = createFocusManagerForScope(scopeRef, props);
+	let focusManager = createFocusManagerForScope(scopeRef, props, allowLooping);
 
 	return (
 		<FocusContext.Provider value={focusManager}>
@@ -66,89 +68,114 @@ function FocusScope(props: FocusScopeProps) {
 	);
 }
 
-function createFocusManagerForScope(scopeRef: React.RefObject<HTMLElement[]>, props: FocusManagerProps): FocusManager {
+
+function handlerFocusNext(scopeRef, opts, props, allowLooping) {
+	let scope = scopeRef.current;
+	let node = document.activeElement;
+
+	if (!scope || scope.length === 0 || !node) {
+		return null;
+	}
+
+	for (const curScope of scope) {
+		let walker = getFocusableTreeWalker(curScope, props, node);
+		walker.currentNode = node;
+		let nextNode = walker.nextNode() as HTMLElement;
+		if (nextNode) {
+			nextNode.focus();
+			return nextNode;
+		} else {
+			if (allowLooping) {
+				handlerFocusFirst(scopeRef, opts, props)
+			}
+		}
+
+	}
+	return null;
+}
+function handlerFocusPrevious(scopeRef, opts, props, allowLooping) {
+	let scope = scopeRef.current;
+	let node = document.activeElement;
+	if (!scope || scope.length === 0 || !node) {
+		return null;
+	}
+
+	let walker = getFocusableTreeWalker(scope[0], props, node);
+	walker.currentNode = node;
+	let previousNode = walker.previousNode() as HTMLElement;
+	if (previousNode) {
+		previousNode.focus();
+	} else {
+		if (allowLooping) {
+			handlerFocusLast(scopeRef, opts, props)
+		}
+	}
+	return previousNode;
+}
+
+function handlerFocusLast(scopeRef, opts, props) {
+	let scope = scopeRef.current;
+	let node = document.activeElement;
+	if (!scope || scope.length === 0 || !node) {
+		return null;
+	}
+
+	let walker = getFocusableTreeWalker(scope[scope.length - 1], props, node);
+	walker.currentNode = node;
+	let nextNode = walker.nextNode() as HTMLElement;
+	if (!nextNode) {
+		return null;
+	}
+	let lastNextNode = nextNode;
+	while (nextNode) {
+		lastNextNode = nextNode;
+		nextNode = walker.nextNode() as HTMLElement;
+	}
+	if (lastNextNode) {
+		lastNextNode.focus();
+	}
+	return lastNextNode;
+}
+
+function handlerFocusFirst(scopeRef, opts, props) {
+	let scope = scopeRef.current;
+	let node = document.activeElement;
+	if (!scope || scope.length === 0 || !node) {
+		return null;
+	}
+
+	let walker = getFocusableTreeWalker(scope[0], props, node);
+	walker.currentNode = node;
+	let previousNode = walker.previousNode() as HTMLElement;
+	if (!previousNode) {
+		return null;
+	}
+	let lastPreviousNode = previousNode;
+	while (previousNode) {
+		lastPreviousNode = previousNode;
+		previousNode = walker.previousNode() as HTMLElement;
+	}
+	if (lastPreviousNode) {
+		lastPreviousNode.focus();
+		return lastPreviousNode;
+	}
+
+	return null;
+}
+
+function createFocusManagerForScope(scopeRef: React.RefObject<HTMLElement[]>, props: FocusManagerProps, allowLooping: boolean): FocusManager {
 	return {
 		focusNext(opts: FocusManagerOptions = {}) {
-			let scope = scopeRef.current;
-			let node = document.activeElement;
-
-			if (!scope || scope.length === 0 || !node) {
-				return null;
-			}
-
-			for (const curScope of scope) {
-				let walker = getFocusableTreeWalker(curScope, props, node);
-				walker.currentNode = node;
-				let nextNode = walker.nextNode() as HTMLElement;
-				if (nextNode) {
-					nextNode.focus();
-					return nextNode;
-				}
-			}
-			return null;
+			return handlerFocusNext(scopeRef, opts, props, allowLooping)
 		},
 		focusPrevious(opts: FocusManagerOptions = {}) {
-			let scope = scopeRef.current;
-			let node = document.activeElement;
-			if (!scope || scope.length === 0 || !node) {
-				return null;
-			}
-
-			let walker = getFocusableTreeWalker(scope[0], props, node);
-			walker.currentNode = node;
-			let previousNode = walker.previousNode() as HTMLElement;
-			if (previousNode) {
-				previousNode.focus();
-			}
-			return previousNode;
+			return handlerFocusPrevious(scopeRef, opts, props, allowLooping)
 		},
 		focusFirst(opts: FocusManagerOptions = {}) {
-			let scope = scopeRef.current;
-			let node = document.activeElement;
-			if (!scope || scope.length === 0 || !node) {
-				return null;
-			}
-
-			let walker = getFocusableTreeWalker(scope[0], props, node);
-			walker.currentNode = node;
-			let previousNode = walker.previousNode() as HTMLElement;
-			if (!previousNode) {
-				return null;
-			}
-			let lastPreviousNode = previousNode;
-			while (previousNode) {
-				lastPreviousNode = previousNode;
-				previousNode = walker.previousNode() as HTMLElement;
-			}
-			if (lastPreviousNode) {
-				lastPreviousNode.focus();
-				return lastPreviousNode;
-			}
-
-			return null;
+			return handlerFocusFirst(scopeRef, opts, props)
 		},
 		focusLast(opts: FocusManagerOptions = {}) {
-			let scope = scopeRef.current;
-			let node = document.activeElement;
-			if (!scope || scope.length === 0 || !node) {
-				return null;
-			}
-
-			let walker = getFocusableTreeWalker(scope[scope.length - 1], props, node);
-			walker.currentNode = node;
-			let nextNode = walker.nextNode() as HTMLElement;
-			if (!nextNode) {
-				return null;
-			}
-			let lastNextNode = nextNode;
-			while (nextNode) {
-				lastNextNode = nextNode;
-				nextNode = walker.nextNode() as HTMLElement;
-			}
-			if (lastNextNode) {
-				lastNextNode.focus();
-			}
-			return lastNextNode;
+			return handlerFocusLast(scopeRef, opts, props)
 		},
 	};
 }
@@ -216,6 +243,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 	whitelistSelector,
 	direction = ArrowDirection.LeftRight,
 	includeHidden,
+	allowLooping = false,
 }) => {
 	if (!children) {
 		if (process.env.NODE_ENV === 'development') {
@@ -226,7 +254,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 	}
 
 	return (
-		<FocusScope whitelistSelector={whitelistSelector} includeHidden={includeHidden}>
+		<FocusScope whitelistSelector={whitelistSelector} includeHidden={includeHidden} allowLooping={allowLooping}>
 			{React.Children.map(children, child => {
 				const WrappedChildren: React.FC = () => {
 					const focusManager = useFocusManager();
