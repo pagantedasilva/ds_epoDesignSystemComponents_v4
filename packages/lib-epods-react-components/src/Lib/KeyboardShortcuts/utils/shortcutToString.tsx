@@ -17,7 +17,7 @@ const KeyItem = ({...props}: any) => {
 	})}>{props.children}</span>)
 }
 
-export function shortcutToString(keysStr: string) {
+function prepareShortcuts(keysStr: string) {
 	// return keysStr;
 	const keys = keysStr.split('+');
 	type ModifiersAndKeysTuple = [string[], string[]];
@@ -32,10 +32,19 @@ export function shortcutToString(keysStr: string) {
 		[[], []],
 	);
 
-	const uiValue0 = [...dividedKeys[0], ...dividedKeys[1]];
+	return [...dividedKeys[0], ...dividedKeys[1]];
+
+}
+
+export function shortcutToString(keysStr: string) {
+	const uiValue0 = prepareShortcuts(keysStr)
+	const uiValue = uiValue0.map(w => normalizeKeyName(w)).join(' ');
+	return uiValue;
+}
+
+export function shortcutToKeys(keysStr: string) {
+	const uiValue0 = prepareShortcuts(keysStr)
 	return (<> {uiValue0.map((w, i) => <KeyItem key={`kbd-${i}`}>{normalizeKeyName(w)}</KeyItem>)} </>)
-	/* const uiValue = [...dividedKeys[0], ...dividedKeys[1]].map(w => normalizeKeyName(w)).join(' ');
-	return uiValue; */
 }
 
 
