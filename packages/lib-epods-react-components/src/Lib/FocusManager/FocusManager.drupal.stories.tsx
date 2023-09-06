@@ -25,7 +25,7 @@ export function ListOfCheckboxes() {
 	return (
 		<>
 			<h2>Native Checkbox</h2>
-			<FocusManager allowLooping>
+			<FocusManager enableLooping={false}>
 				<div className="d-flex">
 					<label>
 						<input type="checkbox" />
