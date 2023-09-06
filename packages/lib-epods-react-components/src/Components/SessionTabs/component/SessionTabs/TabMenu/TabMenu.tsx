@@ -88,7 +88,7 @@ const _TabMenu = props => {
 	} = props;
 
 	return (
-		<DndContext onDragEnd={onDragEnd} sensors={sensors}>
+		<DndContext onDragEnd={onDragEnd} onDragOver={onDragEnd} sensors={sensors}>
 			<SortableContext items={items.map(item => item.id)}>
 				<div
 					style={{
@@ -167,7 +167,7 @@ const TabMenuRenderer = ({
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
-	const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
+	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
 		disabled: !allowDnd,
 	});
@@ -177,9 +177,12 @@ const TabMenuRenderer = ({
 	function onShow() {}
 	function onHide() {}
 
+	// TODO: Unify styles with styletron
 	const style = {
-		transform: CSS.Transform.toString(transform),
+		transform: CSS.Translate.toString(transform),
 		transition,
+		display: 'inline-flex',
+		opacity: isDragging ? 0.5 : undefined,
 	};
 
 	return (
@@ -191,7 +194,6 @@ const TabMenuRenderer = ({
 				key={item.id}
 				className={css({
 					color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
-					display: 'inline-flex',
 					listStyle: 'type: none',
 					marginLeft: '0',
 					textAlign: 'center',
