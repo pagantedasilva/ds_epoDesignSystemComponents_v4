@@ -67,6 +67,7 @@ module.exports = {
 		'../src/Components/Split-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/SessionTabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Time-picker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
