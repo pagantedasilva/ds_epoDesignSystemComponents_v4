@@ -2,15 +2,17 @@ import React, { Component, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { SortableContext, useSortable } from '@dnd-kit/sortable';
+import { SortableContext, useSortable, arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { coordinateGetter } from './KeyboardCoordinates';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
+	// TODO: check if this state is necessary
+	const [activeId, setActiveId] = useState(null);
+
 	const activationConstraint = {
 		delay: 150,
 		tolerance: 5,
@@ -32,24 +34,42 @@ const _TabMenu = props => {
 
 	const keyboardSensor = useSensor(KeyboardSensor, {
 		keyboardCodes,
-		coordinateGetter,
+		coordinateGetter: sortableKeyboardCoordinates,
 	});
 
 	const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
-	const onDragEnd = result => {
-		const { items, isReordering, setReordering, swapSession } = props;
-		if (isReordering) {
-			setReordering(false);
-		}
-		const oldIndex = items.findIndex(item => item.id === result.active.id);
-		const newIndex = items.findIndex(item => item.id === result.over.id);
-		if (!result.over || newIndex === oldIndex) {
-			makeTabVisible(oldIndex + 1, result.active.id);
+	function handleDragStart(event) {
+		setActiveId(event.active.id);
+	}
+
+	const handleDragOver = event => {
+		if (event.over === null) {
 			return;
 		}
-		swapSession(oldIndex, newIndex);
-		makeTabVisible(newIndex + 1, result.active.id);
+
+		const activeId = event.active.id;
+		const overId = event.over.id;
+
+		if (overId && activeId !== overId) {
+			const { items, isReordering, setReordering, swapSession } = props;
+			if (isReordering) {
+				setReordering(false);
+			}
+			const oldIndex = items.findIndex(item => item.id === activeId);
+			const newIndex = items.findIndex(item => item.id === overId);
+
+			// if (!event.over || newIndex === oldIndex) {
+			// 	makeTabVisible(oldIndex + 1, activeId);
+			// 	return;
+			// }
+			swapSession(oldIndex, newIndex);
+			// makeTabVisible(newIndex + 1, activeId);
+		}
+	};
+
+	const handleDragEnd = () => {
+		setActiveId(null);
 	};
 
 	const makeTabVisible = (tabIndex, itemId) => {
@@ -88,7 +108,12 @@ const _TabMenu = props => {
 	} = props;
 
 	return (
-		<DndContext onDragEnd={onDragEnd} onDragOver={onDragEnd} sensors={sensors}>
+		<DndContext
+			onDragStart={handleDragStart}
+			onDragOver={handleDragOver}
+			onDragEnd={handleDragEnd}
+			sensors={sensors}
+		>
 			<SortableContext items={items.map(item => item.id)}>
 				<div
 					style={{
