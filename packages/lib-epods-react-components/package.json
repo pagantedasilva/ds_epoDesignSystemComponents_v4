@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.0.118",
+	"version": "3.0.120",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -25,6 +25,8 @@
 		"nanoid": "3.1.31",
 		"primeicons": "4.0.0",
 		"primereact": "6.6.0",
+		"mobx-react": "^7.0.0",
+		"mobx-react-lite": "^3.0.0",
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.3",
 		"react-highlight-words": "0.17.0",
