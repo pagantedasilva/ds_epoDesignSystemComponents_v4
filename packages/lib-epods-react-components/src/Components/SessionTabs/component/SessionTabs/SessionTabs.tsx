@@ -204,14 +204,16 @@ class SessionTabs extends Component<any, any> {
 		const scrollContainerRef = this.scrollContainerRef.current;
 		if (ulRef && scrollContainerRef) {
 			const tabElement = ulRef.querySelector(`li:nth-of-type(${tabIndex})`);
+			console.log('tabElement', tabElement);
 			if (tabElement) {
 				const containerLeft = scrollContainerRef.scrollLeft;
-				const containerRight = containerLeft + scrollContainerRef.clientWidth + 1;
+				const containerRight = containerLeft + scrollContainerRef.clientWidth;
 				const tabLeft = tabElement.offsetLeft;
 				const tabRight = tabLeft + tabElement.clientWidth;
-				// scroll container to make tab visible or just remeasure
-				if (tabLeft > containerRight || tabRight > containerRight) {
-					const offset = tabRight - scrollContainerRef.clientWidth + tabElement.clientWidth;
+
+				// Check if the tab is outside the visible area on the right side
+				if (tabRight > containerRight) {
+					const offset = tabRight - scrollContainerRef.clientWidth;
 					const rightNav =
 						scrollContainerRef.clientWidth + offset >= ulRef.clientWidth
 							? NAVIGATION_INACTIVE
@@ -222,8 +224,18 @@ class SessionTabs extends Component<any, any> {
 						rightNav,
 						leftNav: NAVIGATION_ACTIVE,
 					});
-				} else {
-					this.remeasure(false);
+				}
+
+				// Check if the tab is outside the visible area on the left side
+				else if (tabLeft < containerLeft) {
+					const offset = tabLeft;
+					const leftNav = offset <= 0 ? NAVIGATION_INACTIVE : NAVIGATION_ACTIVE;
+					scrollContainerRef.scrollLeft = offset;
+					this.setState({
+						scrollLeft: scrollContainerRef.scrollLeft,
+						leftNav,
+						rightNav: NAVIGATION_ACTIVE,
+					});
 				}
 			}
 		}
