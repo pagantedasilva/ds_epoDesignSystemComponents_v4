@@ -114,11 +114,13 @@ export const PlaygroundLite = (args: any) => {
 	const contextMenuOptions = args.contextMenuOptions;
 
 	const swapElements = (index1, index2) => {
-		let newTabs = Array.from(tabs);
-		let temp = newTabs[index1];
-		newTabs[index1] = newTabs[index2];
-		newTabs[index2] = temp;
-		setTabs(newTabs);
+		setTabs(prevTabs => {
+			const index1Tab = prevTabs[index1];
+			prevTabs[index1] = prevTabs[index2];
+			prevTabs[index2] = index1Tab;
+
+			return prevTabs;
+		});
 	};
 
 	const handleAction = (action, tabId) => {
