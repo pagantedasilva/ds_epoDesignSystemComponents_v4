@@ -5,6 +5,25 @@ const path = require('path');
 const cssFolder = '../lib-epods-react-components/lib/CSS';
 const outputFile = 'scripts/assets/ds-css.js';
 
+// CSS needed for CKEditor
+const reactComponentCSS = new Set([
+	'color-palette.min',
+	'components-baseui.min',
+	'components-primereact.min',
+	'components.min',
+	'fontface-corporate.min',
+	'fontface-epoicons-full.min',
+	'fontface-neutral.min',
+	'grid.min',
+	'iconography-full.min',
+	'sizing.min',
+	'theme-dark.min',
+	'theme-light.min',
+	'typography.min',
+	'utilities-responsive.min',
+	'utilities.min',
+]);
+
 // Function to read all CSS files and concatenate them
 function importCSS() {
 	try {
@@ -19,7 +38,7 @@ function importCSS() {
 		let dsStyles = '';
 
 		cssFiles.forEach(file => {
-			if (file.endsWith('.css')) {
+			if (file.endsWith('.css') && reactComponentCSS.has(path.parse(file).name)) {
 				const cssContent = fs.readFileSync(path.join(cssFolder, file), 'utf8');
 				dsStyles += cssContent;
 			}

@@ -31,4 +31,5 @@ export const argTypes = {
 	name: { table: { disable: true } },
 	tabIndex: { table: { disable: true } },
 	'input-props': { table: { disable: true } },
+	maxHeight: { table: { disable: true } },
 };

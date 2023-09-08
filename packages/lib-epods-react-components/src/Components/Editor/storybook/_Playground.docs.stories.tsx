@@ -5,7 +5,7 @@ import { argTypes } from './config/argTypes';
 import { dataSC } from '../../Plugins/MockData';
 
 export default {
-	title: 'Forms/Editor',
+	title: 'Forms/Editor/Testing',
 	component: Editor,
 	argTypes: argTypes,
 };
