@@ -104,10 +104,11 @@ export const PlaygroundLite = (args: any) => {
 			id: '3',
 			name: 'Test tab 4',
 			editName: newName => {
-				handleNameChange(newName, '2');
+				handleNameChange(newName, '3');
 			},
 		},
 	]);
+
 	const [selectedTab, setSelectedTab] = useState(args.activeItemId);
 	const dropdownOptions = args.dropdownOptions;
 	const contextMenuOptions = args.contextMenuOptions;
@@ -149,10 +150,15 @@ export const PlaygroundLite = (args: any) => {
 	};
 
 	const handleNameChange = (newName, id) => {
-		const updatedTabIndex = tabs.findIndex(tab => tab.id == id);
-		let newTabs = Array.from(tabs);
-		newTabs[updatedTabIndex].name = newName;
-		setTabs(newTabs);
+		setTabs(prevTabs => {
+			return prevTabs.map(tab => {
+				if (tab.id === id) {
+					return { ...tab, name: newName };
+				} else {
+					return tab;
+				}
+			});
+		});
 	};
 
 	return (
