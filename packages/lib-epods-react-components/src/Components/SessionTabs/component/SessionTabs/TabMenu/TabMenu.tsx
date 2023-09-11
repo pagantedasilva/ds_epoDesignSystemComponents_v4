@@ -11,9 +11,6 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
-	// TODO: check if this state is necessary
-	const [activeId, setActiveId] = useState(null);
-
 	const activationConstraint = {
 		distance: 1,
 	};
@@ -40,7 +37,7 @@ const _TabMenu = props => {
 	const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
 	function handleDragStart(event) {
-		setActiveId(event.active.id);
+		props.setActiveDndId(event.active.id);
 	}
 
 	const handleDragOver = event => {
@@ -60,7 +57,7 @@ const _TabMenu = props => {
 	};
 
 	const handleDragEnd = () => {
-		setActiveId(null);
+		props.setActiveDndId(null);
 	};
 
 	const {

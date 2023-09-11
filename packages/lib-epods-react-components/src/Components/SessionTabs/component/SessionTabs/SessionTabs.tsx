@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useRef } from 'react';
+import React, { Component, useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import { Icon } from '../../../../Components';
 import { useResizeDetector } from 'react-resize-detector';
@@ -404,6 +404,10 @@ const SessionTabsRender = props => {
 
 	const { tabAlignRightMenuIndex, isReordering } = state;
 
+	const [activeDndId, setActiveDndId] = useState(null);
+
+	console.log('state', state);
+
 	const tabsNextPopoverRef = useRef(null);
 
 	const { width, height, ref } = useResizeDetector<HTMLDivElement>({
@@ -497,6 +501,7 @@ const SessionTabsRender = props => {
 					minWidth: '0',
 					minHeight: '0',
 					pointerEvents: 'none',
+					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
 				ref={rootRef}
 			>
@@ -570,6 +575,8 @@ const SessionTabsRender = props => {
 							dropdownOptions={dropdownOptions}
 							contextMenuOptions={contextMenuOptions}
 							onDropdownAction={onDropdownAction}
+							activeDndId={activeDndId}
+							setActiveDndId={setActiveDndId}
 						/>
 					</div>
 
