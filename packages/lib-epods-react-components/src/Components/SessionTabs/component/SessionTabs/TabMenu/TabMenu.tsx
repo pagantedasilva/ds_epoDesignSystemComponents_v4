@@ -6,6 +6,7 @@ import { SortableContext, useSortable, arrayMove, sortableKeyboardCoordinates } 
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
+import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 
 const testId = 'session-tabs';
 
@@ -44,12 +45,8 @@ const _TabMenu = props => {
 	}
 
 	const handleDragOver = event => {
-		if (event.over === null) {
-			return;
-		}
-
 		const activeId = event.active.id;
-		const overId = event.over.id;
+		const overId = event.over?.id;
 
 		if (overId && activeId !== overId) {
 			const { items, isReordering, setReordering, swapSession } = props;
@@ -59,30 +56,12 @@ const _TabMenu = props => {
 			const oldIndex = items.findIndex(item => item.id === activeId);
 			const newIndex = items.findIndex(item => item.id === overId);
 
-			// if (!event.over || newIndex === oldIndex) {
-			// 	makeTabVisible(oldIndex + 1, activeId);
-			// 	return;
-			// }
 			swapSession(oldIndex, newIndex);
-			// makeTabVisible(newIndex + 1, activeId);
 		}
 	};
 
 	const handleDragEnd = () => {
 		setActiveId(null);
-	};
-
-	const makeTabVisible = (tabIndex, itemId) => {
-		const { items, activeItemId, activateTab, makeTabVisible } = props;
-		const item = items.find(item => item.id === itemId);
-		const isActive = item.id === activeItemId;
-		const timeout = setTimeout(() => {
-			makeTabVisible(tabIndex);
-			if (!isActive) {
-				activateTab(item.id, item.index);
-			}
-			clearTimeout(timeout);
-		}, 0);
 	};
 
 	const {
@@ -113,6 +92,7 @@ const _TabMenu = props => {
 			onDragOver={handleDragOver}
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
+			modifiers={[restrictToHorizontalAxis]}
 		>
 			<SortableContext items={items.map(item => item.id)}>
 				<div

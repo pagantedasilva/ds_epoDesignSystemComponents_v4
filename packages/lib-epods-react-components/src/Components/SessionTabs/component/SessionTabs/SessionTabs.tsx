@@ -204,7 +204,6 @@ class SessionTabs extends Component<any, any> {
 		const scrollContainerRef = this.scrollContainerRef.current;
 		if (ulRef && scrollContainerRef) {
 			const tabElement = ulRef.querySelector(`li:nth-of-type(${tabIndex})`);
-			console.log('tabElement', tabElement);
 			if (tabElement) {
 				const containerLeft = scrollContainerRef.scrollLeft;
 				const containerRight = containerLeft + scrollContainerRef.clientWidth;
@@ -450,9 +449,7 @@ const SessionTabsRender = props => {
 						height: '100%',
 						zIndex: '1',
 						margin: type === 'leftNav' ? '-1rem 0 0 0.5rem' : '-1rem 0.5rem 0 0',
-						borderRight: type === 'leftNav' ? '1px solid var(--epods--color-border-light)' : undefined,
 						paddingRight: type === 'leftNav' ? '5px' : undefined,
-						borderLeft: type === 'rightNav' ? '1px solid var(--epods--color-border-light)' : undefined,
 						paddingLeft: type === 'rightNav' ? '5px' : undefined,
 						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
 						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
@@ -500,7 +497,6 @@ const SessionTabsRender = props => {
 					minWidth: '0',
 					minHeight: '0',
 					pointerEvents: 'none',
-					height: '38px',
 				})}
 				ref={rootRef}
 			>
@@ -508,9 +504,8 @@ const SessionTabsRender = props => {
 					className={css({
 						display: 'flex',
 						maxWidth: '100%',
-						border: isReordering
-							? '1px solid var(--epods--color-blue-700)'
-							: '1px solid var(--epods--color-border-light)',
+						overflow: 'hidden',
+						backgroundColor: 'var(--epods--color-grey-300)',
 					})}
 					ref={wrapRef}
 				>
@@ -537,9 +532,12 @@ const SessionTabsRender = props => {
 						className={css({
 							flex: '0 1 auto',
 							border: '0',
-							overflow: 'hidden',
+							overflowX: 'auto',
+							overflowY: 'hidden',
 							minHeight: '0',
-							height: '90vh',
+							'::-webkit-scrollbar': {
+								display: 'none',
+							},
 						})}
 						ref={scrollContainerRef}
 						style={{ minWidth: `${minWidth}px` }}
@@ -593,27 +591,26 @@ const SessionTabsRender = props => {
 						{/* Right navigation button */
 						sessionsRightNav()}
 					</div>
-
-					{allowCreate && (
-						<div
-							className={css({
-								flex: '0 0 auto',
-								padding: '0',
-								pointerEvents: 'all',
-								backgroundColor: 'var(--epods--color-bg)',
-								borderLeft: '1px solid var(--epods--color-border-light)',
-							})}
-							ref={newRef}
-						>
-							<NewTab
-								createTab={createTab}
-								getShortcutCombination={getShortcutCombination}
-								allowCreate={allowCreate}
-								changeDefaultSessionTemplate={changeDefaultSessionTemplate}
-							/>
-						</div>
-					)}
 				</div>
+
+				{allowCreate && (
+					<div
+						className={css({
+							flex: '0 0 auto',
+							padding: '0',
+							pointerEvents: 'all',
+							backgroundColor: 'var(--epods--color-bg)',
+						})}
+						ref={newRef}
+					>
+						<NewTab
+							createTab={createTab}
+							getShortcutCombination={getShortcutCombination}
+							allowCreate={allowCreate}
+							changeDefaultSessionTemplate={changeDefaultSessionTemplate}
+						/>
+					</div>
+				)}
 			</div>
 		</div>
 	);
