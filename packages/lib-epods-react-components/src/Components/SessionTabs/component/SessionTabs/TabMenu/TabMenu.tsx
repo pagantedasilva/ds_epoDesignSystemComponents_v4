@@ -15,8 +15,7 @@ const _TabMenu = props => {
 	const [activeId, setActiveId] = useState(null);
 
 	const activationConstraint = {
-		delay: 150,
-		tolerance: 5,
+		distance: 1,
 	};
 
 	const mouseSensor = useSensor(MouseSensor, {
