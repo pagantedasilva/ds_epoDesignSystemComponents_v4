@@ -1,5 +1,4 @@
 import React, { Component, useEffect, useRef, useState } from 'react';
-import { observer } from 'mobx-react';
 import { Icon } from '../../../../Components';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
@@ -11,7 +10,6 @@ const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
 
-@observer
 class SessionTabs extends Component<any, any> {
 	maxSessionWrapWidth = 800;
 	scrollIncrement = 100;

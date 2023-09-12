@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { observer } from 'mobx-react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import './TabMenuButton.scss';
 import { Input, DropdownButton, List } from '../../../../../Components';
@@ -20,7 +19,6 @@ const EventsStoreContext = React.createContext<EventsStoreContextProps>({
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
 
-@observer
 export class TabMenuButton extends Component<any, any> {
 	static contextType = EventsStoreContext;
 
