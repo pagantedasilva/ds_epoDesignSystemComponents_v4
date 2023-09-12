@@ -77,50 +77,29 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
-	const [tabs, setTabs] = useState([
-		{
-			id: '0',
-			name: 'Test tab 1',
-			editName: newName => {
-				handleNameChange(newName, '0');
-			},
+	const numTabs = 10;
+
+	const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
+		id: index.toString(),
+		name: `Test tab ${index + 1}`,
+		editName: newName => {
+			handleNameChange(newName, index.toString());
 		},
-		{
-			id: '1',
-			name: 'Test tab 2',
-			editName: newName => {
-				handleNameChange(newName, '1');
-			},
-		},
-		{
-			id: '2',
-			name: 'Test tab 3',
-			disabled: true,
-			editName: newName => {
-				handleNameChange(newName, '2');
-			},
-		},
-		{
-			id: '3',
-			name: 'Test tab 4',
-			editName: newName => {
-				handleNameChange(newName, '3');
-			},
-		},
-	]);
+		disabled: index === 2,
+	}));
+
+	const [tabs, setTabs] = useState(proceduralTabs);
 
 	const [selectedTab, setSelectedTab] = useState(args.activeItemId);
 	const dropdownOptions = args.dropdownOptions;
 	const contextMenuOptions = args.contextMenuOptions;
 
 	const swapElements = (index1, index2) => {
-		setTabs(prevTabs => {
-			const index1Tab = prevTabs[index1];
-			prevTabs[index1] = prevTabs[index2];
-			prevTabs[index2] = index1Tab;
-
-			return prevTabs;
-		});
+		let newTabs = Array.from(tabs);
+		let temp = newTabs[index1];
+		newTabs[index1] = newTabs[index2];
+		newTabs[index2] = temp;
+		setTabs(newTabs);
 	};
 
 	const handleAction = (action, tabId) => {
