@@ -19,6 +19,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		parentTheme,
 		buttongroupShape,
 		ellipsis,
+		hideLabel,
 		...rest
 	} = props;
 	const [css] = useStyletron();
@@ -66,3 +67,5 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		</Button>
 	);
 });
+
+
