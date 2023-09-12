@@ -26,15 +26,3 @@
     user-select: none;
   }
 }
-
-.infoIcon {
-  font-size: 20px;
-  color: var(--epods--color-grey-950);
-  opacity: 0;
-  margin-right: 0;
-  user-select: none;
-  vertical-align: text-bottom;
-  &.active {
-    opacity: 1;
-  }
-}
