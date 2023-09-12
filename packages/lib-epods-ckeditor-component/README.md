@@ -68,6 +68,8 @@ import { Editor } from '@epo/epods-ckeditor-component';
    <Editor
     data="Initial editor text"
     isDarkTheme={isDarkTheme}
+    error={error}
+    maxHeight="200px"
     editorConfiguration={{
      toolbar: [
       'undo',
@@ -98,6 +100,8 @@ import { Editor } from '@epo/epods-ckeditor-component';
 | data  | string  | Initial content inside the text editor  | ""  |
 |disabled   | boolean  | Sets editor to “readOnly” mode | false  |
 |isDarkTheme   | boolean  | Sets editor to light/dark theme   | false  |
+| maxHeight   | string  | Max height the editor can occupy in px   | ""  |
+| error   | boolean  | Renders component in error state   | false  |
 
 #### Events
 

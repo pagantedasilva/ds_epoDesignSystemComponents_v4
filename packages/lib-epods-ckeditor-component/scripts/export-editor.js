@@ -22,6 +22,12 @@ return \`
             margin: 0px;
             height: fit-content;
         }
+        .ck-editor__editable_inline {
+            min-height: 131px;
+        }
+        .ck-editor__editable_inline::-webkit-scrollbar-thumb {
+            border: 4px solid transparent;
+        }
     </style>
 </head>
 <body>
@@ -63,9 +69,13 @@ return \`
                 });
         }
         
-        function resizeIframe(iframe) {
+        function resizeIframe(iframe, maxHeight) {
             if (iframe) {
                 const resizeObserver = new ResizeObserver((entries) => {
+                    const textEditorBody = iframe.contentWindow.document.getElementsByClassName('ck-editor__editable_inline')[0];
+                    if(textEditorBody) {
+                        textEditorBody.style.maxHeight = maxHeight;
+                    }
                     iframe.style.height = iframe.contentWindow.document.getElementById('epods-epo-editor').scrollHeight + 'px';
                 });
                 resizeObserver.observe(iframe.contentWindow.document.body);
@@ -77,6 +87,16 @@ return \`
                 let theme = 'light';
                 if (isDarkMode) {
                     theme = 'dark';
+                }
+                iframe.contentWindow.document.getElementById('epods-epo-editor').className = theme;
+            }
+        }
+
+        function setErrorState(error, iframe) {
+            if(iframe) {
+                let theme = '';
+                if (error) {
+                    theme = 'error';
                 }
                 iframe.contentWindow.document.getElementById('epods-epo-editor').className = theme;
             }

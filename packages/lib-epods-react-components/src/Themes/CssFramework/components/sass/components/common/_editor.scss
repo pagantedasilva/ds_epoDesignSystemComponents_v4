@@ -121,10 +121,9 @@
 	/* -- Search result highlight ---------------------------------------------------------------- */
 
 	--ck-color-highlight-background: hsl(60, 100%, 50%);
-}
 
-/* -- Extra styling -------------------------------------------------------------------------- */
-[data-epo*='epo-editor'] {
+	/* -- Extra styling -------------------------------------------------------------------------- */
+
 	.ck.ck-button,
 	a.ck.ck-button {
 		border: 1px solid var(--epods--color-border);
@@ -134,11 +133,11 @@
 	}
 
 	.ck.ck-button > .ck-icon {
-		color: var(--epods--color-text-primary);
+		color: var(--epods--color-ckeditor-toolbar);
 	}
 
 	.ck-content {
-		color: var(--epods--color-text-secondary);
+		color: var(--epods--color-text-primary);
 	}
 
 	.ck.ck-button:has(+ .ck.ck-button) {
@@ -284,5 +283,38 @@
 	}
 	.ck.ck-toolbar > .ck.ck-toolbar__grouped-dropdown > .ck.ck-button.ck-dropdown__button {
 		padding: 4px 8px;
+	}
+
+	.ck.ck-button.ck-disabled:active,
+	.ck.ck-button.ck-disabled:focus,
+	a.ck.ck-button.ck-disabled:active,
+	a.ck.ck-button.ck-disabled:focus,
+	.ck.ck-button:active,
+	.ck.ck-button:focus,
+	a.ck.ck-button:active,
+	a.ck.ck-button:focus {
+		outline-width: 2.01px !important;
+		outline-style: solid !important;
+		outline-color: var(--epods--color-border-focus) !important;
+		outline-offset: 0;
+		box-shadow: none !important;
+		z-index: 1;
+		border: 1px solid var(--epods--color-border) !important;
+	}
+
+	.ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+		border: 2px solid var(--epods--color-border-focus) !important;
+	}
+
+	.ck.ck-editor__editable:hover {
+		border-color: var(--epods--color-border-active) !important;
+	}
+
+	.error .ck-editor__editable_inline {
+		border-color: var(--epods--color-signal-error-border) !important;
+		background-color: var(--epods--color-signal-error-bg) !important;
+		&:hover {
+			border-color: var(--epods--color-signal-error-border) !important;
+		}
 	}
 }

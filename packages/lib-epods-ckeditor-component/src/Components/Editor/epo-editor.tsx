@@ -14,6 +14,8 @@ export const EPOEditor = ({
 	onBlur = (event, editor) => {},
 	onError = (error, errorDetails) => {},
 	isDarkTheme = false,
+	maxHeight = '',
+	error = false,
 }) => {
 	const iframe = useRef<HTMLIFrameElement>(null);
 	const [editor, setEditor] = useState<any>(null);
@@ -39,7 +41,7 @@ export const EPOEditor = ({
 				disabled,
 				EDITOR_LOCK,
 			);
-			contentWindow.resizeIframe(iframe?.current);
+			contentWindow.resizeIframe(iframe?.current, maxHeight);
 		}
 	}, [iframe?.current?.contentWindow]);
 
@@ -49,6 +51,14 @@ export const EPOEditor = ({
 			contentWindow && contentWindow.themeChange && contentWindow.themeChange(isDarkTheme, iframe.current);
 		}
 	}, [iframe?.current?.contentWindow, isDarkTheme]);
+
+	useEffect(() => {
+		const contentWindow: any = iframe?.current?.contentWindow;
+		if (contentWindow?.document.getElementById(EDITOR_ID)) {
+			const textArea = iframe?.current?.contentWindow?.document.getElementsByClassName('ck-editor__main')[0];
+			textArea?.classList.toggle('error', error);
+		}
+	}, [iframe?.current?.contentWindow, error]);
 
 	useEffect(() => {
 		if (!editor) {
