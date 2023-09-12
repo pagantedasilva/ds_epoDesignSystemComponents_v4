@@ -466,6 +466,8 @@ export interface ISharedExternalProps {
 	fixedPaginator?: boolean;
 
 	rootClassName?: any;
+	rows?: number;
+	totalRecords?: number;
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
