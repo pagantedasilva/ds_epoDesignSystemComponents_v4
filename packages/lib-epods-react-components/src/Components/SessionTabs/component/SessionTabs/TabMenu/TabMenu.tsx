@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
 import { useStyletron } from 'styletron-react';
-import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
+import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable, arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';

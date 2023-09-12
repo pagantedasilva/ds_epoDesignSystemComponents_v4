@@ -5,7 +5,7 @@ interface SessionTabProps {
 	isActive: boolean;
 	isDisabled: boolean;
 	isOpen: boolean;
-	onClick: () => void;
+	onClick: (e) => void;
 	children: JSX.Element | JSX.Element[];
 	edit: boolean;
 }
