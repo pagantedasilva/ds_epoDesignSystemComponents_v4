@@ -183,7 +183,6 @@ const TabMenuRenderer = ({
 		transform: CSS.Translate.toString(transform),
 		transition,
 		display: 'inline-flex',
-		opacity: isDragging ? 0.5 : undefined,
 	};
 
 	return (
@@ -228,6 +227,7 @@ const TabMenuRenderer = ({
 					template={item.template}
 					isActive={isActive}
 					isDisabled={isDisabled}
+					isDragging={isDragging}
 					isTabEditing={tabEditing}
 					onClick={e => {
 						e.preventDefault();

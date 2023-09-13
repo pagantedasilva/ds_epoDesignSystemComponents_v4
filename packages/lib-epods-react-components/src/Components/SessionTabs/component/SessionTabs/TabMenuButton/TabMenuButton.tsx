@@ -8,6 +8,7 @@ export interface TabMenuButtonProps {
 	name: string;
 	isActive: boolean;
 	isDisabled: boolean;
+	isDragging: boolean;
 	dropdownOptions: any[];
 	onDropdownAction: (item: any, id: string) => void;
 	popoverRef: any;
@@ -27,6 +28,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	name,
 	isActive,
 	isDisabled,
+	isDragging,
 	dropdownOptions,
 	onDropdownAction,
 	popoverRef,
@@ -95,15 +97,16 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		<SessionTab
 			isActive={isActive}
 			isDisabled={isDisabled}
+			isDragging={isDragging}
 			onClick={handleClick}
-			isOpen={open}
 			ref={tabRef}
 			edit={edit}
 		>
 			<div
 				className={css({
-					fontSize: theme.sizing.scale500,
-					lineHeight: theme.sizing.scale500,
+					fontFamily: 'var(--epods--font-base-bold)',
+					fontSize: 'var(--epods--font-size-c6)',
+					lineHeight: 'var(--epods--line-height-c6)',
 					marginLeft: edit ? theme.sizing.scale200 : theme.sizing.scale400,
 					marginRight: edit ? theme.sizing.scale300 : 0,
 					width: 'inherit',

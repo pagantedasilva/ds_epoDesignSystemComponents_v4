@@ -404,8 +404,6 @@ const SessionTabsRender = props => {
 
 	const [activeDndId, setActiveDndId] = useState(null);
 
-	console.log('state', state);
-
 	const tabsNextPopoverRef = useRef(null);
 
 	const { width, height, ref } = useResizeDetector<HTMLDivElement>({

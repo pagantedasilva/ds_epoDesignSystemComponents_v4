@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useStyletron } from 'styletron-react';
 
 interface SessionTabProps {
 	isActive: boolean;
 	isDisabled: boolean;
-	isOpen: boolean;
+	isDragging: boolean;
 	onClick: (e) => void;
 	children: JSX.Element | JSX.Element[];
 	edit: boolean;
@@ -13,7 +13,7 @@ interface SessionTabProps {
 const WIDTH_AUTO_CSS = 'width: auto;';
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
 	const [css] = useStyletron();
-	const { isActive, isDisabled, onClick, edit } = props;
+	const { isActive, isDisabled, isDragging, onClick, edit, children } = props;
 	const [data, setData] = useState({
 		width: 0,
 		widthCss: WIDTH_AUTO_CSS,
@@ -41,6 +41,17 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 		}
 	});
 
+	const cursor = useMemo(() => {
+		if (isDisabled) {
+			return 'not-allowed';
+		} else if (!edit && !isDragging) {
+			return 'grab';
+		} else if (!edit && isDragging) {
+			return 'grabbing';
+		}
+		return 'default';
+	}, [isDisabled, edit, isDragging]);
+
 	return (
 		<div
 			onClick={onClick}
@@ -52,7 +63,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 					? 'var(--epods--color-text-tab-disabled)'
 					: 'var(--epods--color-text-secondary)',
 				fontWeight: '600',
-				cursor: isDisabled ? 'not-allowed' : 'pointer',
+				cursor: cursor,
 				display: 'flex',
 				alignItems: 'center',
 				flexDirection: 'row',
@@ -67,7 +78,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 			ref={ref}
 			data-testid="session-tabs-tab"
 		>
-			{props.children}
+			{children}
 		</div>
 	);
 });
