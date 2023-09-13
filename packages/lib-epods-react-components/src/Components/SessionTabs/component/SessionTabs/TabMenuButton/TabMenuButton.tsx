@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
@@ -52,7 +52,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		setTabName(e.target.value);
 	};
 
-	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
 		const prevTarget = e?.relatedTarget?.parentNode?.previousElementSibling;
 		if (prevTarget !== inputRef.current) {
 			setEdit(false);
@@ -85,6 +85,12 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		}
 	};
 
+	useEffect(() => {
+		if (edit && inputRef.current) {
+			inputRef.current.focus({ preventScroll: true });
+		}
+	}, [edit]);
+
 	return (
 		<SessionTab
 			isActive={isActive}
@@ -104,7 +110,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					cursor: 'inherit',
 					color: isActive ? theme.colors.primary : undefined,
 					div: {
-						paddingRight: edit ? 0 : undefined,
+						paddingRight: 0,
 					},
 					span: {
 						width: 'auto',
