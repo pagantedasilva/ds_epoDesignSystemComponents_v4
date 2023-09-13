@@ -8,12 +8,14 @@ interface SessionTabProps {
 	onClick: (e) => void;
 	children: JSX.Element | JSX.Element[];
 	edit: boolean;
+	onMouseEnter: (e) => void;
+	onMouseLeave: (e) => void;
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
 	const [css] = useStyletron();
-	const { isActive, isDisabled, isDragging, onClick, edit, children } = props;
+	const { isActive, isDisabled, isDragging, onClick, edit, children, onMouseEnter, onMouseLeave } = props;
 	const [data, setData] = useState({
 		width: 0,
 		widthCss: WIDTH_AUTO_CSS,
@@ -77,6 +79,8 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"
+			onMouseEnter={onMouseEnter}
+			onMouseLeave={onMouseLeave}
 		>
 			{children}
 		</div>

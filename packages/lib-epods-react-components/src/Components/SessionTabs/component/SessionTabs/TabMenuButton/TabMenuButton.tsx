@@ -40,9 +40,9 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	isReordering,
 	onClick,
 }) => {
-	const [open, setOpen] = useState(false);
 	const [edit, setEdit] = useState(false);
 	const [tabName, setTabName] = useState(name);
+	const [isMenuShown, setIsMenuShown] = useState(false);
 
 	const inputRef = useRef<HTMLInputElement>(null);
 	const labelRef = useRef<HTMLSpanElement>(null);
@@ -83,7 +83,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	const handleEdit = () => {
 		if (allowEdit) {
 			setEdit(true);
-			setOpen(false);
 		}
 	};
 
@@ -101,6 +100,10 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			onClick={handleClick}
 			ref={tabRef}
 			edit={edit}
+			onMouseEnter={e => setIsMenuShown(true)}
+			onMouseLeave={e => {
+				if (!isActive) setIsMenuShown(false);
+			}}
 		>
 			<div
 				className={css({
@@ -157,7 +160,11 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			{!dropdownOptions?.length ? (
 				<span style={{ width: '14px', display: 'block' }} />
 			) : (
-				<>
+				<div
+					className={css({
+						visibility: isMenuShown || isActive ? undefined : 'hidden',
+					})}
+				>
 					{!edit && (
 						<div onClick={e => e.stopPropagation()} style={{ textAlign: 'left' }}>
 							<DropdownButton
@@ -176,7 +183,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							/>
 						</div>
 					)}
-				</>
+				</div>
 			)}
 		</SessionTab>
 	);
