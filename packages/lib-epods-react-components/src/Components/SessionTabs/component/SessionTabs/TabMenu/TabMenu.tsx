@@ -201,8 +201,9 @@ const TabMenuRenderer = ({
 					fontSize: '100%',
 					height: '36px',
 					':focus': {
-						outline: '1px solid var(--epods--color-bg-primary) !important',
+						border: '1px solid var(--epods--color-bg-primary) !important',
 					},
+					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
 				style={style}
