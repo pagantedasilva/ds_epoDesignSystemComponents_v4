@@ -72,6 +72,7 @@ export const DefaultEditor = args => {
 					disabled={disabled}
 					isDarkTheme={isDarkTheme}
 					error={error}
+					maxHeight="200px"
 					editorConfiguration={{
 						standardClauses: {
 							standardClausesData: dataSC,

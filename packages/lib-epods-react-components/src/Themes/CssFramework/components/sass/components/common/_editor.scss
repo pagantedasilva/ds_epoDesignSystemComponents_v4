@@ -129,20 +129,29 @@
 	/* -- Extra styling -------------------------------------------------------------------------- */
 	.ck.ck-toolbar {
 		padding: 8px;
-		> &__items {
-			height: 26px; // Compact (only size available for v1)
+		// Border & paddings for buttons on toolbar
+		> .ck-toolbar__items,
+		> .ck-toolbar__grouped-dropdown {
+			> .ck-dropdown > .ck-splitbutton > .ck-button,
+			> .ck-file-dialog-button > .ck-button,
+			> .ck-dropdown > .ck-button,
+			> .ck-button {
+				border: 1px solid var(--epods--color-border);
+				padding: 3px; // Compact (only size available for v1)
+			}
 		}
 	}
 
-	.ck.ck-button,
-	a.ck.ck-button {
-		border: 1px solid var(--epods--color-border);
-		min-height: auto;
-		min-width: auto;
-		padding: 3px; // Compact (only size available for v1)
-		&_with-text {
+	.ck-toolbar__items,
+	.ck-toolbar__items > div {
+		> .ck.ck-button_with-text {
 			height: 28px !important; // Compact (only size available for v1)
 		}
+	}
+
+	.ck.ck-button:not(.ck.ck-dropdown__panel .ck.ck-button) {
+		min-height: auto;
+		min-width: auto;
 	}
 
 	.ck.ck-dropdown > .ck.ck-button {
@@ -162,13 +171,9 @@
 	.ck-content {
 		color: var(--epods--color-text-primary);
 	}
+	/* -------------- Mimicking DS toolbar using CSS ------------------------------------------------------ */
 
-	.ck.ck-button:has(+ .ck.ck-button) {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-		margin-right: 0;
-	}
-
+	// Possible combinations (button -> button || button -> dropdown || etc.) for right border
 	.ck.ck-button:has(+ .ck.ck-button),
 	.ck.ck-button:has(+ .ck.ck-dropdown),
 	.ck.ck-button:has(+ .ck.ck-dropdown) .ck.ck-button,
@@ -178,10 +183,18 @@
 	.ck.ck-dropdown:has(+ .ck-file-dialog-button),
 	.ck-file-dialog-button:has(+ .ck.ck-button) .ck.ck-button,
 	.ck-file-dialog-button:has(+ .ck.ck-dropdown) .ck.ck-button {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
+		// We don't want to style anything inside the plugin dropdowns
+		// But we want the grouped toolbar (responsive) to be styled
+		&:not(.ck-dropdown:not(.ck-toolbar__grouped-dropdown)
+				> .ck-dropdown__button
+				+ .ck-dropdown__panel
+				.ck.ck-button) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
 	}
 
+	// Possible combinations (button -> button || button -> dropdown || etc.) for left border
 	.ck.ck-button + .ck.ck-button,
 	.ck.ck-button:has(+ .ck.ck-dropdown),
 	.ck.ck-button + .ck.ck-dropdown .ck.ck-button,
@@ -192,15 +205,32 @@
 	.ck-file-dialog-button:has(+ .ck.ck-dropdown) .ck-button,
 	.ck-file-dialog-button + .ck.ck-button,
 	.ck-file-dialog-button + .ck.ck-dropdown .ck.ck-button {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		border-left-color: transparent;
+		// We don't want to style anything inside the plugin dropdowns
+		// But we want the grouped toolbar (responsive) to be styled
+		&:not(.ck-dropdown:not(.ck-toolbar__grouped-dropdown)
+				> .ck-dropdown__button
+				+ .ck-dropdown__panel
+				.ck.ck-button) {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+			border-left-color: transparent;
+		}
+	}
+
+	// First element of dropdown toolbar (Responsive)
+	.ck-dropdown__panel .ck-toolbar__items > *:first-child {
+		&.ck-dropdown > .ck-button,
+		&.ck-button {
+			border-left: 1px solid var(--epods--color-border) !important;
+			border-top-left-radius: var(--ck-border-radius) !important;
+			border-bottom-left-radius: var(--ck-border-radius) !important;
+		}
 	}
 
 	.ck.ck-toolbar__separator + .ck.ck-dropdown > .ck.ck-button {
-		border-left-color: var(--epods--color-border);
-		border-top-left-radius: var(--ck-border-radius);
-		border-bottom-left-radius: var(--ck-border-radius);
+		border-left-color: var(--epods--color-border) !important;
+		border-top-left-radius: var(--ck-border-radius) !important;
+		border-bottom-left-radius: var(--ck-border-radius) !important;
 	}
 
 	/* ----------------------------------------------------------------------------------------------- */
@@ -257,25 +287,14 @@
 		}
 	}
 
-	.ck-dropdown__panel_se,
-	.ck-dropdown__panel_sw .ck-dropdown__panel_sw {
-		.ck.ck-button {
-			border: 1px solid;
-		}
-	}
-
 	.ck.ck-toolbar > .ck.ck-toolbar__grouped-dropdown > .ck.ck-button.ck-dropdown__button {
 		padding: 3px 8px;
 	}
 
-	.ck.ck-button.ck-disabled:active,
+	// .ck.ck-button.ck-disabled:active,
 	.ck.ck-button.ck-disabled:focus,
-	a.ck.ck-button.ck-disabled:active,
-	a.ck.ck-button.ck-disabled:focus,
-	.ck.ck-button:active,
-	.ck.ck-button:focus,
-	a.ck.ck-button:active,
-	a.ck.ck-button:focus {
+	// .ck.ck-button:active,
+	.ck.ck-button:focus {
 		outline-width: 2.01px !important;
 		outline-style: solid !important;
 		outline-color: var(--epods--color-border-focus) !important;
