@@ -29,6 +29,10 @@ export interface ISharedOwnProps {
 	 */
 	maxHeight?: string;
 	/**
+	 * Min height the editor can occupy in px
+	 */
+	minHeight?: string;
+	/**
 	 * Renders component in error state
 	 */
 	error?: boolean;
