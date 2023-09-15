@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { observer } from 'mobx-react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
@@ -190,4 +189,4 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	);
 };
 
-export default observer(TabMenuButton);
+export default TabMenuButton;
