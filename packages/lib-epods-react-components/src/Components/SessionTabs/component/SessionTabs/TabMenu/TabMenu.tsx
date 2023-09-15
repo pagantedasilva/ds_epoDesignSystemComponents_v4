@@ -1,13 +1,13 @@
 import React, { Component, useState } from 'react';
 import { useStyletron } from 'styletron-react';
-import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
+import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable, arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
-
+import { focusRing, focusRingInset } from '../../../../../Themes/base/focusRing';
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
@@ -183,7 +183,6 @@ const TabMenuRenderer = ({
 		transform: CSS.Translate.toString(transform),
 		transition,
 		display: 'inline-flex',
-		opacity: isDragging ? 0.5 : undefined,
 	};
 
 	return (
@@ -201,9 +200,8 @@ const TabMenuRenderer = ({
 					verticalAlign: 'bottom',
 					fontSize: '100%',
 					height: '36px',
-					':focus': {
-						outline: '1px solid var(--epods--color-bg-primary) !important',
-					},
+					':focus': focusRingInset,
+					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
 				style={style}
@@ -225,9 +223,9 @@ const TabMenuRenderer = ({
 					popoverRef={popoverRef}
 					id={item.id}
 					name={item.name}
-					template={item.template}
 					isActive={isActive}
 					isDisabled={isDisabled}
+					isDragging={isDragging}
 					isTabEditing={tabEditing}
 					onClick={e => {
 						e.preventDefault();
@@ -238,11 +236,6 @@ const TabMenuRenderer = ({
 						setTabEditing(false);
 						item.editName(name)?.finally(() => onTabRenamed(tabElement));
 					}}
-					alignRight={alignDropdownToRight}
-					sessionsCount={sessionsCount}
-					removeActiveSession={removeActiveSession}
-					cloneActiveSession={cloneActiveSession}
-					navigateToDejavuFamily={navigateToDejavuFamily}
 					activeSessionId={activeSessionId}
 					isReordering={isReordering}
 					dropdownOptions={dropdownOptions}

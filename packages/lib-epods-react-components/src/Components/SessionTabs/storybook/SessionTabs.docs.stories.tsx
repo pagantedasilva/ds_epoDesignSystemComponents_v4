@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -105,9 +104,18 @@ export const PlaygroundLite = (args: any) => {
 	const handleAction = (action, tabId) => {
 		switch (action.item.actionId) {
 			case 'clone':
-				const selectedTab = tabs.find(tab => tab.id === tabId).name;
-				const newCloneTabs = tabs.concat([{ id: tabs.length.toString(), name: selectedTab }]);
-				setTabs(newCloneTabs);
+				const selectedTab = tabs.find(tab => tab.id === tabId);
+				if (selectedTab) {
+					const newCloneTabs = tabs.concat([
+						{
+							id: tabs.length.toString(),
+							name: selectedTab.name,
+							editName: (newName: any) => {},
+							disabled: false,
+						},
+					]);
+					setTabs(newCloneTabs);
+				}
 				break;
 			case 'delete':
 				const newDeleteTabs = tabs.filter(tab => tab.id !== tabId);
@@ -125,6 +133,7 @@ export const PlaygroundLite = (args: any) => {
 			editName: newName => {
 				handleNameChange(newName, id);
 			},
+			disabled: false,
 		};
 		const newTabs = tabs.concat([newTab]);
 		setTabs(newTabs);
@@ -148,7 +157,7 @@ export const PlaygroundLite = (args: any) => {
 				activateTab={setSelectedTab}
 				items={tabs}
 				createTab={handleCreateTab}
-				activeItemId={selectedTab.toString()}
+				activeItemId={selectedTab && selectedTab.toString()}
 				allowCreate={args.allowCreate}
 				allowEdit={args.allowEdit}
 				allowDnd={args.allowDnd}
