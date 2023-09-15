@@ -157,7 +157,7 @@ export const PlaygroundLite = (args: any) => {
 				activateTab={setSelectedTab}
 				items={tabs}
 				createTab={handleCreateTab}
-				activeItemId={selectedTab.toString()}
+				activeItemId={selectedTab && selectedTab.toString()}
 				allowCreate={args.allowCreate}
 				allowEdit={args.allowEdit}
 				allowDnd={args.allowDnd}

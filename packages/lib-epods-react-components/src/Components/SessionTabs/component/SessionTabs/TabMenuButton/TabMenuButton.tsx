@@ -55,7 +55,8 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	};
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
-		const prevTarget = e?.relatedTarget?.parentNode?.previousElementSibling;
+		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
+			?.previousSibling;
 		if (prevTarget !== inputRef.current) {
 			setEdit(false);
 		}

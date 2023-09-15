@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
-
+import { focusRing, focusRingInset } from '../../../../../Themes/base/focusRing';
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
@@ -200,9 +200,7 @@ const TabMenuRenderer = ({
 					verticalAlign: 'bottom',
 					fontSize: '100%',
 					height: '36px',
-					':focus': {
-						border: '1px solid var(--epods--color-bg-primary) !important',
-					},
+					':focus': focusRingInset,
 					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
@@ -225,7 +223,6 @@ const TabMenuRenderer = ({
 					popoverRef={popoverRef}
 					id={item.id}
 					name={item.name}
-					template={item.template}
 					isActive={isActive}
 					isDisabled={isDisabled}
 					isDragging={isDragging}
@@ -239,11 +236,6 @@ const TabMenuRenderer = ({
 						setTabEditing(false);
 						item.editName(name)?.finally(() => onTabRenamed(tabElement));
 					}}
-					alignRight={alignDropdownToRight}
-					sessionsCount={sessionsCount}
-					removeActiveSession={removeActiveSession}
-					cloneActiveSession={cloneActiveSession}
-					navigateToDejavuFamily={navigateToDejavuFamily}
 					activeSessionId={activeSessionId}
 					isReordering={isReordering}
 					dropdownOptions={dropdownOptions}
