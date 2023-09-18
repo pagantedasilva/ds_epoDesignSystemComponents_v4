@@ -118,6 +118,7 @@ const _TabMenu = props => {
 								tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
 							return (
 								<TabMenuRenderer
+									key={item.id}
 									item={item}
 									isActive={isActive}
 									isDisabled={item.disabled}
