@@ -41,6 +41,7 @@ export interface ContextMenuReturn {
 	menuProps: BindMenuProps;
 	onContextMenu: (event: MouseEvent) => void;
 	visibleOnPosition: (points: AnchorPoint) => void;
+	closeContextMenu: () => void;
 }
 
 export const DF = () => {};
