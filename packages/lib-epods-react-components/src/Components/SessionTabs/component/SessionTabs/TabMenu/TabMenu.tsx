@@ -7,7 +7,6 @@ import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
-import { focusRing, focusRingInset } from '../../../../../Themes/base/focusRing';
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
@@ -171,7 +170,7 @@ const TabMenuRenderer = ({
 	const [tabEditing, setTabEditing] = useState(false);
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
-		disabled: !allowDnd,
+		disabled: !allowDnd || tabEditing,
 	});
 
 	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
@@ -233,7 +232,12 @@ const TabMenuRenderer = ({
 					onClick={e => {
 						e.preventDefault();
 						e.stopPropagation();
-						return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
+						if (isActive) {
+							setTabEditing(true);
+						} else if (!isDisabled) {
+							return activateTab(item.id, item.index);
+						}
+						return null;
 					}}
 					editName={(name, tabElement) => {
 						setTabEditing(false);
