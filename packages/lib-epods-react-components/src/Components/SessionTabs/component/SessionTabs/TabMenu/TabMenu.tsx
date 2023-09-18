@@ -201,7 +201,9 @@ const TabMenuRenderer = ({
 					verticalAlign: 'bottom',
 					fontSize: '100%',
 					height: '36px',
-					':focus': focusRingInset,
+					':focus': {
+						borderBottom: '1px solid var(--epods--color-bg-primary) !important',
+					},
 					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
