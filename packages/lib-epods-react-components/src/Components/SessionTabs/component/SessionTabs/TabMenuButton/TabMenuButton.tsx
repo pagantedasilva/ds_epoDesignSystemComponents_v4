@@ -110,7 +110,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					fontFamily: 'var(--epods--font-base-bold)',
 					fontSize: 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
-					marginLeft: edit ? theme.sizing.scale200 : theme.sizing.scale400,
+					marginLeft: edit ? theme.sizing.scale200 : '32px',
 					marginRight: edit ? theme.sizing.scale300 : 0,
 					width: 'inherit',
 					cursor: 'inherit',
