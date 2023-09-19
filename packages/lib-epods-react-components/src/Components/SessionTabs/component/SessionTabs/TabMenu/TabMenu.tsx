@@ -1,4 +1,4 @@
-import React, { Component, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -168,6 +168,8 @@ const TabMenuRenderer = ({
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
+	const [tabName, setTabName] = useState(item.name);
+
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
 		disabled: !allowDnd || tabEditing,
@@ -183,6 +185,57 @@ const TabMenuRenderer = ({
 		transform: CSS.Translate.toString(transform),
 		transition,
 		display: 'inline-flex',
+	};
+
+	const inputRef = useRef<HTMLInputElement>(null);
+	const labelRef = useRef<HTMLSpanElement>(null);
+	const tabRef = useRef<HTMLDivElement>(null);
+
+	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
+		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
+			?.previousSibling;
+		if (prevTarget !== inputRef.current) {
+			setTabEditing(false);
+		}
+		if (tabName === '') {
+			setTabName(item.name);
+		} else {
+			setTabEditing(false);
+			item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+		}
+	};
+
+	const handleNameChange = (e: any) => {
+		setTabName(e.target.value);
+	};
+
+	console.log('item.name', item.name);
+
+	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+		if (e.key === 'Enter') {
+			handleInputBlur(e);
+		}
+	};
+
+	const handleClick = (e: React.MouseEvent) => {
+		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
+			if (allowEdit) {
+				setTabEditing(true);
+			}
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		if (isActive) {
+			setTabEditing(true);
+		} else if (!isDisabled) {
+			return activateTab(item.id, item.index);
+		}
+		return null;
+	};
+
+	const handleEditName = (name, tabElement) => {
+		setTabEditing(false);
+		item.editName(tabName)?.finally(() => onTabRenamed(tabElement));
 	};
 
 	return (
@@ -224,30 +277,20 @@ const TabMenuRenderer = ({
 				<TabMenuButton
 					popoverRef={popoverRef}
 					id={item.id}
-					name={item.name}
+					name={tabName}
 					isActive={isActive}
 					isDisabled={isDisabled}
 					isDragging={isDragging}
 					isTabEditing={tabEditing}
-					onClick={e => {
-						e.preventDefault();
-						e.stopPropagation();
-						if (isActive) {
-							setTabEditing(true);
-						} else if (!isDisabled) {
-							return activateTab(item.id, item.index);
-						}
-						return null;
-					}}
-					editName={(name, tabElement) => {
-						setTabEditing(false);
-						item.editName(name)?.finally(() => onTabRenamed(tabElement));
-					}}
-					activeSessionId={activeSessionId}
-					isReordering={isReordering}
 					dropdownOptions={dropdownOptions}
 					onDropdownAction={onDropdownAction}
-					allowEdit={allowEdit}
+					handleClick={handleClick}
+					handleInput={handleInput}
+					handleInputBlur={handleInputBlur}
+					handleNameChange={handleNameChange}
+					inputRef={inputRef}
+					labelRef={labelRef}
+					tabRef={tabRef}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>
