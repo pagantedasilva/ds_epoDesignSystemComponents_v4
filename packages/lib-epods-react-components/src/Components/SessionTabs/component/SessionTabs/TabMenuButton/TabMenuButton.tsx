@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
+import { focusRingInset } from '../../../../../Themes/base/focusRing';
 
 export interface TabMenuButtonProps {
 	name: string;
@@ -43,14 +44,9 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	labelRef,
 	tabRef,
 }) => {
-	const [tabName, setTabName] = useState(name);
 	const [isMenuShown, setIsMenuShown] = useState(false);
 
 	const [css, theme] = useStyletron();
-
-	const handleNameChangeOLD = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setTabName(e.target.value);
-	};
 
 	useEffect(() => {
 		if (isTabEditing && inputRef.current) {
@@ -76,7 +72,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					fontFamily: 'var(--epods--font-base-bold)',
 					fontSize: 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
-					marginLeft: isTabEditing ? theme.sizing.scale200 : '32px',
+					marginLeft: isTabEditing ? theme.sizing.scale200 : 'var(--epods--space-inset-m)',
 					marginRight: isTabEditing ? theme.sizing.scale300 : 0,
 					width: 'inherit',
 					cursor: 'inherit',
@@ -146,6 +142,13 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 								onItemSelect={(item: any) => onDropdownAction(item, id)}
 								items={dropdownOptions}
 								popoverMountNode={popoverRef}
+								buttonClassName={css({
+									aspectRatio: '1 / 1 !important',
+									minWidth: 'unset !important',
+									overflow: 'hidden',
+									width: 'auto !important',
+									':focus': focusRingInset,
+								})}
 							/>
 						</div>
 					)}

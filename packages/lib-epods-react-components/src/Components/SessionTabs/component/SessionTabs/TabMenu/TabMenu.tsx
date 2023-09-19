@@ -63,16 +63,8 @@ const _TabMenu = props => {
 		items,
 		activeItemId,
 		activateTab,
-		removeActiveSession,
-		cloneActiveSession,
-		sessionsCount,
-		tabAlignRightMenuIndex,
-		navigateToDejavuFamily,
 		listRef,
-		activeSessionId,
 		onTabRenamed,
-		isReordering,
-		setReordering,
 		dropdownOptions,
 		contextMenuOptions,
 		onDropdownAction,
@@ -112,24 +104,14 @@ const _TabMenu = props => {
 						data-testid={`${testId}-list`}
 					>
 						{items?.map((item, index) => {
-							const isActive = item.id === activeItemId;
-							const alignDropdownToRight =
-								tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
 							return (
 								<TabMenuRenderer
 									key={item.id}
 									item={item}
-									isActive={isActive}
+									isActive={item.id === activeItemId}
 									isDisabled={item.disabled}
 									activateTab={activateTab}
 									onTabRenamed={onTabRenamed}
-									alignDropdownToRight={alignDropdownToRight}
-									sessionsCount={sessionsCount}
-									removeActiveSession={removeActiveSession}
-									cloneActiveSession={cloneActiveSession}
-									navigateToDejavuFamily={navigateToDejavuFamily}
-									activeSessionId={activeSessionId}
-									isReordering={isReordering}
 									dropdownOptions={dropdownOptions}
 									contextMenuOptions={contextMenuOptions}
 									onDropdownAction={onDropdownAction}
@@ -150,13 +132,6 @@ const TabMenuRenderer = ({
 	item,
 	isActive,
 	isDisabled,
-	alignDropdownToRight,
-	sessionsCount,
-	removeActiveSession,
-	cloneActiveSession,
-	navigateToDejavuFamily,
-	activeSessionId,
-	isReordering,
 	dropdownOptions,
 	contextMenuOptions,
 	onDropdownAction,
@@ -209,8 +184,6 @@ const TabMenuRenderer = ({
 		setTabName(e.target.value);
 	};
 
-	console.log('item.name', item.name);
-
 	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === 'Enter') {
 			handleInputBlur(e);
@@ -231,11 +204,6 @@ const TabMenuRenderer = ({
 			return activateTab(item.id, item.index);
 		}
 		return null;
-	};
-
-	const handleEditName = (name, tabElement) => {
-		setTabEditing(false);
-		item.editName(tabName)?.finally(() => onTabRenamed(tabElement));
 	};
 
 	return (
