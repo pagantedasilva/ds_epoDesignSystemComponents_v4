@@ -318,6 +318,7 @@ class SessionTabs extends Component<any, any> {
 		}
 	};
 
+	//TODO: check if needed
 	/**
 	 * Updates reordering status
 	 * @param {boolean} isReordering - defines if user is reordering tabs
@@ -364,16 +365,11 @@ const SessionTabsRender = props => {
 		activeItemId,
 		activateTab,
 		createTab,
-		removeActiveSession,
-		cloneActiveSession,
-		sessionsCount,
 		allowCreate,
 		allowEdit,
 		allowDnd,
-		navigateToDejavuFamily,
 		getShortcutCombination,
 		changeDefaultSessionTemplate,
-		activeSessionId,
 		swapSession,
 		onRunATopUp,
 		onEditATopUpSearchDate,
@@ -389,7 +385,6 @@ const SessionTabsRender = props => {
 		onTabRenamed,
 		ulRef,
 		makeTabVisible,
-		setReordering,
 		navRef,
 		newRef,
 		onNavigationStart,
@@ -400,11 +395,7 @@ const SessionTabsRender = props => {
 
 	const [css] = useStyletron();
 
-	const { tabAlignRightMenuIndex, isReordering } = state;
-
 	const [activeDndId, setActiveDndId] = useState(null);
-
-	console.log('state', state);
 
 	const tabsNextPopoverRef = useRef(null);
 
@@ -556,20 +547,12 @@ const SessionTabsRender = props => {
 							allowCreate={allowCreate}
 							allowEdit={allowEdit}
 							allowDnd={allowDnd}
-							sessionsCount={sessionsCount}
-							removeActiveSession={removeActiveSession}
-							cloneActiveSession={cloneActiveSession}
-							navigateToDejavuFamily={navigateToDejavuFamily}
-							tabAlignRightMenuIndex={tabAlignRightMenuIndex}
 							ref={ulRef}
-							activeSessionId={activeSessionId}
 							makeTabVisible={makeTabVisible}
 							swapSession={swapSession}
 							onRunATopUp={onRunATopUp}
 							onEditATopUpSearchDate={onEditATopUpSearchDate}
 							aTopUpSearchDate={aTopUpSearchDate}
-							isReordering={isReordering}
-							setReordering={setReordering}
 							dropdownOptions={dropdownOptions}
 							contextMenuOptions={contextMenuOptions}
 							onDropdownAction={onDropdownAction}

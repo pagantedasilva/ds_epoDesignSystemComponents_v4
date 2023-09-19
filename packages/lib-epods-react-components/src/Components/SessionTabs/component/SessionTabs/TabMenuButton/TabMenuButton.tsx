@@ -1,202 +1,161 @@
-import React, { Component } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
-import './TabMenuButton.scss';
-import { Input, DropdownButton, List } from '../../../../../Components';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../../Components/Contextmenu-next';
+import { Input, DropdownButton } from '../../../../../Components';
+import { useStyletron } from 'baseui';
+import { focusRingInset } from '../../../../../Themes/base/focusRing';
 
-export interface EventsStoreContextProps {
-	smsEventsStore: any;
-	smsEventsService: any;
-	legacyUcsEventsStore: any;
+export interface TabMenuButtonProps {
+	name: string;
+	isActive: boolean;
+	isDisabled: boolean;
+	isDragging: boolean;
+	dropdownOptions: any[];
+	onDropdownAction: (item: any, id: string) => void;
+	popoverRef: any;
+	id: string;
+	isTabEditing: boolean;
+	handleClick: (e: React.MouseEvent) => void;
+	handleInput: any;
+	handleInputBlur: any;
+	handleNameChange: any;
+	inputRef: any;
+	labelRef: any;
+	tabRef: any;
 }
-
-const EventsStoreContext = React.createContext<EventsStoreContextProps>({
-	smsEventsStore: {},
-	smsEventsService: {},
-	legacyUcsEventsStore: {},
-} as EventsStoreContextProps);
 
 const SESS_TITLE_MAX_LEN = 35;
 const testId = 'session-tabs-menu';
 
-export class TabMenuButton extends Component<any, any> {
-	static contextType = EventsStoreContext;
+const TabMenuButton: React.FC<TabMenuButtonProps> = ({
+	name,
+	isActive,
+	isDisabled,
+	isDragging,
+	dropdownOptions,
+	onDropdownAction,
+	popoverRef,
+	id,
+	isTabEditing,
+	handleClick,
+	handleInput,
+	handleInputBlur,
+	handleNameChange,
+	inputRef,
+	labelRef,
+	tabRef,
+}) => {
+	const [isMenuShown, setIsMenuShown] = useState(false);
 
-	inputRef: React.RefObject<any>;
-	labelRef: React.RefObject<any>;
-	tabRef: React.RefObject<any>;
+	const [css, theme] = useStyletron();
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			open: false,
-			edit: false,
-			name: props.name,
-			savedName: props.name,
-			loaded: false,
-		};
-		this.inputRef = React.createRef();
-		this.labelRef = React.createRef();
-		this.tabRef = React.createRef();
-	}
-
-	toggleOpen = () => {
-		this.setState(prevState => {
-			prevState.open = !prevState.open;
-			return prevState;
-		});
-	};
-
-	handleClose = () => {
-		this.setState({
-			open: false,
-		});
-	};
-
-	handleNameChange = e => {
-		this.setState({ name: e.target.value });
-	};
-
-	handleInputBlur = e => {
-		const prevTarget = e?.relatedTarget?.parentNode?.previousElementSibling;
-		if (prevTarget !== this.inputRef.current) {
-			this.setState({ edit: false });
+	useEffect(() => {
+		if (isTabEditing && inputRef.current) {
+			inputRef.current.focus({ preventScroll: true });
 		}
-		if (this.state.name === '') {
-			this.setState({ name: this.state.savedName });
-		} else {
-			this.props.editName(this.state.name, this.tabRef.current);
-			this.setState({ savedName: this.state.name });
-		}
-	};
+	}, [isTabEditing]);
 
-	handleInput = e => {
-		if (e.key === 'Enter') {
-			this.handleInputBlur(e);
-		}
-	};
-
-	handleClick = e => {
-		const { isActive, onClick } = this.props;
-		if (
-			isActive &&
-			!this.state.edit &&
-			e.target &&
-			(e.target === this.labelRef.current || e.target === this.tabRef.current)
-		) {
-			this.handleEdit();
-		}
-		onClick(e);
-	};
-
-	handleEdit = () => {
-		if (this.props.allowEdit) {
-			this.setState({ edit: true, open: false });
-		}
-	};
-
-	handleMenuIsShown = () => {
-		this.setState({ open: true });
-	};
-
-	handleMenuIsHidden = () => {
-		this.setState({ loaded: false, open: false });
-	};
-
-	_renderInput() {
-		const { edit, name } = this.state;
-		const { id } = this.props;
-
-		return (
-			<div className={`tabName ${edit ? 'edit' : ''}`} data-testid={`${testId}-input-container`}>
-				{edit ? (
+	return (
+		<SessionTab
+			isActive={isActive}
+			isDisabled={isDisabled}
+			isDragging={isDragging}
+			onClick={handleClick}
+			ref={tabRef}
+			edit={isTabEditing}
+			onMouseEnter={e => setIsMenuShown(true)}
+			onMouseLeave={e => {
+				if (!isActive) setIsMenuShown(false);
+			}}
+		>
+			<div
+				className={css({
+					fontFamily: 'var(--epods--font-base-bold)',
+					fontSize: 'var(--epods--font-size-c6)',
+					lineHeight: 'var(--epods--line-height-c6)',
+					marginLeft: isTabEditing ? theme.sizing.scale200 : 'var(--epods--space-inset-m)',
+					marginRight: isTabEditing ? theme.sizing.scale300 : 0,
+					width: 'inherit',
+					cursor: 'inherit',
+					color: isActive ? theme.colors.primary : undefined,
+					div: {
+						paddingRight: 0,
+					},
+					span: {
+						width: 'auto',
+					},
+					'.label': {
+						display: 'block',
+						padding: `0 ${theme.sizing.scale200}`,
+						userSelect: 'none',
+					},
+				})}
+				data-testid={`${testId}-input-container`}
+			>
+				{isTabEditing ? (
 					<Input
 						value={name}
+						size="mini"
 						maxLength={SESS_TITLE_MAX_LEN}
 						autoFocus={false}
-						onChange={this.handleNameChange}
+						onChange={handleNameChange}
 						clearable={true}
-						inputRef={this.inputRef}
-						onBlur={this.handleInputBlur}
-						onKeyDown={this.handleInput}
+						inputRef={inputRef}
+						onBlur={handleInputBlur}
+						onKeyDown={handleInput}
 						id={`${testId}-input-${id}`}
 						overrides={{
 							ClearIcon: {
 								style: {
 									display: 'flex',
+									cursor: 'pointer',
 								},
 							},
 						}}
 					/>
 				) : (
-					<span ref={this.labelRef} className="label" data-testid={`${testId}-input-label`}>
+					<span ref={labelRef} className="label" data-testid={`${testId}-input-label`}>
 						{name}
 					</span>
 				)}
 			</div>
-		);
-	}
 
-	componentDidUpdate(prevProps, prevState, snapshot) {
-		const { isActive, id, activeSessionId } = this.props;
-		const { loaded, open, edit } = this.state;
-		if (isActive && id === activeSessionId && !loaded && open) {
-			this.setState({ loaded: true });
-		}
-		if (edit && prevState.edit !== edit && this.inputRef?.current) {
-			this.inputRef.current.focus({ preventScroll: true });
-		} else if (edit && !isActive && this.inputRef?.current) {
-			this.handleInputBlur(this.inputRef?.current);
-		}
-		if (this.props.isReordering && open) {
-			this.handleClose();
-		}
-	}
+			{!dropdownOptions?.length ? (
+				<span style={{ width: '14px', display: 'block' }} />
+			) : (
+				<div
+					className={css({
+						visibility: isMenuShown || isActive ? undefined : 'hidden',
+					})}
+				>
+					{!isTabEditing && (
+						<div onClick={e => e.stopPropagation()} style={{ textAlign: 'left' }}>
+							<DropdownButton
+								tabIndex={isDisabled ? -1 : 0}
+								disabled={isDisabled}
+								icon="more_vert"
+								aria-label="tab options"
+								iconChevron={false}
+								theme="minimal"
+								styleListContainer={{}}
+								size="compact"
+								ignoreBoundary={true}
+								onItemSelect={(item: any) => onDropdownAction(item, id)}
+								items={dropdownOptions}
+								popoverMountNode={popoverRef}
+								buttonClassName={css({
+									aspectRatio: '1 / 1 !important',
+									minWidth: 'unset !important',
+									overflow: 'hidden',
+									width: 'auto !important',
+									':focus': focusRingInset,
+								})}
+							/>
+						</div>
+					)}
+				</div>
+			)}
+		</SessionTab>
+	);
+};
 
-	componentWillReceiveProps = nextProps => {
-		if (nextProps.isTabEditing === true) {
-			this.handleEdit();
-		}
-	};
-
-	render() {
-		const { id, isActive, isDisabled, dropdownOptions, onDropdownAction, popoverRef } = this.props;
-		const { open } = this.state;
-		return (
-			<SessionTab
-				isActive={isActive}
-				isDisabled={isDisabled}
-				// @ts-ignore
-				onClick={this.handleClick}
-				isOpen={open}
-				ref={this.tabRef}
-				edit={this.state.edit}
-			>
-				{this._renderInput()}
-
-				{!dropdownOptions?.length ? (
-					<span style={{ width: '14px', display: 'block' }} />
-				) : (
-					<div onClick={e => e.stopPropagation()} style={{ textAlign: 'left' }}>
-						{' '}
-						{/* TODO: check if needed after integrating the context menu */}
-						<DropdownButton
-							tabIndex={isDisabled ? -1 : 0}
-							disabled={isDisabled}
-							icon="more_vert"
-							aria-label="tab options"
-							iconChevron={false}
-							theme="minimal"
-							styleListContainer={{}}
-							size="compact"
-							ignoreBoundary={true}
-							onItemSelect={(item: any) => onDropdownAction(item, id)}
-							items={dropdownOptions}
-							popoverMountNode={popoverRef}
-						/>
-					</div>
-				)}
-			</SessionTab>
-		);
-	}
-}
+export default TabMenuButton;

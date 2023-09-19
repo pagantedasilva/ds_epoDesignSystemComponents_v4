@@ -1,13 +1,12 @@
-import React, { Component, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useStyletron } from 'styletron-react';
-import { TabMenuButton } from '../TabMenuButton/TabMenuButton';
+import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable, arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
-
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
@@ -64,16 +63,8 @@ const _TabMenu = props => {
 		items,
 		activeItemId,
 		activateTab,
-		removeActiveSession,
-		cloneActiveSession,
-		sessionsCount,
-		tabAlignRightMenuIndex,
-		navigateToDejavuFamily,
 		listRef,
-		activeSessionId,
 		onTabRenamed,
-		isReordering,
-		setReordering,
 		dropdownOptions,
 		contextMenuOptions,
 		onDropdownAction,
@@ -113,23 +104,14 @@ const _TabMenu = props => {
 						data-testid={`${testId}-list`}
 					>
 						{items?.map((item, index) => {
-							const isActive = item.id === activeItemId;
-							const alignDropdownToRight =
-								tabAlignRightMenuIndex !== null ? index + 1 >= tabAlignRightMenuIndex : false;
 							return (
 								<TabMenuRenderer
+									key={item.id}
 									item={item}
-									isActive={isActive}
+									isActive={item.id === activeItemId}
 									isDisabled={item.disabled}
 									activateTab={activateTab}
 									onTabRenamed={onTabRenamed}
-									alignDropdownToRight={alignDropdownToRight}
-									sessionsCount={sessionsCount}
-									removeActiveSession={removeActiveSession}
-									cloneActiveSession={cloneActiveSession}
-									navigateToDejavuFamily={navigateToDejavuFamily}
-									activeSessionId={activeSessionId}
-									isReordering={isReordering}
 									dropdownOptions={dropdownOptions}
 									contextMenuOptions={contextMenuOptions}
 									onDropdownAction={onDropdownAction}
@@ -150,13 +132,6 @@ const TabMenuRenderer = ({
 	item,
 	isActive,
 	isDisabled,
-	alignDropdownToRight,
-	sessionsCount,
-	removeActiveSession,
-	cloneActiveSession,
-	navigateToDejavuFamily,
-	activeSessionId,
-	isReordering,
 	dropdownOptions,
 	contextMenuOptions,
 	onDropdownAction,
@@ -168,9 +143,11 @@ const TabMenuRenderer = ({
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
+	const [tabName, setTabName] = useState(item.name);
+
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
-		disabled: !allowDnd,
+		disabled: !allowDnd || tabEditing,
 	});
 
 	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
@@ -183,7 +160,50 @@ const TabMenuRenderer = ({
 		transform: CSS.Translate.toString(transform),
 		transition,
 		display: 'inline-flex',
-		opacity: isDragging ? 0.5 : undefined,
+	};
+
+	const inputRef = useRef<HTMLInputElement>(null);
+	const labelRef = useRef<HTMLSpanElement>(null);
+	const tabRef = useRef<HTMLDivElement>(null);
+
+	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
+		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
+			?.previousSibling;
+		if (prevTarget !== inputRef.current) {
+			setTabEditing(false);
+		}
+		if (tabName === '') {
+			setTabName(item.name);
+		} else {
+			setTabEditing(false);
+			item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+		}
+	};
+
+	const handleNameChange = (e: any) => {
+		setTabName(e.target.value);
+	};
+
+	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+		if (e.key === 'Enter') {
+			handleInputBlur(e);
+		}
+	};
+
+	const handleClick = (e: React.MouseEvent) => {
+		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
+			if (allowEdit) {
+				setTabEditing(true);
+			}
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		if (isActive) {
+			setTabEditing(true);
+		} else if (!isDisabled) {
+			return activateTab(item.id, item.index);
+		}
+		return null;
 	};
 
 	return (
@@ -202,8 +222,9 @@ const TabMenuRenderer = ({
 					fontSize: '100%',
 					height: '36px',
 					':focus': {
-						outline: '1px solid var(--epods--color-bg-primary) !important',
+						borderBottom: '1px solid var(--epods--color-bg-primary) !important',
 					},
+					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
 				style={style}
@@ -224,30 +245,20 @@ const TabMenuRenderer = ({
 				<TabMenuButton
 					popoverRef={popoverRef}
 					id={item.id}
-					name={item.name}
-					template={item.template}
+					name={tabName}
 					isActive={isActive}
 					isDisabled={isDisabled}
+					isDragging={isDragging}
 					isTabEditing={tabEditing}
-					onClick={e => {
-						e.preventDefault();
-						e.stopPropagation();
-						return !isActive && !isDisabled ? activateTab(item.id, item.index) : null;
-					}}
-					editName={(name, tabElement) => {
-						setTabEditing(false);
-						item.editName(name)?.finally(() => onTabRenamed(tabElement));
-					}}
-					alignRight={alignDropdownToRight}
-					sessionsCount={sessionsCount}
-					removeActiveSession={removeActiveSession}
-					cloneActiveSession={cloneActiveSession}
-					navigateToDejavuFamily={navigateToDejavuFamily}
-					activeSessionId={activeSessionId}
-					isReordering={isReordering}
 					dropdownOptions={dropdownOptions}
 					onDropdownAction={onDropdownAction}
-					allowEdit={allowEdit}
+					handleClick={handleClick}
+					handleInput={handleInput}
+					handleInputBlur={handleInputBlur}
+					handleNameChange={handleNameChange}
+					inputRef={inputRef}
+					labelRef={labelRef}
+					tabRef={tabRef}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>

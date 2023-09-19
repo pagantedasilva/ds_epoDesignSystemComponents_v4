@@ -22,6 +22,7 @@ export const NewTab = (props: any) => {
 				height: '100%',
 				display: 'flex',
 				alignItems: 'center',
+				paddingTop: '3px',
 			})}
 			data-testid={`${linkTestId}-link-container`}
 		>
@@ -36,6 +37,11 @@ export const NewTab = (props: any) => {
 						handleCreateSession();
 					}
 				}}
+				className={css({
+					fontFamily: 'var(--epods--font-base-semibold)',
+					fontSize: 'var(--epods--font-size-c6)',
+					lineHeight: 'var(--epods--line-height-c6)',
+				})}
 			>
 				<span
 					onClick={() => {
