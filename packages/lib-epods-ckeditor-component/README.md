@@ -100,7 +100,8 @@ import { Editor } from '@epo/epods-ckeditor-component';
 | data  | string  | Initial content inside the text editor  | ""  |
 |disabled   | boolean  | Sets editor to “readOnly” mode | false  |
 |isDarkTheme   | boolean  | Sets editor to light/dark theme   | false  |
-| maxHeight   | string  | Max height the editor can occupy in px   | ""  |
+| minHeight   | string  | Min height the editor can occupy in px   | "225px"  |
+| maxHeight   | string  | Max height the editor can occupy in px   | "225px"  |
 | error   | boolean  | Renders component in error state   | false  |
 
 #### Events

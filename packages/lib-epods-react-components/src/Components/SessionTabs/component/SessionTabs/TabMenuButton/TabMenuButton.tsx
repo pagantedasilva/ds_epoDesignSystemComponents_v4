@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
+import { focusRingInset } from '../../../../../Themes/base/focusRing';
 
 export interface TabMenuButtonProps {
 	name: string;
@@ -12,12 +13,14 @@ export interface TabMenuButtonProps {
 	onDropdownAction: (item: any, id: string) => void;
 	popoverRef: any;
 	id: string;
-	activeSessionId: string;
 	isTabEditing: boolean;
-	allowEdit: boolean;
-	editName: (name: string, tabRef: any) => void;
-	isReordering: boolean;
-	onClick: (e: React.MouseEvent) => void;
+	handleClick: (e: React.MouseEvent) => void;
+	handleInput: any;
+	handleInputBlur: any;
+	handleNameChange: any;
+	inputRef: any;
+	labelRef: any;
+	tabRef: any;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -32,65 +35,24 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	onDropdownAction,
 	popoverRef,
 	id,
-	activeSessionId,
 	isTabEditing,
-	allowEdit,
-	editName,
-	isReordering,
-	onClick,
+	handleClick,
+	handleInput,
+	handleInputBlur,
+	handleNameChange,
+	inputRef,
+	labelRef,
+	tabRef,
 }) => {
-	const [edit, setEdit] = useState(false);
-	const [tabName, setTabName] = useState(name);
 	const [isMenuShown, setIsMenuShown] = useState(false);
-
-	const inputRef = useRef<HTMLInputElement>(null);
-	const labelRef = useRef<HTMLSpanElement>(null);
-	const tabRef = useRef<HTMLDivElement>(null);
 
 	const [css, theme] = useStyletron();
 
-	const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setTabName(e.target.value);
-	};
-
-	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
-		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
-			?.previousSibling;
-		if (prevTarget !== inputRef.current) {
-			setEdit(false);
-		}
-		if (tabName === '') {
-			setTabName(name);
-		} else {
-			editName(tabName, tabRef.current);
-			setTabName(tabName);
-		}
-	};
-
-	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === 'Enter') {
-			handleInputBlur(e);
-		}
-	};
-
-	const handleClick = (e: React.MouseEvent) => {
-		if (isActive && !edit && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
-			handleEdit();
-		}
-		onClick(e);
-	};
-
-	const handleEdit = () => {
-		if (allowEdit) {
-			setEdit(true);
-		}
-	};
-
 	useEffect(() => {
-		if (edit && inputRef.current) {
+		if (isTabEditing && inputRef.current) {
 			inputRef.current.focus({ preventScroll: true });
 		}
-	}, [edit]);
+	}, [isTabEditing]);
 
 	return (
 		<SessionTab
@@ -99,7 +61,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			isDragging={isDragging}
 			onClick={handleClick}
 			ref={tabRef}
-			edit={edit}
+			edit={isTabEditing}
 			onMouseEnter={e => setIsMenuShown(true)}
 			onMouseLeave={e => {
 				if (!isActive) setIsMenuShown(false);
@@ -110,8 +72,8 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					fontFamily: 'var(--epods--font-base-bold)',
 					fontSize: 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
-					marginLeft: edit ? theme.sizing.scale200 : theme.sizing.scale400,
-					marginRight: edit ? theme.sizing.scale300 : 0,
+					marginLeft: isTabEditing ? theme.sizing.scale200 : 'var(--epods--space-inset-m)',
+					marginRight: isTabEditing ? theme.sizing.scale300 : 0,
 					width: 'inherit',
 					cursor: 'inherit',
 					color: isActive ? theme.colors.primary : undefined,
@@ -129,9 +91,9 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				})}
 				data-testid={`${testId}-input-container`}
 			>
-				{edit ? (
+				{isTabEditing ? (
 					<Input
-						value={tabName}
+						value={name}
 						size="mini"
 						maxLength={SESS_TITLE_MAX_LEN}
 						autoFocus={false}
@@ -152,7 +114,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					/>
 				) : (
 					<span ref={labelRef} className="label" data-testid={`${testId}-input-label`}>
-						{tabName}
+						{name}
 					</span>
 				)}
 			</div>
@@ -165,7 +127,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						visibility: isMenuShown || isActive ? undefined : 'hidden',
 					})}
 				>
-					{!edit && (
+					{!isTabEditing && (
 						<div onClick={e => e.stopPropagation()} style={{ textAlign: 'left' }}>
 							<DropdownButton
 								tabIndex={isDisabled ? -1 : 0}
@@ -180,6 +142,13 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 								onItemSelect={(item: any) => onDropdownAction(item, id)}
 								items={dropdownOptions}
 								popoverMountNode={popoverRef}
+								buttonClassName={css({
+									aspectRatio: '1 / 1 !important',
+									minWidth: 'unset !important',
+									overflow: 'hidden',
+									width: 'auto !important',
+									':focus': focusRingInset,
+								})}
 							/>
 						</div>
 					)}

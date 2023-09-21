@@ -14,7 +14,8 @@ export const EPOEditor = ({
 	onBlur = (event, editor) => {},
 	onError = (error, errorDetails) => {},
 	isDarkTheme = false,
-	maxHeight = '',
+	maxHeight = '225px',
+	minHeight = '225px',
 	error = false,
 }) => {
 	const iframe = useRef<HTMLIFrameElement>(null);
@@ -41,14 +42,14 @@ export const EPOEditor = ({
 				disabled,
 				EDITOR_LOCK,
 			);
-			contentWindow.resizeIframe(iframe?.current, maxHeight);
+			contentWindow.resizeIframe(iframe?.current, minHeight, maxHeight);
 		}
 	}, [iframe?.current?.contentWindow]);
 
 	useEffect(() => {
 		const contentWindow: any = iframe?.current?.contentWindow;
 		if (contentWindow?.document.getElementById(EDITOR_ID)) {
-			contentWindow && contentWindow.themeChange && contentWindow.themeChange(isDarkTheme, iframe.current);
+			contentWindow?.themeChange(isDarkTheme, iframe.current);
 		}
 	}, [iframe?.current?.contentWindow, isDarkTheme]);
 

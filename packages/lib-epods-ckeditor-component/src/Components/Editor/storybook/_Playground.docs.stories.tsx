@@ -33,6 +33,8 @@ export const PlaygroundLite = args => {
 				disabled={disabled}
 				isDarkTheme={isDarkTheme}
 				error={error}
+				maxHeight="300px"
+				minHeight="200px"
 				editorConfiguration={{
 					toolbar: { shouldNotGroupWhenFull: false },
 					standardClauses: {
@@ -66,13 +68,12 @@ export const DefaultEditor = args => {
 
 	return (
 		<>
-			<div style={{ width: '550px' }}>
+			<div style={{ width: '500px' }}>
 				<Editor
 					{...args}
 					disabled={disabled}
 					isDarkTheme={isDarkTheme}
 					error={error}
-					maxHeight="200px"
 					editorConfiguration={{
 						standardClauses: {
 							standardClausesData: dataSC,
