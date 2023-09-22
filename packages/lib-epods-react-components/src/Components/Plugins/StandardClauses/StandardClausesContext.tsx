@@ -59,6 +59,7 @@ export const StandardClausesContent = ({
 				<div className="pb-m">
 					<Input
 						id="standard-clause-search-input"
+						aria-label="Search standard clauses"
 						placeholder={'Search standard clauses'}
 						onChange={handleChangeSearchInput}
 						tabIndex={0}
@@ -109,6 +110,7 @@ export const StandardClausesContent = ({
 				<Textarea
 					readOnly
 					value={selected?.description}
+					aria-label="Selected standard clause"
 					overrides={
 						{
 							Root: {

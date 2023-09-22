@@ -67,6 +67,7 @@ module.exports = {
 		'../src/Components/Split-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/SessionTabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Time-picker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -77,6 +78,7 @@ module.exports = {
 		'../src/Components/Treeview/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Typography/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Icons/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -133,6 +135,10 @@ module.exports = {
 		// You can change the configuration based on that.
 		// 'PRODUCTION' is used when building the static version of storybook.
 
+		config.optimization = {
+			minimize: false,
+			minimizer: [],
+		};
 		// Make whatever fine-grained changes you need
 		config.module.rules.push({
 			test: /\.scss$/,

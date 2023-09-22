@@ -1,0 +1,88 @@
+import React, { useEffect, useState, useMemo } from 'react';
+import { useStyletron } from 'styletron-react';
+
+interface SessionTabProps {
+	isActive: boolean;
+	isDisabled: boolean;
+	isDragging: boolean;
+	onClick: (e) => void;
+	children: JSX.Element | JSX.Element[];
+	edit: boolean;
+	onMouseEnter: (e) => void;
+	onMouseLeave: (e) => void;
+}
+
+const WIDTH_AUTO_CSS = 'width: auto;';
+export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
+	const [css] = useStyletron();
+	const { isActive, isDisabled, isDragging, onClick, edit, children, onMouseEnter, onMouseLeave } = props;
+	const [data, setData] = useState({
+		width: 0,
+		widthCss: WIDTH_AUTO_CSS,
+	});
+	useEffect(() => {
+		if (edit) {
+			if (data.widthCss === WIDTH_AUTO_CSS) {
+				setData(prevState => {
+					return {
+						...prevState,
+						widthCss: `width: ${prevState.width}px`,
+					};
+				});
+			}
+		} else {
+			const curWidth = ref.current.offsetWidth;
+			if (curWidth !== data.width || data.widthCss !== WIDTH_AUTO_CSS) {
+				setData(prevState => {
+					return {
+						width: curWidth,
+						widthCss: WIDTH_AUTO_CSS,
+					};
+				});
+			}
+		}
+	});
+
+	const cursor = useMemo(() => {
+		if (isDisabled) {
+			return 'not-allowed';
+		} else if (!edit && !isDragging) {
+			return 'grab';
+		} else if (!edit && isDragging) {
+			return 'grabbing';
+		}
+		return 'default';
+	}, [isDisabled, edit, isDragging]);
+
+	return (
+		<div
+			onClick={onClick}
+			className={css({
+				backgroundColor: isActive ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg)',
+				color: isActive
+					? 'var(--epods--color-text-primary-action)'
+					: isDisabled
+					? 'var(--epods--color-text-tab-disabled)'
+					: 'var(--epods--color-text-secondary)',
+				fontWeight: '600',
+				cursor: cursor,
+				display: 'flex',
+				alignItems: 'center',
+				flexDirection: 'row',
+				minWidth: '0',
+				position: 'relative',
+				borderTop: isActive ? '3px solid var(--epods--color-bg-primary)' : '3px solid transparent',
+				width: 'auto',
+				':hover': {
+					backgroundColor: isDisabled ? 'transparent' : 'var(--epods--color-bg-secondary)',
+				},
+			})}
+			ref={ref}
+			data-testid="session-tabs-tab"
+			onMouseEnter={onMouseEnter}
+			onMouseLeave={onMouseLeave}
+		>
+			{children}
+		</div>
+	);
+});

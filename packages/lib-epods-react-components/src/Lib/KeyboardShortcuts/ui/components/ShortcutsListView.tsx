@@ -10,7 +10,7 @@ import { Button } from '../../../../Components/Button';
 import { MIcon } from '../../../../Components/Icon';
 import { Dialog, DialogFooter } from '../../../../Components/Dialog';
 import { StatelessAccordion } from 'baseui/accordion';
-import { shortcutToString } from '../../utils/shortcutToString';
+import { shortcutToKeys, shortcutToString } from '../../utils/shortcutToString';
 
 import { styled } from 'baseui';
 import { borderStyle, paddingSize } from '../../../../Utilities/utils/Theming';
@@ -232,7 +232,7 @@ export const ShortcutsListView: React.FC<{
                                                             {/* @ts-ignore */}
                                                             <StringWithMatches text={name} matches={matches} />
                                                         </label>
-                                                        {viewMode === TView.READ ? <div>{shortcutToString(item.keys)}</div> :
+                                                        {viewMode === TView.READ ? <div>{shortcutToKeys(item.keys)}</div> :
                                                             <UpdateShortcut
                                                                 item={item}
                                                                 setSavedNotification={setSavedNotification}

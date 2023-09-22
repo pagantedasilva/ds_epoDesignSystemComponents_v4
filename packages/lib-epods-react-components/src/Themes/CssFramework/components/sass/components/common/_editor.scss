@@ -1,6 +1,5 @@
 /* CKEditor */
-[data-epo='epo-editor-#{$version}'],
-:root ::part(epo-editor-#{$version}) {
+[data-epo*='epo-editor'] {
 	/* Overrides the border radius setting in the theme. */
 	--ck-border-radius: 4px;
 
@@ -122,98 +121,128 @@
 	/* -- Search result highlight ---------------------------------------------------------------- */
 
 	--ck-color-highlight-background: hsl(60, 100%, 50%);
-}
 
-/* -- Extra styling -------------------------------------------------------------------------- */
-[data-epo*='epo-editor-'] {
-	.ck.ck-button,
-	a.ck.ck-button {
-		border: 1px solid var(--epods--color-border);
-		&_with-text {
-			height: 32.1875px;
+	/* -- Icons ---------------------------------------------------------------- */
+
+	--ck-icon-size: 20px; // Compact (only size available for v1)
+
+	/* -- Extra styling -------------------------------------------------------------------------- */
+	.ck.ck-toolbar {
+		padding: 8px;
+		// Border & paddings for buttons on toolbar
+		> .ck-toolbar__items,
+		> .ck-toolbar__grouped-dropdown {
+			> .ck-dropdown > .ck-splitbutton > .ck-button,
+			> .ck-file-dialog-button > .ck-button,
+			> .ck-dropdown > .ck-button,
+			> .ck-button {
+				border: 1px solid var(--epods--color-border);
+				padding: 3px; // Compact (only size available for v1)
+			}
+		}
+	}
+
+	.ck-toolbar__items,
+	.ck-toolbar__items > div {
+		> .ck.ck-button_with-text {
+			height: 28px !important; // Compact (only size available for v1)
+		}
+	}
+
+	.ck.ck-button:not(.ck.ck-dropdown__panel .ck.ck-button) {
+		min-height: auto;
+		min-width: auto;
+	}
+
+	.ck.ck-dropdown > .ck.ck-button {
+		padding: 3px;
+		> .ck.ck-icon {
+			// Arrow icon
+			&:last-child {
+				margin: 0 5px; // Compact (only size available for v1)
+			}
 		}
 	}
 
 	.ck.ck-button > .ck-icon {
-		color: var(--epods--color-text-primary);
+		color: var(--epods--color-ckeditor-toolbar);
 	}
 
 	.ck-content {
-		color: var(--epods--color-text-secondary);
+		color: var(--epods--color-text-primary);
+	}
+	/* -------------- Mimicking DS toolbar using CSS ------------------------------------------------------ */
+
+	// Possible combinations (button -> button || button -> dropdown || etc.) for right border
+	.ck.ck-button:has(+ .ck.ck-button),
+	.ck.ck-button:has(+ .ck.ck-dropdown),
+	.ck.ck-button:has(+ .ck.ck-dropdown) .ck.ck-button,
+	.ck.ck-button:has(+ .ck-file-dialog-button),
+	.ck.ck-dropdown:has(+ .ck.ck-button) .ck.ck-button,
+	.ck.ck-dropdown:has(+ .ck.ck-dropdown) .ck.ck-button,
+	.ck.ck-dropdown:has(+ .ck-file-dialog-button),
+	.ck-file-dialog-button:has(+ .ck.ck-button) .ck.ck-button,
+	.ck-file-dialog-button:has(+ .ck.ck-dropdown) .ck.ck-button {
+		// We don't want to style anything inside the plugin dropdowns
+		// But we want the grouped toolbar (responsive) to be styled
+		&:not(.ck-dropdown:not(.ck-toolbar__grouped-dropdown)
+				> .ck-dropdown__button
+				+ .ck-dropdown__panel
+				.ck.ck-button) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
 	}
 
-	.ck.ck-button:has(+ .ck.ck-button) {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-		margin-right: 0;
+	// Possible combinations (button -> button || button -> dropdown || etc.) for left border
+	.ck.ck-button + .ck.ck-button,
+	.ck.ck-button:has(+ .ck.ck-dropdown),
+	.ck.ck-button + .ck.ck-dropdown .ck.ck-button,
+	.ck.ck-button + .ck-file-dialog-button .ck.ck-button,
+	.ck.ck-dropdown:has(+ .ck.ck-dropdown) .ck-button,
+	.ck.ck-dropdown + .ck.ck-button,
+	.ck.ck-dropdown + .ck.ck-dropdown .ck.ck-button,
+	.ck-file-dialog-button:has(+ .ck.ck-dropdown) .ck-button,
+	.ck-file-dialog-button + .ck.ck-button,
+	.ck-file-dialog-button + .ck.ck-dropdown .ck.ck-button {
+		// We don't want to style anything inside the plugin dropdowns
+		// But we want the grouped toolbar (responsive) to be styled
+		&:not(.ck-dropdown:not(.ck-toolbar__grouped-dropdown)
+				> .ck-dropdown__button
+				+ .ck-dropdown__panel
+				.ck.ck-button) {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+			border-left-color: transparent;
+		}
 	}
 
-	.ck.ck-button:has(+ .ck.ck-dropdown) .ck.ck-button {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-		margin-right: 0;
+	// First element of dropdown toolbar (Responsive)
+	.ck-dropdown__panel .ck-toolbar__items > *:first-child {
+		&.ck-dropdown > .ck-button,
+		&.ck-button {
+			border-left: 1px solid var(--epods--color-border) !important;
+			border-top-left-radius: var(--ck-border-radius) !important;
+			border-bottom-left-radius: var(--ck-border-radius) !important;
+		}
 	}
 
-	.ck.ck-dropdown:has(+ .ck.ck-button) {
-		margin-right: 0;
+	.ck.ck-toolbar__separator + .ck.ck-dropdown > .ck.ck-button {
+		border-left-color: var(--epods--color-border) !important;
+		border-top-left-radius: var(--ck-border-radius) !important;
+		border-bottom-left-radius: var(--ck-border-radius) !important;
 	}
 
-	.ck.ck-dropdown:has(+ .ck.ck-button) .ck.ck-button {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-	}
+	/* ----------------------------------------------------------------------------------------------- */
 
-	.ck.ck-dropdown:has(+ .ck.ck-dropdown) {
-		margin-right: 0;
-	}
-
-	.ck.ck-dropdown:has(+ .ck.ck-dropdown) .ck.ck-button {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-	}
-
-	.ck.ck-button + .ck.ck-button {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		border-left-width: 0;
-	}
-	.ck.ck-button:has(+ .ck-dropdown) {
-		margin-right: 0;
-	}
-
-	.ck.ck-button + .ck.ck-dropdown:has(+ .ck.ck-toolbar__separator) {
-		margin-right: var(--ck-spacing-small);
+	.ck.ck-toolbar > .ck-toolbar__items > :not(.ck-toolbar__line-break) {
+		margin-right: 4px;
+		margin-left: 4px;
 	}
 
 	.ck.ck-button + .ck.ck-dropdown:has(+ .ck.ck-toolbar__separator) .ck.ck-splitbutton__arrow {
 		border-top-right-radius: var(--ck-border-radius);
 		border-bottom-right-radius: var(--ck-border-radius);
-	}
-
-	.ck.ck-button + .ck.ck-dropdown {
-		margin-right: 0;
-	}
-
-	.ck.ck-button + .ck.ck-dropdown + .ck.ck-toolbar__separator {
-		margin-right: var(--ck-spacing-small);
-	}
-
-	.ck.ck-dropdown:has(+ .ck.ck-dropdown) .ck-button {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		border-left-width: 0;
-	}
-
-	.ck.ck-dropdown + .ck.ck-button {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		border-left-width: 0;
-	}
-
-	.ck.ck-dropdown + .ck.ck-dropdown .ck.ck-button {
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		border-left-width: 0;
 	}
 
 	.ck.ck-toolbar__separator {
@@ -250,11 +279,59 @@
 			}
 			> .ck.ck-button__label {
 				border: 1px solid transparent;
-				border-radius: 4px;
+				border-radius: var(--ck-border-radius);
 				margin: 5px;
 				padding: 0 9px;
 				width: 100%;
 			}
 		}
+	}
+
+	.ck.ck-toolbar > .ck.ck-toolbar__grouped-dropdown > .ck.ck-button.ck-dropdown__button {
+		padding: 3px 8px;
+	}
+
+	// .ck.ck-button.ck-disabled:active,
+	.ck.ck-button.ck-disabled:focus,
+	// .ck.ck-button:active,
+	.ck.ck-button:focus {
+		outline-width: 2.01px !important;
+		outline-style: solid !important;
+		outline-color: var(--epods--color-border-focus) !important;
+		outline-offset: 0;
+		box-shadow: none !important;
+		z-index: 1;
+		border: 1px solid var(--epods--color-border) !important;
+	}
+
+	.ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+		border: 2px solid var(--epods--color-border-focus) !important;
+	}
+
+	.ck.ck-editor__editable:hover {
+		border-color: var(--epods--color-border-active) !important;
+	}
+
+	.error .ck-editor__editable_inline {
+		border-color: var(--epods--color-signal-error-border) !important;
+		background-color: var(--epods--color-signal-error-bg) !important;
+		&:hover {
+			border-color: var(--epods--color-signal-error-border) !important;
+		}
+	}
+
+	.ck.ck-toolbar > .ck-toolbar__items > :not(.ck-toolbar__line-break, .ck-toolbar__separator),
+	.ck.ck-toolbar > .ck.ck-toolbar__grouped-dropdown {
+		margin: 0;
+	}
+
+	.ck-source-editing-button {
+		// Compact (only size available for v1)
+		padding-right: 8px;
+		padding-left: 6px;
+	}
+
+	.ck-heading-dropdown > .ck-button_with-text {
+		padding-left: 8px !important; // Compact (only size available for v1)
 	}
 }

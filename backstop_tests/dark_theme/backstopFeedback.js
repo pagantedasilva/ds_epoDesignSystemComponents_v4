@@ -61,7 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with warning message',
-			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=theme:warning&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

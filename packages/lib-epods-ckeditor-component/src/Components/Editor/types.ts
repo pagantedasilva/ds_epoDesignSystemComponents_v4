@@ -24,6 +24,18 @@ export interface ISharedOwnProps {
 	 * Sets the class property to the root element of the component
 	 */
 	className?: string;
+	/**
+	 * Max height the editor can occupy in px
+	 */
+	maxHeight?: string;
+	/**
+	 * Min height the editor can occupy in px
+	 */
+	minHeight?: string;
+	/**
+	 * Renders component in error state
+	 */
+	error?: boolean;
 }
 
 type ISharedProps = ISharedOwnProps;

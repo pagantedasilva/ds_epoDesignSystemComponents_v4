@@ -1,3 +1,11 @@
+import {
+	DataTableCellClickEventParams,
+	DataTableColumnResizerClickParams,
+	DataTableEditingRows,
+	DataTableRowEditParams,
+	DataTableSelectParams,
+	DataTableUnselectParams,
+} from 'primereact/datatable';
 import { PaginatorTemplate } from '../Paginator/types';
 
 type SortOrderType = 1 | 0 | -1 | undefined | null;
@@ -14,7 +22,6 @@ type FilterMatchModeType =
 	| 'gt'
 	| 'gte'
 	| 'custom';
-
 
 type MultiSortMetaType = SortMeta[] | undefined | null;
 
@@ -449,11 +456,11 @@ export interface ISharedExternalProps {
 	 */
 	forwardedRef?: any;
 	/**
-	 * 
+	 *
 	 */
 	verticalHeaderAlignment?: 'top' | 'middle' | 'bottom';
 	/**
-	 * 
+	 *
 	 */
 	verticalCellAligment?: 'top' | 'middle' | 'bottom';
 	/**
@@ -466,6 +473,25 @@ export interface ISharedExternalProps {
 	fixedPaginator?: boolean;
 
 	rootClassName?: any;
+	rows?: number;
+	totalRecords?: number;
+	dragSelection?: boolean;
+	cellSelection?: boolean;
+	selectOnEdit?: boolean;
+	filterDelay?: number;
+	editingRows?: any[] | DataTableEditingRows;
+	showGridlines?: boolean;
+	stripedRows?: boolean;
+	showRowReorderElement?(data: any): boolean | undefined | null;
+	cellClassName?(data: any, options: any): any;
+	onColumnResizerClick?(e: DataTableColumnResizerClickParams): void;
+	onColumnResizerDoubleClick?(e: DataTableColumnResizerClickParams): void;
+	onAllRowsSelect?(e: DataTableSelectParams): void;
+	onAllRowsUnselect?(e: DataTableUnselectParams): void;
+	onCellClick?(e: DataTableCellClickEventParams): void;
+	onCellSelect?(e: DataTableSelectParams): void;
+	onCellUnselect?(e: DataTableUnselectParams): void;
+	onRowEditChange?(e: DataTableRowEditParams): void;
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
