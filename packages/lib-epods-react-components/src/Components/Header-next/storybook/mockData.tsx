@@ -1,8 +1,23 @@
 import { UserData } from '../types';
-const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'];
 
-const newArraySplice = (array: any[], start: number, elemntNum: number) => {
-	array.splice(start, elemntNum);
+const projects = [
+	{
+		id: 1,
+		label: 'Ansera',
+		icon: '',
+		url: '',
+	},
+	{ id: 2, label: 'Added matter check', icon: '', url: '' },
+	{ id: 3, label: 'eDrex', icon: '', url: '' },
+	{ id: 4, label: 'Single Legal Source', icon: '', url: '' },
+	{ id: 5, label: 'DFR', icon: '', url: '' },
+	{ id: 6, label: 'OPUS', icon: '', url: '' },
+	{ id: 7, label: 'Task manager', icon: '', url: '' },
+	{ id: 8, label: 'Intranet', icon: '', url: '' },
+];
+
+const newArraySplice = (array: any[], start: number, elementNum: number) => {
+	array.splice(start, elementNum);
 	return array;
 };
 

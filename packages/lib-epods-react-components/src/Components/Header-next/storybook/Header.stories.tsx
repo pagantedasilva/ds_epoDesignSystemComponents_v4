@@ -147,7 +147,7 @@ export const PlaygroundLite = ({ ...args }) => {
 	});
 	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
 
-	var mock = new MockAdapter(axios);
+	const mock = new MockAdapter(axios);
 	mock.onGet('/user', { params: { loggedUserId } }).reply(
 		200,
 		userData.find(user => user.userId.toString() === loggedUserId),
