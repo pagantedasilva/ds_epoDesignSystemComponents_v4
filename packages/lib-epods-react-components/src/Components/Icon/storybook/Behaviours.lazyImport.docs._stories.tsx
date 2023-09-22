@@ -1,5 +1,5 @@
 import React from 'react';
-import { MIcon, DIcon } from '..';
+//import { MIcon, DIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';
@@ -34,11 +34,11 @@ export default {
 export const LazyImport = ({ ...args }: IIcon) => {
 	return (
 		<>
-			<DIcon {...args} icon="search" size="x-small" path="../../../Icons/" />
+			{/* <DIcon {...args} icon="search" size="x-small" path="../../../Icons/" />
 			<DIcon {...args} icon="search" size="small" path="../../../Icons/" />
 			<DIcon {...args} icon="search" size="medium" path="../../../Icons/" />
 			<DIcon {...args} icon="search" size="large" path="../../../Icons/" />
-			<DIcon {...args} icon="search" size="x-large" path="../../../Icons/" />
+			<DIcon {...args} icon="search" size="x-large" path="../../../Icons/" /> */}
 		</>
 	);
 };

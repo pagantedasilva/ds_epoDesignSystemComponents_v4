@@ -25,7 +25,8 @@ export const ListItemStyle = ({
 
 	return {
 		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
-		height:
+		cursor: $disabled ? 'unset' : 'pointer',
+		/* height:
 			isCustom ? 'var(--epods--list-item-custom-height)'
 				: size === 'large'
 					? 'var(--epods--list-item-large-height)'
@@ -33,7 +34,7 @@ export const ListItemStyle = ({
 						? 'var(--epods--list-item-compact-height)'
 						: size === 'mini'
 							? 'var(--epods--list-item-mini-height)'
-							: 'var(--epods--list-item-default-height)',
+							: 'var(--epods--list-item-default-height)', */
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',
