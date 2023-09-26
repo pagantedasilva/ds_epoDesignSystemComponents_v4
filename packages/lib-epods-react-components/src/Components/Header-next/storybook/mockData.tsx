@@ -1,6 +1,6 @@
 import { UserData } from '../types';
 
-const projects = [
+export const projects = [
 	{
 		id: 1,
 		label: 'Ansera',
