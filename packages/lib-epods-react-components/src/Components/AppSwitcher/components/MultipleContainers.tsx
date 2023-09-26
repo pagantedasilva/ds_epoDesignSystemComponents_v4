@@ -221,8 +221,12 @@ export function MultipleContainers({
 
 	const [clonedItems, setClonedItems] = useState<Items | null>(null);
 	const sensors = useSensors(
-		useSensor(MouseSensor),
-		useSensor(TouchSensor),
+		useSensor(MouseSensor, {
+			activationConstraint: { distance: 5 },
+		}),
+		useSensor(TouchSensor, {
+			activationConstraint: { distance: 5 },
+		}),
 		useSensor(KeyboardSensor, {
 			coordinateGetter,
 		}),

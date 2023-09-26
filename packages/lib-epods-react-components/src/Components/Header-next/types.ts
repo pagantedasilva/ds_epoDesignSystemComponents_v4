@@ -4,7 +4,7 @@ import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 export interface ProjectData {
 	id: string | number;
 	label: string;
-	icon: ReactNode;
+	icon: string;
 	url?: string;
 }
 export interface UserData {

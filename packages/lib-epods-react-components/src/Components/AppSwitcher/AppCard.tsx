@@ -9,11 +9,17 @@ export const AppCard = (props: { project: ProjectData }) => {
 	const { id, label, icon, url } = project;
 	const [css]: any = useStyletron();
 
+	const openApp = () => {
+		if (url) window.open(url, '_blank');
+	};
+
 	return (
 		<section
-			data-epods-projectId={id}
+			key={id}
+			data-epods-projectid={id}
 			className="w-100 h-100 d-flex flex-column align-items-center"
 			style={{ padding: '16px 8px 12px 8px' }}
+			onClick={() => openApp()}
 		>
 			<DragIndicator
 				className={
@@ -24,7 +30,17 @@ export const AppCard = (props: { project: ProjectData }) => {
 					}) + ' epods-switcher-handle'
 				}
 			/>
-			{icon || (
+			{icon ? (
+				<img
+					src={icon}
+					alt={label}
+					className={css({
+						height: '52px',
+						paddingBottom: '16px',
+						width: '36px',
+					})}
+				/>
+			) : (
 				<Icon
 					icon="mode_edit"
 					size="large"

@@ -13,7 +13,6 @@ export const View = (props: ISmartProps) => {
 	const allProjects = defProjects.concat(highlightedProjects);
 
 	useEffect(() => {
-		console.log(allProjects);
 		setProjects(allProjects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
 	}, []);
 

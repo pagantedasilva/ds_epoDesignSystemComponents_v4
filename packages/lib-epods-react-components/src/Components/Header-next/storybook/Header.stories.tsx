@@ -22,28 +22,34 @@ export default {
 	argTypes: {
 		epoLogo: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		hamburgerMenu: {
-			table: { category: 'Custom layout properties' },
+			table: { category: 'Custom layout properties', disable: true },
 			control: { type: 'boolean' },
 			defaultValue: true,
 		},
-		search: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		searchButton: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		connectivityStatus: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		languageSelector: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		voiceCommand: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		search: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		searchButton: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		connectivityStatus: {
+			table: { category: 'Custom layout properties', disable: true },
+			control: { type: 'boolean' },
+		},
+		languageSelector: {
+			table: { category: 'Custom layout properties', disable: true },
+			control: { type: 'boolean' },
+		},
+		voiceCommand: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
 		themeSwitch: {
-			table: { category: 'Custom layout properties' },
+			table: { category: 'Custom layout properties', disable: true },
 			control: { type: 'boolean' },
 			defaultValue: true,
 		},
-		secondWindow: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		secondWindow: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
 		keyboardShortcut: {
 			table: { category: 'Custom layout properties' },
 			control: { type: 'boolean' },
 			defaultValue: true,
 		},
-		settings: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
-		help: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		settings: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		help: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
 		globalNavigation: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		onClickEpoLogo: { table: { disable: true } },
 		onClickProductName: { table: { disable: true } },
@@ -89,16 +95,16 @@ const HeaderV2 = ({ ...args }) => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
+				{...args}
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
 				productName="EPO Product name"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
-				onHamburgerMenu={() => console.log('Menu clicked')}
-				themeSwitch
+				// onHamburgerMenu={() => console.log('Menu clicked')}
 				epoLogo
-				epoLogoSrcPath="https://www.epo.org/images/logo.gif"
+				epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 				epoLogoTargetUrl="https://www.epo.org"
-				{...args}
+				themeSwitch={false}
 			/>
 		</div>
 	);
@@ -107,21 +113,21 @@ const HeaderV2 = ({ ...args }) => {
 const HeaderV2all = ({ ...args }) => {
 	return (
 		<Header
+			{...args}
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
 			epoLogo
-			epoLogoSrcPath="https://www.epo.org/images/logo.gif"
+			epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 			epoLogoTargetUrl="https://www.epo.org"
 			productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
-			onHamburgerMenu={() => console.log('Menu clicked')}
-			search
-			searchButton={false}
-			languageSelector={true}
-			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
-			help
+			// onHamburgerMenu={() => console.log('Menu clicked')}
+			// search
+			// searchButton={false}
+			// languageSelector={true}
+			// onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
+			// help
 			globalNavigation
-			{...args}
 			keyboardShortcut
 			themeSwitch={false}
 		/>
