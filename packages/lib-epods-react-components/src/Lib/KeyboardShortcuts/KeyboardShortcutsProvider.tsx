@@ -16,13 +16,13 @@ export const KeyboardShortcutsContext = React.createContext<
 function KeyboardPanelController(props: { id?: string, disableDefault?: boolean }) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
-	useKeyboardShortcut({
-		id: 'TOGGLE_SHORTCUTS_PANEL',
-		disableDefault: props.disableDefault,
-		handler: () => {
-			setIsOpened(isOpened => !isOpened);
-		},
-	});
+	// useKeyboardShortcut({
+	// 	id: 'TOGGLE_SHORTCUTS_PANEL',
+	// 	disableDefault: props.disableDefault,
+	// 	handler: () => {
+	// 		setIsOpened(isOpened => !isOpened);
+	// 	},
+	// });
 
 	if (isOpened) {
 		// TODO: check where it should open: panel, overlay or ??? Maybe app should be able to overtake, overwrite or supress this action
@@ -84,7 +84,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		id,
 		allShortcuts,
 		disableManagement = false,
-		disableSpotlight = false,
+		disableSpotlight = true,
 		disableDefault = false,
 		// listenChildrenEvents = false,
 		// listenParentEvents = true,
@@ -194,7 +194,8 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			{disableManagement ? null : <KeyboardPanelController id={id} disableDefault={disableDefault} />}
+			{/* {disableManagement ? null : <KeyboardPanelController id={id} disableDefault={disableDefault} />} */}
+			<KeyboardPanelController id={id} disableDefault={disableDefault} />
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

@@ -1,8 +1,8 @@
 import { KeyboardShortcutDefinition } from './redux/types';
 
-export const SHORTCUT_PANEL_SHORTCUT: KeyboardShortcutDefinition = {
-	id: 'TOGGLE_SHORTCUTS_PANEL',
-	name: 'Open keyboard shortcuts panel',
+export const SHORTCUT_DRAWER_SHORTCUT: KeyboardShortcutDefinition = {
+	id: 'TOGGLE_SHORTCUTS_DRAWER',
+	name: 'Open keyboard shortcuts drawer',
 	initialKeys: 'ctrl+h',
 	triggersInInputs: true,
 	triggersInTextareas: true,

@@ -7,7 +7,6 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 import ShortcutsListDrawer from '../ui/ShortcutsListDrawer';
-import { TView } from '../ui/types';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 import { shortcuts } from '../ui/data/shortcuts';
 

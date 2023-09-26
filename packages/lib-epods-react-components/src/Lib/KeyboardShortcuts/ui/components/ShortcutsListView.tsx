@@ -124,6 +124,8 @@ export const ShortcutsListView: React.FC<{
         content: () => selfRef.current,
     });
 
+    console.log('state.shortcuts', state.shortcuts);
+
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
 
     const shortcuts = Object.values(state.shortcuts);
@@ -137,6 +139,7 @@ export const ShortcutsListView: React.FC<{
     const [resetShortcut, setResetShortcut] = React.useState({ isReset: false, shortcutName: '' });
     const [resetAllShortcuts, setResetAllShortcuts] = React.useState<Boolean>(false);
     const [feedbackType, setFeedbackType] = React.useState<string | null>(null);
+
     React.useEffect(() => {
         const newGroupedResult = groupBy(results, i => i.item.group || 'General');
         setGroupedResults(newGroupedResult);
@@ -220,7 +223,6 @@ export const ShortcutsListView: React.FC<{
                         <CustomStatelessAccordion expanded={expanded} setExpanded={setExpanded}>
                             {groups.map((group) => {
                                 const groupTitle = group || defaultGroupTitle || 'General'
-
                                 return <CustomPanel key={groupTitle} title={groupTitle}>
                                     <div role="list" className={css(unstyledListStyle)}>
                                         {(groupedResults[group] ?? []).map(({ item, matches }) => {
@@ -374,7 +376,6 @@ export const ShortcutsListView: React.FC<{
 
     return (
         <>
-            {/* <Aside ref={selfRef} className={css({ position: 'relative', top: offset })}> */}
             <Aside ref={selfRef} className={css({ position: 'relative', top: offset })}>
                 {enableSearch && <div className="pb-m pb-m pt-0 px-m">
                     <h2 className="h3 mb-m mt-0">

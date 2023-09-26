@@ -32,6 +32,8 @@ export function useKeyboardShortcut({
 	const { state, dispatch } = context;
 	const { shortcuts } = state;
 
+	console.log('shortcuts', shortcuts);
+
 	const shortcutState = shortcuts[id];
 
 	if (!shortcutState) {
