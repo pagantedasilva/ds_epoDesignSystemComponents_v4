@@ -31,11 +31,12 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal, unstable_batchedUpdates } from 'react-dom';
+import { createPortal } from 'react-dom';
+import { useStyletron } from 'styletron-react';
 import { Container, ContainerProps } from '../../Drag-and-drop/components';
 import { coordinateGetter as multipleContainersCoordinateGetter } from '../../Drag-and-drop/multipleContainersKeyboardCoordinates';
+import { MIcon } from '../../Icon';
 import { Item } from './components/Item/Item';
-import { useStyletron } from 'styletron-react';
 
 export default {
 	title: 'Presets/Sortable/Multiple Containers',
@@ -422,7 +423,14 @@ export function MultipleContainers({
 									})}
 								</SortableContext>
 							) : (
-								<div>No items</div>
+								<div className="d-flex pl-m2" style={{ width: '350px' }}>
+									<MIcon icon="info" color="information" size="medium"></MIcon>
+									<p className="m-0 pl-s">
+										{containerId === 'allProjects'
+											? 'All apps and services were moved above'
+											: 'Add your most used apps and services here'}
+									</p>
+								</div>
 							)}
 						</DroppableContainer>
 					))}
