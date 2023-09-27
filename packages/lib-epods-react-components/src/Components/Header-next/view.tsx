@@ -48,13 +48,11 @@ const DrawerContainer = (props: {
 			offset="75px"
 			noLateralMargins
 			zIndex={1}
-		// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
-		// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
+			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
+			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={({ width: '400px', paddingTop: '40px' })}>
-				<div className="flex-grow-1 scrollable-y">
-					{children}
-				</div>
+			<div className="d-flex flex-column h-100" style={{ width: '430px', paddingTop: '40px' }}>
+				<div className="flex-grow-1 scrollable-y">{children}</div>
 			</div>
 		</Drawer>
 	);
@@ -144,7 +142,8 @@ export const View = (props: IDummyProps) => {
 					onClickEpoLogo={onClickEpoLogo}
 					epoLogoSrcPath={epoLogoSrcPath}
 					epoLogoTargetUrl={epoLogoTargetUrl}
-					onClickProductName={onClickProductName} />
+					onClickProductName={onClickProductName}
+				/>
 				{/* todo-a11y: check if aria-label is required when tooltip is available */}
 				<RightContainer
 					rightLayout={rightLayout}
@@ -177,14 +176,17 @@ export const View = (props: IDummyProps) => {
 					setActiveKey={setActiveKey}
 				/>
 			</HeaderContainer>
-			{activeKey === 'keyboardShortcuts' && <ShortcutsListDrawer
-				offset='65px'
-				isOpen={activeKey === 'keyboardShortcuts'}
-				showBackdrop={false}
-				onCloseShorcuts={() => {
-					setActiveKey('create');
-				}} />}
-			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') &&
+			{activeKey === 'keyboardShortcuts' && (
+				<ShortcutsListDrawer
+					offset="65px"
+					isOpen={activeKey === 'keyboardShortcuts'}
+					showBackdrop={false}
+					onCloseShorcuts={() => {
+						setActiveKey('create');
+					}}
+				/>
+			)}
+			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') && (
 				<DrawerContainer
 					activeKeyDrawer={activeKeyDrawer}
 					activeKey={activeKey}
@@ -201,9 +203,10 @@ export const View = (props: IDummyProps) => {
 							Help
 						</h2>
 					)}
-					{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
-				</DrawerContainer>}
-		</Container >
+					{activeKey === 'globalNavigation' && <AppSwitcher userData={loggedInUser} />}
+				</DrawerContainer>
+			)}
+		</Container>
 	);
 };
 
