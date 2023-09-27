@@ -1,6 +1,6 @@
 # CKEditor component
 
-Since CKEditor does not support the use of the component with WebComponents, there was a need for a custom solution. This component is the workaround used to the limitations of the CKEditor with WebComponents and MFEs.
+Since CKEditor does not support the use of the component with WebComponents, a custom solution was needed. This component is the workaround for the limitations of the CKEditor with WebComponents and MFEs.
 
 ## DS CKEditor component structure
 
@@ -88,7 +88,7 @@ import { Editor } from '@epo/epods-ckeditor-component';
   ...
 ```
 
-## API
+## API Documentation
 
 ### Properties
 
@@ -113,3 +113,7 @@ import { Editor } from '@epo/epods-ckeditor-component';
 | onFocus | - | Executed when the focus event of the editor is triggered | null |
 | onBlur  | - | Executed when the blur event of the editor is triggered | null |
 | onError | - | Executed when the editor throws an error | null |
+
+### Accessibility  
+
+We have kept the original CKEditor keyboard shortcuts. You can find all the information about keyboard support at [the official CKEditor page](https://ckeditor.com/docs/ckeditor5/latest/features/keyboard-support.html).
