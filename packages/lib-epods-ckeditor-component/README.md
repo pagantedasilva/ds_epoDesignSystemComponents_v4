@@ -116,4 +116,4 @@ import { Editor } from '@epo/epods-ckeditor-component';
 
 ### Accessibility  
 
-We have kept the original CKEditor keyboard shortcuts. You can find all the information about keyboard support on [the official CKEditor page](https://ckeditor.com/docs/ckeditor5/latest/features/keyboard-support.html).
+We have kept the original CKEditor keyboard shortcuts. You can find all the information about keyboard support on the [official CKEditor page](https://ckeditor.com/docs/ckeditor5/latest/features/keyboard-support.html).
