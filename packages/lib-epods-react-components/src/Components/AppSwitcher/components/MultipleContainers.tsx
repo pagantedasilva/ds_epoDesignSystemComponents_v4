@@ -1,5 +1,4 @@
 import {
-	CancelDrop,
 	closestCenter,
 	CollisionDetection,
 	defaultDropAnimationSideEffects,
@@ -7,10 +6,8 @@ import {
 	DragOverlay,
 	DropAnimation,
 	getFirstCollision,
-	KeyboardCoordinateGetter,
 	KeyboardSensor,
 	MeasuringStrategy,
-	Modifiers,
 	MouseSensor,
 	pointerWithin,
 	rectIntersection,
@@ -25,22 +22,17 @@ import {
 	defaultAnimateLayoutChanges,
 	horizontalListSortingStrategy,
 	SortableContext,
-	SortingStrategy,
 	useSortable,
 	verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useStyletron } from 'styletron-react';
 import { Container, ContainerProps } from '../../Drag-and-drop/components';
 import { coordinateGetter as multipleContainersCoordinateGetter } from '../../Drag-and-drop/multipleContainersKeyboardCoordinates';
 import { MIcon } from '../../Icon';
+import { Items, MultipleContainerProps, SortableItemProps } from '../types';
 import { Item } from './components/Item/Item';
-
-export default {
-	title: 'Presets/Sortable/Multiple Containers',
-};
 
 const animateLayoutChanges: AnimateLayoutChanges = args => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
 
@@ -102,37 +94,6 @@ const dropAnimation: DropAnimation = {
 	}),
 };
 
-type Items = Record<UniqueIdentifier, UniqueIdentifier[]>;
-
-interface Props {
-	adjustScale?: boolean;
-	cancelDrop?: CancelDrop;
-	columns?: number;
-	containerStyle?: React.CSSProperties;
-	coordinateGetter?: KeyboardCoordinateGetter;
-	getItemStyles?(args: {
-		value: UniqueIdentifier;
-		index: number;
-		overIndex: number;
-		isDragging: boolean;
-		containerId: UniqueIdentifier;
-		isSorting: boolean;
-		isDragOverlay: boolean;
-	}): React.CSSProperties;
-	wrapperStyle?(args: { index: number }): React.CSSProperties;
-	itemCount?: number;
-	items?: ReactNode | ReactNode[];
-	handle?: boolean;
-	renderItem?: any;
-	strategy?: SortingStrategy;
-	modifiers?: Modifiers;
-	minimal?: boolean;
-	trashable?: boolean;
-	scrollable?: boolean;
-	vertical?: boolean;
-	children?: ReactNode[];
-}
-
 export function MultipleContainers({
 	adjustScale = false,
 	cancelDrop,
@@ -150,14 +111,13 @@ export function MultipleContainers({
 	vertical = false,
 	scrollable,
 	children,
-}: Props) {
+}: MultipleContainerProps) {
 	const [items, setItems] = useState<any>(initialItems);
 	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
 	const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
 	const lastOverId = useRef<UniqueIdentifier | null>(null);
 	const recentlyMovedToNewContainer = useRef(false);
 	const isSortingContainer = activeId ? containers.includes(activeId) : false;
-	const [css]: any = useStyletron();
 
 	/**
 	 * Custom collision detection strategy optimized for multiple containers
@@ -180,7 +140,7 @@ export function MultipleContainers({
 			const pointerIntersections = pointerWithin(args);
 			const intersections =
 				pointerIntersections.length > 0
-					? // If there are droppables intersecting with the pointer, return those
+					? // If there are droppable intersecting with the pointer, return those
 					  pointerIntersections
 					: rectIntersection(args);
 			let overId = getFirstCollision(intersections, 'id');
@@ -467,26 +427,6 @@ export function MultipleContainers({
 			/>
 		);
 	}
-
-	function getNextContainerId() {
-		const containerIds = Object.keys(items);
-		const lastContainerId = containerIds[containerIds.length - 1];
-
-		return String.fromCharCode(lastContainerId.charCodeAt(0) + 1);
-	}
-}
-
-interface SortableItemProps {
-	containerId: UniqueIdentifier;
-	id: UniqueIdentifier;
-	index: number;
-	handle: boolean;
-	disabled?: boolean;
-	children?: ReactNode;
-	style(args: any): React.CSSProperties;
-	getIndex(id: UniqueIdentifier): number;
-	renderItem(): React.ReactElement;
-	wrapperStyle({ index }: { index: number }): React.CSSProperties;
 }
 
 function SortableItem({
