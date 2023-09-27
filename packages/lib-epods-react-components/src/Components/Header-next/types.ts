@@ -1,11 +1,17 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
+export interface ProjectData {
+	id: string | number;
+	label: string;
+	icon: string;
+	url?: string;
+}
 export interface UserData {
 	userId: string;
 	userName: string;
-	allProjects: string[];
-	highlightedProjects: string[];
+	allProjects: ProjectData[];
+	highlightedProjects: ProjectData[];
 }
 
 export type LanguageItemType = {
