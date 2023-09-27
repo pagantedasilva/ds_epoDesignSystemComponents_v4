@@ -4,3 +4,34 @@
 .epods-switch-item .epods-switcher-handle {
 	visibility: hidden;
 }
+
+.epods-switcher {
+	&-handle {
+		position: absolute;
+		top: 4px;
+		left: 0;
+	}
+	&-image {
+		height: 52px;
+		padding-bottom: 16px;
+		width: 36px;
+	}
+	&-icon {
+		padding-bottom: 16px;
+	}
+	&-text {
+		font-size: var(--epods--font-size-h6);
+		max-height: 36px;
+		max-width: 76px;
+		overflow: hidden;
+		color: var(--text-primary-text, #0b0c0c);
+		text-align: center;
+		text-overflow: ellipsis;
+		font-weight: 600;
+		line-height: 18px;
+		text-wrap: wrap;
+		display: -webkit-box;
+		--webkit-line-clamp: 2;
+		--webkit-box-orient: vertical;
+	}
+}
