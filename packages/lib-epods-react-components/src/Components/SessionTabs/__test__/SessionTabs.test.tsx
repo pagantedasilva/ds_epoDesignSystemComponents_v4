@@ -159,68 +159,63 @@ describe('SessionTabs component', () => {
         // screen.debug();
         const tabsBefore = screen.queryAllByTestId("session-tabs-tab");
         expect(tabsBefore.length).toBe(3);
-        const newSessionBtt = screen.queryByTestId("add-new-session-link");
         fireEvent.click(screen.getByText('+ New session'));
         const tabsAfter = screen.queryAllByTestId("session-tabs-tab");
         expect(tabsAfter.length).toBe(4);
     });
     
-    xtest('should rename active tab with click', () => {
+    test('should create new tab with keyboard', () => {
         render(<SessionTabsComponent />);
+        // screen.debug();
+        const tabsBefore = screen.queryAllByTestId("session-tabs-tab");
+        expect(tabsBefore.length).toBe(3);
+        userEvent.tab({ shift: false }); // Tab 1
+        userEvent.tab({ shift: false }); // Tab 2
+        userEvent.tab({ shift: false });
+        expect(screen.getByText('+ New session')).toHaveFocus();
+        keyboard('{Enter}');
+        const tabsAfter = screen.queryAllByTestId("session-tabs-tab");
+        expect(tabsAfter.length).toBe(4);
+    });
+    
+    xtest('should rename active tab with click', () => {
+        const { container } = render(<SessionTabsComponent />);
         expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
-        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
-        const elementToClick = tabTitle[1];
-        
-        elementToClick.focus();
-        // fireEvent.click(elementToClick);
-        /* screen.getAllByTestId('session-tabs-menu-input-container').forEach(element => {
-            console.log('-- FireEvent\n', element.outerHTML, '\n-- ');
-        }); */
-        console.log('-- After1 ------------ \n',document.activeElement?.innerHTML,'\n------------');
-        // console.log('-- After Click ------------ \n',screen.getAllByTestId('session-tabs-menu-input-container')[1].innerHTML,'\n------------');
-        
+        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-label');
 
-
-        // elementToClick.focus();
-        fireEvent.click(elementToClick);
-        /* screen.getAllByTestId('session-tabs-menu-input-container').forEach(element => {
-            console.log('-- Focus\n', element.outerHTML, '\n-- ');
-        }); */
-        console.log('-- After2 ------------ \n',document.activeElement?.innerHTML,'\n------------');
-        // console.log('-- After Focus ------------ \n',screen.getAllByTestId('session-tabs-menu-input-container')[1].innerHTML,'\n------------');
-        // console.log(screen.getAllByTestId('session-tabs-menu-input-container')[1].getElementsByTagName('input')[0].outerHTML);
-        // const tabTitleInput = tabTitle[1].getElementsByTagName('input')[0];
-        // console.log(tabTitleInput.outerHTML);
-        // keyboard('000');
-        // keyboard('{Enter}');
-        // expect(tabTitle[1].textContent).toBe('Tab 2000');
+        // userEvent.click(tabTitle[1]);
+        // expect(tabTitle[1]).toHaveFocus();
+        // fireEvent.focus(tabTitle[1]);
+        // userEvent.click(tabTitle[1]);
+        userEvent.dblClick(tabTitle[1]);
+        // expect(screen.getByText('+ New session')).toHaveFocus();
+        // console.log(container.getElementsByTagName('input')[0].outerHTML);
+        
+        keyboard('000');
+        // console.log(screen.getAllByTestId('session-tabs-list-item')[1].outerHTML);
+        fireEvent.click(tabTitle[0]);
+        console.log('-- TExt content -----------------------\n', screen.getAllByTestId('session-tabs-list-item')[1].textContent);
+        expect(tabTitle[1].textContent).toBe('Tab 2000');
 
         // const tabs = screen.queryAllByTestId("session-tabs-tab");
     });
     
-    xtest('should rename inactive tab with doubleclick', () => { 
-        render(<SessionTabsComponent />);
+    test('should rename active tab with keyboard', () => { 
+        const { container } = render(<SessionTabsComponent />);
         const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
         expect(tabTitle[0].textContent).toBe('Tab 1');
         expect(tabTitle[1].textContent).toBe('Tab 2');
         expect(tabTitle[2].textContent).toBe('Tab 3');
-        //double click
-    });
-    xtest('should rename active tab with keyboard', () => { 
-        render(<SessionTabsComponent />);
-        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
+        userEvent.tab({ shift: false }); // li Tab 1
+        userEvent.tab({ shift: false }); // li Tab 2
+        keyboard('{Enter}');
+        keyboard('{Enter}');
+        // console.log(container.getElementsByTagName('input')[0].outerHTML);
+        keyboard('000');
+        keyboard('{Enter}');
         expect(tabTitle[0].textContent).toBe('Tab 1');
-        expect(tabTitle[1].textContent).toBe('Tab 2');
+        expect(tabTitle[1].textContent).toBe('Tab 2000');
         expect(tabTitle[2].textContent).toBe('Tab 3');
-        //what is active? then single enter press
-    });
-    xtest('should rename inactive tab with keyboard', () => { 
-        render(<SessionTabsComponent />);
-        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
-        expect(tabTitle[0].textContent).toBe('Tab 1');
-        expect(tabTitle[1].textContent).toBe('Tab 2');
-        expect(tabTitle[2].textContent).toBe('Tab 3');
-        // not active tab, then double Enter
     });
 
     xtest('should move tab with dragNdrop', () => {
@@ -273,42 +268,54 @@ describe('SessionTabs component', () => {
     xtest('should clone tab after right click and Clone option', () => {
         render(<SessionTabsComponent />);
         expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
+        // navigate to options
+        // open options
+        // expect options menu
+        // navigate to Clone
+        // select clone
+        // expect tab title twice and options menu not visible
+    });
+    
+    xtest('should clone tab with keyboard on Dropdown button', () => {
+        render(<SessionTabsComponent />);
+        const tabsBefore = screen.queryAllByTestId("session-tabs-tab");
+        expect(tabsBefore.length).toBe(3);
+        userEvent.tab({ shift: false }); // Tab 1
+        userEvent.tab({ shift: false }); // Tab 2
+        userEvent.tab({ shift: false }); // Tab 2 options
+        keyboard('{Enter}');        
+        userEvent.tab({ shift: false }); // Clone Tab 2
+        keyboard('{Enter}');
+        const tabsAfter = screen.queryAllByTestId("session-tabs-tab");
+        expect(tabsAfter.length).toBe(4);
+        expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 2Tab 3');
+    });
+
+    xtest('should delete active tab with keyboard on Dropdown button', () => { 
+        render(<SessionTabsComponent />);
+        expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
+        userEvent.tab({ shift: false }); // Tab 1
+        userEvent.tab({ shift: false }); // Tab 2
+        // userEvent.tab({ shift: false }); // Tab 2 options
+        keyboard('{Enter}');
+        userEvent.tab({ shift: false }); // Tab 2 options Clone
+        keyboard('[ArrowDown]');
+        keyboard('{Enter}');
+        expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 3');
     });
     /* 
     05. Actions - context menu (right click)
-            - The example has "TEST TAB 2" selected by default.
-            - Right-click in the active tab.
-                - Expected result: a contextual menu appears.
-            - Click "Clone". 
-                - Expected result: A new tab appears with the same name at the end of the tabs.
             - Right-click in the active tab.
                 - Expected result: a contextual menu appears.
             - Click "Delete".
                 - Expected result: The tab dissapears and the first one is active.
                     
-
     06. Actions - Dropdown button (options)
             - The example has "TEST TAB 2" selected by default.
             - Click in the 3-dots icon of the active tab.
                 - Expected result: a contextual menu appears.
             - Click "Clone". 
                 - Expected result: A new tab appears with the same name at the end of the tabs.
-            - Click in the 3-dots icon of the active tab.
-                - Expected result: a contextual menu appears.
-            - Click "Delete".
-                - Expected result: The tab dissapears and the first one is active.
-
-    07. Accessibility - navigate with keys
-            - The example has "Test tab 2" selected by default.
-            - Click outside de component
-            - Press "tab" key to ensure the focus moves between tabs. In the example, the tab "Test tab 3" is disabled, so should not get the focus.
-            - When a tab has the focus, press "Enter" to activate it.
-            - Then change tabs order. For this, press "Space", then arrow right. Press "Space" again to confirm the movement.
-
-	08. Reorder with Keys
-		To pick up a draggable item, press the space bar.
-        While dragging, use the arrow keys to move the item.
-        Press space again to drop the item in its new position, or press escape to cancel.
     */
 });
 
