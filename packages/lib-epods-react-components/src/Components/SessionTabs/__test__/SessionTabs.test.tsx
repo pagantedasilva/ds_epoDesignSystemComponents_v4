@@ -172,7 +172,7 @@ describe('SessionTabs component', () => {
         userEvent.tab({ shift: false }); // Tab 1
         userEvent.tab({ shift: false }); // Tab 2
         userEvent.tab({ shift: false });
-        expect(screen.getByText('+ New session')).toHaveFocus();
+        expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
         keyboard('{Enter}');
         const tabsAfter = screen.queryAllByTestId("session-tabs-tab");
         expect(tabsAfter.length).toBe(4);
@@ -188,12 +188,11 @@ describe('SessionTabs component', () => {
         // fireEvent.focus(tabTitle[1]);
         // userEvent.click(tabTitle[1]);
         userEvent.dblClick(tabTitle[1]);
-        // expect(screen.getByText('+ New session')).toHaveFocus();
         // console.log(container.getElementsByTagName('input')[0].outerHTML);
         
         keyboard('000');
         // console.log(screen.getAllByTestId('session-tabs-list-item')[1].outerHTML);
-        fireEvent.click(tabTitle[0]);
+        fireEvent.click(screen.getByText('Content for Tab 2'));
         console.log('-- TExt content -----------------------\n', screen.getAllByTestId('session-tabs-list-item')[1].textContent);
         expect(tabTitle[1].textContent).toBe('Tab 2000');
 
@@ -223,9 +222,9 @@ describe('SessionTabs component', () => {
         // console.log(screen.getByTestId('session-tabs-list').textContent);
         expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
         
-        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
-        const itemToBeDragged = tabTitle[1];
-        const placeToDrop = tabTitle[0].parentElement?.parentElement as HTMLElement;
+        const tabTitle = screen.getAllByTestId('session-tabs-tab');
+        const itemToBeDragged = tabTitle[1]; // Tab 2
+        const placeToDrop = tabTitle[0].parentElement as HTMLElement; // li Tab 1
         fireEvent.dragStart(itemToBeDragged);
         fireEvent.dragEnter(placeToDrop);
         fireEvent.dragOver(placeToDrop);
@@ -237,30 +236,13 @@ describe('SessionTabs component', () => {
     xtest('should move tab with keyboard', () => {
         render(<SessionTabsComponent />);
         expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
-        
-        // const tabTitle2 = screen.getAllByTestId('session-tabs-tab')[0] as HTMLElement;
-        const tabTitle2 = screen.getAllByTestId('session-tabs-menu-input-container')[1] as HTMLElement;
-        // const tabTitle2 = screen.getAllByTestId('session-tabs-menu-input-label')[0] as HTMLElement;
-        
-        // tabTitle2?.click();
-        fireEvent.click(tabTitle2);
-        userEvent.tab({ shift: false }); // change to Tab 1
-        keyboard('{Enter}');
-
-        /* const tabTitle1 = screen.getAllByTestId('session-tabs-menu-input-container')[0] as HTMLElement;
-        const keyDownEvent = new KeyboardEvent('keydown', { key: ' ', code: 'Space' });
-        const keyPressEvent = new KeyboardEvent('keypress', { key: ' ', code: 'Space' });
-        const keyUpEvent = new KeyboardEvent('keyup', { key: ' ', code: 'Space' });
-
-        // Dispatch the events
-        tabTitle1.dispatchEvent(keyDownEvent);
-        tabTitle1.dispatchEvent(keyPressEvent);
-
-        fireEvent.keyDown(tabTitle1, { key: 'ArrowRight', code: 'ArrowRight' });
-
-        tabTitle1.dispatchEvent(keyUpEvent); */
-        // userEvent.keyboard('{Space}{ArrowRight}');
-        // keyboard('{Space>}[ArrowRight]{/Space}');
+        userEvent.tab({ shift: false }); // Tab 1
+        // userEvent.tab({ shift: false }); // Tab 2
+        expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
+        keyboard('{Space}');
+        keyboard('[ArrowRight]');
+        // keyboard('[ArrowLeft]');
+        keyboard('{Space}');
         // Focusing a tab and pressing space, then move the tab with the arrows
         expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
     });
@@ -425,10 +407,34 @@ describe.skip('SessionTabs component with false props', () => {
 		disconnect: jest.fn(),
 	}));
 
-	// afterEach(cleanup);
-	// expect.extend(toHaveNoViolations);
-    
-    // cannot create new tab
-    // cannot edit title
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+        
+	test('is rendered with default props', () => {
+		const { getByTestId } = render(<SessionTabsComponent />);
+		expect(getByTestId('epo-tabs')).toMatchSnapshot();
+	});
+
+    test('should not be able to create new tab', () => {
+        render(<SessionTabsComponent />);
+        const tabs = screen.queryAllByTestId("session-tabs-tab");
+        expect(tabs.length).toBe(3);
+        expect(screen.getByTestId('add-new-session-link')).not.toBeInTheDocument();
+     });
+
+    test('should not be able to edit tab title', () => {
+        const { container } = render(<SessionTabsComponent />);
+        const tabTitle = screen.getAllByTestId('session-tabs-menu-input-container');
+        expect(tabTitle[0].textContent).toBe('Tab 1');
+        expect(tabTitle[1].textContent).toBe('Tab 2');
+        expect(tabTitle[2].textContent).toBe('Tab 3');
+        userEvent.tab({ shift: false }); // li Tab 1
+        userEvent.tab({ shift: false }); // li Tab 2
+        keyboard('{Enter}');
+        keyboard('{Enter}');
+        expect(container.getElementsByTagName('input')[0]).not.toBeInTheDocument();
+        keyboard('000');
+        keyboard('{Enter}');
+        expect(tabTitle[1].textContent).toBe('Tab 2'); });
     // cannot move tab
 });
