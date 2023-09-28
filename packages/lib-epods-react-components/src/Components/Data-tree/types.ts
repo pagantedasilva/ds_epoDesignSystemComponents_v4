@@ -1,7 +1,8 @@
 import { PaginatorTemplate } from '../Paginator/types';
-import { PaginatorTemplate as PrimePaginatorTemplate  } from 'primereact/paginator';
+import { PaginatorTemplate as PrimePaginatorTemplate } from 'primereact/paginator';
 
 import TreeNode from 'primereact/treenode';
+import { TreeTableSelectionParams, TreeTableSelectionKeys } from 'primereact/treetable';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -29,12 +30,6 @@ type FilterMatchModeType =
 	| 'custom';
 
 type GlobalFilterType = string | undefined | null;
-
-type SelectionKeys = string | SelectionKeysType | undefined | null;
-
-interface SelectionKeysType {
-	[key: string]: boolean;
-}
 
 export type ExpandedKeysType = {
 	[key: string]: boolean;
@@ -73,11 +68,6 @@ interface SortParams {
 	sortField: string;
 	sortOrder: SortOrderType;
 	multiSortMeta: MultiSortMetaType;
-}
-
-interface SelectionParams {
-	originalEvent: React.SyntheticEvent;
-	value: SelectionKeysType;
 }
 
 interface ColReorderParams {
@@ -176,7 +166,7 @@ export interface ISharedExternalProps {
 	/**
 	 * A single or an array of keys to control the selection state.
 	 */
-	selectionKeys?: SelectionKeys;
+	selectionKeys?: TreeTableSelectionKeys;
 	/**
 	 * A single key to control the selection with the context menu.
 	 */
@@ -236,7 +226,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Mode for filtering valid values are lenient and strict. Default is lenient.
 	 */
-	filterMode?: "lenient" | "strict" | undefined;
+	filterMode?: 'lenient' | 'strict' | undefined;
 	/**
 	 * ColumnCroup component for header.
 	 */
@@ -308,15 +298,15 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when selection changes.
 	 */
-	onSelectionChange?(e: SelectionParams): void;
+	onSelectionChange?(e: TreeTableSelectionParams): void;
 	/**
 	 * Callback to invoke when selection changes with a context menu.
 	 */
-	onContextMenuSelectionChange?(e: SelectionParams): void;
+	onContextMenuSelectionChange?(e: TreeTableSelectionParams): void;
 	/**
 	 * Callback to invoke when a column is resized.
 	 */
-	onColumnResizeEnd? : any;
+	onColumnResizeEnd?: any;
 	/**
 	 * Callback to invoke when a column is reordered.
 	 */
