@@ -8,25 +8,34 @@ import { initializeStateFromDefinition } from './redux/initializeStateFromDefini
 import { usePersistOnLocalStorage } from './hooks/usePersistentStorage';
 import { ShortcutsSpotlight } from './ui/ShortcutsSpotlight';
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut';
+import ShortcutsListDrawer from './ui/ShortcutsListDrawer';
 
 export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean }) {
-	const [isOpened, setIsOpened] = React.useState(false);
+function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset: string}) {
+	const [isOpened, setIsOpened] = React.useState(true);
 
-	// useKeyboardShortcut({
-	// 	id: 'TOGGLE_SHORTCUTS_PANEL',
-	// 	disableDefault: props.disableDefault,
-	// 	handler: () => {
-	// 		setIsOpened(isOpened => !isOpened);
-	// 	},
-	// });
+	useKeyboardShortcut({
+		id: 'TOGGLE_SHORTCUTS_DRAWER',
+		disableDefault: false, 
+		handler: () => {
+			setIsOpened(isOpened => !isOpened);
+		},
+	});
 
 	if (isOpened) {
-		// TODO: check where it should open: panel, overlay or ??? Maybe app should be able to overtake, overwrite or supress this action
-		return <ShortcutsPanel id={props.id} />;
+		return <ShortcutsListDrawer
+				showBackdrop
+				viewMode={props.viewMode}
+				zIndex={10}
+				isOpen={isOpened}
+				onCloseShorcuts={() => {
+					setIsOpened(false);
+				}}
+				offset={props.offset}
+			/>
 	}
 
 	return null;
@@ -34,7 +43,7 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean 
 
 function KeyboardSpotlightController() {
 	const [isOpened, setIsOpened] = React.useState(false);
-	const [shouldStartOnMic, setShouldStartOnMic] = React.useState(false);
+
 	const toggle = () => {
 		setIsOpened(isOpened => !isOpened);
 	};
@@ -71,30 +80,33 @@ const EVENT_TO_REDUX_ACTION: Record<string, ActionType> = {
 type Props = {
 	id?: string;
 	allShortcuts: KeyboardShortcutDefinition[];
-	disableManagement?: boolean;
 	disableSpotlight?: boolean;
 	context?: 'root' | 'child';
 	disableDefault?: boolean;
 	// listenChildrenEvents?: boolean;
 	// listenParentEvents?: boolean;
 	mfeConfigUrls?: string[];
+	viewMode?: "read" | "update"
+	offset?: string
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	const {
 		id,
 		allShortcuts,
-		disableManagement = false,
 		disableSpotlight = true,
-		disableDefault = false,
+		disableDefault = true,
 		// listenChildrenEvents = false,
 		// listenParentEvents = true,
 		children,
 		mfeConfigUrls,
+		// enableCustomKBConfig = false
+		viewMode,
+		offset
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
 		initializeStateFromDefinition(allShortcuts, {
-			includePanel: !disableManagement,
+			includePanel: true,
 			includeSpotlight: !disableSpotlight,
 		}),
 	);
@@ -194,8 +206,8 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			{/* {disableManagement ? null : <KeyboardPanelController id={id} disableDefault={disableDefault} />} */}
-			<KeyboardPanelController id={id} disableDefault={disableDefault} />
+			{/* {enableCustomKBConfig && <KeyboardPanelController id={id} disableDefault={disableDefault} />} */}
+			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} />
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

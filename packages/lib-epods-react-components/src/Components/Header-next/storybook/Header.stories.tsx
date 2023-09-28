@@ -171,7 +171,7 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px">
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m" style={{ width: '300px' }}>
 				<FormControl
@@ -196,7 +196,7 @@ export const PlaygroundLite = ({ ...args }) => {
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" viewMode='update'>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -248,7 +248,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px">
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
@@ -276,7 +276,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px">
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

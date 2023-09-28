@@ -1,15 +1,4 @@
 export const shortcuts = [
-	// {
-	// 	id: 'Shortcuts_Manager_Panel',
-	// 	name: 'Shortcuts Manager',
-	// 	group: 'General',
-	// 	initialKeys: 'shift+f2',
-	// 	triggersInInputs: true,
-	// 	triggersInTextareas: true,
-	// 	isDesactivatable: true,
-	// 	isOverridable: false,
-	// 	// isActive: false, => true would make the shortcut not working
-	// },
 	{
 		id: 'A0',
 		name: 'Settings main page',

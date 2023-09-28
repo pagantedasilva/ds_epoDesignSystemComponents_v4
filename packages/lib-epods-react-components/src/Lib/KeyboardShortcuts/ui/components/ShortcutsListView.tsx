@@ -20,7 +20,7 @@ import KSMFeedback from './KSMFeedback';
 import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
 import { useStyletron } from '../../../../Themes';
 import { TGroupedItem, TView } from '../types';
-import { CustomPanel } from '../components/CustomPanel';
+import { CustomPanel } from './CustomPanel';
 import { Input } from '../../../../Components/Input';
 import { useReactToPrint } from 'react-to-print';
 
@@ -124,7 +124,7 @@ export const ShortcutsListView: React.FC<{
         content: () => selfRef.current,
     });
 
-    console.log('state.shortcuts', state.shortcuts);
+    console.log('state.shortcuts', enableSearch);
 
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
 

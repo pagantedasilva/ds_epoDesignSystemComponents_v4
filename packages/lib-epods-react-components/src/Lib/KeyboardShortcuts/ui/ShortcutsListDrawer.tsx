@@ -12,12 +12,14 @@ function ShortcutsListDrawer(
         isOpen,
         onCloseShorcuts,
         viewMode,
-        showBackdrop,
+        showBackdrop = true,
         zIndex = 1,
         offset = '0px',
-        enableSearch,
-        enableShortcutsActions,
+        enableSearch = false,
+        enableShortcutsActions = false,
     }: TShortcutListDrawer) {
+
+    console.log(enableSearch, 'enable search');
 
     return <Drawer
         showBackdrop={showBackdrop}
@@ -42,7 +44,8 @@ function ShortcutsListDrawer(
         <ShortcutsListView
             id={id}
             defaultGroupTitle={defaultGroupTitle}
-            viewMode={viewMode} offset={offset}
+            viewMode={viewMode} 
+            offset={offset}
             enableSearch={enableSearch}
             enableShortcutsActions={enableShortcutsActions} />
     </Drawer >

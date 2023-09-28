@@ -70,13 +70,23 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
     const settingsButtonRef = React.useRef<HTMLButtonElement | null>(null);
     const keyboardShortcutButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
+    const {
+        trigger,
+      } = useKeyboardShortcut({
+        id: 'TOGGLE_SHORTCUTS_DRAWER',
+        disableDefault: false,
+        // handler: () => {
+        //     keyboardShortcutButtonRef.current?.click();
+        // },
+    });
+
     if (keyboardShortcut) {
-        useKeyboardShortcut({
-            id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
-            handler: () => {
-                keyboardShortcutButtonRef.current?.click();
-            },
-        });
+        // useKeyboardShortcut({
+        //     id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
+        //     handler: () => {
+        //         keyboardShortcutButtonRef.current?.click();
+        //     },
+        // });
 
         useKeyboardShortcut({
             id: 'HEADER_HELP',
@@ -94,10 +104,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
     }
 
     const handleKeyboardShortcutsClick = () => {
-        setActiveKey('keyboardShortcuts');
-        setActiveKeyDrawer(state => {
-            return { ...state, keyboardShortcuts: true }
-        });
+        if (keyboardShortcut) {
+            trigger && trigger();
+        }
     };
 
     const handleSettingsClick = () => {

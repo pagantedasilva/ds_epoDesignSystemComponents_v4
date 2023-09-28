@@ -1,7 +1,7 @@
 import React from 'react';
 import { useKeyboardShortcut } from '../KeyboardShortcuts/hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcuts/KeyboardShortcutsProvider';
-import { SHORTCUT_PANEL_SHORTCUT, SHORTCUT_SPOTLIGHT_SHORTCUT } from '../KeyboardShortcuts/shortcuts';
+import { SHORTCUT_DRAWER_SHORTCUT, SHORTCUT_SPOTLIGHT_SHORTCUT } from '../KeyboardShortcuts/shortcuts';
 import { Button } from '../../Components/Button';
 import { ButtonGroup, MODE } from 'baseui/button-group';
 import useId from 'react-use-uuid';
@@ -24,7 +24,7 @@ export default {
 const withProvider = Story => (
 	<KeyboardShortcutsProvider
 		allShortcuts={[
-			SHORTCUT_PANEL_SHORTCUT,
+			SHORTCUT_DRAWER_SHORTCUT,
 			SHORTCUT_SPOTLIGHT_SHORTCUT,
 			{
 				id: 'flex-move-next',

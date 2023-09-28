@@ -6,9 +6,9 @@ import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
-import ShortcutsListDrawer from '../ui/ShortcutsListDrawer';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 import { shortcuts } from '../ui/data/shortcuts';
+import DemoApp from './DemoApp';
 
 export default {
 	title: 'EPO/KeyboardShortcuts',
@@ -19,32 +19,10 @@ export default {
 };
 
 export const _Playground = ({ ...args }) => {
-	const { title, isOpen, showBackdrop, viewMode } = args;
-	const [openShortcutsList, setOpenShortcutsList] = useState(isOpen);
-
 	return (
 		<div className='p-m' style={{ height: '400px', zIndex: 2 }}>
-			<Button
-				aria-label='anchor top'
-				className='m-s'
-				onClick={() => {
-					setOpenShortcutsList(true);
-				}}
-			>
-				Open Shortcuts List
-			</Button>
-			<KeyboardShortcutsProvider allShortcuts={shortcuts}>
-				<ShortcutsListDrawer
-					viewMode={viewMode}
-					showBackdrop={showBackdrop}
-					title={title}
-					zIndex={10}
-					offset='50px'
-					isOpen={openShortcutsList}
-					onCloseShorcuts={() => {
-						setOpenShortcutsList(false);
-					}}
-				/>
+			<KeyboardShortcutsProvider allShortcuts={shortcuts} {...args}>
+				<DemoApp />
 			</KeyboardShortcutsProvider>
 		</div>
 	);
