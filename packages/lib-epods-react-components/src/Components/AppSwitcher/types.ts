@@ -1,3 +1,4 @@
+import { userData } from './../Header-next/storybook/mockData';
 import { UserData } from '../Header-next/types';
 import { CancelDrop, KeyboardCoordinateGetter, UniqueIdentifier, Modifiers } from '@dnd-kit/core';
 import { ReactNode } from 'react';
@@ -10,21 +11,18 @@ export interface ISharedOwnProps {}
 
 export interface ISharedExternalProps {
 	/**
-	 * Unique identifier of a logged in user.
-	 */
-	userId?: string;
-	/**
-	 * 	Style class of the component.
-	 */
-	className?: string;
-	/**
-	 * 	Style class of the component.
-	 */
-	itemCount?: number;
-	/**
-	 * Template of the drag&drop.
+	 * Data of the logged-in user
 	 */
 	userData?: UserData;
+	/**
+	 * Enables drag and drop for the app switcher
+	 */
+	isDraggable?: boolean;
+	/**
+	 * Event triggered once a drag and drop is finished.
+	 * Updated state of the UserData (allProjects & highlightProject)
+	 */
+	onStateChange?: (userData: UserData) => {};
 } // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
@@ -79,6 +77,10 @@ export interface MultipleContainerProps {
 	scrollable?: boolean;
 	vertical?: boolean;
 	children?: ReactNode[];
+	onStateChange?: (containerData: {
+		allProjects: UniqueIdentifier[];
+		highlightedProjects: UniqueIdentifier[];
+	}) => void;
 }
 
 export interface SortableItemProps {
