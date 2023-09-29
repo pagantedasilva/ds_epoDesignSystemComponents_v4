@@ -80,13 +80,11 @@ const simpleArrayToProjectObject = (
 	simpleArray: UniqueIdentifier[],
 	projectsMap: Map<UniqueIdentifier, ProjectData>,
 ): ProjectData[] => {
-	const projectsArray: ProjectData[] = [];
-	simpleArray.forEach(id => projectsArray.push(projectsMap.get(id)!));
-	return projectsArray;
+	return simpleArray.map(id => projectsMap.get(id)!);
 };
 
 const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | number> => {
-	let simpleArray: Array<string | number> = [];
+	const simpleArray: Array<string | number> = [];
 	projectArray.forEach(project => simpleArray.push(project.id));
 	return simpleArray;
 };

@@ -227,10 +227,7 @@ export function MultipleContainers({
 	};
 
 	useEffect(() => {
-		if (triggerUpdate && onStateChange) {
-			onStateChange(items);
-			setTriggerUpdate(false);
-		}
+		if (onStateChange) onStateChange(items);
 	}, [triggerUpdate]);
 
 	useEffect(() => {
@@ -340,7 +337,7 @@ export function MultipleContainers({
 					}
 				}
 
-				setTriggerUpdate(true);
+				setTriggerUpdate(prevState => !prevState);
 				setActiveId(null);
 			}}
 			cancelDrop={cancelDrop}
