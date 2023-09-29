@@ -458,6 +458,7 @@ function SortableItem({
 	const mountedWhileDragging = isDragging && !mounted;
 	return id && (id > 0 || id !== '') ? (
 		<Item
+			key={id}
 			ref={disabled ? undefined : setNodeRef}
 			value={children || id}
 			dragging={isDragging}
