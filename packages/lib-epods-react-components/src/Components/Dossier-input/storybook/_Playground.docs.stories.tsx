@@ -29,7 +29,7 @@ export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, error, ...a
 		setInputValue(event.target.value);
 	};
 
-	const onSubmit = function (e) {
+	const onSubmit = function(e) {
 		setDebouncedInputValue(inputValue);
 		e.preventDefault();
 	};
@@ -54,7 +54,7 @@ export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, error, ...a
 		<div style={{ height: '360px' }}>
 			<form onSubmit={onSubmit}>
 				<FormControl
-					label='Dossier input'
+					label="Dossier input"
 					error={inputError}
 					caption={inputError ? 'ERROR following the pattern' : undefined}
 				>
