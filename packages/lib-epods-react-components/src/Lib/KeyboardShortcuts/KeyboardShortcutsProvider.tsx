@@ -14,7 +14,7 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset: string}) {
+function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string}) {
 	const [isOpened, setIsOpened] = React.useState(true);
 
 	useKeyboardShortcut({
