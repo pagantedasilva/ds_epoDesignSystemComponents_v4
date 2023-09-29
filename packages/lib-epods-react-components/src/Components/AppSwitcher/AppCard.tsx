@@ -15,7 +15,7 @@ export const AppCard = (props: { project: ProjectData }) => {
 		<section
 			key={id}
 			data-epods-projectid={id}
-			className="w-100 h-100 d-flex flex-column align-items-center"
+			className="w-100 h-100 d-flex flex-column align-items-center epods-switcher-wrapper"
 			style={{ padding: '16px 8px 12px 8px' }}
 			onClick={() => openApp()}
 		>

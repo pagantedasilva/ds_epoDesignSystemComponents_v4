@@ -178,7 +178,15 @@ export const PlaygroundLite = ({ ...args }) => {
 	}, [loggedUserId]);
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
-			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<HeaderV2all
+				loggedInUser={loggedInUser}
+				onUserStateChange={newUserData => {
+					console.log('-----------New user data-----------');
+					console.log(newUserData);
+					console.log('-----------------------------------');
+				}}
+				{...args}
+			/>
 			<div className="p-m" style={{ width: '300px' }}>
 				<FormControl
 					label={

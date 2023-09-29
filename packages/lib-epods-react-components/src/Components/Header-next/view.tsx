@@ -86,11 +86,13 @@ export const View = (props: IDummyProps) => {
 		settings,
 		help,
 		globalNavigation,
+		isAppSwitcherDraggable,
 		onClickSearchButton,
 		onClickConnectivityStatus,
 		onClickSecondWindow,
 		onClickHelp,
 		onClickGlobalNavigation,
+		onUserStateChange,
 		customUtilities,
 		username,
 		onClickAvatar,
@@ -203,7 +205,13 @@ export const View = (props: IDummyProps) => {
 							Help
 						</h2>
 					)}
-					{activeKey === 'globalNavigation' && <AppSwitcher userData={loggedInUser} />}
+					{activeKey === 'globalNavigation' && (
+						<AppSwitcher
+							userData={loggedInUser}
+							isDraggable={isAppSwitcherDraggable}
+							onStateChange={onUserStateChange}
+						/>
+					)}
 				</DrawerContainer>
 			)}
 		</Container>

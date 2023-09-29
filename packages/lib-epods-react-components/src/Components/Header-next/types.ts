@@ -8,9 +8,21 @@ export interface ProjectData {
 	url?: string;
 }
 export interface UserData {
+	/**
+	 * Unique identifier of a logged-in user
+	 */
 	userId: string;
+	/**
+	 * Public name of the user
+	 */
 	userName: string;
+	/**
+	 * Apps and/or projects (Not favorite)
+	 */
 	allProjects: ProjectData[];
+	/**
+	 * Favorite apps and/or projects
+	 */
 	highlightedProjects: ProjectData[];
 }
 
@@ -175,6 +187,14 @@ export type RightContainerHeaderType = {
 	 * Defines if the global navigation button should be shown
 	 */
 	globalNavigation?: boolean;
+	/**
+	 * Enables drag and drop on app switcher / global navigation
+	 */
+	isAppSwitcherDraggable?: boolean;
+	/**
+	 * Triggers when app switcher / global navigation changes the state
+	 */
+	onUserStateChange?: (userData: UserData) => {};
 	/**
 	 * Defines the onClick event for the global navigation button
 	 */
