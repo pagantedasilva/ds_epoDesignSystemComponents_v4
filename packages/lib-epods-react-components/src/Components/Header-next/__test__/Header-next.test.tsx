@@ -7,9 +7,9 @@ import { EPOLogo } from '../EPOLogo';
 import { Header } from '../index';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
 import { headerShortcuts } from '../shortcuts/headerShortcuts';
+import { projects } from '../storybook/mockData';
 
 describe('Header-next component', () => {
-	const projects = ['Ansera', 'Clasera', 'DFR', 'PWB', 'Search Platform'];
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
 
@@ -89,6 +89,7 @@ describe('Header-next component', () => {
 					keyboardShortcut
 					onClickKeyboardShortcut={() => mockClickShortcuts('test click Shortcuts')}
 					onClickHelp={() => mockClickHelp('test click help')}
+					isAppSwitcherDraggable
 					loggedInUser={{
 						userId: '1',
 						userName: 'Pedro Agante Da Silva',
