@@ -244,6 +244,14 @@ export const argTypes = {
         }
     },
 
+    onAllRowsSelect: {
+        description: 'Callback to invoke when all rows are selected using the header checkbox',
+        table: { category: 'Events', },
+        type: {
+            summary: '((event: any) => any)'
+        }
+    },
+
     onPage: {
         description: 'Callback to invoke pagination',
         table: { category: 'Events', },
