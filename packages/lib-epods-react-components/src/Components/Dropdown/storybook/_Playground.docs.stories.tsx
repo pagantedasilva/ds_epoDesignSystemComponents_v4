@@ -28,6 +28,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 	const [css, theme] = useStyletron();
 	const options = [
 		{ label: 'AntiqueWhite', id: '#FAEBD7' },
+		{ separator: true, disabled: true },
 		{ label: 'Aqua', id: '#00FFFF' },
 		{ label: 'Aquamarine', id: '#7FFFD4' },
 		{ label: 'Azure', id: '#F0FFFF' },

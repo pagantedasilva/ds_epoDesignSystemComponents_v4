@@ -5,7 +5,7 @@ import { TETHER_PLACEMENT } from '../Popover';
 
 export type TItem = {
 	id?: number | string;
-	label: React.ReactNode | string;
+	label?: React.ReactNode | string;
 	disabled?: boolean;
 	icon?: React.ReactNode | string | boolean;
 	checked?: boolean;
@@ -26,6 +26,7 @@ export type TItem = {
 	 */
 	className?: object;
 	noEllipsis?: boolean;
+	separator?: boolean;
 };
 
 export type ItemT = TItem;

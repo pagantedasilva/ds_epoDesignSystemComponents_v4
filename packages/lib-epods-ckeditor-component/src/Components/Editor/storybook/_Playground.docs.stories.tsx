@@ -2,15 +2,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { dataSC } from '../../../../../lib-epods-react-components/src/Components/Plugins/MockData';
 import { Editor } from '../index';
 import { argTypes } from './config/argTypes';
+import { Decorator } from '../../../../../lib-epods-react-components/src/Utilities/Storybook/DocsDecorator';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Forms/Editor',
 	component: Editor,
-	argTypes: argTypes,
+	argTypes: argTypes,	
+	args: {
+		story: "prod"
+	},
+	parameters: {
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, argTypes),
+		design: {
+			type: "figma",
+			url: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0.1-Button?node-id=558-39021&t=eeCcsiZ8NaY193P8-0" // <-- paste here!
+		  }
+	},
 };
 
 export const PlaygroundLite = args => {
-	const spanRef = useRef(null);
+/* 	const spanRef = useRef(null);
 	const [isDarkTheme, setIsDarkTheme] = useState(false);
 	const [disabled, setDisabled] = useState(false);
 	const [error, setError] = useState(false);
@@ -49,7 +61,7 @@ export const PlaygroundLite = args => {
 	);
 };
 
-export const DefaultEditor = args => {
+export const DefaultEditor = args => { */
 	const spanRef = useRef(null);
 
 	const [isDarkTheme, setIsDarkTheme] = useState(false);
