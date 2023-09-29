@@ -171,7 +171,7 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px">
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" viewMode="update">
 			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m" style={{ width: '300px' }}>
 				<FormControl

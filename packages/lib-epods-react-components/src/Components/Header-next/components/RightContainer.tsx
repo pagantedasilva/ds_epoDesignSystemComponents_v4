@@ -75,19 +75,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
       } = useKeyboardShortcut({
         id: 'TOGGLE_SHORTCUTS_DRAWER',
         disableDefault: false,
-        // handler: () => {
-        //     keyboardShortcutButtonRef.current?.click();
-        // },
     });
 
     if (keyboardShortcut) {
-        // useKeyboardShortcut({
-        //     id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
-        //     handler: () => {
-        //         keyboardShortcutButtonRef.current?.click();
-        //     },
-        // });
-
         useKeyboardShortcut({
             id: 'HEADER_HELP',
             handler: () => {

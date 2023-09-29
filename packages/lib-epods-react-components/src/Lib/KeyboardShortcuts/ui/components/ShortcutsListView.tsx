@@ -124,8 +124,6 @@ export const ShortcutsListView: React.FC<{
         content: () => selfRef.current,
     });
 
-    console.log('state.shortcuts', enableSearch);
-
     const [conflict, setConflict] = React.useState<Conflict | null>(null);
 
     const shortcuts = Object.values(state.shortcuts);
