@@ -145,9 +145,7 @@ const HeaderV2 = ({ ...args }) => {
 				{...args}
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
-				// productName="EPO Product name"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
-				// onHamburgerMenu={() => console.log('Menu clicked')}
 				epoLogo
 				epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 				epoLogoTargetUrl="https://www.epo.org"
@@ -165,7 +163,6 @@ const HeaderV2all = ({ ...args }) => {
 			epoLogo
 			epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 			epoLogoTargetUrl="https://www.epo.org"
-			// productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 		/>
 	);
