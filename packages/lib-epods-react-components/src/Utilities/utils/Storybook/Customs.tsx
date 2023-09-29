@@ -113,7 +113,7 @@ input[type="radio"] {
     height: 18px !important;
 }
 
-label[title="Change to false"] {
+/* label[title="Change to false"] {
     background: var(--epods--color-bg-primary);
 }
 label[title="Change to false"] , 
@@ -136,7 +136,7 @@ input[type="checkbox"] + span + span {
     width: 20px;
     padding: 0 !important;
     position: absolute;
-}
+} */
 
 table.docblock-argstable tbody *, 
 table.docblock-argstable thead *, 
