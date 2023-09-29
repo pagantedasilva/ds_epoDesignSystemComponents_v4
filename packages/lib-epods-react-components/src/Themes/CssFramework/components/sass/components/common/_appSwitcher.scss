@@ -1,3 +1,16 @@
+/* App Switcher */
+[data-epo='epo-appSwitcher-#{$version}'] {
+	.epods-switcher-no-drag {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr 1fr;
+		.epods-switcher-wrapper {
+			&:hover {
+				cursor: pointer;
+			}
+		}
+	}
+}
+
 .epods-switch-item:hover .epods-switcher-handle {
 	visibility: visible;
 }
