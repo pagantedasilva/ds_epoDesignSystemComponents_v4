@@ -80,6 +80,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	isContentPushed,
 	asOverlay,
 	hasSubitems,
+	className,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -108,6 +109,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			// provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
+			className={className}
 		>
 			{icon && typeof icon == 'string' ? (
 				<MIcon

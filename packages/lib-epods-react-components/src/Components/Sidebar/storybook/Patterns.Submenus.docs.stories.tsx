@@ -122,6 +122,7 @@ export const Submenus = () => {
 						aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}
+						className="test-classname"
 					>
 						{props.children}
 					</SidebarItem>
