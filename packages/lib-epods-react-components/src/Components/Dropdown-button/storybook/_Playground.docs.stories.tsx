@@ -126,6 +126,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 
 			<DropdownButton
 				/* {...args} */
+				popoverListOverrides={{List: {props: {'data-testid': "test id list"}}}}
 				showArrow={showArrow}
 				icon={icon}
 				size={size}

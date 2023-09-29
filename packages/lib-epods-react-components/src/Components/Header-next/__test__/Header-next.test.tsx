@@ -89,6 +89,7 @@ describe('Header-next component', () => {
 					keyboardShortcut
 					onClickKeyboardShortcut={() => mockClickShortcuts('test click Shortcuts')}
 					onClickHelp={() => mockClickHelp('test click help')}
+					isAppSwitcherDraggable
 					loggedInUser={{
 						userId: '1',
 						userName: 'Pedro Agante Da Silva',
