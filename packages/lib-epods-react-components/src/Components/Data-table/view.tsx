@@ -15,6 +15,7 @@ export const View = (props: IDummyProps) => {
 		verticalHeaderAlignment = 'middle',
 		verticalCellAligment = 'middle',
 		rootClassName,
+		onAllRowsSelect,
 		...rest
 	} = props;
 	const _stripped = stripped ? 'p-datatable-striped ' : '';
@@ -49,6 +50,7 @@ export const View = (props: IDummyProps) => {
 				{...rest}
 				className={`${_stripped} ${_bordered} ${_size} ${_headerAligment} ${_cellAligment} ${props.className}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
+				onAllRowsSelect={onAllRowsSelect}
 			></DataTable>
 		</div>
 	);

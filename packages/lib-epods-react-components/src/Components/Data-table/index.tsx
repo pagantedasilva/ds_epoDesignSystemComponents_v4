@@ -27,6 +27,7 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 		alwaysShowPaginator,
 		paginatorPosition = 'bottom',
 		fixedPaginator,
+		onAllRowsSelect,
 		...rest
 	} = props;
 
@@ -160,6 +161,7 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 				rootref={ref}
 				value={value}
 				rows={paginator ? customRows : undefined}
+				onAllRowsSelect={onAllRowsSelect}
 				onPage={() => { }}
 				first={firstPage}
 				onValueChange={(tableItems: any[]) => {
