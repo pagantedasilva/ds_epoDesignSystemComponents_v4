@@ -68,16 +68,17 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 	const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const settingsButtonRef = React.useRef<HTMLButtonElement | null>(null);
-	const keyboardShortcutButtonRef = React.useRef<HTMLButtonElement | null>(null);
-
-    const { trigger } = useKeyboardShortcut({
-        id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
-        handler: () => {
-            keyboardShortcutButtonRef.current?.click();
-        },
-    });
 
 	const KeyboardShortcuts = () => {
+        const { trigger } = useKeyboardShortcut({
+            id: 'TOGGLE_SHORTCUTS_DRAWER',
+        });    
+
+        const handleKeyboardShortcutsClick = () => {
+            console.log('trigger', trigger);
+            trigger && trigger();
+        };
+
 		useKeyboardShortcut({
 			id: 'HEADER_HELP',
 			handler: () => {
@@ -91,6 +92,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 				globalNavigationButtonRef.current?.click();
 			},
 		});
+
 		return (
 			<TooltipButton
 				icon="keyboard"
@@ -101,16 +103,9 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 					onClickKeyboardShortcut && onClickKeyboardShortcut(event);
 					handleKeyboardShortcutsClick();
 				}}
-				ref={keyboardShortcutButtonRef}
 			/>
 		);
 	};
-
-    const handleKeyboardShortcutsClick = () => {
-        if (keyboardShortcut) {
-            trigger && trigger();
-        }
-    };
 
 	const handleSettingsClick = () => {
 		setActiveKey('settings');

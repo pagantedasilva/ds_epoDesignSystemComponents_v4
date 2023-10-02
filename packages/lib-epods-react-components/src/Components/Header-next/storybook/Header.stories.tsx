@@ -213,13 +213,10 @@ export const PlaygroundLite = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px">
 			<HeaderV2all
-				loggedInUser={loggedInUser}
-				onUserStateChange={newUserData => {
-					console.log('-----------New user data-----------');
-					console.log(newUserData);
-					console.log('-----------------------------------');
-				}}
-				{...args}
+					keyboardShortcut
+					onClickKeyboardShortcut={() => console.log('test click Shortcuts')} 
+					settings
+					/>
 			/>
 			<div className="p-m" style={{ width: '300px' }}>
 				<FormControl
@@ -297,7 +294,48 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px">
-			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<HeaderV2all data-testid="epo-header-test"
+					backgroundColor="var(--epods--color-bg)"
+					zIndex={101}
+					epoLogo
+					onClickEpoLogo={() => console.log('EPO logo click test')}
+					neutralLogo={
+						<a
+							href="https://www.epo.org"
+							title="Go to EPO Homepage"
+							aria-label="Go to EPO Homepage"
+							data-testid="epo-logo-anchor"
+						>
+							<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+						</a>
+					}
+					productName="EPO Header-next Test"
+					onClickProductName={() => console.log('test click product name')}
+					hamburgerMenu
+					languageSelector
+					onClickSettings={() => console.log('test click settings')}
+					settings
+					searchButton
+					globalNavigation
+					search
+					onSearchType={() => console.log('test type search bar')}
+					onClickSearchButton={() => console.log('Test click search button')}
+					connectivityStatus
+					help
+					voiceCommand
+					onClickConnectivityStatus={() => console.log('test Connectivity Status')}
+					onClickVoiceCommand={() => console.log('test language selector')}
+					secondWindow
+					onClickSecondWindow={() => console.log('test click second window')}
+					onClickLanguageSelector={() => console.log('test language selector')}
+					themeSwitch
+					username="John Doe"
+					onClickAvatar={() => console.log('avatar test click')}
+					keyboardShortcut
+					onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
+					onClickHelp={() => console.log('test click help')}
+					isAppSwitcherDraggable
+					loggedInUser={loggedInUser} />
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
 					label={

@@ -15,7 +15,7 @@ export const KeyboardShortcutsContext = React.createContext<
 >(undefined);
 
 function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string}) {
-	const [isOpened, setIsOpened] = React.useState(true);
+	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_DRAWER',
@@ -24,6 +24,8 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 			setIsOpened(isOpened => !isOpened);
 		},
 	});
+
+	console.log('KeyboardShortcutsContext is rendered');
 
 	if (isOpened) {
 		return <ShortcutsListDrawer
@@ -206,7 +208,6 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			{/* {enableCustomKBConfig && <KeyboardPanelController id={id} disableDefault={disableDefault} />} */}
 			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} />
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
