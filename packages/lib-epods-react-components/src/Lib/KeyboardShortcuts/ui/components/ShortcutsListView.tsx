@@ -222,7 +222,7 @@ export const ShortcutsListView: React.FC<{
                             {groups.map((group) => {
                                 const groupTitle = group || defaultGroupTitle || 'General'
                                 return <CustomPanel key={groupTitle} title={groupTitle}>
-                                    <div role="list" className={css(unstyledListStyle)}>
+                                    <div role="list" className={"border-bottom border-light pb-xs mb-xs"}>
                                         {(groupedResults[group] ?? []).map(({ item, matches }) => {
                                             const { id, name, hasConflict } = item;
                                             return (

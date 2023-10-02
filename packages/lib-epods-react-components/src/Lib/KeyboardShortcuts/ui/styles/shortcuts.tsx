@@ -19,12 +19,6 @@ export const shortcutsScrollableContainerStyle = {
     ...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)'),
 };
 
-export const unstyledListStyle = {
-    listStyleType: 'none',
-    ...marginSize('0', '0', '0', '0'),
-    ...paddingSize('0', '0', '0', '0'),
-};
-
 export const labelStyle = {
     color: 'var(--epods--color-text-primary)',
     maxWidth: '251px',

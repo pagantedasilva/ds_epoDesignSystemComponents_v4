@@ -22,6 +22,9 @@ function ShortcutsListDrawer(
     console.log(enableSearch, 'enable search');
 
     return <Drawer
+        autoFocus={true}
+        renderAll={true}
+        animate={false}
         showBackdrop={showBackdrop}
         anchor="right"
         isOpen={isOpen}
