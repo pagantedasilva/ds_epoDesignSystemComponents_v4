@@ -19,7 +19,7 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_DRAWER',
-		disableDefault: false, 
+		disableDefault: props.disableDefault, 
 		handler: () => {
 			setIsOpened(isOpened => !isOpened);
 		},
@@ -200,7 +200,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		},
 		// eslint-disable-next-line
 		[props],
-	);
+	);	
 
 	React.useEffect(() => {
 		localStorage.setItem('EPO_'+workspace+'_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));

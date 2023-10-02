@@ -21,7 +21,7 @@ export default {
 export const _Playground = ({ ...args }) => {
 	return (
 		<div className='p-m' style={{ height: '400px', zIndex: 2 }}>
-			<KeyboardShortcutsProvider allShortcuts={shortcuts} {...args}  workspace="STORY_KBM" offset="0px">
+			<KeyboardShortcutsProvider disableDefault={false} allShortcuts={shortcuts} {...args} workspace="STORY_KBM" offset="0px" >
 				<DemoApp />
 			</KeyboardShortcutsProvider>
 		</div>
