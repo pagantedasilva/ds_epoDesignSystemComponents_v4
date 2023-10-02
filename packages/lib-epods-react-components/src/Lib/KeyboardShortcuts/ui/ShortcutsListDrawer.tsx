@@ -14,12 +14,12 @@ function ShortcutsListDrawer(
         viewMode,
         showBackdrop = true,
         zIndex = 1,
-        offset = '0px',
+        offset = '0',
         enableSearch = false,
         enableShortcutsActions = false,
     }: TShortcutListDrawer) {
 
-    console.log(enableSearch, 'enable search');
+    console.log(enableSearch, 'enable search', offset);
 
     return <Drawer
         autoFocus={true}
@@ -31,7 +31,8 @@ function ShortcutsListDrawer(
         onClose={onCloseShorcuts}
         zIndex={zIndex}
         offset={offset}
-        overrides={{
+        size='mini'
+        /* overrides={{
             DrawerBody: {
                 style: () => {
                     return {
@@ -41,14 +42,13 @@ function ShortcutsListDrawer(
                     };
                 },
             },
-        }}
+        }} */
     >
         {title && <DrawerTitle>{title}</DrawerTitle>}
         <ShortcutsListView
             id={id}
             defaultGroupTitle={defaultGroupTitle}
             viewMode={viewMode} 
-            offset={offset}
             enableSearch={enableSearch}
             enableShortcutsActions={enableShortcutsActions} />
     </Drawer >

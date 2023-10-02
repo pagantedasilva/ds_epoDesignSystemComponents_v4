@@ -211,13 +211,20 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px">
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" workspace='HEADER_STORY' >
+			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2all
 					keyboardShortcut
 					onClickKeyboardShortcut={() => console.log('test click Shortcuts')} 
-					settings
+					
+				loggedInUser={loggedInUser}
+				onUserStateChange={newUserData => {
+					console.log('-----------New user data-----------');
+					console.log(newUserData);
+					console.log('-----------------------------------');
+				}}
+				{...args}
 					/>
-			/>
 			<div className="p-m" style={{ width: '300px' }}>
 				<FormControl
 					label={
@@ -241,7 +248,8 @@ export const PlaygroundLite = ({ ...args }) => {
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" viewMode='update'>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_2'>
+		<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -293,7 +301,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px">
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px"  workspace='HEADER_STORY_3'>
 			<HeaderV2all data-testid="epo-header-test"
 					backgroundColor="var(--epods--color-bg)"
 					zIndex={101}
@@ -336,6 +344,8 @@ export const HeaderV2ALL = ({ ...args }) => {
 					onClickHelp={() => console.log('test click help')}
 					isAppSwitcherDraggable
 					loggedInUser={loggedInUser} />
+					{/* <HeaderV2all loggedInUser={loggedInUser} {...args} /> */}
+			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
 					label={
@@ -362,7 +372,8 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px">
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_4'>
+		<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

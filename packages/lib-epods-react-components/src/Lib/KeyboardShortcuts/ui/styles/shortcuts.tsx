@@ -15,8 +15,10 @@ export const asideStyling = {
 
 export const shortcutsScrollableContainerStyle = {
     // overflowY: 'auto',
+    width: '400px',
     flex: '1 1 auto',
-    ...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)'),
+    ...paddingSize('2px', '2px', '2px', '2px'),
+    //...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)'),
 };
 
 export const labelStyle = {

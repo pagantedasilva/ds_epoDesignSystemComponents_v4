@@ -47,7 +47,7 @@ describe('Header-next component', () => {
 
 	const HeaderNextDefault = wrappedWithTheme(
 		<div id="theme-switcher-control" className="light">
-			<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+			<KeyboardShortcutsProvider allShortcuts={headerShortcuts} workspace="UNIT_TEST">
 				<Header
 					data-testid="epo-header-test"
 					backgroundColor="var(--epods--color-bg)"

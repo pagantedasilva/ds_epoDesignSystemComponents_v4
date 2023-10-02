@@ -90,6 +90,7 @@ type Props = {
 	mfeConfigUrls?: string[];
 	viewMode?: "read" | "update"
 	offset?: string
+	workspace: string
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	const {
@@ -103,14 +104,15 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		mfeConfigUrls,
 		// enableCustomKBConfig = false
 		viewMode,
-		offset
+		offset,
+		workspace
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
 		initializeStateFromDefinition(allShortcuts, {
 			includePanel: true,
 			includeSpotlight: !disableSpotlight,
-		}),
+		}, workspace),
 	);
 	const [isLoading, setIsLoading] = React.useState(false);
 
@@ -202,7 +204,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	);
 
 	React.useEffect(() => {
-		localStorage.setItem('EPO_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
+		localStorage.setItem('EPO_'+workspace+'_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
 	}, [state]);
 
 	return (

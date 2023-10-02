@@ -34,11 +34,11 @@ export function initializeStateFromDefinition(
 	options: Options = {
 		includeSpotlight: true,
 		includePanel: true,
-	},
+	}, workspace
 ): State {
 	let previousState: null | State = null;
 	try {
-		const localData = localStorage.getItem('EPO_KEYBOARD_SHORTCUTS_STATE');
+		const localData = localStorage.getItem('EPO_'+workspace+'_KEYBOARD_SHORTCUTS_STATE');
 		if (localData) {
 			previousState = JSON.parse(localData);
 		}
