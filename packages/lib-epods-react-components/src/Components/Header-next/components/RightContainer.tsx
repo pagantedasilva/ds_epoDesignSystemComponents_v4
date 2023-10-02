@@ -75,7 +75,6 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
         });    
 
         const handleKeyboardShortcutsClick = () => {
-            console.log('trigger', trigger);
             trigger && trigger();
         };
 
