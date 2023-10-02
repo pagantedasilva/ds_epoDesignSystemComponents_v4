@@ -44,8 +44,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	labelRef,
 	tabRef,
 }) => {
-	const [isMenuShown, setIsMenuShown] = useState(false);
-
 	const [css, theme] = useStyletron();
 
 	useEffect(() => {
@@ -62,18 +60,12 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			onClick={handleClick}
 			ref={tabRef}
 			edit={isTabEditing}
-			onMouseEnter={e => setIsMenuShown(true)}
-			onMouseLeave={e => {
-				if (!isActive) setIsMenuShown(false);
-			}}
 		>
 			<div
 				className={css({
 					fontFamily: 'var(--epods--font-base-bold)',
 					fontSize: 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
-					marginLeft: isTabEditing ? theme.sizing.scale200 : 'var(--epods--space-inset-m)',
-					marginRight: isTabEditing ? theme.sizing.scale300 : 0,
 					width: 'inherit',
 					cursor: 'inherit',
 					color: isActive ? theme.colors.primary : undefined,
@@ -119,39 +111,34 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				)}
 			</div>
 
-			{!dropdownOptions?.length ? (
+			{!dropdownOptions?.length && !isTabEditing ? (
 				<span style={{ width: '14px', display: 'block' }} />
 			) : (
 				<div
-					className={css({
-						visibility: isMenuShown || isActive ? undefined : 'hidden',
-					})}
+					className={css({ display: isActive ? 'flex' : 'none', marginLeft: '6px' })}
+					onClick={e => e.stopPropagation()}
 				>
-					{!isTabEditing && (
-						<div onClick={e => e.stopPropagation()} style={{ textAlign: 'left' }}>
-							<DropdownButton
-								tabIndex={isDisabled ? -1 : 0}
-								disabled={isDisabled}
-								icon="more_vert"
-								aria-label="tab options"
-								iconChevron={false}
-								theme="minimal"
-								styleListContainer={{}}
-								size="compact"
-								ignoreBoundary={true}
-								onItemSelect={(item: any) => onDropdownAction(item, id)}
-								items={dropdownOptions}
-								popoverMountNode={popoverRef}
-								buttonClassName={css({
-									aspectRatio: '1 / 1 !important',
-									minWidth: 'unset !important',
-									overflow: 'hidden',
-									width: 'auto !important',
-									':focus': focusRingInset,
-								})}
-							/>
-						</div>
-					)}
+					<DropdownButton
+						tabIndex={isDisabled ? -1 : 0}
+						disabled={isDisabled}
+						icon="more_vert"
+						aria-label="tab options"
+						iconChevron={false}
+						theme="minimal"
+						styleListContainer={{}}
+						size="compact"
+						ignoreBoundary={true}
+						onItemSelect={(item: any) => onDropdownAction(item, id)}
+						items={dropdownOptions}
+						popoverMountNode={popoverRef}
+						buttonClassName={css({
+							aspectRatio: '1 / 1 !important',
+							minWidth: 'unset !important',
+							overflow: 'hidden',
+							width: '16px !important',
+							':focus': focusRingInset,
+						})}
+					/>
 				</div>
 			)}
 		</SessionTab>

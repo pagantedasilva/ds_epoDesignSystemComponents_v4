@@ -98,6 +98,10 @@ const _TabMenu = props => {
 							padding: '0',
 							whiteSpace: 'nowrap',
 							pointerEvents: 'all',
+							borderTop: '2px solid var(--epods--color-bg-secondary)',
+							borderBottom: '2px solid var(--epods--color-bg-secondary)',
+							borderLeft: '1px solid var(--epods--color-bg-secondary)',
+							borderRight: '1px solid var(--epods--color-bg-secondary)',
 						}}
 						ref={listRef}
 						data-name="sessions"
@@ -222,7 +226,7 @@ const TabMenuRenderer = ({
 					fontSize: '100%',
 					height: '36px',
 					':focus': {
-						borderBottom: '1px solid var(--epods--color-bg-primary) !important',
+						border: '2px solid var(--epods--color-bg-primary) !important',
 					},
 					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}

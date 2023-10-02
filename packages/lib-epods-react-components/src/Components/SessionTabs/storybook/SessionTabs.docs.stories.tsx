@@ -4,6 +4,20 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import SessionTabs from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
+const defaultTabOptions = [
+	{
+		label: 'Session history',
+		icon: false,
+	},
+	{
+		label: 'Session history',
+		icon: false,
+	},
+	{ label: 'Clone', icon: 'content_copy', actionId: 'clone' },
+	{ label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
+	{ label: 'Delete', icon: 'delete', actionId: 'delete' },
+];
+
 export default {
 	title: 'Navigation/SessionTabs',
 	component: SessionTabs,
@@ -37,15 +51,8 @@ export default {
 		allowCreate: true,
 		allowEdit: true,
 		allowDnd: true,
-		dropdownOptions: [
-			{ label: 'Clone', actionId: 'clone' },
-			{ label: 'Delete', actionId: 'delete' },
-		],
-		contextMenuOptions: [
-			{ label: 'Clone', actionId: 'clone' },
-			{ label: 'Delete', actionId: 'delete' },
-			{ label: 'Dummy action', actionId: 'dummy' },
-		],
+		dropdownOptions: defaultTabOptions,
+		contextMenuOptions: defaultTabOptions,
 		items: [
 			{
 				id: '0',
@@ -116,6 +123,9 @@ export const PlaygroundLite = (args: any) => {
 					]);
 					setTabs(newCloneTabs);
 				}
+				break;
+			case 'rename':
+				console.log('rename TESTWS');
 				break;
 			case 'delete':
 				const newDeleteTabs = tabs.filter(tab => tab.id !== tabId);
