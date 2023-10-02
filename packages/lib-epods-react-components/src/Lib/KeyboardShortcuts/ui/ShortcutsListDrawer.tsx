@@ -19,7 +19,6 @@ function ShortcutsListDrawer(
         enableShortcutsActions = false,
     }: TShortcutListDrawer) {
 
-    console.log(enableSearch, 'enable search', offset);
 
     return <Drawer
         autoFocus={true}

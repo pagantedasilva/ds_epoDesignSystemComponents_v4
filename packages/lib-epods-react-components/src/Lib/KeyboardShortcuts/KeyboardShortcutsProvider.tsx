@@ -25,7 +25,6 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 		},
 	});
 
-	console.log('KeyboardShortcutsContext is rendered');
 
 	if (isOpened) {
 		return <ShortcutsListDrawer
