@@ -34,7 +34,7 @@ export const _Playground = ({ ...args }) => {
 			>
 				Open Shortcuts List
 			</Button>
-			<KeyboardShortcutsProvider allShortcuts={shortcuts}>
+			<KeyboardShortcutsProvider allShortcuts={shortcuts} workspace="STORY_KBM">
 				<ShortcutsListDrawer
 					viewMode={viewMode}
 					showBackdrop={showBackdrop}
