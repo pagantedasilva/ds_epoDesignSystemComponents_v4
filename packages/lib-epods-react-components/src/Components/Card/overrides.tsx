@@ -42,7 +42,10 @@ export const overrides = (props: IDummyProps, ref: any) => {
 							color={props.color || 'var(--epods--color-text-ds-blue)'}
 							size={'medium'}
 							className={css({
-								marginRight: 'var(--epods--card-header-icon-margin)',
+								marginRight:
+									props.size === 'compact'
+										? 'var(--epods--card-header-icon-margin-compact)'
+										: 'var(--epods--card-header-icon-margin-default)',
 								alignSelf: 'center',
 							})}
 						/>

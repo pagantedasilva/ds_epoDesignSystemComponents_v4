@@ -1,4 +1,4 @@
-import { MenuProps } from 'baseui/menu';
+import { MenuOverrides, MenuProps } from 'baseui/menu';
 import { PopoverOverrides } from 'baseui/popover';
 import React, { ReactNode } from 'react';
 
@@ -151,10 +151,14 @@ export interface ISharedOwnProps {
 	 * Allows to override popover
 	 */
 	popoverOverrides?: PopoverOverrides;
+	/**
+	 * 
+	 */
+	popoverListOverrides?: MenuOverrides;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<MenuProps, 'ref'> & React.ComponentPropsWithoutRef<'button'>;
+type ISharedExternalProps = Omit<Omit<MenuProps, 'ref'>, 'children'> & Omit<React.ComponentPropsWithoutRef<'button'>, 'children'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**

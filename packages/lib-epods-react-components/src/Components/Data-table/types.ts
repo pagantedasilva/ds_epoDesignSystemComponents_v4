@@ -7,6 +7,7 @@ import {
 	DataTableUnselectParams,
 } from 'primereact/datatable';
 import { PaginatorTemplate } from '../Paginator/types';
+import { DataTableSelectParams } from 'primereact/datatable';
 
 type SortOrderType = 1 | 0 | -1 | undefined | null;
 
@@ -351,6 +352,10 @@ export interface ISharedExternalProps {
 	 */
 	showReorderElement?(e: { data: any }): boolean;
 	/**
+	 * Callback to invoke when all rows are selected using the header checkbox.
+	 */
+	onAllRowsSelect?(e: DataTableSelectParams): void;
+	/**
 	 * Callback to invoke when selection changes.
 	 */
 	onSelectionChange?(e: { originalEvent: React.SyntheticEvent; value: any }): void;
@@ -549,6 +554,10 @@ export interface IDummyOwnProps {
 	 * Callback to invoke on pagination.
 	 */
 	onPage?(e: { first: number; rows: number }): void;
+	/**
+	 * Callback to invoke when all rows are selected using the header checkbox.
+	 */
+	onAllRowsSelect?(e: DataTableSelectParams): void;
 }
 
 // // Types for event handlings

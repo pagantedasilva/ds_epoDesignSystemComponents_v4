@@ -91,7 +91,7 @@ export const dialogRootStyles = (props: IDummyProps) => {
 
 export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default', layout } = props;
-	const width = layout != 'full' ? setPresetDialogSize(size) ? ModalSizes[size] : size : '100%';
+	const width = layout != 'full' ? (setPresetDialogSize(size) ? ModalSizes[size] : size) : '100%';
 
 	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
 	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
@@ -120,12 +120,12 @@ export const dialogHeaderTextStyles = (props: IDummyProps) => {
 	const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : size;
 	const withEllipsis = props.headerEllipsis
 		? {
-			textOverflow: 'ellipsis',
-			width: '100%',
-			overflow: 'hidden',
-			wordBreak: 'break-all',
-			whiteSpace: 'pre',
-		}
+				textOverflow: 'ellipsis',
+				width: '100%',
+				overflow: 'hidden',
+				wordBreak: 'break-all',
+				whiteSpace: 'pre',
+		  }
 		: {};
 	return {
 		fontSize,
@@ -145,7 +145,7 @@ export const dialogHeaderIconStyles = (size = 'default') => {
 		display: 'flex',
 		alignItems: 'center',
 		marginRight: 'var(--epods--dialog-header-icon-margin)',
-		height
+		height,
 	};
 };
 
@@ -173,43 +173,72 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 	};
 	if (kind === 'positive' || kind === 'success') {
 		return {
-			backgroundColor: "var(--epods--color-signal-success-bg)",
-			'--epods--color-bg': "var(--epods--color-signal-success-bg)",
+			backgroundColor: 'var(--epods--color-signal-success-bg)',
+			'--epods--color-bg': 'var(--epods--color-signal-success-bg)',
 			...borderSetup,
-			...borderColor("var(--epods--color-signal-success-border)"),
+			...borderColor('var(--epods--color-signal-success-border)'),
 			...commonSetup,
 		};
 	} else if (kind === 'warning') {
 		return {
-			backgroundColor: "var(--epods--color-signal-warning-bg)",
-			'--epods--color-bg': "var(--epods--color-signal-warning-bg)",
+			backgroundColor: 'var(--epods--color-signal-warning-bg)',
+			'--epods--color-bg': 'var(--epods--color-signal-warning-bg)',
 			...borderSetup,
-			...borderColor("var(--epods--color-signal-warning-border)"),
+			...borderColor('var(--epods--color-signal-warning-border)'),
 			...commonSetup,
 		};
 	} else if (kind === 'negative' || kind === 'error') {
 		return {
-			backgroundColor: "var(--epods--color-signal-error-bg)",
-			'--epods--color-bg': "var(--epods--color-signal-error-bg)",
+			backgroundColor: 'var(--epods--color-signal-error-bg)',
+			'--epods--color-bg': 'var(--epods--color-signal-error-bg)',
 			...borderSetup,
-			...borderColor("var(--epods--color-signal-error-border)"),
+			...borderColor('var(--epods--color-signal-error-border)'),
 			...commonSetup,
 		};
 	} else if (kind === 'info') {
 		return {
-			backgroundColor: "var(--epods--color-signal-info-bg)",
-			'--epods--color-bg': "var(--epods--color-signal-info-bg)",
+			backgroundColor: 'var(--epods--color-signal-info-bg)',
+			'--epods--color-bg': 'var(--epods--color-signal-info-bg)',
 			...borderSetup,
-			...borderColor("var(--epods--color-signal-info-border)"),
+			...borderColor('var(--epods--color-signal-info-border)'),
 			...commonSetup,
 		};
 	} else {
 		return {
-			backgroundColor: "var(--epods--color-bg-fifth-elevation)",
-			'--epods--color-bg': "var(--epods--color-bg-fifth-elevation)",
+			backgroundColor: 'var(--epods--color-bg-fifth-elevation)',
+			'--epods--color-bg': 'var(--epods--color-bg-fifth-elevation)',
 			...borderSetup,
-			...borderColor("var(--epods--color-border)"),
+			...borderColor('var(--epods--color-border)'),
 			...commonSetup,
 		};
 	}
 };
+
+/* Styles ready for the version 4.0 */
+/* DO NOT DELETE */
+
+// export const dialogFooterStyles = (props: IDummyProps) => {
+// 	const { size = 'default', kind = 'neutral' } = props;
+// 	var borderColor = 'var(--epods--color-bluegrey-500)';
+// 	var topPadding = 'var(--epods--space-inset-m)';
+
+// 	if (kind === 'neutral') {
+// 		borderColor = 'var(--epods--color-border-light)';
+// 	}
+
+// 	if (size === 'mini' || size === 'compact') {
+// 		topPadding = 'var(--epods--space-inset-s2)';
+// 	}
+
+// 	return {
+// 		borderTopWidth: '1px',
+// 		borderTopStyle: 'solid',
+// 		borderTopColor: borderColor,
+// 		display: 'flex',
+// 		justifyContent: 'flex-end',
+// 		alignItems: 'center',
+// 		marginTop: 'var(--epods--dialog-footer-margin)',
+// 		paddingTop: topPadding,
+// 		width: '100%',
+// 	};
+// };
