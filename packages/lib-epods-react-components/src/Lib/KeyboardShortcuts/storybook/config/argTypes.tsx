@@ -15,4 +15,10 @@ export const argTypes = {
 		control: { type: 'select' },
 		options: ['update', 'read'],
 	},
+	enableShortcutsActions: {
+		table: { category: 'Theme and layout' },
+		control: { type: 'boolean' },},
+	enableSearch: {
+		table: { category: 'Theme and layout' },
+		control: { type: 'boolean' },}
 };

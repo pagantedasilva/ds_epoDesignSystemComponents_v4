@@ -14,7 +14,7 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string}) {
+function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string, title: any, enableSearch: boolean, enableShortcutsActions: boolean}) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
@@ -28,6 +28,9 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 
 	if (isOpened) {
 		return <ShortcutsListDrawer
+		title={props.title}
+		enableSearch={props.enableSearch}
+		enableShortcutsActions={props.enableShortcutsActions}
 				showBackdrop
 				viewMode={props.viewMode}
 				zIndex={10}
@@ -90,6 +93,9 @@ type Props = {
 	viewMode?: "read" | "update"
 	offset?: string
 	workspace: string
+	title?: React.ReactNode
+	enableSearch?: boolean
+	enableShortcutsActions?: boolean
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	const {
@@ -104,7 +110,10 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		// enableCustomKBConfig = false
 		viewMode,
 		offset,
-		workspace
+		workspace,
+		enableSearch = false,
+		enableShortcutsActions = false,
+		title
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
@@ -209,7 +218,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} />
+			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} title={title} enableSearch={enableSearch} enableShortcutsActions={enableShortcutsActions} />
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

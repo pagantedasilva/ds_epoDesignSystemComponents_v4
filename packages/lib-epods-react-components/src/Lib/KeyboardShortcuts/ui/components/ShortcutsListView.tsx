@@ -17,7 +17,7 @@ import { borderStyle, paddingSize } from '../../../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 import UpdateShortcut from './UpdateShortcuts';
 import KSMFeedback from './KSMFeedback';
-import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
+import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle } from '../styles/shortcuts';
 import { useStyletron } from '../../../../Themes';
 import { TGroupedItem, TView } from '../types';
 import { CustomPanel } from './CustomPanel';
@@ -25,13 +25,15 @@ import { Input } from '../../../../Components/Input';
 import { useReactToPrint } from 'react-to-print';
 
 const Aside = styled('aside', {
-    overflowY: 'hidden',
+    //overflowY: 'auto',
     display: 'flex',
     flexDirection: 'column',
     color: 'var(--epods--color-grey-950)',
+    position: 'relative',
+    fleGrow: '1',
 
     // TODO: this needs to be integrated with the header panels
-    height: '100%',
+    //height: '100%',
 });
 
 export const CustomStatelessAccordion: React.FC<{
@@ -114,8 +116,9 @@ export const ShortcutsListView: React.FC<{
     offset?: string,
     enableSearch?: boolean,
     enableShortcutsActions?: boolean,
+    title?: React.ReactNode,
     children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
-}> = ({ id: parentId, defaultGroupTitle, children, viewMode = TView.READ, offset = '0px', enableSearch = false, enableShortcutsActions = false }) => {
+}> = ({ id: parentId, defaultGroupTitle, children, viewMode = TView.READ, offset = '0px', enableSearch = false, enableShortcutsActions = false, title }) => {
     const [css] = useStyletron();
 
     const { state, dispatch } = useKeyboardManagerState();
@@ -373,28 +376,25 @@ export const ShortcutsListView: React.FC<{
     }
 
     return (
-        <>
-            <Aside ref={selfRef} className={css({ position: 'relative', top: offset })}>
-                {enableSearch && <div className="pb-m pb-m pt-0 px-m">
-                    <h2 className="h3 mb-m mt-0">
+        <div style={{ height: '100%', position: 'relative' }} >
+            <div style={{ display: 'flex', flexDirection: 'column', overflowY: 'auto', height: '100%', paddingTop: 'var(--epods--space-inset-m)' }}>
+
+                {title && <h3 style={{ marginTop: '0' }}>{title}</h3>}
+                <Aside ref={selfRef}>
+                    {enableSearch && <div className="pb-m pt-0">
+                        {/* <h2 className="h3 mb-m mt-0">
                         Keyboard Shortcuts
                         <span className="screen-hide">{" "} - {parentId} </span>
-                    </h2>
-                    <div className="print-hide">
-                        <Input placeholder="Search shortcut actions" aria-label="Search shortcut actions" iconBefore="search" {...inputProps} />
-                    </div>
-                </div>}
+                    </h2> */}
+                        <div className="print-hide">
+                            <Input placeholder="Search shortcut actions" aria-label="Search shortcut actions" iconBefore="search" {...inputProps} />
+                        </div>
+                    </div>}
 
-                {shortcutsList}
+                    {shortcutsList}
 
-                <div className={css(shortcutActionsStyle)}>
-                    {feedbackType && (
-                        <KSMFeedback
-                            title={feedbackTitle}
-                            text={feedbackText}
-                            displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
-                            onClose={onCloseFeedback} />
-                    )}
+                </Aside>
+                <div className={css(shortcutActionsStyle)} style={{ flexShrink: '0' }}>
                     {enableShortcutsActions && <div>
                         <Button className="mr-s" onClick={resetAllShortcutsToDefault} theme="tertiary" iconBefore="reset">
                             Reset all
@@ -404,7 +404,16 @@ export const ShortcutsListView: React.FC<{
                         </Button>
                     </div>}
                 </div>
-            </Aside>
-        </>
+            </div>
+            <div className={css({ position: 'absolute', bottom: '60px', width: '100%' })} style={{ flexShrink: '0' }}>
+                {feedbackType && (
+                    <KSMFeedback
+                        title={feedbackTitle}
+                        text={feedbackText}
+                        displayTitleOnTooltip={resetAllShortcuts ? true : undefined}
+                        onClose={onCloseFeedback} />
+                )}
+            </div>
+        </div>
     );
 };

@@ -1,3 +1,4 @@
+import React from "react";
 import { ResultItem } from "../../hooks/useFullTextSearch";
 import { KeyboardShortcutState } from "../../redux/types";
 
@@ -28,7 +29,7 @@ export type TGroupedItem = Record<string, ResultItem<KeyboardShortcutState>[]>;
 
 export type TShortcutListDrawer = {
     id?: string,
-    title?: string,
+    title?: React.ReactNode,
     defaultGroupTitle?: string,
     isOpen: boolean,
     onCloseShorcuts: () => void,
