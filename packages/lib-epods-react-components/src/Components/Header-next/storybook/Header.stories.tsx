@@ -211,6 +211,7 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
+		<div style={{height: '400px'}}>
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" workspace='HEADER_STORY' >
 			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2all
@@ -243,6 +244,7 @@ export const PlaygroundLite = ({ ...args }) => {
 				</FormControl>
 			</div>{' '}
 		</KeyboardShortcutsProvider>
+		</div>
 	);
 };
 
