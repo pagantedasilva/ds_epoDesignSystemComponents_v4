@@ -155,6 +155,10 @@ export interface ISharedOwnProps {
 	 * 
 	 */
 	popoverListOverrides?: MenuOverrides;
+	/**
+	 * 
+	 */
+	popoverProps?: any;
 }
 
 // External libraries props shared between smart and dummy
