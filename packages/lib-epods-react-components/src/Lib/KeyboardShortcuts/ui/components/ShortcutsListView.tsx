@@ -17,7 +17,7 @@ import { borderStyle, paddingSize } from '../../../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 import UpdateShortcut from './UpdateShortcuts';
 import KSMFeedback from './KSMFeedback';
-import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle, unstyledListStyle } from '../styles/shortcuts';
+import { itemStyle, labelStyle, shortcutActionsStyle, shortcutsScrollableContainerStyle } from '../styles/shortcuts';
 import { useStyletron } from '../../../../Themes';
 import { TGroupedItem, TView } from '../types';
 import { CustomPanel } from './CustomPanel';
