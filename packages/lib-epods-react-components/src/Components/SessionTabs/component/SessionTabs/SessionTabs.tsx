@@ -4,6 +4,7 @@ import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
+import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
@@ -437,13 +438,21 @@ const SessionTabsRender = props => {
 						verticalAlign: 'middle',
 						position: 'relative',
 						top: '1rem',
-						padding: '0.25rem',
+						...paddingSize(
+							'var(--epods--space-inset-xs)',
+							type === 'leftNav' ? '5px' : '0',
+							'var(--epods--space-inset-xs)',
+							type === 'rightNav' ? '5px' : '0',
+						),
 						display: 'inline-block',
 						height: '100%',
 						zIndex: '1',
-						margin: type === 'leftNav' ? '-1rem 0 0 0.5rem' : '-1rem 0.5rem 0 0',
-						paddingRight: type === 'leftNav' ? '5px' : undefined,
-						paddingLeft: type === 'rightNav' ? '5px' : undefined,
+						...marginSize(
+							'var(--epods--space-inset-m)',
+							type === 'leftNav' ? '0' : 'var(--epods--space-inset-s)',
+							'0',
+							type === 'leftNav' ? 'var(--epods--space-inset-s)' : '0',
+						),
 						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
 						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
 						':hover':

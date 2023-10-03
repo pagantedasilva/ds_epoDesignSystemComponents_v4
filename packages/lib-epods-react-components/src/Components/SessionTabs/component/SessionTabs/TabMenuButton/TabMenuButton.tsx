@@ -14,6 +14,7 @@ export interface TabMenuButtonProps {
 	popoverRef: any;
 	id: string;
 	isTabEditing: boolean;
+	setTabEditing: (e: any) => void;
 	handleClick: (e: React.MouseEvent) => void;
 	handleInput: any;
 	handleInputBlur: any;
@@ -36,6 +37,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	popoverRef,
 	id,
 	isTabEditing,
+	setTabEditing,
 	handleClick,
 	handleInput,
 	handleInputBlur,
@@ -90,7 +92,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						maxLength={SESS_TITLE_MAX_LEN}
 						autoFocus={false}
 						onChange={handleNameChange}
-						clearable={true}
+						clearable={false}
 						inputRef={inputRef}
 						onBlur={handleInputBlur}
 						onKeyDown={handleInput}
@@ -128,7 +130,14 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						styleListContainer={{}}
 						size="compact"
 						ignoreBoundary={true}
-						onItemSelect={(item: any) => onDropdownAction(item, id)}
+						popoverProps={{ returnFocus: false }}
+						onItemSelect={(selectedItem: any) => {
+							if (selectedItem?.item?.actionId === 'rename') {
+								setTabEditing(true);
+							} else {
+								onDropdownAction(selectedItem, id);
+							}
+						}}
 						items={dropdownOptions}
 						popoverMountNode={popoverRef}
 						buttonClassName={css({

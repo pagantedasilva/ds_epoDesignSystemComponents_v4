@@ -225,10 +225,10 @@ const TabMenuRenderer = ({
 					verticalAlign: 'bottom',
 					fontSize: '100%',
 					height: '36px',
-					':focus': {
+					':focus-visible': {
+						outlineWidth: '0 !important',
 						border: '2px solid var(--epods--color-bg-primary) !important',
 					},
-					border: isDragging ? '1px solid var(--epods--color-bg-primary) !important' : undefined,
 				})}
 				ref={setNodeRef}
 				style={style}
@@ -254,7 +254,16 @@ const TabMenuRenderer = ({
 					isDisabled={isDisabled}
 					isDragging={isDragging}
 					isTabEditing={tabEditing}
-					dropdownOptions={dropdownOptions}
+					setTabEditing={state => setTabEditing(state)}
+					dropdownOptions={[
+						...(item.prependPopoverOptions
+							? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+							: []),
+						...dropdownOptions,
+						...(item.appendPopoverOptions
+							? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+							: []),
+					]}
 					onDropdownAction={onDropdownAction}
 					handleClick={handleClick}
 					handleInput={handleInput}
@@ -271,9 +280,21 @@ const TabMenuRenderer = ({
 						size={'compact' as any}
 						styleListContainer={{ textAlign: 'left' }}
 						hideFocusRing
-						items={contextMenuOptions ?? dropdownOptions}
-						onItemSelect={(item: any) => {
-							onDropdownAction(item, item.id);
+						items={[
+							...(item.prependPopoverOptions
+								? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+								: []),
+							...contextMenuOptions,
+							...(item.appendPopoverOptions
+								? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+								: []),
+						]}
+						onItemSelect={(selectedItem: any) => {
+							if (selectedItem?.item?.actionId === 'rename') {
+								setTabEditing(true);
+							} else {
+								onDropdownAction(selectedItem, item.id);
+							}
 						}}
 					/>
 				</ContextMenuItem>
