@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { useStyletron } from 'styletron-react';
+import { useStyletron } from 'baseui';
 
 interface SessionTabProps {
 	isActive: boolean;
@@ -8,14 +8,12 @@ interface SessionTabProps {
 	onClick: (e) => void;
 	children: JSX.Element | JSX.Element[];
 	edit: boolean;
-	onMouseEnter: (e) => void;
-	onMouseLeave: (e) => void;
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
-	const [css] = useStyletron();
-	const { isActive, isDisabled, isDragging, onClick, edit, children, onMouseEnter, onMouseLeave } = props;
+	const [css, theme] = useStyletron();
+	const { isActive, isDisabled, isDragging, onClick, edit, children } = props;
 	const [data, setData] = useState({
 		width: 0,
 		widthCss: WIDTH_AUTO_CSS,
@@ -71,16 +69,18 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				flexDirection: 'row',
 				minWidth: '0',
 				position: 'relative',
-				borderTop: isActive ? '3px solid var(--epods--color-bg-primary)' : '3px solid transparent',
+				borderTop: isActive ? '2px solid var(--epods--color-bg-primary)' : '2px solid transparent',
+				borderRight: '1px solid var(--epods--color-bg-secondary)',
+				borderLeft: '1px solid var(--epods--color-bg-secondary)',
 				width: 'auto',
 				':hover': {
 					backgroundColor: isDisabled ? 'transparent' : 'var(--epods--color-bg-secondary)',
 				},
+				paddingLeft: theme.sizing.scale300,
+				paddingRight: theme.sizing.scale300,
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"
-			onMouseEnter={onMouseEnter}
-			onMouseLeave={onMouseLeave}
 		>
 			{children}
 		</div>

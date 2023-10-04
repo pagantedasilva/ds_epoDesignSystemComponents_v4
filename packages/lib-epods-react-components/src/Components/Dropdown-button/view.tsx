@@ -41,6 +41,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		popoverMountNode,
 		showArrow = false,
 		popoverListOverrides = {},
+		popoverProps,
 		...rest
 	} = props;
 
@@ -168,6 +169,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					)
 				}
 				overrides={popoverOverrides ? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any) : customPopoverOverrides}
+				{...popoverProps}
 			>
 				<Button
 					disabled={disabled}

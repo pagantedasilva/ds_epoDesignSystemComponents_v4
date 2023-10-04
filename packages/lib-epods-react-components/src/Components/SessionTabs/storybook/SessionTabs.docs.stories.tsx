@@ -4,6 +4,20 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import SessionTabs from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
+const defaultTabOptions = [
+	{
+		label: 'Session history',
+		icon: false,
+	},
+	{
+		label: 'Session history',
+		icon: false,
+	},
+	{ label: 'Clone', icon: 'content_copy', actionId: 'clone' },
+	{ label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
+	{ label: 'Delete', icon: 'delete', actionId: 'delete' },
+];
+
 export default {
 	title: 'Navigation/SessionTabs',
 	component: SessionTabs,
@@ -37,15 +51,8 @@ export default {
 		allowCreate: true,
 		allowEdit: true,
 		allowDnd: true,
-		dropdownOptions: [
-			{ label: 'Clone', actionId: 'clone' },
-			{ label: 'Delete', actionId: 'delete' },
-		],
-		contextMenuOptions: [
-			{ label: 'Clone', actionId: 'clone' },
-			{ label: 'Delete', actionId: 'delete' },
-			{ label: 'Dummy action', actionId: 'dummy' },
-		],
+		dropdownOptions: defaultTabOptions,
+		contextMenuOptions: defaultTabOptions,
 		items: [
 			{
 				id: '0',
@@ -67,6 +74,7 @@ export default {
 				editName: newName => {
 					handleNameChange(newName, '2');
 				},
+				popoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
 			},
 		],
 	},
@@ -76,6 +84,43 @@ export default {
 };
 
 export const PlaygroundLite = (args: any) => {
+	const fixedTabs = [
+		{
+			id: '0',
+			name: 'Test tab 1',
+			editName: newName => {
+				handleNameChange(newName, '0');
+			},
+		},
+		{
+			id: '1',
+			name: 'Test tab 2',
+			editName: newName => {
+				handleNameChange(newName, '1');
+			},
+			prependPopoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
+		},
+		{
+			id: '2',
+			name: 'Test tab 3',
+			editName: newName => {
+				handleNameChange(newName, '2');
+			},
+			appendPopoverOptions: [
+				{
+					label: 'Option 1',
+					icon: false,
+					id: 'option-1',
+					subList: [
+						{ label: 'You have to update the style', actionId: 'option-1' },
+						{ label: '..and then the overrides props', actionId: 'option-1' },
+						{ label: 'with a custom component', actionId: 'option-1' },
+					],
+				},
+			],
+		},
+	];
+
 	const numTabs = 10;
 
 	const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
@@ -87,7 +132,7 @@ export const PlaygroundLite = (args: any) => {
 		disabled: index === 2,
 	}));
 
-	const [tabs, setTabs] = useState(proceduralTabs);
+	const [tabs, setTabs] = useState(fixedTabs);
 
 	const [selectedTab, setSelectedTab] = useState(args.activeItemId);
 	const dropdownOptions = args.dropdownOptions;
@@ -117,10 +162,15 @@ export const PlaygroundLite = (args: any) => {
 					setTabs(newCloneTabs);
 				}
 				break;
+			case 'rename':
+				break;
 			case 'delete':
 				const newDeleteTabs = tabs.filter(tab => tab.id !== tabId);
 				setTabs(newDeleteTabs);
 				setSelectedTab(newDeleteTabs[0].id);
+				break;
+			case 'option-1':
+				alert('Custom tab options');
 				break;
 		}
 	};
