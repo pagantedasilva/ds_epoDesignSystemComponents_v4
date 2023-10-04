@@ -291,6 +291,7 @@ const TabMenuRenderer = ({
 						]}
 						onItemSelect={(selectedItem: any) => {
 							if (selectedItem?.item?.actionId === 'rename') {
+								activateTab(item.id);
 								setTabEditing(true);
 							} else {
 								onDropdownAction(selectedItem, item.id);
