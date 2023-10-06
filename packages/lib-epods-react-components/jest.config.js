@@ -60,7 +60,6 @@ module.exports = {
 		'!src/Components/Flexlayout/**',
 		'!src/Components/Shell/**',
 		'!src/Components/Toolbar/**',
-		'!src/Components/SessionTabs/**',
 		// Legacy components (unmaintained)
 		'!src/Components/Numbered-steps/**',
 		'!src/Components/Progress-steps/**',
