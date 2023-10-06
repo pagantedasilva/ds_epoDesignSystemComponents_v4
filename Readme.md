@@ -8,27 +8,27 @@
 ### EPO accessibility (a11y) requirements
 
 Please be aware, that every delivered EPO product and service must fulfill the EPO accessibility requirements (WCAG 2.1 AA).
-Therefore please read the EPO Accessibility Guidelines.
+Therefore, please read the EPO Accessibility Guidelines.
 
-To check and verify the accessibility in your Chrome browser, please install one of the following extensions
+To check and verify the accessibility in your Chrome browser, please install one of the following extensions:
 
 - [axe DevTools](https://chrome.google.com/webstore/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) (recommended - pro or enterprise CLI version available on request)
 - [AccessibilityInsights](https://accessibilityinsights.io/downloads/)
 - [IBM Equal Access Accessibility Checker](https://chrome.google.com/webstore/detail/ibm-equal-access-accessib/lkcagbfjnkomcinoddgooolagloogehp)
 
-Developer´s should start here - please check and verify the accessibility of your developments at least once a week
+Developers should start here - please check and verify the accessibility of your developments at least once a week.
 
 - EPO Design System Documentation: <https://designsystem.internal.epo.org/>
 - W3C WAI (Web Accessibility Initiative): <https://www.w3.org/WAI/tips/developing/>
 - W3C ARIA Authoring Practices Guide (APG): <https://www.w3.org/WAI/ARIA/apg/>
 
-Additional information can be found in EPO confluence
+Additional information can be found in EPO's confluence:
 
 - <https://confluence-p.internal.epo.org/display/DSM/Accessibility>
 
 ### VS Code Plugins
 
-Install following plugins in your VS Code:
+Install the following plugins in your VS Code:
 
 - [Import Cost](https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost)
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
@@ -36,7 +36,7 @@ Install following plugins in your VS Code:
 
 #### VS Code Accessibility Plugins
 
-It´s highly recommended to also install following plugins in your VS Code:
+It´s highly recommended to also install the following plugins in your VS Code:
 
 - [axe Accessibility Linter](https://marketplace.visualstudio.com/items?itemName=deque-systems.vscode-axe-linter)
 - [Web Accessibility](https://marketplace.visualstudio.com/items?itemName=MaxvanderSchee.web-accessibility)
@@ -86,7 +86,7 @@ If you want your modifications of one package to be reflected to other packages 
 
 ### Starting storybook
 
-**NOTE:** Make sure that for local development _SERVE_ part of the code in ```preview.js``` and ```manager.js``` files inside of the ```.storybook``` folder are uncommented and _BUILD_ part of a code is commented.
+**NOTE:** Make sure that, for local development, _SERVE_ part of the code in ```preview.js``` and ```manager.js``` files inside of the ```.storybook``` folder are uncommented and _BUILD_ part of a code is commented.
 
 To start up the storybook you will need to run the following command after [installing the dependencies](#installing-dependencies) and [building the project](#building-the-project).
 
@@ -149,7 +149,7 @@ Execute image: docker run -p 3000:80 -e REACT_APP_API_HOST=https://URL_API_MANAG
 
 ## Learn More
 
-Further additional and essential developer documentation incl. accessibility requirements can be found in the EPO's Design System [Drupal page](https://designsystem.internal.epo.org/).
+Further additional and essential developer documentation, incl. accessibility requirements, can be found in the EPO Design System [Drupal page](https://designsystem.internal.epo.org/).
 
 Visit the [open doors session section](https://designsystem.internal.epo.org/resources-and-support/open-door-sessions) for more information on how to contact the Design system team.
 
@@ -172,7 +172,7 @@ yarn config set network-timeout 600000 -g
     - Search after git-credential-manager-core.exe (you need it later) and save the path [C:\Users\<USERNAME>\AppData\Local\GitHubDesktop\app-3.2.6\resources\app\git\mingw64\bin\git-credential-manager-core.exe]
 
 2. Setup wsl
-    - If problems, go to: Enable WSL using the Turn Windows features on or off
+    - If you run into issues here: From the Start Menu, open the Control Panel and click on the Programs and Features applet. On the left side, you will see a link 'Turn Windows features on or off', click it and change to the opposite setting.
     - Open Terminal: wsl --install -d Ubuntu-22.04
 
 3. Setup git
