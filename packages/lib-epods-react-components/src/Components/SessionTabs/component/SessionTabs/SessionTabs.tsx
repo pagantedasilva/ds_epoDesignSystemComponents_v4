@@ -392,6 +392,7 @@ const SessionTabsRender = props => {
 		onNavigationStop,
 		windowResizeHandler,
 		minWidth,
+		phantom,
 	} = props;
 
 	const [css] = useStyletron();
@@ -567,6 +568,7 @@ const SessionTabsRender = props => {
 							onDropdownAction={onDropdownAction}
 							activeDndId={activeDndId}
 							setActiveDndId={setActiveDndId}
+							phantom={phantom}
 						/>
 					</div>
 
@@ -576,7 +578,7 @@ const SessionTabsRender = props => {
 							margin: '0',
 							padding: '0',
 							pointerEvents: 'all',
-							backgroundColor: 'var(--epods--color-white)',
+							backgroundColor: 'var(--epods--color-bg)',
 							zIndex: '1',
 							userSelect: 'none',
 							':hover': {
