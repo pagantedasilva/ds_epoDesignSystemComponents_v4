@@ -77,11 +77,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					span: {
 						width: 'auto',
 					},
-					'.label': {
-						display: 'block',
-						padding: `0 ${theme.sizing.scale200}`,
-						userSelect: 'none',
-					},
 				})}
 				data-testid={`${testId}-input-container`}
 			>
@@ -107,7 +102,11 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						}}
 					/>
 				) : (
-					<span ref={labelRef} className="label" data-testid={`${testId}-input-label`}>
+					<span
+						ref={labelRef}
+						className={css({ display: 'block', padding: `0 ${theme.sizing.scale200}`, userSelect: 'none' })}
+						data-testid={`${testId}-input-label`}
+					>
 						{name}
 					</span>
 				)}
