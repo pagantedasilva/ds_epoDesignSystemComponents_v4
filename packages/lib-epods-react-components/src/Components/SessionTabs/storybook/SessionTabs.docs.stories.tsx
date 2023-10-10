@@ -41,6 +41,22 @@ export default {
 			description:
 				'This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier.',
 		},
+		size: {
+			description: 'Defines the size of the component based on a list of presets',
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: '"mini" | "compact" | "default"',
+				},
+				defaultValue: {
+					summary: 'default',
+				},
+			},
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default'],
+			},
+		},
 		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
 	},
 	args: {
@@ -75,6 +91,7 @@ export default {
 			},
 		],
 		phantomTabs: false,
+		size: 'default',
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -238,6 +255,7 @@ export const PlaygroundLite = (args: any) => {
 				contextMenuOptions={contextMenuOptions}
 				onDropdownAction={handleAction}
 				phantom={args.phantomTabs}
+				size={args.size}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>
