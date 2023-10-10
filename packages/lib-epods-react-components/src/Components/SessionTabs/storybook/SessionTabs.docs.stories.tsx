@@ -1,14 +1,10 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import SessionTabs from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 const defaultTabOptions = [
-	{
-		label: 'Session history',
-		icon: false,
-	},
 	{
 		label: 'Session history',
 		icon: false,
@@ -45,6 +41,23 @@ export default {
 			description:
 				'This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier.',
 		},
+		size: {
+			description: 'Defines the size of the component based on a list of presets',
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: '"mini" | "compact" | "default"',
+				},
+				defaultValue: {
+					summary: 'default',
+				},
+			},
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default'],
+			},
+		},
+		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
 	},
 	args: {
 		activeItemId: '1',
@@ -77,6 +90,8 @@ export default {
 				popoverOptions: [{ label: 'Option 1', icon: false, id: 'option-1', actionId: 'option-1' }],
 			},
 		],
+		phantomTabs: false,
+		size: 'default',
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -121,7 +136,24 @@ export const PlaygroundLite = (args: any) => {
 		},
 	];
 
-	const numTabs = 10;
+	const appendPopoverOptions = useMemo(
+		() => [
+			{
+				label: 'Option 1',
+				icon: false,
+				id: 'option-1',
+				subList: [
+					{ label: 'You have to update the style', actionId: 'option-1' },
+					{ label: '..and then the overrides props', actionId: 'option-1' },
+					{ label: 'with a custom component', actionId: 'option-1' },
+				],
+			},
+		],
+		[],
+	);
+
+	// Sets multiple tabs for overflow testing
+	const numTabs = 30;
 
 	const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
 		id: index.toString(),
@@ -132,7 +164,14 @@ export const PlaygroundLite = (args: any) => {
 		disabled: index === 2,
 	}));
 
-	const [tabs, setTabs] = useState(fixedTabs);
+	const [tabs, setTabs] = useState(proceduralTabs);
+
+	const tabsWithCustomMenu = useMemo(() => {
+		return tabs.map(tab => ({
+			...tab,
+			appendPopoverOptions: [...appendPopoverOptions],
+		}));
+	}, [tabs, appendPopoverOptions]);
 
 	const [selectedTab, setSelectedTab] = useState(args.activeItemId);
 	const dropdownOptions = args.dropdownOptions;
@@ -205,7 +244,7 @@ export const PlaygroundLite = (args: any) => {
 		<div className="p-m">
 			<SessionTabs
 				activateTab={setSelectedTab}
-				items={tabs}
+				items={tabsWithCustomMenu}
 				createTab={handleCreateTab}
 				activeItemId={selectedTab && selectedTab.toString()}
 				allowCreate={args.allowCreate}
@@ -215,6 +254,8 @@ export const PlaygroundLite = (args: any) => {
 				dropdownOptions={dropdownOptions}
 				contextMenuOptions={contextMenuOptions}
 				onDropdownAction={handleAction}
+				phantom={args.phantomTabs}
+				size={args.size}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>

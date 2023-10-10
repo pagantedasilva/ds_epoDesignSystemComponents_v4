@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useRef, useState } from 'react';
+import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../../../../Components';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
@@ -392,6 +392,8 @@ const SessionTabsRender = props => {
 		onNavigationStop,
 		windowResizeHandler,
 		minWidth,
+		phantom,
+		size,
 	} = props;
 
 	const [css] = useStyletron();
@@ -414,6 +416,17 @@ const SessionTabsRender = props => {
 		return sessionsNav('right');
 	};
 
+	const componentWidth = useMemo(() => {
+		switch (size) {
+			case 'mini':
+				return 22;
+			case 'compact':
+				return 26;
+			default:
+				return 30;
+		}
+	}, [size]);
+
 	const sessionsNav = direction => {
 		const type = `${direction}Nav`;
 		const arrowType = direction === 'left' ? 'backward' : 'forward';
@@ -429,30 +442,13 @@ const SessionTabsRender = props => {
 			retval = (
 				<span
 					className={css({
-						flex: '0 0 1.5em',
-						minWidth: '0',
-						minHeight: '0',
-						textAlign: 'center',
 						cursor: 'pointer',
-						lineHeight: '1.93',
-						verticalAlign: 'middle',
-						position: 'relative',
-						top: '1rem',
-						...paddingSize(
-							'var(--epods--space-inset-xs)',
-							type === 'leftNav' ? '5px' : '0',
-							'var(--epods--space-inset-xs)',
-							type === 'rightNav' ? '5px' : '0',
-						),
-						display: 'inline-block',
 						height: '100%',
+						width: `${componentWidth}px`,
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
 						zIndex: '1',
-						...marginSize(
-							'var(--epods--space-inset-m)',
-							type === 'leftNav' ? '0' : 'var(--epods--space-inset-s)',
-							'0',
-							type === 'leftNav' ? 'var(--epods--space-inset-s)' : '0',
-						),
 						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
 						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
 						':hover':
@@ -469,14 +465,7 @@ const SessionTabsRender = props => {
 					onMouseUp={stopHandler}
 					data-dir={direction}
 				>
-					<Icon
-						icon={`keyboard_arrow_${direction}`}
-						className={css({
-							position: 'relative',
-							lineHeight: 'normal',
-							marginTop: '8px',
-						})}
-					/>
+					<Icon icon={`keyboard_arrow_${direction}`} />
 				</span>
 			);
 		}
@@ -496,8 +485,6 @@ const SessionTabsRender = props => {
 				className={css({
 					display: 'flex',
 					flex: '1 1 auto',
-					minWidth: '0',
-					minHeight: '0',
 					pointerEvents: 'none',
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
@@ -508,7 +495,8 @@ const SessionTabsRender = props => {
 						display: 'flex',
 						maxWidth: '100%',
 						overflow: 'hidden',
-						backgroundColor: 'var(--epods--color-grey-300)',
+						backgroundColor: 'var(--epods--color-bg)',
+						gap: '8px',
 					})}
 					ref={wrapRef}
 				>
@@ -518,7 +506,7 @@ const SessionTabsRender = props => {
 							margin: '0',
 							padding: '0',
 							pointerEvents: 'all',
-							backgroundColor: 'var(--epods--color-white)',
+							backgroundColor: 'var(--epods--color-bg)',
 							zIndex: '1',
 							userSelect: 'none',
 							':hover': {
@@ -538,12 +526,12 @@ const SessionTabsRender = props => {
 							overflowX: 'auto',
 							overflowY: 'hidden',
 							minHeight: '0',
+							minWidth: `${minWidth}px`,
 							'::-webkit-scrollbar': {
 								display: 'none',
 							},
 						})}
 						ref={scrollContainerRef}
-						style={{ minWidth: `${minWidth}px` }}
 					>
 						<TabMenu
 							popoverRef={tabsNextPopoverRef.current}
@@ -567,6 +555,8 @@ const SessionTabsRender = props => {
 							onDropdownAction={onDropdownAction}
 							activeDndId={activeDndId}
 							setActiveDndId={setActiveDndId}
+							phantom={phantom}
+							size={size}
 						/>
 					</div>
 
@@ -576,7 +566,7 @@ const SessionTabsRender = props => {
 							margin: '0',
 							padding: '0',
 							pointerEvents: 'all',
-							backgroundColor: 'var(--epods--color-white)',
+							backgroundColor: 'var(--epods--color-bg)',
 							zIndex: '1',
 							userSelect: 'none',
 							':hover': {
@@ -594,7 +584,7 @@ const SessionTabsRender = props => {
 					<div
 						className={css({
 							flex: '0 0 auto',
-							padding: '0',
+							paddingLeft: '8px',
 							pointerEvents: 'all',
 							backgroundColor: 'var(--epods--color-bg)',
 						})}
