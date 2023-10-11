@@ -305,7 +305,7 @@ class SessionTabs extends Component<any, any> {
 		if (ulRef && wrapRef) {
 			const wrapRect = wrapRef.getBoundingClientRect();
 			const navNodeWidth = navRef.getBoundingClientRect().width;
-			const newNodeWidth = newRef.getBoundingClientRect().width;
+			const newNodeWidth = newRef ? newRef.getBoundingClientRect().width : 0;
 			const tabNodes = ulRef.childNodes;
 			// find the first tab with "invisible" border
 			const tabIndex = Array.from(tabNodes).findIndex((tabNode: any) => {
