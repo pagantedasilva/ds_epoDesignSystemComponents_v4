@@ -202,6 +202,11 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
+				tabRef.current?.scrollIntoView({
+					behavior: 'smooth',
+					block: 'center',
+					inline: 'center',
+				});
 			}
 		}
 		e.preventDefault();
