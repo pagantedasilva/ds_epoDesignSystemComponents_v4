@@ -116,6 +116,8 @@ describe('SessionTabs component', () => {
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
+					phantom={true}
+					size={'default'}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
