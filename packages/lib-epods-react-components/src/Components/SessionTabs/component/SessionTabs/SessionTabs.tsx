@@ -302,7 +302,7 @@ class SessionTabs extends Component<any, any> {
 		const ulRef = this.ulRef.current;
 		const newRef = this.newRef.current;
 		const navRef = this.navRef.current;
-		if (ulRef && wrapRef) {
+		if (wrapRef && ulRef && navRef) {
 			const wrapRect = wrapRef.getBoundingClientRect();
 			const navNodeWidth = navRef.getBoundingClientRect().width;
 			const newNodeWidth = newRef ? newRef.getBoundingClientRect().width : 0;
