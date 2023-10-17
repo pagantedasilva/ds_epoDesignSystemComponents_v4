@@ -146,7 +146,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					!props.nestedComponent ? (
 						<List
 							hideFocusRing
-							size={props.size}
+							size={props.size as any}
 							multiselect={multiselect}
 							items={items}
 							styleListContainer={styleListContainer}

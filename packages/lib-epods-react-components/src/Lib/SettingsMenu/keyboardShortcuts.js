@@ -3,7 +3,7 @@ export const shortcuts = [
 		id: 'TOGGLE_SHORTCUTS_PANEL',
 		name: 'Shortcuts Manager',
 		group: 'General',
-		initialKeys: 'ctrl+h+a',
+		initialKeys: 'ctrl+h',
 		triggersInInputs: true,
 		triggersInTextareas: true,
 		isDesactivatable: true,

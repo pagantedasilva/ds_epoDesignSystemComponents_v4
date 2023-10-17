@@ -13,7 +13,7 @@ const FeedbackWrapper = styled('div', {
 
 function KSMFeedback({ title, text, displayTitleOnTooltip, onClose }: { title?: string, text: string, displayTitleOnTooltip: boolean | undefined, onClose: () => void }) {
     return (
-        <FeedbackWrapper>
+        <>
             <Feedback
                 displayTitleOnTooltip={displayTitleOnTooltip}
                 title={title}
@@ -25,7 +25,7 @@ function KSMFeedback({ title, text, displayTitleOnTooltip, onClose }: { title?: 
                 autoHideDuration={4000}
                 onClose={onClose}
             />
-        </FeedbackWrapper>
+        </>
     );
 }
 

@@ -1,0 +1,20 @@
+{
+  "ignore": [
+      "**/storybook/**",
+      "**/__test__/**",
+      "**/node_modules/**",
+      "**/*.d.ts",
+      "**/stories/**/*",
+      "**/.storybook/**/*",
+      "**/*.stories.{jsx,tsx,js,ts}",
+      "**/*.{spec,test}.{jsx,tsx,js,ts}",
+      "**/{__test__,tests}/**/*.{jsx,tsx,js,ts}"
+  ],
+  "include": [
+    "./packages/lib-epods-react-components/src/Components/*/index.tsx",
+    "./packages/lib-epods-react-components/src/Icons/*/index.tsx"
+  ],
+  "exports": {
+    ".": "./packages/lib-epods-react-components/src/index.tsx"
+  }
+}
