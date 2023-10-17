@@ -15,7 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		items = [],
 		onItemSelect,
 		styleListContainer = {
-			width: '300px'
+			width: '300px',
 		},
 		icon,
 		disabled = false,
@@ -30,18 +30,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		nestedComponent,
 		size,
 		onKeyDown,
-		iconChevron = "keyboard_arrow_down",
+		iconChevron = 'keyboard_arrow_down',
 		callToClose,
 		closeOnScroll,
 		ignoreBoundary,
 		onClose,
 		isCustomSizeList = false,
-		type = "button",
+		type = 'button',
 		popoverOverrides,
 		popoverMountNode,
 		showArrow = false,
 		popoverListOverrides = {},
 		popoverProps,
+		open,
 		...rest
 	} = props;
 
@@ -58,14 +59,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			if (onClose) {
 				onClose();
 			}
-		}
+		},
 	}));
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
 		switch (e.key) {
 			case 'ArrowDown':
 				e.preventDefault();
-				setOpen(true)
+				setOpen(true);
 				break;
 		}
 		onKeyDown && onKeyDown(e);
@@ -76,7 +77,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		if (onClose) {
 			onClose();
 		}
-	}
+	};
 
 	const handleScroll = React.useCallback(() => {
 		if (closeOnScroll) {
@@ -88,7 +89,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}, [closeOnScroll]);
 
 	const spanRef = React.useRef<any>(null);
-	const [isOpen, setOpen] = React.useState(false);
+	const [isOpen, setOpen] = React.useState(open);
+
+	React.useEffect(() => {
+		setOpen(open);
+	}, [open]);
 
 	React.useEffect(() => {
 		setOpen(false);
@@ -97,31 +102,37 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	React.useEffect(() => {
 		if (window.self === closeOnScroll) {
 			window.addEventListener('scroll', handleScroll);
-		} else if (closeOnScroll === "all" || closeOnScroll === true) {
+		} else if (closeOnScroll === 'all' || closeOnScroll === true) {
 			document.addEventListener('scroll', handleScroll, true);
 		} else {
 			closeOnScroll?.current?.addEventListener('scroll', handleScroll, true);
 		}
-
-	}, [closeOnScroll, handleScroll])
+	}, [closeOnScroll, handleScroll]);
 
 	React.useEffect(() => {
-		return () => { // Anything in here is fired on component unmount.
+		return () => {
+			// Anything in here is fired on component unmount.
 			if (window.self === closeOnScroll) {
 				window.removeEventListener('scroll', handleScroll);
-			} else if (closeOnScroll === "all" || closeOnScroll === true) {
+			} else if (closeOnScroll === 'all' || closeOnScroll === true) {
 				document.removeEventListener('scroll', handleScroll, true);
 			} else {
 				closeOnScroll?.current?.removeEventListener('scroll', handleScroll, true);
 			}
-		}
-	}, [closeOnScroll, handleScroll])
+		};
+	}, [closeOnScroll, handleScroll]);
 
 	return (
-		<div data-testid='epo-dropdownpanel' ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
-			'data-epo': `epo-dropdownpanel-${meta.version}`,
-			part: `epo-dropdownpanel-${meta.version}`,
-		}}>
+		<div
+			data-testid="epo-dropdownpanel"
+			ref={buttonRef}
+			className={`${props.className} ${css({ display: 'inline-flex' })}`}
+			{...props.rootProps}
+			{...{
+				'data-epo': `epo-dropdownpanel-${meta.version}`,
+				part: `epo-dropdownpanel-${meta.version}`,
+			}}
+		>
 			<Popover
 				focusLock
 				placement={popoverPlacement}
@@ -130,7 +141,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				showArrow={showArrow}
 				isOpen={isOpen}
 				onClick={event => {
-					setOpen(!isOpen)
+					setOpen(!isOpen);
 				}}
 				onClickOutside={() => {
 					closeDropdownButton();
@@ -162,18 +173,35 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									onItemSelect(item);
 								}
 							}}
-							overrides={mergeOverrides(customOverrides({ props, onClickOutside: closeDropdownButton, onCloseList: closeDropdownButton }) as any, popoverListOverrides as any)}
+							overrides={mergeOverrides(
+								customOverrides({
+									props,
+									onClickOutside: closeDropdownButton,
+									onCloseList: closeDropdownButton,
+								}) as any,
+								popoverListOverrides as any,
+							)}
 						/>
 					) : (
 						nestedComponent
 					)
 				}
-				overrides={popoverOverrides ? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any) : customPopoverOverrides}
+				overrides={
+					popoverOverrides
+						? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any)
+						: customPopoverOverrides
+				}
 				{...popoverProps}
 			>
 				<Button
 					disabled={disabled}
-					iconAfter={typeof iconChevron == 'string' ? iconChevron as string : iconChevron === true ? "keyboard_arrow_down" : undefined}
+					iconAfter={
+						typeof iconChevron == 'string'
+							? (iconChevron as string)
+							: iconChevron === true
+							? 'keyboard_arrow_down'
+							: undefined
+					}
 					{..._icon}
 					{...rest}
 					size={size}
@@ -187,6 +215,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</Button>
 			</Popover>
 			<span ref={spanRef}></span>
-		</div >
+		</div>
 	);
 });
