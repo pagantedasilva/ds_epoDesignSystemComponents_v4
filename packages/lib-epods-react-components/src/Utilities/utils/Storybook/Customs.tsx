@@ -1,7 +1,8 @@
 import React from "react"
 import { useStyletron } from "../../../Themes";
+import { Props } from "@storybook/addon-docs/blocks";
 
-export const PlaceholderComponent = ({ className, number }: any) => {
+export const PlaceholderComponent = ({ className, number, children }: any) => {
     const [css] = useStyletron();
     return (
         <div
@@ -12,7 +13,7 @@ export const PlaceholderComponent = ({ className, number }: any) => {
             })}`}
         >
             <span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>
-            <span className="text-regular">add your custom content here</span>
+            <span className="text-regular">{children || 'add your custom content here'}</span>
         </div>
     );
 };
