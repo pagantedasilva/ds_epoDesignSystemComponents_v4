@@ -29,16 +29,16 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	 theme?:
-	 | 'primary'
-	 | 'secondary'
-	 | 'tertiary'
-	 | 'minimal'
-	 | 'tab'
-	 | 'toggle'
-	 | 'outline'
-	 | 'tertiary-phantom'
-	 | 'toggle-phantom';
+	theme?:
+		| 'primary'
+		| 'secondary'
+		| 'tertiary'
+		| 'minimal'
+		| 'tab'
+		| 'toggle'
+		| 'outline'
+		| 'tertiary-phantom'
+		| 'toggle-phantom';
 	/**
 	 * Defines the shape of the component
 	 */
@@ -109,14 +109,14 @@ export interface ISharedOwnProps {
 	 */
 	rootProps?: any;
 	/*
-	*
-	*/
-	iconChevron?: boolean | string
+	 *
+	 */
+	iconChevron?: boolean | string;
 	/*
-	* // DEPRECATED, replaced by onClickOutside
-	* // Check if something miising to remove on code
-	*/
-	callToClose?: any
+	 * // DEPRECATED, replaced by onClickOutside
+	 * // Check if something miising to remove on code
+	 */
+	callToClose?: any;
 	/*
 	 * Event for clicking outside
 	 */
@@ -152,17 +152,18 @@ export interface ISharedOwnProps {
 	 */
 	popoverOverrides?: PopoverOverrides;
 	/**
-	 * 
+	 *
 	 */
 	popoverListOverrides?: MenuOverrides;
 	/**
-	 * 
+	 *
 	 */
 	popoverProps?: any;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<Omit<MenuProps, 'ref'>, 'children'> & Omit<React.ComponentPropsWithoutRef<'button'>, 'children'>;
+type ISharedExternalProps = Omit<Omit<Omit<MenuProps, 'ref'>, 'children'>, 'size'> &
+	Omit<React.ComponentPropsWithoutRef<'button'>, 'children'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**
