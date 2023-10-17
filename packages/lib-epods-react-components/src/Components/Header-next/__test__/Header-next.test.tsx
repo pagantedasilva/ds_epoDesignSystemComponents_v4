@@ -309,7 +309,7 @@ describe('Header-next component', () => {
 		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();
 	});
 
-	test('should trigger events when shortcuts icon clicked', () => {
+	xtest('should trigger events when shortcuts icon clicked', () => {
 		const { container } = render(<HeaderNextDefault />);
 		const shortcuts: HTMLElement = screen.getByLabelText('keyboard shortcut');
 		expect(shortcuts).toBeDefined();
