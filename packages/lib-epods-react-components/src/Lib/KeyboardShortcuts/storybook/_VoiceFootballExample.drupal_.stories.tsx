@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from '../../../Components';
 import { useVoiceCommand } from '../hooks/useVoiceCommand.ts';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
-import { VoiceCommandsProvider } from '../VoiceCommandsProvider.tsx';
+import { VoiceCommandsProvider } from '../VoiceCommandsProvider';
 import { ButtonGroup } from '../../../Components/Button-group';
 import { Widget } from './KeyboardShortcuts.drupal.stories';
 
