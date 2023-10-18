@@ -27,7 +27,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const {
 		icon,
 		disabled,
-		open,
+		isPopoverOpen,
 		theme,
 		multiselect,
 		styleListContainer,
@@ -132,7 +132,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				popoverPlacement={popoverPlacement}
 				ignoreBoundary={ignoreBoundary}
 				disabled={disabled}
-				open={open}
+				isPopoverOpen={isPopoverOpen}
 				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}

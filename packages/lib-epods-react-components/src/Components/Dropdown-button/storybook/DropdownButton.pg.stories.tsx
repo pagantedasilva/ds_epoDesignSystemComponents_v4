@@ -23,7 +23,7 @@ export default {
 		},
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
-		open: { table: { category: 'Control' }, defaultValue: false },
+		isPopoverOpen: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
 		closeOnScroll: {
 			table: { category: 'Control' },
@@ -89,7 +89,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const {
 		icon,
 		disabled,
-		open,
+		isPopoverOpen,
 		theme,
 		multiselect,
 		styleListContainer,
@@ -191,7 +191,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				ignoreBoundary={ignoreBoundary}
 				isCustomSizeList={isCustomSizeList}
 				disabled={disabled}
-				open={open}
+				isPopoverOpen={isPopoverOpen}
 				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}

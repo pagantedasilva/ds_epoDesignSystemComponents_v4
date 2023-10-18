@@ -42,7 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		showArrow = false,
 		popoverListOverrides = {},
 		popoverProps,
-		open,
+		isPopoverOpen = false,
 		...rest
 	} = props;
 
@@ -89,11 +89,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}, [closeOnScroll]);
 
 	const spanRef = React.useRef<any>(null);
-	const [isOpen, setOpen] = React.useState(open);
+	const [isOpen, setOpen] = React.useState(false);
+	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
 
-	React.useEffect(() => {
-		setOpen(open);
-	}, [open]);
+	if (isPopoverOpen !== isPrevPopoverOpen) {
+		setOpen(isPopoverOpen);
+		setIsPrevPopoverOpen(isPopoverOpen);
+	}
 
 	React.useEffect(() => {
 		setOpen(false);
