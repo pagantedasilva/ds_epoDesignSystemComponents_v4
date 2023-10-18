@@ -170,7 +170,6 @@ describe('SessionTabs component', () => {
 
 	test('should create new tab', () => {
 		render(<SessionTabsComponent />);
-		// screen.debug();
 		const tabsBefore = screen.queryAllByTestId('session-tabs-tab');
 		expect(tabsBefore.length).toBe(3);
 		fireEvent.click(screen.getByText('+ New session'));
