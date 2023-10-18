@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useMemo, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -71,6 +71,8 @@ const _TabMenu = props => {
 		allowEdit,
 		allowDnd,
 		popoverRef,
+		phantom,
+		size,
 	} = props;
 
 	return (
@@ -98,10 +100,10 @@ const _TabMenu = props => {
 							padding: '0',
 							whiteSpace: 'nowrap',
 							pointerEvents: 'all',
-							borderTop: '2px solid var(--epods--color-bg-secondary)',
-							borderBottom: '2px solid var(--epods--color-bg-secondary)',
-							borderLeft: '1px solid var(--epods--color-bg-secondary)',
-							borderRight: '1px solid var(--epods--color-bg-secondary)',
+							borderTop: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderBottom: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderLeft: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
 						}}
 						ref={listRef}
 						data-name="sessions"
@@ -122,6 +124,7 @@ const _TabMenu = props => {
 									allowEdit={allowEdit}
 									allowDnd={allowDnd}
 									popoverRef={popoverRef}
+									size={size}
 								/>
 							);
 						})}
@@ -144,6 +147,7 @@ const TabMenuRenderer = ({
 	allowEdit,
 	allowDnd,
 	popoverRef,
+	size,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -210,6 +214,17 @@ const TabMenuRenderer = ({
 		return null;
 	};
 
+	const componentHeight = useMemo(() => {
+		switch (size) {
+			case 'mini':
+				return 36;
+			case 'compact':
+				return 38;
+			default:
+				return 42;
+		}
+	}, [size]);
+
 	return (
 		<>
 			<li
@@ -224,7 +239,7 @@ const TabMenuRenderer = ({
 					textAlign: 'center',
 					verticalAlign: 'bottom',
 					fontSize: '100%',
-					height: '36px',
+					height: `${componentHeight}px`,
 					':focus-visible': {
 						outlineWidth: '0 !important',
 						border: '2px solid var(--epods--color-bg-primary) !important',

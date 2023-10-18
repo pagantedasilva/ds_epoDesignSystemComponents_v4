@@ -1,0 +1,24 @@
+{
+  "workspaces": {
+    "@epo/epods-react-components": {
+      "ignore": [
+        "**/storybook/**",
+        "**/__test__/**",
+        "**/node_modules/**",
+        "**/*.d.ts",
+        "**/stories/**/*",
+        "**/.storybook/**/*",
+        "**/*.stories.{jsx,tsx,js,ts}",
+        "**/*.{spec,test}.{jsx,tsx,js,ts}",
+        "**/{__test__,tests}/**/*.{jsx,tsx,js,ts}"
+      ],
+      "include": [
+        "./src/Components/*/index.tsx",
+        "./src/Icons/*/index.tsx"
+      ],
+      "exports": {
+        ".": "./src/index.tsx"
+      }
+    }
+  }
+}

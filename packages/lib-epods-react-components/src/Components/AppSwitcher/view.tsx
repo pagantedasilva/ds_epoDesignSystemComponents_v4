@@ -6,6 +6,7 @@ import { rectSortingStrategy } from '@dnd-kit/sortable';
 import { ISmartProps } from './types';
 import { ProjectData, UserData } from '../Header-next/types';
 import { UniqueIdentifier } from '@dnd-kit/core';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 
 export const View = (props: ISmartProps) => {
 	const [projects, setProjects] = useState<ReactNode[]>([]);
@@ -47,11 +48,13 @@ export const View = (props: ISmartProps) => {
 					}}
 				/>
 			) : (
-				<div className="epods-switcher-no-drag">
-					{projects.map(project => {
-						return project;
-					})}
-				</div>
+				<FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
+					<div className="epods-switcher-no-drag">
+						{projects.map(project => {
+							return project;
+						})}
+					</div>
+				</FocusManager>
 			)}
 		</div>
 	);
