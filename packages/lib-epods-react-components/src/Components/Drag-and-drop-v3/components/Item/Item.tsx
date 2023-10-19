@@ -233,14 +233,14 @@ export const Item = React.memo(
 								<Button
 									onClick={event => handleCopy(event, value)}
 									theme="minimal"
-									startEnhancer={<ContentCopy />}
+									startEnhancer={<ContentCopy size="small" />}
 								></Button>
 							)}
 							{isDeletable && (
 								<Button
 									onClick={event => handleDelete(event, value)}
 									theme="minimal"
-									startEnhancer={<Close />}
+									startEnhancer={<Close size="small" />}
 								></Button>
 							)}
 						</div>

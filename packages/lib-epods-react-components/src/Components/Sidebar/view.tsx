@@ -332,8 +332,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								boxShadow: overShadow(),
 							}) + ` ${className || ''}	`
 						}
-						onMouseEnter={onMouseEnter}
-						onMouseLeave={onMouseLeave}
+						/* onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave} */
 						{...restWithoutClassName}
 					>
 						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
