@@ -302,10 +302,10 @@ class SessionTabs extends Component<any, any> {
 		const ulRef = this.ulRef.current;
 		const newRef = this.newRef.current;
 		const navRef = this.navRef.current;
-		if (ulRef && wrapRef) {
+		if (wrapRef && ulRef && navRef) {
 			const wrapRect = wrapRef.getBoundingClientRect();
 			const navNodeWidth = navRef.getBoundingClientRect().width;
-			const newNodeWidth = newRef.getBoundingClientRect().width;
+			const newNodeWidth = newRef ? newRef.getBoundingClientRect().width : 0;
 			const tabNodes = ulRef.childNodes;
 			// find the first tab with "invisible" border
 			const tabIndex = Array.from(tabNodes).findIndex((tabNode: any) => {
@@ -394,6 +394,7 @@ const SessionTabsRender = props => {
 		minWidth,
 		phantom,
 		size,
+		contextMenuOnlyOnActive,
 	} = props;
 
 	const [css] = useStyletron();
@@ -557,6 +558,7 @@ const SessionTabsRender = props => {
 							setActiveDndId={setActiveDndId}
 							phantom={phantom}
 							size={size}
+							contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 						/>
 					</div>
 

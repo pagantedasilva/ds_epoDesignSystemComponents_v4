@@ -73,6 +73,7 @@ const _TabMenu = props => {
 		popoverRef,
 		phantom,
 		size,
+		contextMenuOnlyOnActive,
 	} = props;
 
 	return (
@@ -125,6 +126,7 @@ const _TabMenu = props => {
 									allowDnd={allowDnd}
 									popoverRef={popoverRef}
 									size={size}
+									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 								/>
 							);
 						})}
@@ -148,6 +150,7 @@ const TabMenuRenderer = ({
 	allowDnd,
 	popoverRef,
 	size,
+	contextMenuOnlyOnActive,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -202,6 +205,11 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
+				tabRef.current?.scrollIntoView({
+					behavior: 'smooth',
+					block: 'center',
+					inline: 'center',
+				});
 			}
 		}
 		e.preventDefault();
@@ -229,7 +237,9 @@ const TabMenuRenderer = ({
 		<>
 			<li
 				onContextMenu={
-					isDisabled || !(contextMenuOptions?.length ?? dropdownOptions?.length) ? undefined : onContextMenu
+					isDisabled || !(contextMenuOptions?.length ?? dropdownOptions?.length) || contextMenuOnlyOnActive
+						? undefined
+						: onContextMenu
 				}
 				key={item.id}
 				className={css({
