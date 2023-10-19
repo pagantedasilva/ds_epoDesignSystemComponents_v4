@@ -14,27 +14,28 @@ export default {
 		theme: {
 			table: { category: 'Layout and content' },
 			control: { type: 'radio', options: ['primary', 'secondary', 'tertiary', 'toggle'] },
-			defualtValue: 'primary'
+			defualtValue: 'primary',
 		},
 		size: {
 			table: { category: 'Layout and content' },
 			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
+			defaultValue: 'default',
 		},
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
+		isPopoverOpen: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
 		closeOnScroll: {
 			table: { category: 'Control' },
-			control: { type: 'boolean' }
+			control: { type: 'boolean' },
 		},
 		ignoreBoundary: {
 			table: { category: 'Control' },
-			control: { type: 'boolean' }
+			control: { type: 'boolean' },
 		},
 		isCustomSizeList: {
 			table: { category: 'Control' },
-			control: { type: 'boolean' }
+			control: { type: 'boolean' },
 		},
 		shape: { table: { category: 'Layout and content' } },
 		buttongroupShape: { table: { category: 'Layout and content' } },
@@ -50,13 +51,7 @@ export default {
 			table: { category: 'Layout and content' },
 			control: {
 				type: 'select',
-				options: [
-					'basicItems',
-					'iconItems',
-					'someIconItems',
-					'groupedItems',
-					'nestedItems'
-				],
+				options: ['basicItems', 'iconItems', 'someIconItems', 'groupedItems', 'nestedItems'],
 			},
 			defaultValue: 'iconItems',
 			/* options: [
@@ -94,6 +89,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const {
 		icon,
 		disabled,
+		isPopoverOpen,
 		theme,
 		multiselect,
 		styleListContainer,
@@ -161,12 +157,10 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		iconItems,
 		someIconItems,
 		groupedItems,
-		nestedItems
-	}
+		nestedItems,
+	};
 
-	const [items, setItems] = React.useState(
-		multiselect ? checkboxItems : _items[exampleItems || 'basicItems']
-	);
+	const [items, setItems] = React.useState(multiselect ? checkboxItems : _items[exampleItems || 'basicItems']);
 
 	const handleSelect = (data: any) => {
 		const { item } = data;
@@ -189,7 +183,6 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 
 	return (
 		<div style={{ height: '420px', padding: '220px 0 0 300px' }} className="resizable" ref={myRef}>
-
 			<DropdownButton
 				/* {...args} */
 				icon={icon}
@@ -198,13 +191,35 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				ignoreBoundary={ignoreBoundary}
 				isCustomSizeList={isCustomSizeList}
 				disabled={disabled}
+				isPopoverOpen={isPopoverOpen}
 				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}
 				styleListContainer={styleListContainer}
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
-			/><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+			/>
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
+			<br />
 		</div>
 	);
 };
