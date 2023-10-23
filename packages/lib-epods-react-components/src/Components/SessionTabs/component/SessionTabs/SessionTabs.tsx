@@ -5,6 +5,7 @@ import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
 import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
+import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
@@ -367,6 +368,7 @@ const SessionTabsRender = props => {
 		activateTab,
 		createTab,
 		allowCreate,
+		customCreate,
 		allowEdit,
 		allowDnd,
 		getShortcutCombination,
@@ -480,7 +482,7 @@ const SessionTabsRender = props => {
 	}, [width]);
 
 	return (
-		<div ref={ref}>
+		<div ref={ref} data-epo={`epo-tabs-session-${meta.version}`}>
 			<span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
 			<div
 				className={css({
@@ -490,6 +492,7 @@ const SessionTabsRender = props => {
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
 				ref={rootRef}
+				data-epo={`epo-tabs-session-root-${meta.version}`}
 			>
 				<div
 					className={css({
@@ -500,6 +503,7 @@ const SessionTabsRender = props => {
 						gap: '8px',
 					})}
 					ref={wrapRef}
+					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
 					<div
 						className={css({
@@ -582,7 +586,7 @@ const SessionTabsRender = props => {
 					</div>
 				</div>
 
-				{allowCreate && (
+				{(allowCreate || customCreate) && (
 					<div
 						className={css({
 							flex: '0 0 auto',
@@ -591,13 +595,16 @@ const SessionTabsRender = props => {
 							backgroundColor: 'var(--epods--color-bg)',
 						})}
 						ref={newRef}
+						data-epo={`epo-tabs-session-new-tab-${meta.version}`}
 					>
-						<NewTab
-							createTab={createTab}
-							getShortcutCombination={getShortcutCombination}
-							allowCreate={allowCreate}
-							changeDefaultSessionTemplate={changeDefaultSessionTemplate}
-						/>
+						{customCreate || (
+							<NewTab
+								createTab={createTab}
+								getShortcutCombination={getShortcutCombination}
+								allowCreate={allowCreate}
+								changeDefaultSessionTemplate={changeDefaultSessionTemplate}
+							/>
+						)}
 					</div>
 				)}
 			</div>
