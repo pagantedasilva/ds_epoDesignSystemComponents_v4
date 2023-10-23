@@ -237,7 +237,9 @@ const TabMenuRenderer = ({
 		<>
 			<li
 				onContextMenu={
-					isDisabled || !(contextMenuOptions?.length ?? dropdownOptions?.length) || contextMenuOnlyOnActive
+					isDisabled ||
+					!(contextMenuOptions?.length ?? dropdownOptions?.length) ||
+					(contextMenuOnlyOnActive && !isActive)
 						? undefined
 						: onContextMenu
 				}
