@@ -76,7 +76,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					div: {
 						paddingRight: 0,
 					},
-					span: {},
 				})}
 				data-testid={`${testId}-input-container`}
 			>
@@ -100,6 +99,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 								},
 							},
 						}}
+						className={css({ maxWidth: '150px' })}
 					/>
 				) : (
 					<span
