@@ -301,6 +301,7 @@ const TabMenuRenderer = ({
 					labelRef={labelRef}
 					tabRef={tabRef}
 					truncateText={truncateText}
+					size={size}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>

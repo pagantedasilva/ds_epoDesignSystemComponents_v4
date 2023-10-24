@@ -23,6 +23,7 @@ export interface TabMenuButtonProps {
 	labelRef: any;
 	tabRef: any;
 	truncateText: boolean;
+	size: string;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -47,6 +48,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	labelRef,
 	tabRef,
 	truncateText,
+	size,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -68,7 +70,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			<div
 				className={css({
 					fontFamily: 'var(--epods--font-base-bold)',
-					fontSize: 'var(--epods--font-size-c6)',
+					fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
 					cursor: 'inherit',
