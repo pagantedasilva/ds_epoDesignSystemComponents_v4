@@ -175,7 +175,7 @@ describe('SessionTabs component', () => {
 		// screen.debug();
 		const tabsBefore = screen.queryAllByTestId('session-tabs-tab');
 		expect(tabsBefore.length).toBe(3);
-		fireEvent.click(screen.getByText('+ New session'));
+		fireEvent.click(screen.getByText('+ New tab'));
 		const tabsAfter = screen.queryAllByTestId('session-tabs-tab');
 		expect(tabsAfter.length).toBe(4);
 	});
