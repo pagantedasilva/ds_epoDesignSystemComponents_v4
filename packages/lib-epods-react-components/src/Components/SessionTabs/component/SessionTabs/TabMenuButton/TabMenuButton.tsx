@@ -22,6 +22,7 @@ export interface TabMenuButtonProps {
 	inputRef: any;
 	labelRef: any;
 	tabRef: any;
+	truncateText: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -45,6 +46,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	inputRef,
 	labelRef,
 	tabRef,
+	truncateText,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -74,9 +76,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					div: {
 						paddingRight: 0,
 					},
-					span: {
-						width: 'auto',
-					},
+					span: {},
 				})}
 				data-testid={`${testId}-input-container`}
 			>
@@ -104,7 +104,15 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				) : (
 					<span
 						ref={labelRef}
-						className={css({ display: 'block', padding: `0 ${theme.sizing.scale200}`, userSelect: 'none' })}
+						className={css({
+							display: 'block',
+							padding: `0 ${theme.sizing.scale200}`,
+							userSelect: 'none',
+							overflow: 'hidden',
+							textOverflow: truncateText ? 'ellipsis' : undefined,
+							maxWidth: truncateText ? '150px' : undefined,
+							width: 'auto',
+						})}
 						data-testid={`${testId}-input-label`}
 					>
 						{name}

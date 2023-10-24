@@ -397,6 +397,7 @@ const SessionTabsRender = props => {
 		phantom,
 		size,
 		contextMenuOnlyOnActive,
+		truncateText,
 	} = props;
 
 	const [css] = useStyletron();
@@ -563,6 +564,7 @@ const SessionTabsRender = props => {
 							phantom={phantom}
 							size={size}
 							contextMenuOnlyOnActive={contextMenuOnlyOnActive}
+							truncateText={truncateText}
 						/>
 					</div>
 

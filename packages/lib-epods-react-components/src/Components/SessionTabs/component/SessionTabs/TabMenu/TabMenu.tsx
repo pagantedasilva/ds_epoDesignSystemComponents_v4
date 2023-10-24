@@ -74,6 +74,7 @@ const _TabMenu = props => {
 		phantom,
 		size,
 		contextMenuOnlyOnActive,
+		truncateText,
 	} = props;
 
 	return (
@@ -127,6 +128,7 @@ const _TabMenu = props => {
 									popoverRef={popoverRef}
 									size={size}
 									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
+									truncateText={truncateText}
 								/>
 							);
 						})}
@@ -151,6 +153,7 @@ const TabMenuRenderer = ({
 	popoverRef,
 	size,
 	contextMenuOnlyOnActive,
+	truncateText,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -237,9 +240,7 @@ const TabMenuRenderer = ({
 		<>
 			<li
 				onContextMenu={
-					isDisabled ||
-					!(contextMenuOptions?.length ?? dropdownOptions?.length) ||
-					(contextMenuOnlyOnActive && !isActive)
+					!(contextMenuOptions?.length ?? dropdownOptions?.length) || (contextMenuOnlyOnActive && !isActive)
 						? undefined
 						: onContextMenu
 				}
@@ -299,6 +300,7 @@ const TabMenuRenderer = ({
 					inputRef={inputRef}
 					labelRef={labelRef}
 					tabRef={tabRef}
+					truncateText={truncateText}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>
