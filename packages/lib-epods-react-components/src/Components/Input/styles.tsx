@@ -142,7 +142,7 @@ export const InputColorStyle = ($theme: any, props: IDummyProps) => {
 
 export const IconBeforeInputStyles = ($theme: any) => {
 	return {
-		paddingLeft: 0,
+		paddingLeft: '0',
 		paddingRight: $theme.input.inputPaddingRightIconBefore,
 		alignItems: 'center',
 		display: 'flex',
