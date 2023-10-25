@@ -15,7 +15,7 @@ const defaultTabOptions = [
 ];
 
 export default {
-	title: 'Navigation/SessionTabs',
+	title: 'Navigation/SolidTabsNext',
 	component: SessionTabs,
 	argTypes: {
 		activeItemId: { description: 'Item identifier of active tab.' },
