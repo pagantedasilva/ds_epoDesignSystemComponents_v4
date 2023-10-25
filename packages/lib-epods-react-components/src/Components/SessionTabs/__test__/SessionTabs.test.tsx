@@ -187,6 +187,7 @@ describe('SessionTabs component', () => {
 		expect(tabsBefore.length).toBe(3);
 		userEvent.tab({ shift: false }); // Tab 1
 		userEvent.tab({ shift: false }); // Tab 2
+		userEvent.tab({ shift: false }); // Tab 3
 		userEvent.tab({ shift: false });
 		expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
 		keyboard('{Enter}');
