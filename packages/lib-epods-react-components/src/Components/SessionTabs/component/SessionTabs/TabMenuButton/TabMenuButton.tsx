@@ -22,6 +22,8 @@ export interface TabMenuButtonProps {
 	inputRef: any;
 	labelRef: any;
 	tabRef: any;
+	truncateText: boolean;
+	size: string;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -45,6 +47,8 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	inputRef,
 	labelRef,
 	tabRef,
+	truncateText,
+	size,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -66,16 +70,13 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			<div
 				className={css({
 					fontFamily: 'var(--epods--font-base-bold)',
-					fontSize: 'var(--epods--font-size-c6)',
+					fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
 					cursor: 'inherit',
 					color: isActive ? theme.colors.primary : undefined,
 					div: {
 						paddingRight: 0,
-					},
-					span: {
-						width: 'auto',
 					},
 				})}
 				data-testid={`${testId}-input-container`}
@@ -100,11 +101,20 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 								},
 							},
 						}}
+						className={css({ maxWidth: '150px' })}
 					/>
 				) : (
 					<span
 						ref={labelRef}
-						className={css({ display: 'block', padding: `0 ${theme.sizing.scale200}`, userSelect: 'none' })}
+						className={css({
+							display: 'block',
+							padding: `0 ${theme.sizing.scale200}`,
+							userSelect: 'none',
+							overflow: 'hidden',
+							textOverflow: truncateText ? 'ellipsis' : undefined,
+							maxWidth: truncateText ? '150px' : undefined,
+							width: 'auto',
+						})}
 						data-testid={`${testId}-input-label`}
 					>
 						{name}

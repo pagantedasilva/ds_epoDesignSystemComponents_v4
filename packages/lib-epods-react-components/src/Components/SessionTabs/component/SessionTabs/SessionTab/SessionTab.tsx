@@ -60,7 +60,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				color: isActive
 					? 'var(--epods--color-text-primary-action)'
 					: isDisabled
-					? 'var(--epods--color-text-tab-disabled)'
+					? 'var(--epods--color-text-tab-disabled) !important'
 					: 'var(--epods--color-text-secondary)',
 				fontWeight: '600',
 				cursor: cursor,
@@ -81,6 +81,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"
+			aria-disabled={isDisabled}
 		>
 			{children}
 		</div>
