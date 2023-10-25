@@ -3,10 +3,10 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
-		...borderColor($theme.colors.inputBorder),
+		...borderColor(props.phantom ? 'transparent' : $theme.colors.inputBorder),
 		...marginSize('0', '0', '0', '0'),
 		width: '100%',
 		/**
@@ -24,10 +24,12 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 
 export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
 	return {
-		fontSize:
-			props.size ? `var(--epods--textarea-${props.size}-font-size)` : 'var(--epods--textarea-default-font-size)',
-		lineHeight:
-			props.size ? `var(--epods--textarea-${props.size}-line-height-size)` : 'var(--epods--textarea-default-line-height-size)',
+		fontSize: props.size
+			? `var(--epods--textarea-${props.size}-font-size)`
+			: 'var(--epods--textarea-default-font-size)',
+		lineHeight: props.size
+			? `var(--epods--textarea-${props.size}-line-height-size)`
+			: 'var(--epods--textarea-default-line-height-size)',
 		fontWeight: 100,
 		fontFamily: 'var(--epods--font-secondary)',
 		color: $theme.textarea.textareaTextColor,
@@ -47,7 +49,7 @@ export const TextareaEpoCustoms = (
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme, !!props.phantom) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 	const warningCtrl = warning ? TextareaContainerWarning($theme, warning) : {};
@@ -86,10 +88,12 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 };
 
 export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
-	const ph =
-		props.size ? `var(--epods--textarea-${props.size}-padding-horizontal)` : 'var(--epods--textarea-default-padding-horizontal)';
-	const pv =
-		props.size ? `var(--epods--textarea-${props.size}-padding-vertical)` : 'var(--epods--textarea-default-padding-vertical)';
+	const ph = props.size
+		? `var(--epods--textarea-${props.size}-padding-horizontal)`
+		: 'var(--epods--textarea-default-padding-horizontal)';
+	const pv = props.size
+		? `var(--epods--textarea-${props.size}-padding-vertical)`
+		: 'var(--epods--textarea-default-padding-vertical)';
 	return {
 		...paddingSize(pv, ph, pv, ph),
 	};
@@ -125,11 +129,13 @@ const TextareaContainerWarning = ($theme: any, warning: boolean) => {
 	};
 };
 
-const TextareaReadonlyStyles = ($theme: typeof Theme) => {
+const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-input-readonly)',
+		...borderColor(phantom ? 'transparent' : $theme.colors.inputBorderReadonly),
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-input-readonly)',
+			...borderColor($theme.colors.inputBorder),
 		},
 	};
 };
@@ -148,6 +154,6 @@ const TextareaDisabledStyles = ($theme: typeof Theme) => {
 
 const TextareaContainerResizable = {
 	maxWidth: '100%', // it shouldn't be manipulated by the theme provider
-	width: '100%'
+	width: '100%',
 	//width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
