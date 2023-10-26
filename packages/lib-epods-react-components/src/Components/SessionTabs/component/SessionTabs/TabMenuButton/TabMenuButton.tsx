@@ -108,7 +108,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						ref={labelRef}
 						className={css({
 							display: 'block',
-							padding: `0 ${theme.sizing.scale200}`,
 							userSelect: 'none',
 							overflow: 'hidden',
 							textOverflow: truncateText ? 'ellipsis' : undefined,
