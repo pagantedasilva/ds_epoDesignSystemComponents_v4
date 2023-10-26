@@ -69,7 +69,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		>
 			<div
 				className={css({
-					fontFamily: 'var(--epods--font-base-bold)',
+					fontFamily: 'var(--epods--font-secondary-semibold)',
 					fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
@@ -152,7 +152,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							aspectRatio: '1 / 1 !important',
 							minWidth: 'unset !important',
 							overflow: 'hidden',
-							width: '16px !important',
+							width: '18px !important',
 							':focus': focusRingInset,
 						})}
 					/>
