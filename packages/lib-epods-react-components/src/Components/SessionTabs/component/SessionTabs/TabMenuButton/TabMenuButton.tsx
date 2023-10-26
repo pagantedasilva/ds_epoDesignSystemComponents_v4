@@ -125,7 +125,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				<span style={{ width: '14px', display: 'block' }} />
 			) : (
 				<div
-					className={css({ display: isActive && !isTabEditing ? 'flex' : 'none', marginLeft: '6px' })}
+					className={css({ display: isActive && !isTabEditing ? 'flex' : 'none', marginLeft: '4px' })}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
