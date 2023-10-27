@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from '../../../../Link';
 import { useStyletron } from '../../../../../Themes';
+import { Button } from '../../../../Button';
 
 const linkTestId = 'add-new-session';
 
@@ -22,35 +23,18 @@ export const NewTab = (props: any) => {
 				height: '100%',
 				display: 'flex',
 				alignItems: 'center',
-				paddingTop: '3px',
+				paddingTop: '2px',
 			})}
 			data-testid={`${linkTestId}-link-container`}
 		>
-			<Link
-				title="Add new session"
+			<Button
+				theme="tertiary-phantom"
 				data-testid={`${linkTestId}-link`}
-				// @ts-ignore
-				tabindex="0"
-				role="button"
-				onKeyPress={e => {
-					if (e.key === 'Enter') {
-						handleCreateSession();
-					}
-				}}
-				className={css({
-					fontFamily: 'var(--epods--font-base-semibold)',
-					fontSize: 'var(--epods--font-size-c6)',
-					lineHeight: 'var(--epods--line-height-c6)',
-				})}
+				onClick={e => handleCreateSession()}
+				iconBefore="add"
 			>
-				<span
-					onClick={() => {
-						handleCreateSession();
-					}}
-				>
-					+ New tab
-				</span>
-			</Link>
+				Add tab
+			</Button>
 		</div>
 	);
 };
