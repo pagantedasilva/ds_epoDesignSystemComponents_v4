@@ -15,7 +15,7 @@ const defaultTabOptions = [
 ];
 
 export default {
-	title: 'Navigation/SolidTabsNext',
+	title: 'Navigation/TabsNext',
 	component: SessionTabs,
 	argTypes: {
 		activeItemId: { description: 'Item identifier of active tab.' },
@@ -172,6 +172,7 @@ export const PlaygroundLite = (args: any) => {
 
 	const tabsWithCustomMenu = useMemo(() => {
 		return tabs.map(tab => ({
+			prependPopoverOptions: [...appendPopoverOptions],
 			...tab,
 			appendPopoverOptions: [...appendPopoverOptions],
 		}));
