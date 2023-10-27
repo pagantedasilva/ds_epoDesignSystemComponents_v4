@@ -86,6 +86,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA this test should be empty
 			label: 'with autohide info message after 12 seconds',
 			url: baseUrl + 'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=&viewMode=story',
 			postInteractionWait: 1000,

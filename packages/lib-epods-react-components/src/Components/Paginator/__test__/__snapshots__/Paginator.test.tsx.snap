@@ -1554,6 +1554,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
                     aria-selected="true"
                     class="epo_fe epo_dg epo_ff epo_fg epo_bv epo_dh epo_fh epo_fi epo_fj epo_fk epo_en epo_dy"
                     data-epo="epo-dropdown-single-value"
+                    data-testid="epo-dropdown-single-value"
                     value="1"
                   >
                     1

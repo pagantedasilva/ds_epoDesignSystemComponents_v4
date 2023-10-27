@@ -5,6 +5,7 @@ import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SessionTabs from '../component/SessionTabs/SessionTabs';
+import { NewTabs }  from '../component';
 import { forEach } from 'lodash';
 
 describe('SessionTabs component', () => {
@@ -104,7 +105,7 @@ describe('SessionTabs component', () => {
 
 		return (
 			<div className="p-m" data-testid="epo-tabs">
-				<SessionTabs
+				<NewTabs
 					activateTab={setSelectedTab}
 					items={tabs}
 					createTab={handleCreateTab}
@@ -266,6 +267,7 @@ describe('SessionTabs component', () => {
 	xtest('should clone tab after right click and Clone option', () => {
 		render(<SessionTabsComponent />);
 		expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
+		// fireEvent.contextMenu(element);
 		// navigate to options
 		// open options
 		// expect options menu

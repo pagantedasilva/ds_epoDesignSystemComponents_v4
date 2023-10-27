@@ -95,6 +95,29 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'with customized item properties',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed',
+			selectors: ['viewport'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with customized item properties after click more',
+			url:
+				baseUrl +
+				'iframe.html?id=navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed',
+			onReadyScript: 'puppet/custom/light_theme/priorityContainerResizeDivAndClick.js',
+			selectors: ['viewport'],
+			postInteractionWait: 1000,
+			selectorExpansion: true,
+			misMatchThreshold: 0.1,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/prioritycontainer_test/bitmaps_reference',

@@ -39,7 +39,7 @@ describe('Dossier-input component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<DossierInputWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -51,7 +51,7 @@ describe('Dossier-input component', () => {
 		expect(screen.getByTestId('epo-dropdown-root')).toHaveAttribute('aria-expanded','false');
 	});
 
-	test.skip('opens the modal when the expand icon is clicked', async () => {
+	test('opens the modal when the expand icon is clicked', async () => {
 		render(<DossierInputWithThemeDefault />);
 
 		expect(screen.getByLabelText('Open modal')).toBeInTheDocument();
@@ -137,7 +137,7 @@ describe('Dossier-input component', () => {
 			expect(screen.getByTestId('epo-dropdown-single-value')).toHaveAttribute('value',dossierResults[1].textContent);
 	});
 
-	test.skip('is rendered with base icons', async () => {
+	test('is rendered with base icons', async () => {
 		const { container } = render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
@@ -149,7 +149,7 @@ describe('Dossier-input component', () => {
 		//expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument(); // there is no longer the open folder icon as default
 	});
 
-	xtest('should show tooltip when hover custom button', async () => {
+	test('should show tooltip when hover custom button', async () => {
 		const DossierInputWithCustomButton = wrappedWithTheme(
 			<DossierInput
 				customButton

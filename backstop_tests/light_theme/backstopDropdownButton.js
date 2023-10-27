@@ -133,7 +133,7 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=basics-dropdownbutton-theme-and-layout-checkboxes--checkboxes&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/dropdownTertiaryCheckboxesClick.js',
+			onReadyScript: 'puppet/custom/light_theme/dropdownTertiaryCheckboxesClick.js',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

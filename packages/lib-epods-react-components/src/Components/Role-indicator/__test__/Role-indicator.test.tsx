@@ -1,5 +1,5 @@
 import React from 'react';
-import { getByText, render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { getByText, render, screen, cleanup, fireEvent, waitFor, findByText, queryByText } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { RoleIndicator } from '..';
@@ -23,6 +23,17 @@ describe('Role-Indicator component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
+	test('should render with empty name and code', () => {
+		const RoleIndicatorEmpty = wrappedWithTheme(
+			<RoleIndicator id="epo-role" data-testId="role-empty"
+				name='' code="" onlyAvatar={false} >
+			</RoleIndicator>
+		);
+		render( <RoleIndicatorEmpty />);
+		expect(screen.getByTestId('epo-role-code')).toBeEmptyDOMElement();
+		expect(screen.getByTestId('epo-role-name').textContent).toBe('');
+	});
+
 	test('is rendered with outline as default', () => {
 		const RoleIndicatorDefaultOutline = wrappedWithTheme(
 			<RoleIndicator
@@ -41,7 +52,22 @@ describe('Role-Indicator component', () => {
 		expect(codeLetters).toHaveStyle('border-radius: 15px;');
 	});
 
-	test('should show tooltip on hover', async () => {
+	test('is rendered with outline as prop', () => {
+		const RoleIndicatorDefaultOutline = wrappedWithTheme(
+			<RoleIndicator
+				id="epo-role" data-testId="role-default"
+				name='Jane Doe' code="JD" asBadge={false}
+				outlined={true} onlyAvatar={true} truncateOnSignal={false}>
+			</RoleIndicator>
+		);
+		const { container } = render( <RoleIndicatorDefaultOutline />);
+		expect(queryByText(container, 'Jane Doe')).toBeNull();
+		expect(getByText(container, 'JD')).toBeInTheDocument();
+		const codeLetters = container.querySelector("div.undefined div div");
+		expect(codeLetters).toHaveStyle('border-radius: 15px;');
+	});
+
+	test('should show default tooltip on hover', async () => {
 		const RoleIndicatorDefaultOutline = wrappedWithTheme(
 			<RoleIndicator
 				id="epo-role"
@@ -56,6 +82,20 @@ describe('Role-Indicator component', () => {
 		expect(screen.getByText('JD')).toBeInTheDocument();
 		fireEvent.focus(screen.getByText('JD'));
 		expect(screen.queryByText('JD: Jane Doe')).toBeInTheDocument();
+	});
+
+	test('should show custom tooltip on hover', async () => {
+		const RoleIndicatorDefaultOutline = wrappedWithTheme(
+			<RoleIndicator name='Jane Doe' code="JD"
+				onlyAvatar={false} tooltipText='Custom Role'>
+			</RoleIndicator>
+		);
+		render( <RoleIndicatorDefaultOutline />);
+		expect(screen.getByTestId('epo-role-name').textContent).toBe('Jane Doe');
+		expect(screen.getByTestId('epo-role-code').textContent).toBe('JD');
+		fireEvent.focus(screen.getByText('JD'));
+		expect(screen.queryByText('JD: Jane Doe')).not.toBeInTheDocument();
+		expect(screen.queryByText('Custom Role')).toBeInTheDocument();
 	});
 
 	test('should render with only avatar', () => { 
@@ -108,7 +148,6 @@ describe('Role-Indicator component', () => {
 		expect(codeLetters).toHaveStyle('color: var(--epods--color-text-inverted);');
 		expect(codeLetters).toHaveStyle('background-color: var(--epods--color-bg-avatar);');
 	});
-
 
 	window.ResizeObserver = jest.fn().mockImplementation(() => ({
 		observe: jest.fn(),
