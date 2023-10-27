@@ -33,7 +33,7 @@ export const NewTab = (props: any) => {
 				onClick={e => handleCreateSession()}
 				iconBefore="add"
 			>
-				Add tab
+				New tab
 			</Button>
 		</div>
 	);
