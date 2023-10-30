@@ -495,6 +495,7 @@ const SessionTabsRender = props => {
 					display: 'flex',
 					flex: '1 1 auto',
 					pointerEvents: 'none',
+					maxWidth: 'max-content',
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
 				ref={rootRef}
