@@ -69,12 +69,11 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		>
 			<div
 				className={css({
-					fontFamily: 'var(--epods--font-secondary-semibold)',
+					fontFamily: 'var(--epods--font-base-semibold)',
 					fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
 					cursor: 'inherit',
-					//color: isActive ? theme.colors.primary : undefined,
 					div: {
 						paddingRight: 0,
 					},
