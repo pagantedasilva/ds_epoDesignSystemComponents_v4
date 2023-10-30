@@ -1,5 +1,8 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../../../../Components';
+import { Button } from '../../../Button';
+import { TButton } from '../../../Button';
+import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
@@ -420,21 +423,10 @@ const SessionTabsRender = props => {
 		return sessionsNav('right');
 	};
 
-	const componentWidth = useMemo(() => {
-		switch (size) {
-			case 'mini':
-				return 22;
-			case 'compact':
-				return 26;
-			default:
-				return 30;
-		}
-	}, [size]);
-
 	const sessionsNav = direction => {
 		const type = `${direction}Nav`;
 		const arrowType = direction === 'left' ? 'backward' : 'forward';
-		const title = `Scroll sessions ${arrowType}`;
+		const title = `Scroll tabs ${arrowType}`;
 		if (state[type] < NAVIGATION_ACTIVE) {
 			onNavigationStop();
 		}
@@ -444,17 +436,13 @@ const SessionTabsRender = props => {
 		if (state[type] !== NAVIGATION_HIDDEN) {
 			const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + 'disabled' : '';
 			retval = (
-				<span
+				<TButton
+					theme="tertiary-phantom"
+					iconBefore={`keyboard_arrow_${direction}`}
 					className={css({
-						cursor: 'pointer',
-						height: '100%',
-						width: `${componentWidth}px`,
-						display: 'flex',
-						justifyContent: 'center',
-						alignItems: 'center',
-						zIndex: '1',
 						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
 						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
+						padding: '0 !important',
 						':hover':
 							state[type] === NAVIGATION_INACTIVE
 								? {
@@ -464,13 +452,30 @@ const SessionTabsRender = props => {
 								  }
 								: {},
 					})}
-					title={title}
+					overrides={{
+						BaseButton: {
+							style: {
+								':focus': focusRingInset,
+							},
+						},
+					}}
+					size={size}
+					tooltip={{
+						content: title,
+						placement: 'bottomLeft',
+					}}
+					aria-label={title}
+					// TODO: Fix buttons
+					onKeyDown={e => {
+						(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
+					}}
+					onKeyUp={e => {
+						(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
+					}}
 					onMouseDown={startHandler}
 					onMouseUp={stopHandler}
 					data-dir={direction}
-				>
-					<Icon icon={`keyboard_arrow_${direction}`} />
-				</span>
+				/>
 			);
 		}
 		return retval;
@@ -490,6 +495,7 @@ const SessionTabsRender = props => {
 					display: 'flex',
 					flex: '1 1 auto',
 					pointerEvents: 'none',
+					maxWidth: 'max-content',
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
 				ref={rootRef}
@@ -509,15 +515,9 @@ const SessionTabsRender = props => {
 					<div
 						className={css({
 							flex: '0 0 auto',
-							margin: '0',
-							padding: '0',
+							display: 'flex',
+							alignItems: 'center',
 							pointerEvents: 'all',
-							backgroundColor: 'var(--epods--color-bg)',
-							zIndex: '1',
-							userSelect: 'none',
-							':hover': {
-								backgroundColor: 'var(--epods--color-grey-100)',
-							},
 						})}
 					>
 						{/* Left navigation button */
@@ -571,15 +571,9 @@ const SessionTabsRender = props => {
 					<div
 						className={css({
 							flex: '0 0 auto',
-							margin: '0',
-							padding: '0',
+							display: 'flex',
+							alignItems: 'center',
 							pointerEvents: 'all',
-							backgroundColor: 'var(--epods--color-bg)',
-							zIndex: '1',
-							userSelect: 'none',
-							':hover': {
-								backgroundColor: 'var(--epods--color-grey-100)',
-							},
 						})}
 						ref={navRef}
 					>
