@@ -250,7 +250,6 @@ class SessionTabs extends Component<any, any> {
 	 * @memberOf SessionTabs
 	 */
 	onNavigationStart = e => {
-		console.log('e', e);
 		const button = e.currentTarget;
 		const direction = button.getAttribute('data-dir');
 		const ulRef = this.ulRef.current;

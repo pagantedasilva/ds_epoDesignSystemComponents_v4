@@ -1,17 +1,25 @@
 import React, { useRef, useMemo, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
-import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
+import {
+	DndContext,
+	KeyboardSensor,
+	MouseSensor,
+	TouchSensor,
+	useSensor,
+	useSensors,
+	closestCorners,
+} from '@dnd-kit/core';
 import {
 	SortableContext,
 	useSortable,
 	sortableKeyboardCoordinates,
 	horizontalListSortingStrategy,
 } from '@dnd-kit/sortable';
+import { restrictToHorizontalAxis, restrictToParentElement } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
-import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 const testId = 'session-tabs';
 
 const _TabMenu = props => {
@@ -88,7 +96,8 @@ const _TabMenu = props => {
 			onDragOver={handleDragOver}
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
-			modifiers={[restrictToHorizontalAxis]}
+			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
+			collisionDetection={closestCorners}
 		>
 			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
 				<div
