@@ -211,39 +211,51 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
-		<div style={{height: '400px'}}>
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" workspace='HEADER_STORY' >
-			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
-			<HeaderV2all
+		<div style={{ height: '400px' }}>
+			<style>
+				{`.docs-story > div[class *= "css-"] {
+					margin: 0;
+					padding: 0;
+				}
+				.docs-story .innerZoomElementWrapper > div {
+					border-top-width: 0 !important;
+					border-bottom-width: 0 !important;
+					border-right-width: 0 !important;
+					border-left-width: 0 !important;
+				}`}
+			</style>
+			<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" workspace='HEADER_STORY' >
+				<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+				<HeaderV2all
 					keyboardShortcut
-					onClickKeyboardShortcut={() => console.log('test click Shortcuts')} 
-					
-				loggedInUser={loggedInUser}
-				onUserStateChange={newUserData => {
-					console.log('-----------New user data-----------');
-					console.log(newUserData);
-					console.log('-----------------------------------');
-				}}
-				{...args}
-					/>
-			<div className="p-m" style={{ width: '300px' }}>
-				<FormControl
-					label={
-						<>
-							Select a <span className="regular">user</span>
-						</>
-					}
-				>
-					<Dropdown
-						id="epo-dropdown-appSwitcher"
-						value={dropdownValue}
-						onChange={params => setUser(params.value)}
-						options={options}
-						clearable={false}
-					></Dropdown>
-				</FormControl>
-			</div>{' '}
-		</KeyboardShortcutsProvider>
+					onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
+
+					loggedInUser={loggedInUser}
+					onUserStateChange={newUserData => {
+						console.log('-----------New user data-----------');
+						console.log(newUserData);
+						console.log('-----------------------------------');
+					}}
+					{...args}
+				/>
+				<div className="p-m" style={{ width: '300px' }}>
+					<FormControl
+						label={
+							<>
+								Select a <span className="regular">user</span>
+							</>
+						}
+					>
+						<Dropdown
+							id="epo-dropdown-appSwitcher"
+							value={dropdownValue}
+							onChange={params => setUser(params.value)}
+							options={options}
+							clearable={false}
+						></Dropdown>
+					</FormControl>
+				</div>{' '}
+			</KeyboardShortcutsProvider>
 		</div>
 	);
 };
@@ -251,7 +263,7 @@ export const PlaygroundLite = ({ ...args }) => {
 export const HeaderV2KS = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_2'>
-		<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -303,50 +315,50 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px"  workspace='HEADER_STORY_3'>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_3'>
 			<HeaderV2all data-testid="epo-header-test"
-					backgroundColor="var(--epods--color-bg)"
-					zIndex={101}
-					epoLogo
-					onClickEpoLogo={() => console.log('EPO logo click test')}
-					neutralLogo={
-						<a
-							href="https://www.epo.org"
-							title="Go to EPO Homepage"
-							aria-label="Go to EPO Homepage"
-							data-testid="epo-logo-anchor"
-						>
-							<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-						</a>
-					}
-					productName="EPO Header-next Test"
-					onClickProductName={() => console.log('test click product name')}
-					hamburgerMenu
-					languageSelector
-					onClickSettings={() => console.log('test click settings')}
-					settings
-					searchButton
-					globalNavigation
-					search
-					onSearchType={() => console.log('test type search bar')}
-					onClickSearchButton={() => console.log('Test click search button')}
-					connectivityStatus
-					help
-					voiceCommand
-					onClickConnectivityStatus={() => console.log('test Connectivity Status')}
-					onClickVoiceCommand={() => console.log('test language selector')}
-					secondWindow
-					onClickSecondWindow={() => console.log('test click second window')}
-					onClickLanguageSelector={() => console.log('test language selector')}
-					themeSwitch
-					username="John Doe"
-					onClickAvatar={() => console.log('avatar test click')}
-					keyboardShortcut
-					onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
-					onClickHelp={() => console.log('test click help')}
-					isAppSwitcherDraggable
-					loggedInUser={loggedInUser} />
-					{/* <HeaderV2all loggedInUser={loggedInUser} {...args} /> */}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+				epoLogo
+				onClickEpoLogo={() => console.log('EPO logo click test')}
+				neutralLogo={
+					<a
+						href="https://www.epo.org"
+						title="Go to EPO Homepage"
+						aria-label="Go to EPO Homepage"
+						data-testid="epo-logo-anchor"
+					>
+						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
+					</a>
+				}
+				productName="EPO Header-next Test"
+				onClickProductName={() => console.log('test click product name')}
+				hamburgerMenu
+				languageSelector
+				onClickSettings={() => console.log('test click settings')}
+				settings
+				searchButton
+				globalNavigation
+				search
+				onSearchType={() => console.log('test type search bar')}
+				onClickSearchButton={() => console.log('Test click search button')}
+				connectivityStatus
+				help
+				voiceCommand
+				onClickConnectivityStatus={() => console.log('test Connectivity Status')}
+				onClickVoiceCommand={() => console.log('test language selector')}
+				secondWindow
+				onClickSecondWindow={() => console.log('test click second window')}
+				onClickLanguageSelector={() => console.log('test language selector')}
+				themeSwitch
+				username="John Doe"
+				onClickAvatar={() => console.log('avatar test click')}
+				keyboardShortcut
+				onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
+				onClickHelp={() => console.log('test click help')}
+				isAppSwitcherDraggable
+				loggedInUser={loggedInUser} />
+			{/* <HeaderV2all loggedInUser={loggedInUser} {...args} /> */}
 			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
@@ -375,7 +387,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
 		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_4'>
-		<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

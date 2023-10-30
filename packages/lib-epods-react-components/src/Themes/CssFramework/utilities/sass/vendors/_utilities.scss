@@ -1630,17 +1630,17 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-base);
+	font-family: var(--epods--font-base) !important;
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-semibold {
-	font-family: var(--epods--font-base-semibold);
+	font-family: var(--epods--font-base-semibold) !important;
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-bold {
-	font-family: var(--epods--font-base-bold);
+	font-family: var(--epods--font-base-bold) !important;
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
