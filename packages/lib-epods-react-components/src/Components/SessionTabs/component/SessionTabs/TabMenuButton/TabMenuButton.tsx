@@ -74,7 +74,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
 					cursor: 'inherit',
-					color: isActive ? theme.colors.primary : undefined,
+					//color: isActive ? theme.colors.primary : undefined,
 					div: {
 						paddingRight: 0,
 					},
