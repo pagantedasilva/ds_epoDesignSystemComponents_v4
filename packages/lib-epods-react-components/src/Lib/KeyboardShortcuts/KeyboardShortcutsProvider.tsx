@@ -14,12 +14,12 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string, title: any, enableSearch: boolean, enableShortcutsActions: boolean}) {
+function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string, title: any, enableSearch: boolean, enableShortcutsActions: boolean }) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_DRAWER',
-		disableDefault: props.disableDefault, 
+		disableDefault: props.disableDefault,
 		handler: () => {
 			setIsOpened(isOpened => !isOpened);
 		},
@@ -28,18 +28,18 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 
 	if (isOpened) {
 		return <ShortcutsListDrawer
-		title={props.title}
-		enableSearch={props.enableSearch}
-		enableShortcutsActions={props.enableShortcutsActions}
-				showBackdrop
-				viewMode={props.viewMode}
-				zIndex={10}
-				isOpen={isOpened}
-				onCloseShorcuts={() => {
-					setIsOpened(false);
-				}}
-				offset={props.offset}
-			/>
+			title={props.title}
+			enableSearch={props.enableSearch}
+			enableShortcutsActions={props.enableShortcutsActions}
+			showBackdrop={false}
+			viewMode={props.viewMode}
+			zIndex={10}
+			isOpen={isOpened}
+			onCloseShorcuts={() => {
+				setIsOpened(false);
+			}}
+			offset={props.offset}
+		/>
 	}
 
 	return null;
@@ -209,10 +209,10 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		},
 		// eslint-disable-next-line
 		[props],
-	);	
+	);
 
 	React.useEffect(() => {
-		localStorage.setItem('EPO_'+workspace+'_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
+		localStorage.setItem('EPO_' + workspace + '_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
 	}, [state]);
 
 	return (
