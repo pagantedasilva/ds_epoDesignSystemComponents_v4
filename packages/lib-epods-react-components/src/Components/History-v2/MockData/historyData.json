@@ -4,6 +4,108 @@
 		"processName": "IGRA",
 		"entryList": [
 			{
+				"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeba",
+				"type": "comment",
+				"author": {
+					"id": "JB50247",
+					"firstName": "Jean-François",
+					"lastName": "Bourhis",
+					"role": "SECOND_EXAMINER"
+				},
+				"creationTime": "2022-08-01T06:47:55.408+0000",
+				"comment": "PROPOSE DIVISION ALLOCATION",
+				"dissenting": false,
+				"isGeneratedBySystem": false,
+				"action": "PROPOSE",
+				"actionData": {
+					"firstExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"secondExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"chairperson": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					}
+				},
+				"extraData": null,
+				"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+			},
+			{
+				"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeba",
+				"type": "comment",
+				"author": {
+					"id": "JB50247",
+					"firstName": "Jean-François",
+					"lastName": "Bourhis",
+					"role": "SECOND_EXAMINER"
+				},
+				"creationTime": "2022-08-01T06:47:55.408+0000",
+				"comment": "REJECT DIVISION ALLOCATION",
+				"dissenting": false,
+				"isGeneratedBySystem": false,
+				"action": "REJECT",
+				"actionData": {
+					"firstExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"secondExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"chairperson": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					}
+				},
+				"extraData": null,
+				"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+			},
+			{
+				"id": "61c0e803-7222-43d3-8ac7-fc8d2f85abeba",
+				"type": "comment",
+				"author": {
+					"id": "JB50247",
+					"firstName": "Jean-François",
+					"lastName": "Bourhis",
+					"role": "SECOND_EXAMINER"
+				},
+				"creationTime": "2022-08-01T06:47:55.408+0000",
+				"comment": "VALIDATE DIVISION ALLOCATION",
+				"dissenting": false,
+				"isGeneratedBySystem": false,
+				"action": "VALIDATE",
+				"actionData": {
+					"firstExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"secondExaminer": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					},
+					"chairperson": {
+						"userId": "id",
+						"firstName": "Jan",
+						"lastName": "Cremer"
+					}
+				},
+				"extraData": null,
+				"taskKey": "IntentionToGrantApprovalBySecondExaminerTask"
+			},
+			{
 				"id": "61c4e803-6112-63d3-8ac7-fc8d2f85abeb52",
 				"type": "comment",
 				"author": {
