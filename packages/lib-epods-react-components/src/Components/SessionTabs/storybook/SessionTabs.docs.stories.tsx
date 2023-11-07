@@ -210,7 +210,6 @@ export const PlaygroundLite = (args: any) => {
 					const tabsCopy = JSON.parse(JSON.stringify(tabs));
 					tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
 					setTabs(tabsCopy);
-					setSelectedTab(selectedTabIndex);
 				}
 				break;
 			case 'rename':
