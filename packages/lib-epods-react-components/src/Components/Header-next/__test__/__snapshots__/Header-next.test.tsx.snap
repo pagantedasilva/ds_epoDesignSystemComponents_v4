@@ -72,7 +72,7 @@ exports[`Header-next component is rendered 1`] = `
       role="search"
     >
       <div
-        class="w-22-24 mr-m epo_cw epo_ae epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_ay epo_b0 epo_az epo_ah epo_d3 epo_d4 epo_d5 epo_br epo_bs epo_bp epo_bq epo_d6 epo_d7 epo_d8 epo_d9 epo_cd epo_cc epo_cb epo_ai epo_da epo_db epo_dc epo_c8 epo_dd epo_an epo_de epo_df epo_dg epo_dh epo_ak"
+        class="w-22-24 mr-m epo_cw epo_ae epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_ay epo_b0 epo_az epo_ah epo_d3 epo_d4 epo_d5 epo_br epo_bs epo_bp epo_bq epo_d6 epo_d7 epo_d8 epo_d9 epo_cd epo_cc epo_cb epo_ai epo_da epo_db epo_cu epo_c8 epo_dc epo_an epo_dd epo_de epo_df epo_dg epo_ak epo_dh"
         data-baseweb="input"
         data-epo="epo-input-30x"
         part="epo-input-30x"
@@ -95,7 +95,7 @@ exports[`Header-next component is rendered 1`] = `
             aria-label="search text"
             aria-required="false"
             autocomplete="off"
-            class="epo_cw epo_do epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_b1 epo_cy epo_dd epo_c8 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_dc epo_d6 epo_d7 epo_d8 epo_d9 epo_ci epo_e8 epo_e9 epo_ea"
+            class="epo_cw epo_do epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_b1 epo_cy epo_dc epo_c8 epo_e3 epo_e4 epo_e5 epo_e6 epo_dm epo_e7 epo_d6 epo_d7 epo_d8 epo_d9 epo_ci epo_e8 epo_e9 epo_ea"
             inputmode="text"
             placeholder="Search"
             tabindex="0"
