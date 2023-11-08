@@ -52,7 +52,7 @@ export const overrides = (
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				'data-epo': 'epo-dropdown-root',
-				'data-testid': 'epo-dropdown-root',
+				'data-testid': 'epo-dropdown',
 			},
 		},
 		/* BORDES AND COLORS */

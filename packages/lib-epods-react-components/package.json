@@ -47,7 +47,7 @@
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest PriorityContainer --verbose --env=jsdom --passWithNoTests --updateSnapshot",
+		"test:single": "jest Dropdown --verbose --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",

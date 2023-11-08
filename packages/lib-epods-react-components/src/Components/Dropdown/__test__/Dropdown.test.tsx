@@ -42,7 +42,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 	});
 
-	xtest('renders the list of items', async () => {
+	test('renders the list of items', async () => {
 		render(<DPComponentDefault />);
 		const azureElement = screen.getByText('Azure');
 		await fireEvent.click(azureElement);
@@ -54,7 +54,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 	});
 
-	xtest('lets the user to select a value', async () => {
+	test('lets the user to select a value', async () => {
 		render(<DPComponentDefault />);
 
 		const azureElement = screen.getByText('Azure');
@@ -65,7 +65,7 @@ describe('DropDown component', () => {
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
-	xtest('in multi select mode', async () => {
+	test('in multi select mode', async () => {
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				id="epo-dropdown-97586"
@@ -84,7 +84,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 	});
 
-	xtest('in multi select mode with tags', async () => {
+	test('in multi select mode with tags', async () => {
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				data-testid="epo-dropdown"
@@ -107,7 +107,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 	});
 
-	xtest('with status check before', async () => {
+	test('with status check before', async () => {
 		const beforeOptions = {
 			default: (
 				<span style={{ paddingRight: '8px' }}>
@@ -145,7 +145,7 @@ describe('DropDown component', () => {
 		expect(screen.getAllByRole('listbox')[0]).toBeInTheDocument();
 	});
 
-	xtest('with item after', async () => {
+	test('with item after', async () => {
 		const afterOptions = (color: string) => ({
 			backgroundColor: color,
 		});
@@ -228,7 +228,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 	});
 
-	xtest('is rendered with base icons', async () => {
+	test('is rendered with base icons', async () => {
 		render(<DPComponentDefault />);
 
 		const arrowDown = screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0];
@@ -241,7 +241,7 @@ describe('DropDown component', () => {
 		expect(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-close')[0]).toBeInTheDocument();
 	});
 
-	xtest('is rendered with search base icon', async () => {
+	test('is rendered with search base icon', async () => {
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				data-testid="epo-dropdown"
