@@ -52,6 +52,7 @@ export const overrides = (
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				'data-epo': 'epo-dropdown-root',
+				'data-testid': 'epo-dropdown',
 			},
 		},
 		/* BORDES AND COLORS */
@@ -72,6 +73,7 @@ export const overrides = (
 			},
 			props: {
 				'data-epo': 'epo-dropdown-single-value',
+				'data-testid': 'epo-dropdown-single-value',
 			},
 		},
 		Input: {
@@ -197,6 +199,7 @@ export const overrides = (
 			},
 			props: {
 				'data-epo': 'epo-dropdown-icons-container',
+				'data-testid': 'epo-dropdown-icons-container',
 			},
 		},
 		/* ICON AND SEARCH ICON */
