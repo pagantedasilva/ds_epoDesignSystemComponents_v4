@@ -1539,7 +1539,7 @@ exports[`Paginator with Toolbar template is rendered 1`] = `
               class="paginator-combo-select epo_eo epo_ep epo_ds epo_e6 epo_dg epo_bt epo_di epo_dy epo_eq"
               data-baseweb="select"
               data-epo="epo-dropdown-root"
-              data-testid="epo-dropdown-root"
+              data-testid="epo-dropdown"
             >
               <div
                 class="epo_bc epo_ba epo_bb epo_bd epo_dg epo_dh epo_di epo_c2 epo_er epo_ax epo_es epo_et epo_eu epo_ev epo_ci epo_ck epo_cj epo_cl epo_ew epo_do epo_dp epo_ex epo_cz epo_cy epo_cw epo_cx epo_du epo_ey epo_ez epo_f0 epo_f1 epo_f2 epo_f3 epo_f4"

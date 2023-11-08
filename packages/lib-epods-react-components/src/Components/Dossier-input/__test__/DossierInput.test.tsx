@@ -48,7 +48,7 @@ describe('Dossier-input component', () => {
 	test('is rendered with modal closed', () => {
 		render(<DossierInputWithThemeDefault />);
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-dropdown-root')).toHaveAttribute('aria-expanded','false');
+		expect(screen.getByTestId('epo-dropdown')).toHaveAttribute('aria-expanded','false');
 	});
 
 	test('opens the modal when the expand icon is clicked', async () => {
