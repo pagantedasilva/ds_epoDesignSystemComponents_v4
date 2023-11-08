@@ -91,6 +91,7 @@ export const tagDefaultStyles = (props: IDummyProps, size: string) => {
 		height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
 		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
+		...marginSize('0', 'var(--epods--space-inset-s)', '0', '0') // Tag might be used in group of tags; to remove double horintal space between them
 	};
 };
 

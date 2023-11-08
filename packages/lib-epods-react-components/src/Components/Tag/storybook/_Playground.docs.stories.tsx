@@ -21,11 +21,19 @@ export default {
 export const PlaygroundLite = (args: TagProps) => {
 	const [showTag, setShowTag] = React.useState(true);
 	return (
-		<div className="p-m">
+		<div className="p-m b-m">
 			{showTag && (
-				<Tag {...args} size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
-					{'This is a tag'}
-				</Tag>
+				<>
+					<Tag {...args} size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
+						{'This is a tag 1'}
+					</Tag>
+					<Tag {...args} size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
+						{'This is a tag 2'}
+					</Tag>
+					<Tag {...args} size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
+						{'This is a tag 3'}
+					</Tag>
+				</>
 			)}
 		</div>
 	);
