@@ -5,6 +5,7 @@ import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
 import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
+import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_INACTIVE = 0;
@@ -302,10 +303,10 @@ class SessionTabs extends Component<any, any> {
 		const ulRef = this.ulRef.current;
 		const newRef = this.newRef.current;
 		const navRef = this.navRef.current;
-		if (ulRef && wrapRef) {
+		if (wrapRef && ulRef && navRef) {
 			const wrapRect = wrapRef.getBoundingClientRect();
 			const navNodeWidth = navRef.getBoundingClientRect().width;
-			const newNodeWidth = newRef.getBoundingClientRect().width;
+			const newNodeWidth = newRef ? newRef.getBoundingClientRect().width : 0;
 			const tabNodes = ulRef.childNodes;
 			// find the first tab with "invisible" border
 			const tabIndex = Array.from(tabNodes).findIndex((tabNode: any) => {
@@ -367,6 +368,7 @@ const SessionTabsRender = props => {
 		activateTab,
 		createTab,
 		allowCreate,
+		customCreate,
 		allowEdit,
 		allowDnd,
 		getShortcutCombination,
@@ -394,6 +396,8 @@ const SessionTabsRender = props => {
 		minWidth,
 		phantom,
 		size,
+		contextMenuOnlyOnActive,
+		truncateText,
 	} = props;
 
 	const [css] = useStyletron();
@@ -479,7 +483,7 @@ const SessionTabsRender = props => {
 	}, [width]);
 
 	return (
-		<div ref={ref}>
+		<div ref={ref} data-epo={`epo-tabs-session-${meta.version}`}>
 			<span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
 			<div
 				className={css({
@@ -489,6 +493,7 @@ const SessionTabsRender = props => {
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
 				})}
 				ref={rootRef}
+				data-epo={`epo-tabs-session-root-${meta.version}`}
 			>
 				<div
 					className={css({
@@ -499,6 +504,7 @@ const SessionTabsRender = props => {
 						gap: '8px',
 					})}
 					ref={wrapRef}
+					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
 					<div
 						className={css({
@@ -557,6 +563,8 @@ const SessionTabsRender = props => {
 							setActiveDndId={setActiveDndId}
 							phantom={phantom}
 							size={size}
+							contextMenuOnlyOnActive={contextMenuOnlyOnActive}
+							truncateText={truncateText}
 						/>
 					</div>
 
@@ -580,7 +588,7 @@ const SessionTabsRender = props => {
 					</div>
 				</div>
 
-				{allowCreate && (
+				{(allowCreate || customCreate) && (
 					<div
 						className={css({
 							flex: '0 0 auto',
@@ -589,13 +597,16 @@ const SessionTabsRender = props => {
 							backgroundColor: 'var(--epods--color-bg)',
 						})}
 						ref={newRef}
+						data-epo={`epo-tabs-session-new-tab-${meta.version}`}
 					>
-						<NewTab
-							createTab={createTab}
-							getShortcutCombination={getShortcutCombination}
-							allowCreate={allowCreate}
-							changeDefaultSessionTemplate={changeDefaultSessionTemplate}
-						/>
+						{customCreate || (
+							<NewTab
+								createTab={createTab}
+								getShortcutCombination={getShortcutCombination}
+								allowCreate={allowCreate}
+								changeDefaultSessionTemplate={changeDefaultSessionTemplate}
+							/>
+						)}
 					</div>
 				)}
 			</div>

@@ -48,7 +48,7 @@ export const NewTab = (props: any) => {
 						handleCreateSession();
 					}}
 				>
-					+ New session
+					+ New tab
 				</span>
 			</Link>
 		</div>

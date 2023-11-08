@@ -64,6 +64,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	name?: string;
 	/**
+	 * Set the phantom input kind
+	 */
+	phantom?: boolean;
+	/**
 	 * Calls an onBlur event
 	 */
 	onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;

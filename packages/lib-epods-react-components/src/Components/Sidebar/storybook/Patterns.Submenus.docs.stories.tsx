@@ -139,7 +139,7 @@ export const Submenus = () => {
 					height: '100%',
 				})}
 			>
-				<Sidebar>
+				<Sidebar asOverlay defaultIsCollapsed>
 					<SidebarGroup aria-label="Primary">
 						<SidebarMenuItem
 							icon="account_balance"

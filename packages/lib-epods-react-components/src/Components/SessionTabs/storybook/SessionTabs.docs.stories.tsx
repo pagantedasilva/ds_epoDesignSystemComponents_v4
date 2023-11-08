@@ -33,7 +33,7 @@ export default {
 			description:
 				"This method is called when user activates a different tab. It should update the 'activeItemId'.",
 		},
-		swapSession: {
+		swapTabs: {
 			description:
 				"This method is called when user changes the tabs order. It should update 'items' property with the new order.",
 		},
@@ -58,6 +58,8 @@ export default {
 			},
 		},
 		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
+		contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
+		truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
 	},
 	args: {
 		activeItemId: '1',
@@ -92,6 +94,8 @@ export default {
 		],
 		phantomTabs: false,
 		size: 'default',
+		contextMenuOnlyOnActive: false,
+		truncateText: false,
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -256,6 +260,8 @@ export const PlaygroundLite = (args: any) => {
 				onDropdownAction={handleAction}
 				phantom={args.phantomTabs}
 				size={args.size}
+				contextMenuOnlyOnActive={args.contextMenuOnlyOnActive}
+				truncateText={args.truncateText}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>

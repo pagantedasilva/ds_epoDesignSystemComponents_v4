@@ -117,6 +117,8 @@ describe('SessionTabs component', () => {
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
+					phantom={true}
+					size={'default'}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
@@ -173,7 +175,7 @@ describe('SessionTabs component', () => {
 		render(<SessionTabsComponent />);
 		const tabsBefore = screen.queryAllByTestId('session-tabs-tab');
 		expect(tabsBefore.length).toBe(3);
-		fireEvent.click(screen.getByText('+ New session'));
+		fireEvent.click(screen.getByText('+ New tab'));
 		const tabsAfter = screen.queryAllByTestId('session-tabs-tab');
 		expect(tabsAfter.length).toBe(4);
 	});
@@ -185,6 +187,7 @@ describe('SessionTabs component', () => {
 		expect(tabsBefore.length).toBe(3);
 		userEvent.tab({ shift: false }); // Tab 1
 		userEvent.tab({ shift: false }); // Tab 2
+		userEvent.tab({ shift: false }); // Tab 3
 		userEvent.tab({ shift: false });
 		expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
 		keyboard('{Enter}');

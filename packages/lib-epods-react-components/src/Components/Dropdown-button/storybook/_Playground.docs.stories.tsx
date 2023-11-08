@@ -8,18 +8,18 @@ import { IDummyProps } from '../types';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Basics/DropdownButton',
 	component: DropdownButton,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -27,6 +27,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const {
 		icon,
 		disabled,
+		isPopoverOpen,
 		theme,
 		multiselect,
 		styleListContainer,
@@ -95,12 +96,10 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		iconItems,
 		someIconItems,
 		groupedItems,
-		nestedItems
-	}
+		nestedItems,
+	};
 
-	const [items, setItems] = React.useState(
-		multiselect ? checkboxItems : _items[exampleItems || 'basicItems']
-	);
+	const [items, setItems] = React.useState(multiselect ? checkboxItems : _items[exampleItems || 'basicItems']);
 
 	const handleSelect = (data: any) => {
 		const { item } = data;
@@ -123,10 +122,9 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 
 	return (
 		<div style={{ height: '420px', padding: '10px' }} className="resizable" ref={myRef}>
-
 			<DropdownButton
 				/* {...args} */
-				popoverListOverrides={{List: {props: {'data-testid': "test id list"}}}}
+				popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
 				showArrow={showArrow}
 				icon={icon}
 				size={size}
@@ -134,6 +132,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				popoverPlacement={popoverPlacement}
 				ignoreBoundary={ignoreBoundary}
 				disabled={disabled}
+				isPopoverOpen={isPopoverOpen}
 				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}

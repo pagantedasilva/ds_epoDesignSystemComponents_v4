@@ -73,6 +73,8 @@ const _TabMenu = props => {
 		popoverRef,
 		phantom,
 		size,
+		contextMenuOnlyOnActive,
+		truncateText,
 	} = props;
 
 	return (
@@ -125,6 +127,8 @@ const _TabMenu = props => {
 									allowDnd={allowDnd}
 									popoverRef={popoverRef}
 									size={size}
+									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
+									truncateText={truncateText}
 								/>
 							);
 						})}
@@ -148,6 +152,8 @@ const TabMenuRenderer = ({
 	allowDnd,
 	popoverRef,
 	size,
+	contextMenuOnlyOnActive,
+	truncateText,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -202,6 +208,11 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
+				tabRef.current?.scrollIntoView({
+					behavior: 'smooth',
+					block: 'center',
+					inline: 'center',
+				});
 			}
 		}
 		e.preventDefault();
@@ -229,7 +240,9 @@ const TabMenuRenderer = ({
 		<>
 			<li
 				onContextMenu={
-					isDisabled || !(contextMenuOptions?.length ?? dropdownOptions?.length) ? undefined : onContextMenu
+					!(contextMenuOptions?.length ?? dropdownOptions?.length) || (contextMenuOnlyOnActive && !isActive)
+						? undefined
+						: onContextMenu
 				}
 				key={item.id}
 				className={css({
@@ -250,7 +263,7 @@ const TabMenuRenderer = ({
 				{...attributes}
 				{...listeners}
 				data-testid={`${testId}-list-item`}
-				tabIndex={isDisabled ? -1 : 0}
+				tabIndex={0}
 				onKeyPress={e => {
 					if (e.key === 'Enter' && !item.disabled) {
 						if (isActive) {
@@ -287,6 +300,8 @@ const TabMenuRenderer = ({
 					inputRef={inputRef}
 					labelRef={labelRef}
 					tabRef={tabRef}
+					truncateText={truncateText}
+					size={size}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>

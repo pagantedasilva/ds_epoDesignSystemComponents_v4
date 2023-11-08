@@ -8,7 +8,7 @@ export const argTypes = {
     },
     defaultIsCollapsed: {
         description: 'Sets the default state (opened/collapsed) for the sidebar',
-        table: { category: 'Theme and layout' }, defaultValue: false
+        table: { category: 'Theme and layout' }, defaultValue: true
     },
     collapseButtonPlacement: {
         description: 'Defines the placement of the collapse/expand button on the sidebar',
