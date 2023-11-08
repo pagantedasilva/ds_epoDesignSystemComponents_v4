@@ -11,7 +11,7 @@ const DemoApp = () => {
 	});
 
     return (
-    <>
+    <div style={{height: '600px'}}>
         <Button
             aria-label='anchor top'
             className='m-s'
@@ -21,7 +21,7 @@ const DemoApp = () => {
         >
             Open Shortcuts List
         </Button>
-    </>)
+    </div>)
 }
 
 export default DemoApp;

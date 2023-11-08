@@ -14,7 +14,7 @@ function ShortcutsListDrawer(
         isOpen,
         onCloseShorcuts,
         viewMode,
-        showBackdrop = true,
+        showBackdrop = false,
         zIndex = 1,
         offset = '0',
         enableSearch = false,
@@ -37,7 +37,7 @@ function ShortcutsListDrawer(
         top: '0',
         right: '0',
         width: showBackdrop ? '100vw' : '500px',
-        height: '100vh',
+        height: '100%',
     }}/* 
     onClick={(e) => {
         e.preventDefault()
@@ -60,12 +60,13 @@ function ShortcutsListDrawer(
         <div style={{
             position: 'absolute', top: '0', right: '0', width: '500px',
             height: '100%',
-            boxShadow: 'var(--epods--box-shadow-fifth-left)',
+            boxShadow: '-8px 0px 16px rgba(69, 90, 100, 0.15)',
             background: 'var(--epods--color-bg)',
             padding: 'var(--epods--space-inset-m)',
             paddingTop: offset || 'var(--epods--space-inset-xl)',
         }}
-            ref={refOnClickOutside}>
+            ref={refOnClickOutside}
+            >
             <div style={{ display: 'flex', flexDirection: 'row', height: '100%' }}>
                 <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
                     <ShortcutsListView

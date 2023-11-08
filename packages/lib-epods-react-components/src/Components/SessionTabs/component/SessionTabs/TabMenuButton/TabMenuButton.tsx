@@ -69,12 +69,11 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		>
 			<div
 				className={css({
-					fontFamily: 'var(--epods--font-base-bold)',
+					fontFamily: 'var(--epods--font-base-semibold)',
 					fontSize: size === 'default' ? 'var(--epods--font-size-c5)' : 'var(--epods--font-size-c6)',
 					lineHeight: 'var(--epods--line-height-c6)',
 					width: 'inherit',
 					cursor: 'inherit',
-					color: isActive ? theme.colors.primary : undefined,
 					div: {
 						paddingRight: 0,
 					},
@@ -108,7 +107,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						ref={labelRef}
 						className={css({
 							display: 'block',
-							padding: `0 ${theme.sizing.scale200}`,
 							userSelect: 'none',
 							overflow: 'hidden',
 							textOverflow: truncateText ? 'ellipsis' : undefined,
@@ -126,7 +124,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				<span style={{ width: '14px', display: 'block' }} />
 			) : (
 				<div
-					className={css({ display: isActive && !isTabEditing ? 'flex' : 'none', marginLeft: '6px' })}
+					className={css({ display: isActive && !isTabEditing ? 'flex' : 'none', marginLeft: '4px' })}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
@@ -153,7 +151,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							aspectRatio: '1 / 1 !important',
 							minWidth: 'unset !important',
 							overflow: 'hidden',
-							width: '16px !important',
+							width: '18px !important',
 							':focus': focusRingInset,
 						})}
 					/>

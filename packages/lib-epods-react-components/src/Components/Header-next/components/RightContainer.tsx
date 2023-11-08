@@ -69,14 +69,14 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 	const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const settingsButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
-	const KeyboardShortcuts = () => {
-        const { trigger } = useKeyboardShortcut({
-            id: 'TOGGLE_SHORTCUTS_DRAWER',
-        });    
+	const KeyboardShortcuts = (props: any) => {
+		const { trigger } = useKeyboardShortcut({
+			id: 'TOGGLE_SHORTCUTS_DRAWER',
+		});
 
-        const handleKeyboardShortcutsClick = () => {
-            trigger && trigger();
-        };
+		const handleKeyboardShortcutsClick = () => {
+			trigger && trigger();
+		};
 
 		useKeyboardShortcut({
 			id: 'HEADER_HELP',
@@ -118,7 +118,12 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 
 	const handleGlobalNavigationClick = () => {
 		setActiveKey('globalNavigation');
-		setActiveKeyDrawer(state => ({ ...state, globalNavigation: true }));
+		setActiveKeyDrawer(state => ({ ...state, globalNavigation: !state.globalNavigation }));
+	};
+
+	const handleShortcutsClick = () => {
+		setActiveKey('keyboardShortcuts');
+		setActiveKeyDrawer(state => ({ ...state, keyboardShortcuts: !state.keyboardShortcuts }));
 	};
 
 	const switchTheme = (event: any) => {
@@ -205,7 +210,13 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 					}}
 				/>
 			)}
-			{keyboardShortcut && <KeyboardShortcuts />}
+			{keyboardShortcut &&
+				<div  className="h-100" onClick={() => {
+					handleShortcutsClick()
+				}}>
+					<KeyboardShortcuts /> {/* TODO: ERROR it appears twice */}
+				</div>
+			}
 			{settings && (
 				<TooltipButton
 					icon="settings"

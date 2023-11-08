@@ -48,6 +48,7 @@ const DrawerContainer = (props: {
 			offset="55px"
 			noLateralMargins
 			zIndex={1}
+			animate={false}
 			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>

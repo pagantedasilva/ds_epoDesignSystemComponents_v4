@@ -62,7 +62,6 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 					: isDisabled
 					? 'var(--epods--color-text-tab-disabled) !important'
 					: 'var(--epods--color-text-secondary)',
-				fontWeight: '600',
 				cursor: cursor,
 				display: 'flex',
 				alignItems: 'center',
