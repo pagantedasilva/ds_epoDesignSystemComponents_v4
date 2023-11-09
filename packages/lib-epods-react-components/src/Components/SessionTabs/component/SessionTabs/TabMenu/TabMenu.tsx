@@ -8,7 +8,7 @@ import {
 	TouchSensor,
 	useSensor,
 	useSensors,
-	closestCorners,
+	pointerWithin,
 } from '@dnd-kit/core';
 import {
 	SortableContext,
@@ -98,7 +98,7 @@ const _TabMenu = props => {
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
 			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
-			collisionDetection={closestCorners}
+			collisionDetection={pointerWithin}
 		>
 			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
 				<div
@@ -109,7 +109,6 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							position: 'relative',
 							display: 'inline-block',
 							listStyleType: 'none',
 							listStylePosition: 'outside',
