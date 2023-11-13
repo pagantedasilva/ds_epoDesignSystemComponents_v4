@@ -24,6 +24,7 @@ export interface TabMenuButtonProps {
 	tabRef: any;
 	truncateText: boolean;
 	size: string;
+	showOptions?: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -49,6 +50,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	tabRef,
 	truncateText,
 	size,
+	showOptions = true,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -124,7 +126,10 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 				<span style={{ width: '14px', display: 'block' }} />
 			) : (
 				<div
-					className={css({ display: isActive && !isTabEditing ? 'flex' : 'none', marginLeft: '4px' })}
+					className={css({
+						display: isActive && !isTabEditing && showOptions ? 'flex' : 'none',
+						marginLeft: '4px',
+					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton

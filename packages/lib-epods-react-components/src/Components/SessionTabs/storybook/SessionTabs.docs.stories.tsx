@@ -60,6 +60,9 @@ export default {
 		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
 		contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
 		truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
+		showOptions: {
+			description: 'Set the display property of the handle dropdown button.',
+		},
 	},
 	args: {
 		activeItemId: '1',
@@ -96,6 +99,7 @@ export default {
 		size: 'default',
 		contextMenuOnlyOnActive: false,
 		truncateText: false,
+		showOptions: true,
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -263,6 +267,7 @@ export const PlaygroundLite = (args: any) => {
 				size={args.size}
 				contextMenuOnlyOnActive={args.contextMenuOnlyOnActive}
 				truncateText={args.truncateText}
+				showOptions={args.showOptions}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>

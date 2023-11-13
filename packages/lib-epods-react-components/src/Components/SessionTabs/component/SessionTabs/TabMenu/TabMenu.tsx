@@ -88,6 +88,7 @@ const _TabMenu = props => {
 		size,
 		contextMenuOnlyOnActive,
 		truncateText,
+		showOptions,
 	} = props;
 
 	return (
@@ -143,6 +144,7 @@ const _TabMenu = props => {
 									size={size}
 									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 									truncateText={truncateText}
+									showOptions={showOptions}
 								/>
 							);
 						})}
@@ -168,6 +170,7 @@ const TabMenuRenderer = ({
 	size,
 	contextMenuOnlyOnActive,
 	truncateText,
+	showOptions,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -316,6 +319,7 @@ const TabMenuRenderer = ({
 					tabRef={tabRef}
 					truncateText={truncateText}
 					size={size}
+					showOptions={showOptions}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>
