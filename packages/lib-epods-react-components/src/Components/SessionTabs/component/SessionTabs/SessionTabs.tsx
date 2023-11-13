@@ -25,6 +25,7 @@ class SessionTabs extends Component<any, any> {
 	newRef: React.RefObject<any>;
 	navRef: React.RefObject<any>;
 	intervalObj: any;
+	showOptions?: boolean;
 
 	/**
 	 * Creates an instance of SessionTabs.
@@ -48,6 +49,7 @@ class SessionTabs extends Component<any, any> {
 			tabAlignRightMenuIndex: null,
 			clientWidth: 0,
 			isReordering: false,
+			showOptions: true,
 		};
 	}
 
@@ -358,6 +360,7 @@ class SessionTabs extends Component<any, any> {
 				onNavigationStop={this.onNavigationStop}
 				windowResizeHandler={this.windowResizeHandler}
 				minWidth={minWidth}
+				showOptions={this.showOptions}
 				{...this.props}
 			/>
 		);
@@ -401,6 +404,7 @@ const SessionTabsRender = props => {
 		size,
 		contextMenuOnlyOnActive,
 		truncateText,
+		showOptions,
 	} = props;
 
 	const [css] = useStyletron();
@@ -565,6 +569,7 @@ const SessionTabsRender = props => {
 							size={size}
 							contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 							truncateText={truncateText}
+							showOptions={showOptions}
 						/>
 					</div>
 
