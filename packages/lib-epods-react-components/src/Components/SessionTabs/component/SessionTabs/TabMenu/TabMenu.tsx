@@ -227,11 +227,7 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
-				tabRef.current?.scrollIntoView({
-					behavior: 'smooth',
-					block: 'center',
-					inline: 'center',
-				});
+				makeTabVisible();
 			}
 		}
 		e.preventDefault();
@@ -242,6 +238,14 @@ const TabMenuRenderer = ({
 			return activateTab(item.id, item.index);
 		}
 		return null;
+	};
+
+	const makeTabVisible = () => {
+		tabRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+			inline: 'center',
+		});
 	};
 
 	const componentHeight = useMemo(() => {

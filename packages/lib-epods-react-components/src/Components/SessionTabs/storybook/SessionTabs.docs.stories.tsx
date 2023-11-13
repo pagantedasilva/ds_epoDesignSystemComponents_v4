@@ -201,7 +201,7 @@ export const PlaygroundLite = (args: any) => {
 				const selectedTabIndex = tabs.findIndex(tab => tab.id === tabId);
 				if (selectedTab) {
 					const newTab = {
-						id: tabs.length.toString(),
+						id: (tabs.length + 1).toString(),
 						name: selectedTab.name,
 						editName: (newName: any) => {},
 						disabled: false,
@@ -228,7 +228,7 @@ export const PlaygroundLite = (args: any) => {
 	const handleCreateTab = e => {
 		const id = (tabs.length + 1).toString();
 		const newTab = {
-			id: tabs.length.toString(),
+			id: id,
 			name: `Test tab ${id}`,
 			editName: newName => {
 				handleNameChange(newName, id);
@@ -237,6 +237,7 @@ export const PlaygroundLite = (args: any) => {
 		};
 		const newTabs = tabs.concat([newTab]);
 		setTabs(newTabs);
+		setSelectedTab(id);
 	};
 
 	const handleNameChange = (newName, id) => {
