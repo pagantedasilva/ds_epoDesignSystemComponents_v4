@@ -174,6 +174,7 @@ const TabMenuRenderer = ({
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
 	const [tabName, setTabName] = useState(item.name);
+	const [callToClose, setCallToClose] = useState(false);
 
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
@@ -182,7 +183,9 @@ const TabMenuRenderer = ({
 
 	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
 
-	function onShow() {}
+	function onShow() {
+		setCallToClose(!callToClose);
+	}
 	function onHide() {}
 
 	// TODO: Unify styles with styletron
@@ -319,6 +322,7 @@ const TabMenuRenderer = ({
 					truncateText={truncateText}
 					size={size}
 					showOptions={showOptions}
+					callToClose={callToClose}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>
