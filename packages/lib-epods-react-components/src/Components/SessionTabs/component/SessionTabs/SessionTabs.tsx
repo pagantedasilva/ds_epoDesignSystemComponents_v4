@@ -436,46 +436,56 @@ const SessionTabsRender = props => {
 		if (state[type] !== NAVIGATION_HIDDEN) {
 			const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + 'disabled' : '';
 			retval = (
-				<TButton
-					theme="tertiary-phantom"
-					iconBefore={`keyboard_arrow_${direction}`}
+				<div
 					className={css({
-						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
-						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
-						padding: '0 !important',
-						':hover':
-							state[type] === NAVIGATION_INACTIVE
-								? {
-										backgroundImage: 'inherit',
-										color: '#ccc',
-										cursor: 'default',
-								  }
-								: {},
+						flex: '0 0 auto',
+						display: 'flex',
+						alignItems: 'center',
+						pointerEvents: 'all',
 					})}
-					overrides={{
-						BaseButton: {
-							style: {
-								':focus': focusRingInset,
+					ref={navRef}
+				>
+					<TButton
+						theme="tertiary-phantom"
+						iconBefore={`keyboard_arrow_${direction}`}
+						className={css({
+							color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
+							textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
+							padding: '0 !important',
+							':hover':
+								state[type] === NAVIGATION_INACTIVE
+									? {
+											backgroundImage: 'inherit',
+											color: '#ccc',
+											cursor: 'default',
+									  }
+									: {},
+						})}
+						overrides={{
+							BaseButton: {
+								style: {
+									':focus': focusRingInset,
+								},
 							},
-						},
-					}}
-					size={size}
-					tooltip={{
-						content: title,
-						placement: 'bottomLeft',
-					}}
-					aria-label={title}
-					// TODO: Fix buttons
-					onKeyDown={e => {
-						(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
-					}}
-					onKeyUp={e => {
-						(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
-					}}
-					onMouseDown={startHandler}
-					onMouseUp={stopHandler}
-					data-dir={direction}
-				/>
+						}}
+						size={size}
+						tooltip={{
+							content: title,
+							placement: 'bottomLeft',
+						}}
+						aria-label={title}
+						// TODO: Fix buttons
+						onKeyDown={e => {
+							(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
+						}}
+						onKeyUp={e => {
+							(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
+						}}
+						onMouseDown={startHandler}
+						onMouseUp={stopHandler}
+						data-dir={direction}
+					/>
+				</div>
 			);
 		}
 		return retval;
@@ -512,17 +522,8 @@ const SessionTabsRender = props => {
 					ref={wrapRef}
 					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
-					<div
-						className={css({
-							flex: '0 0 auto',
-							display: 'flex',
-							alignItems: 'center',
-							pointerEvents: 'all',
-						})}
-					>
-						{/* Left navigation button */
-						sessionsLeftNav()}
-					</div>
+					{/* Left navigation button */
+					sessionsLeftNav()}
 
 					<div
 						id="sessionsWrap"
@@ -568,18 +569,8 @@ const SessionTabsRender = props => {
 						/>
 					</div>
 
-					<div
-						className={css({
-							flex: '0 0 auto',
-							display: 'flex',
-							alignItems: 'center',
-							pointerEvents: 'all',
-						})}
-						ref={navRef}
-					>
-						{/* Right navigation button */
-						sessionsRightNav()}
-					</div>
+					{/* Right navigation button */
+					sessionsRightNav()}
 				</div>
 
 				{(allowCreate || customCreate) && (
