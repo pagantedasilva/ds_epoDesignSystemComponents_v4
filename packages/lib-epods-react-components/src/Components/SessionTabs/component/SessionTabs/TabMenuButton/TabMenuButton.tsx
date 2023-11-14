@@ -25,6 +25,7 @@ export interface TabMenuButtonProps {
 	truncateText: boolean;
 	size: string;
 	showOptions?: boolean;
+	callToClose: any;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -51,6 +52,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	truncateText,
 	size,
 	showOptions = true,
+	callToClose,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -159,6 +161,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							width: '18px !important',
 							':focus': focusRingInset,
 						})}
+						callToClose={callToClose}
 					/>
 				</div>
 			)}

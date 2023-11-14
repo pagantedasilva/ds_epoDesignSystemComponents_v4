@@ -8,7 +8,7 @@ import {
 	TouchSensor,
 	useSensor,
 	useSensors,
-	closestCorners,
+	pointerWithin,
 } from '@dnd-kit/core';
 import {
 	SortableContext,
@@ -98,7 +98,7 @@ const _TabMenu = props => {
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
 			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
-			collisionDetection={closestCorners}
+			collisionDetection={pointerWithin}
 		>
 			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
 				<div
@@ -109,7 +109,6 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							position: 'relative',
 							display: 'inline-block',
 							listStyleType: 'none',
 							listStylePosition: 'outside',
@@ -175,6 +174,7 @@ const TabMenuRenderer = ({
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
 	const [tabName, setTabName] = useState(item.name);
+	const [callToClose, setCallToClose] = useState(false);
 
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
@@ -183,7 +183,9 @@ const TabMenuRenderer = ({
 
 	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
 
-	function onShow() {}
+	function onShow() {
+		setCallToClose(!callToClose);
+	}
 	function onHide() {}
 
 	// TODO: Unify styles with styletron
@@ -225,11 +227,7 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
-				tabRef.current?.scrollIntoView({
-					behavior: 'smooth',
-					block: 'center',
-					inline: 'center',
-				});
+				makeTabVisible();
 			}
 		}
 		e.preventDefault();
@@ -240,6 +238,14 @@ const TabMenuRenderer = ({
 			return activateTab(item.id, item.index);
 		}
 		return null;
+	};
+
+	const makeTabVisible = () => {
+		tabRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+			inline: 'center',
+		});
 	};
 
 	const componentHeight = useMemo(() => {
@@ -320,6 +326,7 @@ const TabMenuRenderer = ({
 					truncateText={truncateText}
 					size={size}
 					showOptions={showOptions}
+					callToClose={callToClose}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>

@@ -198,16 +198,18 @@ export const PlaygroundLite = (args: any) => {
 		switch (action.item.actionId) {
 			case 'clone':
 				const selectedTab = tabs.find(tab => tab.id === tabId);
+				const selectedTabIndex = tabs.findIndex(tab => tab.id === tabId);
 				if (selectedTab) {
-					const newCloneTabs = tabs.concat([
-						{
-							id: tabs.length.toString(),
-							name: selectedTab.name,
-							editName: (newName: any) => {},
-							disabled: false,
-						},
-					]);
-					setTabs(newCloneTabs);
+					const newTab = {
+						id: (tabs.length + 1).toString(),
+						name: selectedTab.name,
+						editName: (newName: any) => {},
+						disabled: false,
+					};
+
+					const tabsCopy = JSON.parse(JSON.stringify(tabs));
+					tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
+					setTabs(tabsCopy);
 				}
 				break;
 			case 'rename':
@@ -226,7 +228,7 @@ export const PlaygroundLite = (args: any) => {
 	const handleCreateTab = e => {
 		const id = (tabs.length + 1).toString();
 		const newTab = {
-			id: tabs.length.toString(),
+			id: id,
 			name: `Test tab ${id}`,
 			editName: newName => {
 				handleNameChange(newName, id);
@@ -235,6 +237,7 @@ export const PlaygroundLite = (args: any) => {
 		};
 		const newTabs = tabs.concat([newTab]);
 		setTabs(newTabs);
+		setSelectedTab(id);
 	};
 
 	const handleNameChange = (newName, id) => {
