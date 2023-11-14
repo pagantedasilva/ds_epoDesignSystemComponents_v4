@@ -143,7 +143,7 @@ export const InputColorStyle = ($theme: any, props: IDummyProps) => {
 export const IconBeforeInputStyles = ($theme: any) => {
 	return {
 		paddingLeft: '0',
-		paddingRight: $theme.input.inputPaddingRightIconBefore,
+		paddingRight: 'var(--epods--space-inset-xs2)', //$theme.input.inputPaddingRightIconBefore,
 		alignItems: 'center',
 		display: 'flex',
 	};
@@ -151,7 +151,8 @@ export const IconBeforeInputStyles = ($theme: any) => {
 
 export const IconAfterInputStyles = ($theme: any) => {
 	return {
-		paddingRight: $theme.input.inputPaddingRightIconAfter,
+		paddingLeft: 'var(--epods--space-inset-xs) !important',
+		paddingRight: 'var(--epods--space-inset-s)', //$theme.input.inputPaddingRightIconAfter,
 		alignItems: 'center',
 		display: 'flex',
 	};
