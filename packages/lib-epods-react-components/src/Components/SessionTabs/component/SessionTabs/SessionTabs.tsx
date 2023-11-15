@@ -13,14 +13,15 @@ const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
 
 class TabsNext extends Component<any, any> {
-	maxSessionWrapWidth = 800;
 	scrollIncrement = 100;
+	//
 	scrollContainerRef: React.RefObject<any>;
 	rootRef: React.RefObject<any>;
 	wrapRef: React.RefObject<any>;
 	ulRef: React.RefObject<any>;
 	newRef: React.RefObject<any>;
 	navRef: React.RefObject<any>;
+	//
 	intervalObj: any;
 	showOptions?: boolean;
 
@@ -33,12 +34,14 @@ class TabsNext extends Component<any, any> {
 	constructor(props) {
 		super(props);
 		this.scrollIncrement = 100;
+		//
 		this.scrollContainerRef = React.createRef();
 		this.rootRef = React.createRef();
 		this.wrapRef = React.createRef();
 		this.ulRef = React.createRef();
 		this.newRef = React.createRef();
 		this.navRef = React.createRef();
+		//
 		this.state = {
 			leftNav: NAVIGATION_HIDDEN,
 			rightNav: NAVIGATION_HIDDEN,
@@ -323,20 +326,6 @@ class TabsNext extends Component<any, any> {
 		}
 	};
 
-	//TODO: check if needed
-	/**
-	 * Updates reordering status
-	 * @param {boolean} isReordering - defines if user is reordering tabs
-	 * @param {Function|undefined} callback - post update callback
-	 */
-	setReordering = (isReordering, callback) => {
-		this.setState({ isReordering }, () => {
-			if (callback) {
-				callback();
-			}
-		});
-	};
-
 	render() {
 		const isScrollable = this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
 		const { clientWidth } = this.state;
@@ -351,7 +340,6 @@ class TabsNext extends Component<any, any> {
 				onTabRenamed={this.onTabRenamed}
 				ulRef={this.ulRef}
 				makeTabVisible={this.makeTabVisible}
-				setReordering={this.setReordering}
 				navRef={this.navRef}
 				newRef={this.newRef}
 				onNavigationStart={this.onNavigationStart}
