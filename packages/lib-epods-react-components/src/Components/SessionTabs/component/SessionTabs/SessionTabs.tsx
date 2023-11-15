@@ -1,13 +1,10 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../../../../Components';
-import { Button } from '../../../Button';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
-import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
 import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
@@ -15,7 +12,7 @@ const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
 
-class SessionTabs extends Component<any, any> {
+class TabsNext extends Component<any, any> {
 	maxSessionWrapWidth = 800;
 	scrollIncrement = 100;
 	scrollContainerRef: React.RefObject<any>;
@@ -28,10 +25,10 @@ class SessionTabs extends Component<any, any> {
 	showOptions?: boolean;
 
 	/**
-	 * Creates an instance of SessionTabs.
+	 * Creates an instance of TabsNext.
 	 *
 	 * @param {any} props
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	constructor(props) {
 		super(props);
@@ -54,9 +51,9 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is added to DOM.
+	 * Fired when TabsNext is added to DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentDidMount() {
 		const timeout = setTimeout(() => {
@@ -70,9 +67,9 @@ class SessionTabs extends Component<any, any> {
 	};
 
 	/**
-	 * Fired when SessionTabs is about to be removed from DOM.
+	 * Fired when TabsNext is about to be removed from DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentWillUnmount() {
 		// Double check to clear the interval counter
@@ -80,9 +77,9 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is rerendered because of fresh props.
+	 * Fired when TabsNext is rerendered because of fresh props.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	UNSAFE_componentWillUpdate(nextProps) {
 		const isNewSession = nextProps.items.length > this.props.items.length;
@@ -98,7 +95,7 @@ class SessionTabs extends Component<any, any> {
 	/**
 	 * Remeasures session bar, to decide if next/prev buttons should be hidden/displayed.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	remeasure = (newSession = false) => {
 		if (
@@ -250,7 +247,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for starting navigation of hidden sessions in session bar.
 	 *
 	 * @param {object} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStart = e => {
 		const button = e.currentTarget;
@@ -295,7 +292,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for stopping navigation of hidden sessions in session bar.
 	 *
 	 * @param {any} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStop = () => {
 		clearInterval(this.intervalObj);
@@ -345,7 +342,7 @@ class SessionTabs extends Component<any, any> {
 		const { clientWidth } = this.state;
 		const minWidth = this.clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
 		return (
-			<SessionTabsRender
+			<TabsNextRender
 				isScrollable={isScrollable}
 				state={this.state}
 				rootRef={this.rootRef}
@@ -368,7 +365,7 @@ class SessionTabs extends Component<any, any> {
 	}
 }
 
-const SessionTabsRender = props => {
+const TabsNextRender = props => {
 	const {
 		items,
 		activeItemId,
@@ -605,4 +602,4 @@ const SessionTabsRender = props => {
 	);
 };
 
-export default SessionTabs;
+export default TabsNext;
