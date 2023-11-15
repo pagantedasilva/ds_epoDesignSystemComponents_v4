@@ -77,6 +77,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				},
 				paddingLeft: theme.sizing.scale300,
 				paddingRight: theme.sizing.scale300,
+				zIndex: edit ? '1' : undefined,
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"
