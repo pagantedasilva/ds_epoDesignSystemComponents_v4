@@ -12,6 +12,8 @@ import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
+import { StatefulPopover } from '../Popover';
+import { Button } from '../Button';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
 	React.cloneElement(child, { ...prop });
@@ -181,6 +183,109 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
+export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
+	as = 'a',
+	hasTooltip = true,
+	isCollapsible = true,
+	icon,
+	isactive,
+	children,
+	size = 'default',
+	isContentPushed,
+	asOverlay,
+	hasSubitems,
+	className,
+	...rest
+}) => {
+	const [css] = useStyletron();
+	const { isCollapsed } = React.useContext(SidebarContext);
+	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
+
+	const itemRef = React.useRef<any>();
+
+	useEffect(() => {
+		// @ts-ignore
+		if (isactive == 'true') {
+			itemRef.current?.focus();
+		}
+	}, [isactive]);
+
+	const Item: React.FC = props => (
+		<Component
+			ref={itemRef}
+			icon={icon}
+			isactive={isactive}
+			size={size}
+			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
+			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
+			data-epo="epo-sidebar-item"
+			// TODO: we should be using a tooltip, but meanwhile, this
+			// provides some help for mouse users.
+			{...props} // {...(isCollapsed ? { title: children } : {})}
+			{...rest}
+			className={className}
+		>
+			{icon && typeof icon == 'string' ? (
+				<MIcon
+					icon={icon}
+					size={size === 'mini' ? 'x-small' : 'small'}
+					className={css({
+						...STYLES.ICON,
+						height:
+							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+							'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+					})}
+				/>
+			) : null}
+
+			{icon && typeof icon !== 'string' ? (
+				<div
+					className={css({
+						...STYLES.ICON,
+						height:
+							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+							'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+					})}
+				>
+					{icon}
+				</div>
+			) : null}
+
+			<div
+				// a11y-todo: ...if isCollapsed then add class "sr-only")
+				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
+					...STYLES.LABEL,
+					flexGrow: '1',
+					color: 'inherit',
+				})}`}
+			>
+				{children}
+			</div>
+
+			<StatefulPopover
+				inverted
+				ignoreBoundary
+				autoFocus={true}
+				focusLock={true}
+				content={'CUSTOM CONTENT'}
+				placement="rightTop"
+				accessibilityType={'none'}
+				triggerType={'click'}
+				/* onOpen={() => setIsOpened(true)}
+				onClose={() => setIsOpened(false)} */
+			>
+				<Button theme="minimal" iconBefore="navigate_next" />
+			</StatefulPopover>
+		</Component>
+	);
+
+	return <Item />;
+};
+
 const SidebarContext = React.createContext({
 	isCollapsed: false,
 });
@@ -274,7 +379,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		setIsContentPushed(!asOverlay);
 	}, [asOverlay]);
 
-	
 	/**
 	 * To create space for Pin button
 	 */
@@ -360,9 +464,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>
 							{renderChildrenWithProps(children, { size })}
 						</div>
-						<div className={css(STYLES.MIDDLE_GROUP)}>
-							{renderChildrenWithProps(middleGroup, { size })}
-						</div>
+						<div className={css(STYLES.MIDDLE_GROUP)}>{renderChildrenWithProps(middleGroup, { size })}</div>
 						<div className={css(STYLES.LAST_GROUP)}>
 							{renderChildrenWithProps(bottomGroup, { size })}
 							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
@@ -400,7 +502,11 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onMouseLeave={onMouseLeave}
 						data-epo="epo-sidebar-30x"
 					>
-						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size={size === 'mini' ? 'x-small' : 'small'} />
+						<MIcon
+							icon={iconType}
+							color="var(--epods--color-text-primary)"
+							size={size === 'mini' ? 'x-small' : 'small'}
+						/>
 					</OverlayButton>
 				) : (
 					<span></span>
