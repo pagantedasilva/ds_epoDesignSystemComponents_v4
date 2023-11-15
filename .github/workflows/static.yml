@@ -30,7 +30,7 @@ jobs:
     runs-on: [self-hosted]
     steps:
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v3
         with:
           node-version: ${{ env.NODE_VERSION }}
       - uses: actions/checkout@v3
