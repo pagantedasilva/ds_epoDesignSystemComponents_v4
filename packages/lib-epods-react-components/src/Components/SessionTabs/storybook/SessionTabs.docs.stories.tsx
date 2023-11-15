@@ -3,7 +3,6 @@ import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import TabsNext from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import TabsNextNEW from '../component/SessionTabs/TabsNext';
 
 const defaultTabOptions = [
 	{
