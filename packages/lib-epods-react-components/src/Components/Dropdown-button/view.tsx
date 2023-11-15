@@ -43,6 +43,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		popoverListOverrides = {},
 		popoverProps,
 		isPopoverOpen = false,
+		onOpenCallback,
 		...rest
 	} = props;
 
@@ -143,7 +144,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				showArrow={showArrow}
 				isOpen={isOpen}
 				onClick={event => {
+					const _getOpen = !isOpen;
 					setOpen(!isOpen);
+					_getOpen && onOpenCallback && onOpenCallback();
 				}}
 				onClickOutside={() => {
 					closeDropdownButton();

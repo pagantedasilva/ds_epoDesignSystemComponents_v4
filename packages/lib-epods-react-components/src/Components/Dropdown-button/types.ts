@@ -7,6 +7,7 @@ export type TItem = {
 	label: string;
 	disabled?: boolean;
 	icon?: React.ReactNode | boolean;
+	colorIcon?: string
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -163,6 +164,8 @@ export interface ISharedOwnProps {
 	 * Exposed property for setting/controlling if popover is opened
 	 */
 	isPopoverOpen?: boolean;
+
+	onOpenCallback?: () => void
 }
 
 // External libraries props shared between smart and dummy
