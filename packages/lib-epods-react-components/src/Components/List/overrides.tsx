@@ -22,7 +22,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 			<MIcon
 				icon={item.icon}
 				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
+				color={item.colorIcon ? item.colorIcon : 'var(--epods--color-text-primary)'}
 				title={item.icon}
 				className={css({
 					marginRight: 'var(--epods--space-inset-s)',
