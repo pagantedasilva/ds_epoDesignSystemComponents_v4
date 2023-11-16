@@ -86,7 +86,6 @@ export const Icons = () => {
 
 	const listItemStyle = ({ $isHighlighted, selected, ...rest }: { $isHighlighted: boolean } & any) => {
 		const listItemColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)';
-		const listItemTransparentBorder = '1px solid transparent';
 
 		return {
 			color: listItemColor,
@@ -101,7 +100,7 @@ export const Icons = () => {
 				? 'var(--epods--color-bluegrey-50)'
 				: (selected)
 					? 'var(--epods--color-bg-active)' : 'none',
-			border: listItemTransparentBorder,
+			border: 'var(--epods--list-item-transparent-border)',
 			':hover': {
 				backgroundColor: (selected) ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bluegrey-50)',
 			},
