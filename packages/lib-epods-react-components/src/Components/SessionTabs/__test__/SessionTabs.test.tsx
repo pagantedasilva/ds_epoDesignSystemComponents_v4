@@ -4,9 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import SessionTabs from '../component/SessionTabs/SessionTabs';
-import { NewTabs }  from '../component';
-import { forEach } from 'lodash';
+import TabsNext from '../component/SessionTabs/SessionTabs';
+import { NewTabs } from '../component';
 
 describe('SessionTabs component', () => {
 	/* const activateTab = jest.fn();
@@ -401,7 +400,7 @@ describe.skip('SessionTabs component with false props', () => {
 
 		return (
 			<div className="p-m" data-testid="epo-tabs">
-				<SessionTabs
+				<TabsNext
 					activateTab={setSelectedTab}
 					items={tabs}
 					createTab={handleCreateTab}

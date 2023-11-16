@@ -8,7 +8,7 @@ import {
 	TouchSensor,
 	useSensor,
 	useSensors,
-	closestCorners,
+	pointerWithin,
 } from '@dnd-kit/core';
 import {
 	SortableContext,
@@ -57,10 +57,8 @@ const _TabMenu = props => {
 		const overId = event.over?.id;
 
 		if (overId && activeId !== overId) {
-			const { items, isReordering, setReordering, swapSession } = props;
-			if (isReordering) {
-				setReordering(false);
-			}
+			const { items, swapSession } = props;
+
 			const oldIndex = items.findIndex(item => item.id === activeId);
 			const newIndex = items.findIndex(item => item.id === overId);
 
@@ -98,7 +96,7 @@ const _TabMenu = props => {
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
 			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
-			collisionDetection={closestCorners}
+			collisionDetection={pointerWithin}
 		>
 			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
 				<div
@@ -109,7 +107,6 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							position: 'relative',
 							display: 'inline-block',
 							listStyleType: 'none',
 							listStylePosition: 'outside',
@@ -129,6 +126,7 @@ const _TabMenu = props => {
 						{items?.map((item, index) => {
 							return (
 								<TabMenuRenderer
+									tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
 									key={item.id}
 									item={item}
 									isActive={item.id === activeItemId}
@@ -171,19 +169,23 @@ const TabMenuRenderer = ({
 	contextMenuOnlyOnActive,
 	truncateText,
 	showOptions,
+	tabIndex,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
 	const [tabName, setTabName] = useState(item.name);
+	const [callToClose, setCallToClose] = useState(false);
 
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
 		disabled: !allowDnd || tabEditing,
 	});
 
-	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+	const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
 
-	function onShow() {}
+	function onShow() {
+		setCallToClose(!callToClose);
+	}
 	function onHide() {}
 
 	// TODO: Unify styles with styletron
@@ -225,11 +227,7 @@ const TabMenuRenderer = ({
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
-				tabRef.current?.scrollIntoView({
-					behavior: 'smooth',
-					block: 'center',
-					inline: 'center',
-				});
+				makeTabVisible();
 			}
 		}
 		e.preventDefault();
@@ -240,6 +238,14 @@ const TabMenuRenderer = ({
 			return activateTab(item.id, item.index);
 		}
 		return null;
+	};
+
+	const makeTabVisible = () => {
+		tabRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+			inline: 'center',
+		});
 	};
 
 	const componentHeight = useMemo(() => {
@@ -292,6 +298,8 @@ const TabMenuRenderer = ({
 				}}
 			>
 				<TabMenuButton
+					tabIndex={tabIndex}
+					closeContextMenu={closeContextMenu}
 					popoverRef={popoverRef}
 					id={item.id}
 					name={tabName}
@@ -320,6 +328,7 @@ const TabMenuRenderer = ({
 					truncateText={truncateText}
 					size={size}
 					showOptions={showOptions}
+					callToClose={callToClose}
 				/>
 			</li>
 			<ContextMenu {...menuProps} closeOnClick>

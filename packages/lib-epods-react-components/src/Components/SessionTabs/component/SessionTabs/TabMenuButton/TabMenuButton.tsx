@@ -25,6 +25,9 @@ export interface TabMenuButtonProps {
 	truncateText: boolean;
 	size: string;
 	showOptions?: boolean;
+	callToClose: any;
+	tabIndex: string | number;
+	closeContextMenu?: any;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -51,6 +54,9 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	truncateText,
 	size,
 	showOptions = true,
+	callToClose,
+	tabIndex,
+	closeContextMenu,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -89,11 +95,12 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						maxLength={SESS_TITLE_MAX_LEN}
 						autoFocus={false}
 						onChange={handleNameChange}
-						clearable={false}
+						clearable={true}
 						inputRef={inputRef}
 						onBlur={handleInputBlur}
 						onKeyDown={handleInput}
 						id={`${testId}-input-${id}`}
+						clearTooltipPlacement={tabIndex === 'last' ? 'left' : 'right'}
 						overrides={{
 							ClearIcon: {
 								style: {
@@ -159,6 +166,10 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							width: '18px !important',
 							':focus': focusRingInset,
 						})}
+						callToClose={callToClose}
+						onOpenCallback={() => {
+							closeContextMenu();
+						}}
 					/>
 				</div>
 			)}

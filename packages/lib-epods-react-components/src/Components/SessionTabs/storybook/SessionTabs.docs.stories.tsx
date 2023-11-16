@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import SessionTabs from '../component/SessionTabs/SessionTabs';
+import TabsNext from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 const defaultTabOptions = [
@@ -11,12 +11,18 @@ const defaultTabOptions = [
 	},
 	{ label: 'Clone', icon: 'content_copy', actionId: 'clone' },
 	{ label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
-	{ label: 'Delete', icon: 'delete', actionId: 'delete' },
+	{
+		label: 'Delete',
+		icon: 'delete',
+		actionId: 'delete',
+		colorIcon: 'var(--epods--color-text-disabled)',
+		disabled: true,
+	},
 ];
 
 export default {
 	title: 'Navigation/TabsNext',
-	component: SessionTabs,
+	component: TabsNext,
 	argTypes: {
 		activeItemId: { description: 'Item identifier of active tab.' },
 		dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
@@ -198,16 +204,18 @@ export const PlaygroundLite = (args: any) => {
 		switch (action.item.actionId) {
 			case 'clone':
 				const selectedTab = tabs.find(tab => tab.id === tabId);
+				const selectedTabIndex = tabs.findIndex(tab => tab.id === tabId);
 				if (selectedTab) {
-					const newCloneTabs = tabs.concat([
-						{
-							id: tabs.length.toString(),
-							name: selectedTab.name,
-							editName: (newName: any) => {},
-							disabled: false,
-						},
-					]);
-					setTabs(newCloneTabs);
+					const newTab = {
+						id: (tabs.length + 1).toString(),
+						name: selectedTab.name,
+						editName: (newName: any) => {},
+						disabled: false,
+					};
+
+					const tabsCopy = JSON.parse(JSON.stringify(tabs));
+					tabsCopy.splice(selectedTabIndex + 1, 0, newTab);
+					setTabs(tabsCopy);
 				}
 				break;
 			case 'rename':
@@ -226,7 +234,7 @@ export const PlaygroundLite = (args: any) => {
 	const handleCreateTab = e => {
 		const id = (tabs.length + 1).toString();
 		const newTab = {
-			id: tabs.length.toString(),
+			id: id,
 			name: `Test tab ${id}`,
 			editName: newName => {
 				handleNameChange(newName, id);
@@ -235,6 +243,7 @@ export const PlaygroundLite = (args: any) => {
 		};
 		const newTabs = tabs.concat([newTab]);
 		setTabs(newTabs);
+		setSelectedTab(id);
 	};
 
 	const handleNameChange = (newName, id) => {
@@ -251,7 +260,7 @@ export const PlaygroundLite = (args: any) => {
 
 	return (
 		<div className="p-m">
-			<SessionTabs
+			<TabsNext
 				activateTab={setSelectedTab}
 				items={tabsWithCustomMenu}
 				createTab={handleCreateTab}

@@ -8,6 +8,7 @@ export type TItem = {
 	label?: React.ReactNode | string;
 	disabled?: boolean;
 	icon?: React.ReactNode | string | boolean;
+	colorIcon?: string;
 	checked?: boolean;
 	custom?: any; // forced to any
 	subList?: any;

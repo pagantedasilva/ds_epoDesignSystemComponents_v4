@@ -1,3 +1,3 @@
-import SessionTabs from './SessionTabs';
+import TabsNext from './SessionTabs';
 
-export default SessionTabs;
+export default TabsNext;

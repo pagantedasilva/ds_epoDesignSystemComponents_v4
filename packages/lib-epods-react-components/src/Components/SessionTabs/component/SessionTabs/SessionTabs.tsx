@@ -1,13 +1,10 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../../../../Components';
-import { Button } from '../../../Button';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
-import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
 import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
@@ -15,33 +12,36 @@ const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
 
-class SessionTabs extends Component<any, any> {
-	maxSessionWrapWidth = 800;
+class TabsNext extends Component<any, any> {
 	scrollIncrement = 100;
+	//
 	scrollContainerRef: React.RefObject<any>;
 	rootRef: React.RefObject<any>;
 	wrapRef: React.RefObject<any>;
 	ulRef: React.RefObject<any>;
 	newRef: React.RefObject<any>;
 	navRef: React.RefObject<any>;
+	//
 	intervalObj: any;
 	showOptions?: boolean;
 
 	/**
-	 * Creates an instance of SessionTabs.
+	 * Creates an instance of TabsNext.
 	 *
 	 * @param {any} props
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	constructor(props) {
 		super(props);
 		this.scrollIncrement = 100;
+		//
 		this.scrollContainerRef = React.createRef();
 		this.rootRef = React.createRef();
 		this.wrapRef = React.createRef();
 		this.ulRef = React.createRef();
 		this.newRef = React.createRef();
 		this.navRef = React.createRef();
+		//
 		this.state = {
 			leftNav: NAVIGATION_HIDDEN,
 			rightNav: NAVIGATION_HIDDEN,
@@ -54,9 +54,9 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is added to DOM.
+	 * Fired when TabsNext is added to DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentDidMount() {
 		const timeout = setTimeout(() => {
@@ -70,9 +70,9 @@ class SessionTabs extends Component<any, any> {
 	};
 
 	/**
-	 * Fired when SessionTabs is about to be removed from DOM.
+	 * Fired when TabsNext is about to be removed from DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentWillUnmount() {
 		// Double check to clear the interval counter
@@ -80,15 +80,16 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is rerendered because of fresh props.
+	 * Fired when TabsNext is rerendered because of fresh props.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	UNSAFE_componentWillUpdate(nextProps) {
+		const isNewSession = nextProps.items.length > this.props.items.length;
 		if (this.props.items.length !== nextProps.items.length) {
 			// Use setTimeout with 0 timeout, so remeasuring can take place out of original flow
 			const timeout = setTimeout(() => {
-				this.remeasure(nextProps.items.length > this.props.items.length);
+				this.remeasure(isNewSession);
 				clearTimeout(timeout);
 			}, 50);
 		}
@@ -97,7 +98,7 @@ class SessionTabs extends Component<any, any> {
 	/**
 	 * Remeasures session bar, to decide if next/prev buttons should be hidden/displayed.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	remeasure = (newSession = false) => {
 		if (
@@ -249,7 +250,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for starting navigation of hidden sessions in session bar.
 	 *
 	 * @param {object} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStart = e => {
 		const button = e.currentTarget;
@@ -294,7 +295,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for stopping navigation of hidden sessions in session bar.
 	 *
 	 * @param {any} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStop = () => {
 		clearInterval(this.intervalObj);
@@ -325,26 +326,12 @@ class SessionTabs extends Component<any, any> {
 		}
 	};
 
-	//TODO: check if needed
-	/**
-	 * Updates reordering status
-	 * @param {boolean} isReordering - defines if user is reordering tabs
-	 * @param {Function|undefined} callback - post update callback
-	 */
-	setReordering = (isReordering, callback) => {
-		this.setState({ isReordering }, () => {
-			if (callback) {
-				callback();
-			}
-		});
-	};
-
 	render() {
 		const isScrollable = this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
 		const { clientWidth } = this.state;
 		const minWidth = this.clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
 		return (
-			<SessionTabsRender
+			<TabsNextRender
 				isScrollable={isScrollable}
 				state={this.state}
 				rootRef={this.rootRef}
@@ -353,7 +340,6 @@ class SessionTabs extends Component<any, any> {
 				onTabRenamed={this.onTabRenamed}
 				ulRef={this.ulRef}
 				makeTabVisible={this.makeTabVisible}
-				setReordering={this.setReordering}
 				navRef={this.navRef}
 				newRef={this.newRef}
 				onNavigationStart={this.onNavigationStart}
@@ -367,7 +353,7 @@ class SessionTabs extends Component<any, any> {
 	}
 }
 
-const SessionTabsRender = props => {
+const TabsNextRender = props => {
 	const {
 		items,
 		activeItemId,
@@ -440,46 +426,56 @@ const SessionTabsRender = props => {
 		if (state[type] !== NAVIGATION_HIDDEN) {
 			const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + 'disabled' : '';
 			retval = (
-				<TButton
-					theme="tertiary-phantom"
-					iconBefore={`keyboard_arrow_${direction}`}
+				<div
 					className={css({
-						color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
-						textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
-						padding: '0 !important',
-						':hover':
-							state[type] === NAVIGATION_INACTIVE
-								? {
-										backgroundImage: 'inherit',
-										color: '#ccc',
-										cursor: 'default',
-								  }
-								: {},
+						flex: '0 0 auto',
+						display: 'flex',
+						alignItems: 'center',
+						pointerEvents: 'all',
 					})}
-					overrides={{
-						BaseButton: {
-							style: {
-								':focus': focusRingInset,
+					ref={navRef}
+				>
+					<TButton
+						theme="tertiary-phantom"
+						iconBefore={`keyboard_arrow_${direction}`}
+						className={css({
+							color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
+							textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
+							padding: '0 !important',
+							':hover':
+								state[type] === NAVIGATION_INACTIVE
+									? {
+											backgroundImage: 'inherit',
+											color: '#ccc',
+											cursor: 'default',
+									  }
+									: {},
+						})}
+						overrides={{
+							BaseButton: {
+								style: {
+									':focus': focusRingInset,
+								},
 							},
-						},
-					}}
-					size={size}
-					tooltip={{
-						content: title,
-						placement: 'bottomLeft',
-					}}
-					aria-label={title}
-					// TODO: Fix buttons
-					onKeyDown={e => {
-						(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
-					}}
-					onKeyUp={e => {
-						(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
-					}}
-					onMouseDown={startHandler}
-					onMouseUp={stopHandler}
-					data-dir={direction}
-				/>
+						}}
+						size={size}
+						tooltip={{
+							content: title,
+							placement: 'bottomLeft',
+						}}
+						aria-label={title}
+						// TODO: Fix buttons
+						onKeyDown={e => {
+							(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
+						}}
+						onKeyUp={e => {
+							(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
+						}}
+						onMouseDown={startHandler}
+						onMouseUp={stopHandler}
+						data-dir={direction}
+					/>
+				</div>
 			);
 		}
 		return retval;
@@ -516,17 +512,8 @@ const SessionTabsRender = props => {
 					ref={wrapRef}
 					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
-					<div
-						className={css({
-							flex: '0 0 auto',
-							display: 'flex',
-							alignItems: 'center',
-							pointerEvents: 'all',
-						})}
-					>
-						{/* Left navigation button */
-						sessionsLeftNav()}
-					</div>
+					{/* Left navigation button */
+					sessionsLeftNav()}
 
 					<div
 						id="sessionsWrap"
@@ -573,18 +560,8 @@ const SessionTabsRender = props => {
 						/>
 					</div>
 
-					<div
-						className={css({
-							flex: '0 0 auto',
-							display: 'flex',
-							alignItems: 'center',
-							pointerEvents: 'all',
-						})}
-						ref={navRef}
-					>
-						{/* Right navigation button */
-						sessionsRightNav()}
-					</div>
+					{/* Right navigation button */
+					sessionsRightNav()}
 				</div>
 
 				{(allowCreate || customCreate) && (
@@ -613,4 +590,4 @@ const SessionTabsRender = props => {
 	);
 };
 
-export default SessionTabs;
+export default TabsNext;
