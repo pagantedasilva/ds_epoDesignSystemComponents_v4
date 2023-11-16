@@ -1,13 +1,10 @@
 import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../../../../Components';
-import { Button } from '../../../Button';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
-import { marginSize, paddingSize } from '../../../../Utilities/utils/Theming';
 import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
@@ -15,33 +12,36 @@ const NAVIGATION_INACTIVE = 0;
 const NAVIGATION_HIDDEN = -1;
 const MAX_SESSION_WRAP_WIDTH = 800;
 
-class SessionTabs extends Component<any, any> {
-	maxSessionWrapWidth = 800;
+class TabsNext extends Component<any, any> {
 	scrollIncrement = 100;
+	//
 	scrollContainerRef: React.RefObject<any>;
 	rootRef: React.RefObject<any>;
 	wrapRef: React.RefObject<any>;
 	ulRef: React.RefObject<any>;
 	newRef: React.RefObject<any>;
 	navRef: React.RefObject<any>;
+	//
 	intervalObj: any;
 	showOptions?: boolean;
 
 	/**
-	 * Creates an instance of SessionTabs.
+	 * Creates an instance of TabsNext.
 	 *
 	 * @param {any} props
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	constructor(props) {
 		super(props);
 		this.scrollIncrement = 100;
+		//
 		this.scrollContainerRef = React.createRef();
 		this.rootRef = React.createRef();
 		this.wrapRef = React.createRef();
 		this.ulRef = React.createRef();
 		this.newRef = React.createRef();
 		this.navRef = React.createRef();
+		//
 		this.state = {
 			leftNav: NAVIGATION_HIDDEN,
 			rightNav: NAVIGATION_HIDDEN,
@@ -54,9 +54,9 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is added to DOM.
+	 * Fired when TabsNext is added to DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentDidMount() {
 		const timeout = setTimeout(() => {
@@ -70,9 +70,9 @@ class SessionTabs extends Component<any, any> {
 	};
 
 	/**
-	 * Fired when SessionTabs is about to be removed from DOM.
+	 * Fired when TabsNext is about to be removed from DOM.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	componentWillUnmount() {
 		// Double check to clear the interval counter
@@ -80,9 +80,9 @@ class SessionTabs extends Component<any, any> {
 	}
 
 	/**
-	 * Fired when SessionTabs is rerendered because of fresh props.
+	 * Fired when TabsNext is rerendered because of fresh props.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	UNSAFE_componentWillUpdate(nextProps) {
 		const isNewSession = nextProps.items.length > this.props.items.length;
@@ -98,7 +98,7 @@ class SessionTabs extends Component<any, any> {
 	/**
 	 * Remeasures session bar, to decide if next/prev buttons should be hidden/displayed.
 	 *
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	remeasure = (newSession = false) => {
 		if (
@@ -250,7 +250,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for starting navigation of hidden sessions in session bar.
 	 *
 	 * @param {object} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStart = e => {
 		const button = e.currentTarget;
@@ -295,7 +295,7 @@ class SessionTabs extends Component<any, any> {
 	 * Handler for stopping navigation of hidden sessions in session bar.
 	 *
 	 * @param {any} e
-	 * @memberOf SessionTabs
+	 * @memberOf TabsNext
 	 */
 	onNavigationStop = () => {
 		clearInterval(this.intervalObj);
@@ -326,26 +326,12 @@ class SessionTabs extends Component<any, any> {
 		}
 	};
 
-	//TODO: check if needed
-	/**
-	 * Updates reordering status
-	 * @param {boolean} isReordering - defines if user is reordering tabs
-	 * @param {Function|undefined} callback - post update callback
-	 */
-	setReordering = (isReordering, callback) => {
-		this.setState({ isReordering }, () => {
-			if (callback) {
-				callback();
-			}
-		});
-	};
-
 	render() {
 		const isScrollable = this.state.leftNav > NAVIGATION_HIDDEN && this.state.rightNav > NAVIGATION_HIDDEN;
 		const { clientWidth } = this.state;
 		const minWidth = this.clamp(clientWidth, 0, MAX_SESSION_WRAP_WIDTH);
 		return (
-			<SessionTabsRender
+			<TabsNextRender
 				isScrollable={isScrollable}
 				state={this.state}
 				rootRef={this.rootRef}
@@ -354,7 +340,6 @@ class SessionTabs extends Component<any, any> {
 				onTabRenamed={this.onTabRenamed}
 				ulRef={this.ulRef}
 				makeTabVisible={this.makeTabVisible}
-				setReordering={this.setReordering}
 				navRef={this.navRef}
 				newRef={this.newRef}
 				onNavigationStart={this.onNavigationStart}
@@ -368,7 +353,7 @@ class SessionTabs extends Component<any, any> {
 	}
 }
 
-const SessionTabsRender = props => {
+const TabsNextRender = props => {
 	const {
 		items,
 		activeItemId,
@@ -605,4 +590,4 @@ const SessionTabsRender = props => {
 	);
 };
 
-export default SessionTabs;
+export default TabsNext;
