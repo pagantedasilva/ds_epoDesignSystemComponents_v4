@@ -79,7 +79,8 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingLeft: '0',
+					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
 		},

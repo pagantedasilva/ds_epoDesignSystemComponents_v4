@@ -58,6 +58,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 					MaxWidth: sizeDefinition,
 					MaxHeight: sizeDefinition,
 					boxSizing: 'content-box',
+					display: 'block'
 				},
 				...style,
 			})}`}

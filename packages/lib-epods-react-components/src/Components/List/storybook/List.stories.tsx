@@ -177,8 +177,6 @@ const parentListStyle = {
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)';
-	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
-	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
 		color: listItemColor,
@@ -189,9 +187,9 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-bg-active)' : 'none',
 		borderRadius: '4px',
-		border: listItemTransparentBorder,
+		border: 'var(--epods--list-item-transparent-border)',
 		':hover': {
-			border: listItemHoverBorder,
+			border: 'var(--epods--list-item-hover-border)',
 			backgroundColor: 'transparent',
 		},
 	};

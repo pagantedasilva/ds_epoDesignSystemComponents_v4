@@ -155,9 +155,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingLeft: '0',
+					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
+			props: {'data-epo': 'close-button-container'}
 		},
 		EndEnhancer: {
 			style: ({ $theme }: any) => {

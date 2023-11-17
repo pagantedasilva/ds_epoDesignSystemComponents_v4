@@ -19,7 +19,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 			size={_iconSize}
 			color="var(--epods--color-text-primary)"
 			className={css({
-				marginRight: 'calc(00px - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'var(--epods--space-inset-negative-xs2)',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',

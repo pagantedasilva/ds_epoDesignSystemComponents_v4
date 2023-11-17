@@ -95,7 +95,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 	const [css] = useStyletron();
 
 	return (
-		<div ref={mountNode} className={css(style)} data-epo="close-button-mountnode">
+		<div ref={mountNode} className={css(style)} data-epo="close-button">
 			<StatefulTooltip
 				content={<span className={css({ wordBreak: 'break-word' })}>{tooltipContent}</span>}
 				// @ts-ignore
