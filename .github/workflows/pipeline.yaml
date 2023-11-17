@@ -1,7 +1,7 @@
 name: Deployment Pipeline
 
 env:
-  NODE_VERSION: "18"
+  NODE_VERSION: "20"
 
 on:
   push: {}
@@ -10,7 +10,7 @@ on:
       node_version:
         description: "Node version"
         required: true
-        default: "18"
+        default: "20"
       publish_components:
         required: true
         default: "false"
@@ -74,7 +74,7 @@ jobs:
             dir: "."
             buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod"
           build-tool: ${{env.buildTool}}
-                    
+
       - name: Bump up DS version
         uses: ./.github/epo/composite/build
         if: ${{ inputs.publish_components }}
