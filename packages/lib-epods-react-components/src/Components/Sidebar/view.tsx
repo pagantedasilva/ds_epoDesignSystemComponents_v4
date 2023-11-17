@@ -14,6 +14,7 @@ import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
 import { StatefulPopover } from '../Popover';
 import { Button } from '../Button';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
 	React.cloneElement(child, { ...prop });
@@ -183,6 +184,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
+//
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
@@ -211,76 +213,142 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	}, [isactive]);
 
 	const Item: React.FC = props => (
-		<Component
-			ref={itemRef}
-			icon={icon}
-			isactive={isactive}
-			size={size}
-			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
-			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
-			data-epo="epo-sidebar-item"
-			// TODO: we should be using a tooltip, but meanwhile, this
-			// provides some help for mouse users.
-			{...props} // {...(isCollapsed ? { title: children } : {})}
-			{...rest}
-			className={className}
+		<div
+			className={css({
+				display: 'flex',
+				justifyContent: 'center',
+				alignItems: 'center',
+				overflow: 'hidden',
+			})}
 		>
-			{icon && typeof icon == 'string' ? (
-				<MIcon
-					icon={icon}
-					size={size === 'mini' ? 'x-small' : 'small'}
-					className={css({
-						...STYLES.ICON,
-						height:
-							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-							'var(--epods--line-height-h5)',
-						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-					})}
-				/>
-			) : null}
-
-			{icon && typeof icon !== 'string' ? (
-				<div
-					className={css({
-						...STYLES.ICON,
-						height:
-							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-							'var(--epods--line-height-h5)',
-						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-					})}
-				>
-					{icon}
-				</div>
-			) : null}
-
 			<div
-				// a11y-todo: ...if isCollapsed then add class "sr-only")
-				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
-					...STYLES.LABEL,
-					flexGrow: '1',
-					color: 'inherit',
-				})}`}
-			>
-				{children}
-			</div>
+				ref={itemRef}
+				data-epo="epo-sidebar-item"
+				className={css({
+					height: '48px',
+					width: '60%',
+					display: 'flex',
+					justifyContent: 'center',
+					alignItems: 'center',
+					paddingTop: 'var(--epods--sidebar-default-vertical-padding)',
+					paddingBottom: 'var(--epods--sidebar-default-vertical-padding)',
 
-			<StatefulPopover
-				inverted
-				ignoreBoundary
-				autoFocus={true}
-				focusLock={true}
-				content={'CUSTOM CONTENT'}
-				placement="rightTop"
-				accessibilityType={'none'}
-				triggerType={'click'}
-				/* onOpen={() => setIsOpened(true)}
-				onClose={() => setIsOpened(false)} */
+					backgroundColor:
+						isactive === 'true'
+							? 'var(--epods--color-bg-toggle-active)'
+							: 'var(--epods--color-bg-tertiary)',
+					color:
+						isactive === 'true'
+							? 'var(--epods--color-text-button-tertiary)'
+							: 'var(--epods--color-text-button-tertiary)',
+					':hover': {
+						textDecoration: 'none',
+						color:
+							isactive === 'true'
+								? 'var(--epods--color-text-button-tertiary)'
+								: 'var(--epods--color-text-button-tertiary-hover)',
+						backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+					},
+					':focus': {
+						...focusRingOutline,
+						outlineOffset: '-2px',
+						borderRadius: 'var(--epods--border-radius)',
+					},
+					cursor: 'pointer',
+				})}
 			>
-				<Button theme="minimal" iconBefore="navigate_next" />
-			</StatefulPopover>
-		</Component>
+				{icon && typeof icon == 'string' ? (
+					<MIcon
+						icon={icon}
+						size={size === 'mini' ? 'x-small' : 'small'}
+						className={css({
+							...STYLES.ICON,
+							height:
+								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+								'var(--epods--line-height-h5)',
+							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						})}
+					/>
+				) : null}
+
+				{icon && typeof icon !== 'string' ? (
+					<div
+						className={css({
+							...STYLES.ICON,
+							height:
+								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+								'var(--epods--line-height-h5)',
+							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						})}
+					>
+						{icon}
+					</div>
+				) : null}
+
+				<div
+					// a11y-todo: ...if isCollapsed then add class "sr-only")
+					className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
+						...STYLES.LABEL,
+						flexGrow: '1',
+						color: 'inherit',
+					})}`}
+				>
+					{children}
+				</div>
+			</div>
+			<div
+				ref={itemRef}
+				data-epo="epo-sidebar-item"
+				className={css({
+					height: '48px',
+					width: '40%',
+					display: 'flex',
+					justifyContent: 'center',
+					alignItems: 'center',
+					paddingTop: 'var(--epods--sidebar-default-vertical-padding)',
+					paddingBottom: 'var(--epods--sidebar-default-vertical-padding)',
+					color:
+						isactive === 'true'
+							? 'var(--epods--color-text-button-tertiary)'
+							: 'var(--epods--color-text-button-tertiary)',
+					backgroundColor:
+						isactive === 'true'
+							? 'var(--epods--color-bg-toggle-active)'
+							: 'var(--epods--color-bg-tertiary)',
+					boxShadow: isactive === 'true' ? '-3px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
+					':hover': {
+						textDecoration: 'none',
+						color:
+							isactive === 'true'
+								? 'var(--epods--color-text-button-tertiary)'
+								: 'var(--epods--color-text-button-tertiary-hover)',
+						backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+					},
+					':focus': {
+						...focusRingOutline,
+						outlineOffset: '-2px',
+						borderRadius: 'var(--epods--border-radius)',
+					},
+				})}
+			>
+				<StatefulPopover
+					inverted
+					ignoreBoundary
+					autoFocus={true}
+					focusLock={true}
+					content={'CUSTOM CONTENT'}
+					placement="rightTop"
+					accessibilityType={'none'}
+					triggerType={'click'}
+					/* onOpen={() => setIsOpened(true)}
+				onClose={() => setIsOpened(false)} */
+				>
+					<Button theme="minimal" iconBefore="navigate_next" />
+				</StatefulPopover>
+			</div>
+		</div>
 	);
 
 	return <Item />;

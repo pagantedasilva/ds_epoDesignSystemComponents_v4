@@ -1,7 +1,7 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps } from '..';
+import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { focusRing } from '../../../Themes/base/focusRing';
@@ -109,7 +109,7 @@ export const SplitOption = () => {
 					the layer */}
 
 				<div>
-					<SidebarItem
+					<SidebarSplitItem
 						as="button"
 						{...props}
 						hasSubitems
@@ -119,7 +119,7 @@ export const SplitOption = () => {
 						className="test-classname"
 					>
 						{props.children}
-					</SidebarItem>
+					</SidebarSplitItem>
 				</div>
 			</StatefulPopover>
 		);
@@ -158,6 +158,7 @@ export const SplitOption = () => {
 							Menu
 						</SidebarMenuItem>
 						<SidebarMenuItem
+							isactive={'true'}
 							icon="account_balance"
 							id="sidebar-item-1-item-trigger"
 							subItems={({ groupProps }) => (
