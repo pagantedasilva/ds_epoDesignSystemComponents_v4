@@ -238,7 +238,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					alignItems: 'center',
 					paddingTop: 'var(--epods--sidebar-default-vertical-padding)',
 					paddingBottom: 'var(--epods--sidebar-default-vertical-padding)',
-
+					paddingLeft: `${!isCollapsed ? '11px' : undefined}`,
 					backgroundColor:
 						isactive === 'true'
 							? 'var(--epods--color-bg-toggle-active)'
@@ -263,43 +263,35 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					cursor: 'pointer',
 				})}
 			>
-				<div
-					className={`${!isCollapsed} ${css({
-						paddingLeft: '11px',
-					})}`}
-				>
-					{icon && typeof icon == 'string' ? (
-						<MIcon
-							icon={icon}
-							size={size === 'mini' ? 'x-small' : 'small'}
-							className={css({
-								...STYLES.ICON,
-								height:
-									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-									'var(--epods--line-height-h5)',
-								lineHeight:
-									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-							})}
-						/>
-					) : null}
+				{icon && typeof icon == 'string' ? (
+					<MIcon
+						icon={icon}
+						size={size === 'mini' ? 'x-small' : 'small'}
+						className={css({
+							...STYLES.ICON,
+							height:
+								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+								'var(--epods--line-height-h5)',
+							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						})}
+					/>
+				) : null}
 
-					{icon && typeof icon !== 'string' ? (
-						<div
-							className={css({
-								...STYLES.ICON,
-								height:
-									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-									'var(--epods--line-height-h5)',
-								lineHeight:
-									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-							})}
-						>
-							{icon}
-						</div>
-					) : null}
-				</div>
+				{icon && typeof icon !== 'string' ? (
+					<div
+						className={css({
+							...STYLES.ICON,
+							height:
+								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+								'var(--epods--line-height-h5)',
+							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						})}
+					>
+						{icon}
+					</div>
+				) : null}
 
 				<div
 					// a11y-todo: ...if isCollapsed then add class "sr-only")
