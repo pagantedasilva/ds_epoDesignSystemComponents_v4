@@ -86,42 +86,18 @@ export const SplitOption = () => {
 		const [isOpened, setIsOpened] = React.useState(false);
 
 		return (
-			<StatefulPopover
-				inverted
-				ignoreBoundary
-				autoFocus={true}
-				focusLock={true}
-				content={() =>
-					props.subItems({
-						groupProps: {
-							id: menuId,
-						},
-					})
-				}
-				placement="rightTop"
-				accessibilityType={'none'}
-				triggerType={'click'}
-				onOpen={() => setIsOpened(true)}
-				onClose={() => setIsOpened(false)}
+			<SidebarSplitItem
+				as="button"
+				{...props}
+				hasSubitems
+				subItems={props.subItems}
+				aria-expanded={isOpened}
+				aria-controls={menuId}
+				icon={props.icon}
+				className="test-classname"
 			>
-				{/* for some reason, we do need a div in here,
-					otherwise, baseweb doesn't correctly position
-					the layer */}
-
-				<div>
-					<SidebarSplitItem
-						as="button"
-						{...props}
-						hasSubitems
-						aria-expanded={isOpened}
-						aria-controls={menuId}
-						icon={props.icon}
-						className="test-classname"
-					>
-						{props.children}
-					</SidebarSplitItem>
-				</div>
-			</StatefulPopover>
+				{props.children}
+			</SidebarSplitItem>
 		);
 	}
 	return (
