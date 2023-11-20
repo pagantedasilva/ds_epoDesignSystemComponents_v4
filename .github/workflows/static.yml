@@ -1,7 +1,7 @@
 # Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 env:
-  NODE_VERSION: "18"
+  NODE_VERSION: "20"
 on:
   # Runs on pushes targeting the default branch
   push:

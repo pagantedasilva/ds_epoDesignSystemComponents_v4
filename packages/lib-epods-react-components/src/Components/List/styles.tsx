@@ -17,9 +17,6 @@ export const ListItemStyle = ({
 	$selected: boolean;
 	isCustom?: boolean;
 }) => {
-	const {
-		list: { listItemHoverBorder, listItemBorderRadius, listItemTransparentBorder },
-	} = $theme;
 
 	const _hoverDisabled = $disabled ? { borderColor: "transparent" } : {}
 
@@ -63,10 +60,10 @@ export const ListItemStyle = ({
 			: $isHighlighted
 				? 'var(--epods--color-bg-visited)'
 				: 'none',
-		borderRadius: listItemBorderRadius,
-		border: listItemTransparentBorder,
+		borderRadius: 'var(--epods--list-item-border-radius)',
+		border: 'var(--epods--list-item-transparent-border)',
 		':hover': {
-			border: listItemHoverBorder,
+			border: 'var(--epods--list-item-hover-border)',
 			..._hoverDisabled,
 			backgroundColor: $selected
 				? 'var(--epods--color-bg-active)'
