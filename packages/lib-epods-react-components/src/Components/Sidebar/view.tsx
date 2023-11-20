@@ -184,7 +184,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
-//
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
@@ -219,6 +218,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				justifyContent: 'center',
 				alignItems: 'center',
 				overflow: 'hidden',
+				borderBottom: '1px solid var(--epods--color-border-light)',
+				className,
+				// todo: fix fix item top border
+				// ':first-child': {
+				// 	borderTop: '1px solid var(--epods--color-border-light)',
+				// },
 			})}
 		>
 			<div
