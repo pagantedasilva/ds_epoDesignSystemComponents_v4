@@ -198,6 +198,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	className,
 	...rest
 }) => {
+	//console.log("props", props)
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
 	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
@@ -262,35 +263,43 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					cursor: 'pointer',
 				})}
 			>
-				{icon && typeof icon == 'string' ? (
-					<MIcon
-						icon={icon}
-						size={size === 'mini' ? 'x-small' : 'small'}
-						className={css({
-							...STYLES.ICON,
-							height:
-								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-								'var(--epods--line-height-h5)',
-							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-						})}
-					/>
-				) : null}
+				<div
+					className={`${!isCollapsed} ${css({
+						paddingLeft: '11px',
+					})}`}
+				>
+					{icon && typeof icon == 'string' ? (
+						<MIcon
+							icon={icon}
+							size={size === 'mini' ? 'x-small' : 'small'}
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
+						/>
+					) : null}
 
-				{icon && typeof icon !== 'string' ? (
-					<div
-						className={css({
-							...STYLES.ICON,
-							height:
-								`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-								'var(--epods--line-height-h5)',
-							lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-							...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-						})}
-					>
-						{icon}
-					</div>
-				) : null}
+					{icon && typeof icon !== 'string' ? (
+						<div
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
+						>
+							{icon}
+						</div>
+					) : null}
+				</div>
 
 				<div
 					// a11y-todo: ...if isCollapsed then add class "sr-only")
