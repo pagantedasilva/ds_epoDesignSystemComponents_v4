@@ -232,7 +232,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				data-epo="epo-sidebar-item"
 				className={css({
 					height: '48px',
-					width: '60%',
+					width: `${isCollapsed ? '60%' : '100%'}`,
 					display: 'flex',
 					justifyContent: 'center',
 					alignItems: 'center',
@@ -317,7 +317,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				data-epo="epo-sidebar-item"
 				className={css({
 					height: '48px',
-					width: '40%',
+					width: `${isCollapsed ? '40%' : '29px'}`,
 					display: 'flex',
 					justifyContent: 'center',
 					alignItems: 'center',
