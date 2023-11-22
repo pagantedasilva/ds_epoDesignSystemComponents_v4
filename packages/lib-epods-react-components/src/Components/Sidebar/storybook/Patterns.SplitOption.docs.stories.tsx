@@ -155,6 +155,30 @@ export const SplitOption = () => {
 						>
 							Menu
 						</SidebarMenuItem>
+						<SidebarMenuItem
+							icon="account_balance"
+							hasTooltip={true}
+							id="sidebar-item-1-item-trigger"
+							disabled={true}
+							subItems={({ groupProps }) => (
+								<div className={css({ width: '250px' })}>
+									<SidebarGroup {...groupProps} aria-label={'sub group'}>
+										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+											Sub item 1
+										</SidebarItem>
+										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+											Sub item 2
+										</SidebarItem>
+										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
+											Sub item 3
+										</SidebarItem>
+									</SidebarGroup>
+								</div>
+							)}
+						>
+							{' '}
+							Disabled item
+						</SidebarMenuItem>
 					</SidebarGroup>
 				</Sidebar>
 			</div>

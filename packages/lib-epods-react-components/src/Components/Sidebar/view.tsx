@@ -196,6 +196,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	asOverlay,
 	hasSubitems,
 	subItems,
+	disabled,
 	className,
 	...rest
 }) => {
@@ -221,10 +222,16 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		setIsPopoverOpen(!isPopoverOpen);
 	};
 
-	const handlePopover = e => {
-		console.log('popover', e);
-		setIsPopoverOpen(!isPopoverOpen);
+	const handlePopoverOpen = () => {
+		console.log('popover open');
+		setIsPopoverOpen(true);
 	};
+
+	const handlePopoverClose = () => {
+		console.log('popover close');
+		setIsPopoverOpen(false);
+	};
+
 	const Item: React.FC = props => (
 		<div
 			className={css({
@@ -263,19 +270,17 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			>
 				<Tooltip content={children} placement="right">
 					<Button
-						theme="minimal"
+						theme={disabled ? 'tertiary-phantom' : 'minimal'}
+						shape="square"
+						disabled={disabled}
 						overrides={{
 							BaseButton: {
 								style: {
 									...getSize(size),
-									paddingLeft: 'var(--epods--space-inset-s)',
 									textAlign: 'left',
-									justifyContent: 'left',
+									//justifyContent: 'left',
 									paddingRight: '0',
-									borderTopLeftRadius: '0',
-									borderTopRightRadius: '0',
-									borderBottomRightRadius: '0',
-									borderBottomLeftRadius: '0',
+									paddingLeft: '0',
 									width: '100%',
 									height: '100%',
 									':focus': focusRingInset,
@@ -293,7 +298,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 											isactive === 'true'
 												? 'var(--epods--color-text-button-tertiary)'
 												: 'var(--epods--color-text-button-tertiary-hover)',
-										backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+										backgroundColor: !disabled ? 'var(--epods--color-bg-toggle-hover)' : undefined,
 									},
 								},
 							},
@@ -356,46 +361,8 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					backgroundColor: 'var(--epods--color-bg-tertiary)',
 				})}
 			>
-				<Button
-					theme="minimal"
-					iconBefore="navigate_next"
-					isSelected={isPopoverOpen}
-					onClick={handleClick}
-					overrides={{
-						BaseButton: {
-							style: {
-								...getSize(size),
-								paddingLeft: '0',
-								paddingRight: '0',
-								maxWidth: '100%',
-								minWidth: 'unset',
-								height: '100%',
-								borderTopLeftRadius: '0',
-								borderTopRightRadius: '0',
-								borderBottomRightRadius: '0',
-								borderBottomLeftRadius: '0',
-								boxShadow:
-									isactive === 'true'
-										? '-3px 0px 0px 0px var(--epods--color-bg-primary) inset'
-										: 'none',
-								backgroundColor: isPopoverOpen
-									? 'var(--epods--color-bg-toggle-active)'
-									: 'var(--epods--color-bg-tertiary)',
-								color: isPopoverOpen
-									? 'var(--epods--color-text-button-tertiary)'
-									: 'var(--epods--color-text-button-tertiary)',
-								':focus': focusRingInset,
-								':hover': {
-									textDecoration: 'none',
-									color: 'var(--epods--color-text-button-tertiary-hover)',
-									backgroundColor: 'var(--epods--color-bg-toggle-hover)',
-								},
-							},
-						},
-					}}
-				/>
 				<StatefulPopover
-					isOpen={isPopoverOpen}
+					//isOpen={isPopoverOpen}
 					initialState={isPopoverOpen}
 					inverted
 					ignoreBoundary
@@ -405,9 +372,46 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					placement="rightTop"
 					accessibilityType={'none'}
 					triggerType={'click'}
-					onOpen={handlePopover}
-					onClose={handlePopover}
-				></StatefulPopover>
+					onOpen={handlePopoverOpen}
+					onClose={handlePopoverClose}
+				>
+					<Button
+						theme={disabled ? 'tertiary-phantom' : 'minimal'}
+						shape="square"
+						disabled={disabled}
+						iconBefore="navigate_next"
+						isSelected={isPopoverOpen}
+						//onClick={handleClick}
+						overrides={{
+							BaseButton: {
+								style: {
+									...getSize(size),
+									paddingLeft: '0',
+									paddingRight: '0',
+									maxWidth: '100%',
+									minWidth: 'unset',
+									height: '100%',
+									boxShadow:
+										isactive === 'true'
+											? '-3px 0px 0px 0px var(--epods--color-bg-primary) inset'
+											: 'none',
+									backgroundColor: isPopoverOpen
+										? 'var(--epods--color-bg-toggle-active)'
+										: 'var(--epods--color-bg-tertiary)',
+									color: isPopoverOpen
+										? 'var(--epods--color-text-button-tertiary)'
+										: 'var(--epods--color-text-button-tertiary)',
+									':focus': focusRingInset,
+									':hover': {
+										textDecoration: 'none',
+										color: 'var(--epods--color-text-button-tertiary-hover)',
+										backgroundColor: !disabled ? 'var(--epods--color-bg-toggle-hover)' : undefined,
+									},
+								},
+							},
+						}}
+					/>
+				</StatefulPopover>
 			</div>
 		</div>
 	);
