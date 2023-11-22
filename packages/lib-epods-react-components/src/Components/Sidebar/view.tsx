@@ -232,6 +232,16 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		setIsPopoverOpen(false);
 	};
 
+	const ConditionalTooltip = ({ children: tChildren }) => {
+		if (hasTooltip && isCollapsed) {
+			return (
+				<Tooltip content={children} placement="right">
+					{tChildren}
+				</Tooltip>
+			);
+		} else return <> {tChildren}</>;
+	};
+
 	const Item: React.FC = props => (
 		<div
 			className={css({
@@ -268,7 +278,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					alignItems: 'stretch',
 				})}
 			>
-				<Tooltip content={children} placement="right">
+				<ConditionalTooltip>
 					<Button
 						theme="toggle-phantom"
 						isSelected={isactive == 'true' ? true : false}
@@ -332,7 +342,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 							{children}
 						</div>
 					</Button>
-				</Tooltip>
+				</ConditionalTooltip>
 			</div>
 			<div
 				ref={itemRef}
@@ -390,16 +400,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			</div>
 		</div>
 	);
-
-	// if (hasTooltip && isCollapsed) {
-	// 	return (
-	// 		<Tooltip content={children} placement="right">
-	// 			<div>
-	// 				<Item />
-	// 			</div>
-	// 		</Tooltip>
-	// 	);
-	// }
 
 	return <Item />;
 };
