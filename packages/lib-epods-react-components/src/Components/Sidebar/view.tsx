@@ -270,7 +270,8 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			>
 				<Tooltip content={children} placement="right">
 					<Button
-						theme={disabled ? 'tertiary-phantom' : 'minimal'}
+						theme="toggle-phantom"
+						isSelected={isactive == 'true' ? true : false}
 						shape="square"
 						disabled={disabled}
 						overrides={{
@@ -280,26 +281,10 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									textAlign: 'left',
 									//justifyContent: 'left',
 									paddingRight: '0',
-									paddingLeft: '0',
+									paddingLeft: isCollapsed ? '0' : '7px',
 									width: '100%',
 									height: '100%',
 									':focus': focusRingInset,
-									backgroundColor:
-										isactive === 'true'
-											? 'var(--epods--color-bg-toggle-active)'
-											: 'var(--epods--color-bg-tertiary)',
-									color:
-										isactive === 'true'
-											? 'var(--epods--color-text-button-tertiary)'
-											: 'var(--epods--color-text-button-tertiary)',
-									':hover': {
-										textDecoration: 'none',
-										color:
-											isactive === 'true'
-												? 'var(--epods--color-text-button-tertiary)'
-												: 'var(--epods--color-text-button-tertiary-hover)',
-										backgroundColor: !disabled ? 'var(--epods--color-bg-toggle-hover)' : undefined,
-									},
 								},
 							},
 						}}
@@ -376,11 +361,11 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					onClose={handlePopoverClose}
 				>
 					<Button
-						theme={disabled ? 'tertiary-phantom' : 'minimal'}
+						theme="toggle-phantom"
+						isSelected={isPopoverOpen}
 						shape="square"
 						disabled={disabled}
 						iconBefore="navigate_next"
-						isSelected={isPopoverOpen}
 						//onClick={handleClick}
 						overrides={{
 							BaseButton: {
@@ -391,22 +376,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									maxWidth: '100%',
 									minWidth: 'unset',
 									height: '100%',
-									boxShadow:
-										isactive === 'true'
-											? '-3px 0px 0px 0px var(--epods--color-bg-primary) inset'
-											: 'none',
-									backgroundColor: isPopoverOpen
-										? 'var(--epods--color-bg-toggle-active)'
-										: 'var(--epods--color-bg-tertiary)',
-									color: isPopoverOpen
-										? 'var(--epods--color-text-button-tertiary)'
-										: 'var(--epods--color-text-button-tertiary)',
+									borderTop: 'none',
+									borderBottom: 'none',
+									borderLeft: 'none',
+									borderRight:
+										isactive === 'true' ? '3px solid var(--epods--color-bg-primary)' : undefined,
 									':focus': focusRingInset,
-									':hover': {
-										textDecoration: 'none',
-										color: 'var(--epods--color-text-button-tertiary-hover)',
-										backgroundColor: !disabled ? 'var(--epods--color-bg-toggle-hover)' : undefined,
-									},
 								},
 							},
 						}}
