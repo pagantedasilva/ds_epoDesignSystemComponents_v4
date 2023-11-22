@@ -59,6 +59,7 @@ export const List = () => {
 				<h5 className="border-bottom border-light m-0 mb-s">Title:</h5>
 				<p>Some custom content/placeholder.</p>
 			</div>,
+			actionsOnSelected: true,
 			actions: <div className="ml-s mr-xs pl-s border-left border-light">
 				<ButtonGroup size="mini" theme="tertiary" >
 					<Button size="mini" theme="tertiary" focusInset>

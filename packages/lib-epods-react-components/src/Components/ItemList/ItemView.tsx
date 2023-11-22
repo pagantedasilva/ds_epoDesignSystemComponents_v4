@@ -30,7 +30,7 @@ const utilEnhancer = (item: any, css: any) => {
 	}
 }
 
-export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, onClick, ...rest }: any, ref: any) => {
+export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, onClick, actionsOnSelected, ...rest }: any, ref: any) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
@@ -134,6 +134,7 @@ export const BasicItem = React.memo((props: any) => {
 		onFocus,
 		onBlur,
 		actions,
+		actionsOnSelected,
 		items,
 		split,
 		splitContent,
@@ -179,7 +180,8 @@ export const BasicItem = React.memo((props: any) => {
 						</>
 						: <MainButtonOption item={basicProps} onToggle={onToggle}  />
 					}
-					{actions && <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
+					{((actions && selected && actionsOnSelected) || (actions && !selected && !actionsOnSelected) )
+					&& <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
 						{actions}
 					</div>}
 				</div>
