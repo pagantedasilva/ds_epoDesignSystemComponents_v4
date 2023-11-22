@@ -163,7 +163,8 @@ export const BasicItem = React.memo((props: any) => {
 				className={`${className} ${css({
 					...utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }),
 					width: '100%',
-					overflow: 'hidden'
+					overflow: 'hidden',
+					borderRadius: '4px'
 				})}`}
 				/* onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }} */
