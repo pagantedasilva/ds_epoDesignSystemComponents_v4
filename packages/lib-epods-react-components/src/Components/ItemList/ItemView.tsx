@@ -34,9 +34,9 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
-	const buttonRef = useRef<HTMLButtonElement>(null);	
+	const buttonRef = useRef<HTMLButtonElement>(null);
 
-	const focusNextElement = (e: any, _dataKey: any, disabledcount:any) => {
+	const focusNextElement = (e: any, _dataKey: any, disabledcount: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
@@ -56,17 +56,17 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 		if (_buttongroupTarget) {
 			let newPosition = 0;
 			let focussableElements;
-			let maxItems = _buttongroupTarget.childNodes.length  - +disabledcount;
-			let minItems = _buttongroupTarget.childNodes.length  - +disabledcount - 1
+			let maxItems = _buttongroupTarget.childNodes.length - +disabledcount;
+			let minItems = _buttongroupTarget.childNodes.length - +disabledcount - 1
 			switch (e.key) {
 				case 'ArrowDown':
-					e.preventDefault(); 
+					e.preventDefault();
 					newPosition = (+_dataKey + 1) % maxItems;
 					focussableElements = '[data-keybutton="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
 				case 'ArrowUp':
-					e.preventDefault(); 
+					e.preventDefault();
 					newPosition = _dataKey == 0 ? minItems : +_dataKey - 1;
 					console.log("newPosition", newPosition, _dataKey, minItems)
 					focussableElements = '[data-keybutton="' + newPosition + '"]';
@@ -92,15 +92,20 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 			}}
 			className={css(mainButtonStyle(item))}
 			{...rest}
-			onKeyDown={(e: any) => {focusNextElement(e, item['data-key'], item['data-disabledcount']); return true}}
+			onKeyDown={(e: any) => { focusNextElement(e, item['data-key'], item['data-disabledcount']); return true }}
 			data-keybutton={item['data-key']}
-			>
+		>
 
 			{enhancer && <div className={css({ flexShrink: 0, display: 'flex' })}>
 				{enhancer}
 			</div>}
 			{!item.customLayout && <div className={css(customLayoutStyle(item))}>
-				<div className={css({ flexGrow: '1' })}>
+				<div className={css({
+					flexGrow: '1',
+					textOverflow: 'ellipsis',
+					overflow: 'hidden',
+					whiteSpace: 'nowrap',
+				})}>
 					{item.label}
 				</div>
 				{item.items && !item.split && <MIcon icon="navigate_next" color="var(--epods--color-text-button-tertiary)" />}
@@ -155,7 +160,11 @@ export const BasicItem = React.memo((props: any) => {
 	return (
 		<div className={css(containerStyle)} >
 			<div /* {..._role} */
-				className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))}`}
+				className={`${className} ${css({
+					...utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }),
+					width: '100%',
+					overflow: 'hidden'
+				})}`}
 				/* onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }} */
 				aria-disabled={disabled ? "true" : "false"}
@@ -169,7 +178,7 @@ export const BasicItem = React.memo((props: any) => {
 							<StatefulPopover focusLock renderAll autoFocus inverted placement="right"
 								mountNode={subitemsRef.current}
 								content={<div className="w-100" onClick={(e) => { e.stopPropagation() }}>
-									<ButtonLists items={items || []}  />
+									<ButtonLists items={items || []} />
 								</div>}
 								onOpen={() => setSubitemsOpen(true)}
 								onClose={() => setSubitemsOpen(false)}
@@ -178,12 +187,12 @@ export const BasicItem = React.memo((props: any) => {
 							</StatefulPopover>
 							<span ref={subitemsRef}></span>
 						</>
-						: <MainButtonOption item={basicProps} onToggle={onToggle}  />
+						: <MainButtonOption item={basicProps} onToggle={onToggle} />
 					}
-					{((actions && selected && actionsOnSelected) || (actions && !selected && !actionsOnSelected) )
-					&& <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
-						{actions}
-					</div>}
+					{((actions && selected && actionsOnSelected) || (actions && !actionsOnSelected))
+						&& <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
+							{actions}
+						</div>}
 				</div>
 			</div>
 			{split &&

@@ -44,7 +44,7 @@ export const ListItemStyle = ({
 						? 'var(--epods--dropdown-mini-font-size)'
 						: 'var(--epods--dropdown-default-font-size)',
 		...marginSize(
-			'var(--epods--space-inset-xs)',
+			'0',
 			'var(--epods--space-inset-xs)',
 			'var(--epods--space-inset-xs)',
 			'var(--epods--space-inset-xs)',
@@ -117,6 +117,10 @@ export const mainButtonStyle = (item) => ({
 	paddingRight: item.items && !item.split ? '0' : 'var(--epods--space-inset-s)',
 	cursor: item.disabled ? 'unset' : 'pointer',
 	color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+	overflow: 'hidden',
+	fontFamily: 'var(--epods--font-secondary)',
+	fontWeight: '100',
+	fontSize:'var(--epods--dropdown-default-font-size)',
 } as StyleObject)
 
 
@@ -145,6 +149,7 @@ export const basicItemOptionStyle = (selected, isSplitOpen) => ({
 	alignItems: 'center',
 	overflow: 'hidden',
 	width: '100%',
+	minHeight: '26px',
 	backgroundColor: selected
 		? 'var(--epods--color-bg-active)'
 		: isSplitOpen

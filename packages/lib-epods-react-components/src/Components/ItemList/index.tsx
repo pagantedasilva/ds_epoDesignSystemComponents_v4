@@ -54,7 +54,7 @@ export const ButtonLists = ({ items }: any) => {
 } */
 
 const Lista = ({ items, selectType }) => {	
-	const [selectedOption, setSelectedOption] = useState<string[]>(["1"]);
+	const [selectedOption, setSelectedOption] = useState<string[]>([]);
 	const [css] = useStyletron();
 	let disabledCount = 0;
 	let disabledCountIteration = 0;
@@ -98,8 +98,8 @@ const Lista = ({ items, selectType }) => {
 };
 
 
-export const ButtonLists = ({ items }: any) => {
+export const ButtonLists = ({ items, selectType }: any) => {
 	const [myitems, setItems] = useState(items);
 
-	return <Lista items={myitems} selectType="checkbox" />;
+	return <Lista items={myitems} selectType={selectType} />;
 };
