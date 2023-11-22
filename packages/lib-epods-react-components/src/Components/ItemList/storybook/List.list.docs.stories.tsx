@@ -92,22 +92,21 @@ export const List = () => {
 	]
 
 	const [selectedOption, setSelectedOption] = useState<string>();
-	const [getItems, setItems] = useState<any>(items);
 	
 
 	const toggleSelect = (id) => {
-		setItems((itms) => { return itms.map((i) => {
+		/* setItems((itms) => { return itms.map((i) => {
 			if (i.id == id) {
 				return {...i, selected: !i.selected}
 			}
 			return i
-		})})
+		})}) */
 		setSelectedOption(id)
 	}
 
 	return (
 		<div style={{ height: '850px', width: '250px' }}>
-			<ButtonLists items={getItems}  /* onSelect={(data) => {setSelectedOption(data)}} */ />
+			<ButtonLists items={items}  /* onSelect={(data) => {setSelectedOption(data)}} */ />
 			<div>
 				<pre>
 					<code>

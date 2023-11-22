@@ -34,13 +34,57 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, ...rest }:
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
-	const buttonRef = useRef<HTMLButtonElement>(null);
+	const buttonRef = useRef<HTMLButtonElement>(null);	
+
+	const focusNextElement = (e: any, _dataKey: any, disabledcount:any) => {
+		const findButtonGroup: any = (target: any, loop: number) => {
+			const limitParents = 3;
+			if (loop <= limitParents) {
+				if (target.parentElement.getAttribute('data-epo') == `epo-item-list`) {
+					return target.parentElement;
+				} else {
+					return findButtonGroup(target.parentElement, loop + 1);
+				}
+			}
+			return null;
+		};
+
+		let _buttongroupTarget = findButtonGroup(e.target, 0);
+
+		console.log(disabledcount)
+
+		if (_buttongroupTarget) {
+			let newPosition = 0;
+			let focussableElements;
+			let maxItems = _buttongroupTarget.childNodes.length  - +disabledcount;
+			let minItems = _buttongroupTarget.childNodes.length  - +disabledcount - 1
+			switch (e.key) {
+				case 'ArrowDown':
+					e.preventDefault(); 
+					newPosition = (+_dataKey + 1) % maxItems;
+					focussableElements = '[data-keybutton="' + newPosition + '"]';
+					_buttongroupTarget.querySelector(focussableElements).focus();
+					break;
+				case 'ArrowUp':
+					e.preventDefault(); 
+					newPosition = _dataKey == 0 ? minItems : +_dataKey - 1;
+					console.log("newPosition", newPosition, _dataKey, minItems)
+					focussableElements = '[data-keybutton="' + newPosition + '"]';
+					_buttongroupTarget.querySelector(focussableElements).focus();
+					break;
+			}
+		}
+	};
+
 
 	return (
 		<button data-epo="list-option-button" disabled={item.disabled} ref={ref}
 			/* onClick={() => { item.onClick && item.onClick(); }} */
 			className={css(mainButtonStyle(item))}
-			{...rest}>
+			{...rest}
+			onKeyDown={(e: any) => {focusNextElement(e, item['data-key'], item['data-disabledcount']); return true}}
+			data-keybutton={item['data-key']}
+			>
 
 			{enhancer && <div className={css({ flexShrink: 0, display: 'flex' })}>
 				{enhancer}
@@ -96,9 +140,8 @@ export const BasicItem = React.memo((props: any) => {
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
 	const { onClick, ...basicProps } = props
 
-
 	return (
-		<div className={css(containerStyle)}>
+		<div className={css(containerStyle)} >
 			<div /* {..._role} */
 				className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))}`}
 				/* onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
@@ -123,7 +166,7 @@ export const BasicItem = React.memo((props: any) => {
 							</StatefulPopover>
 							<span ref={subitemsRef}></span>
 						</>
-						: <MainButtonOption item={basicProps} />
+						: <MainButtonOption item={basicProps}  />
 					}
 					{actions && <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
 						{actions}

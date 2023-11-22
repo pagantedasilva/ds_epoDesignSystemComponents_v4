@@ -13,18 +13,25 @@ import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { BasicItem } from './ItemView';
 
 
-const Items = ({ items }: any) => {
+
+/* const Items = ({ items }: any) => {
 	const [css] = useStyletron();
+
+	const selectedItems = ["1", "3", "4", "5"]
 
 	const _items = items.map((i) => {
 
 		const handleOptionClick = useCallback((value) => {
+			selectedItems.pop()
+			console.log("handleOptionClick")
 			i.onClick(value);
 		}, []);
 
+		const {selected, onClick, ...item} = i
+
 		return (
 			<li key={i.id} className={css({ padding: 0, margin: 0 })}>
-				<BasicItem {...i} onClick={handleOptionClick} />
+				<BasicItem {...item} selected={selectedItems.find((f) => f == i.id)} onClick={handleOptionClick} />
 			</li>)
 	})
 
@@ -33,8 +40,7 @@ const Items = ({ items }: any) => {
 	</>)
 }
 
-
-export const ButtonLists = ({ items, onSelect }: any) => {
+export const ButtonLists = ({ items }: any) => {
 	const [css] = useStyletron();
 	console.log("parent rerender")
 
@@ -45,4 +51,37 @@ export const ButtonLists = ({ items, onSelect }: any) => {
 			</ul>
 		</FocusManager>
 	)
-}
+} */
+
+const Lista = ({ items, onToggle }) => {
+	const [css] = useStyletron();
+	let disabledCount = 0;
+	let disabledCountIteration = 0;
+	items.forEach(element => {
+		if (element.disabled) {disabledCount = disabledCount + 1}
+	});
+	return (
+		<ul className={css({ padding: 0, margin: 0, listStyle: "none" })} data-epo={`epo-item-list`}>
+			{items.map((item, index) => {
+				if (item.disabled) {disabledCountIteration = disabledCountIteration + 1}
+				return (
+				<BasicItem key={item.id} {...item} onToggle={onToggle} data-key={index - disabledCountIteration} data-disabledcount={disabledCount}/>
+			)})}
+		</ul>
+	);
+};
+
+
+export const ButtonLists = ({ items }: any) => {
+	const [myitems, setItems] = useState(items);
+
+	const toggleItem = useCallback((id) => {
+		setItems(currentItems =>
+			currentItems.map(item =>
+				item.id === id ? { ...item, selected: !item.selected } : item
+			)
+		);
+	}, []);
+
+	return <Lista items={myitems} onToggle={toggleItem} />;
+};
