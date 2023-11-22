@@ -30,7 +30,7 @@ const utilEnhancer = (item: any, css: any) => {
 	}
 }
 
-export const MainButtonOption = React.forwardRef(({ item, isSelected, ...rest }: any, ref: any) => {
+export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, onClick, ...rest }: any, ref: any) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
@@ -76,10 +76,20 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, ...rest }:
 		}
 	};
 
+	// if not onToggle, default onClick will open the popover
+	/* const _onClick = onToggle ? {onClick: onClick} : {onClick: () => { 
+		onToggle && onToggle(item.id)
+		item.onClick && item.onClick(); 
+	}} */
+
 
 	return (
 		<button data-epo="list-option-button" disabled={item.disabled} ref={ref}
-			/* onClick={() => { item.onClick && item.onClick(); }} */
+			/* {..._onClick} */
+			onClick={(e) => {
+				onToggle && onToggle(item.id)
+				onClick && onClick(e)
+			}}
 			className={css(mainButtonStyle(item))}
 			{...rest}
 			onKeyDown={(e: any) => {focusNextElement(e, item['data-key'], item['data-disabledcount']); return true}}
@@ -129,6 +139,7 @@ export const BasicItem = React.memo((props: any) => {
 		splitContent,
 		customLayout,
 		onSelect,
+		onToggle,
 		...rest } = props;
 
 	const [css] = useStyletron();
@@ -166,7 +177,7 @@ export const BasicItem = React.memo((props: any) => {
 							</StatefulPopover>
 							<span ref={subitemsRef}></span>
 						</>
-						: <MainButtonOption item={basicProps}  />
+						: <MainButtonOption item={basicProps} onToggle={onToggle}  />
 					}
 					{actions && <div className={css({ flexShrink: 0 })} onClick={(e) => { e.stopPropagation() }}>
 						{actions}
