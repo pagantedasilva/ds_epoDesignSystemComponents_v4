@@ -115,9 +115,9 @@ export const SplitOption = () => {
 							icon="account_balance"
 							hasTooltip={true}
 							id="sidebar-item-1-item-trigger"
-							subItems={({ groupProps }) => (
+							subItems={() => (
 								<div className={css({ width: '250px' })}>
-									<SidebarGroup {...groupProps} aria-label={'sub group'}>
+									<SidebarGroup aria-label={'sub group'}>
 										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 											Sub item 1
 										</SidebarItem>
@@ -137,9 +137,9 @@ export const SplitOption = () => {
 							isactive={'true'}
 							icon="account_balance"
 							id="sidebar-item-1-item-trigger"
-							subItems={({ groupProps }) => (
+							subItems={() => (
 								<div className={css({ width: '250px' })}>
-									<SidebarGroup {...groupProps} aria-label={'sub group'}>
+									<SidebarGroup aria-label={'sub group'}>
 										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 											Sub item 1
 										</SidebarItem>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
@@ -12,7 +12,7 @@ import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
-import { StatefulPopover } from '../Popover';
+import { Popover, StatefulPopover } from '../Popover';
 import { Button } from '../Button';
 import { focusRingInset, focusRingOutline } from '../../Themes/base/focusRing';
 
@@ -200,14 +200,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	className,
 	...rest
 }) => {
-	//console.log("props", props)
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
 	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
 	const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-	console.log('isOpen', isPopoverOpen);
 
 	useEffect(() => {
 		// @ts-ignore
@@ -215,22 +213,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			itemRef.current?.focus();
 		}
 	}, [isactive]);
-
-	const handleClick = e => {
-		console.log('click', e);
-		// e.stopPropagation();
-		setIsPopoverOpen(!isPopoverOpen);
-	};
-
-	const handlePopoverOpen = () => {
-		console.log('popover open');
-		setIsPopoverOpen(true);
-	};
-
-	const handlePopoverClose = () => {
-		console.log('popover close');
-		setIsPopoverOpen(false);
-	};
 
 	const ConditionalTooltip = ({ children: tChildren }) => {
 		if (hasTooltip && isCollapsed) {
@@ -242,12 +224,35 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		} else return <> {tChildren}</>;
 	};
 
+	const leftButtonWidth = useMemo(() => {
+		switch (size) {
+			case 'mini':
+				return '23px';
+			case 'compact':
+				return '27px';
+			default:
+				return '27px';
+		}
+	}, [size]);
+
+	const rightButtonWidth = useMemo(() => {
+		switch (size) {
+			case 'mini':
+				return '23px';
+			case 'compact':
+				return '27px';
+			default:
+				return '27px';
+		}
+	}, [size]);
+
+	const pRef = React.useRef<any>(null);
 	const Item: React.FC = props => (
 		<div
 			className={css({
 				display: 'flex',
 				alignItems: 'stretch',
-				justifyContent: 'center',
+				justifyContent: 'flex-start',
 				overflow: 'hidden',
 				borderBottom: '1px solid var(--epods--color-border-light)',
 				className,
@@ -272,9 +277,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				ref={itemRef}
 				data-epo="epo-sidebar-item"
 				className={css({
-					width: `${isCollapsed ? '60%' : '100%'}`,
+					width: `${isCollapsed ? leftButtonWidth : '100%'}`,
 					display: 'flex',
-					flexGrow: 1,
+					//flexGrow: 1,
 					alignItems: 'stretch',
 				})}
 			>
@@ -292,7 +297,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									//justifyContent: 'left',
 									paddingRight: '0',
 									paddingLeft: isCollapsed ? '0' : '7px',
-									width: '100%',
+									width: `${isCollapsed ? leftButtonWidth : '100%'}`,
 									height: '100%',
 									':focus': focusRingInset,
 								},
@@ -345,20 +350,32 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				</ConditionalTooltip>
 			</div>
 			<div
-				ref={itemRef}
+				/* ref={itemRef} */
 				data-epo="epo-sidebar-item"
 				className={css({
 					width: '20px',
 					display: 'flex',
 					alignItems: 'stretch',
-					flexBasis: 0,
+					//flexBasis: 0,
 					justifyContent: 'center',
-					backgroundColor: 'var(--epods--color-bg-tertiary)',
+					//backgroundColor: 'var(--epods--color-bg-tertiary)',
+					// Right blue border
+					borderRightWidth: isactive === 'true' ? '3px' : undefined,
+					borderRightColor: 'var(--epods--color-bg-primary)',
+					borderRightStyle: isactive === 'true' ? 'solid' : 'none',
 				})}
 			>
-				<StatefulPopover
-					//isOpen={isPopoverOpen}
-					initialState={isPopoverOpen}
+				<Popover
+					isOpen={isPopoverOpen}
+					onClick={() => {
+						setIsPopoverOpen(current => !current);
+					}}
+					onClickOutside={() => {
+						setIsPopoverOpen(false);
+					}}
+					onEsc={() => {
+						setIsPopoverOpen(false);
+					}}
 					inverted
 					ignoreBoundary
 					autoFocus={true}
@@ -367,8 +384,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					placement="rightTop"
 					accessibilityType={'none'}
 					triggerType={'click'}
-					onOpen={handlePopoverOpen}
-					onClose={handlePopoverClose}
 				>
 					<Button
 						theme="toggle-phantom"
@@ -376,7 +391,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						shape="square"
 						disabled={disabled}
 						iconBefore="navigate_next"
-						//onClick={handleClick}
 						overrides={{
 							BaseButton: {
 								style: {
@@ -386,17 +400,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									maxWidth: '100%',
 									minWidth: 'unset',
 									height: '100%',
-									borderTop: 'none',
-									borderBottom: 'none',
-									borderLeft: 'none',
-									borderRight:
-										isactive === 'true' ? '3px solid var(--epods--color-bg-primary)' : undefined,
 									':focus': focusRingInset,
 								},
 							},
 						}}
 					/>
-				</StatefulPopover>
+				</Popover>
 			</div>
 		</div>
 	);
