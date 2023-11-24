@@ -240,10 +240,13 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		if (subItems === undefined) return '0px';
 		switch (size) {
 			case 'mini':
+				if (isactive) return '12px';
 				return '15px';
 			case 'compact':
+				if (isactive) return '14px';
 				return '17px';
 			default:
+				if (isactive) return '16px';
 				return '19px';
 		}
 	}, [size]);
@@ -260,8 +263,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	}, [size]);
 
-	// console.log('hasItems', hasSubitems);
-
 	const Item: React.FC = props => (
 		<div
 			className={css({
@@ -272,10 +273,10 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				borderBottom: '1px solid var(--epods--color-border-light)',
 				className,
 				position: 'relative',
-				// todo: fix item top border
-				// ':first-child': {
-				// 	borderTop: '1px solid var(--epods--color-border-light)',
-				// },
+				// Right blue border
+				borderRightWidth: isactive === 'true' ? '3px' : undefined,
+				borderRightColor: 'var(--epods--color-bg-primary)',
+				borderRightStyle: isactive === 'true' ? 'solid' : 'none',
 			})}
 		>
 			<div
@@ -364,10 +365,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						alignItems: 'stretch',
 						//flexBasis: 0,
 						justifyContent: 'center',
-						// Right blue border
-						borderRightWidth: isactive === 'true' ? '3px' : undefined,
-						borderRightColor: 'var(--epods--color-bg-primary)',
-						borderRightStyle: isactive === 'true' ? 'solid' : 'none',
 					})}
 				>
 					<Popover
