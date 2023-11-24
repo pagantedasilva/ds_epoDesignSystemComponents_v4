@@ -117,7 +117,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon && typeof icon == 'string' ? (
 				<MIcon
 					icon={icon}
-					size={size === 'mini' ? 'x-small' : 'small'}
+					size={'x-small'}
 					className={css({
 						...STYLES.ICON,
 						height:
@@ -297,7 +297,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						{icon && typeof icon == 'string' ? (
 							<MIcon
 								icon={icon}
-								size={size === 'mini' ? 'x-small' : 'small'}
+								size={'x-small'}
 								className={css({
 									...STYLES.ICON,
 									height:
@@ -380,6 +380,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						shape="square"
 						disabled={disabled}
 						iconBefore="navigate_next"
+						size={'mini'}
 						overrides={{
 							BaseButton: {
 								style: {

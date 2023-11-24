@@ -49,7 +49,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed, ..
 					defaultIsCollapsed={defaultIsCollapsed}
 					middleGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-bottom border-light`}>
-							<SidebarSplitItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
+							<SidebarSplitItem icon="mode_edit" href="javascript:void(0)" hasTooltip size={args.size}>
 								Middle menu item 1
 							</SidebarSplitItem>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
