@@ -13,6 +13,20 @@ import { useUID } from 'react-uid';
 export default {
 	title: 'Navigation/Sidebar/Patterns/Split Option',
 	component: Sidebar,
+	argTypes: {
+		size: {
+			description: 'Defines the size of the component based on a list of presets',
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default'],
+			},
+			default: 'default',
+		},
+	},
+	args: {
+		story: 'prod',
+	},
 	parameters: {
 		docs: {
 			page: () => (
@@ -66,7 +80,7 @@ export default {
 	},
 };
 
-export const SplitOption = () => {
+export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
 	const [css] = useStyletron();
 	const boxShadow = '3px 0px 3px -3px gray';
 	const sideBarContainerStyle = {
@@ -109,7 +123,7 @@ export const SplitOption = () => {
 					height: '100%',
 				})}
 			>
-				<Sidebar asOverlay defaultIsCollapsed>
+				<Sidebar {...args} widthExpanded={widthExpanded} asOverlay defaultIsCollapsed>
 					<SidebarGroup aria-label="Primary">
 						<SidebarMenuItem
 							icon="account_balance"

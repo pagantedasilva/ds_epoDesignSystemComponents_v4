@@ -238,11 +238,11 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const rightButtonWidth = useMemo(() => {
 		switch (size) {
 			case 'mini':
-				return '23px';
+				return '15px';
 			case 'compact':
-				return '27px';
+				return '17px';
 			default:
-				return '27px';
+				return '19px';
 		}
 	}, [size]);
 
@@ -257,17 +257,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				borderBottom: '1px solid var(--epods--color-border-light)',
 				className,
 				position: 'relative',
-				/* ':after': {
-					content: '.',
-					position: 'absolute',
-					width: '3px',
-					height: '100%',
-					top: 0,
-					right: 0,
-					color: 'transparent',
-					backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-primary)' : 'transparent',
-				}, */
-				// todo: fix fix item top border
+				// todo: fix item top border
 				// ':first-child': {
 				// 	borderTop: '1px solid var(--epods--color-border-light)',
 				// },
@@ -353,12 +343,11 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				/* ref={itemRef} */
 				data-epo="epo-sidebar-item"
 				className={css({
-					width: '20px',
+					width: isCollapsed ? rightButtonWidth : '32px',
 					display: 'flex',
 					alignItems: 'stretch',
 					//flexBasis: 0,
 					justifyContent: 'center',
-					//backgroundColor: 'var(--epods--color-bg-tertiary)',
 					// Right blue border
 					borderRightWidth: isactive === 'true' ? '3px' : undefined,
 					borderRightColor: 'var(--epods--color-bg-primary)',
@@ -397,7 +386,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									...getSize(size),
 									paddingLeft: '0',
 									paddingRight: '0',
-									maxWidth: '100%',
+									width: '100%',
 									minWidth: 'unset',
 									height: '100%',
 									':focus': focusRingInset,
