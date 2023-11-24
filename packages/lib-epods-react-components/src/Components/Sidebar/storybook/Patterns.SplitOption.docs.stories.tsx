@@ -92,7 +92,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 
 	type SidebarMenuItemProps = {
 		id: string;
-		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+		subItems?(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 	} & React.ComponentProps<typeof SidebarItem>;
 
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
@@ -123,76 +123,146 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 					height: '100%',
 				})}
 			>
-				<Sidebar {...args} widthExpanded={widthExpanded} asOverlay defaultIsCollapsed>
-					<SidebarGroup aria-label="Primary">
-						<SidebarMenuItem
-							icon="account_balance"
-							hasTooltip={true}
-							id="sidebar-item-1-item-trigger"
-							subItems={() => (
-								<div className={css({ width: '250px' })}>
-									<SidebarGroup aria-label={'sub group'}>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 1
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 2
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 3
-										</SidebarItem>
-									</SidebarGroup>
-								</div>
-							)}
-						>
-							Menu
-						</SidebarMenuItem>
-						<SidebarMenuItem
-							isactive={'true'}
-							icon="account_balance"
-							id="sidebar-item-1-item-trigger"
-							subItems={() => (
-								<div className={css({ width: '250px' })}>
-									<SidebarGroup aria-label={'sub group'}>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 1
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 2
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 3
-										</SidebarItem>
-									</SidebarGroup>
-								</div>
-							)}
-						>
-							Menu
-						</SidebarMenuItem>
-						<SidebarMenuItem
-							icon="account_balance"
-							hasTooltip={true}
-							id="sidebar-item-1-item-trigger"
-							disabled={true}
-							subItems={({ groupProps }) => (
-								<div className={css({ width: '250px' })}>
-									<SidebarGroup {...groupProps} aria-label={'sub group'}>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 1
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 2
-										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
-											Sub item 3
-										</SidebarItem>
-									</SidebarGroup>
-								</div>
-							)}
-						>
-							{' '}
-							Disabled item
-						</SidebarMenuItem>
+				<Sidebar
+					{...args}
+					className="  "
+					widthExpanded={widthExpanded}
+					defaultIsCollapsed={defaultIsCollapsed}
+					middleGroup={
+						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
+							<SidebarMenuItem
+								isactive={'true'}
+								icon="account_balance"
+								hasTooltip={true}
+								id="sidebar-item-1-item-trigger"
+								subItems={() => (
+									<div className={css({ width: '250px' })}>
+										<SidebarGroup aria-label={'sub group'}>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 1
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 2
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 3
+											</SidebarItem>
+										</SidebarGroup>
+									</div>
+								)}
+							>
+								Non active item
+							</SidebarMenuItem>
+							<SidebarMenuItem
+								icon="account_balance"
+								id="sidebar-item-1-item-trigger"
+								subItems={() => (
+									<div className={css({ width: '250px' })}>
+										<SidebarGroup aria-label={'sub group'}>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 1
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 2
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 3
+											</SidebarItem>
+										</SidebarGroup>
+									</div>
+								)}
+							>
+								Active item
+							</SidebarMenuItem>
+							<SidebarMenuItem
+								icon="account_balance"
+								hasTooltip={true}
+								id="sidebar-item-1-item-trigger"
+								disabled={true}
+								subItems={({ groupProps }) => (
+									<div className={css({ width: '250px' })}>
+										<SidebarGroup {...groupProps} aria-label={'sub group'}>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 1
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 2
+											</SidebarItem>
+											<SidebarItem
+												hasTooltip={false}
+												isCollapsible={false}
+												href="javascript:void(0)"
+											>
+												Sub item 3
+											</SidebarItem>
+										</SidebarGroup>
+									</div>
+								)}
+							>
+								{' '}
+								Disabled item
+							</SidebarMenuItem>
+							<SidebarMenuItem isactive={'true'} icon="account_balance" id="sidebar-item-1-item-trigger">
+								No subitems active
+							</SidebarMenuItem>
+							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger">
+								No subitems unactive
+							</SidebarMenuItem>
+							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger" disabled={true}>
+								No subitems Disabled
+							</SidebarMenuItem>
+						</SidebarGroup>
+					}
+					bottomGroup={
+						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
+							<SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
+								Menu item
+							</SidebarItem>
+							<SidebarItem icon="mode_edit" href="javascript:void(0)">
+								Medium menu item
+							</SidebarItem>
+						</SidebarGroup>
+					}
+				>
+					<SidebarGroup aria-label="Primary" className={`border-bottom border-light`}>
+						<SidebarItem icon="mode_edit" href="javascript:void(0)">
+							Menu item
+						</SidebarItem>
+						<SidebarItem icon="mode_edit" href="javascript:void(0)" isactive="true">
+							Medium menu item
+						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
 			</div>

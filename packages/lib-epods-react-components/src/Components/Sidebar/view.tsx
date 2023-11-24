@@ -225,6 +225,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	};
 
 	const leftButtonWidth = useMemo(() => {
+		if (subItems === undefined) return '100%';
 		switch (size) {
 			case 'mini':
 				return '23px';
@@ -236,6 +237,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	}, [size]);
 
 	const rightButtonWidth = useMemo(() => {
+		if (subItems === undefined) return '0px';
 		switch (size) {
 			case 'mini':
 				return '15px';
@@ -246,7 +248,20 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	}, [size]);
 
-	const pRef = React.useRef<any>(null);
+	const singlePadding = useMemo(() => {
+		if (subItems !== undefined) return '0px';
+		switch (size) {
+			case 'mini':
+				return '3px';
+			case 'compact':
+				return '5px';
+			default:
+				return '5px';
+		}
+	}, [size]);
+
+	// console.log('hasItems', hasSubitems);
+
 	const Item: React.FC = props => (
 		<div
 			className={css({
@@ -284,9 +299,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 								style: {
 									...getSize(size),
 									textAlign: 'left',
-									//justifyContent: 'left',
 									paddingRight: '0',
-									paddingLeft: isCollapsed ? '0' : '7px',
+									paddingLeft: isCollapsed ? singlePadding : '7px',
+									justifyContent: subItems === undefined ? 'flex-start' : 'center',
 									width: `${isCollapsed ? leftButtonWidth : '100%'}`,
 									height: '100%',
 									':focus': focusRingInset,
@@ -339,64 +354,66 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					</Button>
 				</ConditionalTooltip>
 			</div>
-			<div
-				/* ref={itemRef} */
-				data-epo="epo-sidebar-item"
-				className={css({
-					width: isCollapsed ? rightButtonWidth : '32px',
-					display: 'flex',
-					alignItems: 'stretch',
-					//flexBasis: 0,
-					justifyContent: 'center',
-					// Right blue border
-					borderRightWidth: isactive === 'true' ? '3px' : undefined,
-					borderRightColor: 'var(--epods--color-bg-primary)',
-					borderRightStyle: isactive === 'true' ? 'solid' : 'none',
-				})}
-			>
-				<Popover
-					isOpen={isPopoverOpen}
-					onClick={() => {
-						setIsPopoverOpen(current => !current);
-					}}
-					onClickOutside={() => {
-						setIsPopoverOpen(false);
-					}}
-					onEsc={() => {
-						setIsPopoverOpen(false);
-					}}
-					inverted
-					ignoreBoundary
-					autoFocus={true}
-					focusLock={true}
-					content={subItems}
-					placement="rightTop"
-					accessibilityType={'none'}
-					triggerType={'click'}
+			{subItems !== undefined && (
+				<div
+					/* ref={itemRef} */
+					data-epo="epo-sidebar-item"
+					className={css({
+						width: isCollapsed ? rightButtonWidth : '32px',
+						display: 'flex',
+						alignItems: 'stretch',
+						//flexBasis: 0,
+						justifyContent: 'center',
+						// Right blue border
+						borderRightWidth: isactive === 'true' ? '3px' : undefined,
+						borderRightColor: 'var(--epods--color-bg-primary)',
+						borderRightStyle: isactive === 'true' ? 'solid' : 'none',
+					})}
 				>
-					<Button
-						theme="toggle-phantom"
-						isSelected={isPopoverOpen}
-						shape="square"
-						disabled={disabled}
-						iconBefore="navigate_next"
-						size={'mini'}
-						overrides={{
-							BaseButton: {
-								style: {
-									...getSize(size),
-									paddingLeft: '0',
-									paddingRight: '0',
-									width: '100%',
-									minWidth: 'unset',
-									height: '100%',
-									':focus': focusRingInset,
-								},
-							},
+					<Popover
+						isOpen={isPopoverOpen}
+						onClick={() => {
+							setIsPopoverOpen(current => !current);
 						}}
-					/>
-				</Popover>
-			</div>
+						onClickOutside={() => {
+							setIsPopoverOpen(false);
+						}}
+						onEsc={() => {
+							setIsPopoverOpen(false);
+						}}
+						inverted
+						ignoreBoundary
+						autoFocus={true}
+						focusLock={true}
+						content={subItems}
+						placement="rightTop"
+						accessibilityType={'none'}
+						triggerType={'click'}
+					>
+						<Button
+							theme="toggle-phantom"
+							isSelected={isPopoverOpen}
+							shape="square"
+							disabled={disabled}
+							iconBefore="navigate_next"
+							size={'mini'}
+							overrides={{
+								BaseButton: {
+									style: {
+										...getSize(size),
+										paddingLeft: '0',
+										paddingRight: '0',
+										width: '100%',
+										minWidth: 'unset',
+										height: '100%',
+										':focus': focusRingInset,
+									},
+								},
+							}}
+						/>
+					</Popover>
+				</div>
+			)}
 		</div>
 	);
 
