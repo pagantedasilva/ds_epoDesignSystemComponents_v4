@@ -27,32 +27,34 @@ export const SettingsPanel = ({
     const [autosave, setAutosave] = useState(false);
 
     return (
-        <div className="border border-light rounded py-m position-relative"
+        <div className="border border-light rounded py-m position-relative d-flex flex-column h-100"
             data-epo="settings-panel" style={{ cursor: 'default' }}>
-            <div className="px-m">
+            <div className="px-m flex-shrink-0">
                 <h3 className="m-0 p-0" data-epo="settings-panel-title">{mainTitle}</h3>
                 {breadcrumbs && <div data-epo="settings-panel-breadcrumbs">
                     <Breadcrumbs className="mt-s" items={breadcrumbs} />
                 </div>
                 }
             </div>
-            {secondLevelList &&
-                <>
-                    <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light" />
-                    <div className="px-m" data-epo="settings-panel-secondlevel-list">
-                        {secondLevelList}
-                    </div>
-                </>
-            }
-            <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light" />
-            <div className="px-m" data-epo="settings-panel-secondary-title">
-                <h4 className="m-0 mb-l p-0">{secondaryTitle}</h4>
+            <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+            <div className="scrollable-y flex-grow-1">
+                {secondLevelList &&
+                    <>
+                        <div className="px-m flex-shrink-0" data-epo="settings-panel-secondlevel-list">
+                            {secondLevelList}
+                        </div>
+                        <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+                    </>
+                }
+                <div className="px-m" data-epo="settings-panel-secondary-title">
+                    <h4 className="m-0 mb-l p-0">{secondaryTitle}</h4>
+                </div>
+                {settingsContent && <div className="px-m mt-m" data-epo="settings-panel-content">
+                    {settingsContent}
+                </div>}
             </div>
-            {settingsContent && <div className="px-m mt-m" data-epo="settings-panel-content">
-                {settingsContent}
-            </div>}
-            <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light" />
-            {showAutosave && <div className="px-m mb-l" data-epo="settings-panel-autosave">
+            <hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+            {showAutosave && <div className="px-m mb-l flex-shrink-0" data-epo="settings-panel-autosave">
                 <Checkbox
                     checked={autosave}
                     onChange={(e: any) => {
@@ -79,7 +81,7 @@ export const SettingsPanel = ({
                     </div>
                 </Checkbox>
             </div>}
-            <div className="px-m d-flex justify-content-between">
+            <div className="px-m d-flex justify-content-between flex-shrink-0">
                 <div>
                     {onResetSettings &&
                         <Button iconBefore="reset" size="compact" theme="tertiary"
@@ -101,7 +103,7 @@ export const SettingsPanel = ({
                     </Button>}
                 </div>
             </div>
-            {closeable && <div className="position-absolute"
+            {closeable && <div className="position-absolute flex-shrink-0"
                 data-epo="settings-panel-close"
                 style={{
                     top: 'var(--epods--space-inset-m)',
