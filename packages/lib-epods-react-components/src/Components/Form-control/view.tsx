@@ -13,7 +13,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, label, caption, overrides: passedOverrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let finalLabel = label;
-	let finalCaption: ReactNode = caption;
+	let finalCaption = caption;
 
 	if (props.required) {
 		if (props.error) {
@@ -45,7 +45,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			finalCaption = (
 				<div className="d-flex align-items-center">
 					{icon}
-					<p className="m-0">{caption()}</p>
+					<p className="m-0">{caption({})}</p>
 				</div>
 			);
 		} else {

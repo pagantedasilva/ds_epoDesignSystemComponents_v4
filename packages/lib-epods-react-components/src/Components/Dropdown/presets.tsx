@@ -4,7 +4,7 @@ import { styled } from '../../Themes';
 import { MIcon } from '../Icon';
 import { TYPE } from './types';
 
-export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
+export const CheckboxOn = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
 	return {
 		display: 'flex',
 		height: '18px',
@@ -20,7 +20,7 @@ export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
 	};
 });
 
-export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
+export const CheckboxOff = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
 	return {
 		display: 'flex',
 		height: '18px',
@@ -30,13 +30,15 @@ export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 		borderStyle: 'solid',
 		boxShadow: 'white 0px 0px 0px 2px inset',
 		borderRadius: 'var(--epods--border-radius)',
-		backgroundColor: ishighlighted ? 'var(--epods--color-bg-inactive-boxes-hover)' : 'var(--epods--color-bg-inactive-boxes)',
+		backgroundColor: ishighlighted
+			? 'var(--epods--color-bg-inactive-boxes-hover)'
+			: 'var(--epods--color-bg-inactive-boxes)',
 		marginRight: '8px',
 		paddingLeft: '0px',
 	};
 });
 
-export const presets = (option: any, multiPlaceholder: string = "Item(s) selected") => {
+export const presets = (option: any, multiPlaceholder: string = 'Item(s) selected') => {
 	return {
 		select: {
 			searchable: false,

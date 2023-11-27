@@ -39,8 +39,8 @@
 }
 
 .react-contextmenu::-webkit-scrollbar-track {
-	background: inherit;
-	border-radius: 0 var(--epods--border-radius) var(--epods--border-radius) 0;
+    background: inherit;
+    border-radius: 0 var(--epods--border-radius) var(--epods--border-radius) 0;
 }
 
 .react-contextmenu.react-contextmenu--visible {
@@ -125,11 +125,11 @@
 }
 
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
-	display: inline-block;
-	position: absolute;
-	right: 0.7rem;
-	font-family: 'EPO-DS-Custom-Icon-Font-V2';
-	content: 'navigate_next';
+    display: inline-block;
+    position: absolute;
+    right: 0.7rem;
+    font-family: 'EPO-DS-Custom-Icon-Font-V2';
+    content: "navigate_next";
 }
 
 .example-multiple-targets::after {
@@ -168,7 +168,7 @@
 	.tagmenu {
 		position: 'relative';
 		padding: var(--epods--space-inset-s);
-		height: 380px;
+		height: 420px;
 		cursor: default;
 		overflow: hidden;
 		display: flex;

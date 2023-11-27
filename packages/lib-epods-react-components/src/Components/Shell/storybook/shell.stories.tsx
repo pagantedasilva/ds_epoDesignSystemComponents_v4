@@ -12,7 +12,7 @@ import {
 	useKeyboardShortcut,
 	KeyboardShortcutsProvider,
 	ShortcutsPanel,
-	SHORTCUT_DRAWER_SHORTCUT,
+	SHORTCUT_PANEL_SHORTCUT,
 } from '../../../Lib/KeyboardShortcuts';
 import { Tooltip } from '../../Tooltip';
 import { ListComponent } from './FlexLayoutSamples/ListComponent';
@@ -165,7 +165,7 @@ export function ShellV2() {
 	);
 }
 const KEYBOARD_SHORTCUT_PROVIDER_DECORATOR = Story => (
-	<KeyboardShortcutsProvider id="DEMO" allShortcuts={[SHORTCUT_DRAWER_SHORTCUT]}>
+	<KeyboardShortcutsProvider id="DEMO" allShortcuts={[SHORTCUT_PANEL_SHORTCUT]} disableManagement>
 		<Story />
 	</KeyboardShortcutsProvider>
 );

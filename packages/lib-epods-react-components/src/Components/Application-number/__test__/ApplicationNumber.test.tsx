@@ -1,10 +1,10 @@
 import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ApplicationNumber } from '../';
 import { isPhaseValid, phaseChar } from '../utils';
-import userEvent from '@testing-library/user-event';
 
 describe('ApplicationNumber component', () => {
 	const ApplicationNumberWithThemeDefault = wrappedWithTheme(
@@ -75,12 +75,4 @@ describe('ApplicationNumber component', () => {
 		expect(phaseChar('search')).toBe('S');
 		expect(phaseChar('something else')).toBe('D');
 	});
-
-	xtest('copies application-number to clipboard when clicked', async () => {
-		render(<ApplicationNumberWithThemeDefault />);
-		const appnumber = screen.getByTestId('epo-code-application-number');
-		userEvent.click(appnumber);
-		// const clipboardText = await navigator.clipboard.readText();
-		// expect(clipboardText).toBe(appnumber.textContent);
-	})
 });

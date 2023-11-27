@@ -14,7 +14,7 @@ interface ICheckboxIcon {
 	className: string;
 }
 
-const CheckboxIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
+const CheckboxIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }) => {
 	return {
 		color: $theme.colors.tickMarkFill,
 		fontSize: $theme.components.checkbox.tickSize,

@@ -64,6 +64,7 @@ export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLin
 		marginLeft: 'var(--epods--space-inset-xs2)',
 		fontFamily: "var(--epods--font-base)",
 		color: "var(--epods--color-text-primary)",
+		maxWidth: 'calc(100% - (2 * var(--epods--space-inset-xs2)))',
 		overflow: 'hidden',
 		..._badgeBorder,
 		':focus': {

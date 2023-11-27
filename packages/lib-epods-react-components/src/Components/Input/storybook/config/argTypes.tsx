@@ -291,22 +291,6 @@ export const argTypes = {
         },
         control: { type: 'number' }
     },
-    asTitle: {
-        description: 'Render the input as an editable title',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: '"h1" | "h2" | "h3" | "h4" | "h5"',
-            },
-            defaultValue: {
-                summary: 'undefined',
-            }
-        },
-        control: {
-            type: 'select',
-            options: [undefined, "h1", "h2", "h3", "h4", "h5"]
-        },
-    },
     onFocus: {
         description: 'Calls an onFocus event',
         /* name: <>

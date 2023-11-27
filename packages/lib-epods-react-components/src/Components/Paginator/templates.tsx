@@ -1,12 +1,12 @@
-import React from 'react';
-import { Button } from '../Button';
-import { Input } from '../Input';
-import { Ripple } from 'primereact/ripple';
-import { PaginatorTemplateOptions } from './types';
-import { Dropdown as DSDropdown } from '../Dropdown';
 import { Dropdown } from 'primereact/dropdown';
-import { OnChangeParams } from '../Dropdown/types';
+import { PaginatorTemplate, PaginatorTemplateOptions } from 'primereact/paginator';
+import { Ripple } from 'primereact/ripple';
+import React from 'react';
 import { borderColor, marginSize } from '../../Utilities/utils/Theming';
+import { Button } from '../Button';
+import { Dropdown as DSDropdown } from '../Dropdown';
+import { Input } from '../Input';
+import { IDummyProps } from './types';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -154,20 +154,20 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 	);
 };
 
-const CurrentPageReportWithSimpleInput = (props: any) => {
+const CurrentPageReportWithSimpleInput = (props: IDummyProps) => {
 	return (
 		<span>
 			<Input
 				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
+				onChange={(event) => onPageInputChange(event, props)}
 			/>
 		</span>
 	);
 };
 
-const CurrentPageReportWithInputAndLabel = (props: any) => {
+const CurrentPageReportWithInputAndLabel = (props: IDummyProps) => {
 	const totalPages = Math.ceil(props.totalRecords / props.rows);
 
 	return (
@@ -176,7 +176,7 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
+				onChange={(event) => onPageInputChange(event, props)}
 			/>
 			<span
 				style={{
@@ -193,7 +193,7 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 	);
 };
 
-const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
+const CurrentPageReportWithInputAndGoToLabel = (props: IDummyProps) => {
 	return (
 		<div style={{ display: 'flex' }}>
 			<span
@@ -211,18 +211,18 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
+				onChange={(event) => onPageInputChange(event, props)}
 			/>
 		</div>
 	);
 };
 
 type TItem = {
-	label: number,
-	id: number,
+	label: number;
+	id: number;
 };
 
-const CurrentPageReportWithSearch = (props: any) => {
+const CurrentPageReportWithSearch = (props: IDummyProps) => {
 	let items: TItem[] = [];
 	const totalPages = Math.ceil(props.totalRecords / props.rows);
 
@@ -248,7 +248,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 				preset="combo"
 				placeholder=" "
 				value={props.page}
-				onChange={(e: OnChangeParams) => onDropdownPageChange(e, props)}
+				onChange={(e) => onDropdownPageChange(e, props)}
 				options={items}
 				className="paginator-combo-select"
 				maxDropdownHeight="200px"
@@ -272,7 +272,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 	);
 };
 
-const onPageInputKeyDown = (event: any, props: any) => {
+const onPageInputKeyDown = (event: any, props: IDummyProps) => {
 	if (event.key === 'Enter') {
 		const page = props.page;
 		const first = page ? props.rows * (page - 1) : 0;
@@ -280,11 +280,11 @@ const onPageInputKeyDown = (event: any, props: any) => {
 	}
 };
 
-const onPageInputChange = (event: any, props: any) => {
+const onPageInputChange = (event: any, props: { setCurrentPage: (arg0: any) => void }) => {
 	props.setCurrentPage(event.target.value);
 };
 
-const onDropdownPageChange = (event: any, props: any) => {
+const onDropdownPageChange = (event: any, props: IDummyProps) => {
 	const page = event.value[0]?.id;
 	const first = page ? props.rows * (page - 1) : 0;
 
@@ -345,7 +345,13 @@ export const ItemsLabel: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
+			<span
+				style={{
+					userSelect: 'none',
+					margin: '0 var(--epods--paginator--page-link-margin)',
+					textAlign: 'center',
+				}}
+			>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -359,7 +365,13 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
+			<span
+				style={{
+					userSelect: 'none',
+					margin: '0 var(--epods--paginator--page-link-margin)',
+					textAlign: 'center',
+				}}
+			>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -490,10 +502,10 @@ export const Toolbar: PaginatorTemplateOptions = {
 	},
 };
 
-export const getPaginatorTemplate = (props: any) => {
-	let paginatorStyle: any;
+export const getPaginatorTemplate = (props: IDummyProps) => {
+	let paginatorStyle: PaginatorTemplate;
 
-	switch (props.paginatorTemplate) {
+	switch (props.template) {
 		case 'Label':
 			paginatorStyle = Label;
 			break;

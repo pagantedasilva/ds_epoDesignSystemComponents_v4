@@ -28,7 +28,7 @@ const StatusItem = ({
 	);
 };
 
-const StatusWrapper: StyletronComponent<any> = styled('div', {
+const StatusWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 });

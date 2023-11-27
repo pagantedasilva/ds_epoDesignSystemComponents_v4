@@ -52,7 +52,6 @@ export const overrides = (
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				'data-epo': 'epo-dropdown-root',
-				'data-testid': 'epo-dropdown',
 			},
 		},
 		/* BORDES AND COLORS */
@@ -73,7 +72,6 @@ export const overrides = (
 			},
 			props: {
 				'data-epo': 'epo-dropdown-single-value',
-				'data-testid': 'epo-dropdown-single-value',
 			},
 		},
 		Input: {
@@ -194,12 +192,11 @@ export const overrides = (
 		IconsContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 			props: {
 				'data-epo': 'epo-dropdown-icons-container',
-				'data-testid': 'epo-dropdown-icons-container',
 			},
 		},
 		/* ICON AND SEARCH ICON */
@@ -254,8 +251,8 @@ export const overrides = (
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $theme, $disabled }: any) => {
-				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any), cursor: $disabled ? 'default' : 'pointer' };
+			style: ({ $selected, $isHighlighted, $theme }: any) => {
+				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any) };
 			},
 			props: {
 				'data-epo': 'epo-dropdown-option-content',

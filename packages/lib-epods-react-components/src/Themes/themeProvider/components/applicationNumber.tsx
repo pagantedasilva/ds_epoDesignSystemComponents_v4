@@ -31,8 +31,8 @@ export const ApplicationNumber = {
 
 	languageTopPadding: 'var(--epods--space-inset-xs)',
 	languageBottomPadding: 'var(--epods--space-inset-xs)',
-	languageLeftPadding: 'var(--epods--space-inset-xs2)',
-	languageRightPadding: 'var(--epods--space-inset-xs2)',
+	languageLeftPadding: 'var(--epods--space-inset-xs)',
+	languageRightPadding: 'var(--epods--space-inset-xs)',
 
 	procedureTopPadding: 'var(--epods--space-inset-xs)',
 	procedureBottomPadding: 'var(--epods--space-inset-xs)',

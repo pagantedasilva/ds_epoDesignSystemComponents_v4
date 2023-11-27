@@ -133,6 +133,7 @@ const View = (args: any) => {
 
 export const SettingsMenu = (arg: any) => {
 	return (
+		// <KeyboardShortcutsProvider allShortcuts={shortcuts} disableManagement disableSpotlight>
 		<KeyboardShortcutsProvider id="Settings menu custom test project" allShortcuts={shortcuts}>
 			<View />
 		</KeyboardShortcutsProvider>

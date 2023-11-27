@@ -20,69 +20,31 @@ export default {
 	title: 'EPO/HeaderNext',
 	component: Header,
 	argTypes: {
-		epoLogo: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		epoLogo: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		hamburgerMenu: {
-			table: { category: 'Custom layout properties', disable: true },
+			table: { category: 'Custom layout properties' },
 			control: { type: 'boolean' },
-			defaultValue: false,
+			defaultValue: true,
 		},
-		search: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		searchButton: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		connectivityStatus: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		languageSelector: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		voiceCommand: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		search: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		searchButton: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		connectivityStatus: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		languageSelector: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		voiceCommand: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		themeSwitch: {
-			table: { category: 'Custom layout properties', disable: true },
+			table: { category: 'Custom layout properties' },
 			control: { type: 'boolean' },
-			defaultValue: false,
+			defaultValue: true,
 		},
-		secondWindow: { table: { category: 'Custom layout properties', disable: true }, control: { type: 'boolean' } },
+		secondWindow: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		keyboardShortcut: {
 			table: { category: 'Custom layout properties' },
 			control: { type: 'boolean' },
 			defaultValue: true,
 		},
-		settings: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		help: {
-			table: { category: 'Custom layout properties', disable: true },
-			control: { type: 'boolean' },
-			defaultValue: false,
-		},
-		isAppSwitcherDraggable: {
-			table: { category: 'Custom layout properties' },
-			control: { type: 'boolean' },
-			defaultValue: true,
-		},
-		productName: {
-			table: { category: 'Custom layout properties' },
-			control: { type: 'text' },
-			defaultValue: 'EPO Product name',
-		},
-		globalNavigation: {
-			table: { category: 'Custom layout properties' },
-			control: { type: 'boolean' },
-			defaultValue: true,
-		},
+		settings: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		help: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
+		globalNavigation: { table: { category: 'Custom layout properties' }, control: { type: 'boolean' } },
 		onClickEpoLogo: { table: { disable: true } },
 		onClickProductName: { table: { disable: true } },
 		onHamburgerMenu: { table: { disable: true } },
@@ -98,19 +60,7 @@ export default {
 		onClickHelp: { table: { disable: true } },
 		onClickGlobalNavigation: { table: { disable: true } },
 		onClickAvatar: { table: { disable: true } },
-		backgroundColor: { table: { category: 'Theme and layout', disable: true }, control: { type: 'color' } },
-		size: { table: { disable: true } },
-		zIndex: { table: { disable: true } },
-		neutralLogo: { table: { disable: true } },
-		leftLayout: { table: { disable: true } },
-		epoLogoSrcPath: { table: { disable: true } },
-		epoLogoTargetUrl: { table: { disable: true } },
-		customUtilities: { table: { disable: true } },
-		onUserStateChange: { table: { disable: true } },
-		username: { table: { disable: true } },
-		rightLayout: { table: { disable: true } },
-		shortcuts: { table: { disable: true } },
-		loggedInUser: { table: { disable: true } },
+		backgroundColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		...getStorybookBaseTableConfig,
 		// -----------------------------------
 		id: { table: { disable: true } },
@@ -124,9 +74,6 @@ export default {
 		name: { table: { disable: true } },
 		tabIndex: { table: { disable: true } },
 		'input-props': { table: { disable: true } },
-		src: { table: { disable: true }, hide: true },
-		theme: { table: { disable: true }, hide: true },
-		story: { table: { disable: true }, hide: true },
 	},
 	args: {
 		story: 'prod',
@@ -142,13 +89,16 @@ const HeaderV2 = ({ ...args }) => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
-				{...args}
 				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
+				productName="EPO Product name"
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
+				onHamburgerMenu={() => console.log('Menu clicked')}
+				themeSwitch
 				epoLogo
-				epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
+				epoLogoSrcPath="https://www.epo.org/images/logo.gif"
 				epoLogoTargetUrl="https://www.epo.org"
+				{...args}
 			/>
 		</div>
 	);
@@ -157,13 +107,23 @@ const HeaderV2 = ({ ...args }) => {
 const HeaderV2all = ({ ...args }) => {
 	return (
 		<Header
-			{...args}
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
 			epoLogo
-			epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
+			epoLogoSrcPath="https://www.epo.org/images/logo.gif"
 			epoLogoTargetUrl="https://www.epo.org"
+			productName="EPO Project"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
+			onHamburgerMenu={() => console.log('Menu clicked')}
+			search
+			searchButton={false}
+			languageSelector={true}
+			onClickLanguageSelector={lng => console.log('Language selected: ', lng)}
+			help
+			globalNavigation
+			{...args}
+			keyboardShortcut
+			themeSwitch={false}
 		/>
 	);
 };
@@ -187,7 +147,7 @@ export const PlaygroundLite = ({ ...args }) => {
 	});
 	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
 
-	const mock = new MockAdapter(axios);
+	var mock = new MockAdapter(axios);
 	mock.onGet('/user', { params: { loggedUserId } }).reply(
 		200,
 		userData.find(user => user.userId.toString() === loggedUserId),
@@ -211,59 +171,32 @@ export const PlaygroundLite = ({ ...args }) => {
 		fetchUsers();
 	}, [loggedUserId]);
 	return (
-		<div style={{ height: '400px' }}>
-			<style>
-				{`.docs-story > div[class *= "css-"] {
-					margin: 0;
-					padding: 0;
-				}
-				.docs-story .innerZoomElementWrapper > div {
-					border-top-width: 0 !important;
-					border-bottom-width: 0 !important;
-					border-right-width: 0 !important;
-					border-left-width: 0 !important;
-				}`}
-			</style>
-			<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="55px" workspace='HEADER_STORY' >
-				<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
-				<HeaderV2all
-					keyboardShortcut
-					onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
-
-					loggedInUser={loggedInUser}
-					onUserStateChange={newUserData => {
-						console.log('-----------New user data-----------');
-						console.log(newUserData);
-						console.log('-----------------------------------');
-					}}
-					{...args}
-				/>
-				<div className="p-m" style={{ width: '300px' }}>
-					<FormControl
-						label={
-							<>
-								Select a <span className="regular">user</span>
-							</>
-						}
-					>
-						<Dropdown
-							id="epo-dropdown-appSwitcher"
-							value={dropdownValue}
-							onChange={params => setUser(params.value)}
-							options={options}
-							clearable={false}
-						></Dropdown>
-					</FormControl>
-				</div>{' '}
-			</KeyboardShortcutsProvider>
-		</div>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
+			<HeaderV2all loggedInUser={loggedInUser} {...args} />
+			<div className="p-m" style={{ width: '300px' }}>
+				<FormControl
+					label={
+						<>
+							Select a <span className="regular">user</span>
+						</>
+					}
+				>
+					<Dropdown
+						id="epo-dropdown-appSwitcher"
+						value={dropdownValue}
+						onChange={params => setUser(params.value)}
+						options={options}
+						clearable={false}
+					></Dropdown>
+				</FormControl>
+			</div>{' '}
+		</KeyboardShortcutsProvider>
 	);
 };
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_2'>
-			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);
@@ -315,51 +248,8 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_3'>
-			<HeaderV2all data-testid="epo-header-test"
-				backgroundColor="var(--epods--color-bg)"
-				zIndex={101}
-				epoLogo
-				onClickEpoLogo={() => console.log('EPO logo click test')}
-				neutralLogo={
-					<a
-						href="https://www.epo.org"
-						title="Go to EPO Homepage"
-						aria-label="Go to EPO Homepage"
-						data-testid="epo-logo-anchor"
-					>
-						<img src="https://via.placeholder.com/125x60" alt="Logo placeholder" />
-					</a>
-				}
-				productName="EPO Header-next Test"
-				onClickProductName={() => console.log('test click product name')}
-				hamburgerMenu
-				languageSelector
-				onClickSettings={() => console.log('test click settings')}
-				settings
-				searchButton
-				globalNavigation
-				search
-				onSearchType={() => console.log('test type search bar')}
-				onClickSearchButton={() => console.log('Test click search button')}
-				connectivityStatus
-				help
-				voiceCommand
-				onClickConnectivityStatus={() => console.log('test Connectivity Status')}
-				onClickVoiceCommand={() => console.log('test language selector')}
-				secondWindow
-				onClickSecondWindow={() => console.log('test click second window')}
-				onClickLanguageSelector={() => console.log('test language selector')}
-				themeSwitch
-				username="John Doe"
-				onClickAvatar={() => console.log('avatar test click')}
-				keyboardShortcut
-				onClickKeyboardShortcut={() => console.log('test click Shortcuts')}
-				onClickHelp={() => console.log('test click help')}
-				isAppSwitcherDraggable
-				loggedInUser={loggedInUser} />
-			{/* <HeaderV2all loggedInUser={loggedInUser} {...args} /> */}
-			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} disableDefault disableManagement disableSpotlight>
+			<HeaderV2all loggedInUser={loggedInUser} {...args} />
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
 					label={
@@ -386,8 +276,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_4'>
-			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts}>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>
 	);

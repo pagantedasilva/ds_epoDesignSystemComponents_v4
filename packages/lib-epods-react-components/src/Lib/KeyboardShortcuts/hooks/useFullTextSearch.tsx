@@ -13,8 +13,8 @@ export interface UseFullTextSearchOptions<T extends object> {
 export interface UseFullTextSearchReturnValue<T> {
 	inputProps: {
 		value: string;
-		onKeyUp: React.KeyboardEventHandler<HTMLInputElement>;
-		onChange: React.ChangeEventHandler<HTMLInputElement>;
+		onKeyUp;
+		onChange;
 	};
 	results: ResultItem<T>[];
 }
@@ -38,17 +38,17 @@ export function useFullTextSearch<T extends object>({
 
 	function getSearchResults(searchVal: string = '') {
 		if (!searchVal) {
-			const mappedResults: ResultItem<T>[] = items.map(item => ({
+			const mappedResults: ResultItem<T>[] = items.map((item) => ({
 				item,
 				matches: [],
 			}));
 			return mappedResults;
 		}
 		const indexResults = fuse.search<T>(searchVal);
-		const mappedResults: ResultItem<T>[] = indexResults.map(result => {
+		const mappedResults: ResultItem<T>[] = indexResults.map((result) => {
 			const item: T = result.item;
 			const matches: Array<[number, number]> = Array.from(
-				result.matches?.find(match => match.key === key)?.indices.filter(([start, end]) => end - start > 0) ??
+				result.matches?.find((match) => match.key === key)?.indices.filter(([start, end]) => end - start > 0) ??
 					[],
 			);
 
@@ -65,12 +65,12 @@ export function useFullTextSearch<T extends object>({
 		setResults(getSearchResults(query));
 	}
 
-	const onKeyUp: React.KeyboardEventHandler<HTMLInputElement> = event => {
+	const onKeyUp: React.KeyboardEventHandler<HTMLInputElement> = (event) => {
 		// setQuery(event.target.value);
 		search(event.currentTarget.value);
 	};
 
-	const onChange: React.ChangeEventHandler<HTMLInputElement> = event => {
+	const onChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
 		setQuery(event.target.value);
 		// search();
 	};

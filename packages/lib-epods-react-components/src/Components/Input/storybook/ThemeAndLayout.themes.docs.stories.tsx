@@ -42,7 +42,7 @@ export const Themes = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} error caption="Error Message">
+				<FormControl label={'Error'} error isCaptionOverlay caption="Error Message">
 					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>

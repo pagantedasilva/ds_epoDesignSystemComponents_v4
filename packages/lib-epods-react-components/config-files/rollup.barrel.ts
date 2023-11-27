@@ -70,8 +70,6 @@ export const barrel = {
 		'src/Components/Stepper/index.tsx',
 		'src/Components/Tab/index.tsx',
 		'src/Components/Tabs/index.tsx',
-		// 'src/Components/SessionTabs/index.tsx',
-		'src/Components/SessionTabs/component/index.tsx',
 		'src/Components/Tag/index.tsx',
 		'src/Components/Textarea/index.tsx',
 		'src/Components/Typography/index.tsx',
@@ -85,8 +83,7 @@ export const barrel = {
 		'src/Components/Aside/index.tsx',
 		'src/Components/Priority-container/index.tsx',
 		'src/Components/History-v2/index.tsx',
-		'src/Components/PhoneInput/index.tsx',
-		// 'src/Components/Editor/index.tsx',
+		// 'src/Components/PhoneInput/index.tsx',
 		'src/Components/Plugins/StandardClauses/index.ts',
 
 		// OTHERS

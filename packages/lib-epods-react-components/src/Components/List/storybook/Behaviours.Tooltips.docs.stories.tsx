@@ -53,7 +53,6 @@ export const Tooltips = () => {
 			<List
 				items={[
 					{ label: 'Item one', tooltip: 'Tooltip text one' },
-					{ separator: true, disabled: true },
 					{ label: 'Item two', tooltip: 'Tooltip text two' },
 					{ label: 'Item three', tooltip: 'Tooltip text three' },
 					{ label: 'Item four', tooltip: 'Tooltip text  four' }

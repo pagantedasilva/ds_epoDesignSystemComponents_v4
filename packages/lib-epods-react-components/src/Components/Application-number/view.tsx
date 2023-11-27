@@ -154,7 +154,6 @@ function ViewLocal(props: IDummyProps) {
 						<Tooltip content={phaseTooltip} placement="top">
 							<button
 								className={phaseCssRules}
-								data-testid="epo-phase-application-number"
 								data-epo={`epo-phase-application-number-${meta.version}`}
 								{...restPhaseProps}
 							>
@@ -166,8 +165,7 @@ function ViewLocal(props: IDummyProps) {
 						<button
 							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
 							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
-							data-epo={`epo-code-application-number-${meta.version}`}
-							data-testid="epo-code-application-number"
+							data-epo={`"epo-code-application-number-${meta.version}`}
 						>
 							{labelApplicationNumber}
 						</button>
@@ -177,7 +175,6 @@ function ViewLocal(props: IDummyProps) {
 							<button
 								className={css(applicationLanguageStyle(procedureCode, theme))}
 								data-epo={`epo-language-application-number-${meta.version}`}
-								data-testid="epo-language-application-number"
 								{...restLanguageProps}
 							>
 								{language}
@@ -197,7 +194,6 @@ function ViewLocal(props: IDummyProps) {
 								className={css(applicationNumberDossierNumber(theme))}
 								onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
 								data-epo={`epo-dossier-number-${meta.version}`}
-								data-testid="epo-dossier-number"
 								onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
 								{...restDossierNumberProps}
 							>
@@ -216,7 +212,6 @@ function ViewLocal(props: IDummyProps) {
 								className={css(applicationNumberPublicationNumber(theme))}
 								onKeyDown={event => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
 								data-epo={`epo-publication-number-${meta.version}`}
-								data-testid="epo-publication-number"
 								onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
 								{...restPublicationNumberProps}
 							>

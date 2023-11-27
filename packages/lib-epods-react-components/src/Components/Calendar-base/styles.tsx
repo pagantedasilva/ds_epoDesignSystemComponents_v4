@@ -1,9 +1,8 @@
 import { styled, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
-export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
+export const MonthYearSelectIconContainer: StyletronComponent<any, any> = styled('div', {
 	height: '20px',
 });
 
@@ -22,7 +21,8 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	};
 };
 
-const getDisabledColorIfNeedIt = (disabled: boolean) => disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+const getDisabledColorIfNeedIt = (disabled: boolean) =>
+	disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)';
 
 export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
@@ -31,20 +31,20 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	// Note: highlighted === isHovered
 	const bgColor = $selected
 		? {
-			backgroundColor: 'var(--epods--color-bg-ds)',
-			borderTopWidth: '1px',
-			borderRightWidth: '1px',
-			borderBottomWidth: '1px',
-			borderLeftWidth: '1px',
-			...borderStyle('solid'),
-			borderTopColor: 'var(--epods--color-cyan-a-400)',
-			borderRightColor: 'var(--epods--color-cyan-a-400)',
-			borderBottomColor: 'var(--epods--color-cyan-a-400)',
-			borderLeftColor: 'var(--epods--color-cyan-a-400)',
-			outline: '1px solid var(--epods--color-cyan-a-400)',
-		}
+				backgroundColor: 'var(--epods--color-bg-ds)',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderBottomWidth: '1px',
+				borderLeftWidth: '1px',
+				...borderStyle('solid'),
+				borderTopColor: 'var(--epods--color-cyan-a-400)',
+				borderRightColor: 'var(--epods--color-cyan-a-400)',
+				borderBottomColor: 'var(--epods--color-cyan-a-400)',
+				borderLeftColor: 'var(--epods--color-cyan-a-400)',
+				outline: '1px solid var(--epods--color-cyan-a-400)',
+		  }
 		: $isHovered
-			? {
+		? {
 				backgroundColor: 'transparent',
 				borderTopWidth: '1px',
 				borderRightWidth: '1px',
@@ -55,8 +55,8 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 				borderRightColor: 'var(--epods--color-text-primary)',
 				borderBottomColor: 'var(--epods--color-text-primary)',
 				borderLeftColor: 'var(--epods--color-text-primary)',
-			}
-			: {};
+		  }
+		: {};
 
 	const rangeBackgroundColor = {
 		backgroundColor: 'var(--epods--color-bg-visited)',
@@ -79,17 +79,12 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
+			...(isToday
+				? borderColor('var(--epods--color-border-active) !important')
+				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
+				? borderColor('transparent')
+				: borderColor('var(--epods--color-bg-primary)')),
 			...bgColor,
-		},
-		
-		':focus': {
-			':after': {
-				...(isToday
-					? borderColor('var(--epods--color-border-active) !important')
-					: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
-						? borderColor('transparent')
-						: borderColor('var(--epods--color-bg-primary)')),
-			},
 		},
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',
@@ -161,5 +156,5 @@ export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {
 			backgroundColor: 'var(--epods--color-bg-third-elevation) ',
 			color: 'var(--epods--color-text-primary)',
 		},
-	}
+	};
 };

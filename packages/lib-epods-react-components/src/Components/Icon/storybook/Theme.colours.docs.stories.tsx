@@ -1,5 +1,5 @@
 import React from 'react';
-import { MIcon } from '..';
+import { MIcon, DIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';

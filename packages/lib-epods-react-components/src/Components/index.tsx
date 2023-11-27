@@ -24,7 +24,7 @@ export { FormControl } from './Form-control';
 export { Input } from './Input';
 export { Slider } from './Slider';
 export { FileUpload } from './Upload';
-export { PhoneInput } from './PhoneInput';
+// export { PhoneInput } from './PhoneInput';
 
 /**
  * INFORMATION
@@ -61,7 +61,6 @@ export { Dialog } from './Dialog';
 // export type { DialogProps } from './Dialog';
 export { Feedback } from './Feedback';
 // export type { FeedbackProps } from './Feedback';
-export { SideCanvas } from './SideCanvas';
 
 /**
  * NAVIGATION

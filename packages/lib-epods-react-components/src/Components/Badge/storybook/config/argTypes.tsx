@@ -8,7 +8,6 @@ export const argTypes = {
 		control: {
 			type: 'select',
 			options: [
-				'blue',
 				'green',
 				'red',
 				'grey',

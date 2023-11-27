@@ -15,13 +15,12 @@ export default {
 		displayValueAtRangeIndex: { table: { disable: true } },
 		formatDisplayValue: { table: { disable: true } },
 		disabled: { table: { category: 'Theme and layout' } },
-		readonly: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default',
+			defaultValue: 'default'
 		},
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },
@@ -85,7 +84,7 @@ export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
 
 	React.useEffect(() => {
 		setValue([new Date()]);
-	}, []);
+	}, [])
 
 	const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
 	return (
@@ -122,7 +121,6 @@ export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
 						console.log('changed');
 					}}
 					mountNode={ref.current}
-					readOnly
 				/>
 			</FormControl>
 			<span ref={ref}></span>

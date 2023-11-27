@@ -1,7 +1,7 @@
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
 import { StyletronComponent, styled } from 'styletron-react';
 
-export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemWrapper: StyletronComponent<any, any> = styled('div', {
 	border: '1px solid var(--epods--color-border-light)',
 	borderRadius: '4px',
 	paddingTop: '8px',
@@ -21,19 +21,19 @@ export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
 	':focus-visible': focusRingNoGap,
 });
 
-export const HistoryItemGridWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemGridWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexGrow: 1,
 	flexDirection: 'column',
 	height: '100%',
 });
 
-export const TopContainer: StyletronComponent<any> = styled('div', {
+export const TopContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'space-between',
 });
 
-export const BottomContainer: StyletronComponent<any> = styled('div', {
+export const BottomContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'space-between',
 	marginTop: 'auto',
@@ -42,7 +42,7 @@ export const BottomContainer: StyletronComponent<any> = styled('div', {
 	borderTop: '1px solid #dddddd',
 });
 
-export const TopLeft: StyletronComponent<any> = styled('div', {
+export const TopLeft: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	minWidth: '30px',
 	'.text-bold': {
@@ -50,17 +50,17 @@ export const TopLeft: StyletronComponent<any> = styled('div', {
 	},
 });
 
-export const TopRight: StyletronComponent<any> = styled('div', {
+export const TopRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
 
-export const BottomRight: StyletronComponent<any> = styled('div', {
+export const BottomRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
 
-export const Comment: StyletronComponent<any> = styled('span', ({ isExpanded, numberOfLines }) => ({
+export const Comment: StyletronComponent<any, any> = styled('span', ({ isExpanded, numberOfLines }) => ({
 	maxHeight: isExpanded ? 'none' : `calc(1.5em * ${numberOfLines})`,
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
@@ -75,13 +75,13 @@ export const Comment: StyletronComponent<any> = styled('span', ({ isExpanded, nu
 	marginTop: '6px',
 }));
 
-export const EventDate: StyletronComponent<any> = styled('span', {
+export const EventDate: StyletronComponent<any, any> = styled('span', {
 	fontSize: '16px',
 	alignItems: 'center',
 	minWidth: 'max-content',
 });
 
-export const Name: StyletronComponent<any> = styled('span', {
+export const Name: StyletronComponent<any, any> = styled('span', {
 	fontWeight: '600',
 	fontSize: '16px',
 	marginTop: 'auto',

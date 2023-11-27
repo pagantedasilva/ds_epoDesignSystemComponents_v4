@@ -122,7 +122,7 @@ module.exports = {
 		},
 		{
 			label: 'outlined',
-			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite&args=outlined:true',
+			url: baseUrl + 'iframe.html?id=epo-roleindicator--playground-lite',
 			selectors: ['.bg-body'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

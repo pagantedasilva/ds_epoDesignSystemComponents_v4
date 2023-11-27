@@ -27,7 +27,7 @@ export const PaginatorLabel = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="Label"
+			template="Label"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -52,7 +52,7 @@ export const PaginatorLabelWithBorder = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="LabelBorder"
+			template="LabelBorder"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -77,7 +77,7 @@ export const PaginatorGoTo = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="GoTo"
+			template="GoTo"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -102,7 +102,7 @@ export const PaginatorGoToWithBorder = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="GoToBorder"
+			template="GoToBorder"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -127,7 +127,7 @@ export const PaginatorGoToLabel = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="GoToLabel"
+			template="GoToLabel"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -152,7 +152,7 @@ export const PaginatorGoToLabelWithBorder = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="GoToLabelBorder"
+			template="GoToLabelBorder"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -177,7 +177,7 @@ export const PaginatorItemsLabel = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="ItemsLabel"
+			template="ItemsLabel"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -202,7 +202,7 @@ export const PaginatorItemsLabelWithBorder = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="ItemsLabelBorder"
+			template="ItemsLabelBorder"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -227,7 +227,7 @@ export const PaginatorButtonsItemsGoTo = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="ButtonsItemsGoTo"
+			template="ButtonsItemsGoTo"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -252,7 +252,7 @@ export const PaginatorButtonsItemsGoToWithBorder = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="ButtonsItemsGoToBorder"
+			template="ButtonsItemsGoToBorder"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}
@@ -277,7 +277,7 @@ export const PaginatorToolbar = () => {
 
 	return (
 		<Paginator
-			paginatorTemplate="Toolbar"
+			template="Toolbar"
 			first={customFirst}
 			page={currentPage}
 			rows={customRows}

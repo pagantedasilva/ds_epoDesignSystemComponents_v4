@@ -13,13 +13,12 @@ import {
 } from 'baseui/menu';
 import { FixedSizeList } from 'react-window';
 import { optionContentStyle } from '../styles';
-import { useStyletron } from '../../../Themes';
 
 //import { useVirtual } from 'react-virtual'
 
 
 export default {
-	title: 'Forms/Dropdown/Patterns/With Many Items',
+	title: 'Forms/Dropdown/Patterns/WithManyItems',
 	component: Dropdown,
 	parameters: {
 		epo: 'drupal-playground',
@@ -60,7 +59,6 @@ const FixedSizeListItem = ({
 	style: React.CSSProperties;
 }) => {
 	const { item, overrides, ...restChildProps } = data[index].props;
-	const [css] = useStyletron();
 
 	return (
 		<ListItem
@@ -69,7 +67,7 @@ const FixedSizeListItem = ({
 			style={{
 				boxSizing: 'border-box',
 				...style,
-				width: 'calc(100% - 16px)',
+				width: '98%',
 				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props)
 			}}
 			{...restChildProps}
@@ -98,7 +96,7 @@ const VirtualDropdown = React.forwardRef((props: any, ref) => {
 	);
 
 	return (
-		<StyledList ref={ref} style={{marginTop: "var(--epods--space-inset-negative-s2)", marginBottom: "var(--epods--space-inset-negative-xs)"}}>
+		<StyledList ref={ref}>
 			<FixedSizeList
 				width="100%"
 				height={height}
@@ -124,7 +122,7 @@ for (let i = 0; i < 10000; i += 1) {
 	});
 }
 
-export const WithManyItems = () => {
+export const Example = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
 		<Dropdown
@@ -138,7 +136,6 @@ export const WithManyItems = () => {
 		/>
 	);
 }
-/* 
 function RowVirtualizerDynamic({ rows }) {
 	const parentRef = React.useRef()
 
@@ -187,7 +184,7 @@ function RowVirtualizerDynamic({ rows }) {
 			</div>
 		</>
 	)
-} */
+}
 
 
 /*

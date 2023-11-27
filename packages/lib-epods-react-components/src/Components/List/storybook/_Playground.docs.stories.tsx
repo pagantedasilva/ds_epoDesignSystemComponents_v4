@@ -34,28 +34,24 @@ export const PlaygroundLite = ({
 	const iconItems = [
 		{ label: 'Item one', icon: 'home' },
 		{ label: 'Item two', icon: 'home' },
-		{ separator: true, disabled: true },
 		{ label: 'Item three', icon: 'home' },
 		{ label: 'Item four', icon: 'home' },
 	];
 	const disabledItems = [
 		{ label: 'Item one', disabled: true },
 		{ label: 'Item two', disabled: true },
-		{ separator: true, disabled: true },
 		{ label: 'Item three' },
 		{ label: 'Item four' },
 	];
 	const someIconItems = [
 		{ label: 'Item one', icon: 'home' },
 		{ label: 'Item two', icon: 'search' },
-		{ separator: true, disabled: true },
 		{ label: 'Item three', icon: false },
 		{ label: 'Item four', icon: false },
 	];
 	const checkboxItems = [
 		{ id: 1, label: 'Item one', checked: true },
 		{ id: 2, label: 'Item two', checked: true },
-		{ separator: true, disabled: true },
 		{ id: 3, label: 'Item three', checked: false },
 		{ id: 4, label: 'Item four', checked: true },
 	];
@@ -74,15 +70,12 @@ export const PlaygroundLite = ({
 
 	const SECOND_CHILD = [
 		{ label: 'You have to update the style' },
-		{ separator: true, disabled: true },
 		{ label: '..and then the overrides props', subList: THIRD_CHILD },
-		{ separator: true, disabled: true },
 		{ label: 'with a custom component' },
 	];
 
 	const FIRST_CHILD = [
 		{ label: 'You have to update the style', subList: SECOND_CHILD },
-		{ separator: true, disabled: true },
 		{ label: '..and then the overrides props' },
 		{ label: 'with a custom component' },
 	];
@@ -91,7 +84,6 @@ export const PlaygroundLite = ({
 		{ label: 'Nested item one', subList: FIRST_CHILD },
 		{ label: 'Nested item two', subList: SECOND_CHILD },
 		{ label: 'Nested item three', subList: THIRD_CHILD },
-		{ separator: true, disabled: true },
 		{ label: 'Nested item four' },
 	];
 
@@ -128,7 +120,6 @@ export const PlaygroundLite = ({
 	return (
 		<>
 			<List
-				size={args.size}
 				items={loadItems}
 				multiselect={multiselect}
 				onItemSelect={(item: any) => {

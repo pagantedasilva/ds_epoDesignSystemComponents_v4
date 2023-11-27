@@ -10,7 +10,6 @@ export type SidebarItemProps = {
 	isactive?: string;
 	size?: TSize;
 	hasSubitems?: boolean;
-	className?: string;
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
@@ -27,13 +26,11 @@ export type SidebarGroupProps = React.ComponentProps<'nav'> & {
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	middleGroup?: React.ReactElement<SidebarGroupProps>;
 	defaultIsCollapsed?: boolean;
 	widthExpanded?: string;
 	collapseButtonPlacement?: 'top' | 'bottom';
 	hideCollapseButton?: boolean;
 	asOverlay?: boolean;
-	expandAsOverlay?: boolean;
 	fixable?: boolean;
 	resizable?: boolean;
 	size?: TSize;

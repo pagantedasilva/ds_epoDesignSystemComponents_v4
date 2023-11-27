@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { TreeTable } from 'primereact/treetable';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 import * as meta from '../../meta-data.json';
 
-export const View = (props: IDummyProps) => {
+export const View = (props: ISmartProps) => {
 	const {
 		rootref,
 		testId = 'epo-data-tree',
@@ -12,21 +12,21 @@ export const View = (props: IDummyProps) => {
 		bordered,
 		size,
 		verticalHeaderAlignment = 'middle',
-		verticalCellAligment = 'middle',
+		verticalCellAlignment = 'middle',
 		...rest
 	} = props;
 	const _stripped = stripped ? 'p-treetable-striped ' : '';
 	const _bordered = bordered ? 'p-treetable-gridlines ' : '';
 	const _sizesMap = {
-		"mini": "p-treetable-xs ",
-		"compact": "p-treetable-sm ",
-		"default": "",
-		"large": "p-treetable-lg ",
-	}
+		mini: 'p-treetable-xs ',
+		compact: 'p-treetable-sm ',
+		default: '',
+		large: 'p-treetable-lg ',
+	};
 	const _size = _sizesMap[size || 'default'];
 
-	const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment
-	const _cellAligment = 'p-treetable-cell-' + verticalCellAligment
+	const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment;
+	const _cellAlignment = 'p-treetable-cell-' + verticalCellAlignment;
 
 	return (
 		<div
@@ -35,10 +35,10 @@ export const View = (props: IDummyProps) => {
 			{...{ part: `epo-data-tree-${meta.version}` }}
 			className={`epo-data-tree-${meta.version}`}
 		>
-			<TreeTable 
-				ref={rootref} 
+			<TreeTable
+				ref={rootref}
 				{...rest}
-				className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAligment}`}
+				className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAlignment}`}
 			></TreeTable>
 		</div>
 	);

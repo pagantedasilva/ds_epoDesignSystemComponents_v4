@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
 import { mergeOverrides, styled } from 'baseui';
 import { IDummyProps } from './types';
@@ -15,8 +15,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const myRef = React.useRef<any>();
 
 	const onDettach = (event: any) => {
-		setDettached((_d: boolean) => !_d)
-	}
+		setDettached((_d: boolean) => !_d);
+	};
 
 	const DrawerComponent = () => {
 		return (
@@ -32,17 +32,16 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			>
 				{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
 				{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
-				{props.children}
+				{props.children as ReactNode}
 			</DrawerBW>
 		);
-	}
+	};
 	return (
 		<>
 			<DrawerComponent />
 			<span ref={myRef}></span>
 		</>
 	);
-
 });
 
 export const DrawerTitleView = styled('h1', () => {

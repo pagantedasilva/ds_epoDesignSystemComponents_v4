@@ -23,10 +23,6 @@ export interface ISharedOwnProps {
 	 * Renders component in warning state
 	 */
 	warning?: boolean;
-	/**
-	 * Set the phantom input kind
-	 */
-	phantom?: boolean;
 }
 
 // External libraries props shared between smart and dummy

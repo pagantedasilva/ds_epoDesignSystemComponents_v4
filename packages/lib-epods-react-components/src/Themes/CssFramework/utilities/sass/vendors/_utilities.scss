@@ -1630,17 +1630,17 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-base) !important;
+	font-family: var(--epods--font-base);
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-semibold {
-	font-family: var(--epods--font-base-semibold) !important;
+	font-family: var(--epods--font-base-semibold);
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
 .text-bold {
-	font-family: var(--epods--font-base-bold) !important;
+	font-family: var(--epods--font-base-bold);
 	font-weight: var(--epods--text-regular-font-weight);
 }
 
@@ -2222,17 +2222,3 @@
 	height: auto !important;
 }
 
-.kbd {
-	background: var(--epods--color-grey-300);
-    padding-left: var(--epods--space-inset-s);
-    padding-right: var(--epods--space-inset-s);
-    border-radius: 4px;
-    box-shadow: 0px 1px 0 0 var(--epods--color-grey-600);
-    color: var(--epods--color-grey-800);
-    font-family: var(--epods--font-secondary-semibold);
-}
-
-.kbd-large {
-	padding-top: var(--epods--space-inset-xs2);
-	padding-bottom: var(--epods--space-inset-xs2);
-}

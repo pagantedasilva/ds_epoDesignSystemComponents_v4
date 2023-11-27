@@ -1,5 +1,5 @@
 import React, { useEffect, CSSProperties } from 'react';
-import { Tabs, Tab } from 'baseui/tabs-motion';
+import { Tabs, Tab, Fill } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
@@ -95,7 +95,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 								onMouseLeave={() => setColorIconLeft(colorIconDefault)}
 								className={css(iconContainerButton as StyleObject)}
 								onClick={() => {
-									setActiveKey(-activeKey === 0 ? 0 : +activeKey - 1);
+									setActiveKey(-activeKey === 0 ? 0 : (activeKey as number) - 1);
 								}}
 							>
 								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
@@ -112,7 +112,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					}
 				}}
 				orientation={orientation}
-				fill={fill}
+				fill={fill as Fill}
 				activateOnFocus={activateOnFocus}
 				{...rest}
 				overrides={
@@ -135,7 +135,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 								onMouseLeave={() => setColorIconRight(colorIconDefault)}
 								style={iconContainerButton as CSSProperties}
 								onClick={() => {
-									setActiveKey(+activeKey === getMax() ? getMax() : +activeKey + 1);
+									setActiveKey(
+										(activeKey as number) === getMax() ? getMax() : (activeKey as number) + 1,
+									);
 								}}
 							>
 								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />

@@ -9,11 +9,12 @@ export const RadioGroup = React.forwardRef((props: RadioGroupProps, ref: any) =>
 	const { items, ...rest } = props;
 	return (
 		<View {...rest} ref={ref}>
-			{items?.map((item: IItemType, _index: number) => (
-				<Radio key={_index} size={props.size} {...item}>
-					{item.label}
-				</Radio>
-			))}
+			{items &&
+				items.map((item: IItemType, _index: number) => (
+					<Radio key={_index} size={props.size} {...item}>
+						{item.label}
+					</Radio>
+				))}
 			{props.children}
 		</View>
 	);

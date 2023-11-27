@@ -55,9 +55,7 @@ module.exports = {
 		},
 		{
 			label: 'with collapsePopover visible',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-breadcrumbs--playground-lite&args=collapsePopover:true&viewMode=story',
+			url: baseUrl + 'iframe.html?id=navigation-breadcrumbs--playground-lite&args=&viewMode=story',
 			clickSelector: 'i.icon-more_horiz',
 			postInteractionWait: 1000,
 			selectorExpansion: true,

@@ -2,7 +2,7 @@ import React, { useState, useCallback, useMemo, memo } from 'react';
 import { useStyletron } from '../../Themes';
 import { Badge } from '../../Components/Badge';
 import { H4, H5 } from '../Typography';
-import { Panel } from '../../Components/Panel';
+import { Panel, StatefulPanel } from '../../Components/Panel';
 import HistoryHeaderActions from './Components/HistoryActions';
 import HistoryContainer from './Components/HistoryContainer';
 import HistoryHeader from './Components/HistoryHeader';
@@ -159,10 +159,9 @@ export const View = memo((props: HistoryProps) => {
 
 					{history?.pastActions &&
 						history.pastActions.map((pastAction, index) => (
-							<Panel
+							<StatefulPanel
 								key={index}
 								onClick={() => togglePanel(index)}
-								expanded={expandedPanels[index]}
 								hideBorder
 								hideSeparator
 								accordionList
@@ -223,7 +222,7 @@ export const View = memo((props: HistoryProps) => {
 										numberOfLinesForComment={numberOfLinesForComment}
 									/>
 								))}
-							</Panel>
+							</StatefulPanel>
 						))}
 				</Panel>
 			) : (

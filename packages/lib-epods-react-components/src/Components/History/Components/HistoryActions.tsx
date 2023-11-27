@@ -47,6 +47,7 @@ function ActionBar({
 						data-qa="display-list"
 						aria-label="Display list"
 						tooltip={{
+							children: '',
 							content: 'Display list',
 							placement: 'bottom',
 							ignoreBoundary: true,
@@ -57,6 +58,7 @@ function ActionBar({
 						data-qa="display-grid"
 						aria-label="Display grid"
 						tooltip={{
+							children: '',
 							content: 'Display grid',
 							placement: 'bottom',
 							ignoreBoundary: true,
@@ -84,6 +86,7 @@ function ActionBar({
 					aria-label="Sort Ascending"
 					data-qa="sort-asc"
 					tooltip={{
+						children: '',
 						content: 'Oldest first',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -95,6 +98,7 @@ function ActionBar({
 					aria-label="Sort Descending"
 					tooltip={{
 						content: 'Most recent first',
+						children: '',
 						placement: 'bottom',
 						ignoreBoundary: true,
 					}}
@@ -107,6 +111,7 @@ function ActionBar({
 				data-qa="history-toggle"
 				onClick={onToggle}
 				tooltip={{
+					children: '',
 					content: 'Toggle screen',
 					placement: 'bottom',
 					ignoreBoundary: true,

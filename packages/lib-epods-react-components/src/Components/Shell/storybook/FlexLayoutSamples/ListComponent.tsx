@@ -12,6 +12,8 @@ const parentListStyle = {
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-grey-950)';
+	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
 		color: listItemColor,
@@ -22,9 +24,9 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: '4px',
-		border: 'var(--epods--list-item-transparent-border)',
+		border: listItemTransparentBorder,
 		':hover': {
-			border: 'var(--epods--list-item-hover-border)',
+			border: listItemHoverBorder,
 			backgroundColor: 'transparent',
 		},
 	};

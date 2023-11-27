@@ -71,33 +71,17 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		Input: {
-			style: ({ $theme, $isFocused }: any) =>
-				!$isFocused && props.phantom && !!props.asTitle
-					? {
-							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
-							backgroundColor: 'transparent',
-							height: `var(--epods--input-${rest.size}-height)`,
-							border: '0',
-							fontSize: `var(--epods--font-size-${props.asTitle})`,
-							lineHeight: `var(--epods--line-height-${props.asTitle})`,
-							marginBottom: '0px',
-							marginTop: '0px',
-							paddingLeft: '0px',
-							color: 'var(--epods--color-text-ds-dark)',
-							fontFamily: 'var(--epods--font-secondary-semibold)',
-					  }
-					: {
-							...InputBaseFontStyle($theme, rest),
-							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
-							...InputColorStyle($theme, props),
-							color: 'inherit',
-							backgroundColor: 'transparent',
-							height: `var(--epods--input-${rest.size}-height)`,
-					  },
+			style: ({ $theme }: any) => {
+				return {
+					...InputBaseFontStyle($theme, rest),
+					...InputSpacing($theme, props),
+					...InputDisabledStyle($theme, props),
+					...InputColorStyle($theme, props),
+					color: 'inherit',
+					backgroundColor: 'transparent',
+					height: `var(--epods--input-${rest.size}-height)`,
+				};
+			},
 			props: {
 				...getFormCustomProps(props),
 				...dataAria,
@@ -119,9 +103,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$required,
 				$adjoined,
 				...args
-			}: any) => (
-				<CloseIconComponent tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} />
-			),
+			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
 		},
 		MaskToggleButton: {
 			component: (args: any) => {
@@ -155,11 +137,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					paddingLeft: '0',
-					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
-			props: {'data-epo': 'close-button-container'}
 		},
 		EndEnhancer: {
 			style: ({ $theme }: any) => {

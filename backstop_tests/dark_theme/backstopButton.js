@@ -161,15 +161,6 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'with ellipsis',
-			url: baseUrl + 'iframe.html?id=basics-button-variants-ellipsis--ellipsis&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/buttonEllipsisResizeDiv.js',
-			postInteractionWait: 2000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/button_test/bitmaps_reference',

@@ -122,7 +122,6 @@ export const Submenus = () => {
 						aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}
-						className="test-classname"
 					>
 						{props.children}
 					</SidebarItem>
@@ -139,7 +138,7 @@ export const Submenus = () => {
 					height: '100%',
 				})}
 			>
-				<Sidebar asOverlay defaultIsCollapsed>
+				<Sidebar>
 					<SidebarGroup aria-label="Primary">
 						<SidebarMenuItem
 							icon="account_balance"

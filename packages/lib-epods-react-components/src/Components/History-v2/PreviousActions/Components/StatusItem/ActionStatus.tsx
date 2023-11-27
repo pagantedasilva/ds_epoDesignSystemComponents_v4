@@ -30,7 +30,7 @@ const ActionStatus = ({
 	) : null;
 };
 
-const ActionStatusWrapper: StyletronComponent<any> = styled('div', {
+const ActionStatusWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	span: {

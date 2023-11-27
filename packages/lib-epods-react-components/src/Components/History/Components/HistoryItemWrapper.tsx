@@ -1,7 +1,7 @@
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
 import { StyletronComponent, styled } from 'styletron-react';
 
-export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemWrapper: StyletronComponent<any, any> = styled('div', {
 	border: '1px solid var(--epods--color-border-light)',
 	borderRadius: '4px',
 	paddingTop: '8px',
@@ -19,19 +19,19 @@ export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
 	':focus-visible': focusRingNoGap,
 });
 
-export const HistoryItemGridWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemGridWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexGrow: 1,
 	flexDirection: 'column',
-	height: '100%'
+	height: '100%',
 });
 
-export const TopContainer: StyletronComponent<any> = styled('div', {
+export const TopContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'space-between',
 });
 
-export const BottomContainer: StyletronComponent<any> = styled('div', (props: any) => ({
+export const BottomContainer: StyletronComponent<any, any> = styled('div', (props: any) => ({
 	display: 'flex',
 	justifyContent: 'space-between',
 	marginTop: 'auto',
@@ -40,7 +40,7 @@ export const BottomContainer: StyletronComponent<any> = styled('div', (props: an
 	borderTop: props.isGridItem && '1px solid #dddddd',
 }));
 
-export const TopLeft: StyletronComponent<any> = styled('div', {
+export const TopLeft: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	minWidth: '30px',
 	'.text-bold': {
@@ -48,37 +48,37 @@ export const TopLeft: StyletronComponent<any> = styled('div', {
 	},
 });
 
-export const TopRight: StyletronComponent<any> = styled('div', {
+export const TopRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
 
-export const BottomRight: StyletronComponent<any> = styled('div', {
+export const BottomRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
-export const Comment: StyletronComponent<any> = styled('span', (props: any) => ({
+export const Comment: StyletronComponent<any, any> = styled('span', (props: any) => ({
 	fontSize: '16px',
 	overflowX: props.ellipsis ? 'hidden' : 'initial',
 	textOverflow: props.ellipsis ? 'ellipsis' : 'initial',
 	whiteSpace: props.ellipsis ? 'nowrap' : 'break-spaces',
-	marginBottom: !props.ellipsis && props.gridItem ? '14px' : ''
+	marginBottom: !props.ellipsis && props.gridItem ? '14px' : '',
 }));
 
-export const EventDate: StyletronComponent<any> = styled('span', {
+export const EventDate: StyletronComponent<any, any> = styled('span', {
 	fontSize: '16px',
 	alignItems: 'center',
 	minWidth: 'max-content',
 });
 
-export const Name: StyletronComponent<any> = styled('span', {
+export const Name: StyletronComponent<any, any> = styled('span', {
 	fontWeight: '600',
 	fontSize: '16px',
 	marginTop: 'auto',
 	marginBottom: 'auto',
 });
 
-export const NoComments: StyletronComponent<any> = styled('div', {
+export const NoComments: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flex: '1',
 	justifyContent: 'center',
@@ -87,7 +87,7 @@ export const NoComments: StyletronComponent<any> = styled('div', {
 	marginBottom: '14px',
 });
 
-export const BlueDot: StyletronComponent<any> = styled('div', {
+export const BlueDot: StyletronComponent<any, any> = styled('div', {
 	height: '8px',
 	width: '8px',
 	borderRadius: '100%',

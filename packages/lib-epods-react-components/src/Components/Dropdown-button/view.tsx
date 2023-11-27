@@ -1,12 +1,11 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { overrides as customOverrides, popoverOverrides as customPopoverOverrides } from './overrides';
+import { overrides as customOverrides, popoverOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { mergeOverrides } from 'baseui';
 
 import * as meta from '../../meta-data.json';
 
@@ -36,14 +35,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		ignoreBoundary,
 		onClose,
 		isCustomSizeList = false,
-		type = 'button',
-		popoverOverrides,
-		popoverMountNode,
-		showArrow = false,
-		popoverListOverrides = {},
-		popoverProps,
-		isPopoverOpen = false,
-		onOpenCallback,
 		...rest
 	} = props;
 
@@ -91,12 +82,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const spanRef = React.useRef<any>(null);
 	const [isOpen, setOpen] = React.useState(false);
-	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
-
-	if (isPopoverOpen !== isPrevPopoverOpen) {
-		setOpen(isPopoverOpen);
-		setIsPrevPopoverOpen(isPopoverOpen);
-	}
 
 	React.useEffect(() => {
 		setOpen(false);
@@ -139,14 +124,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<Popover
 				focusLock
 				placement={popoverPlacement}
-				mountNode={popoverMountNode || spanRef.current}
+				mountNode={spanRef.current}
 				ignoreBoundary={ignoreBoundary}
-				showArrow={showArrow}
 				isOpen={isOpen}
-				onClick={event => {
-					const _getOpen = !isOpen;
+				onClick={() => {
 					setOpen(!isOpen);
-					_getOpen && onOpenCallback && onOpenCallback();
 				}}
 				onClickOutside={() => {
 					closeDropdownButton();
@@ -162,7 +144,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					!props.nestedComponent ? (
 						<List
 							hideFocusRing
-							size={props.size as any}
+							size={props.size}
 							multiselect={multiselect}
 							items={items}
 							styleListContainer={styleListContainer}
@@ -178,25 +160,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									onItemSelect(item);
 								}
 							}}
-							overrides={mergeOverrides(
-								customOverrides({
-									props,
-									onClickOutside: closeDropdownButton,
-									onCloseList: closeDropdownButton,
-								}) as any,
-								popoverListOverrides as any,
-							)}
+							overrides={customOverrides({
+								props,
+								onClickOutside: closeDropdownButton,
+								onCloseList: closeDropdownButton,
+							})}
 						/>
 					) : (
 						nestedComponent
 					)
 				}
-				overrides={
-					popoverOverrides
-						? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any)
-						: customPopoverOverrides
-				}
-				{...popoverProps}
+				overrides={popoverOverrides}
 			>
 				<Button
 					disabled={disabled}
@@ -204,17 +178,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						typeof iconChevron == 'string'
 							? (iconChevron as string)
 							: iconChevron === true
-							? 'keyboard_arrow_down'
-							: undefined
+							  ? 'keyboard_arrow_down'
+							  : undefined
 					}
 					{..._icon}
-					{...rest}
+					// {...rest}
 					size={size}
 					isSelected={isOpen}
 					shape={buttongroupShape || shape}
 					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
-					type={type}
 				>
 					{children || (icon && ' ')}
 				</Button>

@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { withPermissions } from './withPermissions';
 
-class OCComponent<P> extends React.Component<P> {
+class OCComponent<P> extends React.Component<{ children: ReactNode }> {
 	// interface AllowActions
 	render() {
 		return this.props.children;

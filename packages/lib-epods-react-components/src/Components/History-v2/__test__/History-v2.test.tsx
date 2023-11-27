@@ -8,7 +8,8 @@ import {
 	DivisionAllocation,
 	History,
 	RemoveClassConfirmation,
-	Transfer
+	Transfer,
+	TransferProposeClass
 } from '../index';
 import TaskKeys from '../MockData/ActionStatusLabels';
 import historyEvents from '../MockData/historyData.json';
@@ -59,7 +60,7 @@ describe('History with sort descending', () => {
 		ALLOCATE: <DivisionAllocation />,
 		CONFIRM_LEAD_CLASS: <ConfirmClass />,
 		REMOVE_LEAD_CLASS_CONFIRMATION: <RemoveClassConfirmation />,
-		TRANSFER: <Transfer />,
+		TRANSFER: <TransferProposeClass />,
 		TRANSFER_MANAGER: <Transfer />,
 		REASSIGN_LEAD_CLASS: <ChangeLeadClass />,
 	};

@@ -45,7 +45,7 @@ export interface ISharedOwnProps {
 	onTabChange?: ({ activeKey }: { activeKey: React.Key }) => any;
 }
 
-export interface ITabsPropsLite extends Omit<Omit<TabsProps, 'children'>, 'size'> {}
+export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = ITabsPropsLite;

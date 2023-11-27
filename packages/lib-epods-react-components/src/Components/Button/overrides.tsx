@@ -1,7 +1,6 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 import * as meta from '../../meta-data.json';
-import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
 	const {
@@ -22,18 +21,22 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		props.size == 'large'
 			? 'var(--epods--button-large-icon-margin)'
 			: props.size == 'compact'
-				? 'var(--epods--button-compact-icon-margin)'
-				: props.size == 'mini'
-					? 'var(--epods--button-mini-icon-margin)'
-					: 'var(--epods--button-default-icon-margin)';
+			  ? 'var(--epods--button-compact-icon-margin)'
+			  : props.size == 'mini'
+			    ? 'var(--epods--button-mini-icon-margin)'
+			    : 'var(--epods--button-default-icon-margin)';
 
 	return {
 		BaseButton: {
-			style: ({ isSelected, $theme }: any) => {
-				const _ellipsis = ellipsis ? {
-					display: 'inline-flex !important',
-					justifyContent: 'start'
-				} : {}
+			style: ({ isSelected }: any) => {
+				const _ellipsis = ellipsis
+					? {
+							overflow: 'hidden',
+							whiteSpace: 'nowrap',
+							textOverflow: 'ellipsis',
+							display: 'inline-block !important',
+					  }
+					: {};
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),

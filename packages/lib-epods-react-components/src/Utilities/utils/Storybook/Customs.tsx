@@ -1,8 +1,7 @@
 import React from "react"
 import { useStyletron } from "../../../Themes";
-import { Props } from "@storybook/addon-docs/blocks";
 
-export const PlaceholderComponent = ({ className, number, children }: any) => {
+export const PlaceholderComponent = ({ className, number }: any) => {
     const [css] = useStyletron();
     return (
         <div
@@ -13,7 +12,7 @@ export const PlaceholderComponent = ({ className, number, children }: any) => {
             })}`}
         >
             <span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>
-            <span className="text-regular">{children || 'add your custom content here'}</span>
+            <span className="text-regular">add your custom content here</span>
         </div>
     );
 };
@@ -114,7 +113,7 @@ input[type="radio"] {
     height: 18px !important;
 }
 
-/* label[title="Change to false"] {
+label[title="Change to false"] {
     background: var(--epods--color-bg-primary);
 }
 label[title="Change to false"] , 
@@ -137,7 +136,7 @@ input[type="checkbox"] + span + span {
     width: 20px;
     padding: 0 !important;
     position: absolute;
-} */
+}
 
 table.docblock-argstable tbody *, 
 table.docblock-argstable thead *, 

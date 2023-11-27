@@ -60,10 +60,6 @@ export interface ISharedOwnProps {
 	 * Layout dialog (original size property from baseUI)
 	 */
 	layout?: 'auto' | 'default' | 'full';
-	/**
-	 * Footer of the dialog
-	 */
-	// footer?: ReactNode;
 }
 
 // External libraries props shared between smart and dummy

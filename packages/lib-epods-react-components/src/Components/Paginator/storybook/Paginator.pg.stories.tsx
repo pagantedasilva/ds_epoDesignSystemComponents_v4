@@ -11,7 +11,7 @@ export default {
 	argTypes: {
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
-		paginatorTemplate: {
+		template: {
 			table: { category: 'Layout properties' },
 			type: 'select',
 			options: [
@@ -64,7 +64,7 @@ export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
 	return (
 		<div className="p-m" style={{ height: '220px' }}>
 			<Paginator
-				paginatorTemplate={args.paginatorTemplate}
+				template={args.template}
 				totalRecords={args.totalRecords}
 				first={customFirst}
 				page={currentPage}

@@ -57,7 +57,7 @@ module.exports = {
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 0.3,
+			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{

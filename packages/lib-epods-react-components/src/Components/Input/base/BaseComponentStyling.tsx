@@ -17,27 +17,17 @@ import * as meta from '../../../meta-data.json';
 import { InputProps as BaseUIInputProps } from 'baseui/input';
 
 export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
-	const {
-		clearOnEscape,
-		autoComplete,
-		autoFocus,
-		onFocus,
-		inputRef,
-		error,
-		positive,
-		type,
-		clearable,
-		...rest
-	} = props;
+	const { clearOnEscape, autoComplete, autoFocus, onFocus, inputRef, error, positive, type, clearable, ...rest } =
+		props;
 	const warning = false;
 
 	return {
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
-					...InputBaseFontStyle($theme, props),
-					...InputBaseStyle($theme, props, $isFocused),
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning, props),
+					// ...InputBaseFontStyle($theme, props),
+					// ...InputBaseStyle($theme, props, $isFocused),
+					// ...InputEpoCustoms($theme, $isFocused, $error, $positive, warning, props),
 				};
 			},
 			props: {
@@ -57,10 +47,10 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		Input: {
 			style: ({ $theme }: any) => {
 				return {
-					...InputBaseFontStyle($theme, props),
-					...InputSpacing($theme, props),
-					...InputDisabledStyle($theme, props),
-					...InputColorStyle($theme, props),
+					// ...InputBaseFontStyle($theme, props),
+					// ...InputSpacing($theme, props),
+					// ...InputDisabledStyle($theme, props),
+					// ...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 				};

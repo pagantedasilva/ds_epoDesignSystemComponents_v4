@@ -21,7 +21,7 @@ function SearchBar({
 		});
 	}
 
-	const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+	const onKeyDown = (event) => {
 		if (onSearchType) {
 			onSearchType(event);
 		}
@@ -39,7 +39,7 @@ function SearchBar({
 				onKeyDown={onKeyDown}
 				ref={searchInputRef}
 				value={value}
-				onChange={event => setValue(event.target.value)}
+				onChange={(event) => setValue(event.target.value)}
 			/>
 		</form>
 	);

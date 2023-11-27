@@ -2,11 +2,12 @@ import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
-export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
-		...borderColor(props.phantom ? 'transparent' : $theme.colors.inputBorder),
+		...borderColor($theme.colors.inputBorder),
 		...marginSize('0', '0', '0', '0'),
 		width: '100%',
 		/**
@@ -22,7 +23,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isF
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
+export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps | BaseUITextareaProps) => {
 	return {
 		fontSize: props.size
 			? `var(--epods--textarea-${props.size}-font-size)`
@@ -49,7 +50,7 @@ export const TextareaEpoCustoms = (
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme, !!props.phantom) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 	const warningCtrl = warning ? TextareaContainerWarning($theme, warning) : {};
@@ -129,13 +130,11 @@ const TextareaContainerWarning = ($theme: any, warning: boolean) => {
 	};
 };
 
-const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
+const TextareaReadonlyStyles = ($theme: typeof Theme) => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-input-readonly)',
-		...borderColor(phantom ? 'transparent' : $theme.colors.inputBorderReadonly),
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-input-readonly)',
-			...borderColor($theme.colors.inputBorder),
 		},
 	};
 };

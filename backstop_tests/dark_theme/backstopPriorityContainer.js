@@ -44,24 +44,14 @@ module.exports = {
 	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 	scenarios: [
 		{
-			label: 'with general components',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
+			label: 'with horizontal button groups',
+			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-horizontal-components',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with horizontal button groups',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-prioritycontainer-theme-button-groups-horizontal--button-groups-horizontal',
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		/* {
 			label: 'with vertical button groups',
 			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-button-groups-vertical-components',
 			postInteractionWait: 1000,
@@ -76,45 +66,18 @@ module.exports = {
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		}, */
-		// {
-		// 	label: 'with general components and dropdown component',
-		// 	url:
-		// 		baseUrl +
-		// 		'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
-		// 	postInteractionWait: 1000,
-		// 	selectorExpansion: true,
-		// 	misMatchThreshold: 0.1,
-		// 	requireSameDimensions: true,
-		// },
+		},
 		{
-			label: 'with resized div after clicking more button',
-			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
-			onReadyScript: 'puppet/custom/dark_theme/priorityContainerResizeDivAndClick.js',
-			selectors: ['viewport'],
+			label: 'with general components',
+			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with customized item properties',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed',
-			selectors: ['viewport'],
-			postInteractionWait: 1000,
-			selectorExpansion: true,
-			misMatchThreshold: 0.1,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with customized item properties after click more',
-			url:
-				baseUrl +
-				'iframe.html?id=navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed',
-			onReadyScript: 'puppet/custom/dark_theme/priorityContainerResizeDivAndClick.js',
-			selectors: ['viewport'],
+			label: 'with general components and dropdown component',
+			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--responsive-general-components-with-dropdown-button',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

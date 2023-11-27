@@ -53,9 +53,8 @@ const AppSwitcherLayout = (itemCount: number, items: any, children?: ReactNode[]
 			children={children}
 			items={items}
 			wrapperStyle={() => ({
-				width: 92,
-				height: 116,
-				borderRadius: 4,
+				width: 84,
+				height: 84,
 			})}
 			minimal
 			vertical

@@ -4,30 +4,28 @@ import { StatefulTooltip, TooltipProps, Tooltip } from '../../Components/Tooltip
 
 interface IInjectedProps {}
 
-export const addTooltip = (tooltipProps: TooltipProps = {}) => <TOriginalProps extends {}>(
-	Component:
-		| React.ComponentClass<TOriginalProps & IInjectedProps>
-		| React.StatelessComponent<TOriginalProps & IInjectedProps>,
-) => {
-	type ResultProps = TOriginalProps; // & ExternalProps;
-	const result = class YourComponentName extends React.Component<ResultProps> {
-		constructor(props: ResultProps) {
-			super(props);
-		}
+export const addTooltip =
+	(tooltipProps: TooltipProps) =>
+	<TOriginalProps extends {}>(Component: React.ComponentClass<TOriginalProps & IInjectedProps>) => {
+		type ResultProps = TOriginalProps; // & ExternalProps;
+		const result = class YourComponentName extends React.Component<ResultProps> {
+			constructor(props: ResultProps) {
+				super(props);
+			}
 
-		render(): JSX.Element {
-			return tooltipProps.content ? (
-				<StatefulTooltip {...tooltipProps}>
+			render(): JSX.Element {
+				return tooltipProps.content ? (
+					<StatefulTooltip {...tooltipProps}>
+						<Component {...this.props} {...this.state} />
+					</StatefulTooltip>
+				) : (
 					<Component {...this.props} {...this.state} />
-				</StatefulTooltip>
-			) : (
-				<Component {...this.props} {...this.state} />
-			);
-		}
-	};
+				);
+			}
+		};
 
-	return result;
-};
+		return result;
+	};
 
 // eslint-disable-next-line @typescript-eslint/class-name-casing, @typescript-eslint/interface-name-prefix
 export interface withTooltipProps {

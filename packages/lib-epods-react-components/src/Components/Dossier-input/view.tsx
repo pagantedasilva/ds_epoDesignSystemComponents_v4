@@ -167,7 +167,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const localOverrides = customOverrides(props, isExpanded, css) as any;
 
 	return (
-		<div className={css(modalContainer())} data-testid="epo-dossier-input" data-epo="epo-dossier-input" ref={ref}>
+		<div className={css(modalContainer())} data-epo="epo-dossier-input" ref={ref}>
 			<Dropdown
 				clearable
 				backspaceRemoves

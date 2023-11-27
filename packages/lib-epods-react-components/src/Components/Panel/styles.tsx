@@ -279,9 +279,6 @@ export const panelHeaderStyles = (
 				':focus': {
 					...focusRingOutline,
 				},
-				':focus-within': {
-					...focusRingOutline,
-				},
 			} as StyleObject;
 		},
 	};

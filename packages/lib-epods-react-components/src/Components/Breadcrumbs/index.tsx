@@ -87,7 +87,6 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 								theme="tertiary-phantom"
 								iconBefore="more_horiz"
 								size="compact"
-								data-testid="epo-breadcrumb-collapsebtn"
 							/>
 						</StatefulPopover>
 					);
@@ -101,7 +100,6 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 								iconBefore={'home'}
 								className={css(breadcrumbsHomeIconStyle(theme))}
 								aria-label="Homepage"
-								data-testid="epo-bbreadcrumbs-home"
 							/>
 						</Tooltip>
 					);
@@ -130,3 +128,101 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 	);
 });
 
+export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: any) => {
+	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+
+	const [displayedItems, updateDisplayedItems] = useState<any>([]);
+	const [css, theme]: any = useStyletron();
+
+	const items =
+		initialJsonItems ||
+		React.useMemo(() => {
+			return React.Children.map(children, ({ props = {} }: any) => {
+				return {
+					...props,
+					label: props.children,
+				};
+			});
+		}, [children]);
+
+	const itemsBeforeEllipsis: IItems[] = React.useMemo(() => {
+		return uncollapsedItems > (items?.length || 0) / 2
+			? items?.slice(0, (items?.length - 1) / 2) || []
+			: items?.slice(0, uncollapsedItems) || [];
+	}, [items, uncollapsedItems]);
+
+	const itemsAfterEllipsis: IItems[] = React.useMemo(() => {
+		return uncollapsedItems > (items?.length || 0) / 2
+			? items?.slice((items?.length - 1) / 2) || []
+			: items?.slice(items.length - uncollapsedItems) || [];
+	}, [items, uncollapsedItems]);
+
+	useEffect(() => {
+		const newItems = props.collapse
+			? [/* ...itemsBeforeEllipsis,  */ { ellipsis: true }, ...itemsAfterEllipsis]
+			: items;
+
+		updateDisplayedItems(newItems);
+	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
+
+	return (
+		<View {...rest} ref={ref}>
+			{displayedItems?.map((item: any, index: number) => {
+				const { home, ...itemRest } = item;
+				const key = `${item.label}_${index}`;
+
+				if (item.ellipsis) {
+					// todo-a11y: add tooltip with text equal aria-label
+					return (
+						<StatefulPopover
+							content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
+							placement="bottomLeft"
+							inverted
+						>
+							<Button
+								aria-label="Expand breadcrumb"
+								key={key}
+								theme="tertiary"
+								iconBefore="more_horiz"
+								size="compact"
+								data-testid="epo-breadcrumb-collapsebtn"
+							/>
+						</StatefulPopover>
+					);
+				}
+				if (item.home || item.iconBefore === 'home') {
+					return (
+						<Tooltip content="Homepage" placement="bottomLeft">
+							<Link
+								{...itemRest}
+								key={key}
+								iconBefore={'home'}
+								className={css(breadcrumbsHomeIconStyle(theme))}
+								aria-label="Homepage"
+							/>
+						</Tooltip>
+					);
+				}
+				if (displayedItems && index === displayedItems.length - 1) {
+					return (
+						<span key={key} className={css(breadcrumbsLastItemStyle())}>
+							{item.label}
+						</span>
+					);
+				}
+				if (item.href) {
+					return (
+						<Link key={key} iconBefore={item.icon} {...item}>
+							{item.label}
+						</Link>
+					);
+				}
+				return (
+					<Link key={key} href="#">
+						{item.label}
+					</Link>
+				);
+			})}
+		</View>
+	);
+});

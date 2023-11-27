@@ -763,6 +763,7 @@ export const Bmcd = () => {
 			}
 		});
 
+		// setSelectedNodeKeys(updateSelection) => to remove elements conut === 0 from selection
 		setSelectedNodeKeys(value);
 	};
 
@@ -930,54 +931,6 @@ export const Bmcd = () => {
 				<Column field="name" header="Name" body={nameColumnBody} />
 				<Column field="address" header={addressHeader()} body={addressColumnBody} />
 				<Column field="role" header="Role" body={roleColumnBody} />
-			</DataTree>
-		</>
-	);
-};
-
-export const SelectAll = () => {
-	const [nodes, setNodes] = useState(folderStructureData);
-	const [selectedNodeKeys, setSelectedNodeKeys] = useState<any>({});
-	let auxSelect = {};
-
-	const selectAllNodes = () => {
-		auxSelect = {};
-		nodes.forEach(node => recursiveSelection(node));
-		setSelectedNodeKeys(auxSelect);
-	};
-
-	const unselectAllNodes = () => setSelectedNodeKeys([]);
-
-	const recursiveSelection = node => {
-		auxSelect[node.key] = {
-			checked: true,
-			partialChecked: false,
-		};
-
-		if (node.children) {
-			node.children.forEach(child => {
-				recursiveSelection(child);
-			});
-		}
-	};
-	return (
-		<>
-			<div className="mb-m">
-				<Button onClick={selectAllNodes} className="mr-m">
-					Select All
-				</Button>
-				<Button onClick={unselectAllNodes}>Unselect All</Button>
-			</div>
-
-			<DataTree
-				selectionMode="checkbox"
-				value={nodes}
-				selectionKeys={selectedNodeKeys}
-				onSelectionChange={e => setSelectedNodeKeys(e.value)}
-			>
-				<Column field="name" header="Name" expander></Column>
-				<Column field="size" header="Size"></Column>
-				<Column field="type" header="Type"></Column>
 			</DataTree>
 		</>
 	);

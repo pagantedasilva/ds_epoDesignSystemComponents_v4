@@ -15,20 +15,23 @@ export const asideStyling = {
 
 export const shortcutsScrollableContainerStyle = {
     // overflowY: 'auto',
-    //width: '400px',
     flex: '1 1 auto',
-    ...paddingSize('2px', '2px', '2px', '2px'),
-    //...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)'),
+    ...paddingSize('var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)', 'var(--epods--space-inset-m)'),
+};
+
+export const unstyledListStyle = {
+    listStyleType: 'none',
+    ...marginSize('0', '0', '0', '0'),
+    ...paddingSize('0', '0', '0', '0'),
 };
 
 export const labelStyle = {
     color: 'var(--epods--color-text-primary)',
+    maxWidth: '251px',
     marginRight: 'var(--epods--space-inset-s)',
     flexGrow: 1,
     lineClamp: 2,
-    alignSelf: 'center',    
-    width: '250px',
-    maxWidth: '70%',
+    alignSelf: 'center'
 }
 
 export const itemStyle = {

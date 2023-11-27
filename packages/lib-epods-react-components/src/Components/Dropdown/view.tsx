@@ -111,15 +111,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				{option.separator ? 
-				<div className={css({
-					height: '1px',
-					background: 'var(--epods--color-border-light)',
-					width: '100%',
-					marginTop: 'var(--epods--space-inset-s2)',
-					marginBottom: 'var(--epods--space-inset-s2)'
-				})}></div>
-				 :
 				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
 					{itemBefore}
 					<span>{option.before}</span>
@@ -128,7 +119,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<OptionLabel>{option.label}</OptionLabel>
 					<span>{option.after}</span>
 				</div>
-				}
 			</React.Fragment>
 		);
 	};

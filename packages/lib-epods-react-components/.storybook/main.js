@@ -7,7 +7,7 @@ module.exports = {
 		builder: 'webpack5',
 	},
 	stories: [
-		'../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		// '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Application-number/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
@@ -21,7 +21,7 @@ module.exports = {
 		'../src/Components/Checkbox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Contextmenu-next/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		// '../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -60,7 +60,6 @@ module.exports = {
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/SideCanvas/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/SidebarLegacy/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Skeleton/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -68,7 +67,6 @@ module.exports = {
 		'../src/Components/Split-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/SessionTabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Time-picker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -79,7 +77,6 @@ module.exports = {
 		'../src/Components/Treeview/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Typography/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Icons/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -87,26 +84,6 @@ module.exports = {
 		'../src/Pages/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		//'../src/Components/Context-menu/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Application-number/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Filter/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Dropdown-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/External-panel/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Paginator/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Stepper/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Flexlayout/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Calendar-base/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Toolbar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Toaster/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
-		'../src/Components/History/**/*.stories.@(tsx|mdx)',
-		'../src/Components/History-v2/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Priority-container/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Drag-and-drop/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Drag-and-drop-v2/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Drag-and-drop-v3/**/*.stories.@(tsx|mdx)',
-		'../src/Components/PhoneInput/**/*.stories.@(tsx|mdx)',
-		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 
 	addons: [
@@ -115,11 +92,11 @@ module.exports = {
 		'@storybook/addon-a11y',
 		'@storybook/addon-docs',
 		'@storybook/addon-essentials',
-		'@whitespace/storybook-addon-html',
+		// '@whitespace/storybook-addon-html',
 		'@storybook/addon-storysource',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
-		'@storybook/addon-queryparams',
+		// '@storybook/addon-queryparams',
 		'storybook-addon-designs',
 		{
 			name: '@storybook/addon-postcss',
@@ -136,10 +113,6 @@ module.exports = {
 		// You can change the configuration based on that.
 		// 'PRODUCTION' is used when building the static version of storybook.
 
-		config.optimization = {
-			minimize: false,
-			minimizer: [],
-		};
 		// Make whatever fine-grained changes you need
 		config.module.rules.push({
 			test: /\.scss$/,
@@ -152,5 +125,14 @@ module.exports = {
 	},
 	core: {
 		builder: 'webpack5',
+	},
+
+	/**
+	 * Prevents error see:
+	 * https://github.com/storybookjs/storybook/issues/21642
+	 * https://github.com/hipstersmoothie/react-docgen-typescript-plugin/issues/78
+	 */
+	typescript: {
+		reactDocgen: 'none',
 	},
 };

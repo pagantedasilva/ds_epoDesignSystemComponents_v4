@@ -36,10 +36,6 @@ export const useContextMenu = ({onShow = DF, onHide = DF}: useContextMenuProps =
         }
     }, []);
 
-    const closeContextMenu = () => {
-        setState(prevState => ({...prevState, visible: false}));
-    };
-
     useEffect(() => {
         if (state.visible !== wasVisible) {
             state.visible ? onShow() : onHide();
@@ -83,7 +79,6 @@ export const useContextMenu = ({onShow = DF, onHide = DF}: useContextMenuProps =
     return {
         menuProps,
         onContextMenu,
-        visibleOnPosition,
-        closeContextMenu
+        visibleOnPosition
     };
 };

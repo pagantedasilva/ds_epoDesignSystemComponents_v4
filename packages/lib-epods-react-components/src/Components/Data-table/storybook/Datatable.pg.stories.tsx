@@ -89,7 +89,6 @@ export default {
 		onContextMenuSelectionChange: { table: { disable: true } },
 		onRowToggle: { table: { disable: true } },
 		onColumnResizeEnd: { table: { disable: true } },
-		onAllRowsSelect: { table: { disable: true } },
 		onSort: { table: { disable: true } },
 		onPage: { table: { disable: true } },
 		onFilter: { table: { disable: true } },
@@ -303,7 +302,7 @@ export const PlagroundLite = ({
 	selectable,
 	size,
 	verticalHeaderAlignment,
-	verticalCellAligment,
+	verticalCellAlignment,
 	paginatorTemplate,
 	paginatorPosition,
 	fixedPaginator,
@@ -311,13 +310,13 @@ export const PlagroundLite = ({
 	alwaysShowPaginator,
 	paginator,
 }: any) => {
-	const [items, setItems] = useState([]);
+	const [items, setItems] = useState<any>([]);
 
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
 	const dt = createRef();
 
-	const [selectedCars3, setSelectedCars3] = useState(null);
+	const [selectedCars3, setSelectedCars3] = useState([]);
 	const [_selectable, _setSelectable] = useState(true);
 
 	const globalSearchPlaceholder = 'Search';
@@ -369,21 +368,19 @@ export const PlagroundLite = ({
 		</>
 	);
 
-	const displaySelection = (data: any) => {
+	const displaySelection = (data: any): React.ReactNode => {
 		if (!data || data.length === 0) {
 			return <div style={{ textAlign: 'left' }}>No Selection</div>;
+		} else if (data instanceof Array) {
+			return (
+				<>
+					{data.map((car, _i) => (
+						<Tag closeable={false}>{car?.data?.tag}</Tag>
+					))}
+				</>
+			);
 		} else {
-			if (data instanceof Array) {
-				return (
-					<>
-						{data.map((car, _i) => (
-							<Tag closeable={false}>{car?.data?.tag}</Tag>
-						))}
-					</>
-				);
-			} else {
-				return <Tag closeable={false}>{data?.data?.tag}</Tag>;
-			}
+			return <Tag closeable={false}>{data?.data?.tag}</Tag>;
 		}
 	};
 
@@ -453,7 +450,7 @@ export const PlagroundLite = ({
 				bordered={bordered}
 				stripped={stripped}
 				verticalHeaderAlignment={verticalHeaderAlignment}
-				verticalCellAligment={verticalCellAligment}
+				verticalCellAlignment={verticalCellAlignment}
 				size={size}
 				ref={dt}
 				value={items}

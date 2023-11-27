@@ -2,6 +2,7 @@ import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
 
 const ModalSizes: { [key: string]: string } = {
 	large: 'var(--epods--dialog-large-size)',
@@ -76,10 +77,10 @@ const setPresetDialogSize = (size: string) => {
 	return ['default', 'compact', 'mini', 'large'].includes(size);
 };
 
-export const dialogRootStyles = (props: IDummyProps) => {
+export const dialogRootStyles = (props: IDummyProps | BaseUIDialogProps) => {
 	const { size = 'default' } = props;
-	const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
-	const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
+	const fontSize = setPresetDialogSize(size as string) ? ModalTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size as string) ? ModalLineHeightSizes[size] : size;
 	return {
 		color: 'var(--epods--color-text-primary)',
 		fontSize,
@@ -213,32 +214,3 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 		};
 	}
 };
-
-/* Styles ready for the version 4.0 */
-/* DO NOT DELETE */
-
-// export const dialogFooterStyles = (props: IDummyProps) => {
-// 	const { size = 'default', kind = 'neutral' } = props;
-// 	var borderColor = 'var(--epods--color-bluegrey-500)';
-// 	var topPadding = 'var(--epods--space-inset-m)';
-
-// 	if (kind === 'neutral') {
-// 		borderColor = 'var(--epods--color-border-light)';
-// 	}
-
-// 	if (size === 'mini' || size === 'compact') {
-// 		topPadding = 'var(--epods--space-inset-s2)';
-// 	}
-
-// 	return {
-// 		borderTopWidth: '1px',
-// 		borderTopStyle: 'solid',
-// 		borderTopColor: borderColor,
-// 		display: 'flex',
-// 		justifyContent: 'flex-end',
-// 		alignItems: 'center',
-// 		marginTop: 'var(--epods--dialog-footer-margin)',
-// 		paddingTop: topPadding,
-// 		width: '100%',
-// 	};
-// };

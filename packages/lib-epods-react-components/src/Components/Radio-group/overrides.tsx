@@ -9,7 +9,6 @@ export const radiogroupOverrides = (props: RadioGroupProps) => {
 		children,
 		disabled,
 		required,
-		isError,
 		error,
 		autoFocus,
 		labelPlacement,

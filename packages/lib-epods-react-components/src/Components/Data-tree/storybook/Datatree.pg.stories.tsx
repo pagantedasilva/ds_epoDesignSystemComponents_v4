@@ -133,12 +133,30 @@ export default {
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: false },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-		paginatorTemplate: { table: { category: 'Pagination' }, control: { type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' } },
-		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		paginatorTemplate: {
+			table: { category: 'Pagination' },
+			control: {
+				type: 'select',
+				options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'],
+				defaultValue: 'Label',
+			},
+		},
+		size: {
+			table: { disable: true, category: 'Experimental (non-validated)' },
+			type: 'select',
+			options: ['mini', 'compact', 'default'],
+			defaultValue: 'default',
+		},
 		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
-		verticalHeaderAlignment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } },
-		verticalCellAligment: { table: { category: 'Custom properties' }, control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' } }
+		verticalHeaderAlignment: {
+			table: { category: 'Custom properties' },
+			control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' },
+		},
+		verticalCellAlignment: {
+			table: { category: 'Custom properties' },
+			control: { type: 'select', options: ['bottom', 'middle', 'top'], defaultValue: 'middle' },
+		},
 	},
 	parameters: {
 		epo: 'drupal-playground',
@@ -148,11 +166,9 @@ export default {
 				// 				code: `export const PlaygroundLite = ({ header, footer, ...args }: any) => {
 				// 	const [globalFilter1, setGlobalFilter1] = useState(null);
 				// 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
-
 				// 	const treeTableFuncMap = {
 				// 		globalFilter1: setGlobalFilter1,
 				// 	};
-
 				// 	const getHeader = globalFilterKey => {
 				// 		return (
 				// 			<>
@@ -171,26 +187,18 @@ export default {
 				// 			</>
 				// 		);
 				// 	};
-
 				// 	let header1 = getHeader('globalFilter1');
-
 				// 	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
-
 				// 	const placeholder = 'Placeholder';
-
 				// 	const textBodyTemplate = value => {
 				// 		return <p>{value.data.text}</p>;
 				// 	};
-
 				// 	const contactBodyTemplate = value => {
 				// 		return <p>{value.data.name}: {value.data.email}</p>;
 				// 	};
-
 				// 	const linkBodyTemplate = value => {
 				// 		return <Link>{value.data.link}</Link>;
 				// 	};
-
-
 				// 	return (
 				// 		<DataTree
 				// 			{...args}
@@ -270,11 +278,12 @@ export const PlaygroundLite = ({
 	filter,
 	size,
 	verticalHeaderAlignment,
-	verticalCellAligment,
+	verticalCellAlignment,
 	paginatorTemplate,
 	rowsPerPage,
 	alwaysShowPaginator,
-	paginator }: any) => {
+	paginator,
+}: any) => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 
 	const treeTableFuncMap = {
@@ -314,19 +323,22 @@ export const PlaygroundLite = ({
 	};
 
 	const contactBodyTemplate = value => {
-		return <p>{value.data.name}: {value.data.email}</p>;
+		return (
+			<p>
+				{value.data.name}: {value.data.email}
+			</p>
+		);
 	};
 
 	const linkBodyTemplate = value => {
 		return <Link>{value.data.link}</Link>;
 	};
 
-
 	return (
 		<DataTree
 			rootProps={{
-				'testId': `asdf-filter`,
-				className: "test-props-root"
+				testId: `asdf-filter`,
+				className: 'test-props-root',
 			}}
 			value={data}
 			data-epo="epo-data-tree"
@@ -340,7 +352,7 @@ export const PlaygroundLite = ({
 			bordered={bordered}
 			stripped={stripped}
 			verticalHeaderAlignment={verticalHeaderAlignment}
-			verticalCellAligment={verticalCellAligment}
+			verticalCellAlignment={verticalCellAlignment}
 			size={size}
 		>
 			<Column
@@ -352,8 +364,8 @@ export const PlaygroundLite = ({
 				filterField="data.title"
 				sortable={sortable}
 				expander
-				style={{ width: '15%' }}>
-			</Column>
+				style={{ width: '15%' }}
+			></Column>
 			<Column
 				field="text"
 				header="Description"
@@ -362,8 +374,8 @@ export const PlaygroundLite = ({
 				filterMatchMode="contains"
 				filterField="data.text"
 				sortable={sortable}
-				body={textBodyTemplate}>
-			</Column>
+				body={textBodyTemplate}
+			></Column>
 			<Column
 				field="link"
 				header="More info"
@@ -373,8 +385,8 @@ export const PlaygroundLite = ({
 				filterField="data.link"
 				sortable={sortable}
 				body={linkBodyTemplate}
-				style={{ width: '150px' }}>
-			</Column>
+				style={{ width: '150px' }}
+			></Column>
 			<Column
 				field="name"
 				header="Contact"
@@ -383,8 +395,8 @@ export const PlaygroundLite = ({
 				filterMatchMode="contains"
 				filterField="data.name"
 				sortable={sortable}
-				body={contactBodyTemplate}>
-			</Column>
+				body={contactBodyTemplate}
+			></Column>
 		</DataTree>
 	);
 };

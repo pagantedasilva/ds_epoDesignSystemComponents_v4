@@ -1,7 +1,7 @@
 import { KeyboardShortcutState, State, KeyboardShortcutDefinition } from './types';
 import {
 	SHORTCUT_MANAGER_SHORTCUTS,
-	SHORTCUT_DRAWER_SHORTCUT,
+	SHORTCUT_PANEL_SHORTCUT,
 	SHORTCUT_SPOTLIGHT_SHORTCUT,
 	SHORTCUT_VOICE_SHORTCUT,
 } from '../shortcuts';
@@ -26,6 +26,7 @@ export function initializeShortcut(definition: KeyboardShortcutDefinition): Keyb
 		instances: 0,
 		triggerIfUnfocusedSingleInstance: false,
 		hasConflict: false,
+		deps: null,
 	};
 }
 
@@ -34,11 +35,11 @@ export function initializeStateFromDefinition(
 	options: Options = {
 		includeSpotlight: true,
 		includePanel: true,
-	}, workspace
+	},
 ): State {
 	let previousState: null | State = null;
 	try {
-		const localData = localStorage.getItem('EPO_'+workspace+'_KEYBOARD_SHORTCUTS_STATE');
+		const localData = localStorage.getItem('EPO_KEYBOARD_SHORTCUTS_STATE');
 		if (localData) {
 			previousState = JSON.parse(localData);
 		}
@@ -49,26 +50,26 @@ export function initializeStateFromDefinition(
 		// go to all shortcuts of new release
 		// if the shortcut is new
 		// do we have a conflict with a user overriden shortcut?
-		const newShortcuts = allShortcuts.filter(shortcut => {
+		const newShortcuts = allShortcuts.filter((shortcut) => {
 			return !previousState?.shortcuts[shortcut.id];
 		});
 		const previousShortcutKeysSets: Set<string>[] = Object.keys(previousState?.shortcuts)
-			.map(key => {
+			.map((key) => {
 				return new Set(previousState?.shortcuts[key]?.keys.split('+'));
 			})
 			.filter(Boolean);
 		newShortcutConflictingIds = newShortcuts
-			.filter(newShortcut => {
+			.filter((newShortcut) => {
 				const curSet: Set<string> = new Set(newShortcut.initialKeys.split('+'));
-				const foundAConflict = previousShortcutKeysSets.find(set => compareSets(set, curSet));
+				const foundAConflict = previousShortcutKeysSets.find((set) => compareSets(set, curSet));
 
 				return foundAConflict;
 			})
-			.map(newShortcut => newShortcut.id);
+			.map((newShortcut) => newShortcut.id);
 	}
 
 	const allShortcutsState: Record<string, KeyboardShortcutState> = ([] as KeyboardShortcutDefinition[])
-		.concat(options.includePanel ? [SHORTCUT_DRAWER_SHORTCUT] : [])
+		.concat(options.includePanel ? [SHORTCUT_PANEL_SHORTCUT] : [])
 		.concat(options.includeSpotlight ? [SHORTCUT_SPOTLIGHT_SHORTCUT, SHORTCUT_VOICE_SHORTCUT] : [])
 		.concat(allShortcuts)
 		.reduce((acc, item) => {

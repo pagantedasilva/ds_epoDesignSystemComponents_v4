@@ -1,5 +1,5 @@
-import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
+import { StandardEngine } from 'styletron-standard';
 
 export interface IOpenInterface {
 	[index: string]: any;

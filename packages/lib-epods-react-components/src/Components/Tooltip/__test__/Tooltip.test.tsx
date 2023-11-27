@@ -1,8 +1,8 @@
 import React from 'react';
-import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Tooltip, StatelessTooltip } from '../';
+import { Tooltip } from '../';
 import { Link } from '../../Link';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
@@ -17,10 +17,7 @@ describe('Tooltip component', () => {
 		</Tooltip>,
 	);
 
-	afterEach(() => {
-		jest.restoreAllMocks();
-		cleanup();
-	});
+	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
@@ -40,29 +37,5 @@ describe('Tooltip component', () => {
 
 		screen.getByText('Tooltip stateful example in links').focus();
 		expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
-	});
-
-	const mockSetOpen = jest.fn();
-
-	const StatelessTooltipWithThemeDefault = wrappedWithTheme(		
-		<StatelessTooltip
-				content="Tooltips display short messages"
-				isOpen={false}
-				placement="right"
-				onMouseEnter={() => mockSetOpen(true)}
-				onMouseLeave={() => mockSetOpen(false)}
-			>
-				<span role="button" tabIndex={0}>
-					Click here
-				</span>
-			</StatelessTooltip>,
-	);
-
-	xtest('should render stateless tooltip when hover on text', () => {
-		render(<StatelessTooltipWithThemeDefault />);
-		// screen.getByText('Click here').focus();
-		fireEvent.focusIn(screen.getByText('Click here'));
-		expect(mockSetOpen).toHaveBeenCalledTimes(1);
-		// expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
 	});
 });

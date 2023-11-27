@@ -2,7 +2,7 @@ import Command from '@ckeditor/ckeditor5-core/src/command';
 
 export default class OpenStandardClauses extends Command {
 	execute(id) {
-		this.editor.model.change(writer => {
+		this.editor.model.change((writer) => {
 			this.editor.model.insertContent(writer.createElement('standardClauses', { id }));
 		});
 	}

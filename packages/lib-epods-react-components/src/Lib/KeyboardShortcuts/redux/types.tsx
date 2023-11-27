@@ -25,6 +25,7 @@ export type KeyboardShortcutState = KeyboardShortcutDefinition & {
 	instances: number;
 	isActive: boolean;
 	hasConflict: boolean;
+	deps: any;
 };
 
 export type State = {

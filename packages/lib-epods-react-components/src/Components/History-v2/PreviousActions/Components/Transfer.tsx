@@ -1,86 +1,54 @@
-import { styled } from 'styletron-react';
+import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { RoleIndicator } from '../../../../Components/Role-indicator';
-import { Badge } from '../../../../Components/Badge';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
 
-export interface TransferProps {
-	proposer?: Person;
-	newProposer?: Person;
-	teamManager?: Person;
-	newTeamManager?: Person;
-	leadClass?: string;
-	newLeadClass?: string;
+const Transfer = ({
+	proposer,
+	newProposer,
+	currentUserId,
+}: {
+	proposer?: any;
+	newProposer?: any;
 	currentUserId?: string;
-}
-
-interface Person {
-	id: string;
-	firstName: string;
-	lastName: string;
-}
-
-const Transfer = ({ proposer, newProposer, teamManager, newTeamManager, leadClass, newLeadClass, currentUserId }: TransferProps) => {
-
-	const renderRoleIndicator = (person: Person, isDestination = false) => (
-		<RoleIndicator
-			style={isDestination ? { marginLeft: '1px', width: 'auto' } : { width: 'auto' }}
-			asBadge
-			outlined={person?.id !== currentUserId}
-			clampLine={1}
-			letterBreak
-			size="mini"
-			name={`${person?.firstName} ${person?.lastName}`}
-			code="LM"
-			nameTooltipPlacement="right"
-			tooltipPlacement="right"
-		/>
-	);
-
-	const badgeStyle = {
-		marginTop: 'auto',
-		marginBottom: 'auto',
-		marginRight: 'var(--epods--space-inset-xs)',
-		marginLeft: 'var(--epods--space-inset-xs)'
-	};
-
+}) => {
 	return (
 		<TransferWrapper>
-			{proposer && renderRoleIndicator(proposer)}
-			{teamManager && renderRoleIndicator(teamManager)}
-			<ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)', margin: 'auto 0' }} />
-			{newProposer && renderRoleIndicator(newProposer, true)}
-			{newTeamManager && renderRoleIndicator(newTeamManager, true)}
-
-			{(leadClass || newLeadClass) && (
-				<>
-					<VerticalSeparator />
-					<ChangeLeadClass>
-						{leadClass && <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">{leadClass}</Badge>}
-						{newLeadClass && <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />}
-						{newLeadClass && <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>}
-					</ChangeLeadClass>
-				</>
-			)}
+			<RoleIndicator
+				className="w-auto"
+				asBadge
+				outlined={proposer?.id !== currentUserId}
+				clampLine={1}
+				letterBreak
+				size="mini"
+				name={`${proposer?.firstName} ${proposer?.lastName}`}
+				code="LM"
+				nameTooltipPlacement="right"
+				tooltipPlacement="right"
+			/>
+			<ArrowForward size="24px" className="my-auto mx-0" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+			<RoleIndicator
+				className="w-auto"
+				style={{ marginLeft: '1px !important' }}
+				asBadge
+				outlined={newProposer?.id !== currentUserId}
+				clampLine={1}
+				letterBreak
+				size="mini"
+				name={`${newProposer?.firstName} ${newProposer?.lastName}`}
+				code="LM"
+				nameTooltipPlacement="right"
+				tooltipPlacement="right"
+			/>
 		</TransferWrapper>
 	);
 };
 
-const ChangeLeadClass = styled('div', {
-	display: 'inline-flex', 
-	alignItems: 'center', 
-	minWidth: 'max-content' 
-});
-
-const VerticalSeparator = styled('div', { 
-	borderLeft: '1px solid var(--epods--color-bluegrey-500)', 
-	marginRight: 'var(--epods--space-inset-xs)', 
-	marginLeft: 'var(--epods--space-inset-xs)' 
-});
-
-const TransferWrapper = styled('div', { 
-	display: 'flex' 
+const TransferWrapper: StyletronComponent<any, any> = styled('div', {
+	display: 'flex',
+	alignItems: 'center',
+	minWidth: 'max-content',
 });
 
 export default Transfer;

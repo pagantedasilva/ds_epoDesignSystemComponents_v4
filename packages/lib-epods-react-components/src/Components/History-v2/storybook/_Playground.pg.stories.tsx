@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
+import { History } from '../index';
 import { SortOrder } from '../types';
 import historyEvents from '../MockData/historyData.json';
 
@@ -11,6 +11,7 @@ import TaskKeys from './../MockData/ActionStatusLabels';
 import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
 import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
 import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
+import TransferProposeClass from '../PreviousActions/Components/TransferProposeClass';
 import Transfer from '../PreviousActions/Components/Transfer';
 import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
 import { useStyletron } from '../../../Themes';
@@ -37,12 +38,9 @@ export default {
 
 const customActionComponents = {
 	ALLOCATE: <DivisionAllocation />,
-	PROPOSE: <ProposeAllocation />,
-	VALIDATE: <ValidateAllocation />,
-	REJECT: <RejectAllocation />,
 	CONFIRM_LEAD_CLASS: <ConfirmClass />,
 	REMOVE_LEAD_CLASS_CONFIRMATION: <RemoveClassConfirmation />,
-	TRANSFER: <Transfer />,
+	TRANSFER: <TransferProposeClass />,
 	TRANSFER_MANAGER: <Transfer />,
 	REASSIGN_LEAD_CLASS: <ChangeLeadClass />,
 };

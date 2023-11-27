@@ -1,4 +1,4 @@
-import { StandardEngine } from 'styletron-react';
+import { StandardEngine } from 'styletron-standard';
 
 export interface ILink {
 	engine?: StandardEngine;

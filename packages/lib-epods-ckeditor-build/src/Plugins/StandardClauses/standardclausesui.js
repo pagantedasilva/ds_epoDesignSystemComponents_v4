@@ -5,7 +5,7 @@ import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
-import standardClauses from '../../assets/icons/standard_clauses.svg';
+import standardClauses from '../../assets/icons/standardClauses.svg';
 import OpenStandardClauses from './openstandardclauses';
 
 export default class StandardClausesUI extends Plugin {
@@ -34,7 +34,7 @@ export default class StandardClausesUI extends Plugin {
 			container: dialogWrapper.getRootNode().head || dialogWrapper.getRootNode(), // If head element does not exist we deduce we are inside shadowDoM
 		});
 
-		editor.ui.componentFactory.add('standardClauses', locale => {
+		editor.ui.componentFactory.add('standardClauses', (locale) => {
 			// The button will be an instance of ButtonView
 			const button = new ButtonView(locale);
 
@@ -44,14 +44,14 @@ export default class StandardClausesUI extends Plugin {
 				tooltip: true,
 			});
 
-			const SCInput = isOpen => {
+			const SCInput = (isOpen) => {
 				return {
 					openModal: isOpen,
 					handleClose: () => {
 						renderComponent(SCInput(false));
 					},
-					handleSave: text => {
-						model.change(writer => {
+					handleSave: (text) => {
+						model.change((writer) => {
 							const textNode = writer.createText(text);
 							model.insertContent(textNode, editor.model.document.getRoot(), 'end');
 						});
@@ -61,7 +61,7 @@ export default class StandardClausesUI extends Plugin {
 				};
 			};
 
-			const renderComponent = props => {
+			const renderComponent = (props) => {
 				const el = React.createElement(StyletronProvider, {
 					value: engine,
 					children: React.createElement(BaseProvider, {
@@ -71,21 +71,6 @@ export default class StandardClausesUI extends Plugin {
 				});
 				ReactDOM.render(el, dialogWrapper);
 			};
-
-			// Listening for Escape to close the modal if open
-			dialogWrapper.getRootNode().addEventListener('keydown', event => {
-				if (event.key === 'Escape') {
-					renderComponent(SCInput(false));
-				}
-			});
-
-			// On click on the backdrop we close the modal
-			dialogWrapper.addEventListener('click', event => {
-				// Backdrop is the direct child of the element with data-baseweb="modal"
-				if (event.target.parentElement.getAttribute('data-baseweb') === 'modal') {
-					renderComponent(SCInput(false));
-				}
-			});
 
 			//Execute a callback function when the button is clicked
 			button.on('execute', () => {

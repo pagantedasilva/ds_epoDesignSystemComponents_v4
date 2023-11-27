@@ -1,6 +1,6 @@
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { FeedbackError } from '../../Icons/FeedbackError';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
@@ -82,7 +82,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										: snackbarIconStyle,
 								)}
 							>
-								{(props.displayTitleOnTooltip || typeof props.text !== "string") ? (
+								{props.displayTitleOnTooltip ? (
 									<StatefulTooltip
 										placement={'bottom'}
 										ignoreBoundary
@@ -111,16 +111,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							</div>
 						)}
 						<div className={css(fluidBodyContentStyle)}>
-							{typeof props.text == "string" ?
-								<div className={css(props.multiline ? {} : fluidBodyStyle)}>
-									{!props.displayTitleOnTooltip && (
-										<span className={css(snackbarTitleStyle)}>{title}</span>
-									)}
-									{textToShow}
-								</div>
-								:  
-								<div>{props.text}</div>
-							 }
+							<div className={css(props.multiline ? {} : fluidBodyStyle)}>
+								{!props.displayTitleOnTooltip && (
+									<span className={css(snackbarTitleStyle)}>{title}</span>
+								)}
+								{textToShow}
+							</div>
 						</div>
 						<div className={css(staticBodyContentStyle)}>
 							<div className={css(snackbarLinkStyle)}>
@@ -130,7 +126,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								)}
 							</div>
 						</div>
-						{props.children}
+						{props.children as ReactNode}
 					</div>
 				</Toast>
 			</div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback, ReactNode } from 'react';
 import { Layout, Model, TabNode, TabSetNode, Actions, Node as FLNode } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
 // import { analyseModel, stackZAxis, IAnalyzedModel, stackYAxis, migrateModel, cloneModel } from './utils/FlexModelUtils';
@@ -43,6 +43,7 @@ export function reducer(state: State, action: Action): State {
 
 export const FlexLayoutProvider: React.FC<{
 	componentMap: Record<string, unknown>;
+	children: ReactNode;
 }> = ({ componentMap, children }) => {
 	// @ts-ignore
 	const [state, dispatch] = React.useReducer(reducer, setInitialState(componentMap));
@@ -52,73 +53,6 @@ export const FlexLayoutProvider: React.FC<{
 		<FlexLayoutContext.Provider value={{ state, dispatch }}>{children}</FlexLayoutContext.Provider>
 	);
 };
-
-// var json: IJsonModel = {
-// 	global: {
-// 		rootOrientationVertical: false,
-// 	}, // {tabSetEnableTabStrip:false}, // to have just splitters
-// 	layout: {
-// 		type: 'row',
-// 		weight: 100,
-// 		children: [
-// 			{
-// 				type: 'tabset',
-// 				weight: 50,
-// 				selected: 0,
-// 				children: [
-// 					{
-// 						type: 'tab',
-// 						name: 'Things to try',
-// 						component: 'text',
-// 						config: {
-// 							text:
-// 								'<ul><li>drag tabs</li><li>drag splitters</li><li>double click on tab to rename</li><li>double click on tabstrip to maximize</li><li>use the Add button to add another tab</li></ul>',
-// 							minWidth: 510,
-// 							minHeight: 350,
-// 						},
-// 					},
-// 				],
-// 			},
-
-// 			{
-// 				type: 'tabset',
-// 				weight: 50,
-// 				selected: 0,
-// 				children: [
-// 					{
-// 						type: 'tab',
-// 						name: 'two',
-// 						component: 'text',
-// 						config: {
-// 							text: '<div>Tab two content</div>',
-// 							minWidth: 510,
-// 							minHeight: 350,
-// 						},
-// 					},
-// 				],
-// 			},
-// 			{
-// 				type: 'tabset',
-// 				weight: 50,
-// 				selected: 0,
-// 				children: [
-// 					{
-// 						type: 'tab',
-// 						name: 'three',
-// 						component: 'text',
-// 						config: {
-// 							text: '<div>Tab three content</div>',
-// 							minWidth: 510,
-// 							minHeight: 350,
-// 						},
-// 					},
-// 				],
-// 			},
-// 		],
-// 	},
-// };
-
-// const templateModel = analyseModel(Model.fromJson(json), true);
 
 export const FlexLayoutRenderer: React.FC = () => {
 	const { state } = useFlexLayoutState();

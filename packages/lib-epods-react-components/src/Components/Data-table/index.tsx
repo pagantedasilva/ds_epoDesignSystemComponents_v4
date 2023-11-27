@@ -1,20 +1,19 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { Dropdown } from '../Dropdown';
 import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
-import { PaginatorTemplate } from '../Paginator/types';
 import { useStyletron } from '../../Themes';
-import { ISmartProps } from './types';
+import { IDummyProps } from './types';
 import { View } from './view';
 import { TableWrapper, fixedPaginatorStyles } from './styles';
+import { PaginatorTemplate } from 'primereact/paginator';
 
 export { Column, Row, ColumnGroup };
 
-export type DataTableProps = Omit<ISmartProps, 'css'>;
-
+export type DataTableProps = Omit<IDummyProps, 'css'>;
 
 export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 	const {
@@ -27,7 +26,6 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 		alwaysShowPaginator,
 		paginatorPosition = 'bottom',
 		fixedPaginator,
-		onAllRowsSelect,
 		...rest
 	} = props;
 
@@ -41,17 +39,13 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 
 	const onColumnToggle = (event: any) => {
 		const selectedColumns = event.value;
-		const orderedSelectedColumns =
-			columns &&
-			columns.filter((col: any) =>
-				selectedColumns.some((sCol: any) => {
-					return sCol.id === col.field;
-				}),
-			);
-
+		const orderedSelectedColumns = columns?.filter((col: any) =>
+			selectedColumns.some((sCol: any) => {
+				return sCol.id === col.field;
+			}),
+		);
 		setSelectedColumns(orderedSelectedColumns);
 	};
-
 
 	const handleChangeCurrentPage = (page: any) => {
 		const getPageNumber = (inputNumber: any, totalPages: any) => {
@@ -73,22 +67,29 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 	};
 
 	const totalRecords = useMemo(() => {
-		return totalFilteredRecords ? totalFilteredRecords : data.length;
+		return totalFilteredRecords || data.length;
 	}, [data, totalFilteredRecords]);
 
 	const headerContent = (
 		<div className={'border-bottom border-light ' + css({ padding: 'var(--epods--space-inset-s)' })}>
-			<div>{props.header}</div>
-			<div style={{ textAlign: 'left', width: '320px', marginLeft: 'auto', padding: 'var(--epods--space-inset-s)' }}>
+			<div>{props.header as ReactNode}</div>
+			<div
+				style={{
+					textAlign: 'left',
+					width: '320px',
+					marginLeft: 'auto',
+					padding: 'var(--epods--space-inset-s)',
+				}}
+			>
 				<Dropdown
 					size="compact"
 					icon="search"
 					multi
 					onChange={(e: any) => onColumnToggle(e)}
-					value={selectedColumns?.map(value => {
+					value={selectedColumns?.map((value) => {
 						return { id: value.field, label: value.header };
 					})}
-					options={columns?.map(value => {
+					options={columns?.map((value) => {
 						return { id: value.field, label: value.header };
 					})}
 				/>
@@ -98,15 +99,15 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 
 	const footerContent = (
 		<div className={css({ padding: 'var(--epods--space-inset-s)' })}>
-			<div>{props.footer}</div>
+			<div>{props.footer as ReactNode}</div>
 			<div style={{ textAlign: 'left', width: '200px' }}>
 				<Dropdown
 					preset="multi"
 					onChange={(e: any) => onColumnToggle(e)}
-					value={selectedColumns?.map(value => {
+					value={selectedColumns?.map((value) => {
 						return { id: value.field, label: value.header };
 					})}
-					options={columns?.map(value => {
+					options={columns?.map((value) => {
 						return { id: value.field, label: value.header };
 					})}
 				/>
@@ -124,18 +125,16 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 		newProps = { ...rest, footer: footerContent };
 	}
 
-	const columnComponents =
-		selectedColumns &&
-		selectedColumns.map(col => {
-			return <Column key={col.field} field={col.field} header={col.header} />;
-		});
+	const columnComponents = selectedColumns?.map((col) => {
+		return <Column key={col.field} field={col.field} header={col.header} />;
+	});
 
 	useEffect(() => {
 		setData(
-			value && value.length
-				? value.map(item => {
-					return { ...item, toEdit: false };
-				})
+			value?.length
+				? value.map((item) => {
+						return { ...item, toEdit: false };
+				  })
 				: [],
 		);
 	}, [value]);
@@ -145,24 +144,26 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 
 	return (
 		<TableWrapper>
-			{paginator && !!value?.length && showPaginator && (paginatorPosition === 'top' || paginatorPosition === 'both') && (
-				<Paginator
-					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
-					first={firstPage}
-					page={page}
-					rows={customRows}
-					totalRecords={totalRecords}
-					setCurrentPage={handleChangeCurrentPage}
-					setCustomFirst={setFirstPage}
-					onPageChange={onCustomPageChange}
-				/>
-			)}
+			{paginator &&
+				!!value?.length &&
+				showPaginator &&
+				(paginatorPosition === 'top' || paginatorPosition === 'both') && (
+					<Paginator
+						template={paginatorTemplate as PaginatorTemplate}
+						first={firstPage}
+						page={page}
+						rows={customRows}
+						totalRecords={totalRecords}
+						setCurrentPage={handleChangeCurrentPage}
+						setCustomFirst={setFirstPage}
+						onPageChange={onCustomPageChange}
+					/>
+				)}
 			<View
 				rootref={ref}
 				value={value}
 				rows={paginator ? customRows : undefined}
-				onAllRowsSelect={onAllRowsSelect}
-				onPage={() => { }}
+				onPage={() => {}}
 				first={firstPage}
 				onValueChange={(tableItems: any[]) => {
 					setFilteredTotalRecords(tableItems?.length);
@@ -173,19 +174,22 @@ export const DataTable = React.forwardRef((props: DataTableProps, ref: any) => {
 				{props.children}
 				{columnComponents}
 			</View>
-			{paginator && !!value?.length && showPaginator && (paginatorPosition === 'bottom' || paginatorPosition === 'both') && (
-				<Paginator
-					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
-					first={firstPage}
-					page={page}
-					rows={customRows}
-					totalRecords={totalRecords}
-					setCurrentPage={handleChangeCurrentPage}
-					setCustomFirst={setFirstPage}
-					onPageChange={onCustomPageChange}
-					className={fixedPaginator ? css(fixedPaginatorStyles) : ''}
-				/>
-			)}
+			{paginator &&
+				!!value?.length &&
+				showPaginator &&
+				(paginatorPosition === 'bottom' || paginatorPosition === 'both') && (
+					<Paginator
+						template={paginatorTemplate as PaginatorTemplate}
+						first={firstPage}
+						page={page}
+						rows={customRows}
+						totalRecords={totalRecords}
+						setCurrentPage={handleChangeCurrentPage}
+						setCustomFirst={setFirstPage}
+						onPageChange={onCustomPageChange}
+						className={fixedPaginator ? css(fixedPaginatorStyles) : ''}
+					/>
+				)}
 		</TableWrapper>
 	);
 });

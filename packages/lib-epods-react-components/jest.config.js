@@ -19,8 +19,6 @@ module.exports = {
 			'<rootDir>/__mocks__/fileMock.ts',
 		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
-	setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
-	snapshotSerializers: ['enzyme-to-json/serializer'],
 	collectCoverageFrom: [
 		'src/Components/**',
 		/**
@@ -28,7 +26,6 @@ module.exports = {
 		 */
 		// Config / Mock / Storybook / Misc
 		'!src/Components/**/*.json',
-		'!src/Components/**/*.d.ts',
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/MockData',
 		'!src/Components/**/__test__/**',
@@ -56,7 +53,6 @@ module.exports = {
 		'!src/Components/Calendar-base/**',
 		'!src/Components/Drag-and-drop/**',
 		'!src/Components/Drag-and-drop-v2/**',
-		'!src/Components/Drag-and-drop-v3/**',
 		'!src/Components/Editor/**',
 		'!src/Components/External-panel/**',
 		'!src/Components/Flexlayout/**',
@@ -66,7 +62,6 @@ module.exports = {
 		'!src/Components/Numbered-steps/**',
 		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
-		'!src/Components/Step/**',
 	],
 	// coverageThreshold: {
 	// 	global: {

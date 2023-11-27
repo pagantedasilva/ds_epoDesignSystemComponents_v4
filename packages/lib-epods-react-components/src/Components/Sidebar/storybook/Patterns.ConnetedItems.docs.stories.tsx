@@ -63,7 +63,7 @@ export default {
 	},
 };
 
-export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = true, ...args }: SideBarProps) => {
+export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
 	const [selected, setSelected] = React.useState(3);
 	const [css] = useStyletron();
 
@@ -130,7 +130,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 					zIndex: '2',
 				})}
 			>
-				<Sidebar /* {...args} */ asOverlay expandAsOverlay className="  " widthExpanded={widthExpanded} defaultIsCollapsed={true}>
+				<Sidebar {...args} className="  " widthExpanded={widthExpanded} defaultIsCollapsed={defaultIsCollapsed}>
 					<SidebarGroup aria-label="Primary" className={`border-top border-light`}>
 						<SidebarItem
 							icon="mode_edit"

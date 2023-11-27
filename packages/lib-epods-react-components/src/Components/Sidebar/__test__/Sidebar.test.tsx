@@ -146,7 +146,7 @@ describe('Sidebar with Overlay style', () => {
 		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
 	});
 
-	xtest('should expand when hover menu items', () => {
+	test('should expand when hover menu items', () => {
 		const { container } = render(<SidebarOverlay />);
 
 		expect(screen.getByText('Button item')).toBeInTheDocument();

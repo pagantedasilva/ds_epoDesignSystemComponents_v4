@@ -133,8 +133,11 @@ module.exports = {
 			url:
 				baseUrl +
 				'iframe.html?id=basics-dropdownbutton-theme-and-layout-checkboxes--checkboxes&args=&viewMode=story',
-			onReadyScript: 'puppet/custom/dark_theme/dropdownTertiaryCheckboxesClick.js',
-			postInteractionWait: 2000,
+			clickSelectors: [
+				'.icon-keyboard_arrow_down',
+				'body div:nth-child(5) div:nth-child(1) div span div:nth-child(2) div div:nth-child(2) ul li:nth-child(2) div div label span i',
+			],
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
