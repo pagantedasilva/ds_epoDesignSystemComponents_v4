@@ -143,21 +143,21 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 1
+												Non active sub item 1
 											</SidebarItem>
 											<SidebarItem
 												hasTooltip={false}
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 2
+												Non active sub item 2
 											</SidebarItem>
 											<SidebarItem
 												hasTooltip={false}
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 3
+												Non active sub item 3
 											</SidebarItem>
 										</SidebarGroup>
 									</div>
@@ -176,21 +176,21 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 1
+												Active sub item 1
 											</SidebarItem>
 											<SidebarItem
 												hasTooltip={false}
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 2
+												Active sub item 2
 											</SidebarItem>
 											<SidebarItem
 												hasTooltip={false}
 												isCollapsible={false}
 												href="javascript:void(0)"
 											>
-												Sub item 3
+												Active sub item 3
 											</SidebarItem>
 										</SidebarGroup>
 									</div>
@@ -212,20 +212,6 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 												href="javascript:void(0)"
 											>
 												Sub item 1
-											</SidebarItem>
-											<SidebarItem
-												hasTooltip={false}
-												isCollapsible={false}
-												href="javascript:void(0)"
-											>
-												Sub item 2
-											</SidebarItem>
-											<SidebarItem
-												hasTooltip={false}
-												isCollapsible={false}
-												href="javascript:void(0)"
-											>
-												Sub item 3
 											</SidebarItem>
 										</SidebarGroup>
 									</div>
