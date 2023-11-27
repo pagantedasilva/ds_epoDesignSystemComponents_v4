@@ -1,0 +1,119 @@
+import React from 'react';
+import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+
+import { Breadcrumbs, IItems } from '../';
+import { Link } from '../../Link';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+
+describe('Breadcrumbs component', () => {
+	const BreadcrumbsWithThemeDefault = wrappedWithTheme(
+		<Breadcrumbs data-testid="epo-breadcrumbs">
+			<Link href="#parent">Home</Link>
+			<Link href="#parent">Services</Link>
+			<Link href="#parent">Platforms</Link>
+			<Link href="#parent">Technologies</Link>
+			<Link href="#parent">Prices</Link>
+			<span>Current</span>
+		</Breadcrumbs>,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<BreadcrumbsWithThemeDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		render(<BreadcrumbsWithThemeDefault />);
+
+		expect(screen.getByTestId('epo-breadcrumbs')).toHaveAttribute('aria-label', 'Breadcrumbs navigation');
+		expect(screen.getByText('Home')).toBeInTheDocument();
+		expect(screen.getByText('Services')).toBeInTheDocument();
+		expect(screen.getByText('Platforms')).toBeInTheDocument();
+		expect(screen.getByText('Technologies')).toBeInTheDocument();
+		expect(screen.getByText('Prices')).toBeInTheDocument();
+	});
+
+	test('is rendered with icons', () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(
+			<Breadcrumbs data-testid="epo-breadcrumbs">
+				<Link href="#parent" iconBefore="home" data-testid="epo-link" className="icon-small" />
+				<Link href="#parent">Link 1</Link>
+				<Link href="#parent">Link 2</Link>
+				<span>current</span>
+			</Breadcrumbs>,
+		);
+		render(<BreadcrumbsWithTheme />);
+		expect(screen.getByTestId('epo-link').children[0].classList.contains('icon-home')).toBeTruthy();
+		expect(screen.getByText('Link 1')).toBeInTheDocument();
+		expect(screen.getByText('Link 2')).toBeInTheDocument();
+		expect(screen.getByText('current')).toBeInTheDocument();
+	});
+
+	const values: IItems[] = [
+		{ home: true, href: '#parent' },
+		{ label: 'Link 1', href: '#parent' },
+		{ label: 'Link 2', href: '#parent' },
+		{ icon: 'search', label: 'Link 3', href: '#parent' },
+		{ label: 'Link 4', href: '#parent' },
+		{ label: 'Link 5', href: '#parent' },
+		{ label: 'Link 6', href: '#parent' },
+	];
+
+	test('is collapsed', async () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapse={true} />);
+		render(<BreadcrumbsWithTheme />);
+		await fireEvent.click(screen.getByText('...'));
+
+		expect(screen.getByText('Link 1')).toBeInTheDocument();
+		expect(screen.getByText('Link 3')).toBeInTheDocument();
+	});
+
+	test('it rendered from children and is collapsed', async () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(
+			<Breadcrumbs data-testid="epo-breadcrumbs" collapse>
+				<Link href="#parent">Home</Link>
+				<Link href="#parent">Services</Link>
+				<Link href="#parent">Platforms</Link>
+				<Link href="#parent">Technologies</Link>
+				<Link href="#parent">Prices</Link>
+				<Link href="#parent">Other</Link>
+				<span>Current</span>
+			</Breadcrumbs>,
+		);
+		render(<BreadcrumbsWithTheme />);
+		await fireEvent.click(screen.getByText('...'));
+
+		expect(screen.getByText('Platforms')).toBeInTheDocument();
+		expect(screen.getByText('Technologies')).toBeInTheDocument();
+	});
+
+	test('should display home icon', () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} />);
+		render(<BreadcrumbsWithTheme />);
+		expect(screen.getByLabelText('Homepage')).toBeInTheDocument();
+	});
+
+	test.skip('should render with collapse popover', async () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
+		render(<BreadcrumbsWithTheme />);
+		expect(screen.queryByText('...')).not.toBeInTheDocument();
+		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toBeInTheDocument();
+		expect(screen.getByText('Link 1')).toBeInTheDocument();
+		expect(screen.getByText('Link 3')).not.toBeInTheDocument();
+	});
+
+	test.skip('should open collapse popover when clicked', async () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
+		render(<BreadcrumbsWithTheme />);
+
+		await fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
+
+		expect(screen.getByText('Link 1')).toBeInTheDocument();
+		expect(screen.getByText('Link 3')).toBeInTheDocument();
+	});
+});

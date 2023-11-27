@@ -1,0 +1,17 @@
+{
+  "packages": [
+    "packages/*"
+  ],
+  "version": "independent",
+  "npmClient": "npm",
+  "command": {
+    "publish": {
+      "registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
+    },
+    "bootstrap": {
+      "npmClientArgs": [
+        "--@epo:registry=https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
+      ]
+    }
+  }
+}

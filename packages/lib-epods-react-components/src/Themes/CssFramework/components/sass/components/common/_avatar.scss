@@ -1,0 +1,6 @@
+/* Avatar */
+[data-epo='epo-avatar-#{$version}'],
+:root ::part(epo-avatar-#{$version}) {
+	--epods--avatar-background: var(--epods--color-bg-avatar);
+	--epods--avartar-size: 30px;
+}

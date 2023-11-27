@@ -1,0 +1,57 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+**/node_modules
+**/.pnp
+**/.pnp.js
+
+# testing
+**/coverage
+**/backstop_data/**/**/bitmaps_test
+**/backstop_data/**/**/html_report
+**/ci-cd/prod/Jenkinsfile
+
+# production
+**/build
+**/dist
+**/lib
+
+# misc
+**/.DS_Store
+**/.env*.local
+# .env.local
+# .env.development.local
+# .env.test.local
+# .env.production.local
+
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+
+# Temporary env files
+**//public/env-config.js
+**/env-config.js
+
+# built css
+*/lib*/**/*.css
+.out
+
+node_modules
+.idea
+
+
+# BackstopJS exceptions
+.DS_Store
+node_modules/
+
+
+# MOVE TESTING TO DEVELOP
+# !packages/lib-epods-react-components/src/Lib/FlexLayout
+# !packages/lib-epods-react-components/src/base
+# !packages/lib-epods-react-components/src/Components/*/base
+
+# DEVS
+package-lock.json
+packages/lib-epods-react-components/package-lock.json
+
+.vscode

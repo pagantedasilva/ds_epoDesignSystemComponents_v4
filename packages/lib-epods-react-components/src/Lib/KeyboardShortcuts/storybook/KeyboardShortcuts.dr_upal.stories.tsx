@@ -1,0 +1,275 @@
+import { styled } from 'baseui';
+import React from 'react';
+import { useStyletron } from 'styletron-react';
+import { StyleObject } from 'styletron-react';
+import { TButton } from '../../../Components/Button';
+import { Button } from '../../../Components';
+import { MIcon } from '../../../Components/Icon';
+import { focusRing } from '../../../Themes/base/focusRing';
+import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
+import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
+import { Story } from '@storybook/addon-docs/blocks';
+
+export default {
+	title: 'Experimental/KeyboardShortcuts',
+	argTypes: {},
+	parameters: {
+		layout: 'fullscreen',
+		docs: {
+			source: {
+				type: 'code'
+			},
+			description: {
+				component: '',
+			},
+		},
+	},
+};
+const withProvider = Story => (
+	<KeyboardShortcutsProvider
+		id="Custom project name"
+		allShortcuts={[
+			{
+				id: 'C0',
+				name: `Alert the current time`,
+				initialKeys: 'ctrl+a',
+			},
+			{
+				id: 'C1',
+				name: `Display alert`,
+				initialKeys: 'alt+shift+a',
+			},
+			{
+				id: 'Button-01',
+				group: 'Button Shortcuts',
+				name: `Press Button 1`,
+				initialKeys: 'ctrl+1',
+			},
+			{
+				id: 'Button-02',
+				group: 'Button Shortcuts',
+				name: `Press Button 2`,
+				initialKeys: 'ctrl+2',
+			},
+			{
+				id: 'Button-03',
+				group: 'Button Shortcuts',
+				name: `Press Button 3`,
+				initialKeys: 'ctrl+3',
+			},
+			{
+				id: 'widget-collapse',
+				group: 'Widget shortcuts',
+				name: 'Widget collapse',
+				initialKeys: 'ctrl+k',
+			},
+			{
+				id: 'widget-expand',
+				group: 'Widget shortcuts',
+				name: 'Widget expand',
+				initialKeys: 'ctrl+l',
+			},
+			{
+				id: '1',
+				group: 'Shortcut category title',
+				name: `This is a shortcut with a long title, and I mean, really long`,
+				initialKeys: 'ctrl+j',
+			},
+			{
+				id: '2',
+				group: 'Shortcut category title',
+				name: 'This is a shortcut with a long title',
+				initialKeys: 'shift+a',
+			},
+			{
+				id: '3',
+				group: 'Shortcut category title',
+				name: 'Shortcut title',
+				initialKeys: 'shift+b',
+			},
+			{
+				id: '4',
+				group: 'Shortcut category title',
+				name: 'This shortcut can’t be deactivated by the user',
+				initialKeys: 'shift+c',
+				isDesactivatable: false,
+			},
+			{
+				id: '5',
+				group: 'Shortcut category title',
+				name: 'This shortcut can’t be changed by the user',
+				initialKeys: 'shift+d',
+				isOverridable: false,
+			},
+			{
+				id: 'W1',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 1: meta+1',
+				initialKeys: 'meta+1',
+			},
+			{
+				id: 'W2',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 2: meta+2',
+				initialKeys: 'meta+2',
+			},
+			{
+				id: 'W3',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 3',
+				initialKeys: 'fn+d',
+			},
+			{
+				id: 'W4',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 4',
+				initialKeys: 'alt+shift+a',
+			},
+			{
+				id: 'W5',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 5',
+				initialKeys: 'ctrl+5',
+			},
+			{
+				id: 'W6',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 6',
+				initialKeys: 'ctrl+alt+6',
+			},
+			{
+				id: 'W7',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 7',
+				initialKeys: 'alt+shift+7',
+			},
+			{
+				id: 'W8',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 8',
+				initialKeys: 'meta+8',
+			},
+			{
+				id: 'W9',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 9',
+				initialKeys: 'meta+9',
+			},
+			{
+				id: 'Wundefined',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 10',
+				initialKeys: 'meta+c',
+			},
+		]}
+	>
+		<Story />
+	</KeyboardShortcutsProvider>
+);
+
+function AlertCurrentTime() {
+	useKeyboardShortcut({
+		id: 'C0',
+		handler: () => {
+			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
+		},
+	});
+
+	return null;
+}
+
+function ShortcutPressed() {
+	useKeyboardShortcut({
+		id: 'C1',
+		handler: () => {
+			alert(`Shortcut pressed: alt + shift + a`);
+		},
+	});
+
+	return null;
+}
+
+function StartVoiceRecognition() {
+	useKeyboardShortcut({
+		id: 'START_VOICE_SHORTCUT',
+		handler: () => {
+			alert(`Voicercognition started/stopped`);
+		},
+	});
+
+	return null;
+}
+
+export const Base = ({ children = 50, ...args }: any) => {
+    const [css] = useStyletron();
+
+    const trStyles = {
+        textAlign: "left",
+    } as StyleObject;
+
+    const tdStyles = {
+        width: "285px",
+    } as StyleObject;
+
+	return (
+		<div style={{ width: '90vw', height: '90vh' }}>
+			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
+			<p className="text-warning"><strong>Status: work in progress for v3.x</strong></p>
+			<p>To use the available shortcuts, this area must have focus.<br />
+				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
+			</p>
+			<div className="p-m">
+				<TButton autoFocus
+					tooltip={{
+						content: 'Open/Close Shortcut Manager (Ctrl + h)', // TODO: make it work
+						placement: 'bottomLeft',
+					}}
+					onClick={() => { alert('Button not functional - used for autofocus only') }}
+				>Shortcuts manager
+				</TButton>
+			</div>
+			<h2 style={{ color: '' }}>Available shortcuts</h2>
+
+			<table vertical-align="left">
+				<thead>
+					<tr className={css(trStyles)}>
+						<th className={css(tdStyles)}>Function</th>
+						<th>Shortcut</th>
+						<th>Comment</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td colSpan={3}><strong>Defined via shortcuts.ts</strong></td></tr>
+					<tr className={css(trStyles)}>
+						<td>Open/Close shortcuts manager</td>
+						<td>Ctrl + h</td>
+						<td>Functional</td>
+					</tr>
+					<tr className={css(trStyles)}>
+						<td>Toggle Spotlight</td>
+						<td>Ctrl + SPACE</td>
+						<td>Not functional - opens blocking overlay</td>
+					</tr>
+					<tr className={css(trStyles)}>
+						<td>Enable/Disable voice commands</td>
+						<td>Ctrl + Shift + 6</td>
+						<td>Not functional - displays an alert.</td>
+					</tr>
+					<tr className={css(trStyles)}>
+						<td>&nbsp;</td>
+						<td></td>
+						<td></td>
+					</tr>
+					<tr><td colSpan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
+					<tr className={css(trStyles)}><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
+					<tr className={css(trStyles)}><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
+				
+				</tbody>
+			</table>
+			<AlertCurrentTime />
+			<ShortcutPressed />
+			<StartVoiceRecognition />
+		</div >
+	);
+};
+Base.decorators = [withProvider];

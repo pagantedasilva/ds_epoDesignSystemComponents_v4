@@ -1,0 +1,160 @@
+<div class="epods-drupal-doc">
+	<style type="text/css">
+		.bd-example-border-utils [class^='border'] {
+			display: inline-block;
+			width: 50px;
+			height: 50px;
+			margin: 2px;
+			background-color: var(--epods--color-bg-canvas);
+		}
+
+		.bd-example-border-utils-0 [class^='border'] {
+			border: 1px solid var(--epods--color-border);
+		}
+
+		.bd-example {
+			position: relative;
+			padding: 10px;
+			border-style: solid;
+			border-color: #f8f9fa;
+			border-width: 2px;
+		}
+
+		.bd-example .bg-brand-dark text-white {
+			box-shadow: 0 0 0px 1px grey;
+		}
+
+		.highlight {
+			line-height: var(--epods--line-height-base-p);
+			margin-bottom: 10px;
+			background-color: var(--epods--color-brand-light);
+			-ms-overflow-style: -ms-autohiding-scrollbar;
+		}
+
+		.highlight pre {
+			border: 0;
+			margin: 0;
+			border-radius: 0;
+			background-color: #f8f8f8;
+		}
+
+		.highlighter-rouge {
+			padding: 2px 4px;
+			font-size: 90%;
+			color: #c7254e;
+			background-color: #f9f2f4;
+			border-radius: 4px;
+			font-size: 14px;
+			font-weight: 700;
+			line-height: 28px;
+		}
+	</style>
+	<h1 class="bd-title" id="content">Sizing</h1>
+	<p class="bd-lead">Easily make an element as wide or as tall with our width and height utilities.</p>
+	<h2 id="relative-to-the-parent"><span class="bd-content-title">Relative to the parent</span></h2>
+	<p>
+		Width and height utilities are generated from the <code>$sizes</code> Sass map in <code>_variables.scss</code>.
+		Includes support for <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>100%</code>, and
+		<code>auto</code> by default. Modify those values as you need to generate different utilities here.
+	</p>
+	<div class="bd-example border">
+		<div class="w-25 p-s bg-brand-dark text-white">Width 25%</div>
+		<div class="w-50 p-s bg-brand-dark text-white">Width 50%</div>
+		<div class="w-75 p-s bg-brand-dark text-white">Width 75%</div>
+		<div class="w-100 p-s bg-brand-dark text-white">Width 100%</div>
+		<div class="w-auto p-s bg-brand-dark text-white">Width auto</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div className="w-25 p-s bg-brand-dark text-white"&gt;Width 25%&lt;/div&gt;
+&lt;div className="w-50 p-s bg-brand-dark text-white"&gt;Width 50%&lt;/div&gt;
+&lt;div className="w-75 p-s bg-brand-dark text-white"&gt;Width 75%&lt;/div&gt;
+&lt;div className="w-100 p-s bg-brand-dark text-white"&gt;Width 100%&lt;/div&gt;
+&lt;div className="w-auto p-s bg-brand-dark text-white"&gt;Width auto&lt;/div&gt;</code></pre>
+	</div>
+	<div class="bd-example border mt-m">
+		<div class="w-4-24 w-xl-24-24 p-s d-inline-block bg-brand-dark text-white">Width 4/24</div>
+		<div class="w-12-24 w-xl-20-24 p-s d-inline-block bg-brand-dark text-white">Width 12/24</div>
+		<div class="w-15-24 p-s d-inline-block bg-brand-dark text-white">Width 15/24</div>
+		<div class="w-20-24 w-xl-12-24 p-s d-inline-block bg-brand-dark text-white">Width 20/24</div>
+		<div class="w-24-24 w-xl-4-24 p-s d-inline-block bg-brand-dark text-white">Width 24/24</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre
+			class="chroma"><code class="language-html" data-lang="html">&lt;div className="w-4-24 w-xl-24-24 p-s d-inline-block bg-brand-dark text-white"&gt;Width 4/24&lt;/div&gt;
+&lt;div className="w-12-24 w-xl-20-24 p-s d-inline-block bg-brand-dark text-white"&gt;Width 12/24&lt;/div&gt;
+&lt;div className="w-15-24 p-s d-inline-block bg-brand-dark text-white"&gt;Width 15/24&lt;/div&gt;
+&lt;div className="w-20-24 w-xl-12-24 p-s d-inline-block bg-brand-dark text-white"&gt;Width 20/24&lt;/div&gt;
+&lt;div className="w-24-24 w-xl-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Width 24/24&lt;/div&gt;</code></pre>
+	</div>
+	<div class="bd-example border mt-m">
+		<div style="height: 100px;">
+			<div class="h-25 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 25%</div>
+			<div class="h-50 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 50%</div>
+			<div class="h-75 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 75%</div>
+			<div class="h-100 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 100%</div>
+			<div class="h-auto w-4-24 p-s d-inline-block bg-brand-dark text-white">Height auto</div>
+		</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div style={{ height: '100px' }}&gt;
+	&lt;div className="h-25 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 25%&lt;/div&gt;
+	&lt;div className="h-50 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 50%&lt;/div&gt;
+	&lt;div className="h-75 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 75%&lt;/div&gt;
+	&lt;div className="h-100 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 100%&lt;/div&gt;
+	&lt;div className="h-auto w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height auto&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+	</div>
+	<div class="bd-example border mt-m">
+		<div style="height: 100px;">
+			<div class="h-4-24 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 4/24</div>
+			<div class="h-8-24 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 8/24</div>
+			<div class="h-16-24 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 16/24</div>
+			<div class="h-18-24 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 18/24</div>
+			<div class="h-24-24 w-4-24 p-s d-inline-block bg-brand-dark text-white">Height 24/24</div>
+		</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div style={{ height: '100px' }}&gt;
+	&lt;div className="h-4-24 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 4/24&lt;/div&gt;
+	&lt;div className="h-8-24 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 8/24&lt;/div&gt;
+	&lt;div className="h-16-24 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 16/24&lt;/div&gt;
+	&lt;div className="h-18-24 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 18/24&lt;/div&gt;
+	&lt;div className="h-24-24 w-4-24 p-s d-inline-block bg-brand-dark text-white"&gt;Height 24/24&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+	</div>
+	<p>You can also use <code>max-width: 100%;</code> and <code>max-height: 100%;</code> utilities as needed.</p>
+	<div class="bd-example border">
+		<div class="mw-100 p-s m-xs bg-brand-dark text-white border">
+			Max width 100%: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+			labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+			aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+			dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+			deserunt mollit anim id est laborum.
+		</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre
+			class="chroma"><code class="language-html" data-lang="html">&lt;div className="mw-100 p-s m-xs bg-brand-dark text-white border"&gt;Max width 100%: ...&lt;/div&gt;</code></pre>
+	</div>
+	<div class="bd-example border">
+		<div class="bg-brand-dark text-white" style="height: 100px;">
+			<div class="mh-100 bg-brand-dark text-white border" style="width: 100px; height: 200px;">Max-height 100%
+			</div>
+		</div>
+	</div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div className="bg-brand-dark text-white" style={{ height: '100px' }}&gt;
+	&lt;div className="mh-100 bg-brand-dark text-white border" style={{ width: '100px', height: '200px' }}&gt;
+		Max-height 100%
+	&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+	</div>
+	<h2 id="relative-to-the-viewport" class="mt-l"><span class="bd-content-title">Relative to the viewport</span></h2>
+	<p>You can also use utilities to set the width and height relative to the viewport.</p>
+	<ul>
+		<li><b>.vh-100:</b> height: 100vh</li>
+		<li><b>.min-vh-100:</b> min-height: 100vh</li>
+		<li><b>.vw-100:</b> height: 100vw</li>
+		<li><b>.min-vw-100:</b> min-height: 100vw</li>
+	</ul>
+</div>

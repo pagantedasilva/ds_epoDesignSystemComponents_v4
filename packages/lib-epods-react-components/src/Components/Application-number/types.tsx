@@ -1,0 +1,158 @@
+import * as React from 'react';
+import { IHandlers } from '../Header/types';
+
+type TProcedure = {
+	color: string;
+	backgroundColor: string;
+	borderTopColor: string;
+	borderBottomColor: string;
+	borderRightColor: string;
+	borderLeftColor: string;
+};
+
+type TLanguage = {
+	color: string;
+	backgroundColor: string;
+};
+
+export type TPhaseColors = Record<
+	string,
+	{
+		code: string;
+		label: string;
+		color: string;
+		backgroundColor: string;
+		borderTopWidth: string;
+		borderRightWidth: string;
+		borderBottomWidth: string;
+		borderLeftWidth: string;
+		borderTopStyle?: string;
+		borderRightStyle?: string;
+		borderBottomStyle?: string;
+		borderLeftStyle?: string;
+		borderTopColor?: string;
+		borderRightColor?: string;
+		borderBottomColor?: string;
+		borderLeftColor?: string;
+	}
+>;
+export type TProcedureLanguageColors = Record<
+	string,
+	{ id: string; label: string; procedure: TProcedure; language: TLanguage }
+>;
+
+export type TPhaseTypes =
+	| 'search'
+	| 'examination'
+	| 'opposition'
+	| 'appeal'
+	| 'post grand'
+	| 'intake'
+	| 'receiving section office'
+	| 'default'
+	| 'undefined';
+
+export type TContextMenuItems = {
+	label: string;
+	iconBefore?: string;
+	iconAfter?: string;
+	disabled?: boolean;
+	href?: string;
+};
+
+export type TProcedureTypes =
+	| 'PCT'
+	| 'EP'
+	| 'NS_BO'
+	| 'NS_FA'
+	| 'NS_FS'
+	| 'NS_GO'
+	| 'NS_RO'
+	| 'NS_CO'
+	| 'NS_IO'
+	| 'NS_MO'
+	| 'NS_SN'
+	| 'NS_LT'
+	| 'NS_NO'
+	| 'NS_TO'
+	| 'NS_default';
+
+export type TCopiedValueLocation = 'applicationNumber' | 'dossierNumber' | 'publicationNumber'
+
+export interface ISharedOwnProps {
+	/**
+	 * Defines the language
+	 */
+	language?: string;
+	/**
+	 * Defines the application phase
+	 */
+	phase?: TPhaseTypes;
+	/**
+	 * Defines the application number
+	 */
+	number: string;
+	/**
+	 * Optional dossier number
+	 */
+	dossierNumber?: string;
+	/**
+	 * Optional publication number
+	 */
+	publicationNumber?: string;
+	/**
+	 * React Node of the context menu
+	 */
+	contextMenu?: React.ReactNode;
+	/**
+	 * Procedure type
+	 */
+	procedureType: TProcedureTypes;
+	/**
+	 * Callback called when application number is called
+	 */
+	applicationNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Callback called when dossier number is called
+	 */
+	dossierNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Callback called when publication number is called
+	 */
+	publicationNumberCopyCallback?: (data: string | unknown) => void;
+	/**
+	 * Used for phase data-attributes
+	 */
+	phaseProps?: any;
+	/**
+	 * Used for dossier data-attributes
+	 */
+	dossierNumberProps?: any;
+	/**
+	 * Used for publication data-attributes
+	 */
+	publicationNumberProps?: any;
+	/**
+	 * Used for language data-attributes
+	 */
+	languageProps?: any;
+	/**
+	 * Format the application number before copy the value
+	 */
+	formatApplicationNumberBeforeCopyCallback?: (data: string) => string;
+	/**
+	 * Format the dossier number before copy the value
+	 */
+	formatDossierNumberBeforeCopyCallback?: (data: string) => string;
+	/**
+	 * Format the publication number before copy the value
+	 */
+	formatPublicationNumberBeforeCopyCallback?: (data: string) => string;
+}
+
+type ISharedExternalProps = {};
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps { }
+
+export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
