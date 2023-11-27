@@ -5,7 +5,7 @@ import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
-import { STYLES, itemStyles, SidebarSizes, getSize } from './styles';
+import { STYLES, itemStyles, SidebarSizes, getSize, SplitItemSizes } from './styles';
 import { IDummyProps } from './types';
 import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
@@ -214,6 +214,10 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	}, [isactive]);
 
+	/**
+	 * Wraps the left button with a tooltip when isColapsed
+	 * @returns its children wrapped with a tooltip
+	 */
 	const ConditionalTooltip = ({ children: tChildren }) => {
 		if (hasTooltip && isCollapsed) {
 			return (
@@ -224,43 +228,30 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		} else return <> {tChildren}</>;
 	};
 
-	const leftButtonWidth = useMemo(() => {
-		if (subItems === undefined) return '100%';
-		switch (size) {
-			case 'mini':
-				return '23px';
-			case 'compact':
-				return '27px';
-			default:
-				return '27px';
-		}
-	}, [size]);
+	const ACTIVE_BAR_WIDTH = useMemo(() => {
+		return 3;
+	}, []);
 
+	const EXPANDED_RIGHT_WIDTH = useMemo(() => {
+		return 35;
+	}, []);
+
+	/**
+	 * Controls the width of the right button depending of the use case
+	 */
 	const rightButtonWidth = useMemo(() => {
-		if (subItems === undefined) return '0px';
-		switch (size) {
-			case 'mini':
-				if (isactive) return '12px';
-				return '15px';
-			case 'compact':
-				if (isactive) return '14px';
-				return '17px';
-			default:
-				if (isactive) return '16px';
-				return '19px';
-		}
-	}, [size]);
+		if (!subItems) return `0px`;
+		const rightBarWidth = isactive === 'true' ? ACTIVE_BAR_WIDTH : 0;
+		if (!isCollapsed) return `${EXPANDED_RIGHT_WIDTH - rightBarWidth}px`;
+		return `${SplitItemSizes[size].rightWidth - rightBarWidth}px`;
+	}, [size, isCollapsed]);
 
-	const singlePadding = useMemo(() => {
-		if (subItems !== undefined) return '0px';
-		switch (size) {
-			case 'mini':
-				return '3px';
-			case 'compact':
-				return '5px';
-			default:
-				return '5px';
-		}
+	/**
+	 * Controls the left padding of the split items with no subItems to align the horizontal position
+	 */
+	const singleItemLeftPadding = useMemo(() => {
+		if (subItems) return '0px';
+		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
 	}, [size]);
 
 	const Item: React.FC = props => (
@@ -273,23 +264,23 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				borderBottom: '1px solid var(--epods--color-border-light)',
 				className,
 				position: 'relative',
-				// Right blue border
-				borderRightWidth: isactive === 'true' ? '3px' : undefined,
+				/* Right blue border */
+				borderRightWidth: isactive === 'true' ? `${ACTIVE_BAR_WIDTH}px` : undefined,
 				borderRightColor: 'var(--epods--color-bg-primary)',
 				borderRightStyle: isactive === 'true' ? 'solid' : 'none',
 			})}
 		>
+			{/*Left button */}
 			<div
 				ref={itemRef}
 				data-epo="epo-sidebar-item"
 				className={css({
-					width: `${isCollapsed ? leftButtonWidth : '100%'}`,
+					width: '100%',
 					display: 'flex',
 					//flexGrow: 1,
 					alignItems: 'stretch',
 				})}
 			>
-				{/*Left button */}
 				<ConditionalTooltip>
 					<Button
 						theme="toggle-phantom"
@@ -302,9 +293,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									...getSize(size),
 									textAlign: 'left',
 									paddingRight: '0',
-									paddingLeft: isCollapsed ? singlePadding : '7px',
+									paddingLeft: singleItemLeftPadding,
 									justifyContent: subItems === undefined ? 'flex-start' : 'center',
-									width: `${isCollapsed ? leftButtonWidth : '100%'}`,
+									width: '100%',
 									height: '100%',
 									':focus': focusRingInset,
 									':hover': {
@@ -365,7 +356,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					/* ref={itemRef} */
 					data-epo="epo-sidebar-item"
 					className={css({
-						width: isCollapsed ? rightButtonWidth : '32px',
+						width: rightButtonWidth,
 						display: 'flex',
 						alignItems: 'stretch',
 						//flexBasis: 0,
