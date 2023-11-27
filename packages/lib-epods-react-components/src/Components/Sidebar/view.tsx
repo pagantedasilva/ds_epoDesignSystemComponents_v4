@@ -237,10 +237,17 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	}, []);
 
 	/**
+	 * Controls the width of the left button depending of the use case
+	 */
+	const leftButtonWidth = useMemo(() => {
+		if (!subItems || !isCollapsed) return `100%`;
+		return `${SplitItemSizes[size].leftWidth}px`;
+	}, [size, isCollapsed, subItems]);
+
+	/**
 	 * Controls the width of the right button depending of the use case
 	 */
 	const rightButtonWidth = useMemo(() => {
-		if (!subItems) return `0px`;
 		const rightBarWidth = isactive === 'true' ? ACTIVE_BAR_WIDTH : 0;
 		if (!isCollapsed) return `${EXPANDED_RIGHT_WIDTH - rightBarWidth}px`;
 		return `${SplitItemSizes[size].rightWidth - rightBarWidth}px`;
@@ -250,9 +257,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	 * Controls the left padding of the split items with no subItems to align the horizontal position
 	 */
 	const singleItemLeftPadding = useMemo(() => {
-		if (subItems) return '0px';
+		if (subItems && isCollapsed) return '0px';
 		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
-	}, [size]);
+	}, [size, subItems, isCollapsed]);
 
 	const Item: React.FC = props => (
 		<div
@@ -271,85 +278,79 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			})}
 		>
 			{/*Left button */}
-			<div
-				ref={itemRef}
-				data-epo="epo-sidebar-item"
-				className={css({
-					width: '100%',
-					display: 'flex',
-					//flexGrow: 1,
-					alignItems: 'stretch',
-				})}
-			>
-				<ConditionalTooltip>
-					<Button
-						theme="toggle-phantom"
-						isSelected={isactive == 'true' ? true : false}
-						shape="square"
-						disabled={disabled}
-						overrides={{
-							BaseButton: {
-								style: {
-									...getSize(size),
-									textAlign: 'left',
-									paddingRight: '0',
-									paddingLeft: singleItemLeftPadding,
-									justifyContent: subItems === undefined ? 'flex-start' : 'center',
-									width: '100%',
-									height: '100%',
-									':focus': focusRingInset,
-									':hover': {
-										backgroundColor: 'var(--epods--color-bg-toggle-hover)',
-									},
+
+			<ConditionalTooltip>
+				<Button
+					ref={itemRef}
+					data-epo="epo-sidebar-item"
+					theme="toggle-phantom"
+					isSelected={isactive == 'true' ? true : false}
+					shape="square"
+					disabled={disabled}
+					overrides={{
+						BaseButton: {
+							style: {
+								...getSize(size),
+								textAlign: 'left',
+								paddingRight: '0',
+								paddingLeft: singleItemLeftPadding,
+								justifyContent: subItems === undefined ? 'flex-start' : 'center',
+								width: leftButtonWidth,
+								display: 'flex',
+								alignItems: 'stretch',
+								height: '100%',
+								':focus': focusRingInset,
+								':hover': {
+									backgroundColor: 'var(--epods--color-bg-toggle-hover)',
 								},
 							},
-						}}
-					>
-						{icon && typeof icon == 'string' ? (
-							<MIcon
-								icon={icon}
-								size={'x-small'}
-								className={css({
-									...STYLES.ICON,
-									height:
-										`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-										'var(--epods--line-height-h5)',
-									lineHeight:
-										SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-									...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-								})}
-							/>
-						) : null}
+						},
+					}}
+				>
+					{icon && typeof icon == 'string' ? (
+						<MIcon
+							icon={icon}
+							size={'x-small'}
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
+						/>
+					) : null}
 
-						{icon && typeof icon !== 'string' ? (
-							<div
-								className={css({
-									...STYLES.ICON,
-									height:
-										`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-										'var(--epods--line-height-h5)',
-									lineHeight:
-										SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-									...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-								})}
-							>
-								{icon}
-							</div>
-						) : null}
-
+					{icon && typeof icon !== 'string' ? (
 						<div
-							// a11y-todo: ...if isCollapsed then add class "sr-only")
-							className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
-								...STYLES.LABEL,
-								flexGrow: '1',
-								color: 'inherit',
-							})}`}
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
 						>
-							{children}
+							{icon}
 						</div>
-					</Button>
-				</ConditionalTooltip>
-			</div>
+					) : null}
+
+					<div
+						// a11y-todo: ...if isCollapsed then add class "sr-only")
+						className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
+							...STYLES.LABEL,
+							flexGrow: '1',
+							color: 'inherit',
+						})}`}
+					>
+						{children}
+					</div>
+				</Button>
+			</ConditionalTooltip>
 			{/*Right button */}
 			{subItems && (
 				<div
