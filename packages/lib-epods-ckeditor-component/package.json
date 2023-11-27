@@ -1,0 +1,30 @@
+{
+	"name": "@epo/epods-ckeditor-component",
+	"version": "0.0.24",
+	"description": "",
+	"private": false,
+	"main": "lib/index.js",
+	"files": [
+		"lib"
+	],
+	"browser": {
+		"index.js": "lib/index.js"
+	},
+	"types": "lib/index.d.ts",
+	"scripts": {
+		"build-prod": "npm run export-editor && rollup --config rollup.config.js",
+		"export-editor": "node scripts/export-editor.js",
+		"prepublishOnly": "npm run build-prod"
+	},
+	"devDependencies": {
+		"react": "18.2.0",
+		"react-dom": "18.2.0"
+	},
+	"dependencies": {
+		"@epo/epods-ckeditor-build": "*"
+	},
+	"peerDependencies": {
+		"react": ">= 16.8.0 < 18",
+		"react-dom": ">= 16.8.0 < 18"
+	}
+}

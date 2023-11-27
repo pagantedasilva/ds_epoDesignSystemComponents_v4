@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs';
+
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+
+<Meta title="Documentation/How to install" />
+
+# Initial steps
+
+---
+
+This tutorial teaches you how to use and interact with the React component library of the EPO design system.
+
+# Setup npm for internal EPO components
+
+---
+
+Edit or create a .npmrc file or run npm config edit command, and add these lines:
+
+```javascript
+@epo:registry=https://npms.internal.epo.org/repository/npm-private
+proxy=http://thproxylb.internal.epo.org:8080/
+https-proxy=http://thproxylb.internal.epo.org:8080/
+loglevel=notice
+
+```
+
+# Install accessibility tools
+
+---
+
+## Recommended browser extensions
+
+.
+
+Please install the following Chrome extensions for accessibility testing:
+
+-   [axe <sup>TM</sup> Accessibility Browser Extensions](https://www.deque.com/axe/browser-extensions). Some more information in [Deque official documentation](https://dequeuniversity.com/guide/)
+-   [tota11y](https://khan.github.io/tota11y/) (Bookmarklet documentation page)
+
+Optionally you can also install:
+
+-   [ChromeLens](https://chrome.google.com/webstore/detail/chromelens/idikgljglpfilbhaboonnpnnincjhjkd) (Chrome web store)
+-   [Web Developer](https://chrispederick.com/work/web-developer/) (extension webpage)
