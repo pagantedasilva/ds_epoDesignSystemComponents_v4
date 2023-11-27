@@ -289,6 +289,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					alignItems: 'stretch',
 				})}
 			>
+				{/*Left button */}
 				<ConditionalTooltip>
 					<Button
 						theme="toggle-phantom"
@@ -306,6 +307,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									width: `${isCollapsed ? leftButtonWidth : '100%'}`,
 									height: '100%',
 									':focus': focusRingInset,
+									':hover': {
+										backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+									},
 								},
 							},
 						}}
@@ -355,7 +359,8 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					</Button>
 				</ConditionalTooltip>
 			</div>
-			{subItems !== undefined && (
+			{/*Right button */}
+			{subItems && (
 				<div
 					/* ref={itemRef} */
 					data-epo="epo-sidebar-item"
@@ -404,6 +409,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 										minWidth: 'unset',
 										height: '100%',
 										':focus': focusRingInset,
+										':hover': {
+											backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+										},
 									},
 								},
 							}}
