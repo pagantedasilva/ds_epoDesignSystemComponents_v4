@@ -196,7 +196,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								Active item
+								Active item long long text
 							</SidebarMenuItem>
 							<SidebarMenuItem
 								icon="account_balance"
@@ -224,7 +224,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 								No subitems active
 							</SidebarMenuItem>
 							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger">
-								No subitems unactive
+								No subitems unactive long text
 							</SidebarMenuItem>
 							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger" disabled={true}>
 								No subitems Disabled

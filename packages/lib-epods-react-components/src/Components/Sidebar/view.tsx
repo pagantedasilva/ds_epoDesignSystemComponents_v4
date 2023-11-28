@@ -344,23 +344,30 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
 							...STYLES.LABEL,
 							flexGrow: '1',
-							color: 'inherit',
 						})}`}
 					>
-						{children}
+						<div
+							className={css({
+								...STYLES.LABEL,
+								// todo: refactor this and its parent into a single container
+								// todo: do not hardcode widths
+								//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
+								maxWidth: subItems ? '115px' : '145px',
+							})}
+						>
+							{children}
+						</div>
 					</div>
 				</Button>
 			</ConditionalTooltip>
 			{/*Right button */}
 			{subItems && (
 				<div
-					/* ref={itemRef} */
 					data-epo="epo-sidebar-item"
 					className={css({
 						width: rightButtonWidth,
 						display: 'flex',
 						alignItems: 'stretch',
-						//flexBasis: 0,
 						justifyContent: 'center',
 					})}
 				>
