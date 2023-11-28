@@ -1,7 +1,7 @@
 import { StatefulPopover } from '../../Popover';
 import React from 'react';
 import { useUID } from 'react-uid';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps, SidebarSplitItem } from '..';
+import { Sidebar, SidebarItem, SidebarGroup, SideBarProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -49,9 +49,9 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed, ..
 					defaultIsCollapsed={defaultIsCollapsed}
 					middleGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-bottom border-light`}>
-							<SidebarSplitItem icon="mode_edit" href="javascript:void(0)" hasTooltip size={args.size}>
+							<SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
 								Middle menu item 1
-							</SidebarSplitItem>
+							</SidebarItem>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
 								Middle menu item 2
 							</SidebarItem>
