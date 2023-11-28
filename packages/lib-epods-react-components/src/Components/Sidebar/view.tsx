@@ -202,10 +202,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 }) => {
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
-	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
 	const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+	const ACTIVE_BAR_WIDTH = 3;
+	const EXPANDED_RIGHT_WIDTH = 35;
 
 	useEffect(() => {
 		// @ts-ignore
@@ -228,14 +230,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		} else return <> {tChildren}</>;
 	};
 
-	const ACTIVE_BAR_WIDTH = useMemo(() => {
-		return 3;
-	}, []);
-
-	const EXPANDED_RIGHT_WIDTH = useMemo(() => {
-		return 35;
-	}, []);
-
 	/**
 	 * Controls the width of the left button depending of the use case
 	 */
@@ -251,7 +245,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		const rightBarWidth = isactive === 'true' ? ACTIVE_BAR_WIDTH : 0;
 		if (!isCollapsed) return `${EXPANDED_RIGHT_WIDTH - rightBarWidth}px`;
 		return `${SplitItemSizes[size].rightWidth - rightBarWidth}px`;
-	}, [size, isCollapsed]);
+	}, [size, isCollapsed, isactive]);
 
 	/**
 	 * Controls the left padding of the split items with no subItems to align the horizontal position
