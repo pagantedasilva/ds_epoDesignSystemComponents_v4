@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { keyboard } from '@testing-library/user-event/dist/keyboard';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import TabsNext from '../component/SessionTabs/TabsNext';
+import TabsNext from '../component/SessionTabs/SessionTabs';
 import { NewTabs } from '../component';
 
 describe('SessionTabs component', () => {

@@ -12,4 +12,5 @@ module.exports = async page => {
 	await page.keyboard.type('CustomTag');
 	await page.click('div[data-epo="epo-dropdown-option-content"] span:nth-child(3)');
 	await page.click(inputSearch);
+	await page.waitForSelector('div[data-epo="epo-dropdown-option-content"]');
 };

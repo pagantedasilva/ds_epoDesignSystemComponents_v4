@@ -3,7 +3,7 @@
 	/**
     FOOTER
     */
-	--epods--dialog-footer-margin: 16px;
+	--epods--dialog-footer-margin: 11px;
 
 	/**
     HEADER
@@ -71,6 +71,11 @@
 	--epods--dialog-header-icon-size: var(--epods--icon-medium);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
+		/**
+		FOOTER
+		*/
+		--epods--dialog-footer-margin: 14px;
+
 		/**
 		MODAL SIZING
 		*/

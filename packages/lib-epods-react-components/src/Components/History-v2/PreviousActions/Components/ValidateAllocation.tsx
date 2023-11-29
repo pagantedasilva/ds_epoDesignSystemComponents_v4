@@ -24,7 +24,7 @@ const ValidateAllocation = ({
 				className={css({
 					width: 'auto !important',
 					marginRight: 'var(--epods--space-inset-s) !important',
-					marginLeft: 'var(--epods--space-inset-s) !important'
+					marginLeft: 'var(--epods--space-inset-s) !important',
 				})}
 				asBadge
 				outlined={firstExaminer?.id !== currentUserId}
@@ -70,7 +70,7 @@ const ValidateAllocation = ({
 	);
 };
 
-const ValidateAllocationWrapper: StyletronComponent<any> = styled('div', {
+const ValidateAllocationWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	width: '100%',
 });

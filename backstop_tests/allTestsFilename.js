@@ -36,7 +36,8 @@ function getComponentId(componentName) {
 module.exports = {
 	getComponentId,
 	// baseUrl: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/', //PROD
-	baseUrl: 'http://localhost:57542/', //local
+	baseUrl: 'https://designsystem.internal.epo.org/sites/storybook-v3/', //EXTERNAL
+	// baseUrl: 'http://localhost:59922/', //local
 };
 
 /*
@@ -45,6 +46,6 @@ module.exports = {
 npx backstop test --config=backstop_tests/backstopAllThemeTests.js
 
 // other examples for a specific test
-npx backstop test --config=backstop_tests\light_theme\backstopDropdownButton.js --filter=checkboxes
+npx backstop test --config=backstop_tests\light_theme\backstopHeadernext.js --filter=checkboxes
 
  */

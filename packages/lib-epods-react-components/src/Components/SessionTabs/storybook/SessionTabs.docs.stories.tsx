@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import TabsNext from '../component/SessionTabs/TabsNext';
+import TabsNext from '../component/SessionTabs/SessionTabs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 const defaultTabOptions = [

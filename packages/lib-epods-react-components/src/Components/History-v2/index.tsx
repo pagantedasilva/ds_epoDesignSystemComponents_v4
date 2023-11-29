@@ -5,6 +5,9 @@ import RemoveClassConfirmationInternal from './PreviousActions/Components/Remove
 import TransferProposeClassInternal from './PreviousActions/Components/TransferProposeClass';
 import TransferInternal from './PreviousActions/Components/Transfer';
 import ChangeLeadClassInternal from './PreviousActions/Components/ChangeLeadClass';
+import ProposeAllocationInternal from './PreviousActions/Components/ProposeAllocation';
+import ValidateAllocationInternal from './PreviousActions/Components/ValidateAllocation';
+import RejectAllocationInternal from './PreviousActions/Components/RejectAllocation';
 
 export const History = View;
 
@@ -14,3 +17,6 @@ export const RemoveClassConfirmation = RemoveClassConfirmationInternal;
 export const ConfirmClass = ConfirmClassInternal;
 export const TransferProposeClass = TransferProposeClassInternal;
 export const Transfer = TransferInternal;
+export const ProposeAllocation = ProposeAllocationInternal;
+export const ValidateAllocation = ValidateAllocationInternal;
+export const RejectAllocation = RejectAllocationInternal;

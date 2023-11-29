@@ -45,7 +45,7 @@ const DrawerContainer = (props: {
 			onClose={() => {
 				onCloseClick();
 			}}
-			offset="75px"
+			offset="55px"
 			noLateralMargins
 			overrides={{}}
 			size="compact"
@@ -55,7 +55,7 @@ const DrawerContainer = (props: {
 			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={{ width: '400px', paddingTop: '40px' }}>
+			<div className="d-flex flex-column h-100" style={{ width: '430px' }}>
 				<div className="flex-grow-1 scrollable-y">{children}</div>
 			</div>
 		</Drawer>
@@ -90,11 +90,13 @@ export const View = (props: IDummyProps) => {
 		settings,
 		help,
 		globalNavigation,
+		isAppSwitcherDraggable,
 		onClickSearchButton,
 		onClickConnectivityStatus,
 		onClickSecondWindow,
 		onClickHelp,
 		onClickGlobalNavigation,
+		onUserStateChange,
 		customUtilities,
 		username,
 		onClickAvatar,
@@ -207,7 +209,13 @@ export const View = (props: IDummyProps) => {
 							Help
 						</h2>
 					)}
-					{activeKey === 'globalNavigation' && <AppSwitcher items={loggedInUser} />}
+					{activeKey === 'globalNavigation' && (
+						<AppSwitcher
+							userData={loggedInUser}
+							isDraggable={isAppSwitcherDraggable}
+							onStateChange={onUserStateChange}
+						/>
+					)}
 				</DrawerContainer>
 			)}
 		</Container>

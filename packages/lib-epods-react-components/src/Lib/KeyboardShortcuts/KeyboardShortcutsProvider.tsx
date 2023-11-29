@@ -8,16 +8,25 @@ import { initializeStateFromDefinition } from './redux/initializeStateFromDefini
 import { usePersistOnLocalStorage } from './hooks/usePersistentStorage';
 import { ShortcutsSpotlight } from './ui/ShortcutsSpotlight';
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut';
+import ShortcutsListDrawer from './ui/ShortcutsListDrawer';
 
 export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string; disableDefault?: boolean }) {
+function KeyboardPanelController(props: {
+	id?: string;
+	disableDefault?: boolean;
+	viewMode?: 'read' | 'update';
+	offset?: string;
+	title: any;
+	enableSearch: boolean;
+	enableShortcutsActions: boolean;
+}) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
-		id: 'TOGGLE_SHORTCUTS_PANEL',
+		id: 'TOGGLE_SHORTCUTS_DRAWER',
 		disableDefault: props.disableDefault,
 		handler: () => {
 			setIsOpened((isOpened) => !isOpened);
@@ -25,8 +34,21 @@ function KeyboardPanelController(props: { id?: string; disableDefault?: boolean 
 	});
 
 	if (isOpened) {
-		// TODO: check where it should open: panel, overlay or ??? Maybe app should be able to overtake, overwrite or supress this action
-		return <ShortcutsPanel id={props.id} />;
+		return (
+			<ShortcutsListDrawer
+				title={props.title}
+				enableSearch={props.enableSearch}
+				enableShortcutsActions={props.enableShortcutsActions}
+				showBackdrop={false}
+				viewMode={props.viewMode}
+				zIndex={10}
+				isOpen={isOpened}
+				onCloseShorcuts={() => {
+					setIsOpened(false);
+				}}
+				offset={props.offset}
+			/>
+		);
 	}
 
 	return null;
@@ -34,7 +56,7 @@ function KeyboardPanelController(props: { id?: string; disableDefault?: boolean 
 
 function KeyboardSpotlightController() {
 	const [isOpened, setIsOpened] = React.useState(false);
-	const [shouldStartOnMic, setShouldStartOnMic] = React.useState(false);
+
 	const toggle = () => {
 		setIsOpened((isOpened) => !isOpened);
 	};
@@ -71,33 +93,48 @@ const EVENT_TO_REDUX_ACTION: Record<string, ActionType> = {
 type Props = {
 	id?: string;
 	allShortcuts: KeyboardShortcutDefinition[];
-	disableManagement?: boolean;
 	disableSpotlight?: boolean;
 	context?: 'root' | 'child';
 	disableDefault?: boolean;
 	// listenChildrenEvents?: boolean;
 	// listenParentEvents?: boolean;
 	mfeConfigUrls?: string[];
+	viewMode?: 'read' | 'update';
+	offset?: string;
+	workspace: string;
+	title?: React.ReactNode;
+	enableSearch?: boolean;
+	enableShortcutsActions?: boolean;
 	children?: ReactNode;
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 	const {
 		id,
 		allShortcuts,
-		disableManagement = false,
-		disableSpotlight = false,
-		disableDefault = false,
+		disableSpotlight = true,
+		disableDefault = true,
 		// listenChildrenEvents = false,
 		// listenParentEvents = true,
 		children,
 		mfeConfigUrls,
+		// enableCustomKBConfig = false
+		viewMode,
+		offset,
+		workspace,
+		enableSearch = false,
+		enableShortcutsActions = false,
+		title,
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
-		initializeStateFromDefinition(allShortcuts, {
-			includePanel: !disableManagement,
-			includeSpotlight: !disableSpotlight,
-		}),
+		initializeStateFromDefinition(
+			allShortcuts,
+			{
+				includePanel: true,
+				includeSpotlight: !disableSpotlight,
+			},
+			workspace,
+		),
 	);
 	const [isLoading, setIsLoading] = React.useState(false);
 
@@ -189,13 +226,21 @@ export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 	);
 
 	React.useEffect(() => {
-		localStorage.setItem('EPO_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
+		localStorage.setItem('EPO_' + workspace + '_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
 	}, [state]);
 
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			{disableManagement ? null : <KeyboardPanelController id={id} disableDefault={disableDefault} />}
+			<KeyboardPanelController
+				id={id}
+				disableDefault={disableDefault}
+				viewMode={viewMode}
+				offset={offset}
+				title={title}
+				enableSearch={enableSearch}
+				enableShortcutsActions={enableShortcutsActions}
+			/>
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

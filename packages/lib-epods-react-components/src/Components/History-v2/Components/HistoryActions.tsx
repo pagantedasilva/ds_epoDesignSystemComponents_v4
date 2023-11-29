@@ -6,13 +6,7 @@ import { TButton } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
 import { HistoryHeaderActions } from '../types';
 
-function ActionBar({
-	className,
-	onSortOrder,
-	onToggle,
-	sortOrderDirection,
-	isHistoryExpanded,
-}: HistoryHeaderActions) {
+function ActionBar({ className, onSortOrder, onToggle, sortOrderDirection, isHistoryExpanded }: HistoryHeaderActions) {
 	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
 
 	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
@@ -47,6 +41,7 @@ function ActionBar({
 						content: 'Oldest first',
 						placement: 'bottom',
 						ignoreBoundary: true,
+						children: '',
 					}}
 				></TButton>
 				<TButton
@@ -57,6 +52,7 @@ function ActionBar({
 						content: 'Most recent first',
 						placement: 'bottom',
 						ignoreBoundary: true,
+						children: '',
 					}}
 				></TButton>
 			</ButtonGroup>
@@ -70,6 +66,7 @@ function ActionBar({
 					content: 'Toggle screen',
 					placement: 'bottom',
 					ignoreBoundary: true,
+					children: '',
 				}}
 				isSelected={isHistoryExpanded}
 				startEnhancer={isHistoryExpanded ? <Collapsed /> : <Expand />}

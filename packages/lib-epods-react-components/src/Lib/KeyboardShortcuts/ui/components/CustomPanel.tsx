@@ -1,10 +1,16 @@
 import React from 'react';
 
 import { Panel, PanelProps } from 'baseui/accordion';
+import { focusRingOutline } from '../../../../Themes/base/focusRing';
+import { PanelOverrides } from '../../../../Components/Panel/overrides';
 
-export const CustomPanel: React.FC<PanelProps> = props => (
+export const CustomPanel: React.FC<PanelProps> = props => {
+    
+    const customprops = {...props, hideShadow:true, hideBorder:true, size:'mini', hideBorderRight:true}
+    return (
     <Panel
-        {...props}
+        {...customprops}
+        overrides={PanelOverrides(customprops)}
         onKeyDown={event => {
             const selfItem = event.target as HTMLDivElement | null;
             if (!selfItem) {
@@ -39,4 +45,4 @@ export const CustomPanel: React.FC<PanelProps> = props => (
             }
         }}
     />
-);
+)};

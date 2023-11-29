@@ -54,7 +54,7 @@ const CarService = {
 };
 
 export const VirtualScroll = () => {
-	const cars = Array.from({ length: 100 }).map((_, i) => CarService.generateCar(i + 1));
+	const cars = Array.from({ length: 1000 }).map((_, i) => CarService.generateCar(i + 1));
 
 	return (
 		<DataTable
@@ -62,8 +62,7 @@ export const VirtualScroll = () => {
 			scrollable
 			scrollHeight="400px"
 			tableStyle={{ minWidth: '500px' }}
-			unstyled
-			// virtualScrollerOptions={{ itemSize: 46 }}
+			virtualScrollerOptions={{ itemSize: 46 }}
 			pt={{
 				root: () => ({
 					style: {

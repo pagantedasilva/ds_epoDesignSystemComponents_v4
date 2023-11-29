@@ -1,11 +1,29 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
+export interface ProjectData {
+	id: string | number;
+	label: string;
+	icon: string;
+	url?: string;
+}
 export interface UserData {
+	/**
+	 * Unique identifier of a logged-in user
+	 */
 	userId: string;
+	/**
+	 * Public name of the user
+	 */
 	userName: string;
-	allProjects: string[];
-	highlightedProjects: string[];
+	/**
+	 * Apps and/or projects (Not favorite)
+	 */
+	allProjects: ProjectData[];
+	/**
+	 * Favorite apps and/or projects
+	 */
+	highlightedProjects: ProjectData[];
 }
 
 export type LanguageItemType = {
@@ -169,6 +187,14 @@ export type RightContainerHeaderType = {
 	 * Defines if the global navigation button should be shown
 	 */
 	globalNavigation?: boolean;
+	/**
+	 * Enables drag and drop on app switcher / global navigation
+	 */
+	isAppSwitcherDraggable?: boolean;
+	/**
+	 * Triggers when app switcher / global navigation changes the state
+	 */
+	onUserStateChange?: (userData: UserData) => {};
 	/**
 	 * Defines the onClick event for the global navigation button
 	 */

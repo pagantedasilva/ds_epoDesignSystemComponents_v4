@@ -2,7 +2,8 @@
 :root ::part(epo-card-#{$version}) {
 	--epods--card-header-icon-color: var(--epods--color-text-ds-blue);
 	--epods--card-header-icon-size: 24px;
-	--epods--card-header-icon-margin: var(--epods--space-inset-s);
+	--epods--card-header-icon-margin-compact: var(--epods--space-inset-xs2);
+	--epods--card-header-icon-margin-default: var(--epods--space-inset-s);
 
 	--epods--card-header-font-size: 18px;
 	--epods--card-header-font-height: 24px;

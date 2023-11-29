@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { History } from '../index';
+import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
 import { SortOrder } from '../types';
 import historyEvents from '../MockData/historyData.json';
 
@@ -38,6 +38,9 @@ export default {
 
 const customActionComponents = {
 	ALLOCATE: <DivisionAllocation />,
+	PROPOSE: <ProposeAllocation />,
+	VALIDATE: <ValidateAllocation />,
+	REJECT: <RejectAllocation />,
 	CONFIRM_LEAD_CLASS: <ConfirmClass />,
 	REMOVE_LEAD_CLASS_CONFIRMATION: <RemoveClassConfirmation />,
 	TRANSFER: <TransferProposeClass />,

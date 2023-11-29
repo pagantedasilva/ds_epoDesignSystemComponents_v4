@@ -74,31 +74,30 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 - *languageSelector* `boolean` - enables language dropdown
 - *onClickLanguageSelector* `(event: MouseEvent) => void` - click event when language is clicked
 - *keyboardShortcut* `boolean` - enables the keyboard shorcuts panel. Enabling the property has to be done with setup of keyboard navavigation library. Component has integrated the drawer of the keyboard shortcuts. Go at the root of your application and make configurations as:
+
   - import the keyboard shortcut library
 
- ```js
-  import { KeyboardShortcutsProvider } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
-  import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
- ```
+  ```js
+   import { KeyboardShortcutsProvider } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
+   import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
+  ```
 
-- use the library
+  - use the library
 
- ```js
-  <StyletronProvider value={engine}>
-   <BaseProvider theme={Theme>
-       <KeyboardShortcutsProvider
-    allShortcuts={KEYBOARD_SHORTCUTS}
-    disableManagement
-    disableSpotlight>
-    <App />
-       </KeyboardShortcutsProvider>
-   </BaseProvider>
-  </StyletronProvider>
- ```
+  ```js
+   <StyletronProvider value={engine}>
+    <BaseProvider theme={Theme>
+        <KeyboardShortcutsProvider
+     allShortcuts={KEYBOARD_SHORTCUTS} 
+     offset="65px">
+     <App />
+        </KeyboardShortcutsProvider>
+    </BaseProvider>
+   </StyletronProvider>
+  ```
 
-- *KEYBOARD_SHORTCUTS* - a list of shortcuts. It can be empty array in case of undefined shortcuts
-- rest of the props are part of the setup DS library. [More details](https://git.epo.org/web/ds_epoDesignSystemComponents/blob/develop/packages/lib-epods-react-components/src/Lib/KeyboardShortcuts/how-to-use.md) about how to setup the keyboard library
-
+  - *KEYBOARD_SHORTCUTS* - a list of shortcuts. It can be empty array in case of undefined shortcuts
+  - rest of the props are part of the setup DS library. [More details](https://git.epo.org/web/ds_epoDesignSystemComponents/blob/develop/packages/lib-epods-react-components/src/Lib/KeyboardShortcuts/how-to-use.md) about how to setup the keyboard library
 - *onClickKeyboardShortcut* `(event: MouseEvent) => void` - click event for keyboard shortcuts button
 - *settings* - `boolean` enables settings panel
 - *onClickSettings* `(event: MouseEvent) => void` - click event for settigns panel
@@ -113,11 +112,11 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 - *className* `string` - custom classname of header
 - *loggedInUser* `UserData` - object with the following keys
 
- ```js
- UserData {
-  userId: string;
-  userName: string;
-  allProjects: string[];
-  highlightedProjects: string[];
- }
- ```
+  ```js
+  UserData {
+   userId: string;
+   userName: string;
+   allProjects: string[];
+   highlightedProjects: string[];
+  }
+  ```

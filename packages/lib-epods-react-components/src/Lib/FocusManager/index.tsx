@@ -10,6 +10,7 @@ export type FocusManagerProps = {
 	whitelistSelector?: string;
 	direction?: ArrowDirection;
 	includeHidden?: boolean;
+	enableLooping?: boolean;
 	children?: ReactNode;
 };
 
@@ -32,6 +33,7 @@ interface FocusScopeProps {
 	children: React.ReactNode;
 	whitelistSelector?: string;
 	includeHidden?: boolean;
+	enableLooping?: boolean;
 }
 function FocusScope(props: FocusScopeProps) {
 	let { children } = props;
@@ -217,6 +219,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 	whitelistSelector,
 	direction = ArrowDirection.LeftRight,
 	includeHidden,
+	enableLooping = false,
 }) => {
 	if (!children) {
 		if (process.env.NODE_ENV === 'development') {
@@ -228,34 +231,51 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 
 	return (
 		<FocusScope whitelistSelector={whitelistSelector} includeHidden={includeHidden}>
-			{React.Children.map(children, (child) => {
+			{React.Children.map(children, (child, index) => {
 				const WrappedChildren: React.FC = () => {
 					const focusManager = useFocusManager();
+
 					const onKeyDown: KeyboardEventHandler = (event) => {
 						switch (event.key) {
 							case 'ArrowRight':
 								if (direction === ArrowDirection.LeftRight) {
 									event.preventDefault();
-									focusManager.focusNext();
+									const nextElement = focusManager.focusNext();
+
+									if (enableLooping && !nextElement) {
+										focusManager.focusFirst();
+									}
 								}
 
 								break;
 							case 'ArrowDown':
 								if (direction === ArrowDirection.UpDown) {
 									event.preventDefault();
-									focusManager.focusNext();
+									const nextElement = focusManager.focusNext();
+
+									if (enableLooping && !nextElement) {
+										focusManager.focusFirst();
+									}
 								}
 								break;
 							case 'ArrowLeft':
 								if (direction === ArrowDirection.LeftRight) {
 									event.preventDefault();
-									focusManager.focusPrevious();
+									const previousElement = focusManager.focusPrevious();
+
+									if (enableLooping && !previousElement) {
+										focusManager.focusLast();
+									}
 								}
 								break;
 							case 'ArrowUp':
 								if (direction === ArrowDirection.UpDown) {
 									event.preventDefault();
-									focusManager.focusPrevious();
+									const previousElement = focusManager.focusPrevious();
+
+									if (enableLooping && !previousElement) {
+										focusManager.focusLast();
+									}
 								}
 								break;
 							case 'Home':

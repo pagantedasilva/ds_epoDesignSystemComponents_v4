@@ -6,7 +6,7 @@ import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import * as meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
-import { overridesShared as calendarOverrides } from '../Calendar-base/overrides' //(props: any, dataProps: any, dataAria: any, propsRest: any)
+import { overridesShared as calendarOverrides } from '../Calendar-base/overrides'; //(props: any, dataProps: any, dataAria: any, propsRest: any)
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css]: any = useStyletron();
@@ -19,7 +19,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 			size={_iconSize}
 			color="var(--epods--color-text-primary)"
 			className={css({
-				marginRight: 'calc(00px - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'var(--epods--space-inset-negative-xs2)',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -31,9 +31,9 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
 		? mergeOverrides(
-			overridesInput(props as any, dataProps, dataAria, propsRest) as any,
-			IOverrides?.props?.overrides as any,
-		)
+				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
+				IOverrides?.props?.overrides as any,
+		  )
 		: overridesInput(props as any, dataProps, dataAria, propsRest);
 
 	return {
@@ -73,14 +73,15 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
 						: 'dd.mm.yyyy - dd.mm.yyyy'
 					: props.timeSelectStart
-						? 'dd.mm.yyyy hh:mm'
-						: 'dd.mm.yyyy',
+					? 'dd.mm.yyyy hh:mm'
+					: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				overrides: { ...InputOver },
-				...IOverrides?.props
+				...IOverrides?.props,
+				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
-		...calendarOverrides(props, dataProps, dataAria, propsRest)
+		...calendarOverrides(props, dataProps, dataAria, propsRest),
 	};
 };

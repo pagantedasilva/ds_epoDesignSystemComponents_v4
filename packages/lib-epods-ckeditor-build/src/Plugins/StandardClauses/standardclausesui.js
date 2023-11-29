@@ -5,7 +5,7 @@ import React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
-import standardClauses from '../../assets/icons/standardClauses.svg';
+import standardClauses from '../../assets/icons/standard_clauses.svg';
 import OpenStandardClauses from './openstandardclauses';
 
 export default class StandardClausesUI extends Plugin {
@@ -71,6 +71,21 @@ export default class StandardClausesUI extends Plugin {
 				});
 				ReactDOM.render(el, dialogWrapper);
 			};
+
+			// Listening for Escape to close the modal if open
+			dialogWrapper.getRootNode().addEventListener('keydown', event => {
+				if (event.key === 'Escape') {
+					renderComponent(SCInput(false));
+				}
+			});
+
+			// On click on the backdrop we close the modal
+			dialogWrapper.addEventListener('click', event => {
+				// Backdrop is the direct child of the element with data-baseweb="modal"
+				if (event.target.parentElement.getAttribute('data-baseweb') === 'modal') {
+					renderComponent(SCInput(false));
+				}
+			});
 
 			//Execute a callback function when the button is clicked
 			button.on('execute', () => {
