@@ -87,6 +87,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 								theme="tertiary-phantom"
 								iconBefore="more_horiz"
 								size="compact"
+								data-testid="epo-breadcrumb-collapsebtn"
 							/>
 						</StatefulPopover>
 					);
@@ -100,6 +101,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 								iconBefore={'home'}
 								className={css(breadcrumbsHomeIconStyle(theme))}
 								aria-label="Homepage"
+								data-testid="epo-bbreadcrumbs-home"
 							/>
 						</Tooltip>
 					);
@@ -199,6 +201,7 @@ export const BreadcrumbsResponsive = React.forwardRef((props: ISmartProps, ref: 
 								iconBefore={'home'}
 								className={css(breadcrumbsHomeIconStyle(theme))}
 								aria-label="Homepage"
+								data-testid="epo-breadcrumbs-home"
 							/>
 						</Tooltip>
 					);

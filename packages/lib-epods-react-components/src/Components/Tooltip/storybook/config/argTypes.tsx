@@ -38,13 +38,6 @@ export const argTypes = {
 	iconAfter: { table: { disable: true } },
 	iconBefore: { table: { disable: true } },
 	link: { table: { disable: true } },
-	position: {
-		table: { category: 'Theming and layout', disable: false },
-		defaultValue: 'right',
-		options: ['top', 'bottom', 'left', 'right', 'auto'],
-		description: 'Controls how to position the popover relative to the target.',
-		control: { type: 'select', options: ['top', 'bottom', 'left', 'right', 'auto'] },
-	},
 	mountNode: {
 		table: { category: 'Theming and layout', disable: true },
 		//defaultValue: 'auto',

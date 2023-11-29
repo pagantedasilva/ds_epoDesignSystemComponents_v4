@@ -44,19 +44,19 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
 		: $isHovered
-		? {
-				backgroundColor: 'transparent',
-				borderTopWidth: '1px',
-				borderRightWidth: '1px',
-				borderBottomWidth: '1px',
-				borderLeftWidth: '1px',
-				...borderStyle('solid'),
-				borderTopColor: 'var(--epods--color-text-primary)',
-				borderRightColor: 'var(--epods--color-text-primary)',
-				borderBottomColor: 'var(--epods--color-text-primary)',
-				borderLeftColor: 'var(--epods--color-text-primary)',
-		  }
-		: {};
+		  ? {
+					backgroundColor: 'transparent',
+					borderTopWidth: '1px',
+					borderRightWidth: '1px',
+					borderBottomWidth: '1px',
+					borderLeftWidth: '1px',
+					...borderStyle('solid'),
+					borderTopColor: 'var(--epods--color-text-primary)',
+					borderRightColor: 'var(--epods--color-text-primary)',
+					borderBottomColor: 'var(--epods--color-text-primary)',
+					borderLeftColor: 'var(--epods--color-text-primary)',
+		    }
+		  : {};
 
 	const rangeBackgroundColor = {
 		backgroundColor: 'var(--epods--color-bg-visited)',
@@ -79,12 +79,17 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
-			...(isToday
-				? borderColor('var(--epods--color-border-active) !important')
-				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
-				? borderColor('transparent')
-				: borderColor('var(--epods--color-bg-primary)')),
 			...bgColor,
+		},
+
+		':focus': {
+			':after': {
+				...(isToday
+					? borderColor('var(--epods--color-border-active) !important')
+					: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
+					  ? borderColor('transparent')
+					  : borderColor('var(--epods--color-bg-primary)')),
+			},
 		},
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',

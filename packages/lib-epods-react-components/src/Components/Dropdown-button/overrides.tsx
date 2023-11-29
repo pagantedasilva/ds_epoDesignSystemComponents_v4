@@ -18,7 +18,7 @@ export const popoverOverrides = {
 	Arrow: {
 		style: ({ $theme }: any) => {
 			return {
-				...popoverArrow(),
+				//...popoverArrow(),
 			};
 		},
 	},

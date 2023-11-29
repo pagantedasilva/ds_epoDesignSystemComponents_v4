@@ -1,14 +1,4 @@
 export const headerShortcuts = [
-	{
-		id: 'HEADER_TOGGLE_SHORTCUTS_DRAWER',
-		name: 'Open shortcuts drawer',
-		group: 'General',
-		initialKeys: 'alt+shift+1',
-		triggersInInputs: true,
-		triggersInTextareas: true,
-		isDesactivatable: true,
-		isOverridable: false,
-	},
     {
 		id: 'HEADER_HELP',
 		name: 'Open help',

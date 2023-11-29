@@ -1,3 +1,3 @@
 <?php 
-sleep(2);
+sleep(10);
 echo '<p>Fake Upload Process</p>';

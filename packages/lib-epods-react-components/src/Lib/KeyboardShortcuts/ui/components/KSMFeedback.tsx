@@ -23,7 +23,7 @@ function KSMFeedback({
 	onClose: () => void;
 }) {
 	return (
-		<FeedbackWrapper>
+		<>
 			<Feedback
 				displayTitleOnTooltip={displayTitleOnTooltip}
 				title={title}
@@ -36,7 +36,7 @@ function KSMFeedback({
 				onClose={onClose}
 				children=""
 			/>
-		</FeedbackWrapper>
+		</>
 	);
 }
 

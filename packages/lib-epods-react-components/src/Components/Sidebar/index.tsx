@@ -3,7 +3,13 @@ import { ISmartProps } from './types';
 
 import { SidebarItemProps as _SidebarItemProps } from './types';
 import { SidebarGroupProps as _SidebarGroupProps } from './types';
-import { CustomSidebar, SidebarItem as _SidebarItem, SidebarGroup as _SidebarGroup , SidebarMultiItem as _SidebarMultiItem } from './view';
+import {
+	CustomSidebar,
+	SidebarSplitItem as _SidebarSplitItem,
+	SidebarItem as _SidebarItem,
+	SidebarGroup as _SidebarGroup,
+	SidebarMultiItem as _SidebarMultiItem,
+} from './view';
 
 export type SidebarItemProps = _SidebarItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;
@@ -15,3 +21,4 @@ export const SideBar = CustomSidebar;
 export const SidebarItem = _SidebarItem;
 export const SidebarMultiItem = _SidebarMultiItem;
 export const SidebarGroup = _SidebarGroup;
+export const SidebarSplitItem = _SidebarSplitItem;

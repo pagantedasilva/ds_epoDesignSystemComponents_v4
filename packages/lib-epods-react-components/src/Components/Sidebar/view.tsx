@@ -1,17 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
-import { STYLES, itemStyles, SidebarSizes } from './styles';
+import { STYLES, itemStyles, SidebarSizes, getSize, SplitItemSizes } from './styles';
 import { IDummyProps } from './types';
-import { StatefulTooltip } from '../Tooltip';
+import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
+import { Popover, StatefulPopover } from '../Popover';
+import { Button } from '../Button';
+import { focusRingInset, focusRingOutline } from '../../Themes/base/focusRing';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
 	React.cloneElement(child, { ...prop });
@@ -80,6 +83,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	isContentPushed,
 	asOverlay,
 	hasSubitems,
+	className,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -108,11 +112,12 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			// provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
+			className={className}
 		>
 			{icon && typeof icon == 'string' ? (
 				<MIcon
 					icon={icon}
-					size={'small'}
+					size={'x-small'}
 					className={css({
 						...STYLES.ICON,
 						height:
@@ -168,13 +173,247 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 	if (hasTooltip && isCollapsed) {
 		return (
-			<LayerTooltip content={children} placement="right">
+			<Tooltip content={children} placement="right">
 				<div>
 					<Item />
 				</div>
-			</LayerTooltip>
+			</Tooltip>
 		);
 	}
+
+	return <Item />;
+};
+
+export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
+	as = 'a',
+	hasTooltip = true,
+	isCollapsible = true,
+	icon,
+	isactive,
+	children,
+	size = 'default',
+	isContentPushed,
+	asOverlay,
+	hasSubitems,
+	subItems,
+	disabled,
+	className,
+	...rest
+}) => {
+	const [css] = useStyletron();
+	const { isCollapsed } = React.useContext(SidebarContext);
+
+	const itemRef = React.useRef<any>();
+	const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+	const ACTIVE_BAR_WIDTH = 3;
+	const EXPANDED_RIGHT_WIDTH = 35;
+
+	useEffect(() => {
+		// @ts-ignore
+		if (isactive == 'true') {
+			itemRef.current?.focus();
+		}
+	}, [isactive]);
+
+	/**
+	 * Wraps the left button with a tooltip when isColapsed
+	 * @returns its children wrapped with a tooltip
+	 */
+	const ConditionalTooltip = ({ children: tChildren }) => {
+		if (hasTooltip && isCollapsed) {
+			return (
+				<Tooltip content={children} placement="right">
+					{tChildren}
+				</Tooltip>
+			);
+		} else return <> {tChildren}</>;
+	};
+
+	/**
+	 * Controls the width of the left button depending of the use case
+	 */
+	const leftButtonWidth = useMemo(() => {
+		if (!subItems || !isCollapsed) return `100%`;
+		return `${SplitItemSizes[size].leftWidth}px`;
+	}, [size, isCollapsed, subItems]);
+
+	/**
+	 * Controls the width of the right button depending of the use case
+	 */
+	const rightButtonWidth = useMemo(() => {
+		const rightBarWidth = isactive === 'true' ? ACTIVE_BAR_WIDTH : 0;
+		if (!isCollapsed) return `${EXPANDED_RIGHT_WIDTH - rightBarWidth}px`;
+		return `${SplitItemSizes[size].rightWidth - rightBarWidth}px`;
+	}, [size, isCollapsed, isactive]);
+
+	/**
+	 * Controls the left padding of the split items with no subItems to align the horizontal position
+	 */
+	const singleItemLeftPadding = useMemo(() => {
+		if (subItems && isCollapsed) return '0px';
+		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
+	}, [size, subItems, isCollapsed]);
+
+	const Item: React.FC = props => (
+		<div
+			className={css({
+				display: 'flex',
+				alignItems: 'stretch',
+				justifyContent: 'flex-start',
+				overflow: 'hidden',
+				borderBottom: '1px solid var(--epods--color-border-light)',
+				className,
+				position: 'relative',
+				/* Right blue border */
+				borderRightWidth: isactive === 'true' ? `${ACTIVE_BAR_WIDTH}px` : undefined,
+				borderRightColor: 'var(--epods--color-bg-primary)',
+				borderRightStyle: isactive === 'true' ? 'solid' : 'none',
+			})}
+		>
+			{/*Left button */}
+
+			<ConditionalTooltip>
+				<Button
+					ref={itemRef}
+					data-epo="epo-sidebar-item"
+					theme="toggle-phantom"
+					isSelected={isactive == 'true' ? true : false}
+					shape="square"
+					disabled={disabled}
+					overrides={{
+						BaseButton: {
+							style: {
+								...getSize(size),
+								textAlign: 'left',
+								paddingRight: '0',
+								paddingLeft: singleItemLeftPadding,
+								justifyContent: subItems === undefined ? 'flex-start' : 'center',
+								width: leftButtonWidth,
+								display: 'flex',
+								alignItems: 'stretch',
+								height: '100%',
+								':focus': focusRingInset,
+								':hover': {
+									backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+								},
+							},
+						},
+					}}
+				>
+					{icon && typeof icon == 'string' ? (
+						<MIcon
+							icon={icon}
+							size={'x-small'}
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
+						/>
+					) : null}
+
+					{icon && typeof icon !== 'string' ? (
+						<div
+							className={css({
+								...STYLES.ICON,
+								height:
+									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+									'var(--epods--line-height-h5)',
+								lineHeight:
+									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+							})}
+						>
+							{icon}
+						</div>
+					) : null}
+
+					<div
+						// a11y-todo: ...if isCollapsed then add class "sr-only")
+						className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
+							...STYLES.LABEL,
+							flexGrow: '1',
+						})}`}
+					>
+						<div
+							className={css({
+								...STYLES.LABEL,
+								// todo: refactor this and its parent into a single container
+								// todo: do not hardcode widths
+								//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
+								maxWidth: subItems ? '115px' : '145px',
+							})}
+						>
+							{children}
+						</div>
+					</div>
+				</Button>
+			</ConditionalTooltip>
+			{/*Right button */}
+			{subItems && (
+				<div
+					data-epo="epo-sidebar-item"
+					className={css({
+						width: rightButtonWidth,
+						display: 'flex',
+						alignItems: 'stretch',
+						justifyContent: 'center',
+					})}
+				>
+					<Popover
+						isOpen={isPopoverOpen}
+						onClick={() => {
+							setIsPopoverOpen(current => !current);
+						}}
+						onClickOutside={() => {
+							setIsPopoverOpen(false);
+						}}
+						onEsc={() => {
+							setIsPopoverOpen(false);
+						}}
+						inverted
+						ignoreBoundary
+						autoFocus={true}
+						focusLock={true}
+						content={subItems}
+						placement="rightTop"
+						accessibilityType={'none'}
+						triggerType={'click'}
+					>
+						<Button
+							theme="toggle-phantom"
+							isSelected={isPopoverOpen}
+							shape="square"
+							disabled={disabled}
+							iconBefore="navigate_next"
+							size={'mini'}
+							overrides={{
+								BaseButton: {
+									style: {
+										...getSize(size),
+										paddingLeft: '0',
+										paddingRight: '0',
+										width: '100%',
+										minWidth: 'unset',
+										height: '100%',
+										':focus': focusRingInset,
+										':hover': {
+											backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+										},
+									},
+								},
+							}}
+						/>
+					</Popover>
+				</div>
+			)}
+		</div>
+	);
 
 	return <Item />;
 };
@@ -195,12 +434,14 @@ function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
+	middleGroup,
 	children,
 	onIsCollapsedChange,
 	widthExpanded = '380px',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
+	expandAsOverlay = false,
 	onChange,
 	size = 'default',
 	...rest
@@ -208,8 +449,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
-	const [isHoverActive, setIsHoverActive] = React.useState(asOverlay);
+	const [isHoverActive, setIsHoverActive] = React.useState(!defaultIsCollapsed);
 	const [isContentPushed, setIsContentPushed] = React.useState(!asOverlay);
+	const [isContentPushedAsOverlay, setIsContentPushedAsOverlay] = React.useState(false);
 	const collapseButton = React.useRef<any>();
 
 	if (!children && !bottomGroup) {
@@ -229,7 +471,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		 * have overlay active. Content is pushed by default
 		 */
 		if (asOverlay) {
-			setIsContentPushed(!isContentPushed);
+			if (expandAsOverlay === false) {
+				setIsContentPushed(!isContentPushed);
+			} else {
+				setIsCollapsed(false);
+				setIsHoverActive(true);
+				setIsContentPushedAsOverlay(!isContentPushedAsOverlay);
+			}
 			onChange && onChange({ isCollapsed: isContentPushed, ...event });
 		}
 	};
@@ -243,7 +491,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	};
 
 	const onMouseLeave = (event: any) => {
-		if (!isContentPushed) {
+		if (!isContentPushed && !isContentPushedAsOverlay) {
 			setIsCollapsed(true);
 			setIsHoverActive(false);
 			onChange && onChange({ isCollapsed: true, ...event });
@@ -297,7 +545,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
 	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
-	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
+	const iconType = isContentPushed || isContentPushedAsOverlay ? 'collapsed_area' : 'expand_area';
 
 	return (
 		<SidebarContext.Provider
@@ -320,8 +568,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								boxShadow: overShadow(),
 							}) + ` ${className || ''}	`
 						}
-						onMouseEnter={onMouseEnter}
-						onMouseLeave={onMouseLeave}
+						/* onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave} */
 						{...restWithoutClassName}
 					>
 						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
@@ -348,6 +596,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>
 							{renderChildrenWithProps(children, { size })}
 						</div>
+						<div className={css(STYLES.MIDDLE_GROUP)}>{renderChildrenWithProps(middleGroup, { size })}</div>
 						<div className={css(STYLES.LAST_GROUP)}>
 							{renderChildrenWithProps(bottomGroup, { size })}
 							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
@@ -385,7 +634,11 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onMouseLeave={onMouseLeave}
 						data-epo="epo-sidebar-30x"
 					>
-						<MIcon icon={iconType} color="var(--epods--color-text-primary)" size="small" />
+						<MIcon
+							icon={iconType}
+							color="var(--epods--color-text-primary)"
+							size={size === 'mini' ? 'x-small' : 'small'}
+						/>
 					</OverlayButton>
 				) : (
 					<span></span>

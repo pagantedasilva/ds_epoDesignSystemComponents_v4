@@ -261,8 +261,8 @@ export const NestedLists = () => {
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-text-primary)';
-	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
-	const listItemTransparentBorder = '1px solid transparent';
+	//const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
+	//const listItemTransparentBorder = '1px solid transparent';
 
 	return {
 		color: listItemColor,
@@ -275,9 +275,9 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: '0px',
-		border: listItemTransparentBorder,
+		border: 'var(--epods--list-item-transparent-border)',
 		':hover': {
-			border: listItemHoverBorder,
+			border: 'var(--epods--list-item-hover-border)',
 			backgroundColor: 'var(--epods--color-blue-50)',
 		},
 	};

@@ -18,6 +18,7 @@ describe('Header component', () => {
 				rightSide={<div></div>}
 				backgroundColor="white"
 				zIndex={100}
+				className='foo'
 			/>
 		</div>,
 	);
@@ -35,4 +36,9 @@ describe('Header component', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.icon-apps')).toBeInTheDocument();
 	});
+	
+	test('should have custom classname', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.foo')).toBeInTheDocument();		
+ 	});
 });

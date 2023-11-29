@@ -100,6 +100,7 @@ export default {
 		onRowToggle: { table: { disable: true } },
 		onColumnResizeEnd: { table: { disable: true } },
 		onSort: { table: { disable: true } },
+		onAllRowsSelect: { table: { disable: true } },
 		onPage: { table: { disable: true } },
 		onFilter: { table: { disable: true } },
 		onVirtualScroll: { table: { disable: true } },

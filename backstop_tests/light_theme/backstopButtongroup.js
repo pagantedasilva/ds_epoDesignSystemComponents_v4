@@ -94,6 +94,7 @@ module.exports = {
 			url: baseUrl + 'iframe.html?id=basics-buttongroup-patterns-tooltips--tooltips&args=&viewMode=story',
 			clickSelector: ['#bui1__anchor'],
 			hoverSelector: ['#bui1__anchor'],
+			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

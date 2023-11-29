@@ -61,7 +61,7 @@ module.exports = {
 		},
 		{
 			label: 'with warning message',
-			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=theme:warning;&viewMode=story',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
@@ -89,6 +89,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
+			// QA this test should be empty
 			label: 'with autohide info message after 12 seconds',
 			url: baseUrl + 'iframe.html?id=overlays-feedback-behaviours-autohide--autohide&args=&viewMode=story',
 			postInteractionWait: 1000,

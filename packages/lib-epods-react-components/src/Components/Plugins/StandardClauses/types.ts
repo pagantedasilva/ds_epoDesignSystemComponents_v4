@@ -1,26 +1,26 @@
 import { ReactNode } from "react";
 
 interface StandardClause {
-  name: string
-  clauses: StandardClauseItems[]
-  isOpen: boolean
+  name: string,
+  clauses: StandardClauseItems[],
+  isOpen: boolean,
 }
 interface StandardClauseItems {
-  id: string
-  title: string
-  description: string
-  isDisabled?: boolean
+  id: string,
+  title: string,
+  description: string,
+  isDisabled?: boolean,
 }
 interface StandardClausesContentProps {
-  t?: (text: string) => string
-  handleClose: () => void
-  handleSave: (txt: string) => void
-  standardCausesData: StandardClause[]
+  t?: (text: string) => string,
+  handleClose: () => void,
+  handleSave: (txt: string) => void,
+  standardCausesData: StandardClause[],
 }
 interface StandardClausesDialogProps {
-  openModal: boolean
-  handleClose: () => void
-  handleSave: (text: string) => void
+  openModal: boolean,
+  handleClose: () => void,
+  handleSave: (text: string) => void,
   standardCauses: StandardClause[],
   mountNode?: ReactNode,
 }

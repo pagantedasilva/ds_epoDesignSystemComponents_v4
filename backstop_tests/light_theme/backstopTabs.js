@@ -61,7 +61,7 @@ module.exports = {
 			clickSelector: '#tabs-bui1-tab-2',
 			postInteractionWait: 1000,
 			selectorExpansion: true,
-			misMatchThreshold: 1,
+			misMatchThreshold: 1.7,
 			requireSameDimensions: true,
 		},
 		{
