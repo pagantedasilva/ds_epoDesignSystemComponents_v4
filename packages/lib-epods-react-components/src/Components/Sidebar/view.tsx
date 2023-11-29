@@ -187,6 +187,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
+	customTooltip,
 	isCollapsible = true,
 	icon,
 	isactive,
@@ -227,7 +228,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const ConditionalTooltip = ({ children: tChildren }) => {
 		if (hasTooltip && isCollapsed) {
 			return (
-				<Tooltip content={children} placement="right">
+				<Tooltip content={customTooltip ? customTooltip : children} placement="right">
 					{tChildren}
 				</Tooltip>
 			);
