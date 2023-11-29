@@ -6,8 +6,6 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
-import { StatefulPopover } from '../../Popover';
 import { useUID } from 'react-uid';
 
 export default {
@@ -108,6 +106,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 				aria-expanded={isOpened}
 				aria-controls={menuId}
 				icon={props.icon}
+				customTooltip={props.customTooltip}
 				className="test-classname"
 			>
 				{props.children}
@@ -168,7 +167,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 							<SidebarMenuItem
 								icon="account_balance"
 								id="sidebar-item-1-item-trigger"
-								tooltip={'Separate tooltip for item'}
+								customTooltip={'Custom tooltip for item'}
 								subItems={() => (
 									<div className={css({ width: '250px' })}>
 										<SidebarGroup aria-label={'sub group'}>
