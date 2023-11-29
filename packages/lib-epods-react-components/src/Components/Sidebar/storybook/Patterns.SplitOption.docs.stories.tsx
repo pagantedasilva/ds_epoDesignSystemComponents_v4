@@ -107,6 +107,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 				aria-controls={menuId}
 				icon={props.icon}
 				customTooltip={props.customTooltip}
+				onClick={props.onClick}
 				className="test-classname"
 			>
 				{props.children}
@@ -134,6 +135,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 								icon="account_balance"
 								hasTooltip={true}
 								id="sidebar-item-1-item-trigger"
+								onClick={() => alert('Click event')}
 								subItems={() => (
 									<div className={css({ width: '250px' })}>
 										<SidebarGroup aria-label={'sub group'}>
@@ -162,7 +164,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								Non active item
+								Active item with onClick event
 							</SidebarMenuItem>
 							<SidebarMenuItem
 								icon="account_balance"
@@ -196,7 +198,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								Active item long long text
+								Non active item with custom tooltip
 							</SidebarMenuItem>
 							<SidebarMenuItem
 								icon="account_balance"
