@@ -1,6 +1,6 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 import * as meta from '../../meta-data.json';
+import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
 
 export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
 	const {
@@ -31,10 +31,8 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 			style: ({ isSelected }: any) => {
 				const _ellipsis = ellipsis
 					? {
-							overflow: 'hidden',
-							whiteSpace: 'nowrap',
-							textOverflow: 'ellipsis',
-							display: 'inline-block !important',
+							display: 'inline-flex !important',
+							justifyContent: 'start',
 					  }
 					: {};
 				return {

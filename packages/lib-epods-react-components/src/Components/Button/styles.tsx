@@ -39,7 +39,6 @@ export const buttonBaseStyle = (_props: any) => {
 };
 
 export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
-	console.log(props.size);
 	return props.size === 'compact'
 		? {
 				fontFamily: 'var(--epods--font-secondary-semibold)',
@@ -93,8 +92,12 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 						fontWeight: 100,
 						paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
 						paddingBottom: 'var(--epods--button-default-vertical-padding)',
-						paddingLeft: 'var(--epods--space-inset-xs2)', //'var(--epods--side-space-button)',
-						paddingRight: 'var(--epods--space-inset-xs2);', //'var(--epods--side-space-button)',
+						paddingLeft: onlyIcon(childrenText, initProps)
+							? 'var(--epods--space-inset-xs2)'
+							: 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
+						paddingRight: onlyIcon(childrenText, initProps)
+							? 'var(--epods--space-inset-xs2)'
+							: 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
 						height: 'var(--epods--button-default-height)', //'var(--epods--height-button)',
 
 						maxWidth: onlyIcon(childrenText, initProps)
@@ -470,13 +473,7 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-bg-visited)' : 'transparent',
 		color: 'inherit',
-		/* props.isSelected || isSelected
-			? 'var(--epods--color-text-button-tertiary-active)'
-			: 'var(--epods--color-text-button-tertiary)', */
 		fill: 'inherit',
-		/* props.isSelected || isSelected
-			? 'var(--epods--color-text-button-tertiary-active)'
-			: 'var(--epods--color-text-button-tertiary)', */
 
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-ds-dark)',
@@ -487,9 +484,6 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 				  ? 'var(--epods--color-bg-visited)'
 				  : 'transparent',
 			textDecoration: 'none !important',
-			// color: 'var(--epods--color-progress-steps)',
-			// fill: 'var(--epods--color-progress-steps)',
-			// backgroundColor: 'var(--epods--color-bg-secondary-hover)',
 		},
 		':active': {
 			color: 'inherit',
