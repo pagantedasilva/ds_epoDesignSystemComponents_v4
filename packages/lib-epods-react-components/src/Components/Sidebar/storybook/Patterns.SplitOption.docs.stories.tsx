@@ -6,8 +6,6 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
-import { StatefulPopover } from '../../Popover';
 import { useUID } from 'react-uid';
 
 export default {
@@ -103,11 +101,13 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 			<SidebarSplitItem
 				as="button"
 				{...props}
-				hasSubitems
+				hasSubitems={props.hasSubitems}
 				subItems={props.subItems}
 				aria-expanded={isOpened}
 				aria-controls={menuId}
 				icon={props.icon}
+				customTooltip={props.customTooltip}
+				onClick={props.onClick}
 				className="test-classname"
 			>
 				{props.children}
@@ -135,6 +135,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 								icon="account_balance"
 								hasTooltip={true}
 								id="sidebar-item-1-item-trigger"
+								onClick={() => alert('Click event')}
 								subItems={() => (
 									<div className={css({ width: '250px' })}>
 										<SidebarGroup aria-label={'sub group'}>
@@ -163,11 +164,12 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								Non active item
+								Active item with onClick event
 							</SidebarMenuItem>
 							<SidebarMenuItem
 								icon="account_balance"
 								id="sidebar-item-1-item-trigger"
+								customTooltip={'Custom tooltip for item'}
 								subItems={() => (
 									<div className={css({ width: '250px' })}>
 										<SidebarGroup aria-label={'sub group'}>
@@ -196,7 +198,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								Active item long long text
+								Non active item with custom tooltip
 							</SidebarMenuItem>
 							<SidebarMenuItem
 								icon="account_balance"
@@ -217,16 +219,37 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 									</div>
 								)}
 							>
-								{' '}
 								Disabled item
 							</SidebarMenuItem>
-							<SidebarMenuItem isactive={'true'} icon="account_balance" id="sidebar-item-1-item-trigger">
+							<SidebarMenuItem
+								icon="account_balance"
+								hasTooltip={true}
+								id="sidebar-item-1-item-trigger"
+								hasSubitems={true}
+							>
+								SubItems managed externally
+							</SidebarMenuItem>
+							<SidebarMenuItem
+								isactive={'true'}
+								icon="account_balance"
+								id="sidebar-item-1-item-trigger"
+								hasSubitems={false}
+							>
 								No subitems active
 							</SidebarMenuItem>
-							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger">
+							<SidebarMenuItem
+								icon="account_balance"
+								id="sidebar-item-1-item-trigger"
+								hasSubitems={false}
+							>
 								No subitems unactive long text
 							</SidebarMenuItem>
-							<SidebarMenuItem icon="account_balance" id="sidebar-item-1-item-trigger" disabled={true}>
+							<SidebarMenuItem
+								icon="account_balance"
+								id="sidebar-item-1-item-trigger"
+								hasSubitems={false}
+								disabled={true}
+							>
 								No subitems Disabled
 							</SidebarMenuItem>
 						</SidebarGroup>

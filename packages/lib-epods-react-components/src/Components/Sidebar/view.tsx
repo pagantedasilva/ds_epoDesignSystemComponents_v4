@@ -187,6 +187,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
+	customTooltip,
 	isCollapsible = true,
 	icon,
 	isactive,
@@ -194,10 +195,11 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	size = 'default',
 	isContentPushed,
 	asOverlay,
-	hasSubitems,
+	hasSubitems = false,
 	subItems,
 	disabled,
 	className,
+	onClick,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -216,6 +218,10 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	}, [isactive]);
 
+	const isSplitted = useMemo(() => {
+		return subItems !== undefined || hasSubitems;
+	}, [subItems, hasSubitems]);
+
 	/**
 	 * Wraps the left button with a tooltip when isColapsed
 	 * @returns its children wrapped with a tooltip
@@ -223,7 +229,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const ConditionalTooltip = ({ children: tChildren }) => {
 		if (hasTooltip && isCollapsed) {
 			return (
-				<Tooltip content={children} placement="right">
+				<Tooltip content={customTooltip ? customTooltip : children} placement="right">
 					{tChildren}
 				</Tooltip>
 			);
@@ -234,9 +240,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	 * Controls the width of the left button depending of the use case
 	 */
 	const leftButtonWidth = useMemo(() => {
-		if (!subItems || !isCollapsed) return `100%`;
+		if (!isSplitted || !isCollapsed) return `100%`;
 		return `${SplitItemSizes[size].leftWidth}px`;
-	}, [size, isCollapsed, subItems]);
+	}, [size, isCollapsed, isSplitted]);
 
 	/**
 	 * Controls the width of the right button depending of the use case
@@ -248,12 +254,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	}, [size, isCollapsed, isactive]);
 
 	/**
-	 * Controls the left padding of the split items with no subItems to align the horizontal position
+	 * Controls the left padding of the split items with no isSplitted to align the horizontal position
 	 */
 	const singleItemLeftPadding = useMemo(() => {
-		if (subItems && isCollapsed) return '0px';
+		if (isSplitted && isCollapsed) return '0px';
 		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
-	}, [size, subItems, isCollapsed]);
+	}, [size, isSplitted, isCollapsed]);
 
 	const Item: React.FC = props => (
 		<div
@@ -281,6 +287,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					isSelected={isactive == 'true' ? true : false}
 					shape="square"
 					disabled={disabled}
+					onClick={onClick}
 					overrides={{
 						BaseButton: {
 							style: {
@@ -288,7 +295,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 								textAlign: 'left',
 								paddingRight: '0',
 								paddingLeft: singleItemLeftPadding,
-								justifyContent: subItems === undefined ? 'flex-start' : 'center',
+								justifyContent: !isSplitted ? 'flex-start' : 'center',
 								width: leftButtonWidth,
 								display: 'flex',
 								alignItems: 'stretch',
@@ -346,7 +353,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 								// todo: refactor this and its parent into a single container
 								// todo: do not hardcode widths
 								//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
-								maxWidth: subItems ? '115px' : '145px',
+								maxWidth: isSplitted ? '115px' : '145px',
 							})}
 						>
 							{children}
@@ -355,7 +362,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				</Button>
 			</ConditionalTooltip>
 			{/*Right button */}
-			{subItems && (
+			{isSplitted && (
 				<div
 					data-epo="epo-sidebar-item"
 					className={css({
