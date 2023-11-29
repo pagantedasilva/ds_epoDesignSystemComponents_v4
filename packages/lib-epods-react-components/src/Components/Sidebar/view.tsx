@@ -199,6 +199,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	subItems,
 	disabled,
 	className,
+	onClick,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -286,6 +287,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					isSelected={isactive == 'true' ? true : false}
 					shape="square"
 					disabled={disabled}
+					onClick={onClick}
 					overrides={{
 						BaseButton: {
 							style: {
