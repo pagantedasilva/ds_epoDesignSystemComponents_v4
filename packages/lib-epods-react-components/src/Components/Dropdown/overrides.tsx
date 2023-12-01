@@ -16,7 +16,7 @@ import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -255,7 +255,10 @@ export const overrides = (
 		},
 		OptionContent: {
 			style: ({ $selected, $isHighlighted, $theme, $disabled }: any) => {
-				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any), cursor: $disabled ? 'default' : 'pointer' };
+				return {
+					...(optionContentStyle($theme, $selected, $isHighlighted, props) as any),
+					cursor: $disabled ? 'default' : 'pointer',
+				};
 			},
 			props: {
 				'data-epo': 'epo-dropdown-option-content',

@@ -5,7 +5,7 @@ import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
@@ -68,12 +68,12 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 							minHeight: item.isCustom
 								? 'calc(var(--epods--list-item-custom-height) - 6px)'
 								: item.size === 'large'
-								? 'calc(var(--epods--list-item-large-height) - 6px)'
-								: item.size === 'compact'
-								? 'calc(var(--epods--list-item-compact-height) - 6px)'
-								: item.size === 'mini'
-								? 'calc(var(--epods--list-item-mini-height) - 6px)'
-								: 'calc(var(--epods--list-item-default-height) - 6px)',
+								  ? 'calc(var(--epods--list-item-large-height) - 6px)'
+								  : item.size === 'compact'
+								    ? 'calc(var(--epods--list-item-compact-height) - 6px)'
+								    : item.size === 'mini'
+								      ? 'calc(var(--epods--list-item-mini-height) - 6px)'
+								      : 'calc(var(--epods--list-item-default-height) - 6px)',
 						})}
 						id={itemId}
 					>
@@ -107,7 +107,7 @@ export const RenderBasicItemsList = (item: TItem & { size: any; isCustom: boolea
 						)}
 						{item.subItemContent && (
 							<div
-								onClick={e => {
+								onClick={(e) => {
 									e.stopPropagation();
 								}}
 							>
@@ -148,12 +148,12 @@ export const RenderCheckboxItemsList = (item: TItem & { size: any; isCustom: boo
 							minHeight: item.isCustom
 								? 'calc(var(--epods--list-item-custom-height) - 6px)'
 								: item.size === 'large'
-								? 'calc(var(--epods--list-item-large-height) - 6px)'
-								: item.size === 'compact'
-								? 'calc(var(--epods--list-item-compact-height) - 6px)'
-								: item.size === 'mini'
-								? 'calc(var(--epods--list-item-mini-height) - 6px)'
-								: 'calc(var(--epods--list-item-default-height) - 6px)',
+								  ? 'calc(var(--epods--list-item-large-height) - 6px)'
+								  : item.size === 'compact'
+								    ? 'calc(var(--epods--list-item-compact-height) - 6px)'
+								    : item.size === 'mini'
+								      ? 'calc(var(--epods--list-item-mini-height) - 6px)'
+								      : 'calc(var(--epods--list-item-default-height) - 6px)',
 						}}
 					>
 						<Checkbox

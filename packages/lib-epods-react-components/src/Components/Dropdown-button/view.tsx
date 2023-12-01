@@ -8,7 +8,7 @@ import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
 import { mergeOverrides } from 'baseui';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
@@ -21,7 +21,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		disabled = false,
 		multiselect,
 		children,
-		buttongroupShape,
+		buttonGroupShape,
 		className,
 		buttonClassName,
 		overrides,
@@ -211,7 +211,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					// {...rest}
 					size={size}
 					isSelected={isOpen}
-					shape={buttongroupShape || shape}
+					shape={buttonGroupShape || shape}
 					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
 					type={type}

@@ -1,5 +1,4 @@
 import React, { useEffect, useState, ReactNode } from 'react';
-import * as meta from '../../meta-data.json';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
 import { rectSortingStrategy } from '@dnd-kit/sortable';
@@ -7,6 +6,7 @@ import { ISmartProps } from './types';
 import { ProjectData, UserData } from '../Header-next/types';
 import { UniqueIdentifier } from '@dnd-kit/core';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+import meta from '../../meta-data.json';
 
 export const View = (props: ISmartProps) => {
 	const [projects, setProjects] = useState<ReactNode[]>([]);

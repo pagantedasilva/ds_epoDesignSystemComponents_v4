@@ -9,7 +9,7 @@ import {
 	History,
 	RemoveClassConfirmation,
 	Transfer,
-	TransferProposeClass
+	TransferProposeClass,
 } from '../index';
 import TaskKeys from '../MockData/ActionStatusLabels';
 import historyEvents from '../MockData/historyData.json';
@@ -75,9 +75,9 @@ describe('History with sort descending', () => {
 			onToggle={onToggleHistory}
 			actionStatusDetails={TaskKeys}
 			customActionComponents={customActionComponents}
-		/>
+		/>,
 	);
-	
+
 	// Test is failling because of several DS components that are used in the implementation of the component(e.g. Panel)
 	xtest('has no a11y errors', async () => {
 		const { container } = render(<HistoryWithEvents />);
@@ -197,7 +197,7 @@ describe('History with sort descending', () => {
 				expanded={true}
 				onSortOrder={onSortOrder}
 				onToggle={onToggleHistory}
-			/>
+			/>,
 		);
 
 		render(<HistoryWithExpandedTrue />);

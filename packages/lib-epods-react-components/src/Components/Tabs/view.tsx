@@ -7,7 +7,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { StyleObject } from 'src/Themes';
 type EpoType = IDummyProps & withPermissionsProps;
 

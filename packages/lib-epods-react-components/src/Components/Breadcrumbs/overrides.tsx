@@ -6,7 +6,7 @@ import {
 } from './styles';
 import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const { collapse, ...rest } = props;

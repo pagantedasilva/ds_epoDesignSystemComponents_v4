@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from '../../Lib/Container';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';

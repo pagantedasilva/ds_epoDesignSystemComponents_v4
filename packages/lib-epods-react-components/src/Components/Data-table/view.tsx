@@ -1,6 +1,6 @@
 import { DataTable } from 'primereact/datatable';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
 

@@ -1,5 +1,5 @@
 import { CaptionBase, LabelBase } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	return {

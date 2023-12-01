@@ -1,6 +1,6 @@
 import { Paginator, PaginatorTemplateOptions } from 'primereact/paginator';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { getPaginatorTemplate } from './templates';
 import { IDummyProps } from './types';
 

@@ -6,7 +6,7 @@ import { MIcon, NoIcon } from '../Icon';
 import { Popover } from '../Popover';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { TItem } from '../List/types';
 import { UncontrolledPopover } from '../Popover/view';
 

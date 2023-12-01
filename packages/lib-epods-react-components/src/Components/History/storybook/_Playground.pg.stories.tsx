@@ -10,7 +10,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { argTypes } from './config/argTypes';
 import { History } from '../index';
 import { SortOrder, HistoryMode, HistoryEvent } from '../types';
-import * as orderEvents from '../MockData/historyData.json';
+import orderEvents from '../MockData/historyData.json';
 
 import TaskKeys from './../MockData/ActionStatusLabels';
 

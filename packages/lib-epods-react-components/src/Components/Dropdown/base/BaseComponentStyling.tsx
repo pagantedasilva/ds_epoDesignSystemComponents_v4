@@ -11,7 +11,7 @@ import {
 	valueContainerInputBadge,
 	valueContainerPaddingStyles,
 } from '../styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { Delete } from 'baseui/icon';
 

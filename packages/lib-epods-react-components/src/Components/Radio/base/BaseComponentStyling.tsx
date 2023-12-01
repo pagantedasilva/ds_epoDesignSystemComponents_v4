@@ -5,7 +5,7 @@ import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-a
 import { ALL_STYLES } from '../../Checkbox/styles';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { State, FormState, PseudoState } from '../../Checkbox/styles';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 
 export const BaseComponentStyling = (props: any) => ({
 	Root: {
@@ -38,19 +38,19 @@ export const BaseComponentStyling = (props: any) => ({
 					props.size === 'large'
 						? 'var(--epods--checkbox-label-large-line-height)'
 						: props.size === 'compact'
-							? 'var(--epods--checkbox-label-compact-line-height)'
-							: props.size === 'mini'
-								? 'var(--epods--checkbox-label-mini-line-height)'
-								: 'var(--epods--checkbox-label-default-line-height)',
+						  ? 'var(--epods--checkbox-label-compact-line-height)'
+						  : props.size === 'mini'
+						    ? 'var(--epods--checkbox-label-mini-line-height)'
+						    : 'var(--epods--checkbox-label-default-line-height)',
 				fontFamily: 'var(--epods--font-secondary)',
 				fontSize:
 					props.size === 'large'
 						? 'var(--epods--checkbox-label-large-font-size)'
 						: props.size === 'compact'
-							? 'var(--epods--checkbox-label-compact-font-size)'
-							: props.size === 'mini'
-								? 'var(--epods--checkbox-label-mini-font-size)'
-								: 'var(--epods--checkbox-label-default-font-size)',
+						  ? 'var(--epods--checkbox-label-compact-font-size)'
+						  : props.size === 'mini'
+						    ? 'var(--epods--checkbox-label-mini-font-size)'
+						    : 'var(--epods--checkbox-label-default-font-size)',
 				marginRight: $theme.radio.labelHPadding,
 
 				color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
@@ -59,12 +59,14 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginBottom = props.description ? {} : {
-				marginTop: '0',
-				marginRight: '0',
-				marginBottom: $theme.radio.labelPadding,
-				marginLeft: '0',
-			};
+			const marginBottom = props.description
+				? {}
+				: {
+						marginTop: '0',
+						marginRight: '0',
+						marginBottom: $theme.radio.labelPadding,
+						marginLeft: '0',
+				  };
 			return {
 				cursor: !props.disabled ? 'pointer' : 'not-allowed',
 				height: $theme.checkbox.tickSize,
@@ -116,9 +118,9 @@ export const BaseComponentStyling = (props: any) => ({
 				...($isFocused
 					? styles.boxShadow
 						? // merge box shadow with focus ring
-						{
-							boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
-						}
+						  {
+								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
+						  }
 						: focusRing
 					: {}),
 			};

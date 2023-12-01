@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { handleKeyDown } from './keyEvents';
 import { useTree } from './reducer';
 import { baseClassNames, clickActions, treeTypes, TreeviewProps } from './types';
@@ -56,7 +56,7 @@ export const TreeView = React.forwardRef(function TreeView(
 			{...{ part: `epo-treeview-${meta.version}` }}
 			aria-multiselectable={multiSelect}
 			ref={innerRef}
-			onBlur={event => {
+			onBlur={(event) => {
 				onComponentBlur(event, innerRef.current, () => {
 					onBlur &&
 						onBlur({
