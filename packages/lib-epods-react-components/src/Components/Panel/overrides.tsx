@@ -7,7 +7,7 @@ import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);

@@ -47,7 +47,7 @@ const clickControl = (args: IDummyProps | ButtonGroupProps, selected: number[], 
 			if (!selected.includes(index)) {
 				setSelected([...selected, index]);
 			} else {
-				setSelected(selected.filter(value => value !== index));
+				setSelected(selected.filter((value) => value !== index));
 			}
 		} else {
 			setSelected(index);
@@ -110,7 +110,13 @@ export const Variants = (args: BGProps) => {
 	};
 	return (
 		<>
-			<ButtonGroup {...args} mode={args.mode} theme="primary" onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+			<ButtonGroup
+				{...args}
+				mode={args.mode}
+				theme="primary"
+				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				selected={selected}
+			>
 				<Button>Primary</Button>
 				<Button iconBefore="mode_edit">Primary</Button>
 				<Button iconAfter="mode_edit">Primary</Button>
@@ -183,7 +189,12 @@ export const Icon = (args: BGProps) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
-		<ButtonGroup {...args} mode={args.mode} onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+		<ButtonGroup
+			{...args}
+			mode={args.mode}
+			onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+			selected={selected}
+		>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
 			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
@@ -198,7 +209,13 @@ export const Disabled = (args: BGProps) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
-		<ButtonGroup {...args} mode={args.mode} disabled onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+		<ButtonGroup
+			{...args}
+			mode={args.mode}
+			disabled
+			onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+			selected={selected}
+		>
 			<Button>Disabled</Button>
 			<Button iconBefore="mode_edit">Disabled</Button>
 			<Button iconAfter="mode_edit">Disabled</Button>
@@ -242,7 +259,13 @@ export const Size = (args: BGProps) => {
 	};
 	return (
 		<>
-			<ButtonGroup {...args} mode={args.mode} size="mini" onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+			<ButtonGroup
+				{...args}
+				mode={args.mode}
+				size="mini"
+				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				selected={selected}
+			>
 				<Button>Mini</Button>
 				<Button iconBefore="mode_edit">Mini</Button>
 				<Button iconAfter="mode_edit">Mini</Button>
@@ -318,7 +341,12 @@ export const Radio = (args: BGProps) => {
 	};
 
 	return (
-		<ButtonGroup {...args} mode={args.mode} onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+		<ButtonGroup
+			{...args}
+			mode={args.mode}
+			onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+			selected={selected}
+		>
 			<Button>Radio</Button>
 			<Button iconBefore="mode_edit">Radio</Button>
 			<Button iconAfter="mode_edit">Radio</Button>
@@ -340,7 +368,12 @@ export const Checkbox = (args: BGProps) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
-		<ButtonGroup {...args} mode={args.mode} onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected}>
+		<ButtonGroup
+			{...args}
+			mode={args.mode}
+			onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+			selected={selected}
+		>
 			<Button>Checkbox</Button>
 			<Button iconBefore="mode_edit">Checkbox</Button>
 			<Button iconAfter="mode_edit">Checkbox</Button>
@@ -361,12 +394,17 @@ export const Dropdown = (args: BGProps) => {
 	const [css]: any = useStyletron();
 	return (
 		<>
-			<ButtonGroup {...args} onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected} theme="primary">
+			<ButtonGroup
+				{...args}
+				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				selected={selected}
+				theme="primary"
+			>
 				<Button>Button</Button>
 				<Button>Button</Button>
 				<DropdownButton
 					className={css({ marginLeft: '1px' })}
-					buttongroupShape="last"
+					buttonGroupShape="last"
 					onItemSelect={(item: any) => console.log(`${item} is selected in the dropdown`)}
 					items={[
 						{ label: 'Item One', icon: 'create' },
@@ -477,12 +515,20 @@ export const BaseComponent = (args: ButtonGroupProps) => {
 
 	return (
 		<>
-			<BaseComponentButtonGroup onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected} {...args}>
+			<BaseComponentButtonGroup
+				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				selected={selected}
+				{...args}
+			>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 			</BaseComponentButtonGroup>
-			<BaseComponentButtonGroup onClick={(_event: any, index: any) => onClickHandle(_event, index)} selected={selected} {...args}>
+			<BaseComponentButtonGroup
+				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+				selected={selected}
+				{...args}
+			>
 				<Button theme="secondary">Secondary</Button>
 				<Button theme="secondary">Secondary</Button>
 				<Button theme="secondary">Secondary</Button>

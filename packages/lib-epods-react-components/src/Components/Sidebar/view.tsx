@@ -10,7 +10,7 @@ import { IDummyProps } from './types';
 import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
 import { Popover, StatefulPopover } from '../Popover';
 import { Button } from '../Button';
@@ -255,7 +255,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
 	}, [size, subItems, isCollapsed]);
 
-	const Item: React.FC = props => (
+	const Item: React.FC = (props) => (
 		<div
 			className={css({
 				display: 'flex',
@@ -368,7 +368,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					<Popover
 						isOpen={isPopoverOpen}
 						onClick={() => {
-							setIsPopoverOpen(current => !current);
+							setIsPopoverOpen((current) => !current);
 						}}
 						onClickOutside={() => {
 							setIsPopoverOpen(false);

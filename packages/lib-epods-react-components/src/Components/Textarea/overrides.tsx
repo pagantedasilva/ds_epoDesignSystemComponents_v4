@@ -9,7 +9,7 @@ import {
 	TextareaInputResizable,
 	TextareaSpacing,
 } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, disabled: any) => {

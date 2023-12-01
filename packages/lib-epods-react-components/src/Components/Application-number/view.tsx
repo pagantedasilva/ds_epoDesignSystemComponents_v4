@@ -13,7 +13,7 @@ import {
 import { IDummyProps, TCopiedValueLocation } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 import { validPhases, isPhaseValid, phaseChar, procedureTypes, validProcedureTypes } from './utils';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 function ViewLocal(props: IDummyProps) {
 	const {
@@ -144,12 +144,15 @@ function ViewLocal(props: IDummyProps) {
 	const labelApplicationNumber = `${limitedAppNumber}`;
 
 	return (
-		<div data-epo={`epo-application-number-${meta.version}`} className={css({ display: 'inline-flex', flexDirection: 'column' })}>
-			<div
-				className={css({ display: 'flex' })}
-			>
-				<div className={css(cssApplicationNumberContainer(theme))}
-					onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}>
+		<div
+			data-epo={`epo-application-number-${meta.version}`}
+			className={css({ display: 'inline-flex', flexDirection: 'column' })}
+		>
+			<div className={css({ display: 'flex' })}>
+				<div
+					className={css(cssApplicationNumberContainer(theme))}
+					onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+				>
 					{isPhaseDisplayed && (
 						<Tooltip content={phaseTooltip} placement="top">
 							<button
@@ -164,7 +167,9 @@ function ViewLocal(props: IDummyProps) {
 					<Tooltip content="Click to copy the number" placement="top">
 						<button
 							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
-							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)}
+							onKeyDown={(event) =>
+								handleOnKeyDown(event, labelApplicationNumber, APPLICATION_NUMBER_TAG)
+							}
 							data-epo={`"epo-code-application-number-${meta.version}`}
 						>
 							{labelApplicationNumber}
@@ -185,43 +190,39 @@ function ViewLocal(props: IDummyProps) {
 				<span ref={ref}></span>
 				{contextMenu}
 			</div>
-			{
-				dossierNumber && (
-					<Tooltip content="Click to copy the dossier number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative' })}>
-							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
-							<button
-								className={css(applicationNumberDossierNumber(theme))}
-								onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
-								data-epo={`epo-dossier-number-${meta.version}`}
-								onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
-								{...restDossierNumberProps}
-							>
-								{dossierNumber}
-							</button>
-						</div>
-					</Tooltip>
-				)
-			}
-			{
-				publicationNumber && (
-					<Tooltip content="Click to copy the publication number" placement="bottom">
-						<div className={css({ display: 'flex', position: 'relative' })}>
-							<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
-							<button
-								className={css(applicationNumberPublicationNumber(theme))}
-								onKeyDown={event => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
-								data-epo={`epo-publication-number-${meta.version}`}
-								onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
-								{...restPublicationNumberProps}
-							>
-								{publicationNumber}
-							</button>
-						</div>
-					</Tooltip>
-				)
-			}
-		</div >
+			{dossierNumber && (
+				<Tooltip content="Click to copy the dossier number" placement="bottom">
+					<div className={css({ display: 'flex', position: 'relative' })}>
+						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
+						<button
+							className={css(applicationNumberDossierNumber(theme))}
+							onKeyDown={(event) => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
+							data-epo={`epo-dossier-number-${meta.version}`}
+							onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
+							{...restDossierNumberProps}
+						>
+							{dossierNumber}
+						</button>
+					</div>
+				</Tooltip>
+			)}
+			{publicationNumber && (
+				<Tooltip content="Click to copy the publication number" placement="bottom">
+					<div className={css({ display: 'flex', position: 'relative' })}>
+						<div className={css(applicationNumberDossierLines(procedureCode, theme))}></div>
+						<button
+							className={css(applicationNumberPublicationNumber(theme))}
+							onKeyDown={(event) => handleOnKeyDown(event, publicationNumber, PUBLICATION_NUMBER_TAG)}
+							data-epo={`epo-publication-number-${meta.version}`}
+							onClick={() => writeToClipboard(publicationNumber, PUBLICATION_NUMBER_TAG)}
+							{...restPublicationNumberProps}
+						>
+							{publicationNumber}
+						</button>
+					</div>
+				</Tooltip>
+			)}
+		</div>
 	);
 }
 

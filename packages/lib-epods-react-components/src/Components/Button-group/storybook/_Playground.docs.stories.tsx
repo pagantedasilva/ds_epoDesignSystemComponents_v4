@@ -5,23 +5,23 @@ import { Button, TButton } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { ButtonGroup, ButtonGroupProps } from '..';
-import { argTypes } from './config/argTypes'
+import { argTypes } from './config/argTypes';
 import { DropdownButton } from '../../Dropdown-button';
 import { Badge } from '../../Badge';
 import { TItem } from '../../Dropdown-button/types';
 import { Popover, StatefulPopover } from '../../Popover';
-import { examplesJson, infoDescription } from './config/DocsConfig'
+import { examplesJson, infoDescription } from './config/DocsConfig';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export default {
 	title: 'Basics/ButtonGroup',
 	component: ButtonGroup,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	argTypes: argTypes,
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -55,7 +55,8 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 						onClickOutside={() => setIsOpenPopover(false)}
 						onClick={() => setIsOpenPopover(!isOpenPopover)}
 						onEsc={() => setIsOpenPopover(false)}
-						mountNode={spanRefPopover.current}>
+						mountNode={spanRefPopover.current}
+					>
 						<Button {...args}></Button>
 					</Popover>
 				</span>
@@ -70,6 +71,7 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 					tooltip={{
 						content: 'Go to applications',
 						placement: 'bottomLeft',
+						children: '',
 					}}
 					iconBefore="apps"
 					aria-label="Apps"
@@ -85,7 +87,7 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 					onItemSelect={(data: any) => {
 						const { item } = data;
 
-						const newArrayState = items.map(localItem => {
+						const newArrayState = items.map((localItem) => {
 							if (localItem.id !== item.id) {
 								return localItem;
 							}

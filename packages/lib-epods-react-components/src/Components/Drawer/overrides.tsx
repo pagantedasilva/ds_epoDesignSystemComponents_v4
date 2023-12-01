@@ -6,7 +6,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -17,24 +17,40 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 		Close: {
 			component: ({ onClick }: any) => (
 				<div style={{ width: '35px' }}>
-					<div style={{ position: 'relative', zIndex: '2' }}> {/* drawerUtilitiesStyles(props) */}
-						<CloseIconComponent onClick={onClick} style={{ position: 'absolute', marginLeft: props.dettachable ? '5px' : '-5px', ...drawerCloseStyles(props), right: '5px' }} />
+					<div style={{ position: 'relative', zIndex: '2' }}>
+						{' '}
+						{/* drawerUtilitiesStyles(props) */}
+						<CloseIconComponent
+							onClick={onClick}
+							style={{
+								position: 'absolute',
+								marginLeft: props.dettachable ? '5px' : '-5px',
+								...drawerCloseStyles(props),
+								right: '5px',
+							}}
+						/>
 					</div>
 					<div style={{ position: 'relative', zIndex: '1' }}>
-						{props.dettachable && <Button
-							style={{ position: 'absolute', ...drawerCloseStyles(props) as any, top: closeOffset, right: '3px' }}
-							theme="toggle-phantom"
-							isSelected={dettached}
-							onClick={onDettach}
-							iconBefore="pin"
-						/>}
+						{props.dettachable && (
+							<Button
+								style={{
+									position: 'absolute',
+									...(drawerCloseStyles(props) as any),
+									top: closeOffset,
+									right: '3px',
+								}}
+								theme="toggle-phantom"
+								isSelected={dettached}
+								onClick={onDettach}
+								iconBefore="pin"
+							/>
+						)}
 					</div>
 				</div>
 			),
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {
-
 				return {
 					...drawerBodyStyle(props, $theme),
 				};
@@ -46,41 +62,41 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 		},
 		Backdrop: {
 			style: () => {
-				const _show = props.showBackdrop === false ? { display: 'none' } : {}
+				const _show = props.showBackdrop === false ? { display: 'none' } : {};
 				return {
-					..._show
-				}
-			}
+					..._show,
+				};
+			},
 		},
 		DrawerContainer: {
 			style: ({ $theme }: any) => {
 				let _shadowMap: any = {
-					'left': 'var(--epods--box-shadow-forth-right)',
-					'right': 'var(--epods--box-shadow-forth-left)',
-					'top': 'var(--epods--box-shadow-forth-bottom)',
-					'bottom': 'var(--epods--box-shadow-forth-top)',
-				}
+					left: 'var(--epods--box-shadow-forth-right)',
+					right: 'var(--epods--box-shadow-forth-left)',
+					top: 'var(--epods--box-shadow-forth-bottom)',
+					bottom: 'var(--epods--box-shadow-forth-top)',
+				};
 				let _shadow = 'var(--epods--box-shadow-forth-left)';
 				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
 
 				let _dettached = dettached
 					? {
-						height: '80vh',
-						width: '80vw',
-						left: '10vw',
-						top: '10vh',
-					}
-					: {}
+							height: '80vh',
+							width: '80vw',
+							left: '10vw',
+							top: '10vh',
+					  }
+					: {};
 				return {
 					...drawerContainerStyle(_shadow, $theme),
 					..._dettached,
-				}
+				};
 			},
 		},
 		Root: {
 			style: {
 				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
-				width: props.showBackdrop ? 'auto' : 'fit-content'
+				width: props.showBackdrop ? 'auto' : 'fit-content',
 			},
 			props: {
 				'data-epo': `epo-drawer-${meta.version}`,

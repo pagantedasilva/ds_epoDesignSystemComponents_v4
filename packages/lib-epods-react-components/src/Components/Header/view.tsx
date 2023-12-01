@@ -3,7 +3,7 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
@@ -26,40 +26,54 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	);
 };
 
-
 const HeaderTitle = ({ className, ...props }: any) => {
 	const [css]: any = useStyletron();
-	return (<div {...props} className={`${className} ${css({
-		marginBottom: '0',
-		marginTop: '0',
-		fontWeight: 100,
-		fontFamily: 'var(--epods--font-base-semibold)',
-		marginLeft: 'var(--epods--header-menu-margin-right)',
-		paddingRight: '0',
-		overflow: 'hidden',
-		textOverflow: 'ellipsis',
-		whiteSpace: 'nowrap',
-	})}`}></div>)
-}
+	return (
+		<div
+			{...props}
+			className={`${className} ${css({
+				marginBottom: '0',
+				marginTop: '0',
+				fontWeight: 100,
+				fontFamily: 'var(--epods--font-base-semibold)',
+				marginLeft: 'var(--epods--header-menu-margin-right)',
+				paddingRight: '0',
+				overflow: 'hidden',
+				textOverflow: 'ellipsis',
+				whiteSpace: 'nowrap',
+			})}`}
+		></div>
+	);
+};
 
 const HeaderSubContainerMain = ({ className, ...props }: any) => {
 	const [css]: any = useStyletron();
-	return (<div {...props} className={`${className} ${css({
-		display: 'flex',
-		height: '100%',
-		alignItems: 'center',
-		flex: 1,
-	})}`}></div>)
-}
+	return (
+		<div
+			{...props}
+			className={`${className} ${css({
+				display: 'flex',
+				height: '100%',
+				alignItems: 'center',
+				flex: 1,
+			})}`}
+		></div>
+	);
+};
 
 const HeaderSubContainer = ({ className, ...props }: any) => {
 	const [css]: any = useStyletron();
-	return (<div {...props} className={`${className} ${css({
-		display: 'flex',
-		height: '100%',
-		alignItems: 'center',
-	})}`}></div>)
-}
+	return (
+		<div
+			{...props}
+			className={`${className} ${css({
+				display: 'flex',
+				height: '100%',
+				alignItems: 'center',
+			})}`}
+		></div>
+	);
+};
 
 const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => void }) => {
 	const [css]: any = useStyletron();
@@ -80,7 +94,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
 				display: 'inline-flex',
-				cursor: 'pointer'
+				cursor: 'pointer',
 			})}
 		>
 			<MIcon icon="apps" color="var(--epods--header-menu-color)" />
@@ -89,7 +103,16 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
+	const {
+		logo,
+		appName,
+		globalMenu,
+		onClickGlobalMenu,
+		leftSide,
+		rightSide,
+		backgroundColor = 'var(--epods--color-bg)',
+		...rest
+	} = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 			<HeaderSubContainerMain>

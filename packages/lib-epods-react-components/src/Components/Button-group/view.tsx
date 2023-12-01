@@ -5,7 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { useStyletron } from '../../Themes';
 import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, hideLabel, ...rest } = props;
@@ -55,7 +55,7 @@ export const ToolbarButton = (props: any) => {
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
 			}
-			if (e.shiftKey && e.key === "Tab") {
+			if (e.shiftKey && e.key === 'Tab') {
 				newPosition = 0;
 				focussableElements = '[data-key="' + newPosition + '"]';
 				_buttongroupTarget.querySelector(focussableElements).focus();
@@ -65,28 +65,28 @@ export const ToolbarButton = (props: any) => {
 
 	const propsElement = disableKeyboardSupport
 		? {
-			...childrenProps,
-			...item?.props,
-			'data-key': dataKey,
-			hideLabel: hideLabel,
-			...rest,
-			disabled: item?.props?.disabled
-		}
+				...childrenProps,
+				...item?.props,
+				'data-key': dataKey,
+				hideLabel: hideLabel,
+				...rest,
+				disabled: item?.props?.disabled,
+		  }
 		: {
-			...childrenProps,
-			...item?.props,
-			'data-key': dataKey,
-			hideLabel: hideLabel,
-			onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
-			...rest,
-			disabled: item?.props?.disabled
-		};
+				...childrenProps,
+				...item?.props,
+				'data-key': dataKey,
+				hideLabel: hideLabel,
+				onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
+				...rest,
+				disabled: item?.props?.disabled,
+		  };
 
 	return React.cloneElement(item, propsElement);
 };
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, disableKeyboardSupport, orientation = "horizontal", hideLabel, ...rest } = props;
+	const { children, overrides, disableKeyboardSupport, orientation = 'horizontal', hideLabel, ...rest } = props;
 	const [css] = useStyletron();
 	let shape;
 	let buttonClassName;
@@ -94,7 +94,11 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ButtonGroup
 			{...rest}
-			overrides={overrides ? mergeOverrides(customOverrides(props) as any, overrides as any) : customOverrides(props) as any}
+			overrides={
+				overrides
+					? mergeOverrides(customOverrides(props) as any, overrides as any)
+					: (customOverrides(props) as any)
+			}
 		>
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
@@ -102,7 +106,8 @@ export const View = (props: IDummyProps) => {
 
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
-						shape = item.props.shape || props.shape || orientation == 'vertical' ? 'first-vertical' : 'first';
+						shape =
+							item.props.shape || props.shape || orientation == 'vertical' ? 'first-vertical' : 'first';
 						buttonClassName = firstButtonStyles(props.theme);
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
@@ -120,7 +125,7 @@ export const View = (props: IDummyProps) => {
 						theme={props.theme}
 						size={props.size}
 						tabIndex="0"
-						buttongroupShape={shape}
+						buttonGroupShape={shape}
 						role={props.mode == 'radio' ? 'radio' : 'button'}
 						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
 						disableKeyboardSupport={disableKeyboardSupport}
