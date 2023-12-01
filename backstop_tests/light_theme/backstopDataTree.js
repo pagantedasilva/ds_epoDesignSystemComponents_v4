@@ -72,6 +72,7 @@ module.exports = {
 		{
 			label: 'with paginator changed page',
 			url: baseUrl + 'iframe.html?id=information-datatree--paginator&args=&viewMode=story',
+			// QA it is a paginator scenario but it is not capturing the paginator component
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.icon-navigate_next'],
 			postInteractionWait: 1000,

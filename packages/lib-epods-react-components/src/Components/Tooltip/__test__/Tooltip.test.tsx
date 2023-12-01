@@ -44,18 +44,18 @@ describe('Tooltip component', () => {
 
 	const mockSetOpen = jest.fn();
 
-	const StatelessTooltipWithThemeDefault = wrappedWithTheme(		
+	const StatelessTooltipWithThemeDefault = wrappedWithTheme(
 		<StatelessTooltip
-				content="Tooltips display short messages"
-				isOpen={false}
-				placement="right"
-				onMouseEnter={() => mockSetOpen(true)}
-				onMouseLeave={() => mockSetOpen(false)}
-			>
-				<span role="button" tabIndex={0}>
-					Click here
-				</span>
-			</StatelessTooltip>,
+			content="Tooltips display short messages"
+			isOpen={false}
+			placement="right"
+			onMouseEnter={() => mockSetOpen(true)}
+			onMouseLeave={() => mockSetOpen(false)}
+		>
+			<span role="button" tabIndex={0}>
+				Click here
+			</span>
+		</StatelessTooltip>,
 	);
 
 	xtest('should render stateless tooltip when hover on text', () => {

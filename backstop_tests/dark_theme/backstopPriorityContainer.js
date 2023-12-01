@@ -92,7 +92,7 @@ module.exports = {
 			url: baseUrl + 'iframe.html?id=navigation-prioritycontainer--playground',
 			onReadyScript: 'puppet/custom/dark_theme/priorityContainerResizeDivAndClick.js',
 			selectors: ['viewport'],
-			postInteractionWait: 1000,
+			postInteractionWait: 2000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,

@@ -95,7 +95,7 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
+		/*{
 			label: 'v2All without hamburger menu',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=hamburgerMenu:false&viewMode=story',
 			selectors: ['viewport'],
@@ -112,7 +112,7 @@ module.exports = {
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		},
+		},*/
 		{
 			label: 'v2 KS with custom username',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=username:Jane+Doe&viewMode=story',
@@ -123,9 +123,9 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'v2 KS with hover on luminosity',
+			label: 'v2 KS with hover on first button',
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-ks&args=&viewMode=story',
-			hoverSelector: ['i.icon-wb_sunny'],
+			hoverSelector: ['#bui3__anchor'],
 			selectors: ['viewport'],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

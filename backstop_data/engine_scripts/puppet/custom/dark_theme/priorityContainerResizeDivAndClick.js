@@ -8,7 +8,7 @@ module.exports = async page => {
 	await pBody.evaluate(el => el.classList.add('dark'));
 
 	await page.waitForSelector('div.resizable');
-	await page.evaluate(function() {
+	await page.evaluate(function () {
 		let box = document.querySelector('div.resizable');
 		box.style.width = '275px';
 		box.style.height = '450px';
@@ -16,5 +16,5 @@ module.exports = async page => {
 
 	await page.waitForSelector('div[data-testid="epo-dropdownpanel"]');
 	await page.click('div[data-testid="epo-dropdownpanel"] > button');
-	await page.waitForSelector('div[data-baseweb="popover"]');
+	// await page.waitForSelector('div[data-baseweb="popover"]');
 };

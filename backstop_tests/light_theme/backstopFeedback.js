@@ -67,9 +67,7 @@ module.exports = {
 		},
 		{
 			label: 'with error message',
-			url:
-				baseUrl +
-				'iframe.html?id=overlays-feedback--playground-lite&args=text:Feedback+message;theme:negative;title:Error&viewMode=story',
+			url: baseUrl + 'iframe.html?id=overlays-feedback--playground-lite&args=theme:negative;&viewMode=story',
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
@@ -78,7 +76,7 @@ module.exports = {
 			label: 'with phantom message',
 			url:
 				baseUrl +
-				'iframe.html?id=overlays-feedback--playground-lite&args=title:Warning;text:Feedback+message;link:!null;phantom:true;theme:warning&viewMode=story',
+				'iframe.html?id=overlays-feedback--playground-lite&args=link:!null;phantom:true;theme:warning&viewMode=story',
 			selectors: ['#root'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,

@@ -139,7 +139,7 @@ module.exports = {
 		},
 		{
 			label: 'with different variants',
-			url: baseUrl + 'iframe.html?id=basics-buttongroup-variants-keyboard--keyboard&args=&viewMode=story',
+			url: baseUrl + 'iframe.html?id=basics-buttongroup-themeandlayout-themes--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			postInteractionWait: 1000,

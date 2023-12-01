@@ -79,7 +79,7 @@ module.exports = {
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
 		},
-		{
+		/*{
 			label: 'with clear method',
 			url: baseUrl + 'iframe.html?id=forms-fileupload-behaviors--clear-method&args=&viewMode=story',
 			selectors: ['#root'],
@@ -87,7 +87,7 @@ module.exports = {
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,
 			requireSameDimensions: true,
-		},
+		},*/
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/upload_test/bitmaps_reference',

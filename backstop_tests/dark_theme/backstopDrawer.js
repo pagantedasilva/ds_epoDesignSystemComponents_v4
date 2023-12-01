@@ -82,7 +82,7 @@ module.exports = {
 		{
 			label: 'with offset',
 			url: baseUrl + 'iframe.html?id=overlays-drawer-patterns-offset--offset&args=&viewMode=story',
-			selectors: ['#root'],
+			selectors: ['viewport'],
 			clickSelectors: ['#root div > div> div > button'],
 			postInteractionWait: 1000,
 			misMatchThreshold: 0.1,
