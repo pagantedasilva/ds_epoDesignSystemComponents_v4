@@ -1,8 +1,9 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
+import { IDummyProps } from './types';
 
-export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
+export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
 	const {
 		iconBefore,
 		iconAfter,
@@ -10,9 +11,9 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		isSelected,
 		startEnhancer,
 		endEnhancer,
-		groupPosition,
-		parentTheme,
-		buttongroupShape,
+		// groupPosition,
+		// parentTheme,
+		// buttongroupShape,
 		ellipsis,
 		...rest
 	} = props;
@@ -36,9 +37,9 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 					  }
 					: {};
 				return {
-					...buttonBaseStyle(props),
+					...buttonBaseStyle(),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle),
+					...buttonKinds(newProps, isSelected),
 					...shapes(props),
 					position: 'relative',
 					..._ellipsis,
@@ -59,14 +60,14 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children && !props.text
+				return !props.iconAfter && !props.children // && !props.text
 					? { marginRight: '0', color: 'inherit' }
 					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children && !props.text
+				return !props.iconBefore && !props.children // && !props.text
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
 			},
