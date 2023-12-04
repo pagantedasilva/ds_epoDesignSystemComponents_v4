@@ -14,9 +14,9 @@ const HeaderLogo = styled('img', ({ $theme }: any) => {
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
     const [css]: any = useStyletron();
-    let cssClass = css(headerRootStyles({ backgroundColor, zIndex }));
+    let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size: rest.size}));
     if (className) {
-        cssClass = css(headerRootStyles({ backgroundColor, zIndex })) + ' ' + className;
+        cssClass = css(headerRootStyles({ backgroundColor, zIndex, size: rest.size })) + ' ' + className;
     }
 
     return (
@@ -49,6 +49,7 @@ const HeaderSubContainerMain = ({ className, ...props }: any) => {
         height: '100%',
         alignItems: 'center',
         flex: 1,
+        overflow: 'hidden'
     })}`}></div>)
 }
 
@@ -77,7 +78,8 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
             className={css({
                 border: '0',
                 backgroundColor: 'transparent',
-                marginLeft: 'var(--epods--header-menu-margin-left)',
+                marginLeft: 'var(--epods--space-inset-m)',
+                marginRight: 'var(--epods--space-inset-m)', //'var(--epods--header-menu-margin-left)',
                 padding: '0',
                 display: 'inline-flex',
                 cursor: 'pointer'
@@ -93,8 +95,8 @@ export const View = (props: IDummyProps) => {
     return (
         <HeaderContainer backgroundColor={backgroundColor} {...rest}>
             <HeaderSubContainerMain>
-                {logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
                 {globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
+                {logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
                 {appName && <HeaderTitle>{appName}</HeaderTitle>}
                 {leftSide}
             </HeaderSubContainerMain>

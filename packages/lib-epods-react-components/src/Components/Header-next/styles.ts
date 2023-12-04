@@ -9,7 +9,9 @@ export const headerRootStyles = (props: any) => {
 		borderBottomWidth: '2px',
 		borderBottomStyle: 'solid',
 		borderBottomColor: 'var(--epods--color-border)',
-		height: 'var(--epods--header-container-height)',
+		height: props.size == 'compact'
+			? 'var(--epods--header-container-compact-height)'
+			: 'var(--epods--header-container-default-height)',
 		alignItems: 'center',
 		position: 'relative',
 		backgroundColor: props.backgroundColor,

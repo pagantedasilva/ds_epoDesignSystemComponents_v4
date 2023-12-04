@@ -10,11 +10,12 @@ import { AppSwitcher } from '../AppSwitcher';
 import LeftContainer from './components/LeftContainer';
 import RightContainer from './components/RightContainer';
 
-const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
+const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 'default', ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
-	let cssClass = css(headerRootStyles({ backgroundColor, zIndex }));
+
+	let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size }));
 	if (className) {
-		cssClass = css(headerRootStyles({ backgroundColor, zIndex })) + ' ' + className;
+		cssClass = css(headerRootStyles({ backgroundColor, zIndex, size })) + ' ' + className;
 	}
 
 	return (
@@ -30,6 +31,7 @@ const DrawerContainer = (props: {
 	onKeyboardShortcutClick: any;
 	onCloseClick: any;
 	children: React.ReactNode;
+	headerSize?: 'compact' | 'default' 
 }) => {
 	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
 
@@ -45,7 +47,7 @@ const DrawerContainer = (props: {
 			onClose={() => {
 				onCloseClick();
 			}}
-			offset="55px"
+			offset={props.headerSize == "default" ? "55px" : "40px"}
 			noLateralMargins
 			zIndex={1}
 			animate={false}
@@ -101,6 +103,7 @@ export const View = (props: IDummyProps) => {
 		onClickSettings,
 		backgroundColor = 'var(--epods--color-bg)',
 		loggedInUser,
+		reposiveWidth,
 		...rest
 	} = props;
 
@@ -115,7 +118,7 @@ export const View = (props: IDummyProps) => {
 
 	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
 	const [activeKey, setActiveKey] = useState('create');
-	const [size, setSize] = useState(0);
+	const [containerWidth, setContainerWidth] = useState(3000);
 
 	const handleKeyboardShortcutsClick = () => {
 		setActiveKey('keyboardShortcuts');
@@ -130,7 +133,7 @@ export const View = (props: IDummyProps) => {
 		<Container
 			definition={[]}
 			onChange={(_vars: any, _size: any) => {
-				setSize(_size);
+				setContainerWidth(_size);
 			}}
 		>
 			<HeaderContainer backgroundColor={backgroundColor} {...rest}>
@@ -139,7 +142,8 @@ export const View = (props: IDummyProps) => {
 					hamburgerMenu={hamburgerMenu}
 					epoLogo={epoLogo}
 					neutralLogo={neutralLogo}
-					size={size}
+					reposiveWidth={reposiveWidth}
+					containerWidth={containerWidth}
 					productName={productName}
 					onHamburgerMenu={onHamburgerMenu}
 					onClickEpoLogo={onClickEpoLogo}
@@ -191,6 +195,7 @@ export const View = (props: IDummyProps) => {
 			)}
 			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') && (
 				<DrawerContainer
+				headerSize={props.size}
 					activeKeyDrawer={activeKeyDrawer}
 					activeKey={activeKey}
 					onKeyboardShortcutClick={handleKeyboardShortcutsClick}
