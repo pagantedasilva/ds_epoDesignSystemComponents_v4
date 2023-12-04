@@ -107,6 +107,7 @@ module.exports = {
 		'../src/Components/PhoneInput/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Implode/**/*.stories.@(tsx|mdx)',
 		'../src/Components/ItemList/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Settings-panel/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 
