@@ -1,57 +1,7 @@
 import React, { useCallback, useState } from 'react';
-import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
-import { StyleObject, Theme, useStyletron } from '../../Themes';
-import { Button } from '../Button';
-import { MIcon, NoIcon } from '../Icon';
-import { Popover, StatefulPopover } from '../Popover';
-//import { ListItemStyle } from '../List/styles';
-import { TItem } from '../List/types';
-import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
+import { useStyletron } from '../../Themes';
 import * as meta from '../../meta-data.json';
-import { UncontrolledPopover } from '../Popover/view';
-import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { BasicItem } from './ItemView';
-
-
-
-/* const Items = ({ items }: any) => {
-	const [css] = useStyletron();
-
-	const selectedItems = ["1", "3", "4", "5"]
-
-	const _items = items.map((i) => {
-
-		const handleOptionClick = useCallback((value) => {
-			selectedItems.pop()
-			console.log("handleOptionClick")
-			i.onClick(value);
-		}, []);
-
-		const {selected, onClick, ...item} = i
-
-		return (
-			<li key={i.id} className={css({ padding: 0, margin: 0 })}>
-				<BasicItem {...item} selected={selectedItems.find((f) => f == i.id)} onClick={handleOptionClick} />
-			</li>)
-	})
-
-	return (<>
-		{_items}
-	</>)
-}
-
-export const ButtonLists = ({ items }: any) => {
-	const [css] = useStyletron();
-	console.log("parent rerender")
-
-	return (
-		<FocusManager direction={ArrowDirection.UpDown} whitelistSelector='button[data-epo="list-option-button"]' >
-			<ul className={css({ padding: 0, margin: 0, listStyle: "none" })} >
-				<Items items={items} />
-			</ul>
-		</FocusManager>
-	)
-} */
 
 const Lista = ({ items, selectType }) => {	
 	const [selectedOption, setSelectedOption] = useState<string[]>([]);
@@ -91,7 +41,7 @@ const Lista = ({ items, selectType }) => {
 				return (
 				<BasicItem key={item.id} {...item} onToggle={toggleItem}
 				selected={selectedOption.find((s) => s == item.id)}
-				/* selected={item.id == selectedOption} */ data-key={index - disabledCountIteration} data-disabledcount={disabledCount}/>
+				data-key={index - disabledCountIteration} data-disabledcount={disabledCount}/>
 			)})}
 		</ul>
 	);

@@ -30,10 +30,6 @@ export const List = () => {
 	const items = [
 		{ id: "1", onClick: () => {console.log("click 1"); toggleSelect("1")}, label: 'Item One', icon: 'mode_edit', selected: true },
 		{ id: "2", onClick: () => {console.log("click 2"); toggleSelect("2")}, label: 'Item Two', icon: 'search', disabled: true },
-		/* { id: "3", onClick: () => {console.log("click")}, label: 'Item Three', icon: 'search', items: [
-			{ id: "31", onClick: () => {console.log("click")}, label: 'Item Three.One' },
-			{ id: "32", onClick: () => {console.log("click")}, label: 'Item Three.Two' },
-		] }, */
 		{
 			id: "4", onClick: () => {console.log("click 4"); toggleSelect("4")}, label: 'Item Four', icon: 'mode_edit',
 			customLayout: <div>
@@ -96,18 +92,12 @@ export const List = () => {
 	
 
 	const toggleSelect = (id) => {
-		/* setItems((itms) => { return itms.map((i) => {
-			if (i.id == id) {
-				return {...i, selected: !i.selected}
-			}
-			return i
-		})}) */
 		setSelectedOption(id)
 	}
 
 	return (
 		<div style={{ height: '850px', width: '250px' }}>
-			<ButtonLists items={items}  /* onSelect={(data) => {setSelectedOption(data)}} */ />
+			<ButtonLists items={items} />
 			<div>
 				<pre>
 					<code>

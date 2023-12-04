@@ -1,11 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
-import { StyleObject, Theme, useStyletron } from '../../Themes';
-import { TItem } from '../List/types';
+import React, { useState } from 'react';
+import { useStyletron } from '../../Themes';
 import * as meta from '../../meta-data.json';
 import { MIcon, NoIcon } from '../Icon';
 import { Button } from '../Button';
-import { Popover, StatefulPopover } from '../Popover';
+import { StatefulPopover } from '../Popover';
 import { ButtonLists } from '.';
 import { containerStyle, utilEnhancerStyle, customLayoutStyle, mainButtonStyle, splitButtonStyle, utilClassName, basicItemOptionStyle } from './styles';
 
@@ -33,8 +31,6 @@ const utilEnhancer = (item: any, css: any) => {
 export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, onClick, actionsOnSelected, ...rest }: any, ref: any) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
-
-	const buttonRef = useRef<HTMLButtonElement>(null);
 
 	const focusNextElement = (e: any, _dataKey: any, disabledcount: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
@@ -76,16 +72,8 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 		}
 	};
 
-	// if not onToggle, default onClick will open the popover
-	/* const _onClick = onToggle ? {onClick: onClick} : {onClick: () => { 
-		onToggle && onToggle(item.id)
-		item.onClick && item.onClick(); 
-	}} */
-
-
 	return (
 		<button data-epo="list-option-button" disabled={item.disabled} ref={ref}
-			/* {..._onClick} */
 			onClick={(e) => {
 				onToggle && onToggle(item.id)
 				onClick && onClick(e)
@@ -166,8 +154,6 @@ export const BasicItem = React.memo((props: any) => {
 					overflow: 'hidden',
 					borderRadius: '4px'
 				})}`}
-				/* onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }} */
 				aria-disabled={disabled ? "true" : "false"}
 				data-epo={`epo-item-${meta.version}`}
 				part={`epo-item-${meta.version}`}
