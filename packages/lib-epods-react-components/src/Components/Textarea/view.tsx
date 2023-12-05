@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { Textarea } from 'baseui/textarea';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View: any = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		clearable = false,
 		required = false,

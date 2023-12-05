@@ -7,7 +7,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 //import { TimePicker } from 'baseui/timepicker';
 import { TimePicker, TimePickerProps } from '../';
 let date = new Date();
-console.log(date.toLocaleDateString());
 
 export default {
 	title: 'Drupal/Forms/TimePicker',
@@ -16,7 +15,7 @@ export default {
 		format: {
 			table: { category: 'Control' },
 			control: { type: 'radio', options: ['12', '24'] },
-			defaultValue: '12'
+			defaultValue: '12',
 		},
 		creatable: {
 			table: { category: 'Control' },
@@ -28,12 +27,12 @@ export default {
 		},
 		step: {
 			table: { category: 'Control' },
-			defaultValue: 3600
+			defaultValue: 3600,
 		},
 		value: { table: { category: 'Control' } },
 		minTime: {
 			table: { category: 'Control' },
-			defaultValue: new Date(date.toDateString())
+			defaultValue: new Date(date.toDateString()),
 		},
 		maxTime: { table: { category: 'Control' } },
 		error: {
@@ -174,20 +173,14 @@ export default {
 };
 
 export const PlaygroundLite = ({ value, onChange, ...args }: TimePickerProps) => {
-
-	const [val, setValue] = React.useState(
-		new Date()
-	);
+	const [val, setValue] = React.useState(new Date());
 
 	return (
 		<div style={{ maxWidth: '450px', height: '250px' }}>
-			<Label for="tp-example" className="mb-s">Experimental TimePicker:</Label>
-			<TimePicker
-				id="tp-example"
-				value={val}
-				onChange={date => setValue(date)}
-				{...args}
-			/>
+			<Label for="tp-example" className="mb-s">
+				Experimental TimePicker:
+			</Label>
+			<TimePicker id="tp-example" value={val} onChange={(date) => setValue(date)} {...args} />
 		</div>
 	);
 };

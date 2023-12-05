@@ -25,7 +25,7 @@ const onlyIcon = (childrenText: any, initProps: ButtonProps) => {
 export const buttonBaseStyle = () => {
 	return {
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-base-semibold)', // todo check if needed
+		fontFamily: 'var(--epods--font-secondary-semibold)', // todo check if needed
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -87,10 +87,9 @@ export const buttonKinds = (props: ButtonProps, isSelected: boolean) => {
 		'toggle-phantom': buttonThemePhantomToggle,
 	};
 	const selectedThemeFunction = themesMap[theme] || buttonThemePrimary;
-
-	// return selectedThemeFunction(theme, isSelected);
-	const selected: boolean = props.isSelected || isSelected;
-	return buttonTheme(theme, selected, !!props.disabled);
+	return selectedThemeFunction(theme, isSelected);
+	// const selected: boolean = props.isSelected || isSelected;
+	// return buttonTheme(theme, selected, !!props.disabled);
 };
 
 const buttonTheme = (theme: keyof typeof THEME, isSelected: boolean, disabled: boolean) => {
@@ -165,7 +164,7 @@ const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
 		},
 		':disabled, [aria-disabled="true"]': {
 			// Note: we need to use !important here, otherwise when the button
-			// has aria-disabled, it will be overriden by button:hover styles
+			// has aria-disabled, it will be overwrote by button:hover styles
 			// as it has more specificity
 			// :hover:not([aria-disabled="true"]) doesn't seem to work either
 			backgroundColor: 'var(--epods--color-bg-primary-disabled)',
@@ -208,12 +207,8 @@ const buttonThemeSecondary = (props: ButtonProps, isSelected: boolean) => {
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-bg-secondary-active)',
-			color: props.disabled
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary-active)',
-			fill: props.disabled
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary-active)',
+			color: 'var(--epods--color-text-button-secondary-active)',
+			fill: 'var(--epods--color-text-button-secondary-active)',
 		},
 		':disabled': {
 			...borderColor('var(--epods--color-border-light)'),
