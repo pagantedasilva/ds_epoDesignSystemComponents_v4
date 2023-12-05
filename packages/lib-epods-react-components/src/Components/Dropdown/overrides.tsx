@@ -44,7 +44,7 @@ export const overrides = (
 
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return { ...rootStyle() };
 			},
 			props: {

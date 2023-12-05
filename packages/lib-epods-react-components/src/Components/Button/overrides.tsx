@@ -29,7 +29,7 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 
 	return {
 		BaseButton: {
-			style: ({ isSelected }: any) => {
+			style: ({ $isSelected }: any) => {
 				const _ellipsis = ellipsis
 					? {
 							display: 'inline-flex !important',
@@ -39,7 +39,7 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 				return {
 					...buttonBaseStyle(),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected),
+					...buttonKinds(newProps, $isSelected),
 					...shapes(props),
 					position: 'relative',
 					..._ellipsis,

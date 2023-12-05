@@ -23,7 +23,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		...rest
 	} = props;
 	const [css] = useStyletron();
-
+	console.log('props', props);
 	const ariaChecked = props.isSelected
 		? props.mode === 'radio' || props.mode === 'checkbox'
 			? { 'aria-checked': 'true' }

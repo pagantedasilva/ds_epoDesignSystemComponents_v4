@@ -7,10 +7,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">theme</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}
 			</>
 		),
 		table: {
@@ -18,11 +14,9 @@ export const argTypes = {
 			disable: false,
 			type: {
 				summary: 'String',
-				//detail: 'something really really long',
 			},
 			defaultValue: {
 				summary: 'primary',
-				//detail: 'Something'
 			},
 		},
 		type: {
@@ -39,9 +33,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">size</h5>
-				{/* <div>
-					<span className="table-tag">v3.0</span>
-				</div> */}
 			</>
 		),
 		table: {
@@ -68,10 +59,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">shape</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -92,51 +79,12 @@ export const argTypes = {
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
 	},
-	/* buttongroupShape: {
-        description: '',
-        table: {
-            disable: true
-        }
-    }, */
-	hideLabel: {
-		description: 'Renders component in selected state',
-		defaultValue: undefined,
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">isSelected</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
-			</>
-		),
-		table: {
-			category: 'Status',
-			disable: false,
-			type: {
-				summary: 'Boolean',
-			},
-			defaultValue: {
-				summary: false,
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'boolean',
-		},
-	},
 	isSelected: {
 		description: 'Renders component in selected state',
-		defaultValue: undefined,
+		defaultValue: false,
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">isSelected</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -162,10 +110,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">disabled</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -191,10 +135,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">type</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -221,7 +161,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">ellipsis</h5>
-				<div>{/* <span className="table-tag">v3.0</span> */}</div>
 			</>
 		),
 		table: {
@@ -247,10 +186,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">isLoading</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -276,10 +211,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">text</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -305,10 +236,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">children</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -334,10 +261,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">iconBefore</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -363,10 +286,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">iconAfter</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -420,10 +339,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">startEnhancer</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -449,10 +364,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">endEnhancer</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -478,10 +389,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">onClick</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -507,10 +414,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">onFocus</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {
@@ -536,10 +439,6 @@ export const argTypes = {
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">onBlur</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
 			</>
 		),
 		table: {

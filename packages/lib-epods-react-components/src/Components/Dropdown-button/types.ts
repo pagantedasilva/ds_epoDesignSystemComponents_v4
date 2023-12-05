@@ -7,7 +7,7 @@ export type TItem = {
 	label: string;
 	disabled?: boolean;
 	icon?: React.ReactNode | boolean;
-	colorIcon?: string
+	colorIcon?: string;
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -51,7 +51,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttonGroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */
@@ -165,7 +165,7 @@ export interface ISharedOwnProps {
 	 */
 	isPopoverOpen?: boolean;
 
-	onOpenCallback?: () => void
+	onOpenCallback?: () => void;
 }
 
 // External libraries props shared between smart and dummy
