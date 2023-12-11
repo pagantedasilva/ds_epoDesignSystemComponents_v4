@@ -4,18 +4,18 @@ import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TSize } from './types';
 
-const isPresetSidebarSize = (size: TSize) => size ? ['large', 'default', 'compact', 'mini'].includes(size) : false;
+const isPresetSidebarSize = (size: TSize) => (size ? ['large', 'default', 'compact', 'mini'].includes(size) : false);
 
 export const SidebarSizes: {
 	[key: string]: {
 		fontSize: string;
 		lineHeight: string;
 		iconSize: string;
-		paddingTop: string,
+		paddingTop: string;
 		paddingBottom: string;
-		paddingRight: string,
-		paddingLeft: string
-	}
+		paddingRight: string;
+		paddingLeft: string;
+	};
 } = {
 	//TODO these are not being implemented when rendering
 	large: {
@@ -56,6 +56,12 @@ export const SidebarSizes: {
 	},
 };
 
+export const SplitItemSizes = {
+	default: { leftWidth: 27, rightWidth: 19 },
+	compact: { leftWidth: 27, rightWidth: 17 },
+	mini: { leftWidth: 23, rightWidth: 15 },
+};
+
 const defaultValues = {
 	fontSize: 'var(--epods--font-size-h5)',
 	lineHeight: 'var(--epods--line-height-h5)',
@@ -63,9 +69,9 @@ const defaultValues = {
 	paddingBottom: 'var(--epods--space-inset-s)',
 	paddingRight: 'var(--epods--space-inset-s)',
 	paddingLeft: 'var(--epods--space-inset-s)',
-}
+};
 
-const getSize = (size: TSize) => size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues;
+export const getSize = (size: TSize) => (size && isPresetSidebarSize(size) ? SidebarSizes[size] : defaultValues);
 
 export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
@@ -87,9 +93,13 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
+		backgroundColor:
+			isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
 		boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
-		color: isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary)',
+		color:
+			isactive === 'true'
+				? 'var(--epods--color-text-button-tertiary)'
+				: 'var(--epods--color-text-button-tertiary)',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
 		textDecoration: 'none',
@@ -98,14 +108,17 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
 
 		':hover': {
 			textDecoration: 'none',
-			color: isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary-hover)',
+			color:
+				isactive === 'true'
+					? 'var(--epods--color-text-button-tertiary)'
+					: 'var(--epods--color-text-button-tertiary-hover)',
 			boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
 			backgroundColor: 'var(--epods--color-bg-toggle-hover)',
 		},
 		':focus': {
 			...focusRingOutline,
 			outlineOffset: '-2px',
-			borderRadius: 'var(--epods--border-radius)'
+			borderRadius: 'var(--epods--border-radius)',
 		},
 	};
 }

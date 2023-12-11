@@ -194,7 +194,7 @@ export const overrides = (
 		IconsContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
 			props: {

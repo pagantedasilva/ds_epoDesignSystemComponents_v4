@@ -57,10 +57,8 @@ const _TabMenu = props => {
 		const overId = event.over?.id;
 
 		if (overId && activeId !== overId) {
-			const { items, isReordering, setReordering, swapSession } = props;
-			if (isReordering) {
-				setReordering(false);
-			}
+			const { items, swapSession } = props;
+
 			const oldIndex = items.findIndex(item => item.id === activeId);
 			const newIndex = items.findIndex(item => item.id === overId);
 
@@ -128,6 +126,7 @@ const _TabMenu = props => {
 						{items?.map((item, index) => {
 							return (
 								<TabMenuRenderer
+									tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
 									key={item.id}
 									item={item}
 									isActive={item.id === activeItemId}
@@ -170,6 +169,7 @@ const TabMenuRenderer = ({
 	contextMenuOnlyOnActive,
 	truncateText,
 	showOptions,
+	tabIndex,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -181,7 +181,7 @@ const TabMenuRenderer = ({
 		disabled: !allowDnd || tabEditing,
 	});
 
-	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+	const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
 
 	function onShow() {
 		setCallToClose(!callToClose);
@@ -299,6 +299,8 @@ const TabMenuRenderer = ({
 				}}
 			>
 				<TabMenuButton
+					tabIndex={tabIndex}
+					closeContextMenu={closeContextMenu}
 					popoverRef={popoverRef}
 					id={item.id}
 					name={tabName}
