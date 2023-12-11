@@ -30,18 +30,20 @@ export interface ISharedOwnProps {
 	// /**
 	//  * MIGRATION: Removed props from v3
 	//  */
-	// key?: any;
 	// 	/**
 	// 	 * Text within the button
 	// 	 */
-	// 	text?: any;
+	// text?: any;
 	// parentTheme?: any;
 	// groupPosition?: any;
-	// hideLabel?: boolean;
 	// 	/**
 	//  * Sets the key property
 	//  */
 	// key: any
+	// 	/**
+	//  * TODO
+	//  */
+	// 	ref?: React.MutableRefObject<HTMLButtonElement>;
 	////////////////////////////////////////////
 
 	/**
@@ -65,10 +67,6 @@ export interface ISharedOwnProps {
 	 */
 	mode?: keyof typeof MODE;
 	/**
-	 * TODO
-	 */
-	ref?: React.MutableRefObject<HTMLButtonElement>;
-	/**
 	 * Rendered HTML element
 	 */
 	$as?: 'a' | 'button';
@@ -80,6 +78,10 @@ export interface ISharedOwnProps {
 	 * TODO
 	 */
 	ellipsis?: boolean;
+	/**
+	 * TODO
+	 */
+	hideLabel?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
