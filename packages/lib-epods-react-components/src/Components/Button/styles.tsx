@@ -25,7 +25,7 @@ const onlyIcon = (childrenText: any, initProps: ButtonProps) => {
 export const buttonBaseStyle = () => {
 	return {
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-secondary-semibold)', // todo check if needed
+		fontFamily: 'var(--epods--font-secondary-semibold)',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -88,56 +88,6 @@ export const buttonKinds = (props: ButtonProps, isSelected: boolean) => {
 	};
 	const selectedThemeFunction = themesMap[theme] || buttonThemePrimary;
 	return selectedThemeFunction(theme, isSelected);
-	// const selected: boolean = props.isSelected || isSelected;
-	// return buttonTheme(theme, selected, !!props.disabled);
-};
-
-const buttonTheme = (theme: keyof typeof THEME, isSelected: boolean, disabled: boolean) => {
-	const isThemePrimary = theme === 'primary';
-	const borderStyles = isThemePrimary
-		? {}
-		: {
-				...borderColor('var(--epods--color-border)'),
-				...borderWidth('1px'),
-				...borderStyle('solid'),
-		  };
-
-	return {
-		backgroundColor: isSelected ? `var(--epods--color-bg-${theme}-active)` : `var(--epods--color-bg-${theme})`,
-		color: `var(--epods--color-text-button)`, //MIGRATION: Needs theme for non primary
-		fill: `var(--epods--color-text-button)`, //MIGRATION: Needs theme for non primary
-		':hover': {
-			color: `var(--epods--color-text-button)`, //MIGRATION: Needs theme for non primary
-			fill: `var(--epods--color-text-button)`, //MIGRATION: Needs theme for non primary
-			backgroundColor: disabled
-				? `var(--epods--color-bg-${theme}-disabled)`
-				: isSelected
-				  ? `var(--epods--color-bg-${theme}-active)`
-				  : `var(--epods--color-bg-${theme}-hover)`,
-			// Note: we need to override the styles on the css framework
-			textDecoration: `none !important`,
-		},
-		':active': {
-			backgroundColor: `var(--epods--color-bg-${theme}-active)`,
-			color: `var(--epods--color-text-button)`,
-			fill: `var(--epods--color-text-button)`,
-		},
-		':disabled, [aria-disabled="true"]': {
-			// Note: we need to use !important here, otherwise when the button
-			// has aria-disabled, it will be overriden by button:hover styles
-			// as it has more specificity
-			// :hover:not([aria-disabled="true"]) doesn`t seem to work either
-			backgroundColor: `var(--epods--color-bg-${theme}-disabled)`,
-			color: `var(--epods--color-text-button)`,
-			fill: `var(--epods--color-text-button)`,
-			cursor: `default`,
-		},
-		':focus': focusRing,
-		':visited': {
-			color: `var(--epods--color-text-button)`,
-		},
-		...borderStyles,
-	};
 };
 
 const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
