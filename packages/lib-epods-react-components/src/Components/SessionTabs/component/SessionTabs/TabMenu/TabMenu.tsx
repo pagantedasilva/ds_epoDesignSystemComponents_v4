@@ -219,12 +219,12 @@ const TabMenuRenderer = ({
 	};
 
 	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === 'Enter') {
+		if (e.key === 'Enter' || e.key === 'Tab') {
 			handleInputBlur(e);
 		}
 	};
 
-	const handleClick = (e: React.MouseEvent) => {
+	const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
@@ -288,15 +288,7 @@ const TabMenuRenderer = ({
 				{...listeners}
 				data-testid={`${testId}-list-item`}
 				tabIndex={0}
-				onKeyPress={e => {
-					if (e.key === 'Enter' && !item.disabled) {
-						if (isActive) {
-							setTabEditing(true);
-						} else {
-							activateTab(item.id, item.index);
-						}
-					}
-				}}
+				onKeyPress={handleClick}
 			>
 				<TabMenuButton
 					tabIndex={tabIndex}
