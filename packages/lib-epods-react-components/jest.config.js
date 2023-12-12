@@ -1,6 +1,7 @@
 const { defaults } = require('jest-config');
 
-module.exports = {
+/** @type {import('jest').Config} */
+const config = {
 	preset: 'ts-jest',
 	testEnvironment: 'node',
 	transform: {
@@ -14,11 +15,11 @@ module.exports = {
 	// testMatch: ['**/__tests__/**/*.(unit|snapshot).test.ts?(x)'],
 	// testMatch: ["**/*.steps.js"],
 	moduleNameMapper: {
-		'^.+\\.(css|less|scss)$': 'ts-jest',
+		'^.+\\.(css|less|scss)$': ['ts-jest', 'identity-obj-proxy'],
 		'\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__mocks__/fileMock.ts',
-		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
+	setupFilesAfterEnv: ['./setup-jest.js'],
 	collectCoverageFrom: [
 		'src/Components/**',
 		/**
@@ -89,3 +90,5 @@ module.exports = {
 		],
 	],
 };
+
+module.exports = config;
