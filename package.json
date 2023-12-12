@@ -116,6 +116,7 @@
 		"identity-obj-proxy": "3.0.0",
 		"jest": "29.7.0",
 		"jest-axe": "8.0.0",
+		"jest-environment-jsdom": "29.7.0",
 		"jest-html-reporter": "3.10.2",
 		"lerna": "4.0.0",
 		"lodash": "4.17.21",

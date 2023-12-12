@@ -4,28 +4,16 @@ import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
 import { IDummyProps } from './types';
 
 export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
-	const {
-		iconBefore,
-		iconAfter,
-		isLoading,
-		isSelected,
-		startEnhancer,
-		endEnhancer,
-		// groupPosition,
-		// parentTheme,
-		// buttongroupShape,
-		ellipsis,
-		...rest
-	} = props;
+	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ellipsis, ...rest } = props;
 
-	const _iconMargin =
-		props.size == 'large'
-			? 'var(--epods--button-large-icon-margin)'
-			: props.size == 'compact'
-			  ? 'var(--epods--button-compact-icon-margin)'
-			  : props.size == 'mini'
-			    ? 'var(--epods--button-mini-icon-margin)'
-			    : 'var(--epods--button-default-icon-margin)';
+	const sizeToMargin = {
+		large: 'var(--epods--button-large-icon-margin)',
+		compact: 'var(--epods--button-compact-icon-margin)',
+		mini: 'var(--epods--button-mini-icon-margin)',
+		default: 'var(--epods--button-default-icon-margin)',
+	};
+
+	const _iconMargin = props.size ? sizeToMargin[props.size] : sizeToMargin.default;
 
 	return {
 		BaseButton: {
