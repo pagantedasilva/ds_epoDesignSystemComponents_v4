@@ -1,46 +1,33 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
+import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
+import { IDummyProps } from './types';
 
-export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
-	const {
-		iconBefore,
-		iconAfter,
-		isLoading,
-		isSelected,
-		startEnhancer,
-		endEnhancer,
-		groupPosition,
-		parentTheme,
-		buttongroupShape,
-		ellipsis,
-		...rest
-	} = props;
+export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
+	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ellipsis, ...rest } = props;
 
-	const _iconMargin =
-		props.size == 'large'
-			? 'var(--epods--button-large-icon-margin)'
-			: props.size == 'compact'
-			  ? 'var(--epods--button-compact-icon-margin)'
-			  : props.size == 'mini'
-			    ? 'var(--epods--button-mini-icon-margin)'
-			    : 'var(--epods--button-default-icon-margin)';
+	const sizeToMargin = {
+		large: 'var(--epods--button-large-icon-margin)',
+		compact: 'var(--epods--button-compact-icon-margin)',
+		mini: 'var(--epods--button-mini-icon-margin)',
+		default: 'var(--epods--button-default-icon-margin)',
+	};
+
+	const _iconMargin = props.size ? sizeToMargin[props.size] : sizeToMargin.default;
 
 	return {
 		BaseButton: {
-			style: ({ isSelected }: any) => {
+			style: ({ $isSelected }: any) => {
 				const _ellipsis = ellipsis
 					? {
-							overflow: 'hidden',
-							whiteSpace: 'nowrap',
-							textOverflow: 'ellipsis',
-							display: 'inline-block !important',
+							display: 'inline-flex !important',
+							justifyContent: 'start',
 					  }
 					: {};
 				return {
-					...buttonBaseStyle(props),
+					...buttonBaseStyle(),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle),
+					...buttonKinds(newProps, $isSelected),
 					...shapes(props),
 					position: 'relative',
 					..._ellipsis,
@@ -61,14 +48,14 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children && !props.text
+				return !props.iconAfter && !props.children // && !props.text
 					? { marginRight: '0', color: 'inherit' }
 					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children && !props.text
+				return !props.iconBefore && !props.children // && !props.text
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
 			},

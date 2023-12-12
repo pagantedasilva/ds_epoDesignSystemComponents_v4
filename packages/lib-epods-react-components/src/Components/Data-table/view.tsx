@@ -1,6 +1,6 @@
 import { DataTable } from 'primereact/datatable';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
 
@@ -15,6 +15,7 @@ export const View = (props: IDummyProps) => {
 		verticalHeaderAlignment = 'middle',
 		verticalCellAlignment = 'middle',
 		rootClassName,
+		onAllRowsSelect,
 		...rest
 	} = props;
 	const _stripped = stripped ? 'p-datatable-striped ' : '';
@@ -49,6 +50,7 @@ export const View = (props: IDummyProps) => {
 				{...rest}
 				className={`${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAlignment} ${props.className}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
+				onAllRowsSelect={onAllRowsSelect}
 			></DataTable>
 		</div>
 	);

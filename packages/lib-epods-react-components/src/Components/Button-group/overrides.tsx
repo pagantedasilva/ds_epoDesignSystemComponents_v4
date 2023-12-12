@@ -1,6 +1,6 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { groupStyles } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	const { ariaLabel, viewref, columnGap, disableKeyboardSupport, initialState, ...rest } = props;

@@ -214,3 +214,32 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 		};
 	}
 };
+
+/* Styles ready for the version 4.0 */
+/* DO NOT DELETE */
+
+// export const dialogFooterStyles = (props: IDummyProps) => {
+// 	const { size = 'default', kind = 'neutral' } = props;
+// 	var borderColor = 'var(--epods--color-bluegrey-500)';
+// 	var topPadding = 'var(--epods--space-inset-m)';
+
+// 	if (kind === 'neutral') {
+// 		borderColor = 'var(--epods--color-border-light)';
+// 	}
+
+// 	if (size === 'mini' || size === 'compact') {
+// 		topPadding = 'var(--epods--space-inset-s2)';
+// 	}
+
+// 	return {
+// 		borderTopWidth: '1px',
+// 		borderTopStyle: 'solid',
+// 		borderTopColor: borderColor,
+// 		display: 'flex',
+// 		justifyContent: 'flex-end',
+// 		alignItems: 'center',
+// 		marginTop: 'var(--epods--dialog-footer-margin)',
+// 		paddingTop: topPadding,
+// 		width: '100%',
+// 	};
+// };

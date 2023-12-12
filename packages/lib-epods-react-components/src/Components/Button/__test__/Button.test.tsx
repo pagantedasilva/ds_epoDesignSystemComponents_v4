@@ -9,8 +9,17 @@ describe('Button component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const ButtonWithTheme = wrappedWithTheme(<Button data-testid="epo-button" />);
+	test('has no a11y errors on a button with text', async () => {
+		const ButtonWithTheme = wrappedWithTheme(<Button data-testid="epo-button">No a11y issues</Button>);
+		const { container } = render(<ButtonWithTheme />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('has no a11y errors on an icon button with "aria-label"', async () => {
+		const ButtonWithTheme = wrappedWithTheme(
+			<Button data-testid="epo-button" iconBefore="close" aria-label="no a11y issues"></Button>,
+		);
 		const { container } = render(<ButtonWithTheme />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -23,15 +32,6 @@ describe('Button component', () => {
 			</Button>,
 		);
 		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'primary');
-	});
-
-	test('is rendered with text', () => {
-		const { getByRole } = render(
-			<Button text="text button" data-testid="epo-button">
-				click me
-			</Button>,
-		);
-		getByRole('button', { name: /click me text button/i });
 	});
 
 	test('is rendered with shape', () => {

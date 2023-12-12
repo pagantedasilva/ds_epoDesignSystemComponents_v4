@@ -1,6 +1,7 @@
 const { defaults } = require('jest-config');
 
-module.exports = {
+/** @type {import('jest').Config} */
+const config = {
 	preset: 'ts-jest',
 	testEnvironment: 'node',
 	transform: {
@@ -14,11 +15,11 @@ module.exports = {
 	// testMatch: ['**/__tests__/**/*.(unit|snapshot).test.ts?(x)'],
 	// testMatch: ["**/*.steps.js"],
 	moduleNameMapper: {
-		'^.+\\.(css|less|scss)$': 'ts-jest',
+		'^.+\\.(css|less|scss)$': ['ts-jest', 'identity-obj-proxy'],
 		'\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__mocks__/fileMock.ts',
-		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
+	setupFilesAfterEnv: ['./setup-jest.js'],
 	collectCoverageFrom: [
 		'src/Components/**',
 		/**
@@ -26,6 +27,7 @@ module.exports = {
 		 */
 		// Config / Mock / Storybook / Misc
 		'!src/Components/**/*.json',
+		'!src/Components/**/*.d.ts',
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/MockData',
 		'!src/Components/**/__test__/**',
@@ -53,6 +55,7 @@ module.exports = {
 		'!src/Components/Calendar-base/**',
 		'!src/Components/Drag-and-drop/**',
 		'!src/Components/Drag-and-drop-v2/**',
+		'!src/Components/Drag-and-drop-v3/**',
 		'!src/Components/Editor/**',
 		'!src/Components/External-panel/**',
 		'!src/Components/Flexlayout/**',
@@ -62,6 +65,7 @@ module.exports = {
 		'!src/Components/Numbered-steps/**',
 		'!src/Components/Progress-steps/**',
 		'!src/Components/SidebarLegacy/**',
+		'!src/Components/Step/**',
 	],
 	// coverageThreshold: {
 	// 	global: {
@@ -86,3 +90,5 @@ module.exports = {
 		],
 	],
 };
+
+module.exports = config;

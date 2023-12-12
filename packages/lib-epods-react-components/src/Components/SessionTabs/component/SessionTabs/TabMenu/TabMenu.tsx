@@ -1,0 +1,364 @@
+import React, { useRef, useMemo, useState } from 'react';
+import { useStyletron } from 'styletron-react';
+import TabMenuButton from '../TabMenuButton/TabMenuButton';
+import {
+	DndContext,
+	KeyboardSensor,
+	MouseSensor,
+	TouchSensor,
+	useSensor,
+	useSensors,
+	pointerWithin,
+} from '@dnd-kit/core';
+import {
+	SortableContext,
+	useSortable,
+	sortableKeyboardCoordinates,
+	horizontalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import { restrictToHorizontalAxis, restrictToParentElement } from '@dnd-kit/modifiers';
+import { CSS } from '@dnd-kit/utilities';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
+import { List } from '../../../../List';
+const testId = 'session-tabs';
+
+const _TabMenu = props => {
+	const activationConstraint = {
+		distance: 1,
+	};
+
+	const mouseSensor = useSensor(MouseSensor, {
+		activationConstraint,
+	});
+
+	const touchSensor = useSensor(TouchSensor, {
+		activationConstraint,
+	});
+
+	const keyboardCodes = {
+		start: ['Space'],
+		cancel: ['Escape'],
+		end: ['Space'],
+	};
+
+	const keyboardSensor = useSensor(KeyboardSensor, {
+		keyboardCodes,
+		coordinateGetter: sortableKeyboardCoordinates,
+	});
+
+	const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
+
+	function handleDragStart(event) {
+		props.setActiveDndId(event.active.id);
+	}
+
+	const handleDragOver = event => {
+		const activeId = event.active.id;
+		const overId = event.over?.id;
+
+		if (overId && activeId !== overId) {
+			const { items, swapSession } = props;
+
+			const oldIndex = items.findIndex(item => item.id === activeId);
+			const newIndex = items.findIndex(item => item.id === overId);
+
+			swapSession(oldIndex, newIndex);
+		}
+	};
+
+	const handleDragEnd = () => {
+		props.setActiveDndId(null);
+	};
+
+	const {
+		items,
+		activeItemId,
+		activateTab,
+		listRef,
+		onTabRenamed,
+		dropdownOptions,
+		contextMenuOptions,
+		onDropdownAction,
+		allowEdit,
+		allowDnd,
+		popoverRef,
+		phantom,
+		size,
+		contextMenuOnlyOnActive,
+		truncateText,
+		showOptions,
+	} = props;
+
+	return (
+		<DndContext
+			onDragStart={handleDragStart}
+			onDragOver={handleDragOver}
+			onDragEnd={handleDragEnd}
+			sensors={sensors}
+			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
+			collisionDetection={pointerWithin}
+		>
+			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
+				<div
+					style={{
+						display: 'inline-block',
+					}}
+					data-testid={`${testId}-dropbox`}
+				>
+					<ul
+						style={{
+							display: 'inline-block',
+							listStyleType: 'none',
+							listStylePosition: 'outside',
+							margin: '0',
+							padding: '0',
+							whiteSpace: 'nowrap',
+							pointerEvents: 'all',
+							borderTop: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderBottom: `2px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderLeft: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+							borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
+						}}
+						ref={listRef}
+						data-name="sessions"
+						data-testid={`${testId}-list`}
+					>
+						{items?.map((item, index) => {
+							return (
+								<TabMenuRenderer
+									tabIndex={index == 0 ? 'first' : index == items.length - 1 ? 'last' : index}
+									key={item.id}
+									item={item}
+									isActive={item.id === activeItemId}
+									isDisabled={item.disabled}
+									activateTab={activateTab}
+									onTabRenamed={onTabRenamed}
+									dropdownOptions={dropdownOptions}
+									contextMenuOptions={contextMenuOptions}
+									onDropdownAction={onDropdownAction}
+									allowEdit={allowEdit}
+									allowDnd={allowDnd}
+									popoverRef={popoverRef}
+									size={size}
+									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
+									truncateText={truncateText}
+									showOptions={showOptions}
+								/>
+							);
+						})}
+					</ul>
+				</div>
+			</SortableContext>
+		</DndContext>
+	);
+};
+
+const TabMenuRenderer = ({
+	item,
+	isActive,
+	isDisabled,
+	dropdownOptions,
+	contextMenuOptions,
+	onDropdownAction,
+	activateTab,
+	onTabRenamed,
+	allowEdit,
+	allowDnd,
+	popoverRef,
+	size,
+	contextMenuOnlyOnActive,
+	truncateText,
+	showOptions,
+	tabIndex,
+}) => {
+	const [css] = useStyletron();
+	const [tabEditing, setTabEditing] = useState(false);
+	const [tabName, setTabName] = useState(item.name);
+	const [callToClose, setCallToClose] = useState(false);
+
+	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
+		id: item.id,
+		disabled: !allowDnd || tabEditing,
+	});
+
+	const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
+
+	function onShow() {
+		setCallToClose(!callToClose);
+	}
+	function onHide() {}
+
+	// TODO: Unify styles with styletron
+	const style = {
+		transform: CSS.Translate.toString(transform),
+		transition,
+		display: 'inline-flex',
+	};
+
+	const inputRef = useRef<HTMLInputElement>(null);
+	const labelRef = useRef<HTMLSpanElement>(null);
+	const tabRef = useRef<HTMLDivElement>(null);
+
+	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
+		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
+			?.previousSibling;
+		if (prevTarget !== inputRef.current) {
+			setTabEditing(false);
+		}
+		if (tabName === '') {
+			setTabName(item.name);
+		} else {
+			setTabEditing(false);
+			item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+		}
+	};
+
+	const handleNameChange = (e: any) => {
+		setTabName(e.target.value);
+	};
+
+	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+		if (e.key === 'Enter') {
+			handleInputBlur(e);
+		}
+	};
+
+	const handleClick = (e: React.MouseEvent) => {
+		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
+			if (allowEdit) {
+				setTabEditing(true);
+				makeTabVisible();
+			}
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		if (isActive) {
+			setTabEditing(true);
+		} else if (!isDisabled) {
+			return activateTab(item.id, item.index);
+		}
+		return null;
+	};
+
+	const makeTabVisible = () => {
+		tabRef.current?.scrollIntoView({
+			behavior: 'smooth',
+			block: 'center',
+			inline: 'center',
+		});
+	};
+
+	const componentHeight = useMemo(() => {
+		switch (size) {
+			case 'mini':
+				return 36;
+			case 'compact':
+				return 38;
+			default:
+				return 42;
+		}
+	}, [size]);
+
+	return (
+		<>
+			<li
+				onContextMenu={
+					!(contextMenuOptions?.length ?? dropdownOptions?.length) || (contextMenuOnlyOnActive && !isActive)
+						? undefined
+						: onContextMenu
+				}
+				key={item.id}
+				className={css({
+					color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
+					listStyle: 'type: none',
+					marginLeft: '0',
+					textAlign: 'center',
+					verticalAlign: 'bottom',
+					fontSize: '100%',
+					height: `${componentHeight}px`,
+					':focus-visible': {
+						outlineWidth: '0 !important',
+						border: '2px solid var(--epods--color-bg-primary) !important',
+					},
+				})}
+				ref={setNodeRef}
+				style={style}
+				{...attributes}
+				{...listeners}
+				data-testid={`${testId}-list-item`}
+				tabIndex={0}
+				onKeyPress={e => {
+					if (e.key === 'Enter' && !item.disabled) {
+						if (isActive) {
+							setTabEditing(true);
+						} else {
+							activateTab(item.id, item.index);
+						}
+					}
+				}}
+			>
+				<TabMenuButton
+					tabIndex={tabIndex}
+					closeContextMenu={closeContextMenu}
+					popoverRef={popoverRef}
+					id={item.id}
+					name={tabName}
+					isActive={isActive}
+					isDisabled={isDisabled}
+					isDragging={isDragging}
+					isTabEditing={tabEditing}
+					setTabEditing={state => setTabEditing(state)}
+					dropdownOptions={[
+						...(item.prependPopoverOptions
+							? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+							: []),
+						...dropdownOptions,
+						...(item.appendPopoverOptions
+							? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+							: []),
+					]}
+					onDropdownAction={onDropdownAction}
+					handleClick={handleClick}
+					handleInput={handleInput}
+					handleInputBlur={handleInputBlur}
+					handleNameChange={handleNameChange}
+					inputRef={inputRef}
+					labelRef={labelRef}
+					tabRef={tabRef}
+					truncateText={truncateText}
+					size={size}
+					showOptions={showOptions}
+					callToClose={callToClose}
+				/>
+			</li>
+			<ContextMenu {...menuProps} closeOnClick>
+				<ContextMenuItem>
+					<List
+						size={'compact' as any}
+						styleListContainer={{ textAlign: 'left' }}
+						hideFocusRing
+						items={[
+							...(item.prependPopoverOptions
+								? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+								: []),
+							...contextMenuOptions,
+							...(item.appendPopoverOptions
+								? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+								: []),
+						]}
+						onItemSelect={(selectedItem: any) => {
+							if (selectedItem?.item?.actionId === 'rename') {
+								activateTab(item.id);
+								setTabEditing(true);
+							} else {
+								onDropdownAction(selectedItem, item.id);
+							}
+						}}
+					/>
+				</ContextMenuItem>
+			</ContextMenu>
+		</>
+	);
+};
+
+export const TabMenu = React.forwardRef((props: any, ref) => <_TabMenu listRef={ref} {...props} />);

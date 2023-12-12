@@ -1,11 +1,18 @@
 import React from 'react';
-import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles, getDisabledTextColor, getTextColor } from './styles';
+import {
+	tagDefaultStyles,
+	tagActionStyles,
+	tagOutlinedStyles,
+	tagTextStyles,
+	getDisabledTextColor,
+	getTextColor,
+} from './styles';
 import { IDummyProps, TSize } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any, size: TSize) => {
@@ -14,7 +21,12 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
-				if (props.theme === 'outline' || props.theme === 'outline-indigo' || props.theme === 'outline-cyan' || props.theme === 'outline-blue-grey') {
+				if (
+					props.theme === 'outline' ||
+					props.theme === 'outline-indigo' ||
+					props.theme === 'outline-cyan' ||
+					props.theme === 'outline-blue-grey'
+				) {
 					return {
 						...tagDefaultStyles(props, tagSize),
 						...tagOutlinedStyles(props, $theme),
@@ -42,7 +54,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				'data-testid': 'tag-close-button',
 				'aria-hidden': undefined,
 				role: 'button',
-				tabIndex: -1
+				tabIndex: -1,
 			},
 		},
 		ActionIcon: {
@@ -55,7 +67,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 						tabIndex={0}
 						onClick={(e: any) => {
 							e.stopPropagation();
-							props.onActionClick && props.onActionClick(e)
+							props.onActionClick && props.onActionClick(e);
 						}}
 						overrides={{
 							BaseButton: {
@@ -81,7 +93,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 									: props.actionIconColor || getTextColor(props.theme),
 							}}
 							size="var(--epods--icon-small)"
-						// }
+							// }
 						/>
 					</Button>
 				</Tooltip>
@@ -95,8 +107,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 			props: {
 				'data-epo': 'epo-tag-text',
-				title: undefined
-			}
+				title: undefined,
+			},
 		},
 	};
 };

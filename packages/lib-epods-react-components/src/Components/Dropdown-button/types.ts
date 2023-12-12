@@ -1,4 +1,5 @@
-import { MenuProps } from 'baseui/menu';
+import { MenuOverrides, MenuProps } from 'baseui/menu';
+import { PopoverOverrides } from 'baseui/popover';
 import React, { ReactNode } from 'react';
 
 export type TItem = {
@@ -6,6 +7,7 @@ export type TItem = {
 	label: string;
 	disabled?: boolean;
 	icon?: React.ReactNode | boolean;
+	colorIcon?: string;
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -28,16 +30,16 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	 theme?:
-	 | 'primary'
-	 | 'secondary'
-	 | 'tertiary'
-	 | 'minimal'
-	 | 'tab'
-	 | 'toggle'
-	 | 'outline'
-	 | 'tertiary-phantom'
-	 | 'toggle-phantom';
+	theme?:
+		| 'primary'
+		| 'secondary'
+		| 'tertiary'
+		| 'minimal'
+		| 'tab'
+		| 'toggle'
+		| 'outline'
+		| 'tertiary-phantom'
+		| 'toggle-phantom';
 	/**
 	 * Defines the shape of the component
 	 */
@@ -49,7 +51,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttonGroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */
@@ -88,6 +90,10 @@ export interface ISharedOwnProps {
 		| 'left'
 		| 'leftTop';
 	/**
+	 * Alternative mount node
+	 */
+	popoverMountNode?: any;
+	/**
 	 * Renders the list items should be checkboxes
 	 */
 	multiselect?: boolean;
@@ -104,14 +110,14 @@ export interface ISharedOwnProps {
 	 */
 	rootProps?: any;
 	/*
-	*
-	*/
-	iconChevron?: boolean | string
+	 *
+	 */
+	iconChevron?: boolean | string;
 	/*
-	* // DEPRECATED, replaced by onClickOutside
-	* // Check if something miising to remove on code
-	*/
-	callToClose?: any
+	 * // DEPRECATED, replaced by onClickOutside
+	 * // Check if something miising to remove on code
+	 */
+	callToClose?: any;
 	/*
 	 * Event for clicking outside
 	 */
@@ -134,10 +140,37 @@ export interface ISharedOwnProps {
 	 * Allows custom styles for the child List component
 	 */
 	isCustomSizeList?: boolean;
+	/**
+	 * Sets isLoading state
+	 */
+	isLoading?: boolean;
+	/**
+	 * shows the popover arrow
+	 */
+	showArrow?: boolean;
+	/**
+	 * Allows to override popover
+	 */
+	popoverOverrides?: PopoverOverrides;
+	/**
+	 *
+	 */
+	popoverListOverrides?: MenuOverrides;
+	/**
+	 *
+	 */
+	popoverProps?: any;
+	/**
+	 * Exposed property for setting/controlling if popover is opened
+	 */
+	isPopoverOpen?: boolean;
+
+	onOpenCallback?: () => void;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<MenuProps, 'ref'> & React.ComponentPropsWithoutRef<'button'>;
+type ISharedExternalProps = Omit<Omit<Omit<MenuProps, 'ref'>, 'children'>, 'size'> &
+	Omit<React.ComponentPropsWithoutRef<'button'>, 'children'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**

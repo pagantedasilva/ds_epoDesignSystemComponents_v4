@@ -9,7 +9,7 @@ import {
 	sliderInnerThumbStyles,
 	sliderThumbValueStyles,
 } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -33,8 +33,8 @@ export const overrides = (props: ISmartProps, ref: any) => {
 		Tick: {
 			style: ({ $theme }: any) => {
 				return {
-					fontFamily:"var(--epods--font-base)",
-					color: "var(--epods--color-text-primary)",
+					fontFamily: 'var(--epods--font-base)',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 		},

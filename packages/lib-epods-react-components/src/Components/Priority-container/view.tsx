@@ -1,14 +1,14 @@
 import * as React from 'react';
 import debounce from 'lodash.debounce';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useToggleDropdownButton, useResizeObserver } from './Hooks';
 import { IDummyProps, PriorityContainerState } from './types';
 import { reducer } from './utils';
 import { useStyletron } from '../../Themes';
 import { itemStyle, mainStyle, rootStyle } from './styles';
 
-export const PriorityContainerView: React.FC<IDummyProps> = props => {
+export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
 	const outerNav = React.useRef<HTMLDivElement>(null);
 	const nav = React.useRef<HTMLDivElement>(null);
 	const items = React.useRef(new Map<number, HTMLDivElement>()).current;

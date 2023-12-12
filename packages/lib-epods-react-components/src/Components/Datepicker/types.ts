@@ -8,6 +8,10 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	required?: boolean;
+	/**
+	 * Renders component in readonly state
+	 */
+	readOnly?: boolean;
 }
 
 // External libraries props shared between smart and dummy

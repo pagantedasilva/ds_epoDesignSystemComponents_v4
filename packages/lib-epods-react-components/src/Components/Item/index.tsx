@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { borderRadius } from '../../Utilities/utils/Theming';
-import { useStyletron } from '../../Themes';
+import { StyleObject, Theme, useStyletron } from '../../Themes';
+import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { MIcon, NoIcon } from '../Icon';
-import { Popover, StatefulPopover } from '../Popover';
-import { ListItemStyle } from '../List/styles';
-import { TItem } from '../List/types';
+import { Popover } from '../Popover';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
+import { TItem } from '../List/types';
 import { UncontrolledPopover } from '../Popover/view';
 
 type TUtilClassname = {
@@ -20,10 +20,79 @@ type TUtilClassname = {
 	theme: any;
 	size: any;
 	css?: any;
-}
+};
 
-const utilClassName = ({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }: TUtilClassname) => {
-	const _hoverDisabled = disabled ? { borderColor: "transparent" } : {}
+export const ListItemStyle = ({
+	$theme = Theme,
+	$selected,
+	$isHighlighted,
+	$disabled,
+	size,
+	isCustom,
+}: {
+	$theme: typeof Theme;
+	$isHighlighted: boolean;
+	size?: string;
+	$disabled?: boolean;
+	$selected: boolean;
+	isCustom?: boolean;
+}) => {
+	const _hoverDisabled = $disabled ? { borderColor: 'transparent' } : {};
+
+	return {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		fontFamily: 'var(--epods--font-secondary)',
+		fontWeight: '100',
+		fontSize:
+			size === 'compact'
+				? 'var(--epods--dropdown-compact-font-size)'
+				: size === 'large'
+				  ? 'var(--epods--dropdown-large-font-size)'
+				  : size === 'mini'
+				    ? 'var(--epods--dropdown-mini-font-size)'
+				    : 'var(--epods--dropdown-default-font-size)',
+		...marginSize(
+			'var(--epods--space-inset-xs)',
+			'var(--epods--space-inset-xs)',
+			'var(--epods--space-inset-xs)',
+			'var(--epods--space-inset-xs)',
+		),
+		backgroundColor: $selected
+			? 'var(--epods--color-bg-active)'
+			: $isHighlighted
+			  ? 'var(--epods--color-bg-visited)'
+			  : 'none',
+		borderRadius: 'var(--epods--list-item-border-radius)',
+		border: 'var(--epods--list-item-transparent-border)',
+		':hover': {
+			border: 'var(--epods--list-item-hover-border)',
+			..._hoverDisabled,
+			backgroundColor: $selected
+				? 'var(--epods--color-bg-active)'
+				: $isHighlighted
+				  ? 'var(--epods--color-bg-visited)'
+				  : 'transparent',
+		},
+		':disabled, [aria-disabled="true"]': {
+			backgroundColor: 'transparent !important',
+			color: 'var(--epods--color-text-disabled)',
+		},
+	} as StyleObject;
+};
+
+const utilClassName = ({
+	className,
+	props,
+	disabled,
+	isHighlighted,
+	subItemContent,
+	selected,
+	theme,
+	size,
+}: TUtilClassname) => {
+	const _hoverDisabled = disabled ? { borderColor: 'transparent' } : {};
 
 	return {
 		...ListItemStyle({
@@ -33,18 +102,18 @@ const utilClassName = ({ className, props, disabled, isHighlighted, subItemConte
 				$isHighlighted: isHighlighted,
 				$selected: subItemContent ? false : selected,
 				$theme: theme,
-				size: size
-			}
+				size: size,
+			},
 		}),
 		cursor: disabled ? 'default' : 'pointer',
-		':focus': {
+		':focus-within': {
 			border: '1px solid var(--epods--color-border-active)',
 			..._hoverDisabled,
 			backgroundColor: 'transparent',
 			outline: 'none',
-		}
-	}
-}
+		},
+	};
+};
 
 const utilEnhancer = (item: any, css: any) => {
 	if (typeof item.icon == 'string') {
@@ -68,38 +137,75 @@ const utilEnhancer = (item: any, css: any) => {
 			/>
 		);
 	} else {
-		return item.icon
+		return item.icon;
 	}
-}
+};
 
-export const BasicItemOption = (item: TItem) => {
+export const BasicItemOption = (item: TItem & { actions?: React.ReactNode; customLayout?: React.ReactNode }) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
 	return (
-		<div id={String(item?.id)} className={css({
-			display: 'flex',
-			justifyContent: 'space-between',
-			alignItems: 'center',
-			width: '100%',
-		})} >
-			<div className={css({
+		<div
+			id={String(item?.id)}
+			className={css({
 				display: 'flex',
 				alignItems: 'center',
 				overflow: 'hidden',
 				width: '100%',
-			})} >
-				{enhancer}
-				<div className={css((typeof item.label === 'string')
-					? {
-						textOverflow: 'ellipsis',
-						overflow: 'hidden',
-						whiteSpace: 'nowrap',
-						...borderRadius('var(--epods--border-radius)'),
-					} : {})} >
+				backgroundColor: item.selected ? 'var(--epods--color-bg-active)' : 'transparent',
+				borderRadius: '4px',
+			})}
+		>
+			<button
+				data-epo="list-option-button"
+				disabled={item.disabled}
+				className={css({
+					display: 'flex',
+					flexGrow: 1,
+					alignItems: 'center',
+					borderWidth: 0,
+					backgroundColor: 'transparent',
+					':focus': {
+						outlineWidth: 0,
+					},
+					paddingTop: 'var(--epods--space-inset-xs)',
+					paddingBottom: 'var(--epods--space-inset-xs)',
+					paddingLeft: 'var(--epods--space-inset-s)',
+					paddingRight: 'var(--epods--space-inset-s)',
+					cursor: item.disabled ? 'unset' : 'pointer',
+					color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+				})}
+			>
+				{enhancer && <div className={css({ flexShrink: 0 })}>{enhancer}</div>}
+				<div
+					className={css(
+						typeof item.label === 'string'
+							? {
+									textOverflow: 'ellipsis',
+									overflow: 'hidden',
+									whiteSpace: 'nowrap',
+									...borderRadius('var(--epods--border-radius)'),
+									display: 'flex',
+									alignItems: 'center',
+									flexGrow: 1,
+									textAlign: 'left',
+							  }
+							: {
+									display: 'flex',
+									alignItems: 'center',
+									textAlign: 'left',
+									flexGrow: 1,
+							  },
+					)}
+				>
 					{item.label}
 				</div>
-			</div>
+				{item.customLayout && (
+					<div className={css({ flexGrow: 1, textAlign: 'left' })}>{item.customLayout}</div>
+				)}
+			</button>
+			{item.actions && <div className={css({ flexShrink: 0 })}>{item.actions}</div>}
 		</div>
 	);
 };
@@ -123,22 +229,31 @@ export const BasicItem = (props: any) => {
 		subListItemPosition,
 		onFocus,
 		onBlur,
-		...rest } = props;
+		actions,
+		...rest
+	} = props;
 
 	const [css] = useStyletron();
-	const [ariaSelected, setAriaSelected] = useState<any>("false");
-	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
+	const [ariaSelected, setAriaSelected] = useState<any>('false');
+	const _role = disabled ? {} : { role: 'button', tabIndex: 0 };
 	return (
-		<div {..._role}
-			className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))}`}
-			onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-			onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-			aria-disabled={disabled ? "true" : "false"}
+		<div /* {..._role} */
+			className={`${className} ${css(
+				utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }),
+			)}`}
+			onFocus={(e) => {
+				setAriaSelected(true);
+				onFocus && onFocus(e);
+			}}
+			onBlur={(e) => {
+				setAriaSelected(false);
+				onBlur && onBlur(e);
+			}}
+			aria-disabled={disabled ? 'true' : 'false'}
 			data-epo={`epo-item-${meta.version}`}
 			part={`epo-item-${meta.version}`}
 			{...rest}
 		>
-
 			<BasicItemOption
 				label={label}
 				icon={icon}
@@ -148,65 +263,82 @@ export const BasicItem = (props: any) => {
 				size={size}
 				checked={checked}
 				custom={custom}
+				actions={actions}
 				//onClick={(e: any) => { onClick && onClick(e); }}
 				subItemContent={subItemContent}
-				subItemPosition={subItemPosition} />
+				subItemPosition={subItemPosition}
+			/>
 		</div>
-	)
-}
+	);
+};
 
 export const SplitItemOption = (item: TItem) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
-	const _selectedBg = item.subItemContent && item?.selected ? {
-		marginTop: 'var(--epods--space-inset-negative-xs)',
-		marginBottom: 'var(--epods--space-inset-negative-xs)',
-		marginLeft: 'var(--epods--space-inset-negative-s)',
-		//marginRight: 'var(--epods--space-inset-negative-s)',
-		paddingTop: 'var(--epods--space-inset-xs)',
-		paddingBottom: 'var(--epods--space-inset-xs)',
-		paddingLeft: 'var(--epods--space-inset-s)',
-		paddingRight: 'var(--epods--space-inset-s)',
-		...borderRadius('var(--epods--border-radius)'),
-	} : {}
-
+	const _selectedBg =
+		item.subItemContent && item?.selected
+			? {
+					marginTop: 'var(--epods--space-inset-negative-xs)',
+					marginBottom: 'var(--epods--space-inset-negative-xs)',
+					marginLeft: 'var(--epods--space-inset-negative-s)',
+					//marginRight: 'var(--epods--space-inset-negative-s)',
+					paddingTop: 'var(--epods--space-inset-xs)',
+					paddingBottom: 'var(--epods--space-inset-xs)',
+					paddingLeft: 'var(--epods--space-inset-s)',
+					paddingRight: 'var(--epods--space-inset-s)',
+					...borderRadius('var(--epods--border-radius)'),
+			  }
+			: {};
 
 	return (
-		<div id={String(item?.id)} className={css({
-			display: 'flex',
-			justifyContent: 'space-between',
-			alignItems: 'center',
-			width: '100%',
-		})} >
-			<div className={css({
+		<div
+			id={String(item?.id)}
+			className={css({
 				display: 'flex',
+				justifyContent: 'space-between',
 				alignItems: 'center',
-				overflow: 'hidden',
 				width: '100%',
-				..._selectedBg,
-			})} >
-				<div className={css({
-					..._selectedBg,
-					flexGrow: 1,
-					backgroundColor: item?.selected && !!!item?.disabled ? 'var(--epods--color-bg-active)' : 'inherit',
-					width: '100%',
+			})}
+		>
+			<div
+				className={css({
 					display: 'flex',
-					marginRight: 'var(--epods--space-inset-l)'
-				})}>
+					alignItems: 'center',
+					overflow: 'hidden',
+					width: '100%',
+					..._selectedBg,
+				})}
+			>
+				<div
+					className={css({
+						..._selectedBg,
+						flexGrow: 1,
+						backgroundColor:
+							item?.selected && !!!item?.disabled ? 'var(--epods--color-bg-active)' : 'inherit',
+						width: '100%',
+						display: 'flex',
+						marginRight: 'var(--epods--space-inset-l)',
+					})}
+				>
 					{enhancer}
-					<div className={css((typeof item.label === 'string')
-						? {
-							textOverflow: 'ellipsis',
-							overflow: 'hidden',
-							whiteSpace: 'nowrap',
-							...borderRadius('var(--epods--border-radius)'),
-						} : {})} >
+					<div
+						className={css(
+							typeof item.label === 'string'
+								? {
+										textOverflow: 'ellipsis',
+										overflow: 'hidden',
+										whiteSpace: 'nowrap',
+										...borderRadius('var(--epods--border-radius)'),
+								  }
+								: {},
+						)}
+					>
 						{item.label}
 					</div>
 				</div>
 			</div>
-		</div >
+		</div>
 	);
 };
 
@@ -229,31 +361,42 @@ export const SplitItem = (props: any) => {
 		subListItemPosition,
 		onFocus,
 		onBlur,
-		...rest } = props;
+		...rest
+	} = props;
 	const [css] = useStyletron();
-	const [ariaSelected, setAriaSelected] = useState<any>("false");
-	const _role = disabled ? {} : { role: "button", tabIndex: 0 };
+	const [ariaSelected, setAriaSelected] = useState<any>('false');
+	const _role = disabled ? {} : { role: 'button', tabIndex: 0 };
 	const [isOpen, setIsOpen] = useState<boolean>(false);
-	const _focusR = (size == "compact" || size == "mini") ? focusRingInset : focusRingNoGap
+	const _focusR = size == 'compact' || size == 'mini' ? focusRingInset : focusRingNoGap;
 	const spanRef = React.useRef<any>(null);
 	return (
-		<div className={css({ position: 'relative' })}
+		<div
+			className={css({ position: 'relative' })}
 			{...{
 				'data-epo': `epo-item-${meta.version}`,
-				part: `epo-item-${meta.version}`
-			}}>
-			<div {..._role}
-				className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))} ${css({
+				part: `epo-item-${meta.version}`,
+			}}
+		>
+			<div
+				{..._role}
+				className={`${className} ${css(
+					utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }),
+				)} ${css({
 					paddingTop: 'var(--epods--space-inset-xxs)',
 					paddingBottom: 'var(--epods--space-inset-xxs)',
-					overflow: 'hidden'
+					overflow: 'hidden',
 				})}`}
-				onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-				aria-disabled={disabled ? "true" : "false"}
+				onFocus={(e) => {
+					setAriaSelected(true);
+					onFocus && onFocus(e);
+				}}
+				onBlur={(e) => {
+					setAriaSelected(false);
+					onBlur && onBlur(e);
+				}}
+				aria-disabled={disabled ? 'true' : 'false'}
 				{...rest}
 			>
-
 				<SplitItemOption
 					label={label}
 					icon={icon}
@@ -265,18 +408,23 @@ export const SplitItem = (props: any) => {
 					custom={custom}
 					//onClick={(e: any) => { onClick && onClick(e); }}
 					subItemContent={subItemContent}
-					subItemPosition={subItemPosition} />
+					subItemPosition={subItemPosition}
+				/>
 			</div>
 
-			<div onClick={(e) => { e.stopPropagation() }}
+			<div
+				onClick={(e) => {
+					e.stopPropagation();
+				}}
 				className={css({
 					position: 'absolute',
 					top: '0',
 					right: 'calc(var(--epods--space-inset-xs) + var(--epods--space-inset-s))',
-					height: `var(--epods--list-item-${size || "default"}-height)`,
+					height: `var(--epods--list-item-${size || 'default'}-height)`,
 					display: 'flex',
 					alignItems: 'center',
-				})}>
+				})}
+			>
 				<Popover
 					isOpen={isOpen}
 					inverted
@@ -292,69 +440,92 @@ export const SplitItem = (props: any) => {
 					overrides={{
 						Body: {
 							style: {
-								marginLeft: 'var(--epods--space-inset-m)'
-							}
+								marginLeft: 'var(--epods--space-inset-m)',
+							},
 						},
 						Inner: {
 							props: {
-								onClick: (e: any) => e.stopPropagation()
-							}
-						}
-					}} >
+								onClick: (e: any) => e.stopPropagation(),
+							},
+						},
+					}}
+				>
 					<span>
-						<Button iconBefore="navigate_next" theme="minimal" size={size == "large" ? "compact" : "mini"} shape='last' isSelected={isOpen}
+						<Button
+							iconBefore="navigate_next"
+							theme="minimal"
+							size={size == 'large' ? 'compact' : 'mini'}
+							shape="last"
+							isSelected={isOpen}
 							aria-label="Open subpanel"
 							disabled={disabled}
 							className={css({
-								borderLeft: "1px solid var(--epods--color-border-light) !important",
-								paddingLeft: "var(--epods--space-inset-s) !important",
-								paddingRight: "var(--epods--space-inset-s) !important",
-								minWidth: "auto !important",
+								borderLeft: '1px solid var(--epods--color-border-light) !important',
+								paddingLeft: 'var(--epods--space-inset-s) !important',
+								paddingRight: 'var(--epods--space-inset-s) !important',
+								minWidth: 'auto !important',
 								':focus': {
-									..._focusR
-								}
-							})} />
+									..._focusR,
+								},
+							})}
+						/>
 					</span>
 				</Popover>
 				<span ref={spanRef}></span>
 			</div>
-		</div >
-	)
-}
+		</div>
+	);
+};
 
 export const SubListItemOption = (item: TItem) => {
 	const [css] = useStyletron();
 	const enhancer = utilEnhancer(item, css);
 
 	return (
-		<div id={String(item?.id)} className={css({
-			display: 'flex',
-			justifyContent: 'space-between',
-			alignItems: 'center',
-			width: '100%',
-		})} >
-			<div className={css({
+		<div
+			id={String(item?.id)}
+			className={css({
 				display: 'flex',
+				justifyContent: 'space-between',
 				alignItems: 'center',
-				overflow: 'hidden',
 				width: '100%',
-			})} >
+			})}
+		>
+			<div
+				className={css({
+					display: 'flex',
+					alignItems: 'center',
+					overflow: 'hidden',
+					width: '100%',
+				})}
+			>
 				{enhancer}
 
-				<div className={css((typeof item.label === 'string')
-					? {
-						textOverflow: 'ellipsis',
-						overflow: 'hidden',
-						whiteSpace: 'nowrap',
-						...borderRadius('var(--epods--border-radius)'),
-					} : {})}
+				<div
+					className={css(
+						typeof item.label === 'string'
+							? {
+									textOverflow: 'ellipsis',
+									overflow: 'hidden',
+									whiteSpace: 'nowrap',
+									...borderRadius('var(--epods--border-radius)'),
+							  }
+							: {},
+					)}
 				>
 					{item.label}
 				</div>
 			</div>
-			<MIcon icon="navigate_next" size="small" title="navigate_next"
-				className={css({ marginLeft: "var(--epods--space-inset-s)", marginRight: "var(--epods--space-inset-s)" })} />
-		</div >
+			<MIcon
+				icon="navigate_next"
+				size="small"
+				title="navigate_next"
+				className={css({
+					marginLeft: 'var(--epods--space-inset-s)',
+					marginRight: 'var(--epods--space-inset-s)',
+				})}
+			/>
+		</div>
 	);
 };
 
@@ -377,26 +548,43 @@ export const SubListItem = (props: any) => {
 		subListItemPosition,
 		onFocus,
 		onBlur,
-		...rest } = props;
+		...rest
+	} = props;
 	const [css] = useStyletron();
-	const [ariaSelected, setAriaSelected] = useState<any>("false");
+	const [ariaSelected, setAriaSelected] = useState<any>('false');
 	const [_visited, setVisited] = useState<any>(false);
-	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
+	const _role = disabled ? {} : { role: 'button', tabIndex: 0 };
 	const spanRef = React.useRef<any>(null);
 	return (
 		<>
-			{disabled
-				?
-				<div {..._role}
-					className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size }))}`}
-					onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-					onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-					aria-disabled={disabled ? "true" : "false"}
+			{disabled ? (
+				<div
+					{..._role}
+					className={`${className} ${css(
+						utilClassName({
+							className,
+							props,
+							disabled,
+							isHighlighted: _visited,
+							subItemContent,
+							selected,
+							theme,
+							size,
+						}),
+					)}`}
+					onFocus={(e) => {
+						setAriaSelected(true);
+						onFocus && onFocus(e);
+					}}
+					onBlur={(e) => {
+						setAriaSelected(false);
+						onBlur && onBlur(e);
+					}}
+					aria-disabled={disabled ? 'true' : 'false'}
 					data-epo={`epo-item-${meta.version}`}
 					part={`epo-item-${meta.version}`}
 					{...rest}
 				>
-
 					<SubListItemOption
 						label={label}
 						icon={icon}
@@ -407,9 +595,10 @@ export const SubListItem = (props: any) => {
 						checked={checked}
 						custom={custom}
 						visited={_visited}
-						subItemPosition={subItemPosition} />
+						subItemPosition={subItemPosition}
+					/>
 				</div>
-				:
+			) : (
 				<UncontrolledPopover
 					inverted
 					content={subListItemContent}
@@ -423,21 +612,39 @@ export const SubListItem = (props: any) => {
 					overrides={{
 						Inner: {
 							props: {
-								onClick: (e: any) => e.stopPropagation()
-							}
-						}
+								onClick: (e: any) => e.stopPropagation(),
+							},
+						},
 					}}
 				>
-					<div {..._role}
-						className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css }))}`}
-						onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-						onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-						aria-disabled={disabled ? "true" : "false"}
+					<div
+						{..._role}
+						className={`${className} ${css(
+							utilClassName({
+								className,
+								props,
+								disabled,
+								isHighlighted: _visited,
+								subItemContent,
+								selected,
+								theme,
+								size,
+								css,
+							}),
+						)}`}
+						onFocus={(e) => {
+							setAriaSelected(true);
+							onFocus && onFocus(e);
+						}}
+						onBlur={(e) => {
+							setAriaSelected(false);
+							onBlur && onBlur(e);
+						}}
+						aria-disabled={disabled ? 'true' : 'false'}
 						data-epo={`epo-item-${meta.version}`}
 						part={`epo-item-${meta.version}`}
 						{...rest}
 					>
-
 						<SubListItemOption
 							label={label}
 							icon={icon}
@@ -448,11 +655,33 @@ export const SubListItem = (props: any) => {
 							checked={checked}
 							custom={custom}
 							visited={_visited}
-							subItemPosition={subItemPosition} />
+							subItemPosition={subItemPosition}
+						/>
 					</div>
 				</UncontrolledPopover>
-			}
-			{/* <span ref={spanRef}></span> */}
+			)}
 		</>
-	)
-}
+	);
+};
+
+export const ButtonLists = ({ items }: any) => {
+	const [css] = useStyletron();
+
+	const _items = items.map((i) => {
+		return (
+			<li className={css({ padding: 0, margin: 0 })}>
+				<BasicItem {...i} />
+			</li>
+		);
+	});
+
+	return (
+		<FocusManager
+			direction={ArrowDirection.UpDown}
+			whitelistSelector='button[data-epo="list-option-button"]'
+			enableLooping
+		>
+			<ul className={css({ padding: 0, margin: 0 })}>{_items}</ul>
+		</FocusManager>
+	);
+};

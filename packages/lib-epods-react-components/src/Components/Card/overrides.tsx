@@ -3,7 +3,7 @@ import { MIcon } from '../Icon';
 import { useStyletron } from '../../Themes';
 import { CardGeneralStyles, cardRootStyle } from './styles';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { IDummyProps } from './types';
 
 export const overrides = (props: IDummyProps, ref: any) => {
@@ -42,7 +42,10 @@ export const overrides = (props: IDummyProps, ref: any) => {
 							color={props.color || 'var(--epods--color-text-ds-blue)'}
 							size={'medium'}
 							className={css({
-								marginRight: 'var(--epods--card-header-icon-margin)',
+								marginRight:
+									props.size === 'compact'
+										? 'var(--epods--card-header-icon-margin-compact)'
+										: 'var(--epods--card-header-icon-margin-default)',
 								alignSelf: 'center',
 							})}
 						/>

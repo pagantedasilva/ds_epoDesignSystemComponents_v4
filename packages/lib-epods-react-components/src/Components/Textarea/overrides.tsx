@@ -1,3 +1,4 @@
+import React from 'react';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import {
@@ -8,8 +9,8 @@ import {
 	TextareaInputResizable,
 	TextareaSpacing,
 } from './styles';
-import * as meta from '../../meta-data.json';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import meta from '../../meta-data.json';
+import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -74,7 +75,7 @@ export const overrides = (props: any, disabled: any) => {
 				'data-epo': `epo-textarea-${meta.version}`,
 				part: `epo-textarea-${meta.version}`,
 				key: props.key,
-				tabIndex: props.tabIndex || 0,
+				tabIndex: -1,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
@@ -82,6 +83,26 @@ export const overrides = (props: any, disabled: any) => {
 					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props, $isFocused),
 					...TextareaEpoCustoms({ $theme, $isFocused, $error, $positive, warning }, props),
+				};
+			},
+		},
+		ClearIcon: {
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
+		},
+		ClearIconContainer: {
+			style: ({ $theme }: any) => {
+				return {
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 		},

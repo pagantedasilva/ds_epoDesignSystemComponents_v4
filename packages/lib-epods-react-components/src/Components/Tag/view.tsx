@@ -6,12 +6,21 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [, theme]: [any, typeof Theme] = useStyletron();
 
-	const { hoverColor, activeColor, actionHoverColor, actionActiveColor, actionIconColor, overrides, tagSize = 'default', ...rest } = props;
+	const {
+		hoverColor,
+		activeColor,
+		actionHoverColor,
+		actionActiveColor,
+		actionIconColor,
+		overrides,
+		tagSize = 'default',
+		...rest
+	} = props;
 
 	const HTMLAttrs = getHTMLAttributes(props);
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
@@ -35,7 +44,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				overrides={
 					overrides
 						? mergeOverrides(
-							customOverrides(
+								customOverrides(
+									{
+										...props,
+										...defaultColors,
+									},
+									HTMLAttrs.dataProps,
+									HTMLAttrs.ariaProps,
+									theme,
+									tagSize,
+								) as any,
+								overrides as any,
+						  )
+						: (customOverrides(
 								{
 									...props,
 									...defaultColors,
@@ -44,19 +65,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								HTMLAttrs.ariaProps,
 								theme,
 								tagSize,
-							) as any,
-							overrides as any,
-						)
-						: (customOverrides(
-							{
-								...props,
-								...defaultColors,
-							},
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-							theme,
-							tagSize,
-						) as any)
+						  ) as any)
 				}
 				{...rest}
 			>

@@ -25,6 +25,7 @@ var myListScenarios = require('./backstopList').scenarios;
 var myNotificationScenarios = require('./backstopNotification').scenarios;
 var myPaginatorScenarios = require('./backstopPaginator').scenarios;
 var myPanelScenarios = require('./backstopPanel').scenarios;
+var myPhoneInputScenarios = require('./backstopPhoneInput').scenarios;
 var myPopoverScenarios = require('./backstopPopover').scenarios;
 var myPriorityContainerScenarios = require('./backstopPriorityContainer').scenarios;
 var myProgressBarScenarios = require('./backstopProgressBar').scenarios;
@@ -72,6 +73,7 @@ var allScenarios = [].concat(
 	myNotificationScenarios,
 	myPaginatorScenarios,
 	myPanelScenarios,
+	myPhoneInputScenarios,
 	myPopoverScenarios,
 	myPriorityContainerScenarios,
 	myProgressBarScenarios,

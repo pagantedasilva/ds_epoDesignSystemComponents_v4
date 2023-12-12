@@ -5,9 +5,10 @@ import { StandardEngine } from 'styletron-standard';
 
 export type TItem = {
 	id?: number | string;
-	label: React.ReactNode | string;
+	label?: React.ReactNode | string;
 	disabled?: boolean;
 	icon?: React.ReactNode | string | boolean;
+	colorIcon?: string;
 	checked?: boolean;
 	custom?: any; // forced to any
 	subList?: any;
@@ -26,6 +27,7 @@ export type TItem = {
 	 */
 	className?: object;
 	noEllipsis?: boolean;
+	separator?: boolean;
 };
 
 export type ItemT = TItem;

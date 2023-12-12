@@ -13,7 +13,7 @@ import {
 	InputColorStyle,
 } from '../styles';
 import { CloseIconComponent } from '../../../Utilities/utils/Theming';
-import * as meta from '../../../meta-data.json';
+import meta from '../../../meta-data.json';
 import { InputProps as BaseUIInputProps } from 'baseui/input';
 
 export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {

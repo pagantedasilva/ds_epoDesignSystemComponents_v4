@@ -1,5 +1,5 @@
 import { ISmartProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const { overrides, ...rest } = props;
@@ -19,7 +19,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
-				...rest
+				...rest,
 			},
 		},
 

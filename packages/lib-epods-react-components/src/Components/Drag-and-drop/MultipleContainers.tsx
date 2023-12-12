@@ -236,6 +236,7 @@ export function MultipleContainers({
 		},
 		[activeId, items],
 	);
+
 	const [clonedItems, setClonedItems] = useState<Items | null>(null);
 	const sensors = useSensors(
 		useSensor(MouseSensor),
@@ -280,6 +281,7 @@ export function MultipleContainers({
 			recentlyMovedToNewContainer.current = false;
 		});
 	}, [items]);
+
 	return (
 		<DndContext
 			sensors={sensors}
@@ -478,9 +480,10 @@ export function MultipleContainers({
 	);
 
 	function renderSortableItemDragOverlay(id: UniqueIdentifier) {
+		const value = children ? children.filter((proj: any) => proj?.key === id) : id;
 		return (
 			<Item
-				value={id}
+				value={value}
 				handle={handle}
 				style={getItemStyles({
 					containerId: findContainer(id) as UniqueIdentifier,
@@ -513,7 +516,7 @@ export function MultipleContainers({
 				{items[containerId].map((item, index) => (
 					<Item
 						key={item}
-						value={item}
+						value={children ? children.filter((proj: any) => proj?.key === item) : item}
 						handle={handle}
 						style={getItemStyles({
 							containerId,
@@ -640,8 +643,7 @@ function SortableItem({
 	});
 	const mounted = useMountStatus();
 	const mountedWhileDragging = isDragging && !mounted;
-
-	return id && ((id as number) > 0 || id !== '') ? (
+	return id && (id > 0 || id !== '') ? (
 		<Item
 			ref={disabled ? undefined : setNodeRef}
 			value={children || id}

@@ -5,11 +5,10 @@ import { overrides as customOverrides } from './overrides';
 import { useStyletron } from '../../Themes';
 import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { ToolbarButton } from './view';
 
-export const StatefulView = (props: IDummyProps &
-	Omit<Omit<StatefulButtonGroupProps, 'kind'>, 'children'>) => {
+export const StatefulView = (props: IDummyProps & Omit<Omit<StatefulButtonGroupProps, 'kind'>, 'children'>) => {
 	const { children, overrides, disableKeyboardSupport, initialState, ...rest } = props;
 	const [css] = useStyletron();
 	let shape;
@@ -19,7 +18,11 @@ export const StatefulView = (props: IDummyProps &
 		<StatefulButtonGroup
 			{...rest}
 			initialState={initialState}
-			overrides={overrides ? mergeOverrides(customOverrides(props) as any, overrides as any) : customOverrides(props) as any}
+			overrides={
+				overrides
+					? mergeOverrides(customOverrides(props) as any, overrides as any)
+					: (customOverrides(props) as any)
+			}
 		>
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
@@ -44,7 +47,7 @@ export const StatefulView = (props: IDummyProps &
 						theme={props.theme}
 						size={props.size}
 						tabIndex="0" // TODO - ask Joao
-						buttongroupShape={shape}
+						buttonGroupShape={shape}
 						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
 						disableKeyboardSupport={disableKeyboardSupport}
 					/>

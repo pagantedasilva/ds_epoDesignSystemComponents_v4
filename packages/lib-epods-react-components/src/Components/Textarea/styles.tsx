@@ -4,10 +4,10 @@ import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utiliti
 import { IDummyProps } from './types';
 import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
-export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
-		...borderColor($theme.colors.inputBorder),
+		...borderColor(props.phantom ? 'transparent' : $theme.colors.inputBorder),
 		...marginSize('0', '0', '0', '0'),
 		width: '100%',
 		/**
@@ -50,7 +50,7 @@ export const TextareaEpoCustoms = (
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme, !!props.phantom) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 	const warningCtrl = warning ? TextareaContainerWarning($theme, warning) : {};
@@ -130,11 +130,13 @@ const TextareaContainerWarning = ($theme: any, warning: boolean) => {
 	};
 };
 
-const TextareaReadonlyStyles = ($theme: typeof Theme) => {
+const TextareaReadonlyStyles = ($theme: typeof Theme, phantom: boolean) => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-input-readonly)',
+		...borderColor(phantom ? 'transparent' : $theme.colors.inputBorderReadonly),
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-input-readonly)',
+			...borderColor($theme.colors.inputBorder),
 		},
 	};
 };

@@ -21,7 +21,7 @@ const Avatar = ({
 	const [css] = useStyletron();
 
 	return (
-		<div {...restAvatarProps} className={`${className} ${css(avatarStyles(size, !outlined) as StyleObject)}`}>
+		<div {...restAvatarProps} className={`${className} ${css(avatarStyles(size, !outlined) as StyleObject)}`} data-testid='epo-role-code'>
 			{code?.toUpperCase()}
 		</div>
 	);
@@ -159,6 +159,7 @@ const Name = ({
 					mouseTooltipDelay={500}
 				>
 					<p
+						data-testid='epo-role-name'
 						{...restNameProps}
 						className={`${className} ${css(
 							nameStyles(
@@ -176,6 +177,7 @@ const Name = ({
 				</LayerTooltip>
 			) : (
 				<p
+					data-testid='epo-role-name'
 					{...restNameProps}
 					className={`${className} ${css(
 						nameStyles(
@@ -226,7 +228,7 @@ export const View = (
 	const tooltipContent = tooltipText ? tooltipText : `${code}: ${name}`;
 
 	return (
-		<div className={`${className} ${css(rootStyles as StyleObject)}`} ref={ref}>
+		<div className={`${className} ${css(rootStyles as StyleObject)}`} ref={ref} data-testid='epo-roleindicator'>
 			{truncateOnResize && (
 				<Container
 					skipOnMount={true}

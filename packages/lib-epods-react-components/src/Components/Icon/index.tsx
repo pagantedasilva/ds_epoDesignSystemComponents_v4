@@ -58,6 +58,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 					MaxWidth: sizeDefinition,
 					MaxHeight: sizeDefinition,
 					boxSizing: 'content-box',
+					display: 'block'
 				},
 				...style,
 			})}`}
@@ -89,7 +90,7 @@ class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError:
 	}
 }
 
-export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
+/* export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components/lib/Icons/', ...rest }: any) => {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
 	const pascalCase = (s: string) => {
@@ -115,4 +116,4 @@ export const DIcon = ({ icon, size = '18px', path = '@epo/epods-react-components
 			</Suspense>
 		</ErrorBoundary>
 	);
-};
+}; */

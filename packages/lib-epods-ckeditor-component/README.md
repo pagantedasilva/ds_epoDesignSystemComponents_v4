@@ -1,6 +1,6 @@
 # CKEditor component
 
-Since CKEditor does not support the use of the component with WebComponents, there was a need for a custom solution. This component is the workaround used to the limitations of the CKEditor with WebComponents and MFEs.
+Since CKEditor does not support the use of the component with WebComponents, a custom solution was needed. This component is the workaround for the limitations of the CKEditor with WebComponents and MFEs.
 
 ## DS CKEditor component structure
 
@@ -68,6 +68,8 @@ import { Editor } from '@epo/epods-ckeditor-component';
    <Editor
     data="Initial editor text"
     isDarkTheme={isDarkTheme}
+    error={error}
+    maxHeight="200px"
     editorConfiguration={{
      toolbar: [
       'undo',
@@ -86,7 +88,7 @@ import { Editor } from '@epo/epods-ckeditor-component';
   ...
 ```
 
-## API
+## API Documentation
 
 ### Properties
 
@@ -98,6 +100,9 @@ import { Editor } from '@epo/epods-ckeditor-component';
 | data  | string  | Initial content inside the text editor  | ""  |
 |disabled   | boolean  | Sets editor to “readOnly” mode | false  |
 |isDarkTheme   | boolean  | Sets editor to light/dark theme   | false  |
+| minHeight   | string  | Min height the editor can occupy in px   | "225px"  |
+| maxHeight   | string  | Max height the editor can occupy in px   | "225px"  |
+| error   | boolean  | Renders component in error state   | false  |
 
 #### Events
 
@@ -108,3 +113,7 @@ import { Editor } from '@epo/epods-ckeditor-component';
 | onFocus | - | Executed when the focus event of the editor is triggered | null |
 | onBlur  | - | Executed when the blur event of the editor is triggered | null |
 | onError | - | Executed when the editor throws an error | null |
+
+### Accessibility  
+
+We have kept the original CKEditor keyboard shortcuts. You can find all the information about keyboard support on the [official CKEditor page](https://ckeditor.com/docs/ckeditor5/latest/features/keyboard-support.html).

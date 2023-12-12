@@ -17,15 +17,15 @@ export default {
 		warning: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		positive: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		placeholder: { table: { disable: true } },
-		clearable: { table: { disable: true } },
+		clearable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		disabled: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		readOnly: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
+		phantom: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		resizable: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
-
+			defaultValue: 'default',
 		},
 		autoFocus: { table: { disable: true } },
 		pattern: { table: { disable: true } },

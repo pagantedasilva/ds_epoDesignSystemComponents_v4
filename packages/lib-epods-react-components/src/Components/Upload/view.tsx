@@ -5,13 +5,17 @@ import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const EmptyTemplate = ({ dragDropLabel, auto }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<MIcon icon={auto ? 'file_upload' : 'add'} color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
+			<MIcon
+				icon={auto ? 'file_upload' : 'add'}
+				color="var(--epods--color-text-secondary)"
+				size="var(--epods--icon-small)"
+			/>
 			<span className={useCss({ textOverflow: 'ellipsis' })}>{dragDropLabel}</span>
 		</div>
 	);
@@ -41,8 +45,10 @@ export const View = (props: IDummyProps) => {
 
 		return props.mode === 'basic'
 			? languageProvider.en.chooseLabel
-			: props.auto ? languageProvider.en.chooseManyLabelAuto : languageProvider.en.chooseManyLabel
-	}
+			: props.auto
+			  ? languageProvider.en.chooseManyLabelAuto
+			  : languageProvider.en.chooseManyLabel;
+	};
 
 	return (
 		<div
@@ -58,7 +64,16 @@ export const View = (props: IDummyProps) => {
 				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
 				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
 				emptyTemplate={() => (
-					<EmptyTemplate dragDropLabel={props.dragDropLabel || props.auto ? languageProvider.en.dragdropAreaAuto : languageProvider.en.dragdropArea} auto={props.auto} />
+					<EmptyTemplate
+						dragDropLabel={
+							props.dragDropLabel
+								? props.dragDropLabel
+								: props.auto
+								  ? languageProvider.en.dragdropAreaAuto
+								  : languageProvider.en.dragdropArea
+						}
+						auto={props.auto}
+					/>
 				)}
 				//multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}

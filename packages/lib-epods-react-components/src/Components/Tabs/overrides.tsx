@@ -1,7 +1,14 @@
 import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { tabHighlightStyles, tabBorderStyles, tabRootStyles, isPresetTabsSize, tabsSizes, tabListStyles } from './styles';
-import * as meta from '../../meta-data.json';
+import {
+	tabHighlightStyles,
+	tabBorderStyles,
+	tabRootStyles,
+	isPresetTabsSize,
+	tabsSizes,
+	tabListStyles,
+} from './styles';
+import meta from '../../meta-data.json';
 import { TItem, TSize } from './types';
 
 export const overrides = (props: any, orientation: any) => {
@@ -71,7 +78,10 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) =
 				return {
 					...selectedSize,
 					flexShrink: '0',
-					backgroundColor: $isActive && headerColor ? 'var(--epods--color-bg) !important' : 'var(--epods--color-bg-transparent)',
+					backgroundColor:
+						$isActive && headerColor
+							? 'var(--epods--color-bg) !important'
+							: 'var(--epods--color-bg-transparent)',
 					color: 'var(--epods--color-text-tab)',
 					fontFamily: 'var(--epods--font-base-semibold)',
 					paddingTop: 'var(--epods--tab-padding-y)',

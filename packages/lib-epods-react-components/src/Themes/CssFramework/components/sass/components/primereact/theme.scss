@@ -2354,7 +2354,7 @@
 			position: relative;
 			display: flex;
 			flex-direction: column;
-			align-items: center;
+			align-items: left;
 			justify-content: center;
 			background: var(--epods--color-bg);
 			border: 1px dashed var(--epods--color-border);
@@ -2430,8 +2430,7 @@
 					border: none;
 					margin-left: auto;
 					line-height: var(--epods--line-height-p);
-					padding: 0;
-					margin-top: 4px;
+					padding: 0;	
 				}
 
 				.p-message-close:hover {
@@ -2577,6 +2576,8 @@
 					outline: 2px solid transparent !important;
 				}
 			}
+
+			
 
 			&:focus {
 				box-shadow: 0 0 0 2px var(--epods--color-bg), 0 0 0 4px var(--epods--color-bg-primary) !important;
@@ -2753,6 +2754,12 @@
 			.pi-delete-button {
 				i {
 					padding-right: var(--epods--space-inset-xs2);
+				}
+			}
+			
+			.pi-upload-button {
+				.icon-add:before{
+					content: "\ea18";
 				}
 			}
 

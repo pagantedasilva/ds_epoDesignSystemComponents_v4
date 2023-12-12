@@ -2,7 +2,7 @@ import React from 'react';
 
 import { TreeTable } from 'primereact/treetable';
 import { ISmartProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = (props: ISmartProps) => {
 	const {
