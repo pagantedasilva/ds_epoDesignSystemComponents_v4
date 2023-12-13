@@ -54,7 +54,15 @@ const TabsNext = props => {
 	const intervalObj = useRef<any>(null);
 	const prevItems = useRef(props.items);
 
-	const [state, setState] = useState({
+	const [state, setState] = useState<{
+		leftNav: number;
+		rightNav: number;
+		scrollLeft: number;
+		tabAlignRightMenuIndex: number | null;
+		clientWidth: number;
+		isReordering: boolean;
+		showOptions: boolean;
+	}>({
 		leftNav: NAVIGATION_HIDDEN,
 		rightNav: NAVIGATION_HIDDEN,
 		scrollLeft: 0,
@@ -121,7 +129,7 @@ const TabsNext = props => {
 		const ulRefCurrent = ulRef.current;
 		const scrollContainerRefCurrent = scrollContainerRef.current;
 		if (ulRefCurrent && scrollContainerRefCurrent) {
-			const tabElement = ulRefCurrent.querySelector(`li:nth-of-type(${tabIndex})`);
+			const tabElement = ulRefCurrent.querySelector(`li:nth-of-type(${tabIndex})`) as HTMLElement;
 			if (tabElement) {
 				const containerLeft = scrollContainerRefCurrent.scrollLeft;
 				const containerRight = containerLeft + scrollContainerRefCurrent.clientWidth;
@@ -207,7 +215,9 @@ const TabsNext = props => {
 			return;
 		}
 
-		rootRef.current.querySelector('#sessionsWrap').style.minWidth = '0px';
+		const tabsWrapElement = rootRef.current.querySelector('#sessionsWrap') as HTMLElement;
+
+		tabsWrapElement.style.minWidth = '0px';
 
 		const ulRefCurrent = ulRef.current;
 		const scrollContainerRefCurrent = scrollContainerRef.current;
@@ -242,7 +252,7 @@ const TabsNext = props => {
 		}
 		const clientWidth = clamp(ulWidth, 0, scrollContainerWidth);
 		if (leftNav === NAVIGATION_HIDDEN) {
-			rootRef.current.querySelector('#sessionsWrap').style.minWidth = `${clientWidth}px`;
+			tabsWrapElement.style.minWidth = `${clientWidth}px`;
 		}
 		setState({
 			...state,
@@ -320,10 +330,10 @@ const TabsNext = props => {
 						aria-label={title}
 						// TODO: Fix buttons
 						onKeyDown={e => {
-							(e.key === 'Enter' || e.code === 'Space') && startHandler(e);
+							(e.key === 'Enter' || e.code === 'Space') && startHandler();
 						}}
 						onKeyUp={e => {
-							(e.key === 'Enter' || e.code === 'Space') && stopHandler(e);
+							(e.key === 'Enter' || e.code === 'Space') && stopHandler();
 						}}
 						onMouseDown={startHandler}
 						onMouseUp={stopHandler}
