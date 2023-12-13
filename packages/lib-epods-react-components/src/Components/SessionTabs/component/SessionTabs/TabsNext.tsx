@@ -8,24 +8,21 @@ import { NewTab } from './NewTab/NewTab';
 import * as meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
-const NAVIGATION_INACTIVE = 0;
+const NAVIGATION_DISABLED = 0;
 const NAVIGATION_HIDDEN = -1;
-const MAX_SESSION_WRAP_WIDTH = 800;
 const SCROLL_INCREMENT = 100;
 
-const TabsNextNEW = props => {
+const TabsNext = props => {
 	const {
 		items,
 		activeItemId,
 		activateTab,
-		listRef,
 		onTabRenamed,
 		dropdownOptions,
 		contextMenuOptions,
 		onDropdownAction,
 		allowEdit,
 		allowDnd,
-		popoverRef,
 		phantom,
 		size,
 		contextMenuOnlyOnActive,
@@ -57,7 +54,6 @@ const TabsNextNEW = props => {
 	const intervalObj = useRef<any>(null);
 	const prevItems = useRef(props.items);
 
-	// Constructor
 	const [state, setState] = useState({
 		leftNav: NAVIGATION_HIDDEN,
 		rightNav: NAVIGATION_HIDDEN,
@@ -99,8 +95,26 @@ const TabsNextNEW = props => {
 
 		prevItems.current = props.items;
 	}, [items]);
-	const onNavigationStop = () => {
-		clearInterval(intervalObj.current);
+
+	// Handles when enable or disable navButtons when dragging and dropping
+	useEffect(() => {
+		updateNavButtonsStatus();
+	}, [swapSession, items]);
+
+	const updateNavButtonsStatus = () => {
+		if (scrollContainerRef.current && ulRef.current) {
+			setState({
+				...state,
+				leftNav: scrollContainerRef.current.scrollLeft > 0 ? NAVIGATION_ACTIVE : NAVIGATION_DISABLED,
+				rightNav:
+					scrollContainerRef.current.clientWidth + scrollContainerRef.current.scrollLeft >=
+					ulRef?.current?.clientWidth
+						? NAVIGATION_DISABLED
+						: NAVIGATION_ACTIVE,
+				scrollLeft: scrollContainerRef.current.scrollLeft,
+				clientWidth: scrollContainerRef?.current?.clientWidth ?? 0,
+			});
+		}
 	};
 
 	const makeTabVisible = tabIndex => {
@@ -119,7 +133,7 @@ const TabsNextNEW = props => {
 					const offset = tabRight - scrollContainerRefCurrent.clientWidth;
 					const rightNav =
 						scrollContainerRefCurrent.clientWidth + offset >= ulRefCurrent.clientWidth
-							? NAVIGATION_INACTIVE
+							? NAVIGATION_DISABLED
 							: NAVIGATION_ACTIVE;
 					scrollContainerRefCurrent.scrollLeft = offset;
 					setState({
@@ -133,7 +147,7 @@ const TabsNextNEW = props => {
 				// Check if the tab is outside the visible area on the left side
 				else if (tabLeft < containerLeft) {
 					const offset = tabLeft;
-					const leftNav = offset <= 0 ? NAVIGATION_INACTIVE : NAVIGATION_ACTIVE;
+					const leftNav = offset <= 0 ? NAVIGATION_DISABLED : NAVIGATION_ACTIVE;
 					scrollContainerRefCurrent.scrollLeft = offset;
 					setState({
 						...state,
@@ -150,32 +164,24 @@ const TabsNextNEW = props => {
 		typeof remeasure === 'function' && remeasure(false);
 	};
 
-	const onNavigationStart = e => {
-		const button = e.currentTarget;
-		const direction = button.getAttribute('data-dir');
-		const ulRefCurrent = ulRef.current;
-		const scrollContainerRefCurrent = scrollContainerRef.current;
-		if (ulRefCurrent && scrollContainerRefCurrent) {
-			intervalObj.current = setInterval(() => {
-				let scrollLeft = state.scrollLeft + (direction === 'right' ? SCROLL_INCREMENT : -SCROLL_INCREMENT);
-				if (scrollLeft + scrollContainerRefCurrent.clientWidth > ulRefCurrent.clientWidth) {
-					scrollLeft = ulRefCurrent.clientWidth - scrollContainerRefCurrent.clientWidth;
+	// Handles when a navButton is pressed
+	const onNavigationStart = direction => {
+		intervalObj.current = setInterval(() => {
+			if (scrollContainerRef.current && ulRef.current) {
+				if (direction === 'left') {
+					scrollContainerRef.current.scrollLeft -= SCROLL_INCREMENT;
+				} else {
+					scrollContainerRef.current.scrollLeft += SCROLL_INCREMENT;
 				}
-				if (scrollLeft < 0) scrollLeft = 0;
-				scrollContainerRefCurrent.scrollLeft = scrollLeft;
-				setState({
-					...state,
-					leftNav: scrollLeft > 0 ? NAVIGATION_ACTIVE : NAVIGATION_INACTIVE,
-					rightNav:
-						scrollContainerRefCurrent.clientWidth + scrollLeft >= ulRefCurrent.clientWidth
-							? NAVIGATION_INACTIVE
-							: NAVIGATION_ACTIVE,
-					scrollLeft: scrollLeft,
-					clientWidth: scrollContainerRef?.current?.clientWidth ?? 0,
-				});
-				setTimeout(changeTabAlignRightMenuIndex, 0);
-			}, 50);
-		}
+
+				updateNavButtonsStatus();
+			}
+		}, 50);
+	};
+
+	// Handles when a navButton is released
+	const onNavigationStop = () => {
+		clearInterval(intervalObj.current);
 	};
 
 	const clamp = (number, boundOne, boundTwo) => {
@@ -217,7 +223,7 @@ const TabsNextNEW = props => {
 		} else if (newSession) {
 			scrollLeft = ulWidth - scrollContainerWidth;
 			if (scrollLeft < 0) scrollLeft = 0;
-			rightNav = NAVIGATION_INACTIVE;
+			rightNav = NAVIGATION_DISABLED;
 			leftNav = NAVIGATION_ACTIVE;
 			scrollContainerRefCurrent.scrollLeft = scrollLeft;
 		} else {
@@ -229,8 +235,8 @@ const TabsNextNEW = props => {
 			if (scrollLeft < 0) scrollLeft = 0;
 			scrollLeft = Math.ceil(scrollLeft);
 
-			leftNav = scrollLeft > 0 ? NAVIGATION_ACTIVE : NAVIGATION_INACTIVE;
-			rightNav = scrollContainerWidth + scrollLeft >= ulWidth ? NAVIGATION_INACTIVE : NAVIGATION_ACTIVE;
+			leftNav = scrollLeft > 0 ? NAVIGATION_ACTIVE : NAVIGATION_DISABLED;
+			rightNav = scrollContainerWidth + scrollLeft >= ulWidth ? NAVIGATION_DISABLED : NAVIGATION_ACTIVE;
 
 			scrollContainerRefCurrent.scrollLeft = scrollLeft;
 		}
@@ -249,10 +255,6 @@ const TabsNextNEW = props => {
 	};
 
 	const changeTabAlignRightMenuIndex = () => {
-		const wrapRefCurrent = wrapRef.current;
-		const ulRefCurrent = ulRef.current;
-		const newRefCurrent = newRef.current;
-		const navRefCurrent = navRef.current;
 		if (wrapRef.current && ulRef.current && navRef.current && newRef.current) {
 			const wrapRect = wrapRef.current.getBoundingClientRect();
 			const navNodeWidth = navRef.current.getBoundingClientRect().width;
@@ -279,14 +281,6 @@ const TabsNextNEW = props => {
 		skipOnMount: false,
 	});
 
-	const sessionsLeftNav = () => {
-		return sessionsNav('left');
-	};
-
-	const sessionsRightNav = () => {
-		return sessionsNav('right');
-	};
-
 	const sessionsNav = direction => {
 		const type = `${direction}Nav`;
 		const arrowType = direction === 'left' ? 'backward' : 'forward';
@@ -294,12 +288,10 @@ const TabsNextNEW = props => {
 		if (state[type] < NAVIGATION_ACTIVE) {
 			onNavigationStop();
 		}
-		const startHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStart;
-		const stopHandler = state[type] === NAVIGATION_INACTIVE ? null : onNavigationStop;
-		let retval: any = null;
+		const startHandler = () => onNavigationStart(direction);
+		const stopHandler = onNavigationStop;
 		if (state[type] !== NAVIGATION_HIDDEN) {
-			const disabledCls = state[type] === NAVIGATION_INACTIVE ? ' ' + 'disabled' : '';
-			retval = (
+			return (
 				<div
 					className={css({
 						flex: '0 0 auto',
@@ -310,21 +302,9 @@ const TabsNextNEW = props => {
 					ref={navRef}
 				>
 					<TButton
+						disabled={state[type] === NAVIGATION_DISABLED}
 						theme="tertiary-phantom"
 						iconBefore={`keyboard_arrow_${direction}`}
-						className={css({
-							color: state[type] === NAVIGATION_INACTIVE ? '#bbb' : undefined,
-							textShadow: state[type] === NAVIGATION_INACTIVE ? '1px 1px 0 #fff' : undefined,
-							padding: '0 !important',
-							':hover':
-								state[type] === NAVIGATION_INACTIVE
-									? {
-											backgroundImage: 'inherit',
-											color: '#ccc',
-											cursor: 'default',
-									  }
-									: {},
-						})}
 						overrides={{
 							BaseButton: {
 								style: {
@@ -352,7 +332,7 @@ const TabsNextNEW = props => {
 				</div>
 			);
 		}
-		return retval;
+		return null;
 	};
 
 	useEffect(() => {
@@ -387,7 +367,7 @@ const TabsNextNEW = props => {
 					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
 					{/* Left navigation button */
-					sessionsLeftNav()}
+					sessionsNav('left')}
 
 					<div
 						id="sessionsWrap"
@@ -435,7 +415,7 @@ const TabsNextNEW = props => {
 					</div>
 
 					{/* Right navigation button */
-					sessionsRightNav()}
+					sessionsNav('right')}
 				</div>
 
 				{(allowCreate || customCreate) && (
@@ -464,4 +444,4 @@ const TabsNextNEW = props => {
 	);
 };
 
-export default TabsNextNEW;
+export default TabsNext;
