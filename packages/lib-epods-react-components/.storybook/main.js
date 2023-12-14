@@ -130,7 +130,7 @@ module.exports = {
 		},
 	],
 
-	webpackFinal: async (config, { configType }) => {
+	webpackFinal: async (config) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
 		// You can change the configuration based on that.
 		// 'PRODUCTION' is used when building the static version of storybook.
@@ -138,6 +138,7 @@ module.exports = {
 		config.optimization = {
 			minimize: false,
 			minimizer: [],
+			moduleIds: 'named',
 		};
 		// Make whatever fine-grained changes you need
 		config.module.rules.push({
