@@ -2,7 +2,7 @@ import React from 'react';
 
 import { ApplicationNumber } from '../index';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { IDummyProps } from '../types';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -20,14 +20,14 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ phase, number, language, dossierNumber, procedureType, publicationNumber}: IDummyProps) => (
+export const PlaygroundLite = ({ phase, number, language, dossierNumber, procedureType, publicationNumber }: IDummyProps) => (
 	<div className="p-m">
-		<ApplicationNumber 
-			procedureType={procedureType} 
-			number={number} 
-			phase={phase} 
-			language={language} 
-			dossierNumber={dossierNumber} 
+		<ApplicationNumber
+			procedureType={procedureType}
+			number={number}
+			phase={phase}
+			language={language}
+			dossierNumber={dossierNumber}
 			publicationNumber={publicationNumber} />
 	</div>
 );

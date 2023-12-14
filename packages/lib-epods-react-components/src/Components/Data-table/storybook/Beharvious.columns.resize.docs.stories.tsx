@@ -11,7 +11,7 @@ import { dataCars, data, leads, sales, scrollData } from '../exampleData';
 import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
+import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs';
 import { Container } from '../../../Lib/Container';
 import { TParagraph } from '../../Typography';
 

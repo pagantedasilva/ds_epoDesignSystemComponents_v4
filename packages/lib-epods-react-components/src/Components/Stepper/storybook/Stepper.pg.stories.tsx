@@ -3,7 +3,7 @@ import { Stepper } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ISmartProps } from '../types';
 
 export default {

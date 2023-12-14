@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Paragraph } from '../../Typography';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';

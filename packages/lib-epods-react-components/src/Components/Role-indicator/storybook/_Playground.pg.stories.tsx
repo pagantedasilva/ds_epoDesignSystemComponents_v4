@@ -2,7 +2,7 @@ import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { RoleIndicator, RoleIndicatorProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
@@ -53,8 +53,8 @@ export const PlaygroundLite = ({ name, ...args }: any) => {
 					//setResizeSignal(data)
 				}}
 				className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
-					
-				<RoleIndicator {...args} name={name}  className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+
+				<RoleIndicator {...args} name={name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
 				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
 				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
 			</Container>

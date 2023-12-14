@@ -6,7 +6,7 @@ import { useStyletron } from '../../../Themes';
 import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
 import { Tag } from '../../Tag';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

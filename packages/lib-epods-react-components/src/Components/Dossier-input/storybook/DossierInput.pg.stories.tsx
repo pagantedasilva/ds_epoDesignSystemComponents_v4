@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DossierInput, DossierInputProps } from '..';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 

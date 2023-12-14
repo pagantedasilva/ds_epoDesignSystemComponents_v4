@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DropdownButton } from './..';
 
-import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Panel, StatefulPanel } from '../../Panel';
 import { IDummyProps } from '../types';

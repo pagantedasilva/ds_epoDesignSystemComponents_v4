@@ -2,7 +2,7 @@ import React from 'react';
 import { Input } from '../../Input';
 import { Panel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
 	title: 'Information/Panel/Variants/Editable Header',

@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
 import { SortOrder } from '../types';
 import historyEvents from '../MockData/historyData.json';

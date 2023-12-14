@@ -3,7 +3,7 @@ import * as React from 'react';
 import { List } from '..';
 import { MIcon } from '../../Icon';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Button } from '../../Button';
 import { TItem } from '../types';
 
@@ -111,7 +111,7 @@ export const Icons = () => {
 	return (
 		<>
 			<Button className="mb-l">Focusable button 1</Button>
-			
+
 			<List
 				styleListContainer={{
 					width: '300px',

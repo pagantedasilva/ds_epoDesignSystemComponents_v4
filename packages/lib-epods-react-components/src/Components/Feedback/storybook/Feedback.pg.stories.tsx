@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Feedback as _Feedback, IPropTypes } from './FeedbackDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Feedback } from '..';
 
 export default {

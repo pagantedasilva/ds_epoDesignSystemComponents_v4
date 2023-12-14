@@ -8,7 +8,7 @@ import { MIcon } from '../../../Components/Icon';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
-import { Story } from '@storybook/addon-docs/blocks';
+import { Story } from '@storybook/addon-docs';
 
 export default {
 	title: 'Experimental/KeyboardShortcuts',
@@ -201,15 +201,15 @@ function StartVoiceRecognition() {
 }
 
 export const Base = ({ children = 50, ...args }: any) => {
-    const [css] = useStyletron();
+	const [css] = useStyletron();
 
-    const trStyles = {
-        textAlign: "left",
-    } as StyleObject;
+	const trStyles = {
+		textAlign: "left",
+	} as StyleObject;
 
-    const tdStyles = {
-        width: "285px",
-    } as StyleObject;
+	const tdStyles = {
+		width: "285px",
+	} as StyleObject;
 
 	return (
 		<div style={{ width: '90vw', height: '90vh' }}>
@@ -263,7 +263,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 					<tr><td colSpan={3}><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
 					<tr className={css(trStyles)}><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
 					<tr className={css(trStyles)}><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
-				
+
 				</tbody>
 			</table>
 			<AlertCurrentTime />

@@ -3,7 +3,7 @@ import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
 import { IPropTypes } from './DatepickerDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
 export default {
 	title: 'Drupal/Forms/Datepicker',

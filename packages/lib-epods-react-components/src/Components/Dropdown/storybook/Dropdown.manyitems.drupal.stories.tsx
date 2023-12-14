@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Dropdown } from '..';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 /**************************** */
 import { withStyle } from 'baseui';
 import { StyledDropdownListItem } from 'baseui/select';

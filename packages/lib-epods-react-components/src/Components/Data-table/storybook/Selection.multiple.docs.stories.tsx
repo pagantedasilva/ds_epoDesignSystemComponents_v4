@@ -11,7 +11,7 @@ import { dataCars, data, leads, sales, scrollData } from '../exampleData';
 import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, Wrapper, Story, PRIMARY_STORY, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, Wrapper, Story, PRIMARY_STORY, DocsStory, SourceContainer } from '@storybook/addon-docs';
 
 
 export default {

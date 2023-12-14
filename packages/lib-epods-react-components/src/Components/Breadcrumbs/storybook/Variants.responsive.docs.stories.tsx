@@ -5,7 +5,7 @@ import { Breadcrumbs, BreadcrumbsProps } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

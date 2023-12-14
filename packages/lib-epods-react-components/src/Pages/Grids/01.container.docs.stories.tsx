@@ -5,7 +5,7 @@ import { ButtonGroup } from '../../Components/Button-group';
 import { Grid, CardExample } from './utils';
 import { PlaceholderComponent } from '../../Utilities/utils/Storybook/Customs';
 import { Header } from '../../Components/Header-next';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toggle } from '../../Components';
 
 export default {
@@ -123,30 +123,26 @@ export const Container = () => {
 				<div className={`${container} h-100 position-relative`}>
 					{selected3.includes(0) && <Grid />}
 					<div
-						className={`row position-relative h-100 align-content-start ${
-							selected3.includes(0) && 'pt-xl'
-						} ${selected3.includes(1) ? ' bg border rounded' : ''}`}
+						className={`row position-relative h-100 align-content-start ${selected3.includes(0) && 'pt-xl'
+							} ${selected3.includes(1) ? ' bg border rounded' : ''}`}
 					>
 						{selected2 == 0 && (
 							<>
 								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
+									className={`${!selected3.includes(2) ? 'd-none' : ''
+										} col-xs-12 col-md-6 col-xl-4 mb-l`}
 								>
 									<CardExample />
 								</div>
 								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
+									className={`${!selected3.includes(2) ? 'd-none' : ''
+										} col-xs-12 col-md-6 col-xl-4 mb-l`}
 								>
 									<CardExample />
 								</div>
 								<div
-									className={`${
-										!selected3.includes(2) ? 'd-none' : ''
-									} col-xs-12 col-md-6 col-xl-4 mb-l`}
+									className={`${!selected3.includes(2) ? 'd-none' : ''
+										} col-xs-12 col-md-6 col-xl-4 mb-l`}
 								>
 									<CardExample />
 								</div>
@@ -169,42 +165,36 @@ export const Container = () => {
 									<div className='h-100 container-fluid position-relative'>
 										{selected3.includes(0) && <Grid color='bg-warning' />}
 										<div
-											className={`row position-relative h-100 align-content-start ${
-												selected3.includes(0) && 'pt-xl'
-											} ${selected3.includes(1) ? ' pb-xl bg border rounded' : ''}`}
+											className={`row position-relative h-100 align-content-start ${selected3.includes(0) && 'pt-xl'
+												} ${selected3.includes(1) ? ' pb-xl bg border rounded' : ''}`}
 										>
 											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-1 order-xl-1 col-xs-12 col-md-6 col-xl-4 mb-l`}
+												className={`${!selected3.includes(2) ? 'd-none' : ''
+													} order-1 order-xl-1 col-xs-12 col-md-6 col-xl-4 mb-l`}
 											>
 												<CardExample title='001' />
 											</div>
 											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-2 order-xl-2 col-xs-12 col-md-6 col-xl-4 mb-l`}
+												className={`${!selected3.includes(2) ? 'd-none' : ''
+													} order-2 order-xl-2 col-xs-12 col-md-6 col-xl-4 mb-l`}
 											>
 												<CardExample title='002' />
 											</div>
 											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-5 order-xl-3 col-xs-12 col-md-6 col-xl-4 mb-l`}
+												className={`${!selected3.includes(2) ? 'd-none' : ''
+													} order-5 order-xl-3 col-xs-12 col-md-6 col-xl-4 mb-l`}
 											>
 												<CardExample title='003' />
 											</div>
 											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-4 order-xl-4 col-xs-12 col-md-6 col-xl-6 mb-l`}
+												className={`${!selected3.includes(2) ? 'd-none' : ''
+													} order-4 order-xl-4 col-xs-12 col-md-6 col-xl-6 mb-l`}
 											>
 												<CardExample title='004' />
 											</div>
 											<div
-												className={`${
-													!selected3.includes(2) ? 'd-none' : ''
-												} order-3 order-xl-5 col-xs-12 col-md-6 col-xl-6 mb-l`}
+												className={`${!selected3.includes(2) ? 'd-none' : ''
+													} order-3 order-xl-5 col-xs-12 col-md-6 col-xl-6 mb-l`}
 											>
 												<CardExample title='005' />
 											</div>

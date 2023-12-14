@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Header } from '../index';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { IDummyProps } from '../types';
 import { Link } from '../../Link';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

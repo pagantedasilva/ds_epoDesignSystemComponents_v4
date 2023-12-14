@@ -2,7 +2,7 @@ import React from 'react';
 
 import { ApplicationNumber } from '../index';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { IDummyProps } from '../types';
 
 export default {

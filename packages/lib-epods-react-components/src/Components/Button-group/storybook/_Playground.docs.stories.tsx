@@ -3,7 +3,7 @@ import React from 'react';
 import { Button, TButton } from '../../Button';
 
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ButtonGroup, ButtonGroupProps } from '..';
 import { argTypes } from './config/argTypes';
 import { DropdownButton } from '../../Dropdown-button';

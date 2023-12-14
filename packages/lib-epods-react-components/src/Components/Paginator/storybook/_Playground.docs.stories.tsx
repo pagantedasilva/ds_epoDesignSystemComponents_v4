@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Paginator } from '../index';
 import { IDummyProps } from '../types';
 
-import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';

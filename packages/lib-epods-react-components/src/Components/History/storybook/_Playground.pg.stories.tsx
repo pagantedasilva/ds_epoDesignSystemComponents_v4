@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { H3, H5 } from '../../Typography';
 import { PdfDoc } from '../../../Icons/PdfDoc';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
 import { History } from '../index';
 import { SortOrder, HistoryMode, HistoryEvent } from '../types';

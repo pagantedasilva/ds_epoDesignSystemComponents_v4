@@ -3,7 +3,7 @@ import { Column } from '../../Column';
 import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Dropdown } from '../../Dropdown';
 import { Container } from '../../../Lib/Container';
 
@@ -275,7 +275,7 @@ export const ResizeDetector = () => {
 	return (
 		<div>
 			<Container definition={definition} className="card resizable border border-light p-m"
-			refreshRate={500}
+				refreshRate={500}
 				onChange={(_vars: any, _size: any) => {
 					setVars(_vars);
 					setSize(_size)

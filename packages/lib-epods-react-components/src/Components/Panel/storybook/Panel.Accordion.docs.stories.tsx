@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Panel, StatefulPanel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { ButtonGroup } from '../../Button-group';
 import { Button } from '../../Button';
 
