@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from '../../Button';
 import { PanelFooter, Panel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Link } from '../../Link';
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';

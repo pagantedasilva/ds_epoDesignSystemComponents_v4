@@ -3,7 +3,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Feedback } from '../../Feedback';
 import { FileUpload, FileUploadProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {
 	title: 'Drupal/Forms/File-upload/Playgrounds',
 	component: FileUpload,

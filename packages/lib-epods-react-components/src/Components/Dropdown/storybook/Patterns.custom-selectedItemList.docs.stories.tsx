@@ -3,7 +3,7 @@ import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
     title: 'Forms/Dropdown/Patterns/Custom Selected Item List',

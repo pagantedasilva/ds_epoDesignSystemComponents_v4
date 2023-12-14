@@ -11,7 +11,7 @@ import { dataCars, data, leads, sales, scrollData, statuses } from '../exampleDa
 import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
+import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs';
 import { Datepicker } from '../../Datepicker';
 
 export default {

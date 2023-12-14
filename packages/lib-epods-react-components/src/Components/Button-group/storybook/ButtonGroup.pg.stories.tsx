@@ -4,7 +4,7 @@ import { IPropTypes } from './ButtonGroupDoc';
 import { Button, TButton } from '../../Button';
 
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ButtonGroup } from '..';
 import { Tooltip } from '../../Tooltip';
 import { DropdownButton } from '../../Dropdown-button';

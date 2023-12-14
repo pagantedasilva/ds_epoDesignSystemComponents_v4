@@ -3,7 +3,7 @@ import { FormControl } from '../../Form-control';
 import { useStyletron } from '../../../Themes';
 import { Label } from '../../Typography';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 //import { TimePicker } from 'baseui/timepicker';
 import { TimePicker, TimePickerProps } from '..';
 let date = new Date();

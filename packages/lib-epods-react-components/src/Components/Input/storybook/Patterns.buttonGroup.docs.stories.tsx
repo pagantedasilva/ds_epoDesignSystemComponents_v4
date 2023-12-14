@@ -4,7 +4,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input, InputProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 import { argTypes } from './config/argTypes'
 import { Button } from '../../Button';
@@ -34,25 +34,25 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 				width: '250px',
 			}}
 		>
-				<Input
-					{...args}
-					ref={myRef}
-					tabIndex={0}
-					name="name"
-					id="id-input"
-					data-test="test"
-					value={value}
-					aria-label="Real label"
-					warning={warning}
-					disabled={disabled}
-					size="mini"
-					className={'rounded-0 rounded-left border-right-0 ' + css({':focus-within': {position: 'relative', zIndex: 1}})}
-					onChange={(e: any) => {
-						setValue(e.target.value);
-						console.log(myRef);
-					}}
-				/>
-				<Button iconBefore="warning" theme="tertiary" shape='last' size="mini" />
+			<Input
+				{...args}
+				ref={myRef}
+				tabIndex={0}
+				name="name"
+				id="id-input"
+				data-test="test"
+				value={value}
+				aria-label="Real label"
+				warning={warning}
+				disabled={disabled}
+				size="mini"
+				className={'rounded-0 rounded-left border-right-0 ' + css({ ':focus-within': { position: 'relative', zIndex: 1 } })}
+				onChange={(e: any) => {
+					setValue(e.target.value);
+					console.log(myRef);
+				}}
+			/>
+			<Button iconBefore="warning" theme="tertiary" shape='last' size="mini" />
 		</div>
 	);
 };

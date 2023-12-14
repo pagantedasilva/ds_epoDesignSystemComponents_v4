@@ -3,7 +3,7 @@ import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { data2 as data } from '../exampleData';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { DataTree, DataTreeProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {

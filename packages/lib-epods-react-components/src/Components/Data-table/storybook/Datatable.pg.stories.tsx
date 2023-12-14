@@ -5,7 +5,7 @@ import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
 import { data2 as data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';

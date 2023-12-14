@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Card, CardProps } from '..';
 import { Link } from '../../Link';
 import { MIcon } from '../../Icon';
@@ -62,8 +62,8 @@ export const Composition = () => {
 		>
 			<Card header="Card header">
 				<PlaceholderComponent className="mt-0 mb-0" />
-				
-				
+
+
 				<DropdownButton
 					className='my-s'
 					icon="mode_edit"
@@ -75,7 +75,7 @@ export const Composition = () => {
 					onItemSelect={(item: any) => console.log('selected item', item)}
 					items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
 				/>
-				
+
 				<CardFooter>
 					<Button theme="tertiary">Button</Button>
 					<div>

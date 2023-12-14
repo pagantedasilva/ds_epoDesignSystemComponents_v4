@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Feedback } from '..';
@@ -9,7 +9,7 @@ export default {
     title: 'Drupal/Overlays/Feedback/MaxLength',
     component: Feedback,
     parameters: {
-		epo: 'drupal-playground',
+        epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

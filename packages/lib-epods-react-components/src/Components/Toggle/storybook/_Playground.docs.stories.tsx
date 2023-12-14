@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { argTypes } from './config/argTypes';

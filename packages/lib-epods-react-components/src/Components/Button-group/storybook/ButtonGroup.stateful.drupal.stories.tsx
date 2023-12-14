@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button, TButton } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { StatefulButtonGroup } from '..';
 
 export default {

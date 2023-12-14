@@ -4,7 +4,7 @@ import { DossierInput, DossierInputProps } from '..';
 
 import { FormControl } from '../../Form-control';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
@@ -29,7 +29,7 @@ export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, error, ...a
 		setInputValue(event.target.value);
 	};
 
-	const onSubmit = function(e) {
+	const onSubmit = function (e) {
 		setDebouncedInputValue(inputValue);
 		e.preventDefault();
 	};

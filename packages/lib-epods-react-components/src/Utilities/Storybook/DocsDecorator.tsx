@@ -1,4 +1,4 @@
-import { Description, DocsContainer, Subtitle } from '@storybook/addon-docs/blocks';
+import { Description, DocsContainer, Subtitle } from '@storybook/addon-docs';
 import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
@@ -148,9 +148,8 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 
 									{/** EXAMPLES */}
 									<div
-										className={`container-fluid ${
-											state.page !== 'examples' ? 'd-none' : 'section-examples'
-										}`}
+										className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'
+											}`}
 									>
 										{/* <ButtonGroup theme="toggle">
                                                                 {examplesJson && examplesJson.map((examplesProps: any, i: number) => (

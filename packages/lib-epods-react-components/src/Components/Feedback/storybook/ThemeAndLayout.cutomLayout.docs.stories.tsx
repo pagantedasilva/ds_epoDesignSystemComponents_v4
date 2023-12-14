@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Feedback } from '..';
@@ -41,12 +41,12 @@ export const CutomLayout = () => (
             link={{ text: `Undo`, url: 'javascript:void(0)' }}
             className="w-100"
             text={<div className="w-100">
-                <PlaceholderComponent className="mt-0"/>
+                <PlaceholderComponent className="mt-0" />
                 <NotificationFooter>
                     <Link href="#">Read more</Link>
                     <Button>Go</Button>
                 </NotificationFooter>
-            </div>} 
+            </div>}
         >
         </Feedback>
     </div>

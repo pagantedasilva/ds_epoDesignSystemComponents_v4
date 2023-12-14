@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Badge, BadgeStyles } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';

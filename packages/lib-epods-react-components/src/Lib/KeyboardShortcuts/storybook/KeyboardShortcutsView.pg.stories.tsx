@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button } from '../../../Components/Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
 import ShortcutsListDrawer from '../ui/ShortcutsListDrawer';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';

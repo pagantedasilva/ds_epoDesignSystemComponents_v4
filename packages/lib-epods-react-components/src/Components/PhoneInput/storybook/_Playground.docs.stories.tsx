@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { COUNTRIES } from 'baseui/phone-input';
 import React, { useEffect } from 'react';
 import { PhoneInput, PhoneInputProps } from '..';

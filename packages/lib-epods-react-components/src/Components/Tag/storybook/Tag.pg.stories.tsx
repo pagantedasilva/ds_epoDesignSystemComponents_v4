@@ -1,6 +1,6 @@
 import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Tag, TagProps } from '..';
 export default {
 	title: 'Drupal/Information/Tag',

@@ -7,7 +7,7 @@ import { useStyletron } from '../../../Themes';
 import { Textarea } from '../../Textarea';
 import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
 	title: 'Overlays/Drawer/Patterns/Offset',

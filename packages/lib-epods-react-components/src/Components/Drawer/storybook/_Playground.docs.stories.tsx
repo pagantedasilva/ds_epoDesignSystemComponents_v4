@@ -9,7 +9,7 @@ import { ArrowForward } from '../../../Icons/ArrowForward'
 import { ArrowDownward } from '../../../Icons/ArrowDownward'
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 import { argTypes } from './config/argTypes'
 

@@ -7,7 +7,7 @@ import { Tag } from '../../Tag';
 import { Checkbox, CheckboxProps } from '../../Checkbox';
 import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
 import { ExternalPanel } from '../../External-panel';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

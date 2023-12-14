@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Link, LinkProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {
 	title: 'Drupal/Navigation/Link',
 	component: Link,

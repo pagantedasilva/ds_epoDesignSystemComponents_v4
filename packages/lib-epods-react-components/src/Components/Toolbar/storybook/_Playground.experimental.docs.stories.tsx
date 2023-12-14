@@ -1,6 +1,6 @@
 import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
@@ -60,4 +60,4 @@ export const ToolbarExample = (args: ToolbarProps) => {
     );
 };
 
-export {ToolbarMoreButton};
+export { ToolbarMoreButton };

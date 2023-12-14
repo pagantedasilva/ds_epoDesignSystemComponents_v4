@@ -1,4 +1,4 @@
-import { Source, Story } from '@storybook/addon-docs/blocks';
+import { Source, Story } from '@storybook/addon-docs';
 import React from 'react';
 import { Button } from '../../Components/Button';
 import { LayerTooltip } from '../../Components/Layer';
@@ -7,7 +7,7 @@ import { OpenInNew } from '../../Icons/OpenInNew';
 import { ThemeSwitcher } from './DocsThemeSwitcher';
 import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from './Images/logos';
 
-export function capitalizeFirstLetter (string: string) {
+export function capitalizeFirstLetter(string: string) {
 	return string.charAt(0).toUpperCase() + string.slice(1);
 }
 

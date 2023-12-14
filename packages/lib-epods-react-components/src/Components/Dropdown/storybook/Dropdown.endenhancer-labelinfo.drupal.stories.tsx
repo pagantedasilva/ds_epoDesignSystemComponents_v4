@@ -4,7 +4,7 @@ import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { MIcon } from '../../Icon';
 
 export default {

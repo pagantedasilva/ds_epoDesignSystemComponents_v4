@@ -1,5 +1,5 @@
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Stories } from '@storybook/addon-docs/blocks';
+import { Primary, Stories } from '@storybook/addon-docs';
 import React, { MouseEvent, useState } from 'react';
 import { ContextFooter, ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '..';
 import { List, BasicItem, SplitItem, SubListItem } from '../../List';

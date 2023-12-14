@@ -1,7 +1,7 @@
 import React from 'react';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { C5, C6, Caption, H1, H2, H3, H4, H5, H6, Label, Paragraph } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { withTooltip } from '../../../Utilities/hoc';
 import { TButton } from '../../Button';
 import { Tooltip } from '../../Tooltip';

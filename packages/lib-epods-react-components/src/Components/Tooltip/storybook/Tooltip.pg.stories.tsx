@@ -3,7 +3,7 @@ import { Tooltip } from '../';
 import { Button } from '../../Button';
 import { TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Link } from '../../Link';
 import { Paragraph } from '../../Typography';
 export default {

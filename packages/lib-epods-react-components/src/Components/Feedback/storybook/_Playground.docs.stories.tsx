@@ -4,7 +4,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Feedback, FeedbackProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 import { argTypes } from './config/argTypes'
 

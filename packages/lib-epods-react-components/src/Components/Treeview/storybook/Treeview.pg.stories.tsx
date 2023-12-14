@@ -7,7 +7,7 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {
 	title: 'Drupal/Navigation/Treeview',
 	component: TreeView,

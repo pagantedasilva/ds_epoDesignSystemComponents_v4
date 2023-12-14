@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { SplitButton } from '..';
 
@@ -77,7 +77,7 @@ export const DisableAction = ({
 	items = _items,
 }) => {
 	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton actionButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
+		<SplitButton actionButtonProps={{ disabled: true }} theme="tertiary" label={label} items={items} />
 	</div>;
 };
 
@@ -86,7 +86,7 @@ export const DisableOptions = ({
 	items = _items,
 }) => {
 	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton optionsButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
+		<SplitButton optionsButtonProps={{ disabled: true }} theme="tertiary" label={label} items={items} />
 	</div>;
 };
 

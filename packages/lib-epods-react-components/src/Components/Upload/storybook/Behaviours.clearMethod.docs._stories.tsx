@@ -3,7 +3,7 @@ import { FileUpload } from './UploadDoc';
 import { Feedback } from '../../Feedback';
 import { FileUpload as _FileUpload } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Story } from '@storybook/addon-docs/blocks';
+import { Primary, Story } from '@storybook/addon-docs';
 import { Button } from '../../Button';
 
 export default {

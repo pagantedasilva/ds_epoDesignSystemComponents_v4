@@ -2,7 +2,7 @@ import React from 'react';
 import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../';
 import { Button } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Overlays/StatefulPopover',
