@@ -9,7 +9,11 @@ export const PlaceholderComponent = ({ className, number, children, info }: any)
             className={`w-100 w100 my-m p-m border rounded border-dashed ${className} ${css({
                 borderColor: info ? 'var(--epods--color-signal-info-border) !important' :'var(--epods--color-border) !important',
                 backgroundColor: info ? 'var(--epods--color-signal-info-bg) !important' : 'var(--epods--color-bg-canvas) !important',
-                color: info ? 'var(--epods--color-signal-info-text) !important' :'var(--epods--color-text-primary)'
+                color: info ? 'var(--epods--color-signal-info-text) !important' :'var(--epods--color-text-primary)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                maxHeight: '100%'
             })}`}
         >
             <span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>

@@ -15,6 +15,7 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'EPO/HeaderNext',
@@ -99,16 +100,45 @@ export default {
 		onClickGlobalNavigation: { table: { disable: true } },
 		onClickAvatar: { table: { disable: true } },
 		backgroundColor: { table: { category: 'Theme and layout', disable: true }, control: { type: 'color' } },
-		size: { table: { disable: true } },
+		reposiveWidth: { table: { disable: false }, control: { type: 'number' } },
+		size: {
+			description: 'Defines the size variant of the component',
+			defaultValue: undefined,
+			name: (
+				<>
+					<h5 className="m-0 mb-xs">size</h5>
+					{/* <div>
+					<span className="table-tag">v3.0</span>
+				</div> */}
+				</>
+			),
+			table: {
+				category: 'Theme',
+				disable: false,
+				type: {
+					summary: 'String',
+				},
+				defaultValue: {
+					summary: 'default',
+				},
+			},
+			type: {
+				required: false,
+			},
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default', 'large'],
+			},
+		},
 		zIndex: { table: { disable: true } },
 		neutralLogo: { table: { disable: true } },
-		leftLayout: { table: { disable: true } },
+		leftLayout: { table: { disable: false }, control: {type: 'text'} },
 		epoLogoSrcPath: { table: { disable: true } },
 		epoLogoTargetUrl: { table: { disable: true } },
 		customUtilities: { table: { disable: true } },
 		onUserStateChange: { table: { disable: true } },
 		username: { table: { disable: true } },
-		rightLayout: { table: { disable: true } },
+		rightLayout: { table: { disable: false }, control: {type: 'text'}  },
 		shortcuts: { table: { disable: true } },
 		loggedInUser: { table: { disable: true } },
 		...getStorybookBaseTableConfig,
@@ -158,6 +188,7 @@ const HeaderV2all = ({ ...args }) => {
 	return (
 		<Header
 			{...args}
+			hamburgerMenu
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
 			epoLogo
@@ -236,6 +267,7 @@ export const PlaygroundLite = ({ ...args }) => {
 						console.log(newUserData);
 						console.log('-----------------------------------');
 					}}
+					
 					{...args}
 				/>
 				<div className="p-m" style={{ width: '300px' }}>
