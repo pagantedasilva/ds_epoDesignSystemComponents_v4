@@ -1,12 +1,10 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
+import { Primary } from '@storybook/addon-docs/blocks';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { focusRing } from '../../../Themes/base/focusRing';
-import { useStyletron } from '../../../Themes';
 import { useUID } from 'react-uid';
+import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
+import { useStyletron } from '../../../Themes';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Navigation/Sidebar/Patterns/Split Option',
@@ -78,6 +76,33 @@ export default {
 	},
 };
 
+type SidebarMenuItemProps = {
+	id: string;
+	subItems?(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+} & React.ComponentProps<typeof SidebarItem>;
+
+function SidebarMenuItem(props: SidebarMenuItemProps) {
+	const menuId = useUID();
+	const [isOpened, setIsOpened] = React.useState(false);
+
+	return (
+		<SidebarSplitItem
+			as="button"
+			{...props}
+			hasSubitems={props.hasSubitems}
+			subItems={props.subItems}
+			aria-expanded={isOpened}
+			aria-controls={menuId}
+			icon={props.icon}
+			customTooltip={props.customTooltip}
+			onClick={props.onClick}
+			className="test-classname"
+		>
+			{props.children}
+		</SidebarSplitItem>
+	);
+}
+
 export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
 	const [css] = useStyletron();
 	const boxShadow = '3px 0px 3px -3px gray';
@@ -87,33 +112,6 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 		display: 'flex',
 		color: 'var(--epods--color-grey-950)',
 	};
-
-	type SidebarMenuItemProps = {
-		id: string;
-		subItems?(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
-	} & React.ComponentProps<typeof SidebarItem>;
-
-	function SidebarMenuItem(props: SidebarMenuItemProps) {
-		const menuId = useUID();
-		const [isOpened, setIsOpened] = React.useState(false);
-
-		return (
-			<SidebarSplitItem
-				as="button"
-				{...props}
-				hasSubitems={props.hasSubitems}
-				subItems={props.subItems}
-				aria-expanded={isOpened}
-				aria-controls={menuId}
-				icon={props.icon}
-				customTooltip={props.customTooltip}
-				onClick={props.onClick}
-				className="test-classname"
-			>
-				{props.children}
-			</SidebarSplitItem>
-		);
-	}
 	return (
 		<div className={css(sideBarContainerStyle)}>
 			<div
