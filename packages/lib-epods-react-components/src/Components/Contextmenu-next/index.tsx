@@ -11,7 +11,7 @@ export * from './src/components/ContextMenu';
 export * from './src/components/ContextMenuItem';
 export * from './src/types';
 
-export const ContextFooter = styled('div', ({ $theme }: any) => {
+export const ContextFooter = styled('div', () => {
     return {
         display: 'flex',
         justifyContent: 'flex-end',
@@ -138,11 +138,11 @@ export const TagSubMenu = (props: any) => {
                         })}
                     </div>
                 ) : (
-                    <div className="noTagContainer">
-                        <div>No tag found</div>
-                        <div>Create a new tag</div>
-                    </div>
-                )}
+                        <div className="noTagContainer">
+                            <div>No tag found</div>
+                            <div>Create a new tag</div>
+                        </div>
+                    )}
                 {!isColorPickerVisible && hasFocus && searchValue !== '' && (
                     <div className={`createTagContainer background`}>
                         <div className="createFromMarkerLabel">Create tag from marker</div>
