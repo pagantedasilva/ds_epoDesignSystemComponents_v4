@@ -201,15 +201,16 @@ const TabMenuRenderer = ({
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
 		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
-			?.previousSibling;
+			?.parentNode?.previousSibling;
+
 		if (prevTarget !== inputRef.current) {
+			if (tabName === '') {
+				setTabName(item.name);
+			} else {
+				setTabEditing(false);
+				item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+			}
 			setTabEditing(false);
-		}
-		if (tabName === '') {
-			setTabName(item.name);
-		} else {
-			setTabEditing(false);
-			item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
 		}
 	};
 
@@ -218,12 +219,12 @@ const TabMenuRenderer = ({
 	};
 
 	const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === 'Enter') {
+		if (e.key === 'Enter' || e.key === 'Tab') {
 			handleInputBlur(e);
 		}
 	};
 
-	const handleClick = (e: React.MouseEvent) => {
+	const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
 		if (isActive && !tabEditing && e.target && (e.target === labelRef.current || e.target === tabRef.current)) {
 			if (allowEdit) {
 				setTabEditing(true);
