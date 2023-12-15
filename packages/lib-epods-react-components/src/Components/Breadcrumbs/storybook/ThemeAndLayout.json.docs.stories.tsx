@@ -1,7 +1,7 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { Breadcrumbs, BreadcrumbsResponsive } from '..';
+import { Breadcrumbs } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '..';
 import { Breadcrumbs as _Breadcrumbs } from '..';
