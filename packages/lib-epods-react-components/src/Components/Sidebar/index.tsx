@@ -5,11 +5,13 @@ import { SidebarItemProps as _SidebarItemProps } from './types';
 import { SidebarGroupProps as _SidebarGroupProps } from './types';
 import {
 	CustomSidebar,
-	SidebarSplitItem as _SidebarSplitItem,
 	SidebarItem as _SidebarItem,
 	SidebarGroup as _SidebarGroup,
 	SidebarMultiItem as _SidebarMultiItem,
 } from './view';
+import {
+	SidebarSplitItem as _SidebarSplitItem,
+} from './splitItemView';
 
 export type SidebarItemProps = _SidebarItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;
