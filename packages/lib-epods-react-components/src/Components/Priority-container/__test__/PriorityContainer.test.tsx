@@ -14,7 +14,7 @@ describe('Priority Container with Horizontal Elements component', () => {
 			<PriorityContainer
 				containerClassName="priority-container"
 				minWidth="0"
-				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} data-testid='toggle-button'/>}
+				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} data-testid='toggle-button' />}
 			>
 				<ButtonGroup mode="checkbox" theme="toggle" className="mx-s" data-testid="first-group">
 					<Button iconBefore="mode_edit">One</Button>
@@ -62,13 +62,13 @@ describe('Priority Container with Horizontal Elements component', () => {
 		const { container } = render(<PriorityContainerWithHorizontalElements />);
 		expect(screen.getAllByTestId(/priority/).length).toBeGreaterThan(0);
 		console.log(container.outerHTML);
-		
+
 		const prioriCont = container.querySelector('.resizable') as HTMLElement;
 		prioriCont.style.width = '320px'; // resizing div
 		console.log(container.outerHTML);
-		
+
 		// await waitFor(() => expect(window.getComputedStyle(prioriCont)["width"]).toBe(prioriCont.style.width));
-	 });
+	});
 });
 
 describe('Priority Container with Custom Items', () => {
@@ -80,18 +80,18 @@ describe('Priority Container with Custom Items', () => {
 
 	const PriorityContainerCustom = (props: any) => {
 		return (
-			<div className='resizable' style={{ width: `${props.width}px`}}>
+			<div className='resizable' style={{ width: `${props.width}px` }}>
 				<div style={{ height: '45px', display: 'flex', alignItems: 'center' }}>
-					<PriorityContainer	data-testid='epo-priority' minWidth='0' dropdown={({ dropdownItems }) => (
+					<PriorityContainer data-testid='epo-priority' minWidth='0' dropdown={({ dropdownItems }) => (
 						<ToggleDropdownButton
 							data-testid='toogle-button'
 							children={dropdownItems}
-							size={props.size? props.size:'default'}
-							theme={props.theme? props.theme:'tertiary'}
-							popoverPlacement={props.placement? props.placement:'bottom'}
-							itemProps={{ orientation:'vertical', hideLabel: false }}/> )}
-							containerClassName="flex-grow-1"
-							parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}	>
+							size={props.size ? props.size : 'default'}
+							theme={props.theme ? props.theme : 'tertiary'}
+							popoverPlacement={props.placement ? props.placement : 'bottom'}
+							itemProps={{ orientation: 'vertical', hideLabel: false }} />)}
+						containerClassName="flex-grow-1"
+						parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}	>
 						<ButtonGroup mode='checkbox' theme='toggle' hideLabel data-testid='1st-group'>
 							<Button iconBefore='mode_edit' className='justify-content-start text-regular'>
 								Edit
@@ -103,8 +103,8 @@ describe('Priority Container with Custom Items', () => {
 								Open chat window
 							</Button>
 						</ButtonGroup>
-		
-						<ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel  data-testid='2nd-group'>
+
+						<ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel data-testid='2nd-group'>
 							<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start text-regular'>
 								Edit
 							</Button>
@@ -115,19 +115,19 @@ describe('Priority Container with Custom Items', () => {
 								Open chat window
 							</Button>
 						</ButtonGroup>
-		
+
 						<ButtonGroup mode='radio' theme='tertiary' hideLabel data-testid='3rd-group' >
 							<TButton
 								iconBefore='hdr_on'
 								tooltip={{ content: 'HDR on', placement: 'bottom' }}
 								className='justify-content-start text-regular'	>
-									HDR on
+								HDR on
 							</TButton>
 							<TButton
 								iconBefore='hdr_off'
 								tooltip={{ content: 'HDR off', placement: 'bottom' }}
 								className='justify-content-start text-regular'		>
-									HDR off
+								HDR off
 							</TButton>
 							<TButton
 								iconBefore='mode_edit'
@@ -136,7 +136,7 @@ describe('Priority Container with Custom Items', () => {
 								Edit configuration
 							</TButton>
 						</ButtonGroup>
-					</PriorityContainer>			
+					</PriorityContainer>
 					<ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel className="ml-auto" data-testid='epo-bttgroup'>
 						<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start'>
 							Edit
@@ -161,17 +161,60 @@ describe('Priority Container with Custom Items', () => {
 		const { container } = render(<PriorityContainerCustom />);
 		expect(screen.getAllByTestId(/priority/).length).toBeGreaterThan(0);
 		console.log(container.outerHTML);
-		
+
 		const prioriCont = container.querySelector('.resizable') as HTMLElement;
 		prioriCont.style.width = '320px'; // resizing div
 		console.log(container.outerHTML);
 		// await waitFor(() => expect(window.getComputedStyle(prioriCont)["width"]).toBe(prioriCont.style.width));
 	});
-	
- 	test('should render with primary theme and size large', () => {
-		const CustomPC = wrappedWithTheme(<PriorityContainerCustom theme='primary' size='large'/>);
+
+	test('should render with primary theme and size large', () => {
+		const CustomPC = wrappedWithTheme(<PriorityContainerCustom theme='primary' size='large' />);
 		render(<CustomPC />);
 		expect(screen.getAllByTestId(/priority/).length).toBeGreaterThan(0);
 	});
 	//size & themes w/ navigation-prioritycontainer-theme-customise-item-properties-when-collapsed--customise-item-properties-when-collapsed
+});
+
+describe('ToggleDropdownButton component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered with default props', async () => {
+		const ToggleDropdownButtonWithTheme = wrappedWithTheme(<ToggleDropdownButton children={null} />);
+		const { container } = render(<ToggleDropdownButtonWithTheme />);
+		expect(container).toBeInTheDocument();
+	});
+
+	test('is rendered with object Props', async () => {
+		const ToggleDropdownButtonWithTheme = wrappedWithTheme(
+			<ToggleDropdownButton
+				data-testid='toggle-button'
+				className="test"
+				children={[<h1>Test</h1>]}
+				size={'default'}
+				theme={'primary'}
+				popoverPlacement={'bottom'}
+				ignoreBoundary={true}
+				itemProps={{ orientation: 'vertical', hideLabel: false }} />
+		);
+		const { container } = render(<ToggleDropdownButtonWithTheme />);
+		expect(container).toBeInTheDocument();
+	});
+
+	test('is rendered with array itemProps', async () => {
+		const ToggleDropdownButtonWithTheme = wrappedWithTheme(
+			<ToggleDropdownButton
+				data-testid='toggle-button'
+				className="test"
+				children={[<h1>Test</h1>]}
+				size={'default'}
+				theme={'primary'}
+				popoverPlacement={'bottom'}
+				ignoreBoundary={true}
+				itemProps={[{ orientation: 'vertical', hideLabel: false }]} />
+		);
+		const { container } = render(<ToggleDropdownButtonWithTheme />);
+		expect(container).toBeInTheDocument();
+	});
 });
