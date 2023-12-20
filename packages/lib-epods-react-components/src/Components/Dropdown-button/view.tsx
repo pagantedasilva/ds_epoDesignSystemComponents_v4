@@ -204,11 +204,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						typeof iconChevron == 'string'
 							? (iconChevron as string)
 							: iconChevron === true
-							  ? 'keyboard_arrow_down'
-							  : undefined
+								? 'keyboard_arrow_down'
+								: undefined
 					}
 					{..._icon}
-					// {...rest}
+					{...rest}
 					size={size}
 					isSelected={isOpen}
 					shape={buttonGroupShape || shape}

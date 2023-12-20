@@ -3,13 +3,11 @@ import { StatefulPopoverProps as BaseUIStatefulPopoverProps, PopoverProps as Bas
 import { FormControlProps as BaseUIFormControlProps } from './form-control';
 import { SelectProps as BaseUISelectProps } from './select';
 import { DatepickerProps as BaseUIDatepickerProps } from './datepicker';
-import { ButtonGroupProps as BaseUIButtonGroupProps } from './button-group';
 import { CheckboxProps as BaseUICheckboxProps } from './checkbox';
 import { InputProps as BaseUIInputProps } from './input';
 import { TextareaProps as BaseUITextareaProps } from './textarea';
 import { DialogProps as BaseUIDialogProps } from './dialog';
 
-export type ButtonGroupProps = BaseUIButtonGroupProps;
 export type CheckboxProps = BaseUICheckboxProps;
 export type DatepickerProps = BaseUIDatepickerProps;
 export type SelectProps = BaseUISelectProps;
@@ -21,7 +19,6 @@ export type InputProps = BaseUIInputProps;
 export type TextareaProps = BaseUITextareaProps;
 export type DialogProps = BaseUIDialogProps;
 
-export { ButtonGroup } from './button-group';
 export { Checkbox } from './checkbox';
 export { FormControl } from './form-control';
 export { Datepicker } from './datepicker';

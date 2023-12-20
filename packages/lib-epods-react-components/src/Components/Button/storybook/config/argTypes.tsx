@@ -461,7 +461,5 @@ export const argTypes = {
 	story: { table: { disable: true }, hide: true },
 	parentTheme: { table: { disable: true }, hide: true },
 	groupPosition: { table: { disable: true }, hide: true },
-	buttongroupShape: { table: { disable: true }, hide: true },
-	key: { table: { disable: true }, hide: true },
 	mode: { table: { disable: true }, hide: true },
 };

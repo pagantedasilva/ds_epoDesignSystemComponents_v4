@@ -1,14 +1,15 @@
-import { ButtonGroupProps, StatefulButtonGroupProps } from 'baseui/button-group';
+import { ButtonGroupProps } from 'baseui/button-group';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { ReactNode } from 'react';
 
-export interface CustomKind {
-	primary: 'primary';
-	secondary: 'secondary';
-	tertiary: 'tertiary';
-	toggle: 'toggle';
-	'tertiary-phantom': 'tertiary-phantom';
-	'toggle-phantom': 'toggle-phantom';
-}
+export declare const THEME: {
+	readonly primary: 'primary';
+	readonly secondary: 'secondary';
+	readonly tertiary: 'tertiary';
+	readonly toggle: 'toggle';
+	readonly 'tertiary-phantom': 'tertiary-phantom';
+	readonly 'toggle-phantom': 'toggle-phantom';
+};
 
 /**
  * ---------------------------------
@@ -17,32 +18,36 @@ export interface CustomKind {
  */
 export interface ISharedOwnProps {
 	/**
-	 * Buttons within the group
+	 * Defines the theme of the component
 	 */
-	children: any;
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?: Exclude<keyof CustomKind, 'minimal'>;
+	theme?: keyof typeof THEME;
 	/**
 	 * Defines a gap between buttons
 	 */
 	columnGap?: string;
 	/**
-	 * Defines a gap between buttons
+	 * Disables keyboard support for the component when set to `true`.
 	 */
 	disableKeyboardSupport?: boolean;
+	/**
+	 * Sets the initial state of the component.
+	 */
 	initialState?: { selected: number | number[] };
+	/**
+	 * Sets the orientation of the component, either 'vertical' or 'horizontal'.
+	 */
 	orientation?: 'vertical' | 'horizontal';
+	/**
+	 * Hides labels when set to `true`.
+	 */
 	hideLabel?: boolean;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'ref'> &
-	Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>;
+type ISharedExternalProps = Omit<React.ComponentProps<'div'>, 'onClick' | 'ref'> &
+	Omit<ButtonGroupProps, 'children' | 'kind'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
-//& Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
@@ -50,26 +55,6 @@ type ISharedProps = ISharedOwnProps & BaseCustomProps;
  * ---------------------------------
  */
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
-
-/* export interface InitialState {
-	selected: number | number[];
-  }
-  
-  export interface State {
-	selected: number[];
-  }
-  
-  export type StatefulButtonGroupProps = ISmartProps & {
-	initialState?: InitialState;
-	stateReducer?: (
-	  stateType: {
-		change: 'change';
-	  },
-	  nextState: State,
-	  currentState: State,
-	) => State;
-  }
- */
 
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
@@ -91,15 +76,11 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	viewref?: any;
-}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

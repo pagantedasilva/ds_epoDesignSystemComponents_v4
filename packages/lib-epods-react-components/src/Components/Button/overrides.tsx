@@ -20,9 +20,9 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 			style: ({ $isSelected }: any) => {
 				const _ellipsis = ellipsis
 					? {
-							display: 'inline-flex !important',
-							justifyContent: 'start',
-					  }
+						display: 'inline-flex !important',
+						justifyContent: 'start',
+					}
 					: {};
 				return {
 					...buttonBaseStyle(),
@@ -42,20 +42,20 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 				'data-size': props.size,
 				...rest,
 				'data-epo': `epo-button-${meta.version}`,
-				part: `epo-button-${meta.version}`, //TODO suffix the global version for MFE with different versions
+				part: `epo-button-${meta.version}`,
 				...ariaChecked,
 			},
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children // && !props.text
+				return !props.iconAfter && !props.children
 					? { marginRight: '0', color: 'inherit' }
 					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children // && !props.text
+				return !props.iconBefore && !props.children
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
 			},
