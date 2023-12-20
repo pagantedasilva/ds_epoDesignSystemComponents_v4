@@ -49,7 +49,6 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 		},
 		EndEnhancer: {
 			style: () => {
-				console.log(_iconMargin);
 				return !props.iconBefore && !props.children
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
