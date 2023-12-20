@@ -42,7 +42,6 @@ export const ToolbarButton = (props: any) => {
 					break;
 			}
 
-			console.log('newPosition', newPosition);
 			focusableElements = '[data-key="' + newPosition + '"]';
 			_buttonGroupTarget.querySelector(focusableElements).focus();
 		}
