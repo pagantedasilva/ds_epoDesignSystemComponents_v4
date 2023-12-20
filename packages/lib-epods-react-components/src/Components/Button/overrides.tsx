@@ -5,24 +5,18 @@ import { IDummyProps } from './types';
 
 export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ellipsis, ...rest } = props;
-
-	const sizeToMargin = {
-		large: 'var(--epods--button-large-icon-margin)',
-		compact: 'var(--epods--button-compact-icon-margin)',
-		mini: 'var(--epods--button-mini-icon-margin)',
-		default: 'var(--epods--button-default-icon-margin)',
-	};
-
-	const _iconMargin = props.size ? sizeToMargin[props.size] : sizeToMargin.default;
+	const _iconMargin = props.size
+		? `--epods--button-${props.size}-icon-margin`
+		: 'var(--epods--button-default-icon-margin)';
 
 	return {
 		BaseButton: {
 			style: ({ $isSelected }: any) => {
 				const _ellipsis = ellipsis
 					? {
-						display: 'inline-flex !important',
-						justifyContent: 'start',
-					}
+							display: 'inline-flex !important',
+							justifyContent: 'start',
+					  }
 					: {};
 				return {
 					...buttonBaseStyle(),
@@ -55,6 +49,7 @@ export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenTex
 		},
 		EndEnhancer: {
 			style: () => {
+				console.log(_iconMargin);
 				return !props.iconBefore && !props.children
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };

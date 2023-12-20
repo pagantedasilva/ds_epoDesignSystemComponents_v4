@@ -1,12 +1,11 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
-import { Fullscreen } from '../../../Icons/Fullscreen';
+import { Primary } from '@storybook/addon-docs';
+import { Button, TButton } from '..';
 import { FileDownload } from '../../../Icons/FileDownload';
+import { Fullscreen } from '../../../Icons/Fullscreen';
 import { Send } from '../../../Icons/Send';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Drupal/Basics/Button/Icons',
@@ -42,7 +41,7 @@ export default {
 			}} className="mr-s" endEnhancer={<Send />} aria-label="action_name" />
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
@@ -57,14 +56,27 @@ export const Example = () => {
 			<Button className="mr-s" startEnhancer={<Fullscreen size="small" />} theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<TButton tooltip={{
-				content: 'Close',
-				placement: 'bottomLeft',
-			}} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
-			<TButton tooltip={{
-				content: 'Send',
-				placement: 'bottomLeft',
-			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name" />
+			<TButton
+				tooltip={{
+					content: 'Close',
+					placement: 'bottomLeft',
+					children: '',
+				}}
+				className="mr-s"
+				iconBefore="close"
+				aria-label="action_name"
+				theme="secondary"
+			/>
+			<TButton
+				tooltip={{
+					content: 'Send',
+					placement: 'bottomLeft',
+					children: '',
+				}}
+				className="mr-s"
+				endEnhancer={<Send size="small" />}
+				aria-label="action_name"
+			/>
 		</div>
 	);
 };
