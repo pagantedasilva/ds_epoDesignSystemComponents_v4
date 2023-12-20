@@ -20,7 +20,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [css] = useStyletron();
 
 	const isRadioOrCheckbox = props.mode === 'radio' || props.mode === 'checkbox';
-	const ariaChecked = isRadioOrCheckbox ? { 'aria-checked': props.isSelected ? 'true' : 'false' } : {};
+	const ariaCheckedValue = props.isSelected ? 'true' : 'false';
+	const ariaChecked = isRadioOrCheckbox ? { 'aria-checked': ariaCheckedValue } : {};
 
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';

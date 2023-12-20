@@ -25,7 +25,7 @@ export const sizeMiniWidth = (props: any, itemProps: any) => {
 		: {};
 };
 
-export const firstButtonStyles = (theme: string = '') => ({
+export const firstButtonStyles = () => ({
 	marginRight: '0px !important',
 	marginLeft: '0px !important',
 });

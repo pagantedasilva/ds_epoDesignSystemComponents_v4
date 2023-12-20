@@ -11,7 +11,6 @@ import { Textarea } from '../../../Textarea';
 import { FormControl } from '../../../Form-control';
 import { useStyletron } from '../../../../Themes';
 import { IDummyProps } from '../../types';
-import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../../base';
 import { DropdownButton } from '../../../Dropdown-button';
 
 export default {
@@ -43,7 +42,7 @@ export default {
 	},
 };
 
-const clickControl = (args: IDummyProps | ButtonGroupProps, selected: number[], index: number, setSelected: any) => {
+const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
 	// TODO: check for setSelected type, should not be any
 	if (index >= -1) {
 		if (args.mode === 'checkbox') {
@@ -72,10 +71,10 @@ export const Info = (args: any) => {
 		let onKeyDown = (e: { key: any }) => {
 			switch (e.key) {
 				case 'ArrowRight':
-					focusManager.focusNext({ wrap: true });
+					focusManager?.focusNext({ wrap: true });
 					break;
 				case 'ArrowLeft':
-					focusManager.focusPrevious({ wrap: true });
+					focusManager?.focusPrevious({ wrap: true });
 					break;
 			}
 		};
@@ -474,35 +473,5 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
-	);
-};
-
-export const BaseComponent = (args: ButtonGroupProps) => {
-	const [selected, setSelected] = React.useState<any>([]);
-	const onClickHandle = (_event: React.MouseEvent<HTMLButtonElement, MouseEvent>, index: number) => {
-		clickControl(args, selected, index, setSelected);
-	};
-
-	return (
-		<>
-			<BaseComponentButtonGroup
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-				selected={selected}
-				{...args}
-			>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-			</BaseComponentButtonGroup>
-			<BaseComponentButtonGroup
-				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
-				selected={selected}
-				{...args}
-			>
-				<Button theme="secondary">Secondary</Button>
-				<Button theme="secondary">Secondary</Button>
-				<Button theme="secondary">Secondary</Button>
-			</BaseComponentButtonGroup>
-		</>
 	);
 };
