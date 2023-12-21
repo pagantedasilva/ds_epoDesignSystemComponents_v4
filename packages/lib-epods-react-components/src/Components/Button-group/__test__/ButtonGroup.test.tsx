@@ -175,21 +175,59 @@ describe('Button-group component', () => {
 	});
 
 	test('should change focus to last button when pressed Tab key', async () => {
-		const { getByTestId } = render(<ButtonGroupThemeDefault />);
+		const ButtonGroupThemeDefaultKS = wrappedWithTheme(
+			<ButtonGroup
+				data-testid="epo-buttonGroup"
+				id="id-group"
+				aria-label="asdf"
+				className="mr-xs"
+				disableKeyboardSupport
+			>
+				<Button>Primary</Button>
+				<Button iconBefore="edit">Primary</Button>
+				<Button iconAfter="edit">Primary</Button>
+				<Button aria-label="edit" iconBefore="edit"></Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button disabled>Primary</Button>
+				<Button>Primary</Button>
+			</ButtonGroup>,
+		);
+		const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
 		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
-		buttons[2].focus();
-		expect(buttons[2]).toHaveFocus();
+		const INITIAL_FOCUS = 2;
+		buttons[INITIAL_FOCUS].focus();
+		expect(buttons[INITIAL_FOCUS]).toHaveFocus();
 		await user.keyboard('{Tab}');
-		expect(buttons[buttons.length - 1]).toHaveFocus();
+		expect(buttons[INITIAL_FOCUS + 1]).toHaveFocus();
 	});
 
 	test('should change focus to first button when pressed Shift+Tab keys', async () => {
-		const { getByTestId } = render(<ButtonGroupThemeDefault />);
+		const ButtonGroupThemeDefaultKS = wrappedWithTheme(
+			<ButtonGroup
+				data-testid="epo-buttonGroup"
+				id="id-group"
+				aria-label="asdf"
+				className="mr-xs"
+				disableKeyboardSupport
+			>
+				<Button>Primary</Button>
+				<Button iconBefore="edit">Primary</Button>
+				<Button iconAfter="edit">Primary</Button>
+				<Button aria-label="edit" iconBefore="edit"></Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button disabled>Primary</Button>
+				<Button>Primary</Button>
+			</ButtonGroup>,
+		);
+		const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
+		const INITIAL_FOCUS = 2;
 		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
-		buttons[2].focus();
-		expect(buttons[2]).toHaveFocus();
+		buttons[INITIAL_FOCUS].focus();
+		expect(buttons[INITIAL_FOCUS]).toHaveFocus();
 		await user.keyboard('{Shift>}{Tab}{/Shift}');
-		expect(buttons[0]).toHaveFocus();
+		expect(buttons[INITIAL_FOCUS - 1]).toHaveFocus();
 	});
 });
 

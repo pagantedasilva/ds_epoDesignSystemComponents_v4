@@ -51,22 +51,22 @@ export const ToolbarButton = (props: any) => {
 	// e.g. React does not recognize the `hideLabel` prop on a DOM element.
 	const propsElement = disableKeyboardSupport
 		? {
-			...childrenProps,
-			...item?.props,
-			'data-key': dataKey,
-			hideLabel: hideLabel,
-			...rest,
-			disabled: item?.props?.disabled,
-		}
+				...childrenProps,
+				...item?.props,
+				'data-key': dataKey,
+				hideLabel: hideLabel,
+				...rest,
+				disabled: item?.props?.disabled,
+		  }
 		: {
-			...childrenProps,
-			...item?.props,
-			'data-key': dataKey,
-			hideLabel: hideLabel,
-			onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
-			...rest,
-			disabled: item?.props?.disabled,
-		};
+				...childrenProps,
+				...item?.props,
+				'data-key': dataKey,
+				hideLabel: hideLabel,
+				onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
+				...rest,
+				disabled: item?.props?.disabled,
+		  };
 
 	return React.cloneElement(item, propsElement);
 };
@@ -100,7 +100,6 @@ const getButtonClassName = (props: IDummyProps, index: number, orientation: stri
 export const View = (props: IDummyProps) => {
 	const { children, overrides, disableKeyboardSupport, orientation = 'horizontal', hideLabel, ...rest } = props;
 	const [css] = useStyletron();
-
 	return (
 		<ButtonGroup
 			{...rest}
@@ -110,27 +109,30 @@ export const View = (props: IDummyProps) => {
 					: (customOverrides(props) as any)
 			}
 		>
-			{React.Children.map(children, (item, index) => {
-				const shape = getButtonShape(item, index, props, orientation);
-				const buttonClassName = getButtonClassName(props, index, orientation);
-				return (
-					<ToolbarButton
-						hideLabel={hideLabel}
-						item={item}
-						key={index}
-						dataKey={index}
-						childrenProps={(children as React.ReactElement)?.props}
-						theme={props.theme}
-						size={props.size}
-						tabIndex="0"
-						buttonGroupShape={shape}
-						role={props.mode == 'radio' ? 'radio' : 'button'}
-						className={`${(item as React.ReactElement)?.props?.className} ${css({ ...buttonClassName })}`}
-						disableKeyboardSupport={disableKeyboardSupport}
-					/>
-				);
-			}) as React.ReactNode[]}
+			{
+				React.Children.map(children, (item, index) => {
+					const shape = getButtonShape(item, index, props, orientation);
+					const buttonClassName = getButtonClassName(props, index, orientation);
+					return (
+						<ToolbarButton
+							hideLabel={hideLabel}
+							item={item}
+							key={index}
+							dataKey={index}
+							childrenProps={(children as React.ReactElement)?.props}
+							theme={props.theme}
+							size={props.size}
+							tabIndex="0"
+							buttonGroupShape={shape}
+							role={props.mode == 'radio' ? 'radio' : 'button'}
+							className={`${(item as React.ReactElement)?.props?.className} ${css({
+								...buttonClassName,
+							})}`}
+							disableKeyboardSupport={disableKeyboardSupport}
+						/>
+					);
+				}) as React.ReactNode[]
+			}
 		</ButtonGroup>
 	);
 };
-
