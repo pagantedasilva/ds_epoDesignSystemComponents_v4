@@ -44,6 +44,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		popoverProps,
 		isPopoverOpen = false,
 		onOpenCallback,
+		onClick,
 		...rest
 	} = props;
 
@@ -143,7 +144,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				ignoreBoundary={ignoreBoundary}
 				showArrow={showArrow}
 				isOpen={isOpen}
-				onClick={(event) => {
+				onClick={() => {
 					const _getOpen = !isOpen;
 					setOpen(!isOpen);
 					_getOpen && onOpenCallback && onOpenCallback();
@@ -204,9 +205,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						typeof iconChevron == 'string'
 							? (iconChevron as string)
 							: iconChevron === true
-								? 'keyboard_arrow_down'
-								: undefined
+							  ? 'keyboard_arrow_down'
+							  : undefined
 					}
+					onClick={(e) => {
+						if (onClick) onClick(e);
+					}}
 					{..._icon}
 					{...rest}
 					size={size}
