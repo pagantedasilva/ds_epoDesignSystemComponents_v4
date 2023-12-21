@@ -22,7 +22,7 @@ describe('Badge Component Tests', () => {
 
 	test('has snapshot render successfully', () => {
 		const badge = render(
-			<Badge theme="red">
+			<Badge theme="red" size = 'default' tooltipPlacement = 'auto'>
 				<div>This is a div to test snapshots of the Badge component.</div>
 			</Badge>,
 		);
@@ -82,5 +82,14 @@ describe('Badge Component Tests', () => {
 			</Badge>,
 		);
 		expect(badge.container).toMatchSnapshot();
+	});
+	~
+	test('render with custom classname', () => {
+		const badge = render(
+			<Badge size = 'default' tooltipPlacement = 'auto' className='foo'>
+				<div>This is a div to test snapshots of the Badge component.</div>
+			</Badge>,
+		);
+		expect(badge.container.querySelector('.foo')).toBeInTheDocument();
 	});
 });
