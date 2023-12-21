@@ -84,7 +84,7 @@ describe('Badge Component Tests', () => {
 		expect(badge.container).toMatchSnapshot();
 	});
 	~
-	test.only('render with custom classname', () => {
+	test('render with custom classname', () => {
 		const badge = render(
 			<Badge size = 'default' tooltipPlacement = 'auto' className='foo'>
 				<div>This is a div to test snapshots of the Badge component.</div>
