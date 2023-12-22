@@ -47,8 +47,14 @@ export const buttonSizes = (props: ButtonProps, initProps: ButtonProps, children
 		fontWeight: 100,
 		paddingTop: `var(--epods--button-${size}-vertical-padding)`,
 		paddingBottom: `var(--epods--button-${size}-vertical-padding)`,
-		paddingLeft: `var(--epods--button-${size}-horizontal-padding)`,
-		paddingRight: `var(--epods--button-${size}-horizontal-padding)`,
+		paddingLeft:
+			size === 'default' && onlyIcon(childrenText, initProps)
+				? 'var(--epods--space-inset-xs2)'
+				: `var(--epods--button-${size}-horizontal-padding)`,
+		paddingRight:
+			size === 'default' && onlyIcon(childrenText, initProps)
+				? 'var(--epods--space-inset-xs2)'
+				: `var(--epods--button-${size}-horizontal-padding)`,
 		height: `var(--epods--button-${size}-height)`,
 		maxWidth: onlyIcon(childrenText, initProps) ? `var(--epods--button-onlyicon-${size}-width)` : `unset`,
 		minWidth: onlyIcon(childrenText, initProps) ? `var(--epods--button-onlyicon-${size}-width)` : `unset`,

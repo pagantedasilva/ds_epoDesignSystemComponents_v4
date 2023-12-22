@@ -14,7 +14,7 @@ export const ToolbarButton = (props: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
-				if (target.parentElement.getAttribute('data-epo') == `epo-buttongroup-${meta.version}`) {
+				if (target.parentElement.getAttribute('data-epo') == `epo-buttonGroup-${meta.version}`) {
 					return target.parentElement;
 				} else {
 					return findButtonGroup(target.parentElement, loop + 1);
@@ -23,46 +23,32 @@ export const ToolbarButton = (props: any) => {
 			return null;
 		};
 
-		let _buttongroupTarget = findButtonGroup(e.target, 0);
+		let _buttonGroupTarget = findButtonGroup(e.target, 0);
 
-		if (_buttongroupTarget) {
+		if (_buttonGroupTarget) {
 			let newPosition = 0;
-			let focussableElements;
+			let focusableElements: string;
 			switch (e.key) {
 				case 'ArrowRight':
-					newPosition = (+_dataKey + 1) % _buttongroupTarget.childNodes.length;
-					focussableElements = '[data-key="' + newPosition + '"]';
-					_buttongroupTarget.querySelector(focussableElements).focus();
-					break;
 				case 'ArrowDown':
-					newPosition = (+_dataKey + 1) % _buttongroupTarget.childNodes.length;
-					focussableElements = '[data-key="' + newPosition + '"]';
-					_buttongroupTarget.querySelector(focussableElements).focus();
+					newPosition = (+_dataKey + 1) % _buttonGroupTarget.childNodes.length;
 					break;
 				case 'ArrowLeft':
-					newPosition = _dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +_dataKey - 1;
-					focussableElements = '[data-key="' + newPosition + '"]';
-					_buttongroupTarget.querySelector(focussableElements).focus();
-					break;
 				case 'ArrowUp':
-					newPosition = _dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +_dataKey - 1;
-					focussableElements = '[data-key="' + newPosition + '"]';
-					_buttongroupTarget.querySelector(focussableElements).focus();
+					newPosition = +_dataKey === 0 ? _buttonGroupTarget.childNodes.length - 1 : +_dataKey - 1;
 					break;
 				case 'Tab':
-					newPosition = _buttongroupTarget.childNodes.length - 1;
-					focussableElements = '[data-key="' + newPosition + '"]';
-					_buttongroupTarget.querySelector(focussableElements).focus();
+					newPosition = e.shiftKey ? 0 : _buttonGroupTarget.childNodes.length - 1;
 					break;
 			}
-			if (e.shiftKey && e.key === 'Tab') {
-				newPosition = 0;
-				focussableElements = '[data-key="' + newPosition + '"]';
-				_buttongroupTarget.querySelector(focussableElements).focus();
-			}
+
+			focusableElements = '[data-key="' + newPosition + '"]';
+			_buttonGroupTarget.querySelector(focusableElements).focus();
 		}
 	};
 
+	// TODO: Make sure that "item" has all the props (see Warnings in Storybook Playground)
+	// e.g. React does not recognize the `hideLabel` prop on a DOM element.
 	const propsElement = disableKeyboardSupport
 		? {
 				...childrenProps,
@@ -85,12 +71,35 @@ export const ToolbarButton = (props: any) => {
 	return React.cloneElement(item, propsElement);
 };
 
+const getButtonShape = (item, index: number, props: IDummyProps, orientation: string) => {
+	const { shape: itemShape } = item.props;
+	const { shape: propsShape, children } = props;
+
+	let shape = itemShape || propsShape || 'square';
+
+	if (!propsShape || propsShape === 'default') {
+		const isVertical = orientation === 'vertical';
+		if (index === 0) {
+			shape = itemShape || propsShape || (isVertical ? 'first-vertical' : 'first');
+		}
+		if (index === React.Children.toArray(children).length - 1) {
+			shape = itemShape || propsShape || (isVertical ? 'last-vertical' : 'last');
+		}
+	}
+
+	return shape;
+};
+
+const getButtonClassName = (props: IDummyProps, index: number, orientation: string) => {
+	if ((!props.shape || props.shape === 'default') && index === 0) {
+		return firstButtonStyles();
+	}
+	return buttonBaseStyles(props.theme, orientation);
+};
+
 export const View = (props: IDummyProps) => {
 	const { children, overrides, disableKeyboardSupport, orientation = 'horizontal', hideLabel, ...rest } = props;
 	const [css] = useStyletron();
-	let shape;
-	let buttonClassName;
-
 	return (
 		<ButtonGroup
 			{...rest}
@@ -100,38 +109,30 @@ export const View = (props: IDummyProps) => {
 					: (customOverrides(props) as any)
 			}
 		>
-			{React.Children.map(children, (item, index) => {
-				shape = item.props.shape || props.shape || 'square';
-				buttonClassName = buttonBaseStyles(props.theme, orientation);
-
-				if (!props.shape || props.shape === 'default') {
-					if (index === 0) {
-						shape =
-							item.props.shape || props.shape || orientation == 'vertical' ? 'first-vertical' : 'first';
-						buttonClassName = firstButtonStyles(props.theme);
-					}
-					if (index === React.Children.toArray(props.children).length - 1) {
-						shape = item.props.shape || props.shape || orientation == 'vertical' ? 'last-vertical' : 'last';
-					}
-				}
-
-				return (
-					<ToolbarButton
-						hideLabel={hideLabel}
-						item={item}
-						key={index}
-						dataKey={index}
-						childrenProps={children.props}
-						theme={props.theme}
-						size={props.size}
-						tabIndex="0"
-						buttonGroupShape={shape}
-						role={props.mode == 'radio' ? 'radio' : 'button'}
-						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
-						disableKeyboardSupport={disableKeyboardSupport}
-					/>
-				);
-			})}
+			{
+				React.Children.map(children, (item, index) => {
+					const shape = getButtonShape(item, index, props, orientation);
+					const buttonClassName = getButtonClassName(props, index, orientation);
+					return (
+						<ToolbarButton
+							hideLabel={hideLabel}
+							item={item}
+							key={index}
+							dataKey={index}
+							childrenProps={(children as React.ReactElement)?.props}
+							theme={props.theme}
+							size={props.size}
+							tabIndex="0"
+							buttonGroupShape={shape}
+							role={props.mode == 'radio' ? 'radio' : 'button'}
+							className={`${(item as React.ReactElement)?.props?.className} ${css({
+								...buttonClassName,
+							})}`}
+							disableKeyboardSupport={disableKeyboardSupport}
+						/>
+					);
+				}) as React.ReactNode[]
+			}
 		</ButtonGroup>
 	);
 };

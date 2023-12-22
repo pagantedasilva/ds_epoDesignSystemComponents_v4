@@ -75,19 +75,19 @@ export interface ISharedOwnProps {
 	 */
 	buttonGroupShape?: keyof typeof SHAPE;
 	/**
-	 * TODO
+	 * Enables the button label to contain ellipsis if necessary when set to `true`
 	 */
 	ellipsis?: boolean;
 	/**
-	 * TODO
+	 * Hides labels when set to `true`.
 	 */
 	hideLabel?: boolean;
 }
 
-type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
+	Omit<React.ComponentPropsWithRef<'button'>, 'onFocus' | 'onFocus' | 'onBlur' | 'key' | 'translate'>;
 
 /**
  * ---------------------------------

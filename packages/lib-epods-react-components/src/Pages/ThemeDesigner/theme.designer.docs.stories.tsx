@@ -16,7 +16,7 @@ import { Notification } from '../../Components/Notification';
 import { Toggle } from '../../Components/Toggle';
 import { Checkbox } from '../../Components/Checkbox';
 import { Undo } from '../../Icons/Undo';
-import { StatefulButtonGroup } from '../../Components/Button-group';
+import { ButtonGroup } from '../../Components/Button-group';
 /* import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
 import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
 import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
@@ -44,7 +44,7 @@ export default {
 	component: Avatar,
 	parameters: {},
 	decorators: [
-		Story => (
+		(Story) => (
 			<div>
 				<Story />
 			</div>
@@ -105,7 +105,7 @@ const VirtualDropdown = React.forwardRef((props: any, ref) => {
 	return (
 		<StyledList ref={ref}>
 			<FixedSizeList
-				width='100%'
+				width="100%"
 				height={height}
 				itemCount={children.length}
 				itemData={children}
@@ -160,13 +160,13 @@ export const Example = () => {
 		keys: ['key'],
 	};
 	const fuse = new Fuse(
-		Object.keys(variables).map(item => item),
+		Object.keys(variables).map((item) => item),
 		options,
 	);
 	const results = fuse.search(query);
-	const variablesResults = query ? results.map(result => result.item) : Object.keys(variables).map(item => item);
+	const variablesResults = query ? results.map((result) => result.item) : Object.keys(variables).map((item) => item);
 
-	function handleOnSearch ({ currentTarget = {} }: any) {
+	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
 		setQuery(value);
 	}
@@ -200,82 +200,82 @@ export const Example = () => {
 		);
 	};
 
-	const capitalizeFirstLetter = string => {
+	const capitalizeFirstLetter = (string) => {
 		return string.charAt(0).toUpperCase() + string.slice(1);
 	};
 	return (
-		<div className='container custom-theme border' style={_variablesState(colorOptions)}>
-			<div className='row h-100'>
-				<div className='col border-right bg-light  h-100 scrollable-y'>
-					<div className='bg my-m p-m border border-light'>
-						<Button className='ml-s' theme='primary'>
+		<div className="container custom-theme border" style={_variablesState(colorOptions)}>
+			<div className="row h-100">
+				<div className="col border-right bg-light  h-100 scrollable-y">
+					<div className="bg my-m p-m border border-light">
+						<Button className="ml-s" theme="primary">
 							Button
 						</Button>
-						<Button className='ml-s' theme='secondary'>
+						<Button className="ml-s" theme="secondary">
 							Button
 						</Button>
-						<Button className='ml-s' theme='tertiary'>
+						<Button className="ml-s" theme="tertiary">
 							Button
 						</Button>
-						<Button className='ml-s' theme='toggle'>
+						<Button className="ml-s" theme="toggle">
 							Button
 						</Button>
-						<Button className='ml-s' theme='tertiary-phantom'>
+						<Button className="ml-s" theme="tertiary-phantom">
 							Button
 						</Button>
-						<Button className='ml-s' theme='toggle-phantom'>
+						<Button className="ml-s" theme="toggle-phantom">
 							Button
 						</Button>
 					</div>
-					<div className='bg my-m p-m border border-light'>
-						<StatefulButtonGroup className='mb-m'>
+					<div className="bg my-m p-m border border-light">
+						<ButtonGroup className="mb-m">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
-						</StatefulButtonGroup>
-						<StatefulButtonGroup theme='secondary' className='mb-m'>
+						</ButtonGroup>
+						<ButtonGroup theme="secondary" className="mb-m">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
-						</StatefulButtonGroup>
-						<StatefulButtonGroup theme='tertiary'>
+						</ButtonGroup>
+						<ButtonGroup theme="tertiary">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
-						</StatefulButtonGroup>
+						</ButtonGroup>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
 								<Button>Button</Button>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+						<div className="col">
+							<div className="bg p-m border border-light">
 								<Button>Button</Button>
 							</div>
 						</div>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>{/* <CardExample /> */}</div>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">{/* <CardExample /> */}</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>{/* <PanelExample /> */}</div>
+						<div className="col">
+							<div className="bg p-m border border-light">{/* <PanelExample /> */}</div>
 						</div>
 					</div>
-					<div className='bg my-m p-m border border-light'>
+					<div className="bg my-m p-m border border-light">
 						{/* <TableExample rowsPerPage={3} paginator /> */}
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
 								<Notification
 									text={_internalData.notification.text}
 									externalLink={_internalData.notification.externalLink}
@@ -283,32 +283,10 @@ export const Example = () => {
 								/>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+						<div className="col">
+							<div className="bg p-m border border-light">
 								<Notification
-									theme='info'
-									text={_internalData.notification.text}
-									externalLink={_internalData.notification.externalLink}
-									link={_internalData.notification.link}
-								/>
-							</div>
-						</div>
-					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
-								<Notification
-									theme='positive'
-									text={_internalData.notification.text}
-									externalLink={_internalData.notification.externalLink}
-									link={_internalData.notification.link}
-								/>
-							</div>
-						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
-								<Notification
-									theme='negative'
+									theme="info"
 									text={_internalData.notification.text}
 									externalLink={_internalData.notification.externalLink}
 									link={_internalData.notification.link}
@@ -316,26 +294,48 @@ export const Example = () => {
 							</div>
 						</div>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
 								<Notification
-									theme='warning'
+									theme="positive"
 									text={_internalData.notification.text}
 									externalLink={_internalData.notification.externalLink}
 									link={_internalData.notification.link}
 								/>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
-								<div className='mb-m'>
+						<div className="col">
+							<div className="bg p-m border border-light">
+								<Notification
+									theme="negative"
+									text={_internalData.notification.text}
+									externalLink={_internalData.notification.externalLink}
+									link={_internalData.notification.link}
+								/>
+							</div>
+						</div>
+					</div>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
+								<Notification
+									theme="warning"
+									text={_internalData.notification.text}
+									externalLink={_internalData.notification.externalLink}
+									link={_internalData.notification.link}
+								/>
+							</div>
+						</div>
+						<div className="col">
+							<div className="bg p-m border border-light">
+								<div className="mb-m">
 									<Toggle />
 									<Toggle checked />
 									<Toggle checked error />
 									<Toggle disabled />
 								</div>
-								<div className='mb-m'>
+								<div className="mb-m">
 									<Toggle innerLabels={['On', 'Off']} />
 									<Toggle checked innerLabels={['On', 'Off']} />
 									<Toggle checked error innerLabels={['On', 'Off']} />
@@ -347,30 +347,30 @@ export const Example = () => {
 							</div>
 						</div>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
-								<Checkbox className='mb-m' description='Optional text'>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
+								<Checkbox className="mb-m" description="Optional text">
 									Checkbox label
 								</Checkbox>
-								<Checkbox className='mb-m' checked>
+								<Checkbox className="mb-m" checked>
 									Checkbox label
 								</Checkbox>
-								<Checkbox className='mb-m' checked error>
+								<Checkbox className="mb-m" checked error>
 									Checkbox label
 								</Checkbox>
-								<Checkbox className='mb-m' disabled>
+								<Checkbox className="mb-m" disabled>
 									Checkbox label
 								</Checkbox>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m border border-light'>{/* <RadioExample /> */}</div>
+						<div className="col">
+							<div className="bg p-m border border-light">{/* <RadioExample /> */}</div>
 						</div>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
 								{/* <StepperExample
 									readOnly={false}
 									model={[
@@ -382,84 +382,84 @@ export const Example = () => {
 								/> */}
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m mb-m border border-light'>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">
 								{/* <SliderExample range={false} value={[5]} /> */}
 							</div>
-							<div className='bg p-m border border-light'>{/* <ProgressBarExample showLabel /> */}</div>
+							<div className="bg p-m border border-light">{/* <ProgressBarExample showLabel /> */}</div>
 						</div>
 					</div>
-					<div className='bg my-m p-m border border-light'>{/* <InputExample /> */}</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>
-								<Avatar name='Manuel Calvo' />
-								<span className=' pl-s text-semibold'>Manuel Calvo</span>
+					<div className="bg my-m p-m border border-light">{/* <InputExample /> */}</div>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">
+								<Avatar name="Manuel Calvo" />
+								<span className=" pl-s text-semibold">Manuel Calvo</span>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m mb-m border border-light'>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">
 								<Badge>50</Badge>
-								<Badge theme='green' className='ml-m'>
+								<Badge theme="green" className="ml-m">
 									1
 								</Badge>
-								<Badge theme='red' className='ml-m'>
+								<Badge theme="red" className="ml-m">
 									6000
 								</Badge>
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m mb-m border border-light'>{/* <IconExample /> */}</div>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">{/* <IconExample /> */}</div>
 						</div>
 					</div>
-					<div className='row mb-m'>
-						<div className='col'>
-							<div className='bg p-m border border-light'>{/* <TagExample /> */}</div>
+					<div className="row mb-m">
+						<div className="col">
+							<div className="bg p-m border border-light">{/* <TagExample /> */}</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m mb-m border border-light'>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">
 								{/* <div className="mb-m"><SpinnerExample /></div>
                                 <div className="mb-m"><SpinnerExample2 /></div> */}
 							</div>
 						</div>
-						<div className='col'>
-							<div className='bg p-m mb-m border border-light'>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">
 								{/* <SkeletonExample height={'80px'} width={'150px'} animation /> */}
 							</div>
 						</div>
 					</div>
 
-					<div className='bg my-m p-m border border-light'>
-						<pre style={{ height: '300px' }} className='border bg-light scrollable-y'>
+					<div className="bg my-m p-m border border-light">
+						<pre style={{ height: '300px' }} className="border bg-light scrollable-y">
 							{`.custom-theme {`}
 							{buildStyles()}
 							{`}`}
 						</pre>
 					</div>
 				</div>
-				<div className='col-xs-6 col-md-4 col-xl2-6  col-xxxl-8 col-xxxl2-4 h-100'>
-					<div className='bg my-m p-m  h-100 d-flex flex-column '>
-						<div style={{}} className='border-bottom border-light'>
+				<div className="col-xs-6 col-md-4 col-xl2-6  col-xxxl-8 col-xxxl2-4 h-100">
+					<div className="bg my-m p-m  h-100 d-flex flex-column ">
+						<div style={{}} className="border-bottom border-light">
 							<Input
-								placeholder='Search'
-								aria-label='Search input'
+								placeholder="Search"
+								aria-label="Search input"
 								onChange={handleOnSearch}
-								iconBefore='search'
+								iconBefore="search"
 								clearable
 								value={query}
-								className='mb-m'
+								className="mb-m"
 							/>
 						</div>
-						<div className='flex-grow-1 scrollable-y pr-m' style={{}}>
+						<div className="flex-grow-1 scrollable-y pr-m" style={{}}>
 							{variablesResults.map((_val, _key) => {
 								return (
-									<div className='d-flex justify-content-start'>
+									<div className="d-flex justify-content-start">
 										<FormControl
 											label={capitalizeFirstLetter(
 												_val.replace('--epods--', '').split('-').join(' '),
 											)}
 											key={+(_key + '0000')}
-											className='col'
+											className="col"
 										>
 											{/* <Input value={variables[_val]} key={+(_key + '0001')}
                                         onChange={(e: any) => {
@@ -473,26 +473,26 @@ export const Example = () => {
 													searchable
 													clearable={false}
 													getValueLabel={customValueLabel}
-													maxDropdownHeight='400px'
+													maxDropdownHeight="400px"
 													creatable
 													//value={_colorOptionsCtrl[variables[_val].replace('var(', '').replace(')', '')]}
 													value={colorOptions[_val]}
-													onChange={params => {
+													onChange={(params) => {
 														handleVariables(params.value, _val);
 													}}
-													labelKey='id'
-													valueKey='label'
+													labelKey="id"
+													valueKey="label"
 													overrides={{ Dropdown: { component: VirtualDropdown } }}
 													//onChange={({ value }) => setValue(value)}
 													//value={value}
 												/>
 											</div>
 										</FormControl>
-										<FormControl label='' className={css({ width: '50px' })}>
+										<FormControl label="" className={css({ width: '50px' })}>
 											<Button
-												theme='secondary'
-												className=''
-												startEnhancer={<Undo size='small' />}
+												theme="secondary"
+												className=""
+												startEnhancer={<Undo size="small" />}
 												onClick={() => {
 													handleVariables(_variablesDropdown[_val], _val);
 												}}

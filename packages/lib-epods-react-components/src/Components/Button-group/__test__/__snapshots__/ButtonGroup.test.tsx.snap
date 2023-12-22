@@ -3,16 +3,17 @@
 exports[`Button-group component is rendered with buttons and icons 1`] = `
 <div
   aria-label="asdf"
-  class="mr-xs buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="mr-xs epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="epo-buttongroup"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="epo-buttonGroup"
   id="id-group"
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="group"
 >
   <button
     aria-checked="false"
+    buttongroupshape="first"
     class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -27,10 +28,10 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -53,10 +54,10 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       />
     </div>
     Primary
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -71,7 +72,6 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -84,6 +84,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -105,10 +106,10 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -123,10 +124,10 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -141,11 +142,11 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -161,11 +162,11 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -179,7 +180,6 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
 </div>
 `;
@@ -187,16 +187,17 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
 exports[`Button-group component is rendered with disabled state 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="epo-buttongroup-disabled"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="epo-buttonGroup-disabled"
   disabled=""
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="group"
 >
   <button
     aria-checked="false"
+    buttongroupshape="first"
     class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -211,10 +212,10 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -237,10 +238,10 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       />
     </div>
     Disabled
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -255,7 +256,6 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -268,6 +268,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -289,11 +290,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="true"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_d1 epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_d2 epo_bw epo_c3 epo_c4 epo_c5 epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_d0 epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_d1 epo_bw epo_c3 epo_c4 epo_c5 epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="true"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -307,10 +308,10 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -325,11 +326,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -345,11 +346,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -363,7 +364,6 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     Disabled
-     
   </button>
 </div>
 `;
@@ -371,15 +371,16 @@ exports[`Button-group component is rendered with disabled state 1`] = `
 exports[`Button-group component is rendered with radio buttons 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="epo-buttongroup-radio"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="epo-buttonGroup-radio"
+  part="epo-buttonGroup-30x"
   role="group"
 >
   <button
     aria-checked="false"
+    buttongroupshape="first"
     class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -394,10 +395,10 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -420,10 +421,10 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       />
     </div>
     Radio
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -438,7 +439,6 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -451,6 +451,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
   <button
     aria-checked="false"
     aria-label="Edit icon button"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -472,11 +473,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="true"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_d1 epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_d2 epo_bw epo_c3 epo_c4 epo_c5 epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_d0 epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_d1 epo_bw epo_c3 epo_c4 epo_c5 epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="true"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -490,10 +491,10 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -508,11 +509,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -528,11 +529,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -546,7 +547,6 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     Radio
-     
   </button>
 </div>
 `;
@@ -554,16 +554,17 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
 exports[`Button-group styles and layouts is rendered with compact size 1`] = `
 <div
   aria-label="compact"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-compact"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-compact"
+  part="epo-buttonGroup-30x"
   role="group"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g3 epo_bh epo_g4 epo_bj epo_bk epo_bl epo_bm epo_g5 epo_g6 epo_g7 epo_g8 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g9 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="first"
+    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g4 epo_bh epo_g5 epo_bj epo_bk epo_bl epo_bm epo_g6 epo_g7 epo_g8 epo_g9 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_ga epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -577,11 +578,11 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
     tabindex="0"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g3 epo_bh epo_g4 epo_bj epo_bk epo_cg epo_ch epo_g5 epo_g6 epo_g7 epo_g8 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g9 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g4 epo_bh epo_g5 epo_bj epo_bk epo_cg epo_ch epo_g6 epo_g7 epo_g8 epo_g9 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_ga epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -595,7 +596,7 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ga epo_cj"
+      class="epo_aj epo_gb epo_cj"
     >
       <i
         aria-hidden="false"
@@ -603,11 +604,11 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g3 epo_bh epo_g4 epo_cz epo_d0 epo_cg epo_ch epo_g5 epo_g6 epo_g7 epo_g8 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g9 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_g4 epo_bh epo_g5 epo_cy epo_cz epo_cg epo_ch epo_g6 epo_g7 epo_g8 epo_g9 epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_ga epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -621,9 +622,8 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
     tabindex="0"
   >
     Button
-     
     <div
-      class="epo_aj epo_gb epo_cj"
+      class="epo_aj epo_gc epo_cj"
     >
       <i
         aria-hidden="false"
@@ -637,16 +637,17 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
 exports[`Button-group styles and layouts is rendered with mini size 1`] = `
 <div
   aria-label="mini"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-mini"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-mini"
+  part="epo-buttonGroup-30x"
   role="group"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_ft epo_bh epo_fu epo_bj epo_bk epo_bl epo_bm epo_fv epo_fw epo_fx epo_fy epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_fz epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="first"
+    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_fu epo_bh epo_fv epo_bj epo_bk epo_bl epo_bm epo_fw epo_fx epo_fy epo_fz epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g0 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -660,11 +661,11 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     tabindex="0"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_ft epo_bh epo_fu epo_bj epo_bk epo_cg epo_ch epo_fv epo_fw epo_fx epo_fy epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_fz epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_fu epo_bh epo_fv epo_bj epo_bk epo_cg epo_ch epo_fw epo_fx epo_fy epo_fz epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g0 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -678,7 +679,7 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_g0 epo_cj"
+      class="epo_aj epo_g1 epo_cj"
     >
       <i
         aria-hidden="false"
@@ -686,11 +687,11 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_ft epo_bh epo_fu epo_bj epo_bk epo_cg epo_ch epo_fv epo_fw epo_fx epo_fy epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_fz epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_fu epo_bh epo_fv epo_bj epo_bk epo_cg epo_ch epo_fw epo_fx epo_fy epo_fz epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g0 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -704,9 +705,8 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     tabindex="0"
   >
     Button
-     
     <div
-      class="epo_aj epo_g1 epo_cj"
+      class="epo_aj epo_g2 epo_cj"
     >
       <i
         aria-hidden="false"
@@ -717,7 +717,8 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
   <button
     aria-checked="false"
     aria-hidden="true"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_ft epo_bh epo_fu epo_cz epo_d0 epo_cg epo_ch epo_fv epo_fw epo_fx epo_fy epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_fz epo_c4 epo_g2 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_fu epo_bh epo_fv epo_cy epo_cz epo_cg epo_ch epo_fw epo_fx epo_fy epo_fz epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_g0 epo_c4 epo_g3 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -738,7 +739,6 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
       />
     </div>
-     
   </button>
 </div>
 `;
@@ -746,18 +746,19 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
 exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_hu epo_hv epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_hv epo_hw epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-shape"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-shape"
   id="id-group"
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="group"
   shape="pill"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -771,11 +772,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -797,11 +798,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
       />
     </div>
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -815,7 +816,6 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     Primary
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -828,7 +828,8 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -849,11 +850,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -869,11 +870,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_hy epo_hz epo_i0 epo_i1 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="pill"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_hz epo_i0 epo_i1 epo_i2 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -887,7 +888,6 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
 </div>
 `;
@@ -895,16 +895,17 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
 exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
 <div
   aria-label="primary"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-primary"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-primary"
+  part="epo-buttonGroup-30x"
   role="group"
   theme="primary"
 >
   <button
     aria-checked="false"
+    buttongroupshape="first"
     class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -921,10 +922,10 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
     theme="primary"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -949,10 +950,10 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -969,7 +970,6 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
     theme="primary"
   >
     Button
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -982,7 +982,8 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
   <button
     aria-checked="false"
     aria-hidden="true"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1005,7 +1006,6 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
       />
     </div>
-     
   </button>
 </div>
 `;
@@ -1013,17 +1013,18 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
 exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-radio"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-radio"
   id="id-group"
   mode="radio"
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="radio"
 >
   <button
     aria-checked="false"
+    buttongroupshape="first"
     class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -1038,10 +1039,10 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -1064,10 +1065,10 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
       />
     </div>
     Primary
-     
   </button>
   <button
     aria-checked="false"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -1082,7 +1083,6 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="-1"
   >
     Primary
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1095,6 +1095,7 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
+    buttongroupshape="square"
     class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
@@ -1116,11 +1117,11 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -1136,11 +1137,11 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="-1"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="last"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1154,7 +1155,6 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="-1"
   >
     Primary
-     
   </button>
 </div>
 `;
@@ -1162,18 +1162,19 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
 exports[`Button-group styles and layouts is rendered with round shape 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_hu epo_hv epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_hv epo_hw epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-shape"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-shape"
   id="id-group"
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="group"
   shape="round"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1187,11 +1188,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1213,11 +1214,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
       />
     </div>
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1231,7 +1232,6 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     Primary
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1244,7 +1244,8 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1265,11 +1266,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -1285,11 +1286,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="round"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1303,7 +1304,6 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
 </div>
 `;
@@ -1311,17 +1311,18 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
 exports[`Button-group styles and layouts is rendered with secondary theme 1`] = `
 <div
   aria-label="secondary"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-secondary"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-secondary"
+  part="epo-buttonGroup-30x"
   role="group"
   theme="secondary"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_gs epo_gt epo_gu epo_bw epo_gv epo_gw epo_gx epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gy epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce epo_h3"
+    buttongroupshape="first"
+    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_gs epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_gt epo_gu epo_gv epo_bw epo_gw epo_gx epo_gy epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce epo_h4"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1337,11 +1338,11 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
     theme="secondary"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_gs epo_gt epo_gu epo_bw epo_gv epo_gw epo_gx epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gy epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce epo_h3"
+    buttongroupshape="square"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_gs epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_gt epo_gu epo_gv epo_bw epo_gw epo_gx epo_gy epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce epo_h4"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1365,11 +1366,11 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_gs epo_gt epo_gu epo_bw epo_gv epo_gw epo_gx epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gy epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce epo_h3"
+    buttongroupshape="last"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_gm epo_gn epo_go epo_gp epo_gq epo_gr epo_gs epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_gt epo_gu epo_gv epo_bw epo_gw epo_gx epo_gy epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce epo_h4"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1385,7 +1386,6 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
     theme="secondary"
   >
     Button
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1401,18 +1401,19 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
 exports[`Button-group styles and layouts is rendered with square shape 1`] = `
 <div
   aria-label="button group"
-  class="undefined buttongroup epo_aj epo_hu epo_hv epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_hv epo_hw epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-shape"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-shape"
   id="id-group"
-  part="epo-buttongroup-30x"
+  part="epo-buttonGroup-30x"
   role="group"
   shape="square"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1426,11 +1427,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1452,11 +1453,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
       />
     </div>
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1470,7 +1471,6 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     Primary
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1483,7 +1483,8 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
   <button
     aria-checked="false"
     aria-label="edit"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_cu epo_cv epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cw epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1504,11 +1505,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
       />
     </div>
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_cy epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_bt epo_bw epo_c3 epo_c4 epo_c5 epo_bs epo_br epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-disabled="true"
@@ -1524,11 +1525,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hw epo_bc epo_hx epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
+    buttongroupshape="square"
+    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_hx epo_bc epo_hy epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1542,7 +1543,6 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     Primary
-     
   </button>
 </div>
 `;
@@ -1550,17 +1550,18 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
 exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
 <div
   aria-label="tertiary"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-tertiary"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-tertiary"
+  part="epo-buttonGroup-30x"
   role="group"
   theme="tertiary"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_h4 epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_h9 epo_ha epo_hb epo_bw epo_hc epo_hd epo_he epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_hf epo_hg epo_hh epo_cd epo_ce epo_hi epo_hj epo_hk epo_hl epo_hm"
+    buttongroupshape="first"
+    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_h5 epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_ha epo_hb epo_hc epo_bw epo_hd epo_he epo_hf epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_h0 epo_h1 epo_h2 epo_h3 epo_hg epo_hh epo_hi epo_cd epo_ce epo_hj epo_hk epo_hl epo_hm epo_hn"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1576,11 +1577,11 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
     theme="tertiary"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_h4 epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_h9 epo_ha epo_hb epo_bw epo_hc epo_hd epo_he epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_hf epo_hg epo_hh epo_cd epo_ce epo_hi epo_hj epo_hk epo_hl epo_hm"
+    buttongroupshape="square"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_h5 epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_ha epo_hb epo_hc epo_bw epo_hd epo_he epo_hf epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_h0 epo_h1 epo_h2 epo_h3 epo_hg epo_hh epo_hi epo_cd epo_ce epo_hj epo_hk epo_hl epo_hm epo_hn"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1604,11 +1605,11 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_h4 epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_h9 epo_ha epo_hb epo_bw epo_hc epo_hd epo_he epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_gz epo_h0 epo_h1 epo_h2 epo_hf epo_hg epo_hh epo_cd epo_ce epo_hi epo_hj epo_hk epo_hl epo_hm"
+    buttongroupshape="last"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_h5 epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_ha epo_hb epo_hc epo_bw epo_hd epo_he epo_hf epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_h0 epo_h1 epo_h2 epo_h3 epo_hg epo_hh epo_hi epo_cd epo_ce epo_hj epo_hk epo_hl epo_hm epo_hn"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1624,7 +1625,6 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
     theme="tertiary"
   >
     Button
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1640,17 +1640,18 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
 exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
 <div
   aria-label="toggle"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
+  class="undefined epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
   data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="buttongroup-toggle"
-  part="epo-buttongroup-30x"
+  data-epo="epo-buttonGroup-30x"
+  data-testid="buttonGroup-toggle"
+  part="epo-buttonGroup-30x"
   role="group"
   theme="toggle"
 >
   <button
     aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_hn epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_ho epo_hp epo_hq epo_hr epo_hs epo_ht epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hf epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce"
+    buttongroupshape="first"
+    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_ho epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_hp epo_hq epo_hr epo_hs epo_ht epo_hu epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hg epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1666,11 +1667,11 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
     theme="toggle"
   >
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_hn epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_ho epo_hp epo_hq epo_hr epo_hs epo_ht epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hf epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce"
+    buttongroupshape="square"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_ho epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_hp epo_hq epo_hr epo_hs epo_ht epo_hu epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hg epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1694,11 +1695,11 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
       />
     </div>
     Button
-     
   </button>
   <button
     aria-checked="false"
-    class="undefined epo_d3 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gc epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gk epo_hn epo_h5 epo_gn epo_go epo_gp epo_gq epo_h6 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h7 epo_h8 epo_ho epo_hp epo_hq epo_hr epo_hs epo_ht epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hf epo_gz epo_h0 epo_h1 epo_h2 epo_cb epo_cc epo_cd epo_ce"
+    buttongroupshape="last"
+    class="undefined epo_d2 epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_gd epo_ge epo_gf epo_gg epo_gh epo_gi epo_gj epo_gk epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_gl epo_ho epo_h6 epo_go epo_gp epo_gq epo_gr epo_h7 epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cy epo_cz epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_h8 epo_h9 epo_hp epo_hq epo_hr epo_hs epo_ht epo_hu epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_hg epo_h0 epo_h1 epo_h2 epo_h3 epo_cb epo_cc epo_cd epo_ce"
     data-active="false"
     data-baseweb="button"
     data-epo="epo-button-30x"
@@ -1714,7 +1715,6 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
     theme="toggle"
   >
     Button
-     
     <div
       class="epo_aj epo_ct epo_cj"
     >
@@ -1723,74 +1723,6 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
         class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
       />
     </div>
-  </button>
-</div>
-`;
-
-exports[`Button-group with stateful variant should render with stateful variant 1`] = `
-<div
-  aria-label="button group"
-  class="undefined buttongroup epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap"
-  data-baseweb="button-group"
-  data-epo="epo-buttongroup-30x"
-  data-testid="epo-buttongroup"
-  mode="checkbox"
-  part="epo-buttongroup-30x"
-  role="group"
->
-  <button
-    aria-checked="false"
-    class="undefined epo_ae epo_af epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
-    data-active="false"
-    data-baseweb="button"
-    data-epo="epo-button-30x"
-    data-key="0"
-    data-size="default"
-    kind="secondary"
-    overrides="[object Object]"
-    part="epo-button-30x"
-    role="checkbox"
-    shape="default"
-    tabindex="0"
-  >
-    Label 1
-     
-  </button>
-  <button
-    aria-checked="true"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_d1 epo_c0 epo_c1 epo_c2 epo_bu epo_bv epo_d2 epo_bw epo_c3 epo_c4 epo_c5 epo_c6 epo_bx epo_by epo_bz epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
-    data-active="true"
-    data-baseweb="button"
-    data-epo="epo-button-30x"
-    data-key="1"
-    data-size="default"
-    kind="secondary"
-    overrides="[object Object]"
-    part="epo-button-30x"
-    role="checkbox"
-    shape="default"
-    tabindex="0"
-  >
-    Label 2
-     
-  </button>
-  <button
-    aria-checked="false"
-    class="undefined epo_ag epo_ae epo_ah epo_ai epo_aq epo_ao epo_ap epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_cz epo_d0 epo_cg epo_ch epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf"
-    data-active="false"
-    data-baseweb="button"
-    data-epo="epo-button-30x"
-    data-key="2"
-    data-size="default"
-    kind="secondary"
-    overrides="[object Object]"
-    part="epo-button-30x"
-    role="checkbox"
-    shape="default"
-    tabindex="0"
-  >
-    Label 3
-     
   </button>
 </div>
 `;

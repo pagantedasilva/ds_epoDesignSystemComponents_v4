@@ -2,7 +2,7 @@ import { cleanup, fireEvent, getByText, render, screen } from '@testing-library/
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
-import { ButtonGroup, StatefulButtonGroup } from '..';
+import { ButtonGroup } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
 import { Checkbox, Disabled, Dropdown, Radio, Tooltips } from '../storybook/base/ButtonGroup.test.stories';
@@ -11,7 +11,7 @@ const user = userEvent.setup();
 
 describe('Button-group component', () => {
 	const ButtonGroupThemeDefault = wrappedWithTheme(
-		<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
+		<ButtonGroup data-testid="epo-buttonGroup" id="id-group" aria-label="asdf" className="mr-xs">
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
@@ -34,20 +34,20 @@ describe('Button-group component', () => {
 
 	test('is rendered with buttons and icons', () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
+		expect(getByTestId('epo-buttonGroup')).toMatchSnapshot();
 	});
 
 	test('is rendered with disabled state', () => {
 		const ButtonGroupWithDisabledTheme = wrappedWithTheme(
-			<Disabled data-testid="epo-buttongroup-disabled">Disabled</Disabled>,
+			<Disabled data-testid="epo-buttonGroup-disabled">Disabled</Disabled>,
 		);
 		const { getByTestId } = render(<ButtonGroupWithDisabledTheme />);
-		expect(getByTestId('epo-buttongroup-disabled')).toMatchSnapshot();
+		expect(getByTestId('epo-buttonGroup-disabled')).toMatchSnapshot();
 	});
 
 	test('is rendered with tooltip', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
-			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
+			<Tooltips data-testid="epo-buttonGroup-tooltip">Tooltips</Tooltips>,
 		);
 		const { container } = render(<ButtonGroupWithTheme />);
 
@@ -68,14 +68,14 @@ describe('Button-group component', () => {
 	});
 
 	test('is rendered with radio buttons', () => {
-		const ButtonGroupWithRadio = wrappedWithTheme(<Radio data-testid="epo-buttongroup-radio">Radio</Radio>);
+		const ButtonGroupWithRadio = wrappedWithTheme(<Radio data-testid="epo-buttonGroup-radio">Radio</Radio>);
 		const { getByTestId } = render(<ButtonGroupWithRadio />);
-		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
+		expect(getByTestId('epo-buttonGroup-radio')).toMatchSnapshot();
 	});
 
 	test('is rendered with checkbox buttons', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
-			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,
+			<Checkbox data-testid="epo-buttonGroup-checkbox">Checkbox</Checkbox>,
 		);
 		render(<ButtonGroupWithTheme />);
 		const nodes = screen.queryAllByText('Checkbox');
@@ -104,7 +104,7 @@ describe('Button-group component', () => {
 
 	test('is rendered with dropdown buttons', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
-			<Dropdown data-testid="epo-buttongroup-dropdown">Select</Dropdown>,
+			<Dropdown data-testid="epo-buttonGroup-dropdown">Select</Dropdown>,
 		);
 		render(<ButtonGroupWithTheme />);
 		const nodesText = screen.queryAllByText('Select');
@@ -122,7 +122,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to next button when pressed arrow right', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[0].focus();
 		expect(buttons[0]).toHaveFocus();
 		await user.keyboard('[ArrowRight]');
@@ -131,7 +131,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to previous button when have focus on second button and pressed arrow left', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[1].focus();
 		expect(buttons[1]).toHaveFocus();
 		await user.keyboard('[ArrowLeft]');
@@ -140,7 +140,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to last button when have focus on first button and pressed arrow left', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[0].focus();
 		expect(buttons[0]).toHaveFocus();
 		await user.keyboard('[ArrowLeft]');
@@ -149,7 +149,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to previous button when focus is on second button and pressed arrow up', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[1].focus();
 		expect(buttons[1]).toHaveFocus();
 		await user.keyboard('[ArrowUp]');
@@ -158,7 +158,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to last button when focus is on first button and pressed arrow up', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[0].focus();
 		expect(buttons[0]).toHaveFocus();
 		await user.keyboard('[ArrowUp]');
@@ -167,7 +167,7 @@ describe('Button-group component', () => {
 
 	test('should change focus to next button when pressed arrow down', async () => {
 		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
 		buttons[0].focus();
 		expect(buttons[0]).toHaveFocus();
 		await user.keyboard('[ArrowDown]');
@@ -175,51 +175,59 @@ describe('Button-group component', () => {
 	});
 
 	test('should change focus to last button when pressed Tab key', async () => {
-		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
-		buttons[2].focus();
-		expect(buttons[2]).toHaveFocus();
+		const ButtonGroupThemeDefaultKS = wrappedWithTheme(
+			<ButtonGroup
+				data-testid="epo-buttonGroup"
+				id="id-group"
+				aria-label="asdf"
+				className="mr-xs"
+				disableKeyboardSupport
+			>
+				<Button>Primary</Button>
+				<Button iconBefore="edit">Primary</Button>
+				<Button iconAfter="edit">Primary</Button>
+				<Button aria-label="edit" iconBefore="edit"></Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button disabled>Primary</Button>
+				<Button>Primary</Button>
+			</ButtonGroup>,
+		);
+		const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+		const INITIAL_FOCUS = 2;
+		buttons[INITIAL_FOCUS].focus();
+		expect(buttons[INITIAL_FOCUS]).toHaveFocus();
 		await user.keyboard('{Tab}');
-		expect(buttons[buttons.length - 1]).toHaveFocus();
+		expect(buttons[INITIAL_FOCUS + 1]).toHaveFocus();
 	});
 
 	test('should change focus to first button when pressed Shift+Tab keys', async () => {
-		const { getByTestId } = render(<ButtonGroupThemeDefault />);
-		const buttons = getByTestId('epo-buttongroup').querySelectorAll('button');
-		buttons[2].focus();
-		expect(buttons[2]).toHaveFocus();
+		const ButtonGroupThemeDefaultKS = wrappedWithTheme(
+			<ButtonGroup
+				data-testid="epo-buttonGroup"
+				id="id-group"
+				aria-label="asdf"
+				className="mr-xs"
+				disableKeyboardSupport
+			>
+				<Button>Primary</Button>
+				<Button iconBefore="edit">Primary</Button>
+				<Button iconAfter="edit">Primary</Button>
+				<Button aria-label="edit" iconBefore="edit"></Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button disabled>Primary</Button>
+				<Button>Primary</Button>
+			</ButtonGroup>,
+		);
+		const { getByTestId } = render(<ButtonGroupThemeDefaultKS />);
+		const INITIAL_FOCUS = 2;
+		const buttons = getByTestId('epo-buttonGroup').querySelectorAll('button');
+		buttons[INITIAL_FOCUS].focus();
+		expect(buttons[INITIAL_FOCUS]).toHaveFocus();
 		await user.keyboard('{Shift>}{Tab}{/Shift}');
-		expect(buttons[0]).toHaveFocus();
-	});
-});
-
-describe('Button-group with stateful variant', () => {
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	const ButtonGroupStateful = wrappedWithTheme(
-		<StatefulButtonGroup mode={'checkbox'} initialState={{ selected: 1 }} data-testid="epo-buttongroup">
-			<Button>Label 1</Button>
-			<Button>Label 2</Button>
-			<Button>Label 3</Button>
-		</StatefulButtonGroup>,
-	);
-	test('should render with stateful variant', () => {
-		const { getByTestId } = render(<ButtonGroupStateful />);
-		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
-	});
-
-	test('should have shape default and border radius on first and last buttons', () => {
-		const { container } = render(<ButtonGroupStateful />);
-		const buttons = container.querySelectorAll('button');
-		//first button
-		expect(buttons[0]).toHaveAttribute('shape', 'default');
-		expect(buttons[0]).toHaveStyle('border-bottom-left-radius: var(--epods--border-radius)');
-		expect(buttons[0]).toHaveStyle('border-top-left-radius: var(--epods--border-radius)');
-		//last button
-		expect(buttons[buttons.length - 1]).toHaveAttribute('shape', 'default');
-		expect(buttons[buttons.length - 1]).toHaveStyle('border-bottom-right-radius: var(--epods--border-radius)');
-		expect(buttons[buttons.length - 1]).toHaveStyle('border-top-right-radius: var(--epods--border-radius)');
+		expect(buttons[INITIAL_FOCUS - 1]).toHaveFocus();
 	});
 });
 
@@ -242,7 +250,7 @@ describe('Button-group styles and layouts', () => {
 	// ----------- SIZES
 	test('is rendered with mini size', () => {
 		const ButtonGroupMini = wrappedWithTheme(
-			<ButtonGroup size="mini" aria-label="mini" data-testid="buttongroup-mini">
+			<ButtonGroup size="mini" aria-label="mini" data-testid="buttonGroup-mini">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
@@ -250,24 +258,24 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupMini />);
-		expect(getByTestId('buttongroup-mini')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-mini')).toMatchSnapshot();
 	});
 
 	test('is rendered with compact size', () => {
 		const ButtonGroupCompact = wrappedWithTheme(
-			<ButtonGroup aria-label="compact" size="compact" data-testid="buttongroup-compact">
+			<ButtonGroup aria-label="compact" size="compact" data-testid="buttonGroup-compact">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupCompact />);
-		expect(getByTestId('buttongroup-compact')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-compact')).toMatchSnapshot();
 	});
 
 	// ----------- THEMES
 	const ButtonGroupThemeDefault = wrappedWithTheme(
-		<ButtonGroup data-testid="epo-buttongroup" id="id-group">
+		<ButtonGroup data-testid="epo-buttonGroup" id="id-group">
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
@@ -297,7 +305,7 @@ describe('Button-group styles and layouts', () => {
 
 	test('is rendered with primary theme', () => {
 		const ButtonGroupPrimary = wrappedWithTheme(
-			<ButtonGroup theme="primary" aria-label="primary" data-testid="buttongroup-primary">
+			<ButtonGroup theme="primary" aria-label="primary" data-testid="buttonGroup-primary">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
@@ -305,49 +313,49 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupPrimary />);
-		expect(getByTestId('buttongroup-primary')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-primary')).toMatchSnapshot();
 	});
 
 	test('is rendered with secondary theme', () => {
 		const ButtonGroupSecondary = wrappedWithTheme(
-			<ButtonGroup aria-label="secondary" theme="secondary" data-testid="buttongroup-secondary">
+			<ButtonGroup aria-label="secondary" theme="secondary" data-testid="buttonGroup-secondary">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupSecondary />);
-		expect(getByTestId('buttongroup-secondary')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-secondary')).toMatchSnapshot();
 	});
 
 	test('is rendered with tertiary theme', () => {
 		const ButtonGroupTertiary = wrappedWithTheme(
-			<ButtonGroup aria-label="tertiary" theme="tertiary" data-testid="buttongroup-tertiary">
+			<ButtonGroup aria-label="tertiary" theme="tertiary" data-testid="buttonGroup-tertiary">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupTertiary />);
-		expect(getByTestId('buttongroup-tertiary')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-tertiary')).toMatchSnapshot();
 	});
 
 	test('is rendered with toggle theme', () => {
 		const ButtonGroupTheme = wrappedWithTheme(
-			<ButtonGroup aria-label="toggle" theme="toggle" data-testid="buttongroup-toggle">
+			<ButtonGroup aria-label="toggle" theme="toggle" data-testid="buttonGroup-toggle">
 				<Button>Button</Button>
 				<Button iconBefore="mode_edit">Button</Button>
 				<Button iconAfter="mode_edit">Button</Button>
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupTheme />);
-		expect(getByTestId('buttongroup-toggle')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-toggle')).toMatchSnapshot();
 	});
 
 	// ----------- SHAPES
 	test('is rendered with square shape', () => {
 		const ButtonGroupShape = wrappedWithTheme(
-			<ButtonGroup data-testid="buttongroup-shape" id="id-group" shape="square">
+			<ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="square">
 				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
@@ -357,12 +365,12 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupShape />);
-		expect(getByTestId('buttongroup-shape')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
 	});
 
 	test('is rendered with round shape', () => {
 		const ButtonGroupShape = wrappedWithTheme(
-			<ButtonGroup data-testid="buttongroup-shape" id="id-group" shape="round">
+			<ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="round">
 				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
@@ -372,12 +380,12 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupShape />);
-		expect(getByTestId('buttongroup-shape')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
 	});
 
 	test('is rendered with pill shape', () => {
 		const ButtonGroupShape = wrappedWithTheme(
-			<ButtonGroup data-testid="buttongroup-shape" id="id-group" shape="pill">
+			<ButtonGroup data-testid="buttonGroup-shape" id="id-group" shape="pill">
 				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
@@ -387,13 +395,13 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupShape />);
-		expect(getByTestId('buttongroup-shape')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-shape')).toMatchSnapshot();
 	});
 
 	// ----------- BEHAVIOUR
 	test('is rendered with radio mode', () => {
 		const ButtonGroupRadio = wrappedWithTheme(
-			<ButtonGroup data-testid="buttongroup-radio" id="id-group" mode="radio">
+			<ButtonGroup data-testid="buttonGroup-radio" id="id-group" mode="radio">
 				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
@@ -403,6 +411,6 @@ describe('Button-group styles and layouts', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<ButtonGroupRadio />);
-		expect(getByTestId('buttongroup-radio')).toMatchSnapshot();
+		expect(getByTestId('buttonGroup-radio')).toMatchSnapshot();
 	});
 });
