@@ -44,6 +44,27 @@ describe('List component', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
 	});
+
+	const ListNoItems = wrappedWithTheme(
+		<List
+			onItemSelect={(item: any) => {
+				console.log(`${item.item.label} selected`);
+			}}
+			items={[]}
+			styleListContainer={{
+				width: '300px',
+			}}
+		/>,
+	);
+
+	test('should render with no items', () => {
+		render(<ListNoItems />);
+		/*
+		const warnSpy = jest.spyOn(console, 'warn');
+		expect(warnSpy).toHaveBeenCalledWith("DS components - The list has items without ids. It is recommended to add id on each item.");
+		*/
+		expect(screen.getByText('No results')).toBeInTheDocument();
+	});
 });
 
 describe('Item base component', () => {
@@ -138,3 +159,49 @@ describe('Item split component', () => {
 		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
 	});
 }); */
+
+describe('Item base component', () => {
+	const Icons = () => {
+		const disabled = true;
+	
+		return (
+			<List
+				data-testid='epo-list'
+				styleListContainer={{
+					width: '300px',
+					boxShadow: '0 0 0 transparent',
+				}}
+				onItemSelect={(item: any) => console.log('selected item', item)}
+				items={[
+					{ label: 'Item One', icon: 'mode_edit' },
+					{ label: 'Item One', icon: 'delete', colorIcon: 'var(--epods--color-signal-error-text)' },
+					{ label: 'Item One', icon: 'mode_edit', colorIcon: undefined },
+					{
+						label: 'Item Two',
+						icon: 'search',
+						disabled: disabled,
+						colorIcon: disabled ? 'var(--epods--color-text-disabled)' : undefined,
+					},
+					{ label: 'Item Three', icon: false },
+					{ label: 'Item Four', icon: false },
+				]}
+			/>
+		);
+	};
+
+	const ListWithIcons = wrappedWithTheme(<Icons/>);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<ListWithIcons />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered with coloured icon', () => {
+		const { container } = render(<ListWithIcons />);
+		expect(container.querySelector('.icon-delete')).toHaveStyle('color:var(--epods--color-signal-error-text)');
+	});
+});
