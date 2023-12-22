@@ -231,36 +231,6 @@ describe('Button-group component', () => {
 	});
 });
 
-// describe('Button-group with stateful variant', () => {
-// 	afterEach(cleanup);
-// 	expect.extend(toHaveNoViolations);
-
-// 	const ButtonGroupStateful = wrappedWithTheme(
-// 		<StatefulButtonGroup mode={'checkbox'} initialState={{ selected: 1 }} data-testid="epo-buttonGroup">
-// 			<Button>Label 1</Button>
-// 			<Button>Label 2</Button>
-// 			<Button>Label 3</Button>
-// 		</StatefulButtonGroup>,
-// 	);
-// 	test('should render with stateful variant', () => {
-// 		const { getByTestId } = render(<ButtonGroupStateful />);
-// 		expect(getByTestId('epo-buttonGroup')).toMatchSnapshot();
-// 	});
-
-// 	test('should have shape default and border radius on first and last buttons', () => {
-// 		const { container } = render(<ButtonGroupStateful />);
-// 		const buttons = container.querySelectorAll('button');
-// 		//first button
-// 		expect(buttons[0]).toHaveAttribute('shape', 'default');
-// 		expect(buttons[0]).toHaveStyle('border-bottom-left-radius: var(--epods--border-radius)');
-// 		expect(buttons[0]).toHaveStyle('border-top-left-radius: var(--epods--border-radius)');
-// 		//last button
-// 		expect(buttons[buttons.length - 1]).toHaveAttribute('shape', 'default');
-// 		expect(buttons[buttons.length - 1]).toHaveStyle('border-bottom-right-radius: var(--epods--border-radius)');
-// 		expect(buttons[buttons.length - 1]).toHaveStyle('border-top-right-radius: var(--epods--border-radius)');
-// 	});
-// });
-
 describe('Button-group styles and layouts', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
