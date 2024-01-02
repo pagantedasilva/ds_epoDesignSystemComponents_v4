@@ -28,7 +28,7 @@ export interface UserData {
 
 export type LanguageItemType = {
 	label: string;
-	classname: string;
+	className: string;
 	iconBefore: string;
 	ariaLabel: string;
 	shortLanguage: string;
