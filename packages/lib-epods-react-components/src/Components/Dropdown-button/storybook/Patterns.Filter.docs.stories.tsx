@@ -1,12 +1,6 @@
 import React from 'react';
-
-import { DropdownButton, DropdownButtonProps } from '..';
-import { TItem } from '../types';
-import { List as StatefulMenu } from '../../List';
-import { MIcon } from '../../Icon';
-import { Badge } from '../../Badge';
+import { DropdownButton } from '..';
 import { DialogLogicBody } from '../../Filter/storybook/Filter.overlay.drupal.stories';
-import { Button } from '../../Button';
 
 export default {
 	title: 'Basics/DropdownButton/Patterns/Filter',
@@ -34,16 +28,13 @@ export default {
 	},
 };
 
-
-
-
 export const Filter = () => {
 	const [items, setItems] = React.useState(4);
-	const childRef = React.useRef();
+	const childRef = React.useRef<any>();
 
 	const handleUpdateItems = (count: number) => {
 		console.log('items count: ', count);
-		setItems(count)
+		setItems(count);
 	};
 	return (
 		<DropdownButton
@@ -54,11 +45,16 @@ export const Filter = () => {
 			}}
 			nestedComponent={
 				<div className="p-s">
-					<DialogLogicBody updateItemsCount={(data: number) => {
-						handleUpdateItems(data);
-					}} handleClose={() => childRef?.current?.setClose()} />
+					<DialogLogicBody
+						updateItemsCount={(data: number) => {
+							handleUpdateItems(data);
+						}}
+						handleClose={() => childRef?.current?.setClose()}
+					/>
 				</div>
 			}
-		>{items} of 10</DropdownButton>
+		>
+			{items} of 10
+		</DropdownButton>
 	);
 };

@@ -104,7 +104,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const handleSelect = (data: any) => {
 		const { item } = data;
 
-		const newArrayState = items.map(localItem => {
+		const newArrayState = items.map((localItem) => {
 			if (localItem.id !== item.id) {
 				return localItem;
 			}
@@ -137,7 +137,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				theme={theme}
 				multiselect={multiselect}
 				styleListContainer={styleListContainer}
-				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+				onItemSelect={(item) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
 				popoverOverrides={args.popoverOverrides}
 			/>
