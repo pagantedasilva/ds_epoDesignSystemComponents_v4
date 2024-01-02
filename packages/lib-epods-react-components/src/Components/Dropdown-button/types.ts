@@ -177,11 +177,15 @@ export interface ISharedOwnProps {
 	/**
 	 * Props to be passed to the popover
 	 */
-	popoverProps?: PopoverProps;
+	popoverProps?: Omit<PopoverProps, 'children' | 'content' | 'isOpen'>;
 	/**
 	 * Exposed property for setting/controlling if popover is opened
 	 */
 	isPopoverOpen?: boolean;
+	/**
+	 *
+	 */
+	callToClose?: any;
 }
 
 // External libraries props shared between smart and dummy

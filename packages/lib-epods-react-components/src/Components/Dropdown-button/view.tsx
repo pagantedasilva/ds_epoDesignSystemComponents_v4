@@ -21,6 +21,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		multiselect,
 		children,
 		buttonGroupShape,
+		callToClose,
 		className,
 		buttonClassName,
 		overrides,
@@ -96,6 +97,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		setOpen(isPopoverOpen);
 		setIsPrevPopoverOpen(isPopoverOpen);
 	}
+
+	React.useEffect(() => {
+		setOpen(false);
+	}, [callToClose]);
 
 	React.useEffect(() => {
 		if (window.self === closeOnScroll) {
