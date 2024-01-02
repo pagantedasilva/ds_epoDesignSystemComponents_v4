@@ -1,4 +1,4 @@
-import { borderRadius, borderColor, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { borderColor, borderRadius, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
 
 export const COLOR_OPTIONS = {
 	primary: 'var(--epods--color-grey-0)',
@@ -30,11 +30,8 @@ export const popoverArrow = () => {
 	};
 };
 
-
-
 export const popOverBodyStyle = () => {
 	return {
-		// width: '900px',
 		zIndex: 100,
 		marginTop: 'var(--epods--space-inset-s)',
 		boxShadow: 'var(--epods--box-shadow-third-bottom)',
