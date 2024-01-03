@@ -13,30 +13,28 @@ export const FormControlFieldset = (props: FormGroupProps) => {
 	const { overrides = {}, className, ...rest } = props;
 	const [css] = useStyletron();
 	return (
-		<fieldset className={`${className} ${css({
-			...borderColor("var(--epods--color-border-light)"),
-			...borderWidth("var(--epods--border-width)"),
-			...borderRadius("var(--epods--border-radius)"),
-			minWidth: "0",
-		})}`}>
+		<fieldset
+			className={`${className} ${css({
+				...borderColor('var(--epods--color-border-light)'),
+				...borderWidth('var(--epods--border-width)'),
+				...borderRadius('var(--epods--border-radius)'),
+				minWidth: '0',
+			})}`}
+		>
 			<View
 				{...rest}
-				overrides={mergeOverrides(
-					// @ts-ignore
-					overrides,
-					{
-						Label: {
-							props: {
-								$as: 'legend',
-							},
-						},
-						ControlContainer: {
-							style: {
-								display: 'inline-block',
-							},
+				overrides={mergeOverrides(overrides, {
+					Label: {
+						props: {
+							$as: 'legend',
 						},
 					},
-				)}
+					ControlContainer: {
+						style: {
+							display: 'inline-block',
+						},
+					},
+				})}
 			/>
 		</fieldset>
 	);
