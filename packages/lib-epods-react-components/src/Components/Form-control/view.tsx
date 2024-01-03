@@ -74,7 +74,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				{...rest}
 				label={finalLabel}
 				caption={finalCaption}
-				// @ts-ignore
 				overrides={mergeOverrides(overrides(props), passedOverrides)}
 			>
 				{children}
