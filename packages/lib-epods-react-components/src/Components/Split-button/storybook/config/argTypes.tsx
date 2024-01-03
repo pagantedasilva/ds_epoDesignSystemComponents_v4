@@ -74,7 +74,7 @@ export const argTypes = {
 		},
 		defaultValue: {},
 	},
-	toogleActionButton: {
+	toggleActionButton: {
 		description: 'TBD',
 		table: {
 			category: 'Control and layout',
