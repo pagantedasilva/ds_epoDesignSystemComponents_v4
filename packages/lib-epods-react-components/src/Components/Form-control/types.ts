@@ -1,6 +1,13 @@
 import { FormControlProps } from 'baseui/form-control';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export declare const SIZE: {
+	readonly default: 'default';
+	readonly large: 'large';
+	readonly compact: 'compact';
+	readonly mini: 'mini';
+};
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -13,7 +20,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
+	size?: keyof typeof SIZE;
 	/**
 	 * Enables the warning text color
 	 */
