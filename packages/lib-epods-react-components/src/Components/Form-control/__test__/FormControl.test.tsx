@@ -15,7 +15,7 @@ describe('FormControl component', () => {
 		const FromControlWithTheme = wrappedWithTheme(
 			<FormControl label="Form control label" caption="Optional caption" className="test" isCaptionOverlay>
 				<Input aria-label="Input label" id="hello-input" />
-			</FormControl>
+			</FormControl>,
 		);
 		const { container } = render(<FromControlWithTheme />);
 		const results = await axe(container);
@@ -26,10 +26,10 @@ describe('FormControl component', () => {
 		const FromControlWithTheme = wrappedWithTheme(
 			<FormControl label="Form control label" caption="Optional caption" className="test" required error>
 				<Input aria-label="Input label" id="hello-input" />
-			</FormControl>
+			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const errorIcon = screen.getByTestId("FeedbackErrorIcon");
+		const errorIcon = screen.getByTestId('FeedbackErrorIcon');
 		expect(errorIcon).toBeInTheDocument();
 	});
 
@@ -37,10 +37,10 @@ describe('FormControl component', () => {
 		const FromControlWithTheme = wrappedWithTheme(
 			<FormControl label="Form control label" caption="Optional caption" className="test" required warning>
 				<Input aria-label="Input label" id="hello-input" />
-			</FormControl>
+			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const warningIcon = screen.getByTestId("WarningIcon");
+		const warningIcon = screen.getByTestId('WarningIcon');
 		expect(warningIcon).toBeInTheDocument();
 	});
 
@@ -48,11 +48,11 @@ describe('FormControl component', () => {
 		const FromControlWithTheme = wrappedWithTheme(
 			<FormControl label="Form control label" caption="Optional caption" className="test" positive>
 				<Input aria-label="Input label" id="hello-input" />
-			</FormControl>
+			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const errorIcon = screen.queryByTestId("FeedbackErrorIcon");
-		const warningIcon = screen.queryByTestId("WarningIcon");
+		const errorIcon = screen.queryByTestId('FeedbackErrorIcon');
+		const warningIcon = screen.queryByTestId('WarningIcon');
 		expect(errorIcon).not.toBeInTheDocument();
 		expect(warningIcon).not.toBeInTheDocument();
 	});
@@ -69,10 +69,14 @@ describe('FormControlFieldset component', () => {
 	const valueSecond = true;
 	const valueThird = false;
 
-
 	test('has no a11y errors', async () => {
 		const FormControlFieldsetWithTheme = wrappedWithTheme(
-			<FormControlFieldset label="Default:" caption="Caption group" className="h-100 ml-xs" overrides={{ Label: { style: { background: 'red' } } }}>
+			<FormControlFieldset
+				label="Default:"
+				caption="Caption group"
+				className="h-100 ml-xs"
+				overrides={{ Label: { style: { background: 'red' } } }}
+			>
 				<>
 					<div className="w-100">
 						<Checkbox
@@ -106,7 +110,7 @@ describe('FormControlFieldset component', () => {
 						</Checkbox>
 					</div>
 				</>
-			</FormControlFieldset>
+			</FormControlFieldset>,
 		);
 		const { container } = render(<FormControlFieldsetWithTheme />);
 		const results = await axe(container);
@@ -149,7 +153,7 @@ describe('FormControlFieldset component', () => {
 						</Checkbox>
 					</div>
 				</>
-			</FormControlFieldset>
+			</FormControlFieldset>,
 		);
 		const { container } = render(<FormControlFieldsetWithTheme />);
 		expect(container).toBeInTheDocument();
