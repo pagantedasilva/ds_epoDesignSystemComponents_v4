@@ -1,11 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { Input, InputProps } from '..';
-import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -33,10 +30,7 @@ export const Captions = (args: InputProps) => {
 	return (
 		<div className="">
 			<div className="p-m resizable border border-dashed rounded m-m mb-l">
-				<FormControl
-					label={'Default'}
-					caption="Caption Caption Caption Caption Caption"
-				>
+				<FormControl label={'Default'} caption="Caption Caption Caption Caption Caption">
 					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" className="w-auto" />
 				</FormControl>
 			</div>
@@ -47,7 +41,8 @@ export const Captions = (args: InputProps) => {
 					caption="Caption Caption Caption Caption Caption"
 					caption-props={{ className: 'd-inline m-0 align-text-top' }}
 				>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						placeholder="Placeholder"
 						aria-label="Real label"
 						className="w-auto mr-s2 d-inline-block"
@@ -69,14 +64,15 @@ export const Captions = (args: InputProps) => {
 								display: 'inline-flex',
 								alignItems: 'center',
 								marginBottom: 0,
-							}
-						}
+							},
+						},
 					}}
 				>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						placeholder="Placeholder"
 						aria-label="Real label"
-						className={"d-inline-block ml-s2 w-auto " + css({ minWidth: '150px' })}
+						className={'d-inline-block ml-s2 w-auto ' + css({ minWidth: '150px' })}
 						disabled
 					/>
 				</FormControl>

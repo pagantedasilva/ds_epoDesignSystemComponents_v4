@@ -5,21 +5,20 @@ import { Input, InputProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
-
 
 export default {
 	title: 'Forms/Input/Patterns/Group',
 	component: Input,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -46,13 +45,16 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 				warning={warning}
 				disabled={disabled}
 				size="mini"
-				className={'rounded-0 rounded-left border-right-0 ' + css({ ':focus-within': { position: 'relative', zIndex: 1 } })}
+				className={
+					'rounded-0 rounded-left border-right-0 ' +
+					css({ ':focus-within': { position: 'relative', zIndex: 1 } })
+				}
 				onChange={(e: any) => {
 					setValue(e.target.value);
 					console.log(myRef);
 				}}
 			/>
-			<Button iconBefore="warning" theme="tertiary" shape='last' size="mini" />
+			<Button iconBefore="warning" theme="tertiary" shape="last" size="mini" aria-label="warning button" />
 		</div>
 	);
 };
