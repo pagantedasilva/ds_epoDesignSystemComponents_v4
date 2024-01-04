@@ -13,7 +13,7 @@ export const InputBaseStyle = ($theme: any, props: IDummyProps, _isFocused: bool
 		},
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg-input)',
-		paddinLeft: $theme.input.inputPaddingSide,
+		paddingLeft: $theme.input.inputPaddingSide,
 		paddingRight: 0,
 	};
 };
@@ -122,7 +122,7 @@ export const ForceRemoveBorders = {
 	...borderWidth('0 !important'),
 };
 
-export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {
+export const InputDisabledStyle = (props: IDummyProps) => {
 	if (props.disabled) {
 		return {
 			cursor: 'hand',
@@ -140,19 +140,19 @@ export const InputColorStyle = ($theme: any, props: IDummyProps) => {
 	}
 };
 
-export const IconBeforeInputStyles = ($theme: any) => {
+export const IconBeforeInputStyles = () => {
 	return {
 		paddingLeft: '0',
-		paddingRight: 'var(--epods--space-inset-xs2)', //$theme.input.inputPaddingRightIconBefore,
+		paddingRight: 'var(--epods--space-inset-xs2)',
 		alignItems: 'center',
 		display: 'flex',
 	};
 };
 
-export const IconAfterInputStyles = ($theme: any) => {
+export const IconAfterInputStyles = () => {
 	return {
 		paddingLeft: 'var(--epods--space-inset-xs) !important',
-		paddingRight: 'var(--epods--space-inset-s)', //$theme.input.inputPaddingRightIconAfter,
+		paddingRight: 'var(--epods--space-inset-s)',
 		alignItems: 'center',
 		display: 'flex',
 	};

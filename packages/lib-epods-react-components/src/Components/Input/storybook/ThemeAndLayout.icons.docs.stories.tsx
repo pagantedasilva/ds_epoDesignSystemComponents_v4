@@ -1,11 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { Input, InputProps } from '..';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -43,7 +39,13 @@ export const Icons = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'With icon'}>
-					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" readOnly iconBefore="search" />
+					<Input
+						size={args.size}
+						placeholder="Placeholder"
+						aria-label="Real label"
+						readOnly
+						iconBefore="search"
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
@@ -58,7 +60,13 @@ export const Icons = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'With icon'}>
-					<Input size={args.size} iconBefore="search" placeholder="Placeholder" aria-label="Real label" warning />
+					<Input
+						size={args.size}
+						iconBefore="search"
+						placeholder="Placeholder"
+						aria-label="Real label"
+						warning
+					/>
 				</FormControl>
 			</div>
 		</div>

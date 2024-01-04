@@ -1,11 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { Input, InputProps } from '..';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
 
 export default {
