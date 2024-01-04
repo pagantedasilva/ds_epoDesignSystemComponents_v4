@@ -1,11 +1,10 @@
-import { render, cleanup, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 import { FormControl, FormControlFieldset } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Checkbox } from '../../Checkbox';
 import { Input } from '../../Input';
-import { background } from '@storybook/theming';
 
 describe('FormControl component', () => {
 	afterEach(cleanup);
