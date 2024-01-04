@@ -153,7 +153,7 @@ export interface ISharedOwnProps {
 	/**
 	 * ClassName to be passed to the button component
 	 */
-	buttonClassName?: any;
+	buttonClassName?: string;
 	/**
 	 * Allows custom styles for the child List component
 	 */
@@ -186,6 +186,22 @@ export interface ISharedOwnProps {
 	 *
 	 */
 	callToClose?: any;
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
+	/**
+	 * Callback called when dropdown opens
+	 */
+	onOpenCallback?: () => void;
+	/**
+	 * Callback called when any close event happens
+	 */
+	onClose?: () => void;
+	/**
+	 * Event triggered when an item is selected
+	 */
+	onItemSelect?: (item: TItem) => void;
 }
 
 // External libraries props shared between smart and dummy
@@ -224,23 +240,6 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  *
  */
-export interface IHandlers {
-	/**
-	 * Event triggered when an item is selected
-	 */
-	onItemSelect?: (item: TItem) => void;
-	/*
-	 * Event for clicking outside
-	 */
-	onClickOutside?: () => void;
-	/**
-	 *
-	 */
-	onOpenCallback?: () => void;
-	/**
-	 * Callback called when any close event happens
-	 */
-	onClose?: () => void;
-}
+export interface IHandlers {}
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
