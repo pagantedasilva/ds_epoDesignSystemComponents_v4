@@ -60,6 +60,7 @@ module.exports = {
 		'../src/Components/Role-indicator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/SideCanvas/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/SidebarLegacy/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Skeleton/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
