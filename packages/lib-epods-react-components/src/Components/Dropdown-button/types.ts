@@ -1,6 +1,7 @@
 import { MenuOverrides, MenuProps } from 'baseui/menu';
 import { PopoverOverrides } from 'baseui/popover';
 import React, { ReactNode } from 'react';
+import { IDummyProps as PopoverProps } from '../Popover/typesStateless';
 
 export type TItem = {
 	id?: number | string;
@@ -20,6 +21,59 @@ export type GroupedItemsT = {
 };
 export type ItemsT = ArrayItemsT | GroupedItemsT;
 
+export declare const THEME: {
+	readonly primary: 'primary';
+	readonly secondary: 'secondary';
+	readonly tertiary: 'tertiary';
+	readonly minimal: 'minimal';
+	readonly tab: 'tab';
+	readonly toggle: 'toggle';
+	readonly outline: 'outline';
+	readonly 'tertiary-phantom': 'tertiary-phantom';
+	readonly 'toggle-phantom': 'toggle-phantom';
+};
+
+export declare const SHAPE: {
+	readonly default: 'default';
+	readonly pill: 'pill';
+	readonly round: 'round';
+	readonly square: 'square';
+	readonly first: 'first';
+	readonly last: 'last';
+};
+
+export declare const SIZE: {
+	readonly default: 'default';
+	readonly large: 'large';
+	readonly compact: 'compact';
+	readonly mini: 'mini';
+};
+
+export declare const BUTTON_GROUP_SHAPE: {
+	readonly default: 'default';
+	readonly pill: 'pill';
+	readonly round: 'round';
+	readonly square: 'square';
+	readonly first: 'first';
+	readonly last: 'last';
+};
+
+export declare const POPOVER_PLACEMENT: {
+	readonly bottomLeft: 'bottomLeft';
+	readonly auto: 'auto';
+	readonly topLeft: 'topLeft';
+	readonly top: 'top';
+	readonly topRight: 'topRight';
+	readonly rightTop: 'rightTop';
+	readonly right: 'right';
+	readonly rightBottom: 'rightBottom';
+	readonly bottomRight: 'bottomRight';
+	readonly bottom: 'bottom';
+	readonly leftBottom: 'leftBottom';
+	readonly left: 'left';
+	readonly leftTop: 'leftTop';
+};
+
 /**
  *
  *  Dummy and Smart shared props
@@ -30,32 +84,23 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?:
-		| 'primary'
-		| 'secondary'
-		| 'tertiary'
-		| 'minimal'
-		| 'tab'
-		| 'toggle'
-		| 'outline'
-		| 'tertiary-phantom'
-		| 'toggle-phantom';
+	theme?: keyof typeof THEME;
 	/**
 	 * Defines the shape of the component
 	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	shape?: keyof typeof SHAPE;
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
+	size?: keyof typeof SIZE;
 	/**
 	 * Defines the shape of the component
 	 */
-	buttonGroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttonGroupShape?: keyof typeof BUTTON_GROUP_SHAPE;
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: React.ReactNode;
+	icon?: string;
 	/**
 	 * Content of the Dropdown button
 	 */
@@ -65,34 +110,17 @@ export interface ISharedOwnProps {
 	 */
 	items?: ItemsT;
 	/**
-	 * Event triggered when an item is selected
-	 */
-	onItemSelect?: (item: any) => void;
-	/**
 	 * The style object used for list
 	 */
 	styleListContainer?: object;
 	/**
 	 * Popover placement
 	 */
-	popoverPlacement?:
-		| 'bottomLeft'
-		| 'auto'
-		| 'topLeft'
-		| 'top'
-		| 'topRight'
-		| 'rightTop'
-		| 'right'
-		| 'rightBottom'
-		| 'bottomRight'
-		| 'bottom'
-		| 'leftBottom'
-		| 'left'
-		| 'leftTop';
+	popoverPlacement?: keyof typeof POPOVER_PLACEMENT;
 	/**
 	 * Alternative mount node
 	 */
-	popoverMountNode?: any;
+	popoverMountNode?: HTMLElement;
 	/**
 	 * Renders the list items should be checkboxes
 	 */
@@ -110,18 +138,9 @@ export interface ISharedOwnProps {
 	 */
 	rootProps?: any;
 	/*
-	 *
+	 * icon to be displayed as chevron
 	 */
 	iconChevron?: boolean | string;
-	/*
-	 * // DEPRECATED, replaced by onClickOutside
-	 * // Check if something miising to remove on code
-	 */
-	callToClose?: any;
-	/*
-	 * Event for clicking outside
-	 */
-	onClickOutside?: () => void;
 	/*
 	 * Closes panel on scroll if true
 	 * values: window | ref | "all" | true
@@ -131,11 +150,10 @@ export interface ISharedOwnProps {
 	 * allows to un stack on scroll
 	 */
 	ignoreBoundary?: boolean;
-	buttonClassName?: any;
 	/**
-	 * Callback called when any close event happens
+	 * ClassName to be passed to the button component
 	 */
-	onClose?: () => void;
+	buttonClassName?: string;
 	/**
 	 * Allows custom styles for the child List component
 	 */
@@ -153,23 +171,41 @@ export interface ISharedOwnProps {
 	 */
 	popoverOverrides?: PopoverOverrides;
 	/**
-	 *
+	 * Overrides for the list
 	 */
 	popoverListOverrides?: MenuOverrides;
 	/**
-	 *
+	 * Props to be passed to the popover
 	 */
-	popoverProps?: any;
+	popoverProps?: Omit<PopoverProps, 'children' | 'content' | 'isOpen'>;
 	/**
 	 * Exposed property for setting/controlling if popover is opened
 	 */
 	isPopoverOpen?: boolean;
-
+	/**
+	 *
+	 */
+	callToClose?: any;
+	/*
+	 * Event for clicking outside
+	 */
+	onClickOutside?: () => void;
+	/**
+	 * Callback called when dropdown opens
+	 */
 	onOpenCallback?: () => void;
+	/**
+	 * Callback called when any close event happens
+	 */
+	onClose?: () => void;
+	/**
+	 * Event triggered when an item is selected
+	 */
+	onItemSelect?: (item: TItem) => void;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<Omit<Omit<MenuProps, 'ref'>, 'children'>, 'size'> &
+type ISharedExternalProps = Omit<MenuProps, 'ref' | 'children' | 'size'> &
 	Omit<React.ComponentPropsWithoutRef<'button'>, 'children'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
@@ -204,8 +240,6 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  *
  */
-export interface IHandlers {
-	onItemSelect?: ((item: TItem) => void) | undefined;
-}
+export interface IHandlers {}
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
