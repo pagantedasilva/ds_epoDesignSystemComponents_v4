@@ -17,9 +17,9 @@ export const overrides = (props: any) => {
 			},
 		},
 		Label: {
-			style: ({ $disabled, $error, $positive }: any) => {
+			style: ({ $disabled }: any) => {
 				return {
-					...LabelBase($disabled, $error, $positive, props.size),
+					...LabelBase($disabled, props.size),
 					marginBottom: '5px',
 				};
 			},

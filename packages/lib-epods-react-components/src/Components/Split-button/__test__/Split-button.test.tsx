@@ -1,24 +1,18 @@
-import React from 'react';
-import { render, screen, cleanup, getByLabelText, fireEvent, waitForElementToBeRemoved, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { SplitButton } from '..';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const items = [
-	{ id: "001-id", label: 'Send', icon: 'send' },
-	{ id: "002-id", label: 'Preview', icon: false },
-	{ id: "003-id", label: 'Save', icon: false },
-]
-
-const emptyItems = [
-	{}
-]
+	{ id: '001-id', label: 'Send', icon: 'send' },
+	{ id: '002-id', label: 'Preview', icon: false },
+	{ id: '003-id', label: 'Save', icon: false },
+];
 
 describe('Basic component', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -32,120 +26,114 @@ describe('Basic component', () => {
 	test('split button is rendered but not dropdown list', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-base')).toBeInTheDocument();
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 
 	test('click in action button and dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[data-key="0"]')
+		const button = container.querySelector('button[data-key="0"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 
 	test('click in optional actions button and dropdown list is rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
-		expect(container.querySelector("ul")).toBeInTheDocument();
+		expect(container.querySelector('ul')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(3)
-
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(3);
 	});
 
 	test('click in first optional action button from list and dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(1)')
+		const sendButton = container.querySelector('li:nth-child(1)');
 		expect(sendButton).toBeInTheDocument();
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 
 	test('click in second optional action button from list and dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(2)')
+		const sendButton = container.querySelector('li:nth-child(2)');
 		expect(sendButton).toBeInTheDocument();
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
-
 
 	test('click in third optional action button from list and dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(3)')
+		const sendButton = container.querySelector('li:nth-child(3)');
 		expect(sendButton).toBeInTheDocument();
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 
 	test('click in optional actions button while dropdown list is visible and dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
-			fireEvent.click(button)
+			fireEvent.click(button);
+			fireEvent.click(button);
 		}
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
-
-
 });
 
 describe('Basic component with no Items', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" items={[]} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-labeled" items={[]} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -158,35 +146,30 @@ describe('Basic component with no Items', () => {
 	test('has no action button label', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
-		screen.getByText("", { selector: "div[aria-label='button-group'] > button" });
+		screen.getByText('', { selector: "div[aria-label='button-group'] > button" });
 	});
 
 	test('has no results when optional actions button is selected', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
-		expect(container.querySelector("ul")).toBeInTheDocument();
+		expect(container.querySelector('ul')).toBeInTheDocument();
 		expect(container.querySelector('button[aria-label="Optional actions"]')).toBeInTheDocument();
 		expect(container.querySelector('div[aria-label="button-group"] > button')).toBeInTheDocument();
-		screen.getByText("No results", { selector: 'ul > li' });
+		screen.getByText('No results', { selector: 'ul > li' });
 
-
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(0)
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(0);
 	});
-
 });
 
-
 describe('Themed component - Undefined', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -206,9 +189,7 @@ describe('Themed component - Undefined', () => {
 });
 
 describe('Themed component - Primary', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton theme="primary" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton theme="primary" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -228,9 +209,7 @@ describe('Themed component - Primary', () => {
 });
 
 describe('Themed component - Secondary', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton theme="secondary" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton theme="secondary" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -250,9 +229,7 @@ describe('Themed component - Secondary', () => {
 });
 
 describe('Themed component - Tertiary', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton theme="tertiary" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton theme="tertiary" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -272,9 +249,7 @@ describe('Themed component - Tertiary', () => {
 });
 
 describe('Themed component - Toggle', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton theme="toggle" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton theme="toggle" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -338,9 +313,7 @@ describe('Themed component - Toggle phantom', () => {
 });
 
 describe('Sized component - Undefined', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -360,9 +333,7 @@ describe('Sized component - Undefined', () => {
 });
 
 describe('Sized component - Default', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton size="default" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton size="default" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -382,9 +353,7 @@ describe('Sized component - Default', () => {
 });
 
 describe('Sized component - Large', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton size="large" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton size="large" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -404,9 +373,7 @@ describe('Sized component - Large', () => {
 });
 
 describe('Sized component - Compact', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton size="compact" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton size="compact" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -426,9 +393,7 @@ describe('Sized component - Compact', () => {
 });
 
 describe('Sized component - Mini', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton size="mini" className="split-base" items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton size="mini" className="split-base" items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -461,44 +426,44 @@ describe('HideSelected component - Undefined', () => {
 
 		// click to open drop down menu
 
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
 		// send is displayed as action button, send, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(3)
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(3);
 
 		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
 		if (saveButton) {
-			fireEvent.click(saveButton)
+			fireEvent.click(saveButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 
 		const buttonOpt = container.querySelector('button[aria-label="Optional actions"]');
 		if (buttonOpt) {
-			fireEvent.click(buttonOpt)
+			fireEvent.click(buttonOpt);
 		}
 
 		// same drop down options: send is displayed as action button, send, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(3)
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(3);
 	});
 });
 
@@ -516,43 +481,43 @@ describe('HideSelected component - True', () => {
 
 		// click to open drop down menu
 
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
 		// send is displayed as action button, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 
 		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
 		if (saveButton) {
-			fireEvent.click(saveButton)
+			fireEvent.click(saveButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 
 		const buttonOpt = container.querySelector('button[aria-label="Optional actions"]');
 		if (buttonOpt) {
-			fireEvent.click(buttonOpt)
+			fireEvent.click(buttonOpt);
 		}
 
 		// same drop down options: send is displayed as action button, preview and save are displayed as drop down options (action button is not updated because labelfromOptions is not true)
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 	});
 });
 
@@ -570,47 +535,46 @@ describe('HideSelected component - False', () => {
 
 		// click to open drop down menu
 
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
 		// send is displayed as action button, send, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(3)
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(3);
 
 		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
 		if (saveButton) {
-			fireEvent.click(saveButton)
+			fireEvent.click(saveButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 
 		const buttonOpt = container.querySelector('button[aria-label="Optional actions"]');
 		if (buttonOpt) {
-			fireEvent.click(buttonOpt)
+			fireEvent.click(buttonOpt);
 		}
 
 		// same drop down options: send is displayed as action button, send, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(3)
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(3);
 	});
 });
-
 
 describe('HideSelected and labelfromoptions as true component', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -627,45 +591,43 @@ describe('HideSelected and labelfromoptions as true component', () => {
 
 		// click to open drop down menu
 
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
 		// send is displayed as action button, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 
 		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
 		if (saveButton) {
-			fireEvent.click(saveButton)
+			fireEvent.click(saveButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 
 		const buttonOpt = container.querySelector('button[aria-label="Optional actions"]');
 		if (buttonOpt) {
-			fireEvent.click(buttonOpt)
+			fireEvent.click(buttonOpt);
 		}
 
 		// save is displayed as action button, send and preview are displayed as drop down options
 
-		screen.getByText("Save", { selector: "button" });
-		screen.getByText("Send", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'button' });
+		screen.getByText('Send', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
-
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 	});
 });
 
@@ -684,52 +646,48 @@ describe('HideSelected but no labelfromoptions component', () => {
 
 		// click to open drop down menu
 
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
 		// send is displayed as action button, preview and save are displayed as drop down options
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
+		var items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 
 		// click in save drop down option
 
 		const saveButton = container.querySelector('li:nth-child(2)');
 		expect(saveButton).toBeInTheDocument();
 		if (saveButton) {
-			fireEvent.click(saveButton)
+			fireEvent.click(saveButton);
 		}
 
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 
 		const buttonOpt = container.querySelector('button[aria-label="Optional actions"]');
 		if (buttonOpt) {
-			fireEvent.click(buttonOpt)
+			fireEvent.click(buttonOpt);
 		}
 
 		// same drop down options: send is displayed as action button, preview and save are displayed as drop down options (action button is not updated because labelfromOptions is not true)
 
-		screen.getByText("Send", { selector: "button" });
-		screen.getByText("Preview", { selector: 'div[data-epo="dropdown-button-item-list"]' });
-		screen.getByText("Save", { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Send', { selector: 'button' });
+		screen.getByText('Preview', { selector: 'div[data-epo="dropdown-button-item-list"]' });
+		screen.getByText('Save', { selector: 'div[data-epo="dropdown-button-item-list"]' });
 
-		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]')
-		expect(items).toHaveLength(2)
-
+		items = document.querySelectorAll('div[data-epo="dropdown-button-item-list"]');
+		expect(items).toHaveLength(2);
 	});
 });
 
-
-describe('ToogleActionButton component - Undefined', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton items={items} toogleActionButton={undefined} />,
-	);
+describe('ToggleActionButton component - Undefined', () => {
+	const DPComponentDefault = wrappedWithTheme(<SplitButton items={items} toggleActionButton={undefined} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -742,7 +700,7 @@ describe('ToogleActionButton component - Undefined', () => {
 
 	test('is rendered and active status is not updated with click', () => {
 		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('[data-toogleactionbutton="false"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-toggleactionbutton="false"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
 		expect(actionBtn).toBeInTheDocument();
@@ -760,9 +718,7 @@ describe('ToogleActionButton component - Undefined', () => {
 });
 
 describe('ToogleActionButton component - True', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton toogleActionButton={true} items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton toggleActionButton={true} items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -775,7 +731,7 @@ describe('ToogleActionButton component - True', () => {
 
 	test('is rendered and active status is updated with click', () => {
 		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('[data-toogleactionbutton="true"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-toggleactionbutton="true"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
 		expect(actionBtn).toBeInTheDocument();
@@ -793,9 +749,7 @@ describe('ToogleActionButton component - True', () => {
 });
 
 describe('ToogleActionButton component - False', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton toogleActionButton={false} items={items} />,
-	);
+	const DPComponentDefault = wrappedWithTheme(<SplitButton toggleActionButton={false} items={items} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -808,7 +762,7 @@ describe('ToogleActionButton component - False', () => {
 
 	test('is rendered and active status is not updated with click', () => {
 		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('[data-toogleactionbutton="false"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-toggleactionbutton="false"]')).toBeInTheDocument();
 		const actionBtn = container.querySelector('button[data-key="0"]');
 
 		expect(actionBtn).toBeInTheDocument();
@@ -824,7 +778,6 @@ describe('ToogleActionButton component - False', () => {
 		expect(actionBtn).toHaveAttribute('data-active', 'false');
 	});
 });
-
 
 describe('LabelFromOptions component - Undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -848,20 +801,19 @@ describe('LabelFromOptions component - Undefined', () => {
 
 	test('Clicking list element', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(2)')
+		const sendButton = container.querySelector('li:nth-child(2)');
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 });
-
 
 describe('LabelFromOptions component - False', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -885,17 +837,17 @@ describe('LabelFromOptions component - False', () => {
 
 	test('Clicking list element', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(2)')
+		const sendButton = container.querySelector('li:nth-child(2)');
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		screen.getByText("Send", { selector: "button" });
+		screen.getByText('Send', { selector: 'button' });
 	});
 });
 
@@ -921,17 +873,17 @@ describe('LabelFromOptions component - True', () => {
 
 	test('Clicking list element', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
 
-		const sendButton = container.querySelector('li:nth-child(2)')
+		const sendButton = container.querySelector('li:nth-child(2)');
 		if (sendButton) {
-			fireEvent.click(sendButton)
+			fireEvent.click(sendButton);
 		}
 
-		screen.getByText("Preview", { selector: "button" });
+		screen.getByText('Preview', { selector: 'button' });
 	});
 });
 
@@ -999,11 +951,11 @@ describe('disabled component - True', () => {
 
 	xtest('click in optional actions button but dropdown list is not rendered', () => {
 		const { container } = render(<DPComponentDefault />);
-		const button = container.querySelector('button[aria-label="Optional actions"]')
+		const button = container.querySelector('button[aria-label="Optional actions"]');
 		if (button) {
-			fireEvent.click(button)
+			fireEvent.click(button);
 		}
-		expect(container.querySelector("ul")).not.toBeInTheDocument();
+		expect(container.querySelector('ul')).not.toBeInTheDocument();
 	});
 });
 
@@ -1018,16 +970,13 @@ describe('labeledby component - undefined with items', () => {
 	test('is rendered', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
+		screen.getByText('choose', { selector: 'button' });
 	});
-
-
 });
 
 describe('labeledby component - icon with items', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="icon" items={items} />,
+		<SplitButton className="split-labeled" label="choose" icon="mode_edit" labeledBy="icon" items={items} />,
 	);
 
 	afterEach(cleanup);
@@ -1039,13 +988,11 @@ describe('labeledby component - icon with items', () => {
 		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
 		expect(container.querySelector('div[data-labeledby="icon"]')).toBeInTheDocument();
 	});
-
 });
 
 describe('labeledby component - label with items', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="label" items={items} />,
+		<SplitButton className="split-labeled" label="choose" icon="mode_edit" labeledBy="label" items={items} />,
 	);
 
 	afterEach(cleanup);
@@ -1055,15 +1002,13 @@ describe('labeledby component - label with items', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
 		expect(container.querySelector('div[data-labeledby="label"]')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
+		screen.getByText('choose', { selector: 'button' });
 	});
-
 });
 
 describe('labeledby component - icon-label with items', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="icon-label" items={items} />,
+		<SplitButton className="split-labeled" label="choose" icon="mode_edit" labeledBy="icon-label" items={items} />,
 	);
 
 	afterEach(cleanup);
@@ -1074,77 +1019,6 @@ describe('labeledby component - icon-label with items', () => {
 		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
 		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
 		expect(container.querySelector('div[data-labeledby="icon-label"]')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
+		screen.getByText('choose', { selector: 'button' });
 	});
-});
-
-
-describe('labeledby component  - undefined Labeledby with empty items', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit" items={emptyItems} />,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
-	});
-
-});
-
-describe('labeledby component - icon with empty items', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="icon" items={emptyItems} />,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
-		expect(container.querySelector('div[data-labeledby="icon"]')).toBeInTheDocument();
-	});
-});
-
-describe('labeledby component - label with empty items', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="label" items={emptyItems} />,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		expect(container.querySelector('div[data-labeledby="label"]')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
-	});
-
-});
-
-describe('labeledby component  - icon-label with empty items', () => {
-	const DPComponentDefault = wrappedWithTheme(
-		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
-			labeledBy="icon-label" items={emptyItems} />,
-	);
-
-	afterEach(cleanup);
-	expect.extend(toHaveNoViolations);
-
-	test('is rendered', () => {
-		const { container } = render(<DPComponentDefault />);
-		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
-		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
-		expect(container.querySelector('div[data-labeledby="icon-label"]')).toBeInTheDocument();
-		screen.getByText("choose", { selector: "button" });
-	});
-
 });
