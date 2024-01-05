@@ -33,8 +33,8 @@ export const ContextMenuStyle = (size: SIZE) => ({
 });
 
 export const ContextMenuFontSize = {
-	mini: 'var(--epods--contextmenu-large-font-size)',
-	compact: 'var(--epods--contextmenu-default-font-size)',
-	large: 'var(--epods--contextmenu-compact-font-size)',
-	default: 'var(--epods--contextmenu-mini-font-size)',
+	mini: 'var(--epods--contextmenu-mini-font-size)',
+	compact: 'var(--epods--contextmenu-compact-font-size)',
+	large: 'var(--epods--contextmenu-large-font-size)',
+	default: 'var(--epods--contextmenu-default-font-size)',
 };
