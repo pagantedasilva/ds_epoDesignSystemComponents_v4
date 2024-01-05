@@ -1,6 +1,3 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
 	'aria-label': { table: { disable: true } },
 	'aria-describedby': { table: { disable: true } },
