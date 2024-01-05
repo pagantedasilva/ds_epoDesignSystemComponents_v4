@@ -8,10 +8,7 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition
@@ -42,7 +39,7 @@ export const Themes = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} error caption="Error Message">
+				<FormControl label={'Error'} error>
 					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>

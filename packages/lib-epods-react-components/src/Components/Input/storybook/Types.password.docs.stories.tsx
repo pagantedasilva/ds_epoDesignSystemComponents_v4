@@ -1,11 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { Input, InputProps } from '..';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
-import { useStyletron } from '../../../Themes';
 import { argTypes } from './config/argTypes';
 
 export default {
@@ -34,12 +30,13 @@ export const Password = (args: InputProps) => {
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input password'}>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-1"
 						placeholder="Placeholder"
-						onChange={event => setValue(event.currentTarget.value)}
+						onChange={(event) => setValue(event.currentTarget.value)}
 						type="password"
 						value={value}
 					/>
@@ -47,7 +44,8 @@ export const Password = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'Input password'} disabled>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-2"
@@ -58,7 +56,8 @@ export const Password = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'Input password'}>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-3"
@@ -70,7 +69,8 @@ export const Password = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'Input password'} error>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-4"
@@ -81,7 +81,8 @@ export const Password = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input password'} positive>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-5"
@@ -92,7 +93,8 @@ export const Password = (args: InputProps) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} warning caption={() => 'Input password'}>
-					<Input size={args.size}
+					<Input
+						size={args.size}
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
 						id="input-6"

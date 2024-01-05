@@ -1,23 +1,20 @@
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input, InputProps } from '..';
-
+import { FormControl } from '../../Form-control';
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
-
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Forms/Input',
 	component: Input,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 

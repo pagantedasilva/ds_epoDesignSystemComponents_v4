@@ -83,6 +83,9 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: {
+			type: 'boolean',
+		},
 	},
 	showArrow: {
 		description: 'Renders the popover arrow',
@@ -98,6 +101,9 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: {
+			type: 'boolean',
+		},
 	},
 	isLoading: {
 		description: 'Renders the button in loading mode',
@@ -113,6 +119,9 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: {
+			type: 'boolean',
+		},
 	},
 	popoverPlacement: {
 		description: 'Defines the placement that the list of options is anchored',
