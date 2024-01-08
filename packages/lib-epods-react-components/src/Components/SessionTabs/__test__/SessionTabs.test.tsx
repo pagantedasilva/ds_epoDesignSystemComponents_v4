@@ -319,6 +319,104 @@ describe('SessionTabs component', () => {
             - Click "Clone". 
                 - Expected result: A new tab appears with the same name at the end of the tabs.
     */
+
+	const OverflowSessionTabs = (args: any) => {
+		const numTabs = 30;
+
+		const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
+			id: index.toString(),
+			name: `Tab ${index + 1}`,
+			editName: newName => {
+				handleNameChange(newName, index.toString());
+			},
+			disabled: index === 2,
+		}));
+
+		const [tabs, setTabs] = useState(proceduralTabs);
+
+		const [selectedTab, setSelectedTab] = useState('19');
+		const dropdownOptions = defaultTabOptions;
+		const contextMenuOptions = defaultTabOptions;
+
+		const swapElements = (index1, index2) => {
+			let newTabs = Array.from(tabs);
+			let temp = newTabs[index1];
+			newTabs[index1] = newTabs[index2];
+			newTabs[index2] = temp;
+			setTabs(newTabs);
+		};
+
+		const handleAction = (action, tabId) => {
+			switch (action.item.actionId) {
+				case 'clone':
+					const selectedTab = tabs.find(tab => tab.id === tabId);
+					if (selectedTab) {
+						const newCloneTabs = tabs.concat([
+							{
+								id: tabs.length.toString(),
+								name: selectedTab.name,
+								editName: (newName: any) => {},
+								disabled: false,
+							},
+						]);
+						setTabs(newCloneTabs);
+					}
+					break;
+				case 'delete':
+					const newDeleteTabs = tabs.filter(tab => tab.id !== tabId);
+					setTabs(newDeleteTabs);
+					setSelectedTab(newDeleteTabs[0].id);
+					break;
+			}
+		};
+
+		const handleCreateTab = e => {
+			const id = (tabs.length + 1).toString();
+			const newTab = {
+				id: tabs.length.toString(),
+				name: `Tab ${id}`,
+				editName: newName => {
+					handleNameChange(newName, id);
+				},
+				disabled: false,
+			};
+			const newTabs = tabs.concat([newTab]);
+			setTabs(newTabs);
+		};
+
+		const handleNameChange = (newName, id) => {
+			setTabs(prevTabs => {
+				return prevTabs.map(tab => {
+					if (tab.id === id) {
+						return { ...tab, name: newName };
+					} else {
+						return tab;
+					}
+				});
+			});
+		};
+
+		return (
+			<div className="p-m" data-testid="epo-tabs">
+				<NewTabs
+					activateTab={setSelectedTab}
+					items={tabs}
+					createTab={handleCreateTab}
+					activeItemId={selectedTab && selectedTab.toString()}
+					swapSession={swapElements}
+					dropdownOptions={dropdownOptions}
+					contextMenuOptions={contextMenuOptions}
+					onDropdownAction={handleAction}
+				/>
+				<p data-testid="tab-content">Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
+			</div>
+		);
+	};
+
+	test('should show active tab when tabs overflow', () => {
+		render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+	});
 });
 
 describe.skip('SessionTabs component with false props', () => {
