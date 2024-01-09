@@ -11,7 +11,7 @@ import { Dialog } from '../../Dialog';
 import { DialogFooter } from '../../Dialog';
 import { useStyletron } from '../../../Themes';
 import items from './testData.json';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

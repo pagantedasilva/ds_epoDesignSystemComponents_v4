@@ -28,16 +28,16 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	 theme?:
-	 | 'primary'
-	 | 'secondary'
-	 | 'tertiary'
-	 | 'minimal'
-	 | 'tab'
-	 | 'toggle'
-	 | 'outline'
-	 | 'tertiary-phantom'
-	 | 'toggle-phantom';
+	theme?:
+		| 'primary'
+		| 'secondary'
+		| 'tertiary'
+		| 'minimal'
+		| 'tab'
+		| 'toggle'
+		| 'outline'
+		| 'tertiary-phantom'
+		| 'toggle-phantom';
 	/**
 	 * Defines the shape of the component
 	 */
@@ -49,7 +49,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttonGroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */
@@ -104,14 +104,14 @@ export interface ISharedOwnProps {
 	 */
 	rootProps?: any;
 	/*
-	*
-	*/
-	iconChevron?: boolean | string
+	 *
+	 */
+	iconChevron?: boolean | string;
 	/*
-	* // DEPRECATED, replaced by onClickOutside
-	* // Check if something miising to remove on code
-	*/
-	callToClose?: any
+	 * // DEPRECATED, replaced by onClickOutside
+	 * // Check if something miising to remove on code
+	 */
+	callToClose?: any;
 	/*
 	 * Event for clicking outside
 	 */

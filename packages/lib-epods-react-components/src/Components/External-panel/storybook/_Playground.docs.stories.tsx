@@ -1,6 +1,6 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ExternalPanel, ExternalPanelProps } from '../index';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

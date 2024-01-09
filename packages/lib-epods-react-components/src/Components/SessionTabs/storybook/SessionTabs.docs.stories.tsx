@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import TabsNext from '../component/SessionTabs/TabsNext';
@@ -209,7 +209,7 @@ export const PlaygroundLite = (args: any) => {
 					const newTab = {
 						id: (tabs.length + 1).toString(),
 						name: selectedTab.name,
-						editName: (newName: any) => {},
+						editName: (newName: any) => { },
 						disabled: false,
 					};
 

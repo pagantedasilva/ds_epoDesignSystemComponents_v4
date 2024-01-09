@@ -2,6 +2,7 @@ import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isFocused: boolean) => {
 	return {
@@ -22,7 +23,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, props: IDummyProps, _isF
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
+export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps | BaseUITextareaProps) => {
 	return {
 		fontSize: props.size
 			? `var(--epods--textarea-${props.size}-font-size)`

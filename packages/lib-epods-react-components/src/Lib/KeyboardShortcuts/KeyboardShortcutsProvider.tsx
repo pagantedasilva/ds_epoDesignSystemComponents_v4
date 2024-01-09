@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 // import { KeyCaster } from '../components/KeyCaster';
 import { State, Action, KeyboardShortcutDefinition, ActionType } from './redux/types';
 import { keyboardShortcutReducer } from './redux/reducer';
@@ -14,32 +14,41 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string, title: any, enableSearch: boolean, enableShortcutsActions: boolean }) {
+function KeyboardPanelController(props: {
+	id?: string;
+	disableDefault?: boolean;
+	viewMode?: 'read' | 'update';
+	offset?: string;
+	title: any;
+	enableSearch: boolean;
+	enableShortcutsActions: boolean;
+}) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_DRAWER',
 		disableDefault: props.disableDefault,
 		handler: () => {
-			setIsOpened(isOpened => !isOpened);
+			setIsOpened((isOpened) => !isOpened);
 		},
 	});
 
-
 	if (isOpened) {
-		return <ShortcutsListDrawer
-			title={props.title}
-			enableSearch={props.enableSearch}
-			enableShortcutsActions={props.enableShortcutsActions}
-			showBackdrop={false}
-			viewMode={props.viewMode}
-			zIndex={10}
-			isOpen={isOpened}
-			onCloseShorcuts={() => {
-				setIsOpened(false);
-			}}
-			offset={props.offset}
-		/>
+		return (
+			<ShortcutsListDrawer
+				title={props.title}
+				enableSearch={props.enableSearch}
+				enableShortcutsActions={props.enableShortcutsActions}
+				showBackdrop={false}
+				viewMode={props.viewMode}
+				zIndex={10}
+				isOpen={isOpened}
+				onCloseShorcuts={() => {
+					setIsOpened(false);
+				}}
+				offset={props.offset}
+			/>
+		);
 	}
 
 	return null;
@@ -49,7 +58,7 @@ function KeyboardSpotlightController() {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	const toggle = () => {
-		setIsOpened(isOpened => !isOpened);
+		setIsOpened((isOpened) => !isOpened);
 	};
 
 	useKeyboardShortcut({
@@ -90,14 +99,15 @@ type Props = {
 	// listenChildrenEvents?: boolean;
 	// listenParentEvents?: boolean;
 	mfeConfigUrls?: string[];
-	viewMode?: "read" | "update"
-	offset?: string
-	workspace: string
-	title?: React.ReactNode
-	enableSearch?: boolean
-	enableShortcutsActions?: boolean
+	viewMode?: 'read' | 'update';
+	offset?: string;
+	workspace: string;
+	title?: React.ReactNode;
+	enableSearch?: boolean;
+	enableShortcutsActions?: boolean;
+	children?: ReactNode;
 };
-export const KeyboardShortcutsProvider: React.FC<Props> = props => {
+export const KeyboardShortcutsProvider: React.FC<Props> = (props) => {
 	const {
 		id,
 		allShortcuts,
@@ -113,14 +123,18 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		workspace,
 		enableSearch = false,
 		enableShortcutsActions = false,
-		title
+		title,
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
-		initializeStateFromDefinition(allShortcuts, {
-			includePanel: true,
-			includeSpotlight: !disableSpotlight,
-		}, workspace),
+		initializeStateFromDefinition(
+			allShortcuts,
+			{
+				includePanel: true,
+				includeSpotlight: !disableSpotlight,
+			},
+			workspace,
+		),
 	);
 	const [isLoading, setIsLoading] = React.useState(false);
 
@@ -132,14 +146,14 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 			setIsLoading(true);
 			// await sleep(5000);
 			const configs = await Promise.all(
-				props.mfeConfigUrls.map(async url => {
+				props.mfeConfigUrls.map(async (url) => {
 					const result = await fetch(url);
 					const json = result.json();
 
 					return json;
 				}),
 			);
-			configs.forEach(config => {
+			configs.forEach((config) => {
 				dispatch({ type: 'ADD_CHILD_SHORTCUTS', payload: { shortcuts: config } });
 			});
 			setIsLoading(false);
@@ -147,7 +161,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 
 		if (props.context === 'root') {
 			// @ts-ignore
-			document.addEventListener('ds-keyboard-shortcuts-initialized', event => {
+			document.addEventListener('ds-keyboard-shortcuts-initialized', (event) => {
 				// Root provider listens for children being initializes and syncs its current state
 
 				// @ts-ignore
@@ -166,8 +180,8 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		// Listen for all root events for UI changes
 		// e.g.: changing a shortcut, enabling disabling...
 		if (props.context === 'child') {
-			Object.keys(EVENT_TO_REDUX_ACTION).forEach(eventName => {
-				document.addEventListener(eventName, event => {
+			Object.keys(EVENT_TO_REDUX_ACTION).forEach((eventName) => {
+				document.addEventListener(eventName, (event) => {
 					// @ts-ignore
 					const { id: eventId, payload } = event.detail;
 					if (id === eventId) {
@@ -178,7 +192,7 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 				});
 			});
 
-			document.addEventListener('ds-keyboard-shortcuts-sync', event => {
+			document.addEventListener('ds-keyboard-shortcuts-sync', (event) => {
 				// @ts-ignore
 				const { state } = event.detail;
 
@@ -218,7 +232,15 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} title={title} enableSearch={enableSearch} enableShortcutsActions={enableShortcutsActions} />
+			<KeyboardPanelController
+				id={id}
+				disableDefault={disableDefault}
+				viewMode={viewMode}
+				offset={offset}
+				title={title}
+				enableSearch={enableSearch}
+				enableShortcutsActions={enableShortcutsActions}
+			/>
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

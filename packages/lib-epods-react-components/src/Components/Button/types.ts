@@ -1,31 +1,55 @@
 import { ButtonProps } from 'baseui/button';
 
-export const SIZE = {
-	default: 'default',
-	mini: 'mini',
-	compact: 'compact',
-	large: 'large',
+export declare const THEME: {
+	readonly primary: 'primary';
+	readonly secondary: 'secondary';
+	readonly tertiary: 'tertiary';
+	readonly minimal: 'minimal';
+	readonly tab: 'tab';
+	readonly toggle: 'toggle';
+	readonly outline: 'outline';
+	readonly 'tertiary-phantom': 'tertiary-phantom';
+	readonly 'toggle-phantom': 'toggle-phantom';
+};
+export declare const SHAPE: {
+	readonly default: 'default';
+	readonly pill: 'pill';
+	readonly round: 'round';
+	readonly square: 'square';
+	readonly first: 'first';
+	readonly last: 'last';
+};
+export declare const MODE: {
+	readonly checkbox: 'checkbox';
+	readonly radio: 'radio';
 };
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	////////////////////////////////////////////
+	// /**
+	//  * MIGRATION: Removed props from v3
+	//  */
+	// 	/**
+	// 	 * Text within the button
+	// 	 */
+	// text?: any;
+	// parentTheme?: any;
+	// groupPosition?: any;
+	// 	/**
+	//  * Sets the key property
+	//  */
+	// key: any
+	// 	/**
+	//  * TODO
+	//  */
+	// 	ref?: React.MutableRefObject<HTMLButtonElement>;
+	////////////////////////////////////////////
+
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?:
-		| 'primary'
-		| 'secondary'
-		| 'tertiary'
-		| 'minimal'
-		| 'tab'
-		| 'toggle'
-		| 'outline'
-		| 'tertiary-phantom'
-		| 'toggle-phantom';
-	/**
-	 * Text within the button
-	 */
-	text?: any;
+	theme?: keyof typeof THEME;
 	/**
 	 * An icon rendered at the start of the button
 	 */
@@ -37,36 +61,33 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	shape?: keyof typeof SHAPE;
 	/**
-	 * Defines the mode of the component (used internally in buttongroups)
+	 * Defines the mode of the component (used internally in ButtonGroups)
 	 */
-	mode?: 'checkbox' | 'radio';
-	/**
-	 * Sets the key property
-	 */
-	key?: any;
-
-	ref?: React.MutableRefObject<HTMLButtonElement>;
-
+	mode?: keyof typeof MODE;
 	/**
 	 * Rendered HTML element
 	 */
 	$as?: 'a' | 'button';
-	parentTheme?: any;
-	groupPosition?: any;
 	/**
-	 * Internal property for managin the shapes of the elements within a buttongroup
+	 * Internal property for managing the shapes of the elements within a ButtonGroup
 	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttonGroupShape?: keyof typeof SHAPE;
+	/**
+	 * Enables the button label to contain ellipsis if necessary when set to `true`
+	 */
 	ellipsis?: boolean;
+	/**
+	 * Hides labels when set to `true`.
+	 */
 	hideLabel?: boolean;
 }
 
-type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
-	Omit<Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>, 'translate'>;
+	Omit<React.ComponentPropsWithRef<'button'>, 'onFocus' | 'onFocus' | 'onBlur' | 'key' | 'translate'>;
 
 /**
  * ---------------------------------

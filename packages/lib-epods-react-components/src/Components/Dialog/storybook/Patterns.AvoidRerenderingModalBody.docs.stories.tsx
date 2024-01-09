@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';

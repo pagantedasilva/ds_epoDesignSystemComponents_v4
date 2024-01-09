@@ -37,6 +37,7 @@ const Aside = styled('aside', {
 });
 
 export const CustomStatelessAccordion: React.FC<{
+    children: React.ReactNode;
     expanded: React.Key[];
     setExpanded: (value: React.SetStateAction<React.Key[]>) => void;
 }> = ({ children, expanded, setExpanded }) => {

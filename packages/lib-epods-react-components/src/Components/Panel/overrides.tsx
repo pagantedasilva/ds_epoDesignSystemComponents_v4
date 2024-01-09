@@ -7,18 +7,18 @@ import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
-	const StyledIconOverrides: StyletronComponent<any> = styled('div', ({ $theme }: any) => {
+	const StyledIconOverrides: StyletronComponent<any, any> = styled('div', ({ $theme }: any) => {
 		return {
 			marginRight: $theme.panel.panelHeaderIconMarginRight,
 		};
 	});
 
-	const StyledMIcon: StyletronComponent<any> = styled(MIcon, () => {
+	const StyledMIcon: StyletronComponent<any, any> = styled(MIcon, () => {
 		return {
 			verticalAlign: 'bottom',
 		};

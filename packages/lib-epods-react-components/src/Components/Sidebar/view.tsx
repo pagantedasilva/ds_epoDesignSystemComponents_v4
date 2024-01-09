@@ -10,7 +10,7 @@ import { IDummyProps } from './types';
 import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
 import { Popover, StatefulPopover } from '../Popover';
 import { Button } from '../Button';
@@ -40,8 +40,8 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...r
 	);
 };
 
-const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
-const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
+const StyledSidebarItem = styled<'a', SidebarItemProps, typeof Theme>('a', itemStyles);
+const StyledSidebarItemAsButton = styled<'button', SidebarItemProps, typeof Theme>('button', itemStyles);
 
 export const SidebarMultiItem = (props?: any) => {
 	const [css] = useStyletron();
@@ -70,7 +70,7 @@ export const SidebarMultiItem = (props?: any) => {
 };
 
 const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) =>
-	as === 'button' ? StyledSidebarItemAsButton : styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+	as === 'button' ? StyledSidebarItemAsButton : styled<any, SidebarItemProps, typeof Theme>(as, itemStyles);
 
 export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
@@ -88,7 +88,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 }) => {
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
-	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
+	const Component: StyletronComponent<any, any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
 
@@ -99,7 +99,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	}, [isactive]);
 
-	const Item: React.FC = props => (
+	const Item: React.FC = (props) => (
 		<Component
 			ref={itemRef}
 			icon={icon}
@@ -183,7 +183,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 	return <Item />;
 };
-
 
 export const SidebarContext = React.createContext({
 	isCollapsed: false,
@@ -292,7 +291,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 				...sidebarContainerHeight,
 		  });
 
-	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
+	const OverlayButton: StyletronComponent<any, any> = StyledSidebarItemAsButton;
 
 	const contentShadow = asOverlay && !isCollapsed ? 'var(--epods--box-shadow-fifth-right)' : 'none';
 
@@ -303,7 +302,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const cssVersion = `epo-sidebar-${meta.version}`;
 
 	const renderChildrenWithProps = (children: any, props: any) =>
-		React.Children.map(children, child => {
+		React.Children.map(children, (child) => {
 			if (React.isValidElement(child)) {
 				return cloneWithProp(child, { ...props });
 			}

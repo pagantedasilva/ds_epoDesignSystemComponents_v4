@@ -9,7 +9,7 @@ export const StatelessPopover = (props: IDummyProps, ref: any) => {
 
 	return (
 		<Popover
-			ref={ref}
+			innerRef={ref}
 			showArrow={showArrow}
 			triggerType={triggerType}
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}

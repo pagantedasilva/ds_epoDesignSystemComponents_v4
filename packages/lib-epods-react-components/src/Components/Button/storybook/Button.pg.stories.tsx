@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
@@ -17,7 +17,6 @@ export default {
 			table: { category: 'Theming and layout' },
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
-		buttongroupShape: { table: { disable: true } },
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
@@ -53,12 +52,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

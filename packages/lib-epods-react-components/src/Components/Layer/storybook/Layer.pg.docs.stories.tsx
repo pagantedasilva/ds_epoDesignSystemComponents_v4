@@ -1,7 +1,7 @@
 import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { LayerTooltip } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 export default {

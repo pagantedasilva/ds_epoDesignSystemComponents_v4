@@ -6,7 +6,7 @@ import { IDummyProps } from './types';
 
 export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children, componentMap }) => {
 	const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);
-	const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened(cur => !cur);
+	const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened((cur) => !cur);
 
 	if (!children) {
 		throw new Error('Shell component requires children to be passed.');
@@ -23,7 +23,7 @@ export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, childr
 						  })
 						: null}
 					<main className="flex-grow-1 scrollable-y">
-						<FlexLayoutRenderer>{children}</FlexLayoutRenderer>
+						{/* <FlexLayoutRenderer>{children}</FlexLayoutRenderer> */}
 					</main>
 					{other ? other : null}
 				</div>

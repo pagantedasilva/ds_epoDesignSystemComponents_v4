@@ -1,7 +1,7 @@
 import React from 'react';
 import { Calendar, CalendarProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Contributions } from '../../../Icons/Contributions';
@@ -72,7 +72,7 @@ export const PlaygroundLite = ({ ...args }: CalendarProps) => {
 					})}
 					onClick={() => {
 						console.log("propsDay :: ", propsDayLayout.$date);
-					}} 
+					}}
 					isSelected={isToday(propsDayLayout.$date)}>
 					<Contributions size="large" />
 				</Button></div>}
@@ -130,7 +130,7 @@ export const PlaygroundLite = ({ ...args }: CalendarProps) => {
 				onDayClick={({ date }: any) => {
 					console.log(`${date} was clicked`);
 				}}
-				onChange={({ date } : {date: any}) => {
+				onChange={({ date }: { date: any }) => {
 					setValue(date);
 				}}
 			/>

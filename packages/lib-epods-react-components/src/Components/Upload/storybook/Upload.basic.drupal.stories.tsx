@@ -3,7 +3,7 @@ import { FileUpload } from './UploadDoc';
 import { Button } from '../../Button';
 import { FileUpload as _FileUpload } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
 	title: 'Drupal/Forms/File-upload/CustomClear',

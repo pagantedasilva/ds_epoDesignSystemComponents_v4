@@ -1,7 +1,7 @@
 import React from 'react';
 import { Badge, BadgeProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
 
 export default {

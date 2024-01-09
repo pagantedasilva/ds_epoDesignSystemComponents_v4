@@ -1,4 +1,4 @@
-import React, { KeyboardEventHandler } from 'react';
+import React, { KeyboardEventHandler, ReactNode } from 'react';
 import { isVisible } from 'element-is-visible';
 
 export enum ArrowDirection {
@@ -11,6 +11,7 @@ export type FocusManagerProps = {
 	direction?: ArrowDirection;
 	includeHidden?: boolean;
 	enableLooping?: boolean;
+	children?: ReactNode;
 };
 
 interface FocusManagerOptions {}
@@ -234,7 +235,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 				const WrappedChildren: React.FC = () => {
 					const focusManager = useFocusManager();
 
-					const onKeyDown: KeyboardEventHandler = event => {
+					const onKeyDown: KeyboardEventHandler = (event) => {
 						switch (event.key) {
 							case 'ArrowRight':
 								if (direction === ArrowDirection.LeftRight) {

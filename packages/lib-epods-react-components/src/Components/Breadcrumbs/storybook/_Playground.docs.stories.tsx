@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Breadcrumbs, BreadcrumbsProps } from '..';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'

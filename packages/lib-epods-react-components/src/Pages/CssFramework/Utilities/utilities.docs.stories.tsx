@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Column, DataTable } from '../../../Components/Data-table';
-import { dataClasses } from './utilities_table.min'
+import { dataClasses } from './utilities_table.min';
 import { Input } from '../../../Components/Input';
 import { Button } from '../../../Components/Button';
 export default {
@@ -29,26 +29,29 @@ export default {
 	},
 };
 
-
 const CodeTemplate = props => {
 	const [openDetail, setOpenDetail] = React.useState<any>(false);
-	return <>
-		<span className="p-column-title">Definition</span>
-		<div
-			onClick={() => {
-				setOpenDetail(true)
-			}}
-			onMouseLeave={() => {
-				//setOpenDetail(false)
-			}}
-		>
-			{!openDetail
-				? <p className="text-regular w-100 text-ellipsis-1 text-wrap rounded hoverable">{props.value.definition}</p>
-				: <pre className="text-break-spaces">{props.value.definition}</pre>
-			}
-		</div>
-
-	</>
+	return (
+		<>
+			<span className="p-column-title">Definition</span>
+			<div
+				onClick={() => {
+					setOpenDetail(true);
+				}}
+				onMouseLeave={() => {
+					//setOpenDetail(false)
+				}}
+			>
+				{!openDetail ? (
+					<p className="text-regular w-100 text-ellipsis-1 text-wrap rounded hoverable">
+						{props.value.definition}
+					</p>
+				) : (
+					<pre className="text-break-spaces">{props.value.definition}</pre>
+				)}
+			</div>
+		</>
+	);
 };
 
 export const Utilities = () => {
@@ -76,15 +79,19 @@ export const Utilities = () => {
 	);
 
 	const nameTemplate = value => {
-		return <>
-			<span className="p-column-title">Name</span>
-			<p className="text-semibold mr-l" style={{ whiteSpace: 'break-spaces' }}>{value.label}</p>
-		</>
+		return (
+			<>
+				<span className="p-column-title">Name</span>
+				<p className="text-semibold mr-l" style={{ whiteSpace: 'break-spaces' }}>
+					{value.label}
+				</p>
+			</>
+		);
 	};
 
-
 	return (
-		<DataTable value={dataClasses}
+		<DataTable
+			value={dataClasses}
 			header={header}
 			globalFilter={globalFilter}
 			emptyMessage="No classnames found"
@@ -95,10 +102,8 @@ export const Utilities = () => {
 			tableClassName="table-layout-auto"
 			className="w-auto"
 		>
-			<Column field="label" header="Class name"
-				body={nameTemplate} />
-			<Column field="definition" header="Class definition"
-				body={(value) => <CodeTemplate value={value} />} />
+			<Column field="label" header="Class name" body={nameTemplate} />
+			<Column field="definition" header="Class definition" body={value => <CodeTemplate value={value} />} />
 		</DataTable>
 	);
 };

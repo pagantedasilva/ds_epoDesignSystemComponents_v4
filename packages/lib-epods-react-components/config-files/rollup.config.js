@@ -16,9 +16,9 @@ const distFolder = 'lib';
 function createCSS(path, item, cls = false) {
 	const _clear = cls
 		? clear({
-			targets: [distFolder], // required, point out which directories should be cleared.
-			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-		})
+				targets: [distFolder], // required, point out which directories should be cleared.
+				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+		  })
 		: null;
 	return {
 		input: 'src/Themes/CssFramework/' + path,
@@ -46,9 +46,10 @@ function createCSS(path, item, cls = false) {
 export default [
 	//*
 	{
-		input: [ // comented for UMD
+		input: [
+			// comented for UMD
 			...barrel.input,
-			...iconsBarrel.input
+			// ...iconsBarrel.input
 		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [

@@ -13,12 +13,12 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 const datepickerLiterals = {
-	prevMonth: "Previous month",
-	nextMonth: "Next month",
-}
+	prevMonth: 'Previous month',
+	nextMonth: 'Next month',
+};
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
@@ -41,7 +41,6 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 };
 
 export const overridesShared = (props: any, dataProps: any, dataAria: any, propsRest: any) => {
-
 	return {
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
@@ -76,7 +75,7 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 					},
 					Option: {
 						style: (data: any) => {
-							return DatepickerMonthSelectorOption(data)
+							return DatepickerMonthSelectorOption(data);
 						},
 					},
 				},
@@ -106,9 +105,7 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 	};
 };
 
-
 export const overrides = (props: any, dataProps: any, dataAria: any, propsRest: any) => {
-
 	return {
 		Root: {
 			props: {
@@ -118,7 +115,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, propsRest: 
 					part: `epo-datepicker-${meta.version}`,
 					...getBaseCustomProps(props),
 					...dataProps,
-					...dataAria
+					...dataAria,
 				},
 				style: {
 					borderRadius: '4px',
@@ -137,6 +134,6 @@ export const overrides = (props: any, dataProps: any, dataAria: any, propsRest: 
 				},
 			},
 		},
-		...overridesShared
-	}
-}
+		...overridesShared,
+	};
+};

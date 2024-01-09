@@ -1,7 +1,7 @@
 import React from 'react';
 import { Popover, StatefulPopover, StatefulPopoverProps } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { PopoverProps } from '..';
 import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';

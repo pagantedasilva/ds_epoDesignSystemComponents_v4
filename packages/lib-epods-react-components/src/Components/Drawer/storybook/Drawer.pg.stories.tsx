@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Drawer, DrawerProps } from '..';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
 import { ArrowUpward } from '../../../Icons/ArrowUpward'
 import { ArrowBack } from '../../../Icons/ArrowBack'

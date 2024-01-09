@@ -1,6 +1,6 @@
 import React from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
@@ -24,7 +24,7 @@ export default {
         name: { table: { disable: true } },
     },
     parameters: {
-		epo: 'drupal-playground',
+        epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

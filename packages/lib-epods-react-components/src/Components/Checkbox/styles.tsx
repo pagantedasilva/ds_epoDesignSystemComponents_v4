@@ -32,7 +32,7 @@ export const CaptionLineHeight: any = {
 	large: 'var(--epods--checkbox-caption-large-line-height)',
 };
 
-export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement, size }) => {
+export const CheckboxDescription = styled<'div', any>('div', ({ $disabled, $theme, labelplacement, size }) => {
 	return {
 		marginLeft:
 			labelplacement === 'left'
@@ -74,7 +74,7 @@ interface ICheckboxCustomIcon {
 	checked?: boolean;
 }
 
-export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
+export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 	'i',
 	({ checked, checkmarkiconactive, isfocused, disabled, $theme }) => {
 		const colorStatus = checked
@@ -102,12 +102,12 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 );
 
 export const CheckboxRoot = ($theme: any, props: any) => {
-	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
-		...aligment,
+		...alignment,
 		position: 'relative' as any,
 	};
 };

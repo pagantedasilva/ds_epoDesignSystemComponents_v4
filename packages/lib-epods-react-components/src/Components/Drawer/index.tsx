@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { ISmartProps } from './types';
 import { DrawerSubtitleView, DrawerTitleView, View } from './view';
 
@@ -9,9 +9,9 @@ export const Drawer = React.forwardRef((props: DrawerProps, ref: any) => {
 });
 
 export const DrawerTitle = (props: ISmartProps) => {
-	return <DrawerTitleView {...props} />;
+	return <DrawerTitleView {...props} children={props.children as ReactNode} />;
 };
 
 export const DrawerSubtitle = (props: ISmartProps) => {
-	return <DrawerSubtitleView {...props} />;
+	return <DrawerSubtitleView {...props} children={props.children as ReactNode} />;
 };

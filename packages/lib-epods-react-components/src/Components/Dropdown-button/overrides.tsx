@@ -1,8 +1,8 @@
 import React from 'react';
+import meta from '../../meta-data.json';
 import { RenderChildComponents } from '../List/overrides';
+import { popOverBodyStyle, popoverInnerStyle, popoverStyle } from './styles';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
-import { popoverArrow, popoverStyle, popoverInnerStyle, popOverBodyStyle } from './styles';
 
 export const popoverOverrides = {
 	Body: {
@@ -15,24 +15,27 @@ export const popoverOverrides = {
 			overflow: 'visible',
 		}),
 	},
-	Arrow: {
-		style: ({ $theme }: any) => {
-			return {
-				//...popoverArrow(),
-			};
-		},
-	},
 	Inner: {
-		style: ({ $theme }: any) => {
+		style: () => {
 			return {
 				...popoverInnerStyle(),
 				backgroundColor: 'var(--epods--color-bg-transparent)',
 			};
 		},
-	}
-}
+	},
+};
 
-export const overrides = ({ props, close, onClickOutside, onCloseList }: { props: IDummyProps, close?: () => void | undefined, onClickOutside?: () => void | undefined, onCloseList?: () => void | undefined }) => {
+export const overrides = ({
+	props,
+	close,
+	onClickOutside,
+	onCloseList,
+}: {
+	props: IDummyProps;
+	close?: () => void | undefined;
+	onClickOutside?: () => void | undefined;
+	onCloseList?: () => void | undefined;
+}) => {
 	const { styleListContainer = {} } = props;
 
 	return {
@@ -47,7 +50,7 @@ export const overrides = ({ props, close, onClickOutside, onCloseList }: { props
 		},
 		Option: {
 			props: {
-				getChildMenu: (item: any) => {
+				getChildMenu: (item) => {
 					return item.subList ? (
 						<RenderChildComponents
 							styleListContainer={styleListContainer}
@@ -64,5 +67,3 @@ export const overrides = ({ props, close, onClickOutside, onCloseList }: { props
 		},
 	};
 };
-
-

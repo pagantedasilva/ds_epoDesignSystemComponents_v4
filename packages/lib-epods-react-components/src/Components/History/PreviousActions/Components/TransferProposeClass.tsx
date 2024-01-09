@@ -68,15 +68,15 @@ const TransferProposeClass = ({
 	);
 };
 
-const VerticalSeperator: StyletronComponent<any> = styled('div', {
+const VerticalSeperator: StyletronComponent<any, any> = styled('div', {
 	borderLeft: '1px solid var(--epods--color-bluegrey-500)',
 });
 
-const TransferProposeClassWrapper: StyletronComponent<any> = styled('div', {
+const TransferProposeClassWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 });
 
-const ChangeLeadClass: StyletronComponent<any> = styled('div', {
+const ChangeLeadClass: StyletronComponent<any, any> = styled('div', {
 	display: 'inline-flex',
 	alignItems: 'center',
 	minWidth: 'max-content',

@@ -40,7 +40,7 @@ const ShortcutsScrollableContainer = styled('div', {
 });
 
 const ShortcutsList = styled('div', {
-	borderTop: '1px solid var(--epods--color-bluegrey-100)'
+	borderTop: '1px solid var(--epods--color-bluegrey-100)',
 });
 
 const ShortcutsActions = styled('div', {
@@ -61,7 +61,7 @@ const UnstyledList = styled('ul', {
 const StyledLabel = styled('label', {
 	color: 'var(--epods--color-text-primary)',
 	maxWidth: '151px',
-})
+});
 
 const StyledHeading = styled('h2', {
 	color: 'var(--epods--color-text-primary)',
@@ -75,6 +75,7 @@ const FeedbackWrapper = styled('div', {
 });
 
 export const CustomStatelessAccordion: React.FC<{
+	children: React.ReactNode;
 	expanded: React.Key[];
 	setExpanded: (value: React.SetStateAction<React.Key[]>) => void;
 }> = ({ children, expanded, setExpanded }) => {
@@ -138,8 +139,8 @@ export const CustomStatelessAccordion: React.FC<{
 					style: ({ $theme }) => ({
 						borderWidth: '1',
 						borderColor: 'var(--epods--color-bluegrey-100)',
-					})
-				}
+					}),
+				},
 			}}
 		>
 			{children}
@@ -147,10 +148,10 @@ export const CustomStatelessAccordion: React.FC<{
 	);
 };
 
-export const CustomPanel: React.FC<PanelProps> = props => (
+export const CustomPanel: React.FC<PanelProps> = (props) => (
 	<Panel
 		{...props}
-		onKeyDown={event => {
+		onKeyDown={(event) => {
 			const selfItem = event.target as HTMLDivElement | null;
 			if (!selfItem) {
 				return;
@@ -189,7 +190,7 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 export const ShortcutsPanel: React.FC<{
 	id?: string;
 	onClose?: () => any;
-	children?: (args: { shortcutsList: React.ReactNode }) => any //React.ReactNode
+	children?: (args: { shortcutsList: React.ReactNode }) => any; //React.ReactNode
 }> = ({ id: parentId, onClose, children }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
@@ -204,14 +205,14 @@ export const ShortcutsPanel: React.FC<{
 		items: Object.values(state.shortcuts),
 		key: 'name',
 	});
-	const groups = Array.from(new Set(shortcuts.map(s => s.group || 'General')));
+	const groups = Array.from(new Set(shortcuts.map((s) => s.group || 'General')));
 	const [groupedResults, setGroupedResults] = React.useState<GroupedItem>({});
 	const [savedNotification, setSavedNotification] = React.useState<string | null>(null);
-	const [resetShortcut, setResetShortcut] = React.useState({ isReset: false, shortcutName: '' })
+	const [resetShortcut, setResetShortcut] = React.useState({ isReset: false, shortcutName: '' });
 	const [resetAllShortcuts, setResetAllShortcuts] = React.useState<Boolean>(false);
 	const [feedbackType, setFeedbackType] = React.useState<string | null>(null);
 	React.useEffect(() => {
-		const newGroupedResult = groupBy(results, i => i.item.group || 'General');
+		const newGroupedResult = groupBy(results, (i) => i.item.group || 'General');
 		setGroupedResults(newGroupedResult);
 
 		setExpanded(Object.keys(newGroupedResult));
@@ -292,7 +293,7 @@ export const ShortcutsPanel: React.FC<{
 		setConflict(null);
 	}
 
-	const [expanded, setExpanded] = React.useState<React.Key[]>(groups.map(group => group ?? 'General'));
+	const [expanded, setExpanded] = React.useState<React.Key[]>(groups.map((group) => group ?? 'General'));
 
 	const shortcutsList = (
 		<>
@@ -324,8 +325,7 @@ export const ShortcutsPanel: React.FC<{
 															className="mr-m"
 															isOverridable={isOverridable}
 															hasConflict={
-																conflict?.id === id ||
-																conflict?.conflictingKey === id
+																conflict?.id === id || conflict?.conflictingKey === id
 															}
 															resetButtonProps={{
 																id: `input-capture-reset-${id}`,
@@ -348,15 +348,18 @@ export const ShortcutsPanel: React.FC<{
 																			},
 																		),
 																	);
-																	const resetKey = { isReset: true, shortcutName: name }
-																	setResetShortcut(prevState => ({
+																	const resetKey = {
+																		isReset: true,
+																		shortcutName: name,
+																	};
+																	setResetShortcut((prevState) => ({
 																		...prevState,
-																		...resetKey
+																		...resetKey,
 																	}));
 																	setFeedbackType('resetShortcut');
 																},
 															}}
-															onComplete={value => {
+															onComplete={(value) => {
 																const potencialConflict = getPotencialConflict(
 																	state,
 																	id,
@@ -444,9 +447,9 @@ export const ShortcutsPanel: React.FC<{
 													</div>
 													{hasConflict ? (
 														<p className="h6 px-m">
-															<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
-															has been deactivated, as it conflicts with another
-															shortcut.
+															<strong className="text-warning">Warning:</strong>&nbsp;
+															This new shortcut has been deactivated, as it conflicts with
+															another shortcut.
 														</p>
 													) : null}
 												</li>
@@ -478,7 +481,8 @@ export const ShortcutsPanel: React.FC<{
 						header={
 							conflict.type === 'KEYS' ? (
 								<>
-									<Shortcut>{shortcutToString(conflict.keys)}</Shortcut> already used in another active shortcut.
+									<Shortcut>{shortcutToString(conflict.keys)}</Shortcut> already used in another
+									active shortcut.
 								</>
 							) : (
 								<>
@@ -497,25 +501,26 @@ export const ShortcutsPanel: React.FC<{
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.id]?.name}"
-									</span>{' '}
-									are already defined for{' '}
+									<span className="font-semibold ">"{state.shortcuts[conflict.id]?.name}"</span> are
+									already defined for{' '}
 									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
 									.
 								</p>
-								<p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p>
+								<p>
+									You can either <span className="font-semibold ">discard changes</span> or{' '}
+									<span className="font-semibold ">
+										disable "{state.shortcuts[conflict.conflictingKey]?.name}"
+									</span>
+								</p>
 							</>
 						) : (
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. You activated the{' '}
-									<span className="font-semibold ">
-										"{state.shortcuts[conflict.id]?.name}"
-									</span>
-									, which as the same keys as
+									<span className="font-semibold ">"{state.shortcuts[conflict.id]?.name}"</span>,
+									which as the same keys as
 									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
@@ -540,8 +545,7 @@ export const ShortcutsPanel: React.FC<{
 									</>
 								) : (
 									<p>
-										You can either{' '}
-										<span className="font-semibold ">discard changes</span> or{' '}
+										You can either <span className="font-semibold ">discard changes</span> or{' '}
 										<span className="font-semibold ">
 											disable "{state.shortcuts[conflict.conflictingKey]?.name}"
 										</span>
@@ -567,8 +571,20 @@ export const ShortcutsPanel: React.FC<{
 	);
 
 	const KSMFeedback = () => {
-		const title = feedbackType === 'changeShortcut' ? `${savedNotification}` : (feedbackType === 'resetShortcut' ? `${resetShortcut.shortcutName}` : undefined);
-		const text = feedbackType === 'resetAllShortcuts' ? 'All keyboard shorcuts have been reset to their default values.' : (feedbackType === 'resetShortcut' ? 'has been reset.' : (feedbackType === 'changeShortcut' ? 'has been changed.' : ''));
+		const title =
+			feedbackType === 'changeShortcut'
+				? `${savedNotification}`
+				: feedbackType === 'resetShortcut'
+				  ? `${resetShortcut.shortcutName}`
+				  : undefined;
+		const text =
+			feedbackType === 'resetAllShortcuts'
+				? 'All keyboard shorcuts have been reset to their default values.'
+				: feedbackType === 'resetShortcut'
+				  ? 'has been reset.'
+				  : feedbackType === 'changeShortcut'
+				    ? 'has been changed.'
+				    : '';
 		return (
 			<FeedbackWrapper>
 				<Feedback
@@ -584,15 +600,16 @@ export const ShortcutsPanel: React.FC<{
 						if (feedbackType === 'changeShortcut') {
 							setSavedNotification(null);
 						} else if (feedbackType === 'resetShortcut') {
-							setResetShortcut(prevState => ({
+							setResetShortcut((prevState) => ({
 								...prevState,
-								...{ isReset: false, shortcutName: '' }
+								...{ isReset: false, shortcutName: '' },
 							}));
 						} else if (feedbackType === 'resetAllShortcuts') {
 							setResetAllShortcuts(false);
 						}
 						setFeedbackType(null);
 					}}
+					children={''}
 				/>
 			</FeedbackWrapper>
 		);
@@ -608,21 +625,29 @@ export const ShortcutsPanel: React.FC<{
 				<div className="pb-m pb-m pt-0 px-m">
 					<StyledHeading className="h3 mb-m mt-0">
 						Keyboard Shortcuts
-						<span className="screen-hide">{" "} - {parentId} </span>
+						<span className="screen-hide"> - {parentId} </span>
 					</StyledHeading>
 					<div className="print-hide">
-						<Input placeholder="Search shortcut actions" aria-label="Search shortcut actions" iconBefore="search" {...inputProps} />
+						<Input
+							placeholder="Search shortcut actions"
+							aria-label="Search shortcut actions"
+							iconBefore="search"
+							{...(inputProps as any)}
+						/>
 					</div>
 				</div>
 
 				{shortcutsList}
 				<div className="print-hide">
 					<ShortcutsActions>
-						{feedbackType && (
-							<KSMFeedback />
-						)}
+						{feedbackType && <KSMFeedback />}
 						<div>
-							<Button className="mr-s" onClick={resetAllShortcutsToDefault} theme="tertiary" iconBefore="reset">
+							<Button
+								className="mr-s"
+								onClick={resetAllShortcutsToDefault}
+								theme="tertiary"
+								iconBefore="reset"
+							>
 								Reset all
 							</Button>
 							<Button className="" onClick={handlePrint} theme="tertiary">

@@ -18,11 +18,11 @@ export const LabelRequiredDot = styled('span', () => {
 	};
 });
 
-export const LabelBase = ($disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
+export const LabelBase = ($disabled: boolean, size: string) => {
 	const _size = size || 'default';
 	const fontDef = {
-		fontSize: 'var(--epods--fcontrol-' + _size + '-label-font-size)',
-		lineHeight: 'var(--epods--fcontrol-' + _size + '-label-line-height-size)',
+		fontSize: `var(--epods--fcontrol-'${_size}'-label-font-size)`,
+		lineHeight: `var(--epods--fcontrol-'${_size}'-label-line-height-size)`,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 	};
 	return {
@@ -41,13 +41,13 @@ export const CaptionBase = (
 	overlayCaptionMinWidth: string,
 	overlayCaptionMaxWidth: string,
 ) => {
-	const statusColor = $error
-		? 'var(--epods--color-signal-error-text)'
-		: $positive
-		? 'var(--epods--color-signal-success-text)'
-		: warning
-		? 'var(--epods--color-signal-warning-text)'
-		: 'var(--epods--color-text-primary) ';
+	const statusColorsMap = new Map([
+		[$error, 'var(--epods--color-signal-error-text)'],
+		[$positive, 'var(--epods--color-signal-success-text)'],
+		[warning, 'var(--epods--color-signal-warning-text)'],
+	]);
+	const statusColor = statusColorsMap.get(true) || 'var(--epods--color-text-primary)';
+
 	const _size = size ? size : isOverlay ? 'large' : 'default';
 	const fontDef = {
 		fontSize: isOverlay
@@ -77,9 +77,7 @@ export const CaptionBase = (
 		  }
 		: {};
 	return {
-		//fontFamily: $theme.typography.fontBaseP.fontFamily,
 		...fontDef,
-		// TODO: lineHeight: $theme.typography.fontBaseP.lineHeight,
 		color: $disabled ? 'var(--epods--color-text-disabled)' : statusColor,
 		...overlayStyling,
 	};

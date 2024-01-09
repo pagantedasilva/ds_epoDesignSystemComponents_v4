@@ -10,6 +10,7 @@ The following guide will help developer to setup the keyboard shortcut library f
   import { Provider as StyletronProvider } from 'styletron-react';
   import { Theme, BaseProvider } from '@epo/epods-react-components/lib/Themes';
   ```
+
 - Then it is required to import the keyboard shortcut provider from DS library:
 
   ```js
@@ -22,6 +23,7 @@ The following guide will help developer to setup the keyboard shortcut library f
   import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';```
 
   ```
+
 - The next step is not define the list of keyboards that you want to use in the application:
 
   ```js
@@ -45,6 +47,7 @@ The following guide will help developer to setup the keyboard shortcut library f
   },
   ];
   ```
+
 - Having the keyboard shortcut defined we can go on with the usage of the Keyboard provider. You can find below a snippet code about how to use integrate keybord shortcut library with DS library
 
   ```js
@@ -52,8 +55,8 @@ The following guide will help developer to setup the keyboard shortcut library f
       <BaseProvider theme={Theme>
           <KeyboardShortcutsProvider
               allShortcuts={KEYBOARD_SHORTCUTS}
-  		offset="55px"
-  		viewMode="update">
+    offset="55px"
+    viewMode="update">
               <App />
           </KeyboardShortcutsProvider>
       </BaseProvider>
@@ -83,6 +86,7 @@ The following guide will help developer to setup the keyboard shortcut library f
   ```js
   import { useKeyboardShortcut } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts/hooks/useKeyboardShortcut';
   ```
+
 - Use the hook to define what action should happen when user clicks on alt+u (see above the available shortcuts)
 
   ```js
@@ -91,6 +95,7 @@ The following guide will help developer to setup the keyboard shortcut library f
       handler: () => button.current?.click(),
   });
   ```
+
 - And a sample of calling the shortcut
 
   ```js

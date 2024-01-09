@@ -4,7 +4,7 @@ import { IPropTypes } from './ButtonGroupDoc';
 import { Button, TButton } from '../../Button';
 
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ButtonGroup } from '..';
 import { Tooltip } from '../../Tooltip';
 import { DropdownButton } from '../../Dropdown-button';
@@ -23,17 +23,21 @@ export default {
 		disabled: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
 		shape: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'select', options: ['default', 'pill', 'round', 'square', 'first', 'last'], },
+			control: { type: 'select', options: ['default', 'pill', 'round', 'square', 'first', 'last'] },
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
 		size: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'radio', options: ['mini', 'compact', 'default'], },
+			control: { type: 'radio', options: ['mini', 'compact', 'default'] },
 			options: ['mini', 'compact', 'default'],
 		},
 		children: { table: { disable: true } },
 		disableKeyboardSupport: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
-		mode: { table: { disable: true, category: 'Managed properties' }, control: { type: 'radio', options: ['radio', 'checkbox'] }, options: ['radio', 'checkbox'] },
+		mode: {
+			table: { disable: true, category: 'Managed properties' },
+			control: { type: 'radio', options: ['radio', 'checkbox'] },
+			options: ['radio', 'checkbox'],
+		},
 		selected: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		columnGap: { table: { disable: true } },
@@ -112,7 +116,7 @@ export default {
 				<Button iconBefore="pin">Favorites</Button>
 				<DropdownButton
 					icon="create"
-					buttongroupShape="square"
+					buttonGroupShape="square"
 					multiselect
 					styleListContainer={{
 						width: '300px',
@@ -189,7 +193,8 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						onClickOutside={() => setIsOpenPopover(false)}
 						onClick={() => setIsOpenPopover(true)}
 						onEsc={() => setIsOpenPopover(false)}
-						mountNode={spanRefPopover.current}>
+						mountNode={spanRefPopover.current}
+					>
 						<Button {...args}></Button>
 					</Popover>
 				</span>
@@ -200,7 +205,13 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	return (
 		<div className="p-m d-flex" style={{ height: '250px' }}>
 			<div className="mr-s">
-				<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
+				<ButtonGroup
+					{...args}
+					id="id-group"
+					aria-label="ButtonGroup"
+					onClick={onClickHandle}
+					selected={selected}
+				>
 					<TButton
 						tooltip={{
 							content: 'Go to applications',
@@ -220,7 +231,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						onItemSelect={(data: any) => {
 							const { item } = data;
 
-							const newArrayState = items.map(localItem => {
+							const newArrayState = items.map((localItem) => {
 								if (localItem.id !== item.id) {
 									return localItem;
 								}

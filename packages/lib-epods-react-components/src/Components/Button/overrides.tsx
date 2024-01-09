@@ -1,43 +1,27 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
-import * as meta from '../../meta-data.json';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import meta from '../../meta-data.json';
+import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
+import { IDummyProps } from './types';
 
-export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
-	const {
-		iconBefore,
-		iconAfter,
-		isLoading,
-		isSelected,
-		startEnhancer,
-		endEnhancer,
-		groupPosition,
-		parentTheme,
-		buttongroupShape,
-		ellipsis,
-		...rest
-	} = props;
-
-	const _iconMargin =
-		props.size == 'large'
-			? 'var(--epods--button-large-icon-margin)'
-			: props.size == 'compact'
-				? 'var(--epods--button-compact-icon-margin)'
-				: props.size == 'mini'
-					? 'var(--epods--button-mini-icon-margin)'
-					: 'var(--epods--button-default-icon-margin)';
+export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
+	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ellipsis, ...rest } = props;
+	const _iconMargin = props.size
+		? `--epods--button-${props.size}-icon-margin`
+		: 'var(--epods--button-default-icon-margin)';
 
 	return {
 		BaseButton: {
-			style: ({ isSelected, $theme }: any) => {
-				const _ellipsis = ellipsis ? {
-					display: 'inline-flex !important',
-					justifyContent: 'start'
-				} : {}
+			style: ({ $isSelected }: any) => {
+				const _ellipsis = ellipsis
+					? {
+							display: 'inline-flex !important',
+							justifyContent: 'start',
+					  }
+					: {};
 				return {
-					...buttonBaseStyle(props),
+					...buttonBaseStyle(),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle),
+					...buttonKinds(newProps, $isSelected),
 					...shapes(props),
 					position: 'relative',
 					..._ellipsis,
@@ -52,20 +36,20 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 				'data-size': props.size,
 				...rest,
 				'data-epo': `epo-button-${meta.version}`,
-				part: `epo-button-${meta.version}`, //TODO suffix the global version for MFE with different versions
+				part: `epo-button-${meta.version}`,
 				...ariaChecked,
 			},
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children && !props.text
+				return !props.iconAfter && !props.children
 					? { marginRight: '0', color: 'inherit' }
 					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children && !props.text
+				return !props.iconBefore && !props.children
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
 			},

@@ -1,6 +1,6 @@
 import React from 'react';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';

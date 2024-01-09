@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { SplitButton } from '..';
 
@@ -22,71 +22,63 @@ export default {
 };
 
 const _items = [
-	{ id: "001-id", label: 'Send', icon: 'send' },
-	{ id: "002-id", label: 'Preview', icon: false },
-	{ id: "003-id", label: 'Save', icon: false },
-]
+	{ id: '001-id', label: 'Send', icon: 'send' },
+	{ id: '002-id', label: 'Preview', icon: false },
+	{ id: '003-id', label: 'Save', icon: false },
+];
 
-export const Basic = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton label={label} items={items} />
-	</div>;
+export const Basic = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton label={label} items={items} />
+		</div>
+	);
 };
 
-export const SizeMini = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton size="mini" label={label} items={items} />
-	</div>;
+export const SizeMini = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton size="mini" label={label} items={items} />
+		</div>
+	);
 };
 
-export const LabelFromOptions = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton labelFromOptions label={label} items={items} />
-	</div>;
+export const LabelFromOptions = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton labelFromOptions label={label} items={items} />
+		</div>
+	);
 };
 
-export const ToogleActionButton = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton toogleActionButton label={label} items={items} />
-	</div>;
+export const ToogleActionButton = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton toggleActionButton label={label} items={items} />
+		</div>
+	);
 };
 
-export const ThemeTertiary = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton theme="tertiary" label={label} items={items} />
-	</div>;
+export const ThemeTertiary = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton theme="tertiary" label={label} items={items} />
+		</div>
+	);
 };
 
-export const DisableAction = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton actionButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
-	</div>;
+export const DisableAction = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton actionButtonProps={{ disabled: true }} theme="tertiary" label={label} items={items} />
+		</div>
+	);
 };
 
-export const DisableOptions = ({
-	label,
-	items = _items,
-}) => {
-	return <div className="p-m" style={{ height: '200px' }}>
-		<SplitButton optionsButtonProps={{disabled: true}} theme="tertiary" label={label} items={items} />
-	</div>;
+export const DisableOptions = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton optionsButtonProps={{ disabled: true }} theme="tertiary" label={label} items={items} />
+		</div>
+	);
 };
-

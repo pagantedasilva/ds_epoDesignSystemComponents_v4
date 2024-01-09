@@ -1,7 +1,7 @@
 import React from 'react';
 import '../../../Themes/CssFramework/utilities/sass/main.scss';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export const Colors = () => {

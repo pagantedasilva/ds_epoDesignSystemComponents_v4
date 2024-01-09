@@ -3,7 +3,7 @@ import { Aside, AsideProps } from '..';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 //import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
 
 export default {

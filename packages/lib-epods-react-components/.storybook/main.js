@@ -7,7 +7,7 @@ module.exports = {
 		builder: 'webpack5',
 	},
 	stories: [
-		'../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		// '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Application-number/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
@@ -21,7 +21,7 @@ module.exports = {
 		'../src/Components/Checkbox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Contextmenu-next/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		// '../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -79,7 +79,7 @@ module.exports = {
 		'../src/Components/Treeview/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Typography/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		// '../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Icons/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -115,11 +115,11 @@ module.exports = {
 		'@storybook/addon-a11y',
 		'@storybook/addon-docs',
 		'@storybook/addon-essentials',
-		'@whitespace/storybook-addon-html',
+		// '@whitespace/storybook-addon-html',
 		'@storybook/addon-storysource',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
-		'@storybook/addon-queryparams',
+		// '@storybook/addon-queryparams',
 		'storybook-addon-designs',
 		{
 			name: '@storybook/addon-postcss',
@@ -131,7 +131,7 @@ module.exports = {
 		},
 	],
 
-	webpackFinal: async (config, { configType }) => {
+	webpackFinal: async (config) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
 		// You can change the configuration based on that.
 		// 'PRODUCTION' is used when building the static version of storybook.
@@ -139,6 +139,7 @@ module.exports = {
 		config.optimization = {
 			minimize: false,
 			minimizer: [],
+			moduleIds: 'named',
 		};
 		// Make whatever fine-grained changes you need
 		config.module.rules.push({
@@ -152,5 +153,14 @@ module.exports = {
 	},
 	core: {
 		builder: 'webpack5',
+	},
+
+	/**
+	 * Prevents error see:
+	 * https://github.com/storybookjs/storybook/issues/21642
+	 * https://github.com/hipstersmoothie/react-docgen-typescript-plugin/issues/78
+	 */
+	typescript: {
+		reactDocgen: 'none',
 	},
 };

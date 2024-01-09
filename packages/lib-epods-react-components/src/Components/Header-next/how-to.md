@@ -10,48 +10,48 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 
 ```js
     <Header
-	hamburgerMenu
-	epoLogo
-	neutralLogo
-	productName
-	leftLayout
-	size
-	epoLogoSrcPath
-	epoLogoTargetUrl
-	onHamburgerMenu
-	onClickEpoLogo
-	onClickProductName 
-	search
-	onSearchType
-	customUtilities
-	searchButton
-	onClickSearchButton
-	connectivityStatu
-	onClickConnectivityStatus
-	languageSelector
-	onClickLanguageSelector
-	voiceCommand
-	onClickVoiceCommand
-	themeSwitch
-	onThemeSwitch
-	secondWindow
-	onClickSecondWindow
-	keyboardShortcut
-	onClickKeyboardShortcut
-	settings
-	onClickSettings
-	help
-	onClickHelp
-	globalNavigation
-	onClickGlobalNavigation
-	username
-	onClickAvatar
-	rightLayout
-	shortcuts
-	zIndex
-	backgroundColor
-	className
-	loggedInUser
+ hamburgerMenu
+ epoLogo
+ neutralLogo
+ productName
+ leftLayout
+ size
+ epoLogoSrcPath
+ epoLogoTargetUrl
+ onHamburgerMenu
+ onClickEpoLogo
+ onClickProductName 
+ search
+ onSearchType
+ customUtilities
+ searchButton
+ onClickSearchButton
+ connectivityStatu
+ onClickConnectivityStatus
+ languageSelector
+ onClickLanguageSelector
+ voiceCommand
+ onClickVoiceCommand
+ themeSwitch
+ onThemeSwitch
+ secondWindow
+ onClickSecondWindow
+ keyboardShortcut
+ onClickKeyboardShortcut
+ settings
+ onClickSettings
+ help
+ onClickHelp
+ globalNavigation
+ onClickGlobalNavigation
+ username
+ onClickAvatar
+ rightLayout
+ shortcuts
+ zIndex
+ backgroundColor
+ className
+ loggedInUser
 />
 ```
 
@@ -78,22 +78,24 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
   - import the keyboard shortcut library
 
   ```js
-  	import { KeyboardShortcutsProvider } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
-  	import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
+   import { KeyboardShortcutsProvider } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
+   import type { KeyboardShortcutDefinition } from '@epo/epods-react-components/lib/Lib/KeyboardShortcuts';
   ```
+
   - use the library
 
   ```js
-  	<StyletronProvider value={engine}>
-  		<BaseProvider theme={Theme>
-  		    <KeyboardShortcutsProvider
-  			allShortcuts={KEYBOARD_SHORTCUTS} 
-  			offset="65px">
-  			<App />
-  		    </KeyboardShortcutsProvider>
-  		</BaseProvider>
-  	</StyletronProvider>
+   <StyletronProvider value={engine}>
+    <BaseProvider theme={Theme>
+        <KeyboardShortcutsProvider
+     allShortcuts={KEYBOARD_SHORTCUTS} 
+     offset="65px">
+     <App />
+        </KeyboardShortcutsProvider>
+    </BaseProvider>
+   </StyletronProvider>
   ```
+
   - *KEYBOARD_SHORTCUTS* - a list of shortcuts. It can be empty array in case of undefined shortcuts
   - rest of the props are part of the setup DS library. [More details](https://git.epo.org/web/ds_epoDesignSystemComponents/blob/develop/packages/lib-epods-react-components/src/Lib/KeyboardShortcuts/how-to-use.md) about how to setup the keyboard library
 - *onClickKeyboardShortcut* `(event: MouseEvent) => void` - click event for keyboard shortcuts button
@@ -112,9 +114,9 @@ import { Header} from '@epo/epods-react-components/lib/Components/Header-next';
 
   ```js
   UserData {
-  	userId: string;
-  	userName: string;
-  	allProjects: string[];
-  	highlightedProjects: string[];
+   userId: string;
+   userName: string;
+   allProjects: string[];
+   highlightedProjects: string[];
   }
   ```

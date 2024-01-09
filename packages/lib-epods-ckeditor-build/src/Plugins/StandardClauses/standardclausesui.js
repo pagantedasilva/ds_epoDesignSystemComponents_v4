@@ -34,7 +34,7 @@ export default class StandardClausesUI extends Plugin {
 			container: dialogWrapper.getRootNode().head || dialogWrapper.getRootNode(), // If head element does not exist we deduce we are inside shadowDoM
 		});
 
-		editor.ui.componentFactory.add('standardClauses', locale => {
+		editor.ui.componentFactory.add('standardClauses', (locale) => {
 			// The button will be an instance of ButtonView
 			const button = new ButtonView(locale);
 
@@ -44,14 +44,14 @@ export default class StandardClausesUI extends Plugin {
 				tooltip: true,
 			});
 
-			const SCInput = isOpen => {
+			const SCInput = (isOpen) => {
 				return {
 					openModal: isOpen,
 					handleClose: () => {
 						renderComponent(SCInput(false));
 					},
-					handleSave: text => {
-						model.change(writer => {
+					handleSave: (text) => {
+						model.change((writer) => {
 							const textNode = writer.createText(text);
 							model.insertContent(textNode, editor.model.document.getRoot(), 'end');
 						});
@@ -61,7 +61,7 @@ export default class StandardClausesUI extends Plugin {
 				};
 			};
 
-			const renderComponent = props => {
+			const renderComponent = (props) => {
 				const el = React.createElement(StyletronProvider, {
 					value: engine,
 					children: React.createElement(BaseProvider, {

@@ -1,6 +1,6 @@
 import { useStyletron } from 'baseui';
 import React from 'react';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { Tooltip } from '../Tooltip';
 import { BadgeStyles, NotificationBadgeStyles } from './styles';
 import { IBadgeProps } from './types';

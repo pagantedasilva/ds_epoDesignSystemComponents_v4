@@ -53,7 +53,7 @@ const PreviousAction = ({
 	) : null;
 };
 
-export const PreviousActionWrapper: StyletronComponent<any> = styled('div', {
+export const PreviousActionWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 });
 

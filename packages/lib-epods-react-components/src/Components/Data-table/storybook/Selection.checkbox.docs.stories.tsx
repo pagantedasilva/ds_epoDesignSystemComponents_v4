@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Column } from '../../Column';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
+import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs';
 
 
 export default {

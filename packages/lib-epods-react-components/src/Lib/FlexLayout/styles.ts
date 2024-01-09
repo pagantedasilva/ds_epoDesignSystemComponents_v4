@@ -1,13 +1,13 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
-export const Wrapper: StyletronComponent<any> = styled('div', {
+export const Wrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
 	width: '90vw',
 	height: '95vh',
 });
 
-export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
+export const FlexLayoutContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	overflow: 'hidden',
 	width: '100%',
@@ -15,7 +15,7 @@ export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
 	backgroundColor: 'var(--epods--color-grey-50)',
 });
 
-export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
+export const FlexLayoutWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
 	justifyContent: 'flex-start',
@@ -25,14 +25,14 @@ export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
 	padding: 0,
 });
 
-export const ToolbarWrapper: StyletronComponent<any> = styled('div', {
+export const ToolbarWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	padding: '8px 16px',
 	borderBottom: '1px solid var(--epods--color-grey-300)',
 });
 
-export const LayoutWrapper: StyletronComponent<any> = styled('div', {
+export const LayoutWrapper: StyletronComponent<any, any> = styled('div', {
 	left: '0px',
 	top: '0px',
 	right: '0px',
@@ -42,21 +42,21 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 	height: '100%',
 });
 
-export const LayoutContainer: StyletronComponent<any> = styled('div', {
+export const LayoutContainer: StyletronComponent<any, any> = styled('div', {
 	padding: '8px 16px',
 });
 
-export const BoldText: StyletronComponent<any> = styled('span', {
+export const BoldText: StyletronComponent<any, any> = styled('span', {
 	fontWeight: 500,
 	outline: 'none',
 });
 
-export const ItalicText: StyletronComponent<any> = styled('span', {
+export const ItalicText: StyletronComponent<any, any> = styled('span', {
 	fontStyle: 'italic',
 	outline: 'none',
 });
 
-export const WidgetContainer: StyletronComponent<any> = styled('div', {
+export const WidgetContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
 	justifyContent: 'flex-start',
@@ -69,7 +69,7 @@ export const WidgetContainer: StyletronComponent<any> = styled('div', {
 	color: 'var(--epods--color-bluegrey-500)',
 });
 
-export const WidgetHeader: StyletronComponent<any> = styled('div', {
+export const WidgetHeader: StyletronComponent<any, any> = styled('div', {
 	position: 'absolute',
 	textAlign: 'center',
 	top: '9px',
@@ -80,7 +80,7 @@ export const WidgetHeader: StyletronComponent<any> = styled('div', {
 	backgroundColor: 'var(--epods--color-grey-100)',
 });
 
-export const WidgetBody: StyletronComponent<any> = styled('div', {
+export const WidgetBody: StyletronComponent<any, any> = styled('div', {
 	width: '100%',
 	padding: '4px',
 	backgroundColor: 'var(--epods--color-grey-100)',
@@ -92,7 +92,7 @@ export const WidgetBody: StyletronComponent<any> = styled('div', {
 	justifyContent: 'center',
 });
 
-export const WidgetFooter: StyletronComponent<any> = styled('div', {
+export const WidgetFooter: StyletronComponent<any, any> = styled('div', {
 	position: 'absolute',
 	textAlign: 'center',
 	bottom: '9px',

@@ -8,14 +8,14 @@ const LinkFontSizes: { [key: string]: string } = {
 	default: 'inherit',
 	compact: 'var(--epods--link-compact-font-size)',
 	mini: 'var(--epods--link-mini-font-size)',
-	large: 'var(--epods--link-large-ont-size)'
+	large: 'var(--epods--link-large-ont-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
 	default: 'inherit',
 	compact: 'var(--epods--link-compact-line-height)',
 	mini: 'var(--epods--link-mini-line-height)',
-	large: 'var(--epods--link-large-line-height)'
+	large: 'var(--epods--link-large-line-height)',
 };
 
 const getFontSize = (size: TSize) => {
@@ -71,7 +71,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 	};
 };
 
-export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
+export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
 	textDecoration: 'none',
 	fontFamily: $theme.link.linkTextFamily,
 	fontWeight: 'normal',

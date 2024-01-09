@@ -41,7 +41,8 @@ export default {
 	title: 'Presets/Sortable/Multiple Containers',
 };
 
-const animateLayoutChanges: AnimateLayoutChanges = args => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
+const animateLayoutChanges: AnimateLayoutChanges = (args) =>
+	defaultAnimateLayoutChanges({ ...args, wasDragging: true });
 
 function DroppableContainer({
 	children,
@@ -160,7 +161,7 @@ export function MultipleContainers({
 			initialItems ?? {
 				// A: createRange(itemCount, (index) => `A${index + 1}`),
 				A: [],
-				B: createRange(itemCount, index => `B${index + 1}`),
+				B: createRange(itemCount, (index) => `B${index + 1}`),
 			},
 	);
 	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
@@ -178,11 +179,11 @@ export function MultipleContainers({
 	 *
 	 */
 	const collisionDetectionStrategy: CollisionDetection = useCallback(
-		args => {
+		(args) => {
 			if (activeId && activeId in items) {
 				return closestCenter({
 					...args,
-					droppableContainers: args.droppableContainers.filter(container => container.id in items),
+					droppableContainers: args.droppableContainers.filter((container) => container.id in items),
 				});
 			}
 
@@ -211,7 +212,7 @@ export function MultipleContainers({
 						overId = closestCenter({
 							...args,
 							droppableContainers: args.droppableContainers.filter(
-								container => container.id !== overId && containerItems.includes(container.id),
+								(container) => container.id !== overId && containerItems.includes(container.id),
 							),
 						})[0]?.id;
 					}
@@ -249,7 +250,7 @@ export function MultipleContainers({
 			return id;
 		}
 
-		return Object.keys(items).find(key => items[key].includes(id));
+		return Object.keys(items).find((key) => items[key].includes(id));
 	};
 
 	const getIndex = (id: UniqueIdentifier) => {
@@ -309,7 +310,7 @@ export function MultipleContainers({
 				}
 
 				if (activeContainer !== overContainer) {
-					setItems(items => {
+					setItems((items) => {
 						const activeItems = items[activeContainer];
 						const overItems = items[overContainer];
 						const overIndex = overItems.indexOf(overId);
@@ -334,7 +335,7 @@ export function MultipleContainers({
 
 						return {
 							...items,
-							[activeContainer]: items[activeContainer].filter(item => item !== active.id),
+							[activeContainer]: items[activeContainer].filter((item) => item !== active.id),
 							[overContainer]: [
 								...items[overContainer].slice(0, newIndex),
 								items[activeContainer][activeIndex],
@@ -346,7 +347,7 @@ export function MultipleContainers({
 			}}
 			onDragEnd={({ active, over }) => {
 				if (active.id in items && over?.id) {
-					setContainers(containers => {
+					setContainers((containers) => {
 						const activeIndex = containers.indexOf(active.id);
 						const overIndex = containers.indexOf(over.id);
 
@@ -369,9 +370,9 @@ export function MultipleContainers({
 				}
 
 				if (overId === TRASH_ID) {
-					setItems(items => ({
+					setItems((items) => ({
 						...items,
-						[activeContainer]: items[activeContainer].filter(id => id !== activeId),
+						[activeContainer]: items[activeContainer].filter((id) => id !== activeId),
 					}));
 					setActiveId(null);
 					return;
@@ -381,10 +382,10 @@ export function MultipleContainers({
 					const newContainerId = getNextContainerId();
 
 					unstable_batchedUpdates(() => {
-						setContainers(containers => [...containers, newContainerId]);
-						setItems(items => ({
+						setContainers((containers) => [...containers, newContainerId]);
+						setItems((items) => ({
 							...items,
-							[activeContainer]: items[activeContainer].filter(id => id !== activeId),
+							[activeContainer]: items[activeContainer].filter((id) => id !== activeId),
 							[newContainerId]: [active.id],
 						}));
 						setActiveId(null);
@@ -399,7 +400,7 @@ export function MultipleContainers({
 					const overIndex = items[overContainer].indexOf(overId);
 
 					if (activeIndex !== overIndex) {
-						setItems(items => ({
+						setItems((items) => ({
 							...items,
 							[overContainer]: arrayMove(items[overContainer], activeIndex, overIndex),
 						}));
@@ -422,7 +423,7 @@ export function MultipleContainers({
 					items={[...containers, PLACEHOLDER_ID]}
 					strategy={vertical ? verticalListSortingStrategy : horizontalListSortingStrategy}
 				>
-					{containers.map(containerId => (
+					{containers.map((containerId) => (
 						<DroppableContainer
 							key={containerId}
 							id={containerId}
@@ -536,15 +537,15 @@ export function MultipleContainers({
 	}
 
 	function handleRemove(containerID: UniqueIdentifier) {
-		setContainers(containers => containers.filter(id => id !== containerID));
+		setContainers((containers) => containers.filter((id) => id !== containerID));
 	}
 
 	function handleAddColumn() {
 		const newContainerId = getNextContainerId();
 
 		unstable_batchedUpdates(() => {
-			setContainers(containers => [...containers, newContainerId]);
-			setItems(items => ({
+			setContainers((containers) => [...containers, newContainerId]);
+			setItems((items) => ({
 				...items,
 				[newContainerId]: [],
 			}));

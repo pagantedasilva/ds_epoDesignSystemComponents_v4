@@ -1,28 +1,13 @@
 import React, { useEffect } from 'react';
+import { Button } from '../Button';
 import { ButtonGroup } from '../Button-group';
 import { DropdownButton } from '../Dropdown-button';
-//import { useFocusManager } from '../../Lib/FocusManager'; TODO: NOT WORKING
-import { FocusScope, useFocusManager } from '@react-aria/focus'; // TODO: MAKE INTERNAL
-import { Button } from '../Button';
+import { IDummyProps } from './types';
+import { TItem } from '../Dropdown-button/types';
 
-export interface IPropTypes {
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
-	labeledBy?: 'icon' | 'label' | 'icon-label';
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	labelFromOptions?: boolean;
-	toogleActionButton?: boolean;
-	label?: string;
-	icon?: React.ReactNode;
-	disabled?: boolean;
-	onItemSelect?: (item: any) => void;
-	onClickActionButton?: (selected: boolean, actionButton: { id?: string; label?: string; icon?: React.ReactNode | boolean; }) => void;
-	items: { id?: string; label?: string; icon?: React.ReactNode | boolean; custom?: any }[]; //TODO: TItem[]
-	hideSelected?: boolean;
-	actionButtonProps?: any;
-	optionsButtonProps?: any;
-}
+export type SplitButtonProps = IDummyProps & Omit<React.ComponentPropsWithRef<'span'>, 'css'>;
 
-export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.ComponentPropsWithRef<'span'>, 'css'>, ref: any) => {
+export const SplitButton = React.forwardRef((props: SplitButtonProps, ref: any) => {
 	const {
 		labeledBy = 'label',
 		label,
@@ -30,7 +15,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 		size,
 		theme = 'primary',
 		labelFromOptions = false,
-		toogleActionButton = false,
+		toggleActionButton = false,
 		hideSelected = false,
 		onItemSelect,
 		onClickActionButton,
@@ -40,11 +25,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 		...rest
 	} = props;
 
-	const [buttonLabel, setButtonLabel] = React.useState<{
-		label?: string;
-		icon?: React.ReactNode | boolean;
-		id?: string;
-	}>({});
+	const [buttonLabel, setButtonLabel] = React.useState<TItem>();
 	const [selected, setSelected] = React.useState(false);
 
 	useEffect(() => {
@@ -56,19 +37,24 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 	const _iconB: any =
 		labeledBy === 'icon' || labeledBy === 'icon-label'
 			? {
-				iconBefore: (!icon && buttonLabel.icon) || icon,
-			}
+					iconBefore: (!icon && buttonLabel?.icon) || icon,
+			  }
 			: {};
 
 	const _label =
-		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
+		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel?.label) || label : undefined;
 
 	return (
-		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size}
+		<ButtonGroup
+			{...rest}
+			aria-label="button-group"
+			ref={ref}
+			theme={theme}
+			size={size}
 			selected={selected ? [0] : []}
 			onClick={(item, index) => {
-				if (index === 0) {
-					toogleActionButton && setSelected(!selected);
+				if (index === 0 && buttonLabel) {
+					toggleActionButton && setSelected(!selected);
 					onClickActionButton && onClickActionButton(selected, buttonLabel);
 				}
 			}}
@@ -76,21 +62,21 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 			data-labeledby={props.labeledBy}
 			data-hideselected={props?.hideSelected?.toString() || 'false'}
 			data-labelfromoptions={props?.labelFromOptions?.toString() || 'false'}
-			data-toogleactionbutton={props?.toogleActionButton?.toString() || 'false'}
+			data-toggleactionbutton={props?.toggleActionButton?.toString() || 'false'}
 			data-theme={props.theme}
 			data-size={props.size}
 		>
 			<Button
 				{...actionButtonProps}
 				isSelected={selected}
+				children={_label}
 				{..._iconB}
-				text={_label}
 				aria-label={labeledBy == 'icon' ? _label : undefined}
 			/>
 			<DropdownButton
 				{...optionsButtonProps}
-				aria-label='Optional actions'
-				buttongroupShape="last"
+				aria-label="Optional actions"
+				buttonGroupShape="last"
 				styleListContainer={{
 					width: '110px',
 				}}
@@ -100,13 +86,14 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 					labelFromOptions && setButtonLabel(item);
 					onItemSelect && onItemSelect(item);
 				}}
-				items={items.filter((val) => {
-					if (props.hideSelected && val.id == buttonLabel.id) {
-						return false
-					}
-					return true
-				}) as any}
-
+				items={
+					items.filter((val) => {
+						if (props.hideSelected && val.id == buttonLabel?.id) {
+							return false;
+						}
+						return true;
+					}) as any
+				}
 			/>
 		</ButtonGroup>
 	);

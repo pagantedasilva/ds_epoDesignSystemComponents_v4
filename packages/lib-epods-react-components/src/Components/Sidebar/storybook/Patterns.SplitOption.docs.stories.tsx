@@ -76,8 +76,6 @@ export default {
 	},
 };
 
-
-
 type SidebarMenuItemProps = {
 	id: string;
 	subItems?(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
@@ -96,7 +94,7 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
 			aria-expanded={isOpened}
 			aria-controls={menuId}
 			icon={props.icon}
-			customTooltip={props.customTooltip}	
+			customTooltip={props.customTooltip}
 			onClick={props.onClick}
 			className="test-classname"
 		>

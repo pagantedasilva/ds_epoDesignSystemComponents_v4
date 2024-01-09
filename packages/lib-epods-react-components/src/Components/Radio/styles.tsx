@@ -18,7 +18,7 @@ interface ICheckboxIcon {
 	className: string;
 }
 
-export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
+export const RadioIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }) => {
 	return {
 		color: 'var(--epods--color-text-inverted)',
 		fontSize: 'var(--epods--checkbox-size-base)',
@@ -124,6 +124,6 @@ export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: b
 			? { backgroundColor: 'var(--epods--color-text-inverted)' }
 			: { backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)' }
 		: $checked
-		? { backgroundColor: 'var(--epods--color-text-inverted)' }
-		: { backgroundColor: '--epods--checkbox-tickFill' };
+		  ? { backgroundColor: 'var(--epods--color-text-inverted)' }
+		  : { backgroundColor: '--epods--checkbox-tickFill' };
 };

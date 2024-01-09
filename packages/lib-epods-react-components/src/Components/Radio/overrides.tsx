@@ -1,6 +1,6 @@
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: any, dataProps: any, dataAria: any) => {
 	const { ...rest } = props;

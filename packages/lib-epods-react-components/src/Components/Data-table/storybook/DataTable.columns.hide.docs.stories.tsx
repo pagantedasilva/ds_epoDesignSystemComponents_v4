@@ -3,7 +3,7 @@ import { Column } from '../../Column';
 import { useStyletron } from '../../../Themes';
 import { DataTable, DataTableProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Dropdown } from '../../Dropdown';
 
 
@@ -118,7 +118,7 @@ export const Example = () => {
 	useEffect(() => {
 		setProducts(dataCars)
 		setSelectedColumns(initialColumns)
-	}, []); 
+	}, []);
 
 	const dynamicColumns = selectedColumns.map((col, i) => {
 		return <Column key={col.field} field={col.field} header={col.header} />;

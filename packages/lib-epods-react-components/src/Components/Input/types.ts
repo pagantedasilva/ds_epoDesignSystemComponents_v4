@@ -1,8 +1,21 @@
 import { InputProps } from 'baseui/input';
-import { StandardEngine } from 'styletron-react';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 
+export declare const SIZE: {
+	readonly default: 'default';
+	readonly large: 'large';
+	readonly compact: 'compact';
+	readonly mini: 'mini';
+};
+
+export declare const AS_TITLE: {
+	readonly h1: 'h1';
+	readonly h2: 'h2';
+	readonly h3: 'h3';
+	readonly h4: 'h4';
+	readonly h5: 'h5';
+};
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
@@ -26,13 +39,13 @@ export interface ISharedOwnProps {
 	 */
 	tabIndex?: number;
 	/**
-	 * Warning
+	 * Sets the theme as warning
 	 */
 	warning?: boolean;
 	/**
-	 * Size
+	 * Defines the size of the component
 	 */
-	size?: 'mini' | 'compact' | 'default' | 'large' | undefined;
+	size?: keyof typeof SIZE;
 	/**
 	 * Set the phantom input kind
 	 */
@@ -40,11 +53,11 @@ export interface ISharedOwnProps {
 	/**
 	 * Render as title
 	 */
-	asTitle?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5';
+	asTitle?: keyof typeof AS_TITLE;
 	/**
 	 * Clear tooltip placement
 	 */
-	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	clearTooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 }
 
 // External libraries props shared between smart and dummy
@@ -53,10 +66,7 @@ type ISharedExternalProps = InputProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<
-		Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>, 'ref'>,
-		'enterkeyHint'
-	>; //ISharedExternalProps
+	Omit<React.ComponentProps<'input'>, 'size' | 'inputMode' | 'error' | 'positive' | 'ref' | 'enterkeyHint'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

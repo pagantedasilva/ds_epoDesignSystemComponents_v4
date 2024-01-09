@@ -146,7 +146,7 @@ export const ShortcutsSpotlight: React.FC<{
 		ignoreLocation: false,
 		threshold: 0.5,
 	});
-	const [results, setResults] = React.useState<Array<Fuse.FuseResult<KeyboardShortcutState>>>([]);
+	const [results, setResults] = React.useState([]);
 	// TODO: stackoverflow.com/questions/63288798/typescript-error-on-importing-fuse-js-library
 
 	// const [isLoading, setIsLoading] = React.useState(false); // TODO: review 3.0 @Joao
@@ -178,7 +178,7 @@ export const ShortcutsSpotlight: React.FC<{
 			return;
 		}
 		const nextOptions = fuse.search(term);
-		setResults(nextOptions);
+		setResults(nextOptions as any);
 	};
 
 	return (
@@ -188,26 +188,26 @@ export const ShortcutsSpotlight: React.FC<{
 				<CustomSelect
 					autoFocus
 					aria-label="Type shortcut label or use voice input"
-					controlRef={controlRef}
+					// controlRef={controlRef}
 					escapeClearsValue={true}
 					placeholder={'Type shortcut label or use voice input'}
 					options={results}
 					filterOptions={(options, filterValue) => {
-						return options.filter(resultItem => {
+						return options.filter((resultItem) => {
 							if (['START_VOICE_SHORTCUT', 'TOGGLE_SHORTCUTS_SPOTLIGHT'].includes(resultItem.item.id)) {
 								return false;
 							}
 							return resultItem.item.handler;
 						});
 					}}
-					onInputChange={event => {
+					onInputChange={(event) => {
 						// @ts-ignore
 						const target = event.target as HTMLInputElement;
 						handleInputChange(target.value);
 					}}
 					onChange={({ value }) => {
 						if (value.length === 1) {
-							const item = (value[0] as Fuse.FuseResult<KeyboardShortcutState>).item;
+							const item = value[0].item;
 							if (item.handler) {
 								item.handler();
 								onComplete();
@@ -215,16 +215,12 @@ export const ShortcutsSpotlight: React.FC<{
 						}
 					}}
 					getOptionLabel={({ option, optionState }) => {
-						const resultItem = option as Fuse.FuseResult<KeyboardShortcutState>;
-
+						const resultItem = option;
+						const matches = [...Array.from(resultItem.matches ?? [{ indices: [] }])][0] as any;
 						return (
 							<StringWithMatches
 								text={resultItem.item.name}
-								matches={
-									[...Array.from(resultItem.matches ?? [{ indices: [] }])[0].indices] as Array<
-										[number, number]
-									>
-								}
+								matches={[matches.indices] as Array<[number, number]>}
 							/>
 						);
 					}}

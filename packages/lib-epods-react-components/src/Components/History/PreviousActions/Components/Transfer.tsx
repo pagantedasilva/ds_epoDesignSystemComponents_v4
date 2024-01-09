@@ -66,7 +66,7 @@ const Transfer = ({
 	);
 };
 
-const TransferWrapper: StyletronComponent<any> = styled('div', {
+const TransferWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	minWidth: 'max-content',

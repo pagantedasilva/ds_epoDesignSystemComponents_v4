@@ -59,7 +59,7 @@ const DivisionAllocation = ({
 	);
 };
 
-const DivisionAllocationWrapper: StyletronComponent<any> = styled('div', {
+const DivisionAllocationWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	width: '100%',
 });

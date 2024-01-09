@@ -7,7 +7,7 @@ import { Panel, StatefulPanel } from '../../Panel';
 import { IDummyProps } from '../types';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
@@ -104,7 +104,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const handleSelect = (data: any) => {
 		const { item } = data;
 
-		const newArrayState = items.map(localItem => {
+		const newArrayState = items.map((localItem) => {
 			if (localItem.id !== item.id) {
 				return localItem;
 			}
@@ -137,7 +137,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				theme={theme}
 				multiselect={multiselect}
 				styleListContainer={styleListContainer}
-				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+				onItemSelect={(item) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
 				popoverOverrides={args.popoverOverrides}
 			/>

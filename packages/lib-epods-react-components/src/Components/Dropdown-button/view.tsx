@@ -1,14 +1,13 @@
-import React from 'react';
+import { mergeOverrides, useStyletron } from 'baseui';
 import { PLACEMENT } from 'baseui/popover';
-import { IDummyProps } from './types';
+import React from 'react';
 import { Button } from '../Button';
-import { overrides as customOverrides, popoverOverrides as customPopoverOverrides } from './overrides';
 import { List } from '../List';
-import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { mergeOverrides } from 'baseui';
+import { overrides as customOverrides, popoverOverrides as customPopoverOverrides } from './overrides';
+import { IDummyProps } from './types';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
@@ -21,7 +20,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		disabled = false,
 		multiselect,
 		children,
-		buttongroupShape,
+		buttonGroupShape,
+		callToClose,
 		className,
 		buttonClassName,
 		overrides,
@@ -31,7 +31,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		size,
 		onKeyDown,
 		iconChevron = 'keyboard_arrow_down',
-		callToClose,
 		closeOnScroll,
 		ignoreBoundary,
 		onClose,
@@ -44,10 +43,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		popoverProps,
 		isPopoverOpen = false,
 		onOpenCallback,
+		onClick,
 		...rest
 	} = props;
 
-	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
+	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
 
@@ -89,7 +89,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [closeOnScroll]);
 
-	const spanRef = React.useRef<any>(null);
+	const spanRef = React.useRef(null);
 	const [isOpen, setOpen] = React.useState(false);
 	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
 
@@ -125,6 +125,46 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		};
 	}, [closeOnScroll, handleScroll]);
 
+	const PopoverContent = () => {
+		return props.nestedComponent ? (
+			nestedComponent
+		) : (
+			<List
+				hideFocusRing
+				size={props.size}
+				multiselect={multiselect}
+				items={items}
+				styleListContainer={styleListContainer}
+				isCustom={isCustomSizeList}
+				onItemSelect={(item) => {
+					item.event.stopPropagation();
+
+					if (!multiselect) {
+						setOpen(false);
+					}
+
+					if (onItemSelect) {
+						onItemSelect(item);
+					}
+				}}
+				overrides={mergeOverrides(
+					customOverrides({
+						props,
+						onClickOutside: closeDropdownButton,
+						onCloseList: closeDropdownButton,
+					}),
+					popoverListOverrides,
+				)}
+			/>
+		);
+	};
+
+	const chevronIconLookup = {
+		string: iconChevron,
+		boolean: iconChevron ? 'keyboard_arrow_down' : undefined,
+	};
+	const chevronIcon = chevronIconLookup[typeof iconChevron];
+
 	return (
 		<div
 			data-testid="epo-dropdownpanel"
@@ -139,11 +179,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<Popover
 				focusLock
 				placement={popoverPlacement}
-				mountNode={popoverMountNode || spanRef.current}
+				mountNode={popoverMountNode || spanRef.current!}
 				ignoreBoundary={ignoreBoundary}
 				showArrow={showArrow}
 				isOpen={isOpen}
-				onClick={event => {
+				onClick={() => {
 					const _getOpen = !isOpen;
 					setOpen(!isOpen);
 					_getOpen && onOpenCallback && onOpenCallback();
@@ -158,60 +198,23 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 				}}
 				inverted
-				content={() =>
-					!props.nestedComponent ? (
-						<List
-							hideFocusRing
-							size={props.size as any}
-							multiselect={multiselect}
-							items={items}
-							styleListContainer={styleListContainer}
-							isCustom={isCustomSizeList}
-							onItemSelect={(item: any) => {
-								item.event.stopPropagation();
-
-								if (!multiselect) {
-									setOpen(false);
-								}
-
-								if (onItemSelect) {
-									onItemSelect(item);
-								}
-							}}
-							overrides={mergeOverrides(
-								customOverrides({
-									props,
-									onClickOutside: closeDropdownButton,
-									onCloseList: closeDropdownButton,
-								}) as any,
-								popoverListOverrides as any,
-							)}
-						/>
-					) : (
-						nestedComponent
-					)
-				}
+				content={PopoverContent}
 				overrides={
-					popoverOverrides
-						? mergeOverrides(customPopoverOverrides as any, popoverOverrides as any)
-						: customPopoverOverrides
+					popoverOverrides ? mergeOverrides(customPopoverOverrides, popoverOverrides) : customPopoverOverrides
 				}
 				{...popoverProps}
 			>
 				<Button
 					disabled={disabled}
-					iconAfter={
-						typeof iconChevron == 'string'
-							? (iconChevron as string)
-							: iconChevron === true
-							? 'keyboard_arrow_down'
-							: undefined
-					}
+					iconAfter={chevronIcon}
+					onClick={(e) => {
+						if (onClick) onClick(e);
+					}}
 					{..._icon}
 					{...rest}
 					size={size}
 					isSelected={isOpen}
-					shape={buttongroupShape || shape}
+					shape={buttonGroupShape || shape}
 					className={buttonClassName}
 					onKeyDown={onKeyDownHandler}
 					type={type}

@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { Badge } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

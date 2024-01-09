@@ -22,7 +22,7 @@ const ProposeAllocation = ({
 				className={css({
 					color: 'var(--epods--color-bluegrey-600)',
 					fontSize: 'var(--epods--font-size-h2)',
-					paddingRight: 'var(--epods--space-inset-xs2)'
+					paddingRight: 'var(--epods--space-inset-xs2)',
 				})}
 			>
 				?
@@ -31,7 +31,7 @@ const ProposeAllocation = ({
 				className={css({
 					width: 'auto !important',
 					marginRight: 'var(--epods--space-inset-s) !important',
-					marginLeft: 'var(--epods--space-inset-s) !important'
+					marginLeft: 'var(--epods--space-inset-s) !important',
 				})}
 				asBadge
 				outlined={firstExaminer?.id !== currentUserId}
@@ -77,7 +77,7 @@ const ProposeAllocation = ({
 	);
 };
 
-const ProposeAllocationWrapper: StyletronComponent<any> = styled('div', {
+const ProposeAllocationWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	width: '100%',
 });

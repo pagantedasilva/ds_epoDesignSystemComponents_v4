@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { lazy, Suspense } from 'react';
 import { sizes, colors } from './styles';
 import { IIcon } from './types';
@@ -67,7 +67,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 	);
 });
 
-class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
+class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError: boolean }> {
 	constructor(props) {
 		super(props);
 		this.state = { hasError: false };
@@ -94,11 +94,8 @@ class ErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
 	const pascalCase = (s: string) => {
-		const _camelCase = s.replace(/([-_][a-z])/gi, $1 => {
-			return $1
-				.toUpperCase()
-				.replace('-', '')
-				.replace('_', '');
+		const _camelCase = s.replace(/([-_][a-z])/gi, ($1) => {
+			return $1.toUpperCase().replace('-', '').replace('_', '');
 		});
 		return _camelCase.charAt(0).toUpperCase() + _camelCase.slice(1);
 	};

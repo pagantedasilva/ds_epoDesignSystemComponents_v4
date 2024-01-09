@@ -6,7 +6,7 @@ import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 type EpoType = IDummyProps;
 
@@ -30,14 +30,21 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		>
 			{props.title && (
 				<div>
-					<h4 className={css({ marginTop: 'var(--epods--space-inset-s)', color: 'var(--epods--color-text-primary)' })}>{props.title}</h4>
+					<h4
+						className={css({
+							marginTop: 'var(--epods--space-inset-s)',
+							color: 'var(--epods--color-text-primary)',
+						})}
+					>
+						{props.title}
+					</h4>
 				</div>
 			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
-			{props.children}
+			{props.children as ReactNode}
 			{(props.externalLink || props.link) && (
 				<div style={notificationActionStyle}>
-					{props.externalLink &&
+					{props.externalLink && (
 						<Button
 							className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
 							theme="tertiary"
@@ -45,8 +52,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						>
 							{props.externalLink.text}
 						</Button>
-					}
-					{props.link &&
+					)}
+					{props.link && (
 						<Link
 							href={props.link.url ? props.link.url : undefined}
 							onClick={props.link.action ? props.link.action : undefined}
@@ -54,7 +61,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						>
 							{props.link.text}
 						</Link>
-					}
+					)}
 				</div>
 			)}
 		</ToastBW>

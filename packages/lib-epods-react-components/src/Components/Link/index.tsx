@@ -7,14 +7,14 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export type LinkProps = Omit<ISmartProps, 'css'>;
 
-const _Link: ComponentWithAs<any, LinkProps> = props => {
+const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
-	const Component: StyletronComponent<any> =
+	const Component: StyletronComponent<any, any> =
 		as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
 
 	return (
@@ -28,7 +28,7 @@ const _Link: ComponentWithAs<any, LinkProps> = props => {
 			size={size}
 			className={`${css(wrapperStyle())} ${props.className}`}
 		>
-			{(props.iconBefore && typeof props.iconBefore == "string") && (
+			{props.iconBefore && typeof props.iconBefore == 'string' && (
 				<MIcon
 					icon={props.iconBefore as string}
 					size={size}
@@ -37,10 +37,10 @@ const _Link: ComponentWithAs<any, LinkProps> = props => {
 					focusable={false}
 				/>
 			)}
-			{(props.iconBefore && typeof props.iconBefore !== "string") && props.iconBefore}
+			{props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
 			{props.children}
 			{/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
-			{(props.iconAfter && typeof props.iconAfter === "string") && (
+			{props.iconAfter && typeof props.iconAfter === 'string' && (
 				<MIcon
 					icon={props.iconAfter}
 					size={size}
@@ -52,7 +52,7 @@ const _Link: ComponentWithAs<any, LinkProps> = props => {
 					focusable={false}
 				/>
 			)}
-			{(props.iconAfter && typeof props.iconAfter !== "string") && props.iconAfter}
+			{props.iconAfter && typeof props.iconAfter !== 'string' && props.iconAfter}
 		</Component>
 	);
 };

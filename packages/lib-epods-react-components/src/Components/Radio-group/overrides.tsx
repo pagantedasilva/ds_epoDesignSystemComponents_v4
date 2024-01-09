@@ -1,7 +1,7 @@
 import { RadioGroupRoot } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { RadioGroupProps } from '.';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const radiogroupOverrides = (props: RadioGroupProps) => {
 	const {
@@ -9,7 +9,6 @@ export const radiogroupOverrides = (props: RadioGroupProps) => {
 		children,
 		disabled,
 		required,
-		isError,
 		error,
 		autoFocus,
 		labelPlacement,

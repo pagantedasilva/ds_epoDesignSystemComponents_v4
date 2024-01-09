@@ -17,17 +17,11 @@
 		"export-editor": "node scripts/export-editor.js",
 		"prepublishOnly": "npm run build-prod"
 	},
-	"devDependencies": {
-		"react": "17.0.2",
-		"react-dom": "17.0.2",
-		"react-scripts": "5.0.1",
-		"typescript": "3.9.10"
-	},
 	"dependencies": {
 		"@epo/epods-ckeditor-build": "*"
 	},
 	"peerDependencies": {
-		"react": ">= 16.8.0 < 18",
-		"react-dom": ">= 16.8.0 < 18"
+		"react": ">= 16.8.0 < 19",
+		"react-dom": ">= 16.8.0 < 19"
 	}
 }

@@ -45,8 +45,8 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 
 	useEffect(() => {
 		setData(
-			value && value.length
-				? value.map(item => {
+			value?.length
+				? value.map((item) => {
 						return {
 							...item,
 							toEdit: false,
@@ -96,7 +96,7 @@ export const DataTree = React.forwardRef((props: DataTreeProps, ref: any) => {
 
 			{paginator && !!value?.length && showPaginator && (
 				<Paginator
-					paginatorTemplate={paginatorTemplate}
+					template={paginatorTemplate}
 					first={firstPage}
 					page={page}
 					rows={customRows}

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { flattenTree, LabelArrow, TreeItem, LabelIcon } from '../';
@@ -14,7 +14,7 @@ export default {
     title: 'Drupal/Navigation/Treeview/Directories',
     component: TreeView,
     parameters: {
-		epo: 'drupal-playground',
+        epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

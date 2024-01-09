@@ -2,7 +2,7 @@ import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
 	title: 'Drupal/Forms/Datepicker/CustomPlaceholders',

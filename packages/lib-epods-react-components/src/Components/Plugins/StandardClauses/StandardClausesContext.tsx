@@ -27,7 +27,7 @@ export const StandardClausesContent = ({
 		handleSave(selected?.description || '');
 	};
 
-	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {
+	const handleChangeSearchInput = (input) => {
 		const subStr = input.target.value;
 
 		setSearchText(input.target.value || '');
@@ -37,8 +37,8 @@ export const StandardClausesContent = ({
 			return;
 		}
 
-		const sc = standardCausesData.filter(item => {
-			const values = item.clauses.filter(row => {
+		const sc = standardCausesData.filter((item) => {
+			const values = item.clauses.filter((row) => {
 				return row.title.toLowerCase().includes(subStr);
 			});
 			return !!values.length;
@@ -48,7 +48,7 @@ export const StandardClausesContent = ({
 	};
 
 	const radioHandler = (e, index) => {
-		const selectedClause = standardClauses[index].clauses.filter(clause => clause.id === e.target.value)[0];
+		const selectedClause = standardClauses[index].clauses.filter((clause) => clause.id === e.target.value)[0];
 		setSelected(selectedClause);
 		setValue(e.target.value);
 	};
@@ -91,9 +91,9 @@ export const StandardClausesContent = ({
 									<RadioGroup
 										name="radio-g"
 										value={value}
-										onChange={e => radioHandler(e, index)}
+										onChange={(e) => radioHandler(e, index)}
 										className={css({ padding: 'var(--epods--space-inset-squish-s)' })}
-										items={item.clauses.map(row => {
+										items={item.clauses.map((row) => {
 											return {
 												id: row.id,
 												value: row.id,

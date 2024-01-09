@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Notification, NotificationFooter } from '..';
@@ -9,7 +9,7 @@ export default {
     title: 'Drupal/Overlays/Notification/MaxLength',
     component: Notification,
     parameters: {
-		epo: 'drupal-playground',
+        epo: 'drupal-playground',
         docs: {
             page: () => (
                 <div className="docstable">

@@ -1,10 +1,10 @@
-import React from 'react';
-import { Input } from 'baseui/input';
-import { MIcon } from '../Icon';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
+import { Input } from 'baseui/input';
+import React, { ReactNode } from 'react';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { MIcon } from '../Icon';
+import { overrides as customOverrides } from './overrides';
+import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -12,6 +12,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+
+	const IconEnhancer = (icon: ReactNode) => {
+		return (
+			<MIcon
+				icon={icon}
+				size={_iconSize}
+				color={props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'}
+				aria-hidden="true"
+				focusable={false}
+			/>
+		);
+	};
 
 	return (
 		<Input
@@ -21,42 +33,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			overrides={
 				overrides
 					? mergeOverrides(
-						customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
-						overrides as any,
-					)
+							customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+							overrides,
+					  )
 					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
 			}
-			endEnhancer={
-				props.iconAfter ? (
-					<MIcon
-						icon={props.iconAfter}
-						size={_iconSize}
-						color={
-							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-						}
-						aria-hidden="true"
-						// @ts-ignore - // TODO: Check with Joao
-						focusable={false}
-					/>
-				) : (
-					props.endEnhancer
-				)
-			}
-			startEnhancer={
-				props.iconBefore ? (
-					<MIcon
-						icon={props.iconBefore}
-						size={_iconSize}
-						color={
-							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-						}
-						aria-hidden="true"
-						focusable={false}
-					/>
-				) : (
-					props.startEnhancer
-				)
-			}
+			endEnhancer={props.iconAfter ? IconEnhancer(props.iconAfter) : props.endEnhancer}
+			startEnhancer={props.iconBefore ? IconEnhancer(props.iconBefore) : props.startEnhancer}
 		/>
 	);
 });

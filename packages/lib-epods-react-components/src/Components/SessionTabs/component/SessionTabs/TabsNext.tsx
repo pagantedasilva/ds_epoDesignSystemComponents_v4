@@ -5,14 +5,14 @@ import { useResizeDetector } from 'react-resize-detector';
 import { useStyletron } from '../../../../Themes';
 import { TabMenu } from './TabMenu/TabMenu';
 import { NewTab } from './NewTab/NewTab';
-import * as meta from '../../../../meta-data.json';
+import meta from '../../../../meta-data.json';
 
 const NAVIGATION_ACTIVE = 1;
 const NAVIGATION_DISABLED = 0;
 const NAVIGATION_HIDDEN = -1;
 const SCROLL_INCREMENT = 100;
 
-const TabsNext = props => {
+const TabsNext = (props) => {
 	const {
 		items,
 		activeItemId,
@@ -83,7 +83,7 @@ const TabsNext = props => {
 	 * Makes an active tab visible on mount phase
 	 */
 	const makeActiveTabVisible = () => {
-		const tabIndex = items.findIndex(item => item.id === activeItemId);
+		const tabIndex = items.findIndex((item) => item.id === activeItemId);
 		if (tabIndex !== -1) {
 			makeTabVisible(tabIndex + 1);
 		} else {
@@ -125,7 +125,7 @@ const TabsNext = props => {
 		}
 	};
 
-	const makeTabVisible = tabIndex => {
+	const makeTabVisible = (tabIndex) => {
 		const ulRefCurrent = ulRef.current;
 		const scrollContainerRefCurrent = scrollContainerRef.current;
 		if (ulRefCurrent && scrollContainerRefCurrent) {
@@ -173,7 +173,7 @@ const TabsNext = props => {
 	};
 
 	// Handles when a navButton is pressed
-	const onNavigationStart = direction => {
+	const onNavigationStart = (direction) => {
 		intervalObj.current = setInterval(() => {
 			if (scrollContainerRef.current && ulRef.current) {
 				if (direction === 'left') {
@@ -291,7 +291,7 @@ const TabsNext = props => {
 		skipOnMount: false,
 	});
 
-	const sessionsNav = direction => {
+	const sessionsNav = (direction) => {
 		const type = `${direction}Nav`;
 		const arrowType = direction === 'left' ? 'backward' : 'forward';
 		const title = `Scroll tabs ${arrowType}`;
@@ -326,13 +326,14 @@ const TabsNext = props => {
 						tooltip={{
 							content: title,
 							placement: 'bottomLeft',
+							children: '',
 						}}
 						aria-label={title}
 						// TODO: Fix buttons
-						onKeyDown={e => {
+						onKeyDown={(e) => {
 							(e.key === 'Enter' || e.code === 'Space') && startHandler();
 						}}
-						onKeyUp={e => {
+						onKeyUp={(e) => {
 							(e.key === 'Enter' || e.code === 'Space') && stopHandler();
 						}}
 						onMouseDown={startHandler}
@@ -376,8 +377,7 @@ const TabsNext = props => {
 					ref={wrapRef}
 					data-epo={`epo-tabs-session-tabs-${meta.version}`}
 				>
-					{/* Left navigation button */
-					sessionsNav('left')}
+					{/* Left navigation button */ sessionsNav('left')}
 
 					<div
 						id="sessionsWrap"
@@ -424,8 +424,7 @@ const TabsNext = props => {
 						/>
 					</div>
 
-					{/* Right navigation button */
-					sessionsNav('right')}
+					{/* Right navigation button */ sessionsNav('right')}
 				</div>
 
 				{(allowCreate || customCreate) && (

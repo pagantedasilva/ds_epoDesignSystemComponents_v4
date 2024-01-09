@@ -1,6 +1,6 @@
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { FeedbackError } from '../../Icons/FeedbackError';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
@@ -130,7 +130,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								)}
 							</div>
 						</div>
-						{props.children}
+						{props.children as ReactNode}
 					</div>
 				</Toast>
 			</div>

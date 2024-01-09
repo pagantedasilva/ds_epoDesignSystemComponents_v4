@@ -6,19 +6,19 @@ import {
 	externalPanelPanelContainerStyles,
 	externalPanelContentStyles,
 } from './styles';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { layout = "default", cover, ...rest } = props;
+	const { layout = 'default', cover, ...rest } = props;
 
 	const layouts: { [key: string]: string } = {
-		'relative': 'auto',
-		"default": '400px',
+		relative: 'auto',
+		default: '400px',
 		'fit-content': 'fit-content',
 	};
 	const isPresetSize = ['relative', 'fit-content', 'default'].includes(layout);
 	const sizeDefinition = isPresetSize ? layouts[layout] : layout;
-	console.log("REST :: ", rest)
+	console.log('REST :: ', rest);
 	return (
 		<Panel
 			ref={ref}
@@ -29,16 +29,15 @@ export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any)
 						'data-epo': `epo-extpanel-${meta.version}`,
 						part: `epo-extpanel-${meta.version}`,
 						$as: 'div',
-						...rest
+						...rest,
 					},
 					style: props.cover
 						? externalPanelPanelContainerCoverStyles(sizeDefinition)
 						: externalPanelPanelContainerStyles(sizeDefinition),
 				},
-				Header: { component: (componentProps: any) => (<></>) },
+				Header: { component: (componentProps: any) => <></> },
 				Content: externalPanelContentStyles(props),
 			}}
-
 		>
 			{props.children}
 		</Panel>

@@ -5,7 +5,7 @@ import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
 import { data2 as data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
@@ -303,7 +303,7 @@ export const PlagroundLite = ({
 	selectable,
 	size,
 	verticalHeaderAlignment,
-	verticalCellAligment,
+	verticalCellAlignment,
 	paginatorTemplate,
 	paginatorPosition,
 	fixedPaginator,
@@ -311,13 +311,13 @@ export const PlagroundLite = ({
 	alwaysShowPaginator,
 	paginator,
 }: any) => {
-	const [items, setItems] = useState([]);
+	const [items, setItems] = useState<any>([]);
 
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
 	const dt = createRef();
 
-	const [selectedCars3, setSelectedCars3] = useState(null);
+	const [selectedCars3, setSelectedCars3] = useState([]);
 	const [_selectable, _setSelectable] = useState(true);
 
 	const globalSearchPlaceholder = 'Search';
@@ -369,21 +369,19 @@ export const PlagroundLite = ({
 		</>
 	);
 
-	const displaySelection = (data: any) => {
+	const displaySelection = (data: any): React.ReactNode => {
 		if (!data || data.length === 0) {
 			return <div style={{ textAlign: 'left' }}>No Selection</div>;
+		} else if (data instanceof Array) {
+			return (
+				<>
+					{data.map((car, _i) => (
+						<Tag closeable={false}>{car?.data?.tag}</Tag>
+					))}
+				</>
+			);
 		} else {
-			if (data instanceof Array) {
-				return (
-					<>
-						{data.map((car, _i) => (
-							<Tag closeable={false}>{car?.data?.tag}</Tag>
-						))}
-					</>
-				);
-			} else {
-				return <Tag closeable={false}>{data?.data?.tag}</Tag>;
-			}
+			return <Tag closeable={false}>{data?.data?.tag}</Tag>;
 		}
 	};
 
@@ -453,7 +451,7 @@ export const PlagroundLite = ({
 				bordered={bordered}
 				stripped={stripped}
 				verticalHeaderAlignment={verticalHeaderAlignment}
-				verticalCellAligment={verticalCellAligment}
+				verticalCellAlignment={verticalCellAlignment}
 				size={size}
 				ref={dt}
 				value={items}

@@ -3,7 +3,7 @@ import { Column } from '../Components/Column';
 import { Input } from '../Components/Input';
 import { DataTable } from '../Components/Data-table';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Verified } from './Verified'
 import { data } from './Data';
 import { playgroundStyles } from '../Utilities/utils/Storybook/Customs';

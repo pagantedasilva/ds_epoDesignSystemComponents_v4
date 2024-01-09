@@ -12,14 +12,11 @@ export const StyledElementWithCustomStyle = ({
 	theme: IDummyProps & { $theme: typeof Theme };
 	size: TSize;
 }) =>
-	styled<IDummyProps, 'a', typeof Theme>(
-		'a',
-		({ $theme, size = 'default' }): StyleObject => {
-			return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
-		},
-	);
+	styled<'a', IDummyProps, typeof Theme>('a', ({ $theme, size = 'default' }): StyleObject => {
+		return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
+	});
 
-export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>(
+export const StyledLinkAsButton = styled<'button', IDummyProps, typeof Theme>(
 	'button',
 	({ $theme, size = 'default' }): StyleObject => {
 		return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;

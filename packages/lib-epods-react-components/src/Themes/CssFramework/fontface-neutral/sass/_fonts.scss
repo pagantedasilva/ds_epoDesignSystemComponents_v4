@@ -1,38 +1,38 @@
 @import '~@fontsource/source-sans-pro/scss/mixins';
 
-@include fontFace(
+@include faces(
 	$display: fallback,
-	$fontDir: '~@fontsource/source-sans-pro/files',
-	$weight: 400,
-	$fontName: 'sourcesanspro-regular'
+	$directory: '~@fontsource/source-sans-pro/files',
+	$weights: 400,
+	$family: 'sourcesanspro-regular'
 );
 
-@include fontFace(
+@include faces(
 	$display: fallback,
-	$fontDir: '~@fontsource/source-sans-pro/files',
-	$weight: 600,
-	$fontName: 'sourcesanspro-regular'
+	$directory: '~@fontsource/source-sans-pro/files',
+	$weights: 600,
+	$family: 'sourcesanspro-regular'
 );
 
-@include fontFace(
+@include faces(
 	$display: fallback,
-	$fontDir: '~@fontsource/source-sans-pro/files',
-	$weight: 600,
-	$fontName: 'sourcesanspro-semibold'
+	$directory: '~@fontsource/source-sans-pro/files',
+	$weights: 600,
+	$family: 'sourcesanspro-semibold'
 );
 
-@include fontFace(
+@include faces(
 	$display: fallback,
-	$fontDir: '~@fontsource/source-sans-pro/files',
-	$weight: 700,
-	$fontName: 'sourcesanspro-regular'
+	$directory: '~@fontsource/source-sans-pro/files',
+	$weights: 700,
+	$family: 'sourcesanspro-regular'
 );
 
-@include fontFace(
+@include faces(
 	$display: fallback,
-	$fontDir: '~@fontsource/source-sans-pro/files',
-	$weight: 700,
-	$fontName: 'sourcesanspro-bold'
+	$directory: '~@fontsource/source-sans-pro/files',
+	$weights: 700,
+	$family: 'sourcesanspro-bold'
 );
 
 :root,

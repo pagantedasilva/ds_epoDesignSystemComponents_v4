@@ -9,7 +9,7 @@ export default {
 	title: 'Basics/ButtonGroup/Patterns/Dropdown',
 	component: ButtonGroup,
 	args: {
-		story: "prod" // STORYBOOK :: SEARCH AND REPLACE
+		story: 'prod', // STORYBOOK :: SEARCH AND REPLACE
 	},
 	argTypes: {},
 	parameters: {
@@ -42,7 +42,7 @@ export default {
 				<Button>Button</Button>
 				<DropdownButton
 					className={css({ marginLeft: '1px' })}
-					buttongroupShape="last"
+					buttonGroupShape="last"
 					onItemSelect={(item: any) => console.log("$\{item\} is selected")}
 					items={[
 						{ label: 'Item One', icon: 'create' },
@@ -56,14 +56,11 @@ export default {
 			</ButtonGroup>
 		</>
 	);
-};`
+};`,
 			},
 		},
 	},
 };
-
-
-
 
 export const Dropdown = () => {
 	const [selected, setSelected] = React.useState<any>([]);
@@ -74,7 +71,7 @@ export const Dropdown = () => {
 			if (!selected.includes(index)) {
 				setSelected([...selected, index]);
 			} else {
-				setSelected(selected.filter(value => value !== index));
+				setSelected(selected.filter((value) => value !== index));
 			}
 		}
 	};
@@ -83,7 +80,7 @@ export const Dropdown = () => {
 		<>
 			<ButtonGroup
 				className="m-s"
-				mode='checkbox'
+				mode="checkbox"
 				onClick={(_event: any, index: any) => onClickHandle(_event, index)}
 				selected={selected}
 			>
@@ -91,7 +88,7 @@ export const Dropdown = () => {
 				<Button>Button</Button>
 				<DropdownButton
 					className={css({ marginLeft: '1px' })}
-					buttongroupShape="last"
+					buttonGroupShape="last"
 					onItemSelect={(item: any) => console.log(`${item} is selected`)}
 					items={[
 						{ label: 'Item One', icon: 'create' },

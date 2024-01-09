@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from '../../Lib/Container';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
@@ -47,12 +47,15 @@ const DrawerContainer = (props: {
 			}}
 			offset="55px"
 			noLateralMargins
-			zIndex={1}
+			overrides={{}}
+			size="compact"
 			animate={false}
+			closeable
+			zIndex={1}
 			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={{ width: '430px'}}>
+			<div className="d-flex flex-column h-100" style={{ width: '430px' }}>
 				<div className="flex-grow-1 scrollable-y">{children}</div>
 			</div>
 		</Drawer>

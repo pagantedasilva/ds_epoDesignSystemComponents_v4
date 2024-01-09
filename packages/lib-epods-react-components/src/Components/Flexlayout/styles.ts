@@ -1,6 +1,6 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
-export const Container: StyletronComponent<any> = styled('div', {
+export const Container: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
 	width: '100vw',
@@ -8,12 +8,12 @@ export const Container: StyletronComponent<any> = styled('div', {
 	overflow: 'auto',
 });
 
-export const Outer: StyletronComponent<any> = styled('div', {
+export const Outer: StyletronComponent<any, any> = styled('div', {
 	height: '100%',
 	position: 'relative',
 });
 
-export const Inner: StyletronComponent<any> = styled('div', {
+export const Inner: StyletronComponent<any, any> = styled('div', {
 	left: '10px',
 	top: '30px',
 	right: '0px',

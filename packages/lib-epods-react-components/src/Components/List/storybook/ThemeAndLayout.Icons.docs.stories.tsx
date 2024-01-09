@@ -6,7 +6,7 @@ import { ISmartProps, TItem } from '../types';
 import { MIcon } from '../../Icon';
 import { Feedback } from '../../Feedback';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 
 export default {

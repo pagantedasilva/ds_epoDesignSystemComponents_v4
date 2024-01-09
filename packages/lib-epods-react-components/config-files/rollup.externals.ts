@@ -139,7 +139,6 @@ export const externals = [
 	'react-app-polyfill',
 	'react-dev-utils',
 	'react-dom',
-	'react-scripts',
 	'read-pkg',
 	'read-pkg-up',
 	'readable-stream',
@@ -208,7 +207,6 @@ export const externals = [
 
 export const _externals = [
 	'react',
-	'react-children-utilities',
 	'baseui',
 	'baseui/progress-steps',
 	'baseui/pagination',

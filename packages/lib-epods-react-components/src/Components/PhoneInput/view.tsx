@@ -1,10 +1,10 @@
 import { mergeOverrides } from 'baseui';
-import { PhoneInputNext, StyledFlag } from 'baseui/phone-input';
+import { PhoneInput, StyledFlag } from 'baseui/phone-input';
 import React from 'react';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';
 import { IDummyProps } from './types';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
 import { MIcon } from '../Icon';
 
@@ -59,8 +59,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div data-epo={`epo-phone-input-${meta.version}`}>
-			<PhoneInputNext
-				inputRef={combinedRef}
+			<PhoneInput
+				ref={combinedRef}
 				startEnhancer={
 					props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize} /> : props.startEnhancer
 				}

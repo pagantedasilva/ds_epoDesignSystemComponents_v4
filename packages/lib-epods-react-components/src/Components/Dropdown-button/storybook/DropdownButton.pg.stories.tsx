@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DropdownButton } from './..';
 
-import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Panel, StatefulPanel } from '../../Panel';
 import { IDummyProps } from '../types';
@@ -38,7 +38,7 @@ export default {
 			control: { type: 'boolean' },
 		},
 		shape: { table: { category: 'Layout and content' } },
-		buttongroupShape: { table: { category: 'Layout and content' } },
+		buttonGroupShape: { table: { category: 'Layout and content' } },
 		items: { table: { category: 'Content', disable: true } },
 		children: { table: { category: 'Content', disable: true } },
 		ref: { table: { category: 'Control', disable: true } },
@@ -165,7 +165,7 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 	const handleSelect = (data: any) => {
 		const { item } = data;
 
-		const newArrayState = items.map(localItem => {
+		const newArrayState = items.map((localItem) => {
 			if (localItem.id !== item.id) {
 				return localItem;
 			}
@@ -199,27 +199,6 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
 			/>
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
-			<br />
 		</div>
 	);
 };

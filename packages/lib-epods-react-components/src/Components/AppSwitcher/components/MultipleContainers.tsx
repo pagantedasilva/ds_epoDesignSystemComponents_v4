@@ -34,7 +34,8 @@ import { MIcon } from '../../Icon';
 import { Items, MultipleContainerProps, SortableItemProps } from '../types';
 import { Item } from './components/Item/Item';
 
-const animateLayoutChanges: AnimateLayoutChanges = args => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
+const animateLayoutChanges: AnimateLayoutChanges = (args) =>
+	defaultAnimateLayoutChanges({ ...args, wasDragging: true });
 
 function DroppableContainer({
 	children,
@@ -131,11 +132,11 @@ export function MultipleContainers({
 	 *
 	 */
 	const collisionDetectionStrategy: CollisionDetection = useCallback(
-		args => {
+		(args) => {
 			if (activeId && activeId in items) {
 				return closestCenter({
 					...args,
-					droppableContainers: args.droppableContainers.filter(container => container.id in items),
+					droppableContainers: args.droppableContainers.filter((container) => container.id in items),
 				});
 			}
 
@@ -158,7 +159,7 @@ export function MultipleContainers({
 						overId = closestCenter({
 							...args,
 							droppableContainers: args.droppableContainers.filter(
-								container => container.id !== overId && containerItems.includes(container.id),
+								(container) => container.id !== overId && containerItems.includes(container.id),
 							),
 						})[0]?.id;
 					}
@@ -200,7 +201,7 @@ export function MultipleContainers({
 			return id;
 		}
 
-		return Object.keys(items).find(key => items[key].includes(id));
+		return Object.keys(items).find((key) => items[key].includes(id));
 	};
 
 	const getIndex = (id: UniqueIdentifier) => {
@@ -264,7 +265,7 @@ export function MultipleContainers({
 				}
 
 				if (activeContainer !== overContainer) {
-					setItems(items => {
+					setItems((items) => {
 						const activeItems = items[activeContainer];
 						const overItems = items[overContainer];
 						const overIndex = overItems.indexOf(overId);
@@ -289,7 +290,7 @@ export function MultipleContainers({
 
 						return {
 							...items,
-							[activeContainer]: items[activeContainer].filter(item => item !== active.id),
+							[activeContainer]: items[activeContainer].filter((item) => item !== active.id),
 							[overContainer]: [
 								...items[overContainer].slice(0, newIndex),
 								items[activeContainer][activeIndex],
@@ -301,7 +302,7 @@ export function MultipleContainers({
 			}}
 			onDragEnd={({ active, over }) => {
 				if (active.id in items && over?.id) {
-					setContainers(containers => {
+					setContainers((containers) => {
 						const activeIndex = containers.indexOf(active.id);
 						const overIndex = containers.indexOf(over.id);
 
@@ -330,14 +331,14 @@ export function MultipleContainers({
 					const overIndex = items[overContainer].indexOf(overId);
 
 					if (activeIndex !== overIndex) {
-						setItems(items => ({
+						setItems((items) => ({
 							...items,
 							[overContainer]: arrayMove(items[overContainer], activeIndex, overIndex),
 						}));
 					}
 				}
 
-				setTriggerUpdate(prevState => !prevState);
+				setTriggerUpdate((prevState) => !prevState);
 				setActiveId(null);
 			}}
 			cancelDrop={cancelDrop}
@@ -354,7 +355,7 @@ export function MultipleContainers({
 					items={[...containers]}
 					strategy={vertical ? verticalListSortingStrategy : horizontalListSortingStrategy}
 				>
-					{containers.map(containerId => (
+					{containers.map((containerId) => (
 						<DroppableContainer
 							key={containerId}
 							id={containerId}
@@ -464,7 +465,7 @@ function SortableItem({
 	});
 	const mounted = useMountStatus();
 	const mountedWhileDragging = isDragging && !mounted;
-	return id && (id > 0 || id !== '') ? (
+	return id && ((id as number) > 0 || id !== '') ? (
 		<Item
 			key={id}
 			ref={disabled ? undefined : setNodeRef}

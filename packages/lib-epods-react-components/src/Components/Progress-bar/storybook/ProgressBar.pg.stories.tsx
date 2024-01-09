@@ -1,7 +1,7 @@
 import React from 'react';
 import { ProgressBar, IPropTypes } from './ProgressBarDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {
 	title: 'Drupal/Information/Progress-bar',
 	component: ProgressBar,

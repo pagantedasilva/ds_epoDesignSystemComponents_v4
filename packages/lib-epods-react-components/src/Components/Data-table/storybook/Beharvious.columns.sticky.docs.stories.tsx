@@ -3,7 +3,7 @@ import { Column } from '../../Column';
 import { scrollData } from '../exampleData';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 
 export default {
 	title: 'Information/DataTable/HeaderAndColumnSticky',

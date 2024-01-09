@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { Checkbox } from 'baseui/checkbox';
 import { ISmartProps } from './types';
 import { CheckboxDescription } from './styles';
@@ -6,7 +6,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
@@ -15,9 +15,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [, theme] = useStyletron();
 
 	return (
-		<div className={props.className}
+		<div
+			className={props.className}
 			data-epo={`epo-checkbox-${meta.version}`}
-			{...{ part: `epo-checkbox-${meta.version}` }} >
+			{...{ part: `epo-checkbox-${meta.version}` }}
+		>
 			<Checkbox
 				{...rest}
 				ref={ref}
@@ -26,14 +28,14 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				overrides={
 					overrides
 						? mergeOverrides(
-							customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
-							overrides as any,
-						)
+								customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
+								overrides as any,
+						  )
 						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
 				}
 			/>
-			{
-				props.description && (
+			{props.description &&
+				((
 					<CheckboxDescription
 						data-epo={`epo-checkbox-${meta.version}`}
 						part={`epo-checkbox-${meta.version}`}
@@ -43,8 +45,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					>
 						{props.description}
 					</CheckboxDescription>
-				)
-			}
-		</div >
+				) as ReactNode)}
+		</div>
 	);
 });

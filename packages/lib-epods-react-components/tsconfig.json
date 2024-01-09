@@ -1,11 +1,11 @@
 {
 	"extends": "../../tsconfig.json",
 	"compilerOptions": {
-		"rootDir": "src",
+		"rootDir": ".",
 		"declaration": true,
 		"declarationDir": "lib",
-		// "target": "es6",
-		"target": "es5",
+		"target": "es6",
+		// "target": "es5",
 		// "lib": ["dom", "dom.iterable", "esnext"],
 		"lib": ["esnext", "dom"],
 		"sourceMap": true,
@@ -29,15 +29,5 @@
 	},
 	"include": ["src/**/*"],
 	// "include": ["."],
-	"exclude": [
-		"node_modules",
-		".storybook",
-		"storybook-static",
-		"src/Components/**/**/*.stories.tsx",
-		"**/*.spec.ts",
-		"src/Pages",
-		"src/Lib",
-		"lib",
-		"build"
-	]
+	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
 }

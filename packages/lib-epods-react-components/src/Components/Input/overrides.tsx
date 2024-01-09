@@ -17,7 +17,7 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -47,8 +47,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return {
 					...InputBaseFontStyle($theme, rest),
 					...InputBaseStyle($theme, props, $isFocused),
-					// Note: for some reason warning is not passed in this function
-					// (maybe it comes from form control)
 					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
 				};
 			},
@@ -62,7 +60,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		InputContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
@@ -71,12 +69,12 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		Input: {
-			style: ({ $theme, $isFocused }: any) =>
+			style: ({ $theme, $isFocused }) =>
 				!$isFocused && props.phantom && !!props.asTitle
 					? {
 							...InputBaseFontStyle($theme, rest),
 							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
+							...InputDisabledStyle(props),
 							...InputColorStyle($theme, props),
 							backgroundColor: 'transparent',
 							height: `var(--epods--input-${rest.size}-height)`,
@@ -92,7 +90,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					: {
 							...InputBaseFontStyle($theme, rest),
 							...InputSpacing($theme, props),
-							...InputDisabledStyle($theme, props),
+							...InputDisabledStyle(props),
 							...InputColorStyle($theme, props),
 							color: 'inherit',
 							backgroundColor: 'transparent',
@@ -153,26 +151,26 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			),
 		},
 		ClearIconContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					paddingLeft: '0',
 					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
-			props: {'data-epo': 'close-button-container'}
+			props: { 'data-epo': 'close-button-container' },
 		},
 		EndEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...IconAfterInputStyles($theme),
+					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},
 		},
 		StartEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...IconBeforeInputStyles($theme),
+					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',
 				};
 			},

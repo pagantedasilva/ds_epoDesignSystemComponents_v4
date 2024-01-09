@@ -12,7 +12,7 @@ import { StatefulPopover } from '../../Popover';
 import { List } from '../../List';
 import { MoreVert } from '../../../Icons/MoreVert';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { feedbackOverrides, toaster, ToasterContainer } from '../../Feedback';
 
 export default {

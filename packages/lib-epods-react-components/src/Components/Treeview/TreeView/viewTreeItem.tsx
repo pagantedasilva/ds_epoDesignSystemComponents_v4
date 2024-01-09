@@ -37,7 +37,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
 	} as any;
 });
 
-export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
+export const TreeItemElement = styled<'div', any, typeof Theme>('div', ({ ...props }: any) => {
 	return {
 		marginRight: 'var(--epods--space-inset-s)',
 	};
