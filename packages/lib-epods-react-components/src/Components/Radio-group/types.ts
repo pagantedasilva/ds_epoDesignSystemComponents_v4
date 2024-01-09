@@ -10,6 +10,8 @@ export type IItemType = {
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 
+export type TTextDisplayMode = 'truncated' | 'wrapped';
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -29,6 +31,10 @@ export interface ISharedOwnProps {
 	 * Sizes of the radios in the group
 	 */
 	size?: TSize;
+	/**
+	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
+	 */
+	textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy
