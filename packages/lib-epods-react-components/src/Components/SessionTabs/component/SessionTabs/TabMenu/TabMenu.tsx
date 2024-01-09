@@ -286,7 +286,7 @@ const TabMenuRenderer = ({
 				style={style}
 				{...attributes}
 				{...listeners}
-				data-testid={`${testId}-list-item`}
+				data-testid={`${testId}-list-item-${tabIndex}`}
 				tabIndex={0}
 				onKeyPress={e => {
 					if (e.key === 'Enter' && !item.disabled) {

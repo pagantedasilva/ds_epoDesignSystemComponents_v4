@@ -211,7 +211,7 @@ describe('SessionTabs component', () => {
 		fireEvent.click(screen.getByText('Content for Tab 2'));
 		console.log(
 			'-- TExt content -----------------------\n',
-			screen.getAllByTestId('session-tabs-list-item')[1].textContent,
+			screen.getByTestId('session-tabs-list-item-1').textContent,
 		);
 		expect(tabTitle[1].textContent).toBe('Tab 2000');
 
