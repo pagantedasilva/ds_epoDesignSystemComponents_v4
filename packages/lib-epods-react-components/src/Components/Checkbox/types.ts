@@ -9,6 +9,9 @@ import { ReactNode } from 'react';
  */
 // Custom props shared between smart and dummy
 export type TSize = 'large' | 'default' | 'compact' | 'mini';
+
+export type TTextDisplayMode = 'truncated' | 'wrapped';
+
 export interface ISharedOwnProps {
 	/**
 	 * Defines custom icon to replace the check box
@@ -26,6 +29,10 @@ export interface ISharedOwnProps {
 	 * Sizes of the checkbox
 	 */
 	size?: 'large' | 'default' | 'compact' | 'mini' | string;
+	/**
+	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
+	 */
+	textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy

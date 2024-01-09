@@ -41,6 +41,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						part={`epo-checkbox-${meta.version}`}
 						disabled={props.disabled ? 'disabled' : undefined}
 						labelplacement={props.labelPlacement}
+						textDisplayMode={props.textDisplayMode}
 						size={props.size}
 					>
 						{props.description}
