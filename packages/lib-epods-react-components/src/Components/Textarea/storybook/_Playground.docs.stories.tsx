@@ -2,25 +2,24 @@ import React from 'react';
 
 import { FormControl } from '../../Form-control';
 import { Textarea } from '..';
-import { IPropTypes } from './TextareaDoc';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Forms/Textarea',
 	component: Textarea,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }) => {
 	const [value, setValue] = React.useState('');
 	const maxChars = 50;
 	return (

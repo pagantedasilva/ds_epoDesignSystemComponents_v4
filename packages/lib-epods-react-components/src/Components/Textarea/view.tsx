@@ -27,7 +27,7 @@ export const View: any = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			overrides={
 				overrides
-					? mergeOverrides(customOverrides(props, disabled), overrides as any)
+					? mergeOverrides(customOverrides(props, disabled), overrides)
 					: customOverrides(props, disabled)
 			}
 		/>

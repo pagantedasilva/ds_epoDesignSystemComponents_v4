@@ -1,6 +1,13 @@
 import { TextareaProps } from 'baseui/textarea';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export declare const SIZE: {
+	readonly default: 'default';
+	readonly large: 'large';
+	readonly compact: 'compact';
+	readonly mini: 'mini';
+};
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -18,7 +25,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'default' | 'large' | 'compact' | 'mini';
+	size?: keyof typeof SIZE;
 	/**
 	 * Renders component in warning state
 	 */
@@ -35,7 +42,7 @@ type ISharedExternalProps = TextareaProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
+	Omit<React.ComponentProps<'textarea'>, 'ref' | 'mode' | 'inputMode'>;
 
 /**
  * ---------------------------------
@@ -63,9 +70,7 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	rootref?: any;
-}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

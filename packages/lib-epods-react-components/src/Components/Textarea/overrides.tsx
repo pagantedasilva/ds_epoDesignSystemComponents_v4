@@ -11,8 +11,9 @@ import {
 } from './styles';
 import meta from '../../meta-data.json';
 import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
 
-export const overrides = (props: any, disabled: any) => {
+export const overrides = (props: IDummyProps, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const {
 		autoFocus,
@@ -63,7 +64,7 @@ export const overrides = (props: any, disabled: any) => {
 					...(TextareaBaseFontStyle($theme, props) as any),
 					...TextareaDisabledInputStyles($theme, $disabled || disabled),
 					// Spacing and sizes
-					...TextareaSpacing($theme, props),
+					...TextareaSpacing(props),
 				};
 			},
 		},
@@ -96,15 +97,9 @@ export const overrides = (props: any, disabled: any) => {
 				$positive,
 				$required,
 				$adjoined,
+				$isReadOnly,
 				...args
 			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
-		},
-		ClearIconContainer: {
-			style: ({ $theme }: any) => {
-				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-				};
-			},
 		},
 	};
 };

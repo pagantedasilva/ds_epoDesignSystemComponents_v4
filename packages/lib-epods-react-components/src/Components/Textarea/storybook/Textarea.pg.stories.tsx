@@ -2,7 +2,6 @@ import React from 'react';
 
 import { FormControl } from '../../Form-control';
 import { Textarea } from '..';
-import { IPropTypes } from './TextareaDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
@@ -100,7 +99,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }) => {
 	const [value, setValue] = React.useState('');
 	const maxChars = 50;
 	return (

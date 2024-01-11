@@ -44,7 +44,7 @@ export const TextareaEpoCustoms = (
 		$error,
 		$positive,
 		warning,
-	}: { $theme: any; $isFocused: boolean; $error: boolean; $positive: boolean; warning: boolean },
+	}: { $theme: any; $isFocused: boolean; $error: boolean; $positive: boolean; warning?: boolean },
 	props: IDummyProps,
 ) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
@@ -88,7 +88,7 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	return {};
 };
 
-export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
+export const TextareaSpacing = (props: any) => {
 	const ph = props.size
 		? `var(--epods--textarea-${props.size}-padding-horizontal)`
 		: 'var(--epods--textarea-default-padding-horizontal)';
