@@ -334,7 +334,7 @@ describe('SessionTabs component', () => {
 
 		const [tabs, setTabs] = useState(proceduralTabs);
 
-		const [selectedTab, setSelectedTab] = useState('19');
+		const [selectedTab, setSelectedTab] = useState("19");
 		const dropdownOptions = defaultTabOptions;
 		const contextMenuOptions = defaultTabOptions;
 
@@ -414,8 +414,18 @@ describe('SessionTabs component', () => {
 	};
 
 	test('should show active tab when tabs overflow', () => {
-		render(<OverflowSessionTabs />);
+		render(<OverflowSessionTabs ac/>);
 		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+	});
+
+	test('should change active tab when tabs overflow', () => {
+		render(<OverflowSessionTabs ac/>);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+		const tabs = screen.queryAllByTestId('session-tabs-tab');
+		fireEvent.focus(tabs[1]);
+		expect(screen.queryByText('Content for Tab 1')).not.toBeInTheDocument();
+		fireEvent.click(tabs[0]);
+		expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
 	});
 });
 

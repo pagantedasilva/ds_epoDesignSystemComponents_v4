@@ -3,7 +3,7 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Header } from '../';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Header component', () => {
 	const DPComponentDefault = wrappedWithTheme(
@@ -41,4 +41,11 @@ describe('Header component', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.foo')).toBeInTheDocument();		
  	});
+
+	xtest('should test styletron', () => {
+		const TestComponent = withStyletronProvider(
+			withThemeProvider(() => <DPComponentDefault />),
+			);	
+		const { container } = render(<TestComponent />);
+	});
 });
