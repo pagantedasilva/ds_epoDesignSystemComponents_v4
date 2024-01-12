@@ -5,47 +5,30 @@ import { tooltipBaseStyle } from '../Tooltip/styles';
 import { TooltipProps } from '../Tooltip';
 
 function Wrapper(props: any) {
-	const [css] = useStyletron();
-	const { offset, children, forwardedRef } = props;
-	return (
-		<div
-			className={css({
-				position: 'absolute',
-				top: `${offset.top}px` || 0,
-				left: `${offset.left}px` || 0,
-				boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
-				'@media print': {
-					visibility: 'hidden',
-				},
-				maxWidth: '400px',
-				minWidth: '42px',
-				...tooltipBaseStyle({}, props),
-				marginLeft: ['left', 'right', 'auto', 'rightBottom', 'rightTop', 'leftBottom', 'leftTop'].includes(
-					props.placement,
-				)
-					? '8px'
-					: '0',
-				marginRight: ['left', 'right', 'auto', 'rightBottom', 'rightTop', 'leftBottom', 'leftTop'].includes(
-					props.placement,
-				)
-					? '8px'
-					: '0',
-				marginTop: ['bottom', 'top', 'auto', 'bottomRight', 'topLeft', 'topRight', 'bottomLeft'].includes(
-					props.placement,
-				)
-					? '8px'
-					: '0',
-				marginBottom: ['bottom', 'top', 'auto', 'bottomRight', 'topLeft', 'topRight', 'bottomLeft'].includes(
-					props.placement,
-				)
-					? '8px'
-					: '0',
-			})}
-			ref={forwardedRef}
-		>
-			{children}
-		</div>
-	);
+    const [css] = useStyletron();
+    const { offset, children, forwardedRef } = props;
+    return (
+        <div
+            className={css({
+                position: 'absolute',
+                top: `${offset.top}px` || 0,
+                left: `${offset.left}px` || 0,
+                boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
+                '@media print': {
+                    visibility: 'hidden',
+                },
+                minWidth: '42px',
+                ...tooltipBaseStyle({}, props),
+                marginLeft: ["left", "right", "auto", "rightBottom", "rightTop", "leftBottom", "leftTop"].includes(props.placement) ? '8px' : '0',
+                marginRight: ["left", "right", "auto", "rightBottom", "rightTop", "leftBottom", "leftTop"].includes(props.placement) ? '8px' : '0',
+                marginTop: ["bottom", "top", "auto", "bottomRight", "topLeft", "topRight", "bottomLeft"].includes(props.placement) ? '8px' : '0',
+                marginBottom: ["bottom", "top", "auto", "bottomRight", "topLeft", "topRight", "bottomLeft"].includes(props.placement) ? '8px' : '0',
+            })}
+            ref={forwardedRef}
+        >
+            {children}
+        </div>
+    );
 }
 
 const initialState = {

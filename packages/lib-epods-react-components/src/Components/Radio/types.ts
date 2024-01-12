@@ -7,11 +7,18 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
+export type TTextDisplayMode = 'truncated' | 'wrapped';
+
 export interface ISharedOwnProps {
 	/**
 	 * Sizes of the radio
 	 */
 	size?: TSize;
+	/**
+	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
+	 */
+	textDisplayMode?: TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy
