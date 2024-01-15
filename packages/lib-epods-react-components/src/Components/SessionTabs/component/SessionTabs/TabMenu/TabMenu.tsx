@@ -68,6 +68,7 @@ const _TabMenu = props => {
 
 	const handleDragEnd = () => {
 		props.setActiveDndId(null);
+		props.updateNavState();
 	};
 
 	const {
@@ -87,6 +88,7 @@ const _TabMenu = props => {
 		contextMenuOnlyOnActive,
 		truncateText,
 		showOptions,
+		makeTabVisible,
 	} = props;
 
 	return (
@@ -143,6 +145,7 @@ const _TabMenu = props => {
 									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 									truncateText={truncateText}
 									showOptions={showOptions}
+									makeTabVisible={makeTabVisible}
 								/>
 							);
 						})}
@@ -170,6 +173,7 @@ const TabMenuRenderer = ({
 	truncateText,
 	showOptions,
 	tabIndex,
+	makeTabVisible,
 }) => {
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
@@ -241,14 +245,6 @@ const TabMenuRenderer = ({
 		return null;
 	};
 
-	const makeTabVisible = () => {
-		tabRef.current?.scrollIntoView({
-			behavior: 'smooth',
-			block: 'center',
-			inline: 'center',
-		});
-	};
-
 	const componentHeight = useMemo(() => {
 		switch (size) {
 			case 'mini':
@@ -269,6 +265,7 @@ const TabMenuRenderer = ({
 						: onContextMenu
 				}
 				key={item.id}
+				data-tab-id={item.id}
 				className={css({
 					color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
 					listStyle: 'type: none',
