@@ -3,7 +3,6 @@ import { Avatar } from 'baseui/avatar';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides, useStyletron } from 'baseui';
-import { Overrides } from 'baseui/overrides';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps, ref: any) => {
@@ -24,7 +23,7 @@ export const View = (props: IDummyProps, ref: any) => {
 			{...rest}
 			size={size}
 			overrides={
-				overrides ? mergeOverrides(customOverrides(props), overrides as Overrides<any>) : customOverrides(props)
+				overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)
 			}
 			name={getFirstAndLastName(props.name as string)}
 		/>

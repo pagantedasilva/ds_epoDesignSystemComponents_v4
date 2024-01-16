@@ -1,13 +1,10 @@
 import React from "react";
-import { playgroundStyles } from "../../../../Utilities/utils/Storybook/Customs";
 import { Avatar } from "../..";
 import { FormControl } from "../../../Form-control";
 import { Checkbox } from "../../../Checkbox";
 import { Input } from "../../../Input";
 import { Toggle } from "../../../Toggle";
 import { Link } from "../../../Link";
-import { FileDownload } from "../../../../Icons/FileDownload";
-import { Send } from "../../../../Icons/Send";
 
 export const AvatarOverrides = () => {
     const [showCode, setShowCode] = React.useState(true);
