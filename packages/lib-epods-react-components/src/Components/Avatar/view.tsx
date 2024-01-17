@@ -10,7 +10,7 @@ export const View = (props: IDummyProps, ref: any) => {
 	const tt: typeof Theme = theme;
 	const { overrides, size = tt.avatar.size, ...rest } = props;
 
-	const getFirstAndLastName = (name: string) => {
+	const getFirstAndLastName = (name = "") => {
 		const nameArr = name.split(' ');
 		if (nameArr.length > 1) {
 			return nameArr[0] + ' ' + nameArr[nameArr.length - 1];
@@ -25,7 +25,7 @@ export const View = (props: IDummyProps, ref: any) => {
 			overrides={
 				overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)
 			}
-			name={getFirstAndLastName(props.name as string)}
+			name={getFirstAndLastName(props.name)}
 		/>
 	);
 };
