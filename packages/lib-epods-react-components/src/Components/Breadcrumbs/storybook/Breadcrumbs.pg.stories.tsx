@@ -1,9 +1,8 @@
 import React from 'react';
-
 import { Breadcrumbs, BreadcrumbsProps } from '..';
-
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+
 export default {
 	title: 'Drupal/Navigation/Breadcrumbs',
 	component: Breadcrumbs,
@@ -53,7 +52,7 @@ export const PlaygroundLite = ({
 	],
 	displayHomeIcon,
 	...args
-}: BreadcrumbsProps) => {
+}: BreadcrumbsProps & { displayHomeIcon?: boolean }) => {
 	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
 
 	return (

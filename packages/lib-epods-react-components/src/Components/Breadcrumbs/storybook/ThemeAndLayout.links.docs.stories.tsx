@@ -2,9 +2,8 @@
 import React from 'react';
 
 import { Breadcrumbs } from '..';
-import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Breadcrumbs as _Breadcrumbs } from '..';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Navigation/Breadcrumbs/ThemeAndLayout/Links',
@@ -21,20 +20,6 @@ export default {
 			table: { category: 'Non-properties' },
 		},
 		...getStorybookBaseTableConfig,
-	},
-	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
 	},
 };
 

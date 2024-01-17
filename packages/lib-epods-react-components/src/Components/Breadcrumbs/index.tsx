@@ -10,11 +10,13 @@ import { View } from './view';
 
 export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
 
+type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
+
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
-	const [displayedItems, updateDisplayedItems] = useState<any>([]);
-	const [css, theme]: any = useStyletron();
+	const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
+	const [css, theme] = useStyletron();
 
 	const onClickExpand = () => {
 		if (items) {
@@ -40,17 +42,11 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 	};
 
 	const itemsBeforeEllipsis: IItems[] = React.useMemo(() => {
-		// return uncollapsedItems > (items?.length || 0) / 2
-		// 	? items?.slice(0, (items?.length - 1) / 2) || []
-		// 	: items?.slice(0, uncollapsedItems) || [];
 		const endIndex = uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : uncollapsedItems;
 		return getItemsSlice(0, endIndex, items);
 	}, [items, uncollapsedItems]);
 
 	const itemsAfterEllipsis: IItems[] = React.useMemo(() => {
-		// return uncollapsedItems > (items?.length || 0) / 2;
-		// ? items?.slice((items?.length - 1) / 2) || []
-		// : items?.slice(items.length - uncollapsedItems) || [];
 		const startIndex =
 			uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : items.length - uncollapsedItems;
 		return getItemsSlice(startIndex, items.length, items);
@@ -71,7 +67,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
 	return (
 		<View {...rest} ref={ref}>
-			{displayedItems?.map((item: any, index: number) => {
+			{displayedItems?.map((item: ItemExtended, index: number) => {
 				const { home, ...itemRest } = item;
 				const key = `${item.label}_${index}`;
 
@@ -85,13 +81,13 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 				if (item.ellipsisPopover) {
 					return (
 						<StatefulPopover
+							key={key}
 							content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
 							placement="bottomLeft"
 							inverted
 						>
 							<Button
 								aria-label="Expand breadcrumb"
-								key={key}
 								theme="tertiary-phantom"
 								iconBefore="more_horiz"
 								size="compact"
@@ -102,7 +98,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 				}
 				if (item.home || item.iconBefore === 'home') {
 					return (
-						<Tooltip content="Homepage" placement="bottomLeft">
+						<Tooltip content="Homepage" placement="bottomLeft" key={key}>
 							<Link
 								{...itemRest}
 								key={key}

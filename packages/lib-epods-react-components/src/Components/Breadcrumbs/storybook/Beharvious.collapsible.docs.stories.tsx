@@ -1,10 +1,8 @@
 /* eslint-disable no-script-url */
 import React from 'react';
-
 import { Breadcrumbs } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { IItems } from '..';
-import { Breadcrumbs as _Breadcrumbs } from '..';
+import { IItems } from '../types';
 
 export default {
 	title: 'Navigation/Breadcrumbs/Behaviours/Collapsable',
@@ -22,20 +20,6 @@ export default {
 		},
 		...getStorybookBaseTableConfig,
 	},
-	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
 };
 
 const values: IItems[] = [
@@ -50,7 +34,7 @@ const values: IItems[] = [
 	{ label: 'Link 8', href: 'javascript:void(0)' },
 ];
 
-export const Collapsable = () => {
+export const Collapsible = () => {
 	return (
 		<div className="p-s">
 			<Breadcrumbs items={values} collapse={true} />
