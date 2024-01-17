@@ -5,7 +5,7 @@ import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
 import meta from '../../meta-data.json';
 
-const HeaderLogo = styled('img', ({ $theme }: any) => {
+const HeaderLogo = styled('img', () => {
 	return {
 		height: '100%',
 		width: 'auto',
