@@ -5,7 +5,7 @@ export const overrides = (props: ISmartProps) => {
 	const { overrides, ...rest } = props;
 	return {
 		Root: {
-			style: ({ $theme, $size }: any) => {
+			style: ({ $theme, $size }) => {
 				return {
 					backgroundColor: 'var(--epods--color-bg-avatar)',
 					width: $size ? $size : $theme.avatar.size,
@@ -24,7 +24,7 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Avatar: {
-			style: ({ $theme, $size, $didImageFailToLoad }: any) => {
+			style: ({ $theme, $size, $didImageFailToLoad }) => {
 				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--color-bg-avatar)' } : {};
 				return {
 					...bg,
@@ -42,7 +42,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'aria-hidden': true,
 			},
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				return {
 					fontFamily: $theme.avatar.fontFamily,
 					color: 'var(--epods--color-text-inverted)',

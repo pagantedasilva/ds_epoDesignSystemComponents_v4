@@ -1,9 +1,6 @@
-//import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Avatar, AvatarProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'

@@ -76,7 +76,6 @@ export const argTypes = {
     'root-role': { table: { disable: true } },
     'root-tabindex': { table: { disable: true } },
     'root-props': { table: { disable: true } },
-    // name: { table: { disable: true } },
     tabIndex: { table: { disable: true } },
     'input-props': { table: { disable: true } },
     story: { table: { disable: true }, hide: true },
