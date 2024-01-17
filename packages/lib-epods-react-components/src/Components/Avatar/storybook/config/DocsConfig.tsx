@@ -1,6 +1,5 @@
 
 import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
 import { AvatarOverrides } from './DocsOverrides'
@@ -29,7 +28,7 @@ export const infoDescription = {
 export const examplesJson = [
     {
         group: "Theme and layout",
-        icon: ({ size, color }: any) => <Style size={size} color={color} />,
+        icon: ({ size, color }) => <Style size={size} color={color} />,
         examples: [
             {
                 title: "Multiple names",
@@ -45,7 +44,7 @@ export const examplesJson = [
     },
     {
         group: "Interactions",
-        icon: ({ size, color }: any) => <Transform size={size} color={color} />,
+        icon: ({ size, color }) => <Transform size={size} color={color} />,
         examples: [
             {
                 title: "Focusable",
@@ -61,7 +60,7 @@ export const examplesJson = [
     },
     {
         group: "Responsive",
-        icon: ({ size, color }: any) => <DevicesOther size={size} color={color} />,
+        icon: ({ size, color }) => <DevicesOther size={size} color={color} />,
         examples: [
             {
                 title: "Responsive",
