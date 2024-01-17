@@ -1,7 +1,7 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { marginSize } from '../../Utilities/utils/Theming';
 
-export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
+export const BreadcrumbsStylesListItems = () => {
 	return {
 		fontSize: 'var(--epods--font-size-p)',
 		color: 'var(--epods--color-text-primary)',
@@ -12,17 +12,17 @@ export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
 	};
 };
 
-export const BreadcrumbsStylesList = (theme: typeof Theme) => {
+export const BreadcrumbsStylesList = () => {
 	return {
 		display: 'flex',
 		alignItems: 'center',
 		flex: '0 1 auto',
 		minWidth: '0',
-		flexWrap: 'wrap' as any,
+		flexWrap: 'wrap',
 	};
 };
 
-export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
+export const breadcrumbsBaseStyle = () => {
 	return {
 		...marginSize('0', '0', '0', '0'),
 		display: 'flex',
@@ -43,7 +43,7 @@ export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
 		color: theme.breadcrumbs.separatorColor,
 		marginLeft: theme.breadcrumbs.separatorMargin,
 		marginRight: theme.breadcrumbs.separatorMargin,
-		display: 'inline-flex'
+		display: 'inline-flex',
 	};
 };
 

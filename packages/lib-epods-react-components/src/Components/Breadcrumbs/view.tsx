@@ -10,7 +10,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<Breadcrumbs
 			ref={ref}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 			{...rest}
 		/>
 	);

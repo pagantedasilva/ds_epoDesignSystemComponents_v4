@@ -6,7 +6,13 @@ module.exports = {
 		// 	jsx: true, // Allows for the parsing of JSX
 		// },
 	},
-	extends: ['plugin:jest/recommended', 'plugin:jest/style', 'plugin:jest-formatting/recommended', 'plugin:prettier/recommended', 'plugin:storybook/recommended'],
+	extends: [
+		'plugin:jest/recommended',
+		'plugin:jest/style',
+		'plugin:jest-formatting/recommended',
+		'plugin:prettier/recommended',
+		'plugin:storybook/recommended',
+	],
 	ignorePatterns: [
 		'**/coverage',
 		'**/lib',
@@ -50,5 +56,11 @@ module.exports = {
 		'jest',
 		'jest-formatting',
 		'prettier', // Leave this as the last plugin!
+	],
+	'prettier/prettier': [
+		'error',
+		{
+			endOfLine: 'auto',
+		},
 	],
 };

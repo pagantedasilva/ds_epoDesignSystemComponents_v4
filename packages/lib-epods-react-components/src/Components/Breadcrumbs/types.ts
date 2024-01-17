@@ -61,9 +61,7 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	rootref?: any;
-}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

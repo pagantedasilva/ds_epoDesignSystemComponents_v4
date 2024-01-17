@@ -2,9 +2,10 @@ import React from 'react';
 import { render, fireEvent, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Breadcrumbs, IItems } from '../';
+import { Breadcrumbs } from '../';
 import { Link } from '../../Link';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { IItems } from '../types';
 
 describe('Breadcrumbs component', () => {
 	const BreadcrumbsWithThemeDefault = wrappedWithTheme(
@@ -78,8 +79,12 @@ describe('Breadcrumbs component', () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(
 			<Breadcrumbs data-testid="epo-breadcrumbs">
 				<Link href="#parent" iconBefore="home" className="icon-small" />
-				<Link href="#parent" iconAfter="check" className="icon-small" >Link 1</Link>
-				<Link href="#parent" iconBefore="search" className="icon-small" >Link 2</Link>
+				<Link href="#parent" iconAfter="check" className="icon-small">
+					Link 1
+				</Link>
+				<Link href="#parent" iconBefore="search" className="icon-small">
+					Link 2
+				</Link>
 				<span>current</span>
 			</Breadcrumbs>,
 		);
@@ -127,11 +132,11 @@ describe('Breadcrumbs component', () => {
 	test('should open collapse popover when clicked', async () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(<Breadcrumbs items={values} collapsePopover={true} collapse />);
 		render(<BreadcrumbsWithTheme />);
-		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded','false');
+		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded', 'false');
 		expect(screen.queryByText('Link 3')).not.toBeInTheDocument();
-		
+
 		await fireEvent.click(screen.getByTestId('epo-breadcrumb-collapsebtn'));
-		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded','true');
+		expect(screen.getByTestId('epo-breadcrumb-collapsebtn')).toHaveAttribute('aria-expanded', 'true');
 		expect(screen.getByText('Link 3')).toBeInTheDocument();
 	});
 });
