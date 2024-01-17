@@ -4,7 +4,6 @@ env:
   NODE_VERSION: "20"
 
 on:
-  push: {}
   pull_request:
     types: [opened, reopened, synchronize]
 
