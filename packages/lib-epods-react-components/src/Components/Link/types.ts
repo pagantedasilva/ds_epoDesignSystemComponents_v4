@@ -1,8 +1,6 @@
 import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-/* export type TSize = 'default' | 'compact' | 'mini' | string; */
-
 export declare const Size : {
 	readonly default: "default",
 	readonly compact: "compact",
