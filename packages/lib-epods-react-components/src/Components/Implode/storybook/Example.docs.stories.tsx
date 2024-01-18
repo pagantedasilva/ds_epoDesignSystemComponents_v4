@@ -7,6 +7,7 @@ import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { Input } from '../../Input';
 import { Implode } from '..';
+import { Tag } from '../../Tag';
 
 export default {
 	title: 'Utils/Implode',
@@ -32,53 +33,15 @@ export const Example = (args: any) => {
 	const [css] = useStyletron();
 	return (
 		<Implode separator="AND" start="(" end=")" className="flex-wrap" listClassName="flex-wrap">
-			<div className="p-m resizable border border-dashed rounded m-m mb-l">
-				<FormControl
-					label={'Default'}
-					caption="Caption Caption Caption Caption Caption"
-				>
-					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" className="w-auto" />
-				</FormControl>
-			</div>
-			<div className="p-m resizable border border-dashed rounded m-m mb-l">
-				<FormControl
-					label={'Disabled'}
-					caption="Caption Caption Caption Caption Caption"
-					caption-props={{ className: 'd-inline m-0 align-text-top' }}
-				>
-					<Input size={args.size}
-						placeholder="Placeholder"
-						aria-label="Real label"
-						className="w-auto mr-s2 d-inline-block"
-						disabled
-					/>
-				</FormControl>
-			</div>
-			<div className="p-m resizable border border-dashed rounded m-m mb-l">
-				<FormControl
-					label={'Disabled'}
-					label-props={{ className: 'd-inline-block m-0 ml-s2 w-auto' }}
-					caption="Caption Caption Caption Caption Caption"
-					caption-props={{ className: 'd-inline ml-s2 text-ellipsis-2' }}
-					className="d-flex align-items-center"
-					overrides={{
-						ControlContainer: {
-							style: {
-								display: 'inline-flex',
-								alignItems: 'center',
-								marginBottom: 0,
-							}
-						}
-					}}
-				>
-					<Input size={args.size}
-						placeholder="Placeholder"
-						aria-label="Real label"
-						className={"d-inline-block ml-s2 w-auto " + css({ minWidth: '150px' })}
-						disabled
-					/>
-				</FormControl>
-			</div>
+			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
+				{'This is a tag 1'}
+			</Tag>
+			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
+				{'This is a tag 1'}
+			</Tag>
+			<Tag className="ml-s" size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => console.log(false)}>
+				{'This is a tag 1'}
+			</Tag>
 		</Implode>
 	);
 };

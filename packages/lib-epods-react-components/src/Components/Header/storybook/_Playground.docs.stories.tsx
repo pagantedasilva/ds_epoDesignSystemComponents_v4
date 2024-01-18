@@ -9,6 +9,7 @@ import { Button } from '../../Button';
 import { Input } from '../../Input';
 import { Avatar } from '../../Avatar';
 import { PriorityContainer, ToggleDropdownButton } from '../../Priority-container';
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'EPO/Header',
@@ -171,8 +172,8 @@ const MenuSection = ({ mountNode }) => {
 				minWidth='0'
 				dropdown={({ dropdownItems }) => (
 					<ToggleDropdownButton
-						mountNode={mountNode.current}
-						popoverOverrides={{Body: { style: {marginTop: '25px'}}}}
+						//mountNode={mountNode.current}
+						//popoverOverrides={{Body: { style: {marginTop: '25px'}}}}
 						children={dropdownItems}
 						size='default'
 						popoverPlacement="bottom"
@@ -198,6 +199,16 @@ const MenuSection = ({ mountNode }) => {
 					</Link>
 				</div>
 			</PriorityContainer>
+			
+		<DropdownButton
+			icon="mode_edit"
+			aria-label="edit"
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(item: any) => console.log('selected item', item)}
+			items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
+		/>
 		</div>
 	)
 };

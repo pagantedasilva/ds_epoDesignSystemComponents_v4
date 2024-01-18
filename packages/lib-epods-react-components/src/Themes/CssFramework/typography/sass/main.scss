@@ -62,7 +62,19 @@ h6 {
 
 .h6 {
 	font-family: var(--epods--font-base-semibold);
-	font-weight: var(--epods--text-h6-custom-font-weight);
+	font-weight: var(--epods--text-6-custom-font-weight);
+}
+
+.c5 {
+	font-family: var(--epods--font-base);
+	line-height: var(--epods--line-height-c5);
+	font-size: var(--epods--font-size-c5);
+}
+
+.c6 {
+	font-family: var(--epods--font-base);
+	line-height: var(--epods--line-height-c6);
+	font-size: var(--epods--font-size-c6);
 }
 
 .single-font {
