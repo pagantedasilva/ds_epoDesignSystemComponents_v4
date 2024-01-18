@@ -14,8 +14,20 @@ export type LinkProps = Omit<ISmartProps, 'css'>;
 const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
-	const Component: StyletronComponent<any, any> =
-		as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
+
+	let Component: StyletronComponent<any, any>;
+
+	switch (as) {
+		case 'a':
+			Component = StyledLink;
+			break;
+		case 'button':
+			Component = StyledLinkAsButton;
+			break;
+		default:
+			Component = StyledElementWithCustomStyle({ size, theme });
+			break;
+	}
 
 	return (
 		<Component
@@ -39,7 +51,6 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 			)}
 			{props.iconBefore && typeof props.iconBefore !== 'string' && props.iconBefore}
 			{props.children}
-			{/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
 			{props.iconAfter && typeof props.iconAfter === 'string' && (
 				<MIcon
 					icon={props.iconAfter}
