@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 
 import { Link, LinkProps } from '..';
 
@@ -17,12 +17,12 @@ export default {
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
-};
+}
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
 	return (
 		<p className="p-m my-0 ">
-			Go to{' '}
+			Go to
 			<Link href={""} {...args}>
 				Patent Workbench (PWB)
 			</Link>

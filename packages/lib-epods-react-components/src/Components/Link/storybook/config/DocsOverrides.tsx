@@ -4,8 +4,6 @@ import { Button } from '../../../Button';
 import { Checkbox } from '../../../Checkbox';
 import { Toggle } from '../../../Toggle';
 import { Link } from '../../../Link';
-import { FileDownload } from '../../../../Icons/FileDownload';
-import { Send } from '../../../../Icons/Send';
 
 export const ButtonGroupOverrides = () => {
 	const [showCode, setShowCode] = React.useState(true);

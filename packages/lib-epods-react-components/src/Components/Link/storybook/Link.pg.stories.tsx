@@ -3,6 +3,7 @@ import React from 'react';
 import { Link, LinkProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+
 export default {
 	title: 'Drupal/Navigation/Link',
 	component: Link,
@@ -49,7 +50,7 @@ export default {
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
 	return (
 		<p className="p-m my-0 ">
-			Go to{' '}
+			Go to
 			<Link href={""} {...args}>
 				Patent Workbench (PWB)
 			</Link>

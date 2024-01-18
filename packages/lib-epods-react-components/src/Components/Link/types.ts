@@ -1,10 +1,9 @@
-import { StandardEngine, Styletron } from 'styletron-react';
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export type TSize = 'default' | 'compact' | 'mini' | string;
+
 export interface ISharedOwnProps {
-	//collapsed?: boolean;
 	/**
 	 * Renders component in disabled state
 	 */
@@ -67,6 +66,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

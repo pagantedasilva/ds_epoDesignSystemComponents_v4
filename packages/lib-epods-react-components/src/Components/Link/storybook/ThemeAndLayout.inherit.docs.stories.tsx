@@ -1,13 +1,10 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link, LinkProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { focusRing } from '../../../Themes/base/focusRing';
-import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
+import { Primary } from '@storybook/addon-docs';
 import { Caption } from '../../Typography';
+
 export default {
 	title: 'Navigation/Link/Theme and layout/Inherit Sizes',
 	component: Link,

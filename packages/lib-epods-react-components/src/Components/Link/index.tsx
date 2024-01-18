@@ -30,7 +30,7 @@ const _Link: ComponentWithAs<any, LinkProps> = (props) => {
 		>
 			{props.iconBefore && typeof props.iconBefore == 'string' && (
 				<MIcon
-					icon={props.iconBefore as string}
+					icon={props.iconBefore}
 					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"

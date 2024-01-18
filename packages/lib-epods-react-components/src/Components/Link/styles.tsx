@@ -3,6 +3,7 @@ import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
+import { StyleObject } from 'styletron-standard';
 
 const LinkFontSizes: { [key: string]: string } = {
 	default: 'inherit',
@@ -31,7 +32,7 @@ const getLineHeight = (size: TSize) => {
 /**
  * LINK STYLES
  */
-export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme: typeof Theme; size: TSize }) => {
+export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme: typeof Theme; size: TSize }) : StyleObject => {
 	return {
 		textDecoration: 'none',
 		fontFamily: theme.link.linkTextFamily,
@@ -100,7 +101,7 @@ export const StyledLink = styled<'a', IDummyProps, typeof Theme>('a', ({ disable
 }));
 
 /** Icons */
-export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme) => ({
+export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme): StyleObject => ({
 	fontSize: getFontSize(size),
 	lineHeight: getLineHeight(size),
 	verticalAlign: 'sub',
@@ -116,14 +117,14 @@ export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: t
 	},
 });
 
-export const wrapperStyle = () => {
+export const wrapperStyle = () : StyleObject => {
 	return { display: 'inline-flex' };
 };
 
-export const iconBeforeStyles = (props: IDummyProps, theme: typeof Theme) => {
+export const iconBeforeStyles = (props: IDummyProps, theme: typeof Theme) : StyleObject => {
 	return { marginRight: props.children ? theme.link.iconMargin : '0' };
 };
 
-export const iconAfterStyles = (props: IDummyProps, theme: typeof Theme) => {
+export const iconAfterStyles = (props: IDummyProps, theme: typeof Theme) : StyleObject => {
 	return { marginLeft: props.children ? theme.link.iconMargin : '0' };
 };

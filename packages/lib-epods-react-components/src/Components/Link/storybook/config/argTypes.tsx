@@ -1,13 +1,28 @@
-import React from "react";
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from "../../../../Utilities/types/SharedProps";
-
 export const argTypes = {
-    disabled: { table: { category: 'Theme and layout' } },
-    iconBefore: { table: { category: 'Theme and layout' } },
-    iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'open_in_new' },
+    disabled: { 
+        table: { category: 'Theme and layout' }, 
+        description: "Renders component in disabled state", 
+        type: {summary: "boolean"}, 
+        control: { type: "boolean" } 
+    },
+    iconBefore: { 
+        table: { category: 'Theme and layout' }, 
+        control: { type: "text" },
+        description: "An icon rendered at the start of the input", 
+        type: {summary: "ReactNode"},
+    },
+    iconAfter: { 
+        table: { category: 'Theme and layout' }, 
+        description: "An icon rendered at the end of the input", 
+        control: { type: "text" },
+        type: {summary: "ReactNode"}, 
+        defaultValue: 'open_in_new' 
+    },
     children: { table: { disable: true } },
     size: {
         table: { category: 'Theme and layout' },
+        description: "Sizes of the link",
+        type: {summary: "string"},
         control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
         defaultValue: 'default'
     },
