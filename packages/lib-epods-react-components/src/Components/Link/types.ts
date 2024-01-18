@@ -1,7 +1,19 @@
 import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type TSize = 'default' | 'compact' | 'mini' | string;
+/* export type TSize = 'default' | 'compact' | 'mini' | string; */
+
+export declare const Size : {
+	readonly default: "default",
+	readonly compact: "compact",
+	readonly mini: "mini",
+	readonly large: "large",
+};
+
+/**
+ * It can be a generic string, since as a requeriment we must be able to set the font size (e.g. 20px)
+ */
+export type TSize = keyof typeof Size | string;
 
 export interface ISharedOwnProps {
 	/**
