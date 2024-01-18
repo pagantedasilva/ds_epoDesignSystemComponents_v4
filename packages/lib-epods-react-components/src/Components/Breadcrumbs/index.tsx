@@ -5,17 +5,18 @@ import { Link } from '../Link';
 import { StatefulPopover } from '../Popover';
 import { Tooltip } from '../Tooltip';
 import { breadcrumbsHomeIconStyle, breadcrumbsLastItemStyle } from './styles';
-import { IItems as _items, ISmartProps } from './types';
+import { ISmartProps, IItems } from './types';
 import { View } from './view';
 
-export type IItems = _items;
 export type BreadcrumbsProps = Omit<ISmartProps, 'css'>;
+
+type ItemExtended = IItems & { ellipsisPopover?: boolean; iconBefore?: string };
 
 export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
 
-	const [displayedItems, updateDisplayedItems] = useState<any>([]);
-	const [css, theme]: any = useStyletron();
+	const [displayedItems, updateDisplayedItems] = useState<ItemExtended[]>([]);
+	const [css, theme] = useStyletron();
 
 	const onClickExpand = () => {
 		if (items) {
@@ -24,27 +25,31 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 		return false; // prevent href
 	};
 
-	const items =
-		initialJsonItems ||
-		React.useMemo(() => {
-			return React.Children.map(children, ({ props = {} }: any) => {
-				return {
-					...props,
-					label: props.children,
-				};
-			});
-		}, [children]);
+	const items: IItems[] = React.useMemo(() => {
+		if (initialJsonItems) {
+			return initialJsonItems;
+		}
+		return React.Children.map(children, ({ props = {} }: any) => {
+			return {
+				...props,
+				label: props.children,
+			};
+		});
+	}, [children]);
+
+	const getItemsSlice = (startIndex: number, endIndex: number, items: IItems[]): IItems[] => {
+		return items?.slice(startIndex, endIndex) || [];
+	};
 
 	const itemsBeforeEllipsis: IItems[] = React.useMemo(() => {
-		return uncollapsedItems > (items?.length || 0) / 2
-			? items?.slice(0, (items?.length - 1) / 2) || []
-			: items?.slice(0, uncollapsedItems) || [];
+		const endIndex = uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : uncollapsedItems;
+		return getItemsSlice(0, endIndex, items);
 	}, [items, uncollapsedItems]);
 
 	const itemsAfterEllipsis: IItems[] = React.useMemo(() => {
-		return uncollapsedItems > (items?.length || 0) / 2
-			? items?.slice((items?.length - 1) / 2) || []
-			: items?.slice(items.length - uncollapsedItems) || [];
+		const startIndex =
+			uncollapsedItems > (items?.length || 0) / 2 ? (items?.length - 1) / 2 : items.length - uncollapsedItems;
+		return getItemsSlice(startIndex, items.length, items);
 	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
@@ -62,7 +67,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 
 	return (
 		<View {...rest} ref={ref}>
-			{displayedItems?.map((item: any, index: number) => {
+			{displayedItems?.map((item: ItemExtended, index: number) => {
 				const { home, ...itemRest } = item;
 				const key = `${item.label}_${index}`;
 
@@ -74,16 +79,15 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 					);
 				}
 				if (item.ellipsisPopover) {
-					// todo-a11y: add tooltip with text equal aria-label
 					return (
 						<StatefulPopover
+							key={key}
 							content={<Breadcrumbs items={initialJsonItems}></Breadcrumbs>}
 							placement="bottomLeft"
 							inverted
 						>
 							<Button
 								aria-label="Expand breadcrumb"
-								key={key}
 								theme="tertiary-phantom"
 								iconBefore="more_horiz"
 								size="compact"
@@ -94,7 +98,7 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 				}
 				if (item.home || item.iconBefore === 'home') {
 					return (
-						<Tooltip content="Homepage" placement="bottomLeft">
+						<Tooltip content="Homepage" placement="bottomLeft" key={key}>
 							<Link
 								{...itemRest}
 								key={key}
@@ -129,4 +133,3 @@ export const Breadcrumbs = React.forwardRef((props: BreadcrumbsProps, ref: any) 
 		</View>
 	);
 });
-

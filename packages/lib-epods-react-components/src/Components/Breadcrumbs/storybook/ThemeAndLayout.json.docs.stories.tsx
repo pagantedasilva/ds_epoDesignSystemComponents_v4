@@ -3,8 +3,7 @@ import React from 'react';
 
 import { Breadcrumbs } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { IItems } from '..';
-import { Breadcrumbs as _Breadcrumbs } from '..';
+import { IItems } from '../types';
 
 export default {
 	title: 'Navigation/Breadcrumbs/ThemeAndLayout/JSON',
@@ -22,24 +21,9 @@ export default {
 		},
 		...getStorybookBaseTableConfig,
 	},
-	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
 };
 
 export const JSON = () => {
-
 	const values: IItems[] = [
 		{ home: true, href: 'javascript:void(0)' },
 		{ label: 'Services', href: 'javascript:void(0)' },

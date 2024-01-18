@@ -7,7 +7,6 @@ import { ThemeSwitcherPG } from '../packages/lib-epods-react-components/.storybo
 import componentsPackageInfo from '../packages/lib-epods-react-components/package.json';
 import { BaseProvider } from '../packages/lib-epods-react-components/src/Themes';
 import { Theme } from '../packages/lib-epods-react-components/src/Themes/themeProvider/ThemeProvider';
-import { PrimeReactProvider } from 'primereact/api';
 
 import '../packages/lib-epods-react-components/src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../packages/lib-epods-react-components/src/Themes/CssFramework/components/sass/components/common';

@@ -1,20 +1,19 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React from 'react';
-
 import { Breadcrumbs, BreadcrumbsProps } from '..';
-
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
+
 export default {
 	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 export const PlaygroundLite = ({
