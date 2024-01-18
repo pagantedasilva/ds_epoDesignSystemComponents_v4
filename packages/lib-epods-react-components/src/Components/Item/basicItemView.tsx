@@ -36,17 +36,6 @@ export const ListItemStyle = ({
 	const _hoverDisabled = $disabled ? { borderColor: "transparent" } : {}
 
 	return {
-		//color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
-		//cursor: $disabled ? 'unset' : 'pointer',
-		/* height:
-			isCustom ? 'var(--epods--list-item-custom-height)'
-				: size === 'large'
-					? 'var(--epods--list-item-large-height)'
-					: size === 'compact'
-						? 'var(--epods--list-item-compact-height)'
-						: size === 'mini'
-							? 'var(--epods--list-item-mini-height)'
-							: 'var(--epods--list-item-default-height)', */
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',

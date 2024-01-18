@@ -39,14 +39,12 @@ export const List = () => {
 		},
 		{
 			id: "5", onClick: () => {console.log("click 5"); toggleSelect("5")}, label: 'Item Five', icon: false, actions: <div className="ml-s mr-xs pl-s border-left border-light">
-				{/* <ButtonGroup size="mini" theme="tertiary" > */}
 				<Button className="mr-xs" size="mini" theme="tertiary" focusInset>
 					A
 				</Button>
 				<Button size="mini" theme="tertiary" focusInset>
 					B
 				</Button>
-				{/* </ButtonGroup> */}
 			</div>
 		},
 		{
