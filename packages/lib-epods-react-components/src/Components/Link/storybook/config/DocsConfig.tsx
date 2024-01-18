@@ -1,15 +1,7 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
 import React from 'react';
-import { ButtonGroupOverrides } from './DocsOverrides';
-import { dialogSignalsBase64 } from './img/signals';
+import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
-
-// GROUPS: responsive (DevicesOther)
-
 
 export const infoDescription = {
     name: "Link",
@@ -34,7 +26,7 @@ export const infoDescription = {
 export const examplesJson = [
     {
         group: "Theme and layout",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+        icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
         examples: [
             {
                 title: "Sizes",
@@ -61,7 +53,7 @@ export const examplesJson = [
     },
     {
         group: "Variants",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+        icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
         examples: [
             {
                 title: "React router integration",

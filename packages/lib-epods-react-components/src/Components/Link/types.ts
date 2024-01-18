@@ -1,10 +1,19 @@
-import { StandardEngine, Styletron } from 'styletron-react';
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type TSize = 'default' | 'compact' | 'mini' | string;
+export declare const Size : {
+	readonly default: "default",
+	readonly compact: "compact",
+	readonly mini: "mini",
+	readonly large: "large",
+};
+
+/**
+ * It can be a generic string, since as a requeriment we must be able to set the font size (e.g. 20px)
+ */
+export type TSize = keyof typeof Size | string;
+
 export interface ISharedOwnProps {
-	//collapsed?: boolean;
 	/**
 	 * Renders component in disabled state
 	 */
@@ -67,6 +76,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}
