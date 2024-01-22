@@ -1,5 +1,5 @@
 import { ButtonProps } from '.';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRing, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { SHAPE, THEME } from './types';
 
@@ -128,7 +128,7 @@ const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button)',
 			cursor: 'default',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 		':visited': {
 			color: 'var(--epods--color-text-button)',
 		},
@@ -173,7 +173,7 @@ const buttonThemeSecondary = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button-secondary-disabled)',
 			cursor: 'default',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 		':visited': {
 			color:
 				props.isSelected || isSelected
@@ -231,7 +231,7 @@ const buttonThemeTertiary = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			cursor: 'default',
 		},
-		':focus': {
+		':focus': props.focusInset ? focusRingInset : {
 			...focusRingNoGap,
 			...borderColor('transparent !important'),
 		},
@@ -288,7 +288,7 @@ const buttonThemePhantomTertiary = (props: ButtonProps, isSelected: boolean) => 
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			cursor: 'default',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 		':visited': {
 			color:
 				props.isSelected || isSelected
@@ -342,7 +342,7 @@ const buttonThemeToggle = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			backgroundColor: 'var(--epods--color-bg-toggle-disabled)',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
 };
 
@@ -389,7 +389,7 @@ const buttonThemePhantomToggle = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			backgroundColor: 'var(--epods--color-bg-toggle-disabled)',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
 };
 
@@ -420,7 +420,7 @@ const buttonThemeMinimal = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-disabled)',
 			backgroundColor: 'transparent',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
 };
 
@@ -446,7 +446,7 @@ const buttonThemeOutline = (props: ButtonProps, isSelected: boolean) => {
 				backgroundColor: 'white',
 			},
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
 };
 
@@ -471,6 +471,6 @@ const buttonThemeTab = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-tab-disabled)',
 			backgroundColor: 'transparent',
 		},
-		':focus': focusRing,
+		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
 };

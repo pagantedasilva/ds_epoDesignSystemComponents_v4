@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input, InputProps } from '..';
 
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
+import { useStyletron } from '../../../Themes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Button } from '../../Button';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
-import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Forms/Input/Patterns/Group',
@@ -33,28 +31,24 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 				width: '250px',
 			}}
 		>
-			<Input
-				{...args}
-				ref={myRef}
-				tabIndex={0}
-				name="name"
-				id="id-input"
-				data-test="test"
-				value={value}
-				aria-label="Real label"
-				warning={warning}
-				disabled={disabled}
-				size="mini"
-				className={
-					'rounded-0 rounded-left border-right-0 ' +
-					css({ ':focus-within': { position: 'relative', zIndex: 1 } })
-				}
-				onChange={(e: any) => {
-					setValue(e.target.value);
-					console.log(myRef);
-				}}
-			/>
-			<Button iconBefore="warning" theme="tertiary" shape="last" size="mini" aria-label="warning button" />
+				<Input
+					{...args}
+					ref={myRef}
+					tabIndex={0}
+					name="name"
+					id="id-input"
+					data-test="test"
+					value={value}
+					aria-label="Real label"
+					warning={warning}
+					disabled={disabled}
+					className={'rounded-0 rounded-left border-right-0 ' + css({':focus-within': {position: 'relative', zIndex: 1}})}
+					onChange={(e: any) => {
+						setValue(e.target.value);
+						console.log(myRef);
+					}}
+				/>
+				<Button iconBefore="warning" theme="tertiary" shape='last' />
 		</div>
 	);
 };

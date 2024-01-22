@@ -199,7 +199,7 @@ const UtilityComponent = ({ extraItems }: any) => {
         theme="toggle"
         iconBefore="warning"
         className={\`h-100 border-0 rounded-0 \${css({
-          width: "var(--epods--header-container-height)",
+          width: "var(--epods--header-utility-default-button-width)",
           maxWidth: "none !important",
         })}\`}
         isSelected={activeKeyDrawer["create"]}
@@ -212,7 +212,7 @@ const UtilityComponent = ({ extraItems }: any) => {
         theme="toggle"
         iconBefore="notifications"
         className={\`h-100 border-0 rounded-0 \${css({
-          width: "var(--epods--header-container-height)",
+          width: "var(--epods--header-utility-default-button-width)",
           maxWidth: "none !important",
         })}\`}
         isSelected={activeKeyDrawer["notifications"]}
@@ -224,7 +224,7 @@ const UtilityComponent = ({ extraItems }: any) => {
       <Button
         theme="toggle"
         className={\`h-100 border-0 rounded-0 mr-s \${css({
-          width: "var(--epods--header-container-height)",
+          width: "var(--epods--header-utility-default-button-width)",
           maxWidth: "none !important",
         })}\`}
         isSelected={activeKeyDrawer["userProfile"]}

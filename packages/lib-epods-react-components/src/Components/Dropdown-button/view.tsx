@@ -44,6 +44,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		isPopoverOpen = false,
 		onOpenCallback,
 		onClick,
+		buttonOverrides,
 		...rest
 	} = props;
 
@@ -212,6 +213,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					{..._icon}
 					{...rest}
+					overrides={buttonOverrides}
 					size={size}
 					isSelected={isOpen}
 					shape={buttonGroupShape || shape}

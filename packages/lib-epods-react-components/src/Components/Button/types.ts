@@ -82,6 +82,7 @@ export interface ISharedOwnProps {
 	 * Hides labels when set to `true`.
 	 */
 	hideLabel?: boolean;
+	focusInset?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy

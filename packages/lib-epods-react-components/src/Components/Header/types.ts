@@ -62,6 +62,10 @@ export interface ISharedOwnProps {
 	 * Defines the additional class namea of the header
 	 */
 	className?: string;
+	/**
+	 * 
+	 */
+	size?: 'default' | 'compact'
 }
 
 /**

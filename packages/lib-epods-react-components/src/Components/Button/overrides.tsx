@@ -3,8 +3,23 @@ import meta from '../../meta-data.json';
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
 import { IDummyProps } from './types';
 
-export const overrides = (props: IDummyProps, newProps: IDummyProps, childrenText: any, ariaChecked: any) => {
-	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ellipsis, ...rest } = props;
+export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
+	const {
+		iconBefore,
+		iconAfter,
+		isLoading,
+		isSelected,
+		startEnhancer,
+		endEnhancer,
+		groupPosition,
+		parentTheme,
+		buttongroupShape,
+		ellipsis,
+		focusInset,
+		hideLabel,
+		...rest
+	} = props;
+
 	const _iconMargin = props.size
 		? `--epods--button-${props.size}-icon-margin`
 		: 'var(--epods--button-default-icon-margin)';

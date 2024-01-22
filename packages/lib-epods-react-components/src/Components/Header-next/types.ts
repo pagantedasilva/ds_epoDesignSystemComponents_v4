@@ -75,7 +75,8 @@ export type LeftContainerHeaderType = {
 	/**
 	 * Defines the size of the header
 	 */
-	size?: number;
+	reposiveWidth?: number;
+	containerWidth?: number;
 	/**
 	 * Defines logo source path
 	 */
@@ -96,6 +97,10 @@ export type LeftContainerHeaderType = {
 	 * Defines the onClick event for the product name
 	 */
 	onClickProductName?: (event: MouseEvent) => void;
+	/**
+	 * 
+	 */
+	size?: 'default' | 'compact'
 };
 
 export type RightContainerHeaderType = {
