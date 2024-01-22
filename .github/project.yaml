@@ -1,3 +1,3 @@
 build:
   dir: .
-  buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod"
+  buildCmds: "npm i npx && git stash && npm run bootstrap"
