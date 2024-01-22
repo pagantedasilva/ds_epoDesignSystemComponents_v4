@@ -8,9 +8,25 @@ import { ReactNode } from 'react';
  * ----------------------------------
  */
 // Custom props shared between smart and dummy
-export type TSize = 'large' | 'default' | 'compact' | 'mini';
 
-export type TTextDisplayMode = 'truncated' | 'wrapped';
+
+export declare const Size : {
+	readonly default: "default",
+	readonly compact: "compact",
+	readonly mini: "mini",
+	readonly large: "large",
+};
+
+/**
+ * It can be a generic string, since as a requeriment we must be able to set the font size (e.g. 20px)
+ */
+export type TSize = keyof typeof Size | string;
+
+export declare const TTextDisplayMode : {
+	readonly truncated: 'truncated',
+	readonly wrapped: 'wrapped',
+};
+ 
 
 export interface ISharedOwnProps {
 	/**
@@ -28,11 +44,11 @@ export interface ISharedOwnProps {
 	/**
 	 * Sizes of the checkbox
 	 */
-	size?: 'large' | 'default' | 'compact' | 'mini' | string;
+	size?: TSize;
 	/**
 	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
 	 */
-	textDisplayMode?: TTextDisplayMode;
+	textDisplayMode?: keyof typeof TTextDisplayMode;
 }
 
 // External libraries props shared between smart and dummy
@@ -41,7 +57,7 @@ export type ISharedExternalProps = Omit<CheckboxProps, 'size'>;
 export type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterkeyHint'>, 'size'>;
+	Omit<React.ComponentProps<'input'>, 'value' | 'ref' | 'enterkeyHint' | 'size'>;
 
 /**
  * ---------------------------------
@@ -76,6 +92,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

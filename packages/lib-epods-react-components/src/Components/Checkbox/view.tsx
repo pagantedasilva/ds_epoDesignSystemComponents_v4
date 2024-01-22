@@ -3,17 +3,13 @@ import { Checkbox } from 'baseui/checkbox';
 import { ISmartProps } from './types';
 import { CheckboxDescription } from './styles';
 import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, checkmarkType, children, size, ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props);
-	const [, theme] = useStyletron();
-
+	console.log('Props View', props);
 	return (
 		<div
 			className={props.className}
@@ -25,14 +21,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				ref={ref}
 				children={children}
 				checkmarkType="default"
-				overrides={
-					overrides
-						? mergeOverrides(
-								customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
-								overrides as any,
-						  )
-						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
-				}
+				overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 			/>
 			{props.description &&
 				((

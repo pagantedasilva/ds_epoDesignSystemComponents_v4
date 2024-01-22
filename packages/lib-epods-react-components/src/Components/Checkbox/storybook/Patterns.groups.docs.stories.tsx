@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { FormControl, FormControlFieldset } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { FormControlFieldset } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
 import { Checkbox } from '..';
 
 export default {
@@ -19,8 +18,8 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: ``
-			}
+				code: ``,
+			},
 		},
 	},
 };
@@ -29,9 +28,7 @@ export const NestedGroups = () => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 
-	const allChecked = () => checkA && checkB;
-	const isIndeterminate = () => checkA || checkB;
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const placement = () => {
 		return { paddingLeft: 'var(--epods--space-inset-l)' };
@@ -39,11 +36,11 @@ export const NestedGroups = () => {
 	return (
 		<>
 			<FormControlFieldset label="Default:" className="d-inline-block m-s">
-				<div className={`${css({ width: '500px' })} resizable`} >
+				<div className={`${css({ width: '500px' })} resizable`}>
 					<Checkbox
 						aria-label="Checkbox label"
 						description={'Optional text'}
-						onChange={(e: any) => {
+						onChange={(e) => {
 							const target = e.target as HTMLInputElement;
 							setCheckA(target.checked);
 							setCheckB(target.checked);
@@ -58,7 +55,7 @@ export const NestedGroups = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={checkA}
-							onChange={(e: any) => {
+							onChange={(e) => {
 								const target = e.target as HTMLInputElement;
 								setCheckA(target.checked);
 							}}
@@ -69,7 +66,7 @@ export const NestedGroups = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={checkB}
-							onChange={(e: any) => {
+							onChange={(e) => {
 								const target = e.target as HTMLInputElement;
 								setCheckB(target.checked);
 							}}

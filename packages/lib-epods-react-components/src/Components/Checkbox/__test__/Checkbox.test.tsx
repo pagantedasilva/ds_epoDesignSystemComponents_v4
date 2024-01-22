@@ -22,6 +22,7 @@ describe('Checkbox component', () => {
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
+	screen.debug();
 
 	test('has no a11y errors', async () => {
 		const { container } = render(<CheckboxWithThemeDefault />);
@@ -31,8 +32,8 @@ describe('Checkbox component', () => {
 
 	test('is rendered with defined properties', () => {
 		const { container } = render(<CheckboxWithThemeDefault />);
-		expect(screen.getByText('Checkbox label', { selector: "label > div" })).toBeInTheDocument();
-		expect(screen.getByText('Medium description', { selector: "div > div" })).toBeInTheDocument();
+		expect(screen.getByText('Checkbox label', { selector: 'label > div' })).toBeInTheDocument();
+		expect(screen.getByText('Medium description', { selector: 'div > div' })).toBeInTheDocument();
 		expect(container.querySelector("input[aria-checked='false']")).toBeInTheDocument();
 		expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();
 	});
@@ -54,9 +55,9 @@ describe('Checkbox component', () => {
 		);
 
 		const { container } = render(<CheckboxWithTheme />);
-		expect(screen.getByText('star', { selector: "i" })).toBeInTheDocument();
-		expect(screen.getByText('Checkbox label', { selector: "label > div" })).toBeInTheDocument();
-		expect(screen.getByText('Medium description', { selector: "div > div" })).toBeInTheDocument();
+		expect(screen.getByText('star', { selector: 'i' })).toBeInTheDocument();
+		expect(screen.getByText('Checkbox label', { selector: 'label > div' })).toBeInTheDocument();
+		expect(screen.getByText('Medium description', { selector: 'div > div' })).toBeInTheDocument();
 		expect(container.querySelector("input[aria-checked='true']")).toBeInTheDocument();
 		expect(container.querySelector("label[data-testid='epo-checkbox']")).toBeInTheDocument();
 	});
@@ -140,32 +141,31 @@ describe('Checkbox component', () => {
 		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
 	});
 
-
 	test('is rendered with override', async () => {
 		const CheckboxWithTheme = wrappedWithTheme(
 			<Checkbox
 				overrides={{
 					Checkmark: {
 						style: {
-							backgroundColor: "red",
-							width: "200px",
-							height: "100px"
-						}
-					}
+							backgroundColor: 'red',
+							width: '200px',
+							height: '100px',
+						},
+					},
 				}}
 				checked
 			>
 				Checkbox label
-			</Checkbox>
+			</Checkbox>,
 		);
 
 		const { container } = render(<CheckboxWithTheme />);
 
-		const baseComponent = container.querySelector("span")
+		const baseComponent = container.querySelector('span');
 
 		expect(baseComponent).toBeInTheDocument();
-		expect(baseComponent).toHaveStyle("background-color: red")
-		expect(baseComponent).toHaveStyle("width: 200px")
-		expect(baseComponent).toHaveStyle("height: 100px")
+		expect(baseComponent).toHaveStyle('background-color: red');
+		expect(baseComponent).toHaveStyle('width: 200px');
+		expect(baseComponent).toHaveStyle('height: 100px');
 	});
 });
