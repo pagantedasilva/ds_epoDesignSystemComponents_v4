@@ -67,7 +67,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 	const [activeKey, setActiveKey] = useState('create');
 	const [css]: any = useStyletron();
 	const classNames = `h-100 border-0 rounded-0 mr-s ${css({
-		width: 'var(--epods--header-container-height)',
+		width: 'var(--epods--header-utility-default-button-width)',
 		maxWidth: 'none !important',
 	})}`;
 	//

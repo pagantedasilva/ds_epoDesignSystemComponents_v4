@@ -11,6 +11,7 @@ export const InputBaseStyle = ($theme: any, props: IDummyProps, _isFocused: bool
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},
+		height: 'var(--epods--input-'+(props.size || 'default')+'-height)',
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg-input)',
 		paddingLeft: $theme.input.inputPaddingSide,

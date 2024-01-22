@@ -676,12 +676,10 @@ export const ButtonLists = ({ items }: any) => {
 	});
 
 	return (
-		<FocusManager
-			direction={ArrowDirection.UpDown}
-			whitelistSelector='button[data-epo="list-option-button"]'
-			enableLooping
-		>
-			<ul className={css({ padding: 0, margin: 0 })}>{_items}</ul>
+		<FocusManager direction={ArrowDirection.UpDown} whitelistSelector='button[data-epo="list-option-button"]' enableLooping>
+			<ul className={css({ padding: 0, margin: 0, listStyle: "none" })}>
+				{_items}
+			</ul>
 		</FocusManager>
 	);
 };

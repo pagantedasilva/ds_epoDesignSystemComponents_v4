@@ -15,6 +15,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconBefore = undefined,
 		overrides,
 		ellipsis,
+		hideLabel,
+		focusInset,
 		...rest
 	} = props;
 	const [css] = useStyletron();

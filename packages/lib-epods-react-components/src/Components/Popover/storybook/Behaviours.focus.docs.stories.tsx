@@ -78,7 +78,8 @@ export const FocusSequence = (args: PopoverProps) => {
 				onClickOutside={() => setIsOpen(false)}
 				onClick={() => setIsOpen(true)}
 				onEsc={() => setIsOpen(false)}
-				mountNode={spanRef.current}
+				mountNode={spanRef.current || undefined}
+				ignoreBoundary
 				content={
 					<div className="m-s">
 						<p>
