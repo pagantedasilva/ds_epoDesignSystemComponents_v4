@@ -105,6 +105,7 @@ module.exports = {
 		'../src/Components/Drag-and-drop-v2/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drag-and-drop-v3/**/*.stories.@(tsx|mdx)',
 		'../src/Components/PhoneInput/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Dossier-number/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 
