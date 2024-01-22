@@ -43,7 +43,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					overrides={
 						overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
 					}
-					mountNode={myRef.current}
+					mountNode={props.mountNode || myRef.current}
 				>
 					{!props.hideHeader && (
 						<DialogHeader>
