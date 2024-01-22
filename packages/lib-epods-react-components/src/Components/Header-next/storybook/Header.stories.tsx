@@ -188,6 +188,7 @@ const HeaderV2all = ({ ...args }) => {
 	return (
 		<Header
 			{...args}
+			languageSelector
 			hamburgerMenu
 			backgroundColor="var(--epods--color-bg)"
 			zIndex={101}
@@ -195,6 +196,7 @@ const HeaderV2all = ({ ...args }) => {
 			epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 			epoLogoTargetUrl="https://www.epo.org"
 			onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
+
 		/>
 	);
 };
