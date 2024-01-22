@@ -1,3 +1,4 @@
+import { ButtonOverrides } from 'baseui/button';
 import { MenuOverrides, MenuProps } from 'baseui/menu';
 import { PopoverOverrides } from 'baseui/popover';
 import React, { ReactNode } from 'react';
@@ -156,6 +157,10 @@ export interface ISharedOwnProps {
 	 *
 	 */
 	popoverListOverrides?: MenuOverrides;
+	/**
+	 * 
+	 */
+	buttonOverrides?: ButtonOverrides
 	/**
 	 *
 	 */
