@@ -29,6 +29,11 @@ export const Example = () => {
 
 	return (
 		<DrupalWrapper active="about" >
+			<style>
+				{`body {
+					padding: 0 !important
+				}`}
+			</style>
 			<p>Children</p>
 		</DrupalWrapper>
 	);

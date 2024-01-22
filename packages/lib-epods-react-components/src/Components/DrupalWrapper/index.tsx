@@ -20,6 +20,7 @@ const DrupalHeader = () => {
     return (<header className={"align-items-center d-flex " + css({
         borderBottom: '4px solid var(--epods--color-text-button-secondary-active)',
         height: '79px',
+        minHeight: '79px',
         backgroundColor: '#F6F7F8'
     })}>
         <img src="https://designsystem.internal.epo.org/themes/custom/epo_intranet/logo.svg" className={"ml-s2 " + css({ height: '56px' })} />
@@ -69,19 +70,25 @@ const DrupalNavButton = ({ icon, label, isSelected = false, linkto }) => {
 const DrupalAside = ({ active }: any) => {
     const [css] = useStyletron();
 
-    return (<aside className={"bg h-100 " + css({
+    return (<aside className={"bg h-100 d-flex flex-column overflow-hidden " + css({
         width: '76px'
     })}>
         <div className={"c6 text-center text-inverted " + css({
             backgroundColor: 'var(--epods--color-text-button-secondary-active)',
             fontSize: '13px'
         })}>Neutral</div>
-        <DrupalNavButton icon="home" label="Home" linkto="https://designsystem.internal.epo.org" />
-        <DrupalNavButton icon="components_patterns" label="Components & patterns" isSelected={active == "components"} linkto="https://designsystem.internal.epo.org/neutral-components" />
-        <DrupalNavButton icon="foundations" label="Guidelines" isSelected={active == "guidelines"} linkto="https://designsystem.internal.epo.org/neutral-guidelines" />
-        <DrupalNavButton icon="accessibility" label="Ergonomics" isSelected={active == "accessibility"} linkto="https://designsystem.internal.epo.org/ergonomics" />
-        <DrupalNavButton icon="resources_support" label="Resources & support" isSelected={active == "resources"} linkto="https://designsystem.internal.epo.org/resources-and-support" />
-        <DrupalNavButton icon="info" label="About" isSelected={active == "about"} linkto="https://designsystem.internal.epo.org/about" />
+        <div className={"flex-grow-1 overflow-auto " + css({
+            "::-webkit-scrollbar": {
+                display: "none"
+            }
+        })}>
+            <DrupalNavButton icon="home" label="Home" linkto="https://designsystem.internal.epo.org" />
+            <DrupalNavButton icon="components_patterns" label="Components & patterns" isSelected={active == "components"} linkto="https://designsystem.internal.epo.org/neutral-components" />
+            <DrupalNavButton icon="foundations" label="Guidelines" isSelected={active == "guidelines"} linkto="https://designsystem.internal.epo.org/neutral-guidelines" />
+            <DrupalNavButton icon="accessibility" label="Ergonomics" isSelected={active == "accessibility"} linkto="https://designsystem.internal.epo.org/ergonomics" />
+            <DrupalNavButton icon="resources_support" label="Resources & support" isSelected={active == "resources"} linkto="https://designsystem.internal.epo.org/resources-and-support" />
+            <DrupalNavButton icon="info" label="About" isSelected={active == "about"} linkto="https://designsystem.internal.epo.org/about" />
+        </div>
     </aside>)
 }
 
@@ -90,15 +97,10 @@ export const DrupalWrapper = React.forwardRef((props: { active?: "components" | 
 
     return (
         <div id="drupal-wrapper" className="bg text-primary d-flex flex-column overflow-hidden vh-100">
-            <style>
-                {`body {
-					padding: 0 !important
-				}`}
-            </style>
             <DrupalHeader />
-            <div className="d-flex flex-grow-1">
+            <div className="d-flex flex-grow-1 overflow-hidden">
                 <DrupalAside active={props.active} />
-                <main className={"flex-grow-1 px-l py-m " + css({
+                <main className={"flex-grow-1 px-l py-m overflow-auto " + css({
                     backgroundColor: '#F6F7F8'
                 })}>
                     <Breadcrumbs items={[
