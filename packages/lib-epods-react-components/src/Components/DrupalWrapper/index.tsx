@@ -100,13 +100,9 @@ export const DrupalWrapper = React.forwardRef((props: { active?: "components" | 
             <DrupalHeader />
             <div className="d-flex flex-grow-1 overflow-hidden">
                 <DrupalAside active={props.active} />
-                <main className={"flex-grow-1 px-l py-m overflow-auto " + css({
+                <main className={"flex-grow-1 overflow-auto " + css({
                     backgroundColor: '#F6F7F8'
                 })}>
-                    <Breadcrumbs items={[
-                        { home: true, href: 'javascript:void(0)' },
-                        { label: 'Current wrapped page' }]} />
-                    <h2 className="display1 mt-s">Current wrapped page</h2>
                     {props.children}
                 </main>
             </div>
