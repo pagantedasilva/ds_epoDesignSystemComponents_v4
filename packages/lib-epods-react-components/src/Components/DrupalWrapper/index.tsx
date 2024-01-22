@@ -60,7 +60,7 @@ const DrupalNavButton = ({ icon, label, isSelected = false, linkto }) => {
             }}>
             <div>
                 <MIcon icon={icon} size='medium' />
-                <div className={css({ fontSize: '9px', lineHeight: '1.2em' })}>
+                <div className={css({ fontSize: '9px', lineHeight: '1.2em', letterSpacing: '0.1em' })}>
                     {label}
                 </div>
             </div>
