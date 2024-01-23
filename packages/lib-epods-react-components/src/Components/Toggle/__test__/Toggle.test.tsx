@@ -5,14 +5,10 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Toggle } from '../';
 
-const DefaultToggle = (props: any) => {
+const DefaultToggle = (props) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<Toggle
-			checked={isChecked}
-			onChange={(e: any) => setChecked(e.target.checked)}
-			data-testid={props['data-testid']}
-		>
+		<Toggle checked={isChecked} onChange={(e) => setChecked(e.target.checked)} data-testid={props['data-testid']}>
 			Toggle label
 		</Toggle>
 	);

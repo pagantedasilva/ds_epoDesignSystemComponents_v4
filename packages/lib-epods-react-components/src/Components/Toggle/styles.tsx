@@ -15,10 +15,10 @@ export const ToggleBaseStyles: StyleObject = {
 	alignItems: 'center',
 	display: 'inline-flex',
 	marginBottom: 0,
-	position: 'relative' as any,
+	position: 'relative',
 };
 
-export const ToggleTrackBaseStyles = (props: ISmartCustomProps) => {
+export const ToggleTrackBaseStyles = (props: ISmartCustomProps): StyleObject => {
 	const size = props?.toggleSize ? props.toggleSize : 'default';
 	return {
 		minHeight: `var(--epods--${size}-toggle-height)`,
@@ -30,34 +30,36 @@ export const ToggleTrackBaseStyles = (props: ISmartCustomProps) => {
 	};
 };
 
-export const ToggleCircleStyles = ({ $theme, $error, $checked, $isHovered }: any, size: Size = 'default') => {
-	return {
-		width: `var(--epods--${size}-toggle-circle-width)`,
-		height: `var(--epods--${size}-toggle-circle-height)`,
-		backgroundColor: $theme.toggle.toggleCircleBackground,
-		...borderWidth($error && !$checked ? '1px' : '0'),
-		...borderStyle('solid'),
-		...borderColor($isHovered ? $theme.toggle.toggleTrackErrorHoverBorder : $theme.toggle.toggleTrackErrorBorder),
-		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
-		boxShadow: 'none',
-	};
-};
+export const ToggleCircleStyles = (
+	{ $theme, $error, $checked, $isHovered },
+	size: keyof typeof Size = 'default',
+): StyleObject => ({
+	width: `var(--epods--${size}-toggle-circle-width)`,
+	height: `var(--epods--${size}-toggle-circle-height)`,
+	backgroundColor: $theme.toggle.toggleCircleBackground,
+	...borderWidth($error && !$checked ? '1px' : '0'),
+	...borderStyle('solid'),
+	...borderColor($isHovered ? $theme.toggle.toggleTrackErrorHoverBorder : $theme.toggle.toggleTrackErrorBorder),
+	...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
+	boxShadow: 'none',
+});
 
 // Toggle track default styles
-export const ToggleTrack: any = (
-	$theme: any,
-	$isHovered: any,
-	$error: any,
-	$checked: any,
-	$disabled: any,
+export const ToggleTrack = (
+	$theme,
+	$isHovered: boolean,
+	$error: boolean,
+	$checked: boolean,
+	$disabled: boolean,
 	$isFocused: boolean,
-) => {
+): StyleObject => {
 	// Default
-	let result: any = {
+	let result: StyleObject = {
 		backgroundColor: $theme.colors.toggleTrackFill,
 		...borderWidth('1px'),
 		...($isFocused ? focusRing : {}),
 	};
+
 	if ($isHovered) {
 		result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
 	}
@@ -122,7 +124,7 @@ export const ToggleTrack: any = (
 	return result;
 };
 
-export const ToggleTrackInnerLabelStyles = ({ $checked }: any, props: ISmartCustomProps): StyleObject => {
+export const ToggleTrackInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): StyleObject => {
 	const size = props?.toggleSize ? props.toggleSize : 'default';
 	return props.innerLabels
 		? {
@@ -154,7 +156,7 @@ export const ToggleTrackInnerLabelStyles = ({ $checked }: any, props: ISmartCust
 		  }
 		: {};
 };
-export const ToggleInnerLabelStyles = ({ $checked }: any, props: ISmartCustomProps): StyleObject => {
+export const ToggleInnerLabelStyles = ({ $checked }, props: ISmartCustomProps): StyleObject => {
 	const size = props?.toggleSize ? props.toggleSize : 'default';
 	return props.innerLabels
 		? {
@@ -169,7 +171,7 @@ export const ToggleInnerLabelStyles = ({ $checked }: any, props: ISmartCustomPro
 		  };
 };
 
-export const ToggleLabelStyles = ({ $theme }: any): StyleObject => ({
+export const ToggleLabelStyles = ({ $theme }): StyleObject => ({
 	...marginSize('0', '0', '0', '0'),
 	...paddingSize('0', '0', '0', '0'),
 	lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px

@@ -1,7 +1,13 @@
 import { CheckboxProps } from 'baseui/checkbox';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type Size = 'mini' | 'compact' | 'default' | 'large';
+export declare const Size: {
+	readonly mini: 'mini',
+	readonly compact: 'compact',
+	readonly default: 'default',
+	readonly large: 'large',
+}
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -13,7 +19,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the size of the component based on a list of presets
 	 */
-	toggleSize?: Size;
+	toggleSize?: keyof typeof Size;
 }
 
 // External libraries props shared between smart and dummy
@@ -22,7 +28,7 @@ type ISharedExternalProps = CheckboxProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>, 'enterKeyHint'>;
+	Omit<React.ComponentProps<'input'>, 'value'|'ref'|'enterKeyHint'>;
 
 /**
  * ---------------------------------
@@ -57,6 +63,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

@@ -11,7 +11,6 @@ import { IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { CheckboxOverrides } from 'baseui/checkbox';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { StyleObject } from 'styletron-standard';
 import meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps): CheckboxOverrides => {
@@ -30,51 +29,33 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 		Input: {
 			props: {
 				id: props.id,
+				['aria-checked']: props.checked,
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
 			},
 		},
 		Label: {
-			// TODO see if we can remove this
-			// props: {
-			// 	$as: 'span',
-			// },
 			style: (props) => {
 				return ToggleLabelStyles(props);
 			},
 		},
-		ToggleInner: {
-			// TODO see if we can remove this
-			// props: {
-			// 	$as: 'span',
-			// },
-		},
 		Toggle: {
-			style: ({ $theme, $error, $checked, $isHovered, $isFocused }: any) => {
-				const styles = ToggleCircleStyles(
-					{ $theme, $error, $checked, $isHovered, $isFocused },
-					props.toggleSize,
-				) as StyleObject;
+			style: ({ $theme, $error, $checked, $isHovered }) => {
+				const styles = ToggleCircleStyles({ $theme, $error, $checked, $isHovered }, props.toggleSize);
 				return {
 					...styles,
-					...ToggleInnerLabelStyles({ $theme, $error, $checked, $isFocused }, props),
+					...ToggleInnerLabelStyles({ $checked }, props),
 				};
 			},
-			// TODO see if we can remove this
-			// props: {
-			// 	$as: 'span',
-			// },
 		},
 		ToggleTrack: {
-			style: ({ $theme, $checked, $isHovered, $error, $disabled, $isFocused }: any) => {
+			style: ({ $theme, $checked, $isHovered, $error, $disabled, $isFocused }) => {
 				let toggleProps = {};
 				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled, $isFocused);
 				return {
 					...toggleProps,
 					...ToggleTrackBaseStyles(props),
-					...(props.innerLabels
-						? ToggleTrackInnerLabelStyles({ $theme, $checked, $isHovered, $error, $disabled }, props)
-						: {}),
+					...(props.innerLabels ? ToggleTrackInnerLabelStyles({ $checked }, props) : {}),
 				};
 			},
 			props: {

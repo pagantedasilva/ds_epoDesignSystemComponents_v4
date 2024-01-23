@@ -37,13 +37,13 @@ export default {
 };
 
 export const ToggleSize = () => {
-	const ExampleToggle = props => {
+	const ExampleToggle = (props) => {
 		const [isChecked, setChecked] = React.useState(false);
 		return (
 			<_Toggle
 				className={'justify-content-between w100 d-flex'}
 				checked={isChecked}
-				onChange={(e: any) => setChecked(e.target.checked)}
+				onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(e.target.checked)}
 				innerLabels={props.innerLabels}
 				overrides={{
 					Toggle: { props: { id: 'toggle-trigger' } },
