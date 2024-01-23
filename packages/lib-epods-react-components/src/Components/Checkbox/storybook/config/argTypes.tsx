@@ -147,11 +147,11 @@ export const argTypes = {
 			type: {
 				summary: 'string',
 			},
-			control: { type: 'text' },
 			defaultValue: {
 				summary: '',
 			},
 		},
+		control: { type: 'text' },
 		defaultValue: 'Optional text',
 	},
 	autoFocus: {
