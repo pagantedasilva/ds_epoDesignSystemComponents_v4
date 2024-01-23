@@ -9,7 +9,6 @@ import meta from '../../meta-data.json';
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, checkmarkType, children, size, ...rest } = props;
-	console.log('Props View', props);
 	return (
 		<div
 			className={props.className}

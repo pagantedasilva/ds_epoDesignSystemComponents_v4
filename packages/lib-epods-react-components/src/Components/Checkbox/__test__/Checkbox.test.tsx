@@ -22,7 +22,6 @@ describe('Checkbox component', () => {
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-	screen.debug();
 
 	test('has no a11y errors', async () => {
 		const { container } = render(<CheckboxWithThemeDefault />);
