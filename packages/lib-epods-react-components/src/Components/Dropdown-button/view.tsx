@@ -9,6 +9,40 @@ import { IDummyProps } from './types';
 
 import meta from '../../meta-data.json';
 
+const PopoverContent = (props: IDummyProps, setOpen, closeDropdownButton) => {
+	return props.nestedComponent ? (
+		props.nestedComponent
+	) : (
+		<List
+			hideFocusRing
+			size={props.size}
+			multiselect={props.multiselect}
+			items={props.items}
+			styleListContainer={props.styleListContainer}
+			isCustom={props.isCustomSizeList}
+			onItemSelect={(item) => {
+				item.event.stopPropagation();
+
+				if (!props.multiselect) {
+					setOpen(false);
+				}
+
+				if (props.onItemSelect) {
+					props.onItemSelect(item);
+				}
+			}}
+			overrides={mergeOverrides(
+				customOverrides({
+					props,
+					onClickOutside: closeDropdownButton,
+					onCloseList: closeDropdownButton,
+				}),
+				props.popoverListOverrides,
+			)}
+		/>
+	);
+};
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		items = [],
@@ -65,11 +99,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}));
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-		switch (e.key) {
-			case 'ArrowDown':
-				e.preventDefault();
-				setOpen(true);
-				break;
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			setOpen(true);
 		}
 		onKeyDown && onKeyDown(e);
 	};
@@ -90,7 +122,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [closeOnScroll]);
 
-	const spanRef = React.useRef(null);
+	const spanRef = React.useRef<HTMLSpanElement>(null);
 	const [isOpen, setOpen] = React.useState(false);
 	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
 
@@ -126,40 +158,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		};
 	}, [closeOnScroll, handleScroll]);
 
-	const PopoverContent = () => {
-		return props.nestedComponent ? (
-			nestedComponent
-		) : (
-			<List
-				hideFocusRing
-				size={props.size}
-				multiselect={multiselect}
-				items={items}
-				styleListContainer={styleListContainer}
-				isCustom={isCustomSizeList}
-				onItemSelect={(item) => {
-					item.event.stopPropagation();
-
-					if (!multiselect) {
-						setOpen(false);
-					}
-
-					if (onItemSelect) {
-						onItemSelect(item);
-					}
-				}}
-				overrides={mergeOverrides(
-					customOverrides({
-						props,
-						onClickOutside: closeDropdownButton,
-						onCloseList: closeDropdownButton,
-					}),
-					popoverListOverrides,
-				)}
-			/>
-		);
-	};
-
 	const chevronIconLookup = {
 		string: iconChevron,
 		boolean: iconChevron ? 'keyboard_arrow_down' : undefined,
@@ -180,7 +178,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<Popover
 				focusLock
 				placement={popoverPlacement}
-				mountNode={popoverMountNode || spanRef.current!}
+				mountNode={popoverMountNode || spanRef.current || undefined}
 				ignoreBoundary={ignoreBoundary}
 				showArrow={showArrow}
 				isOpen={isOpen}
@@ -199,7 +197,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 				}}
 				inverted
-				content={PopoverContent}
+				content={PopoverContent(props, setOpen, closeDropdownButton)}
 				overrides={
 					popoverOverrides ? mergeOverrides(customPopoverOverrides, popoverOverrides) : customPopoverOverrides
 				}

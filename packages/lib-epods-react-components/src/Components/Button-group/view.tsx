@@ -63,7 +63,7 @@ export const ToolbarButton = (props: any) => {
 				...item?.props,
 				'data-key': dataKey,
 				hideLabel: hideLabel,
-				onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
+				onKeyDownCapture: (e) => focusNextElement(e, dataKey),
 				...rest,
 				disabled: item?.props?.disabled,
 		  };
@@ -103,11 +103,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ButtonGroup
 			{...rest}
-			overrides={
-				overrides
-					? mergeOverrides(customOverrides(props) as any, overrides as any)
-					: (customOverrides(props) as any)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 		>
 			{
 				React.Children.map(children, (item, index) => {

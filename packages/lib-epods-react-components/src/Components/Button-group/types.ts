@@ -1,6 +1,5 @@
 import { ButtonGroupProps } from 'baseui/button-group';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-import { ReactNode } from 'react';
 
 export declare const THEME: {
 	readonly primary: 'primary';

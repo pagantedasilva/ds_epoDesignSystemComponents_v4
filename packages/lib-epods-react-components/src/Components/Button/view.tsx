@@ -35,8 +35,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
 			overrides={
 				overrides
-					? mergeOverrides(customOverrides(props, newProps, !!props.children, ariaChecked), overrides)
-					: customOverrides(props, newProps, !!props.children, ariaChecked)
+					? mergeOverrides(
+							customOverrides(props, newProps, !!(props.children || props.text), ariaChecked),
+							overrides,
+					  )
+					: customOverrides(props, newProps, !!(props.children || props.text), ariaChecked)
 			}
 			ref={ref}
 		>
@@ -49,10 +52,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						textOverflow: 'ellipsis',
 					})}
 				>
-					{props.children}
+					{props.children || props.text}
 				</div>
 			) : (
-				<>{props.children}</>
+				<>{props.children || props.text}</>
 			)}
 		</Button>
 	);

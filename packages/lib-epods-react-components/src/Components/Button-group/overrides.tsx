@@ -15,7 +15,6 @@ export const overrides = (props: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				className: `${props.className}`,
-				//role: props.mode, // a11y-todo: role='radiogroup' or 'group'
 				role: props.mode == 'radio' ? 'radio' : 'group',
 				'data-epo': `epo-buttonGroup-${meta.version}`,
 				part: `epo-buttonGroup-${meta.version}`,
