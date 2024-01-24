@@ -30,10 +30,7 @@ export const ToggleTrackBaseStyles = (props: ISmartCustomProps): StyleObject => 
 	};
 };
 
-export const ToggleCircleStyles = (
-	{ $theme, $error, $checked, $isHovered },
-	size: keyof typeof Size = 'default',
-): StyleObject => ({
+export const ToggleCircleStyles = ({ $theme, $error, $checked, $isHovered }, size: keyof typeof Size = 'default') => ({
 	width: `var(--epods--${size}-toggle-circle-width)`,
 	height: `var(--epods--${size}-toggle-circle-height)`,
 	backgroundColor: $theme.toggle.toggleCircleBackground,
@@ -52,9 +49,9 @@ export const ToggleTrack = (
 	$checked: boolean,
 	$disabled: boolean,
 	$isFocused: boolean,
-): StyleObject => {
+) => {
 	// Default
-	let result: StyleObject = {
+	let result: {} = {
 		backgroundColor: $theme.colors.toggleTrackFill,
 		...borderWidth('1px'),
 		...($isFocused ? focusRing : {}),

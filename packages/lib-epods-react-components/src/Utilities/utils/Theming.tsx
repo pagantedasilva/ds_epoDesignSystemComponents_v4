@@ -124,7 +124,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 	);
 };
 
-export const borderWidth = (value: string): StyleObject => {
+export const borderWidth = (value: string) => {
 	return {
 		borderTopWidth: value,
 		borderBottomWidth: value,
@@ -133,7 +133,7 @@ export const borderWidth = (value: string): StyleObject => {
 	};
 };
 
-export const borderColor = (value: string): StyleObject => {
+export const borderColor = (value: string) => {
 	return {
 		borderTopColor: value,
 		borderBottomColor: value,
@@ -142,16 +142,16 @@ export const borderColor = (value: string): StyleObject => {
 	};
 };
 
-export const borderStyle = (value: string): StyleObject => {
+export const borderStyle = (value: string) => {
 	return {
 		borderTopStyle: value,
 		borderBottomStyle: value,
 		borderRightStyle: value,
 		borderLeftStyle: value,
-	} as StyleObject;
+	};
 };
 
-export const borderRadius = (value: string): StyleObject => {
+export const borderRadius = (value: string) => {
 	return {
 		borderTopLeftRadius: value,
 		borderTopRightRadius: value,
@@ -160,7 +160,7 @@ export const borderRadius = (value: string): StyleObject => {
 	};
 };
 
-export const marginSize = (top: string, right: string, bottom: string, left: string): StyleObject => {
+export const marginSize = (top: string, right: string, bottom: string, left: string) => {
 	return {
 		marginTop: top,
 		marginBottom: bottom,
@@ -169,7 +169,7 @@ export const marginSize = (top: string, right: string, bottom: string, left: str
 	};
 };
 
-export const paddingSize = (top: string, right: string, bottom: string, left: string): StyleObject => {
+export const paddingSize = (top: string, right: string, bottom: string, left: string) => {
 	return {
 		paddingTop: top,
 		paddingBottom: bottom,

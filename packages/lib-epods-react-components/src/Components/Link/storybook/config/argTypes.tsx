@@ -23,7 +23,7 @@ export const argTypes = {
 		table: { category: 'Theme and layout' },
 		description: 'Sizes of the link',
 		type: { summary: 'string' },
-		control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
+		control: { type: 'select', options: ['mini', 'compact', 'default'] },
 		defaultValue: 'default',
 	},
 	as: {
