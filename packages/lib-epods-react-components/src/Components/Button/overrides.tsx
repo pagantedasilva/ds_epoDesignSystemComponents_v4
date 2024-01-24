@@ -20,9 +20,9 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
 	} = props;
 
 	const _iconMargin = props.size
-		? `--epods--button-${props.size}-icon-margin`
+		? `var(--epods--button-${props.size}-icon-margin)`
 		: 'var(--epods--button-default-icon-margin)';
-
+		
 	return {
 		BaseButton: {
 			style: ({ $isSelected }: any) => {
