@@ -62,7 +62,7 @@ export const buttonSizes = (props: ButtonProps, initProps: ButtonProps, children
 };
 
 export const shapes = (props: ButtonProps) => {
-	const _shape: keyof typeof SHAPE = props.buttonGroupShape || props.shape || 'default';
+	const _shape: keyof typeof SHAPE = props.buttonGroupShape || props.buttongroupShape || props.shape || 'default';
 	const shapeMap = {
 		default: { ...borderRadius('var(--epods--border-radius)') },
 		pill: { ...borderRadius('18px') },
@@ -231,10 +231,12 @@ const buttonThemeTertiary = (props: ButtonProps, isSelected: boolean) => {
 			fill: 'var(--epods--color-text-button-tertiary-disabled)',
 			cursor: 'default',
 		},
-		':focus': props.focusInset ? focusRingInset : {
-			...focusRingNoGap,
-			...borderColor('transparent !important'),
-		},
+		':focus': props.focusInset
+			? focusRingInset
+			: {
+					...focusRingNoGap,
+					...borderColor('transparent !important'),
+			  },
 		':visited': {
 			color:
 				props.isSelected || isSelected

@@ -13,7 +13,7 @@ See the [Prop updates](#prop-updates) section for more details on prop changes.
 
 |Name|Comment|
 |----|-------|
-| text | Property removed, use `children` instead |
+| text | Property deprecated, use `children` instead |
 | parentTheme | Property removed, unused |
 | groupPosition | Property removed, unused |
 | key | Property removed, unused |

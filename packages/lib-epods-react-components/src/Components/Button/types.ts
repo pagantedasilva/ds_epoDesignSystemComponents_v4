@@ -1,4 +1,5 @@
 import { ButtonProps } from 'baseui/button';
+import { ReactNode } from 'react';
 
 export declare const THEME: {
 	readonly primary: 'primary';
@@ -26,26 +27,6 @@ export declare const MODE: {
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	////////////////////////////////////////////
-	// /**
-	//  * MIGRATION: Removed props from v3
-	//  */
-	// 	/**
-	// 	 * Text within the button
-	// 	 */
-	// text?: any;
-	// parentTheme?: any;
-	// groupPosition?: any;
-	// 	/**
-	//  * Sets the key property
-	//  */
-	// key: any
-	// 	/**
-	//  * TODO
-	//  */
-	// 	ref?: React.MutableRefObject<HTMLButtonElement>;
-	////////////////////////////////////////////
-
 	/**
 	 * Defines the variant of the component
 	 */
@@ -75,6 +56,11 @@ export interface ISharedOwnProps {
 	 */
 	buttonGroupShape?: keyof typeof SHAPE;
 	/**
+	 * @deprecated (Will be removed in upcoming versions, use buttonGroupShape prop instead)
+	 * Internal property for managing the shapes of the elements within a ButtonGroup
+	 */
+	buttongroupShape?: keyof typeof SHAPE;
+	/**
 	 * Enables the button label to contain ellipsis if necessary when set to `true`
 	 */
 	ellipsis?: boolean;
@@ -83,6 +69,11 @@ export interface ISharedOwnProps {
 	 */
 	hideLabel?: boolean;
 	focusInset?: boolean;
+	/**
+	 * @deprecated (Will be removed in upcoming versions, use children prop instead)
+	 * Text within the button
+	 */
+	text?: ReactNode;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy
