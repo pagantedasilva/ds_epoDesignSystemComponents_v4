@@ -3,7 +3,7 @@ import meta from '../../meta-data.json';
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from './styles';
 import { IDummyProps } from './types';
 
-export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
+export const overrides = (props: IDummyProps, newProps: any, childrenText: any, ariaChecked: any) => {
 	const {
 		iconBefore,
 		iconAfter,
@@ -11,8 +11,7 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		isSelected,
 		startEnhancer,
 		endEnhancer,
-		groupPosition,
-		parentTheme,
+		buttonGroupShape,
 		buttongroupShape,
 		ellipsis,
 		focusInset,

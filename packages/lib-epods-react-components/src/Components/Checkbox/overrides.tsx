@@ -1,5 +1,4 @@
 import React from 'react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
@@ -13,26 +12,14 @@ import {
 } from './styles';
 import meta from '../../meta-data.json';
 
-export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
+export const overrides = (props) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const {
-		checkmarkIcon,
-		checkmarkIconActive,
-		autoFocus,
-		inputRef,
-		labelPlacement,
-		isFocused,
-		isIndeterminate,
-		children,
-		error,
-		positive,
-		size,
-		...rest
-	} = HTMLAttrs.rest;
+	const icon = props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined;
+
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return CheckboxRoot($theme, props);
+			style: () => {
+				return CheckboxRoot(props);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -43,8 +30,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			},
 		},
 		Label: {
-			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, props);
+			style: ({ $disabled }) => {
+				return CheckboxLabel($disabled, props);
 			},
 		},
 		Checkmark: {
@@ -65,36 +52,23 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 						);
 				  }
 				: undefined,
-			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
-				return CheckboxCheckmark(
-					$theme,
-					$isFocused,
-					$isHovered,
-					$isActive,
-					$disabled,
-					$checked,
-					$isIndeterminate,
-					props,
-				);
+			style: ({ $isFocused, $isHovered, $disabled, $checked, $isIndeterminate }) => {
+				return CheckboxCheckmark($isFocused, $isHovered, $disabled, $checked, $isIndeterminate, props);
 			},
 			props: {
 				children: (
-					<MIcon
-						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						color="var(--epods--color-text-inverted)"
-						size="small"
-						style={CheckboxIcon(theme)}
-					/>
+					<MIcon icon={icon} color="var(--epods--color-text-inverted)" size="small" style={CheckboxIcon()} />
 				),
 			},
 		},
 		Input: {
-			style: ({ $theme, $disabled }: any) => {
-				return CheckboxInput($theme, $disabled);
+			style: ({ $disabled }) => {
+				return CheckboxInput($disabled);
 			},
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
+				['aria-checked']: props.checked,
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 			},

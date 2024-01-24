@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { Checkbox, CheckboxProps } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
 export default {
 	title: 'Drupal/Forms/Checkbox',
@@ -19,7 +16,7 @@ export default {
 			control: {
 				type: 'select',
 				options: ['mini', 'compact', 'default', 'large'],
-				defaultValue: 'default'
+				defaultValue: 'default',
 			},
 		},
 		checkmarkIcon: { table: { disable: true } },
@@ -67,7 +64,12 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: CheckboxProps) => {
+export const PlaygroundLite = ({
+	children = 'Checkbox label',
+	description = 'Optional text',
+	size,
+	...args
+}: CheckboxProps) => {
 	const [value, setValue] = useState(false);
 	return (
 		<div
@@ -83,7 +85,7 @@ export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Opt
 				description={description}
 				checked={value}
 				size={size}
-				onChange={(e: any) => {
+				onChange={(e) => {
 					setValue(e.target.checked);
 					args.onChange && args.onChange(e);
 				}}
