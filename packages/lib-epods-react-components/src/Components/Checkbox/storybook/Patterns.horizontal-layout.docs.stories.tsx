@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
-import { FormControl, FormControlFieldset } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { FormControlFieldset } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
 import { Checkbox } from '..';
 
 export default {
@@ -147,8 +145,8 @@ export default {
 							</FormControlFieldset>
 						</>
 					);
-				};`
-			}
+				};`,
+			},
 		},
 	},
 };
@@ -166,7 +164,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueFirst}
-							onChange={(e: any) => setValueFirst(e.target.checked)}
+							onChange={(e) => setValueFirst(e.target.checked)}
 						>
 							{'Long checkbox item label'}
 						</Checkbox>
@@ -176,7 +174,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueSecond}
-							onChange={(e: any) => setValueSecond(e.target.checked)}
+							onChange={(e) => setValueSecond(e.target.checked)}
 						>
 							{'Checkbox label'}
 						</Checkbox>
@@ -187,7 +185,7 @@ export const HorizontalLayout = () => {
 							description={'Checkbox label'}
 							isIndeterminate
 							checked={valueThird}
-							onChange={(e: any) => setValueThird(e.target.checked)}
+							onChange={(e) => setValueThird(e.target.checked)}
 						>
 							{'Short label'}
 						</Checkbox>
@@ -202,7 +200,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueFirst}
-							onChange={(e: any) => setValueFirst(e.target.checked)}
+							onChange={(e) => setValueFirst(e.target.checked)}
 						>
 							{'Long checkbox item label'}
 						</Checkbox>
@@ -212,7 +210,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueSecond}
-							onChange={(e: any) => setValueSecond(e.target.checked)}
+							onChange={(e) => setValueSecond(e.target.checked)}
 							error
 						>
 							{'Checkbox label'}
@@ -225,14 +223,19 @@ export const HorizontalLayout = () => {
 							isIndeterminate
 							error
 							checked={valueThird}
-							onChange={(e: any) => setValueThird(e.target.checked)}
+							onChange={(e) => setValueThird(e.target.checked)}
 						>
 							{'Short label'}
 						</Checkbox>
 					</div>
 				</div>
 			</FormControlFieldset>
-			<FormControlFieldset className="mb-m w-fitcontent mw-100" caption="Caption group" label="Disabled:" disabled>
+			<FormControlFieldset
+				className="mb-m w-fitcontent mw-100"
+				caption="Caption group"
+				label="Disabled:"
+				disabled
+			>
 				<div className="d-flex flex-wrap w-100">
 					<div className="mr-m">
 						<Checkbox
@@ -240,7 +243,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueFirst}
-							onChange={(e: any) => setValueFirst(e.target.checked)}
+							onChange={(e) => setValueFirst(e.target.checked)}
 						>
 							{'Long checkbox item label'}
 						</Checkbox>
@@ -250,7 +253,7 @@ export const HorizontalLayout = () => {
 							aria-label="Checkbox label"
 							description={'Optional text'}
 							checked={valueSecond}
-							onChange={(e: any) => setValueSecond(e.target.checked)}
+							onChange={(e) => setValueSecond(e.target.checked)}
 							disabled
 						>
 							{'Checkbox label'}
@@ -263,7 +266,7 @@ export const HorizontalLayout = () => {
 							isIndeterminate
 							disabled
 							checked={valueThird}
-							onChange={(e: any) => setValueThird(e.target.checked)}
+							onChange={(e) => setValueThird(e.target.checked)}
 						>
 							{'Short label'}
 						</Checkbox>

@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { FormControl, FormControlFieldset } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 import { Checkbox } from '..';
 import { StatefulPanel } from '../../Panel';
 
@@ -20,8 +18,8 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: ``
-			}
+				code: ``,
+			},
 		},
 	},
 };
@@ -30,16 +28,10 @@ export const NestedGroupsWithPanels = () => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 
-	const allChecked = () => checkA && checkB;
-	const isIndeterminate = () => checkA || checkB;
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
-	const placement = () => {
-		return { paddingLeft: 'var(--epods--space-inset-l)' };
-	};
 	return (
 		<div style={{ width: '400px' }}>
-
 			<StatefulPanel
 				hideSeparator
 				hideShadow
@@ -47,7 +39,15 @@ export const NestedGroupsWithPanels = () => {
 				size="mini"
 				initialState={{ expanded: true }}
 				title={
-					<div className="w-100" onClick={(e) => { e.stopPropagation(); }} onKeyDown={(e) => { e.stopPropagation(); }}>
+					<div
+						className="w-100"
+						onClick={(e) => {
+							e.stopPropagation();
+						}}
+						onKeyDown={(e) => {
+							e.stopPropagation();
+						}}
+					>
 						<Checkbox
 							className={css({ width: 'calc(100% - 20px)' })}
 							aria-label="Checkbox label"
@@ -61,14 +61,15 @@ export const NestedGroupsWithPanels = () => {
 						>
 							Indeterminate checkbox if not all subcheckboxes are checked
 						</Checkbox>
-					</div>}
+					</div>
+				}
 			>
-				<div className='pl-s ml-l'>
+				<div className="pl-s ml-l">
 					<Checkbox
 						className="mb-xs"
 						aria-label="Checkbox label"
 						checked={checkA}
-						onChange={(e: any) => {
+						onChange={(e) => {
 							const target = e.target as HTMLInputElement;
 							setCheckA(target.checked);
 						}}
@@ -78,7 +79,7 @@ export const NestedGroupsWithPanels = () => {
 					<Checkbox
 						aria-label="Checkbox label"
 						checked={checkB}
-						onChange={(e: any) => {
+						onChange={(e) => {
 							const target = e.target as HTMLInputElement;
 							setCheckB(target.checked);
 						}}
@@ -86,8 +87,7 @@ export const NestedGroupsWithPanels = () => {
 						Second subcheckbox
 					</Checkbox>
 				</div>
-				<div className='ml-l'>
-
+				<div className="ml-l">
 					<StatefulPanel
 						hideSeparator
 						hideShadow
@@ -95,11 +95,19 @@ export const NestedGroupsWithPanels = () => {
 						size="mini"
 						initialState={{ expanded: true }}
 						title={
-							<div className="w-100" onClick={(e) => { e.stopPropagation(); }} onKeyDown={(e) => { e.stopPropagation(); }}>
+							<div
+								className="w-100"
+								onClick={(e) => {
+									e.stopPropagation();
+								}}
+								onKeyDown={(e) => {
+									e.stopPropagation();
+								}}
+							>
 								<Checkbox
 									className={css({ width: 'calc(100% - 20px)' })}
 									aria-label="Checkbox label"
-									onChange={(e: any) => {
+									onChange={(e) => {
 										const target = e.target as HTMLInputElement;
 										setCheckA(target.checked);
 										setCheckB(target.checked);
@@ -108,15 +116,16 @@ export const NestedGroupsWithPanels = () => {
 									checked={checkA && checkB}
 								>
 									Indeterminate checkbox if not all subcheckboxes are checked
-								</Checkbox></div>
+								</Checkbox>
+							</div>
 						}
 					>
-						<div className='pl-s ml-l'>
+						<div className="pl-s ml-l">
 							<Checkbox
 								className="mb-xs"
 								aria-label="Checkbox label"
 								checked={checkA}
-								onChange={(e: any) => {
+								onChange={(e) => {
 									const target = e.target as HTMLInputElement;
 									setCheckA(target.checked);
 								}}
@@ -126,7 +135,7 @@ export const NestedGroupsWithPanels = () => {
 							<Checkbox
 								aria-label="Checkbox label"
 								checked={checkB}
-								onChange={(e: any) => {
+								onChange={(e) => {
 									const target = e.target as HTMLInputElement;
 									setCheckB(target.checked);
 								}}

@@ -1,28 +1,29 @@
 import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Checkbox, CheckboxProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Forms/Checkbox',
 	component: Checkbox,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
-export const Playground = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: CheckboxProps) => {
+export const Playground = ({
+	children = 'Checkbox label',
+	description = 'Optional text',
+	size,
+	...args
+}: CheckboxProps) => {
 	const [value, setValue] = useState(false);
 	return (
 		<div
@@ -38,7 +39,7 @@ export const Playground = ({ children = 'Checkbox label', description = 'Optiona
 				description={description}
 				checked={value}
 				size={size}
-				onChange={(e: any) => {
+				onChange={(e) => {
 					setValue(e.target.checked);
 					args.onChange && args.onChange(e);
 				}}
