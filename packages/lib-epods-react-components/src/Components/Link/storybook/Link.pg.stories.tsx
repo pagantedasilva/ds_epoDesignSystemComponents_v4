@@ -15,7 +15,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
+			defaultValue: 'default',
 		},
 		as: { table: { disable: true } },
 		// -----------------------------------
@@ -36,9 +36,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
@@ -50,8 +48,8 @@ export default {
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
 	return (
 		<p className="p-m my-0 ">
-			Go to
-			<Link href={""} {...args}>
+			Go to{' '}
+			<Link href={''} {...args}>
 				Patent Workbench (PWB)
 			</Link>
 		</p>

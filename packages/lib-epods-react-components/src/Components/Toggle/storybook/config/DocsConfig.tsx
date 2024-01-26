@@ -24,7 +24,7 @@ export const infoDescription = {
 export const examplesJson = [
 	{
 		group: 'Theme and layout',
-		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
 		examples: [
 			{
 				title: 'Inner labels',
@@ -50,7 +50,7 @@ export const examplesJson = [
 	},
 	{
 		group: 'Patterns',
-		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
 		examples: [
 			{
 				title: 'Justify labels',
