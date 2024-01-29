@@ -20,7 +20,7 @@ export const overrides = (props: any) => {
 			style: ({ $disabled }: any) => {
 				return {
 					...LabelBase($disabled, props.size),
-					marginBottom: '5px',
+					marginBottom: '-3px',
 				};
 			},
 			props: {

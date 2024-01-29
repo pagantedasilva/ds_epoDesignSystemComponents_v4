@@ -20,4 +20,9 @@
 	--epods--fcontrol-default-caption-line-height-size: var(--epods--line-height-h6);
 	--epods--fcontrol-compact-caption-line-height-size: var(--epods--line-height-c6);
 	--epods--fcontrol-mini-caption-line-height-size: var(--epods--line-height-c6);
+
+	// Overwrites width: 100% on a wrapper <span> for the label when label is modified with overrides
+	> span {
+		width: auto;
+	}
 }
