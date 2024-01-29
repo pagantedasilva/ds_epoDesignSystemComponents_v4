@@ -20,14 +20,11 @@ export const LabelRequiredDot = styled('span', () => {
 
 export const LabelBase = ($disabled: boolean, size: string) => {
 	const _size = size || 'default';
-	console.log(size);
 	const fontDef = {
 		fontSize: `var(--epods--fcontrol-${_size}-label-font-size)`,
 		lineHeight: `var(--epods--fcontrol-${_size}-label-line-height-size)`,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 	};
-	console.log(fontDef);
-
 	return {
 		...fontDef,
 		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
