@@ -2,7 +2,7 @@
 import React from 'react';
 import { Toggle as _Toggle } from '..';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { IPropTypes, Toggle } from './ToggleDoc';
+import { Toggle } from './ToggleDoc';
 
 export default {
 	title: 'Forms/Toggle/Theme and layout/Inner Labels',
@@ -36,12 +36,12 @@ export default {
 	},
 };
 
-export const InnerLabels = (onChange, checked, args: IPropTypes) => {
+export const InnerLabels = () => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
 		<_Toggle
 			checked={isChecked}
-			onChange={(e: any) => setChecked(e.target.checked)}
+			onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(e.target.checked)}
 			innerLabels={['On', 'Off']}
 			overrides={{
 				Toggle: { props: { id: 'toggle-trigger' } },

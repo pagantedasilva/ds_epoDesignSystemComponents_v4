@@ -4,8 +4,6 @@ import { Button } from '../../../Button';
 import { Checkbox } from '../../../Checkbox';
 import { Toggle } from '../../../Toggle';
 import { Link } from '../../../Link';
-import { FileDownload } from '../../../../Icons/FileDownload';
-import { Send } from '../../../../Icons/Send';
 
 export const ButtonGroupOverrides = () => {
 	const [showCode, setShowCode] = React.useState(true);
@@ -17,7 +15,7 @@ export const ButtonGroupOverrides = () => {
 			if (!selected.includes(index)) {
 				setSelected([...selected, index]);
 			} else {
-				setSelected(selected.filter((value: any) => value !== index));
+				setSelected(selected.filter((value) => value !== index));
 			}
 		}
 	};

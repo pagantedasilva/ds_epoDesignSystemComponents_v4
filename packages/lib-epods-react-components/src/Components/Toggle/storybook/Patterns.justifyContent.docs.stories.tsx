@@ -1,11 +1,7 @@
 import React from 'react';
-import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Button } from '../../Button';
-import { Textarea } from '../../Textarea';
 import { Toggle as _Toggle } from '..';
-import { Toggle, IPropTypes } from './ToggleDoc';
-import { FormControl } from '../../Form-control';
+import { Toggle } from './ToggleDoc';
 
 export default {
 	title: 'Forms/Toggle/Pattern/Justify Labels',
@@ -39,15 +35,14 @@ export default {
 	},
 };
 
-
-export const JustifyLabels = (onChange, checked, args: IPropTypes) => {
+export const JustifyLabels = () => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
 		<div className="p-m w-fitcontent">
 			<_Toggle
 				checked={isChecked}
-				className={"justify-content-between w100 d-flex"}
-				onChange={(e: any) => setChecked(e.target.checked)}
+				className={'justify-content-between w100 d-flex'}
+				onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(e.target.checked)}
 				overrides={{
 					Toggle: { props: { id: 'toggle-trigger' } },
 				}}
@@ -56,8 +51,8 @@ export const JustifyLabels = (onChange, checked, args: IPropTypes) => {
 			</_Toggle>
 			<_Toggle
 				checked={isChecked}
-				className={"justify-content-between w100 d-flex"}
-				onChange={(e: any) => setChecked(e.target.checked)}
+				className={'justify-content-between w100 d-flex'}
+				onChange={(e: React.ChangeEvent<HTMLInputElement>) => setChecked(e.target.checked)}
 				overrides={{
 					Toggle: { props: { id: 'toggle-trigger-2' } },
 				}}
@@ -67,4 +62,3 @@ export const JustifyLabels = (onChange, checked, args: IPropTypes) => {
 		</div>
 	);
 };
-

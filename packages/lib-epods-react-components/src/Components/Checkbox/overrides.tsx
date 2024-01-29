@@ -14,7 +14,19 @@ import meta from '../../meta-data.json';
 
 export const overrides = (props) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const icon = props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined;
+
+	let icon;
+	switch (true) {
+		case props.checked:
+			icon = 'check';
+			break;
+		case props.isIndeterminate:
+			icon = 'remove';
+			break;
+		default:
+			icon = undefined;
+			break;
+	}
 
 	return {
 		Root: {
@@ -38,8 +50,6 @@ export const overrides = (props) => {
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
 						return (
-							//TODO: find a way of using:
-							// - theme.checkbox.tickIconFont
 							<CheckboxCustomIcon
 								isfocused={$isFocused.toString()}
 								disabled={$disabled}
