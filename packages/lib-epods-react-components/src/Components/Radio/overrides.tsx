@@ -2,12 +2,12 @@ import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/Sh
 import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
 import meta from '../../meta-data.json';
 
-export const overrides = (props: any, dataProps: any, dataAria: any) => {
+export const overrides = (props, dataProps, dataAria) => {
 	const { ...rest } = props;
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return RadioRoot($theme);
+			style: () => {
+				return RadioRoot();
 			},
 			props: {
 				'data-epo': `epo-radio-${meta.version}`,
@@ -18,13 +18,13 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 		},
 		Label: {
-			style: ({ $theme, $disabled }: any) => {
-				return RadioLabel($theme, $disabled, props);
+			style: ({ $disabled }) => {
+				return RadioLabel($disabled, props);
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
-				return RadioInput($theme, props);
+			style: () => {
+				return RadioInput(props);
 			},
 			props: {
 				id: props.id,
@@ -34,7 +34,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 		},
 		Description: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...RadioDescription(props),
 				};
@@ -45,23 +45,14 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 		},
 		RadioMarkOuter: {
-			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
-				return RadioCheckmark(
-					$theme,
-					$isFocused,
-					$isHovered,
-					$isActive,
-					$disabled,
-					$checked,
-					$isIndeterminate,
-					rest,
-				);
+			style: ({ $isFocused, $isHovered, $disabled, $checked }) => {
+				return RadioCheckmark($isFocused, $isHovered, $disabled, $checked, rest);
 			},
 		},
 		RadioMarkInner: {
-			style: ({ $theme, $disabled, $checked }: any) => {
+			style: ({ $disabled, $checked }) => {
 				return {
-					...RadioCheckmarkInner($theme, $disabled, $checked),
+					...RadioCheckmarkInner($disabled, $checked),
 				};
 			},
 		},

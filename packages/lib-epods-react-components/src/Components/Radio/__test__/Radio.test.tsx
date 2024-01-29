@@ -26,13 +26,12 @@ describe('Radio component', () => {
 	test('Radio component is rendered with correct attributes and content', () => {
 		const { getByTestId, getByText } = render(<RadioWithThemeDefault />);
 		const radioComponent = getByTestId('epo-radio');
-	  
+
 		const radioInput = radioComponent.querySelector('input[type="radio"]') as HTMLInputElement;
-	  
+
 		expect(radioInput).toBeInTheDocument();
 		expect(radioInput.value).toBe('1');
-	  
+
 		expect(getByText('Some description for the radio button')).toBeInTheDocument();
-	
-	  });
+	});
 });

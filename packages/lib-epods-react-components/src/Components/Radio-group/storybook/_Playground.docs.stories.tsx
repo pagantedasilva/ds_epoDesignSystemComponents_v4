@@ -19,7 +19,7 @@ export default {
 
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('1');
-	const radioHandler = (e: any) => {
+	const radioHandler = (e) => {
 		setValue(e.target.value);
 	};
 	return (
@@ -28,22 +28,6 @@ export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 				<RadioGroup
 					{...args}
 					name="option"
-					/* items={[
-						{
-							label: 'label 001',
-							value: '1',
-							description: 'A description.',
-						},
-						{
-							label: 'label 002',
-							value: '2',
-							description: 'A medium description.',
-						},
-						{
-							label: 'label 003',
-							value: '3',
-						},
-					]} */
 					value={args.value || value}
 					size={size}
 					onChange={radioHandler}
