@@ -121,6 +121,7 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
+							overflow: 'hidden',
 							display: 'inline-block',
 							listStyleType: 'none',
 							listStylePosition: 'outside',
