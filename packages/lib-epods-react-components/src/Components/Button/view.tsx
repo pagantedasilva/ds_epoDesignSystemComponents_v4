@@ -52,10 +52,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						textOverflow: 'ellipsis',
 					})}
 				>
-					{props.children || props.text}
+					{!props.hideLabel && props.children} {!props.hideLabel && props.text}
 				</div>
 			) : (
-				<>{props.children || props.text}</>
+				<>
+					{!props.hideLabel && props.children} {!props.hideLabel && props.text}
+				</>
 			)}
 		</Button>
 	);

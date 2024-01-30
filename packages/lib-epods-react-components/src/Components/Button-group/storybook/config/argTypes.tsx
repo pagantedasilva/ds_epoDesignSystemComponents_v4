@@ -153,6 +153,7 @@ export const argTypes = {
 		description: 'Defines the space between buttons',
 		table: {
 			category: 'Inherit properties',
+			disable: false,
 			type: {
 				summary: 'string',
 			},
@@ -161,8 +162,22 @@ export const argTypes = {
 			},
 		},
 		control: {
-			type: 'string',
+			type: 'text',
 		},
+	},
+	hideLabel: {
+		description: 'Hides label of the button',
+		table: {
+			category: 'Inherit properties',
+			disable: false,
+			type: {
+				summary: 'boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		control: { type: 'boolean' },
 	},
 	onClick: {
 		description: 'Calls a onClick event',
