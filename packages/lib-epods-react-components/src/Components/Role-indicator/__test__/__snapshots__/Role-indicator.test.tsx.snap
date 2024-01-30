@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Role-Indicator component is rendered with outline as default 1`] = `
+<div
+  class="undefined epo_ae epo_af epo_ag epo_ah"
+  data-testid="epo-roleindicator"
+>
+  <div>
+    <div
+      class=" epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+      data-testid="epo-role-code"
+    >
+      JD
+    </div>
+  </div>
+  <div
+    class="epo_b8 epo_b9 epo_ba epo_af"
+  >
+    <p
+      class=" epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+      data-testid="epo-role-name"
+    >
+      Jane Doe
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Role-Indicator component is rendered with outline as false 1`] = `
+<div
+  class="undefined epo_ae epo_af epo_ag epo_ah"
+  data-testid="epo-roleindicator"
+>
+  <div>
+    <div
+      class=" epo_b8 epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b9 epo_b4 epo_b5 epo_b6 epo_b7"
+      data-testid="epo-role-code"
+    />
+  </div>
+  <div
+    class="epo_ba epo_bb epo_bc epo_af"
+  >
+    <p
+      class=" epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt"
+      data-testid="epo-role-name"
+    >
+      Jane Doe
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Role-Indicator component is rendered with outline as prop 1`] = `
+<div
+  class="undefined epo_ae epo_af epo_ag epo_ah"
+  data-testid="epo-roleindicator"
+>
+  <div>
+    <div
+      class=" epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+      data-testid="epo-role-code"
+    >
+      JD
+    </div>
+  </div>
+</div>
+`;

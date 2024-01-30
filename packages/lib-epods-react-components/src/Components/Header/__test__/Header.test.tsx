@@ -45,7 +45,7 @@ describe('Header component', () => {
 	xtest('should test styletron', () => {
 		const TestComponent = withStyletronProvider(
 			withThemeProvider(() => <DPComponentDefault />),
-			);	
+			);
 		const { container } = render(<TestComponent />);
 	});
 });
