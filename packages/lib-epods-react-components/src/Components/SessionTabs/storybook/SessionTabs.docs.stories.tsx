@@ -63,7 +63,7 @@ export default {
 				options: ['mini', 'compact', 'default'],
 			},
 		},
-		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
+		phantomTabs: { description: 'Allows to select between the default solid tabs or phantom styled tabs' },
 		contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
 		truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
 		showOptions: {
