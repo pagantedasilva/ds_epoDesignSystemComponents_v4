@@ -1,17 +1,15 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React from 'react';
-
-import { Button, TButton } from '../../Button';
-
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ButtonGroup, ButtonGroupProps } from '..';
-import { argTypes } from './config/argTypes';
-import { DropdownButton } from '../../Dropdown-button';
-import { Badge } from '../../Badge';
-import { TItem } from '../../Dropdown-button/types';
-import { Popover, StatefulPopover } from '../../Popover';
-import { examplesJson, infoDescription } from './config/DocsConfig';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { Badge } from '../../Badge';
+import { Button, TButton } from '../../Button';
+import { DropdownButton } from '../../Dropdown-button';
+import { TItem } from '../../Dropdown-button/types';
+import { Popover } from '../../Popover';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Basics/ButtonGroup',

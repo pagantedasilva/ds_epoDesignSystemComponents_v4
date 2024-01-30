@@ -79,6 +79,31 @@ export const argTypes = {
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
 	},
+	hideLabel: {
+		description: 'Hides label of the button',
+		defaultValue: undefined,
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">hideLabel</h5>
+			</>
+		),
+		table: {
+			category: 'Theme',
+			disable: false,
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'boolean',
+		},
+	},
 	isSelected: {
 		description: 'Renders component in selected state',
 		defaultValue: false,
