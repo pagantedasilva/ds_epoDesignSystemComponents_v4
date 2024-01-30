@@ -1,15 +1,13 @@
-import { StyleObject } from 'styletron-react';
-import { KIND } from '.';
 import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
-import { IDummyProps } from './types';
+import { IDummyProps, KIND } from './types';
 
-export const sliderRootStyles = (props: IDummyProps) => {
+export const sliderRootStyles = () => {
 	return {
 		style: () => {
 			return {
 				fontFamily: 'var(--epods--font-base)',
-				paddingTop: 'var(--epods--space-inset-m)'
+				paddingTop: 'var(--epods--space-inset-m)',
 			};
 		},
 	};
@@ -17,7 +15,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 
 export const sliderTrackStyles = () => {
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme }) => {
 			return {
 				paddingBottom: $theme.slider.trackPaddingBottom,
 			};
@@ -34,8 +32,10 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	const thumbsNumber = props.value.length;
 
 	return {
-		style: ({ $theme }: any) => {
-			const trackActiveBackground = props.disabled ? 'var(--epods--color-bg-primary-disabled)' : $theme.slider.trackActiveBackground;
+		style: ({ $theme }) => {
+			const trackActiveBackground = props.disabled
+				? 'var(--epods--color-bg-primary-disabled)'
+				: $theme.slider.trackActiveBackground;
 			const trackBackground = props.disabled ? 'var(--epods--color-bg-inactive)' : $theme.slider.trackBackground;
 
 			return {
@@ -51,12 +51,12 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 
 export const sliderThumbStyles = (props: IDummyProps) => {
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme }) => {
 			if (props.kind === 'circle') {
 				return {
 					height: $theme.slider.thumbCircleWidh,
 					width: $theme.slider.thumbCircleHeight,
-					display: 'flex' as any,
+					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'center',
 					...borderRadius('50%'),
@@ -69,7 +69,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					fontSize: 'var(--epods--font-size-p)',
 					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 					':focus': props.disabled ? null : focusRing,
-				} as StyleObject;
+				};
 			}
 			return {
 				height: $theme.slider.thumbHeight,
@@ -81,17 +81,17 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 				backgroundColor: $theme.slider.thumbBackground,
 				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
-			} as StyleObject;
+			};
 		},
 	};
 };
 
-export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
+export const sliderInnerThumbStyles = (kind?: keyof typeof KIND) => {
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme }) => {
 			if (kind === 'circle') {
 				return {
-					display: 'none' as any,
+					display: 'none',
 				};
 			}
 			return {
@@ -105,23 +105,23 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 	};
 };
 
-export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
+export const sliderThumbValueStyles = (kind?: keyof typeof KIND) => {
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme }) => {
 			if (kind === 'circle') {
 				return {
 					top: 'unset',
-					fontFamily: "var(--epods--font-base)",
+					fontFamily: 'var(--epods--font-base)',
 					color: 'var(--epods--color-grey-950)',
 					outline: 'none',
 					backgroundColor: 'none',
 				};
 			}
 			return {
-				fontFamily: "var(--epods--font-base)",
-				color: "var(--epods--color-text-primary)",
-				fontSize: "var(--epods--font-size-p)",
-				lineHeight: "var(--epods--line-height-p)",
+				fontFamily: 'var(--epods--font-base)',
+				color: 'var(--epods--color-text-primary)',
+				fontSize: 'var(--epods--font-size-p)',
+				lineHeight: 'var(--epods--line-height-p)',
 				top: $theme.slider.thumbValueTop,
 				width: 'auto',
 				height: $theme.slider.thumbTickHeight,

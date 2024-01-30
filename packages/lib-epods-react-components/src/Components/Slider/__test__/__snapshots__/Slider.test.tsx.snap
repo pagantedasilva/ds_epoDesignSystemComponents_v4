@@ -23,7 +23,7 @@ exports[`Slider component is rendered and disabled 1`] = `
         draggable="false"
         kind="circle"
         role="slider"
-        style="position: absolute; z-index: 0; cursor: inherit; user-select: none; transform: translate(NaNpx, NaNpx);"
+        style="position: absolute; z-index: unset; cursor: inherit; user-select: none; transform: translate(NaNpx, NaNpx);"
         tabindex="0"
         value="15"
       >
