@@ -35,34 +35,39 @@ export const RadioRoot = ($theme: any) => {
 	};
 };
 
-export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	return {
-		paddingLeft: 'var(--epods--space-inset-s)',
-		alignItems: 'center',
-		overflow: 'hidden',
-		whiteSpace: 'nowrap' as 'nowrap',
-		textOverflow: 'ellipsis',
+export const RadioLabel = ($theme: any, $disabled: boolean, { size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
+    const isTruncated = textDisplayMode === 'truncated';
 
-		lineHeight: CheckBoxLineHeight[props.size || 'default'],
-		fontFamily: 'var(--epods--font-base)',
-		fontSize: CheckBoxFontSize[props.size || 'default'],
-		marginRight: 'var(--epods--checkbox-label-horizontal-padding)',
-
-		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
-	};
+    return {
+        paddingLeft: 'var(--epods--space-inset-s)',
+        alignItems: 'center',
+        overflow: isTruncated ? 'hidden' : 'initial',
+        whiteSpace: isTruncated ? 'nowrap' : 'normal',
+        textOverflow: isTruncated ? 'ellipsis' : 'clip',
+        lineHeight: CheckBoxLineHeight[size],
+        fontFamily: 'var(--epods--font-base)',
+        fontSize: CheckBoxFontSize[size],
+        marginRight: 'var(--epods--checkbox-label-horizontal-padding)',
+        color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
+    };
 };
 
-export const RadioDescription = (size: any) => {
-	return {
-		maxWidth: 'none',
-		marginLeft: 'var(--epods--checkbox-caption-margin)',
-		marginBottom: 'var(--epods--space-inset-s)',
-		alignItems: 'center',
-		lineHeight: CaptionLineHeight[size || 'default'],
-		fontFamily: 'var(--epods--font-base)',
-		fontSize: CaptionFontSize[size || 'default'],
-		color: 'var(--epods--checkbox-caption-color)',
-	};
+export const RadioDescription = ({ size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
+    const isTruncated = textDisplayMode === 'truncated';
+
+    return {
+        maxWidth: 'none',
+        marginLeft: 'var(--epods--checkbox-caption-margin)',
+        marginBottom: 'var(--epods--space-inset-s)',
+        alignItems: 'center',
+        lineHeight: CaptionLineHeight[size],
+        fontFamily: 'var(--epods--font-base)',
+        fontSize: CaptionFontSize[size],
+        color: 'var(--epods--checkbox-caption-color)',
+        overflow: isTruncated ? 'hidden' : 'initial',
+        whiteSpace: isTruncated ? 'nowrap' : 'normal',
+        textOverflow: isTruncated ? 'ellipsis' : 'clip',
+    };
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
@@ -105,6 +110,8 @@ export const RadioCheckmark = (
 		...marginSize('0', '0', '0', '0'),
 		height: 'var(--epods--checkbox-size-base)',
 		width: 'var(--epods--checkbox-size-base)',
+		marginTop: 'var(--epods--space-inset-xs)',
+		alignSelf: 'baseline',
 		...borderStyle('solid'),
 		...borderWidth('1px'),
 		...borderColor('transparent'),

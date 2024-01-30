@@ -45,14 +45,13 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 					aria-label="Real label"
 					warning={warning}
 					disabled={disabled}
-					size="mini"
 					className={'rounded-0 rounded-left border-right-0 ' + css({':focus-within': {position: 'relative', zIndex: 1}})}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);
 					}}
 				/>
-				<Button iconBefore="warning" theme="tertiary" shape='last' size="mini" />
+				<Button iconBefore="warning" theme="tertiary" shape='last' />
 		</div>
 	);
 };

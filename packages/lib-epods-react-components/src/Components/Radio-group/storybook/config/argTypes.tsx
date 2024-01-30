@@ -135,6 +135,23 @@ export const argTypes = {
         },
         defaultValue: 'default'
     },
+    textDisplayMode: {
+        description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
+        table: {
+            category: 'Theme and layout',
+            type: {
+                summary: '"truncated" | "wrapped"',
+            },
+            defaultValue: {
+                summary: 'truncated',
+            }
+        },
+        control: {
+            type: 'select',
+            options: ['truncated', 'wrapped']
+        },
+        defaultValue: 'truncated'
+    },
     autoFocus: {
         description: 'Sets focus when the component is rendered',
         table: {
