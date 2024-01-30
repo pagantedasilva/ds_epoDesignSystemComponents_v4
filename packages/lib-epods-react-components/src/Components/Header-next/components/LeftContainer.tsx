@@ -30,7 +30,8 @@ function LeftContainer(props: LeftContainerHeaderType) {
         leftLayout,
         hamburgerMenu,
         epoLogo,
-        size = 0,
+        reposiveWidth = 960,
+        containerWidth = 3000,
         neutralLogo,
         productName,
         onHamburgerMenu,
@@ -40,9 +41,11 @@ function LeftContainer(props: LeftContainerHeaderType) {
         onClickProductName
     } = props;
 
+    console.log(reposiveWidth, containerWidth)
+
     return <HeaderSubContainerLeft>
         {/* Hamburger menu should only shown in tablet & mobile */}
-        {hamburgerMenu && size <= 960 && (
+        {hamburgerMenu && reposiveWidth >= containerWidth && (
             <TooltipButton
                 icon="menu"
                 tooltip="menu"

@@ -26,6 +26,7 @@ export const tooltipBaseStyle = ($theme: any, props: any) => {
 
 	return {
 		backgroundColor: 'var(--epods--color-bg-overlays)',
+		maxWidth: '600px',
 		fontFamily: 'var(--epods--font-base)',
 		color: 'var(--epods--color-text-inverted)',
 		border: 'none',

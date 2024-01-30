@@ -97,7 +97,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 	return (
 		<div ref={mountNode} className={css(style)} data-epo="close-button">
 			<StatefulTooltip
-				content={<span className={css({ wordBreak: 'break-word' })}>{tooltipContent}</span>}
+				content={<span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
 				// @ts-ignore
 				mountNode={mountNode.current}
 				placement={placement}

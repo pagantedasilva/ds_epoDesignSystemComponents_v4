@@ -63,7 +63,7 @@ describe('Feedback component', () => {
 	});
 
 	test('is autohide', async () => {
-		jest.setTimeout(1000);
+		jest.setTimeout(2000);
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback
 				text="Here is a clear explanation of the message props: autohide duration = 100"

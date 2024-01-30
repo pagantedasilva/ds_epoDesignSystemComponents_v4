@@ -61,6 +61,7 @@ export { Dialog } from './Dialog';
 // export type { DialogProps } from './Dialog';
 export { Feedback } from './Feedback';
 // export type { FeedbackProps } from './Feedback';
+export { SideCanvas } from './SideCanvas';
 
 /**
  * NAVIGATION

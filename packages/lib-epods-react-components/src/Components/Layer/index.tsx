@@ -21,7 +21,6 @@ function Wrapper(props: any) {
                 '@media print': {
                     visibility: 'hidden',
                 },
-                maxWidth: '400px',
                 minWidth: '42px',
                 ...tooltipBaseStyle({}, props),
                 marginLeft: ["left", "right", "auto", "rightBottom", "rightTop", "leftBottom", "leftTop"].includes(props.placement) ? '8px' : '0',

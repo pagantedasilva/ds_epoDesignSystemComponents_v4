@@ -2,6 +2,8 @@ import { HTMLAttributes, MouseEvent, ReactNode, RefObject } from 'react';
 
 export type SIZE = 'mini' | 'compact' | 'large' | 'default';
 
+export type TTextDisplayMode = 'truncated' | 'wrapped';
+
 export interface AnchorPoint {
 	x: number;
 	y: number;
@@ -20,7 +22,8 @@ export interface ContextMenuProps extends HTMLAttributes<HTMLElement> {
 	onShow?: () => void;
 	onHide?: () => void;
 	closeOnClick?: boolean;
-	size?: SIZE;
+	size?: SIZE; 
+	textDisplayMode?: TTextDisplayMode;
 }
 
 export interface ContextMenuItemProps extends HTMLAttributes<HTMLElement> {

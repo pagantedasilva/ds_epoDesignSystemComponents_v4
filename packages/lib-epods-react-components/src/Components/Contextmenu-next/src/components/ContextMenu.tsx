@@ -14,10 +14,12 @@ export const ContextMenu = forwardRef(({
     closeOnClick = false,
     size = "default",
     style,
+    textDisplayMode = 'truncated',
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
     const [css] = useStyletron();
-
+    const isTruncated = textDisplayMode === 'truncated';
+    
     const classNames = 'contextmenu ' + className + ' ' + css({
         ...borderColor('var(--epods--color-border-light)'),
         borderStyle: 'solid',
@@ -34,7 +36,10 @@ export const ContextMenu = forwardRef(({
     const menuStyle: StyleObject = {
         ...style as any,
         padding: `var(--epods--contextmenu-padding)`,
-        fontSize: ContextMenuFontSize[size]
+        fontSize: ContextMenuFontSize[size],
+        overflow: isTruncated ? 'hidden' : 'initial',
+        whiteSpace: isTruncated ? 'nowrap' : 'normal',
+        textOverflow: isTruncated ? 'ellipsis' : 'clip',
     };
 
     const menuStyleInline = {

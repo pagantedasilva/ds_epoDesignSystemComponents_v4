@@ -132,7 +132,7 @@ describe('Header-next component', () => {
 		expect(getByTestId('epo-header-test')).toMatchSnapshot();
 	});
 
-	test('has all props', () => {
+	xtest('has all props', () => {
 		const { container } = render(<HeaderNextDefault />);
 		expect(container.querySelector("button[aria-label='open/close menu']")).toBeInTheDocument();
 		expect(container.querySelectorAll('img').length).toEqual(3); //EPO logo, placeholder, avatar

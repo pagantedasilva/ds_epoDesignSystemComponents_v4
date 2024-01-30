@@ -102,7 +102,8 @@ export const overrides = (props: any, disabled: any) => {
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
+					paddingTop: 'var(--epods--space-inset-s)'
 				};
 			},
 		},

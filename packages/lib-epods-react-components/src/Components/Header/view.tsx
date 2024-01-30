@@ -14,9 +14,9 @@ const HeaderLogo = styled('img', ({ $theme }: any) => {
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
-	let cssClass = css(headerRootStyles({ backgroundColor, zIndex }));
+	let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size: rest.size }));
 	if (className) {
-		cssClass = css(headerRootStyles({ backgroundColor, zIndex })) + ' ' + className;
+		cssClass = css(headerRootStyles({ backgroundColor, zIndex, size: rest.size })) + ' ' + className;
 	}
 
 	return (

@@ -82,51 +82,51 @@ export const GridVertical = () => {
 					</div>
 					<div
 						className={
-							'resizable-y row position-relative align-items-start row-region-active border mb-l flex-column' +
+							'resizable row position-relative align-items-stretch row-region-active border mb-l flex-column' +
 							rowClass
 						}
 						style={{ height: '400px' }}
 					>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="1">
 								<p>Line 01</p>
 								<p>Line 02</p>
 								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="2">
 								<p>Line 01</p>
 							</CardBasicExample>
 						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
-								<p>Line 01</p>
-								<p>Line 02</p>
-							</CardBasicExample>
-						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="3">
 								<p>Line 01</p>
 								<p>Line 02</p>
-								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="4">
 								<p>Line 01</p>
 								<p>Line 02</p>
 								<p>Line 03</p>
 							</CardBasicExample>
 						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="5">
+								<p>Line 01</p>
+								<p>Line 02</p>
+								<p>Line 03</p>
+							</CardBasicExample>
+						</div>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="6">
 								<p>Line 01</p>
 								<p>Line 02</p>
 							</CardBasicExample>
 						</div>
-						<div className={'p-gutter w-24-24 w-sm-12-24 w-md-8-24 w-xl2-6-24 flex-grow-1 pb-m '}>
-							<CardBasicExample className='h-100'>
+						<div className={'p-gutter flex-grow-1 pb-m '}>
+							<CardBasicExample className='h-100' title="7">
 								<p>Line 01</p>
 							</CardBasicExample>
 						</div>
