@@ -38,7 +38,6 @@ const TabsNext = props => {
 		onEditATopUpSearchDate,
 		aTopUpSearchDate,
 		isScrollable,
-		minWidth,
 	} = props;
 
 	const scrollContainerRef = useRef<HTMLInputElement>(null);
@@ -231,12 +230,9 @@ const TabsNext = props => {
 					<div
 						id="sessionsWrap"
 						className={css({
-							flex: '0 1 auto',
-							border: '0',
-							overflowX: 'auto',
-							overflowY: 'hidden',
-							minHeight: '0',
-							minWidth: `${minWidth}px`,
+							display: 'flex',
+							flexDirection: 'row',
+							overflowX: 'scroll',
 							'::-webkit-scrollbar': {
 								display: 'none',
 							},

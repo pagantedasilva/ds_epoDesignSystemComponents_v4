@@ -8,7 +8,8 @@ import {
 	TouchSensor,
 	useSensor,
 	useSensors,
-	pointerWithin,
+	closestCorners,
+	ScreenReaderInstructions,
 } from '@dnd-kit/core';
 import {
 	SortableContext,
@@ -91,14 +92,25 @@ const _TabMenu = props => {
 		makeTabVisible,
 	} = props;
 
+	const screenReaderInstructions: ScreenReaderInstructions = {
+		draggable: `
+		  To pick up a sortable item, press the space bar.
+		  While sorting, use the arrow keys to move the item.
+		  Press space again to drop the item in its new position, or press escape to cancel.
+		`,
+	};
+
 	return (
 		<DndContext
 			onDragStart={handleDragStart}
 			onDragOver={handleDragOver}
 			onDragEnd={handleDragEnd}
 			sensors={sensors}
-			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
-			collisionDetection={pointerWithin}
+			modifiers={[restrictToHorizontalAxis]}
+			collisionDetection={closestCorners}
+			accessibility={{
+				screenReaderInstructions,
+			}}
 		>
 			<SortableContext strategy={horizontalListSortingStrategy} items={items.map(item => item.id)}>
 				<div
@@ -285,6 +297,7 @@ const TabMenuRenderer = ({
 				{...listeners}
 				data-testid={`${testId}-list-item`}
 				tabIndex={0}
+				aria-roledescription="sortable"
 				onKeyPress={e => {
 					if (e.key === 'Enter' && !item.disabled) {
 						if (isActive) {
