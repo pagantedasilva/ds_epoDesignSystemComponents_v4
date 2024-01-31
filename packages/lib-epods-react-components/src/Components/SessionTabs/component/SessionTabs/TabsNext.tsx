@@ -23,7 +23,7 @@ const TabsNext = props => {
 		onDropdownAction,
 		allowEdit,
 		allowDnd,
-		phantom,
+		phantom = false,
 		size,
 		contextMenuOnlyOnActive,
 		truncateText,

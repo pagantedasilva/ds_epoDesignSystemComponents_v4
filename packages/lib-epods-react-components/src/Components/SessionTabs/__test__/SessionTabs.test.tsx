@@ -412,6 +412,7 @@ describe.skip('SessionTabs component with false props', () => {
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
+					phantom={false}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
