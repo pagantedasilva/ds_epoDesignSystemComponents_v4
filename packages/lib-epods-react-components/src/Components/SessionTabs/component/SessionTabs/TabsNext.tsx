@@ -231,11 +231,12 @@ const TabsNext = props => {
 						id="sessionsWrap"
 						className={css({
 							display: 'flex',
-							flexDirection: 'row',
 							overflowX: 'scroll',
 							'::-webkit-scrollbar': {
 								display: 'none',
 							},
+							scrollbarWidth: 'auto',
+							scrollbarColor: 'auto',
 						})}
 						ref={scrollContainerRef}
 					>
