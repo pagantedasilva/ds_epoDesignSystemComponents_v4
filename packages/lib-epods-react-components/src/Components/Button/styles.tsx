@@ -1,7 +1,7 @@
 import { ButtonProps } from '.';
 import { focusRing, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
-import { SHAPE, THEME } from './types';
+import { SHAPE } from './types';
 
 const getShapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
 	return {

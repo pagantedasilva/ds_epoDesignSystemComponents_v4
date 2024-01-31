@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.1.26",
+	"version": "3.1.28",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -15,7 +15,7 @@
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Breadcrumbs --verbose --env=jsdom --passWithNoTests",
+		"test:single": "jest Settings-panel --verbose --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
