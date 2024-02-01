@@ -157,6 +157,7 @@ const _TabMenu = props => {
 									allowEdit={allowEdit}
 									allowDnd={allowDnd}
 									popoverRef={popoverRef}
+									phantom={phantom}
 									size={size}
 									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 									truncateText={truncateText}
@@ -184,6 +185,7 @@ const TabMenuRenderer = ({
 	allowEdit,
 	allowDnd,
 	popoverRef,
+	phantom,
 	size,
 	contextMenuOnlyOnActive,
 	truncateText,
@@ -253,7 +255,7 @@ const TabMenuRenderer = ({
 		}
 		e.preventDefault();
 		e.stopPropagation();
-		if (isActive) {
+		if (isActive && allowEdit) {
 			setTabEditing(true);
 		} else if (!isDisabled) {
 			return activateTab(item.id, item.index);
@@ -346,6 +348,7 @@ const TabMenuRenderer = ({
 					labelRef={labelRef}
 					tabRef={tabRef}
 					truncateText={truncateText}
+					phantom={phantom}
 					size={size}
 					showOptions={showOptions}
 					callToClose={callToClose}
