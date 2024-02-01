@@ -81,7 +81,6 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"
-			aria-disabled={isDisabled}
 		>
 			{children}
 		</div>

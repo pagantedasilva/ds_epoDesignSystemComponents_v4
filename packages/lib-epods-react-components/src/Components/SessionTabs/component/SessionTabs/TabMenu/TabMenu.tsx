@@ -135,8 +135,11 @@ const _TabMenu = props => {
 							borderRight: `1px solid var(--epods--color-bg${!phantom && '-secondary'})`,
 						}}
 						ref={listRef}
+						role="tablist"
 						data-name="sessions"
 						data-testid={`${testId}-list`}
+						// TODO: Fix "aria-labelledby" accesibility issues
+						// aria-labelledby="tablist-1"
 					>
 						{items?.map((item, index) => {
 							return (
@@ -278,7 +281,6 @@ const TabMenuRenderer = ({
 						: onContextMenu
 				}
 				key={item.id}
-				data-tab-id={item.id}
 				className={css({
 					color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
 					listStyle: 'type: none',
@@ -298,7 +300,13 @@ const TabMenuRenderer = ({
 				{...listeners}
 				data-testid={`${testId}-list-item`}
 				tabIndex={0}
-				aria-roledescription="sortable"
+				// TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
+				// aria-controls={`tabpanel-${item.id}`}
+				// aria-labelledby={`tab-${item.id}`}
+				aria-roledescription={`sortable-tabpanel-${item.id}`}
+				role="tab"
+				aria-disabled={isDisabled}
+				aria-selected={isActive ? 'true' : 'false'}
 				onKeyPress={e => {
 					if (e.key === 'Enter' && !item.disabled) {
 						if (isActive) {
