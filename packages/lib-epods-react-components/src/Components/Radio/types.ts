@@ -11,6 +11,7 @@ export declare const Size : {
 	readonly default: "default",
 	readonly compact: "compact",
 	readonly mini: "mini",
+	readonly large: "large"
 };
 
 /**
