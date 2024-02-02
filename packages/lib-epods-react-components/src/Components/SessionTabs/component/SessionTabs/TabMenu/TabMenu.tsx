@@ -23,6 +23,23 @@ import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contex
 import { List } from '../../../../List';
 const testId = 'session-tabs';
 
+interface PopoverOptions {
+	icon: boolean | undefined;
+	id: string | undefined;
+	label: string;
+	subList: PopoverOptions | undefined;
+	actionId: string | undefined;
+}
+
+interface ItemType {
+	appendPopoverOptions: [PopoverOptions];
+	prependPopoverOptions: any;
+	disabled: boolean;
+	editName: () => void;
+	id: string;
+	name: string;
+}
+
 const _TabMenu = props => {
 	const activationConstraint = {
 		distance: 1,
@@ -100,6 +117,34 @@ const _TabMenu = props => {
 		`,
 	};
 
+	const [currentContextMenuItem, setCurrentContextMenuItem] = useState<ItemType | undefined>(undefined);
+	const [callToClose, setCallToClose] = useState(false);
+
+	const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
+
+	function onShow() {
+		setCallToClose(!callToClose);
+	}
+	function onHide() {
+		setCurrentContextMenuItem(undefined);
+	}
+
+	const handleContextMenu = (e: any) => {
+		if (!(contextMenuOptions?.length ?? dropdownOptions?.length)) {
+			return;
+		} else {
+			const closestLi = e.target.closest('li');
+			if (closestLi) {
+				const itemId = closestLi.getAttribute('data-key');
+				if (contextMenuOnlyOnActive && itemId !== activeItemId) {
+					return;
+				}
+				setCurrentContextMenuItem(items.find(item => item.id === itemId));
+				onContextMenu(e);
+			}
+		}
+	};
+
 	return (
 		<DndContext
 			onDragStart={handleDragStart}
@@ -141,6 +186,7 @@ const _TabMenu = props => {
 						data-testid={`${testId}-list`}
 						// TODO: Fix "aria-labelledby" accesibility issues
 						// aria-labelledby="tablist-1"
+						onContextMenu={handleContextMenu}
 					>
 						{items?.map((item, index) => {
 							return (
@@ -153,14 +199,14 @@ const _TabMenu = props => {
 									activateTab={activateTab}
 									onTabRenamed={onTabRenamed}
 									dropdownOptions={dropdownOptions}
-									contextMenuOptions={contextMenuOptions}
+									closeContextMenu={closeContextMenu}
+									callToClose={callToClose}
 									onDropdownAction={onDropdownAction}
 									allowEdit={allowEdit}
 									allowDnd={allowDnd}
 									popoverRef={popoverRef}
 									phantom={phantom}
 									size={size}
-									contextMenuOnlyOnActive={contextMenuOnlyOnActive}
 									truncateText={truncateText}
 									showOptions={showOptions}
 									makeTabVisible={makeTabVisible}
@@ -168,6 +214,40 @@ const _TabMenu = props => {
 							);
 						})}
 					</ul>
+					<ContextMenu {...menuProps} closeOnClick>
+						<ContextMenuItem>
+							{currentContextMenuItem && (
+								<List
+									size={'compact' as any}
+									styleListContainer={{ textAlign: 'left' }}
+									hideFocusRing
+									items={[
+										...(currentContextMenuItem.prependPopoverOptions
+											? [
+													...currentContextMenuItem.prependPopoverOptions,
+													{ separator: true, disabled: true },
+											  ]
+											: []),
+										...contextMenuOptions,
+										...(currentContextMenuItem.appendPopoverOptions
+											? [
+													{ separator: true, disabled: true },
+													...currentContextMenuItem.appendPopoverOptions,
+											  ]
+											: []),
+									]}
+									onItemSelect={(selectedItem: any) => {
+										if (selectedItem?.item?.actionId === 'rename') {
+											activateTab(currentContextMenuItem.id);
+											// setTabEditing(true);
+										} else {
+											onDropdownAction(selectedItem, currentContextMenuItem.id);
+										}
+									}}
+								/>
+							)}
+						</ContextMenuItem>
+					</ContextMenu>
 				</div>
 			</SortableContext>
 		</DndContext>
@@ -179,7 +259,8 @@ const TabMenuRenderer = ({
 	isActive,
 	isDisabled,
 	dropdownOptions,
-	contextMenuOptions,
+	closeContextMenu,
+	callToClose,
 	onDropdownAction,
 	activateTab,
 	onTabRenamed,
@@ -188,7 +269,6 @@ const TabMenuRenderer = ({
 	popoverRef,
 	phantom,
 	size,
-	contextMenuOnlyOnActive,
 	truncateText,
 	showOptions,
 	tabIndex,
@@ -197,19 +277,11 @@ const TabMenuRenderer = ({
 	const [css] = useStyletron();
 	const [tabEditing, setTabEditing] = useState(false);
 	const [tabName, setTabName] = useState(item.name);
-	const [callToClose, setCallToClose] = useState(false);
 
 	const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
 		id: item.id,
 		disabled: !allowDnd || tabEditing,
 	});
-
-	const { menuProps, onContextMenu, closeContextMenu } = useContextMenu({ onShow, onHide });
-
-	function onShow() {
-		setCallToClose(!callToClose);
-	}
-	function onHide() {}
 
 	// TODO: Unify styles with styletron
 	const style = {
@@ -267,12 +339,8 @@ const TabMenuRenderer = ({
 	return (
 		<>
 			<li
-				onContextMenu={
-					!(contextMenuOptions?.length ?? dropdownOptions?.length) || (contextMenuOnlyOnActive && !isActive)
-						? undefined
-						: onContextMenu
-				}
 				key={item.id}
+				data-key={item.id}
 				className={css({
 					color: isDisabled ? 'var(--epods--color-text-tab-disabled)' : 'var(--epods--color-grey-950)',
 					listStyle: 'type: none',
@@ -344,32 +412,6 @@ const TabMenuRenderer = ({
 					callToClose={callToClose}
 				/>
 			</li>
-			<ContextMenu {...menuProps} closeOnClick>
-				<ContextMenuItem>
-					<List
-						size={'compact' as any}
-						styleListContainer={{ textAlign: 'left' }}
-						hideFocusRing
-						items={[
-							...(item.prependPopoverOptions
-								? [...item.prependPopoverOptions, { separator: true, disabled: true }]
-								: []),
-							...contextMenuOptions,
-							...(item.appendPopoverOptions
-								? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
-								: []),
-						]}
-						onItemSelect={(selectedItem: any) => {
-							if (selectedItem?.item?.actionId === 'rename') {
-								activateTab(item.id);
-								setTabEditing(true);
-							} else {
-								onDropdownAction(selectedItem, item.id);
-							}
-						}}
-					/>
-				</ContextMenuItem>
-			</ContextMenu>
 		</>
 	);
 };

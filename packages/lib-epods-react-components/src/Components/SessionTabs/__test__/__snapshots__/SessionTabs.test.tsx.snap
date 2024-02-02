@@ -39,6 +39,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 aria-roledescription="sortable-tabpanel-0"
                 aria-selected="false"
                 class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                data-key="0"
                 data-testid="session-tabs-list-item"
                 role="tab"
                 style="display: inline-flex; transition: transform 0ms linear;"
@@ -106,6 +107,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 aria-roledescription="sortable-tabpanel-1"
                 aria-selected="false"
                 class="epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                data-key="1"
                 data-testid="session-tabs-list-item"
                 role="tab"
                 style="display: inline-flex; transition: transform 0ms linear;"
@@ -172,14 +174,15 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 aria-disabled="true"
                 aria-roledescription="sortable-tabpanel-2"
                 aria-selected="false"
-                class="epo_e3 epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                class="epo_do epo_aw epo_ax epo_ay epo_az epo_b0 epo_aj epo_b1 epo_b2"
+                data-key="2"
                 data-testid="session-tabs-list-item"
                 role="tab"
                 style="display: inline-flex; transition: transform 0ms linear;"
                 tabindex="0"
               >
                 <div
-                  class="epo_am epo_e4 epo_e5 epo_ae epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bc epo_d1 epo_bx epo_at epo_by"
+                  class="epo_am epo_dp epo_dq epo_ae epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bc epo_d1 epo_bx epo_at epo_by"
                   data-testid="session-tabs-tab"
                 >
                   <div
@@ -206,7 +209,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                         aria-expanded="false"
                         aria-haspopup="true"
                         aria-label="tab options"
-                        class="epo_bf epo_bg epo_al epo_bh epo_bi epo_bj epo_bk epo_bl epo_bz epo_bp epo_bo epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_ai epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ax epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_bc epo_d8 epo_br epo_e6 epo_e7 epo_d1 epo_d4 epo_d9 epo_ak epo_da epo_d0 epo_cz epo_db epo_d6 epo_d7 epo_d5 epo_dc epo_dd epo_bk epo_bl"
+                        class="epo_bf epo_bg epo_al epo_bh epo_bi epo_bj epo_bk epo_bl epo_bz epo_bp epo_bo epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_ai epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ax epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_bc epo_d8 epo_br epo_dr epo_ds epo_d1 epo_d4 epo_d9 epo_ak epo_da epo_d0 epo_cz epo_db epo_d6 epo_d7 epo_d5 epo_dc epo_dd epo_bk epo_bl"
                         data-active="false"
                         data-baseweb="button"
                         data-disabled="true"
