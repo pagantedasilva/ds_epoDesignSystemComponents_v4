@@ -10,11 +10,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Slider
 			{...rest}
 			persistentThumb
-			overrides={
-				overrides
-					? mergeOverrides(customOverrides(props, ref) as any, overrides as any)
-					: (customOverrides(props, ref) as any)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props, ref), overrides) : customOverrides(props, ref)}
 		/>
 	);
 });

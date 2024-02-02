@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 
 import { RadioGroup, IPropTypes } from './RadioDoc';
-import { FormControlFieldset } from '../../Form-control';
-import { Radio } from '../../Radio';
-import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+
 export default {
 	title: 'Drupal/Forms/Radio-group',
 	component: RadioGroup,
@@ -16,15 +13,15 @@ export default {
 		required: { table: { disable: true } },
 		align: { table: { category: 'Status' }, options: ['horizontal', 'vertical'] },
 		children: { table: { disable: true } },
-		items: { table: { disable: true } },
+		items: { table: { disable: false } },
 		value: { table: { disable: true } },
 		size: {
 			table: { category: 'Theme and layout' },
 			control: {
 				type: 'select',
-				options: ['mini', 'compact', 'default', 'large'],
+				options: ['mini', 'compact', 'default'],
 			},
-			default: 'default'
+			default: 'default',
 		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
@@ -62,7 +59,7 @@ export default {
 
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('1');
-	const radioHandler = (e: any) => {
+	const radioHandler = (e) => {
 		setValue(e.target.value);
 	};
 	return (
