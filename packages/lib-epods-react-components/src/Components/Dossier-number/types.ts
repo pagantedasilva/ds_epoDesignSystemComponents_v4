@@ -1,4 +1,9 @@
+import { ReactNode } from 'react';
+
 import { ButtonProps } from 'baseui/button';
+import { ButtonOverrides } from 'baseui/button';
+import { StyleObject } from '../../Themes';
+import { PopoverOverrides } from 'baseui/popover';
 
 export const SIZE = {
 	default: 'default',
@@ -23,44 +28,77 @@ export interface ISharedOwnProps {
 		| 'tertiary-phantom'
 		| 'toggle-phantom';
 	/**
-	 * Text within the button
+	 *  List of dossier numbers
 	 */
-	text?: any;
+	dossiers: string[];
 	/**
-	 * An icon rendered at the start of the button
+	 * String for input placeholder
 	 */
-	iconBefore?: string;
+	inputPlaceholder?: string;
 	/**
-	 * An icon rendered at the end of the button
+	 * String for icon action (load dossier)
 	 */
-	iconAfter?: string;
+	actionIcon?: string;
 	/**
-	 * Defines the shape of the component
+	 * Alternative mount node
 	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	popoverMountNode?: any;
 	/**
-	 * Defines the mode of the component (used internally in buttongroups)
+	 * Callback called when list is open
 	 */
-	mode?: 'checkbox' | 'radio';
+	onListOpen?: () => void;
 	/**
-	 * Sets the key property
+	 *  List placement (placement of baseui/popover )
 	 */
-	key?: any;
-
-	ref?: React.MutableRefObject<HTMLButtonElement>;
-
+	listPlacement
 	/**
-	 * Rendered HTML element
+	 * Callback called when user clicks outside
 	 */
-	$as?: 'a' | 'button';
-	parentTheme?: any;
-	groupPosition?: any;
+	onClickOutside?: () => void;
 	/**
-	 * Internal property for managin the shapes of the elements within a buttongroup
+	 * Button overrides from baseui
 	 */
-	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
-	ellipsis?: boolean;
-	hideLabel?: boolean;
+	buttonOverrides?: ButtonOverrides;
+	/**
+	 * List mount node
+	 */
+	listMountNode?: any;
+	/**
+	 * Button classname
+	 */
+	buttonClassName?: StyleObject;
+	/**
+	 * Popover overrides from baseui
+	 */
+	popoverOverrides?: PopoverOverrides;
+	/**
+	 * Callback called when list is closed
+	 */
+	onListClose?: () => void;
+	/**
+	 * Props send to baseui popover 
+	 */
+	popoverProps?: any;
+	/**
+	 * Props send to baseui button 
+	 */
+	buttonProps?: any;
+	/**
+	 * allows to un stack on scroll
+	 */
+	ignoreBoundary?: boolean;
+	/**
+	 * Arial label for dossiern number input
+	 */
+	arialLabel?: string;
+	/**
+	 * Tooltip for action button
+	 */
+	actionButtonTooltip?: string;
+	/**
+	 * Header definition. Not shown if it is not set.
+	 */
+	headerList?: ReactNode; 
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

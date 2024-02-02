@@ -22,8 +22,12 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children, ...args }: DossierNumberProps) => (
-	<div className="p-m">
-		<DossierNumber {...args}>{children}</DossierNumber>
+export const PlaygroundLite = ({ ...args }: DossierNumberProps) => (
+	<div className=" p-m">
+		<DossierNumber {...args} 
+			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
+			size="compact"
+			headerList="Recent dossiers"
+		/>
 	</div>
 );

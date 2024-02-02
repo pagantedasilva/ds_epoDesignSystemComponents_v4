@@ -67,6 +67,6 @@ export default {
 
 export const PlaygroundLite = ({ children = 'Button', ...args }: ButtonProps) => (
 	<div className="p-m">
-		<Button {...args}>{children}</Button>
+		<Button />
 	</div>
 );

@@ -11,6 +11,8 @@ const ToggleDropdownButton = ({
 	itemProps,
 	popoverPlacement = 'auto',
 	ignoreBoundary = false,
+	mountNode,
+	popoverOverrides,
 	...props }: any) => {
 		
 	const [css] = useStyletron();
@@ -34,6 +36,8 @@ const ToggleDropdownButton = ({
 			className={className ? className + ' priority-dropdown' : 'priority-dropdown'}
 			styleListContainer={{ width: '300px' }}
 			ignoreBoundary
+			popoverMountNode={mountNode}
+			popoverOverrides={popoverOverrides}
 			nestedComponent={
 				<ul className={`dropdown-item-container bg p-xs w-auto ${css(dropdownItemContainer())}`}>
 					{props.children?.map((item: any, i: any) => {

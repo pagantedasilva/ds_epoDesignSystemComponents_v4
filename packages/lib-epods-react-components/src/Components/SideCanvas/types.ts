@@ -1,0 +1,110 @@
+import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+export interface ISharedOwnProps {
+    /**
+     * Determines whether the component is open or closed.
+     */
+    isOpen: boolean;
+
+    /**
+     * Function to be called when the component needs to be closed,
+     * typically triggered by some user action like clicking a close button.
+     */
+    onClose: () => void;
+
+    /**
+     * If true, displays a backdrop behind the component. The backdrop
+     * is typically used to dim or obscure the background content.
+     */
+    backdrop?: boolean;
+
+    /**
+     * Enables or disables the shadow effect around the component,
+     * providing a sense of depth or emphasis.
+     */
+    shadow?: boolean;
+
+    /**
+     * If true, the component will close when a click is detected outside of it.
+     */
+    closeOnClickOutside?: boolean;
+
+    /**
+     * If true, the component will be displayed as an overlay (fixed position)
+     * over the other content. If false, it will be part of the regular document flow.
+     */
+    asOverlay?: boolean;
+
+    /**
+     * Specifies the side from which the component appears. 
+     * Can be 'left', 'right', 'top', or 'bottom'.
+     */
+    anchorPosition?: 'left' | 'right' | 'top' | 'bottom';
+
+    /**
+     * Optional width for the component. Can be any valid CSS width value.
+     */
+    width?: string;
+
+    /**
+     * Optional height for the component. Can be any valid CSS width value.
+     */
+    height?: string;
+
+    /**
+     * If true, the component will stretch to the full height of the viewport.
+     * Useful for full-screen components.
+     */
+    fullHeight?: boolean;
+
+    /**
+     * Children elements to be rendered inside the component.
+     * This allows for content flexibility within the component.
+     */
+    children: ReactNode;
+}
+
+type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+export interface ISmartOwnProps { }
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState { }
+
+// Smart state to be passed to dummy through its props
+export interface ISmartOwnStateToDummyProps { }
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+export interface IDummyOwnProps { }
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers { }

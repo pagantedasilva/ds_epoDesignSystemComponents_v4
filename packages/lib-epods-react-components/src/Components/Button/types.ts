@@ -61,6 +61,7 @@ export interface ISharedOwnProps {
 	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	ellipsis?: boolean;
 	hideLabel?: boolean;
+	focusInset?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

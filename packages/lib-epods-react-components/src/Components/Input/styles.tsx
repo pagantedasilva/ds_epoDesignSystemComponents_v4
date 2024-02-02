@@ -11,6 +11,7 @@ export const InputBaseStyle = ($theme: any, props: IDummyProps, _isFocused: bool
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},
+		height: 'var(--epods--input-'+(props.size || 'default')+'-height)',
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg-input)',
 		paddinLeft: $theme.input.inputPaddingSide,
@@ -95,7 +96,9 @@ export const InputEpoCustoms = (
 	$warning: boolean,
 	props: IDummyProps,
 ) => {
-	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+	const { disableFocusRing = false } = props;
+
+	const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};

@@ -20,6 +20,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttongroupShape,
 		ellipsis,
 		hideLabel,
+		focusInset,
 		...rest
 	} = props;
 	const [css] = useStyletron();

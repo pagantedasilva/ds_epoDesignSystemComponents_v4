@@ -1,6 +1,35 @@
 import React from 'react';
 
 export const argTypes = {
+	headerList: {
+		description: 'Renders the header of the list',
+		defaultValue: undefined,
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">disabled</h5>
+				{/* <div>
+                <span className="table-tag">v2.0</span>
+                <span className="table-tag">v3.0</span>
+            </div> */}{' '}
+			</>
+		),
+		table: {
+			category: 'Status',
+			disable: false,
+			type: {
+				summary: 'ReactNode',
+			},
+			defaultValue: {
+				summary: "Recent dossierssss",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'ReactNode',
+		},
+	},
 	theme: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'primary',
@@ -287,35 +316,6 @@ export const argTypes = {
 			disable: false,
 			type: {
 				summary: 'String',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
-	},
-	children: {
-		description: 'Content of the button',
-		defaultValue: 'Button',
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">children</h5>
-				{/* <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div> */}{' '}
-			</>
-		),
-		table: {
-			category: 'Layout',
-			disable: false,
-			type: {
-				summary: 'ReactNode | String',
 			},
 			defaultValue: {
 				summary: 'undefined',

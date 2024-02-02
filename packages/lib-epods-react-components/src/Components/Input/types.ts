@@ -45,6 +45,10 @@ export interface ISharedOwnProps {
 	 * Clear tooltip placement
 	 */
 	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Disable focusRing - Necessary when input focus is use in complex components
+	 */
+	disableFocusRing?: boolean;
 }
 
 // External libraries props shared between smart and dummy

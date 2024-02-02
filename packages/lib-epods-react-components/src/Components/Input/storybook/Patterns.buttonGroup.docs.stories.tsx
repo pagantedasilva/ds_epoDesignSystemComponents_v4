@@ -23,10 +23,11 @@ export default {
 	},
 };
 
-export const Group = ({ error, positive, disabled, size, warning, ...args }: InputProps) => {
+export const Group = ({ error, positive, disabled, size='mini', warning, ...args }: InputProps) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	const [css] = useStyletron();
+
 	return (
 		<div
 			className="d-flex align-items-stretch p-relative"
@@ -36,6 +37,7 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 		>
 				<Input
 					{...args}
+					size={"mini"}
 					ref={myRef}
 					tabIndex={0}
 					name="name"
@@ -45,14 +47,13 @@ export const Group = ({ error, positive, disabled, size, warning, ...args }: Inp
 					aria-label="Real label"
 					warning={warning}
 					disabled={disabled}
-					size="mini"
 					className={'rounded-0 rounded-left border-right-0 ' + css({':focus-within': {position: 'relative', zIndex: 1}})}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);
 					}}
 				/>
-				<Button iconBefore="warning" theme="tertiary" shape='last' size="mini" />
+				<Button iconBefore="warning" theme="tertiary" shape='last' size={"mini"}/>
 		</div>
 	);
 };

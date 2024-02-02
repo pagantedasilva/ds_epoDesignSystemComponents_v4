@@ -41,7 +41,8 @@ export const argTypes = {
     },
     title: {
         description: 'Title text that appears in bold',
-        table: { category: 'Content' }
+        table: { category: 'Content' },
+        defaultValue: " "
     },
     text: {
         description: 'Main text that displays the feedback message',
