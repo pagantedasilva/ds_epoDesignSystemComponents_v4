@@ -51,7 +51,7 @@ export const NestedGroupsWithPanels = () => {
 						<Checkbox
 							className={css({ width: 'calc(100% - 20px)' })}
 							aria-label="Checkbox label"
-							onChange={(e: any) => {
+							onChange={(e) => {
 								const target = e.target as HTMLInputElement;
 								setCheckA(target.checked);
 								setCheckB(target.checked);
