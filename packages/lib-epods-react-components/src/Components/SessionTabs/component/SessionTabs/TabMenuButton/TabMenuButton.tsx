@@ -24,6 +24,7 @@ export interface TabMenuButtonProps {
 	tabRef: any;
 	truncateText: boolean;
 	size: string;
+	phantom?: boolean;
 	showOptions?: boolean;
 	callToClose: any;
 	tabIndex: string | number;
@@ -53,6 +54,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	tabRef,
 	truncateText,
 	size,
+	phantom,
 	showOptions = true,
 	callToClose,
 	tabIndex,
@@ -74,6 +76,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			onClick={handleClick}
 			ref={tabRef}
 			edit={isTabEditing}
+			phantom={phantom}
 		>
 			<div
 				className={css({
