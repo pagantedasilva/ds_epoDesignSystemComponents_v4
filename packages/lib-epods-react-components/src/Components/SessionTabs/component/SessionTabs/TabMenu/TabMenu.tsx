@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useStyletron } from 'styletron-react';
 import TabMenuButton from '../TabMenuButton/TabMenuButton';
 import {
@@ -121,7 +121,8 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							overflow: 'hidden',
+							overflow: 'clip',
+							height: '100%',
 							display: 'inline-block',
 							listStyleType: 'none',
 							listStylePosition: 'outside',
@@ -263,17 +264,6 @@ const TabMenuRenderer = ({
 		return null;
 	};
 
-	const componentHeight = useMemo(() => {
-		switch (size) {
-			case 'mini':
-				return 36;
-			case 'compact':
-				return 38;
-			default:
-				return 42;
-		}
-	}, [size]);
-
 	return (
 		<>
 			<li
@@ -290,7 +280,7 @@ const TabMenuRenderer = ({
 					textAlign: 'center',
 					verticalAlign: 'bottom',
 					fontSize: '100%',
-					height: `${componentHeight}px`,
+					height: '100%',
 					':focus-visible': {
 						outlineWidth: '0 !important',
 						border: '2px solid var(--epods--color-bg-primary) !important',

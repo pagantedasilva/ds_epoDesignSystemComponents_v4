@@ -184,7 +184,6 @@ const TabsNext = props => {
 							placement: 'bottomLeft',
 						}}
 						aria-label={title}
-						// TODO: Fix buttons
 						onKeyDown={e => {
 							(e.key === 'Enter' || e.code === 'Space') && startHandler();
 						}}
@@ -201,13 +200,24 @@ const TabsNext = props => {
 		return null;
 	};
 
+	const componentHeight = () => {
+		switch (size) {
+			case 'mini':
+				return 36;
+			case 'compact':
+				return 38;
+			default:
+				return 42;
+		}
+	};
+
 	return (
 		<div ref={containerRef} data-epo={`epo-tabs-session-${meta.version}`}>
 			<span id="tabs-next-popover-mount-node" ref={tabsNextPopoverRef} />
 			<div
 				className={css({
 					display: 'flex',
-					flex: '1 1 auto',
+					height: `${componentHeight()}px`,
 					pointerEvents: 'none',
 					maxWidth: 'max-content',
 					outline: activeDndId ? '1px dashed var(--epods--color-blue-a-700)' : 'none',
@@ -217,6 +227,7 @@ const TabsNext = props => {
 				<div
 					className={css({
 						display: 'flex',
+						height: '100%',
 						maxWidth: '100%',
 						overflow: 'hidden',
 						backgroundColor: 'var(--epods--color-bg)',
@@ -231,6 +242,7 @@ const TabsNext = props => {
 						id="sessionsWrap"
 						className={css({
 							display: 'flex',
+							height: '100%',
 							overflowX: 'scroll',
 							'::-webkit-scrollbar': {
 								display: 'none',
