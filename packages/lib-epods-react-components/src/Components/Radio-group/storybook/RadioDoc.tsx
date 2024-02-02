@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Radio buttons within the RadioGroup
 	 */
-	children?: ReactNode;
+	children?: Array<React.ReactNode>;
 	/**
 	 * Renders component in disabled state
 	 */
@@ -26,7 +26,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Calls an onBlur event
 	 */
-	onBlur?: React.FocusEventHandler<HTMLInputElement>;
+	onBlur?: React.FocusEventHandler<HTMLDivElement> & ((e: React.ChangeEvent<HTMLInputElement>) => unknown);
 	/**
 	 * Calls an onChange event
 	 */
@@ -34,15 +34,15 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Calls an onFocus event
 	 */
-	onFocus?: React.FocusEventHandler<HTMLInputElement>;
+	onFocus?: React.FocusEventHandler<HTMLDivElement> & ((e: React.ChangeEvent<HTMLInputElement>) => unknown);
 	/**
 	 * Calls an onMouseEnter event
 	 */
-	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
+	onMouseEnter?: React.MouseEventHandler<HTMLDivElement> & ((e: React.ChangeEvent<HTMLInputElement>) => unknown);
 	/**
 	 * Calls an onMouseLeave event
 	 */
-	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
+	onMouseLeave?: React.MouseEventHandler<HTMLDivElement> & ((e: React.ChangeEvent<HTMLInputElement>) => unknown);
 	/**
 	 * Renders component in required state
 	 */
@@ -53,7 +53,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	value?: string;
 }
 
-export const RadioGroup: FC<IPropTypes> = props => {
+export const RadioGroup: FC<IPropTypes> = (props) => {
 	return <BaseRadioGroup {...props} />;
 };
 

@@ -1,3 +1,4 @@
+import React from 'react';
 import { styled } from 'baseui';
 import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
@@ -12,13 +13,14 @@ import {
 	CaptionLineHeight,
 } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
+import { StyleObject } from 'styletron-standard';
 
 interface ICheckboxIcon {
-	children: any;
+	children: React.JSX.Element;
 	className: string;
 }
 
-export const RadioIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }) => {
+export const RadioIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }): StyleObject => {
 	return {
 		color: 'var(--epods--color-text-inverted)',
 		fontSize: 'var(--epods--checkbox-size-base)',
@@ -26,51 +28,54 @@ export const RadioIcon = styled<'i', ICheckboxIcon, any>('i', ({ $theme }) => {
 	};
 });
 
-export const RadioRoot = ($theme: any) => {
+export const RadioRoot = (): StyleObject => {
 	return {
 		alignItems: 'center',
 		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
-		position: 'relative' as any,
+		position: 'relative',
 	};
 };
 
-export const RadioLabel = ($theme: any, $disabled: boolean, { size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
-    const isTruncated = textDisplayMode === 'truncated';
+export const RadioLabel = (
+	$disabled: boolean,
+	{ size = 'default', textDisplayMode = 'truncated' }: ISmartProps,
+): StyleObject => {
+	const isTruncated = textDisplayMode === 'truncated';
 
-    return {
-        paddingLeft: 'var(--epods--space-inset-s)',
-        alignItems: 'center',
-        overflow: isTruncated ? 'hidden' : 'initial',
-        whiteSpace: isTruncated ? 'nowrap' : 'normal',
-        textOverflow: isTruncated ? 'ellipsis' : 'clip',
-        lineHeight: CheckBoxLineHeight[size],
-        fontFamily: 'var(--epods--font-base)',
-        fontSize: CheckBoxFontSize[size],
-        marginRight: 'var(--epods--checkbox-label-horizontal-padding)',
-        color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
-    };
+	return {
+		paddingLeft: 'var(--epods--space-inset-s)',
+		alignItems: 'center',
+		overflow: isTruncated ? 'hidden' : 'initial',
+		whiteSpace: isTruncated ? 'nowrap' : 'normal',
+		textOverflow: isTruncated ? 'ellipsis' : 'clip',
+		lineHeight: CheckBoxLineHeight[size],
+		fontFamily: 'var(--epods--font-base)',
+		fontSize: CheckBoxFontSize[size],
+		marginRight: 'var(--epods--checkbox-label-horizontal-padding)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
+	};
 };
 
-export const RadioDescription = ({ size = 'default', textDisplayMode = 'truncated' }: ISmartProps) => {
-    const isTruncated = textDisplayMode === 'truncated';
+export const RadioDescription = ({ size = 'default', textDisplayMode = 'truncated' }: ISmartProps): StyleObject => {
+	const isTruncated = textDisplayMode === 'truncated';
 
-    return {
-        maxWidth: 'none',
-        marginLeft: 'var(--epods--checkbox-caption-margin)',
-        marginBottom: 'var(--epods--space-inset-s)',
-        alignItems: 'center',
-        lineHeight: CaptionLineHeight[size],
-        fontFamily: 'var(--epods--font-base)',
-        fontSize: CaptionFontSize[size],
-        color: 'var(--epods--checkbox-caption-color)',
-        overflow: isTruncated ? 'hidden' : 'initial',
-        whiteSpace: isTruncated ? 'nowrap' : 'normal',
-        textOverflow: isTruncated ? 'ellipsis' : 'clip',
-    };
+	return {
+		maxWidth: 'none',
+		marginLeft: 'var(--epods--checkbox-caption-margin)',
+		marginBottom: 'var(--epods--space-inset-s)',
+		alignItems: 'center',
+		lineHeight: CaptionLineHeight[size],
+		fontFamily: 'var(--epods--font-base)',
+		fontSize: CaptionFontSize[size],
+		color: 'var(--epods--checkbox-caption-color)',
+		overflow: isTruncated ? 'hidden' : 'initial',
+		whiteSpace: isTruncated ? 'nowrap' : 'normal',
+		textOverflow: isTruncated ? 'ellipsis' : 'clip',
+	};
 };
 
-export const RadioInput = ($theme: any, props: ISmartProps) => {
+export const RadioInput = (props: ISmartProps): StyleObject => {
 	const marginBottom = props.description
 		? {}
 		: {
@@ -78,7 +83,7 @@ export const RadioInput = ($theme: any, props: ISmartProps) => {
 				marginRight: '0',
 				marginBottom: 'var(--epods--space-inset-s)',
 				marginLeft: '0',
-		  }; // TODO: create new variable
+		  };
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: 'var(--epods--checkbox-size-base)',
@@ -91,13 +96,10 @@ export const RadioInput = ($theme: any, props: ISmartProps) => {
  * Outter dot color control
  */
 export const RadioCheckmark = (
-	$theme: any,
 	$isFocused: boolean,
 	$isHovered: boolean,
-	$isActive: boolean,
 	$disabled: boolean,
 	$checked: boolean,
-	$isIndeterminate: boolean,
 	props: ISmartProps,
 ) => {
 	const state = $checked ? State.CHECKED : State.UNCHECKED;
@@ -125,7 +127,7 @@ export const RadioCheckmark = (
 	};
 };
 
-export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: boolean) => {
+export const RadioCheckmarkInner = ($disabled: boolean, $checked: boolean): StyleObject => {
 	return $disabled
 		? $checked
 			? { backgroundColor: 'var(--epods--color-text-inverted)' }

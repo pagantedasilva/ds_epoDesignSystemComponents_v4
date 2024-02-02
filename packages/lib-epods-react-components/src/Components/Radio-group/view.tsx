@@ -11,11 +11,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<RadioGroup
 			{...rest}
 			ref={ref}
-			overrides={
-				overrides
-					? mergeOverrides(radiogroupOverrides(rest) as any, overrides as any)
-					: (radiogroupOverrides(rest) as any)
-			}
+			overrides={overrides ? mergeOverrides(radiogroupOverrides(rest), overrides) : radiogroupOverrides(rest)}
 		>
 			{props.children}
 		</RadioGroup>
