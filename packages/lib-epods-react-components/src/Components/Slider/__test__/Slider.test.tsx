@@ -93,7 +93,7 @@ describe('Slider component', () => {
 	const getCoords = (charlie: any) => (isElement(charlie) ? getElementClientCenter(charlie) : charlie);
 
 	const sleep = (ms: number) =>
-		new Promise(resolve => {
+		new Promise((resolve) => {
 			setTimeout(resolve, ms);
 		});
 

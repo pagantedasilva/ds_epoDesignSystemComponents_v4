@@ -1,4 +1,4 @@
-import { SliderOverrides, State } from 'baseui/slider';
+import { State } from 'baseui/slider';
 import React, { FC } from 'react';
 import { Slider as BaseSlider } from '../index';
 import { ISmartCustomProps, KIND } from '../types';
@@ -35,10 +35,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	kind?: KIND[keyof KIND];
+	kind?: keyof typeof KIND;
 }
 
-export const Slider: FC<IPropTypes> = props => {
+export const Slider: FC<IPropTypes> = (props) => {
 	return <BaseSlider {...props} />;
 };
 

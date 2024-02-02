@@ -1,11 +1,11 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
 	kind: {
 		description: 'Defines the variant of the component',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: ['circle', 'default'],
+			},
 		},
 		control: {
 			type: 'select',

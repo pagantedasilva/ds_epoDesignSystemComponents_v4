@@ -1,10 +1,11 @@
 import { SliderProps } from 'baseui/slider';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React from 'react';
 
-export interface KIND {
+export declare const KIND: {
 	default: 'default';
 	circle: 'circle';
-}
+};
 
 /**
  * ---------------------------------
@@ -15,7 +16,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the kind of thumb on the slider.
 	 */
-	kind?: KIND[keyof KIND];
+	kind?: keyof typeof KIND;
 }
 
 // External libraries props shared between smart and dummy
@@ -24,7 +25,7 @@ type ISharedExternalProps = SliderProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'onChange'>, 'ref'>;
+	Omit<React.ComponentProps<'input'>, 'value' | 'onChange' | 'ref'>;
 
 /**
  * ---------------------------------
@@ -60,6 +61,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ----------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

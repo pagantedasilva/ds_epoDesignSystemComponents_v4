@@ -17,7 +17,7 @@ export const overrides = (props: ISmartProps, ref: any) => {
 
 	return {
 		Root: {
-			...sliderRootStyles(props),
+			...sliderRootStyles(),
 			props: {
 				...getBaseCustomProps(props),
 				className: props.className,
@@ -31,7 +31,7 @@ export const overrides = (props: ISmartProps, ref: any) => {
 			...sliderTrackStyles(),
 		},
 		Tick: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					fontFamily: 'var(--epods--font-base)',
 					color: 'var(--epods--color-text-primary)',
