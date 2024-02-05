@@ -33,7 +33,7 @@ interface PopoverOptions {
 
 interface ItemType {
 	appendPopoverOptions: [PopoverOptions];
-	prependPopoverOptions: any;
+	prependPopoverOptions: [PopoverOptions];
 	disabled: boolean;
 	editName: () => void;
 	id: string;
@@ -133,6 +133,7 @@ const _TabMenu = props => {
 		if (!(contextMenuOptions?.length ?? dropdownOptions?.length)) {
 			return;
 		} else {
+			// Find the li item to get the id
 			const closestLi = e.target.closest('li');
 			if (closestLi) {
 				const itemId = closestLi.getAttribute('data-key');

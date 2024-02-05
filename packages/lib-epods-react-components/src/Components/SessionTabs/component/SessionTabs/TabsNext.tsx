@@ -134,7 +134,7 @@ const TabsNext = props => {
 	const scrollToTab = tabId => {
 		const tabBar = scrollContainerRef.current;
 		if (tabBar) {
-			const tabElement = tabBar.querySelector(`[data-tab-id="${tabId}"]`);
+			const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
 			if (tabElement) {
 				const tabBarRect = tabBar.getBoundingClientRect();
 				const tabRect = tabElement.getBoundingClientRect();
