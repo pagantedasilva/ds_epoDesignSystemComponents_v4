@@ -32,19 +32,49 @@ const PanelResizer = props => {
 	const [css] = useStyletron();
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
+	const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
+
 	useEffect(() => {
-		const handleResize = () => {
+		const handleResize = async () => {
 			const container = containerRef.current;
 			if (container) {
-				console.log('container.scrollHeight:', container.scrollHeight);
-
-				console.log('container.clientHeight:', container.clientHeight);
-
 				let isOverflow = container.scrollHeight > container.clientHeight;
-				console.log('Overflow:', isOverflow);
 
-				if (isOverflow) {
-					// Reduce the with of the biggest item 24px until it is not overflowing anymore
+				while (isOverflow) {
+					// First, iterate through each element and find the width of the maximum width item
+					const items = container.getElementsByClassName('drawer-item');
+					let currentMaxWidth = 0;
+
+					for (let i = 0; i < items.length; i++) {
+						const item = items[i] as HTMLElement; // Cast to HTMLElement
+						const itemWidth = item.clientWidth;
+
+						if (itemWidth > currentMaxWidth) {
+							currentMaxWidth = itemWidth;
+						}
+					}
+
+					console.log('Current max width:', currentMaxWidth);
+
+					// Set the value of that item and only that item -64px WIDTH_DECREMENT
+					if (currentMaxWidth > 64) {
+						setMaxItemWidth(currentMaxWidth - 64);
+					}
+
+					// Update the width of the biggest item
+					const biggestItem = Array.from(items).find(
+						item => (item as HTMLElement).clientWidth === currentMaxWidth,
+					);
+					if (biggestItem) {
+						(biggestItem as HTMLElement).style.width = `${maxItemWidth}px`;
+					}
+
+					const TIMEOUT = 2;
+					console.log(`Waiting for ${TIMEOUT} seconds...`);
+					await new Promise(resolve => setTimeout(resolve, TIMEOUT));
+
+					// Check overflow again after reducing width
+					isOverflow = container.scrollHeight > container.clientHeight;
 				}
 			}
 		};
@@ -54,7 +84,7 @@ const PanelResizer = props => {
 		return () => {
 			window.removeEventListener('resize', handleResize);
 		};
-	}, []);
+	}, [maxItemWidth]);
 
 	const [isResizing, setIsResizing] = useState(false);
 	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
