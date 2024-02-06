@@ -11,7 +11,7 @@ describe('Progress bar component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<ProgressBarWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -33,7 +33,7 @@ describe('Progress bar component', () => {
 	});
 
 	test('is rendered with custom label', () => {
-		const { getByTestId, getByText } = render(
+		const { getByText } = render(
 			<ProgressBar
 				value={20}
 				showLabel

@@ -1,7 +1,9 @@
 import { ProgressBarProps } from 'baseui/progress-bar';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React from 'react';
 
-export interface SIZE {
+
+export declare const TSize: {
 	small: 'small';
 	large: 'large';
 }
@@ -12,10 +14,38 @@ export interface ISharedOwnProps {
 	 * Defines the colour of the progress bar
 	 */
 	barcolor?: string;
+	/**
+	 * Allows to display a custom label
+	 */
+	getProgressLabel?: (value: number, maxValue: number, minValue: number) => React.ReactNode;
+    /**
+	 * Shows an infinite progress bar
+	 */
+	infinite?: boolean;
+	/**
+	 * Shows the progress bar label
+	 */
+	showLabel?: boolean;
+	/**
+	 * Defines how many steps the progress bar has
+	 */
+	steps?: number;
+	/**
+	 * Sets a custom completion value
+	 */
+    successValue?: number;
+	/** Maximum possible value. */
+	maxValue?: number;
+	/** Minimum possible value. */
+	minValue?: number;
+	/**
+	 * Renders component in provided size.
+	 */
+	size?: keyof typeof TSize;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ProgressBarProps;
+type ISharedExternalProps = Omit<ProgressBarProps, "getProgressLabel" | "infinite" | "showLabel" | "steps" | "successValue" | "maxValue" | "minValue" | "size">;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -52,6 +82,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

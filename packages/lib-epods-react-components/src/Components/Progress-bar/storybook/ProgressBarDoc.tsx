@@ -6,7 +6,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Allows to display a custom label
 	 */
-	getProgressLabel?: (value: number, successValue: number) => React.ReactNode;
+	getProgressLabel?: (value: number, maxValue: number, minValue: number) => React.ReactNode;
 	/**
 	 * Shows an infinite progress bar
 	 */
@@ -30,10 +30,10 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Progress bar value attribute normalized in the 0 to 100 range
 	 */
-	value?: number;
+	value: number;
 }
 
-export const ProgressBar: FC<IPropTypes> = props => {
+export const ProgressBar: FC<IPropTypes> = (props) => {
 	return <BaseProgressBar {...props} />;
 };
 
