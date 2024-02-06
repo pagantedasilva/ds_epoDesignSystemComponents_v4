@@ -141,7 +141,7 @@
 		"replace-in-file": "^7.0.1",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"rollup-plugin-sass": "1.12.17",
-		"yarn": "1.22.10"
+		"yarn": "1.22.13"
 	},
 	"husky": {
 		"hooks": {}
