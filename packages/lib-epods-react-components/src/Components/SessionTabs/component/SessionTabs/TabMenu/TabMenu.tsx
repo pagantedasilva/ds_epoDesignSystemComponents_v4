@@ -21,6 +21,8 @@ import { restrictToHorizontalAxis, restrictToParentElement } from '@dnd-kit/modi
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
+import { ArrowDirection, FocusManager } from '../../../../../Lib/FocusManager';
+
 const testId = 'session-tabs';
 
 interface PopoverOptions {
@@ -187,7 +189,6 @@ const _TabMenu = props => {
 						data-testid={`${testId}-list`}
 						// TODO: Fix "aria-labelledby" accesibility issues
 						// aria-labelledby="tablist-1"
-						onContextMenu={handleContextMenu}
 					>
 						{items?.map((item, index) => {
 							return (
@@ -213,42 +214,45 @@ const _TabMenu = props => {
 									truncateText={truncateText}
 									showOptions={showOptions}
 									makeTabVisible={makeTabVisible}
+									onContextMenu={handleContextMenu}
 								/>
 							);
 						})}
-						<ContextMenu {...menuProps} closeOnClick>
-							<ContextMenuItem>
-								{currentContextMenuItem && (
-									<List
-										size={'compact' as any}
-										styleListContainer={{ textAlign: 'left' }}
-										hideFocusRing
-										items={[
-											...(currentContextMenuItem.prependPopoverOptions
-												? [
-														...currentContextMenuItem.prependPopoverOptions,
-														{ separator: true, disabled: true },
-												  ]
-												: []),
-											...contextMenuOptions,
-											...(currentContextMenuItem.appendPopoverOptions
-												? [
-														{ separator: true, disabled: true },
-														...currentContextMenuItem.appendPopoverOptions,
-												  ]
-												: []),
-										]}
-										onItemSelect={(selectedItem: any) => {
-											if (selectedItem?.item?.actionId === 'rename') {
-												activateTab(currentContextMenuItem.id);
-												setCurrentEditingTab(currentContextMenuItem.id);
-											} else {
-												onDropdownAction(selectedItem, currentContextMenuItem.id);
-											}
-										}}
-									/>
-								)}
-							</ContextMenuItem>
+						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
+							<FocusManager direction={ArrowDirection.UpDown}>
+								<ContextMenuItem>
+									{currentContextMenuItem && (
+										<List
+											size={'compact' as any}
+											styleListContainer={{ textAlign: 'left' }}
+											hideFocusRing
+											items={[
+												...(currentContextMenuItem.prependPopoverOptions
+													? [
+															...currentContextMenuItem.prependPopoverOptions,
+															{ separator: true, disabled: true },
+													  ]
+													: []),
+												...contextMenuOptions,
+												...(currentContextMenuItem.appendPopoverOptions
+													? [
+															{ separator: true, disabled: true },
+															...currentContextMenuItem.appendPopoverOptions,
+													  ]
+													: []),
+											]}
+											onItemSelect={(selectedItem: any) => {
+												if (selectedItem?.item?.actionId === 'rename') {
+													activateTab(currentContextMenuItem.id);
+													setCurrentEditingTab(currentContextMenuItem.id);
+												} else {
+													onDropdownAction(selectedItem, currentContextMenuItem.id);
+												}
+											}}
+										/>
+									)}
+								</ContextMenuItem>
+							</FocusManager>
 						</ContextMenu>
 					</ul>
 				</div>
@@ -278,6 +282,7 @@ const TabMenuRenderer = ({
 	showOptions,
 	tabIndex,
 	makeTabVisible,
+	onContextMenu,
 }) => {
 	const [css] = useStyletron();
 	const [tabName, setTabName] = useState(item.name);
@@ -381,6 +386,7 @@ const TabMenuRenderer = ({
 						}
 					}
 				}}
+				onContextMenu={onContextMenu}
 			>
 				<TabMenuButton
 					tabIndex={tabIndex}
