@@ -7,7 +7,7 @@ import { styled } from '../../Themes';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View = React.forwardRef((props: IDummyProps, ref) => {
 	const {
 		headerEllipsis,
 		overrides,
@@ -23,16 +23,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Card
 			{...rest}
 			title={true}
-			overrides={
-				overrides ? mergeOverrides(customOverrides(props, ref), overrides as any) : customOverrides(props, ref)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props, ref), overrides) : customOverrides(props, ref)}
 		>
 			{props.children}
 		</Card>
 	);
 });
 
-export const CardFooter = styled('div', ({ $theme }: any) => {
+export const CardFooter = styled('div', () => {
 	return {
 		display: 'flex',
 		justifyContent: 'space-between',

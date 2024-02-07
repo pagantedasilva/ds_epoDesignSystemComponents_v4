@@ -3,39 +3,64 @@ export const argTypes = {
 		description: 'Icon for the header',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: 'ReactNode',
+			},
 		},
 		defaultValue: 'home',
+		control: { type: 'text' },
 	},
 	header: {
 		description: 'Header of the card',
 		table: {
 			category: 'Content',
+			type: {
+				summary: 'ReactNode',
+			},
 		},
+		control: { type: 'text' },
 		defaultValue: 'Card title',
 	},
 	size: {
 		description: 'Changes spacing of card',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: ['default', 'compact'],
+			},
 		},
+		control: { type: 'select', options: ['default', 'compact'] },
+		defaultValue: 'default',
 	},
 	hideHeader: {
 		description: 'Hides the header',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: 'boolean',
+			},
 		},
+		control: { type: 'boolean' },
 	},
 	headerEllipsis: {
 		description: 'Cuts the header text and adds "..." at the end',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: 'boolean',
+			},
 		},
+		control: { type: 'boolean' },
 	},
 	headerBackground: {
 		description: 'Header background color',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: 'string',
+			},
 		},
+		control: { type: 'color' },
 	},
 	expanded: {
 		description: 'Expands the card using all the available height',
@@ -47,13 +72,21 @@ export const argTypes = {
 		description: 'Hides the horizontal separator of the header',
 		table: {
 			category: 'Theme and layout',
+			type: {
+				summary: 'boolean',
+			},
 		},
+		control: { type: 'boolean' },
 	},
 	children: {
 		description: 'Content of the card',
 		table: {
 			category: 'Content',
+			type: {
+				summary: 'ReactNode',
+			},
 		},
+		control: { type: 'object' },
 	},
 	contentProps: {
 		description: 'Injects properties',
@@ -63,6 +96,7 @@ export const argTypes = {
 				summary: 'Object',
 			},
 		},
+		control: { type: 'object' },
 	},
 	contentStyles: {
 		description: 'Injects styles',
@@ -72,6 +106,7 @@ export const argTypes = {
 				summary: 'Object',
 			},
 		},
+		control: { type: 'object' },
 	},
 	// -----------------------------------
 	id: { table: { disable: true } },
