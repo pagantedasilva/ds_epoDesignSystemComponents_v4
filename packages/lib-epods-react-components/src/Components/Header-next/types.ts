@@ -19,11 +19,11 @@ export interface UserData {
 	/**
 	 * Apps and/or projects (Not favorite)
 	 */
-	allProjects: ProjectData[];
-	/**
-	 * Favorite apps and/or projects
-	 */
-	highlightedProjects: ProjectData[];
+	projects: ProjectData[];
+	// /**
+	//  * Favorite apps and/or projects
+	//  */
+	// highlightedProjects: ProjectData[];
 }
 
 export type LanguageItemType = {
@@ -98,9 +98,9 @@ export type LeftContainerHeaderType = {
 	 */
 	onClickProductName?: (event: MouseEvent) => void;
 	/**
-	 * 
+	 *
 	 */
-	size?: 'default' | 'compact'
+	size?: 'default' | 'compact';
 };
 
 export type RightContainerHeaderType = {

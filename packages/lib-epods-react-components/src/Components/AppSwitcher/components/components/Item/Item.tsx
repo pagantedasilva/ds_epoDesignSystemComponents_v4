@@ -1,6 +1,6 @@
 import { DraggableSyntheticListeners } from '@dnd-kit/core';
 import { Transform } from '@dnd-kit/utilities';
-import React from 'react';
+import React, { KeyboardEvent } from 'react';
 import { useStyletron } from 'styletron-react';
 import { itemDragging, itemStyle, wrapper } from './styles';
 
@@ -64,7 +64,11 @@ export const Item = React.memo(
 			ref,
 		) => {
 			const [css]: any = useStyletron();
-
+			const onKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
+				if (dragging && e.key === 'Tab') {
+					e.preventDefault();
+				}
+			};
 			return renderItem ? (
 				renderItem({
 					dragOverlay: Boolean(dragOverlay),
@@ -86,6 +90,8 @@ export const Item = React.memo(
 						{
 							...wrapperStyle,
 							transition: [transition, wrapperStyle?.transition].filter(Boolean).join(', '),
+							maxHeight: 'var(--epods--app-switcher-height)',
+							maxWidth: 'var(--epods--app-switcher-width)',
 							'--translate-x': transform ? `${Math.round(transform.x)}px` : undefined,
 							'--translate-y': transform ? `${Math.round(transform.y)}px` : undefined,
 							'--scale-x': transform?.scaleX ? `${transform.scaleX}` : undefined,
@@ -95,6 +101,7 @@ export const Item = React.memo(
 						} as React.CSSProperties
 					}
 					ref={ref}
+					onKeyDown={onKeyDown}
 				>
 					<div
 						className={
@@ -104,10 +111,8 @@ export const Item = React.memo(
 							}) + ' epods-switch-item'
 						}
 						style={style}
-						data-cypress="draggable-item"
 						{...(!handle ? listeners : undefined)}
 						{...props}
-						tabIndex={!handle ? 0 : undefined}
 					>
 						{value}
 					</div>
