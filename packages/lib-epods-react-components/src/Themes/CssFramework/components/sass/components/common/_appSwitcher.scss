@@ -12,10 +12,14 @@
 }
 
 .epods-switch-item:hover .epods-switcher-handle {
-	visibility: visible;
+	display: block;
 }
 .epods-switch-item .epods-switcher-handle {
-	visibility: hidden;
+	display: none;
+}
+
+.epods-switch-item .epods-switcher-indicator {
+	display: none;
 }
 
 .epods-switcher {
@@ -34,6 +38,14 @@
 				.epods-switcher-text {
 					display: inline-block;
 				}
+				.epods-switcher-indicator {
+					display: block;
+					position: absolute;
+					color: var(--epods--color-text-primary) !important;
+					top: 5px;
+					left: 4px;
+					rotate: 45deg;
+				}
 			}
 		}
 		&:hover {
@@ -41,6 +53,9 @@
 			z-index: 1;
 			.epods-switcher-text {
 				display: inline-block;
+			}
+			.epods-switcher-indicator {
+				display: none !important;
 			}
 			> div {
 				background-color: var(--epods--color-bg-hover);

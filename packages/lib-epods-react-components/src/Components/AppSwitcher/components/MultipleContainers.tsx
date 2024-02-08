@@ -15,7 +15,6 @@ import {
 	UniqueIdentifier,
 	useSensor,
 	useSensors,
-	DragCancelEvent,
 } from '@dnd-kit/core';
 import {
 	AnimateLayoutChanges,

@@ -103,19 +103,35 @@ export const Item = React.memo(
 					ref={ref}
 					onKeyDown={onKeyDown}
 				>
-					<div
-						className={
-							css({
-								...itemStyle(dragOverlay || false),
-								...itemDragging(dragging || false),
-							}) + ' epods-switch-item'
-						}
-						style={style}
-						{...(!handle ? listeners : undefined)}
-						{...props}
-					>
-						{value}
-					</div>
+					{dragging ? (
+						<div
+							className={
+								css({
+									...itemStyle(dragOverlay || false),
+									...itemDragging(dragging || false),
+								}) + ' epods-switch-item'
+							}
+							style={style}
+							{...(!handle ? listeners : undefined)}
+							{...props}
+						>
+							{/* {value} */}
+						</div>
+					) : (
+						<div
+							className={
+								css({
+									...itemStyle(dragOverlay || false),
+									...itemDragging(dragging || false),
+								}) + ' epods-switch-item'
+							}
+							style={style}
+							{...(!handle ? listeners : undefined)}
+							{...props}
+						>
+							{value}
+						</div>
+					)}
 				</li>
 			);
 		},

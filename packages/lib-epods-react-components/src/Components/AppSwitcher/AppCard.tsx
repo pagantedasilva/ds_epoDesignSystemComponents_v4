@@ -1,6 +1,7 @@
 import React, { KeyboardEvent, MouseEvent } from 'react';
 import { Icon } from '..';
 import DragIndicator from '../../Icons/DragIndicator';
+import ZoomOutMap from '../../Icons/ZoomOutMap';
 import { useStyletron } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { ProjectData } from '../Header-next/types';
@@ -21,15 +22,25 @@ export const AppCard = (props: { project: ProjectData }) => {
 		}
 	};
 
+	const mouseDownHandler = (event: MouseEvent<HTMLElement>) => {
+		console.log(event.button);
+		if (event.button === 1) {
+			// do something on middle mouse button click
+			// console.log(event);
+		}
+	};
+
 	return (
 		<section
 			key={id}
 			data-epods-projectid={id}
 			className={'h-100 epods-switcher-wrapper '}
 			onClick={() => openApp()}
+			onMouseDown={mouseDownHandler}
 		>
 			<div className={'pr-s pl-s pb-s2 ' + css({ ':focus': focusRingInset })} tabIndex={0} onKeyDown={onKeyDown}>
 				<DragIndicator className="epods-switcher-handle" />
+				<ZoomOutMap className="epods-switcher-indicator" size="small" />
 				<div className="p-m epods-switcher-logo">
 					{icon ? (
 						<img src={icon} alt={`${label} logo`} className="epods-switcher-logo-image" />
