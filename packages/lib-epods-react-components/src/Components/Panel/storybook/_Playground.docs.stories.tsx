@@ -1,23 +1,21 @@
-import React, { useState } from 'react';
-import { PanelFooter, Panel, PanelProps, StatefulPanel } from '..';
-import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import React from 'react';
+import { PanelProps, StatefulPanel } from '..';
+import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Information/Panel',
 	component: StatefulPanel,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -28,7 +26,6 @@ export const PlaygroundLite = ({
 	onKeyDown,
 	...args
 }: PanelProps) => {
-
 	return (
 		<div
 			className="p-m my-0"
@@ -37,10 +34,7 @@ export const PlaygroundLite = ({
 				height: '250px',
 			}}
 		>
-			<StatefulPanel
-				{...args}
-				title={title}
-			>
+			<StatefulPanel {...args} title={title}>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</StatefulPanel>
 		</div>

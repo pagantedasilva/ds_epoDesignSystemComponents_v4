@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Panel } from '..';
@@ -47,8 +48,8 @@ describe('Panel component', () => {
 		);
 		const { container } = render(<PanelWithTheme />);
 		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('Panel header'));
-		expect(onClose).toBeCalled();
+		await userEvent.click(screen.getByText('Panel header'));
+		expect(onClose).toHaveBeenCalled();
 	});
 
 	test('is rendered with base icons', async () => {

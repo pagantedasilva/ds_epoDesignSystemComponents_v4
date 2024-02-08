@@ -2,6 +2,42 @@ import { StatefulPanelProps } from 'baseui/accordion';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+
+declare const TRounded: {
+	"rounded": "rounded",
+	"rounded-sm": 'rounded-sm',
+	'rounded-lg' : 'rounded-lg',
+	'rounded-0' : 'rounded-0',
+	'rounded-first': 'rounded-first',
+	'rounded-sm-first': 'rounded-sm-first',
+	'rounded-lg-first': 'rounded-lg-first',
+	'rounded-last': 'rounded-last',
+	'rounded-sm-last': 'rounded-sm-last',
+	'rounded-lg-last': 'rounded-lg-last',
+}
+
+declare const TTheme: {
+	default: 'default',
+	neutral: 'neutral', 
+	positive: 'positive',  
+	negative: 'negative',
+	info: 'info',  
+	warning: 'warning', 
+	phantom: 'phantom'
+}
+
+declare const TChevronPlacement: {
+	left: 'left', 
+	right: 'right'
+}
+
+declare const TSize : {
+	large: 'large',
+	default: 'default',
+	compact: 'compact',
+	mini: 'mini' 
+}
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -71,29 +107,19 @@ export interface ISharedOwnProps {
 	/**
 	 * Rounding of the corners
 	 */
-	rounded?:
-		| 'rounded'
-		| 'rounded-sm'
-		| 'rounded-lg'
-		| 'rounded-0'
-		| 'rounded-first'
-		| 'rounded-sm-first'
-		| 'rounded-lg-first'
-		| 'rounded-last'
-		| 'rounded-sm-last'
-		| 'rounded-lg-last';
+	rounded?: keyof typeof TRounded
 	/**
 	 * Themes attribute
 	 */
-	theme?: 'default' | 'neutral' | 'positive' | 'negative' | 'info' | 'warning' | 'phantom';
+	theme?: keyof typeof TTheme;
 	/**
 	 * Defines the position of the chevron
 	 */
-	chevronPlacement?: 'left' | 'right';
+	chevronPlacement?: keyof typeof TChevronPlacement;
 	/**
 	 * Sets the size density for the panel
 	 */
-	size?: 'large' | 'default' | 'compact' | 'mini' | string | undefined;
+	size?: keyof typeof TSize;
 	/**
 	 * Set the header background color
 	 */
