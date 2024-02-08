@@ -313,7 +313,7 @@ const TabMenuRenderer = ({
 				setTabName(item.name);
 			} else {
 				setCurrentEditingTab(undefined);
-				item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+				item.editName(tabName);
 			}
 			setCurrentEditingTab(undefined);
 		}
