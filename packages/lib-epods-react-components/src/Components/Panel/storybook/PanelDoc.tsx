@@ -37,7 +37,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	children?: ReactNode;
 }
 
-export const Panel: FC<IPropTypes> = props => {
+export const Panel: FC<IPropTypes> = (props) => {
 	return <BasePanel {...props}>{props.children}</BasePanel>;
 };
 

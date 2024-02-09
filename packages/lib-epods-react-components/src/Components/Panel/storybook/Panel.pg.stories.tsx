@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { PanelFooter, Panel, PanelProps, StatefulPanel } from '..';
-import { Button } from '../../Button';
-import { Link } from '../../Link';
+import React from 'react';
+import { PanelProps, StatefulPanel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
