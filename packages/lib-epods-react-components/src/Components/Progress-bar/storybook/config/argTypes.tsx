@@ -1,29 +1,32 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
 	value: {
 		description: 'Progress bar value (between 0 to 100)',
-		table: { category: 'Progress control' },
+		table: { category: 'Progress control', type: { summary: 'number' } },
 		control: { disable: true },
 	},
 	successValue: {
-		description: 'Sets a custom completion value',
-		table: { category: 'Progress control' },
+		description: 'Sets a custom completion value (100 by default)',
+		table: { category: 'Progress control', type: { summary: 'number' } },
+		control: { type: 'number' },
 		defaultValue: 100,
 	},
 	steps: {
-		description: 'Defines the number of steps included in the progress bar',
-		table: { category: 'Progress control' },
+		description: 'Defines the number of steps included in the progress bar (min value 1) ',
+		table: { category: 'Progress control', type: { summary: 'number' } },
+		control: { type: 'number', min: 1 },
+		defaultValue: 1,
 	},
 	infinite: {
 		description: 'Shows an infinite progress bar',
-		table: { category: 'Theming and layout' },
+		table: { category: 'Theming and layout', type: { summary: 'boolean' } },
+		control: { type: 'boolean' },
+		defaultValue: 0,
 	},
 	size: {
 		description: 'Defines the size of the component',
 		table: { category: 'Theming and layout' },
 		options: ['small', 'large'],
+		control: { type: 'select' },
 		defaultValue: 'large',
 	},
 	barcolor: {
@@ -33,15 +36,16 @@ export const argTypes = {
 	},
 	showLabel: {
 		description: 'Shows the progress bar label',
-		table: { category: 'Content' },
-		defaultValue: true,
+		table: { category: 'Content', type: { summary: 'boolean' } },
+		control: { type: 'boolean' },
+		defaultValue: 1,
 	},
 	getProgressLabel: {
 		description: 'Allows a custom label to be displayed',
 		table: {
 			category: 'Methods',
 			type: {
-				summary: '((value: number, successValue: number) => ReactNode)',
+				summary: '((value: number, maxValue: number, minValue: number) => ReactNode)',
 			},
 		},
 		control: { disable: true },

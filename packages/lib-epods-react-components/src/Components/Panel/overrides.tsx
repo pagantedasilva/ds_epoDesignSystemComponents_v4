@@ -42,7 +42,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 		},
 
 		Header: {
-			...(panelHeaderStyles(props, HTMLAttrs) as object),
+			...panelHeaderStyles(props),
 			props: {
 				'data-epo': `epo-panel-${meta.version}`,
 				'data-subcomponent': 'panel-header',
@@ -56,7 +56,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			},
 		},
 		ToggleIcon: {
-			component: ({ $expanded }: any) => {
+			component: ({ $expanded }) => {
 				return (
 					<StyledIconOverrides>
 						<StyledMIcon

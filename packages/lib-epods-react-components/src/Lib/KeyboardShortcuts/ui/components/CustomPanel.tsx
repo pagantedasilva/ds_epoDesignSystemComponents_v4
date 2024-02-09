@@ -2,9 +2,16 @@ import React from 'react';
 
 import { Panel, PanelProps } from 'baseui/accordion';
 import { PanelOverrides } from '../../../../Components/Panel/overrides';
+import type { IDummyProps } from '../../../../Components/Panel/types';
 
-export const CustomPanel: React.FC<PanelProps> = (props) => {
-	const customprops = { ...props, hideShadow: true, hideBorder: true, size: 'mini', hideBorderRight: true };
+export const CustomPanel = (props: PanelProps) => {
+	const customprops: IDummyProps = {
+		...props,
+		hideShadow: true,
+		hideBorder: true,
+		size: 'mini',
+		hideBorderRight: true,
+	};
 	return (
 		<Panel
 			{...customprops}

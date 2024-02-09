@@ -37,40 +37,40 @@ const sizes: { [key: string]: string } = {
 	large: 'var(--epods--space-inset-m2)',
 };
 
-const InputContainerError = {
+const InputContainerError: StyleObject = {
 	...borderColor('var(--epods--color-signal-error-border)'),
 	backgroundColor: 'var(--epods--color-signal-error-bg)',
 };
 
-const InputContainerWarning = {
+const InputContainerWarning: StyleObject = {
 	...borderColor('var(--epods--color-signal-warning-border)'),
 	backgroundColor: 'var(--epods--color-signal-warning-bg)',
 };
 
-const InputContainerPositive = {
+const InputContainerPositive: StyleObject = {
 	...borderColor('var(--epods--color-signal-success-border)'),
 	backgroundColor: 'var(--epods--color-signal-success-bg)',
 };
 
-const InputContainerInfo = {
+const InputContainerInfo: StyleObject = {
 	...borderColor('var(--epods--color-signal-info-border)'),
 	backgroundColor: 'var(--epods--color-signal-info-bg)',
 };
 
-const InputContainerNeutral = {
+const InputContainerNeutral: StyleObject = {
 	backgroundColor: 'var(--epods--color-bg)',
 	...borderColor('var(--epods--color-border)'),
 };
-const InputContainerDefault = {
+const InputContainerDefault: StyleObject = {
 	backgroundColor: 'var(--epods--color-bg-second-elevation)',
 	...borderColor('var(--epods--color-border-light)'),
 };
-const InputContainerPhantom = {
+const InputContainerPhantom: StyleObject = {
 	backgroundColor: 'transparent',
 	...borderColor('none'),
 };
 
-const themes: { [key: string]: any } = {
+const themes: { [key: string]: StyleObject } = {
 	default: InputContainerDefault,
 	neutral: InputContainerNeutral,
 	positive: InputContainerPositive,
@@ -80,30 +80,35 @@ const themes: { [key: string]: any } = {
 	phantom: InputContainerPhantom,
 };
 
-export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default', secondLevel, ...props }: any) => {
+export const PanelContainerStyles = ({
+	rounded = 'rounded-0',
+	theme = 'default',
+	secondLevel,
+	...props
+}: IDummyProps) => {
 	const isPresetRounders = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'].includes(rounded);
 	const isPresetLastRounders = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'].includes(rounded);
 	const isPresetFirstRounders = ['rounded-first', 'rounded-sm-first', 'rounded-lg-first'].includes(rounded);
 	const roundersDefinition = isPresetRounders
 		? borderRadius(`calc(${roundersContent[rounded]} + 1px)`)
 		: isPresetFirstRounders
-		? {
-				borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-				borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-				borderBottomRightRadius: '1px',
-				borderBottomLeftRadius: '1px',
-		  }
-		: isPresetLastRounders
-		? {
-				borderTopLeftRadius: '1px',
-				borderTopRightRadius: '1px',
-				borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
-				borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
-		  }
-		: borderRadius(rounded);
+		  ? {
+					borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
+					borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
+					borderBottomRightRadius: '1px',
+					borderBottomLeftRadius: '1px',
+		    }
+		  : isPresetLastRounders
+		    ? {
+						borderTopLeftRadius: '1px',
+						borderTopRightRadius: '1px',
+						borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
+						borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
+		      }
+		    : borderRadius(rounded);
 
 	const isPresetTheme = ['default', 'neutral', 'positive', 'negative', 'info', 'warning', 'phantom'].includes(theme);
-	const themeDefinition = isPresetTheme ? themes[theme] : theme;
+	const themeDefinition = isPresetTheme ? themes[theme] : themes['default'];
 
 	const _shadow =
 		props.hideShadow || theme == 'phantom'
@@ -122,26 +127,25 @@ export const PanelContainerStyles = ({ rounded = 'rounded-0', theme = 'default',
 				borderLeftWidth: '0',
 		  }
 		: props.hideBorder || theme == 'phantom'
-		? {
-				...borderWidth('0px'),
-		  }
-		: {
-				...borderStyle('solid'),
-				borderTopWidth: props.hideBorderTop ? '0' : '1px',
-				borderBottomWidth: props.hideBorderBottom ? '0' : '1px',
-				borderRightWidth: props.hideBorderRight ? '0' : '1px',
-				borderLeftWidth: props.hideBorderLeft ? '0' : '1px',
-		  };
+		  ? {
+					...borderWidth('0px'),
+		    }
+		  : {
+					...borderStyle('solid'),
+					borderTopWidth: props.hideBorderTop ? '0' : '1px',
+					borderBottomWidth: props.hideBorderBottom ? '0' : '1px',
+					borderRightWidth: props.hideBorderRight ? '0' : '1px',
+					borderLeftWidth: props.hideBorderLeft ? '0' : '1px',
+		    };
 	return {
-		style: ({ $theme }: any) => {
+		style: () => {
 			return {
-				//TODO: Change hex/rgba colors for color palette variables
 				..._border,
 				..._shadow,
 				...roundersDefinition,
 				...themeDefinition,
 				backgroundColor: 'transparent',
-			} as StyleObject;
+			};
 		},
 	};
 };
@@ -159,7 +163,7 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
 	const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme }) => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				borderBottomRightRadius: roundersDefinition,
@@ -167,15 +171,18 @@ export const panelContentStyles = ({ rounded = 'rounded-0', secondLevel, ...prop
 				transitionDuration: '0s',
 				backgroundColor: props.contentBackground || 'transparent',
 				color: $theme.panel.panelTextColor,
-			} as StyleObject;
+			};
 		},
 	};
 };
 
-export const contentStyles = (
-	{ rounded = 'rounded-0', size = 'default', secondLevel, transparentContent, ...props }: IDummyProps,
-	$theme: any,
-) => {
+export const contentStyles = ({
+	rounded = 'rounded-0',
+	size = 'default',
+	secondLevel,
+	transparentContent,
+	...props
+}: IDummyProps): StyleObject => {
 	const isPresetRounders = [
 		'rounded',
 		'rounded-0',
@@ -188,7 +195,7 @@ export const contentStyles = (
 	const roundersDefinition = isPresetRounders ? roundersContent[rounded] : rounded;
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
-	const sizesDefinition = isPresetSizes ? sizes[size] : size;
+	const sizesDefinition = isPresetSizes ? sizes[size] : sizes['default'];
 	const _separator = props.hideSeparator
 		? {
 				borderTopWidth: '0px',
@@ -216,17 +223,14 @@ export const contentStyles = (
 	} as StyleObject;
 };
 
-export const panelHeaderStyles = (
-	{ rounded = 'rounded-0', size = 'default', secondLevel, ...props }: any,
-	HTMLAttrs: any,
-) => {
-	const ellipsis = props.headerEllipsis
+export const panelHeaderStyles = ({ rounded = 'rounded-0', size = 'default', secondLevel, ...props }: IDummyProps) => {
+	/* const ellipsis = props.headerEllipsis
 		? {
 				whiteSpace: 'nowrap',
 				overflow: 'hidden',
 				textOverflow: 'ellipsis',
 		  }
-		: {};
+		: {}; */
 
 	const isPresetRounders = ['rounded', 'rounded-0', 'rounded-sm', 'rounded-lg'].includes(rounded);
 	const isPresetLastRounders = ['rounded-last', 'rounded-sm-last', 'rounded-lg-last'].includes(rounded);
@@ -235,28 +239,27 @@ export const panelHeaderStyles = (
 	const roundersDefinition = isPresetRounders
 		? borderRadius(`calc(${roundersContent[rounded]} + 1px)`)
 		: isPresetFirstRounders
-		? {
-				borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-				borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
-				borderBottomRightRadius: '1px',
-				borderBottomLeftRadius: '1px',
-		  }
-		: isPresetLastRounders
-		? {
-				borderTopLeftRadius: '1px',
-				borderTopRightRadius: '1px',
-				borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
-				borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
-		  }
-		: borderRadius(rounded);
+		  ? {
+					borderTopLeftRadius: `calc(${roundersHeader[rounded]} + 1px)`,
+					borderTopRightRadius: `calc(${roundersHeader[rounded]} + 1px)`,
+					borderBottomRightRadius: '1px',
+					borderBottomLeftRadius: '1px',
+		    }
+		  : isPresetLastRounders
+		    ? {
+						borderTopLeftRadius: '1px',
+						borderTopRightRadius: '1px',
+						borderBottomRightRadius: `calc(${roundersContent[rounded]} + 1px)`,
+						borderBottomLeftRadius: `calc(${roundersContent[rounded]} + 1px)`,
+		      }
+		    : borderRadius(rounded);
 
 	const isPresetSizes = ['mini', 'compact', 'default', 'large'].includes(size);
-	const sizesDefinition = isPresetSizes ? sizes[size] : size;
+	const sizesDefinition = isPresetSizes ? sizes[size] : sizes['default'];
 	const horizontalSpacing = props.hideHorizontalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
-	const verticalSpacing = props.hideVerticalSpacing ? '0' : size === 'large' ? sizes['default'] : sizesDefinition;
 
 	return {
-		style: ({ $theme, $isFocused }: any) => {
+		style: ({ $theme, $isFocused }) => {
 			return {
 				color: secondLevel ? $theme.panel.subPanelTextColor : $theme.panel.panelTextColor,
 				fontSize: secondLevel ? $theme.panel.subPanelHeaderTextSize : $theme.panel.panelHeaderTextSize,
@@ -270,8 +273,8 @@ export const panelHeaderStyles = (
 				backgroundColor: secondLevel
 					? 'rgba(255, 255, 255, 0.5)'
 					: props.headerBackground
-					? props.headerBackground
-					: 'transparent',
+					  ? props.headerBackground
+					  : 'transparent',
 				...paddingSize(sizesDefinition, horizontalSpacing, sizesDefinition, horizontalSpacing),
 				':hover': {
 					color: $theme.panel.panelTextColor,
@@ -282,7 +285,7 @@ export const panelHeaderStyles = (
 				':focus-within': {
 					...focusRingOutline,
 				},
-			} as StyleObject;
+			};
 		},
 	};
 };
