@@ -31,12 +31,14 @@ declare const TChevronPlacement: {
 	right: 'right'
 }
 
-declare const TSize : {
+declare const Size : {
 	large: 'large',
 	default: 'default',
 	compact: 'compact',
 	mini: 'mini' 
 }
+
+type TSize = keyof typeof Size | string;
 
 /**
  * ---------------------------------
@@ -119,7 +121,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Sets the size density for the panel
 	 */
-	size?: "mini" | "default" | "large" | "compact";
+	size?: TSize;
 	/**
 	 * Set the header background color
 	 */

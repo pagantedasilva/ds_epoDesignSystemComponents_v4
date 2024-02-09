@@ -5,13 +5,13 @@ import { PanelOverrides } from '../../../../Components/Panel/overrides';
 import type { IDummyProps } from '../../../../Components/Panel/types';
 
 export const CustomPanel = (props: PanelProps) => {
-	const customprops = {
+	const customprops: IDummyProps = {
 		...props,
 		hideShadow: true,
 		hideBorder: true,
 		size: 'mini',
 		hideBorderRight: true,
-	} as IDummyProps;
+	};
 	return (
 		<Panel
 			{...customprops}
