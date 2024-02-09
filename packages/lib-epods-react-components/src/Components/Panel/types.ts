@@ -119,7 +119,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Sets the size density for the panel
 	 */
-	size?: keyof typeof TSize;
+	size?: "mini" | "default" | "large" | "compact";
 	/**
 	 * Set the header background color
 	 */
