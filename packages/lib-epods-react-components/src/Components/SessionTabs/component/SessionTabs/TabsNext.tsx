@@ -34,10 +34,6 @@ const TabsNext = props => {
 		getShortcutCombination,
 		changeDefaultSessionTemplate,
 		swapSession,
-		onRunATopUp,
-		onEditATopUpSearchDate,
-		aTopUpSearchDate,
-		isScrollable,
 	} = props;
 
 	const scrollContainerRef = useRef<HTMLInputElement>(null);
@@ -142,6 +138,9 @@ const TabsNext = props => {
 				if (tabRect.left < tabBarRect.left) {
 					tabBar.scrollLeft -= tabBarRect.left - tabRect.left;
 				} else if (tabRect.right > tabBarRect.right) {
+					console.log('tabRect.right', tabRect.right);
+					console.log('tabBarRect.right', tabBarRect.right);
+
 					tabBar.scrollLeft += tabRect.right - tabBarRect.right;
 				}
 			}
@@ -253,7 +252,6 @@ const TabsNext = props => {
 						ref={scrollContainerRef}
 					>
 						<TabMenu
-							isScrollable={isScrollable}
 							onTabRenamed={onTabRenamed}
 							makeTabVisible={() => {
 								requestAnimationFrame(() => {
@@ -270,9 +268,6 @@ const TabsNext = props => {
 							allowDnd={allowDnd}
 							ref={ulRef}
 							swapSession={swapSession}
-							onRunATopUp={onRunATopUp}
-							onEditATopUpSearchDate={onEditATopUpSearchDate}
-							aTopUpSearchDate={aTopUpSearchDate}
 							dropdownOptions={dropdownOptions}
 							contextMenuOptions={contextMenuOptions}
 							onDropdownAction={onDropdownAction}
