@@ -45,6 +45,11 @@ export interface ISharedOwnProps {
 }
 
 // External libraries props shared between smart and dummy
+/* 
+ * These properties have been omitted because in the baseweb library since version 13 
+ * they have been set as required and to avoid compatibility problems between DS v3 and v4 
+ * they will be left as optional and a default value will be passed in the view.tsx file.
+ */
 type ISharedExternalProps = Omit<ProgressBarProps, "getProgressLabel" | "infinite" | "showLabel" | "steps" | "successValue" | "maxValue" | "minValue" | "size">;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
