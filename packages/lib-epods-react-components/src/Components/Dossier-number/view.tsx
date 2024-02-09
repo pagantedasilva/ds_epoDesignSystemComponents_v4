@@ -5,18 +5,111 @@ import { PLACEMENT } from 'baseui/popover';
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
-import { Popover } from '../Popover';
+import { Popover, StatefulPopover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 
 import { ArrowForward } from '../../../lib/Icons/ArrowForward';
+import { MoreVert } from '../../../lib/Icons/MoreVert';
 
 import { IDummyProps } from './types';
 import { Input } from '../Input';
 
 import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { getSize } from '../Sidebar/styles';
+import { MIcon } from '../Icon';
+import { List } from '../List';
+import { containerWidthBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
+import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+
+// const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean; $disabled: boolean }) => {
+// 	return {
+// 		backgroundColor: $isHighlighted && !$disabled ? 'var(--epods--color-blue-50)' : 'none',
+// 		border: 'var(--epods--border-width) solid transparent',
+// 		paddingTop: 'var(--epods--space-inset-xs)',
+// 		paddingBottom: 'var(--epods--space-inset-xs)',
+// 		paddingLeft: 'var(--epods--space-inset-s)',
+// 		paddingRight: 'var(--epods--space-inset-s)',
+// 		':hover': {
+// 			border: $disabled
+// 				? 'var(--epods--border-width) solid transparent'
+// 				: '1px solid var(--epods--color-grey-950)',
+// 			backgroundColor: 'transparent',
+// 		},
+// 	};
+// };
+
+// const Menu = props => {
+// 	const [css] = useStyletron();
+
+// 	return (
+// 		<List
+// 			styleListContainer={{
+// 				width: '180px',
+// 				boxShadow: '0 0 0 transparent',
+// 			}}
+// 			onItemSelect={item => {
+// 				props.onItemSelect(item);
+// 				props.close();
+// 			}}
+// 			items={props.items}
+// 			hideFocusRing
+// 			overrides={{
+// 				List: {
+// 					style: {
+// 						width: '180px',
+// 					},
+// 				},
+// 				Option: {
+// 					props: {
+// 						getItemLabel: (item: any) => {
+// 							const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
+
+// 							return (
+// 								<div
+// 									className={`d-flex text-regular align-items-center ${flexJustifyItems} ${css({
+// 										color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
+// 									})}`}
+// 								>
+// 									{item.iconBefore && (
+// 										<MIcon
+// 											icon={item.iconBefore}
+// 											size="var(--epods--icon-size-small)"
+// 											color="var(--epods--color-text-primary)"
+// 											title={item.icon}
+// 											className={css({
+// 												paddingRight: 'var(--epods--space-inset-s)',
+// 												color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+// 											})}
+// 										/>
+// 									)}
+// 									{item.label}
+// 									{item.iconAfter && (
+// 										<MIcon
+// 											icon={item.iconAfter}
+// 											size="var(--epods--icon-size-small)"
+// 											color="var(--epods--color-text-primary)"
+// 											title={item.icon}
+// 											className={css({
+// 												paddingRight: 'var(--epods--space-inset-s)',
+// 												color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+// 											})}
+// 										/>
+// 									)}
+// 								</div>
+// 							);
+// 						},
+// 						overrides: {
+// 							ListItem: {
+// 								style: ListItemStyle,
+// 							},
+// 						},
+// 					},
+// 				},
+// 			}}
+// 		/>
+// 	);
+// };
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	/**
@@ -43,6 +136,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		arialLabel = 'Search for dossier',
 		actionButtonTooltip = 'Search',
 		headerList,
+		enableContextMenu = false,
+		contextMenuItems,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -69,67 +164,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
-	const cssStyleBySize = (size) => {
-		const typographyStyles = {
-			'mini': {
-				fontSize: 'var(--epods--font-size-c6)',
-				lineHeight: 'var(--epods--font-size-h6)',
-				marginTop: 'var(--epods--space-inset-xxs)',
-			},
-			'compact': {
-				fontSize: 'var(--epods--font-size-h5)',
-				lineHeight: 'var(--epods--font-size-h5)',
-				marginTop: 'var(--epods--space-inset-xxs)',
-			},
-		}
-
-		return typographyStyles[size];
-	}
-
-	const getIconSize = (size) => {
-		const iconSizes = {
-			'mini': 'small',
-			'compact': 'small'
-		}
-		return iconSizes[size];
-	}
-
-	const popoverStylesBySize = (size) => {
-		const popoverSizes = {
-			'mini': {
-				top: '2px',
-				width: '177px',
-			},
-			'compact': {
-				top: '4px',
-				width: '220px',
-			},
-		}
-
-		return popoverSizes[size];
-	}
-
-	const containerWidthBySize = (size) => {
-		const containerSizes = {
-			'mini': {
-				maxWidth: '178px',
-			},
-			'compact': {
-				maxWidth: '198px',
-			},
-		}
-
-		return containerSizes[size]
-	}
-
 	return <div
+		ref={ref}
 		data-testid="epo-dossier-number"
+		className='d-inline-flex'
 		{...{
 			'data-epo': `epo-dossier-number-${meta.version}`,
 			part: `epo-dossier-number-${meta.version}`,
 		}}
 	>
 		<Popover
+			autoFocus={false}
+			focusLock={false}
 			className={css({ ...popoverStylesBySize(size) })}
 			showArrow={false}
 			placement={listPlacement}
@@ -138,18 +184,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			isOpen={isListOpen}
 			popoverMargin={0}
 			size={size}
-			// onClick={event => {
-			// 	console.log('onClick popover');
-			// }}
-			onClickOutside={(event) => {
-				console.log('on clickoutside popover');
+			onClickOutside={() => {
 				setIsListOpen(false);
-				setInputFocused(true);
-				// inputRef.current?.focus();
+				setInputFocused(false);
 			}}
 			onEsc={() => {
 				setIsListOpen(false);
-				setInputFocused(true);
+				setInputFocused(false);
 				if (onListClose) {
 					onListClose();
 				}
@@ -161,25 +202,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						className={`px-s py-xs text-muted ` +
 							css({
 								...cssStyleBySize(size),
-								border: 'green 1px solid',
 							})}>
 						{headerList}
 					</li>}
 					{filteredDossiers.map((dossier, index) => {
 						return <li
 							data-index={index}
-							tabIndex={0}
+							tabIndex={-1}
 							onClick={() => console.log('item clicked', index)}
 							className={'px-s py-xs ' +
 								css({
-									borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'green', // transparent
-									borderWidth: '1px',
-									borderStyle: 'solid',
-									...borderRadius('var(--epods--border-radius)'),
+									borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
 									...cssStyleBySize(size),
-									':hover': {
-										backgroundColor: 'var(--epods--color-bg-visited)'
-									}
+									...itemDossierNumberStyling,
 								})}>{dossier}</li>
 					})}
 				</ul>
@@ -187,11 +222,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...popoverProps}
 		>
 			<div
-				onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+				onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
 					if (event.code === "Enter") {
 						setIsListOpen(prev => !prev)
 						if (isListOpen) {
-							setInputValue(filteredDossiers[highlightedIndex]);
+							// setInputValue(filteredDossiers[highlightedIndex]);
 						}
 						return;
 					}
@@ -205,10 +240,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							newIndex = 0;
 						}
 
-						console.log('highlight index', newIndex)
 						if (newIndex >= 0 && newIndex < filteredDossiers.length) {
 							setHighlightedIndex(newIndex);
-							setInputValue(filteredDossiers[newIndex]);
+							// setInputValue(filteredDossiers[newIndex]);
 						}
 					}
 				}}
@@ -216,7 +250,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					inputRef.current?.focus();
 					setInputFocused(true);
 				}}
-				tabIndex={0}
+				onBlur={() => {
+					setInputFocused(false);
+					setIsListOpen(false);
+				}}
+				tabIndex={-1}
 				className={'d-inline-flex ' + css({
 					...containerWidthBySize(size),
 					...containerFocusStyle
@@ -240,9 +278,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						}}
 					inputRef={inputRef}
 					onClick={() => {
-						console.log('onClick input');
 						setIsListOpen(true);
-						// containerRef.current?.focus();
 					}}
 					onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
 						if (event.key === 'ArrowDown') {
@@ -267,7 +303,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						 */
 						disabled={false}
 						tabIndex={-1}
-						className={buttonClassName}
+						className={"force-square-height-based " + buttonClassName}
 						{...rest}
 						overrides={buttonOverrides}
 						size={size}
@@ -275,12 +311,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						theme='tertiary'
 						shape='last'
 						{...buttonProps}
-						startEnhancer={<ArrowForward size={getIconSize(size)} />} />
-
+						startEnhancer={<ArrowForward size={iconSize(size)} />} />
 				</Tooltip>
 			</div>
 		</Popover>
 		<span ref={spanRef}></span>
+		{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} />}
 	</div>
 });
 

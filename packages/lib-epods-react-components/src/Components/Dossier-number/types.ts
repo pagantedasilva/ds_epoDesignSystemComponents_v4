@@ -98,8 +98,24 @@ export interface ISharedOwnProps {
 	/**
 	 * Header definition. Not shown if it is not set.
 	 */
-	headerList?: ReactNode; 
+	headerList?: ReactNode;
+	/**
+	 * Enables the context menu 
+	 */
+	enableContextMenu?: React.ReactNode;
+	/**
+	 * Menu items type
+	 */
+	contextMenuItems?: TContextMenuItems[];
 }
+
+export type TContextMenuItems = {
+	label: string;
+	iconBefore?: string;
+	iconAfter?: string;
+	disabled?: boolean;
+	href?: string;
+};
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
