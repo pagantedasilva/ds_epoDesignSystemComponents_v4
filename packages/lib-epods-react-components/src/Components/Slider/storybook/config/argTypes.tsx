@@ -11,6 +11,7 @@ export const argTypes = {
 			type: 'select',
 			options: ['circle', 'default'],
 		},
+		defaultValue: 'default',
 	},
 	disabled: {
 		description: 'Renders component in disabled state',
