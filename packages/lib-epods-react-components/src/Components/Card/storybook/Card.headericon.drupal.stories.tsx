@@ -1,12 +1,8 @@
 import React from 'react';
 
-import { Button } from '../../Button';
-import { CardFooter } from '../view';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Card, CardProps } from '..';
-import { Link } from '../../Link';
-import { MIcon } from '../../Icon';
+import { Card } from '..';
 import { Contributions } from '../../../Icons/Contributions';
 
 export default {
@@ -22,36 +18,16 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
-			<Card header="Card header" icon={<Contributions />}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-			</Card>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
 export const Example = () => {
 	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '200px', width: '500px' }}
-		>
+		<div className="p-m my-0" style={{ height: '200px', width: '500px' }}>
 			<Card header="Card header" icon={<Contributions />}>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</Card>
 		</div>
 	);
 };
-
-
