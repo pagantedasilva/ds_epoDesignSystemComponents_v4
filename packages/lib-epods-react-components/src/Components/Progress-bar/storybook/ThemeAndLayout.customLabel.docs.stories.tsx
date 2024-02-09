@@ -1,6 +1,6 @@
 import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import MemoProgressBar, { ProgressBar, IPropTypes } from './ProgressBarDoc';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { ProgressBar, IPropTypes } from './ProgressBarDoc';
 
 export default {
 	title: 'Information/ProgressBar/Theme and layout/Custom Label',
@@ -29,14 +29,13 @@ export default {
 	},
 };
 
-
-
 export const CustomLabel = ({ ...args }: IPropTypes) => (
 	<ProgressBar
 		{...args}
 		value={20}
+		size="small"
 		showLabel
-		getProgressLabel={(currentValue: any, successValue: any) => {
+		getProgressLabel={(currentValue: number, successValue: number) => {
 			return (
 				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 					<div>
