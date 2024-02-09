@@ -9,7 +9,7 @@ import {
 } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const cardRootStyle = (props: IDummyProps) => {
+export const cardRootStyle = (props: IDummyProps): StyleObject => {
 	return {
 		...paddingSize('0px', '0px', '0px', '0px'),
 		height: props.expanded ? '100%' : 'auto',
@@ -24,15 +24,7 @@ export const cardRootStyle = (props: IDummyProps) => {
 };
 
 export const CardGeneralStyles = {
-	cardTitleContiner: () => {
-		return {
-			paddingBottom: 'var(--epods--space-inset-m)',
-			borderBottom: 'solid 1px var(--epods--color-border-light)',
-			display: 'flex',
-			alignItems: 'flex-end',
-		} as StyleObject;
-	},
-	cardTitleStyle: (props: IDummyProps, theme: any) => {
+	cardTitleStyle: (props: IDummyProps): StyleObject => {
 		const withEllipsis = props.headerEllipsis
 			? {
 					textOverflow: 'ellipsis',
@@ -45,17 +37,17 @@ export const CardGeneralStyles = {
 
 		return {
 			...withEllipsis,
-			fontFamily: theme.card.headerFontFont,
-			fontSize: theme.card.headerFontSize,
-			lineHeight: theme.card.headerFontHeight,
+			fontFamily: 'var(--epods--font-base)',
+			fontSize: 'var(--epods--font-size-h4)',
+			lineHeight: 'var(--epods--line-height-h4)',
 			color: 'var(--epods--color-text-primary)',
 			display: 'display',
 			paddingRight: 'var(--epods--space-inset-s)',
+			flexGrow: 1,
 		} as StyleObject;
 	},
-	cardContentStyle: () => {
+	cardContentStyle: (): StyleObject => {
 		const paddingValue = '0px';
-
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			...marginSize(paddingValue, paddingValue, paddingValue, paddingValue),
@@ -64,10 +56,9 @@ export const CardGeneralStyles = {
 			height: '100%',
 			alignItems: 'stretch',
 			overflow: 'hidden',
-		} as StyleObject;
+		};
 	},
-
-	cardBodyStyle: (size?: 'default' | 'compact', hideHeader?: boolean) => {
+	cardBodyStyle: (size?: 'default' | 'compact', hideHeader?: boolean): StyleObject => {
 		let paddingValue = 'var(--epods--space-inset-m)';
 		if (size === 'compact') {
 			paddingValue = 'var(--epods--space-inset-s)';
@@ -82,6 +73,6 @@ export const CardGeneralStyles = {
 			flex: '1 1',
 			position: 'static',
 			color: 'var(--epods--color-text-primary)',
-		} as StyleObject;
+		};
 	},
 };

@@ -22,50 +22,21 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const no = 3;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
-
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
-			<Card header="Card header">
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-					<div>
-						<Button theme="secondary" className="mr-s">Button</Button>
-						<Button theme="primary">Button</Button>
-					</div>
-				</CardFooter>
-			</Card>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
 export const Example = () => {
-	const no = 3;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
-
 	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '250px', width: '500px' }}
-		>
+		<div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
 			<Card header="Card header">
 				<PlaceholderComponent className="mt-0 mb-0" />
 				<CardFooter>
 					<Button theme="tertiary">Button</Button>
 					<div>
-						<Button theme="secondary" className="mr-s">Button</Button>
+						<Button theme="secondary" className="mr-s">
+							Button
+						</Button>
 						<Button theme="primary">Button</Button>
 					</div>
 				</CardFooter>
@@ -73,5 +44,3 @@ export const Example = () => {
 		</div>
 	);
 };
-
-

@@ -4,10 +4,7 @@ import { Button } from '../../Button';
 import { CardFooter } from '../view';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Card, CardProps } from '..';
-import { Link } from '../../Link';
-import { MIcon } from '../../Icon';
-import { Badge } from '../../Badge';
+import { Card } from '..';
 
 export default {
 	title: 'Information/Card/Behaviours/Expanded 2',
@@ -21,49 +18,13 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<div
-			className="p-m my-0 d-flex flex-wrap"
-		>
-			<Card header="Card header" className="m-s">
-				<div className="d-flex flex-column h-100">
-					<div className="flex-grow-1">
-						<PlaceholderComponent className="mt-0 mb-0" />
-					</div>
-					<CardFooter>
-						<Button theme="tertiary">Button</Button>
-						<div>
-							<Button theme="secondary" className="mr-s">Button</Button>
-							<Button theme="primary">Button</Button>
-						</div>
-					</CardFooter>
-				</div>
-			</Card>
-			<Card header="Card header" expanded className="m-s" contentStyles={{ height: '300px' }}>
-				<PlaceholderComponent className="mt-0" />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent className="mb-0" />
-			</Card>
-		</div>
-
-	);
-};`
-			},
 		},
 	},
 };
 
 export const Expanded2 = () => {
 	return (
-		<div
-			className="p-m pb-l my-0 d-flex flex-wrap"
-		>
+		<div className="p-m pb-l my-0 d-flex flex-wrap">
 			<Card header="Card header" className="m-s">
 				<div className="d-flex flex-column h-100">
 					<div className="flex-grow-1">
@@ -72,7 +33,9 @@ export const Expanded2 = () => {
 					<CardFooter>
 						<Button theme="tertiary">Button</Button>
 						<div>
-							<Button theme="secondary" className="mr-s">Button</Button>
+							<Button theme="secondary" className="mr-s">
+								Button
+							</Button>
 							<Button theme="primary">Button</Button>
 						</div>
 					</CardFooter>
@@ -89,8 +52,5 @@ export const Expanded2 = () => {
 				</div>
 			</Card>
 		</div>
-
 	);
 };
-
-

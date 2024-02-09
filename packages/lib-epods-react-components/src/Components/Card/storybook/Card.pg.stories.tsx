@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { Button } from '../../Button';
-import { CardFooter } from '../view';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Card, CardProps } from '..';

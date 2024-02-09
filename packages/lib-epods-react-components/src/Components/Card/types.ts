@@ -1,4 +1,4 @@
-import { CardProps } from 'baseui/card';
+import { CardOverrides, CardProps } from 'baseui/card';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
@@ -46,13 +46,14 @@ export interface ISharedOwnProps {
 	size?: 'default' | 'compact';
 	contentProps?: any;
 	contentStyles?: any;
+	overrides?: CardOverrides;
 }
 
-type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<CardProps, 'headerImage' | 'overrides'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
-	Omit<Omit<Omit<React.ComponentPropsWithRef<'div'>, 'onClick'>, 'onFocus'>, 'onBlur'>;
+	Omit<React.ComponentPropsWithRef<'div'>, 'onClick'|'onFocus'|'onBlur'>;
 
 /**
  * ---------------------------------
@@ -87,6 +88,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}
