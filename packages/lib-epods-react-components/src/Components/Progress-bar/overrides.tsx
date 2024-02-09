@@ -3,7 +3,7 @@ import { barLabelStyle, barProgressLargeStyle, barContainerStyle, barStyle } fro
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
 
-export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
+export const overrides = (props: ISmartProps) => {
 	const { showLabel, successValue, getProgressLabel, ...rest } = props;
 	return {
 		Root: {
@@ -23,7 +23,7 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 			},
 		},
 		BarProgress: {
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				const barColor = props.barcolor
 					? { backgroundColor: props.barcolor }
 					: { backgroundColor: $theme.colors.primary };

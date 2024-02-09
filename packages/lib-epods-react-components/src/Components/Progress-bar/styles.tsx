@@ -1,18 +1,19 @@
 import { marginSize } from '../../Utilities/utils/Theming';
+import type { StyleObject } from 'styletron-standard';
 
-const barLargeStyle = () => {
+const barLargeStyle = (): StyleObject => {
 	return {
 		height: 'var(--epods--progressbar-size-large-height)',
 	};
 };
 
-const barSmallStyle = () => {
+const barSmallStyle = (): StyleObject => {
 	return {
 		height: 'var(--epods--progressbar-size-small-height)',
 	};
 };
 
-export const barStyle = (props: any) => {
+export const barStyle = (props): StyleObject => {
 	let sizeBar = barSmallStyle();
 	if (props.size === 'large') {
 		sizeBar = barLargeStyle();
@@ -23,13 +24,13 @@ export const barStyle = (props: any) => {
 	};
 };
 
-export const barContainerStyle = () => {
+export const barContainerStyle = (): StyleObject => {
 	return {
 		...marginSize('0', '0', 'var(--epods--progressbar-margin-bottom)', '0'),
 	};
 };
 
-export const barLabelStyle = () => {
+export const barLabelStyle = (): StyleObject => {
 	return {
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--progressbar-label-size)',
@@ -38,7 +39,7 @@ export const barLabelStyle = () => {
 	};
 };
 
-export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined) => {
+export const barProgressLargeStyle = (value: number, showLabel?: boolean): StyleObject => {
 	return {
 		color: 'var(--epods--progressbar-large-label-color)',
 		position: 'relative',
