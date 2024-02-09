@@ -21,6 +21,7 @@ export interface Props {
 	transition?: string | null;
 	wrapperStyle?: React.CSSProperties;
 	value: React.ReactNode;
+	className?: string;
 	onRemove?(): void;
 	renderItem?(args: {
 		dragOverlay: boolean;
@@ -59,16 +60,13 @@ export const Item = React.memo(
 				transform,
 				value,
 				wrapperStyle,
+				className,
 				...props
 			},
 			ref,
 		) => {
 			const [css]: any = useStyletron();
-			const onKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
-				if (dragging && e.key === 'Tab') {
-					e.preventDefault();
-				}
-			};
+
 			return renderItem ? (
 				renderItem({
 					dragOverlay: Boolean(dragOverlay),
@@ -101,7 +99,6 @@ export const Item = React.memo(
 						} as React.CSSProperties
 					}
 					ref={ref}
-					onKeyDown={onKeyDown}
 				>
 					{dragging ? (
 						<div
@@ -123,7 +120,9 @@ export const Item = React.memo(
 								css({
 									...itemStyle(dragOverlay || false),
 									...itemDragging(dragging || false),
-								}) + ' epods-switch-item'
+								}) +
+								' epods-switch-item ' +
+								className
 							}
 							style={style}
 							{...(!handle ? listeners : undefined)}

@@ -11,7 +11,6 @@ import { userData } from '../../Header-next/storybook/mockData';
 import { UserData } from '../../Header-next/types';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { H3 } from '../../Typography';
 
 export default {
 	title: 'EPO/AppSwitcher',

@@ -1,4 +1,4 @@
-import React, { KeyboardEvent, MouseEvent } from 'react';
+import React, { KeyboardEvent } from 'react';
 import { Icon } from '..';
 import DragIndicator from '../../Icons/DragIndicator';
 import ZoomOutMap from '../../Icons/ZoomOutMap';
@@ -15,33 +15,27 @@ export const AppCard = (props: { project: ProjectData }) => {
 		if (url) window.open(url, '_blank');
 	};
 
-	const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+	const onKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
+		// Prevents default behavior to start Drag & Drop mode.
 		if (e.key === 'Enter') {
 			e.preventDefault();
 			openApp();
 		}
 	};
 
-	const mouseDownHandler = (event: MouseEvent<HTMLElement>) => {
-		console.log(event.button);
-		if (event.button === 1) {
-			// do something on middle mouse button click
-			// console.log(event);
-		}
-	};
-
 	return (
-		<section
-			key={id}
-			data-epods-projectid={id}
-			className={'h-100 epods-switcher-wrapper '}
-			onClick={() => openApp()}
-			onMouseDown={mouseDownHandler}
-		>
-			<div className={'pr-s pl-s pb-s2 ' + css({ ':focus': focusRingInset })} tabIndex={0} onKeyDown={onKeyDown}>
+		<section className={'h-100 epods-switcher-wrapper '}>
+			<a
+				onKeyDown={onKeyDown}
+				key={id}
+				data-epods-projectid={id}
+				className={'pr-s pl-s pb-s2 ' + css({ ':focus': focusRingInset })}
+				href={url}
+				target="_blank"
+			>
 				<DragIndicator className="epods-switcher-handle" />
-				<ZoomOutMap className="epods-switcher-indicator" size="small" />
-				<div className="p-m epods-switcher-logo">
+				<ZoomOutMap className="epods-switcher-indicator" size="15px" />
+				<div className="epods-switcher-logo">
 					{icon ? (
 						<img src={icon} alt={`${label} logo`} className="epods-switcher-logo-image" />
 					) : (
@@ -49,7 +43,7 @@ export const AppCard = (props: { project: ProjectData }) => {
 					)}
 				</div>
 				<p className="epods-switcher-text m-0">{label}</p>
-			</div>
+			</a>
 		</section>
 	);
 };

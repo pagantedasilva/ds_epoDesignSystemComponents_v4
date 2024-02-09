@@ -299,20 +299,22 @@
 	/* App Switcher */
 
 	--epods--app-switcher-width: 78px;
-	--epods--app-switcher-height: 111px;
+	--epods--app-switcher-height: 105px;
 	--epods--app-switcher-text-width: 64px;
 	--epods--app-switcher-text-height: 36px;
 	--epods--app-switcher-logo-width: 64px;
-	--epods--app-switcher-logo-height: 64px;
+	--epods--app-switcher-logo-height: 58px;
 	--epods--app-switcher-gird-gap: 2px;
+	--epods--app-switcher-p-logo-bottom: 6px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--app-switcher-width: 84px;
-		--epods--app-switcher-height: 116px;
+		--epods--app-switcher-height: 108px;
 		--epods--app-switcher-text-width: 68px;
 		--epods--app-switcher-text-height: 36px;
 		--epods--app-switcher-logo-width: 68px;
-		--epods--app-switcher-logo-height: 68px;
+		--epods--app-switcher-logo-height: 60px;
 		--epods--app-switcher-gird-gap: 4px;
+		--epods--app-switcher-p-logo-bottom: 8px;
 	}
 }

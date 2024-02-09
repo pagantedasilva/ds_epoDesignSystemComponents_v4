@@ -11,7 +11,7 @@ export const wrapper = () => {
 		':hover': {
 			zIndex: 2,
 		},
-		':has(.epods-switcher-wrapper > div:focus)': {
+		':has(.epods-switcher-wrapper > a:focus)': {
 			zIndex: 2,
 		},
 	} as StyleObject;

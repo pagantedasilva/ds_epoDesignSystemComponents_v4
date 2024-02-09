@@ -416,6 +416,7 @@ export function MultipleContainers({
 		const value = children ? children.filter((proj: any) => proj?.key == id) : id;
 		return (
 			<Item
+				className="epods-switch-drag-overlay"
 				value={value}
 				handle={handle}
 				style={getItemStyles({
@@ -462,7 +463,7 @@ function SortableItem({
 	});
 	const mounted = useMountStatus();
 	const mountedWhileDragging = isDragging && !mounted;
-	return id && (id > 0 || id !== '') ? (
+	return id && (+id > 0 || id !== '') ? (
 		<Item
 			key={id}
 			ref={disabled ? undefined : setNodeRef}
