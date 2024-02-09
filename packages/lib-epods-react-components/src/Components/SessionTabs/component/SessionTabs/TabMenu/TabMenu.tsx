@@ -170,7 +170,7 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							overflow: 'clip',
+							overflow: currentEditingTab === undefined ? 'clip' : undefined,
 							height: '100%',
 							display: 'inline-block',
 							listStyleType: 'none',

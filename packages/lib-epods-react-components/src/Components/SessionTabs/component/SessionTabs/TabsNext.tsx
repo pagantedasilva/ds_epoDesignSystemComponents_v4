@@ -128,23 +128,24 @@ const TabsNext = props => {
 	 * @param tabId The ID of the current active tab
 	 */
 	const scrollToTab = tabId => {
-		const tabBar = scrollContainerRef.current;
-		if (tabBar) {
-			const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
-			if (tabElement) {
-				const tabBarRect = tabBar.getBoundingClientRect();
-				const tabRect = tabElement.getBoundingClientRect();
+		setTimeout(function() {
+			const tabBar = scrollContainerRef.current;
+			if (tabBar) {
+				const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
 
-				if (tabRect.left < tabBarRect.left) {
-					tabBar.scrollLeft -= tabBarRect.left - tabRect.left;
-				} else if (tabRect.right > tabBarRect.right) {
-					console.log('tabRect.right', tabRect.right);
-					console.log('tabBarRect.right', tabBarRect.right);
+				if (tabElement) {
+					const tabBarRect = tabBar.getBoundingClientRect();
+					const tabRect = tabElement.getBoundingClientRect();
 
-					tabBar.scrollLeft += tabRect.right - tabBarRect.right;
+					if (tabRect.left < tabBarRect.left) {
+						tabBar.scrollLeft -= tabBarRect.left - tabRect.left;
+					} else if (tabRect.right > tabBarRect.right) {
+						tabBar.scrollLeft += tabRect.right - tabBarRect.right;
+					}
 				}
 			}
-		}
+			updateNavState();
+		}, 1);
 	};
 
 	const navButton = direction => {
