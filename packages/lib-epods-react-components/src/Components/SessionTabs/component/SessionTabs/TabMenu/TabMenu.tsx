@@ -170,7 +170,7 @@ const _TabMenu = props => {
 				>
 					<ul
 						style={{
-							overflow: 'clip',
+							overflow: currentEditingTab === undefined ? 'clip' : undefined,
 							height: '100%',
 							display: 'inline-block',
 							listStyleType: 'none',
@@ -313,7 +313,7 @@ const TabMenuRenderer = ({
 				setTabName(item.name);
 			} else {
 				setCurrentEditingTab(undefined);
-				item.editName(tabName)?.finally(() => onTabRenamed(tabRef.current));
+				item.editName(tabName);
 			}
 			setCurrentEditingTab(undefined);
 		}

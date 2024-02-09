@@ -34,10 +34,6 @@ const TabsNext = props => {
 		getShortcutCombination,
 		changeDefaultSessionTemplate,
 		swapSession,
-		onRunATopUp,
-		onEditATopUpSearchDate,
-		aTopUpSearchDate,
-		isScrollable,
 	} = props;
 
 	const scrollContainerRef = useRef<HTMLInputElement>(null);
@@ -132,20 +128,24 @@ const TabsNext = props => {
 	 * @param tabId The ID of the current active tab
 	 */
 	const scrollToTab = tabId => {
-		const tabBar = scrollContainerRef.current;
-		if (tabBar) {
-			const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
-			if (tabElement) {
-				const tabBarRect = tabBar.getBoundingClientRect();
-				const tabRect = tabElement.getBoundingClientRect();
+		setTimeout(function() {
+			const tabBar = scrollContainerRef.current;
+			if (tabBar) {
+				const tabElement = tabBar.querySelector(`[data-key="${tabId}"]`);
 
-				if (tabRect.left < tabBarRect.left) {
-					tabBar.scrollLeft -= tabBarRect.left - tabRect.left;
-				} else if (tabRect.right > tabBarRect.right) {
-					tabBar.scrollLeft += tabRect.right - tabBarRect.right;
+				if (tabElement) {
+					const tabBarRect = tabBar.getBoundingClientRect();
+					const tabRect = tabElement.getBoundingClientRect();
+
+					if (tabRect.left < tabBarRect.left) {
+						tabBar.scrollLeft -= tabBarRect.left - tabRect.left;
+					} else if (tabRect.right > tabBarRect.right) {
+						tabBar.scrollLeft += tabRect.right - tabBarRect.right;
+					}
 				}
 			}
-		}
+			updateNavState();
+		}, 1);
 	};
 
 	const navButton = direction => {
@@ -253,7 +253,6 @@ const TabsNext = props => {
 						ref={scrollContainerRef}
 					>
 						<TabMenu
-							isScrollable={isScrollable}
 							onTabRenamed={onTabRenamed}
 							makeTabVisible={() => {
 								requestAnimationFrame(() => {
@@ -270,9 +269,6 @@ const TabsNext = props => {
 							allowDnd={allowDnd}
 							ref={ulRef}
 							swapSession={swapSession}
-							onRunATopUp={onRunATopUp}
-							onEditATopUpSearchDate={onEditATopUpSearchDate}
-							aTopUpSearchDate={aTopUpSearchDate}
 							dropdownOptions={dropdownOptions}
 							contextMenuOptions={contextMenuOptions}
 							onDropdownAction={onDropdownAction}
