@@ -16,69 +16,15 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const EditableHeader = () => {
-					const [status, setStatus] = React.useState(false);
-					const [panelTitle, setPanelTitle] = React.useState("Header title");
-					const handleClick = (e: Event & KeyboardEvent) => {
-						var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
-						if (e.type === 'keydown') {
-							if (code === ' ' || code == 'Enter') {
-								setStatus(!status);
-							}
-						} else {
-							setStatus(!status);
-						}
-					};
-					return (
-						<div
-							className="p-m my-0"
-							style={{ height: '300px', width: '500px' }}
-						>
-							<Panel
-								expanded={status}
-								onClick={(e: any) => setStatus(!status)}
-								onKeyDown={(e: any) => handleClick(e)}
-								title={
-									<div
-										className={
-											'd-flex justify-content-between align-items-center w-100 '
-										}
-									>
-										<div
-											onClick={(e: any) => {
-												e.stopPropagation();
-											}}
-											className="my-n-s"
-										>
-											<Input
-												phantom
-												value={panelTitle}
-												asTitle='h4'
-												onChange={(e: any) => {
-													setPanelTitle(e.target.value);
-												}}
-											/>
-										</div>
-									</div>
-								}
-							>
-								<PlaceholderComponent className="mt-0 mb-0" />
-							</Panel>
-						</div >
-					);
-				}; `
-			},
 		},
 	},
 };
 
 export const EditableHeader = () => {
 	const [status, setStatus] = React.useState(false);
-	const [panelTitle, setPanelTitle] = React.useState("Header title");
-	const handleClick = (e: Event & KeyboardEvent) => {
-		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
+	const [panelTitle, setPanelTitle] = React.useState('Header title');
+	const handleClick = (e) => {
+		var code = e.key !== undefined ? e.key : e.code !== undefined ? e.code : undefined;
 		if (e.type === 'keydown') {
 			if (code === ' ' || code == 'Enter') {
 				setStatus(!status);
@@ -88,22 +34,15 @@ export const EditableHeader = () => {
 		}
 	};
 	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
+		<div className="p-m my-0" style={{ height: '300px', width: '500px' }}>
 			<Panel
 				expanded={status}
-				onClick={(e: any) => setStatus(!status)}
-				onKeyDown={(e: any) => handleClick(e)}
+				onClick={(e) => setStatus(!status)}
+				onKeyDown={(e) => handleClick(e)}
 				title={
-					<div
-						className={
-							'd-flex justify-content-between align-items-center w-100 '
-						}
-					>
+					<div className={'d-flex justify-content-between align-items-center w-100 '}>
 						<div
-							onClick={(e: any) => {
+							onClick={(e) => {
 								e.stopPropagation();
 							}}
 							className="my-n-s"
@@ -111,8 +50,8 @@ export const EditableHeader = () => {
 							<Input
 								phantom
 								value={panelTitle}
-								asTitle='h4'
-								onChange={(e: any) => {
+								asTitle="h4"
+								onChange={(e) => {
 									setPanelTitle(e.target.value);
 								}}
 							/>
@@ -122,6 +61,6 @@ export const EditableHeader = () => {
 			>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</Panel>
-		</div >
+		</div>
 	);
-}; 
+};

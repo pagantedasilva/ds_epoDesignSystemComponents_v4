@@ -5,8 +5,6 @@ import { PanelFooter, Panel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { Link } from '../../Link';
-import { MIcon } from '../../Icon';
-import { Badge } from '../../Badge';
 
 export default {
 	title: 'Information/Panel/Theme and layout/Footer',
@@ -20,52 +18,14 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const [status, setStatus] = React.useState(false);
-	const handleClick = (e: Event & KeyboardEvent) => {
-		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
-		if (e.type == 'keydown') {
-			if (code == ' ' || code == 'Enter') {
-				setStatus(!status);
-			}
-		} else {
-			setStatus(!status);
-		}
-	};
-	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
-		>
-			<Panel title="Panel header"
-				expanded={status}
-				onClick={(e: any) => handleClick(e)}
-				onKeyDown={(e: any) => handleClick(e)}>
-				<PlaceholderComponent className="mt-0 mb-0" />
-				<PanelFooter>
-					<Link as="button" onClick={() => null} disabled>
-						Link as button
-					</Link>
-					<div>
-						<Button theme="secondary" className="mr-s" disabled>Button</Button>
-						<Button onClick={(e: any) => handleClick(e)}>Close</Button>
-					</div>
-				</PanelFooter>
-			</Panel>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
 export const Footer = () => {
 	const [status, setStatus] = React.useState(false);
-	const handleClick = (e: Event & KeyboardEvent) => {
-		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
+	const handleClick = (e) => {
+		var code = e.key !== undefined ? e.key : e.code !== undefined ? e.code : undefined;
 		if (e.type == 'keydown') {
 			if (code == ' ' || code == 'Enter') {
 				setStatus(!status);
@@ -75,27 +35,26 @@ export const Footer = () => {
 		}
 	};
 	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '250px', width: '500px' }}
-		>
-			<Panel title="Panel header"
+		<div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
+			<Panel
+				title="Panel header"
 				expanded={status}
-				onClick={(e: any) => handleClick(e)}
-				onKeyDown={(e: any) => handleClick(e)}>
+				onClick={(e) => handleClick(e)}
+				onKeyDown={(e) => handleClick(e)}
+			>
 				<PlaceholderComponent className="mt-0 mb-0" />
 				<PanelFooter>
 					<Link as="button" onClick={() => null}>
 						Link as button
 					</Link>
 					<div>
-						<Button theme="secondary" className="mr-s" disabled>Button</Button>
-						<Button onClick={(e: any) => handleClick(e)}>Close</Button>
+						<Button theme="secondary" className="mr-s" disabled>
+							Button
+						</Button>
+						<Button onClick={(e) => handleClick(e)}>Close</Button>
 					</div>
 				</PanelFooter>
 			</Panel>
 		</div>
 	);
 };
-
-
