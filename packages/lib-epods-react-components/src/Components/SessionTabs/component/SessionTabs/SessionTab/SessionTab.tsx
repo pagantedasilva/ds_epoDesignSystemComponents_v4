@@ -9,12 +9,13 @@ interface SessionTabProps {
 	children: JSX.Element | JSX.Element[];
 	edit: boolean;
 	phantom?: boolean;
+	className?: any;
 }
 
 const WIDTH_AUTO_CSS = 'width: auto;';
 export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((props, ref: any) => {
 	const [css, theme] = useStyletron();
-	const { isActive, isDisabled, isDragging, onClick, edit, phantom, children } = props;
+	const { isActive, isDisabled, isDragging, onClick, edit, phantom, children, className } = props;
 	const [data, setData] = useState({
 		width: 0,
 		widthCss: WIDTH_AUTO_CSS,
@@ -71,7 +72,7 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				minWidth: '0',
 				position: 'relative',
 				borderTop: isActive && !phantom ? '2px solid var(--epods--color-bg-primary)' : '2px solid transparent',
-				borderBottom: isActive && phantom ? '2px solid var(--epods--color-bg-primary)' : '1px solid #E2E2E2',
+				borderBottom: '1px solid #E2E2E2',
 				borderRight: phantom ? 'none' : '1px solid var(--epods--color-bg-secondary)',
 				borderLeft: phantom ? 'none' : '1px solid var(--epods--color-bg-secondary)',
 				width: 'auto',
@@ -86,6 +87,21 @@ export const SessionTab = React.forwardRef<HTMLDivElement, SessionTabProps>((pro
 				paddingLeft: theme.sizing.scale300,
 				paddingRight: theme.sizing.scale300,
 				zIndex: edit ? '1' : undefined,
+				...className,
+				':after': {
+					content: '""',
+					display: 'block',
+					maxHeight: '25px',
+					height: '2px',
+					minWidth: '20px',
+					maxWidth: 'calc(100% - 30px)',
+					width: '100%',
+					position: 'absolute',
+					backgroundColor: isActive ? 'var(--epods--color-bg-primary)' : '',
+					left: '50%',
+					transform: 'translate(-50%, 50%)',
+					bottom: '1px',
+				},
 			})}
 			ref={ref}
 			data-testid="session-tabs-tab"

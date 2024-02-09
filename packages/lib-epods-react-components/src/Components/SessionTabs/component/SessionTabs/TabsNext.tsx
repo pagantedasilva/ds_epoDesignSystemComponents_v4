@@ -1,4 +1,4 @@
-import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TButton } from '../../../Button';
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { useResizeDetector } from 'react-resize-detector';
@@ -34,6 +34,7 @@ const TabsNext = props => {
 		getShortcutCombination,
 		changeDefaultSessionTemplate,
 		swapSession,
+		className,
 	} = props;
 
 	const scrollContainerRef = useRef<HTMLInputElement>(null);
@@ -280,6 +281,7 @@ const TabsNext = props => {
 							truncateText={truncateText}
 							showOptions={showOptions}
 							updateNavState={updateNavState}
+							className={className}
 						/>
 					</div>
 
