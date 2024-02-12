@@ -18,6 +18,11 @@ export interface ISharedExternalProps {
 	 */
 	isDraggable?: boolean;
 	/**
+	 * Z-index for the overlay while dragging
+	 * This Z-index should be higher than the container of the component
+	 */
+	dragOverlayZIndex?: number;
+	/**
 	 * Event triggered once a drag and drop is finished.
 	 * Updated state of the UserData (allProjects & highlightProject)
 	 */
@@ -73,6 +78,12 @@ export interface MultipleContainerProps {
 	scrollable?: boolean;
 	vertical?: boolean;
 	children?: ReactNode[];
+	/**
+	 * Z-index for the overlay while dragging
+	 * This Z-index should be higher than the container of the component
+	 */
+	dragOverlayZIndex: number;
+
 	onStateChange?: (newState: { projects: UniqueIdentifier[] }) => void;
 }
 

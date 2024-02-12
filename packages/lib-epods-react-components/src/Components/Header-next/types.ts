@@ -20,10 +20,6 @@ export interface UserData {
 	 * Apps and/or projects (Not favorite)
 	 */
 	projects: ProjectData[];
-	// /**
-	//  * Favorite apps and/or projects
-	//  */
-	// highlightedProjects: ProjectData[];
 }
 
 export type LanguageItemType = {

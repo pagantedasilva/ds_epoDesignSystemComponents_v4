@@ -9,10 +9,10 @@ export const wrapper = () => {
 		transformOrigin: '0 0',
 		touchAction: 'manipulation',
 		':hover': {
-			zIndex: 2,
+			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
 		},
 		':has(.epods-switcher-wrapper > a:focus)': {
-			zIndex: 2,
+			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
 		},
 	} as StyleObject;
 };

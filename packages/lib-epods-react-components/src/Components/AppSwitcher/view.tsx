@@ -10,7 +10,7 @@ import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 
 export const View = (props: ISmartProps) => {
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
-	const { userData, isDraggable, onStateChange } = props;
+	const { userData, isDraggable, onStateChange, dragOverlayZIndex = 0 } = props;
 	const projects = userData?.projects ?? [];
 
 	useEffect(() => {
@@ -21,6 +21,7 @@ export const View = (props: ISmartProps) => {
 		<div data-epo={`epo-appSwitcher-${meta.version}`}>
 			{isDraggable ? (
 				<MultipleContainers
+					dragOverlayZIndex={dragOverlayZIndex}
 					columns={4}
 					strategy={rectSortingStrategy}
 					children={projectCards}

@@ -123,6 +123,7 @@ export const PlaygroundLite = () => {
 					userData={loggedInUser}
 					isDraggable={true}
 					onStateChange={newUserData => onUserStateChange(newUserData)}
+					dragOverlayZIndex={1042}
 				></AppSwitcher>
 			</Drawer>
 			<div ref={spanRef}></div>

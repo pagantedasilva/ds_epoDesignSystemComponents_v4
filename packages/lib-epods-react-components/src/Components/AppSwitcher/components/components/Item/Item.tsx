@@ -111,9 +111,7 @@ export const Item = React.memo(
 							style={style}
 							{...(!handle ? listeners : undefined)}
 							{...props}
-						>
-							{/* {value} */}
-						</div>
+						></div>
 					) : (
 						<div
 							className={

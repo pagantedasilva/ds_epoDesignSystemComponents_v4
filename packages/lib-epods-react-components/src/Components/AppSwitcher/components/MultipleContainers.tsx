@@ -114,6 +114,7 @@ export function MultipleContainers({
 	scrollable,
 	children,
 	onStateChange,
+	dragOverlayZIndex,
 }: MultipleContainerProps) {
 	const [items, setItems] = useState<any>(initialItems);
 	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
@@ -403,7 +404,12 @@ export function MultipleContainers({
 				</SortableContext>
 			</div>
 			{createPortal(
-				<DragOverlay adjustScale={adjustScale} dropAnimation={dropAnimation} wrapperElement="ul" zIndex={1042}>
+				<DragOverlay
+					adjustScale={adjustScale}
+					dropAnimation={dropAnimation}
+					wrapperElement="ul"
+					zIndex={dragOverlayZIndex}
+				>
 					{activeId ? renderSortableItemDragOverlay(activeId) : null}
 				</DragOverlay>,
 				document.body,
