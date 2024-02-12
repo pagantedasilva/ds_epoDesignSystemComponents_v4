@@ -114,17 +114,6 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 		disableClearTooltip = false,
 		...args
 	} = props;
-	const onKeyPressLocal = (e: any) => {
-		const enterOrSpace =
-			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-		if (enterOrSpace) {
-			e.preventDefault();
-			onClick(e);
-		}
-		if (onKeyPress) {
-			onKeyPress(e);
-		}
-	};
 	// TODO: move the Hook React.useRef to a real functional component
 	const mountNode = React.useRef<HTMLDivElement | null>(null);
 	const [css] = useStyletron();
@@ -143,22 +132,6 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 					<span>
 						<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
 					</span>
-					{/* <span
-						role="button"
-						tabIndex={0}
-						onClick={onClick}
-						onKeyPress={onKeyPressLocal}
-						aria-label={tooltipContent}
-						className={css({
-							display: 'flex',
-							cursor: 'pointer',
-							borderRadius: '2px',
-							':focus': focusRing,
-							width: 'fit-content',
-						})}
-					>
-						<CloseIcon {...args} />
-					</span> */}
 				</StatefulTooltip>}
 		</div>
 	);

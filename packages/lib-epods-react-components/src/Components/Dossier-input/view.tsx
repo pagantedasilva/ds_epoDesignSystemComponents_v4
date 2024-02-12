@@ -13,7 +13,6 @@ import { DossierOption, IDummyProps } from './types';
 import {
 	blueContainer,
 	subtitleContainer,
-	modalWrapper,
 	modalContainer,
 	boldText,
 	modalHeaderText,
@@ -166,8 +165,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		  };
 
 	const localOverrides = customOverrides(props, isExpanded, css) as any;
-
-	console.log('disableClearTooltip', disableClearTooltip)
 
 	return (
 		<div className={css(modalContainer())} data-testid="epo-dossier-input" data-epo="epo-dossier-input" ref={ref}>
