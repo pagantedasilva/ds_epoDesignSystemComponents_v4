@@ -42,8 +42,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 	delete rest['root-props'];
 	delete rest['input-props'];
 
-	console.log('input ', props.disableClearTooltip)
-
 	return {
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {

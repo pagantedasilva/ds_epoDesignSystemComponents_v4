@@ -21,8 +21,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		}
 	}
 
-	console.log('Notification', props.disableClearTooltip);
-
 	return (
 		<ToastBW
 			ref={ref}

@@ -11,8 +11,6 @@ export const overrides = (props: ISmartProps) => {
 	const kindNotification = props.theme;
 	const { shadow } = props;
 
-	console.log('props in over', props.disableClearTooltip);
-
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
