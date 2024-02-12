@@ -32,24 +32,36 @@ export const CaptionLineHeight: any = {
 	large: 'var(--epods--checkbox-caption-large-line-height)',
 };
 
-export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement, size='default', textDisplayMode = 'truncated' }) => {
-    const isTruncated = textDisplayMode === 'truncated';
-    const isLabelOnLeft = labelplacement === 'left';
+export const CheckBoxSize: any = {
+	mini: 'var(--epods--checkbox-size-mini)',
+	compact: 'var(--epods--checkbox-size-default)',
+	default: 'var(--epods--checkbox-size-default)',
+	large: 'var(--epods--checkbox-size-large)',
+};
 
-    return {
-        marginLeft: isLabelOnLeft ? 'var(--epods--checkbox-label-horizontal-padding)' : 'var(--epods--checkbox-caption-margin)',
-        marginBottom: 'var(--epods--space-inset-s)',
-        marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
-        textAlign: isLabelOnLeft ? 'right' : 'left',
-        lineHeight: CaptionLineHeight[size],
-        fontFamily: 'var(--epods--font-base)',
-        fontSize: CaptionFontSize[size],
-        color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
-        overflow: isTruncated ? 'hidden' : 'visible',
-        whiteSpace: isTruncated ? 'nowrap' : 'normal',
-        textOverflow: isTruncated ? 'ellipsis' : 'clip',
-    };
-});
+export const CheckboxDescription = styled<any, 'div', any>(
+	'div',
+	({ $disabled, $theme, labelplacement, size = 'default', textDisplayMode = 'truncated' }) => {
+		const isTruncated = textDisplayMode === 'truncated';
+		const isLabelOnLeft = labelplacement === 'left';
+
+		return {
+			marginLeft: isLabelOnLeft
+				? 'var(--epods--checkbox-label-horizontal-padding)'
+				: 'var(--epods--checkbox-caption-margin)',
+			marginBottom: 'var(--epods--space-inset-s)',
+			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
+			textAlign: isLabelOnLeft ? 'right' : 'left',
+			lineHeight: CaptionLineHeight[size],
+			fontFamily: 'var(--epods--font-base)',
+			fontSize: CaptionFontSize[size],
+			color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
+			overflow: isTruncated ? 'hidden' : 'visible',
+			whiteSpace: isTruncated ? 'nowrap' : 'normal',
+			textOverflow: isTruncated ? 'ellipsis' : 'clip',
+		};
+	},
+);
 
 interface ICheckboxIcon {
 	children: any;
@@ -114,27 +126,27 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 };
 
 export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
-    const { size = 'default', textDisplayMode = 'truncated' } = props;
-    const isTruncated = textDisplayMode === 'truncated';
+	const { size = 'default', textDisplayMode = 'truncated' } = props;
+	const isTruncated = textDisplayMode === 'truncated';
 
-    return {
-        paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
-        alignItems: 'center',
-        overflow: isTruncated ? 'hidden' : 'visible',
-        whiteSpace: isTruncated ? 'nowrap' : 'normal',
-        textOverflow: isTruncated ? 'ellipsis' : 'clip',
-        fontFamily: 'var(--epods--font-base)',
-        color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
-        fontSize: CheckBoxFontSize[size],
-        lineHeight: CheckBoxLineHeight[size],
-    };
+	return {
+		paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
+		alignItems: 'center',
+		overflow: isTruncated ? 'hidden' : 'visible',
+		whiteSpace: isTruncated ? 'nowrap' : 'normal',
+		textOverflow: isTruncated ? 'ellipsis' : 'clip',
+		fontFamily: 'var(--epods--font-base)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-label-color)',
+		fontSize: CheckBoxFontSize[size],
+		lineHeight: CheckBoxLineHeight[size],
+	};
 };
 
-export const CheckboxInput = ($theme: any, $disabled: boolean) => {
+export const CheckboxInput = ($theme: any, $disabled: boolean, props: any) => {
 	return {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
-		height: 'var(--epods--checkbox-size-base)',
-		width: 'var(--epods--checkbox-size-base)',
+		height: CheckBoxSize[props.size],
+		width: CheckBoxSize[props.size],
 		zIndex: 2,
 	};
 };
@@ -259,8 +271,8 @@ export const CheckboxCheckmark = (
 	return {
 		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
-		height: 'var(--epods--checkbox-size-base)',
-		width: 'var(--epods--checkbox-size-base)',
+		height: CheckBoxSize[props.size],
+		width: CheckBoxSize[props.size],
 		marginTop: 'var(--epods--space-inset-xs)',
 		alignSelf: 'baseline',
 		...borderStyle('solid'),

@@ -42,8 +42,14 @@
 	--epods--checkbox-caption-margin: 28px;
 
 	--epods--checkbox-outer-size: 18px;
+	--epods--checkbox-outer-size-large: 18px;
+	--epods--checkbox-outer-size-default: 16px;
+	--epods--checkbox-outer-size-mini: 14px;
 
 	--epods--checkbox-size-base: var(--epods--checkbox-outer-size);
+	--epods--checkbox-size-large: var(--epods--checkbox-outer-size-large);
+	--epods--checkbox-size-default: var(--epods--checkbox-outer-size-default);
+	--epods--checkbox-size-mini: var(--epods--checkbox-outer-size-mini);
 
 	/**
 	LABEL FONT SIZE
