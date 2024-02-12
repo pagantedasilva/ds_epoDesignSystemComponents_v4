@@ -67,7 +67,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
+			}: any) => <CloseIconComponent disableClearTooltip={props.disableClearTooltip} tooltipContent="Clear" {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {
