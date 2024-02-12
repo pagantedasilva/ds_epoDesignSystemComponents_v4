@@ -56,6 +56,12 @@ export const projects = [
 		icon: `data:image/svg+xml;base64, PHN2ZyB3aWR0aD0iNTMiIGhlaWdodD0iNTQiIHZpZXdCb3g9IjAgMCA1MyA1NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDU0SDUyLjMyNjdWMEgwVjU0WiIgZmlsbD0iI0JFMEYwNSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIzLjg0MDMgMjkuNzYwMkMyNC42NjkgMjcuNTQ4MSAyNC44NDE4IDI1LjU0MjYgMjQuMjkyNyAyNC41MjAyQzI0LjA5NDcgMjQuMTU2IDIzLjgxOTkgMjMuOTMxIDIzLjQ3MDEgMjMuODUyOEMyMi4xMjg3IDIzLjU0NTUgMjAuMjQxMyAyNS41MDQ3IDE5LjE3NjkgMjguMzExN0MxOC4zNjY4IDMwLjQ0NzQgMTguMTg0NCAzMi4zMjY3IDE4LjY4OTQgMzMuMzQ4MkMxOC44Nzc5IDMzLjczMzEgMTkuMTU4MSAzMy45Nzk2IDE5LjUyMTEgMzQuMDg4N0MyMC44NjA5IDM0LjQ4NTEgMjIuNzk4NCAzMi41NDQ1IDIzLjg0MDMgMjkuNzYwMlpNMjYuNzY5MiAzMC40NDFDMjUuODEyNSAzMy4wMTA3IDI0LjAzMDQgMzUuMjU3NSAyMi4wNzY5IDM2LjQ1NDVDMjAuNzA3MSAzNy4yOTQzIDE5LjI4NiAzNy41NjM3IDE4LjA3NDggMzcuMjE1MUMxNi45ODY5IDM2LjkwMDEgMTYuMTgyNyAzNi4yMjM0IDE1LjY4NjMgMzUuMjA0MkMxNC43OTQ4IDMzLjM3OTUgMTUuMDAzOSAzMC41NjM5IDE2LjIxMDggMjcuNDg2MUMxNy45OTE3IDIyLjkzNjggMjEuNjkxMyAxOS45MzU3IDI0LjYzMDUgMjAuNjU0OEMyNS42NTQxIDIwLjkwNDUgMjYuNDc3NCAyMS41Njg4IDI3LjAwODkgMjIuNTc1N0MyOC4wMTA3IDI0LjQ2OTkgMjcuOTI1MyAyNy4zMzU4IDI2Ljc2OTIgMzAuNDQxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNC43MDk0IDE0LjkwMTFDMjUuMDMwMiAxNC40MTggMjUuNDQ2NCAxNC4xMTY4IDI2LjIzNzcgMTQuMTYyNEMyNy4wMzA0IDE0LjIwNzggMjguMTczMSAxNC45ODM0IDI4LjQ0NzUgMTUuMTkwOUMyOS4wMTc1IDE1LjYxNyAzMC42MTM4IDE2LjgzNzYgMzEuNzk5NSAxOS42M0MzMy4zMDM2IDIzLjE2NDUgMzQuMDg0OCAyOC40NjgyIDMwLjY0NzUgMzQuNzA4N0MyOC4zMDIgMzguOTY2NSAyNS4wODY2IDQxLjQ4OTkgMjIuMTMwOCA0Mi40OTAzQzE5Ljc3MzMgNDMuMjkzMSAxNy41NDQ3IDQzLjI2NzUgMTUuOTY2MSA0My4wNDQzQzE0LjYwNzcgNDIuODUxNiAxMy43MDYgNDIuNDg4NyAxMy4yNTA3IDQyLjI4NDRDMTIuNjUwNSA0Mi4wMTQ5IDEyLjEzODUgNDEuNjk5OSAxMS43NzI0IDQxLjM5NjlDMTAuNjg2OCA0MC40ODQxIDEwLjY2NzEgMzkuNjMwNyAxMS4wMTQxIDM4Ljk2NDJDMTEuMzc0OCAzOC4yNzUgMTIuMDIyMSAzOC4wMjk2IDEyLjYzNCAzOC4xMTMzQzEyLjk5NDkgMzguMTYzNiAxMy4yODY3IDM4LjI4NDMgMTMuNjQ5MiAzOC41MjE3QzE0LjAyOTggMzguNzczMiAxNC41MDk4IDM5LjA4NzEgMTUuMDEzIDM5LjI3MzhDMTYuNTI5OCAzOS44MzM5IDE4LjM4NSA0MC4xMDExIDIwLjg0NDkgMzkuMzQyQzIzLjMwMzYgMzguNTgxOCAyNS45NjkgMzYuMjcwOSAyNy43NzMzIDMyLjkzNDNDMjguOTI2NiAzMC44MDA1IDI5LjM5OTUgMjguNzQ2OSAyOS42MDA0IDI2Ljk1MzdDMzAuMDA1NyAyMy4zMzE1IDI4Ljg0NzYgMjAuNzEyNSAyNy43MzU0IDE5LjIyNDVDMjYuNzY1MyAxNy45Mjk4IDI1LjU1NDQgMTcuNDI4NiAyNS4xNjM4IDE3LjExNDFDMjQuMTUxMiAxNi4zMDI4IDI0LjQ2MDIgMTUuMjc3MyAyNC43MDk0IDE0LjkwMTFaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExLjQwMDggNDQuNjIyQzExLjgzMTMgNDQuODU2MyAxMi40ODYyIDQ1LjE3NTggMTMuMzUzNSA0NS40MTI0QzE0LjY4NDQgNDUuNzc1MiAxNi41MDA5IDQ1Ljk0ODUgMTguNTA1NyA0NS44MDY1QzIyLjkzOTMgNDUuNDg4NiAyOC41Nzk1IDQyLjk1NDkgMzIuMzMxOSAzNi4wMjY1QzM2LjEzNzcgMjkuMDAyNyAzNS41OTM4IDIyLjE3MiAzMi45ODIxIDE2LjkwOTlDMzEuNjg4NyAxNC4zMDI3IDI5LjU4MTEgMTIuNDU5NCAyNy42ODQyIDExLjM1NjNDMjYuNjc5MiAxMC43NzIxIDI1Ljk0NzQgMTAuNTE5NyAyNC45OTQxIDEwLjIxMUMyNC4wMzc4IDkuOTAxNjcgMjMuNTU2NiA5LjEyNzY0IDIzLjg5NjUgOC4wNzc2MUMyNC4xMTcxIDcuNDAwMiAyNC43Mjc1IDYuOTUyOTcgMjUuNjE2NyA2Ljk3MDY2QzI1Ljk3NTEgNi45NzcwMSAyNi42MjY5IDcuMTA3MTkgMjcuMjk4NCA3LjM1OTZDMjguMjUzMSA3LjcxOTc0IDI5LjA0NjQgOC4xNjIyIDI5Ljc3NTkgOC42MDM1M0MzMi41MTcyIDEwLjI1NDEgMzQuOTk5MSAxMi45NjQ3IDM2LjYwNCAxNi41NDY2QzM5LjE4NzMgMjIuMzE1NiAzOS41MTUxIDMwLjAxMzkgMzUuNDI3NyAzNy40NjU1QzI4LjA0MDMgNTAuOTI1NCAxNS4zNTUzIDUwLjQ0NDYgMTAuNTkzOCA0OC4xMTkzQzkuNjQ1NSA0Ny42MzU4IDguOTk4NDcgNDcuMTg4NiA4LjYzMDU1IDQ2Ljc2ODhDNy44OTQ3MSA0NS45MjcyIDguMTMyODIgNDUuMjExMiA4LjQxMjE1IDQ0LjczMTFDOC42NjY1NyA0NC4zMDAyIDkuMDcyNzggNDQuMDM2MiA5LjU2NjQzIDQzLjk4OTdDOS43OTQxMiA0My45NyAxMC4wMjU5IDQzLjk4OTcgMTAuMjcwMSA0NC4wNThDMTAuNDc1MSA0NC4xMTY1IDEwLjY5MTcgNDQuMjEzNCAxMC44NzQxIDQ0LjMyNThDMTAuOTU3NyA0NC4zNzY0IDExLjEzODkgNDQuNDc4NyAxMS40MDA4IDQ0LjYyMloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzYuNTI1OCAzOS40MzgxQzM2LjU1NTQgMzkuMzAwNiAzNi42MTAzIDM5LjEyNTEgMzYuNjk3NSAzOC45Mzk0QzM2Ljc2MTYgMzguODAwNCAzNi44MzA1IDM4LjY1NzkgMzYuOTMyNiAzOC40ODI2QzM3LjE1MDQgMzguMTA2MSAzNy4zNjk3IDM3LjY5NjYgMzcuNTE2IDM3LjQwMzZDMzkuMjAzMSAzNC4wNjI3IDQxLjE0MTcgMjguMzY0OSA0MC40NDYgMjIuNTUyOEMzOS43MTQyIDE2LjQyNzkgMzcuNTUyIDExLjY2MzYgMzMuNzEyIDguNDQ0OThDMzMuMjUzMiA4LjA2MjE3IDMyLjc5OTIgNy43MTk3MiAzMi4yNjM5IDcuMzU5MzVDMzIuMDM3NSA3LjIwNjcyIDMxLjc3NTcgNy4wMjY0MiAzMS41OTEgNi44MDg3MUMzMS4xNTYgNi4yOTkxMiAzMC45NzUgNS42MTkyIDMxLjQzMTMgNC44NTA4NUMzMi4wODA4IDMuNzU3MDUgMzMuMjAyMiAzLjg1NzI5IDM0LjY2NjQgNC44OTM5NEMzNS4yNzk1IDUuMzI4MDEgMzYuODU3MiA2LjQ5MjExIDM4LjU0NzUgOC41NjA0MkM0MC43MjEzIDExLjIyIDQzLjA4MDEgMTUuNDY3NSA0My44MTI4IDIyLjAyMDdDNDQuMjI4MyAyNS43MzAzIDQzLjc3NTYgMjkuMTQ5MiA0My4wNDg4IDMyLjA1NTRDNDIuMzIzNCAzNC45NjM1IDQxLjQyNTggMzcuMTk2IDQwLjYzMjIgMzguNzg5N0M0MC4zOTEyIDM5LjI3MzcgNDAuMTMzNiAzOS43MDQ4IDM5LjkxMiA0MC4wNjYxQzM5LjcwNyA0MC40MDAzIDM5LjM4NjQgNDAuODQyOCAzOS4wMjE3IDQxLjA1OThDMzguMzkzMiA0MS40MzQzIDM3LjY0ODEgNDEuMzY2IDM3LjEyMjMgNDEuMDIyNEMzNi43MjY1IDQwLjc2NTkgMzYuMzM3IDQwLjMwMTUgMzYuNTI1OCAzOS40MzgxWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==`,
 		url: 'https://intranet.epo.org/',
 	},
+	{
+		id: 9,
+		label: 'Long text label test overflow and hover readability',
+		icon: ``,
+		url: 'https://intranet.epo.org/',
+	},
 ];
 
 const newArraySplice = (array: any[], start: number, elementNum: number) => {
@@ -66,44 +72,51 @@ const newArraySplice = (array: any[], start: number, elementNum: number) => {
 export const userData: UserData[] = [
 	{
 		userId: '1',
+		projects: [...projects],
 		userName: 'Pedro Agante Da Silva',
-		allProjects: newArraySplice([...projects], 7, 1),
-		highlightedProjects: [projects[7]],
+		// allProjects: newArraySplice([...projects], 7, 1),
+		// highlightedProjects: [projects[7]],
 	},
 	{
 		userId: '2',
+		projects: [...projects],
 		userName: 'Manuel Calvo Catalan',
-		allProjects: projects,
-		highlightedProjects: [],
+		// allProjects: projects,
+		// highlightedProjects: [],
 	},
 	{
 		userId: '3',
+		projects: [...projects],
 		userName: 'Florinel Maierean',
-		allProjects: newArraySplice([...projects], 1, 1),
-		highlightedProjects: [projects[1]],
+		// allProjects: newArraySplice([...projects], 1, 1),
+		// highlightedProjects: [projects[1]],
 	},
 	{
 		userId: '4',
+		projects: [...projects],
 		userName: 'Ionut Pistol',
-		allProjects: newArraySplice([...projects], 4, 1),
-		highlightedProjects: [projects[4]],
+		// allProjects: newArraySplice([...projects], 4, 1),
+		// highlightedProjects: [projects[4]],
 	},
 	{
 		userId: '5',
+		projects: [...projects],
 		userName: 'Enric Ruhi Velasco',
-		allProjects: projects,
-		highlightedProjects: [],
+		// allProjects: projects,
+		// highlightedProjects: [],
 	},
 	{
 		userId: '6',
+		projects: [...projects],
 		userName: 'Martin Augustinovic',
-		allProjects: newArraySplice([...projects], 0, 1),
-		highlightedProjects: [projects[0]],
+		// allProjects: newArraySplice([...projects], 0, 1),
+		// highlightedProjects: [projects[0]],
 	},
 	{
 		userId: '7',
+		projects: [...projects],
 		userName: 'Ricardo Mendonça',
-		allProjects: projects,
-		highlightedProjects: [],
+		// allProjects: projects,
+		// highlightedProjects: [],
 	},
 ];

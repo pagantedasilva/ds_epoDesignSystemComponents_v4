@@ -93,8 +93,7 @@ describe('Header-next component', () => {
 					loggedInUser={{
 						userId: '1',
 						userName: 'Pedro Agante Da Silva',
-						allProjects: projects,
-						highlightedProjects: projects,
+						projects: projects,
 					}}
 				/>
 			</KeyboardShortcutsProvider>
@@ -315,7 +314,7 @@ describe('Header-next component', () => {
 		expect(shortcuts).toBeDefined();
 		userEvent.click(shortcuts);
 		expect(mockClickShortcuts).toHaveBeenCalled();
-		const closeButton: HTMLElement = screen.getByLabelText('Close', {selector: 'span'});
+		const closeButton: HTMLElement = screen.getByLabelText('Close', { selector: 'span' });
 		expect(closeButton).toBeDefined();
 		userEvent.click(closeButton);
 		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();

@@ -110,6 +110,7 @@ module.exports = {
 		'../src/Components/ItemList/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Settings-panel/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DrupalWrapper/**/*.stories.@(tsx|mdx)',
+		'../src/Components/AppSwitcher/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 
