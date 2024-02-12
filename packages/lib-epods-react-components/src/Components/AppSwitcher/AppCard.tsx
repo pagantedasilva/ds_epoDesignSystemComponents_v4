@@ -32,8 +32,7 @@ export const AppCard = (props: { project: ProjectData }) => {
 				className={'pr-s pl-s pb-s2 ' + css({ ':focus': focusRingInset })}
 				href={url}
 				target="_blank"
-				rel="noopener"
-				noreferrer
+				rel="noopener noreferrer"
 			>
 				<DragIndicator className="epods-switcher-handle" />
 				<ZoomOutMap className="epods-switcher-indicator" size="15px" />
