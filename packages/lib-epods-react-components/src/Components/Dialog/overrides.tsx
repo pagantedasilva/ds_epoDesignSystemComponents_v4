@@ -10,8 +10,6 @@ import * as meta from '../../meta-data.json';
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
-	console.log('disable clear tooltip', props.disableClearTooltip);
-
 	return {
 		Root: {
 			style: () => {
