@@ -45,6 +45,10 @@ export interface ISharedOwnProps {
 	 * Clear tooltip placement
 	 */
 	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

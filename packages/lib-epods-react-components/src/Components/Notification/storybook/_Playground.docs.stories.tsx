@@ -26,10 +26,10 @@ export const PlaygroundLite = ({
 	externalLink = { text: 'Take action', action: () => alert('click') },
 	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
-}: NotificationProps) => (
-	<div
-		className="px-m pb-l my-0"
-	>
+}: NotificationProps) => {
+	console.log('notif ', args);
+
+	return <div className="px-m pb-l my-0">
 		<Notification {...args} text={text} externalLink={externalLink} link={link} />
 	</div>
-);
+};

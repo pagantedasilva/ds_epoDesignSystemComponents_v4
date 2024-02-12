@@ -47,6 +47,40 @@ interface CloseIconComponentProps {
 	type?: any;
 	size?: string;
 	tooltipContent?: 'Close' | 'Clear' | undefined;
+	disableClearTooltip?: boolean;
+}
+
+const CloseIconWrapper = ({ onClick, tooltipContent, onKeyPress, ...rest }) => {
+	const [css] = useStyletron();
+
+	const onKeyPressLocal = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+		if (onKeyPress) {
+			onKeyPress(e);
+		}
+	};
+
+	return <span
+		role="button"
+		tabIndex={0}
+		onClick={onClick}
+		onKeyPress={onKeyPressLocal}
+		aria-label={tooltipContent}
+		className={css({
+			display: 'flex',
+			cursor: 'pointer',
+			borderRadius: '2px',
+			':focus': focusRing,
+			width: 'fit-content',
+		})}
+	>
+		<CloseIcon {...rest} />
+	</span>
 }
 
 export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
@@ -77,6 +111,7 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 		isEmpty,
 		type,
 		tooltipContent = 'Close',
+		disableClearTooltip = false,
 		...args
 	} = props;
 	const onKeyPressLocal = (e: any) => {
@@ -96,30 +131,35 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 
 	return (
 		<div ref={mountNode} className={css(style)} data-epo="close-button">
-			<StatefulTooltip
-				content={<span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
-				// @ts-ignore
-				mountNode={mountNode.current}
-				placement={placement}
-				ignoreBoundary
-			>
-				<span
-					role="button"
-					tabIndex={0}
-					onClick={onClick}
-					onKeyPress={onKeyPressLocal}
-					aria-label={tooltipContent}
-					className={css({
-						display: 'flex',
-						cursor: 'pointer',
-						borderRadius: '2px',
-						':focus': focusRing,
-						width: 'fit-content',
-					})}
+			{disableClearTooltip ?
+				<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} /> :
+				<StatefulTooltip
+					content={<span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
+					// @ts-ignore
+					mountNode={mountNode.current}
+					placement={placement}
+					ignoreBoundary
 				>
-					<CloseIcon {...args} />
-				</span>
-			</StatefulTooltip>
+					<span>
+						<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
+					</span>
+					{/* <span
+						role="button"
+						tabIndex={0}
+						onClick={onClick}
+						onKeyPress={onKeyPressLocal}
+						aria-label={tooltipContent}
+						className={css({
+							display: 'flex',
+							cursor: 'pointer',
+							borderRadius: '2px',
+							':focus': focusRing,
+							width: 'fit-content',
+						})}
+					>
+						<CloseIcon {...args} />
+					</span> */}
+				</StatefulTooltip>}
 		</div>
 	);
 };

@@ -10,6 +10,9 @@ export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const kindNotification = props.theme;
 	const { shadow } = props;
+
+	console.log('props in over', props.disableClearTooltip);
+
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
@@ -35,7 +38,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		CloseIcon: {
-			component: (restProps: any) => <CloseButtonComponent style={notificationCloseStyle} {...restProps} />,
+			component: (restProps: any) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} style={notificationCloseStyle} {...restProps} />,
 		},
 	};
 };

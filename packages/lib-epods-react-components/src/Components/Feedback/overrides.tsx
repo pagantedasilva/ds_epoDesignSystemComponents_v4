@@ -7,6 +7,9 @@ import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+
+	console.log('props.disableClearTooltip', props.disableClearTooltip);
+
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
@@ -26,7 +29,7 @@ export const overrides = (props: any) => {
 			},
 		},
 		CloseIcon: {
-			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
+			component: (restProps: any) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />,
 		},
 		InnerContainer: {
 			style: () => {
