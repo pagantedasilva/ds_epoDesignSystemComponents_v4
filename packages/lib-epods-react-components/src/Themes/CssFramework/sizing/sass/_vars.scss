@@ -1,4 +1,5 @@
-:root, :host {
+:root,
+:host {
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -69,7 +70,7 @@
 	--epods--line-height-c5: 22px;
 	--epods--line-height-c5s: 19.5px;
 	--epods--line-height-c6: 18px;
-	
+
 	/**/
 	/* FONT WEIGHTS */
 	/* -------------------------------- */
@@ -257,6 +258,7 @@
 	}
 
 	/* z-Index */
+	--epods--zindex-switcher-card-expanded: 2;
 	--epods--zindex-dropdown: 1000;
 	--epods--zindex-sticky: 1020;
 	--epods--zindex-fixed: 1030;
@@ -294,4 +296,26 @@
 	--epods--breakpoint-epo-desktop-2017-xxl: 1921px;
 	--epods--breakpoint-ultrawide-4k-xxxl: 2600px;
 	--epods--breakpoint-super-ultrawide-5k-xxxl2: 5120px;
+
+	/* App Switcher */
+
+	--epods--app-switcher-width: 78px;
+	--epods--app-switcher-height: 105px;
+	--epods--app-switcher-text-width: 64px;
+	--epods--app-switcher-text-height: 36px;
+	--epods--app-switcher-logo-width: 64px;
+	--epods--app-switcher-logo-height: 58px;
+	--epods--app-switcher-gird-gap: 2px;
+	--epods--app-switcher-p-logo-bottom: 6px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--app-switcher-width: 84px;
+		--epods--app-switcher-height: 108px;
+		--epods--app-switcher-text-width: 68px;
+		--epods--app-switcher-text-height: 36px;
+		--epods--app-switcher-logo-width: 68px;
+		--epods--app-switcher-logo-height: 60px;
+		--epods--app-switcher-gird-gap: 4px;
+		--epods--app-switcher-p-logo-bottom: 8px;
+	}
 }

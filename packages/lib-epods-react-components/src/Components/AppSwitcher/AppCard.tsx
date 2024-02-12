@@ -1,10 +1,10 @@
-import * as React from 'react';
+import React, { KeyboardEvent } from 'react';
 import { Icon } from '..';
 import DragIndicator from '../../Icons/DragIndicator';
-import { ProjectData } from '../Header-next/types';
-import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
+import ZoomOutMap from '../../Icons/ZoomOutMap';
 import { useStyletron } from '../../Themes';
-import { useFocusManager } from '../../Lib/FocusManager';
+import { focusRingInset } from '../../Themes/base/focusRing';
+import { ProjectData } from '../Header-next/types';
 
 export const AppCard = (props: { project: ProjectData }) => {
 	const { project } = props;
@@ -15,41 +15,36 @@ export const AppCard = (props: { project: ProjectData }) => {
 		if (url) window.open(url, '_blank');
 	};
 
-	
-	let focusManager = useFocusManager();
-	let onKeyDown = (e: { key: any }) => {
-		switch (e.key) {
-			case 'ArrowDown':
-				focusManager.focusNext({ wrap: true });
-				focusManager.focusNext({ wrap: true });
-				focusManager.focusNext({ wrap: true });
-				focusManager.focusNext({ wrap: true });
-				break;
-			case 'ArrowUp':
-				focusManager.focusPrevious({ wrap: true });
-				focusManager.focusPrevious({ wrap: true });
-				focusManager.focusPrevious({ wrap: true });
-				focusManager.focusPrevious({ wrap: true });
-				break;
+	const onKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
+		// Prevents default behavior to start Drag & Drop mode.
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			openApp();
 		}
 	};
 
 	return (
-		<section
-			key={id}
-			data-epods-projectid={id}
-			className={"w-100 h-100 d-flex flex-column align-items-center epods-switcher-wrapper " + css({ padding: '16px 8px 12px 8px', ':focus': focusRingInset })}
-			tabIndex={0}
-			onClick={() => openApp()}
-			onKeyDown={onKeyDown}
-		>
-			<DragIndicator className="epods-switcher-handle" />
-			{icon ? (
-				<img src={icon} alt={label} className="epods-switcher-image" />
-			) : (
-				<Icon icon="mode_edit" size="large" className="epods-switcher-icon" />
-			)}
-			<p className="epods-switcher-text  m-0 h-100">{label}</p>
+		<section className={'h-100 epods-switcher-wrapper '}>
+			<a
+				onKeyDown={onKeyDown}
+				key={id}
+				data-epods-projectid={id}
+				className={'pr-s pl-s pb-s2 ' + css({ ':focus': focusRingInset })}
+				href={url}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<DragIndicator className="epods-switcher-handle" />
+				<ZoomOutMap className="epods-switcher-indicator" size="15px" />
+				<div className="epods-switcher-logo">
+					{icon ? (
+						<img src={icon} alt={`${label} logo`} className="epods-switcher-logo-image" />
+					) : (
+						<Icon icon="mode_edit" size="large" className="epods-switcher-logo-icon" />
+					)}
+				</div>
+				<p className="epods-switcher-text m-0">{label}</p>
+			</a>
 		</section>
 	);
 };

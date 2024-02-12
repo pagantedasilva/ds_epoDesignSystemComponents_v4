@@ -158,7 +158,15 @@ export const PlaygroundLite = (args: any) => {
 				id: 'option-1',
 				subList: [
 					{ label: 'You have to update the style', actionId: 'option-1' },
-					{ label: '..and then the overrides props', actionId: 'option-1' },
+					{
+						label: '..and then the overrides props',
+						actionId: 'option-1',
+						subList: [
+							{ label: 'You have to update the style', actionId: 'option-1' },
+							{ label: '..and then the overrides props', actionId: 'option-1' },
+							{ label: 'with a custom component', actionId: 'option-1' },
+						],
+					},
 					{ label: 'with a custom component', actionId: 'option-1' },
 				],
 			},
