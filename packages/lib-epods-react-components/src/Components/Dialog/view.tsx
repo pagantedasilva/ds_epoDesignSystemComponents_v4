@@ -8,7 +8,7 @@ import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'neutral', icon, unstable_ModalBackdropScroll, overrides, size, layout, disabled, ...rest } = props;
+	const { kind = 'neutral', icon, unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
 	const [css]: any = useStyletron();
 	const iconColor: any = {
 		info: 'var(--epods--color-signal-info-icon)',
