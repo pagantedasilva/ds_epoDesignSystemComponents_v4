@@ -17,9 +17,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 				</div>
 			),
@@ -62,14 +60,11 @@ export default {
 			</div>
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
 };
-
-
-
 
 export const Submenus = () => {
 	const [css] = useStyletron();
@@ -83,6 +78,7 @@ export const Submenus = () => {
 
 	type SidebarMenuItemProps = {
 		id: string;
+		isCollapsible: boolean;
 		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 	} & React.ComponentProps<typeof SidebarItem>;
 
@@ -108,7 +104,6 @@ export const Submenus = () => {
 				triggerType={'click'}
 				onOpen={() => setIsOpened(true)}
 				onClose={() => setIsOpened(false)}
-
 			>
 				{/* for some reason, we do need a div in here,
 					otherwise, baseweb doesn't correctly position
@@ -122,6 +117,7 @@ export const Submenus = () => {
 						aria-expanded={isOpened}
 						aria-controls={menuId}
 						icon={props.icon}
+						isCollapsible={props.isCollapsible}
 						className="test-classname"
 					>
 						{props.children}
@@ -145,13 +141,14 @@ export const Submenus = () => {
 							icon="account_balance"
 							hasTooltip={true}
 							id="sidebar-item-1-item-trigger"
+							isCollapsible={true}
 							subItems={({ groupProps }) => (
 								<div className={css({ width: '250px' })}>
 									<SidebarGroup {...groupProps} aria-label={'sub group'}>
 										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 											Sub item 1
 										</SidebarItem>
-										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)" >
+										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 											Sub item 2
 										</SidebarItem>
 										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
@@ -166,6 +163,7 @@ export const Submenus = () => {
 						<SidebarMenuItem
 							icon="account_balance"
 							id="sidebar-item-1-item-trigger"
+							isCollapsible={true}
 							subItems={({ groupProps }) => (
 								<div className={css({ width: '250px' })}>
 									<SidebarGroup {...groupProps} aria-label={'sub group'}>
@@ -178,6 +176,40 @@ export const Submenus = () => {
 										<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 											Sub item 3
 										</SidebarItem>
+										<SidebarMenuItem
+											icon="account_balance"
+											id="sidebar-item-1-subItem-trigger"
+											isCollapsible={false}
+											subItems={({ groupProps }) => (
+												<div className={css({ width: '250px' })}>
+													<SidebarGroup {...groupProps} aria-label={'sub group'}>
+														<SidebarItem
+															hasTooltip={false}
+															isCollapsible={false}
+															href="javascript:void(0)"
+														>
+															Sub item 1
+														</SidebarItem>
+														<SidebarItem
+															hasTooltip={false}
+															isCollapsible={false}
+															href="javascript:void(0)"
+														>
+															Sub item 2
+														</SidebarItem>
+														<SidebarItem
+															hasTooltip={false}
+															isCollapsible={false}
+															href="javascript:void(0)"
+														>
+															Sub item 3
+														</SidebarItem>
+													</SidebarGroup>
+												</div>
+											)}
+										>
+											Menu
+										</SidebarMenuItem>
 									</SidebarGroup>
 								</div>
 							)}
