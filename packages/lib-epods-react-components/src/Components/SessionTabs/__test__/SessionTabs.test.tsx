@@ -111,13 +111,16 @@ describe('SessionTabs component', () => {
 					activeItemId={selectedTab && selectedTab.toString()}
 					allowCreate={true} // New session/tab btt
 					allowEdit={true} // to be able to edit title
-					allowDnd={true} // to be able to grag & drop
+					allowDnd={true} // to be able to drag & drop
 					swapSession={swapElements}
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
-					phantom={true}
+					phantom={false}
 					size={'default'}
+					contextMenuOnlyOnActive={true}
+					truncateText={true}
+					showOptions={true}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
@@ -412,6 +415,11 @@ describe.skip('SessionTabs component with false props', () => {
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
+					phantom={false}
+					size={'default'}
+					contextMenuOnlyOnActive={true}
+					truncateText={true}
+					showOptions={true}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>

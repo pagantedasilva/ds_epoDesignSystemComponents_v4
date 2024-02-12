@@ -24,6 +24,7 @@ export interface TabMenuButtonProps {
 	tabRef: any;
 	truncateText: boolean;
 	size: string;
+	phantom?: boolean;
 	showOptions?: boolean;
 	callToClose: any;
 	tabIndex: string | number;
@@ -53,6 +54,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	tabRef,
 	truncateText,
 	size,
+	phantom,
 	showOptions = true,
 	callToClose,
 	tabIndex,
@@ -66,6 +68,13 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 		}
 	}, [isTabEditing]);
 
+	// display: ((isActive && !isTabEditing) || isDisabled) && showOptions ? 'flex' : 'none',
+
+	const isDropDownVisible = () => {
+		if (!showOptions) return false;
+		if ((isActive && !isTabEditing) || isDisabled) return true;
+	};
+
 	return (
 		<SessionTab
 			isActive={isActive}
@@ -74,6 +83,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			onClick={handleClick}
 			ref={tabRef}
 			edit={isTabEditing}
+			phantom={phantom}
 		>
 			<div
 				className={css({
@@ -134,14 +144,14 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			) : (
 				<div
 					className={css({
-						display: isActive && !isTabEditing && showOptions ? 'flex' : 'none',
+						display: isDropDownVisible() ? 'flex' : 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
 						tabIndex={isDisabled ? -1 : 0}
-						disabled={isDisabled}
+						disabled={false}
 						icon="more_vert"
 						aria-label="tab options"
 						iconChevron={false}
