@@ -17,11 +17,12 @@ import {
 	sortableKeyboardCoordinates,
 	horizontalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { restrictToHorizontalAxis, restrictToParentElement } from '@dnd-kit/modifiers';
+import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { ArrowDirection, FocusManager } from '../../../../../Lib/FocusManager';
+import ReactFocusLock from 'react-focus-lock';
 
 const testId = 'session-tabs';
 
@@ -109,6 +110,7 @@ const _TabMenu = props => {
 		truncateText,
 		showOptions,
 		makeTabVisible,
+		className,
 	} = props;
 
 	const screenReaderInstructions: ScreenReaderInstructions = {
@@ -216,45 +218,52 @@ const _TabMenu = props => {
 									showOptions={showOptions}
 									makeTabVisible={makeTabVisible}
 									onContextMenu={handleContextMenu}
+									className={className}
 								/>
 							);
 						})}
-						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
-							<FocusManager direction={ArrowDirection.UpDown}>
-								<ContextMenuItem>
-									{currentContextMenuItem && (
-										<List
-											size={'compact' as any}
-											styleListContainer={{ textAlign: 'left' }}
-											hideFocusRing
-											items={[
-												...(currentContextMenuItem.prependPopoverOptions
-													? [
-															...currentContextMenuItem.prependPopoverOptions,
-															{ separator: true, disabled: true },
-													  ]
-													: []),
-												...contextMenuOptions,
-												...(currentContextMenuItem.appendPopoverOptions
-													? [
-															{ separator: true, disabled: true },
-															...currentContextMenuItem.appendPopoverOptions,
-													  ]
-													: []),
-											]}
-											onItemSelect={(selectedItem: any) => {
-												if (selectedItem?.item?.actionId === 'rename') {
-													activateTab(currentContextMenuItem.id);
-													setCurrentEditingTab(currentContextMenuItem.id);
-												} else {
-													onDropdownAction(selectedItem, currentContextMenuItem.id);
-												}
-											}}
-										/>
-									)}
-								</ContextMenuItem>
-							</FocusManager>
-						</ContextMenu>
+						<FocusManager
+							whitelistSelector="div[tabindex='0']"
+							direction={ArrowDirection.UpDown}
+							enableLooping
+						>
+							<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
+								<ReactFocusLock persistentFocus autoFocus returnFocus>
+									<ContextMenuItem>
+										{currentContextMenuItem && (
+											<List
+												size={'compact' as any}
+												styleListContainer={{ textAlign: 'left' }}
+												hideFocusRing
+												items={[
+													...(currentContextMenuItem.prependPopoverOptions
+														? [
+																...currentContextMenuItem.prependPopoverOptions,
+																{ separator: true, disabled: true },
+														  ]
+														: []),
+													...contextMenuOptions,
+													...(currentContextMenuItem.appendPopoverOptions
+														? [
+																{ separator: true, disabled: true },
+																...currentContextMenuItem.appendPopoverOptions,
+														  ]
+														: []),
+												]}
+												onItemSelect={(selectedItem: any) => {
+													if (selectedItem?.item?.actionId === 'rename') {
+														activateTab(currentContextMenuItem.id);
+														setCurrentEditingTab(currentContextMenuItem.id);
+													} else {
+														onDropdownAction(selectedItem, currentContextMenuItem.id);
+													}
+												}}
+											/>
+										)}
+									</ContextMenuItem>
+								</ReactFocusLock>
+							</ContextMenu>
+						</FocusManager>
 					</ul>
 				</div>
 			</SortableContext>
@@ -284,6 +293,7 @@ const TabMenuRenderer = ({
 	tabIndex,
 	makeTabVisible,
 	onContextMenu,
+	className,
 }) => {
 	const [css] = useStyletron();
 	const [tabName, setTabName] = useState(item.name);
@@ -400,15 +410,17 @@ const TabMenuRenderer = ({
 					isDragging={isDragging}
 					isTabEditing={currentEditingTab === item.id}
 					setTabEditing={() => setCurrentEditingTab(item.id)}
-					dropdownOptions={[
-						...(item.prependPopoverOptions
-							? [...item.prependPopoverOptions, { separator: true, disabled: true }]
-							: []),
-						...dropdownOptions,
-						...(item.appendPopoverOptions
-							? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
-							: []),
-					]}
+					dropdownOptions={
+						showOptions && [
+							...(item.prependPopoverOptions
+								? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+								: []),
+							...dropdownOptions,
+							...(item.appendPopoverOptions
+								? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+								: []),
+						]
+					}
 					onDropdownAction={onDropdownAction}
 					handleClick={handleClick}
 					handleInput={handleInput}
@@ -422,6 +434,7 @@ const TabMenuRenderer = ({
 					size={size}
 					showOptions={showOptions}
 					callToClose={callToClose}
+					className={className}
 				/>
 			</li>
 		</>

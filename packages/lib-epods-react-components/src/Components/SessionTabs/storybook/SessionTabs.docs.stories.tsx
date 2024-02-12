@@ -69,6 +69,9 @@ export default {
 		showOptions: {
 			description: 'Set the display property of the handle dropdown button.',
 		},
+		className: {
+			description: 'Set the custom styles for the tabs container.',
+		},
 	},
 	args: {
 		activeItemId: '1',
@@ -106,6 +109,7 @@ export default {
 		contextMenuOnlyOnActive: false,
 		truncateText: false,
 		showOptions: true,
+		className: {},
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -285,6 +289,7 @@ export const PlaygroundLite = (args: any) => {
 				contextMenuOnlyOnActive={args.contextMenuOnlyOnActive}
 				truncateText={args.truncateText}
 				showOptions={args.showOptions}
+				className={args.className}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>
