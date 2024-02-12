@@ -27,6 +27,7 @@
 		"primereact": "6.6.0",
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.3",
+		"react-focus-lock": "^2.2.1",
 		"react-highlight-words": "0.17.0",
 		"react-hotkeys-hook": "3.3.2",
 		"react-resize-detector": "^7.0.0",
