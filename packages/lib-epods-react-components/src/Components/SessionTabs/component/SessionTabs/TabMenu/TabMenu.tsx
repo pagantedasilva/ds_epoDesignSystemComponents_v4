@@ -22,6 +22,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
 import { ArrowDirection, FocusManager } from '../../../../../Lib/FocusManager';
+import ReactFocusLock from 'react-focus-lock';
 
 const testId = 'session-tabs';
 
@@ -221,42 +222,48 @@ const _TabMenu = props => {
 								/>
 							);
 						})}
-						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
-							<FocusManager direction={ArrowDirection.UpDown}>
-								<ContextMenuItem>
-									{currentContextMenuItem && (
-										<List
-											size={'compact' as any}
-											styleListContainer={{ textAlign: 'left' }}
-											hideFocusRing
-											items={[
-												...(currentContextMenuItem.prependPopoverOptions
-													? [
-															...currentContextMenuItem.prependPopoverOptions,
-															{ separator: true, disabled: true },
-													  ]
-													: []),
-												...contextMenuOptions,
-												...(currentContextMenuItem.appendPopoverOptions
-													? [
-															{ separator: true, disabled: true },
-															...currentContextMenuItem.appendPopoverOptions,
-													  ]
-													: []),
-											]}
-											onItemSelect={(selectedItem: any) => {
-												if (selectedItem?.item?.actionId === 'rename') {
-													activateTab(currentContextMenuItem.id);
-													setCurrentEditingTab(currentContextMenuItem.id);
-												} else {
-													onDropdownAction(selectedItem, currentContextMenuItem.id);
-												}
-											}}
-										/>
-									)}
-								</ContextMenuItem>
-							</FocusManager>
-						</ContextMenu>
+						<FocusManager
+							whitelistSelector="div[tabindex='0']"
+							direction={ArrowDirection.UpDown}
+							enableLooping
+						>
+							<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
+								<ReactFocusLock persistentFocus autoFocus returnFocus>
+									<ContextMenuItem>
+										{currentContextMenuItem && (
+											<List
+												size={'compact' as any}
+												styleListContainer={{ textAlign: 'left' }}
+												hideFocusRing
+												items={[
+													...(currentContextMenuItem.prependPopoverOptions
+														? [
+																...currentContextMenuItem.prependPopoverOptions,
+																{ separator: true, disabled: true },
+														  ]
+														: []),
+													...contextMenuOptions,
+													...(currentContextMenuItem.appendPopoverOptions
+														? [
+																{ separator: true, disabled: true },
+																...currentContextMenuItem.appendPopoverOptions,
+														  ]
+														: []),
+												]}
+												onItemSelect={(selectedItem: any) => {
+													if (selectedItem?.item?.actionId === 'rename') {
+														activateTab(currentContextMenuItem.id);
+														setCurrentEditingTab(currentContextMenuItem.id);
+													} else {
+														onDropdownAction(selectedItem, currentContextMenuItem.id);
+													}
+												}}
+											/>
+										)}
+									</ContextMenuItem>
+								</ReactFocusLock>
+							</ContextMenu>
+						</FocusManager>
 					</ul>
 				</div>
 			</SortableContext>
