@@ -115,7 +115,7 @@ describe('SessionTabs component', () => {
 					onDropdownAction={handleAction}
 					phantom={true}
 					size={args.size ? args.size : 'default'}
-					// size={'default'}
+					controlsOnDisabledTabs={false}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
@@ -196,8 +196,8 @@ describe('SessionTabs component', () => {
 		expect(tabsBefore.length).toBe(3);
 		userEvent.tab({ shift: false }); // Tab 1
 		userEvent.tab({ shift: false }); // Tab 2
-		userEvent.tab({ shift: false }); // Tab 3
-		userEvent.tab({ shift: false });
+		userEvent.tab({ shift: false }); // Tab 2 DropdownMenu
+		// userEvent.tab({ shift: false }); // Tab 3 is disabled
 		expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
 		keyboard('{Enter}');
 		const tabsAfter = screen.queryAllByTestId('session-tabs-tab');

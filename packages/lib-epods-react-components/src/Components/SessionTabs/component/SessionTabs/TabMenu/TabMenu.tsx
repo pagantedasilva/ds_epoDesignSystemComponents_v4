@@ -21,7 +21,6 @@ import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
-import { ArrowDirection, FocusManager } from '../../../../../Lib/FocusManager';
 import ReactFocusLock from 'react-focus-lock';
 
 const testId = 'session-tabs';
@@ -111,6 +110,7 @@ const _TabMenu = props => {
 		showOptions,
 		makeTabVisible,
 		className,
+		controlsOnDisabledTabs,
 	} = props;
 
 	const screenReaderInstructions: ScreenReaderInstructions = {
@@ -219,51 +219,47 @@ const _TabMenu = props => {
 									makeTabVisible={makeTabVisible}
 									onContextMenu={handleContextMenu}
 									className={className}
+									controlsOnDisabledTabs={controlsOnDisabledTabs}
 								/>
 							);
 						})}
-						<FocusManager
-							whitelistSelector="div[tabindex='0']"
-							direction={ArrowDirection.UpDown}
-							enableLooping
-						>
-							<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
-								<ReactFocusLock persistentFocus autoFocus returnFocus>
-									<ContextMenuItem>
-										{currentContextMenuItem && (
-											<List
-												size={'compact' as any}
-												styleListContainer={{ textAlign: 'left' }}
-												hideFocusRing
-												items={[
-													...(currentContextMenuItem.prependPopoverOptions
-														? [
-																...currentContextMenuItem.prependPopoverOptions,
-																{ separator: true, disabled: true },
-														  ]
-														: []),
-													...contextMenuOptions,
-													...(currentContextMenuItem.appendPopoverOptions
-														? [
-																{ separator: true, disabled: true },
-																...currentContextMenuItem.appendPopoverOptions,
-														  ]
-														: []),
-												]}
-												onItemSelect={(selectedItem: any) => {
-													if (selectedItem?.item?.actionId === 'rename') {
-														activateTab(currentContextMenuItem.id);
-														setCurrentEditingTab(currentContextMenuItem.id);
-													} else {
-														onDropdownAction(selectedItem, currentContextMenuItem.id);
-													}
-												}}
-											/>
-										)}
-									</ContextMenuItem>
-								</ReactFocusLock>
-							</ContextMenu>
-						</FocusManager>
+
+						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
+							<ReactFocusLock persistentFocus autoFocus returnFocus>
+								<ContextMenuItem>
+									{currentContextMenuItem && (
+										<List
+											size={'compact' as any}
+											styleListContainer={{ textAlign: 'left' }}
+											hideFocusRing
+											items={[
+												...(currentContextMenuItem.prependPopoverOptions
+													? [
+															...currentContextMenuItem.prependPopoverOptions,
+															{ separator: true, disabled: true },
+													  ]
+													: []),
+												...contextMenuOptions,
+												...(currentContextMenuItem.appendPopoverOptions
+													? [
+															{ separator: true, disabled: true },
+															...currentContextMenuItem.appendPopoverOptions,
+													  ]
+													: []),
+											]}
+											onItemSelect={(selectedItem: any) => {
+												if (selectedItem?.item?.actionId === 'rename') {
+													activateTab(currentContextMenuItem.id);
+													setCurrentEditingTab(currentContextMenuItem.id);
+												} else {
+													onDropdownAction(selectedItem, currentContextMenuItem.id);
+												}
+											}}
+										/>
+									)}
+								</ContextMenuItem>
+							</ReactFocusLock>
+						</ContextMenu>
 					</ul>
 				</div>
 			</SortableContext>
@@ -294,6 +290,7 @@ const TabMenuRenderer = ({
 	makeTabVisible,
 	onContextMenu,
 	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css] = useStyletron();
 	const [tabName, setTabName] = useState(item.name);
@@ -380,7 +377,7 @@ const TabMenuRenderer = ({
 				{...attributes}
 				{...listeners}
 				data-testid={`${testId}-list-item-${tabIndex}`}
-				tabIndex={0}
+				tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
 				// TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
 				// aria-controls={`tabpanel-${item.id}`}
 				// aria-labelledby={`tab-${item.id}`}
@@ -435,6 +432,7 @@ const TabMenuRenderer = ({
 					showOptions={showOptions}
 					callToClose={callToClose}
 					className={className}
+					controlsOnDisabledTabs={controlsOnDisabledTabs}
 				/>
 			</li>
 		</>
