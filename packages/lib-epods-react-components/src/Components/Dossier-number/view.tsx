@@ -5,7 +5,7 @@ import { PLACEMENT } from 'baseui/popover';
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
-import { Popover, StatefulPopover } from '../Popover';
+import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 
@@ -17,99 +17,8 @@ import { Input } from '../Input';
 
 import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { MIcon } from '../Icon';
-import { List } from '../List';
 import { containerWidthBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
-
-// const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean; $disabled: boolean }) => {
-// 	return {
-// 		backgroundColor: $isHighlighted && !$disabled ? 'var(--epods--color-blue-50)' : 'none',
-// 		border: 'var(--epods--border-width) solid transparent',
-// 		paddingTop: 'var(--epods--space-inset-xs)',
-// 		paddingBottom: 'var(--epods--space-inset-xs)',
-// 		paddingLeft: 'var(--epods--space-inset-s)',
-// 		paddingRight: 'var(--epods--space-inset-s)',
-// 		':hover': {
-// 			border: $disabled
-// 				? 'var(--epods--border-width) solid transparent'
-// 				: '1px solid var(--epods--color-grey-950)',
-// 			backgroundColor: 'transparent',
-// 		},
-// 	};
-// };
-
-// const Menu = props => {
-// 	const [css] = useStyletron();
-
-// 	return (
-// 		<List
-// 			styleListContainer={{
-// 				width: '180px',
-// 				boxShadow: '0 0 0 transparent',
-// 			}}
-// 			onItemSelect={item => {
-// 				props.onItemSelect(item);
-// 				props.close();
-// 			}}
-// 			items={props.items}
-// 			hideFocusRing
-// 			overrides={{
-// 				List: {
-// 					style: {
-// 						width: '180px',
-// 					},
-// 				},
-// 				Option: {
-// 					props: {
-// 						getItemLabel: (item: any) => {
-// 							const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
-
-// 							return (
-// 								<div
-// 									className={`d-flex text-regular align-items-center ${flexJustifyItems} ${css({
-// 										color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
-// 									})}`}
-// 								>
-// 									{item.iconBefore && (
-// 										<MIcon
-// 											icon={item.iconBefore}
-// 											size="var(--epods--icon-size-small)"
-// 											color="var(--epods--color-text-primary)"
-// 											title={item.icon}
-// 											className={css({
-// 												paddingRight: 'var(--epods--space-inset-s)',
-// 												color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-// 											})}
-// 										/>
-// 									)}
-// 									{item.label}
-// 									{item.iconAfter && (
-// 										<MIcon
-// 											icon={item.iconAfter}
-// 											size="var(--epods--icon-size-small)"
-// 											color="var(--epods--color-text-primary)"
-// 											title={item.icon}
-// 											className={css({
-// 												paddingRight: 'var(--epods--space-inset-s)',
-// 												color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
-// 											})}
-// 										/>
-// 									)}
-// 								</div>
-// 							);
-// 						},
-// 						overrides: {
-// 							ListItem: {
-// 								style: ListItemStyle,
-// 							},
-// 						},
-// 					},
-// 				},
-// 			}}
-// 		/>
-// 	);
-// };
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	/**

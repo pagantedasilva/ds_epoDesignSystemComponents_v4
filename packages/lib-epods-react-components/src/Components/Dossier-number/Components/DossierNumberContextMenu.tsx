@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 
@@ -16,60 +16,50 @@ const DossierNumberContextMenu = (props) => {
 	const { items, size } = props;
 
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
+	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(0);
 	const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
 
-	console.log('props in render', props);
+	/**
+	 * We need internal highlight index because some items might be disabled. 
+	 * The highlight should happen only for enabled items
+	 */
+	const internalHightlightedIndexArray = useMemo(() => {
+		let i = 0;
+		let result:number[] = [];
+		items.forEach((item, index) => {
+			if (!item.disabled) {
+				result[i] = index;
+				i++;
+			}
+		});
 
-	const onItemSelect = (parameter: any) => {
-		if (props.onItemSelect) {
-			props.onItemSelect();
-		}
-	};
+		return result;
+	}, [items]);
+
 	return (
 		<Popover
-			focusLock
-			autoFocus
+			focusLock={false}
+			autoFocus={false}
 			className={css({
 				top: '3px',
 				width: '180px'
 			})}
 			placement={PLACEMENT.bottomLeft}
-			size="auto"
+			size={size}
 			inverted
 			isOpen={isContextMenuOpen}
 			onClick={() => setIsContextMenuOpen(true)}
 			onClickOutside={() => setIsContextMenuOpen(false)}
 			onEsc={() => setIsContextMenuOpen(false)}
 			content={() => {
-				return <ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
-					onKeyDown={(event: React.KeyboardEvent<HTMLUListElement>) => {
-						if (event.code === "Enter") {
-							// setIsListOpen(prev => !prev)
-							// if (isListOpen) {
-							// setInputValue(filteredDossiers[highlightedIndex]);
-							// }
-							return;
-						}
-
-						if (isContextMenuOpen) {
-							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
-							if (newIndex < 0) {
-								newIndex = items.length - 1;
-							}
-							if (newIndex >= items.length) {
-								newIndex = 0;
-							}
-
-							if (newIndex >= 0 && newIndex < items.length) {
-								setHighlightedIndex(newIndex);
-							}
-						}
-					}}>
+				return <ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}>
 					{items.map((item, index) => {
 						const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
 
+						console.log('highlightedIndex ', highlightedIndex, 'index ', index);
+
 						return <li
-							tabIndex={0}
+							tabIndex={item.disabled ? -1 : 0}
 							className={`d-flex px-s py-xs text-regular align-items-center ${flexJustifyItems} ${css({
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 								borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
@@ -111,15 +101,40 @@ const DossierNumberContextMenu = (props) => {
 				</ul>
 			}}
 			mountNode={ref.current}
-			showArrow={false}
-		// className={css({ border: '1px solid var(--epods--color-grey-950)', top: '4px' })}
-		>
+			showArrow={false}>
 			<div>
 				<Button
 					size={size}
 					className="force-square-height-based"
 					theme="tertiary"
 					endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+					onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
+						if (isContextMenuOpen && event.code === "Enter") {
+							if (items[highlightedIndex].onItemSelect) {
+								items[highlightedIndex].onItemSelect();
+							}
+							return;
+						}
+
+						if (isContextMenuOpen) {
+							let newIndex = enabledHighlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+
+							if (newIndex < 0) {
+								newIndex = internalHightlightedIndexArray.length - 1;
+							}
+							if (newIndex >= internalHightlightedIndexArray.length) {
+								newIndex = 0;
+							}
+
+							if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
+								console.log('internalHightlightIndexArray', internalHightlightedIndexArray);
+								console.log('newIndex', internalHightlightedIndexArray[newIndex]);
+								console.log('highlightedIndex', highlightedIndex);
+								setEnabledHighlightedIndex(newIndex);
+								setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
+							}
+						}
+					}}
 				/>
 				<span ref={ref}></span>
 			</div>

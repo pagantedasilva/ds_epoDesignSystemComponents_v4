@@ -5,14 +5,9 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
-import { StatefulPopover } from '../../Popover';
 import { MIcon } from '../../Icon';
 import { List } from '../../List';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems } from '../types';
-import { PLACEMENT } from 'baseui/popover';
-import { Button } from '../../Button';
-import { MoreVert } from '../../../Icons/MoreVert';
 
 export default {
 	title: 'EPO/DossierNumber',
@@ -117,10 +112,10 @@ const SampleMenu = props => {
 
 export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 	const menuItems = [
-		{ label: 'Open in new tab', iconBefore: 'open_in_new' },
+		{ label: 'Open in new tab', iconBefore: 'open_in_new', onItemSelect: () => console.log('open in new selected') },
 		{ label: 'Open in:', iconBefore: 'apps', disabled: true },
-		{ label: 'Ansera', href: '//www.example.com/ansera' },
-		{ label: 'DFR', iconAfter: 'launch', href: '//www.example.com/dfr' },
+		{ label: 'Ansera', href: '//www.example.com/ansera', disabled: true },
+		{ label: 'DFR', iconAfter: 'launch', href: '//www.example.com/dfr', onItemSelect: () => console.log('DFR selected') },
 	];
 
 	return <div className=" p-m">
