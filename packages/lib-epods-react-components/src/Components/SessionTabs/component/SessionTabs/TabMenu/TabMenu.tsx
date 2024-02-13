@@ -222,7 +222,7 @@ const _TabMenu = props => {
 							);
 						})}
 
-						<ContextMenu {...menuProps} closeOnClick className={'p-0'}>
+						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
 							<ReactFocusLock persistentFocus autoFocus returnFocus>
 								<ContextMenuItem>
 									{currentContextMenuItem && (
