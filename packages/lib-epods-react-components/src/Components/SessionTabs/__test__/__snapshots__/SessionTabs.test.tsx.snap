@@ -179,7 +179,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                 data-testid="session-tabs-list-item"
                 role="tab"
                 style="display: inline-flex; transition: transform 0ms linear;"
-                tabindex="0"
+                tabindex="-1"
               >
                 <div
                   class="epo_am epo_e0 epo_e1 epo_ae epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bc epo_dc epo_bw epo_at epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9"
@@ -197,7 +197,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                     </span>
                   </div>
                   <div
-                    class="epo_ae epo_be"
+                    class="epo_bd epo_be"
                   >
                     <div
                       class="undefined epo_ca"
@@ -217,7 +217,7 @@ exports[`SessionTabs component is rendered with default props 1`] = `
                         data-size="compact"
                         data-theme="minimal"
                         part="epo-button-30x"
-                        tabindex="-1"
+                        tabindex="0"
                         theme="minimal"
                         type="button"
                       >
