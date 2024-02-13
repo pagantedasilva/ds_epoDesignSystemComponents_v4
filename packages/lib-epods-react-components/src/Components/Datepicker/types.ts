@@ -12,6 +12,10 @@ export interface ISharedOwnProps {
 	 * Renders component in readonly state
 	 */
 	readOnly?: boolean;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

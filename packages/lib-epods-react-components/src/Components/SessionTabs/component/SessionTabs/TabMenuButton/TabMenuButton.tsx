@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
@@ -29,6 +29,7 @@ export interface TabMenuButtonProps {
 	callToClose: any;
 	tabIndex: string | number;
 	closeContextMenu?: any;
+	className?: string;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -59,6 +60,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	callToClose,
 	tabIndex,
 	closeContextMenu,
+	className,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -67,13 +69,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			inputRef.current.focus({ preventScroll: true });
 		}
 	}, [isTabEditing]);
-
-	// display: ((isActive && !isTabEditing) || isDisabled) && showOptions ? 'flex' : 'none',
-
-	const isDropDownVisible = () => {
-		if (!showOptions) return false;
-		if ((isActive && !isTabEditing) || isDisabled) return true;
-	};
 
 	return (
 		<SessionTab
@@ -84,6 +79,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			ref={tabRef}
 			edit={isTabEditing}
 			phantom={phantom}
+			className={className}
 		>
 			<div
 				className={css({
@@ -140,18 +136,18 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			</div>
 
 			{!dropdownOptions?.length && !isTabEditing ? (
-				<span style={{ width: '14px', display: 'block' }} />
+				<></>
 			) : (
 				<div
 					className={css({
-						display: isDropDownVisible() ? 'flex' : 'none',
+						display: isActive && !isTabEditing && showOptions ? 'flex' : 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
 						tabIndex={isDisabled ? -1 : 0}
-						disabled={false}
+						disabled={isDisabled}
 						icon="more_vert"
 						aria-label="tab options"
 						iconChevron={false}

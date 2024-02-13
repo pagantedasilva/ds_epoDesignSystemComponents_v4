@@ -29,6 +29,10 @@ export interface ISharedOwnProps {
 	 */
 	noLateralMargins?: boolean;
 	dettachable?: boolean;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy
