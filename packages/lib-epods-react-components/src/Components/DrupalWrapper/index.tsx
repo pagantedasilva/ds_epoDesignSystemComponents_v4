@@ -96,7 +96,7 @@ export const DrupalWrapper = React.forwardRef((props: { active?: "components" | 
     const [css] = useStyletron();
 
     return (
-        <div id="drupal-wrapper" className="bg text-primary d-flex flex-column overflow-hidden vh-100">
+        <div id="drupal-wrapper" data-testid="epo-drupal-wrapper" className="bg text-primary d-flex flex-column overflow-hidden vh-100">
             <DrupalHeader />
             <div className="d-flex flex-grow-1 overflow-hidden">
                 <DrupalAside active={props.active} />
