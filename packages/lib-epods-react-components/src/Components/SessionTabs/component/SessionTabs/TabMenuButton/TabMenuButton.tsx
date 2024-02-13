@@ -140,14 +140,14 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			) : (
 				<div
 					className={css({
-						display: isActive && !isTabEditing && showOptions ? 'flex' : 'none',
+						display: ((isActive && !isTabEditing) || isDisabled) && showOptions ? 'flex' : 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
 						tabIndex={isDisabled ? -1 : 0}
-						disabled={isDisabled}
+						disabled={false}
 						icon="more_vert"
 						aria-label="tab options"
 						iconChevron={false}
