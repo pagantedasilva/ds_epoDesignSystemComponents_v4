@@ -45,11 +45,8 @@ describe('Role-Indicator component', () => {
 				truncateOnSignal={false}>
 			</RoleIndicator>
 		);
-		const { container } = render( <RoleIndicatorDefaultOutline />);
-		expect(getByText(container, 'Jane Doe')).toBeInTheDocument();
-		expect(getByText(container, 'JD')).toBeInTheDocument();
-		const codeLetters = container.querySelector("div.undefined div div");
-		expect(codeLetters).toHaveStyle('border-radius: 15px;');
+		render( <RoleIndicatorDefaultOutline />);
+		expect(screen.getByTestId('epo-roleindicator')).toMatchSnapshot();
 	});
 
 	test('is rendered with outline as prop', () => {
@@ -60,11 +57,33 @@ describe('Role-Indicator component', () => {
 				outlined={true} onlyAvatar={true} truncateOnSignal={false}>
 			</RoleIndicator>
 		);
-		const { container } = render( <RoleIndicatorDefaultOutline />);
-		expect(queryByText(container, 'Jane Doe')).toBeNull();
-		expect(getByText(container, 'JD')).toBeInTheDocument();
-		const codeLetters = container.querySelector("div.undefined div div");
-		expect(codeLetters).toHaveStyle('border-radius: 15px;');
+		render( <RoleIndicatorDefaultOutline />);
+		expect(screen.getByTestId('epo-roleindicator')).toMatchSnapshot();
+	});
+	
+	test('is rendered with outline as false', () => {
+		const RoleIndicatorOutlineFalse = wrappedWithTheme(
+			<RoleIndicator
+			id="epo-role" name='Jane Doe' asBadge={false}
+			outlined={false} onlyAvatar={false} truncateOnSignal={false}>
+			</RoleIndicator>
+		);
+		render( <RoleIndicatorOutlineFalse />);
+		expect(screen.getByTestId('epo-roleindicator')).toMatchSnapshot();
+	});
+	
+	test('is rendered with custom avatar prop', () => {
+		const RoleIndicatorOutlineFalse = wrappedWithTheme(
+			<RoleIndicator
+			id="epo-role" data-testid="role-default"
+			avatarProps={{className:'testing'}}
+			name='Jane Doe' asBadge={false}
+			outlined={false} onlyAvatar={false} truncateOnSignal={false}>
+			</RoleIndicator>
+		);
+		render( <RoleIndicatorOutlineFalse />);
+		expect(screen.getByTestId('epo-role-code').textContent).toBe('');
+		expect(screen.getByTestId('epo-role-code')).toHaveClass('testing');
 	});
 
 	test('should show default tooltip on hover', async () => {
@@ -142,7 +161,7 @@ describe('Role-Indicator component', () => {
 		const {container} = render( <RoleMiniAndFullBadge />);
 		expect(getByText(container, 'Jane Doe')).toBeInTheDocument();
 		expect(getByText(container, 'JD')).toBeInTheDocument();
-		const codeLetters = container.querySelector("div.undefined div div");
+		const codeLetters = screen.getByTestId('epo-role-code');
 		expect(codeLetters).toHaveStyle('line-height: 22px;');
 		expect(codeLetters).toHaveStyle('font-size: 14px;');
 		expect(codeLetters).toHaveStyle('color: var(--epods--color-text-inverted);');

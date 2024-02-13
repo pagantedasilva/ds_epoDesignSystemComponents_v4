@@ -376,7 +376,7 @@ const TabMenuRenderer = ({
 				style={style}
 				{...attributes}
 				{...listeners}
-				data-testid={`${testId}-list-item`}
+				data-testid={`${testId}-list-item-${tabIndex}`}
 				tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
 				// TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
 				// aria-controls={`tabpanel-${item.id}`}

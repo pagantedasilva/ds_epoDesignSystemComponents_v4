@@ -6,6 +6,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import TabsNext from '../component/SessionTabs/TabsNext';
 import { NewTabs } from '../component';
+import { forEach } from 'lodash';
 
 describe('SessionTabs component', () => {
 	/* const activateTab = jest.fn();
@@ -13,10 +14,6 @@ describe('SessionTabs component', () => {
 	const onDropdownAction = jest.fn(); */
 
 	const defaultTabOptions = [
-		{
-			label: 'Session history',
-			icon: false,
-		},
 		{
 			label: 'Session history',
 			icon: false,
@@ -111,16 +108,14 @@ describe('SessionTabs component', () => {
 					activeItemId={selectedTab && selectedTab.toString()}
 					allowCreate={true} // New session/tab btt
 					allowEdit={true} // to be able to edit title
-					allowDnd={true} // to be able to drag & drop
+					allowDnd={true} // to be able to grag & drop
 					swapSession={swapElements}
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
-					phantom={false}
-					size={'default'}
-					contextMenuOnlyOnActive={true}
-					truncateText={true}
-					showOptions={true}
+					phantom={true}
+					size={args.size ? args.size : 'default'}
+					// size={'default'}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
@@ -147,6 +142,18 @@ describe('SessionTabs component', () => {
 
 	test('is rendered with default props', () => {
 		const { getByTestId } = render(<SessionTabsComponent />);
+		expect(getByTestId('epo-tabs')).toMatchSnapshot();
+	});
+
+	test('should render with mini size', () => {
+		const SessionTabsMini = wrappedWithTheme(<SessionsTab size="mini" />);
+		const { getByTestId } = render(<SessionTabsMini />);
+		expect(getByTestId('epo-tabs')).toMatchSnapshot();
+	});
+
+	test('should render with compact size', () => {
+		const SessionTabsCompact = wrappedWithTheme(<SessionsTab size="compact" />);
+		const { getByTestId } = render(<SessionTabsCompact />);
 		expect(getByTestId('epo-tabs')).toMatchSnapshot();
 	});
 
@@ -214,7 +221,7 @@ describe('SessionTabs component', () => {
 		fireEvent.click(screen.getByText('Content for Tab 2'));
 		console.log(
 			'-- TExt content -----------------------\n',
-			screen.getAllByTestId('session-tabs-list-item')[1].textContent,
+			screen.getByTestId('session-tabs-list-item-1').textContent,
 		);
 		expect(tabTitle[1].textContent).toBe('Tab 2000');
 
@@ -258,6 +265,7 @@ describe('SessionTabs component', () => {
 	xtest('should move tab with keyboard', () => {
 		render(<SessionTabsComponent />);
 		expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
+		// Focusing a tab and pressing space, then move the tab with the arrows
 		userEvent.tab({ shift: false }); // Tab 1
 		// userEvent.tab({ shift: false }); // Tab 2
 		expect(screen.getByTestId('add-new-session-link')).toHaveFocus();
@@ -265,14 +273,16 @@ describe('SessionTabs component', () => {
 		keyboard('[ArrowRight]');
 		// keyboard('[ArrowLeft]');
 		keyboard('{Space}');
-		// Focusing a tab and pressing space, then move the tab with the arrows
 		expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 2Tab 1Tab 3');
 	});
 
-	xtest('should clone tab after right click and Clone option', () => {
-		render(<SessionTabsComponent />);
+	test('should clone tab after right click and Clone option', () => {
+		const { container } = render(<SessionTabsComponent />);
 		expect(screen.getByTestId('session-tabs-list').textContent).toBe('Tab 1Tab 2Tab 3');
-		// fireEvent.contextMenu(element);
+		const tabs = screen.queryAllByTestId('session-tabs-tab');
+		fireEvent.contextMenu(tabs[0]);
+		expect(screen.getByLabelText('Menu')).toBeInTheDocument();
+		// console.log(container.querySelector('[aria-label="Menu"]')?.parentElement?.outerHTML);
 		// navigate to options
 		// open options
 		// expect options menu
@@ -322,6 +332,155 @@ describe('SessionTabs component', () => {
             - Click "Clone". 
                 - Expected result: A new tab appears with the same name at the end of the tabs.
     */
+});
+
+describe('SessionTabs component with tab overflow', () => {
+	const defaultTabOptions = [
+		{
+			label: 'Session history',
+			icon: false,
+		},
+		{
+			label: 'Session history',
+			icon: false,
+		},
+		{ label: 'Clone', icon: 'content_copy', actionId: 'clone' },
+		{ label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
+		{ label: 'Delete', icon: 'delete', actionId: 'delete' },
+	];
+
+	const OverflowSessionTabs = (args: any) => {
+		const numTabs = 30;
+
+		const proceduralTabs = Array.from({ length: numTabs }, (_, index) => ({
+			id: index.toString(),
+			name: `Tab ${index + 1}`,
+			editName: newName => {
+				handleNameChange(newName, index.toString());
+			},
+			disabled: index === 2,
+		}));
+
+		const [tabs, setTabs] = useState(proceduralTabs);
+
+		const [selectedTab, setSelectedTab] = useState('19');
+		const dropdownOptions = defaultTabOptions;
+		const contextMenuOptions = defaultTabOptions;
+
+		const swapElements = (index1, index2) => {
+			let newTabs = Array.from(tabs);
+			let temp = newTabs[index1];
+			newTabs[index1] = newTabs[index2];
+			newTabs[index2] = temp;
+			setTabs(newTabs);
+		};
+
+		const handleAction = (action, tabId) => {
+			switch (action.item.actionId) {
+				case 'clone':
+					const selectedTab = tabs.find(tab => tab.id === tabId);
+					if (selectedTab) {
+						const newCloneTabs = tabs.concat([
+							{
+								id: tabs.length.toString(),
+								name: selectedTab.name,
+								editName: (newName: any) => {},
+								disabled: false,
+							},
+						]);
+						setTabs(newCloneTabs);
+					}
+					break;
+				case 'delete':
+					const newDeleteTabs = tabs.filter(tab => tab.id !== tabId);
+					setTabs(newDeleteTabs);
+					setSelectedTab(newDeleteTabs[0].id);
+					break;
+			}
+		};
+
+		const handleCreateTab = e => {
+			const id = (tabs.length + 1).toString();
+			const newTab = {
+				id: tabs.length.toString(),
+				name: `Tab ${id}`,
+				editName: newName => {
+					handleNameChange(newName, id);
+				},
+				disabled: false,
+			};
+			const newTabs = tabs.concat([newTab]);
+			setTabs(newTabs);
+		};
+
+		const handleNameChange = (newName, id) => {
+			setTabs(prevTabs => {
+				return prevTabs.map(tab => {
+					if (tab.id === id) {
+						return { ...tab, name: newName };
+					} else {
+						return tab;
+					}
+				});
+			});
+		};
+
+		return (
+			<div className="p-m" data-testid="epo-tabs">
+				<NewTabs
+					activateTab={setSelectedTab}
+					items={tabs}
+					createTab={handleCreateTab}
+					activeItemId={selectedTab && selectedTab.toString()}
+					swapSession={swapElements}
+					dropdownOptions={dropdownOptions}
+					contextMenuOptions={contextMenuOptions}
+					onDropdownAction={handleAction}
+				/>
+				<p data-testid="tab-content">Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
+			</div>
+		);
+	};
+
+	test('should show active tab when tabs overflow', () => {
+		render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+	});
+
+	test('should change active tab when tabs overflow', () => {
+		render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+		const tabs = screen.queryAllByTestId('session-tabs-tab');
+		fireEvent.focus(tabs[1]);
+		expect(screen.queryByText('Content for Tab 1')).not.toBeInTheDocument();
+		fireEvent.click(tabs[0]);
+		expect(screen.getByText('Content for Tab 1')).toBeInTheDocument();
+	});
+
+	xtest('navigation arrow buttons disabled/enabled when 1st tab is active', () => {
+		const { container } = render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+		const tabs = screen.queryAllByTestId('session-tabs-tab');
+		fireEvent.click(tabs[0]);
+		expect(container.querySelector('[data-dir="left"]')).toBeDisabled();
+		expect(container.querySelector('[data-dir="right"]')).toBeEnabled();
+	});
+
+	xtest('both navigation arrow buttons enabled when mid tab is active', () => {
+		const { container } = render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+		expect(container.querySelector('[data-dir="left"]')).toBeEnabled();
+		expect(container.querySelector('[data-dir="right"]')).toBeEnabled();
+	});
+
+	xtest('navigation arrow buttons enabled/disabled when last tab is active', () => {
+		const { container } = render(<OverflowSessionTabs />);
+		expect(screen.getByTestId('tab-content').textContent).toBe('Content for Tab 20');
+		const tabs = screen.queryAllByTestId('session-tabs-tab');
+		fireEvent.click(tabs[tabs.length - 1]);
+		expect(container.querySelector('[data-dir="left"]')).toBeEnabled();
+		expect(container.querySelector('[data-dir="right"]')).toBeDisabled();
+	});
 });
 
 describe.skip('SessionTabs component with false props', () => {
@@ -415,11 +574,6 @@ describe.skip('SessionTabs component with false props', () => {
 					dropdownOptions={dropdownOptions}
 					contextMenuOptions={contextMenuOptions}
 					onDropdownAction={handleAction}
-					phantom={false}
-					size={'default'}
-					contextMenuOnlyOnActive={true}
-					truncateText={true}
-					showOptions={true}
 				/>
 				<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 			</div>
