@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from './view';
 import { StatelessView } from './viewStateless';
 import { ISmartProps } from './types';

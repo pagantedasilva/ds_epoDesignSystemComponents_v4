@@ -7,12 +7,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	let itemRefs: any[] = [];
 
-	const handleKeyDown = (e: any, dataKey: number) => {
+	const handleKeyDown = (e: KeyboardEvent, dataKey: number) => {
 		if (props.disabled) {
 			return;
 		}
 
-		const findButtonGroup: any = (target: any, loop: number) => {
+		const findButtonGroup = (target, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
 				if (target.parentElement.getAttribute('data-epo') === `epo-accordion`) {
@@ -26,33 +26,33 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		let parent = findButtonGroup(e.target, 0);
 
-		const HOME = 36;
-		const END = 35;
-		const ARROW_UP = 38;
-		const ARROW_DOWN = 40;
+		const HOME = '36';
+		const END = '35';
+		const ARROW_UP = '38';
+		const ARROW_DOWN = '40';
 
 		const _children: any = children;
 
-		if (e.keyCode === HOME) {
+		if (e.code === HOME) {
 			e.preventDefault();
 			const newPosition = 0;
 			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
-		if (e.keyCode === END) {
+		if (e.code === END) {
 			e.preventDefault();
 			const newPosition = _children?.length - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
-		if (e.keyCode === ARROW_UP) {
+		if (e.code === ARROW_UP) {
 			e.preventDefault();
 			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
-			console.log(focussableElements	)
+			console.log(focussableElements);
 		}
-		if (e.keyCode === ARROW_DOWN) {
+		if (e.code === ARROW_DOWN) {
 			e.preventDefault();
 			const newPosition = (+dataKey + 1) % _children?.length;
 			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
@@ -64,7 +64,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		return React.Children.map(children, (child: any, index) => {
 			if (!child) return;
 
-			const itemRef = React.useRef<any>();
+			const itemRef = React.useRef();
 			itemRefs.push(itemRef);
 
 			// If there is no key provided use the panel order as a default key
@@ -91,7 +91,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				key,
 				ref: itemRef,
 				'data-key': index,
-				onKeyDown: (e: any) => handleKeyDown(e, index),
+				onKeyDown: (e) => handleKeyDown(e, index),
 				size: rest.size,
 				theme: rest.theme,
 				rounded: _rounded,
@@ -110,7 +110,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				{...rest}
 				ref={myRef}
 				accordion={accordion}
-				// REVIEW: onChange not triggering as expected
 				onChange={({ expanded }) => {
 					if (onExpand) {
 						onExpand(expanded);
