@@ -35,6 +35,7 @@ const TabsNext = props => {
 		changeDefaultSessionTemplate,
 		swapSession,
 		className,
+		controlsOnDisabledTabs = false,
 	} = props;
 
 	const scrollContainerRef = useRef<HTMLInputElement>(null);
@@ -282,6 +283,7 @@ const TabsNext = props => {
 							showOptions={showOptions}
 							updateNavState={updateNavState}
 							className={className}
+							controlsOnDisabledTabs={controlsOnDisabledTabs}
 						/>
 					</div>
 

@@ -72,6 +72,9 @@ export default {
 		className: {
 			description: 'Set the custom styles for the tabs container.',
 		},
+		controlsOnDisabledTabs: {
+			description: 'Enables the Dropdown and the Context menus for disabled tabs and makes them focusable.',
+		},
 	},
 	args: {
 		activeItemId: '1',
@@ -110,6 +113,7 @@ export default {
 		truncateText: false,
 		showOptions: true,
 		className: {},
+		controlsOnDisabledTabs: true,
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -290,6 +294,7 @@ export const PlaygroundLite = (args: any) => {
 				truncateText={args.truncateText}
 				showOptions={args.showOptions}
 				className={args.className}
+				controlsOnDisabledTabs={args.controlsOnDisabledTabs}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>

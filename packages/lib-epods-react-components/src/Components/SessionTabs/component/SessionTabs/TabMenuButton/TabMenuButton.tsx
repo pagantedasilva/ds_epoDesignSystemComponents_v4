@@ -30,6 +30,7 @@ export interface TabMenuButtonProps {
 	tabIndex: string | number;
 	closeContextMenu?: any;
 	className?: string;
+	controlsOnDisabledTabs: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -61,6 +62,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	tabIndex,
 	closeContextMenu,
 	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -140,13 +142,16 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			) : (
 				<div
 					className={css({
-						display: ((isActive && !isTabEditing) || isDisabled) && showOptions ? 'flex' : 'none',
+						display:
+							((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions
+								? 'flex'
+								: 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
-						tabIndex={isDisabled ? -1 : 0}
+						tabIndex={0}
 						disabled={false}
 						icon="more_vert"
 						aria-label="tab options"

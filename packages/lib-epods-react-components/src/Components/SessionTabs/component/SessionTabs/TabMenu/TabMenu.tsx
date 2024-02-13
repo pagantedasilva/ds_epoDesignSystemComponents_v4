@@ -110,6 +110,7 @@ const _TabMenu = props => {
 		showOptions,
 		makeTabVisible,
 		className,
+		controlsOnDisabledTabs,
 	} = props;
 
 	const screenReaderInstructions: ScreenReaderInstructions = {
@@ -218,6 +219,7 @@ const _TabMenu = props => {
 									makeTabVisible={makeTabVisible}
 									onContextMenu={handleContextMenu}
 									className={className}
+									controlsOnDisabledTabs={controlsOnDisabledTabs}
 								/>
 							);
 						})}
@@ -288,6 +290,7 @@ const TabMenuRenderer = ({
 	makeTabVisible,
 	onContextMenu,
 	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css] = useStyletron();
 	const [tabName, setTabName] = useState(item.name);
@@ -374,7 +377,7 @@ const TabMenuRenderer = ({
 				{...attributes}
 				{...listeners}
 				data-testid={`${testId}-list-item`}
-				tabIndex={0}
+				tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
 				// TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
 				// aria-controls={`tabpanel-${item.id}`}
 				// aria-labelledby={`tab-${item.id}`}
@@ -429,6 +432,7 @@ const TabMenuRenderer = ({
 					showOptions={showOptions}
 					callToClose={callToClose}
 					className={className}
+					controlsOnDisabledTabs={controlsOnDisabledTabs}
 				/>
 			</li>
 		</>
