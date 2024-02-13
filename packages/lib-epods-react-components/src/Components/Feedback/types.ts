@@ -46,6 +46,10 @@ export interface ISharedOwnProps {
 	theme?: KIND[keyof KIND];
 
 	phantom?: boolean;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
