@@ -13,7 +13,6 @@ import { DossierOption, IDummyProps } from './types';
 import {
 	blueContainer,
 	subtitleContainer,
-	modalWrapper,
 	modalContainer,
 	boldText,
 	modalHeaderText,
@@ -119,6 +118,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		overrides,
 		noResultMsg,
 		customButton,
+		disableClearTooltip,
 		...rest
 	} = props;
 
@@ -210,6 +210,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						/>
 					))
 				}
+				disableClearTooltip={disableClearTooltip}
 				{...rest}
 			/>
 			{customButton && !error && !readOnly &&

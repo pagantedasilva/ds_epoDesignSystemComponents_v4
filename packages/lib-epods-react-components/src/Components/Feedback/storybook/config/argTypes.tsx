@@ -12,6 +12,20 @@ export const argTypes = {
         table: { category: 'Theming and layout' },
         type: 'boolean'
     },
+    disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            table: { category: 'Theming and layout' },
+            type: {
+                summary: 'Boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
     displayBlock: {
         description: 'Displays the component as a block HTML element',
         table: { category: 'Theming and layout' },

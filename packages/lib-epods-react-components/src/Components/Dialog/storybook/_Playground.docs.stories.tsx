@@ -28,6 +28,7 @@ export const PlaygroundLite = ({
 	hideHeader,
 	headerEllipsis,
 	icon,
+	disableClearTooltip
 }: DialogProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -47,6 +48,7 @@ export const PlaygroundLite = ({
 				hideHeader={hideHeader}
 				headerEllipsis={headerEllipsis}
 				onClose={() => setIsOpen(false)}
+				disableClearTooltip={disableClearTooltip}
 			>
 				<Paragraph size={size as any} className="m-0">
 					Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the
