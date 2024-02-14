@@ -81,7 +81,7 @@ type SidebarMenuItemProps = {
 } & React.ComponentProps<typeof SidebarItem>;
 
 function SidebarMenuItem(props: SidebarMenuItemProps) {
-	const menuId = useId();
+	const menuId = useUID();
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	return (

@@ -22,7 +22,7 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
 	const _iconMargin = props.size
 		? `var(--epods--button-${props.size}-icon-margin)`
 		: 'var(--epods--button-default-icon-margin)';
-
+		
 	return {
 		BaseButton: {
 			style: ({ $isSelected }: any) => {
@@ -56,14 +56,14 @@ export const overrides = (props: IDummyProps, newProps: any, childrenText: any, 
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children && !props.text
+				return !props.iconAfter && !props.children
 					? { marginRight: '0', color: 'inherit' }
 					: { marginRight: _iconMargin, color: 'inherit' };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children && !props.text
+				return !props.iconBefore && !props.children
 					? { marginLeft: '0', color: 'inherit' }
 					: { marginLeft: _iconMargin, color: 'inherit' };
 			},
