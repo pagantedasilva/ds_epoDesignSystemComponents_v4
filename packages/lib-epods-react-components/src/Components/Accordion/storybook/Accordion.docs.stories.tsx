@@ -1,13 +1,12 @@
 import React from 'react';
 import { Accordion } from '..';
 import { Panel } from '../../Panel';
+import { argsTypes } from './config/argsTypes';
 
 export default {
 	title: 'Experimental/Accordion/Demo',
 	component: Accordion,
-	argTypes: {
-		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
-	},
+	argTypes: argsTypes,
 };
 
 export const Demo = ({ accordion, onChange, ...args }) => {
