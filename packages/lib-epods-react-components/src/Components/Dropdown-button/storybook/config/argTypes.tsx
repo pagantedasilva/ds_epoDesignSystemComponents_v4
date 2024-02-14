@@ -1,3 +1,5 @@
+import React from 'react';
+
 export const argTypes = {
 	theme: {
 		description: 'Defines the variant of the component',
@@ -16,7 +18,7 @@ export const argTypes = {
 			type: 'select',
 			options: ['primary', 'secondary', 'tertiary', 'toggle'],
 		},
-		defaultValue: 'primary',
+		defualtValue: 'primary',
 	},
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
@@ -50,9 +52,6 @@ export const argTypes = {
 				//detail: 'Something'
 			},
 		},
-		control: {
-			type: 'text',
-		},
 		defaultValue: 'mode_edit',
 	},
 	iconChevron: {
@@ -67,9 +66,6 @@ export const argTypes = {
 				summary: 'undefined',
 				//detail: 'Something'
 			},
-		},
-		control: {
-			type: 'text',
 		},
 		defaultValue: 'mode_edit',
 	},
@@ -185,13 +181,9 @@ export const argTypes = {
 				//detail: 'something really really long',
 			},
 			defaultValue: {
-				summary: 'default',
+				summary: false,
 				//detail: 'Something'
 			},
-		},
-		control: {
-			type: 'select',
-			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
 	},
 	buttonGroupShape: {
@@ -203,13 +195,9 @@ export const argTypes = {
 				//detail: 'something really really long',
 			},
 			defaultValue: {
-				summary: 'default',
+				summary: false,
 				//detail: 'Something'
 			},
-		},
-		control: {
-			type: 'select',
-			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
 		},
 	},
 	items: {
@@ -342,6 +330,17 @@ export const argTypes = {
 				//detail: 'Something'
 			},
 		},
+	},
+	exampleItems: {
+		description: 'Example pseudo-property',
+		table: {
+			category: 'Layout and content',
+		},
+		control: {
+			type: 'select',
+			options: ['basicItems', 'iconItems', 'someIconItems', 'groupedItems', 'nestedItems'],
+		},
+		defaultValue: 'iconItems',
 	},
 	styleListContainer: {
 		description: 'Defines the style object used for the list',

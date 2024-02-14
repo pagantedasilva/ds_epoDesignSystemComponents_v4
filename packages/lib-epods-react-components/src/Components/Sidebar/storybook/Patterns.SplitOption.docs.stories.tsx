@@ -1,6 +1,7 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import { Primary } from '@storybook/addon-docs/blocks';
-import React, { useId } from 'react';
+import React from 'react';
+import { useUID } from 'react-uid';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -81,7 +82,7 @@ type SidebarMenuItemProps = {
 } & React.ComponentProps<typeof SidebarItem>;
 
 function SidebarMenuItem(props: SidebarMenuItemProps) {
-	const menuId = useId();
+	const menuId = useUID();
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	return (

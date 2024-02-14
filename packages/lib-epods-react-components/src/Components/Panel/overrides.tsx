@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { StyletronComponent } from 'styletron-react';
 import { styled } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
@@ -6,11 +6,10 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
+import { useUID } from 'react-uid';
 import meta from '../../meta-data.json';
 
 export const PanelOverrides = (props: IDummyProps) => {
-	const id = useId();
-
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	const StyledIconOverrides: StyletronComponent<any, any> = styled('div', ({ $theme }: any) => {
@@ -25,8 +24,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 		};
 	});
 
-	const uniqueIdHeader = `panel-header-${id}`;
-	const uniqueIdContent = `panel-content-${id}`;
+	const uniqueIdHeader = `panel-header-${useUID()}`;
+	const uniqueIdContent = `panel-content-${useUID()}`;
 
 	return {
 		PanelContainer: {

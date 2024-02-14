@@ -168,7 +168,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<div
 			data-testid="epo-dropdownpanel"
 			ref={buttonRef}
-			className={`${props.className} ${css({ display: 'inline-block' })}`}
+			className={`${props.className} ${css({ display: 'inline-flex' })}`}
 			{...props.rootProps}
 			{...{
 				'data-epo': `epo-dropdownpanel-${meta.version}`,
