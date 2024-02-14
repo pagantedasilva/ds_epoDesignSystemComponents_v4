@@ -124,6 +124,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const spanRef = React.useRef<HTMLSpanElement>(null);
 	const [isOpen, setOpen] = React.useState(false);
+	const [buttonWidth, setButtonWidth] = React.useState<number>(0);
 	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
 
 	if (isPopoverOpen !== isPrevPopoverOpen) {
@@ -163,6 +164,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		boolean: iconChevron ? 'keyboard_arrow_down' : undefined,
 	};
 	const chevronIcon = chevronIconLookup[typeof iconChevron];
+
+	/**
+	 * Overrides style while loding to prevent button to resize (Bug: BaseWeb 13.0)
+	 */
+	React.useEffect(() => {
+		setButtonWidth(buttonRef?.current?.offsetWidth || 0);
+	}, [buttonRef?.current]);
 
 	return (
 		<div
@@ -209,13 +217,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					onClick={(e) => {
 						if (onClick) onClick(e);
 					}}
+					style={props.isLoading ? { width: `${buttonWidth}` } : {}}
 					{..._icon}
 					{...rest}
 					overrides={buttonOverrides}
 					size={size}
 					isSelected={isOpen}
 					shape={buttonGroupShape || shape}
-					className={buttonClassName}
+					className={`${buttonClassName} ${css(props.isLoading ? { width: `${buttonWidth}px` } : {})}`}
 					onKeyDown={onKeyDownHandler}
 					type={type}
 				>

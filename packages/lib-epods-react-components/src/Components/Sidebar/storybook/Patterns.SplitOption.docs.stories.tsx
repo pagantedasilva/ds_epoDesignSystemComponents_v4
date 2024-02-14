@@ -1,5 +1,5 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React, { useId } from 'react';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
