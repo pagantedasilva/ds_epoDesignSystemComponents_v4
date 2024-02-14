@@ -5,8 +5,6 @@ import { IDummyProps } from './types';
 export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAccordionProps, ref: any) => {
 	const { children, accordion = false, ...rest } = props;
 
-	let itemRefs: any[] = [];
-
 	const handleKeyDown = (e: KeyboardEvent, dataKey: number) => {
 		if (props.disabled) {
 			return;
@@ -26,33 +24,33 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 
 		let parent = findButtonGroup(e.target, 0);
 
-		const HOME = '36';
-		const END = '35';
-		const ARROW_UP = '38';
-		const ARROW_DOWN = '40';
+		const HOME = 'Home';
+		const END = 'End';
+		const ARROW_UP = 'ArrowUp';
+		const ARROW_DOWN = 'ArrowDown';
 
 		const _children: any = children;
 
 		if (e.code === HOME) {
-			e.preventDefault();
+			e.stopPropagation();
 			const newPosition = 0;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 		if (e.code === END) {
-			e.preventDefault();
+			e.stopPropagation();
 			const newPosition = _children?.length - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 		if (e.code === ARROW_UP) {
-			e.preventDefault();
+			e.stopPropagation();
 			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
 		}
 		if (e.code === ARROW_DOWN) {
-			e.preventDefault();
+			e.stopPropagation();
 			const newPosition = (+dataKey + 1) % _children?.length;
 			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
 			parent.querySelector(focussableElements).focus();
@@ -63,8 +61,7 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 		return React.Children.map(children, (child: any, index) => {
 			if (!child) return;
 
-			const itemRef = React.useRef();
-			itemRefs.push(itemRef);
+			const itemRef = React.createRef();
 
 			// If there is no key provided use the panel order as a default key
 			const key = child.key || String(index);
@@ -82,7 +79,7 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 
 	return (
 		<div ref={ref} data-epo="epo-accordion">
-			<StatelessAccordion {...rest} /* TODO: test failing ref={myRef} */>{getItems()}</StatelessAccordion>
+			<StatelessAccordion {...rest}>{getItems()}</StatelessAccordion>
 		</div>
 	);
 });
