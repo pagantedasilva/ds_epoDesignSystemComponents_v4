@@ -53,8 +53,6 @@ export const MainButtonOption = React.forwardRef(
 
 			let _buttongroupTarget = findButtonGroup(e.target, 0);
 
-			console.log(disabledcount);
-
 			if (_buttongroupTarget) {
 				let newPosition = 0;
 				let focussableElements;
