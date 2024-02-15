@@ -49,6 +49,10 @@ export interface ISharedOwnProps {
 	 * Disable focusRing - Necessary when input focus is use in complex components
 	 */
 	disableFocusRing?: boolean;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

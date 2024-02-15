@@ -87,6 +87,10 @@ export interface ISharedOwnProps {
 	 * The select dossier callback
 	 */
 	onSelectDossier: (...args: any[]) => any;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

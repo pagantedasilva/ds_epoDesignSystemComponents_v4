@@ -40,6 +40,7 @@ export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 			headerList="Recent dossiers"
 			enableContextMenu
 			contextMenuItems={menuItems}
+			errorMessage='There are no results for [EP123456789]. Please check your entry. '
 		/>
 	</div>
 };
