@@ -312,18 +312,22 @@ const TabMenuRenderer = ({
 	const tabRef = useRef<HTMLDivElement>(null);
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
-		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
-			?.parentNode?.previousSibling;
-
-		if (prevTarget !== inputRef.current) {
-			if (tabName === '') {
-				setTabName(item.name);
-			} else {
-				setCurrentEditingTab(undefined);
-				item.editName(tabName);
-			}
-			setCurrentEditingTab(undefined);
+		const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
+		if (
+			element &&
+			element instanceof HTMLElement &&
+			element.hasAttribute('aria-label') &&
+			element.getAttribute('aria-label') === 'Clear'
+		) {
+			return;
 		}
+		if (tabName === '') {
+			setTabName(item.name);
+		} else {
+			setCurrentEditingTab(undefined);
+			item.editName(tabName);
+		}
+		setCurrentEditingTab(undefined);
 	};
 
 	const handleNameChange = (e: any) => {
