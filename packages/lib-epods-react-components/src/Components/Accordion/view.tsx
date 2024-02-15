@@ -24,25 +24,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		let parent = findButtonGroup(e.target, 0);
 
-		const HOME = 'Home';
-		const END = 'End';
 		const ARROW_UP = 'ArrowUp';
 		const ARROW_DOWN = 'ArrowDown';
 
 		const _children: any = children;
 
-		if (e.code === HOME) {
-			e.stopPropagation();
-			const newPosition = 0;
-			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
-			parent.querySelector(focussableElements).focus();
-		}
-		if (e.code === END) {
-			e.stopPropagation();
-			const newPosition = _children?.length - 1;
-			const focussableElements = '[data-key="' + newPosition + '"] > [data-subcomponent="panel-header"]';
-			parent.querySelector(focussableElements).focus();
-		}
 		if (e.code === ARROW_UP) {
 			e.stopPropagation();
 			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
