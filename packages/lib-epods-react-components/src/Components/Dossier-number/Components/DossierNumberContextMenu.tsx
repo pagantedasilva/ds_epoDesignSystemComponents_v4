@@ -3,11 +3,15 @@ import React, { useState, useMemo } from 'react';
 import { PLACEMENT } from 'baseui/popover';
 
 import { useStyletron } from '../../../Themes';
+
 import { Button } from '../../../Components/Button';
 import { Popover } from '../../../Components/Popover';
-import { borderRadius } from '../../../Utilities/utils/Theming';
+import { Tooltip } from '../../Tooltip';
 import { MIcon } from '../../../Components/Icon';
 import { MoreVert } from '../../../../lib/Icons/MoreVert';
+
+import { borderRadius } from '../../../Utilities/utils/Theming';
+
 import { cssStyleBySize, itemDossierNumberStyling } from '../styles';
 
 const DossierNumberContextMenu = (props) => {
@@ -25,7 +29,7 @@ const DossierNumberContextMenu = (props) => {
 	 */
 	const internalHightlightedIndexArray = useMemo(() => {
 		let i = 0;
-		let result:number[] = [];
+		let result: number[] = [];
 		items.forEach((item, index) => {
 			if (!item.disabled) {
 				result[i] = index;
@@ -56,9 +60,8 @@ const DossierNumberContextMenu = (props) => {
 					{items.map((item, index) => {
 						const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
 
-						console.log('highlightedIndex ', highlightedIndex, 'index ', index);
-
 						return <li
+							key={item.label + item.href}
 							tabIndex={item.disabled ? -1 : 0}
 							className={`d-flex px-s py-xs text-regular align-items-center ${flexJustifyItems} ${css({
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
@@ -103,42 +106,41 @@ const DossierNumberContextMenu = (props) => {
 			mountNode={ref.current}
 			showArrow={false}>
 			<div>
-				<Button
-					size={size}
-					className="force-square-height-based"
-					theme="tertiary"
-					endEnhancer={() => <MoreVert size="small" title="Open menu" />}
-					onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
-						if (isContextMenuOpen && event.code === "Enter") {
-							if (items[highlightedIndex].onItemSelect) {
-								items[highlightedIndex].onItemSelect();
-							}
-							return;
-						}
-
-						if (isContextMenuOpen) {
-							let newIndex = enabledHighlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
-
-							if (newIndex < 0) {
-								newIndex = internalHightlightedIndexArray.length - 1;
-							}
-							if (newIndex >= internalHightlightedIndexArray.length) {
-								newIndex = 0;
+				<Tooltip content="More actions">
+					<Button
+						size={size}
+						className="force-square-height-based"
+						theme="tertiary-phantom"
+						endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+						onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
+							if (isContextMenuOpen && event.code === "Enter") {
+								if (items[highlightedIndex].onItemSelect) {
+									items[highlightedIndex].onItemSelect();
+								}
+								return;
 							}
 
-							if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
-								console.log('internalHightlightIndexArray', internalHightlightedIndexArray);
-								console.log('newIndex', internalHightlightedIndexArray[newIndex]);
-								console.log('highlightedIndex', highlightedIndex);
-								setEnabledHighlightedIndex(newIndex);
-								setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
+							if (isContextMenuOpen) {
+								let newIndex = enabledHighlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+
+								if (newIndex < 0) {
+									newIndex = internalHightlightedIndexArray.length - 1;
+								}
+								if (newIndex >= internalHightlightedIndexArray.length) {
+									newIndex = 0;
+								}
+
+								if (newIndex >= 0 && newIndex < internalHightlightedIndexArray.length) {
+									setEnabledHighlightedIndex(newIndex);
+									setHighlightedIndex(internalHightlightedIndexArray[newIndex]);
+								}
 							}
-						}
-					}}
-				/>
+						}}
+					/>
+				</Tooltip>
 				<span ref={ref}></span>
-			</div>
-		</Popover>
+			</div >
+		</Popover >
 	);
 };
 

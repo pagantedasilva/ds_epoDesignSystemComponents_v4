@@ -107,6 +107,10 @@ export interface ISharedOwnProps {
 	 * Menu items type
 	 */
 	contextMenuItems?: TContextMenuItems[];
+	/**
+	 * Error message
+	 */
+	errorMessage?: string;
 }
 
 export type TContextMenuItems = {

@@ -8,9 +8,9 @@ import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
+import { Feedback } from '../Feedback';
 
 import { ArrowForward } from '../../../lib/Icons/ArrowForward';
-import { MoreVert } from '../../../lib/Icons/MoreVert';
 
 import { IDummyProps } from './types';
 import { Input } from '../Input';
@@ -21,11 +21,6 @@ import { containerWidthBySize, cssStyleBySize, iconSize, itemDossierNumberStylin
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	/**
-	 * Size
-	 * Icons
-	 * theme
-	 */
 	const {
 		dossiers,
 		size = 'default',
@@ -47,15 +42,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		headerList,
 		enableContextMenu = false,
 		contextMenuItems,
+		errorMessage,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
 
+	const initialDossiers = dossiers;
 	const [isListOpen, setIsListOpen] = useState(false);
 	const [isInputFocused, setInputFocused] = useState(false);
 	const [inputValue, setInputValue] = useState('');
-	const [filteredDossiers, setFilteredDossiers] = useState(dossiers);
+	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
+	const [previousValue, setPreviousValue] = useState('');
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -73,159 +71,179 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
-	return <div
-		ref={ref}
-		data-testid="epo-dossier-number"
-		className='d-inline-flex'
-		{...{
-			'data-epo': `epo-dossier-number-${meta.version}`,
-			part: `epo-dossier-number-${meta.version}`,
-		}}
-	>
-		<Popover
-			autoFocus={false}
-			focusLock={false}
-			className={css({ ...popoverStylesBySize(size) })}
-			showArrow={false}
-			placement={listPlacement}
-			mountNode={popoverMountNode || spanRef.current}
-			ignoreBoundary={ignoreBoundary}
-			isOpen={isListOpen}
-			popoverMargin={0}
-			size={size}
-			onClickOutside={() => {
-				setIsListOpen(false);
-				setInputFocused(false);
+	return <div className='d-flex flex-column'>
+		<div
+			ref={ref}
+			data-testid="epo-dossier-number"
+			className='d-inline-flex'
+			{...{
+				'data-epo': `epo-dossier-number-${meta.version}`,
+				part: `epo-dossier-number-${meta.version}`,
 			}}
-			onEsc={() => {
-				setIsListOpen(false);
-				setInputFocused(false);
-				if (onListClose) {
-					onListClose();
-				}
-			}}
-			inverted
-			content={() =>
-				<ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}>
-					{headerList && <li tabIndex={-1}
-						className={`px-s py-xs text-muted ` +
-							css({
-								...cssStyleBySize(size),
-							})}>
-						{headerList}
-					</li>}
-					{filteredDossiers.map((dossier, index) => {
-						return <li
-							data-index={index}
-							tabIndex={-1}
-							onClick={() => console.log('item clicked', index)}
-							className={'px-s py-xs ' +
-								css({
-									borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
-									...cssStyleBySize(size),
-									...itemDossierNumberStyling,
-								})}>{dossier}</li>
-					})}
-				</ul>
-			}
-			{...popoverProps}
 		>
-			<div
-				onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-					if (event.code === "Enter") {
-						setIsListOpen(prev => !prev)
-						if (isListOpen) {
-							// setInputValue(filteredDossiers[highlightedIndex]);
-						}
-						return;
-					}
-
-					if (isListOpen) {
-						let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
-						if (newIndex < 0) {
-							newIndex = filteredDossiers.length - 1;
-						}
-						if (newIndex >= filteredDossiers.length) {
-							newIndex = 0;
-						}
-
-						if (newIndex >= 0 && newIndex < filteredDossiers.length) {
-							setHighlightedIndex(newIndex);
-							// setInputValue(filteredDossiers[newIndex]);
-						}
-					}
-				}}
-				onFocus={() => {
-					inputRef.current?.focus();
-					setInputFocused(true);
-				}}
-				onBlur={() => {
-					setInputFocused(false);
+			<Popover
+				autoFocus={false}
+				focusLock={false}
+				className={css({ ...popoverStylesBySize(size) })}
+				showArrow={false}
+				placement={listPlacement}
+				mountNode={popoverMountNode || spanRef.current}
+				ignoreBoundary={ignoreBoundary}
+				isOpen={isListOpen}
+				popoverMargin={0}
+				size={size}
+				onClickOutside={() => {
 					setIsListOpen(false);
+					setInputFocused(false);
+					setInputValue(previousValue);
+					setFilteredDossiers(initialDossiers);
+					if (onListClose) {
+						onListClose();
+					}
 				}}
-				tabIndex={-1}
-				className={'d-inline-flex ' + css({
-					...containerWidthBySize(size),
-					...containerFocusStyle
-				})} ref={containerRef}>
-				<Input
-					size={size}
-					placeholder={inputPlaceholder}
-					aria-label="Search for dossier"
-					disableFocusRing
-					overrides={
-						{
-							Root: {
-								style: () => {
-									return {
-										borderTopRightRadius: '0px',
-										borderBottomRightRadius: '0px',
-										borderRightWidth: '0px',
+				onEsc={() => {
+					setIsListOpen(false);
+					setInputFocused(false);
+					setInputValue(previousValue);
+					setFilteredDossiers(initialDossiers);
+					if (onListClose) {
+						onListClose();
+					}
+				}}
+				inverted
+				content={() =>
+					<ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}>
+						{headerList && <li
+							key='recent-dossier-key'
+							tabIndex={-1}
+							className={`px-s py-xs text-muted ` +
+								css({
+									...cssStyleBySize(size),
+								})}>
+							{headerList}
+						</li>}
+
+						{filteredDossiers.map((dossier, index) => {
+							return (<li
+								key={dossier}
+								data-index={index}
+								tabIndex={-1}
+								onClick={() => {
+									setInputValue(dossier);
+									setPreviousValue(dossier);
+									setIsListOpen(false)
+								}}
+								className={'px-s py-xs ' +
+									css({
+										borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
+										...cssStyleBySize(size),
+										...itemDossierNumberStyling,
+									})}>{dossier}</li>)
+						})}
+					</ul>
+				}
+				{...popoverProps}
+			>
+				<div
+					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+						if (event.code === "Enter") {
+							if (isListOpen) {
+								setInputValue(filteredDossiers[highlightedIndex]);
+								setPreviousValue(filteredDossiers[highlightedIndex]);
+								setFilteredDossiers(initialDossiers);
+								setIsListOpen(false);
+							}
+							return;
+						}
+
+						if (isListOpen && event.code === "ArrowDown") {
+							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+							if (newIndex < 0) {
+								newIndex = filteredDossiers.length - 1;
+							}
+							if (newIndex >= filteredDossiers.length) {
+								newIndex = 0;
+							}
+
+							if (newIndex >= 0 && newIndex < filteredDossiers.length) {
+								setHighlightedIndex(newIndex);
+								setInputValue(filteredDossiers[newIndex]);
+							}
+						}
+					}}
+					onFocus={() => {
+						inputRef.current?.focus();
+						setInputFocused(true);
+					}}
+					tabIndex={-1}
+					className={'d-inline-flex ' + css({
+						...containerWidthBySize(size),
+						...containerFocusStyle
+					})} ref={containerRef}>
+					<Input
+						size={size}
+						error={!!errorMessage}
+						style={{ pointerEvents: "all" }}
+						placeholder={inputPlaceholder}
+						aria-label="Search for dossier"
+						disableFocusRing
+						overrides={
+							{
+								Root: {
+									style: () => {
+										return {
+											borderTopRightRadius: '0px',
+											borderBottomRightRadius: '0px',
+											borderRightWidth: '0px',
+										}
 									}
 								}
+							}}
+						inputRef={inputRef}
+						onClick={() => {
+							setIsListOpen(true);
+						}}
+						onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+							if (event.key === 'ArrowDown') {
+								setIsListOpen(true);
+							}
+							if (event.key === 'Tab') {
+								setIsListOpen(false);
+								setInputFocused(false);
 							}
 						}}
-					inputRef={inputRef}
-					onClick={() => {
-						setIsListOpen(true);
-					}}
-					onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
-						if (event.key === 'ArrowDown') {
-							setIsListOpen(true);
-						}
-					}}
-					value={inputValue}
-					onChange={(event) => {
-						const { target: { value } } = event;
+						value={inputValue}
+						onChange={(event) => {
+							const { target: { value } } = event;
 
-						setIsListOpen(true);
-						setInputValue(value.toUpperCase());
+							if (!isListOpen) {
+								setIsListOpen(true);
+							}
 
-						const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(value.toUpperCase()));
-						setFilteredDossiers(newfilteredDossiers);
-					}}
-				/>
-				<Tooltip content={actionButtonTooltip}>
-					<Button
-						/**
-						 * Check to see if it has to be disabled
-						 */
-						disabled={false}
-						tabIndex={-1}
-						className={"force-square-height-based " + buttonClassName}
-						{...rest}
-						overrides={buttonOverrides}
-						size={size}
-						type={type}
-						theme='tertiary'
-						shape='last'
-						{...buttonProps}
-						startEnhancer={<ArrowForward size={iconSize(size)} />} />
-				</Tooltip>
-			</div>
-		</Popover>
-		<span ref={spanRef}></span>
-		{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} />}
+							const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(value.toUpperCase()));
+							setInputValue(value.toUpperCase());
+							setFilteredDossiers(newfilteredDossiers);
+						}}
+					/>
+					<Tooltip content={actionButtonTooltip}>
+						<Button
+							tabIndex={-1}
+							className={"force-square-height-based " + buttonClassName}
+							{...rest}
+							overrides={buttonOverrides}
+							size={size}
+							type={type}
+							theme='tertiary'
+							shape='last'
+							{...buttonProps}
+							startEnhancer={<ArrowForward size={iconSize(size)} />} />
+					</Tooltip>
+				</div>
+			</Popover>
+			<span ref={spanRef}></span>
+			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} />}
+		</div>
+		{errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />}
 	</div>
 });
 
