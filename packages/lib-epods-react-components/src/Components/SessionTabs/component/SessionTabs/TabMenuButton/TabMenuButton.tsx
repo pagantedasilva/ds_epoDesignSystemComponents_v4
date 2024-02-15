@@ -157,7 +157,14 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						aria-label="tab options"
 						iconChevron={false}
 						theme="minimal"
-						styleListContainer={{ textAlign: 'left', width: '300px' }}
+						styleListContainer={{
+							textAlign: 'left',
+							width: '300px',
+							maxHeight: '780px',
+							overflowY: 'auto',
+							scrollbarWidth: undefined,
+							scrollbarColor: undefined,
+						}}
 						size="compact"
 						ignoreBoundary={true}
 						popoverProps={{ returnFocus: false }}
