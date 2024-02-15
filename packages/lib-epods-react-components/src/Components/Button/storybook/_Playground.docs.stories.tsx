@@ -5,7 +5,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
-import { ArrowForward } from '../../../../lib/Icons/ArrowForward';
 
 export default {
 	title: 'Basics/Button',
@@ -25,6 +24,6 @@ export default {
 
 export const PlaygroundLite = ({ children, ...args }: ButtonProps) => (
 	<div className="p-m">
-		<Button startEnhancer={<ArrowForward />} />
+		<Button {...args}>{children}</Button>
 	</div>
 );
