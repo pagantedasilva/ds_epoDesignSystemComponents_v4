@@ -1,25 +1,29 @@
-import React from "react"
-import { useStyletron } from "../../../Themes";
-import { Props } from "@storybook/addon-docs/blocks";
+import React from 'react';
+import { useStyletron } from '../../../Themes';
+import { Props } from '@storybook/addon-docs';
 
 export const PlaceholderComponent = ({ className, number, children, info }: any) => {
-    const [css] = useStyletron();
-    return (
-        <div
-            className={`w-100 w100 my-m p-m border rounded border-dashed ${className} ${css({
-                borderColor: info ? 'var(--epods--color-signal-info-border) !important' :'var(--epods--color-border) !important',
-                backgroundColor: info ? 'var(--epods--color-signal-info-bg) !important' : 'var(--epods--color-bg-canvas) !important',
-                color: info ? 'var(--epods--color-signal-info-text) !important' :'var(--epods--color-text-primary)',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                maxHeight: '100%'
-            })}`}
-        >
-            <span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>
-            <span className="text-regular">{children || 'add your custom content here'}</span>
-        </div>
-    );
+	const [css] = useStyletron();
+	return (
+		<div
+			className={`w-100 w100 my-m p-m border rounded border-dashed ${className} ${css({
+				borderColor: info
+					? 'var(--epods--color-signal-info-border) !important'
+					: 'var(--epods--color-border) !important',
+				backgroundColor: info
+					? 'var(--epods--color-signal-info-bg) !important'
+					: 'var(--epods--color-bg-canvas) !important',
+				color: info ? 'var(--epods--color-signal-info-text) !important' : 'var(--epods--color-text-primary)',
+				whiteSpace: 'nowrap',
+				overflow: 'hidden',
+				textOverflow: 'ellipsis',
+				maxHeight: '100%',
+			})}`}
+		>
+			<span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>
+			<span className="text-regular">{children || 'add your custom content here'}</span>
+		</div>
+	);
 };
 
 export const playgroundStyles = `

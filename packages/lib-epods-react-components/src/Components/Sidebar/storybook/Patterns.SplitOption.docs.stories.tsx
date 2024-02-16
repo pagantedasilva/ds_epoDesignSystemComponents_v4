@@ -1,7 +1,6 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
-import { Primary } from '@storybook/addon-docs/blocks';
-import React from 'react';
-import { useUID } from 'react-uid';
+import { Primary } from '@storybook/addon-docs';
+import React, { useId } from 'react';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

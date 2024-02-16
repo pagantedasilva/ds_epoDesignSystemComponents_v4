@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { Checkbox } from '..';
 import { StatefulPanel } from '../../Panel';
 
