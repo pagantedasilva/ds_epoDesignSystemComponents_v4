@@ -2,18 +2,19 @@ import { TabsProps } from 'baseui/tabs-motion';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export const TYPE = {
+export declare const TType : {
 	select: 'select',
 	search: 'search',
-};
+}
 
-export const SIZE = {
+export declare const Size : {
 	default: 'default',
 	compact: 'compact',
 	large: 'large',
+	mini: 'mini'
 };
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string | undefined;
+export type TSize = keyof typeof Size | string;
 
 export type TItem = {
 	content?: ReactNode;
@@ -42,15 +43,13 @@ export interface ISharedOwnProps {
 	fitTabs?: boolean;
 	noUnderline?: boolean;
 	size?: TSize;
-	onTabChange?: ({ activeKey }: { activeKey: React.Key }) => any;
+	onTabChange?: ({ activeKey }: { activeKey: React.Key }) => void;
 }
 
-export interface ITabsPropsLite extends Omit<Omit<TabsProps, 'children'>, 'size'> {}
+export interface ITabsPropsLite extends Omit<TabsProps, 'children' | 'size'> {}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = ITabsPropsLite;
-
-//type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -90,6 +89,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}
