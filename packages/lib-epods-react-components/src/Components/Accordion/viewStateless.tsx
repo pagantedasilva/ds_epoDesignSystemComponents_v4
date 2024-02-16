@@ -5,44 +5,6 @@ import { IDummyProps } from './types';
 export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAccordionProps, ref: any) => {
 	const { children, accordion = false, ...rest } = props;
 
-	const handleKeyDown = (e: KeyboardEvent, dataKey: number) => {
-		if (props.disabled) {
-			return;
-		}
-
-		const findButtonGroup = (target, loop: number) => {
-			const limitParents = 3;
-			if (loop <= limitParents) {
-				if (target.parentElement.getAttribute('data-epo') == `epo-accordion`) {
-					return target.parentElement;
-				} else {
-					return findButtonGroup(target.parentElement, loop + 1);
-				}
-			}
-			return null;
-		};
-
-		let parent = findButtonGroup(e.target, 0);
-
-		const ARROW_UP = 'ArrowUp';
-		const ARROW_DOWN = 'ArrowDown';
-
-		const _children: any = children;
-
-		if (e.code === ARROW_UP) {
-			e.stopPropagation();
-			const newPosition = dataKey == 0 ? _children?.length - 1 : +dataKey - 1;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
-			parent.querySelector(focussableElements).focus();
-		}
-		if (e.code === ARROW_DOWN) {
-			e.stopPropagation();
-			const newPosition = (+dataKey + 1) % _children?.length;
-			const focussableElements = '[data-key="' + newPosition + '"] [data-subcomponent="panel-header"]';
-			parent.querySelector(focussableElements).focus();
-		}
-	};
-
 	const getItems = () => {
 		return React.Children.map(children, (child: any, index) => {
 			if (!child) return;
@@ -56,7 +18,6 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 				key,
 				ref: itemRef,
 				'data-key': index,
-				onKeyDown: (e) => handleKeyDown(e, index),
 				...child.props,
 			};
 			return React.cloneElement(child, props);

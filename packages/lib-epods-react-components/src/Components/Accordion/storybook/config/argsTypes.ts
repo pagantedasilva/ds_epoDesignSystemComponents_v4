@@ -6,9 +6,9 @@ export const argsTypes = {
                 summary: ["phantom","info","positive","warning","negative","default","neutral"],
             },
         },
+		options: ["phantom","info","positive","warning","negative","default","neutral"],
         control: {
             type: 'select',
-			options: ["phantom","info","positive","warning","negative","default","neutral"],
         } 
     },
     headerEllipsis: {
@@ -18,6 +18,11 @@ export const argsTypes = {
 	},
 	hideSeparator: {
 		description: 'Hides the horizontal separator of the header',
+		type: 'boolean',
+		defaultValue: false,
+	},
+	disabled: {
+		description: 'Disable accordion',
 		type: 'boolean',
 		defaultValue: false,
 	},
@@ -54,9 +59,9 @@ export const argsTypes = {
     chevronPlacement: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'left',
+		options: ['left', 'right'],
 		control: {
 			type: 'select',
-			options: ['left', 'right'],
 		},
 	},
     size: {
@@ -64,22 +69,22 @@ export const argsTypes = {
 		type: {
 			required: false,
 		},
+		options: ['mini', 'compact', 'default', 'large'],
 		control: {
 			type: 'select',
-			options: ['mini', 'compact', 'default', 'large'],
 		},
 	},
     rounded: {
 		description: 'Defines the variant of the component',
 		defaultValue: 'rounded',
+		options: [
+			'rounded',
+			'rounded-sm',
+			'rounded-lg',
+			'rounded-0',
+		],
 		control: {
 			type: 'select',
-			options: [
-				'rounded',
-				'rounded-sm',
-				'rounded-lg',
-				'rounded-0',
-			],
 		},
 	},
     headerBackground: {
