@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { Button } from '../../Button';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { focusRingInset } from '../../../Themes/base/focusRing';
 import { SettingsPanel } from '..';
@@ -87,42 +87,55 @@ export default {
 };
 
 export const Playground = (args: any) => {
-	const mainTitle = "Settings name";
-	const breadcrumbs = [
-		{ label: '1st level', href: 'javascript:void(0)' },
-		{ label: '2nd level' },
-	];
-	const secondLevelList = <Button theme="minimal" className="w-100"
-		size="compact" iconAfter="navigate_next"
-		overrides={{
-			BaseButton: {
-				style: {
-					textAlign: 'left',
-					justifyContent: 'space-between',
-					borderWidth: '1px',
-					borderStyle: 'solid',
-					borderColor: 'transparent',
-					':hover': {
-						borderColor: 'var(--epods--color-border)'
+	const mainTitle = 'Settings name';
+	const breadcrumbs = [{ label: '1st level', href: 'javascript:void(0)' }, { label: '2nd level' }];
+	const secondLevelList = (
+		<Button
+			theme="minimal"
+			className="w-100"
+			size="compact"
+			iconAfter="navigate_next"
+			overrides={{
+				BaseButton: {
+					style: {
+						textAlign: 'left',
+						justifyContent: 'space-between',
+						borderWidth: '1px',
+						borderStyle: 'solid',
+						borderColor: 'transparent',
+						':hover': {
+							borderColor: 'var(--epods--color-border)',
+						},
+						':focus': focusRingInset,
 					},
-					':focus': focusRingInset
-				}
-			}
-		}}>
-		Go to 2th level
-	</Button>;
-	const secondaryTitle = "What setting control";
+				},
+			}}
+		>
+			Go to 2th level
+		</Button>
+	);
+	const secondaryTitle = 'What setting control';
 	const settingsContent = <PlaceholderComponent />;
 	const showAutosave = true;
-	const onAutosaveClick = (value) => { alert("On autosave click: " + value.toString()) };
-	const onResetSettings = (e) => { alert("Reset settings") };
-	const onCancel = (e) => { alert("Cancel settings") };
-	const onSave = (e) => { alert("Save settings") };
+	const onAutosaveClick = (value) => {
+		alert('On autosave click: ' + value.toString());
+	};
+	const onResetSettings = (e) => {
+		alert('Reset settings');
+	};
+	const onCancel = (e) => {
+		alert('Cancel settings');
+	};
+	const onSave = (e) => {
+		alert('Save settings');
+	};
 	const closeable = true;
-	const onClose = (e) => { alert("Close settings") };
+	const onClose = (e) => {
+		alert('Close settings');
+	};
 
 	return (
-		<div style={{ width: '300px', }} className="resizable" >
+		<div style={{ width: '300px' }} className="resizable">
 			<SettingsPanel
 				mainTitle={args._mainTitle && mainTitle}
 				breadcrumbs={args._breadcrumbs && breadcrumbs}

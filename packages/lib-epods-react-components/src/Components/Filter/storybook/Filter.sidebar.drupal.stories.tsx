@@ -2,7 +2,7 @@ import Fuse from 'fuse.js';
 import React, { useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
@@ -45,7 +45,7 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 	const fuse = new Fuse(items, options);
 
 	const results = fuse.search(query);
-	const itemResults = query ? results.map(result => result.item) : items;
+	const itemResults = query ? results.map((result) => result.item) : items;
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
@@ -65,7 +65,7 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 	};
 
 	const deselectAllCheckboxes = () => {
-		checkedItems.forEach(item => item.checked = false);
+		checkedItems.forEach((item) => (item.checked = false));
 		setCheckedItems([...checkedItems]);
 		updateItemsCount(0);
 	};
@@ -97,12 +97,16 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 									handleUpdate(item.id);
 								}}
 							>
-									<Highlighter
-										highlightClassName={css({ color: `var(--epods--color-text-primary)`, fontFamily: `var(--epods--font-base-bold)`, background: 'transparent' })}
-										searchWords={[query]}
-										autoEscape
-										textToHighlight={concatItemString}
-									/>
+								<Highlighter
+									highlightClassName={css({
+										color: `var(--epods--color-text-primary)`,
+										fontFamily: `var(--epods--font-base-bold)`,
+										background: 'transparent',
+									})}
+									searchWords={[query]}
+									autoEscape
+									textToHighlight={concatItemString}
+								/>
 							</Checkbox>
 						</div>
 					);
@@ -122,7 +126,8 @@ export const Example = () => {
 
 	const handleClose = () => {
 		setIsOpen(false);
-	}; const [css] = useStyletron();
+	};
+	const [css] = useStyletron();
 
 	return (
 		<div
@@ -146,14 +151,16 @@ export const Example = () => {
 					widthExpanded={'300px'}
 					defaultIsCollapsed={false}
 					onChange={(data: any) => {
-						setVisible(!data.isCollapsed)
+						setVisible(!data.isCollapsed);
 					}}
 					bottomGroup={<hr className="m-0 p-0" />}
 				>
 					<>
-						{isVisible && <div  className="px-s">
-						<DialogLogicBody />
-						</div>}
+						{isVisible && (
+							<div className="px-s">
+								<DialogLogicBody />
+							</div>
+						)}
 						{isVisible && <label className="text-bold text-ds px-s my-s">Group 01</label>}
 						<SidebarGroup aria-label="Primary">
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">

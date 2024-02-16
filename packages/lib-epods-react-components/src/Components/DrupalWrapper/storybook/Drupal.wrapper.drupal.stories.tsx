@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { DrupalWrapper } from '..';
@@ -23,12 +23,9 @@ export default {
 	},
 };
 
-
-
 export const Example = () => {
-
 	return (
-		<DrupalWrapper active="about" >
+		<DrupalWrapper active="about">
 			<style>
 				{`body {
 					padding: 0 !important
