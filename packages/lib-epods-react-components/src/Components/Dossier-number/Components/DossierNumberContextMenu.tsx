@@ -7,13 +7,12 @@ import { useStyletron } from '../../../Themes';
 import { Button } from '../../../Components/Button';
 import { Popover } from '../../../Components/Popover';
 import { MIcon } from '../../../Components/Icon';
-import { MoreVert } from '../../../../lib/Icons/MoreVert';
+import { MoreVert } from '../../../Icons/MoreVert';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
 import { cssStyleBySize, itemDossierNumberStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
-import { isError } from 'lodash';
 
 const DossierNumberContextMenu = (props) => {
 	const ref = React.useRef<any>(null);
@@ -141,7 +140,6 @@ const DossierNumberContextMenu = (props) => {
 						}}
 					/>
 				</LayerTooltip>
-				{/* </Tooltip> */}
 				<span ref={ref}></span>
 			</div >
 		</Popover >
