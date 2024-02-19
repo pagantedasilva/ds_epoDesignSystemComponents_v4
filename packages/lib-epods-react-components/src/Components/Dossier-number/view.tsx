@@ -10,7 +10,7 @@ import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 
-import { ArrowForward } from '../../../lib/Icons/ArrowForward';
+import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
 import { Input } from '../Input';
