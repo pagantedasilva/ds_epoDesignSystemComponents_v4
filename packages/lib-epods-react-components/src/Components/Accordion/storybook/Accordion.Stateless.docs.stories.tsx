@@ -8,18 +8,8 @@ export default {
 	argTypes: {
 		accordion: { table: { category: 'Layout' }, control: { type: 'boolean' } },
 	},
-	parameters: {
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the badge definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
 };
-export const Stateless = ({ accordion, onChange, ...args }: any) => {
+export const Stateless = ({ accordion, onChange, ...args }) => {
 	const [_expanded, setExpanded] = React.useState<React.Key[]>(['P1', 'P2']);
 
 	return (
@@ -28,7 +18,7 @@ export const Stateless = ({ accordion, onChange, ...args }: any) => {
 				expanded={_expanded}
 				onChange={({ key, expanded }) => {
 					if (expanded.length === 0) {
-						let _exp = _expanded;
+						let _exp = [..._expanded];
 						const index = _exp.indexOf(key);
 						if (index > -1) {
 							// only splice array when item is found
@@ -40,13 +30,15 @@ export const Stateless = ({ accordion, onChange, ...args }: any) => {
 					}
 				}}
 			>
-				<Panel key="P1" title="Panel 1">
+				<Panel accordionList key="P1" title="Panel 1">
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 				</Panel>
-				<Panel key="P2" title="Panel 2">
+
+				<Panel accordionList key="P2" title="Panel 2">
 					Quisque luctus eu sem et pharetra.
 				</Panel>
-				<Panel key="P3" title="Panel 3">
+
+				<Panel accordionList key="P3" title="Panel 3">
 					Proin egestas dui sed semper iaculis.
 				</Panel>
 			</StatelessAccordion>

@@ -1,8 +1,39 @@
-import { AccordionProps, StatefulPanelProps } from 'baseui/accordion';
+import { AccordionProps, StateReducer, StatefulPanelProps } from 'baseui/accordion';
 import { Key } from 'react';
 import { StandardEngine } from 'styletron-standard';
 
 export interface ISmartState {}
+
+declare const TTheme: {
+	default: 'default',
+	neutral: 'neutral', 
+	positive: 'positive',  
+	negative: 'negative',
+	info: 'info',  
+	warning: 'warning', 
+	phantom: 'phantom'
+}
+
+declare const TChevronPlacement: {
+	left: 'left', 
+	right: 'right'
+}
+
+declare const Size : {
+	large: 'large',
+	default: 'default',
+	compact: 'compact',
+	mini: 'mini' 
+}
+
+type TSize = keyof typeof Size | string;
+
+declare const TRounded: {
+	"rounded": "rounded",
+	"rounded-sm": 'rounded-sm',
+	'rounded-lg' : 'rounded-lg',
+	'rounded-0' : 'rounded-0',
+}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -42,19 +73,19 @@ export interface ISharedOwnProps {
 	/**
 	 * Themes attribute
 	 */
-	theme?: 'default' | 'neutral' | 'positive' | 'negative' | 'info' | 'warning' | 'phantom';
+	theme?: keyof typeof TTheme;
 	/**
 	 * Defines the position of the chevron
 	 */
-	chevronPlacement?: 'left' | 'right';
+	chevronPlacement?: keyof typeof TChevronPlacement;
 	/**
 	 * Sets the size density for the panel
 	 */
-	size?: 'large' | 'default' | 'compact' | 'mini' | string | undefined;
+	size?: TSize;
 	/**
 	 * Rounding of the corners
 	 */
-	rounded?: 'rounded' | 'rounded-sm' | 'rounded-lg' | 'rounded-0';
+	rounded?: keyof typeof TRounded;
 	/**
 	 * Set the header background color
 	 */
@@ -79,21 +110,22 @@ export interface ISharedOwnProps {
 	 * Returns an array of the nodes that are expanded
 	 */
 	onExpand?: (expandedTabs: Key[]) => any;
+
+	/** Handler called each time the component state changes.
+     * Used to override default state-change functionality. */
+	stateReducer?: StateReducer;
 }
 
-type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<AccordionProps, "stateReducer"> & StatefulPanelProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
-
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
@@ -111,6 +143,4 @@ export interface IDummyOwnProps {
 }
 
 // // Types for event handlings
-export interface IHandlers {
-	// e.g. onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers { }
