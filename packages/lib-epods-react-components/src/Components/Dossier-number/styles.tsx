@@ -3,13 +3,13 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 export const containerWidthBySize = (size) => {
 	const containerSizes = {
 		'mini': {
-			maxWidth: '178px',
+			maxWidth: 'var(--epods--dossier-number-container-mini-size)',
 		},
 		'compact': {
-			maxWidth: '198px',
+			maxWidth: 'var(--epods--dossier-number-container-compact-size)',
 		},
 		'default': {
-			maxWidth: '202px',
+			maxWidth: 'var(--epods--dossier-number-container-default-size)',
 		},
 	}
 
@@ -19,16 +19,16 @@ export const containerWidthBySize = (size) => {
 export const popoverStylesBySize = (size) => {
 	const popoverSizes = {
 		'mini': {
-			top: '2px',
-			width: '177px',
+			top: 'var(--epods--dossier-number-popover-top-mini-size)',
+			width: 'var(--epods--dossier-number-popover-width-mini-size)',
 		},
 		'compact': {
-			top: '4px',
-			width: '220px',
+			top: 'var(--epods--dossier-number-popover-top-compact-size)',
+			width: 'var(--epods--dossier-number-popover-width-compact-size)',
 		},
 		'default': {
-			top: '5px',
-			width: '220px',
+			top: 'var(--epods--dossier-number-popover-top-default-size)',
+			width: 'var(--epods--dossier-number-popover-width-default-size)',
 		},
 	}
 

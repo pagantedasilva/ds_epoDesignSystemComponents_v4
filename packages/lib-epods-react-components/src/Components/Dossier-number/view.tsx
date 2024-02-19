@@ -8,7 +8,7 @@ import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
-import { Feedback } from '../Feedback';
+import { FormControl } from '../Form-control';
 
 import { ArrowForward } from '../../../lib/Icons/ArrowForward';
 
@@ -28,6 +28,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		actionIcon,
 		onListOpen,
 		onListClose,
+		onItemSelect,
+		onInputSelect,
+		onButtonClick,
 		listPlacement = PLACEMENT.bottomLeft,
 		buttonOverrides,
 		popoverMountNode,
@@ -54,10 +57,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
 	const [previousValue, setPreviousValue] = useState('');
+	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
+
+	const [isError, setIsError] = useState(!!errorMessage);
+	const [previousErrorMessage, setPreviousErrorMessage] = useState('');
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
+
+	if (!!errorMessage && previousErrorMessage !== errorMessage) {
+		setPreviousErrorMessage(errorMessage);
+	}
+
+	useEffect(() => {
+		if (isError) {
+			inputRef.current?.focus();
+			setInputFocused(true);
+		}
+	}
+	, [isError])
 
 	const containerFocusStyle = isInputFocused ?
 		{
@@ -71,15 +90,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
-	return <div className='d-flex flex-column'>
+	return <FormControl 
+			isCaptionOverlay 
+			caption={isError ? errorMessage : ''} 
+			error={isError} 
+			{...{
+				'data-epo': `epo-dossier-number-${meta.version}`,
+				part: `epo-dossier-number-${meta.version}`,
+			}}>
 		<div
 			ref={ref}
 			data-testid="epo-dossier-number"
 			className='d-inline-flex'
-			{...{
-				'data-epo': `epo-dossier-number-${meta.version}`,
-				part: `epo-dossier-number-${meta.version}`,
-			}}
 		>
 			<Popover
 				autoFocus={false}
@@ -112,7 +134,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}>
+					<ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => { 
+						const target = event.target as HTMLLIElement;
+						if (target && target.matches('li')) {
+							setInputValue(target.innerText);
+							setPreviousValue(target.innerText);
+							setIsListOpen(false);
+							if (onInputSelect) {
+								onInputSelect(target.innerText);
+								setIsContextMenuButtonDisabled(false);
+							}
+						}
+						}}>
 						{headerList && <li
 							key='recent-dossier-key'
 							tabIndex={-1}
@@ -128,11 +161,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								key={dossier}
 								data-index={index}
 								tabIndex={-1}
-								onClick={() => {
-									setInputValue(dossier);
-									setPreviousValue(dossier);
-									setIsListOpen(false)
-								}}
 								className={'px-s py-xs ' +
 									css({
 										borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
@@ -151,12 +179,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
 								setFilteredDossiers(initialDossiers);
+								setIsContextMenuButtonDisabled(false);
 								setIsListOpen(false);
+								if (onInputSelect) {	
+									onInputSelect(inputValue)
+								}
 							}
 							return;
 						}
 
-						if (isListOpen && event.code === "ArrowDown") {
+						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+							setIsError(false);
+
 							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
 							if (newIndex < 0) {
 								newIndex = filteredDossiers.length - 1;
@@ -182,7 +216,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					})} ref={containerRef}>
 					<Input
 						size={size}
-						error={!!errorMessage}
+						error={isError}
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
 						aria-label="Search for dossier"
@@ -201,7 +235,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							}}
 						inputRef={inputRef}
 						onClick={() => {
-							setIsListOpen(true);
+							if (!isListOpen) {
+								setIsListOpen(true);
+							}
+							setIsError(false);
 						}}
 						onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
 							if (event.key === 'ArrowDown') {
@@ -216,6 +253,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						onChange={(event) => {
 							const { target: { value } } = event;
 
+							setIsError(false);
+							setIsContextMenuButtonDisabled(true);
+
 							if (!isListOpen) {
 								setIsListOpen(true);
 							}
@@ -228,9 +268,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
+							aria-label={inputPlaceholder}
 							className={"force-square-height-based " + buttonClassName}
 							{...rest}
 							overrides={buttonOverrides}
+							onClick={() => {
+								if (onButtonClick) {
+									onButtonClick(inputValue);
+								}
+							}}
 							size={size}
 							type={type}
 							theme='tertiary'
@@ -241,9 +287,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} />}
+			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
-		{errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />}
-	</div>
+		{/* {errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />} */}
+	</FormControl>
 });
 

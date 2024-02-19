@@ -6,18 +6,19 @@ import { useStyletron } from '../../../Themes';
 
 import { Button } from '../../../Components/Button';
 import { Popover } from '../../../Components/Popover';
-import { Tooltip } from '../../Tooltip';
 import { MIcon } from '../../../Components/Icon';
 import { MoreVert } from '../../../../lib/Icons/MoreVert';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
 import { cssStyleBySize, itemDossierNumberStyling } from '../styles';
+import { LayerTooltip } from '../../Layer';
+import { isError } from 'lodash';
 
 const DossierNumberContextMenu = (props) => {
 	const ref = React.useRef<any>(null);
 	const [css]: any = useStyletron();
-	const { items, size } = props;
+	const { items, size, disabled } = props;
 
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
 	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(0);
@@ -106,8 +107,10 @@ const DossierNumberContextMenu = (props) => {
 			mountNode={ref.current}
 			showArrow={false}>
 			<div>
-				<Tooltip content="More actions">
+				<LayerTooltip triggerType='hover' mouseTooltipLifetime={5000} mouseTooltipDelay={1000} content="More actions">
 					<Button
+						aria-label={disabled}
+						disabled={disabled}
 						size={size}
 						className="force-square-height-based"
 						theme="tertiary-phantom"
@@ -137,7 +140,8 @@ const DossierNumberContextMenu = (props) => {
 							}
 						}}
 					/>
-				</Tooltip>
+				</LayerTooltip>
+				{/* </Tooltip> */}
 				<span ref={ref}></span>
 			</div >
 		</Popover >

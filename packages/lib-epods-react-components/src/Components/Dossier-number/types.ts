@@ -4,29 +4,16 @@ import { ButtonProps } from 'baseui/button';
 import { ButtonOverrides } from 'baseui/button';
 import { StyleObject } from '../../Themes';
 import { PopoverOverrides } from 'baseui/popover';
+import { PLACEMENT } from 'baseui/popover';
 
 export const SIZE = {
 	default: 'default',
 	mini: 'mini',
 	compact: 'compact',
-	large: 'large',
 };
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	/**
-	 * Defines the variant of the component
-	 */
-	theme?:
-		| 'primary'
-		| 'secondary'
-		| 'tertiary'
-		| 'minimal'
-		| 'tab'
-		| 'toggle'
-		| 'outline'
-		| 'tertiary-phantom'
-		| 'toggle-phantom';
 	/**
 	 *  List of dossier numbers
 	 */
@@ -50,7 +37,7 @@ export interface ISharedOwnProps {
 	/**
 	 *  List placement (placement of baseui/popover )
 	 */
-	listPlacement
+	listPlacement?: PLACEMENT; 
 	/**
 	 * Callback called when user clicks outside
 	 */
@@ -75,6 +62,18 @@ export interface ISharedOwnProps {
 	 * Callback called when list is closed
 	 */
 	onListClose?: () => void;
+	/**
+	 * Callback called when item list click event is triggered or enter/space key pressed
+	 */
+	onItemSelect?: (item) => void;
+	/**
+	 * Callback called when input click event is triggered or enter/space key pressed
+	 */
+	onInputSelect?: (inputValue) => void;
+	/**
+	 * Callback called when button click event is triggered
+	 */
+	onButtonClick?: (inputValue) => void;
 	/**
 	 * Props send to baseui popover 
 	 */
@@ -111,6 +110,10 @@ export interface ISharedOwnProps {
 	 * Error message
 	 */
 	errorMessage?: string;
+	/**
+	 * Component sizes
+	 */
+	size?: "mini" | "compact" | "default";
 }
 
 export type TContextMenuItems = {
