@@ -1,12 +1,10 @@
-import { StatefulPopover } from '../../Popover';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import React from 'react';
-import { useUID } from 'react-uid';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps, SidebarMultiItem } from '../';
+import { Primary } from '@storybook/addon-docs';
+import React, { useId } from 'react';
+import { SideBarProps, Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SidebarMultiItem } from '../';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Button } from '../../Button';
+import { StatefulPopover } from '../../Popover';
 export default {
 	title: 'Navigation/Sidebar/Patterns/Connected Items',
 	component: Sidebar,
@@ -73,7 +71,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 	} & React.ComponentProps<typeof SidebarItem>;
 
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
-		const menuId = useUID();
+		const menuId = useId();
 
 		return (
 			<StatefulPopover
@@ -130,7 +128,13 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 					zIndex: '2',
 				})}
 			>
-				<Sidebar /* {...args} */ asOverlay expandAsOverlay className="  " widthExpanded={widthExpanded} defaultIsCollapsed={true}>
+				<Sidebar
+					/* {...args} */ asOverlay
+					expandAsOverlay
+					className="  "
+					widthExpanded={widthExpanded}
+					defaultIsCollapsed={true}
+				>
 					<SidebarGroup aria-label="Primary" className={`border-top border-light`}>
 						<SidebarItem
 							icon="mode_edit"
