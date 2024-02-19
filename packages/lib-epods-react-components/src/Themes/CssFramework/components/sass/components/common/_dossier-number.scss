@@ -1,0 +1,14 @@
+[data-epo='epo-dossier-number-#{$version}'],
+:root ::part(epo-dossier-number-#{$version}) {
+	--epods--dossier-number-container-mini-size: 160px;
+    --epods--dossier-number-container-compact-size: 170px;
+    --epods--dossier-number-container-default-size: 183px;
+
+	--epods--dossier-number-popover-top-mini-size: 4px;
+    --epods--dossier-number-popover-top-compact-size: 4px;
+    --epods--dossier-number-popover-top-default-size: 4px;
+
+    --epods--dossier-number-popover-width-mini-size: 177px;
+    --epods--dossier-number-popover-width-compact-size: 220px;
+    --epods--dossier-number-popover-width-default-size: 220px;
+}
