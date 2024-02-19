@@ -1,14 +1,10 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
-import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { focusRing } from '../../../Themes/base/focusRing';
+import { Primary } from '@storybook/addon-docs';
+import React, { useId } from 'react';
+import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem } from '..';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { StatefulPopover } from '../../Popover';
-import { useUID } from 'react-uid';
 
 export default {
 	title: 'Navigation/Sidebar/Patterns/Submenus',
@@ -83,7 +79,7 @@ export const Submenus = () => {
 	} & React.ComponentProps<typeof SidebarItem>;
 
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
-		const menuId = useUID();
+		const menuId = useId();
 		const [isOpened, setIsOpened] = React.useState(false);
 
 		return (
