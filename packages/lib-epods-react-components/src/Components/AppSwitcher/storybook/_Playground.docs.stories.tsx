@@ -11,6 +11,7 @@ import { userData } from '../../Header-next/storybook/mockData';
 import { UserData } from '../../Header-next/types';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
+import { Popover } from '../../Popover';
 
 export default {
 	title: 'EPO/AppSwitcher',
@@ -46,6 +47,8 @@ export const PlaygroundLite = () => {
 		userData.find(user => user.userId.toString() === loggedUserId)!,
 	);
 	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
+	const spanRefPPG = React.useRef(null);
 
 	const spanRef = React.useRef(null);
 
@@ -81,15 +84,31 @@ export const PlaygroundLite = () => {
 		<div className="p-m">
 			<div className="d-flex">
 				<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
-					Open AppSwitcher Drawer
+					Open AppSwitcher drawer
 				</Button>
-				<Dropdown
-					id="epo-dropdown-appSwitcher"
-					value={dropdownValue}
-					onChange={params => setUser(params.value)}
-					options={options}
-					clearable={false}
-				></Dropdown>
+				<Popover
+					isOpen={isOpenPPG}
+					focusLock
+					mountNode={spanRefPPG.current || undefined}
+					onClickOutside={() => setIsOpenPPG(false)}
+					onClick={() => setIsOpenPPG(!isOpenPPG)}
+					onEsc={() => setIsOpenPPG(false)}
+					inverted
+					content={
+						<div style={{}}>
+							<AppSwitcher
+								userData={loggedInUser}
+								isDraggable={true}
+								onStateChange={newUserData => onUserStateChange(newUserData)}
+								dragOverlayZIndex={1142}
+							></AppSwitcher>
+						</div>
+					}
+				>
+					<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
+						Open AppSwitcher popover
+					</Button>{' '}
+				</Popover>
 			</div>
 			{{ loggedInUser } ? (
 				<div>
@@ -104,10 +123,6 @@ export const PlaygroundLite = () => {
 				noLateralMargins
 				mountNode={spanRef?.current || undefined}
 				maintitle={
-					// 	<div className="p-m d-flex justify-content-between align-items-center border-bottom">
-					// 	<p className="h3 m-0">Apps and services</p>
-					// 	<Close style={{ cursor: 'pointer' }} size="small" onClick={() => setOpenDrawer(false)}></Close>
-					// </div>
 					<>
 						<p className="h3 pl-m mt-xs mb-0 pb-m border-bottom">Apps and services</p>
 					</>
