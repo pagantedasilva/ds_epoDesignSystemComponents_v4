@@ -31,7 +31,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Set the body background color
 	 */
-	bodyBackground?: string;
+	bodyBackgroundColor?: string;
 	/**
 	 * Expands the card using all the available height
 	 */

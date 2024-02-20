@@ -37,7 +37,7 @@ export const argTypes = {
 			category: 'Theme and layout',
 		},
 	},
-	bodyBackground: {
+	bodyBackgroundColor: {
 		description: 'Body background color',
 		table: {
 			category: 'Theme and layout',
