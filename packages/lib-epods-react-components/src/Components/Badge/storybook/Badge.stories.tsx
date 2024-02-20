@@ -7,7 +7,7 @@ import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
-import { BadgeColors } from '../types';
+import { TBadgeColors } from '../types';
 
 export default {
 	title: 'Information/Badge',
@@ -16,25 +16,15 @@ export default {
 		theme: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
-			control: { type: 'radio' },
+			type: 'radio',
 			options: ['default', 'compact'],
 		},
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
 	},
-	parameters: {
-		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the badge definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
 };
-export const Info = ({ children = 50, size, ...args }: BadgeProps) => {
+export const Info = ({ children = 50, size = 'default', ...args }: BadgeProps) => {
 	return (
 		<>
 			<Badge size={size} {...args}>
@@ -52,7 +42,7 @@ export const Themes = ({
 	size,
 	...args
 }: BadgeProps) => {
-	const themes: BadgeColors[] = [
+	const themes: (keyof typeof TBadgeColors)[] = [
 		'green',
 		'red',
 		'blue',
@@ -68,7 +58,7 @@ export const Themes = ({
 	return (
 		<>
 			<div className="d-flex flex-wrap">
-				{themes.map(theme => (
+				{themes.map((theme) => (
 					<div key={theme}>
 						<p className="mt-s mb-s">{theme}</p>
 						<Badge className="mr-l mb-m" size={size} theme={theme} disabled={false} {...args}>
@@ -99,7 +89,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

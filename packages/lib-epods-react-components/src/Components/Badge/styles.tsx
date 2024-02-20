@@ -1,14 +1,15 @@
+import { StyleObject } from 'styletron-standard';
 import { BadgeProps } from '.';
-import { borderColor as bColor, borderWidth as bWidth, borderStyle } from '../../Utilities/utils/Theming';
-import { IBadgeColors, TSize } from './types';
+import { borderColor as bColor, borderWidth as bWidth } from '../../Utilities/utils/Theming';
+import { TBadgeColors, TSize } from './types';
 
-const paddingSize: any = {
+const paddingSize = {
 	default: 'var(--epods--badge-default-paddingX)',
 	compact: 'var(--epods--badge-compact-paddingX)',
 	large: 'var(--epods--badge-large-paddingX)',
 };
 
-const themes: any = {
+const themes = {
 	green: {
 		borderStyle: 'solid',
 		borderColor: 'var(--epods--color-border-badge-green)',
@@ -142,7 +143,12 @@ const themes: any = {
 	},
 };
 
-const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: BadgeProps) => {
+const themeSelector = (
+	_disabled: boolean,
+	theme: keyof typeof TBadgeColors,
+	size: TSize,
+	rest: BadgeProps,
+): StyleObject => {
 	const _borderColor = _disabled
 		? { ...bColor(rest.disabledBorderColor || themes[theme].disabledBorderColor) }
 		: { ...bColor(rest.borderColor || themes[theme].borderColor) };
@@ -166,14 +172,10 @@ const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: Bad
 	// No mandatory at theme level
 	const _fontSizeFinal = rest.fontSize
 		? 'var(--epods--badge-' + rest.fontSize + '-font-size)'
-		: themes[theme].fontSize
-		? 'var(--epods--badge-' + themes[theme].fontSize + '-font-size)'
 		: 'var(--epods--badge-' + _fontSize + '-font-size)';
 	// No mandatory at theme level
 	const _fontWeightFinal = rest.fontWeight
 		? 'var(--epods--font-base-' + rest.fontWeight + ')'
-		: themes[theme].fontWeight
-		? 'var(--epods--font-base-' + themes[theme].fontWeight + ')'
 		: 'var(--epods--font-base-semibold)';
 
 	return {
@@ -189,18 +191,18 @@ const themeSelector = (_disabled: boolean, theme: string, size: TSize, rest: Bad
 };
 
 export const BadgeStyles = (
-	theme: keyof IBadgeColors | 'default' = 'default',
+	theme: keyof typeof TBadgeColors | 'default',
 	disabled = false,
 	size: TSize,
 	rest: BadgeProps,
-) => {
+): StyleObject => {
 	return {
 		...themeSelector(disabled, theme, size, rest),
 		textAlign: 'center' as const,
 		display: 'inline-flex',
 		alignItems: 'center',
-		paddingRight: paddingSize[size],
-		paddingLeft: paddingSize[size],
+		paddingRight: paddingSize[size] ?? paddingSize['default'],
+		paddingLeft: paddingSize[size] ?? paddingSize['default'],
 		height: size === 'default' ? 'var(--epods--badge-default-height)' : 'var(--epods--badge-compact-height)',
 		lineHeight:
 			size === 'default' ? 'var(--epods--badge-default-line-height)' : 'var(--epods--badge-compact-line-height)',
@@ -219,13 +221,13 @@ const dotRadius = {
 	mini: '6px',
 };
 
-export const NotificationBadgeStyles = (size: TSize) => {
+export const NotificationBadgeStyles = (size: TSize): StyleObject => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-badge-blue)',
 		border: '1px solid var(--epods--color-bg)',
 		borderRadius: '50%',
 		display: 'block',
-		height: dotRadius[size],
-		width: dotRadius[size],
+		height: dotRadius[size] ?? dotRadius['default'],
+		width: dotRadius[size] ?? dotRadius['default'],
 	};
 };

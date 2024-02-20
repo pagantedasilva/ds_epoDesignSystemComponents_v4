@@ -5,7 +5,7 @@ import { Tooltip } from '../Tooltip';
 import { BadgeStyles, NotificationBadgeStyles } from './styles';
 import { IBadgeProps } from './types';
 
-export const View = (props: IBadgeProps & { rootref: any }) => {
+export const View = (props: IBadgeProps & { rootref }) => {
 	const { rootref, className, disabled = false, theme = 'grey', size = 'default', ...rest } = props;
 
 	const determinateSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
@@ -22,7 +22,7 @@ export const View = (props: IBadgeProps & { rootref: any }) => {
 	);
 };
 
-export const NotificationBadge = (props: IBadgeProps & { rootref: any }) => {
+export const NotificationBadge = (props: IBadgeProps & { rootref }) => {
 	const { rootref, className, size = 'default', tooltipPlacement = 'auto' } = props;
 	const [css] = useStyletron();
 
