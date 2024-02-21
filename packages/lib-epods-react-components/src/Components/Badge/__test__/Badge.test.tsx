@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, cleanup, getByTestId, getAllByText } from '@testing-library/react';
+import { render, cleanup, getByTestId } from '@testing-library/react';
 
 import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
@@ -82,7 +82,7 @@ describe('Badge Component Tests', () => {
 		);
 		expect(badge.container).toMatchSnapshot();
 	});
-	~test('render with custom classname', () => {
+	test('render with custom classname', () => {
 		const badge = render(
 			<Badge size="default" tooltipPlacement="auto" className="foo">
 				<div>This is a div to test snapshots of the Badge component.</div>

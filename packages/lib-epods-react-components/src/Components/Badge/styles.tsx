@@ -196,13 +196,14 @@ export const BadgeStyles = (
 	size: TSize,
 	rest: BadgeProps,
 ): StyleObject => {
+	const _paddingSize = paddingSize[size] ?? paddingSize['default'];
 	return {
 		...themeSelector(disabled, theme, size, rest),
-		textAlign: 'center' as const,
+		textAlign: 'center',
 		display: 'inline-flex',
 		alignItems: 'center',
-		paddingRight: paddingSize[size] ?? paddingSize['default'],
-		paddingLeft: paddingSize[size] ?? paddingSize['default'],
+		paddingRight: _paddingSize,
+		paddingLeft: _paddingSize,
 		height: size === 'default' ? 'var(--epods--badge-default-height)' : 'var(--epods--badge-compact-height)',
 		lineHeight:
 			size === 'default' ? 'var(--epods--badge-default-line-height)' : 'var(--epods--badge-compact-line-height)',
@@ -222,12 +223,13 @@ const dotRadius = {
 };
 
 export const NotificationBadgeStyles = (size: TSize): StyleObject => {
+	const _dotRadius = dotRadius[size] ?? dotRadius['default'];
 	return {
 		backgroundColor: 'var(--epods--color-bg-badge-blue)',
 		border: '1px solid var(--epods--color-bg)',
 		borderRadius: '50%',
 		display: 'block',
-		height: dotRadius[size] ?? dotRadius['default'],
-		width: dotRadius[size] ?? dotRadius['default'],
+		height: _dotRadius,
+		width: _dotRadius,
 	};
 };
