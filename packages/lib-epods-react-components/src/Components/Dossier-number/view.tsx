@@ -47,6 +47,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		contextMenuItems,
 		errorMessage,
 		maxListHeight,
+		autofocus,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -65,7 +66,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
-	const containerRef = useRef<HTMLDivElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 
 	if (!!errorMessage && previousErrorMessage !== errorMessage) {
@@ -73,12 +73,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	useEffect(() => {
-		if (isError) {
+		if (isError || autofocus) {
 			inputRef.current?.focus();
 			setInputFocused(true);
 		}
 	}
-	, [isError])
+	, [isError, autofocus])
 
 	const containerFocusStyle = isInputFocused ?
 		{
@@ -189,6 +189,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				{...popoverProps}
 			>
 				<div
+					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
 						if (event.code === "Enter") {
 							if (isListOpen) {
@@ -240,9 +241,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					className={'d-inline-flex ' + css({
 						...containerWidthBySize(size),
 						...containerFocusStyle
-					})} ref={containerRef}>
+					})}>
 					<Input
-						ref={ref}
 						size={size}
 						error={isError}
 						style={{ pointerEvents: "all" }}
