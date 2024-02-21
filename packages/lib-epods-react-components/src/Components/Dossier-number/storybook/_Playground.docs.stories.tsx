@@ -25,6 +25,7 @@ export default {
 export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 	return <div className="p-m">
 		<DossierNumber {...args} 
+			autofocus
 			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
 			onItemSelect={(item) => console.log('item selected', item)}
 			onInputSelect={(value) => console.log('input selected', value)}

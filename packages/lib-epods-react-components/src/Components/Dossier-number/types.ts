@@ -118,6 +118,10 @@ export interface ISharedOwnProps {
 	 * The max height of the list
 	 */
 	maxListHeight?: string;
+	/**
+	 * Focus on the input when component is loaded
+	 */
+	autofocus?: boolean;
 }
 
 export type TContextMenuItems = {
