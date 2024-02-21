@@ -5,8 +5,8 @@ import { Tooltip } from '../Tooltip';
 import { BadgeStyles, NotificationBadgeStyles } from './styles';
 import { IBadgeProps } from './types';
 
-export const View = (props: IBadgeProps) => {
-	const { className, disabled = false, theme = 'grey', size = 'default', ...rest } = props;
+export const View = (props: IBadgeProps & { rootRef }) => {
+	const { rootRef, className, disabled = false, theme = 'grey', size = 'default', ...rest } = props;
 
 	const determinateSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
 
@@ -16,14 +16,14 @@ export const View = (props: IBadgeProps) => {
 		: css(BadgeStyles(theme, disabled, determinateSize, rest));
 
 	return (
-		<span data-epo={`epo-badge-${meta.version}`} className={classNames} {...rest}>
+		<span data-epo={`epo-badge-${meta.version}`} ref={rootRef} className={classNames} {...rest}>
 			{props.children}
 		</span>
 	);
 };
 
-export const NotificationBadge = (props: IBadgeProps) => {
-	const { className, size = 'default', tooltipPlacement = 'auto' } = props;
+export const NotificationBadge = (props: IBadgeProps & { rootRef }) => {
+	const { rootRef, className, size = 'default', tooltipPlacement = 'auto' } = props;
 	const [css] = useStyletron();
 
 	const classNames = className
@@ -32,7 +32,7 @@ export const NotificationBadge = (props: IBadgeProps) => {
 
 	return (
 		<Tooltip content={props.children} placement={tooltipPlacement}>
-			<span data-epo={`epo-dot-badge-${meta.version}`} className={classNames}></span>
+			<span data-epo={`epo-dot-badge-${meta.version}`} ref={rootRef} className={classNames}></span>
 		</Tooltip>
 	);
 };

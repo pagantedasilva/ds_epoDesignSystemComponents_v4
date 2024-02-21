@@ -6,6 +6,12 @@ export type BadgeProps = Omit<IBadgeProps, 'css'>;
 
 export { BadgeStyles } from './styles';
 
-export const Badge = (props: BadgeProps) => {
-	return props.isNotification ? <NotificationBadge {...props} /> : <View {...props}>{props.children}</View>;
-};
+export const Badge = React.forwardRef((props: BadgeProps, ref) => {
+	return props.isNotification ? (
+		<NotificationBadge rootRef={ref} {...props} />
+	) : (
+		<View rootRef={ref} {...props}>
+			{props.children}
+		</View>
+	);
+});
