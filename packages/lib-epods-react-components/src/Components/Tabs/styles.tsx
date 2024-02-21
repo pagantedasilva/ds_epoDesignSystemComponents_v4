@@ -22,16 +22,16 @@ export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string 
 	},
 };
 
-export const tabWrapperStyles = (props: IDummyProps) => {
+export const tabWrapperStyles = (props: IDummyProps): StyleObject => {
 	return {
 		position: 'relative',
 		marginLeft: props.arrows ? '1px' : '',
-	} as StyleObject;
+	};
 };
 
 export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
 
-export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize) => {
+export const tabRootStyles = (reverse: boolean, orientation: string): StyleObject => {
 	return {
 		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
@@ -39,7 +39,7 @@ export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize
 	};
 };
 
-export const tabHighlightStyles = (props: IDummyProps) => {
+export const tabHighlightStyles = (props: IDummyProps): StyleObject => {
 	let bRadius = 'var(--epods--border-radius) 0 0 var(--epods--border-radius)';
 	if (props?.orientation === 'vertical' && props.reverse) {
 		bRadius = '0 var(--epods--border-radius) var(--epods--border-radius) 0';
@@ -76,7 +76,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 	};
 };
 
-export const tabBorderStyles = (props: IDummyProps) => {
+export const tabBorderStyles = (props: IDummyProps): StyleObject => {
 	if (props.noUnderline) {
 		return {
 			opacity: 0,
@@ -87,13 +87,13 @@ export const tabBorderStyles = (props: IDummyProps) => {
 			props?.orientation === 'vertical' && !props?.fitTabs
 				? 'inherit'
 				: props?.orientation !== 'vertical' && props?.fitTabs
-					? '0px'
-					: '1px',
+				  ? '0px'
+				  : '1px',
 		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
 
-export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => {
+export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps): StyleObject => {
 	const base = {
 		marginBottom: '0px',
 		marginLeft: arrows ? '40px' : '0px',
@@ -103,7 +103,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 		paddingBottom: '0px',
 		paddingRight: '0px',
 		display: fitTabs ? 'inline-flex' : 'flex',
-		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit'
+		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
 	};
 	if (headerColor) {
 		return { ...base, backgroundColor: 'var(--epods--color-bg-heading)' };
@@ -112,7 +112,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 	}
 };
 
-export const IconContainerF = (props: any, pos: string) => {
+export const IconContainerF = (props, pos: string) => {
 	return styled('div', () => {
 		const posX = pos === 'left' ? { left: '0' } : { right: '0' };
 		const posY = props.reverse ? { bottom: '0' } : { top: '0' };
@@ -120,8 +120,7 @@ export const IconContainerF = (props: any, pos: string) => {
 			...{
 				position: 'absolute',
 				width: '40px',
-				height:
-					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
+				height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 				paddingTop: '0',
 				backgroundColor: 'transparent',
 				cursor: 'pointer',
@@ -129,11 +128,11 @@ export const IconContainerF = (props: any, pos: string) => {
 			},
 			...posX,
 			...posY,
-		} as StyleObject;
+		};
 	});
 };
 
-export const iconContainerButton = {
+export const iconContainerButton: StyleObject = {
 	backgroundColor: 'transparent',
 	display: 'block',
 	cursor: 'pointer',
