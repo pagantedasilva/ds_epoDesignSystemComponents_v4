@@ -40,35 +40,8 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 		showArrow,
 		...args
 	} = props;
-	const basicItems = [
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-		{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' },
-	];
+	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
 	const iconItems = [
-		{ label: 'Item one', icon: 'create' },
-		{ label: 'Item two', icon: 'search' },
-		{ label: 'Item three', icon: 'home' },
-		{ label: 'Item four', icon: 'create' },
-		{ label: 'Item one', icon: 'create' },
-		{ label: 'Item two', icon: 'search' },
-		{ label: 'Item three', icon: 'home' },
-		{ label: 'Item four', icon: 'create' },
-		{ label: 'Item one', icon: 'create' },
-		{ label: 'Item two', icon: 'search' },
-		{ label: 'Item three', icon: 'home' },
-		{ label: 'Item four', icon: 'create' },
-		{ label: 'Item one', icon: 'create' },
-		{ label: 'Item two', icon: 'search' },
-		{ label: 'Item three', icon: 'home' },
-		{ label: 'Item four', icon: 'create' },
-		{ label: 'Item one', icon: 'create' },
-		{ label: 'Item two', icon: 'search' },
-		{ label: 'Item three', icon: 'home' },
-		{ label: 'Item four', icon: 'create' },
 		{ label: 'Item one', icon: 'create' },
 		{ label: 'Item two', icon: 'search' },
 		{ label: 'Item three', icon: 'home' },
@@ -163,17 +136,10 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 				closeOnScroll={closeOnScroll}
 				theme={theme}
 				multiselect={multiselect}
-				// styleListContainer={{ border: 'solid 1px red'}}
+				styleListContainer={styleListContainer}
 				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
 				items={items}
-				popoverOverrides={{ Body: {
-					style: {
-						border: 'solid 1px green',
-						overflowY: 'auto',
-						maxHeight: '80dvh',
-					}
-				}}}
-
+				popoverOverrides={args.popoverOverrides}
 			/>
 		</div>
 	);

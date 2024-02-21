@@ -234,7 +234,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					onFocus={() => {
 						inputRef.current?.focus();
-						setInputFocused(true);``
+						setInputFocused(true);
 					}}
 					tabIndex={-1}
 					className={'d-inline-flex ' + css({
