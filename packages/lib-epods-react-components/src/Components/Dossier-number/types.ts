@@ -114,6 +114,10 @@ export interface ISharedOwnProps {
 	 * Component sizes
 	 */
 	size?: "mini" | "compact" | "default";
+	/**
+	 * The max height of the list
+	 */
+	maxListHeight?: string;
 }
 
 export type TContextMenuItems = {
