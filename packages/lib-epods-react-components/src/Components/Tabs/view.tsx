@@ -3,7 +3,6 @@ import { Tabs, Tab, Fill } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-// import { Tab } from '../Tab';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
@@ -34,7 +33,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const IconLeft = IconContainerF({ reverse: reverse }, 'left');
 	const [css] = useStyletron();
 
-	// TODO: move to index.tsx, and review the types if they are in the correct interface
 	useEffect(() => {
 		setActiveKey(initTab);
 	}, [initTab]);
@@ -44,9 +42,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		if (props.items) {
 			max = props.items.length - 1;
 		} else {
-			for (const child in props.children as any) {
-				max++;
-			}
+			max = React.Children.count(props.children);
 		}
 		return max;
 	};
@@ -61,7 +57,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						title={item.title}
 						disabled={item.disabled}
 						overrides={customTabOverrides(item, size, props.headerColor)}
-						artwork={item.icon ? item.icon : null}
+						artwork={item.icon ?? null}
 					>
 						{item.content}
 					</Tab>
@@ -69,6 +65,16 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			})
 		);
 	};
+
+	const handleOnChange = ({ activeKey }: { activeKey: React.Key }) => {
+		if (onTabChange) {
+			onTabChange({ activeKey });
+		} else {
+			setActiveKey(activeKey);
+		}
+	};
+
+	const renderArrows = orientation === 'horizontal' && props.arrows;
 
 	return (
 		<div
@@ -79,71 +85,58 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			style={
 				{
 					'--epods--tab-font-size': 'var(--epods--tabs-' + size + '-font-size)',
-				} as any
+				} as CSSProperties
 			}
 			className={`${css(tabWrapperStyles(props))} ${props.className}`}
 			ref={ref}
 		>
-			{orientation === 'vertical'
-				? null
-				: props.arrows && (
-						<IconLeft>
-							<button
-								aria-label={'Scroll left'}
-								tabIndex={0}
-								onMouseEnter={() => setColorIconLeft(colorIconActive)}
-								onMouseLeave={() => setColorIconLeft(colorIconDefault)}
-								className={css(iconContainerButton as StyleObject)}
-								onClick={() => {
-									setActiveKey(-activeKey === 0 ? 0 : (activeKey as number) - 1);
-								}}
-							>
-								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
-							</button>
-						</IconLeft>
-				  )}
+			{renderArrows && (
+				<IconLeft>
+					<button
+						aria-label={'Scroll left'}
+						tabIndex={0}
+						onMouseEnter={() => setColorIconLeft(colorIconActive)}
+						onMouseLeave={() => setColorIconLeft(colorIconDefault)}
+						className={css(iconContainerButton as StyleObject)}
+						onClick={() => {
+							setActiveKey(-activeKey === 0 ? 0 : (activeKey as number) - 1);
+						}}
+					>
+						<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
+					</button>
+				</IconLeft>
+			)}
 			<Tabs
 				activeKey={activeKey}
-				onChange={({ activeKey }: { activeKey: React.Key }) => {
-					if (onTabChange) {
-						onTabChange({ activeKey });
-					} else {
-						setActiveKey(activeKey);
-					}
-				}}
+				onChange={handleOnChange}
 				orientation={orientation}
 				fill={fill as Fill}
 				activateOnFocus={activateOnFocus}
 				{...rest}
 				overrides={
 					overrides
-						? mergeOverrides(customOverrides(props, orientation), overrides as any)
+						? mergeOverrides(customOverrides(props, orientation), overrides)
 						: customOverrides(props, orientation)
 				}
 			>
 				{props.items ? renderAsItems() : props.children}
 			</Tabs>
-			{orientation === 'vertical'
-				? null
-				: props.arrows && (
-						<IconRight>
-							{/* TODO : review - tests failing:  <IconRight reverse={reverse?.toString()}>  */}
-							<button
-								aria-label={'Scroll right'}
-								tabIndex={0}
-								onMouseEnter={() => setColorIconRight(colorIconActive)}
-								onMouseLeave={() => setColorIconRight(colorIconDefault)}
-								style={iconContainerButton as CSSProperties}
-								onClick={() => {
-									setActiveKey(
-										(activeKey as number) === getMax() ? getMax() : (activeKey as number) + 1,
-									);
-								}}
-							>
-								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
-							</button>
-						</IconRight>
-				  )}
+			{renderArrows && (
+				<IconRight>
+					<button
+						aria-label={'Scroll right'}
+						tabIndex={0}
+						onMouseEnter={() => setColorIconRight(colorIconActive)}
+						onMouseLeave={() => setColorIconRight(colorIconDefault)}
+						style={iconContainerButton as CSSProperties}
+						onClick={() => {
+							setActiveKey(activeKey === getMax() - 1 ? getMax() - 1 : (activeKey as number) + 1);
+						}}
+					>
+						<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
+					</button>
+				</IconRight>
+			)}
 		</div>
 	);
 });
