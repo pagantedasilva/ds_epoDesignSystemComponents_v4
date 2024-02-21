@@ -82,7 +82,7 @@ describe('Priority Container with Custom Items', () => {
 		return (
 			<div className='resizable' style={{ width: `${props.width}px` }}>
 				<div style={{ height: '45px', display: 'flex', alignItems: 'center' }}>
-					<PriorityContainer data-testid='epo-priority' minWidth='0' dropdown={({ dropdownItems }) => (
+					<PriorityContainer isOpen data-testid='epo-priority' minWidth='0' dropdown={({ dropdownItems }) => (
 						<ToggleDropdownButton
 							data-testid='toogle-button'
 							children={dropdownItems}

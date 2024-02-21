@@ -26,6 +26,7 @@ export const overrides = (props: IDummyProps, disabled: any) => {
 		positive,
 		overrides,
 		clearable,
+		disableClearTooltip,
 		...rest
 	} = HTMLAttrs.rest;
 	const { warning } = props;
@@ -99,7 +100,7 @@ export const overrides = (props: IDummyProps, disabled: any) => {
 				$adjoined,
 				$isReadOnly,
 				...args
-			}: any) => <CloseIconComponent tooltipContent="Clear" {...args} />,
+			}: any) => <CloseIconComponent tooltipContent="Clear" disableClearTooltip={props.disableClearTooltip} {...args} />,
 		},
 	};
 };

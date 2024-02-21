@@ -66,6 +66,20 @@ export const argTypes = {
 		defaultValue: false,
 		control: { type: 'boolean' },
 	},
+	disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            category: 'Theme and layout',
+            type: {
+                summary: 'Boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
 	disabled: {
 		description: 'Renders the list in a disabled mode',
 		table: {

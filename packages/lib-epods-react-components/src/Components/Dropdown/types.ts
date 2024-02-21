@@ -113,6 +113,10 @@ export interface ISharedOwnProps {
 	 * Type: ({option}) => option.label
 	 */
 	getOptionLabel?: ({ option }: any) => any;
+	/**
+	 * Disable tooltip of clear icon input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

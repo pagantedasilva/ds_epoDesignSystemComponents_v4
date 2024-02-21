@@ -29,6 +29,20 @@ export const argTypes = {
 		table: { category: 'Content' },
 		control: { type: 'boolean' },
 	},
+	disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
 		table: { category: 'Content' },

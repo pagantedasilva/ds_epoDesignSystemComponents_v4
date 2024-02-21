@@ -57,6 +57,7 @@ describe('Item base component', () => {
 	test('is rendered with main title', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-epo="settings-panel-title"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-epo="settings-panel-title"]')?.textContent).toBe(mainTitle);
 	});
 	test('is rendered with breadcrumbs', () => {
 		const { container } = render(<DPComponentDefault />);
@@ -69,6 +70,7 @@ describe('Item base component', () => {
 	test('is rendered with second title', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('[data-epo="settings-panel-secondary-title"]')).toBeInTheDocument();
+		expect(container.querySelector('[data-epo="settings-panel-secondary-title"]')?.textContent).toBe(secondaryTitle);
 	});
 	test('is rendered with content', () => {
 		const { container } = render(<DPComponentDefault />);
