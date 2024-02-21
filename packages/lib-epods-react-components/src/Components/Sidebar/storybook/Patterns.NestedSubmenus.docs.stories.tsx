@@ -1,5 +1,5 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -7,7 +7,7 @@ import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STOR
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
-import { StatefulPopover } from '../../Popover';
+import { Popover, StatefulPopover } from '../../Popover';
 import { useUID } from 'react-uid';
 
 export default {
@@ -29,6 +29,20 @@ export default {
 	},
 };
 
+export type MenuItem = {
+	id: string;
+	status: false;
+};
+
+export const isPopoverOpen = (id: string, popoverStatus: MenuItem[]) => {
+	const item = popoverStatus.find((item: MenuItem) => item.id === id);
+	if (item) {
+		const status = item.status;
+		return status;
+	}
+	return false;
+};
+
 export const NestedSubmenus = () => {
 	const [css] = useStyletron();
 	const boxShadow = '3px 0px 3px -3px gray';
@@ -43,52 +57,121 @@ export const NestedSubmenus = () => {
 		id: string;
 		isCollapsible: boolean;
 		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+		popoverStatus: MenuItem[];
+		setPopoverStatus: React.Dispatch<React.SetStateAction<MenuItem[]>>;
 	} & React.ComponentProps<typeof SidebarItem>;
 
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
+		const { id, isCollapsible = true, subItems, popoverStatus, setPopoverStatus } = props;
 		const menuId = useUID();
 		const [isOpened, setIsOpened] = React.useState(false);
+		const spanRefPPG = useRef(null);
+
+		const setPopoverStatusById = (id: string, status: boolean) => {
+			setPopoverStatus((prevStatus: MenuItem[]) => {
+				return prevStatus.map((item: MenuItem) => {
+					if (item.id === id) {
+						return { ...item, status };
+					}
+					return item;
+				});
+			});
+		};
+
+		// Checks if an html has an ancestor with the given ID, only checks it 5 times
+		const hasParentWithId = (element: HTMLElement, parentId: string) => {
+			let parent = element?.parentNode as HTMLElement;
+			let iterations = 0;
+
+			if (parent) {
+				while (parent !== null && iterations < 5) {
+					if (parent.id === parentId) {
+						return true;
+					}
+					parent = parent.parentNode as HTMLElement;
+					iterations++;
+				}
+			}
+
+			return false;
+		};
+
+		const handleClickOutside = (element: HTMLElement) => {
+			if (hasParentWithId(element, 'submenu-1')) {
+				setPopoverStatusById('submenu-1', true);
+			} else if (hasParentWithId(element, 'submenu-2')) {
+				setPopoverStatusById('submenu-1', false);
+				setPopoverStatusById('submenu-2', true);
+			} else if (hasParentWithId(element, 'submenu-3')) {
+				setPopoverStatusById('submenu-3', true);
+			} else if (hasParentWithId(element, 'submenu-4')) {
+				setPopoverStatusById('submenu-4', true);
+			} else if (hasParentWithId(element, 'submenu-5')) {
+				setPopoverStatusById('submenu-5', true);
+			} else if (hasParentWithId(element, 'submenu-6')) {
+				setPopoverStatusById('submenu-6', true);
+			}
+		};
 
 		return (
-			<StatefulPopover
-				inverted
-				ignoreBoundary
-				autoFocus={true}
-				focusLock={true}
-				content={() =>
-					props.subItems({
-						groupProps: {
-							id: menuId,
-						},
-					})
-				}
-				placement="rightTop"
-				accessibilityType={'none'}
-				triggerType={'click'}
-				onOpen={() => setIsOpened(true)}
-				onClose={() => setIsOpened(false)}
-			>
-				{/* for some reason, we do need a div in here,
+			<div ref={spanRefPPG} id={id}>
+				<Popover
+					inverted
+					ignoreBoundary
+					autoFocus={false}
+					focusLock={true}
+					content={() =>
+						props.subItems({
+							groupProps: {
+								id: menuId,
+							},
+						})
+					}
+					placement="rightTop"
+					accessibilityType={'none'}
+					triggerType={'click'}
+					isOpen={isPopoverOpen(id, popoverStatus)}
+					onClick={() => {
+						setPopoverStatusById(id, true);
+					}}
+					onEsc={() => setPopoverStatusById(id, false)}
+					onClickOutside={e => {
+						setPopoverStatusById(id, false);
+						handleClickOutside(e.target as HTMLElement);
+					}}
+				>
+					{/* for some reason, we do need a div in here,
 					otherwise, baseweb doesn't correctly position
 					the layer */}
 
-				<div>
-					<SidebarItem
-						as="button"
-						{...props}
-						hasSubitems
-						aria-expanded={isOpened}
-						aria-controls={menuId}
-						icon={props.icon}
-						isCollapsible={props.isCollapsible}
-						className="test-classname"
-					>
-						{props.children}
-					</SidebarItem>
-				</div>
-			</StatefulPopover>
+					<div>
+						<SidebarItem
+							as="button"
+							{...props}
+							hasSubitems
+							aria-expanded={isOpened}
+							aria-controls={menuId}
+							icon={props.icon}
+							isCollapsible={props.isCollapsible}
+							className="test-classname"
+						>
+							{props.children}
+						</SidebarItem>
+					</div>
+				</Popover>
+			</div>
 		);
 	}
+
+	const [popoverStatus, setPopoverStatus] = useState<MenuItem[]>([
+		{ id: 'submenu-1', status: false },
+		{ id: 'submenu-2', status: false },
+		{ id: 'submenu-3', status: false },
+		{ id: 'submenu-4', status: false },
+		{ id: 'submenu-5', status: false },
+		{ id: 'submenu-6', status: false },
+	]);
+
 	return (
 		<div className={css(sideBarContainerStyle)}>
 			<div
@@ -103,8 +186,10 @@ export const NestedSubmenus = () => {
 						<SidebarMenuItem
 							icon="account_balance"
 							hasTooltip={true}
-							id="sidebar-item-1-item-trigger"
+							id="submenu-1"
 							isCollapsible={true}
+							popoverStatus={popoverStatus}
+							setPopoverStatus={setPopoverStatus}
 							subItems={({ groupProps }) => (
 								<div className={css({ width: '250px' })}>
 									<SidebarGroup {...groupProps} aria-label={'sub group'}>
@@ -118,12 +203,14 @@ export const NestedSubmenus = () => {
 								</div>
 							)}
 						>
-							Menu
+							Submenu 1
 						</SidebarMenuItem>
 						<SidebarMenuItem
 							icon="account_balance"
-							id="sidebar-item-1-item-trigger"
+							id="submenu-2"
 							isCollapsible={true}
+							popoverStatus={popoverStatus}
+							setPopoverStatus={setPopoverStatus}
 							subItems={({ groupProps }) => (
 								<div className={css({ width: '250px' })}>
 									<SidebarGroup {...groupProps} aria-label={'sub group'}>
@@ -135,8 +222,10 @@ export const NestedSubmenus = () => {
 										</SidebarItem>
 										<SidebarMenuItem
 											icon="account_balance"
-											id="sidebar-item-1-subItem-trigger"
+											id="submenu-3"
 											isCollapsible={false}
+											popoverStatus={popoverStatus}
+											setPopoverStatus={setPopoverStatus}
 											subItems={({ groupProps }) => (
 												<div className={css({ width: '250px' })}>
 													<SidebarGroup {...groupProps} aria-label={'sub group'}>
@@ -156,8 +245,10 @@ export const NestedSubmenus = () => {
 														</SidebarItem>
 														<SidebarMenuItem
 															icon="account_balance"
-															id="sidebar-item-1-subItem-trigger"
+															id="submenu-4"
 															isCollapsible={false}
+															popoverStatus={popoverStatus}
+															setPopoverStatus={setPopoverStatus}
 															subItems={({ groupProps }) => (
 																<div className={css({ width: '250px' })}>
 																	<SidebarGroup
@@ -182,18 +273,20 @@ export const NestedSubmenus = () => {
 																</div>
 															)}
 														>
-															Menu
+															Submenu 4
 														</SidebarMenuItem>
 													</SidebarGroup>
 												</div>
 											)}
 										>
-											Menu
+											Submenu 3
 										</SidebarMenuItem>
 										<SidebarMenuItem
 											icon="account_balance"
-											id="sidebar-item-1-subItem-trigger"
+											id="submenu-5"
 											isCollapsible={false}
+											popoverStatus={popoverStatus}
+											setPopoverStatus={setPopoverStatus}
 											subItems={({ groupProps }) => (
 												<div className={css({ width: '250px' })}>
 													<SidebarGroup {...groupProps} aria-label={'sub group'}>
@@ -215,13 +308,13 @@ export const NestedSubmenus = () => {
 												</div>
 											)}
 										>
-											Menu
+											Submenu 5
 										</SidebarMenuItem>
 									</SidebarGroup>
 								</div>
 							)}
 						>
-							Menu
+							Submenu 2
 						</SidebarMenuItem>
 					</SidebarGroup>
 				</Sidebar>
