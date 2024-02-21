@@ -64,7 +64,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [previousErrorMessage, setPreviousErrorMessage] = useState('');
 
 	const spanRef = useRef<any>(null);
-	const inputRef = useRef<HTMLInputElement>(null);
+	const inputRef = ref || useRef<HTMLInputElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 
@@ -242,7 +242,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						...containerFocusStyle
 					})} ref={containerRef}>
 					<Input
-						ref={ref}
 						size={size}
 						error={isError}
 						style={{ pointerEvents: "all" }}

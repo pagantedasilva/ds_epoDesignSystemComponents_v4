@@ -23,7 +23,6 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
-
 	return <div className="p-m">
 		<DossierNumber {...args} 
 			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
