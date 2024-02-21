@@ -37,7 +37,7 @@ export const AppCard = (props: { project: ProjectData }) => {
 	};
 
 	return (
-		<section className={'h-100 epods-switcher-wrapper '}>
+		<section className={'h-100 epods-switcher-wrapper'}>
 			<a
 				onKeyDown={onKeyDown}
 				key={id}
@@ -62,7 +62,7 @@ export const AppCard = (props: { project: ProjectData }) => {
 	);
 };
 
-const SetupIcon = (project: ProjectData) => {
+const SetupIcon = (project: ProjectData): ReactNode => {
 	const { label, icon, iconSource } = project;
 	let IconNode: ReactNode;
 	switch (iconSource) {

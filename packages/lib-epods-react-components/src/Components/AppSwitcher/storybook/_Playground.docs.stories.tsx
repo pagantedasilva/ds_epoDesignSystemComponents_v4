@@ -6,17 +6,16 @@ import { AppSwitcher } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Button } from '../../Button';
 import { Drawer } from '../../Drawer';
-import { Dropdown } from '../../Dropdown';
 import { userData } from '../../Header-next/storybook/mockData';
 import { UserData } from '../../Header-next/types';
+import { Popover } from '../../Popover';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import { Popover } from '../../Popover';
 
 export default {
 	title: 'EPO/AppSwitcher',
 	component: AppSwitcher,
-	// argTypes: argTypes,
+	argTypes: argTypes,
 	args: {
 		story: 'prod',
 	},
@@ -30,7 +29,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = () => {
+export const PlaygroundLite = args => {
 	const options = [
 		{ label: 'Pedro Agante Da Silva', id: '1' },
 		{ label: 'Manuel Calvo Catalan', id: '2' },
@@ -95,10 +94,10 @@ export const PlaygroundLite = () => {
 					onEsc={() => setIsOpenPPG(false)}
 					inverted
 					content={
-						<div style={{}}>
+						<div>
 							<AppSwitcher
 								userData={loggedInUser}
-								isDraggable={true}
+								isDraggable={args.isDraggable}
 								onStateChange={newUserData => onUserStateChange(newUserData)}
 								dragOverlayZIndex={1142}
 							></AppSwitcher>
@@ -114,7 +113,7 @@ export const PlaygroundLite = () => {
 				<div>
 					<AppSwitcher
 						userData={loggedInUser}
-						isDraggable={true}
+						isDraggable={args.isDraggable}
 						onStateChange={newUserData => onUserStateChange(newUserData)}
 					></AppSwitcher>
 				</div>
@@ -136,7 +135,7 @@ export const PlaygroundLite = () => {
 			>
 				<AppSwitcher
 					userData={loggedInUser}
-					isDraggable={true}
+					isDraggable={args.isDraggable}
 					onStateChange={newUserData => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}
 				></AppSwitcher>
