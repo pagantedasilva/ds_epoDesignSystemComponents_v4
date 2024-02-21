@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-react';
+import { TabsOverrides } from 'baseui/tabs-motion';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import {
 	tabHighlightStyles,
@@ -8,10 +8,9 @@ import {
 	tabsSizes,
 	tabListStyles,
 } from './styles';
-import meta from '../../meta-data.json';
 import { TItem, TSize } from './types';
 
-export const overrides = (props: any, orientation: any) => {
+export const overrides = (props, orientation): TabsOverrides => {
 	const {
 		headerColor,
 		initTab,
@@ -26,20 +25,19 @@ export const overrides = (props: any, orientation: any) => {
 		fitTabs,
 		size,
 		arrows,
+		onTabChange,
 		...rest
 	} = props;
 	return {
 		Root: {
 			style: () => {
 				return {
-					...tabRootStyles(!!reverse, orientation, size),
-				} as StyleObject;
+					...tabRootStyles(!!reverse, orientation),
+				};
 			},
 			props: {
 				...rest,
 				...getBaseCustomProps(props),
-				/* 'data-epo': `epo-tabs-${meta.version}`,
-				part: `epo-tabs-${meta.version}`, */
 			},
 		},
 		TabBorder: {
@@ -49,7 +47,7 @@ export const overrides = (props: any, orientation: any) => {
 			style: () => {
 				return {
 					...tabHighlightStyles(props),
-				} as StyleObject;
+				};
 			},
 		},
 		TabList: {
@@ -62,7 +60,7 @@ export const overrides = (props: any, orientation: any) => {
 	};
 };
 
-export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) => {
+export const customTabOverrides = (item: TItem, size: TSize, headerColor) => {
 	const TabPanelComponentOverride = item.content ? {} : { component: () => null };
 	const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
 
@@ -74,11 +72,11 @@ export const customTabOverrides = (item: TItem, size: TSize, headerColor: any) =
 			style: { marginRight: '2px' },
 		},
 		Tab: {
-			style: ({ $isActive, ...lalala }: any) => {
+			style: ({ $isActive }) => {
 				return {
 					...selectedSize,
 					flexShrink: '0',
-					backgroundColor:
+					background:
 						$isActive && headerColor
 							? 'var(--epods--color-bg) !important'
 							: 'var(--epods--color-bg-transparent)',
