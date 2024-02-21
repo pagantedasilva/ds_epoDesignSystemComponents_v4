@@ -46,6 +46,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		enableContextMenu = false,
 		contextMenuItems,
 		errorMessage,
+		maxListHeight,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -65,6 +66,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
 
 	if (!!errorMessage && previousErrorMessage !== errorMessage) {
 		setPreviousErrorMessage(errorMessage);
@@ -90,23 +92,36 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
-	return <FormControl 
+	return <FormControl
+			className={css({ margin: '0px'})}
 			isCaptionOverlay 
 			caption={isError ? errorMessage : ''} 
 			error={isError} 
+			overrides={{
+				ControlContainer: {
+					style: () => {
+						return {
+							marginBottom: '0px',
+						};
+					},
+				},
+			}}
 			{...{
 				'data-epo': `epo-dossier-number-${meta.version}`,
 				part: `epo-dossier-number-${meta.version}`,
 			}}>
 		<div
-			ref={ref}
 			data-testid="epo-dossier-number"
 			className='d-inline-flex'
 		>
 			<Popover
 				autoFocus={false}
 				focusLock={false}
-				className={css({ ...popoverStylesBySize(size) })}
+				className={css({ 
+					...popoverStylesBySize(size),
+					maxHeight: maxListHeight || '400px',
+					overflowY: 'auto',
+				})}
 				showArrow={false}
 				placement={listPlacement}
 				mountNode={popoverMountNode || spanRef.current}
@@ -134,7 +149,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => { 
+					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => { 
 						const target = event.target as HTMLLIElement;
 						if (target && target.matches('li')) {
 							setInputValue(target.innerText);
@@ -145,7 +160,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								setIsContextMenuButtonDisabled(false);
 							}
 						}
-						}}>
+						}}
+						>
 						{headerList && <li
 							key='recent-dossier-key'
 							tabIndex={-1}
@@ -202,6 +218,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							if (newIndex >= 0 && newIndex < filteredDossiers.length) {
 								setHighlightedIndex(newIndex);
 								setInputValue(filteredDossiers[newIndex]);
+
+								/**
+								 * Scroll when the list is long
+								 */
+								const selected = listRef.current?.querySelectorAll('li[data-index]')[newIndex];
+								if (selected) {
+									selected?.scrollIntoView({
+										behavior: "smooth",
+										block: "start"
+									  });
+								}
 							}
 						}
 					}}
@@ -215,6 +242,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						...containerFocusStyle
 					})} ref={containerRef}>
 					<Input
+						ref={ref}
 						size={size}
 						error={isError}
 						style={{ pointerEvents: "all" }}
