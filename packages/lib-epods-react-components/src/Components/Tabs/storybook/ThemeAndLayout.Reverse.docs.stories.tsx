@@ -65,31 +65,6 @@ export default {
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Navigation = () => {
-	return (
-		<div
-			style={{ width: '400px', height: '80%', minHeight: '300px' }}
-			className="m-s border border-light rouded">
-			<Tabs headerColor fill={'fixed'}>
-				<Tab title="First" artworsk="warning" >
-					<Label>First: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Second" >
-					<Label>Second: </Label>
-					<PlaceholderComponent />
-				</Tab>
-				<Tab title="Third" >
-					<Label>Third: </Label>
-					<PlaceholderComponent />
-				</Tab>
-			</Tabs>
-		</div>
-	);
-};`,
-			},
 		},
 	},
 };
