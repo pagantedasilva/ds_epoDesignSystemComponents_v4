@@ -21,10 +21,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			overrides={
 				overrides
 					? mergeOverrides(
-						customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+						customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
 						overrides as any,
 					)
-					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
+					: customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
 			}
 			endEnhancer={
 				props.iconAfter ? (
