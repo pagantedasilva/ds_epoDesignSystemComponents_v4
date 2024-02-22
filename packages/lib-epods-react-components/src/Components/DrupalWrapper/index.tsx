@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { useStyletron } from '../../Themes';
-import { Breadcrumbs } from '../Breadcrumbs';
 import { Button } from '../Button';
 import { ButtonGroup } from '../Button-group';
 import { MIcon } from '../Icon';
@@ -31,6 +30,7 @@ const DrupalHeader = () => {
 			<img
 				src="https://designsystem.internal.epo.org/themes/custom/epo_intranet/logo.svg"
 				className={'ml-s2 ' + css({ height: '56px' })}
+				alt="logo"
 			/>
 			<h1 className="h4 d-inline-block mr-l text-semibold ml-m2 my-0">DESIGN SYSTEM</h1>
 			<ButtonGroup className="d-inline-block" theme="toggle" selected={selected} onClick={onClickHandle}>
@@ -161,7 +161,11 @@ export const DrupalWrapper = React.forwardRef(
 		const [css] = useStyletron();
 
 		return (
-			<div id="drupal-wrapper" className="bg text-primary d-flex flex-column overflow-hidden vh-100">
+			<div
+				id="drupal-wrapper"
+				data-testid="epo-drupal-wrapper"
+				className="bg text-primary d-flex flex-column overflow-hidden vh-100"
+			>
 				<DrupalHeader />
 				<div className="d-flex flex-grow-1 overflow-hidden">
 					<DrupalAside active={props.active} />

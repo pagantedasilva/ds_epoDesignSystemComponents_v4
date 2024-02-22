@@ -46,6 +46,10 @@ export interface ISharedOwnProps {
 	 * Notification box shadow
 	 */
 	shadow?: boolean;
+	/**
+	 * Disable tooltip of clear input
+	 */
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

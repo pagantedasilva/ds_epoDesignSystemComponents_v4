@@ -17,11 +17,11 @@ import {
 	sortableKeyboardCoordinates,
 	horizontalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { restrictToHorizontalAxis, restrictToParentElement } from '@dnd-kit/modifiers';
+import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
 import { List } from '../../../../List';
-import { ArrowDirection, FocusManager } from '../../../../../Lib/FocusManager';
+import ReactFocusLock from 'react-focus-lock';
 
 const testId = 'session-tabs';
 
@@ -109,6 +109,8 @@ const _TabMenu = props => {
 		truncateText,
 		showOptions,
 		makeTabVisible,
+		className,
+		controlsOnDisabledTabs,
 	} = props;
 
 	const screenReaderInstructions: ScreenReaderInstructions = {
@@ -216,11 +218,14 @@ const _TabMenu = props => {
 									showOptions={showOptions}
 									makeTabVisible={makeTabVisible}
 									onContextMenu={handleContextMenu}
+									className={className}
+									controlsOnDisabledTabs={controlsOnDisabledTabs}
 								/>
 							);
 						})}
-						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'}>
-							<FocusManager direction={ArrowDirection.UpDown}>
+
+						<ContextMenu {...menuProps} closeOnClick textDisplayMode={'wrapped'} className={'p-0'}>
+							<ReactFocusLock persistentFocus autoFocus returnFocus>
 								<ContextMenuItem>
 									{currentContextMenuItem && (
 										<List
@@ -253,7 +258,7 @@ const _TabMenu = props => {
 										/>
 									)}
 								</ContextMenuItem>
-							</FocusManager>
+							</ReactFocusLock>
 						</ContextMenu>
 					</ul>
 				</div>
@@ -284,6 +289,8 @@ const TabMenuRenderer = ({
 	tabIndex,
 	makeTabVisible,
 	onContextMenu,
+	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css] = useStyletron();
 	const [tabName, setTabName] = useState(item.name);
@@ -305,18 +312,22 @@ const TabMenuRenderer = ({
 	const tabRef = useRef<HTMLDivElement>(null);
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>) => {
-		const prevTarget = ((e as React.FocusEvent<HTMLInputElement>).relatedTarget as HTMLElement)?.parentNode
-			?.parentNode?.previousSibling;
-
-		if (prevTarget !== inputRef.current) {
-			if (tabName === '') {
-				setTabName(item.name);
-			} else {
-				setCurrentEditingTab(undefined);
-				item.editName(tabName);
-			}
-			setCurrentEditingTab(undefined);
+		const element = (e as React.FocusEvent<HTMLInputElement>).relatedTarget;
+		if (
+			element &&
+			element instanceof HTMLElement &&
+			element.hasAttribute('aria-label') &&
+			element.getAttribute('aria-label') === 'Clear'
+		) {
+			return;
 		}
+		if (tabName === '') {
+			setTabName(item.name);
+		} else {
+			setCurrentEditingTab(undefined);
+			item.editName(tabName);
+		}
+		setCurrentEditingTab(undefined);
 	};
 
 	const handleNameChange = (e: any) => {
@@ -369,8 +380,8 @@ const TabMenuRenderer = ({
 				style={style}
 				{...attributes}
 				{...listeners}
-				data-testid={`${testId}-list-item`}
-				tabIndex={0}
+				data-testid={`${testId}-list-item-${tabIndex}`}
+				tabIndex={!controlsOnDisabledTabs && isDisabled ? -1 : 0}
 				// TODO: Fix "aria-labelledby" and "aria-controls" accesibility issues
 				// aria-controls={`tabpanel-${item.id}`}
 				// aria-labelledby={`tab-${item.id}`}
@@ -400,15 +411,17 @@ const TabMenuRenderer = ({
 					isDragging={isDragging}
 					isTabEditing={currentEditingTab === item.id}
 					setTabEditing={() => setCurrentEditingTab(item.id)}
-					dropdownOptions={[
-						...(item.prependPopoverOptions
-							? [...item.prependPopoverOptions, { separator: true, disabled: true }]
-							: []),
-						...dropdownOptions,
-						...(item.appendPopoverOptions
-							? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
-							: []),
-					]}
+					dropdownOptions={
+						showOptions && [
+							...(item.prependPopoverOptions
+								? [...item.prependPopoverOptions, { separator: true, disabled: true }]
+								: []),
+							...dropdownOptions,
+							...(item.appendPopoverOptions
+								? [{ separator: true, disabled: true }, ...item.appendPopoverOptions]
+								: []),
+						]
+					}
 					onDropdownAction={onDropdownAction}
 					handleClick={handleClick}
 					handleInput={handleInput}
@@ -422,6 +435,8 @@ const TabMenuRenderer = ({
 					size={size}
 					showOptions={showOptions}
 					callToClose={callToClose}
+					className={className}
+					controlsOnDisabledTabs={controlsOnDisabledTabs}
 				/>
 			</li>
 		</>

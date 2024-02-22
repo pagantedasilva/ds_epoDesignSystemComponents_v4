@@ -1,6 +1,6 @@
 import { DraggableSyntheticListeners } from '@dnd-kit/core';
 import { Transform } from '@dnd-kit/utilities';
-import React from 'react';
+import React, { KeyboardEvent } from 'react';
 import { useStyletron } from 'styletron-react';
 import { itemDragging, itemStyle, wrapper } from './styles';
 
@@ -21,6 +21,7 @@ export interface Props {
 	transition?: string | null;
 	wrapperStyle?: React.CSSProperties;
 	value: React.ReactNode;
+	className?: string;
 	onRemove?(): void;
 	renderItem?(args: {
 		dragOverlay: boolean;
@@ -59,6 +60,7 @@ export const Item = React.memo(
 				transform,
 				value,
 				wrapperStyle,
+				className,
 				...props
 			},
 			ref,
@@ -86,6 +88,8 @@ export const Item = React.memo(
 						{
 							...wrapperStyle,
 							transition: [transition, wrapperStyle?.transition].filter(Boolean).join(', '),
+							maxHeight: 'var(--epods--app-switcher-height)',
+							maxWidth: 'var(--epods--app-switcher-width)',
 							'--translate-x': transform ? `${Math.round(transform.x)}px` : undefined,
 							'--translate-y': transform ? `${Math.round(transform.y)}px` : undefined,
 							'--scale-x': transform?.scaleX ? `${transform.scaleX}` : undefined,
@@ -96,21 +100,35 @@ export const Item = React.memo(
 					}
 					ref={ref}
 				>
-					<div
-						className={
-							css({
-								...itemStyle(dragOverlay || false),
-								...itemDragging(dragging || false),
-							}) + ' epods-switch-item'
-						}
-						style={style}
-						data-cypress="draggable-item"
-						{...(!handle ? listeners : undefined)}
-						{...props}
-						tabIndex={!handle ? 0 : undefined}
-					>
-						{value}
-					</div>
+					{dragging ? (
+						<div
+							className={
+								css({
+									...itemStyle(dragOverlay || false),
+									...itemDragging(dragging || false),
+								}) + ' epods-switch-item'
+							}
+							style={style}
+							{...(!handle ? listeners : undefined)}
+							{...props}
+						></div>
+					) : (
+						<div
+							className={
+								css({
+									...itemStyle(dragOverlay || false),
+									...itemDragging(dragging || false),
+								}) +
+								' epods-switch-item ' +
+								className
+							}
+							style={style}
+							{...(!handle ? listeners : undefined)}
+							{...props}
+						>
+							{value}
+						</div>
+					)}
 				</li>
 			);
 		},
