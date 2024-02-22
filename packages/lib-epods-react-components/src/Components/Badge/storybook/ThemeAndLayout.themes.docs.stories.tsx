@@ -6,9 +6,6 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Information/Badge/ThemeAndLayout/Themes',
 	component: Badge,
-	args: {
-		story: 'dev', // STORYBOOK :: SEARCH AND REPLACE
-	},
 	parameters: {
 		docs: {
 			page: () => (
@@ -17,24 +14,6 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	return (
-		<>
-			<Badge className="mr-l" theme="red">
-				5
-			</Badge>
-			<Badge className="mr-l" theme="green">
-				20
-			</Badge>
-			<Badge className="mr-l" theme="grey">
-				400
-			</Badge>
-		</>
-	);
-};`,
-			},
 		},
 	},
 };

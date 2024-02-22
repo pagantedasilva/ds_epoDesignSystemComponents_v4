@@ -28,7 +28,7 @@ export const PlaygroundLite = ({
 		</>
 	),
 	theme,
-	size,
+	size = 'default',
 	...args
 }: BadgeProps) => {
 	return (

@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { colourPalette } from '../../Utilities/types/SharedProps';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 
-export interface IBadgeColors {
+export declare const TBadgeColors: {
 	green: 'green';
 	grey: 'grey';
 	red: 'red';
@@ -14,27 +14,46 @@ export interface IBadgeColors {
 	lightneutral: 'lightneutral';
 	lightamber: 'lightamber';
 	outline: 'outline';
-}
+};
 
-export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
+declare const Size: {
+	mini: 'mini';
+	compact: 'compact';
+	default: 'default';
+	large: 'large';
+};
 
-export type BadgeColors =
-	| 'default'
-	| 'green'
-	| 'red'
-	| 'grey'
-	| 'lightindigo'
-	| 'lightpurple'
-	| 'lightblue'
-	| 'lightneutral'
-	| 'lightamber'
-	| 'outline'
-	| 'blue';
+export type TSize = keyof typeof Size | string;
+
+declare const TBoderStyle: {
+	solid: 'solid';
+	dashed: 'dashed';
+	dotted: 'dotted';
+};
+
+declare const TBorderRadius: {
+	square: 'square';
+	'rounded-sm': 'rounded-sm';
+	rounded: 'rounded';
+	'rounded-lg': 'rounded-lg';
+};
+
+declare const TFontSize: {
+	compact: 'compact';
+	default: 'default';
+};
+
+declare const TFontWeight: {
+	regular: 'regular';
+	semibold: 'semibold';
+	bold: 'bold';
+};
+
 export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: keyof IBadgeColors;
+	theme?: keyof typeof TBadgeColors;
 	/**
 	 * Defines the variant of the component
 	 */
@@ -57,14 +76,14 @@ export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	 * will be shown
 	 */
 	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	borderStyle?: 'solid' | 'dashed' | 'dotted';
+	borderStyle?: keyof typeof TBoderStyle;
 	borderColor?: colourPalette | string;
 	borderWidth?: string;
-	borderRadius?: 'square' | 'rounded-sm' | 'rounded' | 'rounded-lg';
+	borderRadius?: keyof typeof TBorderRadius;
 	backgroundColor?: colourPalette | string;
 	textColor?: colourPalette | string;
-	fontSize?: 'compact' | 'default';
-	fontWeight?: 'regular' | 'semibold' | 'bold';
+	fontSize?: keyof typeof TFontSize;
+	fontWeight?: keyof typeof TFontWeight;
 	disabledBackgroundColor?: colourPalette | string;
 	disabledBorderColor?: colourPalette | string;
 	disabledTextColor?: colourPalette | string;
