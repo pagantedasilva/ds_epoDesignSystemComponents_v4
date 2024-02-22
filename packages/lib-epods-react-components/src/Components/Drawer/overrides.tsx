@@ -21,6 +21,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 						{' '}
 						{/* drawerUtilitiesStyles(props) */}
 						<CloseIconComponent
+							disableClearTooltip={props.disableClearTooltip}
 							onClick={onClick}
 							style={{
 								position: 'absolute',

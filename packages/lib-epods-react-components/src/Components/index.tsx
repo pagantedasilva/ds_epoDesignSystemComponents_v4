@@ -79,6 +79,7 @@ export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
 export { Paginator } from './Paginator';
 export { SplitButton } from './Split-button';
+export { DossierNumber } from './Dossier-number';
 
 /**
  * CKEDITOR PLUGINS

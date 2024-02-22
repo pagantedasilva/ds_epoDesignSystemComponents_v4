@@ -15,6 +15,20 @@ export const argTypes = {
         defaultValue: true
 
     },
+    disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            table: { category: 'Theming and layout' },
+            type: {
+                summary: 'Boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
     autoHideDuration: {
         description: 'The number of milliseconds to wait before automatically dismissing a feedback message. This behaviour is disabled when the value is set to 0.',
         table: { category: 'Theming and layout' },

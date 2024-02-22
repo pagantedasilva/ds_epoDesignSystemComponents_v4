@@ -66,6 +66,22 @@ describe('ApplicationNumber component', () => {
 		expect(screen.getByText('FR')).toBeInTheDocument();
 	});
 
+	xtest('is rendered with invalid phase', () => {
+		const ApplicationNumberInvalidPhase = wrappedWithTheme(
+			<ApplicationNumber
+				data-epo="epo-application-number"
+				number="FA 1234 567 89"
+				language="FR"
+				procedureType="PCT"
+				// phase="invalid"
+			/>,
+		);
+		render(<ApplicationNumberInvalidPhase />);
+		expect(screen.queryByText('A')).not.toBeInTheDocument();
+		expect(screen.getByText('FA 1234 567 89')).toBeInTheDocument();
+		expect(screen.getByText('FR')).toBeInTheDocument();
+	});
+
 	test('determines if a phase is valid', () => {
 		expect(isPhaseValid('search')).toBe(true);
 		expect(isPhaseValid('something else')).toBe(false);

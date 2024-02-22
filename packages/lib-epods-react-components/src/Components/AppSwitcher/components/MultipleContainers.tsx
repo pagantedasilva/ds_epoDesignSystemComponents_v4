@@ -65,11 +65,13 @@ function DroppableContainer({
 
 	return (
 		<Container
+			key={id}
 			ref={disabled ? undefined : setNodeRef}
 			style={{
 				...style,
 				transition,
 				transform: CSS.Translate.toString(transform),
+				overflow: 'visible',
 				opacity: isDragging ? 0.5 : undefined,
 			}}
 			hover={isOverContainer}
@@ -113,6 +115,7 @@ export function MultipleContainers({
 	scrollable,
 	children,
 	onStateChange,
+	dragOverlayZIndex,
 }: MultipleContainerProps) {
 	const [items, setItems] = useState<any>(initialItems);
 	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
@@ -371,8 +374,8 @@ export function MultipleContainers({
 									{items[containerId].map((value, index) => {
 										return (
 											<SortableItem
-												disabled={isSortingContainer}
 												key={value.key}
+												disabled={isSortingContainer}
 												id={value}
 												index={index}
 												handle={handle}
@@ -392,21 +395,22 @@ export function MultipleContainers({
 									})}
 								</SortableContext>
 							) : (
-								<div className="d-flex pl-m2" style={{ width: '350px' }}>
+								<li className="d-flex pl-m2" style={{ width: '350px' }}>
 									<MIcon icon="info" color="information" size="medium"></MIcon>
-									<p className="m-0 pl-s">
-										{containerId === 'allProjects'
-											? 'All apps and services were moved above'
-											: 'Add your most used apps and services here'}
-									</p>
-								</div>
+									<p className="m-0 pl-s">No apps provided</p>
+								</li>
 							)}
 						</DroppableContainer>
 					))}
 				</SortableContext>
 			</div>
 			{createPortal(
-				<DragOverlay adjustScale={adjustScale} dropAnimation={dropAnimation}>
+				<DragOverlay
+					adjustScale={adjustScale}
+					dropAnimation={dropAnimation}
+					wrapperElement="ul"
+					zIndex={dragOverlayZIndex}
+				>
 					{activeId ? renderSortableItemDragOverlay(activeId) : null}
 				</DragOverlay>,
 				document.body,
@@ -419,6 +423,7 @@ export function MultipleContainers({
 		const value = children ? children.filter((proj: any) => proj?.key == id) : id;
 		return (
 			<Item
+				className="epods-switch-drag-overlay"
 				value={value}
 				handle={handle}
 				style={getItemStyles({
@@ -465,7 +470,7 @@ function SortableItem({
 	});
 	const mounted = useMountStatus();
 	const mountedWhileDragging = isDragging && !mounted;
-	return id && ((id as number) > 0 || id !== '') ? (
+	return id && (+id > 0 || id !== '') ? (
 		<Item
 			key={id}
 			ref={disabled ? undefined : setNodeRef}

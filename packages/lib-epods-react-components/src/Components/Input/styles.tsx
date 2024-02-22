@@ -95,7 +95,9 @@ export const InputEpoCustoms = (
 	$warning: boolean,
 	props: IDummyProps,
 ) => {
-	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+	const { disableFocusRing = false } = props;
+
+	const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
