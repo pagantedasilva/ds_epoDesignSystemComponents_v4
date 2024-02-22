@@ -4,18 +4,18 @@ import { Spinner, SpinnerProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Information/Spinner',
 	component: Spinner,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 

@@ -1,8 +1,19 @@
+import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type themeOptions = {
-	[key: string]: string;
-};
+export declare const TSize : {
+	'small': 'small',
+	'medium':'medium',
+	'large': 'large'
+}
+
+export declare const TTheme : {
+	'default': 'default',
+	'warning': 'warning',
+	'success': 'success',
+	'error': 'error',
+	'inherit':'inherit'
+}
 
 /**
  * ---------------------------------
@@ -13,11 +24,11 @@ export interface ISharedOwnProps {
 	/**
 	 * Size attribute.
 	 */
-	size?: 'small' | 'medium' | 'large';
+	size?: keyof typeof TSize;
 	/**
 	 * Theme attribute.
 	 */
-	theme?: 'default' | 'warning' | 'success' | 'error' | 'inherit';
+	theme?: keyof typeof TTheme;
 	customSize?: string;
 	customWidth?: string;
 	customTrackColor?: string;
@@ -66,6 +77,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}
