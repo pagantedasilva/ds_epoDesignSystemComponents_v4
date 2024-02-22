@@ -1,12 +1,11 @@
 import React from 'react';
-import { render, cleanup, getByTestId, getAllByText } from '@testing-library/react';
+import { render, cleanup, getByTestId } from '@testing-library/react';
 
 import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { BadgeColors } from '../types';
 
 describe('Badge Component Tests', () => {
 	const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
@@ -22,7 +21,7 @@ describe('Badge Component Tests', () => {
 
 	test('has snapshot render successfully', () => {
 		const badge = render(
-			<Badge theme="red" size = 'default' tooltipPlacement = 'auto'>
+			<Badge theme="red" size="default" tooltipPlacement="auto">
 				<div>This is a div to test snapshots of the Badge component.</div>
 			</Badge>,
 		);
@@ -83,10 +82,9 @@ describe('Badge Component Tests', () => {
 		);
 		expect(badge.container).toMatchSnapshot();
 	});
-	~
 	test('render with custom classname', () => {
 		const badge = render(
-			<Badge size = 'default' tooltipPlacement = 'auto' className='foo'>
+			<Badge size="default" tooltipPlacement="auto" className="foo">
 				<div>This is a div to test snapshots of the Badge component.</div>
 			</Badge>,
 		);
