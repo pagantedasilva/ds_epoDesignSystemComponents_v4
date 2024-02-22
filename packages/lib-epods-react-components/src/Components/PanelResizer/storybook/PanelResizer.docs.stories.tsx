@@ -85,7 +85,7 @@ export default {
 			},
 			{
 				id: '1',
-				name: 'Drawer 2 long name',
+				name: 'S',
 			},
 			{
 				id: '2',
@@ -97,7 +97,7 @@ export default {
 			},
 			{
 				id: '4',
-				name: 'Drawer 5 very very very  long name',
+				name: 'Dr',
 			},
 			{
 				id: '5',
@@ -113,7 +113,7 @@ export default {
 			},
 			{
 				id: '8',
-				name: 'Drawer 9',
+				name: 's',
 			},
 			{
 				id: '9',
@@ -129,11 +129,11 @@ export default {
 			},
 			{
 				id: '12',
-				name: 'Drawer 13 very very very  long name',
+				name: 'Apr',
 			},
 			{
 				id: '13',
-				name: 'Drawer 14 very very very very  long name',
+				name: 'T',
 			},
 			{
 				id: '14',
@@ -141,6 +141,14 @@ export default {
 			},
 			{
 				id: '15',
+				name: 'I',
+			},
+			{
+				id: '16',
+				name: 'Drawer 16 very very very very very very long name',
+			},
+			{
+				id: '17',
 				name: 'Drawer 16 very very very very very very long name',
 			},
 		],

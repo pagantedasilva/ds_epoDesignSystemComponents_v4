@@ -12,20 +12,58 @@ const DrawerItem = props => {
 				backgroundColor: 'white',
 				border: '2px solid rgb(176, 190, 197)',
 				padding: '8px',
-				textOverflow: 'ellipsis',
-				whiteSpace: 'nowrap',
-				overflow: 'hidden',
-				wordBreak: 'keep-all',
-				height: '28px',
+				gap: '8px',
+				display: 'flex',
+				flexDirection: 'row',
+				maxHeight: '42px',
+				alignItems: 'start',
 			})}`}
 		>
-			{title}
+			<div
+				className={`${props.className || ''} ${css({
+					backgroundColor: 'grey',
+					height: '24px',
+					width: '24px',
+				})}`}
+			/>
+
+			<div
+				className={`${props.className || ''} ${css({
+					backgroundColor: 'orange',
+					height: '24px',
+					width: '24px',
+				})}`}
+			/>
+
+			<div
+				className={`${props.className || ''} ${css({
+					backgroundColor: 'teal',
+					textOverflow: 'ellipsis',
+					whiteSpace: 'nowrap',
+					overflow: 'hidden',
+					wordBreak: 'keep-all',
+					maxWidth: '52px',
+					height: '24px',
+					display: 'flex',
+					justifyContent: 'center',
+				})}`}
+			>
+				{title}
+			</div>
+
+			<div
+				className={`${props.className || ''} ${css({
+					backgroundColor: 'grey',
+					height: '24px',
+					width: '24px',
+				})}`}
+			/>
 		</div>
 	);
 };
 
-const COLLAPSED_PANEL_HEIGHT = 100;
-const EXPANDED_PANEL_HEIGHT = 400;
+const COLLAPSED_PANEL_HEIGHT = 50;
+const EXPANDED_PANEL_HEIGHT = 500;
 
 const PanelResizer = props => {
 	const { items } = props;
@@ -34,60 +72,60 @@ const PanelResizer = props => {
 
 	const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
 
-	useEffect(() => {
-		const handleResize = async () => {
-			const container = containerRef.current;
-			if (container) {
-				let isOverflow = container.scrollHeight > container.clientHeight;
+	// useEffect(() => {
+	// 	const handleResize = async () => {
+	// 		const container = containerRef.current;
+	// 		if (container) {
+	// 			let isOverflow = container.scrollHeight > container.clientHeight;
 
-				while (isOverflow) {
-					// First, iterate through each element and find the width of the maximum width item
-					const items = container.getElementsByClassName('drawer-item');
-					let currentMaxWidth = 0;
+	// 			while (isOverflow) {
+	// 				// First, iterate through each element and find the width of the maximum width item
+	// 				const items = container.getElementsByClassName('drawer-item');
+	// 				let currentMaxWidth = 0;
 
-					for (let i = 0; i < items.length; i++) {
-						const item = items[i] as HTMLElement; // Cast to HTMLElement
-						const itemWidth = item.clientWidth;
+	// 				for (let i = 0; i < items.length; i++) {
+	// 					const item = items[i] as HTMLElement; // Cast to HTMLElement
+	// 					const itemWidth = item.clientWidth;
 
-						if (itemWidth > currentMaxWidth) {
-							currentMaxWidth = itemWidth;
-						}
-					}
+	// 					if (itemWidth > currentMaxWidth) {
+	// 						currentMaxWidth = itemWidth;
+	// 					}
+	// 				}
 
-					console.log('Current max width:', currentMaxWidth);
+	// 				console.log('Current max width:', currentMaxWidth);
 
-					// Set the value of that item and only that item -64px WIDTH_DECREMENT
-					if (currentMaxWidth > 64) {
-						setMaxItemWidth(currentMaxWidth - 64);
-					}
+	// 				// Set the value of that item and only that item -64px WIDTH_DECREMENT
+	// 				if (currentMaxWidth > 64) {
+	// 					setMaxItemWidth(currentMaxWidth - 64);
+	// 				}
 
-					// Update the width of the biggest item
-					const biggestItem = Array.from(items).find(
-						item => (item as HTMLElement).clientWidth === currentMaxWidth,
-					);
-					if (biggestItem) {
-						(biggestItem as HTMLElement).style.width = `${maxItemWidth}px`;
-					}
+	// 				// Update the width of the biggest item
+	// 				const biggestItem = Array.from(items).find(
+	// 					item => (item as HTMLElement).clientWidth === currentMaxWidth,
+	// 				);
+	// 				if (biggestItem) {
+	// 					(biggestItem as HTMLElement).style.width = `${maxItemWidth}px`;
+	// 				}
 
-					const TIMEOUT = 2;
-					console.log(`Waiting for ${TIMEOUT} seconds...`);
-					await new Promise(resolve => setTimeout(resolve, TIMEOUT));
+	// 				const TIMEOUT = 2;
+	// 				console.log(`Waiting for ${TIMEOUT} seconds...`);
+	// 				await new Promise(resolve => setTimeout(resolve, TIMEOUT));
 
-					// Check overflow again after reducing width
-					isOverflow = container.scrollHeight > container.clientHeight;
-				}
-			}
-		};
+	// 				// Check overflow again after reducing width
+	// 				isOverflow = container.scrollHeight > container.clientHeight;
+	// 			}
+	// 		}
+	// 	};
 
-		window.addEventListener('resize', handleResize);
+	// 	window.addEventListener('resize', handleResize);
 
-		return () => {
-			window.removeEventListener('resize', handleResize);
-		};
-	}, [maxItemWidth]);
+	// 	return () => {
+	// 		window.removeEventListener('resize', handleResize);
+	// 	};
+	// }, [maxItemWidth]);
 
 	const [isResizing, setIsResizing] = useState(false);
-	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
+	const [draggedPanelHeight, setDraggedPanelHeight] = useState(EXPANDED_PANEL_HEIGHT);
 
 	useEffect(() => {
 		/**
