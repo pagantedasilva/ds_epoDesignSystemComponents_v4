@@ -65,6 +65,10 @@ export const Example = () => {
 		return value.data.tag;
 	};
 
+	const ligatureBodyTemplate = value => {
+		return value.data.ligature;
+	};
+
 	const descriptionBodyTemplate = value => {
 		return <code>{value.data.description}</code>;
 	};
@@ -87,16 +91,26 @@ export const Example = () => {
 			onColReorder={onColReorder}
 			paginatorTemplate="Label"
 		>
-			<Column
-				field="tag"
-				header="Icon"
-				body={tagBodyTemplate}
-				sortable
-				filterMatchMode="contains"
-				filterField="data.tag"
-				sortField="data.tag"
-				style={{ width: '100px' }}
-			/>
+		<Column
+			field="tag"
+			header="Icon"
+			body={tagBodyTemplate}
+			sortable
+			filterMatchMode="contains"
+			filterField="data.tag"
+			sortField="data.tag"
+			style={{ width: '100px' }}
+		/>
+		<Column
+			field="ligature"
+			header="Ligature"
+			body={ligatureBodyTemplate}
+			sortable
+			filterMatchMode="contains"
+			filterField="data.ligature"
+			sortField="data.ligature"
+			style={{ width: '300px' }}
+		/>
 			<Column
 				field="text"
 				header="Component name"
