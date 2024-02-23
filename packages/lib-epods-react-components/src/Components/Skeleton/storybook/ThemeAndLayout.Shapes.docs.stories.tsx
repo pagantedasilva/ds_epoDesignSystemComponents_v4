@@ -1,6 +1,6 @@
 import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Skeleton, IPropTypes } from './SkeletonDoc';
+import { Skeleton } from './SkeletonDoc';
 
 export default {
 	title: 'Information/Skeleton/Theme and layout/Shapes',
@@ -14,13 +14,8 @@ export default {
 		animation: { table: { category: 'Behaviour' } },
 		overrides: { table: { disable: true } },
 		id: { table: { disable: true, category: 'Root item properties' } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
 		mode: { table: { disable: true } },
 		key: { table: { disable: true } },
-		className: { table: { disable: true } },
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -34,7 +29,6 @@ export default {
 		},
 	},
 };
-
 
 export const Shapes = () => {
 	return (

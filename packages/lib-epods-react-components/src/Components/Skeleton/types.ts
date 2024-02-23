@@ -1,5 +1,5 @@
-import { SkeletonOverrides } from 'baseui/skeleton';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { SkeletonOverrides } from "baseui/skeleton/types"
 
 /**
  * ---------------------------------
