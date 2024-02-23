@@ -37,7 +37,7 @@ export interface ISharedOwnProps {
 	/**
 	 *  List placement (placement of baseui/popover )
 	 */
-	listPlacement?: PLACEMENT; 
+	listPlacement?: PLACEMENT[keyof PLACEMENT]; 
 	/**
 	 * Callback called when user clicks outside
 	 */
@@ -122,6 +122,10 @@ export interface ISharedOwnProps {
 	 * Focus on the input when component is loaded
 	 */
 	autofocus?: boolean;
+	/**
+	 * Default Value of the input
+	 */
+	defaultValue?: string;
 }
 
 export type TContextMenuItems = {

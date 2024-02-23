@@ -35,6 +35,7 @@ export const DossierNumberWithContextMenu = ({ ...args }: DossierNumberProps) =>
 			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
 			enableContextMenu
 			contextMenuItems={menuItems}
+			defaultValue="EP"
 		/>
 	</div>
 };
