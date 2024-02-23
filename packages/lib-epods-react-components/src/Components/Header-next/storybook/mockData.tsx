@@ -95,6 +95,12 @@ export const projects: ProjectData[] = [
 		icon: `SuccesFactorsLogo`,
 		iconSource: 'SVG',
 	},
+	{
+		id: 14,
+		label: 'EPyQUE',
+		icon: `EPyQUELogo`,
+		iconSource: 'SVG',
+	},
 ];
 
 const newArraySplice = (array: any[], start: number, elementNum: number) => {
