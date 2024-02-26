@@ -1,7 +1,6 @@
 const { readFile, writeFile, mkdir } = require('fs/promises');
 const { join } = require('path');
 const decodedEditor = '${decodeURIComponent(encodedEditor)}';
-const { dsStyles } = require('./assets/ds-css');
 
 const exportHTML = encodedEditor => `
 const encodedEditor ="${encodedEditor}";
@@ -14,9 +13,7 @@ return \`
     <script>
         ${decodedEditor}
     </script>
-    <style>
-        ${dsStyles}
-    </style>
+
     <style>
         body {
             margin: 0px;
