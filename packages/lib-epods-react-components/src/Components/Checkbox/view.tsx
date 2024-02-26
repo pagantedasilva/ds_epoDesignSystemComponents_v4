@@ -26,7 +26,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				overrides={
 					overrides
 						? mergeOverrides(
-							customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
+							customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme) as any,
 							overrides as any,
 						)
 						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)

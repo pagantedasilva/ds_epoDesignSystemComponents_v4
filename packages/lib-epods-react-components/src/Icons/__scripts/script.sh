@@ -11,6 +11,7 @@ echo "export const iconsBarrel = {input: [" >> rollup.barrel.icons.ts
 while read line; do
 	name=`echo $line | cut -d'=' -f2 | cut -d'"' -f2 | tr '-' '_' | tr 1234567890 ABCDEFGHIO | sed -r 's/(^|_)([a-z])/\U\2/g' | tr -d '_'`
 	nname=`echo $line | cut -d'=' -f2 | cut -d'"' -f2`
+	ligature=`echo $line | cut -d'=' -f3 | cut -d'"' -f2`
 	svg=`echo $line | cut -d'=' -f5 | cut -d'"' -f2`
 	#echo $name $nname
 	if [ ! -d "./$name" ] 
@@ -18,12 +19,10 @@ while read line; do
 
 		cp -r ./_Component ./$name
 		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/default.tsx || echo error: $name
 		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/index.tsx || echo error: $name
-		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/default.tsx || echo error: $name
 		echo "import { $name } from './$name'" >> Data.tsx
 
-		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from \"@epo/epods-react-components/lib/Icons/$name\"', }, }," >> Data.tmp
+		echo "{ data: { title: '$name', text: '$name', tag: <$name />, ligature: '$ligature', description: 'import { $name } from \"@epo/epods-react-components/lib/Icons/$name\"', }, }," >> Data.tmp
 		echo "'src/Icons/$name/index.tsx'," >> rollup.barrel.icons.ts
 	fi
 
