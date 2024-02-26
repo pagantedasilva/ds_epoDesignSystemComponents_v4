@@ -1,10 +1,11 @@
 import { rootStyle, rowStyle } from './styles';
 import { IDummyProps } from './types';
+import { SkeletonOverrides } from 'baseui/skeleton/types';
 
-export const overrides = (props: IDummyProps) => {
+export const overrides = (props: IDummyProps): SkeletonOverrides => {
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...rootStyle(props),
 				};
@@ -15,7 +16,7 @@ export const overrides = (props: IDummyProps) => {
 			},
 		},
 		Row: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...rowStyle(props),
 				};
