@@ -281,7 +281,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						onClick={() => {
 							if (!isListOpen) {
 								setIsListOpen(true);
-								console.log('onClick input', filteredDossiers, initialDossiers);
 							}
 							/**
 							 * Input value is set filter has to be done
@@ -294,7 +293,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
 							if (event.key === 'ArrowDown') {
 								setIsListOpen(true);
-								console.log('arrow down input', filteredDossiers, initialDossiers);
 							}
 							if (event.key === 'Tab') {
 								setIsListOpen(false);
