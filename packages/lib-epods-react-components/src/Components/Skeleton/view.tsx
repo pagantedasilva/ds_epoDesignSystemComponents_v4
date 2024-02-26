@@ -13,11 +13,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Skeleton
 			{...rest}
 			ref={ref}
-			overrides={
-				overrides
-					? mergeOverrides(customOverrides(props) as Overrides<any>, overrides as Overrides<any>)
-					: (customOverrides(props) as Overrides<any>)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 		></Skeleton>
 	);
 });
