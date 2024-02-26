@@ -3,74 +3,80 @@ import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../../Components';
 import { PanelResizerHandle } from './PanelResizerHandle';
 
-const DrawerItem = props => {
-	const { title } = props;
-	const [css] = useStyletron();
-	return (
-		<div
-			className={`${props.className || ''} ${css({
-				backgroundColor: 'white',
-				border: '2px solid rgb(176, 190, 197)',
-				padding: '8px',
-				gap: '8px',
-				display: 'flex',
-				flexDirection: 'row',
-				maxHeight: '42px',
-				alignItems: 'start',
-			})}`}
-		>
-			<div
-				className={`${props.className || ''} ${css({
-					backgroundColor: 'grey',
-					height: '24px',
-					width: '24px',
-				})}`}
-			/>
+import DrawerItem from '../DrawerItem/DrawerItem';
+import { Settings } from '../../../../Icons/Settings';
+import { DropdownButton } from '../../../../Components';
 
-			<div
-				className={`${props.className || ''} ${css({
-					backgroundColor: 'orange',
-					height: '24px',
-					width: '24px',
-				})}`}
-			/>
+const COLLAPSED_PANEL_HEIGHT = 100;
+const EXPANDED_PANEL_HEIGHT = 500;
+const CURRENT_BREAKPOINT = 0;
+const BREAKPOINTS_DEFINITION = [
+	'0_NO_OVERFLOW',
+	'1_PUSH_TEXT',
+	'2_HIDE_MIDDLE_BUTTON',
+	'3_HIDE_DOCS',
+	'4_HIDE_LEFT_BUTTON',
+	'5_COLLAPSED',
+];
 
-			<div
-				className={`${props.className || ''} ${css({
-					backgroundColor: 'teal',
-					textOverflow: 'ellipsis',
-					whiteSpace: 'nowrap',
-					overflow: 'hidden',
-					wordBreak: 'keep-all',
-					maxWidth: '52px',
-					height: '24px',
-					display: 'flex',
-					justifyContent: 'center',
-				})}`}
-			>
-				{title}
-			</div>
-
-			<div
-				className={`${props.className || ''} ${css({
-					backgroundColor: 'grey',
-					height: '24px',
-					width: '24px',
-				})}`}
-			/>
-		</div>
-	);
+const checkIfOverflow = (direction: 'x' | 'y', containerRef) => {
+	const container = containerRef.current;
+	if (container) {
+		if (direction === 'x') {
+			return container.scrollWidth > container.clientWidth;
+		} else if (direction === 'y') {
+			return container.scrollHeight > container.clientHeight;
+		}
+	}
+	return false;
 };
 
-const COLLAPSED_PANEL_HEIGHT = 50;
-const EXPANDED_PANEL_HEIGHT = 500;
-
 const PanelResizer = props => {
-	const { items } = props;
+	const { items, overrideCurrentBreakpoint } = props;
 	const [css] = useStyletron();
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
-	const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
+	// const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
+
+	const [currentBreakpoint, setCurrentBreakpoint] = useState(
+		overrideCurrentBreakpoint !== undefined ? overrideCurrentBreakpoint : 0,
+	);
+
+	// TODO: Delete when breakpoint slider is not needed
+	useEffect(() => {
+		if (overrideCurrentBreakpoint !== undefined) {
+			setCurrentBreakpoint(overrideCurrentBreakpoint);
+		}
+	}, [overrideCurrentBreakpoint]);
+
+	console.log('currentBreakpoint', currentBreakpoint);
+
+	// useEffect(() => {
+	// 	let isOverflow = checkIfOverflow('x', containerRef);
+	// 	console.log('isOverflow', isOverflow);
+
+	// 	while (isOverflow || currentBreakpoint < 5) {
+	// 		console.log('isOverflow', isOverflow);
+	// 		console.log('currentBreakpoint', currentBreakpoint);
+	// 		setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
+	// 		isOverflow = checkIfOverflow('x', containerRef);
+	// 	}
+	// }, [items]);
+
+	useEffect(() => {
+		let isOverflow = checkIfOverflow('x', containerRef);
+		const handleOverflowCheck = () => {
+			console.log('handleOverflowCheck');
+			if (isOverflow && currentBreakpoint < 5) {
+				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
+			}
+		};
+
+		handleOverflowCheck();
+		const interval = setInterval(handleOverflowCheck, 3000);
+
+		return () => clearInterval(interval);
+	}, [items, currentBreakpoint]);
 
 	// useEffect(() => {
 	// 	const handleResize = async () => {
@@ -125,7 +131,7 @@ const PanelResizer = props => {
 	// }, [maxItemWidth]);
 
 	const [isResizing, setIsResizing] = useState(false);
-	const [draggedPanelHeight, setDraggedPanelHeight] = useState(EXPANDED_PANEL_HEIGHT);
+	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
 
 	useEffect(() => {
 		/**
@@ -190,10 +196,11 @@ const PanelResizer = props => {
 			className={css({
 				backgroundColor: 'lightcyan',
 				display: 'flex',
-				flexDirection: 'row',
+				flexDirection: 'column',
 				gap: '4px',
 				padding: '8px',
-				flexWrap: 'wrap',
+				width: '100%',
+				flexWrap: 'nowrap',
 				height: `${draggedPanelHeight}px`,
 				overflow: 'hidden',
 			})}
@@ -204,9 +211,59 @@ const PanelResizer = props => {
 				handleResizeToggle={handleResizeToggle}
 				isCollapsed={true}
 			/>
-			{items?.map((item, index) => {
-				return <DrawerItem key={index} title={item.name} className="drawer-item" />;
-			})}
+			<div
+				className={css({
+					display: 'flex',
+					gap: '4px',
+					width: '100%',
+				})}
+			>
+				<Settings size="32px" />
+
+				{items?.map((item, index) => {
+					return (
+						<DrawerItem
+							key={index}
+							title={item.name}
+							className="drawer-item"
+							currentBreakpoint={currentBreakpoint}
+						/>
+					);
+				})}
+
+				{currentBreakpoint === 5 && (
+					<div
+						className={css({
+							height: '24px',
+							display: 'flex',
+							justifyContent: 'center',
+							alignItems: 'center',
+						})}
+					>
+						<DropdownButton
+							/* {...args} */
+							popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+							showArrow={true}
+							icon={undefined}
+							size={'default'}
+							isLoading={false}
+							popoverPlacement={'topRight'}
+							ignoreBoundary={true}
+							disabled={false}
+							isPopoverOpen={false}
+							closeOnScroll={false}
+							theme={'tertiary-phantom'}
+							multiselect={false}
+							styleListContainer={undefined}
+							onItemSelect={(item: any) => console.log('selected item', item)}
+							items={items}
+							popoverOverrides={undefined}
+						>
+							+2
+						</DropdownButton>
+					</div>
+				)}
+			</div>
 		</div>
 	);
 };

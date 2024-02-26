@@ -4,22 +4,8 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import PanelResizer from '../component/PanelResizer/PanelResizer';
 import { useStyletron } from 'baseui';
-
-const defaultTabOptions = [
-	{
-		label: 'Session history',
-		icon: false,
-	},
-	{ label: 'Clone', icon: 'content_copy', actionId: 'clone' },
-	{ label: 'Rename', icon: 'mode_edit', actionId: 'rename' },
-	{
-		label: 'Delete',
-		icon: 'delete',
-		actionId: 'delete',
-		colorIcon: 'var(--epods--color-text-disabled)',
-		disabled: true,
-	},
-];
+import { Slider, SliderProps } from '../../Slider';
+import { Toggle } from '../../Toggle';
 
 export default {
 	title: 'Navigation/PanelResizer',
@@ -76,80 +62,14 @@ export default {
 		allowCreate: true,
 		allowEdit: true,
 		allowDnd: true,
-		dropdownOptions: defaultTabOptions,
-		contextMenuOptions: defaultTabOptions,
 		items: [
 			{
 				id: '0',
-				name: 'Drawer 1',
+				name: 'D',
 			},
 			{
 				id: '1',
-				name: 'S',
-			},
-			{
-				id: '2',
-				name: 'Drawer 3 very  long name',
-			},
-			{
-				id: '3',
-				name: 'Drawer 4 very very  long name',
-			},
-			{
-				id: '4',
-				name: 'Dr',
-			},
-			{
-				id: '5',
-				name: 'Drawer 6 very very very very  long name',
-			},
-			{
-				id: '6',
-				name: 'Drawer 7 very very very very very long name',
-			},
-			{
-				id: '7',
-				name: 'Drawer 8 very very very very very very long name',
-			},
-			{
-				id: '8',
-				name: 's',
-			},
-			{
-				id: '9',
-				name: 'Drawer 10 long name',
-			},
-			{
-				id: '10',
-				name: 'Drawer 11 very  long name',
-			},
-			{
-				id: '11',
-				name: 'Drawer 12 very very  long name',
-			},
-			{
-				id: '12',
-				name: 'Apr',
-			},
-			{
-				id: '13',
-				name: 'T',
-			},
-			{
-				id: '14',
-				name: 'Drawer 15 very very very very very long name',
-			},
-			{
-				id: '15',
-				name: 'I',
-			},
-			{
-				id: '16',
-				name: 'Drawer 16 very very very very very very long name',
-			},
-			{
-				id: '17',
-				name: 'Drawer 16 very very very very very very long name',
+				name: 'Drawer name',
 			},
 		],
 		size: 'default',
@@ -159,12 +79,81 @@ export default {
 	},
 };
 
+const generateRandomData = count => {
+	const data = [];
+	for (let i = 0; i < count; i++) {
+		const id = i.toString();
+		let name = '';
+		// Generate random number between 0 and 1
+		const probability = Math.random();
+		if (probability <= 0.3) {
+			// 30% probability for a single character item
+			name = 'x';
+		} else {
+			// 70% probability for generating a random length between 1 and 35
+			const nameLength = Math.floor(Math.random() * 35) + 1;
+			for (let j = 0; j < nameLength; j++) {
+				name += 'x';
+			}
+		}
+		data.push({ id, name });
+	}
+	return data;
+};
+
 export const PlaygroundLite = (args: any) => {
 	const [css] = useStyletron();
 
+	const [overrideCurrentBreakpoint, setOverrideCurrentBreakpoint] = useState([0]);
+	const [numberOfItems, setNumberOfItems] = useState([5]);
+	const [isChecked, setChecked] = React.useState(false);
+
+	const randomData = useMemo(() => generateRandomData(100), []);
+
 	return (
-		<div className={css({ height: '800px', display: 'flex', alignItems: 'end' })}>
-			<PanelResizer items={args.items} />
+		<div className={css({ height: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' })}>
+			{/* Controls */}
+			<div className={css({ maxWidth: '300px' })}>
+				<h2>Number of items</h2>
+				<Slider
+					{...args}
+					value={numberOfItems}
+					onChange={({ value }) => value && setNumberOfItems(value)}
+					onFinalChange={({ value }) => setNumberOfItems(value)}
+					min={0}
+					max={30}
+					step={1}
+				/>
+				<h2>Breakpoint</h2>
+				<Toggle
+					{...args}
+					className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
+					checked={isChecked}
+					innerLabels={['Yes', 'No']}
+					onChange={(e: any) => setChecked(e.target.checked)}
+				>
+					Override breakpoint
+				</Toggle>
+				{isChecked && (
+					<Slider
+						{...args}
+						value={overrideCurrentBreakpoint}
+						onChange={({ value }) => value && setOverrideCurrentBreakpoint(value)}
+						onFinalChange={({ value }) => setOverrideCurrentBreakpoint(value)}
+						min={0}
+						max={5}
+						step={1}
+					/>
+				)}
+			</div>
+			{/* End of controls */}
+
+			<div className={css({ display: 'flex', width: '100%', alignItems: 'start' })}>
+				<PanelResizer
+					items={randomData.slice(0, numberOfItems[0])}
+					currentBreakpoint={isChecked ? overrideCurrentBreakpoint[0] : undefined}
+				/>
+			</div>
 		</div>
 	);
 };
