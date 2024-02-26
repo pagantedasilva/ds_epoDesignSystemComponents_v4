@@ -99,8 +99,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
-	console.log('isError', isError);
-
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
