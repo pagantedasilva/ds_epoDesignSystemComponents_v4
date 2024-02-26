@@ -66,8 +66,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [isError, setIsError] = useState(!!errorMessage);
 	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
 
-	console.log('error message', errorMessage, isError);
-
 	if (initialDossiers !== previousDossiers) {
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
@@ -218,8 +216,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
 							setIsError(false);
-
-							console.log('container down', filteredDossiers, initialDossiers)
 
 							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
 							if (newIndex < 0) {
