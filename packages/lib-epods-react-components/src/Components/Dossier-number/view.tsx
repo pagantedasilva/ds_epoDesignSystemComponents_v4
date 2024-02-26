@@ -41,13 +41,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		popoverOverrides,
 		type = 'button',
 		arialLabel = 'Search for dossier',
-		actionButtonTooltip = 'Search',
+		actionButtonTooltip = 'Open',
 		headerList,
 		enableContextMenu = false,
 		contextMenuItems,
 		errorMessage,
 		maxListHeight,
 		autofocus,
+		defaultValue,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -55,20 +56,27 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const initialDossiers = dossiers;
 	const [isListOpen, setIsListOpen] = useState(false);
 	const [isInputFocused, setInputFocused] = useState(false);
-	const [inputValue, setInputValue] = useState('');
+	const [inputValue, setInputValue] = useState(defaultValue || '');
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
 	const [previousValue, setPreviousValue] = useState('');
 	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
+	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
 
 	const [isError, setIsError] = useState(!!errorMessage);
-	const [previousErrorMessage, setPreviousErrorMessage] = useState('');
+	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
+
+	if (initialDossiers !== previousDossiers) {
+		setFilteredDossiers(initialDossiers);
+		setPreviousDossiers(initialDossiers);
+	}
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 
-	if (!!errorMessage && previousErrorMessage !== errorMessage) {
+	if (errorMessage && previousErrorMessage !== errorMessage ) {
+		setIsError(true);
 		setPreviousErrorMessage(errorMessage);
 	}
 
@@ -77,8 +85,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			inputRef.current?.focus();
 			setInputFocused(true);
 		}
-	}
-	, [isError, autofocus])
+	}, [isError, autofocus])
 
 	const containerFocusStyle = isInputFocused ?
 		{
@@ -93,23 +100,23 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}, [isListOpen]);
 
 	return <FormControl
-			className={css({ margin: '0px'})}
-			isCaptionOverlay 
-			caption={isError ? errorMessage : ''} 
-			error={isError} 
-			overrides={{
-				ControlContainer: {
-					style: () => {
-						return {
-							marginBottom: '0px',
-						};
-					},
+		className={css({ margin: '0px' })}
+		isCaptionOverlay
+		caption={isError ? errorMessage : ''}
+		error={isError}
+		overrides={{
+			ControlContainer: {
+				style: () => {
+					return {
+						marginBottom: '0px',
+					};
 				},
-			}}
-			{...{
-				'data-epo': `epo-dossier-number-${meta.version}`,
-				part: `epo-dossier-number-${meta.version}`,
-			}}>
+			},
+		}}
+		{...{
+			'data-epo': `epo-dossier-number-${meta.version}`,
+			part: `epo-dossier-number-${meta.version}`,
+		}}>
 		<div
 			data-testid="epo-dossier-number"
 			className='d-inline-flex'
@@ -117,7 +124,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<Popover
 				autoFocus={false}
 				focusLock={false}
-				className={css({ 
+				className={css({
 					...popoverStylesBySize(size),
 					maxHeight: maxListHeight || '400px',
 					overflowY: 'auto',
@@ -149,7 +156,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => { 
+					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 						if (target && target.matches('li')) {
 							setInputValue(target.innerText);
@@ -160,8 +167,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								setIsContextMenuButtonDisabled(false);
 							}
 						}
-						}}
-						>
+					}}
+					>
 						{headerList && <li
 							key='recent-dossier-key'
 							tabIndex={-1}
@@ -198,7 +205,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								setFilteredDossiers(initialDossiers);
 								setIsContextMenuButtonDisabled(false);
 								setIsListOpen(false);
-								if (onInputSelect) {	
+								if (onInputSelect) {
 									onInputSelect(inputValue)
 								}
 							}
@@ -228,7 +235,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									selected?.scrollIntoView({
 										behavior: "smooth",
 										block: "start"
-									  });
+									});
 								}
 							}
 						}
@@ -262,11 +269,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								}
 							}}
 						inputRef={inputRef}
+						onFocus={() => {
+							/**
+							 * Input value is set filter has to be done
+							 */
+							if (inputValue.length > 0) {
+								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
+								setFilteredDossiers(newfilteredDossiers);
+							}
+						}}
 						onClick={() => {
 							if (!isListOpen) {
 								setIsListOpen(true);
 							}
-							setIsError(false);
+							/**
+							 * Input value is set filter has to be done
+							 */
+							if (inputValue.length > 0) {
+								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
+								setFilteredDossiers(newfilteredDossiers);
+							}
 						}}
 						onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
 							if (event.key === 'ArrowDown') {
