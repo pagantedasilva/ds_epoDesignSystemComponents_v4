@@ -128,6 +128,7 @@ export const PlaygroundLite = args => {
 				}
 				showBackdrop
 				anchor="right"
+				size="auto"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
