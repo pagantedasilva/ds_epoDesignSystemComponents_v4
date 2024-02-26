@@ -8,10 +8,11 @@ import { TButton } from '../../../Button';
 import { Add } from '../../../../Icons/Add';
 
 const DrawerItem = props => {
-	const { title, currentBreakpoint } = props;
+	const { title, currentBreakpoint, id } = props;
 	const [css] = useStyletron();
 	return (
-		<div
+		<article
+			id={id}
 			className={`${props.className || ''} ${css({
 				backgroundColor: 'white',
 				border: '2px solid rgb(176, 190, 197)',
@@ -102,7 +103,7 @@ const DrawerItem = props => {
 			>
 				<MoreVert size="small" />
 			</div>
-		</div>
+		</article>
 	);
 };
 

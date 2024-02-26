@@ -6,6 +6,7 @@ import PanelResizer from '../component/PanelResizer/PanelResizer';
 import { useStyletron } from 'baseui';
 import { Slider, SliderProps } from '../../Slider';
 import { Toggle } from '../../Toggle';
+import { Button } from '../../Button';
 
 export default {
 	title: 'Navigation/PanelResizer',
@@ -113,17 +114,34 @@ export const PlaygroundLite = (args: any) => {
 	return (
 		<div className={css({ height: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' })}>
 			{/* Controls */}
-			<div className={css({ maxWidth: '300px' })}>
+			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
 				<h2>Number of items</h2>
-				<Slider
-					{...args}
-					value={numberOfItems}
-					onChange={({ value }) => value && setNumberOfItems(value)}
-					onFinalChange={({ value }) => setNumberOfItems(value)}
-					min={0}
-					max={30}
-					step={1}
-				/>
+				<div className={css({ display: 'flex' })}>
+					<Button
+						className={css({ width: '200px' })}
+						theme="primary"
+						onClick={() => setNumberOfItems(prevValue => [prevValue[0] - 1])}
+					>
+						- Drawer
+					</Button>
+					<Slider
+						{...args}
+						value={numberOfItems}
+						onChange={({ value }) => value && setNumberOfItems(value)}
+						onFinalChange={({ value }) => setNumberOfItems(value)}
+						min={0}
+						max={30}
+						step={1}
+					/>
+					<Button
+						className={css({ width: '300px' })}
+						theme="primary"
+						onClick={() => setNumberOfItems(prevValue => [prevValue[0] + 1])}
+					>
+						+ Drawer
+					</Button>
+				</div>
+
 				<h2>Breakpoint</h2>
 				<Toggle
 					{...args}

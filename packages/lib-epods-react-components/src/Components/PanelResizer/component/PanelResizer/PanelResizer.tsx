@@ -1,6 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useStyletron } from '../../../../Themes';
-import { Button } from '../../../../Components';
 import { PanelResizerHandle } from './PanelResizerHandle';
 
 import DrawerItem from '../DrawerItem/DrawerItem';
@@ -35,6 +34,7 @@ const PanelResizer = props => {
 	const { items, overrideCurrentBreakpoint } = props;
 	const [css] = useStyletron();
 	const containerRef = useRef<HTMLDivElement | null>(null);
+	const itemsContainerRef = useRef<HTMLDivElement | null>(null);
 
 	// const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
 
@@ -49,31 +49,54 @@ const PanelResizer = props => {
 		}
 	}, [overrideCurrentBreakpoint]);
 
-	console.log('currentBreakpoint', currentBreakpoint);
+	const prevItemsRef = useRef(items);
 
-	// useEffect(() => {
-	// 	let isOverflow = checkIfOverflow('x', containerRef);
-	// 	console.log('isOverflow', isOverflow);
+	const [underflowingItems, setUnderflowingItems] = useState([]);
+	const [overflowingItems, setOverflowingItems] = useState([]);
 
-	// 	while (isOverflow || currentBreakpoint < 5) {
-	// 		console.log('isOverflow', isOverflow);
-	// 		console.log('currentBreakpoint', currentBreakpoint);
-	// 		setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
-	// 		isOverflow = checkIfOverflow('x', containerRef);
-	// 	}
-	// }, [items]);
+	console.log('overflowingItems', overflowingItems);
+	console.log('underflowingItems', underflowingItems);
 
 	useEffect(() => {
-		let isOverflow = checkIfOverflow('x', containerRef);
+		// Main responsive effect: It handles the breakpoint based on the items overflow
 		const handleOverflowCheck = () => {
-			console.log('handleOverflowCheck');
+			let isOverflow = checkIfOverflow('x', containerRef);
 			if (isOverflow && currentBreakpoint < 5) {
 				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
+			} else if (currentBreakpoint > 0 && items.length < prevItemsRef.current.length) {
+				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint - 1);
 			}
+			prevItemsRef.current = items;
 		};
 
 		handleOverflowCheck();
 		const interval = setInterval(handleOverflowCheck, 3000);
+
+		// Secondary effects based on the current breakpoint
+		const checkOverflow = () => {
+			const container = itemsContainerRef.current;
+			if (container) {
+				const containerRect = container.getBoundingClientRect();
+				const htmlItems = Array.from(container.children);
+				const overflowing = htmlItems.filter(item => {
+					const itemRect = item.getBoundingClientRect();
+					return itemRect.right > containerRect.right || itemRect.bottom > containerRect.bottom;
+				});
+				setOverflowingItems(overflowing);
+				setUnderflowingItems(items.slice(0, items.length - overflowingItems.length - 1));
+			}
+		};
+
+		switch (currentBreakpoint) {
+			case 1:
+				// Algorithm to decrease the width of the elements
+				break;
+			case 5:
+				// Algorithm to decrease the width of the elements
+				let isOverflow = checkIfOverflow('x', containerRef);
+				checkOverflow();
+				break;
+		}
 
 		return () => clearInterval(interval);
 	}, [items, currentBreakpoint]);
@@ -194,7 +217,6 @@ const PanelResizer = props => {
 		<div
 			ref={containerRef}
 			className={css({
-				backgroundColor: 'lightcyan',
 				display: 'flex',
 				flexDirection: 'column',
 				gap: '4px',
@@ -217,6 +239,7 @@ const PanelResizer = props => {
 					gap: '4px',
 					width: '100%',
 				})}
+				ref={itemsContainerRef}
 			>
 				<Settings size="32px" />
 
@@ -224,13 +247,13 @@ const PanelResizer = props => {
 					return (
 						<DrawerItem
 							key={index}
+							id={item.id}
 							title={item.name}
 							className="drawer-item"
 							currentBreakpoint={currentBreakpoint}
 						/>
 					);
 				})}
-
 				{currentBreakpoint === 5 && (
 					<div
 						className={css({
@@ -241,7 +264,6 @@ const PanelResizer = props => {
 						})}
 					>
 						<DropdownButton
-							/* {...args} */
 							popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
 							showArrow={true}
 							icon={undefined}
@@ -256,14 +278,53 @@ const PanelResizer = props => {
 							multiselect={false}
 							styleListContainer={undefined}
 							onItemSelect={(item: any) => console.log('selected item', item)}
-							items={items}
+							items={overflowingItems.map((item: any, index) => ({
+								label: 'test',
+								icon: false,
+								id: `option-${index + 1}`,
+							}))}
 							popoverOverrides={undefined}
 						>
-							+2
+							{`+${overflowingItems.length}`}
 						</DropdownButton>
 					</div>
 				)}
 			</div>
+			{currentBreakpoint === 5 && (
+				<div
+					className={css({
+						height: '24px',
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
+					})}
+				>
+					<DropdownButton
+						popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+						showArrow={true}
+						icon={undefined}
+						size={'default'}
+						isLoading={false}
+						popoverPlacement={'topRight'}
+						ignoreBoundary={true}
+						disabled={false}
+						isPopoverOpen={false}
+						closeOnScroll={false}
+						theme={'tertiary-phantom'}
+						multiselect={false}
+						styleListContainer={undefined}
+						onItemSelect={(item: any) => console.log('selected item', item)}
+						items={overflowingItems.map((item: any, index) => ({
+							label: item.id,
+							icon: false,
+							id: `option-${index + 1}`,
+						}))}
+						popoverOverrides={undefined}
+					>
+						{`+${overflowingItems.length}`}
+					</DropdownButton>
+				</div>
+			)}
 		</div>
 	);
 };
