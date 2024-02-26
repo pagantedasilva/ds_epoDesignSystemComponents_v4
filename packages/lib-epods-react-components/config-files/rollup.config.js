@@ -8,6 +8,7 @@ import { barrel } from './rollup.barrel.ts';
 import json from '@rollup/plugin-json';
 import pkg from '../package.json';
 import { iconsBarrel } from './rollup.barrel.icons.ts';
+import image from '@rollup/plugin-image';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
@@ -16,9 +17,9 @@ const distFolder = 'lib';
 function createCSS(path, item, cls = false) {
 	const _clear = cls
 		? clear({
-			targets: [distFolder], // required, point out which directories should be cleared.
-			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-		})
+				targets: [distFolder], // required, point out which directories should be cleared.
+				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+		  })
 		: null;
 	return {
 		input: 'src/Themes/CssFramework/' + path,
@@ -46,9 +47,10 @@ function createCSS(path, item, cls = false) {
 export default [
 	//*
 	{
-		input: [ // comented for UMD
+		input: [
+			// comented for UMD
 			...barrel.input,
-			...iconsBarrel.input
+			...iconsBarrel.input,
 		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
@@ -81,6 +83,7 @@ export default [
 				modules: true,
 				use: ['sass'],
 			}),
+			image(),
 			commonjs(),
 			typescript({
 				clean: true,
