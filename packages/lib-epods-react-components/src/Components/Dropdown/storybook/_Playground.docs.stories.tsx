@@ -8,18 +8,18 @@ import { Link } from '../../Link';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Forms/Dropdown',
 	component: Dropdown,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -63,7 +63,11 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={options}
-					itemAfter={<div className={css({ textAlign: 'center' })}><Link href="#">See all results</Link></div>}
+					itemAfter={
+						<div className={css({ textAlign: 'center' })}>
+							<Link href="#">See all results</Link>
+						</div>
+					}
 				></Dropdown>
 			</FormControl>
 		</div>

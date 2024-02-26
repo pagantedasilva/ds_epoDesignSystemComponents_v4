@@ -45,7 +45,7 @@ export const View = (props: ISmartProps) => {
 			) : (
 				<FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
 					<div className="epods-switcher-no-drag">
-						{projects.map(project => {
+						{projectCards.map((project: ReactNode) => {
 							return project;
 						})}
 					</div>
