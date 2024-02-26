@@ -15,8 +15,9 @@ module.exports = {
 	// testMatch: ["**/*.steps.js"],
 	moduleNameMapper: {
 		'^.+\\.(css|less|scss)$': 'ts-jest',
-		'\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+		'\\.(jpg|jpeg|png|gif|eot|otf|webp|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__mocks__/fileMock.ts',
+		'^.+\\.svg$': '<rootDir>/svgTransform.js',
 		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
 	setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
