@@ -8,15 +8,6 @@ import { DropdownButton } from '../../../../Components';
 
 const COLLAPSED_PANEL_HEIGHT = 80;
 const EXPANDED_PANEL_HEIGHT = 500;
-const CURRENT_BREAKPOINT = 0;
-const BREAKPOINTS_DEFINITION = [
-	'0_NO_OVERFLOW',
-	'1_PUSH_TEXT',
-	'2_HIDE_MIDDLE_BUTTON',
-	'3_HIDE_DOCS',
-	'4_HIDE_LEFT_BUTTON',
-	'5_COLLAPSED',
-];
 
 const checkIfOverflow = (direction: 'x' | 'y', containerRef) => {
 	const container = containerRef.current;
@@ -36,7 +27,8 @@ const PanelResizer = props => {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const itemsContainerRef = useRef<HTMLDivElement | null>(null);
 
-	// const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
+	const [isResizing, setIsResizing] = useState(false);
+	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
 
 	const [currentBreakpoint, setCurrentBreakpoint] = useState(
 		overrideCurrentBreakpoint !== undefined ? overrideCurrentBreakpoint : 0,
@@ -51,16 +43,15 @@ const PanelResizer = props => {
 
 	const prevItemsRef = useRef(items);
 
-	const [underflowingItems, setUnderflowingItems] = useState([]);
 	const [overflowingItems, setOverflowingItems] = useState([]);
 
 	console.log('overflowingItems', overflowingItems);
-	console.log('underflowingItems', underflowingItems);
 
 	useEffect(() => {
 		// Main responsive effect: It handles the breakpoint based on the items overflow
 		const handleOverflowCheck = () => {
-			let isOverflow = checkIfOverflow('x', containerRef);
+			let axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
+			let isOverflow = checkIfOverflow(axis, containerRef);
 			if (isOverflow && currentBreakpoint < 5) {
 				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
 			} else if (currentBreakpoint > 0 && items.length < prevItemsRef.current.length) {
@@ -73,7 +64,7 @@ const PanelResizer = props => {
 		const interval = setInterval(handleOverflowCheck, 3000);
 
 		// Secondary effects based on the current breakpoint
-		const checkOverflow = () => {
+		const checkOverflowingItems = () => {
 			const container = itemsContainerRef.current;
 			if (container) {
 				const containerRect = container.getBoundingClientRect();
@@ -83,7 +74,6 @@ const PanelResizer = props => {
 					return itemRect.right > containerRect.right || itemRect.bottom > containerRect.bottom;
 				});
 				setOverflowingItems(overflowing);
-				setUnderflowingItems(items.slice(0, items.length - overflowingItems.length - 1));
 			}
 		};
 
@@ -93,13 +83,18 @@ const PanelResizer = props => {
 				break;
 			case 5:
 				// Algorithm to decrease the width of the elements
-				let isOverflow = checkIfOverflow('x', containerRef);
-				checkOverflow();
+				let axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
+				let isOverflow = checkIfOverflow(axis, containerRef);
+				if (isOverflow) {
+					checkOverflowingItems();
+				}
 				break;
 		}
 
 		return () => clearInterval(interval);
-	}, [items, currentBreakpoint]);
+	}, [items, currentBreakpoint, draggedPanelHeight]);
+
+	// const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
 
 	// useEffect(() => {
 	// 	const handleResize = async () => {
@@ -152,9 +147,6 @@ const PanelResizer = props => {
 	// 		window.removeEventListener('resize', handleResize);
 	// 	};
 	// }, [maxItemWidth]);
-
-	const [isResizing, setIsResizing] = useState(false);
-	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
 
 	useEffect(() => {
 		/**
@@ -222,7 +214,6 @@ const PanelResizer = props => {
 				gap: '4px',
 				padding: '8px',
 				width: '100%',
-				flexWrap: 'nowrap',
 				height: `${draggedPanelHeight}px`,
 				overflow: 'hidden',
 				backgroundColor: '#f5f5f5',
@@ -239,6 +230,9 @@ const PanelResizer = props => {
 					display: 'flex',
 					gap: '4px',
 					width: '100%',
+					backgroundColor: 'lightgray',
+					flexWrap: draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'wrap' : 'nowrap',
+					height: `${draggedPanelHeight - 24}px`,
 				})}
 				ref={itemsContainerRef}
 			>
@@ -249,7 +243,7 @@ const PanelResizer = props => {
 							{currentBreakpoint === 5 && index === items.length - overflowingItems.length && (
 								<div
 									className={css({
-										height: '24px',
+										height: '44px',
 										display: 'flex',
 										justifyContent: 'center',
 										alignItems: 'center',
