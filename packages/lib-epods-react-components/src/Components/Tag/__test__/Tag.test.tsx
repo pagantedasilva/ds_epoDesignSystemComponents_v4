@@ -3,9 +3,9 @@ import { render, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Tag } from '../';
+import { Tag, TagProps } from '../';
 
-const TagCloseable = (props: any) => {
+const TagCloseable = (props: TagProps) => {
 	const [showTag, setShowTag] = React.useState(true);
 	return (
 		<div data-testid="tag-off-button">
@@ -28,7 +28,7 @@ describe('Tag component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<TagWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();

@@ -1,7 +1,7 @@
 import { TagProps } from 'baseui/tag';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface Theme {
+export declare const TTheme : {
 	indigo: 'indigo';
 	cyan: 'cyan';
 	'blue-grey': 'blue-grey';
@@ -11,7 +11,12 @@ export interface Theme {
 	'outline-blue-grey': 'outline-blue-grey';
 }
 
-export type TSize = 'mini' | 'compact' | 'default' | 'large';
+export declare const TSize : {
+	'default': 'default',
+	'mini': 'mini',
+	'compact': 'compact',
+	'large': 'large'
+}
 
 /**
  * ---------------------------------
@@ -29,11 +34,11 @@ export interface ISharedOwnProps {
 	className?: string;
 }
 
-type ISharedExternalProps = Omit<Omit<TagProps, 'color'>, 'size'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<TagProps, 'color'|'size'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
-	Omit<Omit<Omit<React.ComponentProps<'button'>, 'ref'>, 'onClick'>, 'onKeyDown'>; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
+	Omit<React.ComponentProps<'button'>, 'ref'|'onClick'|'onKeyDown'>; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
 
 /**
  * ---------------------------------
@@ -48,11 +53,11 @@ export interface ISmartOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline' | 'outline-indigo' | 'outline-cyan' | 'outline-blue-grey';
+	theme?: keyof typeof TTheme;
 	/**
 	 * Sizes of the tag - exposed to the client
 	 */
-	size?: TSize;
+	size?: keyof typeof TSize;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -75,11 +80,11 @@ export interface IDummyOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline' | 'outline-indigo' | 'outline-cyan' | 'outline-blue-grey';
+	theme: keyof typeof TTheme;
 	/**
 	 * Sizes of the tag
 	 */
-	tagSize?: TSize;
+	tagSize?: keyof typeof TSize;
 }
 
 /**

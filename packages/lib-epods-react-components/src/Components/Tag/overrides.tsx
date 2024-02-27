@@ -14,19 +14,16 @@ import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
+import { TagOverrides } from 'baseui/tag';
 
-export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any, size: TSize) => {
+export const overrides = (props: IDummyProps, size: keyof typeof TSize, dataProps, dataAria): TagOverrides => {
 	const tagSize = ['mini', 'compact'].includes(size) ? 'compact' : 'default';
 
+	const isOverline = props.theme.includes('outline');
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				if (
-					props.theme === 'outline' ||
-					props.theme === 'outline-indigo' ||
-					props.theme === 'outline-cyan' ||
-					props.theme === 'outline-blue-grey'
-				) {
+			style: ({ $theme }) => {
+				if (isOverline) {
 					return {
 						...tagDefaultStyles(props, tagSize),
 						...tagOutlinedStyles(props, $theme),
@@ -45,9 +42,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 		},
 		Action: {
-			style: ({ $variant, $theme, $isHovered, $isFocused }: any) => {
+			style: ({ $isFocused }) => {
 				return {
-					...tagActionStyles(props, $variant, $theme, $isFocused, tagSize),
+					...tagActionStyles(props, $isFocused, tagSize),
 				};
 			},
 			props: {
@@ -65,7 +62,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 						aria-label="Remove"
 						disabled={props.disabled}
 						tabIndex={0}
-						onClick={(e: any) => {
+						onClick={(e) => {
 							e.stopPropagation();
 							props.onActionClick && props.onActionClick(e);
 						}}
@@ -93,14 +90,13 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 									: props.actionIconColor || getTextColor(props.theme),
 							}}
 							size="var(--epods--icon-small)"
-							// }
 						/>
 					</Button>
 				</Tooltip>
 			),
 		},
 		Text: {
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				return {
 					...tagTextStyles(props, $theme, tagSize),
 				};
