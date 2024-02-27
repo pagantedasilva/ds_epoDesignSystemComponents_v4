@@ -25,7 +25,8 @@ export default {
 	},
 };
 
-
 export const Custom = (args: SpinnerProps) => {
-	return <Spinner customSize="20px" customWidth="10px" customTrackColor="purple" customActiveColor="#ffe0e0" {...args} />;
+	return (
+		<Spinner customSize="20px" customWidth="10px" customTrackColor="purple" customActiveColor="#ffe0e0" {...args} />
+	);
 };

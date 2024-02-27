@@ -3,24 +3,11 @@ import React from 'react';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Spinner, SpinnerProps } from '..';
+import { argTypes } from './config/argTypes';
 export default {
 	title: 'Drupal/Information/Spinner',
 	component: Spinner,
-	argTypes: {
-		size: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
-		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'warning', 'inherit'] },
-		loadingText: { table: { category: 'Theming and size' }, control: { type: 'boolean' } },
-		customSize: { table: { disable: true } },
-		customWidth: { table: { disable: true } },
-		customTrackColor: { table: { disable: true } },
-		customActiveColor: { table: { disable: true } },
-		id: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-	},
+	argTypes: argTypes,
 	parameters: {
 		epo: 'drupal-playground',
 		docs: {

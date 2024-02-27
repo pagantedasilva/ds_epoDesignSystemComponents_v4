@@ -11,7 +11,7 @@ describe('Spinner component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<SpinnerWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();

@@ -1,6 +1,7 @@
-import { themeOptions } from "./types";
+import { StyleObject } from 'styletron-standard';
+import { TTheme } from './types';
 
-export const activePathThemes: themeOptions = {
+export const activePathThemes: { [key in keyof typeof TTheme]: string } = {
 	success: 'var(--epods--color-signal-success-icon)',
 	warning: 'var(--epods--color-signal-warning-icon)',
 	error: 'var(--epods--color-signal-error-icon)',
@@ -20,7 +21,7 @@ export const presetBorderSizes = {
 	large: '6px',
 };
 
-export const spinnerContainerStyle = {
+export const spinnerContainerStyle: StyleObject = {
 	display: 'flex',
 	flexDirection: 'column',
 	alignItems: 'center',
