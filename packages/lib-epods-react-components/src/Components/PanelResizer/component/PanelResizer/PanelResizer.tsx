@@ -6,7 +6,7 @@ import DrawerItem from '../DrawerItem/DrawerItem';
 import { Settings } from '../../../../Icons/Settings';
 import { DropdownButton } from '../../../../Components';
 
-const COLLAPSED_PANEL_HEIGHT = 100;
+const COLLAPSED_PANEL_HEIGHT = 80;
 const EXPANDED_PANEL_HEIGHT = 500;
 const CURRENT_BREAKPOINT = 0;
 const BREAKPOINTS_DEFINITION = [
@@ -225,6 +225,7 @@ const PanelResizer = props => {
 				flexWrap: 'nowrap',
 				height: `${draggedPanelHeight}px`,
 				overflow: 'hidden',
+				backgroundColor: '#f5f5f5',
 			})}
 		>
 			<PanelResizerHandle
@@ -242,89 +243,57 @@ const PanelResizer = props => {
 				ref={itemsContainerRef}
 			>
 				<Settings size="32px" />
-
 				{items?.map((item, index) => {
 					return (
-						<DrawerItem
-							key={index}
-							id={item.id}
-							title={item.name}
-							className="drawer-item"
-							currentBreakpoint={currentBreakpoint}
-						/>
+						<>
+							{currentBreakpoint === 5 && index === items.length - overflowingItems.length && (
+								<div
+									className={css({
+										height: '24px',
+										display: 'flex',
+										justifyContent: 'center',
+										alignItems: 'center',
+									})}
+								>
+									<DropdownButton
+										popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+										showArrow={true}
+										icon={undefined}
+										size={'default'}
+										isLoading={false}
+										popoverPlacement={'topRight'}
+										ignoreBoundary={true}
+										disabled={false}
+										isPopoverOpen={false}
+										closeOnScroll={false}
+										theme={'tertiary-phantom'}
+										multiselect={false}
+										styleListContainer={undefined}
+										onItemSelect={(item: any) => console.log('selected item', item)}
+										items={overflowingItems.map((item: any, index) => ({
+											label: item.id,
+											icon: false,
+											id: `option-${index + 1}`,
+										}))}
+										popoverOverrides={undefined}
+									>
+										{`+${overflowingItems.length}`}
+									</DropdownButton>
+								</div>
+							)}
+
+							<DrawerItem
+								key={index}
+								id={item.id}
+								title={item.name}
+								className="drawer-item"
+								currentBreakpoint={currentBreakpoint}
+								hidden={currentBreakpoint === 5 && index >= items.length - overflowingItems.length}
+							/>
+						</>
 					);
 				})}
-				{currentBreakpoint === 5 && (
-					<div
-						className={css({
-							height: '24px',
-							display: 'flex',
-							justifyContent: 'center',
-							alignItems: 'center',
-						})}
-					>
-						<DropdownButton
-							popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-							showArrow={true}
-							icon={undefined}
-							size={'default'}
-							isLoading={false}
-							popoverPlacement={'topRight'}
-							ignoreBoundary={true}
-							disabled={false}
-							isPopoverOpen={false}
-							closeOnScroll={false}
-							theme={'tertiary-phantom'}
-							multiselect={false}
-							styleListContainer={undefined}
-							onItemSelect={(item: any) => console.log('selected item', item)}
-							items={overflowingItems.map((item: any, index) => ({
-								label: 'test',
-								icon: false,
-								id: `option-${index + 1}`,
-							}))}
-							popoverOverrides={undefined}
-						>
-							{`+${overflowingItems.length}`}
-						</DropdownButton>
-					</div>
-				)}
 			</div>
-			{currentBreakpoint === 5 && (
-				<div
-					className={css({
-						height: '24px',
-						display: 'flex',
-						justifyContent: 'center',
-						alignItems: 'center',
-					})}
-				>
-					<DropdownButton
-						popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-						showArrow={true}
-						icon={undefined}
-						size={'default'}
-						isLoading={false}
-						popoverPlacement={'topRight'}
-						ignoreBoundary={true}
-						disabled={false}
-						isPopoverOpen={false}
-						closeOnScroll={false}
-						theme={'tertiary-phantom'}
-						multiselect={false}
-						styleListContainer={undefined}
-						onItemSelect={(item: any) => console.log('selected item', item)}
-						items={overflowingItems.map((item: any, index) => ({
-							label: item.id,
-							icon: false,
-							id: `option-${index + 1}`,
-						}))}
-						popoverOverrides={undefined}
-					>
-						{`+${overflowingItems.length}`}
-					</DropdownButton>
-				</div>
-			)}
 		</div>
 	);
 };

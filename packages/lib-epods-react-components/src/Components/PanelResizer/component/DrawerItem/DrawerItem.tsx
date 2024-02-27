@@ -8,13 +8,13 @@ import { TButton } from '../../../Button';
 import { Add } from '../../../../Icons/Add';
 
 const DrawerItem = props => {
-	const { title, currentBreakpoint, id } = props;
+	const { title, currentBreakpoint, id, hidden } = props;
 	const [css] = useStyletron();
 	return (
 		<article
 			id={id}
 			className={`${props.className || ''} ${css({
-				backgroundColor: 'white',
+				backgroundColor: hidden ? 'red' : 'white',
 				border: '2px solid rgb(176, 190, 197)',
 				borderRadius: '6px',
 				padding: '8px',
@@ -23,6 +23,7 @@ const DrawerItem = props => {
 				// flexDirection: 'row',
 				maxHeight: '44px',
 				// alignItems: 'start',
+				visibility: hidden ? 'hidden' : undefined,
 			})}`}
 		>
 			<div
