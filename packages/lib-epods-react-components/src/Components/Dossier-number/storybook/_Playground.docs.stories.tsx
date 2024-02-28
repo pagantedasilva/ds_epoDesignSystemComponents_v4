@@ -24,7 +24,6 @@ export default {
 
 export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-
 	return <div className="p-m">
 		<DossierNumber {...args}
 			autofocus
