@@ -59,9 +59,9 @@ export const argTypes = {
 	children: {
 		description: 'Content of the badge',
 		table: {
+			disabled: true,
 			category: 'Content',
 		},
-		type: 'text',
 	},
 	backgroundColor: {
 		description: 'Background color of the badge',
