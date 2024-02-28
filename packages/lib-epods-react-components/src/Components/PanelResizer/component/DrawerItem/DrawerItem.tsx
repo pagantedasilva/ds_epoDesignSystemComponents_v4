@@ -8,7 +8,7 @@ import { TButton } from '../../../Button';
 import { Add } from '../../../../Icons/Add';
 
 const DrawerItem = props => {
-	const { title, currentBreakpoint, id, hidden } = props;
+	const { title, currentBreakpoint, id, hidden, textLenght } = props;
 	const [css] = useStyletron();
 	return (
 		<article
@@ -45,7 +45,7 @@ const DrawerItem = props => {
 					whiteSpace: 'nowrap',
 					overflow: 'hidden',
 					wordBreak: 'keep-all',
-					maxWidth: currentBreakpoint === 0 ? undefined : '52px',
+					maxWidth: currentBreakpoint === 0 ? undefined : `${textLenght}px`,
 					height: '24px',
 				})}`}
 			>
