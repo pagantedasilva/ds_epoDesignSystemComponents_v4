@@ -27,7 +27,7 @@ export const infoDescription = {
 export const examplesJson = [
 	{
 		group: 'Theme and layout',
-		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
 		examples: [
 			{
 				title: 'Shapes',
@@ -43,7 +43,7 @@ export const examplesJson = [
 	},
 	{
 		group: 'Behaviours',
-		icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
+		icon: ({ size, color }) => <ViewCompact size={size} color={color} />,
 		examples: [
 			{
 				title: 'Animation',

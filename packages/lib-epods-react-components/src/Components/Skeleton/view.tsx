@@ -1,7 +1,6 @@
 import React from 'react';
 import { Skeleton } from 'baseui/skeleton';
 import { mergeOverrides } from 'baseui';
-import { Overrides } from 'baseui/overrides';
 import { IDummyProps } from './types';
 
 import { overrides as customOverrides } from './overrides';

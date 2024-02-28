@@ -4,9 +4,7 @@ import { Badge, BadgeProps } from '../';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
-import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
 import { TBadgeColors } from '../types';
 
 export default {

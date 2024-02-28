@@ -8,9 +8,6 @@ export default {
 	title: 'Information/Badge',
 	component: Badge,
 	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
@@ -22,11 +19,11 @@ export const Playground = ({
 	disabled,
 	size = 'default',
 	fontWeight = 'regular',
-	...args
+	...rest
 }: BadgeProps) => {
 	return (
 		<div className="p-m">
-			<Badge theme={theme} disabled={disabled} size={size} fontWeight={fontWeight} {...args}>
+			<Badge theme={theme} disabled={disabled} size={size} fontWeight={fontWeight} {...rest}>
 				{children}
 			</Badge>
 		</div>
