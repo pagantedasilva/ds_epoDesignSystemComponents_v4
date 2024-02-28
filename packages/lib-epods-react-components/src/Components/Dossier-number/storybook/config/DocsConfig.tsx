@@ -13,17 +13,15 @@ export const infoDescription = {
     category: "Basics",
     type: "Internal component",
     based: "BaseWeb",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/basics/button",
-    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Button",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/button--playground-lite",
+    drupal: "https://batavia.internal.epo.org/designsystemmaster/epo/dossiernumber/",
+    figma: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=4064-347458&mode=design&t=SrhOYTckQ1Ao4x0W-0",
+    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/epo-dossiernumber--playground-lite",
     repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
-    original: "https://v9.baseweb.design/components/button/",
+    original: "/",
     usedby: [],
-    uses: ["Icon", "Spinner", "Tooltip"],
+    uses: ["Input", "Popover", "Tooltip", "Button", "Form-control" ],
     changelog: [
-        { type: "RELEASE", version: "3.0.0", description: "New major version released." },
-        { type: "Feature", version: "3.0.2", description: "New 'large' size available." },
-        { type: "Feature", version: "3.0.6", description: "New property: 'ellipsis', it changes the responsive behaviour of the label." },
+        { type: "RELEASE", version: "3.1.41", description: "New major version released." },
     ],
     overridesID: ""
 }

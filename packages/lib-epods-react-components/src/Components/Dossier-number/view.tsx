@@ -9,11 +9,11 @@ import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
+import { Input } from '../Input';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
-import { Input } from '../Input';
 
 import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
@@ -49,6 +49,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		maxListHeight,
 		autofocus,
 		defaultValue,
+		isErrorRightAligned = false,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -56,7 +57,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const initialDossiers = dossiers;
 	const [isListOpen, setIsListOpen] = useState(false);
 	const [isInputFocused, setInputFocused] = useState(false);
-	const [inputValue, setInputValue] = useState(defaultValue || '');
+	const [inputValue, setInputValue] = useState(defaultValue);
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
 	const [previousValue, setPreviousValue] = useState('');
@@ -65,11 +66,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const [isError, setIsError] = useState(!!errorMessage);
 	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
-
-	if (initialDossiers !== previousDossiers) {
-		setFilteredDossiers(initialDossiers);
-		setPreviousDossiers(initialDossiers);
-	}
+	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -78,6 +75,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	if (errorMessage && previousErrorMessage !== errorMessage ) {
 		setIsError(true);
 		setPreviousErrorMessage(errorMessage);
+	}
+
+	if (initialDossiers !== previousDossiers) {
+		setFilteredDossiers(initialDossiers);
+		setPreviousDossiers(initialDossiers);
+	}
+
+	if (defaultValue !== previousDefaultValue) {
+		setPreviousDefaultValue(defaultValue);
+		setInputValue(defaultValue);
 	}
 
 	useEffect(() => {
@@ -99,6 +106,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
+	const rightCaptionAlignment = isErrorRightAligned ? {
+		right: '0px'
+	} : {};
+
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
@@ -112,6 +123,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					};
 				},
 			},
+			Caption: {
+				style: () => ({
+					...rightCaptionAlignment
+				})
+			}
 		}}
 		{...{
 			'data-epo': `epo-dossier-number-${meta.version}`,
@@ -273,7 +289,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							/**
 							 * Input value is set filter has to be done
 							 */
-							if (inputValue.length > 0) {
+							if (inputValue && inputValue.length > 0) {
 								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
 								setFilteredDossiers(newfilteredDossiers);
 							}
@@ -285,7 +301,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							/**
 							 * Input value is set filter has to be done
 							 */
-							if (inputValue.length > 0) {
+							if (inputValue && inputValue.length > 0) {
 								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
 								setFilteredDossiers(newfilteredDossiers);
 							}
