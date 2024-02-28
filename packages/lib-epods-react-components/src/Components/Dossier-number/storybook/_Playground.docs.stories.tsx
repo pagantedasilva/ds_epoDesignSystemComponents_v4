@@ -1,0 +1,39 @@
+import React from 'react';
+
+import { DossierNumber, DossierNumberProps } from '..';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { argTypes } from './config/argTypes'
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { examplesJson, infoDescription } from './config/DocsConfig'
+
+export default {
+	title: 'EPO/DossierNumber',
+	component: DossierNumber,
+	argTypes: argTypes,
+	args: {
+		story: "prod"
+	},
+	parameters: {
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
+		design: {
+			type: "figma",
+			url: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0.1-Button?node-id=558-39021&t=eeCcsiZ8NaY193P8-0" // <-- paste here!
+		}
+	},
+};
+
+export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
+	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
+
+	return <div className="p-m">
+		<DossierNumber {...args}
+			autofocus
+			dossiers={dossiers}
+			inputPlaceholder='Enter dossier number'
+			actionButtonTooltip="Open"
+			onItemSelect={(item) => console.log('item selected', item)}
+			onInputSelect={(value) => console.log('input selected', value)}
+			onButtonClick={(value) => console.log('button clicked', value)}
+		/>
+	</div>
+};

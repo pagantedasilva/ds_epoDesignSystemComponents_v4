@@ -1,12 +1,16 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
+export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+
 export interface ProjectData {
 	id: string | number;
 	label: string;
 	icon: string;
+	iconSource: TIconSource;
 	url?: string;
 }
+
 export interface UserData {
 	/**
 	 * Unique identifier of a logged-in user
@@ -19,11 +23,7 @@ export interface UserData {
 	/**
 	 * Apps and/or projects (Not favorite)
 	 */
-	allProjects: ProjectData[];
-	/**
-	 * Favorite apps and/or projects
-	 */
-	highlightedProjects: ProjectData[];
+	projects: ProjectData[];
 }
 
 export type LanguageItemType = {
@@ -98,9 +98,9 @@ export type LeftContainerHeaderType = {
 	 */
 	onClickProductName?: (event: MouseEvent) => void;
 	/**
-	 * 
+	 *
 	 */
-	size?: 'default' | 'compact'
+	size?: 'default' | 'compact';
 };
 
 export type RightContainerHeaderType = {

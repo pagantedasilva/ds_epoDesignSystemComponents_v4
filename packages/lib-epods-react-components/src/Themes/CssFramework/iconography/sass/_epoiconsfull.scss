@@ -1,32 +1,95 @@
 @import '../../abstracts/iconography/variables';
 
-[class^='icon-'],
-[class*=' icon-'] {
-	/* use !important to prevent issues with browser extensions that change fonts */
-	font-family: '#{$icomoon-font-family}' !important;
-	speak: never;
-	font-style: normal;
-	font-weight: normal;
-	font-variant: normal;
-	text-transform: none;
-	line-height: 1;
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'EPO-DS-Custom-Icon-Font-V2' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
 
-	/* Enable Ligatures ================ */
-	letter-spacing: 0;
-	-webkit-font-feature-settings: 'liga';
-	-moz-font-feature-settings: 'liga=1';
-	-moz-font-feature-settings: 'liga';
-	-ms-font-feature-settings: 'liga' 1;
-	font-feature-settings: 'liga';
-	-webkit-font-variant-ligatures: discretionary-ligatures;
-	font-variant-ligatures: discretionary-ligatures;
-
-	/* Better Font Rendering =========== */
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-
+.icon-EPyQUE_logo {
+  &:before {
+    content: $icon-EPyQUE_logo; 
+  }
+}
+.icon-task_management_logo {
+  &:before {
+    content: $icon-task_management_logo; 
+  }
+}
+.icon-ansera_logo {
+  &:before {
+    content: $icon-ansera_logo; 
+  }
+}
+.icon-BMCD_logo {
+  &:before {
+    content: $icon-BMCD_logo; 
+  }
+}
+.icon-CLASMA_logo {
+  &:before {
+    content: $icon-CLASMA_logo; 
+  }
+}
+.icon-classera_logo {
+  &:before {
+    content: $icon-classera_logo; 
+  }
+}
+.icon-dossier_portfolio_logo {
+  &:before {
+    content: $icon-dossier_portfolio_logo; 
+  }
+}
+.icon-form_drafter_logo {
+  &:before {
+    content: $icon-form_drafter_logo; 
+  }
+}
+.icon-OPST_logo {
+  &:before {
+    content: $icon-OPST_logo; 
+  }
+}
+.icon-OPUS_logo {
+  &:before {
+    content: $icon-OPUS_logo; 
+  }
+}
+.icon-planning_tool_logo {
+  &:before {
+    content: $icon-planning_tool_logo; 
+  }
+}
+.icon-preclatool_logo {
+  &:before {
+    content: $icon-preclatool_logo; 
+  }
+}
+.icon-reclatool_logo {
+  &:before {
+    content: $icon-reclatool_logo; 
+  }
+}
 .icon-code_block {
   &:before {
     content: $icon-code_block; 
@@ -75,6 +138,16 @@
 .icon-table {
   &:before {
     content: $icon-table; 
+  }
+}
+.icon-right_panel_open {
+  &:before {
+    content: $icon-right_panel_open; 
+  }
+}
+.icon-right_panel_close {
+  &:before {
+    content: $icon-right_panel_close; 
   }
 }
 .icon-dot_view {
@@ -6461,4 +6534,3 @@
     content: $icon-add_basket_outline; 
   }
 }
-

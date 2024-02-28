@@ -1,8 +1,7 @@
-import { userData } from './../Header-next/storybook/mockData';
-import { UserData } from '../Header-next/types';
-import { CancelDrop, KeyboardCoordinateGetter, UniqueIdentifier, Modifiers } from '@dnd-kit/core';
-import { ReactNode } from 'react';
+import { CancelDrop, KeyboardCoordinateGetter, Modifiers, UniqueIdentifier } from '@dnd-kit/core';
 import { SortingStrategy } from '@dnd-kit/sortable';
+import { ReactNode } from 'react';
+import { UserData } from '../Header-next/types';
 
 export interface ISmartState {}
 
@@ -19,10 +18,15 @@ export interface ISharedExternalProps {
 	 */
 	isDraggable?: boolean;
 	/**
+	 * Z-index for the overlay while dragging
+	 * This Z-index should be higher than the container of the component
+	 */
+	dragOverlayZIndex?: number;
+	/**
 	 * Event triggered once a drag and drop is finished.
 	 * Updated state of the UserData (allProjects & highlightProject)
 	 */
-	onStateChange?: (userData: UserData) => {};
+	onStateChange?: (userData: UserData) => any;
 } // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
@@ -42,10 +46,7 @@ export interface ISmartOwnStateToDummyProps {
 // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	rootref?: any;
-}
+export interface IDummyOwnProps {}
 
 // Types for event handlings
 export interface IHandlers {}
@@ -77,10 +78,13 @@ export interface MultipleContainerProps {
 	scrollable?: boolean;
 	vertical?: boolean;
 	children?: ReactNode[];
-	onStateChange?: (containerData: {
-		allProjects: UniqueIdentifier[];
-		highlightedProjects: UniqueIdentifier[];
-	}) => void;
+	/**
+	 * Z-index for the overlay while dragging
+	 * This Z-index should be higher than the container of the component
+	 */
+	dragOverlayZIndex: number;
+
+	onStateChange?: (newState: { projects: UniqueIdentifier[] }) => void;
 }
 
 export interface SortableItemProps {

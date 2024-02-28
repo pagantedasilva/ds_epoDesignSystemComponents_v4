@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
@@ -24,10 +24,13 @@ export interface TabMenuButtonProps {
 	tabRef: any;
 	truncateText: boolean;
 	size: string;
+	phantom?: boolean;
 	showOptions?: boolean;
 	callToClose: any;
 	tabIndex: string | number;
 	closeContextMenu?: any;
+	className?: string;
+	controlsOnDisabledTabs: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -53,10 +56,13 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	tabRef,
 	truncateText,
 	size,
+	phantom,
 	showOptions = true,
 	callToClose,
 	tabIndex,
 	closeContextMenu,
+	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -74,6 +80,8 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			onClick={handleClick}
 			ref={tabRef}
 			edit={isTabEditing}
+			phantom={phantom}
+			className={className}
 		>
 			<div
 				className={css({
@@ -130,23 +138,33 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			</div>
 
 			{!dropdownOptions?.length && !isTabEditing ? (
-				<span style={{ width: '14px', display: 'block' }} />
+				<></>
 			) : (
 				<div
 					className={css({
-						display: isActive && !isTabEditing && showOptions ? 'flex' : 'none',
+						display:
+							((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions
+								? 'flex'
+								: 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
-						tabIndex={isDisabled ? -1 : 0}
-						disabled={isDisabled}
+						tabIndex={0}
+						disabled={false}
 						icon="more_vert"
 						aria-label="tab options"
 						iconChevron={false}
 						theme="minimal"
-						styleListContainer={{ textAlign: 'left', width: '300px' }}
+						styleListContainer={{
+							textAlign: 'left',
+							width: '300px',
+							maxHeight: '780px',
+							overflowY: 'auto',
+							scrollbarWidth: undefined,
+							scrollbarColor: undefined,
+						}}
 						size="compact"
 						ignoreBoundary={true}
 						popoverProps={{ returnFocus: false }}

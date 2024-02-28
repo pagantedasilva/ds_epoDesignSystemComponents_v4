@@ -63,11 +63,17 @@ export default {
 				options: ['mini', 'compact', 'default'],
 			},
 		},
-		phantomTabs: { description: 'Allows to select between the default solid tabs or phanto styled tabs' },
+		phantomTabs: { description: 'Allows to select between the default solid tabs or phantom styled tabs' },
 		contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
 		truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
 		showOptions: {
 			description: 'Set the display property of the handle dropdown button.',
+		},
+		className: {
+			description: 'Set the custom styles for the tabs container.',
+		},
+		controlsOnDisabledTabs: {
+			description: 'Enables the Dropdown and the Context menus for disabled tabs and makes them focusable.',
 		},
 	},
 	args: {
@@ -106,6 +112,8 @@ export default {
 		contextMenuOnlyOnActive: false,
 		truncateText: false,
 		showOptions: true,
+		className: {},
+		controlsOnDisabledTabs: true,
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -158,7 +166,15 @@ export const PlaygroundLite = (args: any) => {
 				id: 'option-1',
 				subList: [
 					{ label: 'You have to update the style', actionId: 'option-1' },
-					{ label: '..and then the overrides props', actionId: 'option-1' },
+					{
+						label: '..and then the overrides props',
+						actionId: 'option-1',
+						subList: [
+							{ label: 'You have to update the style', actionId: 'option-1' },
+							{ label: '..and then the overrides props', actionId: 'option-1' },
+							{ label: 'with a custom component', actionId: 'option-1' },
+						],
+					},
 					{ label: 'with a custom component', actionId: 'option-1' },
 				],
 			},
@@ -277,6 +293,8 @@ export const PlaygroundLite = (args: any) => {
 				contextMenuOnlyOnActive={args.contextMenuOnlyOnActive}
 				truncateText={args.truncateText}
 				showOptions={args.showOptions}
+				className={args.className}
+				controlsOnDisabledTabs={args.controlsOnDisabledTabs}
 			/>
 			<p>Content for {tabs.find(tab => tab.id == selectedTab)?.name}</p>
 		</div>
