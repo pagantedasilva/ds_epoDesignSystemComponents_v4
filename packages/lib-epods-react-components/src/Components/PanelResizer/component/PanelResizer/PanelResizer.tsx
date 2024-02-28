@@ -10,6 +10,10 @@ const COLLAPSED_PANEL_HEIGHT = 72;
 const EXPANDED_PANEL_HEIGHT = 900;
 const RESIZE_STEP = 48;
 
+const MINIMUM_TEXT_LENGHT = 54;
+const MAXIMUM_TEXT_LENGHT = 314;
+const TEXT_RESPONSIVE_STEP = 10;
+
 type Axis = 'x' | 'y';
 
 const checkIfOverflow = (direction: Axis, containerRef) => {
@@ -44,18 +48,31 @@ const PanelResizer = props => {
 
 	const [overflowingItems, setOverflowingItems] = useState([]);
 
+	const [textLenght, setTextLength] = useState(MAXIMUM_TEXT_LENGHT);
+
 	useEffect(() => {
 		// Main responsive effect: It handles the breakpoint based on the items overflow
 		const handleOverflowCheck = () => {
 			let axis: Axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
 			let isOverflow = checkIfOverflow(axis, containerRef);
+
 			if (isOverflow && currentBreakpoint < 5) {
-				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
+				if (currentBreakpoint === 1 && textLenght > MINIMUM_TEXT_LENGHT) {
+					setTextLength(prevLength => prevLength - TEXT_RESPONSIVE_STEP);
+				} else {
+					setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
+				}
 			} else if (
 				currentBreakpoint > 0 &&
 				(items.length < prevItemsRef.current.length || draggedPanelHeight > prevDraggedPanelHeight.current) // Asserts decreasing items or increasing panel height. TODO: Review if it is the best solution
 			) {
-				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint - 1);
+				setCurrentBreakpoint(prevBreakpoint => {
+					// This condition is checked here instead next to the setter due to js asyncronism bug
+					if (prevBreakpoint - 1 === 1) {
+						setTextLength(MAXIMUM_TEXT_LENGHT);
+					}
+					return prevBreakpoint - 1;
+				});
 			}
 			prevItemsRef.current = items;
 			prevDraggedPanelHeight.current = draggedPanelHeight;
@@ -92,7 +109,7 @@ const PanelResizer = props => {
 		}
 
 		return () => clearInterval(interval);
-	}, [items, currentBreakpoint, draggedPanelHeight]);
+	}, [items, currentBreakpoint, draggedPanelHeight, textLenght]);
 
 	useEffect(() => {
 		/**
@@ -233,6 +250,7 @@ const PanelResizer = props => {
 								className="drawer-item"
 								currentBreakpoint={currentBreakpoint}
 								hidden={currentBreakpoint === 5 && index >= items.length - overflowingItems.length} // Hides the drawers are oveflowing in the 5th breakpoint
+								textLenght={textLenght}
 							/>
 						</>
 					);

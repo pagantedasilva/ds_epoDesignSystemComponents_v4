@@ -36,7 +36,7 @@ const DrawerItem = props => {
 					alignItems: 'center',
 				})}`}
 			>
-				1
+				{currentBreakpoint}
 			</div>
 
 			<div

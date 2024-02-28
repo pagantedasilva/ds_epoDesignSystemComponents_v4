@@ -101,7 +101,7 @@ const generateRandomData = count => {
 	return data;
 };
 
-const MAX_ITEMS = 500;
+const MAX_ITEMS = 200;
 const INITIAL_ITEMS = 5;
 
 export const PlaygroundLite = (args: any) => {
@@ -122,6 +122,24 @@ export const PlaygroundLite = (args: any) => {
 		>
 			{/* Controls */}
 			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
+				{/*Notes */}
+				<h2>Known bugs</h2>
+				<h3>01 Dropdown is not showing always</h3>
+				<p>
+					When resizing the drawer panel <b>from more to less height</b>, depending of the last item width is
+					not showing the dropdown button, however it is rendering in the overflow.
+				</p>
+				<p>
+					This bug not happens when resizing <b>from less to more height</b>
+				</p>
+				<h3>02 Not a bug, but a desirable effect</h3>
+				<p>
+					The <b>text resizing algorithm</b>is only triggering on breakpoint 1 {`(01 text resizing)`} however,
+					it will be nice to trigger it on each breakpoint so there are no empty rows between breakpoints
+				</p>
+				<p>This will have a performance drawback anyway</p>
+				{/*End of notes */}
+
 				<h2>Number of items</h2>
 				<div className={css({ display: 'flex' })}>
 					<Button
