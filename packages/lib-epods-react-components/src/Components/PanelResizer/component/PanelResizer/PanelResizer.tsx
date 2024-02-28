@@ -6,10 +6,13 @@ import DrawerItem from '../DrawerItem/DrawerItem';
 import { Settings } from '../../../../Icons/Settings';
 import { DropdownButton } from '../../../../Components';
 
-const COLLAPSED_PANEL_HEIGHT = 80;
-const EXPANDED_PANEL_HEIGHT = 500;
+const COLLAPSED_PANEL_HEIGHT = 72;
+const EXPANDED_PANEL_HEIGHT = 900;
+const RESIZE_STEP = 48;
 
-const checkIfOverflow = (direction: 'x' | 'y', containerRef) => {
+type Axis = 'x' | 'y';
+
+const checkIfOverflow = (direction: Axis, containerRef) => {
 	const container = containerRef.current;
 	if (container) {
 		if (direction === 'x') {
@@ -22,52 +25,53 @@ const checkIfOverflow = (direction: 'x' | 'y', containerRef) => {
 };
 
 const PanelResizer = props => {
-	const { items, overrideCurrentBreakpoint } = props;
+	const { items } = props;
 	const [css] = useStyletron();
+
+	// TODO: unify containerRef and itemsContainerRef on a single useRef
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const itemsContainerRef = useRef<HTMLDivElement | null>(null);
 
 	const [isResizing, setIsResizing] = useState(false);
 	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
 
-	const [currentBreakpoint, setCurrentBreakpoint] = useState(
-		overrideCurrentBreakpoint !== undefined ? overrideCurrentBreakpoint : 0,
-	);
+	const [currentBreakpoint, setCurrentBreakpoint] = useState(0);
 
-	// TODO: Delete when breakpoint slider is not needed
-	useEffect(() => {
-		if (overrideCurrentBreakpoint !== undefined) {
-			setCurrentBreakpoint(overrideCurrentBreakpoint);
-		}
-	}, [overrideCurrentBreakpoint]);
-
+	// This ref is used to know if the items are decreasing TODO: Review if it is the best solution
 	const prevItemsRef = useRef(items);
+	// This ref is used to know if the panel height is increasing. TODO: Review if it is the best solution
+	const prevDraggedPanelHeight = useRef(draggedPanelHeight);
 
 	const [overflowingItems, setOverflowingItems] = useState([]);
-
-	console.log('overflowingItems', overflowingItems);
 
 	useEffect(() => {
 		// Main responsive effect: It handles the breakpoint based on the items overflow
 		const handleOverflowCheck = () => {
-			let axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
+			let axis: Axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
 			let isOverflow = checkIfOverflow(axis, containerRef);
 			if (isOverflow && currentBreakpoint < 5) {
 				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint + 1);
-			} else if (currentBreakpoint > 0 && items.length < prevItemsRef.current.length) {
+			} else if (
+				currentBreakpoint > 0 &&
+				(items.length < prevItemsRef.current.length || draggedPanelHeight > prevDraggedPanelHeight.current) // Asserts decreasing items or increasing panel height. TODO: Review if it is the best solution
+			) {
 				setCurrentBreakpoint(prevBreakpoint => prevBreakpoint - 1);
 			}
 			prevItemsRef.current = items;
+			prevDraggedPanelHeight.current = draggedPanelHeight;
 		};
 
 		handleOverflowCheck();
+		// TODO: Check an alternative to the interval
 		const interval = setInterval(handleOverflowCheck, 3000);
 
 		// Secondary effects based on the current breakpoint
+		// In the 5th breakpoint, it checks the overflowing items and populates an array to use it in the dropdown
 		const checkOverflowingItems = () => {
 			const container = itemsContainerRef.current;
 			if (container) {
 				const containerRect = container.getBoundingClientRect();
+				// TODO: check if there is a better method than populating a list of HTML items
 				const htmlItems = Array.from(container.children);
 				const overflowing = htmlItems.filter(item => {
 					const itemRect = item.getBoundingClientRect();
@@ -79,74 +83,16 @@ const PanelResizer = props => {
 
 		switch (currentBreakpoint) {
 			case 1:
-				// Algorithm to decrease the width of the elements
+				// Algorithm to decrease the width of the elements TODO
 				break;
 			case 5:
 				// Algorithm to decrease the width of the elements
-				let axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
-				let isOverflow = checkIfOverflow(axis, containerRef);
-				if (isOverflow) {
-					checkOverflowingItems();
-				}
+				checkOverflowingItems();
 				break;
 		}
 
 		return () => clearInterval(interval);
 	}, [items, currentBreakpoint, draggedPanelHeight]);
-
-	// const [maxItemWidth, setMaxItemWidth] = useState<number | undefined>(undefined);
-
-	// useEffect(() => {
-	// 	const handleResize = async () => {
-	// 		const container = containerRef.current;
-	// 		if (container) {
-	// 			let isOverflow = container.scrollHeight > container.clientHeight;
-
-	// 			while (isOverflow) {
-	// 				// First, iterate through each element and find the width of the maximum width item
-	// 				const items = container.getElementsByClassName('drawer-item');
-	// 				let currentMaxWidth = 0;
-
-	// 				for (let i = 0; i < items.length; i++) {
-	// 					const item = items[i] as HTMLElement; // Cast to HTMLElement
-	// 					const itemWidth = item.clientWidth;
-
-	// 					if (itemWidth > currentMaxWidth) {
-	// 						currentMaxWidth = itemWidth;
-	// 					}
-	// 				}
-
-	// 				console.log('Current max width:', currentMaxWidth);
-
-	// 				// Set the value of that item and only that item -64px WIDTH_DECREMENT
-	// 				if (currentMaxWidth > 64) {
-	// 					setMaxItemWidth(currentMaxWidth - 64);
-	// 				}
-
-	// 				// Update the width of the biggest item
-	// 				const biggestItem = Array.from(items).find(
-	// 					item => (item as HTMLElement).clientWidth === currentMaxWidth,
-	// 				);
-	// 				if (biggestItem) {
-	// 					(biggestItem as HTMLElement).style.width = `${maxItemWidth}px`;
-	// 				}
-
-	// 				const TIMEOUT = 2;
-	// 				console.log(`Waiting for ${TIMEOUT} seconds...`);
-	// 				await new Promise(resolve => setTimeout(resolve, TIMEOUT));
-
-	// 				// Check overflow again after reducing width
-	// 				isOverflow = container.scrollHeight > container.clientHeight;
-	// 			}
-	// 		}
-	// 	};
-
-	// 	window.addEventListener('resize', handleResize);
-
-	// 	return () => {
-	// 		window.removeEventListener('resize', handleResize);
-	// 	};
-	// }, [maxItemWidth]);
 
 	useEffect(() => {
 		/**
@@ -168,14 +114,17 @@ const PanelResizer = props => {
 				return;
 			}
 
+			// This handles the resizing steps
 			const draggedWidth = window.innerHeight - e.clientY;
+			const initialStep = COLLAPSED_PANEL_HEIGHT + RESIZE_STEP;
+			const roundedWidth = initialStep + Math.floor((draggedWidth - initialStep) / RESIZE_STEP) * RESIZE_STEP;
 
-			if (draggedWidth <= COLLAPSED_PANEL_HEIGHT) {
+			if (roundedWidth <= COLLAPSED_PANEL_HEIGHT) {
 				setDraggedPanelHeight(COLLAPSED_PANEL_HEIGHT);
-			} else if (draggedWidth >= EXPANDED_PANEL_HEIGHT) {
+			} else if (roundedWidth >= EXPANDED_PANEL_HEIGHT) {
 				setDraggedPanelHeight(EXPANDED_PANEL_HEIGHT);
-			} else if (draggedWidth > COLLAPSED_PANEL_HEIGHT && draggedWidth < EXPANDED_PANEL_HEIGHT) {
-				setDraggedPanelHeight(draggedWidth);
+			} else if (roundedWidth > COLLAPSED_PANEL_HEIGHT && roundedWidth < EXPANDED_PANEL_HEIGHT) {
+				setDraggedPanelHeight(roundedWidth);
 			}
 		};
 
@@ -189,6 +138,7 @@ const PanelResizer = props => {
 		};
 	}, [isResizing]);
 
+	// TODO: Handle isCollapsed status on the chevron button
 	const [isCollapsed, setIsCollapsed] = useState(false);
 
 	const handleResizeToggle = () => {
@@ -230,9 +180,8 @@ const PanelResizer = props => {
 					display: 'flex',
 					gap: '4px',
 					width: '100%',
-					backgroundColor: 'lightgray',
 					flexWrap: draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'wrap' : 'nowrap',
-					height: `${draggedPanelHeight - 24}px`,
+					maxHeight: '100%',
 				})}
 				ref={itemsContainerRef}
 			>
@@ -240,6 +189,7 @@ const PanelResizer = props => {
 				{items?.map((item, index) => {
 					return (
 						<>
+							{/* Renders the dropdown on 5th breakpoint before the latest visible drawer */}
 							{currentBreakpoint === 5 && index === items.length - overflowingItems.length && (
 								<div
 									className={css({
@@ -282,7 +232,7 @@ const PanelResizer = props => {
 								title={item.name}
 								className="drawer-item"
 								currentBreakpoint={currentBreakpoint}
-								hidden={currentBreakpoint === 5 && index >= items.length - overflowingItems.length}
+								hidden={currentBreakpoint === 5 && index >= items.length - overflowingItems.length} // Hides the drawers are oveflowing in the 5th breakpoint
 							/>
 						</>
 					);

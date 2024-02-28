@@ -20,9 +20,7 @@ const DrawerItem = props => {
 				padding: '8px',
 				gap: '4px',
 				display: 'flex',
-				// flexDirection: 'row',
 				maxHeight: '44px',
-				// alignItems: 'start',
 				visibility: hidden ? 'hidden' : undefined,
 			})}`}
 		>

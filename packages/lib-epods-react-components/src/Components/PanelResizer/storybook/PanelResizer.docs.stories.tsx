@@ -82,17 +82,16 @@ export default {
 
 const generateRandomData = count => {
 	const data = [];
+	const SINGLE_CHAR_PROBABILITY = 0.3;
+	const MAX_CHARACTER_LENGTH = 35;
 	for (let i = 0; i < count; i++) {
 		const id = i.toString();
 		let name = '';
-		// Generate random number between 0 and 1
 		const probability = Math.random();
-		if (probability <= 0.3) {
-			// 30% probability for a single character item
+		if (probability <= SINGLE_CHAR_PROBABILITY) {
 			name = 'x';
 		} else {
-			// 70% probability for generating a random length between 1 and 35
-			const nameLength = Math.floor(Math.random() * 35) + 1;
+			const nameLength = Math.floor(Math.random() * MAX_CHARACTER_LENGTH) + 1;
 			for (let j = 0; j < nameLength; j++) {
 				name += 'x';
 			}
@@ -102,17 +101,25 @@ const generateRandomData = count => {
 	return data;
 };
 
+const MAX_ITEMS = 500;
+const INITIAL_ITEMS = 5;
+
 export const PlaygroundLite = (args: any) => {
 	const [css] = useStyletron();
 
-	const [overrideCurrentBreakpoint, setOverrideCurrentBreakpoint] = useState([0]);
-	const [numberOfItems, setNumberOfItems] = useState([5]);
-	const [isChecked, setChecked] = React.useState(false);
+	const [numberOfItems, setNumberOfItems] = useState([INITIAL_ITEMS]);
 
-	const randomData = useMemo(() => generateRandomData(100), []);
+	const randomData = useMemo(() => generateRandomData(MAX_ITEMS), []);
 
 	return (
-		<div className={css({ height: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' })}>
+		<div
+			className={css({
+				height: '95vh',
+				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'flex-end',
+			})}
+		>
 			{/* Controls */}
 			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
 				<h2>Number of items</h2>
@@ -130,7 +137,7 @@ export const PlaygroundLite = (args: any) => {
 						onChange={({ value }) => value && setNumberOfItems(value)}
 						onFinalChange={({ value }) => setNumberOfItems(value)}
 						min={0}
-						max={30}
+						max={MAX_ITEMS}
 						step={1}
 					/>
 					<Button
@@ -141,36 +148,11 @@ export const PlaygroundLite = (args: any) => {
 						+ Drawer
 					</Button>
 				</div>
-
-				<h2>Breakpoint</h2>
-				<Toggle
-					{...args}
-					className={args.justifyContentBetween ? 'justify-content-between w100 d-flex' : 'd-flex'}
-					checked={isChecked}
-					innerLabels={['Yes', 'No']}
-					onChange={(e: any) => setChecked(e.target.checked)}
-				>
-					Override breakpoint
-				</Toggle>
-				{isChecked && (
-					<Slider
-						{...args}
-						value={overrideCurrentBreakpoint}
-						onChange={({ value }) => value && setOverrideCurrentBreakpoint(value)}
-						onFinalChange={({ value }) => setOverrideCurrentBreakpoint(value)}
-						min={0}
-						max={5}
-						step={1}
-					/>
-				)}
 			</div>
 			{/* End of controls */}
 
 			<div className={css({ display: 'flex', width: '100%', alignItems: 'start' })}>
-				<PanelResizer
-					items={randomData.slice(0, numberOfItems[0])}
-					currentBreakpoint={isChecked ? overrideCurrentBreakpoint[0] : undefined}
-				/>
+				<PanelResizer items={randomData.slice(0, numberOfItems[0])} />
 			</div>
 		</div>
 	);
