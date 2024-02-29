@@ -1,13 +1,7 @@
 import React from 'react';
 
-import { IPropTypes, Tag } from './TagDoc';
-import { ColorPalette } from '../../../Themes/base/colorPalette';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea } from '../../Textarea';
-import { Button } from '../../Button';
+import { Tag } from './TagDoc';
 import { Tag as _Tag } from '..';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Information/Tag/Theme and layout/Themes',
@@ -15,9 +9,6 @@ export default {
 	argTypes: {},
 	parameters: {
 		docs: {
-			source: {
-				type: 'code',
-			},
 			description: {
 				component: 'A tag contains concise text representing categories.',
 			},
@@ -71,7 +62,6 @@ export const Themes = () => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-
 				disabled
 				theme="cyan"
 			>
@@ -88,7 +78,6 @@ export const Themes = () => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-
 				disabled
 				theme="outline"
 			>

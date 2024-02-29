@@ -53,11 +53,6 @@ export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	 * */
 	actionIconColor?: string;
 	/**
-	 * Defines the variant of the component
-	 * @defaults to 'solid'
-	 * */
-	variant?: Exclude<keyof VARIANT, 'light'>;
-	/**
 	 * Text to display in native OS tooltip on long hover
 	 * */
 	title?: string;
@@ -83,8 +78,8 @@ export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	kind?: 'neutral' | 'positive' | 'warning' | 'negative';
 }
 
-export const Tag: FC<IPropTypes> = props => {
-			return <BaseTag {...props} />;
-		};
+export const Tag: FC<IPropTypes> = (props) => {
+	return <BaseTag {...props} />;
+};
 
 export default React.memo(Tag);

@@ -1,7 +1,8 @@
 import { borderRadius, borderWidth, paddingSize, marginSize, borderColor } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
+import { IDummyProps, TSize, TTheme } from './types';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { focusRing } from '../..//Themes/base/focusRing';
+import { StyleObject } from 'styletron-standard';
 
 const backgroundColors: { [key: string]: string } = {
 	indigo: 'var(--epods--color-bg-tag-indigo)',
@@ -40,34 +41,34 @@ const closableClickColors: { [key: string]: string } = {
 	'outline-blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
 };
 
-export const getTextColor = (theme: string) => {
+export const getTextColor = (theme: keyof typeof TTheme) => {
 	if (theme === 'outline') return 'var(--epods--color-text-tag-outline)';
 
 	return 'var(--epods--color-text-tag)';
 };
 
-export const getDisabledBackgroundColor = (theme: string) => {
+export const getDisabledBackgroundColor = (theme: keyof typeof TTheme) => {
 	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
 		return 'var(--epods--color-bg-tag-outline-disabled)';
 
 	return 'var(--epods--color-bg-tag-disabled)';
 };
 
-export const getDisabledTextColor = (theme: string) => {
+export const getDisabledTextColor = (theme: keyof typeof TTheme) => {
 	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
 		return 'var(--epods--color-text-tag-outline-disabled)';
 
 	return 'var(--epods--color-text-tag-disabled)';
 };
 
-export const getDisabledBorderColor = (theme: string) => {
+export const getDisabledBorderColor = (theme: keyof typeof TTheme) => {
 	if (theme === 'outline' || theme === 'outline-indigo' || theme === 'outline-cyan' || theme === 'outline-blue-grey')
 		return 'var(--epods--color-border-tag-outline-disabled)';
 
 	return 'var(--epods--color-border-tag-disabled)';
 };
 
-export const tagDefaultStyles = (props: IDummyProps, size: string) => {
+export const tagDefaultStyles = (props: IDummyProps, size: keyof typeof TSize): StyleObject => {
 	const { theme } = props;
 	const _hover = props.hoverColor ? { backgroundColor: props.hoverColor } : {};
 	const _active = props.activeColor ? { backgroundColor: props.activeColor } : {};
@@ -91,11 +92,16 @@ export const tagDefaultStyles = (props: IDummyProps, size: string) => {
 		height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
 		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
-		...marginSize('var(--epods--space-inset-xs2)', 'var(--epods--space-inset-s)', 'var(--epods--space-inset-xs2)', '0') // Tag might be used in group of tags; to remove double horintal space between them
+		...marginSize(
+			'var(--epods--space-inset-xs2)',
+			'var(--epods--space-inset-s)',
+			'var(--epods--space-inset-xs2)',
+			'0',
+		), // Tag might be used in group of tags; to remove double horintal space between them
 	};
 };
 
-export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
+export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme): StyleObject => {
 	const { theme } = props;
 
 	return {
@@ -111,13 +117,7 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	};
 };
 
-export const tagActionStyles = (
-	props: IDummyProps,
-	$variant: string,
-	$theme: typeof Theme,
-	$isFocused: boolean,
-	size: string,
-) => {
+export const tagActionStyles = (props: IDummyProps, $isFocused: boolean, size: keyof typeof TSize): StyleObject => {
 	const { theme } = props; // theme variants
 
 	const BG = {
@@ -136,6 +136,9 @@ export const tagActionStyles = (
 		},
 		':focus': focusRing,
 	};
+
+	const isOutline = props.theme.includes('outline');
+
 	return {
 		width: 'var(--epods--tag-action-close-width)',
 		height: size === 'default' ? 'var(--epods--tag-default-height)' : 'var(--epods--tag-compact-height)',
@@ -148,57 +151,21 @@ export const tagActionStyles = (
 			'var(--epods--tag-action-close-padding-left)',
 		),
 		...marginSize('0', '0', '0', 'var(--epods--space-inset-xs2)'),
-		borderLeftWidth:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? '1px'
-				: '0',
-		borderLeftStyle:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? 'solid'
-				: 'unset',
+		borderLeftWidth: isOutline ? '1px' : '0',
+		borderLeftStyle: isOutline ? 'solid' : 'unset',
 		borderLeftColor: props.disabled ? getDisabledBorderColor(theme) : backgroundColors[theme],
-		borderTopWidth:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? '1px'
-				: '0',
-		borderTopStyle:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? 'solid'
-				: 'unset',
+		borderTopWidth: isOutline ? '1px' : '0',
+		borderTopStyle: isOutline ? 'solid' : 'unset',
 		borderTopColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
-		borderBottomWidth:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? '1px'
-				: '0',
-		borderBottomStyle:
-			props.theme === 'outline' ||
-			props.theme === 'outline-indigo' ||
-			props.theme === 'outline-cyan' ||
-			props.theme === 'outline-blue-grey'
-				? 'solid'
-				: 'unset',
+		borderBottomWidth: isOutline ? '1px' : '0',
+		borderBottomStyle: isOutline ? 'solid' : 'unset',
 		borderBottomColor: props.disabled ? getDisabledBorderColor(theme) : borderColors[theme],
 		...BG,
 		...($isFocused ? focusRing : {}),
 	};
 };
 
-export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme, size: string) => {
+export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme, size: keyof typeof TSize): StyleObject => {
 	const { theme } = props;
 
 	return {
