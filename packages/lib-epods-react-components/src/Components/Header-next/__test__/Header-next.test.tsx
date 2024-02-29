@@ -7,7 +7,6 @@ import { EPOLogo } from '../EPOLogo';
 import { Header } from '../index';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
 import { headerShortcuts } from '../shortcuts/headerShortcuts';
-import { projects } from '../storybook/mockData';
 
 describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
@@ -93,8 +92,65 @@ describe('Header-next component', () => {
 					loggedInUser={{
 						userId: '1',
 						userName: 'Pedro Agante Da Silva',
-						allProjects: projects,
-						highlightedProjects: projects,
+						projects: [
+							{
+								id: 1,
+								label: 'Ansera',
+								icon: 'ansera_logo',
+								url: 'https://endurance.internal.epo.org/ansera/osa/',
+								iconSource: 'ICON',
+							},
+							{
+								id: 2,
+								label: 'Added matter check',
+								icon: 'added_matter_check',
+								url: '',
+								iconSource: 'ICON',
+							},
+							{
+								id: 3,
+								label: 'BMCD',
+								icon: 'BMCD_logo',
+								url: '',
+								iconSource: 'ICON',
+							},
+							{
+								id: 4,
+								label: 'Classera',
+								icon: 'classera_logo',
+								url: '',
+								iconSource: 'ICON',
+							},
+							{
+								id: 5,
+								label: 'DFR',
+								icon: 'dfr',
+								url:
+									'https://batavia.internal.epo.org/digital-file-repository/digital-file-repository-frontend-prod/',
+								iconSource: 'ICON',
+							},
+							{
+								id: 6,
+								label: 'OPUS',
+								icon: 'OPUS_logo',
+								url: '',
+								iconSource: 'ICON',
+							},
+							{
+								id: 7,
+								label: 'Task manager',
+								icon: 'task_management_logo',
+								url: '',
+								iconSource: 'ICON',
+							},
+							{
+								id: 8,
+								label: 'Dossier portfolio',
+								icon: 'dossier_portfolio_logo',
+								url: '',
+								iconSource: 'ICON',
+							},
+						],
 					}}
 				/>
 			</KeyboardShortcutsProvider>
@@ -315,7 +371,7 @@ describe('Header-next component', () => {
 		expect(shortcuts).toBeDefined();
 		userEvent.click(shortcuts);
 		expect(mockClickShortcuts).toHaveBeenCalled();
-		const closeButton: HTMLElement = screen.getByLabelText('Close', {selector: 'span'});
+		const closeButton: HTMLElement = screen.getByLabelText('Close', { selector: 'span' });
 		expect(closeButton).toBeDefined();
 		userEvent.click(closeButton);
 		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();

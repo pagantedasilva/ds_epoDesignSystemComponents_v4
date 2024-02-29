@@ -8,42 +8,43 @@ export const wrapper = () => {
 			'translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scaleX(var(--scale-x, 1)) scaleY(var(--scale-y, 1))',
 		transformOrigin: '0 0',
 		touchAction: 'manipulation',
+		':hover': {
+			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
+		},
+		':has(.epods-switcher-wrapper > a:focus)': {
+			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
+		},
 	} as StyleObject;
 };
 
 export const itemStyle = (dragOverlay: boolean) => {
 	return {
-		position: 'relative',
-		display: 'flex',
-		flexGrow: 1,
+		'-webkit-tap-highlight-color': 'transparent',
 		alignItems: 'center',
 		backgroundColor: 'var(--epods--color-bg)',
-		outline: 'none',
-		border: dragOverlay ? '1px solid var(--epods--color-border-active, #0B0C0C)' : '1px solid transparent',
 		borderRadius: 'var(--epods--border-radius)',
+		boxShadow: dragOverlay ? '0 0 0px 2.01px var(--epods--color-bg-primary) inset !important' : 'none',
 		boxSizing: 'border-box',
-		listStyle: 'none',
-		transformOrigin: '50% 50%',
-		'-webkit-tap-highlight-color': 'transparent',
 		color: '#333',
-		fontWeight: '600',
+		cursor: dragOverlay ? 'grabbing' : 'pointer',
+		display: 'flex',
+		flexGrow: 1,
 		fontSize: 'var(--epods--app-switcher-font-size)',
-		whiteSpace: 'nowrap',
+		fontWeight: '600',
+		listStyle: 'none',
+		outline: dragOverlay ? '2.01px solid transparent !important' : 'none',
+		outlineOffset: 0,
+		position: 'relative',
 		transform: 'scale(var(--scale, 1))',
+		transformOrigin: '50% 50%',
 		transition: 'box-shadow 200ms cubic-bezier(0.18, 0.67, 0.6, 1.22)',
-		cursor: dragOverlay ? 'grabbing' : 'grab',
-		':focus-visible': {
-			boxShadow:
-				'0 0px 4px 1px #4c9ffe, 0 0 0 calc(1px / var(--scale-x, 1)) rgba(63, 63, 68, 0.05), 0 1px calc(3px / var(--scale-x, 1)) 0 rgba(34, 33, 81, 0.15)',
-		},
-		':hover': {
-			backgroundColor: dragOverlay ? 'var(--epods--color-bg)' : 'var(--epods--color-bg-secondary)',
-		},
+		whiteSpace: 'nowrap',
+		zIndex: 1,
 	};
 };
 
-export const itemDragging = (condition: boolean) => {
-	return condition
+export const itemDragging = (dragging: boolean) => {
+	return dragging
 		? {
 				opacity: '1',
 				backgroundColor: 'var(--epods--color-bluegrey-100)',

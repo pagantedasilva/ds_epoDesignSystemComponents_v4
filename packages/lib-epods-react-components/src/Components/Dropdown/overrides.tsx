@@ -187,6 +187,7 @@ export const overrides = (
 						// aria-label={undefined}
 						tooltipContent="Clear"
 						aria-label="Clear"
+						disableClearTooltip={props.disableClearTooltip}
 					/>
 				);
 			},

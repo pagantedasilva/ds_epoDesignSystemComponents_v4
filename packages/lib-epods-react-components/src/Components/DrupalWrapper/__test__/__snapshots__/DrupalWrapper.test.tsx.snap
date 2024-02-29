@@ -1,0 +1,240 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DrupalWrapper component is rendered 1`] = `
+<div
+  class="bg text-primary d-flex flex-column overflow-hidden vh-100"
+  data-testid="epo-drupal-wrapper"
+  id="drupal-wrapper"
+>
+  <header
+    class="align-items-center d-flex epo_af epo_ag epo_ah epo_ae"
+  >
+    <img
+      class="ml-s2 epo_ai"
+      src="https://designsystem.internal.epo.org/themes/custom/epo_intranet/logo.svg"
+    />
+    <h1
+      class="h4 d-inline-block mr-l text-semibold ml-m2 my-0"
+    >
+      DESIGN SYSTEM
+    </h1>
+    <div
+      aria-label="button group"
+      class="d-inline-block buttongroup epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au"
+      data-baseweb="button-group"
+      data-epo="epo-buttongroup-30x"
+      part="epo-buttongroup-30x"
+      role="group"
+      theme="toggle"
+    >
+      <button
+        aria-checked="false"
+        class="text-regular epo_aj epo_ak epo_av epo_at epo_au epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn"
+        data-active="false"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-key="0"
+        data-size="default"
+        data-theme="toggle"
+        kind="secondary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        role="checkbox"
+        shape="default"
+        tabindex="0"
+        theme="toggle"
+      >
+        Corporate
+         
+      </button>
+      <button
+        aria-checked="true"
+        class="text-regular epo_al epo_aj epo_am epo_an epo_av epo_at epo_au epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_cq epo_cr epo_bx epo_by epo_bz epo_c0 epo_cs epo_ct epo_c9 epo_ca epo_cb epo_cu epo_cv epo_cw epo_cc epo_cd epo_ce epo_cx epo_cg epo_ch epo_ci epo_cj epo_c7 epo_c8 epo_c6 epo_ck epo_cl epo_cm epo_cn"
+        data-active="true"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-key="1"
+        data-size="default"
+        data-theme="toggle"
+        kind="secondary"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        role="checkbox"
+        shape="default"
+        tabindex="0"
+        theme="toggle"
+      >
+        Neutral
+         
+      </button>
+    </div>
+  </header>
+  <div
+    class="d-flex flex-grow-1 overflow-hidden"
+  >
+    <aside
+      class="bg h-100 d-flex flex-column overflow-hidden epo_cy"
+    >
+      <div
+        class="c6 text-center text-inverted epo_cz epo_d0"
+      >
+        Neutral
+      </div>
+      <div
+        class="flex-grow-1 overflow-auto epo_d1"
+      >
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ds epo_ck epo_cl epo_cm epo_cn epo_dt epo_du"
+          data-active="false"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-home"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              Home
+            </div>
+          </div>
+           
+        </button>
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ds epo_ck epo_cl epo_cm epo_cn epo_dt epo_du"
+          data-active="false"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-components_patterns"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              Components & patterns
+            </div>
+          </div>
+           
+        </button>
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ds epo_ck epo_cl epo_cm epo_cn epo_dt epo_du"
+          data-active="false"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-foundations"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              Guidelines
+            </div>
+          </div>
+           
+        </button>
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ds epo_ck epo_cl epo_cm epo_cn epo_dt epo_du"
+          data-active="false"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-accessibility"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              Ergonomics
+            </div>
+          </div>
+           
+        </button>
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ds epo_ck epo_cl epo_cm epo_cn epo_dt epo_du"
+          data-active="false"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-resources_support"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              Resources & support
+            </div>
+          </div>
+           
+        </button>
+        <button
+          class="w-100 d-block force-square-width-based text-center epo_av epo_at epo_au epo_aw epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_dd epo_de epo_df epo_dg epo_bm epo_dh epo_bo epo_bp epo_bq epo_br epo_bs epo_co epo_cp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_e5 epo_e6 epo_c9 epo_ca epo_cb epo_e7 epo_dm epo_e8 epo_dn epo_do epo_cc epo_cd epo_ce epo_ds epo_dq epo_dr epo_dp epo_ck epo_cl epo_cm epo_cn epo_dt epo_e9"
+          data-active="true"
+          data-baseweb="button"
+          data-epo="epo-button-30x"
+          data-theme="minimal"
+          overrides="[object Object]"
+          part="epo-button-30x"
+          theme="minimal"
+        >
+          <div>
+            <i
+              aria-hidden="false"
+              class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-info"
+            />
+            <div
+              class="epo_d2 epo_d3 epo_d4"
+            >
+              About
+            </div>
+          </div>
+           
+        </button>
+      </div>
+    </aside>
+    <main
+      class="flex-grow-1 overflow-auto epo_ae"
+    >
+      <style>
+        body {
+					padding: 0 !important
+				}
+      </style>
+      <p>
+        Children
+      </p>
+    </main>
+  </div>
+</div>
+`;

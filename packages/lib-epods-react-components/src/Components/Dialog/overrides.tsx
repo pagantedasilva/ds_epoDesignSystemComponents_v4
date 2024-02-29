@@ -9,6 +9,7 @@ import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+
 	return {
 		Root: {
 			style: () => {
@@ -42,7 +43,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {},
 			component: ({ onClick }: any) => {
 				return !props.hideHeader ? (
-					<CloseIconComponent size="large" onClick={onClick} style={dialogCloseIconStyle(props.size)} />
+					<CloseIconComponent size="large" onClick={onClick} style={dialogCloseIconStyle(props.size)} disableClearTooltip={props.disableClearTooltip} />
 				) : null;
 			},
 		},
