@@ -2,7 +2,7 @@ import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import PanelResizerContainer from '../component/PanelResizer/PanelResizer';
+import PanelResizerContainer from '../component/PanelResizer/PanelResizer_PoC';
 import { useStyletron } from 'baseui';
 import { Slider, SliderProps } from '../../Slider';
 import { Toggle } from '../../Toggle';
@@ -124,18 +124,14 @@ export const PlaygroundLite = (args: any) => {
 			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
 				{/*Notes */}
 				<h2>Known bugs and improvements</h2>
-				<h3>01 Bug: Dropdown is not showing always</h3>
-				<p>
-					When resizing the drawer panel <b>from more to less height</b>, depending of the last item width is
-					not showing the dropdown button, however it is rendering in the overflow.
-				</p>
-				<p>
-					This bug not happens when resizing <b>from less to more height</b>
-				</p>
-
-				<h3>02 Bug: Not changing breakpoint on panel width change</h3>
-				<p>To check, it is probably due a debouncer</p>
-				<h3>03 Improvement: Text resizing algorithm on each breakpoint</h3>
+				<del>
+					<h3>01 Bug: Not changing breakpoint when increasing the available space </h3>
+					<p>
+						Sometimes when increasing the height of the panel, there is available space for a wider
+						breakpoint, however, it is not detecting it.
+					</p>
+				</del>
+				<h3>02 Improvement: Text resizing algorithm on each breakpoint</h3>
 				<p>
 					The <b>text resizing algorithm</b> is only triggering on breakpoint 1 {`(01 text resizing)`}{' '}
 					however, it will be nice to trigger it on each breakpoint so there are no empty rows between

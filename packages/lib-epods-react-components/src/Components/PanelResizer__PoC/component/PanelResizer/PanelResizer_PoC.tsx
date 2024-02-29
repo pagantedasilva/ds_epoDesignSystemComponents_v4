@@ -4,8 +4,9 @@ import { PanelResizerHandle } from './PanelResizerHandle';
 
 import DrawerItem from '../DrawerItem/DrawerItem';
 import { Settings } from '../../../../Icons/Settings';
-import { DropdownButton } from '../../../../Components';
+import { DropdownButton } from '../../..';
 import { useResizeDetector } from 'react-resize-detector';
+import { Button } from '../../../Button';
 
 const COLLAPSED_PANEL_HEIGHT = 72;
 const EXPANDED_PANEL_HEIGHT = 900;
@@ -33,35 +34,27 @@ const PanelResizerContainer = props => {
 	const { items } = props;
 	const [css] = useStyletron();
 
-	// TODO: unify containerRef and itemsContainerRef on a single useRef
-	// const containerRef = useRef<HTMLDivElement | null>(null);
-	const itemsContainerRef = useRef<HTMLDivElement | null>(null);
+	const { width, height, ref: itemsContainerRef } = useResizeDetector<HTMLDivElement>({});
 
 	const [isResizing, setIsResizing] = useState(false);
+	const [isCollapsed, setIsCollapsed] = useState(true);
 	const [draggedPanelHeight, setDraggedPanelHeight] = useState(COLLAPSED_PANEL_HEIGHT);
 
 	const [currentBreakpoint, setCurrentBreakpoint] = useState(0);
 
-	// This ref is used to know if the items are decreasing TODO: Review if it is the best solution
+	// This refs are used to know the previous state of the items TODO: Review if it is the best solution
 	const prevItemsRef = useRef(items);
-	// This ref is used to know if the panel height is increasing. TODO: Review if it is the best solution
 	const prevDraggedPanelHeight = useRef(draggedPanelHeight);
+	const prevPanelWidth = useRef(width);
 
 	const [overflowingItems, setOverflowingItems] = useState<Element[]>([]);
-
 	const [textLenght, setTextLength] = useState(MAXIMUM_TEXT_LENGHT);
-
-	const { width, height, ref: containerRef } = useResizeDetector<HTMLDivElement>({
-		refreshMode: 'debounce',
-		refreshRate: 100,
-		skipOnMount: false,
-	});
 
 	useEffect(() => {
 		// Main responsive effect: It handles the breakpoint based on the items overflow
 		const handleOverflowCheck = () => {
 			let axis: Axis = draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'y' : 'x';
-			let isOverflow = checkIfOverflow(axis, containerRef);
+			let isOverflow = checkIfOverflow(axis, itemsContainerRef);
 
 			if (isOverflow && currentBreakpoint < 5) {
 				if (currentBreakpoint === 1 && textLenght > MINIMUM_TEXT_LENGHT) {
@@ -71,23 +64,29 @@ const PanelResizerContainer = props => {
 				}
 			} else if (
 				currentBreakpoint > 0 &&
-				(items.length < prevItemsRef.current.length || draggedPanelHeight > prevDraggedPanelHeight.current) // Asserts decreasing items or increasing panel height. TODO: Review if it is the best solution
+				(items.length < prevItemsRef.current.length ||
+					draggedPanelHeight > prevDraggedPanelHeight.current ||
+					(width && prevPanelWidth.current && width > prevPanelWidth.current)) // Asserts decreasing items or increasing panel height. TODO: Review if it is the best solution
 			) {
-				setCurrentBreakpoint(prevBreakpoint => {
-					// This condition is checked here instead next to the setter due to js asyncronism bug
-					if (prevBreakpoint - 1 === 1) {
-						setTextLength(MAXIMUM_TEXT_LENGHT);
-					}
-					return prevBreakpoint - 1;
-				});
+				// This method is more efficient, but triggers bugs
+				// setCurrentBreakpoint(prevBreakpoint => {
+				// 	// This condition is checked here instead next to the setter due to js asyncronism bug
+				// 	if (prevBreakpoint - 1 === 1) {
+				// 		setTextLength(MAXIMUM_TEXT_LENGHT);
+				// 	}
+				// 	return prevBreakpoint - 1;
+				// });
+
+				// To avoid bugs I am just reseting all the values
+				setTextLength(MAXIMUM_TEXT_LENGHT);
+				setCurrentBreakpoint(0);
 			}
 			prevItemsRef.current = items;
 			prevDraggedPanelHeight.current = draggedPanelHeight;
+			prevPanelWidth.current = width;
 		};
 
 		handleOverflowCheck();
-		// TODO: Check an alternative to the interval
-		const interval = setInterval(handleOverflowCheck, 3000);
 
 		// Secondary effects based on the current breakpoint
 		// In the 5th breakpoint, it checks the overflowing items and populates an array to use it in the dropdown
@@ -105,18 +104,11 @@ const PanelResizerContainer = props => {
 			}
 		};
 
-		switch (currentBreakpoint) {
-			case 1:
-				// Algorithm to decrease the width of the elements TODO
-				break;
-			case 5:
-				// Algorithm to decrease the width of the elements
-				checkOverflowingItems();
-				break;
+		// Algorithm to decrease the width of the elements on breakpoint 5
+		if (currentBreakpoint === 5) {
+			checkOverflowingItems();
 		}
-
-		return () => clearInterval(interval);
-	}, [items, currentBreakpoint, textLenght, draggedPanelHeight, width]);
+	}, [items, currentBreakpoint, textLenght, draggedPanelHeight, width, height, isCollapsed]);
 
 	useEffect(() => {
 		/**
@@ -145,6 +137,7 @@ const PanelResizerContainer = props => {
 
 			if (roundedWidth <= COLLAPSED_PANEL_HEIGHT) {
 				setDraggedPanelHeight(COLLAPSED_PANEL_HEIGHT);
+				setIsCollapsed(true);
 			} else if (roundedWidth >= EXPANDED_PANEL_HEIGHT) {
 				setDraggedPanelHeight(EXPANDED_PANEL_HEIGHT);
 			} else if (roundedWidth > COLLAPSED_PANEL_HEIGHT && roundedWidth < EXPANDED_PANEL_HEIGHT) {
@@ -162,10 +155,8 @@ const PanelResizerContainer = props => {
 		};
 	}, [isResizing]);
 
-	// TODO: Handle isCollapsed status on the chevron button
-	const [isCollapsed, setIsCollapsed] = useState(false);
-
 	const handleResizeToggle = () => {
+		setIsCollapsed(prevValue => !prevValue);
 		setDraggedPanelHeight(isCollapsed ? EXPANDED_PANEL_HEIGHT : COLLAPSED_PANEL_HEIGHT);
 	};
 
@@ -181,7 +172,6 @@ const PanelResizerContainer = props => {
 
 	return (
 		<div
-			ref={containerRef}
 			className={css({
 				display: 'flex',
 				flexDirection: 'column',
@@ -189,7 +179,6 @@ const PanelResizerContainer = props => {
 				padding: '8px',
 				width: '100%',
 				height: `${draggedPanelHeight}px`,
-				overflow: 'hidden',
 				backgroundColor: '#f5f5f5',
 			})}
 		>
@@ -197,59 +186,30 @@ const PanelResizerContainer = props => {
 				type={'horizontal'}
 				onStartResizing={onStartResizing}
 				handleResizeToggle={handleResizeToggle}
-				isCollapsed={true}
+				isCollapsed={isCollapsed}
 			/>
 			<div
 				className={css({
 					display: 'flex',
-					gap: '4px',
-					width: '100%',
-					flexWrap: draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'wrap' : 'nowrap',
 					maxHeight: '100%',
+					maxWidth: '100%',
+					justifyContent: 'space-between',
 				})}
-				ref={itemsContainerRef}
 			>
-				<Settings size="32px" />
-				{items?.map((item, index) => {
-					return (
-						<>
-							{/* Renders the dropdown on 5th breakpoint before the latest visible drawer */}
-							{currentBreakpoint === 5 && index === items.length - overflowingItems.length && (
-								<div
-									className={css({
-										height: '44px',
-										display: 'flex',
-										justifyContent: 'center',
-										alignItems: 'center',
-									})}
-								>
-									<DropdownButton
-										popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-										showArrow={true}
-										icon={undefined}
-										size={'default'}
-										isLoading={false}
-										popoverPlacement={'topRight'}
-										ignoreBoundary={true}
-										disabled={false}
-										isPopoverOpen={false}
-										closeOnScroll={false}
-										theme={'tertiary-phantom'}
-										multiselect={false}
-										styleListContainer={undefined}
-										onItemSelect={(item: any) => console.log('selected item', item)}
-										items={overflowingItems.map((item: any, index) => ({
-											label: item.id,
-											icon: false,
-											id: `option-${index + 1}`,
-										}))}
-										popoverOverrides={undefined}
-									>
-										{`+${overflowingItems.length}`}
-									</DropdownButton>
-								</div>
-							)}
-
+				<div
+					className={css({
+						display: 'flex',
+						gap: '4px',
+						overflow: 'hidden',
+						maxWidth: '100%',
+						flexWrap: draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'wrap' : 'nowrap',
+						maxHeight: '100%',
+					})}
+					ref={itemsContainerRef}
+				>
+					<Settings size="32px" />
+					{items?.map((item, index) => {
+						return (
 							<DrawerItem
 								key={index}
 								id={item.id}
@@ -259,9 +219,50 @@ const PanelResizerContainer = props => {
 								hidden={currentBreakpoint === 5 && index >= items.length - overflowingItems.length} // Hides the drawers are oveflowing in the 5th breakpoint
 								textLenght={textLenght}
 							/>
-						</>
-					);
-				})}
+						);
+					})}
+				</div>
+
+				<div
+					className={css({
+						display: 'flex',
+						flexDirection: draggedPanelHeight > COLLAPSED_PANEL_HEIGHT ? 'column' : 'row-reverse',
+						gap: '4px',
+					})}
+				>
+					<Button
+						theme="primary"
+						onClick={() => alert('This button is not currently working, use the button above')}
+					>
+						+ Drawer
+					</Button>
+					{currentBreakpoint === 5 && (
+						<DropdownButton
+							popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+							showArrow={true}
+							icon={undefined}
+							size={'default'}
+							isLoading={false}
+							popoverPlacement={'topRight'}
+							ignoreBoundary={true}
+							disabled={false}
+							isPopoverOpen={false}
+							closeOnScroll={false}
+							theme={'tertiary-phantom'}
+							multiselect={false}
+							styleListContainer={undefined}
+							onItemSelect={(item: any) => console.log('selected item', item)}
+							items={overflowingItems.map((item: any, index) => ({
+								label: item.id,
+								icon: false,
+								id: `option-${index + 1}`,
+							}))}
+							popoverOverrides={undefined}
+						>
+							{`+${overflowingItems.length}`}
+						</DropdownButton>
+					)}
+				</div>
 			</div>
 		</div>
 	);

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { Button } from '../../../../../Components';
+import { Button } from '../../../..';
 import { useStyletron } from 'baseui';
 import * as styles from './PanelResizerHandle.styles';
 

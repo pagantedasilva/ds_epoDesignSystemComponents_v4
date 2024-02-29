@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useStyletron } from '../../../../Themes';
-import { Button } from '../../../../Components';
+import { Button } from '../../..';
 
 import { MoreVert } from '../../../../Icons/MoreVert';
 import { OpenPanel } from '../../../../Icons/OpenPanel';
