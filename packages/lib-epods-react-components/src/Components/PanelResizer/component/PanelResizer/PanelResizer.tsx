@@ -5,10 +5,11 @@ import { PanelResizerHandle } from './PanelResizerHandle';
 import DrawerItem from '../DrawerItem/DrawerItem';
 import { Settings } from '../../../../Icons/Settings';
 import { DropdownButton } from '../../../../Components';
+import { useResizeDetector } from 'react-resize-detector';
 
 const COLLAPSED_PANEL_HEIGHT = 72;
 const EXPANDED_PANEL_HEIGHT = 900;
-const RESIZE_STEP = 48;
+const RESIZE_STEP = 48; // 44px from the drawer panel height + 4px gap
 
 const MINIMUM_TEXT_LENGHT = 54;
 const MAXIMUM_TEXT_LENGHT = 314;
@@ -28,12 +29,12 @@ const checkIfOverflow = (direction: Axis, containerRef) => {
 	return false;
 };
 
-const PanelResizer = props => {
+const PanelResizerContainer = props => {
 	const { items } = props;
 	const [css] = useStyletron();
 
 	// TODO: unify containerRef and itemsContainerRef on a single useRef
-	const containerRef = useRef<HTMLDivElement | null>(null);
+	// const containerRef = useRef<HTMLDivElement | null>(null);
 	const itemsContainerRef = useRef<HTMLDivElement | null>(null);
 
 	const [isResizing, setIsResizing] = useState(false);
@@ -49,6 +50,12 @@ const PanelResizer = props => {
 	const [overflowingItems, setOverflowingItems] = useState([]);
 
 	const [textLenght, setTextLength] = useState(MAXIMUM_TEXT_LENGHT);
+
+	const { width, height, ref: containerRef } = useResizeDetector<HTMLDivElement>({
+		refreshMode: 'debounce',
+		refreshRate: 100,
+		skipOnMount: false,
+	});
 
 	useEffect(() => {
 		// Main responsive effect: It handles the breakpoint based on the items overflow
@@ -109,7 +116,7 @@ const PanelResizer = props => {
 		}
 
 		return () => clearInterval(interval);
-	}, [items, currentBreakpoint, draggedPanelHeight, textLenght]);
+	}, [items, currentBreakpoint, textLenght, draggedPanelHeight, width]);
 
 	useEffect(() => {
 		/**
@@ -260,4 +267,4 @@ const PanelResizer = props => {
 	);
 };
 
-export default PanelResizer;
+export default PanelResizerContainer;

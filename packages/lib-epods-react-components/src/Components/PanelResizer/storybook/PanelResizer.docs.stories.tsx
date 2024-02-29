@@ -2,15 +2,15 @@ import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
-import PanelResizer from '../component/PanelResizer/PanelResizer';
+import PanelResizerContainer from '../component/PanelResizer/PanelResizer';
 import { useStyletron } from 'baseui';
 import { Slider, SliderProps } from '../../Slider';
 import { Toggle } from '../../Toggle';
 import { Button } from '../../Button';
 
 export default {
-	title: 'Navigation/PanelResizer',
-	component: PanelResizer,
+	title: 'Experimental/PanelResizer__PoC',
+	component: PanelResizerContainer,
 	argTypes: {
 		activeItemId: { description: 'Item identifier of active tab.' },
 		dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
@@ -102,7 +102,7 @@ const generateRandomData = count => {
 };
 
 const MAX_ITEMS = 200;
-const INITIAL_ITEMS = 5;
+const INITIAL_ITEMS = 20;
 
 export const PlaygroundLite = (args: any) => {
 	const [css] = useStyletron();
@@ -123,8 +123,8 @@ export const PlaygroundLite = (args: any) => {
 			{/* Controls */}
 			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
 				{/*Notes */}
-				<h2>Known bugs</h2>
-				<h3>01 Dropdown is not showing always</h3>
+				<h2>Known bugs and improvements</h2>
+				<h3>01 Bug: Dropdown is not showing always</h3>
 				<p>
 					When resizing the drawer panel <b>from more to less height</b>, depending of the last item width is
 					not showing the dropdown button, however it is rendering in the overflow.
@@ -132,11 +132,16 @@ export const PlaygroundLite = (args: any) => {
 				<p>
 					This bug not happens when resizing <b>from less to more height</b>
 				</p>
-				<h3>02 Not a bug, but a desirable effect</h3>
+
+				<h3>02 Bug: Not changing breakpoint on panel width change</h3>
+				<p>To check, it is probably due a debouncer</p>
+				<h3>03 Improvement: Text resizing algorithm on each breakpoint</h3>
 				<p>
-					The <b>text resizing algorithm</b>is only triggering on breakpoint 1 {`(01 text resizing)`} however,
-					it will be nice to trigger it on each breakpoint so there are no empty rows between breakpoints
+					The <b>text resizing algorithm</b> is only triggering on breakpoint 1 {`(01 text resizing)`}{' '}
+					however, it will be nice to trigger it on each breakpoint so there are no empty rows between
+					breakpoints
 				</p>
+
 				<p>This will have a performance drawback anyway</p>
 				{/*End of notes */}
 
@@ -170,7 +175,7 @@ export const PlaygroundLite = (args: any) => {
 			{/* End of controls */}
 
 			<div className={css({ display: 'flex', width: '100%', alignItems: 'start' })}>
-				<PanelResizer items={randomData.slice(0, numberOfItems[0])} />
+				<PanelResizerContainer items={randomData.slice(0, numberOfItems[0])} />
 			</div>
 		</div>
 	);
