@@ -81,7 +81,7 @@ export default {
 };
 
 const generateRandomData = count => {
-	const data = [];
+	const data: any[] = [];
 	const SINGLE_CHAR_PROBABILITY = 0.3;
 	const MAX_CHARACTER_LENGTH = 35;
 	for (let i = 0; i < count; i++) {

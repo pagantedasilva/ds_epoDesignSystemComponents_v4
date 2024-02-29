@@ -47,7 +47,7 @@ const PanelResizerContainer = props => {
 	// This ref is used to know if the panel height is increasing. TODO: Review if it is the best solution
 	const prevDraggedPanelHeight = useRef(draggedPanelHeight);
 
-	const [overflowingItems, setOverflowingItems] = useState([]);
+	const [overflowingItems, setOverflowingItems] = useState<Element[]>([]);
 
 	const [textLenght, setTextLength] = useState(MAXIMUM_TEXT_LENGHT);
 
