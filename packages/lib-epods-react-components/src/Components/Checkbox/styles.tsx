@@ -39,16 +39,23 @@ export const CheckBoxSize: any = {
 	large: 'var(--epods--checkbox-size-large)',
 };
 
+export const CheckboxCaptionLeftMargin: any = {
+	mini: 'var(--epods--checkbox-caption-margin-mini)',
+	compact: 'var(--epods--checkbox-caption-margin-default)',
+	default: 'var(--epods--checkbox-caption-margin-default)',
+	large: 'var(--epods--checkbox-caption-margin-large)',
+};
+
 export const CheckboxDescription = styled<any, 'div', any>(
 	'div',
-	({ $disabled, $theme, labelplacement, size = 'default', textDisplayMode = 'truncated' }) => {
+	({ $disabled, $theme, labelplacement, size, textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelplacement === 'left';
 
 		return {
 			marginLeft: isLabelOnLeft
 				? 'var(--epods--checkbox-label-horizontal-padding)'
-				: 'var(--epods--checkbox-caption-margin)',
+				: CheckboxCaptionLeftMargin[size],
 			marginBottom: 'var(--epods--space-inset-s)',
 			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
 			textAlign: isLabelOnLeft ? 'right' : 'left',
@@ -142,11 +149,11 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 	};
 };
 
-export const CheckboxInput = ($theme: any, $disabled: boolean, props: any) => {
+export const CheckboxInput = ($theme: any, $disabled: boolean, size: string) => {
 	return {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
-		height: CheckBoxSize[props.size],
-		width: CheckBoxSize[props.size],
+		height: CheckBoxSize[size],
+		width: CheckBoxSize[size],
 		zIndex: 2,
 	};
 };
@@ -262,6 +269,7 @@ export const CheckboxCheckmark = (
 	$checked: any,
 	$isIndeterminate: any,
 	props: any,
+	size: string,
 ) => {
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
@@ -271,8 +279,8 @@ export const CheckboxCheckmark = (
 	return {
 		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
-		height: CheckBoxSize[props.size],
-		width: CheckBoxSize[props.size],
+		height: CheckBoxSize[size],
+		width: CheckBoxSize[size],
 		marginTop: 'var(--epods--space-inset-xs)',
 		alignSelf: 'baseline',
 		...borderStyle('solid'),
