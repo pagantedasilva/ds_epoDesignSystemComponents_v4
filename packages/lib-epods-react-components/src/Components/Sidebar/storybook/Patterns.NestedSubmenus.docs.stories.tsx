@@ -34,7 +34,7 @@ export type MenuItem = {
 	status: false;
 };
 
-export const isPopoverOpen = (id: string, popoverStatus: MenuItem[]) => {
+const isPopoverOpen = (id: string, popoverStatus: MenuItem[]) => {
 	const item = popoverStatus.find((item: MenuItem) => item.id === id);
 	if (item) {
 		const status = item.status;
@@ -181,7 +181,7 @@ export const NestedSubmenus = () => {
 					height: '100%',
 				})}
 			>
-				<Sidebar asOverlay defaultIsCollapsed>
+				<Sidebar asOverlay defaultIsCollapsed expandAsOverlay onlyExpandOnClick>
 					<SidebarGroup aria-label="Primary">
 						<SidebarMenuItem
 							icon="account_balance"
