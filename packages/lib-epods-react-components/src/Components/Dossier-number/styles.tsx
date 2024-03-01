@@ -1,6 +1,6 @@
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { borderRadius, 	marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
-export const containerWidthBySize = (size) => {
+export const containerStylehBySize = (size) => {
 	const containerSizes = {
 		'mini': {
 			maxWidth: 'var(--epods--dossier-number-container-mini-size)',
@@ -13,21 +13,30 @@ export const containerWidthBySize = (size) => {
 		},
 	}
 
-	return containerSizes[size]
+	return {
+		borderColor: 'var(--epods--color-border)',
+		borderWidth: '1px',
+		borderStyle: 'solid',
+		borderRadius: '4px',
+		':hover': {
+			borderColor: 'var(--epods--color-border-active)',
+		},
+		...containerSizes[size]
+	}
 }
 
 export const popoverStylesBySize = (size) => {
 	const popoverSizes = {
 		'mini': {
-			top: 'var(--epods--dossier-number-popover-top-mini-size)',
+			top: '5px', // 'var(--epods--dossier-number-popover-top-mini-size)',
 			width: 'var(--epods--dossier-number-popover-width-mini-size)',
 		},
 		'compact': {
-			top: 'var(--epods--dossier-number-popover-top-compact-size)',
+			top: '6px', // 'var(--epods--dossier-number-popover-top-compact-size)',
 			width: 'var(--epods--dossier-number-popover-width-compact-size)',
 		},
 		'default': {
-			top: 'var(--epods--dossier-number-popover-top-default-size)',
+			top: '6px', // 'var(--epods--dossier-number-popover-top-default-size)',
 			width: 'var(--epods--dossier-number-popover-width-default-size)',
 		},
 	}
@@ -67,10 +76,18 @@ export const cssStyleBySize = (size) => {
 }
 
 export const itemDossierNumberStyling = {
-	borderWidth: '1px',
-	borderStyle: 'solid',
+	fontWeight: '100',
 	...borderRadius('var(--epods--border-radius)'),
 	':hover': {
-		backgroundColor: 'var(--epods--color-bg-visited)'
-	}
+		borderWidth: '1px',
+		borderStyle: 'solid',
+		borderColor: 'var(--epods--color-border-active)'
+	},
+	...marginSize('0', '0px', '5px', '0px'),
+	...paddingSize(
+		'0',
+		'var(--epods--dropdown-popover-option-padding-h)',
+		'0',
+		'var(--epods--dropdown-popover-option-padding-h)',
+	),
 }

@@ -15,16 +15,16 @@ import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
 
-import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerWidthBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
+import { containerStylehBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		dossiers,
 		size = 'default',
-		inputPlaceholder = 'Search for dossier',
+		inputPlaceholder = 'Enter number',
 		actionIcon,
 		onListOpen,
 		onListClose,
@@ -40,7 +40,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonProps,
 		popoverOverrides,
 		type = 'button',
-		arialLabel = 'Search for dossier',
+		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',
 		headerList,
 		enableContextMenu = false,
@@ -96,7 +96,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const containerFocusStyle = isInputFocused ?
 		{
-			...focusRingNoGap,
+			...focusRingOutline,
 			...borderRadius('var(--epods--border-radius)'),
 		} : {};
 
@@ -115,6 +115,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		isCaptionOverlay
 		caption={isError ? errorMessage : ''}
 		error={isError}
+		size={size}
+		overlayCaptionMinWidth='100px'
+		overlayCaptionMaxWidth='400px'
 		overrides={{
 			ControlContainer: {
 				style: () => {
@@ -144,13 +147,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					...popoverStylesBySize(size),
 					maxHeight: maxListHeight || '400px',
 					overflowY: 'auto',
+					...borderRadius('4px'),
+					padding: '0px',
+					marginTop: 'var(--epods--space-inset-s)',
+					boxShadow: 'var(--epods--box-shadow-third-bottom)',			
+					top: '10px',
 				})}
 				showArrow={false}
 				placement={listPlacement}
 				mountNode={popoverMountNode || spanRef.current}
 				ignoreBoundary={ignoreBoundary}
 				isOpen={isListOpen}
-				popoverMargin={0}
+				popoverMargin={4}
 				size={size}
 				onClickOutside={() => {
 					setIsListOpen(false);
@@ -188,7 +196,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						{headerList && <li
 							key='recent-dossier-key'
 							tabIndex={-1}
-							className={`px-s py-xs text-muted ` +
+							className={`px-s py-s text-muted ` +
 								css({
 									...cssStyleBySize(size),
 								})}>
@@ -200,11 +208,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								key={dossier}
 								data-index={index}
 								tabIndex={-1}
-								className={'px-s py-xs ' +
+								className={'px-s py-s ' +
 									css({
-										borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
+										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
+										// fontFamily: highlightedIndex === index ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 										...cssStyleBySize(size),
 										...itemDossierNumberStyling,
+										borderColor: 'transparent',
+										borderWidth: '1px',
+										borderStyle: 'solid',
 									})}>{dossier}</li>)
 						})}
 					</ul>
@@ -262,15 +274,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					tabIndex={-1}
 					className={'d-inline-flex ' + css({
-						...containerWidthBySize(size),
-						...containerFocusStyle
+						...containerStylehBySize(size),
+						...containerFocusStyle,
 					})}>
 					<Input
 						size={size}
 						error={isError}
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
-						aria-label="Search for dossier"
+						aria-label={arialLabel}
 						disableFocusRing
 						overrides={
 							{
@@ -355,7 +367,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<span ref={spanRef}></span>
 			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
-		{/* {errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />} */}
 	</FormControl>
 });
 
