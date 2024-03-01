@@ -211,7 +211,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								className={'px-s py-s ' +
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
-										// fontFamily: highlightedIndex === index ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 										...cssStyleBySize(size),
 										...itemDossierNumberStyling,
 										borderColor: 'transparent',

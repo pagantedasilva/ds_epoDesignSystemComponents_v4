@@ -28,15 +28,12 @@ export const containerStylehBySize = (size) => {
 export const popoverStylesBySize = (size) => {
 	const popoverSizes = {
 		'mini': {
-			top: '5px', // 'var(--epods--dossier-number-popover-top-mini-size)',
 			width: 'var(--epods--dossier-number-popover-width-mini-size)',
 		},
 		'compact': {
-			top: '6px', // 'var(--epods--dossier-number-popover-top-compact-size)',
 			width: 'var(--epods--dossier-number-popover-width-compact-size)',
 		},
 		'default': {
-			top: '6px', // 'var(--epods--dossier-number-popover-top-default-size)',
 			width: 'var(--epods--dossier-number-popover-width-default-size)',
 		},
 	}
