@@ -48,14 +48,14 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<any, 'div', any>(
 	'div',
-	({ $disabled, $theme, labelplacement, size, textDisplayMode = 'truncated' }) => {
+	({ $disabled, $theme, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelplacement === 'left';
 
 		return {
 			marginLeft: isLabelOnLeft
 				? 'var(--epods--checkbox-label-horizontal-padding)'
-				: CheckboxCaptionLeftMargin[size],
+				: CheckboxCaptionLeftMargin[checkboxSize],
 			marginBottom: 'var(--epods--space-inset-s)',
 			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
 			textAlign: isLabelOnLeft ? 'right' : 'left',
@@ -149,11 +149,11 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 	};
 };
 
-export const CheckboxInput = ($theme: any, $disabled: boolean, size: string) => {
+export const CheckboxInput = ($theme: any, $disabled: boolean, checkboxSize: string) => {
 	return {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
-		height: CheckBoxSize[size],
-		width: CheckBoxSize[size],
+		height: CheckBoxSize[checkboxSize],
+		width: CheckBoxSize[checkboxSize],
 		zIndex: 2,
 	};
 };
@@ -269,7 +269,7 @@ export const CheckboxCheckmark = (
 	$checked: any,
 	$isIndeterminate: any,
 	props: any,
-	size: string,
+	checkboxSize: string,
 ) => {
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
@@ -279,8 +279,8 @@ export const CheckboxCheckmark = (
 	return {
 		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
-		height: CheckBoxSize[size],
-		width: CheckBoxSize[size],
+		height: CheckBoxSize[checkboxSize],
+		width: CheckBoxSize[checkboxSize],
 		marginTop: 'var(--epods--space-inset-xs)',
 		alignSelf: 'baseline',
 		...borderStyle('solid'),

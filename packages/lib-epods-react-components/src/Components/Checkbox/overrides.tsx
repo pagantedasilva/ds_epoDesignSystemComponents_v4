@@ -28,7 +28,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		positive,
 		...rest
 	} = HTMLAttrs.rest;
-	const { size = 'default' } = props;
+	const { size = 'default', checkboxSize = 'default' } = props;
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -75,7 +75,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 					$checked,
 					$isIndeterminate,
 					props,
-					size,
+					checkboxSize,
 				);
 			},
 			props: {
@@ -91,7 +91,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		},
 		Input: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxInput($theme, $disabled, size);
+				return CheckboxInput($theme, $disabled, checkboxSize);
 			},
 			props: {
 				...getFormCustomProps(props),
