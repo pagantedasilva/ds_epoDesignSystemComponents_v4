@@ -26,7 +26,7 @@ export const DossierNumberErrorState = ({ ...args }: DossierNumberProps) => {
 	return <div className="p-m d-flex justify-content-center">
 		<DossierNumber {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
-			errorMessage='There are no results for [EP123456789]. Please check your entry. There are no results for [EP123456789]. Please check your entry.There are no results for [EP123456789]. Please check your entry.'
+			errorMessage='There are no results for [EP123456789]. Please check your entry. We need so long message because we test the case whne the error message has more than 3 lines.'
 		/>
 	</div>
 };

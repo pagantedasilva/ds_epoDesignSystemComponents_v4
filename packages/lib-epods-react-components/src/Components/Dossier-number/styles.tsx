@@ -1,6 +1,6 @@
 import { borderRadius, 	marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
-export const containerStylehBySize = (size) => {
+export const containerStyleBySize = (size) => {
 	const containerSizes = {
 		'mini': {
 			maxWidth: 'var(--epods--dossier-number-container-mini-size)',

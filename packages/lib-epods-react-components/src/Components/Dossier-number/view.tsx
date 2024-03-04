@@ -17,7 +17,7 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStylehBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
@@ -273,7 +273,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					tabIndex={-1}
 					className={'d-inline-flex ' + css({
-						...containerStylehBySize(size),
+						...containerStyleBySize(size),
 						...containerFocusStyle,
 					})}>
 					<Input

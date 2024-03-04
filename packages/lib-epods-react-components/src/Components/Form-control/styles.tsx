@@ -78,7 +78,6 @@ export const CaptionBase = (
 		}
 		: {};
 	return {
-		//fontFamily: $theme.typography.fontBaseP.fontFamily,
 		...fontDef,
 		// TODO: lineHeight: $theme.typography.fontBaseP.lineHeight,
 		color: $disabled ? 'var(--epods--color-text-disabled)' : statusColor,
