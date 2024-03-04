@@ -6,14 +6,17 @@ import { Warning } from '../../Icons/Warning';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides } from './overrides';
-import { LabelRequiredDot, LabelRequiredDotError } from './styles';
+import { LabelRequiredDot, LabelRequiredDotError, getCaptionStyleBySize } from './styles';
 import { IDummyProps } from './types';
+import { useStyletron } from '../../Themes';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, label, caption, overrides: passedOverrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let finalLabel = label;
 	let finalCaption: ReactNode = caption;
+
+	const [css]: any = useStyletron();
 
 	if (props.required) {
 		if (props.error) {
@@ -45,14 +48,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			finalCaption = (
 				<div className="d-flex align-items-center">
 					{icon}
-					<p className="m-0">{caption()}</p>
+					<p className={`m-0 ` + css({
+						...getCaptionStyleBySize(props.size)
+					})}>{caption()}</p>
 				</div>
 			);
 		} else {
 			finalCaption = (
 				<div className="d-flex align-items-center">
 					{icon}
-					<p className="m-0">{caption}</p>
+					<p className={`m-0 m-25 ` + css({
+						...getCaptionStyleBySize(props.size)
+					})}>{caption}</p>
 				</div>
 			);
 		}

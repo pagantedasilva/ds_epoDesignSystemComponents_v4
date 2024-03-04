@@ -28,7 +28,7 @@ export const argTypes = {
 	},
 	inputPlaceholder: {
 		description: 'Input placeholder text',
-		defaultValue: "Search for dossier",
+		defaultValue: "Enter number",
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">inputPlaceholder</h5>
@@ -41,7 +41,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 			defaultValue: {
-				summary: "Search for dossier",
+				summary: "Enter number",
 			},
 		},
 		type: {
