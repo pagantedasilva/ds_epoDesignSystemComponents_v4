@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { Input } from '../../../Components/Input/index';
 
 import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
@@ -7,13 +7,9 @@ import { Popover } from '../../../Components/Popover/index';
 import { useStyletron } from '../../../Themes/index';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
-import { DialogFooter } from '../../../Components/Dialog/index';
 import { useSimpleFocusManager } from '../index';
-import itemsList from './testData.json';
-import { ButtonGroup } from '../../../Components/Button-group/index';
-//import { Item } from '../../../Components/ItemList/index';
-import { popoverOverrides } from '../../../Components/Dropdown-button/overrides';
 import { mergeOverrides } from 'baseui';
+import { popoverOverrides } from '../../../Components/Dropdown-button/overrides';
 import { ItemWrapper, MainButtonOption } from '../../../Components/ItemList/DeclarativeView';
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
 
@@ -70,7 +66,7 @@ const Item = ({ item, mainButtonProps, index, parent, ...rest }) => {
 		inputControler: false,
 		listManagement: false,
 		quickNextAndPrevious: true,
-		//nested: { index, parent } // for managing the parent of the parent
+		//nested: { index, parent } // TEST DO NOT REMOVE for managing the parent of the parent
 	})
 
 	const handleKeyDownItem = (e) => {
@@ -181,7 +177,6 @@ export const SearchList = () => {
 									}
 								}
 							},
-							//style: isOpen ? {...focusRing} : {}
 						},
 					}}
 				/>

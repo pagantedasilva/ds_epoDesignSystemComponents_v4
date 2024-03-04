@@ -104,7 +104,7 @@ export const SearchList = () => {
 													}
 												}
 											}}
-											isListItem
+											/* isListItem */
 										>
 											<div>
 												<Highlighter
@@ -143,7 +143,7 @@ export const SearchList = () => {
 					onChange={handleOnSearch}
 					className={isOpen && css({
 						...focusRingNoGap
-					})}
+					}) as any}
 					overrides={{
 						InputContainer: {
 							props: {
@@ -152,7 +152,6 @@ export const SearchList = () => {
 									if (e.keyCode === 40) {
 										e.preventDefault();
 										focusFirst()
-										//firstResult && firstResult.current.props.inputRef.current.focus()
 									}
 								}
 							}
