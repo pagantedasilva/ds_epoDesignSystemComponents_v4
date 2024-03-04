@@ -116,11 +116,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					height: '1px',
 					background: 'var(--epods--color-border-light)',
 					width: '100%',
-					marginTop: 'var(--epods--space-inset-s2)',
-					marginBottom: 'var(--epods--space-inset-s2)'
+					marginTop: '0',
+					marginBottom: '0'
 				})}></div>
 				 :
-				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+				<div style={{ display: 'flex', alignItems: 'center', width: '100%', 
+				height:
+					props.size === 'large'
+						? 'var(--epods--list-item-large-height)'
+						: props.size === 'compact'
+						? 'var(--epods--list-item-compact-height)'
+						: props.size === 'mini'
+						? 'var(--epods--list-item-mini-height)'
+						: 'var(--epods--list-item-default-height)', }}>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one

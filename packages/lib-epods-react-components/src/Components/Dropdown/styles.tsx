@@ -193,14 +193,14 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			'0',
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
-		height:
+		/* height:
 			props.size === 'large'
 				? 'var(--epods--list-item-large-height)'
 				: props.size === 'compact'
 				? 'var(--epods--list-item-compact-height)'
 				: props.size === 'mini'
 				? 'var(--epods--list-item-mini-height)'
-				: 'var(--epods--list-item-default-height)',
+				: 'var(--epods--list-item-default-height)', */
 		display: 'flex',
 		alignItems: 'center',
 		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
