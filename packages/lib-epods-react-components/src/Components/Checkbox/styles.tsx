@@ -110,9 +110,7 @@ export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocuse
 		borderStyle: 'solid',
 		borderRadius: '4px',
 		borderColor: isfocused ? 'var(--epods--color-border-active)' : 'transparent',
-		backgroundColor: checked
-			? 'var(--epods--color-bg-active)'
-			: isfocused
+		backgroundColor: isfocused
 				? 'var(--epods--color-bg-tertiary-active)'
 				: 'transparent',
 		outline: 'none',
