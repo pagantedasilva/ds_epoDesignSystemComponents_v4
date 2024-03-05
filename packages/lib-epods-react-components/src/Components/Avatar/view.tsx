@@ -2,12 +2,9 @@ import React from 'react';
 import { Avatar } from 'baseui/avatar';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { mergeOverrides, useStyletron } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps, ref: any) => {
-	const [, theme] = useStyletron();
-	const tt: typeof Theme = theme;
 	const { overrides, ...rest } = props;
 
 	const getFirstAndLastName = (name = '') => {
