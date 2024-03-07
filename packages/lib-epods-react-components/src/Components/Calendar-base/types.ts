@@ -49,5 +49,5 @@ export interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	onClickHandler: (dayProps: any) => any;
+	onClickHandler: (dayProps) => any;
 }

@@ -1,15 +1,14 @@
 import React from 'react';
 import { MIcon } from '../Icon';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { ISmartProps } from './types';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
-import { overridesShared as calendarOverrides } from '../Calendar-base/overrides'; //(props: any, dataProps: any, dataAria: any, propsRest: any)
+import { overridesShared as calendarOverrides } from '../Calendar-base/overrides';
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
-	const [css]: any = useStyletron();
+	const [css] = useStyletron();
 
 	const _iconSize =
 		size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
@@ -28,14 +27,18 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	);
 };
 
-export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
+export const overrides = (props, dataProps, dataAria, IOverrides) => {
 	const InputOver = IOverrides
-		? mergeOverrides(
-				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
-				IOverrides?.props?.overrides as any,
-		  )
-		: overridesInput(props as any, dataProps, dataAria, propsRest);
+		? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
+		: overridesInput(props, dataProps);
 
+	const getPlaceholder = () => {
+		if (props.range) {
+			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
+		} else {
+			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
+		}
+	};
 	return {
 		Root: {
 			props: {
@@ -68,13 +71,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				id: props.id,
 				...dataAria,
 				...getFormCustomProps(props),
-				placeholder: props.range
-					? props.timeSelectStart
-						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
-						: 'dd.mm.yyyy - dd.mm.yyyy'
-					: props.timeSelectStart
-					  ? 'dd.mm.yyyy hh:mm'
-					  : 'dd.mm.yyyy',
+				placeholder: getPlaceholder(),
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				overrides: { ...InputOver },
@@ -82,6 +79,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
-		...calendarOverrides(props, dataProps, dataAria, propsRest),
+		...calendarOverrides(),
 	};
 };

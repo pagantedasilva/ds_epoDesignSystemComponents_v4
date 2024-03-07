@@ -15,15 +15,16 @@ import { IDummyProps } from '../Input/types';
 
 import meta from '../../meta-data.json';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
+import type { InputOverrides } from 'baseui/input';
 
-export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
+export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverrides => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
 	delete rest['root-props'];
 	delete rest['input-props'];
 
 	return {
 		Root: {
-			style: ({ $theme, $isFocused, $error, $positive }: any) => {
+			style: ({ $theme, $isFocused, $error, $positive }) => {
 				return {
 					...InputBaseFontStyle($theme, props),
 					...InputBaseStyle($theme, props, $isFocused),
@@ -36,7 +37,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			},
 		},
 		InputContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
@@ -44,7 +45,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				return {
 					...InputBaseFontStyle($theme, props),
 					...InputSpacing($theme, props),
@@ -67,7 +68,9 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIconComponent disableClearTooltip={props.disableClearTooltip} tooltipContent="Clear" {...args} />,
+			}) => (
+				<CloseIconComponent disableClearTooltip={props.disableClearTooltip} tooltipContent="Clear" {...args} />
+			),
 		},
 		MaskToggleButton: {
 			style: () => {
@@ -85,7 +88,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			},
 		},
 		EndEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...IconAfterInputStyles(),
 					backgroundColor: 'transparent',
@@ -93,7 +96,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			},
 		},
 		StartEnhancer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					...IconBeforeInputStyles(),
 					backgroundColor: 'transparent',

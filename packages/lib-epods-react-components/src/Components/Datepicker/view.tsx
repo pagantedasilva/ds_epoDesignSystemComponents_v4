@@ -31,23 +31,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		localOverrides = restOverrides;
 	}
 
-	const customOverridesResults = customOverrides(
-		props,
-		HTMLAttrs.dataProps,
-		HTMLAttrs.ariaProps,
-		HTMLAttrs.rest,
-		InputOverrides,
-	);
+	const customOverridesResults = customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, InputOverrides);
+
+	const getFormatString = (format?: string, timestamp?: boolean): string => {
+		if (format) return format;
+		return timestamp ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy';
+	};
 
 	return (
 		<>
 			<Datepicker
 				{...rest}
 				ref={ref}
-				formatString={formatString ? formatString : props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-				overrides={
-					overrides ? mergeOverrides(customOverridesResults, localOverrides as any) : customOverridesResults
-				}
+				formatString={getFormatString(formatString, props.timeSelectStart)}
+				overrides={overrides ? mergeOverrides(customOverridesResults, localOverrides) : customOverridesResults}
 				locale={locale}
 				value={value}
 				clearable={!!(clearable && value)}

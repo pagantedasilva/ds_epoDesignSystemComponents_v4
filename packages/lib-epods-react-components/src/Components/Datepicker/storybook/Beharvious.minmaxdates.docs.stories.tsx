@@ -15,35 +15,12 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const MinMaxDates = () => {
-	const [value, setValue] = React.useState([]);
-	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
-	return (
-		<div data-epo="epo-datepicker">
-			<FormControl label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					{...args}
-					minDate={minDate}
-					maxDate={maxDate}
-					//@ts-ignore
-					value={value}
-					//@ts-ignore
-					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-				/>
-			</FormControl>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
 export const MinAndMaxDates = () => {
-	const [value, setValue] = React.useState([]);
+	const [value, setValue] = React.useState<Date[]>([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 10);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 20);
 
@@ -51,7 +28,7 @@ export const MinAndMaxDates = () => {
 
 	React.useEffect(() => {
 		setValue([new Date()]);
-	}, [])
+	}, []);
 
 	return (
 		<div
@@ -65,14 +42,11 @@ export const MinAndMaxDates = () => {
 				<Datepicker
 					minDate={minDate}
 					maxDate={maxDate}
-					//@ts-ignore
 					value={value}
-					//@ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
 					mountNode={ref.current}
 				/>
 			</FormControl>
-			<span ref={ref}></span>
 		</div>
 	);
 };

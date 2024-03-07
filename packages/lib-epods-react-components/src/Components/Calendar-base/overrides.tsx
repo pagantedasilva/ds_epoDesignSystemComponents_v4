@@ -14,13 +14,14 @@ import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
+import { DatepickerOverrides } from 'baseui/datepicker';
 
 const datepickerLiterals = {
 	prevMonth: 'Previous month',
 	nextMonth: 'Next month',
 };
 
-const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
+const MonthButtons = ({ icon, tooltip, children, ...rest }) => {
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
 			<Button theme="tertiary-phantom" size="compact" iconBefore={icon} {...rest} />
@@ -28,8 +29,8 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	);
 };
 
-const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css]: any = useStyletron();
+const YearButton = (): React.JSX.Element => {
+	const [css] = useStyletron();
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
@@ -40,16 +41,16 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	);
 };
 
-export const overridesShared = (props: any, dataProps: any, dataAria: any, propsRest: any) => {
+export const overridesShared = (): DatepickerOverrides => {
 	return {
 		CalendarHeader: {
-			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
+			style: ({ $theme }) => DatepickerSpacingMonthSelector($theme),
 		},
 		CalendarContainer: {
-			style: ({ $theme }: any) => DatepickerSpacingGlobal($theme),
+			style: ({ $theme }) => DatepickerSpacingGlobal($theme),
 		},
 		MonthYearSelectButton: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					height: '26px',
 					...borderRadius('var(--epods--border-radius)'),
@@ -61,7 +62,6 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 			},
 		},
 		MonthYearSelectIconContainer: {
-			// TODO: improve with next Icon component approach
 			component: () => <YearButton />,
 		},
 		MonthYearSelectStatefulMenu: {
@@ -74,7 +74,7 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 						}),
 					},
 					Option: {
-						style: (data: any) => {
+						style: (data) => {
 							return DatepickerMonthSelectorOption(data);
 						},
 					},
@@ -82,30 +82,28 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 			},
 		},
 		NextButton: {
-			component: ({ ...args }: any) => {
+			component: ({ ...args }) => {
 				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
-			component: ({ ...args }: any) => {
+			component: ({ ...args }) => {
 				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
 		WeekdayHeader: {
-			style: ({ $theme }: any) => WeekdayHeaderStyles($theme),
+			style: ({ $theme }) => WeekdayHeaderStyles($theme),
 		},
 		Week: {
-			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
+			style: () => DatepickerSpacingWeek(),
 		},
 		Day: {
-			style: (props: any) => {
-				return DayStyles(props);
-			},
+			style: (props) => DayStyles(props),
 		},
 	};
 };
 
-export const overrides = (props: any, dataProps: any, dataAria: any, propsRest: any) => {
+export const overrides = (props, dataProps, dataAria): DatepickerOverrides => {
 	return {
 		Root: {
 			props: {
