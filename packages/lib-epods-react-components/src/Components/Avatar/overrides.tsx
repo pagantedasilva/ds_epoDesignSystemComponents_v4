@@ -1,21 +1,12 @@
 import { ISmartProps } from './types';
 import meta from '../../meta-data.json';
+import { AvatarRootStyle, AvatarStyle, InitialsAvatarStyle } from './styles';
 
 export const overrides = (props: ISmartProps) => {
 	const { overrides, ...rest } = props;
 	return {
 		Root: {
-			style: ({ $theme, $size }) => {
-				return {
-					backgroundColor: 'var(--epods--color-bg-avatar)',
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
-				};
-			},
+			style: () => AvatarRootStyle(props),
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
@@ -24,30 +15,14 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Avatar: {
-			style: ({ $theme, $size, $didImageFailToLoad }) => {
-				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--color-bg-avatar)' } : {};
-				return {
-					...bg,
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
-				};
-			},
+			style: ({ $didImageFailToLoad }) => AvatarStyle($didImageFailToLoad, props),
 		},
 
 		Initials: {
 			props: {
 				'aria-hidden': true,
 			},
-			style: ({ $theme }) => {
-				return {
-					fontFamily: $theme.avatar.fontFamily,
-					color: 'var(--epods--color-text-inverted)',
-				};
-			},
+			style: ({ $theme }) => InitialsAvatarStyle($theme),
 		},
 	};
 };
