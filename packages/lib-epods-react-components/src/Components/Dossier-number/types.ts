@@ -37,7 +37,7 @@ export interface ISharedOwnProps {
 	/**
 	 *  List placement (placement of baseui/popover )
 	 */
-	listPlacement?: PLACEMENT; 
+	listPlacement?: PLACEMENT[keyof PLACEMENT]; 
 	/**
 	 * Callback called when user clicks outside
 	 */
@@ -114,6 +114,23 @@ export interface ISharedOwnProps {
 	 * Component sizes
 	 */
 	size?: "mini" | "compact" | "default";
+	/**
+	 * The max height of the list
+	 */
+	maxListHeight?: string;
+	/**
+	 * Focus on the input when component is loaded
+	 */
+	autofocus?: boolean;
+	/**
+	 * Default Value of the input
+	 */
+	defaultValue?: string;
+	/**
+	 * Align the error message on the right (by default is left)
+	 * Works only error message is displayed
+	 */
+	isErrorRightAligned?: boolean;
 }
 
 export type TContextMenuItems = {

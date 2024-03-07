@@ -3,7 +3,7 @@ import { Radio } from 'baseui/radio';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { useStyletron } from '../../Themes';
+import { StyleObject, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {

@@ -8,6 +8,7 @@ import { barrel } from './rollup.barrel.ts';
 import json from '@rollup/plugin-json';
 import pkg from '../package.json';
 import { iconsBarrel } from './rollup.barrel.icons.ts';
+import image from '@rollup/plugin-image';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
@@ -82,6 +83,7 @@ export default [
 				modules: true,
 				use: ['sass'],
 			}),
+			image(),
 			commonjs(),
 			typescript({
 				clean: true,

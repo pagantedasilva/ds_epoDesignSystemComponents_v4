@@ -6,16 +6,16 @@ import { AppSwitcher } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Button } from '../../Button';
 import { Drawer } from '../../Drawer';
-import { Dropdown } from '../../Dropdown';
 import { userData } from '../../Header-next/storybook/mockData';
 import { UserData } from '../../Header-next/types';
+import { Popover } from '../../Popover';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
 	title: 'EPO/AppSwitcher',
 	component: AppSwitcher,
-	// argTypes: argTypes,
+	argTypes: argTypes,
 	args: {
 		story: 'prod',
 	},
@@ -29,7 +29,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = () => {
+export const PlaygroundLite = args => {
 	const options = [
 		{ label: 'Pedro Agante Da Silva', id: '1' },
 		{ label: 'Manuel Calvo Catalan', id: '2' },
@@ -46,6 +46,8 @@ export const PlaygroundLite = () => {
 		userData.find(user => user.userId.toString() === loggedUserId)!,
 	);
 	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
+	const spanRefPPG = React.useRef(null);
 
 	const spanRef = React.useRef(null);
 
@@ -81,21 +83,37 @@ export const PlaygroundLite = () => {
 		<div className="p-m">
 			<div className="d-flex">
 				<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
-					Open AppSwitcher Drawer
+					Open AppSwitcher drawer
 				</Button>
-				<Dropdown
-					id="epo-dropdown-appSwitcher"
-					value={dropdownValue}
-					onChange={params => setUser(params.value)}
-					options={options}
-					clearable={false}
-				></Dropdown>
+				<Popover
+					isOpen={isOpenPPG}
+					focusLock
+					mountNode={spanRefPPG.current || undefined}
+					onClickOutside={() => setIsOpenPPG(false)}
+					onClick={() => setIsOpenPPG(!isOpenPPG)}
+					onEsc={() => setIsOpenPPG(false)}
+					inverted
+					content={
+						<div>
+							<AppSwitcher
+								userData={loggedInUser}
+								isDraggable={args.isDraggable}
+								onStateChange={newUserData => onUserStateChange(newUserData)}
+								dragOverlayZIndex={1142}
+							></AppSwitcher>
+						</div>
+					}
+				>
+					<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
+						Open AppSwitcher popover
+					</Button>{' '}
+				</Popover>
 			</div>
 			{{ loggedInUser } ? (
 				<div>
 					<AppSwitcher
 						userData={loggedInUser}
-						isDraggable={true}
+						isDraggable={args.isDraggable}
 						onStateChange={newUserData => onUserStateChange(newUserData)}
 					></AppSwitcher>
 				</div>
@@ -104,16 +122,13 @@ export const PlaygroundLite = () => {
 				noLateralMargins
 				mountNode={spanRef?.current || undefined}
 				maintitle={
-					// 	<div className="p-m d-flex justify-content-between align-items-center border-bottom">
-					// 	<p className="h3 m-0">Apps and services</p>
-					// 	<Close style={{ cursor: 'pointer' }} size="small" onClick={() => setOpenDrawer(false)}></Close>
-					// </div>
 					<>
 						<p className="h3 pl-m mt-xs mb-0 pb-m border-bottom">Apps and services</p>
 					</>
 				}
 				showBackdrop
 				anchor="right"
+				size="auto"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
@@ -121,7 +136,7 @@ export const PlaygroundLite = () => {
 			>
 				<AppSwitcher
 					userData={loggedInUser}
-					isDraggable={true}
+					isDraggable={args.isDraggable}
 					onStateChange={newUserData => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}
 				></AppSwitcher>

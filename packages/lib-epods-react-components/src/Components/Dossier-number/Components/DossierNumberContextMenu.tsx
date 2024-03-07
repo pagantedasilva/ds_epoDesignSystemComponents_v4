@@ -44,9 +44,12 @@ const DossierNumberContextMenu = (props) => {
 		<Popover
 			focusLock={false}
 			autoFocus={false}
+			popoverMargin={4}
 			className={css({
-				top: '3px',
-				width: '180px'
+				width: '180px',
+				padding: '0px',
+				marginTop: 'var(--epods--space-inset-s)',
+				boxShadow: 'var(--epods--box-shadow-third-bottom)',		
 			})}
 			placement={PLACEMENT.bottomLeft}
 			size={size}
@@ -63,15 +66,19 @@ const DossierNumberContextMenu = (props) => {
 						return <li
 							key={item.label + item.href}
 							tabIndex={item.disabled ? -1 : 0}
-							className={`d-flex px-s py-xs text-regular align-items-center ${flexJustifyItems} ${css({
+							className={`d-flex px-s py-s text-regular align-items-center ${flexJustifyItems} ${css({
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
-								borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
 								...borderRadius('var(--epods--border-radius)'),
 								...cssStyleBySize(size),
 								...itemDossierNumberStyling,
 								':hover': {
 									backgroundColor: 'var(--epods--color-bg-visited)'
-								}
+								},
+								borderColor: 'transparent',
+								borderWidth: '1px',
+								borderStyle: 'solid',
+								backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',								
+								fontFamily: highlightedIndex === index ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 							})}`}
 						>
 							{item.iconBefore && (
@@ -108,10 +115,11 @@ const DossierNumberContextMenu = (props) => {
 			<div>
 				<LayerTooltip triggerType='hover' mouseTooltipLifetime={5000} mouseTooltipDelay={1000} content="More actions">
 					<Button
+						isSelected={isContextMenuOpen}
 						aria-label={disabled}
 						disabled={disabled}
 						size={size}
-						className="force-square-height-based"
+						className="force-square-height-based ml-xs"
 						theme="tertiary-phantom"
 						endEnhancer={() => <MoreVert size="small" title="Open menu" />}
 						onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
