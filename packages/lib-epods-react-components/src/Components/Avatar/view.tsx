@@ -2,15 +2,12 @@ import React from 'react';
 import { Avatar } from 'baseui/avatar';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { mergeOverrides, useStyletron } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps, ref: any) => {
-	const [, theme] = useStyletron();
-	const tt: typeof Theme = theme;
-	const { overrides, size = tt.avatar.size, ...rest } = props;
+	const { overrides, ...rest } = props;
 
-	const getFirstAndLastName = (name = "") => {
+	const getFirstAndLastName = (name = '') => {
 		const nameArr = name.split(' ');
 		if (nameArr.length > 1) {
 			return nameArr[0] + ' ' + nameArr[nameArr.length - 1];
@@ -21,10 +18,7 @@ export const View = (props: IDummyProps, ref: any) => {
 	return (
 		<Avatar
 			{...rest}
-			size={size}
-			overrides={
-				overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 			name={getFirstAndLastName(props.name)}
 		/>
 	);
