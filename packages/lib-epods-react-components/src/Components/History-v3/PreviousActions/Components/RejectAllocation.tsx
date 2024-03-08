@@ -21,10 +21,10 @@ const RejectAllocation = ({
 		<RejectAllocationWrapper>
 			<ArrowBack size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-red-900)' })} />
 			<RoleIndicator
-				className={css({ 
-					width: 'auto !important', 
+				className={css({
+					width: 'auto !important',
 					marginRight: 'var(--epods--space-inset-s) !important',
-					marginLeft: 'var(--epods--space-inset-s) !important'
+					marginLeft: 'var(--epods--space-inset-s) !important',
 				})}
 				asBadge
 				outlined={firstExaminer?.id !== currentUserId}
@@ -38,8 +38,8 @@ const RejectAllocation = ({
 				tooltipPlacement="right"
 			/>
 			<RoleIndicator
-				className={css({ 
-					width: 'auto !important', 
+				className={css({
+					width: 'auto !important',
 					marginRight: 'var(--epods--space-inset-s) !important',
 				})}
 				asBadge
@@ -70,7 +70,7 @@ const RejectAllocation = ({
 	);
 };
 
-const RejectAllocationWrapper: StyletronComponent<any> = styled('div', {
+const RejectAllocationWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	width: '100%',
 });

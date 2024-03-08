@@ -6,8 +6,10 @@ import * as styles from './PanelResizerHandle.styles';
 interface PanelResizerHandleProps {
 	type: 'vertical' | 'horizontal';
 	onStartResizing: React.MouseEventHandler<HTMLDivElement>;
-	handleResizeToggle: React.MouseEventHandler<HTMLButtonElement> &
-		((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void);
+	handleResizeToggle:
+		| (React.MouseEventHandler<HTMLButtonElement> &
+				((a: React.SyntheticEvent<HTMLButtonElement, Event>) => unknown))
+		| undefined;
 	isCollapsed: boolean;
 }
 
@@ -33,7 +35,7 @@ export const PanelResizerHandle = (props: PanelResizerHandleProps) => {
 							},
 						}}
 						onClick={handleResizeToggle}
-						onMouseDown={e => {
+						onMouseDown={(e) => {
 							e.preventDefault();
 							e.stopPropagation();
 						}}

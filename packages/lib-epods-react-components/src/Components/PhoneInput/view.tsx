@@ -29,7 +29,7 @@ function useCombinedRefs(...refs: any) {
 	return targetRef;
 }
 
-export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View = React.forwardRef((props: any, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { overrides, withFlag, ...rest } = props;
 	let InputOverrides = { ...overrides?.Input };

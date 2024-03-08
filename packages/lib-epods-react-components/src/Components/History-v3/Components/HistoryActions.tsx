@@ -18,7 +18,7 @@ function ActionBar({
 	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
 
 	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
-	const [selectedExpandedState, setSelectedExpandedState] = React.useState<number|undefined>(undefined);
+	const [selectedExpandedState, setSelectedExpandedState] = React.useState<number | undefined>(undefined);
 
 	React.useEffect(() => {
 		setSelectedExpandedState(undefined);
@@ -46,7 +46,6 @@ function ActionBar({
 						}
 					}
 				}}
-
 				selected={selectedExpandedState}
 			>
 				<TButton
@@ -57,6 +56,7 @@ function ActionBar({
 						content: 'Expand all',
 						placement: 'bottom',
 						ignoreBoundary: true,
+						children: null,
 					}}
 				></TButton>
 				<TButton
@@ -64,6 +64,7 @@ function ActionBar({
 					data-qa="collapse"
 					aria-label="Collapse"
 					tooltip={{
+						children: '',
 						content: 'Collapse all',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -92,6 +93,7 @@ function ActionBar({
 					aria-label="Sort Ascending"
 					data-qa="sort-asc"
 					tooltip={{
+						children: '',
 						content: 'Oldest first',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -102,6 +104,7 @@ function ActionBar({
 					data-qa="sort-desc"
 					aria-label="Sort Descending"
 					tooltip={{
+						children: '',
 						content: 'Most recent first',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -115,6 +118,7 @@ function ActionBar({
 				data-qa="history-toggle"
 				onClick={onToggleWindow}
 				tooltip={{
+					children: '',
 					content: 'Toggle screen',
 					placement: 'bottom',
 					ignoreBoundary: true,

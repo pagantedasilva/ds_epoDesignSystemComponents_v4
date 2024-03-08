@@ -1,7 +1,7 @@
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
 import { StyletronComponent, styled } from 'styletron-react';
 
-export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemWrapper: StyletronComponent<any, any> = styled('div', {
 	borderTop: '1px solid var(--epods--color-border-light)',
 	borderLeft: '1px solid var(--epods--color-border-light)',
 	borderRight: '1px solid var(--epods--color-border-light)',
@@ -20,26 +20,26 @@ export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
 	overflowX: 'auto',
 	':focus-visible': focusRingNoGap,
 	':first-child': {
-		marginTop: 'var(--epods--space-inset-xs)'
+		marginTop: 'var(--epods--space-inset-xs)',
 	},
 	':last-child': {
-		borderBottom: '1px solid var(--epods--color-border-light)'
-	  }
+		borderBottom: '1px solid var(--epods--color-border-light)',
+	},
 });
 
-export const HistoryItemGridWrapper: StyletronComponent<any> = styled('div', {
+export const HistoryItemGridWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	flexGrow: 1,
 	flexDirection: 'column',
 	height: '100%',
 });
 
-export const TopContainer: StyletronComponent<any> = styled('div', {
+export const TopContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'space-between',
 });
 
-export const BottomContainer: StyletronComponent<any> = styled('div', {
+export const BottomContainer: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'space-between',
 	marginTop: 'auto',
@@ -48,7 +48,7 @@ export const BottomContainer: StyletronComponent<any> = styled('div', {
 	borderTop: '1px solid #dddddd',
 });
 
-export const TopLeft: StyletronComponent<any> = styled('div', {
+export const TopLeft: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	minWidth: '30px',
 	'.text-bold': {
@@ -56,17 +56,17 @@ export const TopLeft: StyletronComponent<any> = styled('div', {
 	},
 });
 
-export const TopRight: StyletronComponent<any> = styled('div', {
+export const TopRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
 
-export const BottomRight: StyletronComponent<any> = styled('div', {
+export const BottomRight: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 	justifyContent: 'flex-end',
 });
 
-export const Comment: StyletronComponent<any> = styled('span', () => ({
+export const Comment: StyletronComponent<any, any> = styled('span', () => ({
 	display: 'flex',
 	flexDirection: 'column',
 	WebkitBoxOrient: 'vertical',
@@ -76,30 +76,30 @@ export const Comment: StyletronComponent<any> = styled('span', () => ({
 	marginTop: '6px',
 }));
 
-export const EventDate: StyletronComponent<any> = styled('span', {
+export const EventDate: StyletronComponent<any, any> = styled('span', {
 	fontSize: '16px',
 	alignItems: 'center',
 	minWidth: 'max-content',
 });
 
-export const Name: StyletronComponent<any> = styled('span', {
+export const Name: StyletronComponent<any, any> = styled('span', {
 	fontWeight: '600',
 	fontSize: '16px',
 	marginTop: 'auto',
 	marginBottom: 'auto',
 });
 
-export const VerticalLineContainer = styled('div', ({$isBlue}: any) => ({
-    position: 'relative',
+export const VerticalLineContainer = styled('div', ({ $isBlue }: any) => ({
+	position: 'relative',
 	paddingLeft: '14px',
-    marginLeft: '8px',
-    '::before': {
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        bottom: 0,
-        left: 0,
-        width: '1px',
-        backgroundColor:  $isBlue ? 'var(--epods--color-blue-600)' : 'var(--epods--color-grey-300)'
-    },
+	marginLeft: '8px',
+	'::before': {
+		content: '""',
+		position: 'absolute',
+		top: 0,
+		bottom: 0,
+		left: 0,
+		width: '1px',
+		backgroundColor: $isBlue ? 'var(--epods--color-blue-600)' : 'var(--epods--color-grey-300)',
+	},
 }));

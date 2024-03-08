@@ -11,6 +11,7 @@ export const Feedback = React.forwardRef((props: FeedbackProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 
-export const feedbackOverrides = (props: any, kind: string, overrides: any) => mergeOverrides(customOverrides({ ...props, kind: kind, phantom: props.phantom }), overrides)
+export const feedbackOverrides = (props: any, kind: string, overrides: any) =>
+	mergeOverrides(customOverrides({ ...props, kind: kind, phantom: props.phantom }), overrides);
 
 export { toaster, ToasterContainer } from 'baseui/toast';

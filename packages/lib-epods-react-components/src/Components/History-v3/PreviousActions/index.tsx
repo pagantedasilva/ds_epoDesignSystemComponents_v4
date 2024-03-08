@@ -37,23 +37,25 @@ const PreviousAction = ({
 	return action ? (
 		<PreviousActionWrapper>
 			{
-				({
-					...customActions,
-					DEFAULT: (
-						<StatusItem
-							dissenting={dissenting}
-							action={action}
-							taskKey={taskKey}
-							actionStatusDetails={actionStatusDetails}
-						/>
-					),
-				} as any)[actionStatus] // TODO: Review typing
+				(
+					{
+						...customActions,
+						DEFAULT: (
+							<StatusItem
+								dissenting={dissenting}
+								action={action}
+								taskKey={taskKey}
+								actionStatusDetails={actionStatusDetails}
+							/>
+						),
+					} as any
+				)[actionStatus] // TODO: Review typing
 			}
 		</PreviousActionWrapper>
 	) : null;
 };
 
-export const PreviousActionWrapper: StyletronComponent<any> = styled('div', {
+export const PreviousActionWrapper: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
 });
 
