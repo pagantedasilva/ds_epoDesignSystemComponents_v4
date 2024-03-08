@@ -41,13 +41,13 @@ export const CaptionBase = (
 	overlayCaptionMinWidth: string,
 	overlayCaptionMaxWidth: string,
 ) => {
-	const statusColor = $error
-		? 'var(--epods--color-signal-error-text)'
-		: $positive
-		  ? 'var(--epods--color-signal-success-text)'
-		  : warning
-		    ? 'var(--epods--color-signal-warning-text)'
-		    : 'var(--epods--color-text-primary) ';
+	const statusColorsMap = new Map([
+		[$error, 'var(--epods--color-signal-error-text)'],
+		[$positive, 'var(--epods--color-signal-success-text)'],
+		[warning, 'var(--epods--color-signal-warning-text)'],
+	]);
+	const statusColor = statusColorsMap.get(true) || 'var(--epods--color-text-primary)';
+
 	const _size = size ? size : isOverlay ? 'large' : 'default';
 	const fontDef = {
 		fontSize: isOverlay
