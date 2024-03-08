@@ -69,7 +69,6 @@ export const DayStyles = ({
 	const rangeBackgroundColor = {
 		backgroundColor: 'var(--epods--color-bg-visited)',
 	};
-
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
@@ -82,11 +81,19 @@ export const DayStyles = ({
 		fontFamily: 'var(--epods--font-base)',
 		color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
 		':before': {
+			//width: $theme.calendar.dayWidth,
+			height: $theme.calendar.dayHeight,
+			top: '0px !important',
+			left: '0px !important',
 			...rangeBackgroundColor,
 		},
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
+			width: $theme.calendar.dayWidth,
+			height: $theme.calendar.dayHeight,
+			top: '0px !important',
+			left: '0px !important',
 			...bgColor,
 		},
 
