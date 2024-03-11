@@ -81,19 +81,18 @@ export const DayStyles = ({
 		fontFamily: 'var(--epods--font-base)',
 		color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
 		':before': {
-			//width: $theme.calendar.dayWidth,
 			height: $theme.calendar.dayHeight,
-			top: '0px !important',
-			left: '0px !important',
+			top: 0,
+			left: 0,
 			...rangeBackgroundColor,
 		},
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
-			boxShadow: 'none',
 			width: $theme.calendar.dayWidth,
 			height: $theme.calendar.dayHeight,
-			top: '0px !important',
-			left: '0px !important',
+			top: 0,
+			left: 0,
+			boxShadow: 'none',
 			...bgColor,
 		},
 
@@ -133,6 +132,7 @@ export const DatepickerSpacingMonthSelector = (theme: typeof Theme): StyleObject
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
 		backgroundColor: 'var(--epods--color-bg-heading)',
+		width: '100%',
 	};
 };
 
