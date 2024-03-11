@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
-import Highlighter from 'react-highlight-words';
+const Highlighter = require('react-highlight-words');
 
 import * as meta from '../../meta-data.json';
 
