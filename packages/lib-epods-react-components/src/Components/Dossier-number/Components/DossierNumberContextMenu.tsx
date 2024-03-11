@@ -113,7 +113,7 @@ const DossierNumberContextMenu = (props) => {
 			mountNode={ref.current}
 			showArrow={false}>
 			<div>
-				<LayerTooltip triggerType='hover' mouseTooltipLifetime={5000} mouseTooltipDelay={1000} content="More actions">
+				<LayerTooltip placement='auto' triggerType='hover' mouseTooltipLifetime={100} mouseTooltipDelay={2000} content="More actions">
 					<Button
 						isSelected={isContextMenuOpen}
 						aria-label={disabled}
