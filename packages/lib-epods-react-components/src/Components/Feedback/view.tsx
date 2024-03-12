@@ -1,6 +1,6 @@
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { FeedbackError } from '../../Icons/FeedbackError';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
