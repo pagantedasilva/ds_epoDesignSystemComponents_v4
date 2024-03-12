@@ -63,6 +63,7 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 					borderRightColor: 'var(--epods--color-border)',
 					borderBottomColor: 'var(--epods--color-border)',
 					borderLeftColor: 'var(--epods--color-border)',
+					padding: '0',
 				},
 			},
 		},
