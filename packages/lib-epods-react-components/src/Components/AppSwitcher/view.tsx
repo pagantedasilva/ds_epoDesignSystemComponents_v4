@@ -1,12 +1,12 @@
-import React, { useEffect, useState, ReactNode, KeyboardEvent } from 'react';
-import * as meta from '../../meta-data.json';
+import { UniqueIdentifier } from '@dnd-kit/core';
+import { rectSortingStrategy } from '@dnd-kit/sortable';
+import React, { ReactNode, useEffect, useState } from 'react';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+import meta from '../../meta-data.json';
+import { ProjectData, UserData } from '../Header-next/types';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
-import { rectSortingStrategy } from '@dnd-kit/sortable';
 import { ISmartProps } from './types';
-import { ProjectData, UserData } from '../Header-next/types';
-import { UniqueIdentifier } from '@dnd-kit/core';
-import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 
 export const View = (props: ISmartProps) => {
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);

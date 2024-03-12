@@ -1,31 +1,30 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker, DatepickerProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Forms/Datepicker',
 	component: Datepicker,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
-export const PlaygroundLite = ({ size, formatString, ...args }: DatepickerProps) => {
-	const [value, setValue] = React.useState([]);
+export const PlaygroundLite = ({ size, formatString, readOnly, ...args }: DatepickerProps) => {
+	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
 	React.useEffect(() => {
 		setValue([new Date()]);
-	}, [])
+	}, [formatString, readOnly]);
 
 	const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
 	return (
@@ -49,22 +48,18 @@ export const PlaygroundLite = ({ size, formatString, ...args }: DatepickerProps)
 					id="dtp-001"
 					{...args}
 					size={size}
-					//autoFocusCalendar
+					formatString={formatString}
+					readOnly={readOnly}
 					trapTabbing
-					//minDate={minDate}
 					maxDate={maxDate}
 					value={value}
-					formatString={formatString}
-					//@ts-ignore
 					onChange={({ date }) => {
-						//@ts-ignore
 						setValue(Array.isArray(date) ? date : [date]);
 						console.log('changed');
 					}}
 					mountNode={ref.current}
 				/>
 			</FormControl>
-			<span ref={ref}></span>
 		</div>
 	);
 };

@@ -1,4 +1,4 @@
-import { styled, StyletronComponent } from 'styletron-react';
+import { styled, StyleObject, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
@@ -6,7 +6,7 @@ export const MonthYearSelectIconContainer: StyletronComponent<any, any> = styled
 	height: '20px',
 });
 
-export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
+export const WeekdayHeaderStyles = ($theme: typeof Theme): StyleObject => {
 	return {
 		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
@@ -24,7 +24,15 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 const getDisabledColorIfNeedIt = (disabled: boolean) =>
 	disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)';
 
-export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date, $disabled }: any) => {
+export const DayStyles = ({
+	$theme,
+	$isHighlighted,
+	$selected,
+	$isHovered,
+	$outsideMonth,
+	$date,
+	$disabled,
+}): StyleObject => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
 	const isToday = $date.toISOString() === today;
 
@@ -61,7 +69,6 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	const rangeBackgroundColor = {
 		backgroundColor: 'var(--epods--color-bg-visited)',
 	};
-
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
@@ -74,10 +81,17 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		fontFamily: 'var(--epods--font-base)',
 		color: $selected ? 'var(--epods--color-text-inverted)' : getDisabledColorIfNeedIt($disabled),
 		':before': {
+			height: $theme.calendar.dayHeight,
+			top: 0,
+			left: 0,
 			...rangeBackgroundColor,
 		},
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
+			width: $theme.calendar.dayWidth,
+			height: $theme.calendar.dayHeight,
+			top: 0,
+			left: 0,
 			boxShadow: 'none',
 			...bgColor,
 		},
@@ -102,7 +116,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	};
 };
 
-export const DatepickerSpacingGlobal = (theme: typeof Theme) => {
+export const DatepickerSpacingGlobal = (theme: typeof Theme): StyleObject => {
 	return {
 		paddingLeft: theme.calendar.containerPaddingHorizontal,
 		paddingRight: theme.calendar.containerPaddingHorizontal,
@@ -111,17 +125,18 @@ export const DatepickerSpacingGlobal = (theme: typeof Theme) => {
 	};
 };
 
-export const DatepickerSpacingMonthSelector = (theme: typeof Theme) => {
+export const DatepickerSpacingMonthSelector = (theme: typeof Theme): StyleObject => {
 	return {
 		paddingLeft: 'var(--epods--space-inset-m)',
 		paddingRight: 'var(--epods--space-inset-m)',
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
 		backgroundColor: 'var(--epods--color-bg-heading)',
+		width: '100%',
 	};
 };
 
-export const DatepickerSpacingWeek = (theme: typeof Theme) => {
+export const DatepickerSpacingWeek = (): StyleObject => {
 	return {
 		paddingBottom: '0',
 		marginTop: '0',
@@ -130,7 +145,7 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 	};
 };
 
-export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {
+export const DatepickerMonthSelectorOption = ({ $isHighlighted }): StyleObject => {
 	const valueBorderColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'transparent';
 
 	return {
@@ -161,5 +176,5 @@ export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {
 			backgroundColor: 'var(--epods--color-bg-third-elevation) ',
 			color: 'var(--epods--color-text-primary)',
 		},
-	};
+	} as StyleObject;
 };

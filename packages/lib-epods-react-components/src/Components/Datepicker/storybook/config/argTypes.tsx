@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const argTypes = {
 	'aria-label': {
 		description: '',
@@ -42,7 +40,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
+		type: 'boolean',
 	},
 	disabled: {
 		description: 'Renders the list in a disabled mode',
@@ -55,9 +53,9 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
+		type: 'boolean',
 	},
-	readonly: {
+	readOnly: {
 		description: 'Renders the list in a readonly mode',
 		table: {
 			category: 'Theme and layout',
@@ -68,7 +66,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
+		type: 'boolean',
 	},
 	positive: {
 		description: 'Renders component in positive state',
@@ -81,24 +79,21 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
+		type: 'boolean',
 	},
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
 		table: {
 			category: 'Theme and layout',
 			type: {
-				summary: '"mini" | "compact" | "default"',
+				summary: '"mini" | "compact" | "default" | "large"',
 			},
 			defaultValue: {
 				summary: 'default',
 			},
 		},
-		control: {
-			type: 'select',
-			options: ['mini', 'compact', 'default'],
-		},
-		defaultValue: 'default',
+		options: ['mini', 'compact', 'default', 'large'],
+		type: 'select',
 	},
 	range: {
 		description: 'Defines if the user can select a range of dates',
@@ -112,7 +107,7 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
-		control: { type: 'boolean' },
+		type: 'boolean',
 	},
 	clearable: {
 		description: 'If true, a clear input icon button is added',
@@ -125,23 +120,21 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
-		control: { type: 'boolean' },
+		type: 'boolean',
 	},
 	disableClearTooltip: {
-        description: 'Clear tooltip is not displayed',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: 'Boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        defaultValue: false,
-        control: { type: 'boolean' }
-    },
+		description: 'Clear tooltip is not displayed',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	excludeDates: {
 		description: 'A list of dates to disable',
 		table: {
@@ -153,7 +146,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	filterDate: {
 		description:
@@ -167,6 +159,7 @@ export const argTypes = {
 		table: {
 			category: 'Theme and layout',
 		},
+		type: 'string',
 	},
 	highlightDate: {
 		description: 'Indicates a highlighted date on hover and keyboard navigation',
@@ -185,7 +178,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	locale: {
 		description: 'A locale object. See date-fns for more details.',
@@ -210,7 +202,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	minDate: {
 		description: 'A minimum date that is selectable',
@@ -223,7 +214,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	mountNode: {
 		description: 'Sets an HTML element where the calendar will be mounted',
@@ -236,14 +226,13 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	monthsShown: {
 		description: 'Number of months rendered in the calendar',
 		table: {
 			category: 'Theme and layout',
 		},
-		control: { type: 'number' },
+		type: 'number',
 	},
 	onChange: {
 		description: 'Calls an onChange event',
@@ -329,20 +318,6 @@ export const argTypes = {
 			},
 		},
 	},
-	orientation: {
-		description: 'Sets the orientation of the calendar when multiple months are displayed',
-		table: {
-			category: 'Options',
-			type: {
-				summary: 'Enum',
-			},
-			defaultValue: {
-				summary: 'horizontal',
-			},
-		},
-		control: { type: 'select', options: ['horizontal', 'vertical'] },
-		defaultValue: 'horizontal',
-	},
 	peekNextMonth: {
 		description: 'Defines if dates outside of the range of the current month are displayed',
 		table: {
@@ -354,8 +329,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	quickSelect: {
 		description: 'Display select for quickly choosing date ranges. range must be true as well',
@@ -368,8 +341,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	quickSelectOptions: {
 		description:
@@ -383,7 +354,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
 	},
 	timeSelectEnd: {
 		description: 'Determines if TimePicker component will be enabled for end time',
@@ -396,8 +366,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	timeSelectStart: {
 		description: 'Determines if TimePicker component will be enabled for start time',
@@ -410,8 +378,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	trapTabbing: {
 		description: 'Defines if tabbing inside the calendar is circled within it',
@@ -424,8 +390,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	value: {
 		description: 'Selected date',
@@ -438,21 +402,6 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		defaultValue: undefined,
-	},
-	placeholder: {
-		description: 'Placeholder for the datepicker',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'String',
-			},
-			defaultValue: {
-				summary: 'dd.mm.yyyy',
-			},
-		},
-		control: { type: 'text' },
-		defaultValue: false,
 	},
 	required: {
 		description: 'Renders component in a required state',
@@ -465,8 +414,6 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-
-		defaultValue: false,
 	},
 	//*/
 	// -----------------------------------

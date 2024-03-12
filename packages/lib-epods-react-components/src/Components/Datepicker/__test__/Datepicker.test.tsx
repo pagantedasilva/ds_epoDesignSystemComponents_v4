@@ -5,7 +5,6 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { Datepicker } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FormControl } from '../../Form-control';
-import { debug } from 'console';
 
 describe('Datepicker component', () => {
 	const onChange = jest.fn();
@@ -23,7 +22,6 @@ describe('Datepicker component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	// There is a "bui1" id for p and div in the same time
 	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
@@ -34,11 +32,7 @@ describe('Datepicker component', () => {
 	test('is rendered', () => {
 		render(<DPComponentDefault />);
 
-		expect(
-			screen.getByText(
-				'Press the down arrow key to interact with the calendar and select a date. Press the escape button to close the calendar.',
-			),
-		).toBeInTheDocument();
+		expect(screen.getByLabelText('Select a date.')).toBeInTheDocument();
 	});
 
 	test('is rendered in disabled mode', () => {
@@ -149,8 +143,8 @@ describe('Datepicker component', () => {
 			element.focus();
 			await fireEvent.click(element);
 
-			expect(screen.getByText('June 2021')).toBeInTheDocument();
-			expect(screen.getByText('July 2021')).toBeInTheDocument();
+			expect(screen.getByText('June')).toBeInTheDocument();
+			expect(screen.getByText('July')).toBeInTheDocument();
 		}
 	});
 
@@ -194,10 +188,10 @@ describe('Datepicker component', () => {
 		if (element) {
 			element.focus();
 			await fireEvent.click(element);
-			expect(screen.getByText('June 2021')).toBeInTheDocument();
+			expect(screen.getByText('June')).toBeInTheDocument();
 
 			await fireEvent.click(screen.getByLabelText('Next month.'));
-			expect(screen.getByText('July 2021')).toBeInTheDocument();
+			expect(screen.getByText('July')).toBeInTheDocument();
 		}
 	});
 
@@ -216,10 +210,10 @@ describe('Datepicker component', () => {
 		if (element) {
 			element.focus();
 			await fireEvent.click(element);
-			await fireEvent.click(screen.getByText('June 2021'));
-			await fireEvent.click(screen.getByText('April 2021'));
+			await fireEvent.click(screen.getByText('June'));
+			await fireEvent.click(screen.getByText('April'));
 
-			expect(screen.getByText('April 2021')).toBeInTheDocument();
+			expect(screen.getByText('April')).toBeInTheDocument();
 		}
 	});
 

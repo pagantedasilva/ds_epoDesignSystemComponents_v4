@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';

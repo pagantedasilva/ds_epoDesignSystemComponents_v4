@@ -1,7 +1,7 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { IPropTypes } from './DatepickerDoc';
+import { IDummyProps } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
@@ -79,8 +79,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
-	const [value, setValue] = React.useState([]);
+export const PlaygroundLite = ({ size, formatString, ...args }: IDummyProps) => {
+	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
 	React.useEffect(() => {
@@ -109,15 +109,11 @@ export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
 					id="dtp-001"
 					{...args}
 					size={size}
-					//autoFocusCalendar
 					trapTabbing
-					//minDate={minDate}
 					maxDate={maxDate}
 					value={value}
 					formatString={formatString}
-					//@ts-ignore
 					onChange={({ date }) => {
-						//@ts-ignore
 						setValue(Array.isArray(date) ? date : [date]);
 						console.log('changed');
 					}}
@@ -125,7 +121,6 @@ export const PlaygroundLite = ({ size, formatString, ...args }: IPropTypes) => {
 					readOnly
 				/>
 			</FormControl>
-			<span ref={ref}></span>
 		</div>
 	);
 };
