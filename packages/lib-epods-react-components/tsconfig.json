@@ -27,7 +27,7 @@
 		"baseUrl": "./",
 		"types": ["node", "jest", "@testing-library/jest-dom", "resize-observer-browser"]
 	},
-	"include": ["src/**/*"],
+	"include": ["src/**/*", "src/custom.d.ts"],
 	// "include": ["."],
 	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
 }
