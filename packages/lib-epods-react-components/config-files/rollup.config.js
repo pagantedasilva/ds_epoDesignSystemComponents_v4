@@ -50,29 +50,16 @@ export default [
 		input: [
 			// comented for UMD
 			...barrel.input,
-			// ...iconsBarrel.input
+			...iconsBarrel.input,
 		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
-			// {
-			// 	file: 'dist/bundle.js',
-			// 	format: 'umd',
-			// 	name: 'MyModuleName',
-			// 	inlineDynamicImports: true
-
-			// },
 			{
 				dir: distFolder,
 				format: 'cjs',
 				name: 'Example',
 				sourcemap: true,
 			},
-			// {
-			// 	dir: distFolder,
-			// 	format: 'es',
-			// 	name: 'Example',
-			// 	sourcemap: true,
-			// },
 		],
 		external: external(), // comented for UMD
 		preserveModules: true, // Important if we want to code split  // comented for UMD
@@ -101,20 +88,9 @@ export default [
 				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
 			}),
 			json(),
-			// copy({
-			// 	targets: [
-			// 		{
-			// 			src: 'css-releases/',
-			// 			dest: distFolder,
-			// 		},
-			// 	],
-			// }),
 		],
 	},
 	{ ...createCSS('reset/index.js', 'reset') },
-	/*/
-	{ ...createCSS('reset/index.js', 'reset', true) },
-	//*/
 	{ ...createCSS('reboot/index.js', 'reboot') },
 	{ ...createCSS('typography/index.js', 'typography') },
 	{ ...createCSS('color-palette/index.js', 'color-palette') },
@@ -139,5 +115,4 @@ export default [
 	{ ...createCSS('base-host.scss', 'base-host') },
 	{ ...createCSS('base-guest.scss', 'base-guest') },
 	{ ...createCSS('drupal-doc/index.js', 'drupal-doc') },
-	//...cssReleases
 ];
