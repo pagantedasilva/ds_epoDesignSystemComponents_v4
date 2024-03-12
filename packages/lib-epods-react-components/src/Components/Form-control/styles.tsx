@@ -61,10 +61,10 @@ export const CaptionBase = (
 		? {
 				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 				borderRadius: 'var(--epods--border-radius)',
-				paddingTop: 'var(--epods--space-inset-s2)',
-				paddingRight: 'var(--epods--space-inset-s)',
-				paddingBottom: 'var(--epods--space-inset-s2)',
-				paddingLeft: 'var(--epods--space-inset-s)',
+				paddingTop: 'var(--epods--space-inset-s)',
+				paddingRight: 'var(--epods--space-inset-xs)',
+				paddingBottom: 'var(--epods--space-inset-s)',
+				paddingLeft: 'var(--epods--space-inset-xs)',
 				zIndex: 'var(--epods--zindex-dropdown)',
 				border: '1px solid var(--epods--color-bluegrey-100)',
 				backgroundColor: 'var(--epods--color-bg)',
@@ -74,11 +74,20 @@ export const CaptionBase = (
 				minWidth: `${minWidth}`,
 				maxWidth: `${overlayCaptionMaxWidth}`,
 				overflowWrap: 'anywhere',
+				marginTop: '10px',
 		  }
 		: {};
 	return {
 		...fontDef,
 		color: $disabled ? 'var(--epods--color-text-disabled)' : statusColor,
 		...overlayStyling,
+	};
+};
+
+export const getCaptionStyleBySize = (size) => {
+	return {
+		fontSize: 'var(--epods--fcontrol-' + size + '-caption-font-size)',
+		lineHeight: 'var(--epods--fcontrol-' + size + '-caption-line-height-size)',
+		fontFamily: 'var(--epods--font-secondary)',
 	};
 };

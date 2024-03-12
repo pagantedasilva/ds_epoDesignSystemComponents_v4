@@ -1,12 +1,16 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
+export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+
 export interface ProjectData {
 	id: string | number;
 	label: string;
 	icon: string;
+	iconSource: TIconSource;
 	url?: string;
 }
+
 export interface UserData {
 	/**
 	 * Unique identifier of a logged-in user

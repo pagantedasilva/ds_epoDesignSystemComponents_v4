@@ -42,6 +42,10 @@ export const argTypes = {
         description: 'Shows the sidebar as an overlay',
         table: { category: 'Theme and layout' }, defaultValue: false
     },
+    onlyExpandOnClick: {
+        description: 'Expands the sidebar only when clicked the expand button and not on hover',
+        table: { category: 'Theme and layout' }, defaultValue: false
+    },
     size: {
         description: 'Defines the size of the component based on a list of presets',
         table: { category: 'Theme and layout' },

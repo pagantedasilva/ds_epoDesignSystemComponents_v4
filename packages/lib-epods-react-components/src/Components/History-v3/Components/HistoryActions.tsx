@@ -1,0 +1,141 @@
+import React from 'react';
+import { styled } from 'styletron-react';
+import { Collapsed } from '../../../Icons/Collapsed';
+import { Expand } from '../../../Icons/Expand';
+import { TButton } from '../../Button';
+import { ButtonGroup } from '../../Button-group';
+import { HistoryHeaderActions } from '../types';
+
+function ActionBar({
+	className,
+	onSortOrder,
+	onToggle,
+	sortOrderDirection,
+	isHistoryExpanded,
+	onExpandCollapseAll,
+	resetExpandCollapse,
+}: HistoryHeaderActions) {
+	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
+
+	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
+	const [selectedExpandedState, setSelectedExpandedState] = React.useState<number | undefined>(undefined);
+
+	React.useEffect(() => {
+		setSelectedExpandedState(undefined);
+	}, [resetExpandCollapse]);
+
+	const onToggleWindow = (event: React.MouseEvent<HTMLButtonElement>) => {
+		event.stopPropagation();
+		onToggle();
+	};
+
+	return (
+		<div className={className}>
+			<ButtonGroup
+				theme="toggle"
+				className="mr-m"
+				onClick={(event, selected) => {
+					event.stopPropagation();
+
+					if (typeof selected === 'number') {
+						setSelectedExpandedState(selected);
+						if (selected === 0) {
+							onExpandCollapseAll?.(true);
+						} else if (selected === 1) {
+							onExpandCollapseAll?.(false);
+						}
+					}
+				}}
+				selected={selectedExpandedState}
+			>
+				<TButton
+					iconBefore="arrow_split"
+					aria-label="Expand"
+					data-qa="expand"
+					tooltip={{
+						content: 'Expand all',
+						placement: 'bottom',
+						ignoreBoundary: true,
+						children: null,
+					}}
+				></TButton>
+				<TButton
+					iconBefore="arrow_join"
+					data-qa="collapse"
+					aria-label="Collapse"
+					tooltip={{
+						children: '',
+						content: 'Collapse all',
+						placement: 'bottom',
+						ignoreBoundary: true,
+					}}
+				></TButton>
+			</ButtonGroup>
+
+			<ButtonGroup
+				theme="toggle"
+				className="mr-m"
+				onClick={(_, selected) => {
+					_.stopPropagation();
+
+					// onClick is fired twice, second time being undefined
+					if (typeof selected === 'number') {
+						const selectedOption = selected === 0 ? 'asc' : 'desc';
+
+						onSortOrder(selectedOption);
+						setSelectedSort(selected);
+					}
+				}}
+				selected={selectedSort}
+			>
+				<TButton
+					iconBefore="sort"
+					aria-label="Sort Ascending"
+					data-qa="sort-asc"
+					tooltip={{
+						children: '',
+						content: 'Oldest first',
+						placement: 'bottom',
+						ignoreBoundary: true,
+					}}
+				></TButton>
+				<TButton
+					iconBefore="sort_down"
+					data-qa="sort-desc"
+					aria-label="Sort Descending"
+					tooltip={{
+						children: '',
+						content: 'Most recent first',
+						placement: 'bottom',
+						ignoreBoundary: true,
+					}}
+				></TButton>
+			</ButtonGroup>
+
+			<TButton
+				theme="toggle"
+				aria-label="Toggle previous activities"
+				data-qa="history-toggle"
+				onClick={onToggleWindow}
+				tooltip={{
+					children: '',
+					content: 'Toggle screen',
+					placement: 'bottom',
+					ignoreBoundary: true,
+				}}
+				isSelected={isHistoryExpanded}
+				startEnhancer={isHistoryExpanded ? <Collapsed /> : <Expand />}
+			/>
+		</div>
+	);
+}
+
+export default styled(ActionBar, {
+	display: 'flex',
+	marginLeft: 'auto',
+	alignItems: 'center',
+
+	'& > *': {
+		marginLeft: '4px',
+	},
+});

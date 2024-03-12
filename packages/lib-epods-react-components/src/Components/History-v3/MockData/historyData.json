@@ -1,0 +1,151 @@
+[
+    {
+        "phase": "Examination",
+        "totalCount": 1,
+        "currentAction": null,
+        "pastActions": [
+            {
+                "id": "6343e6a13e07b40dac7915a0",
+                "processName": "Intention to Grant",
+                "phase": "E",
+                "entryDate": "2022-11-21T14:37:54.863",
+                "entryList": [
+                    {
+                        "id": "4cf78b4c-45c0-48d0-8f03-c582b814d785",
+                        "type": "comment",
+                        "author": {
+                            "id": "GD52221",
+                            "firstName": "Germán",
+                            "lastName": "De la Hera",
+                            "role": "MANAGER"
+                        },
+                        "creationTime": "2022-11-21T13:37:54.863+00:00",
+                        "comment": "test",
+                        "dissenting": null,
+                        "isGeneratedBySystem": false,
+                        "action": "SEND",
+                        "taskKey": "Default"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "phase": "Search",
+        "totalCount": 2,
+        "currentAction": null,
+        "pastActions": [
+            {
+                "id": "6343b6a17e07b40dac7915a0",
+                "processName": "Search",
+                "phase": "S",
+                "entryDate": "2022-11-22T14:37:54.863",
+                "entryList": [
+                    {
+                        "id": "4cf78b4c-45c0-48d0-8f03-c582b804d785",
+                        "type": "comment",
+                        "author": {
+                            "id": "GD52221",
+                            "firstName": "Germán",
+                            "lastName": "De la Hera",
+                            "role": "MANAGER"
+                        },
+                        "creationTime": "2022-11-22T13:37:54.863+00:00",
+                        "comment": "test",
+                        "dissenting": null,
+                        "isGeneratedBySystem": false,
+                        "action": "BACK",
+                        "taskKey": "Default"
+                    },
+                    {
+                        "id": "4cf78b4c-45c0-48d0-8f03-c582b814d885",
+                        "type": "comment",
+                        "author": {
+                            "id": "AT93883",
+                            "firstName": "André",
+                            "lastName": "Timóteo",
+                            "role": "1E"
+                        },
+                        "creationTime": "2022-11-20T13:37:54.863+00:00",
+                        "comment": "test",
+                        "dissenting": null,
+                        "isGeneratedBySystem": false,
+                        "action": "SEND",
+                        "taskKey": "Default"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "phase": null,
+        "totalCount": 3,
+        "currentAction": null,
+        "pastActions": [
+            {
+                "id": "6343e6a17e07b40dac7915a0",
+                "processName": "Phaseless Action",
+                "phase": "",
+                "entryDate": "2022-11-22T14:37:54.863",
+                "entryList": [
+                    {
+                        "id": "4cf78b4c-45c0-48d0-8f03-c582b814d285",
+                        "type": "comment",
+                        "author": {
+                            "id": "GD52221",
+                            "firstName": "Germán",
+                            "lastName": "De la Hera",
+                            "role": "MANAGER"
+                        },
+                        "creationTime": "2022-12-26T13:37:54.863+00:00",
+                        "comment": "test",
+                        "dissenting": null,
+                        "isGeneratedBySystem": false,
+                        "action": "CANCELLED",
+                        "taskKey": "Default"
+                    }
+                ]
+            },
+            {
+                "id": "6143e6a17e07b40dac7965a0",
+                "processName": "Another Phaseless Action",
+                "phase": "",
+                "entryDate": "2022-11-21T14:37:54.866",
+                "entryList": [
+                    {
+                        "id": "4cf78b4c-45c0-48f0-8e03-c582b814d285",
+                        "type": "comment",
+                        "author": {
+                            "id": "GD52241",
+                            "firstName": "Germán",
+                            "lastName": "De la Hera",
+                            "role": "MANAGER"
+                        },
+                        "creationTime": "2021-11-26T13:37:54.863+00:00",
+                        "comment": "This is a test. \n Link example that renders: https://epo.org",
+                        "dissenting": null,
+                        "isGeneratedBySystem": false,
+                        "action": "SEND",
+                        "taskKey": "Default"
+                    },
+                    {
+                        "id": "4cf78b4c-45c0-48f0-8f03-c582b814d2585",
+                        "type": "comment",
+                        "author": {
+                            "id": "GD523241",
+                            "firstName": "Germán",
+                            "lastName": "De la Hera",
+                            "role": "MANAGER"
+                        },
+                        "creationTime": "2022-11-26T13:37:54.863+00:00",
+                        "comment": "Another link example that renders: https://epo.org",
+                        "dissenting": null,
+                        "isGeneratedBySystem": true,
+                        "action": "SEND",
+                        "taskKey": "PhaselessTask2"
+                    }
+                ]
+            }
+        ]
+    }
+]
