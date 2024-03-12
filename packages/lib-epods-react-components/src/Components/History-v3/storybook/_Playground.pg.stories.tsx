@@ -85,6 +85,7 @@ export const PlaygroundLite = () => {
 				onToggle={onToggleHistory}
 				actionStatusDetails={TaskKeys}
 				customActionComponents={customActionComponents}
+				isLoading={false}
 			/>
 		</div>
 	);

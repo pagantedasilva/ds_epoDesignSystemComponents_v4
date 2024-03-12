@@ -12,6 +12,8 @@ import { TopContainer, TopLeft, TopRight, VerticalLineContainer } from './Compon
 import LastEntryAction from './Components/LastEntryAction';
 import { getPhaseDetails } from './utils';
 import moment from 'moment';
+import { Spinner } from '../Spinner';
+import { Skeleton } from '../Skeleton';
 
 export const View = memo((props: HistoryProps) => {
     const {
@@ -24,15 +26,16 @@ export const View = memo((props: HistoryProps) => {
         actionStatusDetails,
         customActionComponents,
         historyTitle = 'Previous activities',
-        enhancedHistoryBody
+        enhancedHistoryBody,
+        isLoading = false
     } = props;
-
+    const [expandedMainPanel, setExpandedMainPanel] = useState(true);
     const [resetExpandCollapse, setResetExpandCollapse] = useState(false);
 
     const lastAction: HistoryAction | null = useMemo(() => {
         let lastActionEvent: HistoryAction | null = null;
 
-        const allPastActions: any[] = historyEvents.flatMap(event => 
+        const allPastActions: any[] = historyEvents.flatMap(event =>
             event.pastActions?.map(action => ({
                 phase: action.phase,
                 processName: action.processName,
@@ -48,49 +51,44 @@ export const View = memo((props: HistoryProps) => {
     }, [historyEvents]);
 
     const lastEventDate = moment(lastAction?.entryDate).format('DD.MM.YYYY');
+    
+    const generatePanelKey = (phase: string | null, action: any, index: number) => {
+        const phaseKey = phase ? `${phase}-${action.id}` : `null-${action.id}-${index}`;
+        return `${phaseKey}-${index}`;
+    };
 
     const generateDefaultState = useMemo(() => {
-        const initialState: Record<string, boolean> = {};
+        const initialState = {};
         let firstCurrentActionSet = false;
         let firstPastActionSet = false;
+    
         historyEvents.forEach((history, historyIndex) => {
-            const phaseKey = history.phase || `null-${historyIndex}`;
-            // Set the first current action panel to be opened by default
-            if (history.currentAction && !firstCurrentActionSet) {
-                initialState[`${phaseKey}-current`] = true;
-                firstCurrentActionSet = true;
-            } else {
-                initialState[`${phaseKey}-current`] = false;
+            if (history.currentAction) {
+                const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
+                initialState[currentActionKey] = !firstCurrentActionSet;
+                if (!firstCurrentActionSet) firstCurrentActionSet = true;
             }
-            if (history.pastActions) {
-                history.pastActions.forEach((pastAction, index) => {
-                    const key = `${phaseKey}-${pastAction.id}`;
-                    // Set the first past action panel to be opened by default
-                    if (!firstPastActionSet && index === 0) {
-                        initialState[key] = true;
-                        firstPastActionSet = true;
-                    } else {
-                        initialState[key] = false;
-                    }
-                });
-            }
+    
+            history.pastActions?.forEach((pastAction, pastActionIndex) => {
+                const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
+                initialState[pastActionKey] = !firstPastActionSet && pastActionIndex === 0;
+                if (!firstPastActionSet && pastActionIndex === 0) firstPastActionSet = true;
+            });
         });
+    
         return initialState;
-    }, [historyEvents])
+    }, [historyEvents]);
 
-    const [expandedPanels, setExpandedPanels] = useState<Record<string, boolean>>(
-        generateDefaultState
-    );
+    const [expandedPanels, setExpandedPanels] = useState(() => generateDefaultState);
 
     const handleMainPanelToggle = useCallback(() => {
-        onToggle();
-
-        if (!expanded) {
+        if (!expandedMainPanel) {
             setExpandedPanels(generateDefaultState);
         }
         setResetExpandCollapse(prev => !prev);
-    }, [onToggle, expanded, generateDefaultState]);
-    
+        setExpandedMainPanel(!expandedMainPanel);
+    }, [expandedMainPanel, generateDefaultState]);
+
     const togglePanel = useCallback(
         (key: string) => {
             setExpandedPanels(prevState => ({
@@ -101,16 +99,33 @@ export const View = memo((props: HistoryProps) => {
         [setExpandedPanels],
     );
 
+    const onKeyDown = useCallback(
+        (arg: KeyboardEvent, focusedPanelKey: string) => {
+            if (typeof arg !== 'string' && 'key' in arg) {
+                const code = arg.key || arg.keyCode;
+                if (arg.type === 'keydown' && (code === 'Enter' || code === ' ' || code === 13 || code === 32)) {
+                    arg.preventDefault();
+                    setExpandedPanels(prevState => ({
+                        ...prevState,
+                        [focusedPanelKey]: !prevState[focusedPanelKey]
+                    }));
+                }
+            }
+        },
+        [setExpandedPanels]
+    );
+
     const handleExpandCollapseAll = useCallback((expand) => {
         const newState = {};
         historyEvents.forEach((history, historyIndex) => {
-            const phaseKey = history.phase || `null-${historyIndex}`;
             if (history.currentAction) {
-                newState[`${phaseKey}-current`] = expand;
+                const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
+                newState[currentActionKey] = expand;
             }
-            
-            history.pastActions?.forEach(pastAction => {
-                newState[`${phaseKey}-${pastAction.id}`] = expand;
+
+            history.pastActions?.forEach((pastAction, pastActionIndex) => {
+                const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
+                newState[pastActionKey] = expand;
             });
         });
         setExpandedPanels(newState);
@@ -131,19 +146,14 @@ export const View = memo((props: HistoryProps) => {
         [historyEvents]
     );
 
-    const generatePanelKey = (phase: string | null, id: string, index: number) => {
-        const phaseKey = phase || `null-${index}`;
-        return `${phaseKey}-${id}`;
-    };
-
-    const noPreviousActions = historyEvents.every(history => (!history.currentAction || history.currentAction.entryList.length === 0) && history.totalCount <= 0);
+    const noPreviousActions = historyEvents.length <= 0;
 
     return (
         <HistoryContainer expanded={expanded ? 1 : 0}>
             {!noPreviousActions ? (
                 <Panel
                     size="mini"
-                    expanded={expanded}
+                    expanded={expandedMainPanel}
                     onChange={handleMainPanelToggle}
                     title={
                         <HistoryHeader>
@@ -152,59 +162,80 @@ export const View = memo((props: HistoryProps) => {
                                 className={`history-header my-auto ${css({
                                     fontWeight: '600 !important',
                                     color: 'var(--epods--color-bluegrey-800) !important',
+                                    whiteSpace: 'nowrap'
                                 })}`}
                             >
                                 {historyTitle}
                             </H4>
-                            <Badge
+                            {isLoading && !expandedMainPanel && (
+                                <>
+                                    <Spinner className="ml-m my-auto total-count-spinner" />
+                                    <div className={`skeleton-header ${css({
+                                        marginLeft: '70px',
+                                        marginTop: 'auto',
+                                        marginBottom: 'auto',
+                                        width: '100%'
+                                    })}`}>
+                                        <Skeleton animation height="18px" />
+                                    </div>
+                                </>
+                            )}
+                            {!isLoading && <Badge
                                 id="history-header-badge"
                                 className={`history-header-badge ml-s mr-m my-auto ${css({
                                     minWidth: 'max-content !important',
-                                })}`} 
+                                })}`}
                             >
                                 {totalCount}
-                            </Badge>
-                            {!noPreviousActions && expanded && (
-                                <HistoryHeaderActions
-                                    onSortOrder={onSortOrder}
-                                    sortOrderDirection={sortOrderDirection}
-                                    onToggle={onToggle}
-                                    isHistoryExpanded={expanded}
-                                    onExpandCollapseAll={handleExpandCollapseAll}
-                                    resetExpandCollapse={resetExpandCollapse}
-                                />
+                            </Badge>}
+                            {expandedMainPanel && isLoading && <div className={`mx-s ${css({
+                                marginTop: 'auto',
+                                marginBottom: 'auto',
+                            })}`}>
+                                <Skeleton animation height="22px" width="24px" />
+                            </div>}
+                            {!isLoading && !expandedMainPanel && (
+                                <>
+                                    <TopRight className={`${css({ marginLeft: 'auto', minHeight: '30px' })}`}>
+                                        <H4
+                                            id="history-header"
+                                            className={`history-header my-auto ${css({
+                                                fontWeight: '600 !important',
+                                                color: 'var(--epods--color-bluegrey-800) !important',
+                                            })}`}
+                                        >
+                                            Last action:
+                                        </H4>
+                                        {lastAction?.phase && <Badge
+                                            id="last-activity-phase-header-badge"
+                                            backgroundColor={getPhaseDetails(lastAction.phase)?.backgroundColor}
+                                            className={`last-activity-phase-header-badge ml-s mr-m my-auto ${css({
+                                                minWidth: 'max-content !important',
+                                                color: 'var(--epods--color-text-inverted)'
+                                            })}`}
+                                        >
+                                            {lastAction?.phase}
+                                        </Badge>}
+                                        <div className="m-auto">
+                                            <span>{lastAction?.processName}</span>
+                                            <span className="ml-s">{lastEventDate}</span>
+                                        </div>
+                                    </TopRight>
+                                </>
                             )}
-                            {!expanded && (
-                                <TopRight className="ml-auto">
-                                    <H4
-                                        id="history-header"
-                                        className={`history-header my-auto ${css({
-                                            fontWeight: '600 !important',
-                                            color: 'var(--epods--color-bluegrey-800) !important',
-                                        })}`}
-                                    >
-                                        Last action:
-                                    </H4>
-                                    {lastAction?.phase && <Badge
-                                        id="last-activity-phase-header-badge"
-                                        backgroundColor={getPhaseDetails(lastAction.phase)?.backgroundColor}
-                                        className={`last-activity-phase-header-badge ml-s mr-m my-auto ${css({
-                                            minWidth: 'max-content !important',
-                                            color: 'var(--epods--color-text-inverted)'
-                                        })}`}
-                                    >
-                                        {lastAction?.phase}
-                                    </Badge>}
-                                    <div className="m-auto">
-                                        <span>{lastAction?.processName}</span>
-                                        <span className="ml-s">{lastEventDate}</span>
-                                    </div>
-                                </TopRight>
-                            )}
+                            {expandedMainPanel && <HistoryHeaderActions
+                                onSortOrder={onSortOrder}
+                                sortOrderDirection={sortOrderDirection}
+                                onToggle={onToggle}
+                                isHistoryExpanded={expanded}
+                                onExpandCollapseAll={handleExpandCollapseAll}
+                                resetExpandCollapse={resetExpandCollapse}
+                                isLoading={isLoading}
+                            />}
                         </HistoryHeader>
                     }
                 >
-                    {historyEvents.map((history, historyIndex) => (
+                    {!isLoading && historyEvents.map((history, historyIndex) => (
                         <React.Fragment key={historyIndex}>
                             {history.currentAction && history.currentAction.entryList?.length > 0 && (
                                 <Panel
@@ -213,14 +244,14 @@ export const View = memo((props: HistoryProps) => {
                                     accordionList
                                     theme="phantom"
                                     size="compact"
-                                    key={generatePanelKey(history.phase, 'current', historyIndex)}
-                                    onClick={() => togglePanel(generatePanelKey(history.phase, 'current', historyIndex))}
-                                    expanded={expandedPanels[generatePanelKey(history.phase, 'current', historyIndex)]}
+                                    key={generatePanelKey(history.phase, history.currentAction, historyIndex)}
+                                    onClick={() => togglePanel(generatePanelKey(history.phase, history.currentAction, historyIndex))}
+                                    expanded={expandedPanels[generatePanelKey(history.phase, history.currentAction, historyIndex)]}
                                     title={
                                         <HistoryHeader>
                                             <TopContainer className="w-100">
                                                 <TopLeft>
-                                                    {history.phase && <Badge
+                                                    {history.phase && history.currentAction.phase && <Badge
                                                         id="phase-header-badge"
                                                         backgroundColor={getPhaseDetails(history.currentAction.phase)?.backgroundColor}
                                                         className={`history-header-badge ml-s mr-m my-auto ${css({
@@ -254,7 +285,7 @@ export const View = memo((props: HistoryProps) => {
                                                         </Badge>
                                                     )}
                                                 </TopLeft>
-                                                {!expandedPanels[generatePanelKey(history.phase, 'current', historyIndex)] && (
+                                                {!expandedPanels[generatePanelKey(history.phase, history.currentAction, historyIndex)] && (
                                                     <TopRight>
                                                         <LastEntryAction
                                                             entries={history.currentAction?.entryList}
@@ -288,10 +319,11 @@ export const View = memo((props: HistoryProps) => {
                             {history?.pastActions &&
                                 history.pastActions.map((pastAction, pastActionIndex) => (
                                     <Panel
-                                        key={generatePanelKey(history.phase, pastAction.id, pastActionIndex)}
-                                        onClick={() => togglePanel(generatePanelKey(history.phase, pastAction.id, pastActionIndex))}
-                                        expanded={expandedPanels[generatePanelKey(history.phase, pastAction.id, pastActionIndex)]}
+                                        key={generatePanelKey(history.phase, pastAction, pastActionIndex)}
+                                        onClick={() => togglePanel(generatePanelKey(history.phase, pastAction, pastActionIndex))}
+                                        expanded={expandedPanels[generatePanelKey(history.phase, pastAction, pastActionIndex)]}
                                         hideBorder
+                                        onKeyDown={(event: KeyboardEvent) => onKeyDown(event, generatePanelKey(history.phase, pastAction, pastActionIndex))}
                                         hideSeparator
                                         accordionList
                                         theme="phantom"
@@ -300,7 +332,7 @@ export const View = memo((props: HistoryProps) => {
                                             <HistoryHeader>
                                                 <TopContainer className="w-100">
                                                     <TopLeft>
-                                                        {history.phase && <Badge
+                                                        {history.phase && pastAction.phase && <Badge
                                                             id="phase-header-badge"
                                                             size="compact"
                                                             backgroundColor={getPhaseDetails(pastAction.phase)?.backgroundColor}
@@ -334,7 +366,7 @@ export const View = memo((props: HistoryProps) => {
                                                             </Badge>
                                                         )}
                                                     </TopLeft>
-                                                    {!expandedPanels[generatePanelKey(history.phase, pastAction.id, pastActionIndex)] && (
+                                                    {!expandedPanels[generatePanelKey(history.phase, pastAction, pastActionIndex)] && (
                                                         <TopRight>
                                                             <LastEntryAction
                                                                 entries={pastAction.entryList}
@@ -367,6 +399,28 @@ export const View = memo((props: HistoryProps) => {
                                 ))}
                         </React.Fragment>
                     ))}
+                    {isLoading && <div className={`${css({
+                        position: 'relative',
+                        height: '100%',
+                        width: '100%'
+                    })}`}>
+                        <Skeleton animation height="342px" width="100%" />
+                        <div className={
+                            css({
+                                position: 'absolute',
+                                top: '0',
+                                left: '0',
+                                right: '0',
+                                bottom: '0',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center'
+                            })
+                        }>
+                            <Spinner loadingText size="large" />
+                        </div>
+
+                    </div>}
                 </Panel>
             ) : (
                 <div className="d-flex m-m">
@@ -386,5 +440,3 @@ export const View = memo((props: HistoryProps) => {
         </HistoryContainer>
     );
 });
-
-

@@ -85,7 +85,7 @@
             {
                 "id": "6343e6a17e07b40dac7915a0",
                 "processName": "Phaseless Action",
-                "phase": "",
+                "phase": null,
                 "entryDate": "2022-11-22T14:37:54.863",
                 "entryList": [
                     {
@@ -109,7 +109,7 @@
             {
                 "id": "6143e6a17e07b40dac7965a0",
                 "processName": "Another Phaseless Action",
-                "phase": "",
+                "phase": null,
                 "entryDate": "2022-11-21T14:37:54.866",
                 "entryList": [
                     {
