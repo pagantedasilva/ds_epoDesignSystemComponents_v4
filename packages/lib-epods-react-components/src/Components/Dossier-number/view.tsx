@@ -9,16 +9,16 @@ import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
+import { Input } from '../Input';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
-import { Input } from '../Input';
 
-import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import {
-	containerWidthBySize,
+	containerStyleBySize,
 	cssStyleBySize,
 	iconSize,
 	itemDossierNumberStyling,
@@ -30,7 +30,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		dossiers,
 		size = 'default',
-		inputPlaceholder = 'Search for dossier',
+		inputPlaceholder = 'Enter number',
 		actionIcon,
 		onListOpen,
 		onListClose,
@@ -46,12 +46,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonProps,
 		popoverOverrides,
 		type = 'button',
-		arialLabel = 'Search for dossier',
-		actionButtonTooltip = 'Search',
+		arialLabel = 'Enter number',
+		actionButtonTooltip = 'Open',
 		headerList,
 		enableContextMenu = false,
 		contextMenuItems,
 		errorMessage,
+		maxListHeight,
+		autofocus,
+		defaultValue,
+		isErrorRightAligned = false,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -59,33 +63,46 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const initialDossiers = dossiers;
 	const [isListOpen, setIsListOpen] = useState(false);
 	const [isInputFocused, setInputFocused] = useState(false);
-	const [inputValue, setInputValue] = useState('');
+	const [inputValue, setInputValue] = useState(defaultValue);
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
 	const [highlightedIndex, setHighlightedIndex] = useState(0);
 	const [previousValue, setPreviousValue] = useState('');
 	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
+	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
 
 	const [isError, setIsError] = useState(!!errorMessage);
-	const [previousErrorMessage, setPreviousErrorMessage] = useState('');
+	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
+	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
-	const containerRef = useRef<HTMLDivElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
 
-	if (!!errorMessage && previousErrorMessage !== errorMessage) {
+	if (errorMessage && previousErrorMessage !== errorMessage) {
+		setIsError(true);
 		setPreviousErrorMessage(errorMessage);
 	}
 
+	if (initialDossiers !== previousDossiers) {
+		setFilteredDossiers(initialDossiers);
+		setPreviousDossiers(initialDossiers);
+	}
+
+	if (defaultValue !== previousDefaultValue) {
+		setPreviousDefaultValue(defaultValue);
+		setInputValue(defaultValue);
+	}
+
 	useEffect(() => {
-		if (isError) {
+		if (isError || autofocus) {
 			inputRef.current?.focus();
 			setInputFocused(true);
 		}
-	}, [isError]);
+	}, [isError, autofocus]);
 
 	const containerFocusStyle = isInputFocused
 		? {
-				...focusRingNoGap,
+				...focusRingOutline,
 				...borderRadius('var(--epods--border-radius)'),
 		  }
 		: {};
@@ -96,27 +113,60 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [isListOpen]);
 
+	const rightCaptionAlignment = isErrorRightAligned
+		? {
+				right: '0px',
+		  }
+		: {};
+
 	return (
 		<FormControl
+			className={css({ margin: '0px' })}
 			isCaptionOverlay
 			caption={isError ? errorMessage : ''}
 			error={isError}
+			size={size}
+			overlayCaptionMinWidth="100px"
+			overlayCaptionMaxWidth="400px"
+			overrides={{
+				ControlContainer: {
+					style: () => {
+						return {
+							marginBottom: '0px',
+						};
+					},
+				},
+				Caption: {
+					style: () => ({
+						...rightCaptionAlignment,
+					}),
+				},
+			}}
 			{...{
 				'data-epo': `epo-dossier-number-${meta.version}`,
 				part: `epo-dossier-number-${meta.version}`,
 			}}
 		>
-			<div ref={ref} data-testid="epo-dossier-number" className="d-inline-flex">
+			<div data-testid="epo-dossier-number" className="d-inline-flex">
 				<Popover
 					autoFocus={false}
 					focusLock={false}
-					className={css({ ...popoverStylesBySize(size) })}
+					className={css({
+						...popoverStylesBySize(size),
+						maxHeight: maxListHeight || '400px',
+						overflowY: 'auto',
+						...borderRadius('4px'),
+						padding: '0px',
+						marginTop: 'var(--epods--space-inset-s)',
+						boxShadow: 'var(--epods--box-shadow-third-bottom)',
+						top: '10px',
+					})}
 					showArrow={false}
 					placement={listPlacement}
 					mountNode={popoverMountNode || spanRef.current}
 					ignoreBoundary={ignoreBoundary}
 					isOpen={isListOpen}
-					popoverMargin={0}
+					popoverMargin={4}
 					size={size}
 					onClickOutside={() => {
 						setIsListOpen(false);
@@ -139,6 +189,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					inverted
 					content={() => (
 						<ul
+							ref={listRef}
 							className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
 							onClick={(event) => {
 								const target = event.target as HTMLLIElement;
@@ -158,7 +209,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									key="recent-dossier-key"
 									tabIndex={-1}
 									className={
-										`px-s py-xs text-muted ` +
+										`px-s py-s text-muted ` +
 										css({
 											...cssStyleBySize(size),
 										})
@@ -175,14 +226,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										data-index={index}
 										tabIndex={-1}
 										className={
-											'px-s py-xs ' +
+											'px-s py-s ' +
 											css({
-												borderColor:
+												backgroundColor:
 													highlightedIndex === index
-														? 'var(--epods--color-border-active)'
+														? 'var(--epods--color-bg-active)'
 														: 'transparent',
 												...cssStyleBySize(size),
 												...itemDossierNumberStyling,
+												borderColor: 'transparent',
+												borderWidth: '1px',
+												borderStyle: 'solid',
 											})
 										}
 									>
@@ -195,6 +249,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{...popoverProps}
 				>
 					<div
+						ref={ref}
 						onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
 							if (event.code === 'Enter') {
 								if (isListOpen) {
@@ -224,6 +279,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								if (newIndex >= 0 && newIndex < filteredDossiers.length) {
 									setHighlightedIndex(newIndex);
 									setInputValue(filteredDossiers[newIndex]);
+
+									/**
+									 * Scroll when the list is long
+									 */
+									const selected = listRef.current?.querySelectorAll('li[data-index]')[newIndex];
+									if (selected) {
+										selected?.scrollIntoView({
+											behavior: 'smooth',
+											block: 'start',
+										});
+									}
 								}
 							}
 						}}
@@ -235,18 +301,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						className={
 							'd-inline-flex ' +
 							css({
-								...containerWidthBySize(size),
+								...containerStyleBySize(size),
 								...containerFocusStyle,
 							})
 						}
-						ref={containerRef}
 					>
 						<Input
 							size={size}
 							error={isError}
 							style={{ pointerEvents: 'all' }}
 							placeholder={inputPlaceholder}
-							aria-label="Search for dossier"
+							aria-label={arialLabel}
 							disableFocusRing
 							overrides={{
 								Root: {
@@ -260,11 +325,30 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								},
 							}}
 							inputRef={inputRef}
+							onFocus={() => {
+								/**
+								 * Input value is set filter has to be done
+								 */
+								if (inputValue && inputValue.length > 0) {
+									const newfilteredDossiers = dossiers.filter((dossier) =>
+										dossier.toUpperCase().includes(inputValue.toUpperCase()),
+									);
+									setFilteredDossiers(newfilteredDossiers);
+								}
+							}}
 							onClick={() => {
 								if (!isListOpen) {
 									setIsListOpen(true);
 								}
-								setIsError(false);
+								/**
+								 * Input value is set filter has to be done
+								 */
+								if (inputValue && inputValue.length > 0) {
+									const newfilteredDossiers = dossiers.filter((dossier) =>
+										dossier.toUpperCase().includes(inputValue.toUpperCase()),
+									);
+									setFilteredDossiers(newfilteredDossiers);
+								}
 							}}
 							onKeyDown={(event) => {
 								if (event.key === 'ArrowDown') {
@@ -326,7 +410,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					/>
 				)}
 			</div>
-			{/* {errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />} */}
 		</FormControl>
 	);
 });

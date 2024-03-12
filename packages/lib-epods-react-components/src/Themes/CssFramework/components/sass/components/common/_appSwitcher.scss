@@ -1,11 +1,20 @@
 /* App Switcher */
 [data-epo='epo-appSwitcher-#{$version}'] {
 	.epods-switcher-no-drag {
-		display: grid;
-		grid-template-columns: 1fr 1fr 1fr 1fr;
+		padding: 16px;
+		display: table;
 		.epods-switcher-wrapper {
+			height: var(--epods--app-switcher-height) !important;
 			&:hover {
 				cursor: pointer;
+			}
+			> a {
+				> .epods-switcher-indicator {
+					display: none;
+				}
+				> .epods-switcher-handle {
+					display: none;
+				}
 			}
 		}
 	}

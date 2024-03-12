@@ -40,7 +40,7 @@ export const overrides = (props: any) => {
 						props.overlayCaptionMinWidth,
 						props.overlayCaptionMaxWidth,
 					),
-					marginTop: props.isCaptionOverlay ? '0' : '5px',
+					marginTop: '5px',
 				};
 			},
 			props: {

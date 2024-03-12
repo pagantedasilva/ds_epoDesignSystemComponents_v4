@@ -32,6 +32,10 @@ export function getUserRole(variable: string) {
 			return 'MW';
 		case 'LEGAL_MEMBER':
 			return 'LE';
+		case 'OCFD_DIRECTOR':
+			return 'OD';
+		case 'OCFD_FO':
+			return 'FO'
 		default:
 			return 'NA';
 	}
