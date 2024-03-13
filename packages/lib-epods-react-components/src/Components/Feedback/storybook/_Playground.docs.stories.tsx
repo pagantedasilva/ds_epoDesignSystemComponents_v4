@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Feedback, FeedbackProps } from '..';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
