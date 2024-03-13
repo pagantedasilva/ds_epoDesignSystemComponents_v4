@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -51,7 +51,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		autofocus,
 		defaultValue,
 		isErrorRightAligned = false,
-				...rest
+		...rest
 	} = props;
 	const [css]: any = useStyletron();
 
@@ -64,15 +64,32 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	 * Request: Don't bold while arrow down/up is pressed
 	 */
 	const [typedString, setTypedString] = useState('');
+	/**
+	 * Used for filtered dossiers
+	 */
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
+	/**
+	 * Used for highligting ther index in the list. 
+	 * It is not always applied based on match
+	 */
 	const [highlightedIndex, setHighlightedIndex] = useState(-1);
+	/**
+	 * Used to fill the input when
+	 * 	- on click outisde is clicked
+	 * 	- Esc key is done
+	 */
 	const [previousValue, setPreviousValue] = useState('');
 	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
+	/**
+	 * Used to avoid useEffect and to restore the list once the dossier is loaded
+	 */
 	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
 
 	const [isError, setIsError] = useState(!!errorMessage);
 	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
 	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
+
+	const [isFilteringOn, setIsFilteringOn] = useState(false);
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -93,6 +110,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		setInputValue(defaultValue);
 	}
 
+	const updateInputValue = (value) => {
+		setInputValue(value);
+	}
+
+	useImperativeHandle(ref, () => ({
+		updateInputValue
+	}));
+
 	useEffect(() => {
 		if (isError || autofocus) {
 			inputRef.current?.focus();
@@ -111,10 +136,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	} : {};
 
 	const filterData = (byBalue) => {
-		const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(byBalue.toUpperCase()));
-		setFilteredDossiers(newfilteredDossiers);
-		if (newfilteredDossiers.length <= 0) {
-			setIsListOpen(false);
+		if (isFilteringOn) {
+			const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(byBalue.toUpperCase()));
+			setFilteredDossiers(newfilteredDossiers);
+			if (newfilteredDossiers.length <= 0) {
+				setIsListOpen(false);
+			}
+		} else {
+			setFilteredDossiers(initialDossiers);
 		}
 	}
 
@@ -133,6 +162,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 				return true;
 			});
+		}
+	}
+
+	const onInputEnterKeyDownEvent = () => {
+		if (inputValue && onInputSelect) {
+			onInputSelect(inputValue);
+			inputRef.current?.blur();
+			setInputFocused(false);
+			setIsFilteringOn(false);
+			setTypedString('');
 		}
 	}
 
@@ -214,15 +253,52 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return;
 						}
 
-						if (target && target.matches('li')) {
-							setInputValue(target.innerText);
-							setPreviousValue(target.innerText);
-							setIsListOpen(false);
-							setIsContextMenuButtonDisabled(false);
-							if (onItemSelect) {
-								onItemSelect(target.innerText);
-								inputRef.current?.blur();
-								setInputFocused(false);
+						/**
+						 * Hightlight library uses a span inside a li element 
+						 */
+						if (target) {
+							if (target.matches('li')) {
+								setInputValue(target.innerText);
+								setPreviousValue(target.innerText);
+								setIsListOpen(false);
+								setIsContextMenuButtonDisabled(false);
+								if (onItemSelect) {
+									onItemSelect(target.innerText);
+									inputRef.current?.blur();
+									setInputFocused(false);
+									setIsFilteringOn(false);
+									setTypedString('');
+								}
+							}
+
+							if (target.matches('span')) {
+								/**
+								 * We have to get the value because of highlight library
+								 * 
+								 * e.g.
+								 * <span>
+								 * 		<mark class="epo-gsb-gk epo-gsb-gy">EP</mark>
+								 * 		<span class="epo-gsb-gz">20177698</span>
+								 * </span>
+								 * 
+								 */
+								const parentLI = target.closest("li[data-index]");
+
+								if (parentLI) {
+									const selectedItem = parentLI?.getAttribute('data-item') as string;
+
+									setInputValue(selectedItem);
+									setPreviousValue(selectedItem);
+									setIsListOpen(false);
+									setIsContextMenuButtonDisabled(false);
+									if (onItemSelect) {
+										onItemSelect(selectedItem);
+										inputRef.current?.blur();
+										setInputFocused(false);
+										setIsFilteringOn(false);
+										setTypedString('');
+									}
+								}
 							}
 						}
 					}}
@@ -243,6 +319,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return (<li
 								key={dossier}
 								data-index={index}
+								data-item={dossier}
 								tabIndex={-1}
 								className={'px-s py-s ' +
 									css({
@@ -255,7 +332,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										cursor: 'pointer',
 									})}>
 								{/* The highlight should be done only when input has value */}
-								{inputValue ? <Highlighter
+								{typedString ? <Highlighter
 									highlightClassName={css({ fontFamily: `var(--epods--font-base)`, background: 'transparent' })}
 									unhighlightClassName={css({ fontFamily: `var(--epods--font-base-bold)` })}
 									searchWords={[typedString]}
@@ -278,16 +355,25 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								setFilteredDossiers(initialDossiers);
 								setIsContextMenuButtonDisabled(false);
 								setIsListOpen(false);
-								if (inputValue && onInputSelect) {
-									onInputSelect(inputValue);
-									inputRef.current?.blur();
-									setInputFocused(false);
+								onInputEnterKeyDownEvent();
+							} else {
+								/**
+								 * There is no match in the list
+								 */
+								if (inputValue) {
+									setInputValue(inputValue);
+									setPreviousValue(inputValue);
+									onInputEnterKeyDownEvent();
 								}
 							}
 							return;
 						}
 
 						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+							if (event.code === "ArrowUp") {
+								event.preventDefault();
+							}
+
 							setIsError(false);
 							setHighlightedIndex(0);
 
@@ -376,6 +462,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 							setIsError(false);
 							setIsContextMenuButtonDisabled(true);
+							setIsFilteringOn(true);
 
 							openListAndHighlightTheItem();
 							filterData(value);
@@ -408,6 +495,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									setInputFocused(false);
 									inputRef.current?.blur();
 									setInputFocused(false);
+									setIsFilteringOn(false);
+									setTypedString('');
 								}
 							}}
 							size={size}

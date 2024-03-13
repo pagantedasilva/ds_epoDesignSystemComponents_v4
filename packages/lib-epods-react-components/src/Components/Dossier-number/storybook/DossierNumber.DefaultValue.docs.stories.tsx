@@ -27,9 +27,11 @@ export default {
 export const DossierNumberWithDefaultValue = ({ ...args }: DossierNumberProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [defaultValue, setDefaultValue] = React.useState('');
+	const ref=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex flex-column">
 		<DossierNumber {...args}
+			ref={ref}
 			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter dossier number'
@@ -53,6 +55,7 @@ export const DossierNumberWithDefaultValue = ({ ...args }: DossierNumberProps) =
 				}
 			}
 			fetchDossiers();
-		}}>Update default value</Button>
+		}}>Update default value using props</Button>
+		<Button onClick={() => ref.current.updateInputValue('bla')}>Update default value using parent component</Button>
 	</div>
 };
