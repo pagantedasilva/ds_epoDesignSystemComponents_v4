@@ -1,13 +1,14 @@
 import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React from 'react';
 
-export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	warning: 'warning';
-	negative: 'negative';
-	neutral: 'neutral';
-}
+export declare const KIND : {
+	readonly info: 'info';
+	readonly positive: 'positive';
+	readonly warning: 'warning';
+	readonly negative: 'negative';
+	readonly neutral: 'neutral';
+};
 
 /**
  * ---------------------------------
@@ -26,21 +27,21 @@ export interface ISharedOwnProps {
 	/**
 	 * Different colors for different notifications.
 	 */
-	theme?: KIND[keyof KIND];
+	theme?: keyof typeof KIND;
 	/**
 	 * Link configuration object
 	 */
 	link?: {
 		text: string;
 		url?: string;
-		action?: (e?: any) => void;
+		action?: (e?) => void;
 	};
 	/**
 	 * Button configuration object
 	 */
 	externalLink?: {
 		text: string;
-		action?: (e?: any) => void;
+		action?: (e?) => void;
 	};
 	/**
 	 * Notification box shadow
@@ -50,10 +51,12 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+
+	children?: React.ReactNode,
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ToastProps;
+type ISharedExternalProps = Omit<ToastProps, "children">;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -90,6 +93,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ----------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

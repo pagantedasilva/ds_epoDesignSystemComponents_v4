@@ -5,17 +5,18 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import meta from '../../meta-data.json';
+import { ToastOverrides } from 'baseui/toast';
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps): ToastOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const kindNotification = props.theme;
 	const { shadow } = props;
 
 	return {
 		Body: {
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				return {
-					...notificationBaseStyle(kindNotification, shadow, $theme),
+					...notificationBaseStyle($theme, kindNotification, shadow),
 				};
 			},
 			props: {
@@ -29,14 +30,18 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		InnerContainer: {
-			style: () => {
-				return {
-					width: 'calc(100% - 22px)',
-				};
+			style: {
+				width: 'calc(100% - 22px)',
 			},
 		},
 		CloseIcon: {
-			component: (restProps: any) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} style={notificationCloseStyle} {...restProps} />,
+			component: (restProps) => (
+				<CloseButtonComponent
+					disableClearTooltip={props.disableClearTooltip}
+					style={notificationCloseStyle}
+					{...restProps}
+				/>
+			),
 		},
 	};
 };

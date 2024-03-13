@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Additional uncontrolled elements to render
 	 */
-	children?: ((args: { dismiss: () => void }) => React.ReactNode) | React.ReactNode;
+	children?: React.ReactNode;
 	/**
 	 * If true, adds a close notification icon button
 	 */
@@ -22,26 +22,27 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Calls an onBlur event
 	 */
-	onBlur?: (e: Event) => any;
+	onBlur?: (e: React.FocusEvent) => unknown;
 	/**
 	 * Calls an onFocus event
 	 */
-	onFocus?: (e: Event) => any;
+	onFocus?: (e: React.FocusEvent) => unknown;
 	/**
 	 * Calls an onMouseEnter event
 	 */
-	onMouseEnter?: (e: Event) => any;
+	onMouseEnter?: (e: React.MouseEvent) => unknown;
 	/**
 	 * Calls an onMouseLeave event
 	 */
-	onMouseLeave?: (e: Event) => any;
+	onMouseLeave?: (e: React.MouseEvent) => unknown;
+
 	/**
 	 * Sets the key property
 	 */
 	key?: React.Key;
 }
 
-export const Notification: FC<IPropTypes> = props => {
+export const Notification: FC<IPropTypes> = (props) => {
 	return <BaseNotification {...props} />;
 };
 
