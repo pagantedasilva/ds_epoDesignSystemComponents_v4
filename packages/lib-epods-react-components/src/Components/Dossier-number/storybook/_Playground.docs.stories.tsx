@@ -27,13 +27,10 @@ export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [result, setResult] = React.useState('');
 	const [dValue, setdValue] = React.useState('')
-	const ref1=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex align-items-center">
-		<Button onClick={() => ref1.current.updateInputValue('bla')}>Update value</Button>
 		<DossierNumber {...args}
 			enableClearInputOnSelect
-			ref={ref1}
 			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter number'
