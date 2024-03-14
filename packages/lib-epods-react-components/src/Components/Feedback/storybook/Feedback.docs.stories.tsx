@@ -32,16 +32,6 @@ export default {
 		...getStorybookBaseTableConfig,
 		key: { table: { category: 'React attributes' } },
 	},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
-	},
 };
 
 const feedbackSimpleText = 'Feedback message';
@@ -51,8 +41,8 @@ export const Info = ({ ...args }: IPropTypes) => (
 );
 
 export const Container = ({ ...args }: IPropTypes) => {
-	type INullableReactText = React.ReactText | null;
-	const [toastKey, setToastKey] = React.useState<INullableReactText>(null);
+	type INullableReactKey = React.Key | null | undefined;
+	const [toastKey, setToastKey] = React.useState<INullableReactKey>(null);
 
 	const showToast = () => {
 		if (toastKey) {
@@ -65,7 +55,9 @@ export const Container = ({ ...args }: IPropTypes) => {
 						toaster.clear(toastKey);
 						setToastKey(null);
 					},
-					overrides: feedbackOverrides(args, 'negative', { Body: { style: { marginBottom: '16px' } } }),
+					overrides: feedbackOverrides(args, 'negative', {
+						Body: { style: { marginBottom: '16px' } },
+					}),
 				}),
 			);
 		}
@@ -169,7 +161,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

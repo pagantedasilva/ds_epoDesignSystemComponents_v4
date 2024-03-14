@@ -9,18 +9,14 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	autoHideDuration?: number;
 	/**
-	 * Additional uncontroled elements to render.
-	 */
-	children?: ((args: { dismiss: () => void }) => React.ReactNode) | React.ReactNode;
-	/**
 	 * Shows the cross button at the top right corner.
 	 */
 	closeable?: boolean;
 	/**
 	 * Different colors for different notifications.
 	 */
-	kind?: KIND[keyof KIND];
-	theme?: KIND[keyof KIND];
+	kind?: keyof typeof KIND;
+	theme?: keyof typeof KIND;
 	/**
 	 * Shows the title in a tooltip
 	 */
@@ -32,26 +28,26 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Triggered with onBlur event.
 	 */
-	onBlur?: (e: Event) => any;
+	onBlur?: (e: React.FocusEvent) => unknown;
 	/**
 	 * Triggered with onFocus event.
 	 */
-	onFocus?: (e: Event) => any;
+	onFocus?: (e: React.FocusEvent) => unknown;
 	/**
 	 * Triggered with onMouseEnter event.
 	 */
-	onMouseEnter?: (e: Event) => any;
+	onMouseEnter?: (e: React.MouseEvent) => unknown;
 	/**
 	 * Triggered with onMouseLeave event.
 	 */
-	onMouseLeave?: (e: Event) => any;
+	onMouseLeave?: (e: React.MouseEvent) => unknown;
 	/**
 	 * React control property.
 	 */
 	key?: React.Key;
 }
 
-export const Feedback: FC<IPropTypes> = props => {
+export const Feedback: FC<IPropTypes> = (props) => {
 	return <BaseFeedback {...props} />;
 };
 
