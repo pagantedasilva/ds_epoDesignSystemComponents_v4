@@ -8,7 +8,10 @@ export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' }, options: ['positive', 'info', 'warning', 'negative', 'neutral'] },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['positive', 'info', 'warning', 'negative', 'neutral'],
+		},
 		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		autoHideDuration: {
 			table: { category: 'Theming and layout' },
@@ -66,9 +69,7 @@ export const PlaygroundLite = ({
 	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: NotificationProps) => (
-	<div
-		className="px-m pb-l my-0"
-	>
+	<div className="px-m pb-l my-0">
 		<Notification {...args} text={text} externalLink={externalLink} link={link} />
 	</div>
 );

@@ -64,7 +64,7 @@ describe('Notification component', () => {
 		expect(
 			screen.getByText('Here is a clear explanation of the message props: autohide duration = 100'),
 		).toBeInTheDocument();
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 		expect(screen.queryByTestId('epo-notification')).toBeNull();
 	});
 });

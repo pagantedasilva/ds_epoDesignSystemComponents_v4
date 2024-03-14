@@ -1,3 +1,4 @@
+import React from 'react';
 import { Toast as ToastBW } from 'baseui/toast';
 import { IDummyProps } from './types';
 import { Link } from '../Link';
@@ -6,27 +7,27 @@ import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import React, { ReactNode } from 'react';
 
 type EpoType = IDummyProps;
+
+const limitText = (text: string, characterLimit = 200) => {
+	if (text.length > characterLimit) {
+		return text.substring(0, characterLimit) + '...';
+	}
+	return text;
+};
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css] = useStyletron();
 	const { overrides, ...rest } = props;
-	const limit = 200;
-	let textToShow = props.text;
-	if (typeof props.text == 'string') {
-		if (props.text.length > limit) {
-			textToShow = props.text.substring(0, limit) + '...';
-		}
-	}
+	const textToShow = props.text ? limitText(props.text) : undefined;
 
 	return (
 		<ToastBW
 			ref={ref}
 			{...rest}
 			kind={undefined}
-			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
+			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides) : customOverrides(rest)}
 		>
 			{props.title && (
 				<div>
@@ -41,24 +42,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				</div>
 			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
-			{props.children as ReactNode}
+			{props.children}
 			{(props.externalLink || props.link) && (
 				<div style={notificationActionStyle}>
 					{props.externalLink && (
 						<Button
-							className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
+							className={css(props.link ? notificationExternalLinkStyle : {})}
 							theme="tertiary"
-							onClick={props.externalLink.action ? props.externalLink.action : undefined}
+							onClick={props.externalLink.action}
 						>
 							{props.externalLink.text}
 						</Button>
 					)}
 					{props.link && (
-						<Link
-							href={props.link.url ? props.link.url : undefined}
-							onClick={props.link.action ? props.link.action : undefined}
-							tabIndex={0}
-						>
+						<Link href={props.link.url} onClick={props.link.action} tabIndex={0}>
 							{props.link.text}
 						</Link>
 					)}
@@ -68,7 +65,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	);
 });
 
-export const NotificationFooter = styled('div', ({ $theme }: any) => {
+export const NotificationFooter = styled('div', () => {
 	return {
 		display: 'flex',
 		justifyContent: 'space-between',
