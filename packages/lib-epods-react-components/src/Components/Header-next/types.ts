@@ -199,7 +199,7 @@ export type RightContainerHeaderType = {
 	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
-	onUserStateChange?: (userData: UserData) => {};
+	onUserStateChange?: (projectData: ProjectData[]) => any;
 	/**
 	 * Defines the onClick event for the global navigation button
 	 */

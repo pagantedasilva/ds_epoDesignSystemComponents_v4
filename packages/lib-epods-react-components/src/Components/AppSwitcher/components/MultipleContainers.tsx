@@ -125,6 +125,10 @@ export function MultipleContainers({
 	const recentlyMovedToNewContainer = useRef(false);
 	const isSortingContainer = activeId ? containers.includes(activeId) : false;
 
+	useEffect(() => {
+		setItems(initialItems);
+	}, [initialItems]);
+
 	/**
 	 * Custom collision detection strategy optimized for multiple containers
 	 *
