@@ -29,51 +29,15 @@ export default {
 	},
 };
 
-export const PlaygroundLite = args => {
-	const options = [
-		{ label: 'Pedro Agante Da Silva', id: '1' },
-		{ label: 'Manuel Calvo Catalan', id: '2' },
-		{ label: 'Florinel Maierean', id: '3' },
-		{ label: 'Ionut Pistol', id: '4' },
-		{ label: 'Enric Ruhi Velasco', id: '5' },
-		{ label: 'Martin Augustinovic', id: '6' },
-		{ label: 'Sara Martins', id: '7' },
-	];
+const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
 
+export const PlaygroundLite = args => {
 	const [openDrawer, setOpenDrawer] = useState(false);
-	const [loggedUserId, setLoggedUserId] = React.useState('1');
-	const [loggedInUser, setLoggedInUser] = React.useState<UserData>(
-		userData.find(user => user.userId.toString() === loggedUserId)!,
-	);
-	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+	const [loggedInUser] = React.useState<UserData>(userData.find(user => user.userId.toString() === '3')!);
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
 	const spanRefPPG = React.useRef(null);
 
 	const spanRef = React.useRef(null);
-
-	const mock = new MockAdapter(axios);
-	mock.onGet('/user', { params: { loggedUserId } }).reply(
-		200,
-		userData.find(user => user.userId.toString() === loggedUserId),
-	);
-
-	useEffect(() => {
-		const fetchUsers = async () => {
-			try {
-				const result = await axios.get('/user', { params: { loggedUserId } });
-				setLoggedInUser(result.data);
-			} catch (e) {
-				return [];
-			}
-		};
-
-		fetchUsers();
-	}, [loggedUserId]);
-
-	const setUser = data => {
-		setDropdownValue(data);
-		setLoggedUserId(data[0].id);
-	};
 
 	const onUserStateChange = newUserData => {
 		console.log(newUserData);
@@ -96,7 +60,6 @@ export const PlaygroundLite = args => {
 					content={
 						<div>
 							<AppSwitcher
-								userData={loggedInUser}
 								isDraggable={args.isDraggable}
 								onStateChange={newUserData => onUserStateChange(newUserData)}
 								dragOverlayZIndex={1142}
@@ -106,13 +69,15 @@ export const PlaygroundLite = args => {
 				>
 					<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
 						Open AppSwitcher popover
-					</Button>{' '}
+					</Button>
 				</Popover>
+				<Button className="mr-l ml-l" onClick={() => localStorage.removeItem(SWITCHER_STORAGE_KEY)}>
+					Reset persistency
+				</Button>
 			</div>
 			{{ loggedInUser } ? (
 				<div>
 					<AppSwitcher
-						userData={loggedInUser}
 						isDraggable={args.isDraggable}
 						onStateChange={newUserData => onUserStateChange(newUserData)}
 					></AppSwitcher>
@@ -135,7 +100,6 @@ export const PlaygroundLite = args => {
 				}}
 			>
 				<AppSwitcher
-					userData={loggedInUser}
 					isDraggable={args.isDraggable}
 					onStateChange={newUserData => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}

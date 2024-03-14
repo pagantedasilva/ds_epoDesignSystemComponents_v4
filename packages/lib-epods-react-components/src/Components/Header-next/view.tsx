@@ -31,7 +31,7 @@ const DrawerContainer = (props: {
 	onKeyboardShortcutClick: any;
 	onCloseClick: any;
 	children: React.ReactNode;
-	headerSize?: 'compact' | 'default' 
+	headerSize?: 'compact' | 'default';
 }) => {
 	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
 
@@ -47,14 +47,14 @@ const DrawerContainer = (props: {
 			onClose={() => {
 				onCloseClick();
 			}}
-			offset={props.headerSize == "default" ? "55px" : "40px"}
+			offset={props.headerSize == 'default' ? '55px' : '40px'}
 			noLateralMargins
 			zIndex={1}
 			animate={false}
 			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
 			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
 		>
-			<div className="d-flex flex-column h-100" style={{ width: '430px'}}>
+			<div className="d-flex flex-column h-100" style={{ width: '430px' }}>
 				<div className="flex-grow-1 scrollable-y">{children}</div>
 			</div>
 		</Drawer>
@@ -195,7 +195,7 @@ export const View = (props: IDummyProps) => {
 			)}
 			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') && (
 				<DrawerContainer
-				headerSize={props.size}
+					headerSize={props.size}
 					activeKeyDrawer={activeKeyDrawer}
 					activeKey={activeKey}
 					onKeyboardShortcutClick={handleKeyboardShortcutsClick}
@@ -212,11 +212,7 @@ export const View = (props: IDummyProps) => {
 						</h2>
 					)}
 					{activeKey === 'globalNavigation' && (
-						<AppSwitcher
-							userData={loggedInUser}
-							isDraggable={isAppSwitcherDraggable}
-							onStateChange={onUserStateChange}
-						/>
+						<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
 					)}
 				</DrawerContainer>
 			)}
