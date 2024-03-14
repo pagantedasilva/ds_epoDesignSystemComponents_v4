@@ -4,15 +4,16 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import meta from '../../meta-data.json';
+import { ToastOverrides } from 'baseui/toast';
 
-export const overrides = (props: any) => {
+export const overrides = (props): ToastOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	return {
 		Body: {
-			style: ({ $theme }: any) => {
+			style: ({ $theme }) => {
 				return {
-					...snackbarBaseStyle(props.kind, props.phantom, $theme, props.displayBlock),
+					...snackbarBaseStyle(props.phantom, props.displayBlock, $theme, props.kind),
 					width: 'auto',
 				};
 			},
@@ -27,7 +28,9 @@ export const overrides = (props: any) => {
 			},
 		},
 		CloseIcon: {
-			component: (restProps: any) => <CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />,
+			component: (restProps) => (
+				<CloseButtonComponent disableClearTooltip={props.disableClearTooltip} {...restProps} />
+			),
 		},
 		InnerContainer: {
 			style: () => {

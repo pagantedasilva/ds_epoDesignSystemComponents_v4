@@ -1,20 +1,18 @@
+import { StyleObject } from 'styletron-standard';
 import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { KIND } from './types';
 
-export const snackbarBaseStyles = {
+export const snackbarBaseStyles: StyleObject = {
 	display: 'inline-flex',
 	maxWidth: '100%',
 };
 
-export const snackbarBaseStylesInline = {
+export const snackbarBaseStylesInline: StyleObject = {
 	display: 'block',
 	width: '100%',
 };
 
-export const snackbarColor = (
-	kind: 'info' | 'positive' | 'warning' | 'negative' | 'phantom' | undefined,
-	phantom: boolean,
-	$theme: any,
-) => {
+export const snackbarColor = (phantom: boolean, $theme, kind?: keyof typeof KIND): StyleObject => {
 	if (phantom) {
 		return {
 			backgroundColor: $theme.colors.toastPhantomBackground,
@@ -46,11 +44,11 @@ export const snackbarColor = (
 };
 
 export const snackbarBaseStyle = (
-	kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
 	phantom: boolean,
-	$theme: any,
 	displayBlock: boolean,
-) => {
+	$theme,
+	kind?: keyof typeof KIND,
+): StyleObject => {
 	return {
 		maxWidth: '100%',
 		height: 'auto',
@@ -65,7 +63,7 @@ export const snackbarBaseStyle = (
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		lineHeight: 'var(--epods--feedback-static-text-line-height)',
 		verticalAlign: 'center',
-		zIndex: 'var(--epods--zindex-feedback)' as any,
+		zIndex: 'var(--epods--zindex-feedback)',
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize(
 			$theme.feedback.feedbackBodyPaddingTopBottom,
@@ -73,11 +71,11 @@ export const snackbarBaseStyle = (
 			$theme.feedback.feedbackBodyPaddingTopBottom,
 			$theme.feedback.feedbackBodyPaddingRightLeft,
 		),
-		...snackbarColor(kind, phantom, $theme),
+		...snackbarColor(phantom, $theme, kind),
 	};
 };
 
-export const snackbarTitleStyle = {
+export const snackbarTitleStyle: StyleObject = {
 	fontFamily: 'var(--epods--font-base-semibold)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-text-primary)',
@@ -85,7 +83,7 @@ export const snackbarTitleStyle = {
 	lineHeight: 'var(--epods--feedback-static-text-line-height)',
 };
 
-export const snackbarIconStyle = {
+export const snackbarIconStyle: StyleObject = {
 	flexShrink: 0,
 	marginRight: '10px',
 	color: 'var(--epods--color-text-primary)',
@@ -93,12 +91,12 @@ export const snackbarIconStyle = {
 	alighItems: 'center',
 };
 
-export const staticBodyContentStyle = {
+export const staticBodyContentStyle: StyleObject = {
 	flexShrink: 0,
 	color: 'var(--epods--color-text-primary)',
 };
 
-export const fluidBodyContentStyle = {
+export const fluidBodyContentStyle: StyleObject = {
 	flex: 1,
 	fontFamily: 'var(--epods--font-base)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
@@ -107,20 +105,20 @@ export const fluidBodyContentStyle = {
 	overflow: 'hidden',
 };
 
-export const fluidBodyStyle = {
+export const fluidBodyStyle: StyleObject = {
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
-	whiteSpace: 'nowrap' as const,
+	whiteSpace: 'nowrap',
 	color: 'var(--epods--color-text-primary)',
 };
 
-export const snackbarBodyStyle = {
+export const snackbarBodyStyle: StyleObject = {
 	display: 'flex',
 	alignItems: 'center',
 	color: 'var(--epods--color-text-primary)',
 };
 
-export const snackbarLinkStyle = {
+export const snackbarLinkStyle: StyleObject = {
 	color: 'var(--epods--color-signal-info-icon)',
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
