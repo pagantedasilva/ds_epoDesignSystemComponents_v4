@@ -25,6 +25,7 @@ export default {
 
 export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
+	// const dossiers = [];
 	const [result, setResult] = React.useState('');
 	const [dValue, setdValue] = React.useState('')
 

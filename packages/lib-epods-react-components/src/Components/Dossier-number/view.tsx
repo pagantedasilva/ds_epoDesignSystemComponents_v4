@@ -21,6 +21,23 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
 
+/**
+ * Behaviour:
+ * 
+ * List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down  
+ * The cursor has to stay always in the input
+ * The highlight item is not always done (see below)
+ * 	- no highliht (-1) when there is an empty string
+ *  - highlight is done when there is a match and an input value 
+ *  - Arrow down will highlight the 1st item of the list then another key down move down
+ * Filtering (ON/OFF) is not always activ (filter the items list based on input match)
+ *  - Enabled (ON) on copy/paste action (see noOftypings variable)
+ * 	- Enabled (ON) on 1st typing in input
+ * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
+ * Elements are bold depending on the input match. No bold is applied if the input is empty
+ * 
+ */
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		dossiers,
@@ -84,6 +101,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	 * Used to avoid useEffect and to restore the list once the dossier is loaded
 	 */
 	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
+	/**
+	 * Used to id there a copy/paste action
+	 */
+	const [noOfTyping, setNoOfTyping] = useState(0);
 
 	const [isError, setIsError] = useState(!!errorMessage);
 	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
@@ -95,6 +116,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const inputRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 
+	/**
+	 * All these for props changes
+	 */
 	if (errorMessage && previousErrorMessage !== errorMessage) {
 		setIsError(true);
 		setPreviousErrorMessage(errorMessage);
@@ -114,6 +138,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		setInputValue(value);
 	}
 
+	/**
+	 * Used for updating the value from parent component 
+	 * (e.g. loading backend call is done and input has to be reset)
+	 */
 	useImperativeHandle(ref, () => ({
 		updateInputValue
 	}));
@@ -136,7 +164,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	} : {};
 
 	const filterData = (byBalue) => {
-		if (isFilteringOn) {
+		/**
+		 * The filtering is applied when: 
+		 * - more than one characters is typed
+		 * - copy/paste action is done - filtering is off when you paste smth in the input
+		 */
+		if (isFilteringOn || noOfTyping === 0) {
 			const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(byBalue.toUpperCase()));
 			setFilteredDossiers(newfilteredDossiers);
 			if (newfilteredDossiers.length <= 0) {
@@ -155,6 +188,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		if (!isListOpen) {
 			setIsListOpen(() => {
 				if (!inputValue) {
+					if (dossiers.length <= 0) {
+						return false;
+					}
 					setHighlightedIndex(-1);
 				} else {
 					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
@@ -172,6 +208,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			setInputFocused(false);
 			setIsFilteringOn(false);
 			setTypedString('');
+			setNoOfTyping(0);
 		}
 	}
 
@@ -268,6 +305,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									setInputFocused(false);
 									setIsFilteringOn(false);
 									setTypedString('');
+									setNoOfTyping(0);
 								}
 							}
 
@@ -297,6 +335,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 										setInputFocused(false);
 										setIsFilteringOn(false);
 										setTypedString('');
+										setNoOfTyping(0);
 									}
 								}
 							}
@@ -367,6 +406,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								}
 							}
 							return;
+						}
+
+						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+							setIsError(false);
+							openListAndHighlightTheItem();
 						}
 
 						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
@@ -462,10 +506,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 							setIsError(false);
 							setIsContextMenuButtonDisabled(true);
-							setIsFilteringOn(true);
+							setIsFilteringOn(() => {
+								filterData(value);
+								return true;
+							});
 
 							openListAndHighlightTheItem();
 							filterData(value);
+							setNoOfTyping(noOfTyping + 1);
 							setInputValue(value.toUpperCase());
 							setTypedString(value.toUpperCase());
 						}}
@@ -497,6 +545,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									setInputFocused(false);
 									setIsFilteringOn(false);
 									setTypedString('');
+									setNoOfTyping(0);
 								}
 							}}
 							size={size}
