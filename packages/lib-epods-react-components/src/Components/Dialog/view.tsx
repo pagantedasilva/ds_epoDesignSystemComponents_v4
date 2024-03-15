@@ -7,29 +7,31 @@ import { MIcon } from '../Icon';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 
+const ICON_COLOR = {
+	info: 'var(--epods--color-signal-info-icon)',
+	positive: 'var(--epods--color-signal-success-icon)',
+	success: 'var(--epods--color-signal-success-icon)',
+	warning: 'var(--epods--color-signal-warning-icon)',
+	negative: 'var(--epods--color-signal-error-icon)',
+	error: 'var(--epods--color-signal-error-icon)',
+	neutral: 'var(--epods--color-text-ds-blue)',
+	default: 'var(--epods--color-text-ds-blue)',
+};
+
+const _ICON = {
+	negative: 'error',
+	error: 'error',
+	positive: 'check_circle',
+	success: 'check_circle',
+	warning: 'warning',
+	info: 'info',
+	neutral: 'chat_bubble',
+	default: 'chat_bubble',
+};
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'neutral', icon, overrides, size, layout, ...rest } = props;
-	const [css]: any = useStyletron();
-	const iconColor: any = {
-		info: 'var(--epods--color-signal-info-icon)',
-		positive: 'var(--epods--color-signal-success-icon)',
-		success: 'var(--epods--color-signal-success-icon)',
-		warning: 'var(--epods--color-signal-warning-icon)',
-		negative: 'var(--epods--color-signal-error-icon)',
-		error: 'var(--epods--color-signal-error-icon)',
-		neutral: 'var(--epods--color-text-ds-blue)',
-		default: 'var(--epods--color-text-ds-blue)',
-	};
-	const _icon: any = {
-		negative: 'error',
-		error: 'error',
-		positive: 'check_circle',
-		success: 'check_circle',
-		warning: 'warning',
-		info: 'info',
-		neutral: 'chat_bubble',
-		default: 'chat_bubble',
-	};
+	const [css] = useStyletron();
 
 	const myRef = React.useRef<any>();
 
@@ -40,9 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{...rest}
 					size={layout}
 					ref={ref}
-					overrides={
-						overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
-					}
+					overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 					mountNode={props.mountNode || myRef.current}
 				>
 					{!props.hideHeader && (
@@ -52,16 +52,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									<MIcon
 										icon={icon}
 										size={'var(--epods--dialog-header-icon-size)'}
-										color={iconColor[kind]}
+										color={ICON_COLOR[kind]}
 									/>
 								) : (
 									icon
 								)}
 								{!icon && (
 									<MIcon
-										icon={_icon[kind]}
+										icon={_ICON[kind]}
 										size={'var(--epods--dialog-header-icon-size)'}
-										color={iconColor[kind]}
+										color={ICON_COLOR[kind]}
 									/>
 								)}
 							</div>
@@ -81,7 +81,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	);
 });
 
-const DialogHeader = styled('div', ({ $theme }: any) => {
+const DialogHeader = styled('div', () => {
 	return {
 		display: 'flex',
 		alignItems: 'center',
