@@ -30,7 +30,6 @@ export const PlaygroundLite = ({ ...args }: DossierNumberProps) => {
 
 	return <div className="p-m d-flex align-items-center">
 		<DossierNumber {...args}
-			enableClearInputOnSelect
 			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter number'
