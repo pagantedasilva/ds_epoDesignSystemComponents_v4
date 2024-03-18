@@ -27,8 +27,8 @@ export const DossierNumberErrorStateBasedOnBackend = ({ ...args }: DossierNumber
 
 	async function fetchDossiers() {
 		try {
-			const defaultV: string = await new Promise((resolve, reject) => {
-				setTimeout(() => reject('Doosier number failed loadimg'), 1000);
+			await new Promise((resolve, reject) => {
+				setTimeout(() => reject('Doosier number failed loading'), 1000);
 			})
 		}
 		catch (error) {
