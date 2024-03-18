@@ -469,15 +469,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								}
 							}}
 						inputRef={inputRef}
-						onFocus={() => {
+						onFocus={(event) => {
 							if (!isError) {
+								/**
+								 * Select all the text in input
+								 */
+								const target =  event.target;
+								target.select();
+
 								setInputFocused(true);
 								openListAndHighlightTheItem();
 
 								/**
 								 * Input value is set filter has to be done
 								 */
-								if (inputValue && inputValue.length > 0) {
+								if (isFilteringOn && inputValue && inputValue.length > 0) {
 									filterData(inputValue);
 								}
 							}
@@ -490,7 +496,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							/**
 							 * Input value is set filter has to be done
 							 */
-							if (inputValue && inputValue.length > 0) {
+							if (isFilteringOn && inputValue && inputValue.length > 0) {
 								filterData(inputValue)
 							}
 						}}
