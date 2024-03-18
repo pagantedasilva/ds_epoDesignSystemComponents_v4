@@ -3,7 +3,7 @@ import React from 'react';
 export const argTypes = {
 	headerList: {
 		description: 'Render the header of the list',
-		defaultValue: "",
+		defaultValue: "Recently opened",
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">headerList</h5>
