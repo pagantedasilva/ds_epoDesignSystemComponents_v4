@@ -17,7 +17,7 @@ export default {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
 			type: "figma",
-			url: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0.1-Button?node-id=558-39021&t=eeCcsiZ8NaY193P8-0" // <-- paste here!
+			url: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0" // <-- paste here!
 		}
 	},
 };
@@ -27,8 +27,8 @@ export const DossierNumberErrorStateBasedOnBackend = ({ ...args }: DossierNumber
 
 	async function fetchDossiers() {
 		try {
-			const defaultV: string = await new Promise((resolve, reject) => {
-				setTimeout(() => reject('Doosier number failed loadimg'), 1000);
+			await new Promise((resolve, reject) => {
+				setTimeout(() => reject('Doosier number failed loading'), 1000);
 			})
 		}
 		catch (error) {
