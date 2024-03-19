@@ -23,6 +23,9 @@ export default {
 };
 
 export const DossierNumberWithContextMenu = ({ ...args }: DossierNumberProps) => {
+	const [result, setResult] = React.useState('');
+	const [dValue, setdValue] = React.useState('');
+
 	const menuItems = [
 		{ label: 'Open in new tab', iconBefore: 'open_in_new', onItemSelect: () => console.log('open in new selected') },
 		{ label: 'Open in:', iconBefore: 'apps', disabled: true },
@@ -35,6 +38,24 @@ export const DossierNumberWithContextMenu = ({ ...args }: DossierNumberProps) =>
 			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
 			enableContextMenu
 			contextMenuItems={menuItems}
+			onItemSelect={(item) => {
+				console.log('item selected', item);
+				setResult(item + ' was selected by selecting an item');
+				setdValue('');
+			}}
+			onInputSelect={(item) => {
+				console.log('input selected', item);
+				setResult(item + ' was selected from input');
+				setdValue('');
+			}}
+			onButtonClick={(item) => {
+				console.log('input selected', item);
+				setResult(item + ' was selected by clicking on action button');
+				setdValue('');
+			}}
 		/>
+		<div>
+			{result ? <p className='ml-m'>{result}</p>: null}
+		</div>
 	</div>
 };

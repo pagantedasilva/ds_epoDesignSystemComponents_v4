@@ -387,7 +387,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-						if (event.code === "Enter") {
+						if (['Enter', 'NumpadEnter'].includes(event.code)) {
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
