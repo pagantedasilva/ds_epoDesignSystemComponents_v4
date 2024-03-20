@@ -20,6 +20,7 @@ export type PaginatorTemplateTypes =
 	| 'GoToLabel'
 	| 'GoToLabelBorder'
 	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToCorporate'
 	| 'ButtonsItemsGoToBorder'
 	| 'ItemsLabel'
 	| 'ItemsLabelBorder'
