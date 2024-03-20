@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

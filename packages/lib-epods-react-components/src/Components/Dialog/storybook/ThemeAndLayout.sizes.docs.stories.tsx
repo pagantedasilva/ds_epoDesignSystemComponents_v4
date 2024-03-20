@@ -32,11 +32,11 @@ const SizesExample = ({ header = 'Lorem ipsum dolor sit amet', size, ...args }: 
 				isOpen={isOpen}
 				onClose={() => setIsOpen(false)}
 				header="Lorem ipsum dolor sit amet"
-				size={size as any}
+				size={size}
 				{...args}
 			>
 				{/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
-				<Paragraph size={size as any}>
+				<Paragraph size={size}>
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst
 					aliquet. Dignissim tortor nam duis cursus. Mauris vitae, enim aliquam arcu tempor diam enim sit.
 					Accumsan, cursus in maecenas sit convallis.

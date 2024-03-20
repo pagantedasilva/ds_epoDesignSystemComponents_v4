@@ -32,11 +32,10 @@ const _ICON = {
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'neutral', icon, overrides, size, layout, ...rest } = props;
 	const [css] = useStyletron();
-
 	const myRef = React.useRef<any>();
 
-	const DialogComponent = () => {
-		return (
+	return (
+		<>
 			<div>
 				<Modal
 					{...rest}
@@ -71,11 +70,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{props.children}
 				</Modal>
 			</div>
-		);
-	};
-	return (
-		<>
-			<DialogComponent />
 			<span ref={myRef}></span>
 		</>
 	);

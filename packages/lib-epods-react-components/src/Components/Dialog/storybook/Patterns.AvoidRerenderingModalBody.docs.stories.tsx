@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, DialogProps } from '..';
+import { Dialog } from '..';
 import { Button } from '../../Button';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

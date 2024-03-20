@@ -2,12 +2,12 @@ export const argTypes = {
 	header: {
 		description: 'Header of the dialog',
 		table: { category: 'Content' },
-		type: 'text',
+		type: 'string',
 	},
 	icon: {
 		description: 'Icon of the header of the dialog',
 		table: { category: 'Content' },
-		type: 'text',
+		type: 'string',
 	},
 	headerEllipsis: {
 		description: 'Cuts the header text and adds "..." at the end',
@@ -58,12 +58,11 @@ export const argTypes = {
 	footer: {
 		description: 'Footer of the dialog',
 		table: { category: 'Content' },
-		type: 'text',
+		type: 'string',
 	},
 	isOpen: {
 		description: 'Sets the status of the drawer',
 		table: { category: 'Control' },
-		type: 'boolean',
 	},
 	mountNode: {
 		description: 'Sets an element in which to mount the dialog',
@@ -76,12 +75,10 @@ export const argTypes = {
 	autoFocus: {
 		description: 'If true, the focus will shift to the first interactive element within the modal',
 		table: { category: 'Control' },
-		type: 'boolean',
 	},
 	focusLock: {
 		description: 'If true, the focus will be locked to the modal contents',
 		table: { category: 'Control' },
-		type: 'boolean',
 	},
 	onClose: {
 		description: 'Calls an onClose event',
