@@ -260,10 +260,6 @@ export const PaginatorButtonsItemsGoToCorporate = () => {
 .coorporate-paginator .p-paginator-pages button:not(.p-highlight):hover {
 	background-color: var(--epods--color-bg-secondary) !important;
 }
-.coorporate-paginator .first-page-link,
-.coorporate-paginator .last-page-link {
-	display: none;
-}
 .coorporate-paginator .prev-page-link,
 .coorporate-paginator .next-page-link {
 	border-width: 0px !important;
