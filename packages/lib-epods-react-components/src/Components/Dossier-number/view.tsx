@@ -260,7 +260,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				mountNode={popoverMountNode || spanRef.current}
 				ignoreBoundary={ignoreBoundary}
 				isOpen={isListOpen}
-				popoverMargin={4}
+				popoverMargin={8}
 				size={size}
 				onClickOutside={() => {
 					setIsListOpen(false);
@@ -346,7 +346,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							key='recent-dossier-key'
 							data-header="header-list"
 							tabIndex={-1}
-							className={`px-s py-s text-muted ` +
+							className={`px-s py-xxs text-muted ` +
 								css({
 									...cssStyleBySize(size),
 									cursor: 'default',
@@ -360,7 +360,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								data-index={index}
 								data-item={dossier}
 								tabIndex={-1}
-								className={'px-s py-s ' +
+								className={'px-s py-xxs ' +
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
