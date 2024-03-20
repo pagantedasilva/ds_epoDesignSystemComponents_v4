@@ -129,18 +129,20 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							label: 'Aqua',
 							id: '#00FFFF',
 							after: (
-								<>
-									<span style={afterOptions('#00FFFF')}></span> #00FFFF
-								</>
+								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
+									whiteSpace: 'nowrap'}}>
+									Ctrl + h
+								</span>
 							),
 						},
 						{
 							label: 'Aquamarine',
 							id: '#7FFFD4',
 							after: (
-								<>
-									<span style={afterOptions('#7FFFD4')}></span> #7FFFD4
-								</>
+								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
+								whiteSpace: 'nowrap'}}>
+									Ctrl + a
+								</span>
 							),
 						},
 						{

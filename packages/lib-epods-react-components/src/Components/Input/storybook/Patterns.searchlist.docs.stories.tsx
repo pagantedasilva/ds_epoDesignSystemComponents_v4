@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { Input } from '..';
 
 import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs/blocks';
-import Fuse from 'fuse.js';
-import Highlighter from 'react-highlight-words';
 import { useStyletron } from '../../../Themes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Button } from '../../Button';
@@ -18,6 +16,11 @@ import { Badge } from '../../Badge';
 import { DialogFooter } from '../../Dialog';
 import { Link } from '../../Link';
 import items from './testData.json';
+import { useHighlighterFilter } from '../../../Lib/HighlighterFilter';
+import { popoverOverrides } from '../../../Components/Dropdown-button/overrides';
+import { mergeOverrides } from 'baseui';
+import { ItemWrapper, MainButtonOption } from '../../../Components/ItemList/DeclarativeView';
+import { focusRingNoGap } from '../../../Themes/base/focusRing';
 
 
 export default {
@@ -35,8 +38,8 @@ export default {
 export const SearchList = () => {
 	const [checkedItems, setCheckedItems] = useState(items);
 	const [isOpen, setOpen] = useState(false);
-	const [query, setQuery] = useState('');
 	const { handleKeyDown, focusFirst, parentRef, inputRef } = useSimpleFocusManager()
+	const { handleOnSearch, itemResults, Highlighter, setQuery, query } = useHighlighterFilter(items, ['brand', 'type', 'year'])
 
 	const getChecked = () => {
 		const checked = checkedItems.map(({ checked }) => checked);
@@ -45,21 +48,6 @@ export const SearchList = () => {
 
 	const [itemsCount, setItemCount] = useState(getChecked());
 	const [css] = useStyletron();
-
-	const options = {
-		includeScore: true,
-		keys: ['brand', 'type', 'year'],
-	};
-
-	const fuse = new Fuse(items, options);
-
-	const results = fuse.search(query);
-	const itemResults = query ? results.map(result => result.item) : items;
-
-	function handleOnSearch({ currentTarget = {} }: any) {
-		const { value } = currentTarget;
-		setQuery(value);
-	}
 
 	const handleUpdate = (id: number) => {
 		const item: any = checkedItems.find(item => item.id === id);
@@ -86,13 +74,13 @@ export const SearchList = () => {
 				onClickOutside={() => { setOpen(false); setQuery("") }}
 				onEsc={() => { setOpen(false); setQuery("") }}
 				placement='bottomLeft'
-				overrides={{
+				overrides={mergeOverrides(popoverOverrides as any, {
 					Body: {
-						props: { className: `border rounded overflow-hidden ${css({ width: '300px' })}` }
+						props: { className: css({ minWidth: !inputRef || !inputRef.current ? '300px' : inputRef.current.offsetWidth + 'px' }) }
 					}
-				}}
+				} as any)}
 				content={
-					<div className="bg">
+					<div className="p-s">
 						<div style={{ backgroundColor: 'var(--epods--color-brand-grey)' }} ref={parentRef} data-parent="focus-parent">
 							{itemResults.map((item, index) => {
 								const concatItemString = `${item.brand} ${item.type} ${item.year}`;
@@ -153,6 +141,9 @@ export const SearchList = () => {
 					disableClearTooltip
 					endEnhancer={<div className="d-flex align-items-center flex-basis-0"><Badge>{itemsCount}</Badge><MIcon icon="keyboard_arrow_down" /></div>}
 					onChange={handleOnSearch}
+					className={isOpen && css({
+						...focusRingNoGap
+					})}
 					overrides={{
 						InputContainer: {
 							props: {
