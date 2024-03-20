@@ -86,8 +86,6 @@ module.exports = {
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/SettingsMenu/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Lib/HighlighterFilter/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Lib/SimpleFocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Pages/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		//'../src/Components/Context-menu/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
