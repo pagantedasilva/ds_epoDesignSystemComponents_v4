@@ -226,42 +226,42 @@ export const PaginatorButtonsItemsGoToCorporate = () => {
 	};
 
 	return (
-		<div className="coorporate-paginator">
+		<div className="corporate-paginator">
 		
 		<style>
 				{`
-.coorporate-paginator .p-dropdown {
+.corporate-paginator .p-dropdown {
 	--epods--paginator--rows-dropdown-width: auto;
 	border-color: var(--epods--color-bg-secondary) !important;
 }
 
-.coorporate-paginator .p-dropdown:focus {
+.corporate-paginator .p-dropdown:focus {
 	box-shadow: 0 0 0 2px cyan !important
 }
 
-.coorporate-paginator .p-dropdown.p-focus{
+.corporate-paginator .p-dropdown.p-focus{
 	outline-color: cyan !important
 }
-.coorporate-paginator{
+.corporate-paginator{
 	--epods--paginator--rows-dropdown-width: auto;
 	--epods--color-bg-input: var(--epods--color-bg-secondary);
 	--epods--color-border: #404955;
 	--epods--color-bg-paginator-toggle: #404955;
 	--epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 }
-.coorporate-paginator .p-paginator-pages button:focus{
+.corporate-paginator .p-paginator-pages button:focus{
 	box-shadow: 0 0 0 2.01px  cyan !important
 }
 
-.coorporate-paginator .p-paginator-pages button.p-highlight,
-.coorporate-paginator .p-paginator-pages button.p-highlight:hover {
+.corporate-paginator .p-paginator-pages button.p-highlight,
+.corporate-paginator .p-paginator-pages button.p-highlight:hover {
 	color: white
 }
-.coorporate-paginator .p-paginator-pages button:not(.p-highlight):hover {
+.corporate-paginator .p-paginator-pages button:not(.p-highlight):hover {
 	background-color: var(--epods--color-bg-secondary) !important;
 }
-.coorporate-paginator .prev-page-link,
-.coorporate-paginator .next-page-link {
+.corporate-paginator .prev-page-link,
+.corporate-paginator .next-page-link {
 	border-width: 0px !important;
 }
 .p-dropdown:not(.p-disabled).p-focus {
@@ -295,7 +295,6 @@ export const PaginatorButtonsItemsGoTo = () => {
 	};
 
 	return (
-		<div className="coorporate-paginator">
 		<Paginator
 			paginatorTemplate="ButtonsItemsGoTo"
 			first={customFirst}
@@ -306,7 +305,6 @@ export const PaginatorButtonsItemsGoTo = () => {
 			setCustomFirst={setCustomFirst}
 			onPageChange={onCustomPageChange}
 		/>
-		</div>
 	);
 };
 
