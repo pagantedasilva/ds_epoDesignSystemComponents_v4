@@ -76,9 +76,8 @@ export const itemDossierNumberStyling = {
 	fontWeight: '100',
 	...borderRadius('var(--epods--border-radius)'),
 	':hover': {
-		borderWidth: '1px',
-		borderStyle: 'solid',
-		borderColor: 'var(--epods--color-border-active)'
+		outline: '1px solid var(--epods--color-border-active)',
+		outlineOffset: '-1px',
 	},
 	...marginSize('0', '0px', '5px', '0px'),
 	...paddingSize(
