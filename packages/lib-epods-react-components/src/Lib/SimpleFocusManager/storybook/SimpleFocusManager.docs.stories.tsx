@@ -19,7 +19,7 @@ import { focusRingNoGap } from '../../../Themes/base/focusRing';
 
 
 export default {
-	title: 'Utils/SimpleFocusManager/Search List',
+	title: 'Utils/SimpleFocusManager (experimental)/Search List',
 	component: Input,
 	argTypes: {},
 	args: {

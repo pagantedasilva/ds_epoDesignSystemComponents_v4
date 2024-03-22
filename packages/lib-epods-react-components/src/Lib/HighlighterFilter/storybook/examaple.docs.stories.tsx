@@ -10,7 +10,7 @@ import items from './testData.json';
 
 
 export default {
-	title: 'Utils/useHighlighterFilter/Highlighter Example',
+	title: 'Utils/useHighlighterFilter (experimental)/Highlighter Example',
 	component: Input,
 	argTypes: {},
 	args: {

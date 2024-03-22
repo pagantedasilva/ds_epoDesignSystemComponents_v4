@@ -10,7 +10,7 @@ import { Checkbox } from '../../../Components/Checkbox/index';
 import { useSimpleFocusManager } from '..';
 
 export default {
-	title: 'Utils/SimpleFocusManager/Grid Vertical',
+	title: 'Utils/SimpleFocusManager (experimental)/Grid Vertical',
 	argTypes: {},
 	args: {
 		story: "prod"
