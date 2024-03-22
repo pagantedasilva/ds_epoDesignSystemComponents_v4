@@ -94,6 +94,18 @@ export const projects: ProjectData[] = [
 		url: 'https://intranet.epo.org/',
 		iconSource: 'BASE64',
 	},
+	{
+		id: 15,
+		label: 'Workload Admin',
+		icon: `TemporaryLogo`,
+		iconSource: 'SVG',
+	},
+	{
+		id: 16,
+		label: 'Intranet',
+		icon: `IntranetLogo`,
+		iconSource: 'SVG',
+	},
 ];
 
 const newArraySplice = (array: any[], start: number, elementNum: number) => {

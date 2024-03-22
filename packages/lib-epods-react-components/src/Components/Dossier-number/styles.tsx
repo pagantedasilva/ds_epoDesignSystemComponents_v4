@@ -1,6 +1,6 @@
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { borderRadius, 	marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
-export const containerWidthBySize = (size) => {
+export const containerStyleBySize = (size) => {
 	const containerSizes = {
 		'mini': {
 			maxWidth: 'var(--epods--dossier-number-container-mini-size)',
@@ -13,21 +13,27 @@ export const containerWidthBySize = (size) => {
 		},
 	}
 
-	return containerSizes[size]
+	return {
+		borderColor: 'var(--epods--color-border)',
+		borderWidth: '1px',
+		borderStyle: 'solid',
+		borderRadius: '4px',
+		':hover': {
+			borderColor: 'var(--epods--color-border-active)',
+		},
+		...containerSizes[size]
+	}
 }
 
 export const popoverStylesBySize = (size) => {
 	const popoverSizes = {
 		'mini': {
-			top: 'var(--epods--dossier-number-popover-top-mini-size)',
 			width: 'var(--epods--dossier-number-popover-width-mini-size)',
 		},
 		'compact': {
-			top: 'var(--epods--dossier-number-popover-top-compact-size)',
 			width: 'var(--epods--dossier-number-popover-width-compact-size)',
 		},
 		'default': {
-			top: 'var(--epods--dossier-number-popover-top-default-size)',
 			width: 'var(--epods--dossier-number-popover-width-default-size)',
 		},
 	}
@@ -48,17 +54,17 @@ export const cssStyleBySize = (size) => {
 	const typographyStyles = {
 		'mini': {
 			fontSize: 'var(--epods--font-size-c6)',
-			lineHeight: 'var(--epods--font-size-h6)',
+			lineHeight: 'var(--epods--line-height-base-h6)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'compact': {
 			fontSize: 'var(--epods--font-size-c5)',
-			lineHeight: 'var(--epods--font-size-h5)',
+			lineHeight: 'var(--epods--line-height-base-h5)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'default': {
 			fontSize: 'var(--epods--font-size-p)',
-			lineHeight: 'var(--epods--font-size-h4)',
+			lineHeight: 'var(--epods--line-height-base-h4)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 	}
@@ -67,10 +73,17 @@ export const cssStyleBySize = (size) => {
 }
 
 export const itemDossierNumberStyling = {
-	borderWidth: '1px',
-	borderStyle: 'solid',
+	fontWeight: '100',
 	...borderRadius('var(--epods--border-radius)'),
 	':hover': {
-		backgroundColor: 'var(--epods--color-bg-visited)'
-	}
+		outline: '1px solid var(--epods--color-border-active)',
+		outlineOffset: '-1px',
+	},
+	...marginSize('0', '0px', '5px', '0px'),
+	...paddingSize(
+		'0',
+		'var(--epods--dropdown-popover-option-padding-h)',
+		'0',
+		'var(--epods--dropdown-popover-option-padding-h)',
+	),
 }

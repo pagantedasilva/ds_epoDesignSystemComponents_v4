@@ -126,6 +126,11 @@ export interface ISharedOwnProps {
 	 * Default Value of the input
 	 */
 	defaultValue?: string;
+	/**
+	 * Align the error message on the right (by default is left)
+	 * Works only error message is displayed
+	 */
+	isErrorRightAligned?: boolean;
 }
 
 export type TContextMenuItems = {

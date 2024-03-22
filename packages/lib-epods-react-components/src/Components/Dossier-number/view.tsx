@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
+const Highlighter = require('react-highlight-words');
 
 import * as meta from '../../meta-data.json';
 
@@ -9,22 +10,39 @@ import { Popover } from '../Popover';
 import { Button } from '../Button';
 import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
+import { Input } from '../Input';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
-import { Input } from '../Input';
 
-import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerWidthBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+
+/**
+ * Behaviour:
+ * 
+ * List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down  
+ * The cursor has to stay always in the input
+ * The highlight item is not always done (see below)
+ * 	- no highliht (-1) when there is an empty string
+ *  - highlight is done when there is a match and an input value 
+ *  - Arrow down will highlight the 1st item of the list then another key down move down
+ * Filtering (ON/OFF) is not always activ (filter the items list based on input match)
+ *  - Enabled (ON) on copy/paste action (see noOftypings variable)
+ * 	- Enabled (ON) on 1st typing in input
+ * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
+ * Elements are bold depending on the input match. No bold is applied if the input is empty
+ * 
+ */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		dossiers,
 		size = 'default',
-		inputPlaceholder = 'Search for dossier',
+		inputPlaceholder = 'Enter number',
 		actionIcon,
 		onListOpen,
 		onListClose,
@@ -40,7 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonProps,
 		popoverOverrides,
 		type = 'button',
-		arialLabel = 'Search for dossier',
+		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',
 		headerList,
 		enableContextMenu = false,
@@ -49,6 +67,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		maxListHeight,
 		autofocus,
 		defaultValue,
+		isErrorRightAligned = false,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -56,29 +75,76 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const initialDossiers = dossiers;
 	const [isListOpen, setIsListOpen] = useState(false);
 	const [isInputFocused, setInputFocused] = useState(false);
-	const [inputValue, setInputValue] = useState(defaultValue || '');
+	const [inputValue, setInputValue] = useState(defaultValue);
+	/**
+	 * Necessary for bold string
+	 * Request: Don't bold while arrow down/up is pressed
+	 */
+	const [typedString, setTypedString] = useState('');
+	/**
+	 * Used for filtered dossiers
+	 */
 	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
-	const [highlightedIndex, setHighlightedIndex] = useState(0);
+	/**
+	 * Used for highligting ther index in the list. 
+	 * It is not always applied based on match
+	 */
+	const [highlightedIndex, setHighlightedIndex] = useState(-1);
+	/**
+	 * Used to fill the input when
+	 * 	- on click outisde is clicked
+	 * 	- Esc key is done
+	 */
 	const [previousValue, setPreviousValue] = useState('');
 	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
+	/**
+	 * Used to avoid useEffect and to restore the list once the dossier is loaded
+	 */
 	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
+	/**
+	 * Used to id there a copy/paste action
+	 */
+	const [noOfTyping, setNoOfTyping] = useState(0);
 
 	const [isError, setIsError] = useState(!!errorMessage);
 	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
+	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
+
+	const [isFilteringOn, setIsFilteringOn] = useState(false);
+
+	const spanRef = useRef<any>(null);
+	const inputRef = useRef<HTMLInputElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
+
+	/**
+	 * All these for props changes
+	 */
+	if (errorMessage && previousErrorMessage !== errorMessage) {
+		setIsError(true);
+		setPreviousErrorMessage(errorMessage);
+	}
 
 	if (initialDossiers !== previousDossiers) {
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
 	}
 
-	const spanRef = useRef<any>(null);
-	const inputRef = useRef<HTMLInputElement>(null);
-	const listRef = useRef<HTMLUListElement>(null);
-
-	if (errorMessage && previousErrorMessage !== errorMessage ) {
-		setIsError(true);
-		setPreviousErrorMessage(errorMessage);
+	if (defaultValue !== previousDefaultValue) {
+		setPreviousDefaultValue(defaultValue);
+		setInputValue(defaultValue);
 	}
+
+	const updateInputValue = (value) => {
+		setInputValue(value);
+	}
+
+	/**
+	 * Used for updating the value from parent component 
+	 * (e.g. loading backend call is done and input has to be reset)
+	 */
+	useImperativeHandle(ref, () => ({
+		updateInputValue
+	}));
 
 	useEffect(() => {
 		if (isError || autofocus) {
@@ -89,21 +155,71 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const containerFocusStyle = isInputFocused ?
 		{
-			...focusRingNoGap,
+			...focusRingOutline,
 			...borderRadius('var(--epods--border-radius)'),
 		} : {};
 
-	useEffect(() => {
-		if (isListOpen) {
-			setHighlightedIndex(0);
+	const rightCaptionAlignment = isErrorRightAligned ? {
+		right: '0px'
+	} : {};
+
+	const filterData = (byBalue) => {
+		/**
+		 * The filtering is applied when: 
+		 * - more than one characters is typed
+		 * - copy/paste action is done - filtering is off when you paste smth in the input
+		 */
+		if (isFilteringOn || noOfTyping === 0) {
+			const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(byBalue.toUpperCase()));
+			setFilteredDossiers(newfilteredDossiers);
+			if (newfilteredDossiers.length <= 0) {
+				setIsListOpen(false);
+			}
+		} else {
+			setFilteredDossiers(initialDossiers);
 		}
-	}, [isListOpen]);
+	}
+
+	const openListAndHighlightTheItem = () => {
+		/**
+		 * Open the list
+		 * Highlight the match item if input has data or not
+		 */
+		if (!isListOpen) {
+			setIsListOpen(() => {
+				if (!inputValue) {
+					if (dossiers.length <= 0) {
+						return false;
+					}
+					setHighlightedIndex(-1);
+				} else {
+					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
+					setHighlightedIndex(hindex);
+				}
+				return true;
+			});
+		}
+	}
+
+	const onInputEnterKeyDownEvent = () => {
+		if (inputValue && onInputSelect) {
+			onInputSelect(inputValue);
+			inputRef.current?.blur();
+			setInputFocused(false);
+			setIsFilteringOn(false);
+			setTypedString('');
+			setNoOfTyping(0);
+		}
+	}
 
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
 		caption={isError ? errorMessage : ''}
 		error={isError}
+		size={size}
+		overlayCaptionMinWidth='100px'
+		overlayCaptionMaxWidth='400px'
 		overrides={{
 			ControlContainer: {
 				style: () => {
@@ -112,6 +228,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					};
 				},
 			},
+			Caption: {
+				style: () => ({
+					...rightCaptionAlignment
+				})
+			}
 		}}
 		{...{
 			'data-epo': `epo-dossier-number-${meta.version}`,
@@ -128,13 +249,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					...popoverStylesBySize(size),
 					maxHeight: maxListHeight || '400px',
 					overflowY: 'auto',
+					padding: '0px',
+					marginTop: 'var(--epods--space-inset-s)',
+					top: '10px',
 				})}
+				overrides={{
+					Body: {
+						style: {
+							boxShadow: 'var(--epods--box-shadow-third-bottom)',
+							...borderRadius('var(--epods--border-radius)'),
+						}
+					}
+				}}
 				showArrow={false}
 				placement={listPlacement}
 				mountNode={popoverMountNode || spanRef.current}
 				ignoreBoundary={ignoreBoundary}
 				isOpen={isListOpen}
-				popoverMargin={0}
+				popoverMargin={8}
 				size={size}
 				onClickOutside={() => {
 					setIsListOpen(false);
@@ -158,23 +290,72 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				content={() =>
 					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
-						if (target && target.matches('li')) {
-							setInputValue(target.innerText);
-							setPreviousValue(target.innerText);
-							setIsListOpen(false);
-							if (onInputSelect) {
-								onInputSelect(target.innerText);
+
+						if (target.getAttribute('data-header')) {
+							event.preventDefault();
+							return;
+						}
+
+						/**
+						 * Hightlight library uses a span inside a li element 
+						 */
+						if (target) {
+							if (target.matches('li')) {
+								setInputValue(target.innerText);
+								setPreviousValue(target.innerText);
+								setIsListOpen(false);
 								setIsContextMenuButtonDisabled(false);
+								if (onItemSelect) {
+									onItemSelect(target.innerText);
+									inputRef.current?.blur();
+									setInputFocused(false);
+									setIsFilteringOn(false);
+									setTypedString('');
+									setNoOfTyping(0);
+								}
+							}
+
+							if (target.matches('span')) {
+								/**
+								 * We have to get the value because of highlight library
+								 * 
+								 * e.g.
+								 * <span>
+								 * 		<mark class="epo-gsb-gk epo-gsb-gy">EP</mark>
+								 * 		<span class="epo-gsb-gz">20177698</span>
+								 * </span>
+								 * 
+								 */
+								const parentLI = target.closest("li[data-index]");
+
+								if (parentLI) {
+									const selectedItem = parentLI?.getAttribute('data-item') as string;
+
+									setInputValue(selectedItem);
+									setPreviousValue(selectedItem);
+									setIsListOpen(false);
+									setIsContextMenuButtonDisabled(false);
+									if (onItemSelect) {
+										onItemSelect(selectedItem);
+										inputRef.current?.blur();
+										setInputFocused(false);
+										setIsFilteringOn(false);
+										setTypedString('');
+										setNoOfTyping(0);
+									}
+								}
 							}
 						}
 					}}
 					>
 						{headerList && <li
 							key='recent-dossier-key'
+							data-header="header-list"
 							tabIndex={-1}
-							className={`px-s py-xs text-muted ` +
+							className={`px-s py-xxs text-muted ` +
 								css({
 									...cssStyleBySize(size),
+									cursor: 'default',
 								})}>
 							{headerList}
 						</li>}
@@ -183,13 +364,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return (<li
 								key={dossier}
 								data-index={index}
+								data-item={dossier}
 								tabIndex={-1}
-								className={'px-s py-xs ' +
+								className={'px-s py-xxs ' +
 									css({
-										borderColor: highlightedIndex === index ? 'var(--epods--color-border-active)' : 'transparent',
+										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
 										...itemDossierNumberStyling,
-									})}>{dossier}</li>)
+										cursor: 'pointer',
+										outline: '1px solid transparent',
+										outlineOffset: '-1px',
+									})}>
+								{/* The highlight should be done only when input has value */}
+								{typedString ? <Highlighter
+									highlightClassName={css({ fontFamily: `var(--epods--font-base)`, background: 'transparent' })}
+									unhighlightClassName={css({ fontFamily: `var(--epods--font-base-bold)` })}
+									searchWords={[typedString]}
+									autoEscape
+									textToHighlight={dossier} />
+									: dossier}
+							</li>)
 						})}
 					</ul>
 				}
@@ -198,22 +392,39 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-						if (event.code === "Enter") {
+						if (['Enter', 'NumpadEnter'].includes(event.code)) {
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
 								setFilteredDossiers(initialDossiers);
 								setIsContextMenuButtonDisabled(false);
 								setIsListOpen(false);
-								if (onInputSelect) {
-									onInputSelect(inputValue)
+								onInputEnterKeyDownEvent();
+							} else {
+								/**
+								 * There is no match in the list
+								 */
+								if (inputValue) {
+									setInputValue(inputValue);
+									setPreviousValue(inputValue);
+									onInputEnterKeyDownEvent();
 								}
 							}
 							return;
 						}
 
-						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
 							setIsError(false);
+							openListAndHighlightTheItem();
+						}
+
+						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+							if (event.code === "ArrowUp") {
+								event.preventDefault();
+							}
+
+							setIsError(false);
+							setHighlightedIndex(0);
 
 							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
 							if (newIndex < 0) {
@@ -240,60 +451,61 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							}
 						}
 					}}
-					onFocus={() => {
-						inputRef.current?.focus();
-						setInputFocused(true);
-					}}
 					tabIndex={-1}
 					className={'d-inline-flex ' + css({
-						...containerWidthBySize(size),
-						...containerFocusStyle
+						...containerStyleBySize(size),
+						...containerFocusStyle,
 					})}>
 					<Input
 						size={size}
 						error={isError}
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
-						aria-label="Search for dossier"
+						aria-label={arialLabel}
 						disableFocusRing
 						overrides={
 							{
 								Root: {
 									style: () => {
 										return {
-											borderTopRightRadius: '0px',
-											borderBottomRightRadius: '0px',
-											borderRightWidth: '0px',
+											border: 'none'
 										}
 									}
 								}
 							}}
 						inputRef={inputRef}
-						onFocus={() => {
-							/**
-							 * Input value is set filter has to be done
-							 */
-							if (inputValue.length > 0) {
-								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
-								setFilteredDossiers(newfilteredDossiers);
+						onFocus={(event) => {
+							if (!isError) {
+								/**
+								 * Select all the text in input
+								 */
+								const target =  event.target;
+								target.select();
+
+								setInputFocused(true);
+								openListAndHighlightTheItem();
+
+								/**
+								 * Input value is set filter has to be done
+								 */
+								if (isFilteringOn && inputValue && inputValue.length > 0) {
+									filterData(inputValue);
+								}
 							}
 						}}
 						onClick={() => {
-							if (!isListOpen) {
-								setIsListOpen(true);
+							if (isError) {
+								setIsError(false);
+								openListAndHighlightTheItem();
 							}
 							/**
 							 * Input value is set filter has to be done
 							 */
-							if (inputValue.length > 0) {
-								const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
-								setFilteredDossiers(newfilteredDossiers);
+							if (isFilteringOn && inputValue && inputValue.length > 0) {
+								filterData(inputValue)
 							}
 						}}
 						onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
-							if (event.key === 'ArrowDown') {
-								setIsListOpen(true);
-							}
 							if (event.key === 'Tab') {
 								setIsListOpen(false);
 								setInputFocused(false);
@@ -305,14 +517,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 							setIsError(false);
 							setIsContextMenuButtonDisabled(true);
+							setIsFilteringOn(() => {
+								filterData(value);
+								return true;
+							});
 
-							if (!isListOpen) {
-								setIsListOpen(true);
-							}
-
-							const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(value.toUpperCase()));
+							openListAndHighlightTheItem();
+							filterData(value);
+							setNoOfTyping(noOfTyping + 1);
 							setInputValue(value.toUpperCase());
-							setFilteredDossiers(newfilteredDossiers);
+							setTypedString(value.toUpperCase());
 						}}
 					/>
 					<Tooltip content={actionButtonTooltip}>
@@ -321,10 +535,28 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							aria-label={inputPlaceholder}
 							className={"force-square-height-based " + buttonClassName}
 							{...rest}
-							overrides={buttonOverrides}
+							overrides={{
+								...buttonOverrides,
+								BaseButton: {
+									style: () => {
+										return {
+											borderRight: 'none',
+											borderTop: 'none',
+											borderBottom: 'none',
+										}
+									}
+								}
+							}}
 							onClick={() => {
-								if (onButtonClick) {
+								if (inputValue && onButtonClick) {
 									onButtonClick(inputValue);
+									setIsListOpen(false);
+									setInputFocused(false);
+									inputRef.current?.blur();
+									setInputFocused(false);
+									setIsFilteringOn(false);
+									setTypedString('');
+									setNoOfTyping(0);
 								}
 							}}
 							size={size}
@@ -339,7 +571,5 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<span ref={spanRef}></span>
 			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
-		{/* {errorMessage && <Feedback multiline text={errorMessage} kind="negative" className={`w-100 mt-xxs p-0 ${css({ zIndex: 1111 })}`} />} */}
 	</FormControl>
 });
-
