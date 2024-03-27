@@ -168,17 +168,7 @@ export const View = memo((props: HistoryProps) => {
                                 {historyTitle}
                             </H4>
                             {isLoading && !expandedMainPanel && (
-                                <>
-                                    <Spinner className="ml-m my-auto total-count-spinner" />
-                                    <div className={`skeleton-header ${css({
-                                        marginLeft: '70px',
-                                        marginTop: 'auto',
-                                        marginBottom: 'auto',
-                                        width: '100%'
-                                    })}`}>
-                                        <Skeleton animation height="18px" />
-                                    </div>
-                                </>
+                                <Spinner className="ml-m my-auto total-count-spinner" />
                             )}
                             {!isLoading && <Badge
                                 id="history-header-badge"
@@ -188,12 +178,6 @@ export const View = memo((props: HistoryProps) => {
                             >
                                 {totalCount}
                             </Badge>}
-                            {expandedMainPanel && isLoading && <div className={`mx-s ${css({
-                                marginTop: 'auto',
-                                marginBottom: 'auto',
-                            })}`}>
-                                <Skeleton animation height="22px" width="24px" />
-                            </div>}
                             {!isLoading && !expandedMainPanel && (
                                 <>
                                     <TopRight className={`${css({ marginLeft: 'auto', minHeight: '30px' })}`}>
@@ -401,10 +385,9 @@ export const View = memo((props: HistoryProps) => {
                     ))}
                     {isLoading && <div className={`${css({
                         position: 'relative',
-                        height: '100%',
+                        height: '342px',
                         width: '100%'
                     })}`}>
-                        <Skeleton animation height="342px" width="100%" />
                         <div className={
                             css({
                                 position: 'absolute',

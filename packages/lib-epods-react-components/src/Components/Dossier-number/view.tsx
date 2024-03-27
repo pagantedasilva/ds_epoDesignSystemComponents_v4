@@ -249,18 +249,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					...popoverStylesBySize(size),
 					maxHeight: maxListHeight || '400px',
 					overflowY: 'auto',
-					...borderRadius('4px'),
 					padding: '0px',
 					marginTop: 'var(--epods--space-inset-s)',
-					boxShadow: 'var(--epods--box-shadow-third-bottom)',
 					top: '10px',
 				})}
+				overrides={{
+					Body: {
+						style: {
+							boxShadow: 'var(--epods--box-shadow-third-bottom)',
+							...borderRadius('var(--epods--border-radius)'),
+						}
+					}
+				}}
 				showArrow={false}
 				placement={listPlacement}
 				mountNode={popoverMountNode || spanRef.current}
 				ignoreBoundary={ignoreBoundary}
 				isOpen={isListOpen}
-				popoverMargin={4}
+				popoverMargin={8}
 				size={size}
 				onClickOutside={() => {
 					setIsListOpen(false);
@@ -346,7 +352,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							key='recent-dossier-key'
 							data-header="header-list"
 							tabIndex={-1}
-							className={`px-s py-s text-muted ` +
+							className={`px-s py-xxs text-muted ` +
 								css({
 									...cssStyleBySize(size),
 									cursor: 'default',
@@ -360,15 +366,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								data-index={index}
 								data-item={dossier}
 								tabIndex={-1}
-								className={'px-s py-s ' +
+								className={'px-s py-xxs ' +
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
 										...itemDossierNumberStyling,
-										borderColor: 'transparent',
-										borderWidth: '1px',
-										borderStyle: 'solid',
 										cursor: 'pointer',
+										outline: '1px solid transparent',
+										outlineOffset: '-1px',
 									})}>
 								{/* The highlight should be done only when input has value */}
 								{typedString ? <Highlighter

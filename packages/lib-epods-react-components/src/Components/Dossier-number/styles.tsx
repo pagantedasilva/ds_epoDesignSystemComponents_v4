@@ -54,17 +54,17 @@ export const cssStyleBySize = (size) => {
 	const typographyStyles = {
 		'mini': {
 			fontSize: 'var(--epods--font-size-c6)',
-			lineHeight: 'var(--epods--font-size-h6)',
+			lineHeight: 'var(--epods--line-height-base-h6)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'compact': {
 			fontSize: 'var(--epods--font-size-c5)',
-			lineHeight: 'var(--epods--font-size-h5)',
+			lineHeight: 'var(--epods--line-height-base-h5)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'default': {
 			fontSize: 'var(--epods--font-size-p)',
-			lineHeight: 'var(--epods--font-size-h4)',
+			lineHeight: 'var(--epods--line-height-base-h4)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 	}
@@ -76,9 +76,8 @@ export const itemDossierNumberStyling = {
 	fontWeight: '100',
 	...borderRadius('var(--epods--border-radius)'),
 	':hover': {
-		borderWidth: '1px',
-		borderStyle: 'solid',
-		borderColor: 'var(--epods--color-border-active)'
+		outline: '1px solid var(--epods--color-border-active)',
+		outlineOffset: '-1px',
 	},
 	...marginSize('0', '0px', '5px', '0px'),
 	...paddingSize(
