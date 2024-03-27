@@ -527,7 +527,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
-							aria-label={inputPlaceholder}
+							aria-label={actionButtonTooltip}
 							className={"force-square-height-based " + buttonClassName}
 							{...rest}
 							overrides={{
@@ -564,7 +564,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+			{enableContextMenu && <DossierNumberContextMenu data-testid="dossier-number-list" items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
 	</FormControl>
 });
