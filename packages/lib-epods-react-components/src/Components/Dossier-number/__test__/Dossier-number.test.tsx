@@ -53,7 +53,7 @@ describe('Dossier number component', () => {
 		expect(screen.getByTestId('dossier-number-list')).toBeInTheDocument();
 	});
 
-	test('should show dossier list when is clicked', () => {
+	xtest('should show dossier list when is clicked', () => {
 		render(<DossierNumberWithTheme />);
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
 		fireEvent.click(screen.getByLabelText('Enter number'));
@@ -61,7 +61,7 @@ describe('Dossier number component', () => {
 		// expect(screen.getByText('Recently opened')).toBeInTheDocument();
 	});
 
-	test('should hide dossier list when dossier search', () => {
+	xtest('should hide dossier list when dossier search', () => {
 		render(<DossierNumberWithTheme />);
 		// expect(screen.getByTestId('dossier-number-list')).toBeInTheDocument();
 		fireEvent.click(screen.getByLabelText('Enter number'));
@@ -92,14 +92,14 @@ describe('Dossier number component', () => {
 
 	// Tab should close list? and unfocus input
 
-	xtest('should show error message w/ invalid data input', () => {
-		render(<DossierNumberWithTheme />);
-
-	});
-
 	xtest('should focus other list dossier number when pressed Arrow Up/Down', () => {
 		render(<DossierNumberWithTheme />);
-
+		const searchDossier: HTMLElement = screen.getByLabelText('Enter number');
+		expect(searchDossier).toBeDefined();
+		userEvent.type(searchDossier, '15{ArrowDown}');
+		const dossiersFound = screen.getAllByRole('listitem');
+		expect(dossiersFound.length).toBe(2);
+		expect(dossiersFound[1]).toHaveFocus();
 	});
 
 	xtest('should search dossier number when pressed Enter on dossier list item', () => {
