@@ -64,7 +64,7 @@ export const Example = () => {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name" size="compact" />
+			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name"/>
 		</div>
 	);
 };

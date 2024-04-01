@@ -258,9 +258,7 @@ export interface IRestOwnProps {
 }
 
 export type ActiveKeyDrawerType = {
-	// setActiveKeyDrawer: (arg: any) => void;
 	setActiveKey?: (arg: string) => void;
-	// setIsHeaderSideCanvasOpen: (arg: any) => void;
 };
 
 export enum ActiveSideCanvas {

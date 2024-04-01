@@ -45,7 +45,6 @@ function KeyboardPanelController(props: {
 			enableShortcutsActions={props.enableShortcutsActions}
 			showBackdrop={false}
 			viewMode={props.viewMode}
-			// zIndex={10}
 			// /**
 			//  * disableKSInternalDrawer is true then KS drawer will be managed outside of the library
 			// */
