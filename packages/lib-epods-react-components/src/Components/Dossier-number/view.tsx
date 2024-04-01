@@ -288,7 +288,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
+					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} data-testid="dossier-number-list" onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 
 						if (target.getAttribute('data-header')) {
@@ -462,6 +462,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
 						aria-label={arialLabel}
+						data-testid='epo-dossier-input'
 						disableFocusRing
 						overrides={
 							{
@@ -532,7 +533,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
-							aria-label={inputPlaceholder}
+							aria-label={actionButtonTooltip}
 							className={"force-square-height-based " + buttonClassName}
 							{...rest}
 							overrides={{
