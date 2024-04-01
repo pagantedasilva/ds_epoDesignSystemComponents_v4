@@ -257,6 +257,20 @@ export interface IRestOwnProps {
 	loggedInUser?: UserData;
 }
 
+export type ActiveKeyDrawerType = {
+	// setActiveKeyDrawer: (arg: any) => void;
+	setActiveKey?: (arg: string) => void;
+	// setIsHeaderSideCanvasOpen: (arg: any) => void;
+};
+
+export enum ActiveSideCanvas {
+	SETTINGS= 'settings',
+	HELP = 'help',
+	APP_SWITCHER = 'app switcher',
+	KS = 'keyboard shortcuts',
+	NONE = 'none'
+};
+
 export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType & IRestOwnProps;
 
 /**

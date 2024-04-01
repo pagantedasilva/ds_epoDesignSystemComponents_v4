@@ -4,9 +4,6 @@ import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
 import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
-import { Drawer } from '../Drawer';
-import ShortcutsListDrawer from '../../Lib/KeyboardShortcuts/ui/ShortcutsListDrawer';
-import { AppSwitcher } from '../AppSwitcher';
 import LeftContainer from './components/LeftContainer';
 import RightContainer from './components/RightContainer';
 
@@ -22,42 +19,6 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 
 		<header data-epo={`epo-header-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
-	);
-};
-
-const DrawerContainer = (props: {
-	activeKeyDrawer: any;
-	activeKey: string;
-	onKeyboardShortcutClick: any;
-	onCloseClick: any;
-	children: React.ReactNode;
-	headerSize?: 'compact' | 'default';
-}) => {
-	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
-
-	return (
-		<Drawer
-			autoFocus={true} // todo-a11y: improve autofocus > first relevant UI-control instead of close icon ?
-			className="drawer"
-			showBackdrop={false}
-			anchor="right"
-			// size="compact"
-			isOpen={activeKeyDrawer[activeKey]}
-			// todo-a11y: to close ESC needs to be pressed twice, should only be pressed once
-			onClose={() => {
-				onCloseClick();
-			}}
-			offset={props.headerSize == 'default' ? '55px' : '40px'}
-			noLateralMargins
-			zIndex={1}
-			animate={false}
-			// todo-a11y: dynamic aria-labeling for <aside> depending on children content > help / shortcut manager
-			// todo-a11y: sections for children content?  > https://www.w3.org/WAI/ARIA/apg/example-index/landmarks/region.html
-		>
-			<div className="d-flex flex-column h-100" style={{ width: '430px' }}>
-				<div className="flex-grow-1 scrollable-y">{children}</div>
-			</div>
-		</Drawer>
 	);
 };
 
@@ -112,22 +73,10 @@ export const View = (props: IDummyProps) => {
 		keyboardShortcuts: false,
 		settings: false,
 		help: false,
-		userProfile: false,
 		globalNavigation: false,
 	};
 
-	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
-	const [activeKey, setActiveKey] = useState('create');
 	const [containerWidth, setContainerWidth] = useState(3000);
-
-	const handleKeyboardShortcutsClick = () => {
-		setActiveKey('keyboardShortcuts');
-		setActiveKeyDrawer({ ...activeKeyDrawer, keyboardShortcuts: true });
-	};
-
-	const handleDrawerClose = () => {
-		setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
-	};
 
 	return (
 		<Container
@@ -179,67 +128,9 @@ export const View = (props: IDummyProps) => {
 					onClickGlobalNavigation={onClickGlobalNavigation}
 					username={username}
 					onClickAvatar={onClickAvatar}
-					setActiveKeyDrawer={setActiveKeyDrawer}
-					setActiveKey={setActiveKey}
+					isAppSwitcherDraggable={isAppSwitcherDraggable}
 				/>
 			</HeaderContainer>
-			{activeKey === 'keyboardShortcuts' && (
-				<ShortcutsListDrawer
-					offset="65px"
-					isOpen={activeKey === 'keyboardShortcuts'}
-					showBackdrop={false}
-					onCloseShorcuts={() => {
-						setActiveKey('create');
-					}}
-				/>
-			)}
-			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') && (
-				<DrawerContainer
-					headerSize={props.size}
-					activeKeyDrawer={activeKeyDrawer}
-					activeKey={activeKey}
-					onKeyboardShortcutClick={handleKeyboardShortcutsClick}
-					onCloseClick={handleDrawerClose}
-				>
-					{activeKey === 'settings' && (
-						<h2 id="aside-label" className="h1">
-							Settings
-						</h2>
-					)}
-					{activeKey === 'help' && (
-						<h2 id="aside-label" className="h1 pl-m">
-							Help
-						</h2>
-					)}
-					{activeKey === 'globalNavigation' && (
-						<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
-					)}
-				</DrawerContainer>
-			)}
 		</Container>
-	);
-};
-
-export const SubHeaderContainer = (props: any) => {
-	const [css]: any = useStyletron();
-	const { size = 'default' } = props;
-	const _size: any = {
-		mini: '35px',
-		compact: '45px',
-		default: '55px',
-		large: '65px',
-	};
-	return (
-		<div
-			className={`${css({
-				backgroundColor: 'var(--epods--color-bg-heading)',
-				borderBottom: '1px solid var(--epods--color-border-light)',
-				height: _size[size],
-				display: 'flex',
-				alignItems: 'center',
-			})} ${props.className} `}
-		>
-			{props.children}
-		</div>
 	);
 };
