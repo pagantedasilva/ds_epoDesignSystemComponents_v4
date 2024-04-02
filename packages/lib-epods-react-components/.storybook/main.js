@@ -112,7 +112,7 @@ module.exports = {
 		'../src/Components/Implode/**/*.stories.@(tsx|mdx)',
 		'../src/Components/ItemList/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Settings-panel/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Dossier-number/**/*.stories.@(tsx|mdx)',
+		'../src/Components/File-input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DrupalWrapper/**/*.stories.@(tsx|mdx)',
 		'../src/Components/AppSwitcher/**/*.stories.@(tsx|mdx)',
 		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',

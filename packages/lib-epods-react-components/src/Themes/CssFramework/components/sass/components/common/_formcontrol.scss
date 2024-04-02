@@ -1,7 +1,7 @@
 /* Form control */
 [data-epo='epo-form-control'],
-[data-epo='epo-dossier-number-#{$version}'],
-:root ::part(epo-dossier-number-#{$version}) {
+[data-epo='epo-file-input-#{$version}'],
+:root ::part(epo-file-input-#{$version}) {
 	--epods--fcontrol-large-label-font-size: var(--epods--font-size-h4);
 	--epods--fcontrol-default-label-font-size: var(--epods--font-size-h5);
 	--epods--fcontrol-compact-label-font-size: var(--epods--font-size-h5);

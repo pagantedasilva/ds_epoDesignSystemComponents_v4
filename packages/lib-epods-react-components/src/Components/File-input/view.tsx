@@ -18,8 +18,8 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
-import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemFileInputStyling, popoverStylesBySize } from './styles';
+import FileInputContextMenu from './Components/FileInputContextMenu';
 
 /**
  * Behaviour:
@@ -235,11 +235,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 		}}
 		{...{
-			'data-epo': `epo-dossier-number-${meta.version}`,
-			part: `epo-dossier-number-${meta.version}`,
+			'data-epo': `epo-file-input-${meta.version}`,
+			part: `epo-file-input-${meta.version}`,
 		}}>
 		<div
-			data-testid="epo-dossier-number"
+			data-testid="epo-file-input"
 			className='d-inline-flex'
 		>
 			<Popover
@@ -370,7 +370,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
-										...itemDossierNumberStyling,
+										...itemFileInputStyling,
 										cursor: 'pointer',
 										outline: '1px solid transparent',
 										outlineOffset: '-1px',
@@ -533,7 +533,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<Button
 							tabIndex={-1}
 							aria-label={inputPlaceholder}
-							className={"force-square-height-based " + buttonClassName}
+							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
 								...buttonOverrides,
@@ -569,7 +569,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+			{enableContextMenu && <FileInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
 	</FormControl>
 });
