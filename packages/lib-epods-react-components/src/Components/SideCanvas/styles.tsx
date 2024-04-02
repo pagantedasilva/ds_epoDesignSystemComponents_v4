@@ -34,7 +34,7 @@ export const useSideCanvasStyles = ({
     height: fullHeight ? '100vh' : height || 'auto',
     background: 'var(--epods--color-grey-0)',
     zIndex: 'var(--epods--zindex-off-canvas)',
-    boxShadow: shadow ? '-8px 0px 16px rgba(69, 90, 100, 0.15)' : 'none',
+    boxShadow: shadow ? 'var(--epods--box-shadow-forth-left)' : 'none',
     display: isOpen ? 'block' : 'none',
   });
 
