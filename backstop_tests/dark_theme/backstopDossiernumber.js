@@ -2,7 +2,7 @@
 const baseUrl = require('../allTestsFilename.js').baseUrl;
 
 module.exports = {
-	id: 'DossierNumber light visual tests_',
+	id: 'DossierNumber dark visual tests_',
 	viewports: [
 		{
 			label: 'XS',
@@ -41,7 +41,7 @@ module.exports = {
 		},
 	],
 	onBeforeScript: 'puppet/onBefore.js',
-	onReadyScript: 'puppet/onReadyWithLightFrameSetup.js',
+	onReadyScript: 'puppet/onReadyWithDarkFrameSetup.js',
 
 	scenarios: [
 		{
@@ -55,7 +55,8 @@ module.exports = {
 		},
 		{
 			label: 'with leftTop list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:leftTop&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl + 'iframe.html?args=listPlacement:leftTop&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -73,7 +74,9 @@ module.exports = {
 		},
 		{
 			label: 'with leftBottom list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:leftBottom&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=listPlacement:leftBottom&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -91,7 +94,9 @@ module.exports = {
 		},
 		{
 			label: 'with bottomRight list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:bottomRight&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=listPlacement:bottomRight&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -100,7 +105,9 @@ module.exports = {
 		},
 		{
 			label: 'with rightBottom list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:rightBottom&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=listPlacement:rightBottom&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -118,7 +125,9 @@ module.exports = {
 		},
 		{
 			label: 'with rightTop list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:rightTop&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=listPlacement:rightTop&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -127,7 +136,9 @@ module.exports = {
 		},
 		{
 			label: 'with topRight list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:topRight&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=listPlacement:topRight&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -145,7 +156,8 @@ module.exports = {
 		},
 		{
 			label: 'with topLeft list placement',
-			url: baseUrl + 'iframe.html?args=listPlacement:topLeft&id=epo-dossiernumber--playground-lite&viewMode=story',
+			url:
+				baseUrl + 'iframe.html?args=listPlacement:topLeft&id=epo-dossiernumber--playground-lite&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -205,7 +217,9 @@ module.exports = {
 		},*/
 		{
 			label: 'with context menu',
-			url: baseUrl + 'iframe.html?args=&id=epo-dossiernumber-variants--dossier-number-with-context-menu&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=&id=epo-dossiernumber-variants--dossier-number-with-context-menu&viewMode=story',
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
@@ -214,7 +228,9 @@ module.exports = {
 		},
 		{
 			label: 'with click on context menu',
-			url: baseUrl + 'iframe.html?args=&id=epo-dossiernumber-variants--dossier-number-with-context-menu&viewMode=story',
+			url:
+				baseUrl +
+				'iframe.html?args=&id=epo-dossiernumber-variants--dossier-number-with-context-menu&viewMode=story',
 			clickSelectors: ['svg[data-testid="MoreVertIcon"]'],
 			selectors: ['viewport'],
 			postInteractionWait: 1000,
@@ -233,11 +249,11 @@ module.exports = {
 		},
 	],
 	paths: {
-		bitmaps_reference: 'backstop_data/light_theme/dossiernumber_test/bitmaps_reference',
-		bitmaps_test: 'backstop_data/light_theme/dossiernumber_test/bitmaps_test',
+		bitmaps_reference: 'backstop_data/dark_theme/dossiernumber_test/bitmaps_reference',
+		bitmaps_test: 'backstop_data/dark_theme/dossiernumber_test/bitmaps_test',
 		engine_scripts: 'backstop_data/engine_scripts',
-		html_report: 'backstop_data/light_theme/dossiernumber_test/html_report',
-		ci_report: 'backstop_data/light_theme/dossiernumber_test/ci_report',
+		html_report: 'backstop_data/dark_theme/dossiernumber_test/html_report',
+		ci_report: 'backstop_data/dark_theme/dossiernumber_test/ci_report',
 	},
 	report: ['browser'],
 	engine: 'puppeteer',
