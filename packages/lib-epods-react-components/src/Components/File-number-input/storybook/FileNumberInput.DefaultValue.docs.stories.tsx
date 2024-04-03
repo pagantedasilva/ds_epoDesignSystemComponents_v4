@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { FileInput, FileInputProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -9,8 +9,8 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Button } from '../../Button';
 
 export default {
-	title: 'EPO/FileInput/Variants',
-	component: FileInput,
+	title: 'EPO/FileNumberInput/Variants',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -24,13 +24,13 @@ export default {
 	},
 };
 
-export const FileInputWithDefaultValue = ({ ...args }: FileInputProps) => {
+export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [defaultValue, setDefaultValue] = React.useState('');
 	const ref=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex flex-column">
-		<FileInput {...args}
+		<FileNumberInput {...args}
 			ref={ref}
 			autofocus
 			dossiers={dossiers}

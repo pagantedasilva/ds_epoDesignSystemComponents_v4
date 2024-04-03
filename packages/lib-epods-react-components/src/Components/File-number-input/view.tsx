@@ -18,8 +18,8 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStyleBySize, cssStyleBySize, iconSize, itemFileInputStyling, popoverStylesBySize } from './styles';
-import FileInputContextMenu from './Components/FileInputContextMenu';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -235,11 +235,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 		}}
 		{...{
-			'data-epo': `epo-file-input-${meta.version}`,
-			part: `epo-file-input-${meta.version}`,
+			'data-epo': `epo-file-number-input-${meta.version}`,
+			part: `epo-file-number-input-${meta.version}`,
 		}}>
 		<div
-			data-testid="epo-file-input"
+			data-testid="epo-file-number-input"
 			className='d-inline-flex'
 		>
 			<Popover
@@ -370,7 +370,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
-										...itemFileInputStyling,
+										...itemFileNumberInputStyling,
 										cursor: 'pointer',
 										outline: '1px solid transparent',
 										outlineOffset: '-1px',
@@ -569,7 +569,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <FileInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+			{enableContextMenu && <FileNumberInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
 	</FormControl>
 });
