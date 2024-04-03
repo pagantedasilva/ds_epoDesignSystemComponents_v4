@@ -11,10 +11,10 @@ import { MoreVert } from '../../../Icons/MoreVert';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
-import { cssStyleBySize, itemFileInputStyling } from '../styles';
+import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
 
-const FileInputContextMenu = (props) => {
+const FileNumberInputContextMenu = (props) => {
 	const ref = React.useRef<any>(null);
 	const [css]: any = useStyletron();
 	const { items, size, disabled } = props;
@@ -70,7 +70,7 @@ const FileInputContextMenu = (props) => {
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 								...borderRadius('var(--epods--border-radius)'),
 								...cssStyleBySize(size),
-								...itemFileInputStyling,
+								...itemFileNumberInputStyling,
 								':hover': {
 									backgroundColor: 'var(--epods--color-bg-visited)'
 								},
@@ -154,4 +154,4 @@ const FileInputContextMenu = (props) => {
 	);
 };
 
-export default FileInputContextMenu;
+export default FileNumberInputContextMenu;

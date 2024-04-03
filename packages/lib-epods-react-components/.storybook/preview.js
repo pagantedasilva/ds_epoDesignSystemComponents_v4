@@ -1,4 +1,4 @@
-import { themes } from '@storybook/theming';
+wimport { themes } from '@storybook/theming';
 import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
