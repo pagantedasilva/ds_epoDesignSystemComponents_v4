@@ -1,15 +1,14 @@
 import React from 'react';
 
-import { FileInput, FileInputProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
-import { Button } from '../../Button/index';
 
 export default {
-	title: 'EPO/FileInput',
-	component: FileInput,
+	title: 'EPO/FileNumberInput',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -23,13 +22,13 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: FileInputProps) => {
+export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [result, setResult] = React.useState('');
 	const [dValue, setdValue] = React.useState('');
 
 	return <div className="p-m d-flex align-items-center">
-		<FileInput {...args}
+		<FileNumberInput {...args}
 			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter number'

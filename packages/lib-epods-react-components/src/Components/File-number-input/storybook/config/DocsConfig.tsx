@@ -8,7 +8,7 @@ import React from 'react';
 // TODO: to have one only place for all assets
 
 export const infoDescription = {
-    name: "File-input",
+    name: "File-number-input",
     version: "v3.0.25",
     category: "Basics",
     type: "Internal component",

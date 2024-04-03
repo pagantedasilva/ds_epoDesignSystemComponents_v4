@@ -1,14 +1,14 @@
 import React from 'react';
 
-import { FileInput, FileInputProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
 export default {
-	title: 'EPO/FileInput/Variants',
-	component: FileInput,
+	title: 'EPO/FileNumberInput/Variants',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -22,7 +22,7 @@ export default {
 	},
 };
 
-export const FileInputErrorStateBasedOnBackend = ({ ...args }: FileInputProps) => {
+export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberInputProps) => {
 	const [errorMessage, setErrorMessage] = React.useState('');
 
 	async function fetchDossiers() {
@@ -38,7 +38,7 @@ export const FileInputErrorStateBasedOnBackend = ({ ...args }: FileInputProps) =
 	}
 
 	return <div className="p-m d-flex justify-content-center">
-		<FileInput {...args}
+		<FileNumberInput {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
 			onItemSelect={async (item) => {
 				console.log('item selected', item);
