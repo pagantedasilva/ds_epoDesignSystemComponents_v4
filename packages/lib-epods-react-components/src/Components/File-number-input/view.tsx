@@ -18,8 +18,8 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
-import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -235,11 +235,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 		}}
 		{...{
-			'data-epo': `epo-dossier-number-${meta.version}`,
-			part: `epo-dossier-number-${meta.version}`,
+			'data-epo': `epo-file-number-input-${meta.version}`,
+			part: `epo-file-number-input-${meta.version}`,
 		}}>
 		<div
-			data-testid="epo-dossier-number"
+			data-testid="epo-file-number-input"
 			className='d-inline-flex'
 		>
 			<Popover
@@ -288,7 +288,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} data-testid="dossier-number-list" onClick={(event) => {
+					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 
 						if (target.getAttribute('data-header')) {
@@ -370,7 +370,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
-										...itemDossierNumberStyling,
+										...itemFileNumberInputStyling,
 										cursor: 'pointer',
 										outline: '1px solid transparent',
 										outlineOffset: '-1px',
@@ -462,7 +462,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
 						aria-label={arialLabel}
-						data-testid='epo-dossier-input'
 						disableFocusRing
 						overrides={
 							{
@@ -533,8 +532,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
-							aria-label={actionButtonTooltip}
-							className={"force-square-height-based " + buttonClassName}
+							aria-label={inputPlaceholder}
+							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
 								...buttonOverrides,
@@ -570,7 +569,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+			{enableContextMenu && <FileNumberInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
 	</FormControl>
 });
