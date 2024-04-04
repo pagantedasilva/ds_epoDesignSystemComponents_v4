@@ -184,7 +184,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
-
 export const SidebarContext = React.createContext({
 	isCollapsed: false,
 });
@@ -209,6 +208,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	hideCollapseButton = false,
 	asOverlay = false,
 	expandAsOverlay = false,
+	onlyExpandOnClick = false,
 	onChange,
 	size = 'default',
 	...rest
@@ -250,7 +250,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	};
 
 	const onMouseEnter = (event: any) => {
-		if (!isContentPushed) {
+		if (!isContentPushed && !onlyExpandOnClick) {
 			setIsCollapsed(false);
 			setIsHoverActive(true);
 			onChange && onChange({ isCollapsed: false, ...event });

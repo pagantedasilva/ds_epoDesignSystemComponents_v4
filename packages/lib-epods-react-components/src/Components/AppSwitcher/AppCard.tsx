@@ -12,6 +12,8 @@ import EPOServicePortalLogo from './logos/EPOServicePortal.svg';
 import Smartway2Logo from './logos/Smartway2.svg';
 import SuccesFactorsLogo from './logos/SuccesFactors.svg';
 import EPyQUE from './logos/EPyQUE.svg';
+import Temporary from './logos/Temporary.svg';
+import Intranet from './logos/Intranet.svg';
 
 const iconMap = {
 	CKTLogo: CKTLogo,
@@ -19,6 +21,8 @@ const iconMap = {
 	Smartway2Logo: Smartway2Logo,
 	SuccesFactorsLogo: SuccesFactorsLogo,
 	EPyQUELogo: EPyQUE,
+	TemporaryLogo: Temporary,
+	IntranetLogo: Intranet,
 };
 
 export const AppCard = (props: { project: ProjectData }) => {

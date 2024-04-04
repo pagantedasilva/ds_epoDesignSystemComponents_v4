@@ -22,7 +22,12 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed, ...args }: SideBarProps) => {
+export const PlaygroundLite = ({
+	widthExpanded = '300px',
+	defaultIsCollapsed,
+	onlyExpandOnClick,
+	...args
+}: SideBarProps) => {
 	const [css] = useStyletron();
 
 	return (
@@ -47,6 +52,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed, ..
 					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
+					onlyExpandOnClick={onlyExpandOnClick}
 					middleGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-bottom border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)" hasTooltip>
