@@ -32,12 +32,14 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 			})
 		}
 		catch (error) {
-			console.log('Error while fetching', error)
+			console.log('Error while fetching', error);
 			setErrorMessage(error);
 		}
 	}
 
-	return <div className="p-m d-flex justify-content-center">
+	return <div className="p-m d-flex justify-content-center flex-column">
+		<p><strong>Use case:</strong> user selects a value from the list and then there is an error message coming back from the server</p>
+		<p><strong>Expected:</strong> Error message is diplayed after the value is selected</p>
 		<FileNumberInput {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
 			onItemSelect={async (item) => {

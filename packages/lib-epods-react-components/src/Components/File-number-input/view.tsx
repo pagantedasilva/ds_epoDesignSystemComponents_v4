@@ -20,6 +20,7 @@ import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
 import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
+import { StyledCountrySelectDropdownFlagColumn } from 'baseui/phone-input';
 
 /**
  * Behaviour:
@@ -125,6 +126,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	if (initialDossiers !== previousDossiers) {
+		console.log('isInputFocused', isInputFocused, 'isListOpen', isListOpen, 'previousDossiers', previousDossiers);
+
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			setIsListOpen(true);
+		}
+
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
 	}

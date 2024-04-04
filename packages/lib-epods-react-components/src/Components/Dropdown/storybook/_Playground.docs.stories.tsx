@@ -27,12 +27,12 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [
-		{ label: 'AntiqueWhite', id: '#FAEBD7' },
-		{ separator: true, disabled: true },
-		{ label: 'Aqua', id: '#00FFFF' },
-		{ label: 'Aquamarine', id: '#7FFFD4' },
-		{ label: 'Azure', id: '#F0FFFF' },
-		{ label: 'Beige', id: '#F5F5DC' },
+		// { label: 'AntiqueWhite', id: '#FAEBD7' },
+		// { separator: true, disabled: true },
+		// { label: 'Aqua', id: '#00FFFF' },
+		// { label: 'Aquamarine', id: '#7FFFD4' },
+		// { label: 'Azure', id: '#F0FFFF' },
+		// { label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
 		<div
@@ -68,6 +68,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 							<Link href="#">See all results</Link>
 						</div>
 					}
+					startOpen
 				></Dropdown>
 			</FormControl>
 		</div>
