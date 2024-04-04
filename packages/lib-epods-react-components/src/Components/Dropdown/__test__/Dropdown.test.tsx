@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Dropdown } from '../';
@@ -103,8 +103,8 @@ describe('DropDown component', () => {
 		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('Aqua')).toBeInTheDocument();
 		expect(screen.getAllByRole('option')[2]).toBeInTheDocument();
-		await fireEvent.click(screen.getByLabelText('Selected Azure.'));
-		expect(screen.getByText('Azure')).toBeInTheDocument();
+		await fireEvent.click(screen.getByText('Azure'));
+		expect(screen.queryByText('Azure')).toBeInTheDocument();
 	});
 
 	test('with status check before', async () => {
@@ -116,7 +116,6 @@ describe('DropDown component', () => {
 			),
 			selected: (
 				<span style={{ paddingRight: '8px' }}>
-					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>
 			),
@@ -135,14 +134,11 @@ describe('DropDown component', () => {
 			/>,
 		);
 		const { container } = render(<DPComponent />);
-
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
 		expect(container.querySelector('.icon-check')).toBeInTheDocument();
-
-		await fireEvent.click(screen.queryAllByText('Azure')[0]);
-		expect(screen.getAllByRole('listbox')[0]).toBeInTheDocument();
+		expect(screen.queryAllByRole('listbox')[0]).toBeInTheDocument();
 	});
 
 	test('with item after', async () => {

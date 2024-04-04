@@ -4,7 +4,7 @@ import { styled } from '../../Themes';
 import { MIcon } from '../Icon';
 import { TYPE } from './types';
 
-export const CheckboxOn = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
+export const CheckboxOn = styled<'span', { ishighlighted: boolean }>('span', ({ ishighlighted }) => {
 	return {
 		display: 'flex',
 		height: '18px',
@@ -20,7 +20,7 @@ export const CheckboxOn = styled<'span', { ishighlighted }>('span', ({ ishighlig
 	};
 });
 
-export const CheckboxOff = styled<'span', { ishighlighted }>('span', ({ ishighlighted }: any) => {
+export const CheckboxOff = styled<'span', { ishighlighted: boolean }>('span', ({ ishighlighted }) => {
 	return {
 		display: 'flex',
 		height: '18px',
@@ -38,7 +38,7 @@ export const CheckboxOff = styled<'span', { ishighlighted }>('span', ({ ishighli
 	};
 });
 
-export const presets = (option: any, multiPlaceholder: string = 'Item(s) selected') => {
+export const presets = (option, multiPlaceholder: string = 'Item(s) selected') => {
 	return {
 		select: {
 			searchable: false,
@@ -80,12 +80,12 @@ export const presets = (option: any, multiPlaceholder: string = 'Item(s) selecte
 			badge: true,
 			itemBefore: {
 				default: (
-					<CheckboxOff ishighlighted={option?.isHighlighted ? 'true' : undefined}>
+					<CheckboxOff ishighlighted={option?.isHighlighted}>
 						<MIcon icon="check" color="transparent" size="16px" />
 					</CheckboxOff>
 				),
 				selected: (
-					<CheckboxOn ishighlighted={option?.isHighlighted ? 'true' : undefined}>
+					<CheckboxOn ishighlighted={option?.isHighlighted}>
 						<MIcon icon="check" color="var(--epods--color-text-inverted)" size="16px" />
 					</CheckboxOn>
 				),

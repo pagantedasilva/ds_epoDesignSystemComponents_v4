@@ -3,7 +3,6 @@ import { FormControl } from '../../Form-control';
 import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Link } from '../../Link';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -25,7 +24,7 @@ export default {
 
 export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const options = [
 		{ label: 'AntiqueWhite', id: '#FAEBD7' },
 		{ separator: true, disabled: true },
@@ -68,7 +67,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 							<Link href="#">See all results</Link>
 						</div>
 					}
-				></Dropdown>
+				/>
 			</FormControl>
 		</div>
 	);

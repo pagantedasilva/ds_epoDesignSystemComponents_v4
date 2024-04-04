@@ -1,9 +1,9 @@
+import React, { ReactNode } from 'react';
 import { SelectProps } from 'baseui/select';
-import { ReactNode } from 'react';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
-export interface SelectHTMLAttributes {
-	form?: string;
+export declare const SelectHTMLAttributes : {
+	readonly form?: string;
 }
 
 export const TYPE = {
@@ -11,36 +11,44 @@ export const TYPE = {
 	search: 'search',
 };
 
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
+export declare const SIZE : {
+	readonly default: 'default',
+	readonly compact: 'compact',
+	readonly large: 'large',
 };
 
-export interface Option {
-	readonly id?: string | number;
-	readonly label?: React.ReactNode;
-	readonly disabled?: boolean;
-	readonly clearableValue?: boolean;
-	readonly isCreatable?: boolean;
-	readonly __optgroup?: string;
+export declare const Option : {
+	id?: string | number;
+	label?: React.ReactNode;
+	disabled?: boolean;
+	clearableValue?: boolean;
+	isCreatable?: boolean;
+	__optgroup?: string;
 	[others: string]: any;
 }
 
-export type Value = ReadonlyArray<Option>;
+export type Value = ReadonlyArray<typeof Option>;
 export type OptgroupsT = { __ungrouped: Value; [key: string]: Value };
 export type OptionsT = Value | OptgroupsT;
 
-interface STATE_CHANGE_TYPE {
+declare const STATE_CHANGE_TYPE : {
 	select: 'select';
 	remove: 'remove';
 	clear: 'clear';
 }
 
-export interface OnChangeParams {
+export declare const OnChangeParams : {
 	value: Value;
-	option?: Option;
-	type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
+	option?: keyof typeof Option;
+	type?: keyof typeof STATE_CHANGE_TYPE;
+}
+
+declare const TPreset : {
+	readonly select: 'select',
+	readonly combo: 'combo',
+	readonly 'multi-tags': 'multi-tags',
+	readonly multi:'multi',
+	readonly creatable: 'creatable'
 }
 
 // // Dummy and Smart shared props
@@ -52,11 +60,11 @@ export interface ISharedOwnProps {
 	/**
 	 * A component rendered at the start of the options
 	 */
-	itemBefore?: any;
+	itemBefore?: object;
 	/**
 	 * End enhancer for the option items.
 	 */
-	itemAfter?: any;
+	itemAfter?: object;
 	/**
 	 * Placeholder  when items selected for preset: multi
 	 */
@@ -64,7 +72,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Different configurations of the component
 	 */
-	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+	preset?: keyof typeof TPreset;
 	/**
 	 * Defines if the control is not editable.
 	 */
@@ -101,18 +109,18 @@ export interface ISharedOwnProps {
 	/**
 	 * A component rendered at the top of the dropdown pop-up
 	 */
-	dropdownTopElement?: any;
+	dropdownTopElement?: React.JSX.Element;
 
 	/**
 	 * A component rendered at the bottom of the dropdown pop-up
 	 */
-	dropdownBottomElement?: any;
+	dropdownBottomElement?: React.JSX.Element;
 
 	/**
 	 * A custom method to get a display value for a dropdown option.
 	 * Type: ({option}) => option.label
 	 */
-	getOptionLabel?: ({ option }: any) => any;
+	getOptionLabel?: ({ option }) => any;
 	/**
 	 * Disable tooltip of clear icon input
 	 */
@@ -158,6 +166,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

@@ -11,8 +11,6 @@ import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 
-import { Dropdown as BaseDropdown, DropdownProps } from '../base';
-
 export default {
 	title: 'Form/Dropdown',
 	component: Dropdown,
@@ -66,23 +64,12 @@ export default {
 		backspaceClearsInputValue: { table: { category: 'Control' } },
 		...getStorybookBaseTableConfig,
 		id: { table: { category: 'Input item properties' } },
-		name: { table: { category: 'Input item properties' } },
 		controlRef: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
 		PopoverProps: { table: { category: 'Subcomponents properties' } },
 		PopoverBodyProps: { table: { category: 'Subcomponents properties' } },
 		ControlContainerStyle: { table: { category: 'Subcomponents properties' } },
 		DropdownContainerStyle: { table: { category: 'Subcomponents properties' } },
-	},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
-		},
 	},
 };
 
@@ -102,7 +89,7 @@ export const Info = (args: ISmartProps) => {
 				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
-				onChange={params => setValue(params.value)}
+				onChange={(params) => setValue(params.value)}
 				options={options}
 				{...args}
 			></Dropdown>
@@ -128,7 +115,7 @@ export const Filter = (args: ISmartProps) => {
 			multi
 			type={'search'}
 			placeholder="Select color"
-			onChange={params => setValue(params.value)}
+			onChange={(params) => setValue(params.value)}
 		/>
 	);
 };
@@ -150,7 +137,7 @@ export const PresetSelect = (args: ISmartProps) => {
 					name="epo-dropdown-97586"
 					preset={'select'}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -178,7 +165,7 @@ export const PresetCombo = (args: ISmartProps) => {
 					preset={'combo'}
 					placeholder="Placeholder..."
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					root-ref={ref}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
@@ -204,7 +191,7 @@ export const PresetMulti = (args: ISmartProps) => {
 					name="epo-dropdown-97586"
 					preset={'multi'}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -230,7 +217,7 @@ export const PresetMultiTags = (args: ISmartProps) => {
 					preset={'multi-tags'}
 					placeholder="Placeholder..."
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -257,7 +244,7 @@ export const MultiSearch = (args: ISmartProps) => {
 					creatable
 					type="search"
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -302,7 +289,7 @@ export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
 					clearable={false}
 					itemBefore={beforeOptions}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -362,7 +349,7 @@ export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
 					searchable={false}
 					clearable={false}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>
@@ -454,7 +441,7 @@ export const ItemAfterDependingOnLabelInfo = (args: ISmartProps) => {
 					searchable={false}
 					clearable={false}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>
@@ -508,7 +495,7 @@ export const CustomValueLabel = (args: ISmartProps) => {
 					clearable={false}
 					getValueLabel={customValueLabel}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>
@@ -584,62 +571,11 @@ export const CustomWidthItemList = (args: ISmartProps) => {
 				className={css({ width: '300px' })}
 				id="epo-dropdown-97586"
 				value={value}
-				onChange={params => setValue(params.value)}
+				onChange={(params) => setValue(params.value)}
 				options={options}
 				{...args}
 			></Dropdown>
 		</FormControl>
-	);
-};
-
-const Sizes = (args: ISmartProps) => {
-	return (
-		<div style={{ width: '400px' }}>
-			<Dropdown
-				size={'compact'}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-			<br />
-			<Dropdown
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-			<br />
-			<Dropdown
-				className=""
-				size={'large'}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-		</div>
 	);
 };
 
@@ -659,13 +595,28 @@ export const LongOptionLabelText = (args: ISmartProps) => {
 				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
-				onChange={params => setValue(params.value)}
+				onChange={(params) => setValue(params.value)}
 				options={[
-					{ label: 'AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure', id: '#F0FFFF' },
-					{ label: 'Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige', id: '#F5F5DC' },
+					{
+						label: 'AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite AntiqueWhite',
+						id: '#FAEBD7',
+					},
+					{
+						label: 'Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua Aqua',
+						id: '#00FFFF',
+					},
+					{
+						label: 'Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine Aquamarine',
+						id: '#7FFFD4',
+					},
+					{
+						label: 'Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure Azure',
+						id: '#F0FFFF',
+					},
+					{
+						label: 'Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige Beige',
+						id: '#F5F5DC',
+					},
 				]}
 				{...args}
 			></Dropdown>
@@ -706,7 +657,7 @@ export const RefOverrides = () => {
 					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={dvalue}
-					onChange={params => setDValue(params.value)}
+					onChange={(params) => setDValue(params.value)}
 					options={options}
 				></DropdownWC>
 			</div>
@@ -750,26 +701,5 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
-	);
-};
-
-export const BaseComponent = (args: DropdownProps) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	return (
-		<FormControl
-			caption="Optional help text"
-			label={
-				<>
-					<span>Dropdown component only with DS styling (no custom logic)</span>
-				</>
-			}
-		>
-			<BaseDropdown
-				id="epo-dropdown-97586"
-				value={value}
-				onChange={params => setValue(params.value)}
-				options={options}
-			/>
-		</FormControl>
 	);
 };

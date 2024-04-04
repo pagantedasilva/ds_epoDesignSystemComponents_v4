@@ -1,21 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Dropdown } from '..';
-import { ISmartProps, Value } from '../types';
+import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs';
 /**************************** */
 import { withStyle } from 'baseui';
 import { StyledDropdownListItem } from 'baseui/select';
-import {
-	StyledList,
-	StyledEmptyState,
-	OptionListProps,
-} from 'baseui/menu';
+import { StyledList, StyledEmptyState, OptionListProps } from 'baseui/menu';
 import { FixedSizeList } from 'react-window';
 import { optionContentStyle } from '../styles';
 
 //import { useVirtual } from 'react-virtual'
-
 
 export default {
 	title: 'Drupal/Forms/Dropdown/WithManyItems',
@@ -29,15 +24,9 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: ``
-			}
 		},
 	},
 };
-
-
 
 const LIST_ITEM_HEIGHT = 36;
 const EMPTY_LIST_HEIGHT = 72;
@@ -62,13 +51,12 @@ const FixedSizeListItem = ({
 
 	return (
 		<ListItem
-			overrides={{}}
 			key={item.id}
 			style={{
 				boxSizing: 'border-box',
 				...style,
 				width: '98%',
-				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props)
+				...optionContentStyle(false, data[index].props.$isHighlighted as boolean, data[index].props),
 			}}
 			{...restChildProps}
 		>
@@ -77,23 +65,17 @@ const FixedSizeListItem = ({
 	);
 };
 
-const VirtualDropdown = React.forwardRef((props: any, ref) => {
-	const children = React.Children.toArray(props.children);
+const VirtualDropdown = React.forwardRef((props: any, ref: any) => {
+	const children: any = React.Children.toArray(props.children);
 	if (!children[0] || !children[0].props.item) {
 		return (
-			<StyledList
-				$style={{ height: EMPTY_LIST_HEIGHT + 'px' }}
-				ref={ref}
-			>
+			<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
 				<StyledEmptyState {...children[0].props} />
 			</StyledList>
 		);
 	}
 
-	const height = Math.min(
-		MAX_LIST_HEIGHT,
-		children.length * LIST_ITEM_HEIGHT,
-	);
+	const height = Math.min(MAX_LIST_HEIGHT, children.length * LIST_ITEM_HEIGHT);
 
 	return (
 		<StyledList ref={ref}>
@@ -102,10 +84,7 @@ const VirtualDropdown = React.forwardRef((props: any, ref) => {
 				height={height}
 				itemCount={children.length}
 				itemData={children}
-				itemKey={(
-					index: number,
-					data: { props: OptionListProps }[],
-				) => data[index].props.item.id}
+				itemKey={(index: number, data: { props: OptionListProps }[]) => data[index].props.item.id}
 				itemSize={LIST_ITEM_HEIGHT}
 			>
 				{FixedSizeListItem}
@@ -126,7 +105,7 @@ export const Example = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
 		<Dropdown
-			aria-label='Dropdown with many items'
+			aria-label="Dropdown with many items"
 			options={options}
 			labelKey="id"
 			valueKey="label"
@@ -135,58 +114,7 @@ export const Example = () => {
 			value={value}
 		/>
 	);
-}
-
-function RowVirtualizerDynamic({ rows }) {
-	const parentRef = React.useRef()
-
-	const rowVirtualizer = useVirtual({
-		size: rows.length,
-		parentRef,
-	})
-
-	return (
-		<>
-			<div
-				ref={parentRef}
-				className="List"
-				style={{
-					height: `200px`,
-					width: `400px`,
-					overflow: 'auto',
-				}}
-			>
-				<div
-					style={{
-						height: rowVirtualizer.totalSize,
-						width: '100%',
-						position: 'relative',
-					}}
-				>
-					{rowVirtualizer.virtualItems.map(virtualRow => (
-						<div
-							key={virtualRow.index}
-							ref={virtualRow.measureRef}
-							className={virtualRow.index % 2 ? 'ListItemOdd' : 'ListItemEven'}
-							style={{
-								position: 'absolute',
-								top: 0,
-								left: 0,
-								width: '100%',
-								transform: `translateY(${virtualRow.start}px)`,
-							}}
-						>
-							<div style={{ height: rows[virtualRow.index] }}>
-								Row {virtualRow.index}
-							</div>
-						</div>
-					))}
-				</div>
-			</div>
-		</>
-	)
-}
-
+};
 
 /*
 return (

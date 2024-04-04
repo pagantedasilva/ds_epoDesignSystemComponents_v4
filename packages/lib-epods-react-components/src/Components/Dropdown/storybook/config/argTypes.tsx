@@ -12,11 +12,8 @@ export const argTypes = {
 				summary: 'undefined',
 			},
 		},
-		control: {
-			type: 'select',
-			options: ['select', 'combo', 'multi', 'multi-tags', 'creatable'],
-		},
-		defaultValue: undefined,
+		options: ['select', 'combo', 'multi', 'multi-tags', 'creatable'],
+		type: 'select',
 	},
 	error: {
 		description: 'Renders component in error state',
@@ -29,8 +26,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		control: 'boolean',
-		defaultValue: false,
+		type: 'boolean',
 	},
 	disabled: {
 		description: 'Renders the list in a disabled mode',
@@ -43,8 +39,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		control: 'boolean',
-		defaultValue: false,
+		type: 'boolean',
 	},
 	positive: {
 		description: 'Renders component in positive state',
@@ -57,8 +52,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		control: 'boolean',
-		defaultValue: false,
+		type: 'boolean',
 	},
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
@@ -71,11 +65,8 @@ export const argTypes = {
 				summary: 'default',
 			},
 		},
-		control: {
-			type: 'select',
-			options: ['mini', 'compact', 'default'],
-		},
-		defaultValue: 'default',
+		options: ['mini', 'compact', 'default'],
+		type: 'select',
 	},
 	readOnly: {
 		description: 'Renders component in readonly state',
@@ -88,7 +79,7 @@ export const argTypes = {
 				summary: false,
 			},
 		},
-		defaultValue: false,
+		type: 'boolean',
 	},
 	placeholder: {
 		description: 'Placeholder for the input',
@@ -97,27 +88,27 @@ export const argTypes = {
 	textMultiSummary: {
 		description: 'Special placeholder for the preset multi when the value is not empty',
 		table: { category: 'Theme and layout' },
-		control: { type: 'text' },
+		type: 'string',
 	},
 	clearable: {
 		description:
 			'Defines whether the select value can be cleared. If true, a clear icon is rendered when the value is set',
 		table: { category: 'Theme and layout' },
+		type: 'boolean',
 	},
 	disableClearTooltip: {
-        description: 'Clear tooltip is not displayed',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: 'Boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        defaultValue: false,
-        control: { type: 'boolean' }
-    },
+		description: 'Clear tooltip is not displayed',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	isLoading: {
 		description: 'Defines if the select is in a loading (async) state',
 		table: { category: 'Theme and layout' },

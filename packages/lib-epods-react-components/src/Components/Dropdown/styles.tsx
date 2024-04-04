@@ -12,8 +12,9 @@ import {
 import { Badge } from '../Badge';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
+import { StyleObject } from 'styletron-standard';
 
-export const rootStyle = () => {
+export const rootStyle = (): StyleObject => {
 	return {
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base)',
@@ -29,12 +30,10 @@ export const dropdownStatusStyle = (
 	$disabled: boolean,
 	$theme: any,
 	readOnly: any,
-) => {
+): StyleObject => {
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--color-bg-input)',
-				//...focusRingNoGap,
-				//...borderColor('transparent !important'),
 				':focus-within': {
 					...borderColor('transparent !important'),
 					...focusRingNoGap,
@@ -84,7 +83,7 @@ export const dropdownStatusStyle = (
 	};
 };
 
-export const InputDefaultSize = {
+export const InputDefaultSize: StyleObject = {
 	lineHeight: 'var(--epods--dropdown-input-size-default)',
 	height: 'var(--epods--dropdown-input-size-default)',
 };
@@ -92,7 +91,7 @@ export const InputDefaultSize = {
 /**
  * SPACING
  */
-export const inputSizesStyle = (props: any) => {
+export const inputSizesStyle = (props): StyleObject => {
 	const _size = props.size || 'default';
 	return {
 		fontSize: 'var(--epods--dropdown-' + _size + '-font-size)',
@@ -102,7 +101,7 @@ export const inputSizesStyle = (props: any) => {
 	};
 };
 
-export const inputPresetMultiStyle = (props: any) => {
+export const inputPresetMultiStyle = (props): StyleObject => {
 	let hideInput = {};
 	if (props.preset === 'multi' || props.preset === 'multi-tags') {
 		hideInput = {
@@ -113,8 +112,9 @@ export const inputPresetMultiStyle = (props: any) => {
 	}
 	return hideInput;
 };
+
 // dropdownInputBadge
-export const valueContainerInputBadge = (_props: IDummyProps) => {
+export const valueContainerInputBadge = (_props: IDummyProps): StyleObject => {
 	if (_props.badge) {
 		return {
 			display: 'flex',
@@ -126,7 +126,7 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 	}
 };
 
-export const defaultPaddingContainerStyles = {
+export const defaultPaddingContainerStyles: StyleObject = {
 	minHeight: 'calc(var(--epods--dropdown-height-default) - 2px)',
 	paddingTop: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
 	paddingBottom:
@@ -135,7 +135,7 @@ export const defaultPaddingContainerStyles = {
 };
 
 // dropdownPaddingComboStyles
-export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
+export const valueContainerPaddingStyles = (props: IDummyProps): StyleObject => {
 	const _size = props.size || 'default';
 	return {
 		minHeight: 'var(--epods--dropdown-' + _size + '-height)',
@@ -152,7 +152,7 @@ export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => 
 /**
  * CLOSE ICON
  */
-export const clearIconStyle = () => {
+export const clearIconStyle = (): StyleObject => {
 	return {
 		position: 'relative',
 		zIndex: 2,
@@ -163,9 +163,8 @@ export const clearIconStyle = () => {
 /**
  * DROPDOWN
  */
-export const popOverBodyStyle = () => {
+export const popOverBodyStyle = (): StyleObject => {
 	return {
-		// width: '900px',
 		zIndex: 100,
 		marginTop: 'var(--epods--space-inset-s)',
 		boxShadow: 'var(--epods--box-shadow-third-bottom)',
@@ -181,10 +180,10 @@ export const popOverBodyStyle = () => {
 			'calc(var(--epods--dropdown-popover-padding-v) - 5px)',
 			'0',
 		),
-	};
+	} as StyleObject;
 };
 
-export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: any, props: any) => {
+export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props): React.CSSProperties => {
 	return {
 		...marginSize('0', '0', '5px', '0'),
 		...paddingSize(
@@ -197,10 +196,10 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			props.size === 'large'
 				? 'var(--epods--list-item-large-height)'
 				: props.size === 'compact'
-				? 'var(--epods--list-item-compact-height)'
-				: props.size === 'mini'
-				? 'var(--epods--list-item-mini-height)'
-				: 'var(--epods--list-item-default-height)',
+				  ? 'var(--epods--list-item-compact-height)'
+				  : props.size === 'mini'
+				    ? 'var(--epods--list-item-mini-height)'
+				    : 'var(--epods--list-item-default-height)',
 		display: 'flex',
 		alignItems: 'center',
 		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
@@ -211,10 +210,10 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			props.size === 'compact'
 				? 'var(--epods--dropdown-compact-font-size)'
 				: props.size === 'large'
-				? 'var(--epods--dropdown-large-font-size)'
-				: props.size === 'mini'
-				? 'var(--epods--dropdown-mini-font-size)'
-				: 'var(--epods--dropdown-default-font-size)',
+				  ? 'var(--epods--dropdown-large-font-size)'
+				  : props.size === 'mini'
+				    ? 'var(--epods--dropdown-mini-font-size)'
+				    : 'var(--epods--dropdown-default-font-size)',
 		color: 'var(--epods--color-text-primary)',
 		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
@@ -224,16 +223,16 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 		span: {
 			fontFamily: 'inherit',
 		},
-	};
+	} as React.CSSProperties;
 };
 
 /**
  * TAGS OVERRIDES
  */
 
-export const tagOverrideDropdown = (props: any) => {
+export const tagOverrideDropdown = (_props) => {
 	const tagBorderColor = (disabled: boolean) => {
-		if (props.readOnly) {
+		if (_props.readOnly) {
 			return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');
 		}
 		if (disabled) {
@@ -243,22 +242,22 @@ export const tagOverrideDropdown = (props: any) => {
 	};
 
 	const _fontSize =
-		props.size === 'compact'
+		_props.size === 'compact'
 			? 'var(--epods--tag-compact-font-size)'
-			: props.size === 'large'
-			? 'var(--epods--tag-default-font-size)'
-			: props.size === 'mini'
-			? 'var(--epods--tag-compact-font-size)'
-			: 'var(--epods--tag-default-font-size)';
+			: _props.size === 'large'
+			  ? 'var(--epods--tag-default-font-size)'
+			  : _props.size === 'mini'
+			    ? 'var(--epods--tag-compact-font-size)'
+			    : 'var(--epods--tag-default-font-size)';
 
 	const _height =
-		props.size === 'compact'
+		_props.size === 'compact'
 			? 'var(--epods--tag-compact-height)'
-			: props.size === 'large'
-			? 'var(--epods--tag-default-height)'
-			: props.size === 'mini'
-			? 'var(--epods--tag-compact-height)'
-			: 'var(--epods--tag-default-height)';
+			: _props.size === 'large'
+			  ? 'var(--epods--tag-default-height)'
+			  : _props.size === 'mini'
+			    ? 'var(--epods--tag-compact-height)'
+			    : 'var(--epods--tag-default-height)';
 
 	return {
 		props: {
@@ -270,31 +269,30 @@ export const tagOverrideDropdown = (props: any) => {
 						'aria-label': 'tag',
 						'data-epo': 'epo-dropdown-tag-override',
 					},
-					style: ({ $theme, $disabled }: any) => {
+					style: ({ $disabled }) => {
 						return {
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
-							paddingTop: props.size === 'mini' || props.size === 'compact' ? '0' : '1px',
-							paddingBottom: props.size === 'mini' || props.size === 'compact' ? '0' : '1px',
+							paddingTop: _props.size === 'mini' || _props.size === 'compact' ? '0' : '1px',
+							paddingBottom: _props.size === 'mini' || _props.size === 'compact' ? '0' : '1px',
 							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
 							...borderWidth('1px'),
 							...tagBorderColor($disabled),
-							color: props.readOnly
+							color: _props.readOnly
 								? 'var(--epods--color-text-tag)'
 								: $disabled
-								? 'var(--epods--color-text-tag-disabled)'
-								: 'var(--epods--color-text-tag)',
-							backgroundColor: props.readOnly
+								  ? 'var(--epods--color-text-tag-disabled)'
+								  : 'var(--epods--color-text-tag)',
+							backgroundColor: _props.readOnly
 								? 'var(--epods--color-bg-tag-indigo)'
 								: $disabled
-								? 'var(--epods--color-bg-tag-disabled)'
-								: 'var(--epods--color-bg-tag-indigo)',
-							display: props.preset == 'multi' ? 'none' : 'inherit',
+								  ? 'var(--epods--color-bg-tag-disabled)'
+								  : 'var(--epods--color-bg-tag-indigo)',
+							display: _props.preset == 'multi' ? 'none' : 'inherit',
 							marginTop: '0',
 							marginBottom: '0',
 							marginLeft: '0',
 							':focus': {
-								//boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 								...focusRing,
 							},
 							height: _height,
@@ -305,14 +303,14 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						tabIndex: 0,
 						role: 'button',
-						onKeyPress: (e: any) => {
+						onKeyPress: (e) => {
 							e.stopPropagation();
 							e.target.click();
 						},
 						'aria-hidden': 'false',
 						'aria-label': 'Remove',
 					},
-					style: ({ $theme, $disabled }: any) => {
+					style: ({ $disabled }) => {
 						return {
 							display: $disabled ? 'none' : 'inherit',
 							borderBottomLeftRadius: '0',
@@ -324,20 +322,22 @@ export const tagOverrideDropdown = (props: any) => {
 							marginLeft: '2px',
 							color: 'var(--epods--color-text-tag)',
 							':hover': {
-								backgroundColor: props.readOnly ? 'inherit' : 'var(--epods--color-bg-tag-indigo-hover)',
+								backgroundColor: _props.readOnly
+									? 'inherit'
+									: 'var(--epods--color-bg-tag-indigo-hover)',
 							},
 							':active': {
-								backgroundColor: props.readOnly
+								backgroundColor: _props.readOnly
 									? 'inherit'
 									: 'var(--epods--color-bg-tag-indigo-active)',
 							},
 							':selected': {
-								backgroundColor: props.readOnly
+								backgroundColor: _props.readOnly
 									? 'inherit'
 									: 'var(--epods--color-bg-tag-indigo-active)',
 							},
 							':focus': {
-								backgroundColor: props.readOnly
+								backgroundColor: _props.readOnly
 									? 'inherit'
 									: 'var(--epods--color-bg-tag-indigo-active)',
 								...focusRing,
@@ -350,7 +350,7 @@ export const tagOverrideDropdown = (props: any) => {
 					style: {
 						fontFamily: 'var(--epods--font-base)',
 						lineHeight:
-							props.size === 'mini' || props.size === 'compact'
+							_props.size === 'mini' || _props.size === 'compact'
 								? 'var(--epods--tag-compact-line-height)'
 								: 'var(--epods--tag-default-line-height)',
 						fontSize: _fontSize,
@@ -360,7 +360,7 @@ export const tagOverrideDropdown = (props: any) => {
 					component: () => (
 						<MIcon
 							icon="close"
-							size={props.size === 'mini' ? '15px' : props.size === 'compact' ? '16px' : 'small'}
+							size={_props.size === 'mini' ? '15px' : _props.size === 'compact' ? '16px' : 'small'}
 							color="var(--epods--color-text-primary)"
 						/>
 					),
@@ -373,10 +373,10 @@ export const tagOverrideDropdown = (props: any) => {
 /**
  * CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS
  */
-export const multiSumaryDropdown = (props: any, css: any) => {
+export const multiSumaryDropdown = (props, css) => {
 	if (props.preset === 'multi') {
 		return {
-			component: (_props: any) => {
+			component: (_props) => {
 				const { children, ...restProps } = _props;
 				return (
 					<div
