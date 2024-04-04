@@ -1,4 +1,3 @@
-import { focusRingNoGap } from '../../../Themes/base/focusRing';
 import { StyletronComponent, styled } from 'styletron-react';
 
 export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
@@ -18,7 +17,6 @@ export const HistoryItemWrapper: StyletronComponent<any> = styled('div', {
 	backgroundColor: 'white',
 	bordercolor: 'var(--epods--color-border-light)',
 	overflowX: 'auto',
-	':focus-visible': focusRingNoGap,
 	':first-child': {
 		marginTop: 'var(--epods--space-inset-xs)'
 	},
