@@ -145,6 +145,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					error={error}
 					onBlurResetsInput={false}
 					backspaceRemoves={backspaceRemoves}
+					getOptionLabel={getOptionLabel ?? getLabel}
 					labelKey={labelKey}
 					valueKey={valueKey}
 					disabled={props.disabled ?? props.readOnly}
