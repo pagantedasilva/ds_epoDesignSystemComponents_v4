@@ -126,7 +126,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	if (initialDossiers !== previousDossiers) {
-		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+		/**
+		 * Use case: the list must be open if new data comes and initially there was no data in list 
+		 * 	- If new data has no list then we don't display it. Otherwise, we display it.
+		 * 
+		 */
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen && initialDossiers.length > 0) {
 			setIsListOpen(true);
 		}
 
