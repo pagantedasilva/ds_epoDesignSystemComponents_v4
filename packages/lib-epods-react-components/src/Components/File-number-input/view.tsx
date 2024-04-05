@@ -537,7 +537,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
-							aria-label={inputPlaceholder}
+							aria-label={actionButtonTooltip}
 							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
