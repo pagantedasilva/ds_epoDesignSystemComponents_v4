@@ -33,6 +33,7 @@ describe.skip('History with no Previous activities', () => {
 			expanded={false}
 			onSortOrder={onSortOrder}
 			onToggle={onToggleHistory}
+			isLoading={false}
 		/>,
 	);
 
@@ -75,6 +76,7 @@ describe.skip('History with sort descending', () => {
 			onToggle={onToggleHistory}
 			actionStatusDetails={TaskKeys}
 			customActionComponents={customActionComponents}
+			isLoading={false}
 		/>
 	);
 	
@@ -197,6 +199,7 @@ describe.skip('History with sort descending', () => {
 				expanded={true}
 				onSortOrder={onSortOrder}
 				onToggle={onToggleHistory}
+				isLoading={false}
 			/>
 		);
 

@@ -14,6 +14,7 @@ function ActionBar({
 	isHistoryExpanded,
 	onExpandCollapseAll,
 	resetExpandCollapse,
+	isLoading
 }: HistoryHeaderActions) {
 	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
 
@@ -34,8 +35,8 @@ function ActionBar({
 			<ButtonGroup
 				theme="toggle"
 				className="mr-m"
-				onClick={(event, selected) => {
-					event.stopPropagation();
+				onClick={(_, selected) => {
+					_.stopPropagation();
 
 					if (typeof selected === 'number') {
 						setSelectedExpandedState(selected);
@@ -52,6 +53,7 @@ function ActionBar({
 					iconBefore="arrow_split"
 					aria-label="Expand"
 					data-qa="expand"
+					disabled={isLoading}
 					tooltip={{
 						content: 'Expand all',
 						placement: 'bottom',
@@ -63,6 +65,7 @@ function ActionBar({
 					iconBefore="arrow_join"
 					data-qa="collapse"
 					aria-label="Collapse"
+					disabled={isLoading}
 					tooltip={{
 						children: '',
 						content: 'Collapse all',
@@ -75,6 +78,7 @@ function ActionBar({
 			<ButtonGroup
 				theme="toggle"
 				className="mr-m"
+				disabled={isLoading}
 				onClick={(_, selected) => {
 					_.stopPropagation();
 
@@ -92,6 +96,7 @@ function ActionBar({
 					iconBefore="sort"
 					aria-label="Sort Ascending"
 					data-qa="sort-asc"
+					disabled={isLoading}
 					tooltip={{
 						children: '',
 						content: 'Oldest first',
@@ -103,6 +108,7 @@ function ActionBar({
 					iconBefore="sort_down"
 					data-qa="sort-desc"
 					aria-label="Sort Descending"
+					disabled={isLoading}
 					tooltip={{
 						children: '',
 						content: 'Most recent first',

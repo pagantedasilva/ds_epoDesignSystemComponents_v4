@@ -37,7 +37,7 @@ export default function HistoryItem({
 	const roleIdentifier = isGeneratedBySystem ? '[System message: Information]' : `${author?.firstName || ''} ${author?.lastName || ''}`;
 
 	return (
-		<HistoryItemWrapper tabIndex={0} className="eporolename-history-list" data-qa="history-item">
+		<HistoryItemWrapper className="eporolename-history-list" data-qa="history-item">
 			<TopContainer>
 				<TopLeft>
 					{!isGeneratedBySystem && <RoleIndicator

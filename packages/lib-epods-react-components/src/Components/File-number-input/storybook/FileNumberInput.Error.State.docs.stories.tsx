@@ -1,14 +1,14 @@
 import React from 'react';
 
-import { DossierNumber, DossierNumberProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
 export default {
-	title: 'EPO/DossierNumber/Variants',
-	component: DossierNumber,
+	title: 'EPO/FileNumberInput/Variants',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -17,14 +17,14 @@ export default {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
 			type: "figma",
-			url: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0.1-Button?node-id=558-39021&t=eeCcsiZ8NaY193P8-0" // <-- paste here!
+			url: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0" // <-- paste here!
 		}
 	},
 };
 
-export const DossierNumberErrorState = ({ ...args }: DossierNumberProps) => {
+export const FileNumberInputErrorState = ({ ...args }: FileNumberInputProps) => {
 	return <div className="p-m d-flex justify-content-center">
-		<DossierNumber {...args}
+		<FileNumberInput {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
 			errorMessage='There are no results for [EP123456789]. Please check your entry. We need so long message because we test the case whne the error message has more than 3 lines.'
 		/>

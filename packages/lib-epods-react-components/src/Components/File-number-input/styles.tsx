@@ -3,13 +3,13 @@ import { borderRadius, 	marginSize, paddingSize } from '../../Utilities/utils/Th
 export const containerStyleBySize = (size) => {
 	const containerSizes = {
 		'mini': {
-			maxWidth: 'var(--epods--dossier-number-container-mini-size)',
+			maxWidth: 'var(--epods--file-number-input-container-mini-size)',
 		},
 		'compact': {
-			maxWidth: 'var(--epods--dossier-number-container-compact-size)',
+			maxWidth: 'var(--epods--file-number-input-container-compact-size)',
 		},
 		'default': {
-			maxWidth: 'var(--epods--dossier-number-container-default-size)',
+			maxWidth: 'var(--epods--file-number-input-container-default-size)',
 		},
 	}
 
@@ -28,13 +28,13 @@ export const containerStyleBySize = (size) => {
 export const popoverStylesBySize = (size) => {
 	const popoverSizes = {
 		'mini': {
-			width: 'var(--epods--dossier-number-popover-width-mini-size)',
+			width: 'var(--epods--file-number-input-popover-width-mini-size)',
 		},
 		'compact': {
-			width: 'var(--epods--dossier-number-popover-width-compact-size)',
+			width: 'var(--epods--file-number-input-popover-width-compact-size)',
 		},
 		'default': {
-			width: 'var(--epods--dossier-number-popover-width-default-size)',
+			width: 'var(--epods--file-number-input-popover-width-default-size)',
 		},
 	}
 
@@ -54,17 +54,17 @@ export const cssStyleBySize = (size) => {
 	const typographyStyles = {
 		'mini': {
 			fontSize: 'var(--epods--font-size-c6)',
-			lineHeight: 'var(--epods--font-size-h6)',
+			lineHeight: 'var(--epods--line-height-base-h6)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'compact': {
 			fontSize: 'var(--epods--font-size-c5)',
-			lineHeight: 'var(--epods--font-size-h5)',
+			lineHeight: 'var(--epods--line-height-base-h5)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 		'default': {
 			fontSize: 'var(--epods--font-size-p)',
-			lineHeight: 'var(--epods--font-size-h4)',
+			lineHeight: 'var(--epods--line-height-base-h4)',
 			marginTop: 'var(--epods--space-inset-xxs)',
 		},
 	}
@@ -72,13 +72,12 @@ export const cssStyleBySize = (size) => {
 	return typographyStyles[size];
 }
 
-export const itemDossierNumberStyling = {
+export const itemFileNumberInputStyling = {
 	fontWeight: '100',
 	...borderRadius('var(--epods--border-radius)'),
 	':hover': {
-		borderWidth: '1px',
-		borderStyle: 'solid',
-		borderColor: 'var(--epods--color-border-active)'
+		outline: '1px solid var(--epods--color-border-active)',
+		outlineOffset: '-1px',
 	},
 	...marginSize('0', '0px', '5px', '0px'),
 	...paddingSize(
