@@ -34,6 +34,7 @@ import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu'
  *  - Enabled (ON) on copy/paste action (see noOftypings variable)
  * 	- Enabled (ON) on 1st typing in input
  * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
+ * 	- List must be open in case of initial list being empty. The data comes after then list is open automatically if the input has the focus
  * Elements are bold depending on the input match. No bold is applied if the input is empty
  * 
  */
@@ -125,6 +126,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	if (initialDossiers !== previousDossiers) {
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			setIsListOpen(true);
+		}
+
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
 	}
@@ -532,7 +537,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<Tooltip content={actionButtonTooltip}>
 						<Button
 							tabIndex={-1}
-							aria-label={inputPlaceholder}
+							aria-label={actionButtonTooltip}
 							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
