@@ -6,6 +6,12 @@ import { headerRootStyles } from './styles';
 import { IDummyProps } from './types';
 import LeftContainer from './components/LeftContainer';
 import RightContainer from './components/RightContainer';
+import ShortcutsListDrawer from '../../Lib/KeyboardShortcuts/ui/ShortcutsListDrawer';
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
+import { SideCanvas } from '../SideCanvas';
+import { ActiveSideCanvas } from './types';
+import { AppSwitcher } from '../AppSwitcher';
+import { Button } from '../Button';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 'default', ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
@@ -76,16 +82,56 @@ export const View = (props: IDummyProps) => {
 		globalNavigation: false,
 	};
 
+	const [css]: any = useStyletron();
+
+	const onClickOutsideInternalHandler = () => {
+		console.log('outside...', activeSideCanvas);
+
+        setIsHeaderSideCanvasOpen(false);
+		setActiveSideCanvas(ActiveSideCanvas.NONE);
+    }
+
+	const { ref } = useOnClickOutside((onClickOutsideInternalHandler));
+
+	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(ActiveSideCanvas.NONE);
+	const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 	const [containerWidth, setContainerWidth] = useState(3000);
 
-	return (
+	const handleSettingsClick = () => {
+		setIsHeaderSideCanvasOpen((isOpen) => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS)
+		});
+		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
+	};
+
+	const handleHelpClick = () => {
+		setIsHeaderSideCanvasOpen((isOpen) => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP)
+		});
+		setActiveSideCanvas(ActiveSideCanvas.HELP);
+	};
+
+	const handleGlobalNavigationClick = () => {
+		setIsHeaderSideCanvasOpen((isOpen) => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.APP_SWITCHER)
+		});
+		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
+	};
+
+	const handleShortcutsClick = () => {
+		setIsHeaderSideCanvasOpen(false);
+		setActiveSideCanvas(ActiveSideCanvas.KS);
+	};
+
+
+	return (<div data-abc="abc">
 		<Container
 			definition={[]}
 			onChange={(_vars: any, _size: any) => {
 				setContainerWidth(_size);
 			}}
 		>
-			<HeaderContainer backgroundColor={backgroundColor} {...rest}>
+			<HeaderContainer backgroundColor={backgroundColor} className={css({ position: 'relative' })} {...rest}>
 				<LeftContainer
 					leftLayout={leftLayout}
 					hamburgerMenu={hamburgerMenu}
@@ -128,9 +174,51 @@ export const View = (props: IDummyProps) => {
 					onClickGlobalNavigation={onClickGlobalNavigation}
 					username={username}
 					onClickAvatar={onClickAvatar}
-					isAppSwitcherDraggable={isAppSwitcherDraggable}
+					handleSettingsClick={handleSettingsClick}
+					handleShortcutsClick={handleShortcutsClick}
+					handleHelpClick={handleHelpClick}
+					handleGlobalNavigationClick={handleGlobalNavigationClick}
 				/>
 			</HeaderContainer>
+			<SideCanvas
+				ref={ref}
+				className={css({ zIndex: '1 !important' })}
+				width="500px"
+				// offset="60px" // we need to figure if we keep value. to check depending on viewports
+				closeOnClickOutside
+				isOpen={isHeaderSideCanvasOpen}
+				onClose={() => setIsHeaderSideCanvasOpen(false)}
+				backdrop={false}
+				anchorPosition='right'>
+				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
+					<div className='p-m'>
+						<h2 id="aside-label" className="h1">
+							Settings content
+						</h2>
+						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+					</div>
+				)}
+				{activeSideCanvas === ActiveSideCanvas.HELP && (
+					<div className='p-m'>
+						<h2 id="aside-label" className="h1 pl-m">
+							Help content
+						</h2>
+						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+					</div>
+				)}
+				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
+					<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+				)}
+			</SideCanvas>
+			{activeSideCanvas === ActiveSideCanvas.KS && <ShortcutsListDrawer
+				offset="60px"
+				isOpen={activeSideCanvas === ActiveSideCanvas.KS}
+				showBackdrop={false}
+				onCloseShorcuts={() => {
+					setActiveSideCanvas(ActiveSideCanvas.NONE);
+				}}
+			/>}
 		</Container>
+	</div>
 	);
 };

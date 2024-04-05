@@ -33,7 +33,7 @@ export const useSideCanvasStyles = ({
     width,
     height: fullHeight ? '100vh' : height || 'auto',
     background: 'var(--epods--color-grey-0)',
-    zIndex: 'var(--epods--zindex-off-canvas)',
+    zIndex: 1,// 'var(--epods--zindex-off-canvas)',
     boxShadow: shadow ? 'var(--epods--box-shadow-forth-left)' : 'none',
     display: isOpen ? 'block' : 'none',
   });
@@ -46,7 +46,7 @@ export const useSideCanvasStyles = ({
     bottom: 0,
     opacity: 0.5,
     background: 'var(--epods--color-bg-backdrop)',
-    zIndex: 'var(--epods--zindex-modal-backdrop)',
+    zIndex: 1, // 'var(--epods--zindex-modal-backdrop)',
     display: backdrop && isOpen ? 'block' : 'none',
   });
 

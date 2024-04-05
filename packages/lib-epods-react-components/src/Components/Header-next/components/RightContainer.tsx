@@ -61,23 +61,15 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 		onClickGlobalNavigation,
 		username,
 		onClickAvatar,
-		isAppSwitcherDraggable,
-		onUserStateChange,
+		handleSettingsClick,
+		handleShortcutsClick,
+		handleHelpClick,
+		handleGlobalNavigationClick,
 	} = props;
 
 	const helpButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const globalNavigationButtonRef = React.useRef<HTMLButtonElement | null>(null);
 	const settingsButtonRef = React.useRef<HTMLButtonElement | null>(null);
-
-	const onClickOutsideInternalHandler = () => {
-        setIsHeaderSideCanvasOpen(false);
-		setActiveSideCanvas(ActiveSideCanvas.NONE);
-    }
-
-	const { ref } = useOnClickOutside((onClickOutsideInternalHandler));
-
-	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(ActiveSideCanvas.NONE);
-	const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 
 	const KeyboardShortcuts = (props: any) => {
 		const { trigger } = useKeyboardShortcut({
@@ -114,32 +106,6 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 				}}
 			/>
 		);
-	};
-
-	const handleSettingsClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS)
-		});
-		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
-	};
-
-	const handleHelpClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP)
-		});
-		setActiveSideCanvas(ActiveSideCanvas.HELP);
-	};
-
-	const handleGlobalNavigationClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.APP_SWITCHER)
-		});
-		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
-	};
-
-	const handleShortcutsClick = () => {
-		setIsHeaderSideCanvasOpen(false);
-		setActiveSideCanvas(ActiveSideCanvas.KS);
 	};
 
 	const switchTheme = (event: any) => {
@@ -229,7 +195,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 				)}
 				{keyboardShortcut &&
 					<div className="h-100" onClick={() => {
-						handleShortcutsClick()
+						handleShortcutsClick();
 					}}>
 						<KeyboardShortcuts /> {/* TODO: ERROR it appears twice */}
 					</div>
@@ -276,43 +242,6 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 				)}
 				{username && <Avatar username={username} onClickAvatar={onClickAvatar} />}
 			</HeaderSubContainerRight>
-			<SideCanvas
-				ref={ref}
-				width="500px"
-				offset="60px" // we need to figure if we keep value. to check depending on viewports
-				closeOnClickOutside
-				isOpen={isHeaderSideCanvasOpen}
-				onClose={() => setIsHeaderSideCanvasOpen(false)}
-				backdrop={false}
-				anchorPosition='right'>
-				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
-					<div className='p-m'>
-						<h2 id="aside-label" className="h1">
-							Settings content
-						</h2>
-						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.HELP && (
-					<div className='p-m'>
-						<h2 id="aside-label" className="h1 pl-m">
-							Help content
-						</h2>
-						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
-					<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
-				)}
-			</SideCanvas>
-			{activeSideCanvas === ActiveSideCanvas.KS && <ShortcutsListDrawer
-				offset="60px"
-				isOpen={activeSideCanvas === ActiveSideCanvas.KS}
-				showBackdrop={false}
-				onCloseShorcuts={() => {
-					setActiveSideCanvas(ActiveSideCanvas.NONE);
-				}}
-			/>}
 		</>
 	);
 }

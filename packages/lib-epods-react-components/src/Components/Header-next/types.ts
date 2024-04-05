@@ -235,6 +235,22 @@ export type RightContainerHeaderType = {
 	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true.
 	 */
 	shortcuts?: KeyboardShortcutDefinition[];
+	/**
+	 * Callback called to open/close settings
+	 */
+	handleSettingsClick: () => void;
+	/**
+	 * Callback called to open/close shortcuts
+	 */
+	handleShortcutsClick: () => void;
+	/**
+	 * Callback called to open/close help
+	 */
+	handleHelpClick: () => void;
+	/**
+	 * Callback called to open/close global navigation
+	 */
+	handleGlobalNavigationClick: () => void;
 };
 
 // Dummy and Smart shared props
