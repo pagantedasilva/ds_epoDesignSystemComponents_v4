@@ -1,16 +1,14 @@
-import React, { useRef, useEffect, useState, createRef } from 'react';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
+import React, { createRef, useEffect, useRef, useState } from 'react';
+import { DataTable } from '..';
 import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
 import { data2 as data } from '../../Data-tree/exampleData';
-import { DataTable, DataTableProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
-import { useStyletron } from '../../../Themes';
+import { Tag } from '../../Tag';
 
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
@@ -18,9 +16,6 @@ export default {
 	title: 'Information/Datatable',
 	component: DataTable,
 	argTypes: argTypes,
-	args: {
-		story: 'prod',
-	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
@@ -44,20 +39,16 @@ export const PlaygroundLite = ({
 	alwaysShowPaginator,
 	paginator,
 }: any) => {
-	const [items, setItems] = useState([]);
+	const [items, setItems] = useState(data);
 
 	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
 	const dt = createRef();
 
-	const [selectedCars3, setSelectedCars3] = useState(null);
+	const [selectedCars3, setSelectedCars3] = useState<any>(null);
 	const [_selectable, _setSelectable] = useState(true);
 
 	const globalSearchPlaceholder = 'Search';
-
-	useEffect(() => {
-		setItems(data);
-	}, []);
 
 	const headerBar = (
 		<>
@@ -130,7 +121,7 @@ export const PlaygroundLite = ({
 		setItems(e.value);
 	};
 
-	const textBodyTemplate = value => {
+	const textBodyTemplate = (value) => {
 		return (
 			<>
 				<span className="p-column-title">Title</span>
@@ -141,7 +132,7 @@ export const PlaygroundLite = ({
 		);
 	};
 
-	const descriptionBodyTemplate = value => {
+	const descriptionBodyTemplate = (value) => {
 		return (
 			<>
 				<span className="p-column-title">Description</span>
@@ -150,7 +141,7 @@ export const PlaygroundLite = ({
 		);
 	};
 
-	const badgeBodyTemplate = value => {
+	const badgeBodyTemplate = (value) => {
 		return (
 			<>
 				<span className="p-column-title">Number</span>
@@ -159,7 +150,7 @@ export const PlaygroundLite = ({
 		);
 	};
 
-	const buttonBodyTemplate = value => {
+	const buttonBodyTemplate = (value) => {
 		return (
 			<>
 				<span className="p-column-title">Action</span>
@@ -176,16 +167,16 @@ export const PlaygroundLite = ({
 		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
 				paginatorTemplate={paginatorTemplate}
-				rowsPerPage={rowsPerPage}
+				rows={rowsPerPage}
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
 				paginatorPosition={paginatorPosition}
-				fixedPaginator={fixedPaginator}
+				// fixedPaginator={fixedPaginator}
 				header={header && headerBar}
 				footer={footer && footerBar}
-				bordered={bordered}
-				stripped={stripped}
-				verticalCellAlignment={verticalCellAlignment}
+				// bordered={bordered}
+				// stripped={stripped}
+				// verticalCellAlignment={verticalCellAlignment}
 				size={size}
 				ref={dt}
 				value={items}
@@ -193,8 +184,8 @@ export const PlaygroundLite = ({
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
-				selection={selectedCars3}
-				onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+				// selection={selectedCars3}
+				// onSelectionChange={(e: any) => setSelectedCars3(e.value)}
 			>
 				{!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
 				{_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
