@@ -238,19 +238,19 @@ export type RightContainerHeaderType = {
 	/**
 	 * Callback called to open/close settings
 	 */
-	handleSettingsClick: () => void;
+	handleSettingsClick?: () => void;
 	/**
 	 * Callback called to open/close shortcuts
 	 */
-	handleShortcutsClick: () => void;
+	handleShortcutsClick?: () => void;
 	/**
 	 * Callback called to open/close help
 	 */
-	handleHelpClick: () => void;
+	handleHelpClick?: () => void;
 	/**
 	 * Callback called to open/close global navigation
 	 */
-	handleGlobalNavigationClick: () => void;
+	handleGlobalNavigationClick?: () => void;
 };
 
 // Dummy and Smart shared props

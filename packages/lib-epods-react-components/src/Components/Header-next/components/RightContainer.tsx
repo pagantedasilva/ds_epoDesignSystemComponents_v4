@@ -196,7 +196,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 				)}
 				{keyboardShortcut &&
 					<div className="h-100" onClick={() => {
-						handleShortcutsClick();
+						handleShortcutsClick && handleShortcutsClick();
 					}}>
 						<KeyboardShortcuts /> {/* TODO: ERROR it appears twice */}
 					</div>
@@ -209,7 +209,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 						testId="settings"
 						onClickTooltipButton={(event: MouseEvent) => {
 							onClickSettings && onClickSettings(event);
-							handleSettingsClick();
+							handleSettingsClick && handleSettingsClick();
 						}}
 						ref={settingsButtonRef}
 					/>
@@ -222,7 +222,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 						testId="help"
 						onClickTooltipButton={(event: MouseEvent) => {
 							onClickHelp && onClickHelp(event);
-							handleHelpClick();
+							handleHelpClick && handleHelpClick();
 						}}
 						keyboardShortcut
 						ref={helpButtonRef}
@@ -236,7 +236,7 @@ function RightContainer(props: RightContainerHeaderType & ActiveKeyDrawerType) {
 						testId="global-navigation"
 						onClickTooltipButton={(event: MouseEvent) => {
 							onClickGlobalNavigation && onClickGlobalNavigation(event);
-							handleGlobalNavigationClick();
+							handleGlobalNavigationClick && handleGlobalNavigationClick();
 						}}
 						ref={globalNavigationButtonRef}
 					/>
