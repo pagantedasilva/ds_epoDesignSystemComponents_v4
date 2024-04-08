@@ -1,8 +1,7 @@
 import React from 'react';
 import { Popover, StatefulPopover, StatefulPopoverProps } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { PopoverProps } from '..';
 import { Button } from '../../Button';
 export default {
 	title: 'Overlays/Popover/Events/Closing Button',
@@ -15,33 +14,6 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = ({
-	placement = 'right',
-	initialState = { isOpen: false },
-	dismissOnEsc = true,
-	dismissOnClickOutside = true,
-	ignoreBoundary = true,
-	...args }: StatefulPopoverProps) => {
-	return (
-		<div style={{ height: "70px" }} className="mt-m">
-			<StatefulPopover
-				initialState={initialState}
-				dismissOnEsc={dismissOnEsc}
-				dismissOnClickOutside={dismissOnClickOutside}
-				ignoreBoundary={ignoreBoundary}
-				content={
-					<PlaceholderComponent />
-				}>
-				<span className={"text-bold"}>
-					Always open
-				</span>
-			</StatefulPopover>
-		</div>
-	);
-}`
-			}
 		},
 	},
 };

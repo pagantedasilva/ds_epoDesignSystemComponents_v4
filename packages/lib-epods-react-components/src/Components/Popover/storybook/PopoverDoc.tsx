@@ -1,14 +1,13 @@
 import React, { FC } from 'react';
 import { StatefulPopover as BaseStatefulPopover } from '../index';
-import { StatefulPopoverProps } from 'baseui/popover';
 import { AccessibilityType, State, TetherPlacement } from '../typesStateful';
-import type { TSize } from '../typesStateful'
+import type { ISmartProps, TSize } from '../typesStateful';
 
-export interface IPropTypes extends StatefulPopoverProps {
+export interface IPropTypes extends ISmartProps {
 	/**
 	 * Controls how this popover behaves for screen readers and other assistive devices
 	 */
-	accessibilityType?: AccessibilityType[keyof AccessibilityType];
+	accessibilityType?: keyof typeof AccessibilityType;
 	/**
 	 * If true, focus will be locked to the popover contents
 	 */
@@ -36,7 +35,7 @@ export interface IPropTypes extends StatefulPopoverProps {
 	/**
 	 * Controls how to position the popover relative to the target.
 	 */
-	placement?: TetherPlacement[keyof TetherPlacement];
+	placement?: keyof typeof TetherPlacement;
 	/**
 	 * Defines where to mount the popover. It accepts an HTMLElement
 	 */
@@ -60,7 +59,7 @@ export interface IPropTypes extends StatefulPopoverProps {
 	/**
 	 * The content of the popover
 	 */
-	content?: React.ReactNode | ((args: { close: () => void }) => React.ReactNode);
+	content: React.ReactNode | ((args: { close: () => void }) => React.ReactNode);
 	/**
 	 * Dismiss the popover when click outside of the popover itself
 	 */
@@ -76,15 +75,15 @@ export interface IPropTypes extends StatefulPopoverProps {
 	/**
 	 * Sets the initial state for the stateful-tooltip
 	 */
-	initialState?: State;
+	initialState?: typeof State;
 	/**
 	 * Calls an onBlur event
 	 */
-	onBlur?: (event: Event) => any;
+	onBlur?: (e: React.FocusEvent) => unknown;
 	/**
 	 * 	Calls an onFocus event
 	 */
-	onFocus?: (event: Event) => React.FocusEventHandler<HTMLElement>;
+	onFocus?: (e: React.FocusEvent) => unknown;
 	/**
 	 * Calls an onOpen event
 	 */
@@ -99,7 +98,7 @@ export interface IPropTypes extends StatefulPopoverProps {
 	size?: TSize;
 }
 
-export const StatefulPopover: FC<IPropTypes> = props => {
+export const StatefulPopover: FC<IPropTypes> = (props) => {
 	return <BaseStatefulPopover {...props} />;
 };
 

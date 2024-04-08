@@ -3,8 +3,8 @@ import { Popover, StatefulPopover, StatefulPopoverProps } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Primary } from '@storybook/addon-docs';
-import { PopoverProps } from '..';
 import { Button } from '../../Button';
+
 export default {
 	title: 'Overlays/Popover/Variants/Stateful',
 	component: Popover,
@@ -47,34 +47,6 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = ({
-	placement = 'right',
-	initialState = { isOpen: false },
-	dismissOnEsc = true,
-	dismissOnClickOutside = true,
-	ignoreBoundary = true,
-	...args }: StatefulPopoverProps) => {
-	return (
-		<div style={{ height: "70px" }} className="mt-m">
-			<StatefulPopover
-				initialState={initialState}
-				dismissOnEsc={dismissOnEsc}
-				dismissOnClickOutside={dismissOnClickOutside}
-				triggerType={triggerType}
-				ignoreBoundary={ignoreBoundary}
-				content={
-					<PlaceholderComponent />
-				}>
-				<span className={"text-bold"}>
-					Always open
-				</span>
-			</StatefulPopover>
-		</div>
-	);
-}`,
-			},
 		},
 	},
 };
@@ -97,7 +69,7 @@ export const Stateful = ({
 				dismissOnClickOutside={dismissOnClickOutside}
 				triggerType={triggerType}
 				ignoreBoundary={ignoreBoundary}
-				content={({ close }: any) => (
+				content={({ close }) => (
 					<>
 						<PlaceholderComponent />
 						<div className="text-right">

@@ -4,20 +4,18 @@ import { Button } from '../../../Button';
 import { Checkbox } from '../../../Checkbox';
 import { Toggle } from '../../../Toggle';
 import { Link } from '../../../Link';
-import { FileDownload } from '../../../../Icons/FileDownload';
-import { Send } from '../../../../Icons/Send';
 
 export const ButtonGroupOverrides = () => {
 	const [showCode, setShowCode] = React.useState(true);
 	const [root, setRoot] = React.useState(false);
-	const [selected, setSelected] = React.useState<any>([0]);
+	const [selected, setSelected] = React.useState([0]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		if (index >= -1) {
 			if (!selected.includes(index)) {
 				setSelected([...selected, index]);
 			} else {
-				setSelected(selected.filter((value: any) => value !== index));
+				setSelected(selected.filter((value) => value !== index));
 			}
 		}
 	};
@@ -60,7 +58,7 @@ export const ButtonGroupOverrides = () => {
 				<div>
 					<ButtonGroup
 						mode="checkbox"
-						onClick={(_event: any, index: any) => onClickHandle(_event, index)}
+						onClick={(_event: any, index: number) => onClickHandle(_event, index)}
 						selected={selected}
 						overrides={{
 							Root: root
