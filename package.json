@@ -42,8 +42,7 @@
 		"url": "https://git.epo.org/web/ds_epoDesignSystemComponents"
 	},
 	"license": "ISC",
-	"dependencies": {
-		"npx": "^10.2.2",
+	"dependencies": {	
 		"react": "18.2.0",
 		"react-dom": "18.2.0",
 		"react-use-uuid": "2.0.1"
