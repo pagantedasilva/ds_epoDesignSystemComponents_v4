@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DossierNumber, DossierNumberProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -9,8 +9,8 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Button } from '../../Button';
 
 export default {
-	title: 'EPO/DossierNumber/Variants',
-	component: DossierNumber,
+	title: 'EPO/FileNumberInput/Variants',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -24,13 +24,15 @@ export default {
 	},
 };
 
-export const DossierNumberWithDefaultValue = ({ ...args }: DossierNumberProps) => {
+export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [defaultValue, setDefaultValue] = React.useState('');
 	const ref=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex flex-column">
-		<DossierNumber {...args}
+		<p><strong>Use case:</strong> Error message for dossier number</p>
+		<p><strong>Expected:</strong> Cursor is in the input, any interaction with the input removes the error message</p>
+		<FileNumberInput {...args}
 			ref={ref}
 			autofocus
 			dossiers={dossiers}
