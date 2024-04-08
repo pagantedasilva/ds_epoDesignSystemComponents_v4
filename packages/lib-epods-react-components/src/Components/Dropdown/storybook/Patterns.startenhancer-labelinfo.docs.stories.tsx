@@ -46,10 +46,14 @@ export const StartEnhancerLabelInfo = (args: ISmartProps) => {
 			>
 				<Dropdown
 					options={[
-						{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
-						{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
-						{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
-						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
+						{ label: 'Aqua', id: '#00FFFF', before: () => <span style={beforeOptions('#00FFFF')}></span> },
+						{
+							label: 'Aquamarine',
+							id: '#7FFFD4',
+							before: () => <span style={beforeOptions('#7FFFD4')}></span>,
+						},
+						{ label: 'Azure', id: '#F0FFFF', before: () => <span style={beforeOptions('#F0FFFF')}></span> },
+						{ label: 'Beige', id: '#F5F5DC', before: () => <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
 					id="dynamicId-101"

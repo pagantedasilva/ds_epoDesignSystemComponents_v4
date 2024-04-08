@@ -24,12 +24,12 @@ export default {
 export const StartEnhancerStatus = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
-		default: (
+		default: () => (
 			<span style={{ paddingRight: '8px' }}>
 				<MIcon icon="check" color="transparent" />
 			</span>
 		),
-		selected: (
+		selected: () => (
 			<span style={{ paddingRight: '8px' }}>
 				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 			</span>

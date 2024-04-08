@@ -49,7 +49,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 						{
 							label: 'Aqua',
 							id: '#00FFFF',
-							after: (
+							after: () => (
 								<>
 									<span style={afterOptions('#00FFFF')}></span> #00FFFF
 								</>
@@ -58,7 +58,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 						{
 							label: 'Aquamarine',
 							id: '#7FFFD4',
-							after: (
+							after: () => (
 								<>
 									<span style={afterOptions('#7FFFD4')}></span> #7FFFD4
 								</>
@@ -67,7 +67,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 						{
 							label: 'Azure',
 							id: '#F0FFFF',
-							after: (
+							after: () => (
 								<>
 									<span style={afterOptions('#F0FFFF')}></span> #F0FFFF
 								</>
@@ -76,7 +76,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 						{
 							label: 'Beige',
 							id: '#F5F5DC',
-							after: (
+							after: () => (
 								<>
 									<span style={afterOptions('#F5F5DC')}></span> #F5F5DC
 								</>

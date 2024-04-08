@@ -97,7 +97,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					? presets(option, _props.textMultiSummary).multi.itemBefore.selected
 					: presets(option, _props.textMultiSummary).multi.itemBefore.default;
 			}
-			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
+			return item == 'selected' ? _props.itemBefore.selected?.() : _props.itemBefore.default?.();
 		}
 	};
 
@@ -124,9 +124,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				) : (
 					<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
 						{itemBefore}
-						<span>{option.before}</span>
+						<span>{option.before?.()}</span>
 						<OptionLabel>{option.label}</OptionLabel>
-						<span>{option.after}</span>
+						<span>{option.after?.()}</span>
 					</div>
 				)}
 			</React.Fragment>
