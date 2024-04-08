@@ -27,7 +27,7 @@ function ShortcutsListDrawer(
 
     return <SideCanvas
         offset={offset}
-        width="450px"
+        width="500px"
         ref={refOnClickOutside}
         closeOnClickOutside
         isOpen={isOpen}

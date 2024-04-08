@@ -36,8 +36,6 @@ function KeyboardPanelController(props: {
 		},
 	});
 
-	console.log('controller - props.disableKSInternalDrawer=', props.disableKSInternalDrawer, isOpened);
-
 	if (isOpened) {
 		return <ShortcutsListDrawer
 			title={props.title}

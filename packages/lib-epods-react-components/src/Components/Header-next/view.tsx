@@ -74,24 +74,14 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
-	// TODO: After defining behavior the initial state will most likely be an input (REVIEW)
-	const defaultConfig = {
-		keyboardShortcuts: false,
-		settings: false,
-		help: false,
-		globalNavigation: false,
-	};
-
 	const [css]: any = useStyletron();
 
 	const onClickOutsideInternalHandler = () => {
-		console.log('outside...', activeSideCanvas);
-
         setIsHeaderSideCanvasOpen(false);
 		setActiveSideCanvas(ActiveSideCanvas.NONE);
     }
 
-	const { ref } = useOnClickOutside((onClickOutsideInternalHandler));
+	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-epo", epoDataAttributeValue: "header-right-container" });
 
 	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(ActiveSideCanvas.NONE);
 	const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
@@ -104,7 +94,7 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
 	};
 
-	const handleHelpClick = () => {
+	const handleHelpClick = () => {		
 		setIsHeaderSideCanvasOpen((isOpen) => {
 			return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP)
 		});
@@ -182,7 +172,7 @@ export const View = (props: IDummyProps) => {
 			</HeaderContainer>
 			<SideCanvas
 				ref={ref}
-				className={css({ zIndex: '1 !important' })}
+				className={css({ zIndex: '1 !important', padding: '200px' })}
 				width="500px"
 				// offset="60px" // we need to figure if we keep value. to check depending on viewports
 				closeOnClickOutside
@@ -190,28 +180,32 @@ export const View = (props: IDummyProps) => {
 				onClose={() => setIsHeaderSideCanvasOpen(false)}
 				backdrop={false}
 				anchorPosition='right'>
-				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
-					<div className='p-m'>
-						<h2 id="aside-label" className="h1">
-							Settings content
-						</h2>
-						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.HELP && (
-					<div className='p-m'>
-						<h2 id="aside-label" className="h1 pl-m">
-							Help content
-						</h2>
-						<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
-					<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
-				)}
+				<div className='pt-l'>
+					{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
+						<div className='p-m'>
+							<h2 id="aside-label" className="h1">
+								Settings content
+							</h2>
+							<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+						</div>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.HELP && (
+						<div className='p-m'>
+							<h2 id="aside-label" className="h1 pl-m">
+								Help content
+							</h2>
+							<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+						</div>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
+						<div className='pt-m'>
+							<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+						</div>
+					)}
+				</div>
 			</SideCanvas>
 			{activeSideCanvas === ActiveSideCanvas.KS && <ShortcutsListDrawer
-				offset="60px"
+				offset="40px"
 				isOpen={activeSideCanvas === ActiveSideCanvas.KS}
 				showBackdrop={false}
 				onCloseShorcuts={() => {

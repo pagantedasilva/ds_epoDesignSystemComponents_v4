@@ -29,6 +29,7 @@ const HeaderSubContainerRight = ({ className, ...props }: any) => {
 			{...props}
 			aria-label="utilities - global controls" // todo-a11y: 2nd section: dynamic labeling?
 			className={headerRightSubContainer}
+			data-epo="header-right-container" 
 		></section>
 	);
 };
