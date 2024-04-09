@@ -14,6 +14,19 @@ function useOnClickOutside(onClickOutside?: () => void | undefined, exceptElemen
             const localRef: any = ref.current;
             const target = (event.composedPath ? event.composedPath()[0] : event.target) as HTMLElement;
 
+            /**
+             * The accept HTML elements which doesn't make sense to trigger onClickOutside event. 
+             * e.g. Utility header buttons and side canvas are overlalping. Side canvas is behind those utility buttons
+             */
+            if (localRef && exceptElementsWithDataEpo) {
+                const exceptElementSelector = `[${exceptElementsWithDataEpo.epoDataAttribute}=${exceptElementsWithDataEpo.epoDataAttributeValue}]`
+                const exceptionContainerElement = document.querySelector(exceptElementSelector);
+
+                if (exceptionContainerElement && exceptionContainerElement.contains(target)) {
+                    return;
+                }
+            }
+
             if (localRef && !localRef.contains(event.target)) {
                 if (exceptElementsWithDataEpo && target.getAttribute(exceptElementsWithDataEpo.epoDataAttribute) === exceptElementsWithDataEpo.epoDataAttributeValue) {
                     return;

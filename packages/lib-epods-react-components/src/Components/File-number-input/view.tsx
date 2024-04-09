@@ -543,6 +543,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<Button
 							tabIndex={-1}
 							aria-label={actionButtonTooltip}
+							// There is an issue with the square buttons for mini and compact size. 
+							// e.g. It has to be applied force-square-height-based class 
+							// Only default size has a squared shape.
 							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
