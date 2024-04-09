@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import React, { useEffect, useState } from 'react';
@@ -23,23 +23,22 @@ export default {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
 			type: 'figma',
-			url:
-				'https://www.figma.com/file/G8ETrMXjwxDN4N7c77myNZ/3.1-App-switcher?type=design&mode=design&t=9d9jElMibGQrkTSl-0',
+			url: 'https://www.figma.com/file/G8ETrMXjwxDN4N7c77myNZ/3.1-App-switcher?type=design&mode=design&t=9d9jElMibGQrkTSl-0',
 		},
 	},
 };
 
 const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
 
-export const PlaygroundLite = args => {
+export const PlaygroundLite = (args) => {
 	const [openDrawer, setOpenDrawer] = useState(false);
-	const [loggedInUser] = React.useState<UserData>(userData.find(user => user.userId.toString() === '3')!);
+	const [loggedInUser] = React.useState<UserData>(userData.find((user) => user.userId.toString() === '3')!);
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
 	const spanRefPPG = React.useRef(null);
 
 	const spanRef = React.useRef(null);
 
-	const onUserStateChange = newUserData => {
+	const onUserStateChange = (newUserData) => {
 		console.log(newUserData);
 	};
 
@@ -61,7 +60,7 @@ export const PlaygroundLite = args => {
 						<div>
 							<AppSwitcher
 								isDraggable={args.isDraggable}
-								onStateChange={newUserData => onUserStateChange(newUserData)}
+								onStateChange={(newUserData) => onUserStateChange(newUserData)}
 								dragOverlayZIndex={1142}
 							></AppSwitcher>
 						</div>
@@ -79,7 +78,7 @@ export const PlaygroundLite = args => {
 				<div>
 					<AppSwitcher
 						isDraggable={args.isDraggable}
-						onStateChange={newUserData => onUserStateChange(newUserData)}
+						onStateChange={(newUserData) => onUserStateChange(newUserData)}
 					></AppSwitcher>
 				</div>
 			) : null}
@@ -101,7 +100,7 @@ export const PlaygroundLite = args => {
 			>
 				<AppSwitcher
 					isDraggable={args.isDraggable}
-					onStateChange={newUserData => onUserStateChange(newUserData)}
+					onStateChange={(newUserData) => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}
 				></AppSwitcher>
 			</Drawer>

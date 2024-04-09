@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const ClosingButton = (args: StatefulPopoverProps) => {
+export const ClosingButton = () => {
 	return (
 		<p>
 			<StatefulPopover

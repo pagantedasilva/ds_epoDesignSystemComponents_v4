@@ -1,33 +1,33 @@
 import { PopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export declare const State : {
-	isOpen: boolean,
-}
+export declare const State: {
+	isOpen: boolean;
+};
 
-export declare const STATE_CHANGE_TYPE : {
+export declare const STATE_CHANGE_TYPE: {
 	open: 'open';
 	close: 'close';
-}
+};
 
 export type StateReducer = (
 	stateChangeType: keyof typeof STATE_CHANGE_TYPE,
-	nextState:keyof typeof State,
+	nextState: keyof typeof State,
 	currentState: keyof typeof State,
 ) => keyof typeof State;
 
-export declare const AccessibilityType : {
+export declare const AccessibilityType: {
 	none: 'none';
 	menu: 'menu';
 	tooltip: 'tooltip';
-}
+};
 
-export declare const TriggerType : {
+export declare const TriggerType: {
 	click: 'click';
 	hover: 'hover';
-}
+};
 
-export declare const TetherPlacement : {
+export declare const TetherPlacement: {
 	auto: 'auto';
 	topLeft: 'topLeft';
 	top: 'top';
@@ -41,14 +41,14 @@ export declare const TetherPlacement : {
 	leftBottom: 'leftBottom';
 	left: 'left';
 	leftTop: 'leftTop';
-}
+};
 
-declare const Size : {
-	large: 'large',
-	default:  'default',
-	compact: 'compact',
-	mini: 'mini'
-}
+declare const Size: {
+	large: 'large';
+	default: 'default';
+	compact: 'compact';
+	mini: 'mini';
+};
 
 export type TSize = keyof typeof Size | string;
 
@@ -62,11 +62,10 @@ export interface ISharedOwnProps {
 	overrides?: any;
 	size?: TSize;
 	inverted?: boolean;
-	children?: JSX.Element,
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<PopoverProps, 'overrides' | 'children'>;
+type ISharedExternalProps = Omit<PopoverProps, 'overrides'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -110,5 +109,5 @@ export type IDummyProps = ISharedProps & ISharedExternalProps;
  */
 // Sonar cube recommends us to remove interfaces with empty members
 // export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+// onChangeHandler: SelectProps['onChange'];
 // }

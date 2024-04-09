@@ -10,8 +10,8 @@ export const StatefulPopover = (props: IDummyProps) => {
 	return (
 		<BWStatefulPopover
 			showArrow={showArrow}
-			triggerType={triggerType}
 			{...rest}
+			triggerType={triggerType}
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 		>
 			{anchorProps && (

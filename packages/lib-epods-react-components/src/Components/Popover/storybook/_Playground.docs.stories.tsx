@@ -64,7 +64,6 @@ export const PlaygroundLite = ({
 			>
 				<Button iconBefore="info" theme="tertiary-phantom" aria-label="Popover info button"></Button>
 			</Popover>
-			<br />
 			<small ref={spanRefPPG} className=""></small>
 		</div>
 	);

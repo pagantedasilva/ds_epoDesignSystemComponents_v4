@@ -1,14 +1,14 @@
 import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export declare const State : {
+export declare const State: {
 	isOpen: boolean;
-}
+};
 
-export declare const StateChangeType : {
+export declare const StateChangeType: {
 	open: 'open';
 	close: 'close';
-}
+};
 
 export type StateReducer = (
 	stateChangeType: keyof typeof StateChangeType,
@@ -16,27 +16,27 @@ export type StateReducer = (
 	currentState: keyof typeof State,
 ) => keyof typeof State;
 
-export declare const AccessibilityType : {
+export declare const AccessibilityType: {
 	none: 'none';
 	menu: 'menu';
 	tooltip: 'tooltip';
-}
+};
 
-export declare const TriggerType : {
+export declare const TriggerType: {
 	click: 'click';
 	hover: 'hover';
-}
+};
 
-declare const Size : {
-	large: 'large',
-	default:  'default',
-	compact: 'compact',
-	mini: 'mini'
-}
+declare const Size: {
+	large: 'large';
+	default: 'default';
+	compact: 'compact';
+	mini: 'mini';
+};
 
 export type TSize = keyof typeof Size | string;
 
-export declare const TetherPlacement : {
+export declare const TetherPlacement: {
 	auto: 'auto';
 	topLeft: 'topLeft';
 	top: 'top';
@@ -50,7 +50,7 @@ export declare const TetherPlacement : {
 	leftBottom: 'leftBottom';
 	left: 'left';
 	leftTop: 'leftTop';
-}
+};
 
 /**
  * ---------------------------------
@@ -62,11 +62,10 @@ export interface ISharedOwnProps {
 	overrides?: any;
 	size?: TSize;
 	inverted?: boolean;
-	children?:  React.ReactNode,
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<StatefulPopoverProps, 'overrides' | 'children'>;
+type ISharedExternalProps = Omit<StatefulPopoverProps, 'overrides'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
