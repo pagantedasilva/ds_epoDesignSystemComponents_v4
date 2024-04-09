@@ -11,6 +11,7 @@ import { IDummyProps } from './types';
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
 	'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport';
+const layoutWithPageLinksCorporate = 'RowsPerPageDropdown PrevPageLink PageLinks NextPageLink ';
 const layout = 'RowsPerPageDropdown CurrentPageReport PrevPageLink NextPageLink';
 const layoutToolbar = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 
@@ -154,7 +155,34 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 	);
 };
 
-const CurrentPageReportWithSimpleInput = (props: IDummyProps) => {
+const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: any) => {
+	const pagesTemaplate = (option, props) => {
+		if (option) {
+			return (
+				<div className="flex align-items-center">
+					<div>{option.value} Items per page </div>
+				</div>
+			);
+		}
+
+		return <span>{props.placeholder}</span>;
+	};
+	return (
+		<>
+			<span>
+				<Dropdown
+					value={options.value}
+					options={dropdownOptions}
+					onChange={options.onChange}
+					appendTo={document.body}
+					valueTemplate={pagesTemaplate}
+				/>
+			</span>
+		</>
+	);
+};
+
+const CurrentPageReportWithSimpleInput = (props: any) => {
 	return (
 		<span>
 			<Input
@@ -404,6 +432,28 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplate,
 };
 
+export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
+	layout: layoutWithPageLinksCorporate,
+	PrevPageLink: PrevPageLink,
+	PageLinks: (options: any) => {
+		const highlightClass = options.currentPage === options.page ? 'p-highlight' : '';
+
+		return (
+			<Button
+				style={{ marginRight: '4px' }}
+				className={`${highlightClass} p-page-btn`}
+				theme="minimal"
+				onClick={options.onClick}
+			>
+				{options.page + 1}
+				<Ripple />
+			</Button>
+		);
+	},
+	NextPageLink: NextPageLink,
+	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabelCorporate,
+};
+
 export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 	layout: layoutWithPageLinks,
 	FirstPageLink: FirstPageLinkWithBorder,
@@ -532,6 +582,10 @@ export const getPaginatorTemplate = (props: IDummyProps) => {
 		case 'GoToLabelBorder':
 			GoToLabelBorder.CurrentPageReport = CurrentPageReportWithInputAndLabel(props);
 			paginatorStyle = GoToLabelBorder;
+			break;
+
+		case 'ButtonsItemsGoToCorporate':
+			paginatorStyle = ButtonsItemsGoToCorporate;
 			break;
 
 		case 'ButtonsItemsGoTo':
