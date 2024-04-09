@@ -1,8 +1,7 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
-import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
+import { IDummyProps, TSize } from './types';
 
 const ModalSizes: { [key: string]: string } = {
 	large: 'var(--epods--dialog-large-size)',
@@ -73,24 +72,24 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 	},
 };
 
-const setPresetDialogSize = (size: string) => {
+const setPresetDialogSize = (size: TSize) => {
 	return ['default', 'compact', 'mini', 'large'].includes(size);
 };
 
-export const dialogRootStyles = (props: IDummyProps | BaseUIDialogProps) => {
+export const dialogRootStyles = (props: IDummyProps): StyleObject => {
 	const { size = 'default' } = props;
-	const fontSize = setPresetDialogSize(size as string) ? ModalTextSizes[size] : size;
-	const lineHeight = setPresetDialogSize(size as string) ? ModalLineHeightSizes[size] : size;
+	const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
 	return {
 		color: 'var(--epods--color-text-primary)',
 		fontSize,
 		lineHeight,
 		fontFamily: 'var(--epods--font-base)',
-		zIndex: 'var(--epods--zindex-dialog)' as any,
+		zIndex: 'var(--epods--zindex-dialog)',
 	};
 };
 
-export const dialogDialogStyles = (props: IDummyProps) => {
+export const dialogDialogStyles = (props: IDummyProps): StyleObject => {
 	const { size = 'default', layout } = props;
 	const width = layout != 'full' ? (setPresetDialogSize(size) ? ModalSizes[size] : size) : '100%';
 
@@ -106,16 +105,16 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
 		...dialogDialogColor(props.kind),
 		width,
-	};
+	} as StyleObject;
 };
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
-export const dialogBackdropStyles = {
+export const dialogBackdropStyles: StyleObject = {
 	backgroundColor: 'rgba(69, 90, 100, 0.15)',
-	zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
+	zIndex: 'var(--epods--zindex-modal-backdrop)',
 };
 
-export const dialogHeaderTextStyles = (props: IDummyProps) => {
+export const dialogHeaderTextStyles = (props: IDummyProps): StyleObject => {
 	const { size = 'default' } = props;
 	const fontSize = setPresetDialogSize(size) ? ModalHeadingTextSizes[size] : size;
 	const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : size;
@@ -132,16 +131,14 @@ export const dialogHeaderTextStyles = (props: IDummyProps) => {
 		fontSize,
 		lineHeight,
 		fontFamily: 'var(--epods--font-base-semibold)',
-		//paddingRight: '45px',
 		flexGrow: 1,
 		color: 'var(--epods--color-text-primary)',
 		...withEllipsis,
-	};
+	} as StyleObject;
 };
 
-export const dialogHeaderIconStyles = (size = 'default') => {
+export const dialogHeaderIconStyles = (size: TSize = 'default'): StyleObject => {
 	const height = setPresetDialogSize(size) ? ModalHeadingIconSizes[size] : size;
-
 	return {
 		display: 'flex',
 		alignItems: 'center',
@@ -150,7 +147,7 @@ export const dialogHeaderIconStyles = (size = 'default') => {
 	};
 };
 
-export const dialogCloseIconStyle = (size = 'default') => {
+export const dialogCloseIconStyle = (size: TSize = 'default'): StyleObject => {
 	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
 	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
 
@@ -159,10 +156,10 @@ export const dialogCloseIconStyle = (size = 'default') => {
 		position: 'absolute',
 		top: topPadding,
 		right: rightPadding,
-	} as StyleObject;
+	};
 };
 
-const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
+const dialogDialogColor = (kind?: KIND) => {
 	const borderSetup = {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
