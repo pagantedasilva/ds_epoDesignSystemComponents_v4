@@ -4,17 +4,17 @@ import { PLACEMENT } from 'baseui/popover';
 
 import { useStyletron } from '../../../Themes';
 
-import { Button } from '../../../Components/Button';
-import { Popover } from '../../../Components/Popover';
-import { MIcon } from '../../../Components/Icon';
+import { Button } from '../../Button';
+import { Popover } from '../../Popover';
+import { MIcon } from '../../Icon';
 import { MoreVert } from '../../../Icons/MoreVert';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
-import { cssStyleBySize, itemDossierNumberStyling } from '../styles';
+import { cssStyleBySize, itemFileNumberInputStyling } from '../styles';
 import { LayerTooltip } from '../../Layer';
 
-const DossierNumberContextMenu = (props) => {
+const FileNumberInputContextMenu = (props) => {
 	const ref = React.useRef<any>(null);
 	const [css]: any = useStyletron();
 	const { items, size, disabled } = props;
@@ -70,7 +70,7 @@ const DossierNumberContextMenu = (props) => {
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 								...borderRadius('var(--epods--border-radius)'),
 								...cssStyleBySize(size),
-								...itemDossierNumberStyling,
+								...itemFileNumberInputStyling,
 								':hover': {
 									backgroundColor: 'var(--epods--color-bg-visited)'
 								},
@@ -113,7 +113,7 @@ const DossierNumberContextMenu = (props) => {
 			mountNode={ref.current}
 			showArrow={false}>
 			<div>
-				<LayerTooltip triggerType='hover' mouseTooltipLifetime={5000} mouseTooltipDelay={1000} content="More actions">
+				<LayerTooltip placement='auto' triggerType='hover' mouseTooltipLifetime={100} mouseTooltipDelay={2000} content="More actions">
 					<Button
 						isSelected={isContextMenuOpen}
 						aria-label={disabled}
@@ -154,4 +154,4 @@ const DossierNumberContextMenu = (props) => {
 	);
 };
 
-export default DossierNumberContextMenu;
+export default FileNumberInputContextMenu;

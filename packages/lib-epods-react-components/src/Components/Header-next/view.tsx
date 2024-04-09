@@ -31,7 +31,7 @@ const DrawerContainer = (props: {
 	onKeyboardShortcutClick: any;
 	onCloseClick: any;
 	children: React.ReactNode;
-	headerSize?: 'compact' | 'default' 
+	headerSize?: 'compact' | 'default';
 }) => {
 	const { activeKeyDrawer, activeKey, onCloseClick, children } = props;
 
@@ -47,7 +47,7 @@ const DrawerContainer = (props: {
 			onClose={() => {
 				onCloseClick();
 			}}
-			offset={props.headerSize == "default" ? "55px" : "40px"}
+			offset={props.headerSize == 'default' ? '55px' : '40px'}
 			noLateralMargins
 			overrides={{}}
 			size="compact"
@@ -198,7 +198,7 @@ export const View = (props: IDummyProps) => {
 			)}
 			{(activeKey === 'settings' || activeKey === 'help' || activeKey === 'globalNavigation') && (
 				<DrawerContainer
-				headerSize={props.size}
+					headerSize={props.size}
 					activeKeyDrawer={activeKeyDrawer}
 					activeKey={activeKey}
 					onKeyboardShortcutClick={handleKeyboardShortcutsClick}
@@ -215,11 +215,7 @@ export const View = (props: IDummyProps) => {
 						</h2>
 					)}
 					{activeKey === 'globalNavigation' && (
-						<AppSwitcher
-							userData={loggedInUser}
-							isDraggable={isAppSwitcherDraggable}
-							onStateChange={onUserStateChange}
-						/>
+						<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
 					)}
 				</DrawerContainer>
 			)}

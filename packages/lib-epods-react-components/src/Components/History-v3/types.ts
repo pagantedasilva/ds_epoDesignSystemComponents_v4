@@ -47,6 +47,10 @@ interface ISharedOwnProps {
 	 * Renders a new component inside the 'Previous actions' body
 	 */
 	enhancedHistoryBody?: EnhancedHistoryBodyType;
+	/**
+	 * Prop to indicate loading state
+	 */
+	isLoading: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
@@ -118,6 +122,7 @@ export interface HistoryProps extends HistorySort {
 	actionStatusDetails?: any;
 	customActionComponents?: CustomActionComponents;
 	enhancedHistoryBody?: EnhancedHistoryBodyType;
+	isLoading: boolean;
 }
 
 export interface HistoryEvents {
@@ -130,7 +135,7 @@ export interface HistoryEvents {
 export interface HistoryAction {
 	id: string;
 	processName: string;
-	phase: string;
+	phase: string | null;
 	entryDate: string;
 	entryList: HistoryEvent[];
 }
@@ -141,6 +146,7 @@ export interface HistoryHeaderActions extends HistorySort {
 	isHistoryExpanded: boolean;
 	onExpandCollapseAll?: (expand: boolean) => void;
 	resetExpandCollapse: boolean;
+	isLoading: boolean;
 }
 
 export type SortOrder = 'asc' | 'desc';

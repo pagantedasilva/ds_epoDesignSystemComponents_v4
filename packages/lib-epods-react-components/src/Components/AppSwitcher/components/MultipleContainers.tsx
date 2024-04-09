@@ -118,6 +118,7 @@ export function MultipleContainers({
 	dragOverlayZIndex,
 }: MultipleContainerProps) {
 	const [items, setItems] = useState<any>(initialItems);
+	const [prevItems, setPrevItems] = useState<any>(initialItems);
 	const [containers, setContainers] = useState(Object.keys(items) as UniqueIdentifier[]);
 	const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
 	const [triggerUpdate, setTriggerUpdate] = useState(false);
@@ -125,6 +126,11 @@ export function MultipleContainers({
 	const lastOverId = useRef<UniqueIdentifier | null>(null);
 	const recentlyMovedToNewContainer = useRef(false);
 	const isSortingContainer = activeId ? containers.includes(activeId) : false;
+
+	if (prevItems !== initialItems) {
+		setItems(initialItems);
+		setPrevItems(initialItems);
+	}
 
 	/**
 	 * Custom collision detection strategy optimized for multiple containers
