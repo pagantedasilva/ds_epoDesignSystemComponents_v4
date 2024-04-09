@@ -8,7 +8,6 @@ import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdo
 import { MIcon } from '../../../Components/Icon';
 import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';
-import { KeyboardShortcutState } from '../redux/types';
 import { StringWithMatches } from './StringWithMatches';
 
 const Container = styled('div', {
@@ -99,9 +98,9 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					},
 				},
 				OptionContent: {
-					style: ({ $selected, $isHighlighted, $theme }: any) => {
+					style: ({ $selected, $isHighlighted }: any) => {
 						return {
-							...(optionContentStyle($theme, $selected, $isHighlighted, rest) as any),
+							...(optionContentStyle($selected, $isHighlighted, rest) as any),
 							overflow: 'hidden',
 							whiteSpace: 'nowrap',
 							textOverflow: 'ellipsis',
@@ -109,7 +108,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					},
 				},
 				DropdownListItem: {
-					style: ({ $selected, $isHighlighted, $theme }: any) => {
+					style: () => {
 						return {
 							...marginSize('0', '0', '0', '0'),
 							...paddingSize('0', '0', '0', '0'),
