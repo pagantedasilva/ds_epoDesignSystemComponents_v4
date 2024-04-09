@@ -1,7 +1,7 @@
 import { CancelDrop, KeyboardCoordinateGetter, Modifiers, UniqueIdentifier } from '@dnd-kit/core';
 import { SortingStrategy } from '@dnd-kit/sortable';
 import { ReactNode } from 'react';
-import { UserData } from '../Header-next/types';
+import { UserData, ProjectData } from '../Header-next/types';
 
 export interface ISmartState {}
 
@@ -9,10 +9,6 @@ export interface ISmartState {}
 export interface ISharedOwnProps {}
 
 export interface ISharedExternalProps {
-	/**
-	 * Data of the logged-in user
-	 */
-	userData?: UserData;
 	/**
 	 * Enables drag and drop for the app switcher
 	 */
@@ -24,9 +20,9 @@ export interface ISharedExternalProps {
 	dragOverlayZIndex?: number;
 	/**
 	 * Event triggered once a drag and drop is finished.
-	 * Updated state of the UserData (allProjects & highlightProject)
+	 * Updated state of the ProjectData (Order of the applications)
 	 */
-	onStateChange?: (userData: UserData) => any;
+	onStateChange?: (projectData: ProjectData[]) => any;
 } // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
