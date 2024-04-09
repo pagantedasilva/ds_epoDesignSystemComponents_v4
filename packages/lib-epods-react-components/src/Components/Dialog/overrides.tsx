@@ -1,7 +1,6 @@
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { StyleObject } from 'styletron-react';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import React from 'react';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
@@ -26,7 +25,7 @@ export const overrides = (props: ISmartProps) => {
 		},
 		Dialog: {
 			style: () => {
-				return dialogDialogStyles(props) as StyleObject;
+				return dialogDialogStyles(props);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -41,9 +40,14 @@ export const overrides = (props: ISmartProps) => {
 		},
 		Close: {
 			props: {},
-			component: ({ onClick }: any) => {
+			component: ({ onClick }) => {
 				return !props.hideHeader ? (
-					<CloseIconComponent size="large" onClick={onClick} style={dialogCloseIconStyle(props.size)} disableClearTooltip={props.disableClearTooltip} />
+					<CloseIconComponent
+						size="large"
+						onClick={onClick}
+						style={dialogCloseIconStyle(props.size)}
+						disableClearTooltip={props.disableClearTooltip}
+					/>
 				) : null;
 			},
 		},
