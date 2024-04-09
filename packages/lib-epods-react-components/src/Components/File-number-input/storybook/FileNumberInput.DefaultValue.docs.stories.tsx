@@ -30,6 +30,8 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 	const ref=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex flex-column">
+		<p><strong>Use case:</strong> Error message for dossier number</p>
+		<p><strong>Expected:</strong> Cursor is in the input, any interaction with the input removes the error message</p>
 		<FileNumberInput {...args}
 			ref={ref}
 			autofocus

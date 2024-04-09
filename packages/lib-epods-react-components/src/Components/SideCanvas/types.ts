@@ -64,6 +64,11 @@ export interface ISharedOwnProps {
     fullHeight?: boolean;
 
     /**
+     * Push down the content of side canvas with offset pixels
+     */
+    offset?: string;
+
+    /**
      * Children elements to be rendered inside the component.
      * This allows for content flexibility within the component.
      */
