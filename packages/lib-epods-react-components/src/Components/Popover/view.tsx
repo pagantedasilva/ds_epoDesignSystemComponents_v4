@@ -4,10 +4,8 @@ import { IDummyProps } from './typesStateless';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const _UncontrolledPopover = (
-	props: Omit<IDummyProps, 'isOpen'> & { onChange?: any; anchorProps?: any },
-	ref: any,
-) => {
+type PropsUncontrolledPopover = Omit<IDummyProps, 'isOpen'> & { onChange?: any; anchorProps?: any };
+export const _UncontrolledPopover = (props: PropsUncontrolledPopover, ref: any) => {
 	const { showArrow = true, anchorProps, overrides, triggerType, ...rest } = props;
 	const [_isOpen, setIsOpen] = React.useState<boolean>(false);
 	const spanRef = React.useRef<any>(null);
@@ -16,11 +14,11 @@ export const _UncontrolledPopover = (
 		props.triggerType == 'hover'
 			? {
 					onMouseEnter: () => {
-						props.onChange && props.onChange(true);
+						props.onChange?.(true);
 						setIsOpen(true);
 					},
 					onMouseLeave: () => {
-						props.onChange && props.onChange(false);
+						props.onChange?.(false);
 						setIsOpen(false);
 					},
 			  }
@@ -34,16 +32,15 @@ export const _UncontrolledPopover = (
 				showArrow={showArrow}
 				triggerType={triggerType}
 				onClickOutside={() => {
-					props.onChange && props.onChange(false);
+					props.onChange?.(false);
 					setIsOpen(false);
 				}}
 				onClick={() => {
-					props.onChange && props.onChange(!_isOpen);
+					props.onChange?.(!_isOpen);
 					setIsOpen(!_isOpen);
-					console.log(_hoverable);
 				}}
 				onEsc={() => {
-					props.onChange && props.onChange(false);
+					props.onChange?.(false);
 					setIsOpen(false);
 				}}
 				mountNode={spanRef.current}

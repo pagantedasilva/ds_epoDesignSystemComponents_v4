@@ -1,3 +1,4 @@
+import { StyleObject } from 'styletron-standard';
 import { PopoverProps, StatefulPopoverProps } from '.';
 import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
@@ -29,7 +30,7 @@ const PopoverLineHeight: { [key: string]: string } = {
 	mini: 'var(--epods--popover-mini-line-height)',
 };
 
-export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => {
+export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps): StyleObject => {
 	const { size = 'default' } = props;
 
 	const isPresetPopoverSize = ['large', 'default', 'compact', 'mini'].includes(size);
@@ -45,8 +46,8 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => 
 	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : size;
 
 	return {
-		backgroundColor: props.inverted ? "var(--epods--color-bg-third-elevation)" : " var(--epods--color-bg-overlays)",
-		color: props.inverted ? "var(--epods--color-text-primary)" : "var(--epods--color-text-inverted)", //$theme.popover.popoverText,
+		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)',
+		color: props.inverted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-inverted)',
 		fontFamily: 'var(--epods--font-base)',
 		border: 'none',
 		...marginSize('0px', '0px', '0px', '0px'),
@@ -61,8 +62,8 @@ export const popoverBaseStyle = (props: StatefulPopoverProps & PopoverProps) => 
 	};
 };
 
-export const popoverArrow = (props: StatefulPopoverProps & PopoverProps) => {
+export const popoverArrow = (props: StatefulPopoverProps & PopoverProps): StyleObject => {
 	return {
-		backgroundColor: props.inverted ? "var(--epods--color-bg-third-elevation)" : " var(--epods--color-bg-overlays)" //$theme.popover.popoverBackground,
+		backgroundColor: props.inverted ? 'var(--epods--color-bg-third-elevation)' : ' var(--epods--color-bg-overlays)', //$theme.popover.popoverBackground,
 	};
 };

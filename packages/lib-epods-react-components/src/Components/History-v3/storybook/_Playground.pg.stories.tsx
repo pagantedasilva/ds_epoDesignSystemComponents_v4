@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
 import { SortOrder } from '../types';
 import historyEvents from '../MockData/historyData.json';
@@ -55,16 +55,16 @@ export const PlaygroundLite = () => {
 
 	useEffect(() => {
 		const fetchData = async () => {
-		  setIsLoading(true);
-	
-		  // Simulate a network request with setTimeout
-		  setTimeout(() => {
-			setIsLoading(false);
-		  }, 5000); 
+			setIsLoading(true);
+
+			// Simulate a network request with setTimeout
+			setTimeout(() => {
+				setIsLoading(false);
+			}, 5000);
 		};
-	
+
 		fetchData();
-	  }, []);
+	}, []);
 
 	const accessTime: number = Date.now();
 
