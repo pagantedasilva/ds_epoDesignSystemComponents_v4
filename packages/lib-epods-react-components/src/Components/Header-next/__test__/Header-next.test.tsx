@@ -358,7 +358,6 @@ describe('Header-next component', () => {
 		expect(settings).toBeDefined();
 		userEvent.click(settings);
 		expect(screen.getByText('Settings content')).toBeInTheDocument();
-		// expect(container.getElementsByClassName('drawer')[0]).toBeInTheDocument();
 		expect(container.querySelector("[data-epo='side-canvas-30x']")).toBeInTheDocument();
 		const closeButton: HTMLElement = screen.getByText('Close');
 		expect(closeButton).toBeDefined();
