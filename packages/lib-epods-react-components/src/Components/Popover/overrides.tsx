@@ -1,9 +1,9 @@
 import { popoverBaseStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
-import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 
-export const overrides = (props: any) => {
+export const overrides = (props) => {
 	const {
 		accessibilityType,
 		focusLock,
@@ -39,7 +39,7 @@ export const overrides = (props: any) => {
 				boxShadow: 'none',
 				...borderColor(props.inverted ? 'var(--epods--color-border-light)' : 'none'),
 				...borderWidth(props.inverted ? 'var(--epods--border-width)' : '0px'),
-				borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
+				borderStyle: 'solid',
 			},
 			props: {
 				'data-epo': `epo-popover-${meta.version}`,
@@ -52,20 +52,16 @@ export const overrides = (props: any) => {
 				...getBaseCustomProps(props),
 				$as: 'div',
 			},
-			style: ({ $theme }: any) => {
-				return {
-					...popoverBaseStyle(props),
-				};
+			style: {
+				...popoverBaseStyle(props),
 			},
 		},
 		Arrow: {
-			style: ({ $theme }: any) => {
-				return {
-					...popoverArrow(props),
-					...borderColor(props.inverted ? 'var(--epods--color-border-light)' : 'none'),
-					...borderWidth(props.inverted ? 'var(--epods--border-width)' : '0px'),
-					borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
-				};
+			style: {
+				...popoverArrow(props),
+				...borderColor(props.inverted ? 'var(--epods--color-border-light)' : 'none'),
+				...borderWidth(props.inverted ? 'var(--epods--border-width)' : '0px'),
+				borderStyle: 'solid',
 			},
 		},
 	};

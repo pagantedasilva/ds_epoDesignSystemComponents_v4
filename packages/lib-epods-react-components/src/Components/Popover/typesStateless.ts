@@ -1,33 +1,33 @@
 import { PopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface State {
+export declare const State: {
 	isOpen: boolean;
-}
+};
 
-export interface STATE_CHANGE_TYPE {
+export declare const STATE_CHANGE_TYPE: {
 	open: 'open';
 	close: 'close';
-}
+};
 
 export type StateReducer = (
-	stateChangeType: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE],
-	nextState: State,
-	currentState: State,
-) => State;
+	stateChangeType: keyof typeof STATE_CHANGE_TYPE,
+	nextState: keyof typeof State,
+	currentState: keyof typeof State,
+) => keyof typeof State;
 
-export interface AccessibilityType {
+export declare const AccessibilityType: {
 	none: 'none';
 	menu: 'menu';
 	tooltip: 'tooltip';
-}
+};
 
-export interface TriggerType {
+export declare const TriggerType: {
 	click: 'click';
 	hover: 'hover';
-}
+};
 
-export interface TetherPlacement {
+export declare const TetherPlacement: {
 	auto: 'auto';
 	topLeft: 'topLeft';
 	top: 'top';
@@ -41,9 +41,16 @@ export interface TetherPlacement {
 	leftBottom: 'leftBottom';
 	left: 'left';
 	leftTop: 'leftTop';
-}
+};
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+declare const Size: {
+	large: 'large';
+	default: 'default';
+	compact: 'compact';
+	mini: 'mini';
+};
+
+export type TSize = keyof typeof Size | string;
 
 /**
  * ---------------------------------
@@ -102,5 +109,5 @@ export type IDummyProps = ISharedProps & ISharedExternalProps;
  */
 // Sonar cube recommends us to remove interfaces with empty members
 // export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+// onChangeHandler: SelectProps['onChange'];
 // }

@@ -2,7 +2,7 @@ import { UniqueIdentifier } from '@dnd-kit/core';
 import { rectSortingStrategy } from '@dnd-kit/sortable';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
-import * as meta from '../../meta-data.json';
+import meta from '../../meta-data.json';
 import { ProjectData } from '../Header-next/types';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';

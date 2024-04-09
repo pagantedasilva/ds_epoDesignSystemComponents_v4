@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useState, useMemo } from 'react';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
@@ -80,7 +80,7 @@ export default {
 	},
 };
 
-const generateRandomData = count => {
+const generateRandomData = (count) => {
 	const data: any[] = [];
 	const SINGLE_CHAR_PROBABILITY = 0.3;
 	const MAX_CHARACTER_LENGTH = 35;
@@ -146,7 +146,7 @@ export const PlaygroundLite = (args: any) => {
 					<Button
 						className={css({ width: '200px' })}
 						theme="primary"
-						onClick={() => setNumberOfItems(prevValue => [prevValue[0] - 1])}
+						onClick={() => setNumberOfItems((prevValue) => [prevValue[0] - 1])}
 					>
 						- Drawer
 					</Button>
@@ -162,7 +162,7 @@ export const PlaygroundLite = (args: any) => {
 					<Button
 						className={css({ width: '300px' })}
 						theme="primary"
-						onClick={() => setNumberOfItems(prevValue => [prevValue[0] + 1])}
+						onClick={() => setNumberOfItems((prevValue) => [prevValue[0] + 1])}
 					>
 						+ Drawer
 					</Button>
