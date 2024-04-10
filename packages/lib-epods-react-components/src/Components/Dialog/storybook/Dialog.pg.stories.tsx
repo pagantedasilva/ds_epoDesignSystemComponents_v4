@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Dialog, DialogProps } from '..';
 import { Button } from '../../Button';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Paragraph } from '../../Typography';
 
 export default {
@@ -20,8 +20,17 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' }, control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] }, defaultValue: "default" },
-		layout: { table: { category: 'Content' }, control: { type: 'select', options: ['default', 'full', 'auto'] }, defaultValue: "default", options: ['default', 'full', 'auto'], },
+		size: {
+			table: { category: 'Content' },
+			control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
+			defaultValue: 'default',
+		},
+		layout: {
+			table: { category: 'Content' },
+			control: { type: 'select', options: ['default', 'full', 'auto'] },
+			defaultValue: 'default',
+			options: ['default', 'full', 'auto'],
+		},
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		animate: { table: { disable: true } },
@@ -56,7 +65,16 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layout, kind, hideHeader, headerEllipsis, icon }: DialogProps) => {
+export const PlaygroundLite = ({
+	header = 'Dialog title',
+	size,
+	closeable,
+	layout,
+	kind,
+	hideHeader,
+	headerEllipsis,
+	icon,
+}: DialogProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
@@ -68,14 +86,18 @@ export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layou
 				isOpen={isOpen}
 				closeable={closeable}
 				size={size}
-				autofocus={false}
+				autoFocus={false}
 				focusLock={false}
 				layout={layout}
 				hideHeader={hideHeader}
 				headerEllipsis={headerEllipsis}
-				onClose={() => setIsOpen(false)}>
+				onClose={() => setIsOpen(false)}
+			>
 				{/* <PlaceholderComponent /> */}
-				<Paragraph size={size as any} className="mt-m">Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the background and require the user's attention, consider using notifications instead.</Paragraph>
+				<Paragraph size={size} className="mt-m">
+					Dialogs always appear centred on the screen over the backdrop shadow. If you don't need to block the
+					background and require the user's attention, consider using notifications instead.
+				</Paragraph>
 			</Dialog>
 		</div>
 	);

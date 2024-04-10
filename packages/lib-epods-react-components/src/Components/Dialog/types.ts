@@ -3,7 +3,8 @@ import React from 'react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface KIND {
+
+export declare const KIND : {
 	info: 'info';
 	positive: 'positive';
 	success: 'success';
@@ -13,18 +14,30 @@ export interface KIND {
 	neutral: 'neutral';
 }
 
-export interface ROLE {
+export declare const ROLE : {
 	dialog: 'dialog';
 	alertdialog: 'alertdialog';
 }
 
-export interface CLOSE_SOURCE {
+export declare const CLOSE_SOURCE : {
 	closeButton: 'closeButton';
 	backdrop: 'backdrop';
 	escape: 'escape';
 }
 
-export type TSize = 'default' | 'compact' | 'mini' | string;
+export declare const LAYOUT_SIZE : {
+	auto: 'auto';
+	default: 'default';
+	full: 'full';
+}
+
+export declare const SIZE : {
+	default: 'default';
+	compact: 'compact';
+	mini: 'mini';
+}
+
+export type TSize = keyof typeof SIZE | string;
 
 /**
  * ---------------------------------
@@ -43,7 +56,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	kind?: KIND[keyof KIND];
+	kind?: keyof typeof KIND;
 	/**
 	 * Cuts the header text and adds "..." at the end
 	 */
@@ -59,7 +72,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Layout dialog (original size property from baseUI)
 	 */
-	layout?: 'auto' | 'default' | 'full';
+	layout?: keyof typeof LAYOUT_SIZE;
 	/**
 	 * Disable tooltip of clear input
 	 */
@@ -104,6 +117,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

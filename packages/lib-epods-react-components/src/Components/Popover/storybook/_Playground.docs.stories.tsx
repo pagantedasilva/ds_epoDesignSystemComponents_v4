@@ -1,7 +1,6 @@
 import React from 'react';
-import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '..';
+import { StatefulPopover, Popover, PopoverProps } from '..';
 import { Button } from '../../Button';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
@@ -29,7 +28,7 @@ export const PlaygroundLite = ({
 	...args
 }: PopoverProps) => {
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
-	const spanRefPPG = React.useRef(null);
+	const spanRefPPG = React.useRef<any>(null);
 	return (
 		<div
 			className="d-flex"
@@ -65,7 +64,6 @@ export const PlaygroundLite = ({
 			>
 				<Button iconBefore="info" theme="tertiary-phantom" aria-label="Popover info button"></Button>
 			</Popover>
-			<br />
 			<small ref={spanRefPPG} className=""></small>
 		</div>
 	);

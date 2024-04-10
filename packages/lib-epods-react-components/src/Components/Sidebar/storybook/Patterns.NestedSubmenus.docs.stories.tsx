@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
@@ -135,7 +135,7 @@ export const NestedSubmenus = () => {
 						setPopoverStatusById(id, true);
 					}}
 					onEsc={() => setPopoverStatusById(id, false)}
-					onClickOutside={e => {
+					onClickOutside={(e) => {
 						setPopoverStatusById(id, false);
 						handleClickOutside(e.target as HTMLElement);
 					}}

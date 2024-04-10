@@ -1,66 +1,64 @@
-import React from 'react';
-
 export const argTypes = {
 	header: {
 		description: 'Header of the dialog',
 		table: { category: 'Content' },
-		defaultValue: 'Dialog title',
-		control: { type: 'text' },
+		type: 'string',
 	},
 	icon: {
 		description: 'Icon of the header of the dialog',
 		table: { category: 'Content' },
-		defaultValue: 'chat_bubble',
+		type: 'string',
 	},
 	headerEllipsis: {
 		description: 'Cuts the header text and adds "..." at the end',
 		table: { category: 'Content' },
+		type: 'boolean',
 	},
 	hideHeader: {
 		description: '',
 		table: { category: 'Content' },
+		type: 'boolean',
 	},
 	kind: {
 		description: 'Defines the variant of the component',
 		table: { category: 'Content' },
+		type: 'select',
+		options: ['info', 'positive', 'success', 'warning', 'negative', 'error', 'neutral'],
 	},
 	closeable: {
 		description: 'If true, adds a close dialog icon button',
 		table: { category: 'Content' },
-		control: { type: 'boolean' },
+		type: 'boolean',
 	},
 	disableClearTooltip: {
-        description: 'Clear tooltip is not displayed',
-        table: {
-            table: { category: 'Content' },
-            type: {
-                summary: 'Boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        defaultValue: false,
-        control: { type: 'boolean' }
-    },
+		description: 'Clear tooltip is not displayed',
+		table: {
+			table: { category: 'Content' },
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
 		table: { category: 'Content' },
-		control: { type: 'select', options: ['mini', 'compact', 'default', 'large'] },
-		defaultValue: 'default',
+		type: 'select',
+		options: ['mini', 'compact', 'default', 'large'],
 	},
 	layout: {
 		description: 'Defines the size of the component',
 		table: { category: 'Content' },
-		control: { type: 'select', options: ['default', 'full', 'auto'] },
-		defaultValue: 'default',
+		type: 'select',
 		options: ['default', 'full', 'auto'],
 	},
 	footer: {
 		description: 'Footer of the dialog',
 		table: { category: 'Content' },
-		defaultValue: '<Button />',
-		control: { type: 'text' },
+		type: 'string',
 	},
 	isOpen: {
 		description: 'Sets the status of the drawer',
@@ -74,7 +72,7 @@ export const argTypes = {
 		description: 'Sets whether the Modal should be displayed by easing in and out',
 		table: { category: 'Control' },
 	},
-	autofocus: {
+	autoFocus: {
 		description: 'If true, the focus will shift to the first interactive element within the modal',
 		table: { category: 'Control' },
 	},

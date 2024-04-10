@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import React, { useEffect, useState } from 'react';
@@ -23,59 +23,22 @@ export default {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
 			type: 'figma',
-			url:
-				'https://www.figma.com/file/G8ETrMXjwxDN4N7c77myNZ/3.1-App-switcher?type=design&mode=design&t=9d9jElMibGQrkTSl-0',
+			url: 'https://www.figma.com/file/G8ETrMXjwxDN4N7c77myNZ/3.1-App-switcher?type=design&mode=design&t=9d9jElMibGQrkTSl-0',
 		},
 	},
 };
 
-export const PlaygroundLite = args => {
-	const options = [
-		{ label: 'Pedro Agante Da Silva', id: '1' },
-		{ label: 'Manuel Calvo Catalan', id: '2' },
-		{ label: 'Florinel Maierean', id: '3' },
-		{ label: 'Ionut Pistol', id: '4' },
-		{ label: 'Enric Ruhi Velasco', id: '5' },
-		{ label: 'Martin Augustinovic', id: '6' },
-		{ label: 'Sara Martins', id: '7' },
-	];
+const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
 
+export const PlaygroundLite = (args) => {
 	const [openDrawer, setOpenDrawer] = useState(false);
-	const [loggedUserId, setLoggedUserId] = React.useState('1');
-	const [loggedInUser, setLoggedInUser] = React.useState<UserData>(
-		userData.find(user => user.userId.toString() === loggedUserId)!,
-	);
-	const [dropdownValue, setDropdownValue] = React.useState([options[0]]);
+	const [loggedInUser] = React.useState<UserData>(userData.find((user) => user.userId.toString() === '3')!);
 	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
 	const spanRefPPG = React.useRef(null);
 
 	const spanRef = React.useRef(null);
 
-	const mock = new MockAdapter(axios);
-	mock.onGet('/user', { params: { loggedUserId } }).reply(
-		200,
-		userData.find(user => user.userId.toString() === loggedUserId),
-	);
-
-	useEffect(() => {
-		const fetchUsers = async () => {
-			try {
-				const result = await axios.get('/user', { params: { loggedUserId } });
-				setLoggedInUser(result.data);
-			} catch (e) {
-				return [];
-			}
-		};
-
-		fetchUsers();
-	}, [loggedUserId]);
-
-	const setUser = data => {
-		setDropdownValue(data);
-		setLoggedUserId(data[0].id);
-	};
-
-	const onUserStateChange = newUserData => {
+	const onUserStateChange = (newUserData) => {
 		console.log(newUserData);
 	};
 
@@ -96,9 +59,8 @@ export const PlaygroundLite = args => {
 					content={
 						<div>
 							<AppSwitcher
-								userData={loggedInUser}
 								isDraggable={args.isDraggable}
-								onStateChange={newUserData => onUserStateChange(newUserData)}
+								onStateChange={(newUserData) => onUserStateChange(newUserData)}
 								dragOverlayZIndex={1142}
 							></AppSwitcher>
 						</div>
@@ -106,15 +68,17 @@ export const PlaygroundLite = args => {
 				>
 					<Button className="mr-l ml-l" onClick={() => setOpenDrawer(true)}>
 						Open AppSwitcher popover
-					</Button>{' '}
+					</Button>
 				</Popover>
+				<Button className="mr-l ml-l" onClick={() => localStorage.removeItem(SWITCHER_STORAGE_KEY)}>
+					Reset persistency
+				</Button>
 			</div>
 			{{ loggedInUser } ? (
 				<div>
 					<AppSwitcher
-						userData={loggedInUser}
 						isDraggable={args.isDraggable}
-						onStateChange={newUserData => onUserStateChange(newUserData)}
+						onStateChange={(newUserData) => onUserStateChange(newUserData)}
 					></AppSwitcher>
 				</div>
 			) : null}
@@ -135,9 +99,8 @@ export const PlaygroundLite = args => {
 				}}
 			>
 				<AppSwitcher
-					userData={loggedInUser}
 					isDraggable={args.isDraggable}
-					onStateChange={newUserData => onUserStateChange(newUserData)}
+					onStateChange={(newUserData) => onUserStateChange(newUserData)}
 					dragOverlayZIndex={1042}
 				></AppSwitcher>
 			</Drawer>

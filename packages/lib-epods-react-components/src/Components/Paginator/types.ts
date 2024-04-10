@@ -1,4 +1,57 @@
-import { PaginatorProps } from 'primereact/paginator';
+import { PaginatorProps } from "primereact/paginator";
+
+export type FirstPageLinkType = React.ReactNode;
+
+export type PrevPageLinkType = React.ReactNode;
+
+export type PageLinksType = React.ReactNode;
+
+export type NextPageLinkType = React.ReactNode;
+
+export type LastPageLinkType = React.ReactNode;
+
+export type RowsPerPageDropdownType = React.ReactNode;
+
+export type CurrentPageReportType = React.ReactNode;
+
+export type PaginatorTemplateTypes =
+	| 'Label'
+	| 'LabelBorder'
+	| 'GoTo'
+	| 'GoToBorder'
+	| 'GoToLabel'
+	| 'GoToLabelBorder'
+	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToCorporate'
+	| 'ButtonsItemsGoToBorder'
+	| 'ItemsLabel'
+	| 'ItemsLabelBorder'
+	| 'Toolbar'
+	| PaginatorTemplateOptions;
+
+export interface PaginatorTemplateOptions {
+	layout?: string;
+	FirstPageLink?: FirstPageLinkType;
+	PrevPageLink?: PrevPageLinkType;
+	PageLinks?: PageLinksType;
+	NextPageLink?: NextPageLinkType;
+	LastPageLink?: LastPageLinkType;
+	RowsPerPageDropdown?: RowsPerPageDropdownType;
+	CurrentPageReport?: CurrentPageReportType;
+}
+
+export type PaginatorTemplate =
+	| 'Label'
+	| 'LabelBorder'
+	| 'GoTo'
+	| 'GoToBorder'
+	| 'GoToLabel'
+	| 'GoToLabelBorder'
+	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToBorder'
+	| 'ItemsLabel'
+	| 'ItemsLabelBorder'
+	| 'Toolbar';
 
 export interface ISmartState {}
 
