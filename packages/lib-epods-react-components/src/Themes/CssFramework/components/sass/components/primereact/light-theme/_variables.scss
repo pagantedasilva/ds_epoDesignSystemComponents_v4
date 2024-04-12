@@ -1,11 +1,11 @@
 $primaryColor: #64b5f6 !default;
-$primaryLightColor: scale-color($primaryColor, $lightness: 30%) !default;
+$primaryLightColor: var(--epods--color-bg-primary) !default;
 $primaryDarkColor: scale-color($primaryColor, $lightness: -10%) !default;
 $primaryDarkerColor: scale-color($primaryColor, $lightness: -20%) !default;
-$primaryTextColor: #212529 !default;
+$primaryTextColor: var(--epods--color-text-button) !default;
 
-$highlightBg: rgba(100, 181, 246, 0.16) !default;
-$highlightTextColor: rgba(255, 255, 255, 0.87) !default;
+$highlightBg: var(--epods--color-bg-heading) !default;
+$highlightTextColor: var(--epods--color-text-primary-action) !default;
 $highlightFocusBg: rgba($primaryColor, 0.24) !default;
 
-@import "../_variables";
+@import '../_variables';

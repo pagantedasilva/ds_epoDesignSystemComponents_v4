@@ -1,51 +1,55 @@
 $colors: (
-  "blue": #2196f3,
-  "green": #4caf50,
-  "yellow": #fbc02d,
-  "cyan": #00bcd4,
-  "pink": #e91e63,
-  "indigo": #3f51b5,
-  "teal": #009688,
-  "orange": #f57c00,
-  "bluegray": #607d8b,
-  "purple": #9c27b0,
-  "red": #ff4032,
-  "primary": $primaryColor,
-) !default;
+	'blue': #3b82f6,
+	'green': #22c55e,
+	'yellow': #eab308,
+	'cyan': #06b6d4,
+	'pink': #ec4899,
+	'indigo': #6366f1,
+	'teal': #14b8a6,
+	'orange': #f97316,
+	'bluegray': #64748b,
+	'purple': #a855f7,
+	'red': #ff3d32,
+	'primary': $primaryColor,
+);
 
-//shades
-$shade000: rgba(255, 255, 255, 0.87) !default; //text color
-$shade100: rgba(255, 255, 255, 0.6) !default; //text secondary color
-$shade500: #464646 !default;
-$shade600: #383838 !default; //input bg, border, divider
-$shade700: #2b2b2b !default; //unused
-$shade800: #1e1e1e !default; //elevated surface
-$shade900: #121212 !default; //ground surface
-
-$hoverBg: rgba(255, 255, 255, 0.03) !default;
+//reused color variables
+$shade000: #ffffff !default; //surface
+$shade100: var(--epods--color-bg-heading) !default; //header background (Original: #f9fafb)
+$shade200: #f3f4f6 !default; //hover background
+$shade300: var(--epods--color-border-light) !default; //border, divider (Original: #e5e7eb)
+$shade400: var(--epods--color-border) !default; //input border (Original #d1d5db)
+$shade500: #9ca3af !default; //input icon
+$shade600: #6b7280 !default; //text secondary color
+$shade700: var(--epods--color-text-primary) !default; //text color (Original: #4b5563)
+$shade800: var(--epods--color-text-primary) !default; //header text color (Original: #374151)
+$shade900: #1f2937 !default; //unused
 
 //global
-$fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-  Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-$fontSize: 1rem !default;
-$fontWeight: normal !default;
-$textColor: $shade000 !default;
-$textSecondaryColor: $shade100 !default;
-$borderRadius: 3px !default;
+$fontFamily: var(--epods--font-secondary) !default;
+$fontSize: 16px !default;
+$fontWeight: 100 !default;
+$textColor: $shade700 !default;
+$textSecondaryColor: $shade600 !default;
+$borderRadius: var(--epods--border-radius) !default;
 $transitionDuration: 0.2s !default;
-$formElementTransition: background-color $transitionDuration,
-  color $transitionDuration, border-color $transitionDuration,
-  box-shadow $transitionDuration !default;
-$actionIconTransition: background-color $transitionDuration,
-  color $transitionDuration, box-shadow $transitionDuration !default;
+$formElementTransition:
+	background-color $transitionDuration,
+	color $transitionDuration,
+	border-color $transitionDuration,
+	box-shadow $transitionDuration !default;
+$actionIconTransition:
+	background-color $transitionDuration,
+	color $transitionDuration,
+	box-shadow $transitionDuration !default;
 $listItemTransition: box-shadow $transitionDuration !default;
 $primeIconFontSize: 1rem !default;
-$divider: 1px solid $shade600 !default;
-$inlineSpacing: 0.5rem !default; //spacing between inline elements
-$disabledOpacity: 0.4 !default; //opacity of a disabled item
-$maskBg: rgba(0, 0, 0, 0.4) !default; //modal mask bg color
+$divider: 1px solid $shade300 !default;
+$inlineSpacing: 0.5rem !default;
+$disabledOpacity: 0.6 !default;
+$maskBg: rgba(0, 0, 0, 0.4) !default;
 $loadingIconFontSize: 2rem !default;
-$errorColor: #ef9a9a !default;
+$errorColor: #e24c4c !default;
 
 //scale
 $scaleSM: 0.875 !default;
@@ -55,78 +59,80 @@ $scaleLG: 1.25 !default;
 $focusOutlineColor: $primaryLightColor !default;
 $focusOutline: 0 none !default;
 $focusOutlineOffset: 0 !default;
-$focusShadow: 0 0 0 1px $focusOutlineColor !default;
+$focusShadow:
+	0 0 0 2px var(--epods--color-bg) inset,
+	0 0 0 1px var(--epods--color-bg-primary) !default;
 
 //action icons
 $actionIconWidth: 2rem !default;
 $actionIconHeight: 2rem !default;
 $actionIconBg: transparent !default;
 $actionIconBorder: 0 none !default;
-$actionIconColor: $shade100 !default;
-$actionIconHoverBg: $hoverBg !default;
+$actionIconColor: $shade600 !default;
+$actionIconHoverBg: $shade200 !default;
 $actionIconHoverBorderColor: transparent !default;
-$actionIconHoverColor: $shade000 !default;
+$actionIconHoverColor: $shade800 !default;
 $actionIconBorderRadius: 50% !default;
 
 //input field (e.g. inputtext, spinner, inputmask)
-$inputPadding: 0.5rem 0.5rem !default;
+$inputPadding: 0.75rem 0.75rem !default;
 $inputTextFontSize: 1rem !default;
-$inputBg: $shade900 !default;
-$inputTextColor: $shade000 !default;
-$inputIconColor: $shade100 !default;
-$inputBorder: 1px solid $shade600 !default;
+
+$inputBg: $shade000 !default;
+$inputTextColor: $shade700 !default;
+$inputIconColor: $shade600 !default;
+$inputBorder: 1px solid $shade400 !default;
 $inputHoverBorderColor: $primaryColor !default;
 $inputFocusBorderColor: $primaryColor !default;
 $inputErrorBorderColor: $errorColor !default;
-$inputPlaceholderTextColor: $shade100 !default;
-$inputFilledBg: $shade600 !default;
+$inputPlaceholderTextColor: $shade600 !default;
+$inputFilledBg: $shade200 !default;
 $inputFilledHoverBg: $inputFilledBg !default;
-$inputFilledFocusBg: $inputFilledBg !default;
+$inputFilledFocusBg: $shade000 !default;
 
 //input groups
-$inputGroupBg: $shade800 !default;
-$inputGroupTextColor: $shade100 !default;
-$inputGroupAddOnMinWidth: 2.357rem !default;
+$inputGroupBg: $shade200 !default;
+$inputGroupTextColor: $shade600 !default;
+$inputGroupAddOnMinWidth: 3rem !default;
 
 //input lists (e.g. dropdown, autocomplete, multiselect, orderlist)
-$inputListBg: $shade800 !default;
-$inputListTextColor: $shade000 !default;
+$inputListBg: $shade000 !default;
+$inputListTextColor: $shade700 !default;
 $inputListBorder: $inputBorder !default;
-$inputListPadding: 0.5rem 0 !default;
-$inputListItemPadding: 0.5rem 1rem !default;
+$inputListPadding: 0.75rem 0 !default;
+$inputListItemPadding: 0.75rem 1.25rem !default;
 $inputListItemBg: transparent !default;
-$inputListItemTextColor: $shade000 !default;
-$inputListItemHoverBg: $hoverBg !default;
-$inputListItemTextHoverColor: $shade000 !default;
-$inputListItemTextFocusColor: $shade000 !default;
-$inputListItemFocusBg: rgba(255, 255, 255, 0.09) !default;
+$inputListItemTextColor: $shade700 !default;
+$inputListItemHoverBg: $shade200 !default;
+$inputListItemTextFocusColor: $shade700 !default;
+$inputListItemFocusBg: $shade300 !default;
+$inputListItemTextHoverColor: $shade700 !default;
 $inputListItemBorder: 0 none !default;
 $inputListItemBorderRadius: 0 !default;
 $inputListItemMargin: 0 !default;
-$inputListItemFocusShadow: inset 0 0 0 0.15rem $focusOutlineColor !default;
-$inputListHeaderPadding: 0.5rem 1rem !default;
+$inputListItemFocusShadow: inset 0 0 0 1px $focusOutlineColor !default;
+$inputListHeaderPadding: 0.75rem 1.25rem !default;
 $inputListHeaderMargin: 0 !default;
-$inputListHeaderBg: $shade800 !default;
-$inputListHeaderTextColor: $shade000 !default;
-$inputListHeaderBorder: 0 none !default;
+$inputListHeaderBg: $shade100 !default;
+$inputListHeaderTextColor: $shade800 !default;
+$inputListHeaderBorder: 1px solid $shade300 !default;
 
 //inputs with overlays (e.g. autocomplete, dropdown, multiselect)
 $inputOverlayBg: $inputListBg !default;
 $inputOverlayHeaderBg: $inputListHeaderBg !default;
-$inputOverlayBorder: 1px solid $shade600 !default;
-$inputOverlayShadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2),
-  0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12) !default;
+$inputOverlayBorder: 0 none !default;
+$inputOverlayShadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !default;
 
 //password
-$passwordMeterBg: $shade600 !default;
-$passwordWeakBg: #f48fb1 !default;
-$passwordMediumBg: #ffe082 !default;
-$passwordStrongBg: #c5e1a5 !default;
+$passwordMeterBg: $shade300 !default;
+$passwordWeakBg: #ea5455 !default;
+$passwordMediumBg: #ff9f42 !default;
+$passwordStrongBg: #29c76f !default;
 
 //button
-$buttonPadding: 0.5rem 1rem !default;
-$buttonIconOnlyWidth: 2.357rem !default;
-$buttonIconOnlyPadding: 0.5rem 0 !default;
+$buttonPadding: 0.75rem 1.25rem !default;
+$buttonIconOnlyWidth: 3rem !default;
+$buttonIconOnlyPadding: 0.75rem 0 !default;
 $buttonBg: $primaryColor !default;
 $buttonTextColor: $primaryTextColor !default;
 $buttonBorder: 1px solid $primaryColor !default;
@@ -136,156 +142,117 @@ $buttonHoverBorderColor: $primaryDarkColor !default;
 $buttonActiveBg: $primaryDarkerColor !default;
 $buttonTextActiveColor: $primaryTextColor !default;
 $buttonActiveBorderColor: $primaryDarkerColor !default;
-$raisedButtonShadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
-  0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12) !default;
+$raisedButtonShadow:
+	0 3px 1px -2px rgba(0, 0, 0, 0.2),
+	0 2px 2px 0 rgba(0, 0, 0, 0.14),
+	0 1px 5px 0 rgba(0, 0, 0, 0.12) !default;
 $roundedButtonBorderRadius: 2rem !default;
 
 $textButtonHoverBgOpacity: 0.04 !default;
 $textButtonActiveBgOpacity: 0.16 !default;
 $outlinedButtonBorder: 1px solid !default;
 $plainButtonTextColor: $textSecondaryColor !default;
-$plainButtonHoverBgColor: $hoverBg !default;
-$plainButtonActiveBgColor: rgba(255, 255, 255, 0.16) !default;
+$plainButtonHoverBgColor: $shade200 !default;
+$plainButtonActiveBgColor: $shade300 !default;
 
-$secondaryButtonBg: #78909c !default;
+$secondaryButtonBg: #64748b !default;
 $secondaryButtonTextColor: #ffffff !default;
-$secondaryButtonBorder: 1px solid $secondaryButtonBg !default;
-$secondaryButtonHoverBg: scale-color(
-  $secondaryButtonBg,
-  $lightness: -10%
-) !default;
+$secondaryButtonBorder: 1px solid #64748b !default;
+$secondaryButtonHoverBg: #475569 !default;
 $secondaryButtonTextHoverColor: $secondaryButtonTextColor !default;
-$secondaryButtonHoverBorderColor: scale-color(
-  $secondaryButtonBg,
-  $lightness: -10%
-) !default;
-$secondaryButtonActiveBg: scale-color(
-  $secondaryButtonBg,
-  $lightness: -20%
-) !default;
+$secondaryButtonHoverBorderColor: #475569 !default;
+$secondaryButtonActiveBg: #334155 !default;
 $secondaryButtonTextActiveColor: $secondaryButtonTextColor !default;
-$secondaryButtonActiveBorderColor: scale-color(
-  $secondaryButtonBg,
-  $lightness: -20%
-) !default;
-$secondaryButtonFocusShadow: 0 0 0 1px
-  scale-color($secondaryButtonBg, $lightness: 30%) !default;
+$secondaryButtonActiveBorderColor: #334155 !default;
+$secondaryButtonFocusShadow: 0 0 0 0.2rem #e2e8f0 !default;
 
-$infoButtonBg: #81d4fa !default;
-$infoButtonTextColor: #121212 !default;
-$infoButtonBorder: 1px solid $infoButtonBg !default;
-$infoButtonHoverBg: scale-color($infoButtonBg, $lightness: -10%) !default;
+$infoButtonBg: #0ea5e9 !default;
+$infoButtonTextColor: #ffffff !default;
+$infoButtonBorder: 1px solid #0ea5e9 !default;
+$infoButtonHoverBg: #0284c7 !default;
 $infoButtonTextHoverColor: $infoButtonTextColor !default;
-$infoButtonHoverBorderColor: scale-color(
-  $infoButtonBg,
-  $lightness: -10%
-) !default;
-$infoButtonActiveBg: scale-color($infoButtonBg, $lightness: -20%) !default;
+$infoButtonHoverBorderColor: #0284c7 !default;
+$infoButtonActiveBg: #0369a1 !default;
 $infoButtonTextActiveColor: $infoButtonTextColor !default;
-$infoButtonActiveBorderColor: scale-color(
-  $infoButtonBg,
-  $lightness: -20%
-) !default;
-$infoButtonFocusShadow: 0 0 0 1px scale-color($infoButtonBg, $lightness: 30%) !default;
+$infoButtonActiveBorderColor: #0369a1 !default;
+$infoButtonFocusShadow: 0 0 0 0.2rem #bfdbfe !default;
 
-$successButtonBg: #c5e1a5 !default;
-$successButtonTextColor: #121212 !default;
-$successButtonBorder: 1px solid $successButtonBg !default;
-$successButtonHoverBg: scale-color($successButtonBg, $lightness: -10%) !default;
+$successButtonBg: #22c55e !default;
+$successButtonTextColor: #ffffff !default;
+$successButtonBorder: 1px solid #22c55e !default;
+$successButtonHoverBg: #16a34a !default;
 $successButtonTextHoverColor: $successButtonTextColor !default;
-$successButtonHoverBorderColor: scale-color(
-  $successButtonBg,
-  $lightness: -10%
-) !default;
-$successButtonActiveBg: scale-color(
-  $successButtonBg,
-  $lightness: -20%
-) !default;
+$successButtonHoverBorderColor: #16a34a !default;
+$successButtonActiveBg: #15803d !default;
 $successButtonTextActiveColor: $successButtonTextColor !default;
-$successButtonActiveBorderColor: scale-color(
-  $successButtonBg,
-  $lightness: -20%
-) !default;
-$successButtonFocusShadow: 0 0 0 1px
-  scale-color($successButtonBg, $lightness: 30%) !default;
+$successButtonActiveBorderColor: #15803d !default;
+$successButtonFocusShadow: 0 0 0 0.2rem #bbf7d0 !default;
 
-$warningButtonBg: #ffe082 !default;
-$warningButtonTextColor: #121212 !default;
-$warningButtonBorder: 1px solid $warningButtonBg !default;
-$warningButtonHoverBg: scale-color($warningButtonBg, $lightness: -10%) !default;
+$warningButtonBg: #f97316 !default;
+$warningButtonTextColor: #ffffff !default;
+$warningButtonBorder: 1px solid #f97316 !default;
+$warningButtonHoverBg: #ea580c !default;
 $warningButtonTextHoverColor: $warningButtonTextColor !default;
-$warningButtonHoverBorderColor: scale-color(
-  $warningButtonBg,
-  $lightness: -10%
-) !default;
-$warningButtonActiveBg: scale-color(
-  $warningButtonBg,
-  $lightness: -20%
-) !default;
+$warningButtonHoverBorderColor: #ea580c !default;
+$warningButtonActiveBg: #c2410c !default;
 $warningButtonTextActiveColor: $warningButtonTextColor !default;
-$warningButtonActiveBorderColor: scale-color(
-  $warningButtonBg,
-  $lightness: -20%
-) !default;
-$warningButtonFocusShadow: 0 0 0 1px
-  scale-color($warningButtonBg, $lightness: 30%) !default;
+$warningButtonActiveBorderColor: #c2410c !default;
+$warningButtonFocusShadow: 0 0 0 0.2rem #fde68a !default;
 
-$helpButtonBg: #ce93d8 !default;
-$helpButtonTextColor: #121212 !default;
-$helpButtonBorder: 1px solid $helpButtonBg !default;
-$helpButtonHoverBg: scale-color($helpButtonBg, $lightness: -10%) !default;
+$helpButtonBg: #a855f7 !default;
+$helpButtonTextColor: #ffffff !default;
+$helpButtonBorder: 1px solid #a855f7 !default;
+$helpButtonHoverBg: #9333ea !default;
 $helpButtonTextHoverColor: $helpButtonTextColor !default;
-$helpButtonHoverBorderColor: scale-color(
-  $helpButtonBg,
-  $lightness: -10%
-) !default;
-$helpButtonActiveBg: scale-color($helpButtonBg, $lightness: -20%) !default;
+$helpButtonHoverBorderColor: #9333ea !default;
+$helpButtonActiveBg: #7e22ce !default;
 $helpButtonTextActiveColor: $helpButtonTextColor !default;
-$helpButtonActiveBorderColor: scale-color(
-  $helpButtonBg,
-  $lightness: -20%
-) !default;
-$helpButtonFocusShadow: 0 0 0 1px scale-color($helpButtonBg, $lightness: 30%) !default;
+$helpButtonActiveBorderColor: #7e22ce !default;
+$helpButtonFocusShadow: 0 0 0 0.2rem #e9d5ff !default;
 
-$dangerButtonBg: #f48fb1 !default;
-$dangerButtonTextColor: #121212 !default;
+$dangerButtonBg: #ef4444 !default;
+$dangerButtonTextColor: #ffffff !default;
 $dangerButtonBorder: 1px solid $dangerButtonBg !default;
-$dangerButtonHoverBg: scale-color($dangerButtonBg, $lightness: -10%) !default;
+$dangerButtonHoverBg: #dc2626 !default;
 $dangerButtonTextHoverColor: $dangerButtonTextColor !default;
-$dangerButtonHoverBorderColor: scale-color(
-  $dangerButtonBg,
-  $lightness: -10%
-) !default;
-$dangerButtonActiveBg: scale-color($dangerButtonBg, $lightness: -20%) !default;
+$dangerButtonHoverBorderColor: #dc2626 !default;
+$dangerButtonActiveBg: #b91c1c !default;
 $dangerButtonTextActiveColor: $dangerButtonTextColor !default;
-$dangerButtonActiveBorderColor: scale-color(
-  $dangerButtonBg,
-  $lightness: -20%
-) !default;
-$dangerButtonFocusShadow: 0 0 0 1px
-  scale-color($dangerButtonBg, $lightness: 30%) !default;
+$dangerButtonActiveBorderColor: #b91c1c !default;
+$dangerButtonFocusShadow: 0 0 0 0.2rem #fecaca !default;
 
-$linkButtonColor: $primaryColor !default;
-$linkButtonHoverColor: $primaryColor !default;
+$contrastButtonBg: $shade900 !default;
+$contrastButtonTextColor: #ffffff !default;
+$contrastButtonBorder: 1px solid $contrastButtonBg !default;
+$contrastButtonHoverBg: $shade800 !default;
+$contrastButtonTextHoverColor: $contrastButtonTextColor !default;
+$contrastButtonHoverBorderColor: $shade800 !default;
+$contrastButtonActiveBg: $shade700 !default;
+$contrastButtonTextActiveColor: $contrastButtonTextColor !default;
+$contrastButtonActiveBorderColor: $shade700 !default;
+$contrastButtonFocusShadow: none !default;
+
+$linkButtonColor: $primaryDarkerColor !default;
+$linkButtonHoverColor: $primaryDarkerColor !default;
 $linkButtonTextHoverDecoration: underline !default;
-$linkButtonFocusShadow: 0 0 0 1px $focusOutlineColor !default;
+$linkButtonFocusShadow: 0 0 0 0.2rem $focusOutlineColor !default;
 
 //checkbox
-$checkboxWidth: 20px !default;
-$checkboxHeight: 20px !default;
-$checkboxBorder: 2px solid $shade600 !default;
+$checkboxWidth: 18px !default;
+$checkboxHeight: 18px !default;
+$checkboxBorder: 1px solid $shade400 !default;
 $checkboxIconFontSize: 14px !default;
-$checkboxActiveBorderColor: $primaryColor !default;
-$checkboxActiveBg: $primaryColor !default;
+$checkboxActiveBorderColor: var(--epods--color-bg-primary) !default;
+$checkboxActiveBg: var(--epods--color-bg-primary) !default;
 $checkboxIconActiveColor: $primaryTextColor !default;
 $checkboxActiveHoverBg: $primaryDarkerColor !default;
 $checkboxIconActiveHoverColor: $primaryTextColor !default;
 $checkboxActiveHoverBorderColor: $primaryDarkerColor !default;
 
 //radiobutton
-$radiobuttonWidth: 20px !default;
-$radiobuttonHeight: 20px !default;
-$radiobuttonBorder: 2px solid $shade600 !default;
+$radiobuttonWidth: 22px !default;
+$radiobuttonHeight: 22px !default;
+$radiobuttonBorder: 2px solid $shade400 !default;
 $radiobuttonIconSize: 12px !default;
 $radiobuttonActiveBorderColor: $primaryColor !default;
 $radiobuttonActiveBg: $primaryColor !default;
@@ -297,19 +264,19 @@ $radiobuttonActiveHoverBorderColor: $primaryDarkerColor !default;
 //colorpicker
 $colorPickerPreviewWidth: 2rem !default;
 $colorPickerPreviewHeight: 2rem !default;
-$colorPickerBg: $shade800 !default;
-$colorPickerBorder: 1px solid $shade600 !default;
+$colorPickerBg: #323232 !default;
+$colorPickerBorder: 1px solid #191919 !default;
 $colorPickerHandleColor: $shade000 !default;
 
 //togglebutton
-$toggleButtonBg: $shade800 !default;
-$toggleButtonBorder: 1px solid $shade600 !default;
-$toggleButtonTextColor: $shade000 !default;
-$toggleButtonIconColor: $shade100 !default;
-$toggleButtonHoverBg: $hoverBg !default;
-$toggleButtonHoverBorderColor: $shade600 !default;
-$toggleButtonTextHoverColor: $shade000 !default;
-$toggleButtonIconHoverColor: $shade100 !default;
+$toggleButtonBg: $inputBg !default;
+$toggleButtonBorder: 1px solid $shade400 !default;
+$toggleButtonTextColor: $shade700 !default;
+$toggleButtonIconColor: $shade600 !default;
+$toggleButtonHoverBg: $shade200 !default;
+$toggleButtonHoverBorderColor: $shade400 !default;
+$toggleButtonTextHoverColor: $shade700 !default;
+$toggleButtonIconHoverColor: $shade800 !default;
 $toggleButtonActiveBg: $primaryColor !default;
 $toggleButtonActiveBorderColor: $primaryColor !default;
 $toggleButtonTextActiveColor: $primaryTextColor !default;
@@ -321,25 +288,25 @@ $toggleButtonIconActiveHoverColor: $primaryTextColor !default;
 
 //inplace
 $inplacePadding: $inputPadding !default;
-$inplaceHoverBg: $hoverBg !default;
-$inplaceTextHoverColor: $shade000 !default;
+$inplaceHoverBg: $shade200 !default;
+$inplaceTextHoverColor: $shade700 !default;
 
 //rating
 $ratingIconFontSize: 1.143rem !default;
-$ratingCancelIconColor: #f48fb1 !default;
-$ratingCancelIconHoverColor: #f48fb1 !default;
-$ratingStarIconOffColor: $shade000 !default;
+$ratingCancelIconColor: #ea5455 !default;
+$ratingCancelIconHoverColor: #e73d3e !default;
+$ratingStarIconOffColor: $shade700 !default;
 $ratingStarIconOnColor: $primaryColor !default;
 $ratingStarIconHoverColor: $primaryColor !default;
 
 //slider
-$sliderBg: $shade600 !default;
+$sliderBg: $shade300 !default;
 $sliderBorder: 0 none !default;
 $sliderHorizontalHeight: 0.286rem !default;
 $sliderVerticalWidth: 0.286rem !default;
 $sliderHandleWidth: 1.143rem !default;
 $sliderHandleHeight: 1.143rem !default;
-$sliderHandleBg: $shade600 !default;
+$sliderHandleBg: $shade000 !default;
 $sliderHandleBorder: 2px solid $primaryColor !default;
 $sliderHandleBorderRadius: 50% !default;
 $sliderHandleHoverBorderColor: $primaryColor !default;
@@ -349,17 +316,17 @@ $sliderRangeBg: $primaryColor !default;
 //calendar
 $calendarTableMargin: 0.5rem 0 !default;
 $calendarPadding: 0.5rem !default;
-$calendarBg: $shade800 !default;
+$calendarBg: $shade000 !default;
 $calendarInlineBg: $calendarBg !default;
-$calendarTextColor: $shade000 !default;
+$calendarTextColor: $shade700 !default;
 $calendarBorder: $inputListBorder !default;
 $calendarOverlayBorder: $inputOverlayBorder !default;
 
 $calendarHeaderPadding: 0.5rem !default;
-$calendarHeaderBg: $shade800 !default;
+$calendarHeaderBg: $shade000 !default;
 $calendarInlineHeaderBg: $calendarBg !default;
-$calendarHeaderBorder: 1px solid $shade600 !default;
-$calendarHeaderTextColor: $shade000 !default;
+$calendarHeaderBorder: 1px solid $shade300 !default;
+$calendarHeaderTextColor: $shade700 !default;
 $calendarHeaderFontWeight: 600 !default;
 $calendarHeaderCellPadding: 0.5rem !default;
 $calendarMonthYearHeaderHoverTextColor: $primaryColor !default;
@@ -369,10 +336,10 @@ $calendarCellDateWidth: 2.5rem !default;
 $calendarCellDateHeight: 2.5rem !default;
 $calendarCellDateBorderRadius: 50% !default;
 $calendarCellDateBorder: 1px solid transparent !default;
-$calendarCellDateHoverBg: $hoverBg !default;
-$calendarCellDateTodayBg: transparent !default;
+$calendarCellDateHoverBg: $shade200 !default;
+$calendarCellDateTodayBg: $shade400 !default;
 $calendarCellDateTodayBorderColor: transparent !default;
-$calendarCellDateTodayTextColor: $primaryColor !default;
+$calendarCellDateTodayTextColor: $shade700 !default;
 
 $calendarButtonBarPadding: 1rem 0 !default;
 $calendarTimePickerPadding: 0.5rem !default;
@@ -390,57 +357,57 @@ $inputSwitchHandleWidth: 1.25rem !default;
 $inputSwitchHandleHeight: 1.25rem !default;
 $inputSwitchHandleBorderRadius: 50% !default;
 $inputSwitchSliderPadding: 0.25rem !default;
-$inputSwitchSliderOffBg: $shade600 !default;
-$inputSwitchHandleOffBg: $shade100 !default;
-$inputSwitchSliderOffHoverBg: $hoverBg !default;
+$inputSwitchSliderOffBg: $shade400 !default;
+$inputSwitchHandleOffBg: $shade000 !default;
+$inputSwitchSliderOffHoverBg: #b7bcc5 !default;
 $inputSwitchSliderOnBg: $primaryColor !default;
 $inputSwitchSliderOnHoverBg: $primaryDarkColor !default;
 $inputSwitchHandleOnBg: $shade000 !default;
 
 //panel
-$panelHeaderBorderColor: $shade600 !default;
-$panelHeaderBorder: 1px solid $shade600 !default;
-$panelHeaderBg: $shade800 !default;
-$panelHeaderTextColor: $shade000 !default;
-$panelHeaderFontWeight: 600 !default;
-$panelHeaderPadding: 1rem !default;
-$panelToggleableHeaderPadding: 0.5rem 1rem !default;
+$panelHeaderBorderColor: $shade300 !default;
+$panelHeaderBorder: 1px solid $shade300 !default;
+$panelHeaderBg: $shade100 !default;
+$panelHeaderTextColor: $shade800 !default;
+$panelHeaderFontWeight: 700 !default;
+$panelHeaderPadding: 1.25rem !default;
+$panelToggleableHeaderPadding: 0.75rem 1.25rem !default;
 
-$panelHeaderHoverBg: $hoverBg !default;
-$panelHeaderHoverBorderColor: $shade600 !default;
-$panelHeaderTextHoverColor: $shade000 !default;
+$panelHeaderHoverBg: $shade200 !default;
+$panelHeaderHoverBorderColor: $shade300 !default;
+$panelHeaderTextHoverColor: $shade800 !default;
 
-$panelContentBorderColor: $shade600 !default;
-$panelContentBorder: 1px solid $shade600 !default;
-$panelContentBg: $shade800 !default;
-$panelContentEvenRowBg: rgba(255, 255, 255, 0.01) !default;
-$panelContentTextColor: $shade000 !default;
-$panelContentPadding: 1rem !default;
+$panelContentBorderColor: $shade300 !default;
+$panelContentBorder: 1px solid $shade300 !default;
+$panelContentBg: $shade000 !default;
+$panelContentEvenRowBg: #f8f8fa !default;
+$panelContentTextColor: $shade700 !default;
+$panelContentPadding: 1.25rem !default;
 
-$panelFooterBorder: 1px solid $shade600 !default;
-$panelFooterBg: $shade800 !default;
-$panelFooterTextColor: $shade000 !default;
-$panelFooterPadding: 0.5rem 1rem !default;
+$panelFooterBorder: 1px solid $shade300 !default;
+$panelFooterBg: $shade000 !default;
+$panelFooterTextColor: $shade700 !default;
+$panelFooterPadding: 0.75rem 1.25rem !default;
 
 //accordion
-$accordionSpacing: 0 !default;
+$accordionSpacing: 4px !default;
 $accordionHeaderBorder: $panelHeaderBorder !default;
 $accordionHeaderBg: $panelHeaderBg !default;
-$accordionHeaderTextColor: $panelHeaderTextColor !default;
+$accordionHeaderTextColor: $shade600 !default;
 $accordionHeaderFontWeight: $panelHeaderFontWeight !default;
 $accordionHeaderPadding: $panelHeaderPadding !default;
 
-$accordionHeaderHoverBg: $hoverBg !default;
-$accordionHeaderHoverBorderColor: $shade600 !default;
-$accordionHeaderTextHoverColor: $shade000 !default;
+$accordionHeaderHoverBg: $shade200 !default;
+$accordionHeaderHoverBorderColor: $shade300 !default;
+$accordionHeaderTextHoverColor: $shade800 !default;
 
 $accordionHeaderActiveBg: $panelHeaderBg !default;
-$accordionHeaderActiveBorderColor: $shade600 !default;
-$accordionHeaderTextActiveColor: $shade000 !default;
+$accordionHeaderActiveBorderColor: $shade300 !default;
+$accordionHeaderTextActiveColor: $shade800 !default;
 
-$accordionHeaderActiveHoverBg: $hoverBg !default;
-$accordionHeaderActiveHoverBorderColor: $shade600 !default;
-$accordionHeaderTextActiveHoverColor: $shade000 !default;
+$accordionHeaderActiveHoverBg: $shade200 !default;
+$accordionHeaderActiveHoverBorderColor: $shade300 !default;
+$accordionHeaderTextActiveHoverColor: $shade800 !default;
 
 $accordionContentBorder: $panelContentBorder !default;
 $accordionContentBg: $panelContentBg !default;
@@ -448,31 +415,31 @@ $accordionContentTextColor: $panelContentTextColor !default;
 $accordionContentPadding: $panelContentPadding !default;
 
 //tabview
-$tabviewNavBorder: 1px solid $shade600 !default;
+$tabviewNavBorder: 1px solid $shade300 !default;
 $tabviewNavBorderWidth: 0 0 2px 0 !default;
-$tabviewNavBg: transparent !default;
+$tabviewNavBg: $shade000 !default;
 
 $tabviewHeaderSpacing: 0 !default;
-$tabviewHeaderBorder: solid $shade600 !default;
+$tabviewHeaderBorder: solid $shade300 !default;
 $tabviewHeaderBorderWidth: 0 0 2px 0 !default;
-$tabviewHeaderBorderColor: transparent transparent $shade600 transparent !default;
-$tabviewHeaderBg: $shade800 !default;
-$tabviewHeaderTextColor: $shade100 !default;
+$tabviewHeaderBorderColor: transparent transparent $shade300 transparent !default;
+$tabviewHeaderBg: $shade000 !default;
+$tabviewHeaderTextColor: $shade600 !default;
 $tabviewHeaderFontWeight: $panelHeaderFontWeight !default;
 $tabviewHeaderPadding: $panelHeaderPadding !default;
 $tabviewHeaderMargin: 0 0 -2px 0 !default;
 
-$tabviewHeaderHoverBg: $shade800 !default;
-$tabviewHeaderHoverBorderColor: $primaryColor !default;
-$tabviewHeaderTextHoverColor: $shade000 !default;
+$tabviewHeaderHoverBg: $shade000 !default;
+$tabviewHeaderHoverBorderColor: $shade500 !default;
+$tabviewHeaderTextHoverColor: $shade600 !default;
 
-$tabviewHeaderActiveBg: $shade800 !default;
+$tabviewHeaderActiveBg: $shade000 !default;
 $tabviewHeaderActiveBorderColor: $primaryColor !default;
 $tabviewHeaderTextActiveColor: $primaryColor !default;
 
 $tabviewContentBorder: 0 none !default;
-$tabviewContentBg: $shade800 !default;
-$tabviewContentTextColor: $shade000 !default;
+$tabviewContentBg: $panelContentBg !default;
+$tabviewContentTextColor: $panelContentTextColor !default;
 $tabviewContentPadding: $panelContentPadding !default;
 
 //upload
@@ -481,18 +448,20 @@ $fileUploadContentPadding: 2rem 1rem !default;
 
 //scrollpanel
 $scrollPanelTrackBorder: 0 none !default;
-$scrollPanelTrackBg: $shade600 !default;
+$scrollPanelTrackBg: $shade100 !default;
 
 //card
-$cardBodyPadding: 1rem !default;
+$cardBodyPadding: 1.25rem !default;
 $cardTitleFontSize: 1.5rem !default;
 $cardTitleFontWeight: 700 !default;
-$cardSubTitleFontWeight: 700 !default;
-$cardSubTitleColor: $shade100 !default;
-$cardContentPadding: 1rem 0 !default;
-$cardFooterPadding: 1rem 0 0 0 !default;
-$cardShadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14),
-  0 1px 3px 0 rgba(0, 0, 0, 0.12) !default;
+$cardSubTitleFontWeight: 400 !default;
+$cardSubTitleColor: $shade600 !default;
+$cardContentPadding: 1.25rem 0 !default;
+$cardFooterPadding: 1.25rem 0 0 0 !default;
+$cardShadow:
+	0 2px 1px -1px rgba(0, 0, 0, 0.2),
+	0 1px 1px 0 rgba(0, 0, 0, 0.14),
+	0 1px 3px 0 rgba(0, 0, 0, 0.12) !default;
 
 //editor
 $editorToolbarBg: $panelHeaderBg !default;
@@ -505,74 +474,82 @@ $editorContentBorder: $panelContentBorder !default;
 $editorContentBg: $panelContentBg !default;
 
 //paginator
-$paginatorBg: $shade800 !default;
-$paginatorTextColor: $shade100 !default;
-$paginatorBorder: solid $shade600 !default;
-$paginatorBorderWidth: 1px !default;
+$paginatorBg: $shade000 !default;
+$paginatorTextColor: $shade600 !default;
+$paginatorBorder: solid $shade200 !default;
+$paginatorBorderWidth: 0 !default;
 $paginatorPadding: 0.5rem 1rem !default;
-$paginatorElementWidth: 2.286em !default;
-$paginatorElementHeight: 2.286em !default;
+$paginatorElementWidth: $buttonIconOnlyWidth !default;
+$paginatorElementHeight: $buttonIconOnlyWidth !default;
 $paginatorElementBg: transparent !default;
 $paginatorElementBorder: 0 none !default;
-$paginatorElementIconColor: $shade100 !default;
-$paginatorElementHoverBg: $hoverBg !default;
+$paginatorElementIconColor: $shade600 !default;
+$paginatorElementHoverBg: $shade200 !default;
 $paginatorElementHoverBorderColor: transparent !default;
-$paginatorElementIconHoverColor: $shade000 !default;
-$paginatorElementBorderRadius: $borderRadius !default;
+$paginatorElementIconHoverColor: $shade800 !default;
+$paginatorElementBorderRadius: 50% !default;
 $paginatorElementMargin: 0.143rem !default;
 $paginatorElementPadding: 0 !default;
 
 //table
-$tableHeaderBorder: 1px solid $shade600 !default;
-$tableHeaderBorderWidth: 0 0 1px 0 !default;
-$tableHeaderBg: $shade800 !default;
-$tableHeaderTextColor: $shade100 !default;
-$tableHeaderFontWeight: 600 !default;
-$tableHeaderPadding: 1rem 1rem !default;
+$tableBodyBorder: 1px solid $shade300 !default;
 
-$tableHeaderCellPadding: 1rem 1rem !default;
-$tableHeaderCellBg: $shade800 !default;
-$tableHeaderCellTextColor: $shade000 !default;
-$tableHeaderCellFontWeight: 600 !default;
-$tableHeaderCellBorder: 1px solid $shade600 !default;
+$tableHeaderBorder: 0 !default;
+$tableHeaderBorderWidth: 0 !default;
+$tableHeaderBg: $shade100 !default;
+$tableHeaderTextColor: $shade800 !default;
+$tableHeaderFontFamily: var(--epods--font-base-semibold) !default;
+$tableHeaderFontWeight: 100 !default;
+$tableHeaderPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) !default;
+
+$tableHeaderCellPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
+	var(--epods--space-inset-s) !default;
+$tableHeaderCellBg: $shade100 !default;
+$tableHeaderCellTextColor: $shade800 !default;
+$tableHeaderCellFontFamily: var(--epods--font-base-bold) !default;
+$tableHeaderCellFontWeight: 100 !default;
+$tableHeaderCellBorder: 1px solid $shade300 !default;
 $tableHeaderCellBorderWidth: 0 0 1px 0 !default;
-$tableHeaderCellHoverBg: $hoverBg !default;
-$tableHeaderCellTextHoverColor: $shade000 !default;
-$tableHeaderCellIconColor: $shade100 !default;
-$tableHeaderCellIconHoverColor: $shade000 !default;
-$tableHeaderCellHighlightBg: $shade800 !default;
-$tableHeaderCellHighlightTextColor: $primaryColor !default;
-$tableHeaderCellHighlightHoverBg: $hoverBg !default;
-$tableHeaderCellHighlightTextHoverColor: $primaryColor !default;
+$tableHeaderCellHoverBg: $shade200 !default;
+$tableHeaderCellTextHoverColor: $shade800 !default;
+$tableHeaderCellIconColor: $shade800 !default;
+$tableHeaderCellIconHoverColor: $shade800 !default;
+$tableHeaderCellHighlightBg: $highlightBg !default;
+$tableHeaderCellHighlightTextColor: $highlightTextColor !default;
+$tableHeaderCellHighlightHoverBg: $highlightBg !default;
+$tableHeaderCellHighlightTextHoverColor: $highlightTextColor !default;
 $tableSortableColumnBadgeSize: 1.143rem !default;
 
-$tableBodyRowBg: $shade800 !default;
-$tableBodyRowTextColor: $shade000 !default;
-$tableBodyRowEvenBg: rgba(255, 255, 255, 0.01) !default;
-$tableBodyRowHoverBg: $hoverBg !default;
-$tableBodyRowTextHoverColor: $shade000 !default;
-$tableBodyCellBorder: 1px solid $shade600 !default;
+$tableBodyRowBg: $shade000 !default; // REVIEW DS => TRANSPARENT???
+$tableBodyRowTextColor: $shade700 !default;
+$tableBodyRowEvenBg: #f8f8fa !default;
+$tableBodyRowHoverBg: $shade200 !default;
+$tableBodyRowTextHoverColor: $shade700 !default;
+$tableBodyCellBorder: 1px solid $shade300 !default;
 $tableBodyCellBorderWidth: 0 0 1px 0 !default;
-$tableBodyCellPadding: 1rem 1rem !default;
+$tableBodyCellPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2)
+	var(--epods--space-inset-s) !default;
+$tableBodyRowOutlineColor: var(--epods--color-border-focus) !default;
 
 $tableFooterCellPadding: 1rem 1rem !default;
-$tableFooterCellBg: $shade800 !default;
-$tableFooterCellTextColor: $shade000 !default;
-$tableFooterCellFontWeight: 600 !default;
-$tableFooterCellBorder: 1px solid $shade600 !default;
+$tableFooterCellBg: $shade100 !default;
+$tableFooterCellTextColor: $shade800 !default;
+$tableFooterCellFontWeight: 700 !default;
+$tableFooterCellBorder: 1px solid $shade300 !default;
 $tableFooterCellBorderWidth: 0 0 1px 0 !default;
 $tableResizerHelperBg: $primaryColor !default;
 $tableDragHelperBg: rgba($primaryColor, 0.16) !default;
 
-$tableFooterBorder: 1px solid $shade600 !default;
-$tableFooterBorderWidth: 0 0 1px 0 !default;
-$tableFooterBg: $shade800 !default;
-$tableFooterTextColor: $shade000 !default;
-$tableFooterFontWeight: 600 !default;
-$tableFooterPadding: 1rem 1rem !default;
+$tableFooterBorder: 0 !default;
+$tableFooterBorderWidth: 0 !default;
+$tableFooterBg: $shade100 !default;
+$tableFooterTextColor: $shade800 !default;
+$tableFooterFontFamily: var(--epods--font-base-semibold) !default;
+$tableFooterFontWeight: 100 !default;
+$tableFooterPadding: var(--epods--space-inset-s2) var(--epods--space-inset-s) !default;
 
 $tableCellContentAlignment: left !default;
-$tableTopPaginatorBorderWidth: 1px 0 1px 0 !default;
+$tableTopPaginatorBorderWidth: 0 0 1px 0 !default;
 $tableBottomPaginatorBorderWidth: 0 0 1px 0 !default;
 
 $tableScaleSM: 0.5 !default;
@@ -581,21 +558,21 @@ $tableScaleLG: 1.25 !default;
 //dataview
 $dataViewContentPadding: 0 !default;
 $dataViewContentBorder: 0 none !default;
-$dataViewListItemBorder: solid $shade600 !default;
+$dataViewListItemBorder: solid $shade300 !default;
 $dataViewListItemBorderWidth: 0 0 1px 0 !default;
 
 //datascroller
 $dataScrollerContentPadding: 0 !default;
 $dataScrollerContentBorder: 0 none !default;
-$dataScrollerListItemBorder: solid $shade600 !default;
+$dataScrollerListItemBorder: solid $shade300 !default;
 $dataScrollerListItemBorderWidth: 0 0 1px 0 !default;
 
 //tree
 $treeContainerPadding: 0.286rem !default;
 $treeNodePadding: 0.143rem !default;
-$treeNodeContentPadding: 0 !default;
+$treeNodeContentPadding: 0.5rem !default;
 $treeNodeChildrenPadding: 0 0 0 1rem !default;
-$treeNodeIconColor: $shade100 !default;
+$treeNodeIconColor: $shade600 !default;
 
 //timeline
 $timelineVerticalEventContentPadding: 0 1rem !default;
@@ -604,16 +581,16 @@ $timelineEventMarkerWidth: 1rem !default;
 $timelineEventMarkerHeight: 1rem !default;
 $timelineEventMarkerBorderRadius: 50% !default;
 $timelineEventMarkerBorder: 2px solid $primaryColor !default;
-$timelineEventMarkerBackground: $shade800 !default;
+$timelineEventMarkerBackground: $primaryTextColor !default;
 $timelineEventConnectorSize: 2px !default;
-$timelineEventColor: $shade600 !default;
+$timelineEventColor: $shade300 !default;
 
 //org chart
-$organizationChartConnectorColor: $shade600 !default;
+$organizationChartConnectorColor: $shade300 !default;
 
 //message
 $messageMargin: 1rem 0 !default;
-$messagePadding: 1rem 1.5rem !default;
+$messagePadding: 1.25rem 1.75rem !default;
 $messageBorderWidth: 0 0 0 6px !default;
 $messageIconFontSize: 1.5rem !default;
 $messageTextFontSize: 1rem !default;
@@ -624,7 +601,7 @@ $inlineMessagePadding: $inputPadding !default;
 $inlineMessageMargin: 0 !default;
 $inlineMessageIconFontSize: 1rem !default;
 $inlineMessageTextFontSize: 1rem !default;
-$inlineMessageBorderWidth: 1px !default;
+$inlineMessageBorderWidth: 0px !default;
 
 //toast
 $toastIconFontSize: 2rem !default;
@@ -632,52 +609,39 @@ $toastMessageTextMargin: 0 0 0 1rem !default;
 $toastMargin: 0 0 1rem 0 !default;
 $toastPadding: 1rem !default;
 $toastBorderWidth: 0 0 0 6px !default;
-$toastShadow: none !default;
-$toastOpacity: 0.9 !default;
+$toastShadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !default;
+$toastOpacity: 1 !default;
 $toastTitleFontWeight: 700 !default;
 $toastDetailMargin: $inlineSpacing 0 0 0 !default;
 
 //severities
-$infoMessageBg: #b3e5fc !default;
-$infoMessageBorder: solid scale-color($infoMessageBg, $lightness: -50%) !default;
-$infoMessageTextColor: scale-color($infoMessageBg, $lightness: -75%) !default;
-$infoMessageIconColor: scale-color($infoMessageBg, $lightness: -75%) !default;
-$successMessageBg: #c8e6c9 !default;
-$successMessageBorder: solid scale-color($successMessageBg, $lightness: -50%) !default;
-$successMessageTextColor: scale-color(
-  $successMessageBg,
-  $lightness: -75%
-) !default;
-$successMessageIconColor: scale-color(
-  $successMessageBg,
-  $lightness: -75%
-) !default;
-$warningMessageBg: #ffecb3 !default;
-$warningMessageBorder: solid scale-color($warningMessageBg, $lightness: -50%) !default;
-$warningMessageTextColor: scale-color(
-  $warningMessageBg,
-  $lightness: -75%
-) !default;
-$warningMessageIconColor: scale-color(
-  $warningMessageBg,
-  $lightness: -75%
-) !default;
-$errorMessageBg: #ffcdd2 !default;
-$errorMessageBorder: solid scale-color($errorMessageBg, $lightness: -50%) !default;
-$errorMessageTextColor: scale-color($errorMessageBg, $lightness: -75%) !default;
-$errorMessageIconColor: scale-color($errorMessageBg, $lightness: -75%) !default;
+$infoMessageBg: rgba(219, 234, 254, 0.7) !default;
+$infoMessageBorder: solid #3b82f6 !default;
+$infoMessageTextColor: #3b82f6 !default;
+$infoMessageIconColor: #3b82f6 !default;
+$successMessageBg: rgba(228, 248, 240, 0.7) !default;
+$successMessageBorder: solid #1ea97c !default;
+$successMessageTextColor: #1ea97c !default;
+$successMessageIconColor: #1ea97c !default;
+$warningMessageBg: rgba(255, 242, 226, 0.7) !default;
+$warningMessageBorder: solid #cc8925 !default;
+$warningMessageTextColor: #cc8925 !default;
+$warningMessageIconColor: #cc8925 !default;
+$errorMessageBg: rgba(255, 231, 230, 0.7) !default;
+$errorMessageBorder: solid #ff5757 !default;
+$errorMessageTextColor: #ff5757 !default;
+$errorMessageIconColor: #ff5757 !default;
 
 //overlays
-$overlayContentBorder: 1px solid $shade600 !default;
+$overlayContentBorder: 0 none !default;
 $overlayContentBg: $panelContentBg !default;
-$overlayContainerShadow: 0px 11px 15px -7px rgba(0, 0, 0, 0.2),
-  0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12) !default;
+$overlayContainerShadow: 0 1px 3px rgba(0, 0, 0, 0.3) !default;
 
 //dialog
-$dialogHeaderBg: $shade800 !default;
+$dialogHeaderBg: $shade000 !default;
 $dialogHeaderBorder: 0 none !default;
-$dialogHeaderTextColor: $shade000 !default;
-$dialogHeaderFontWeight: 600 !default;
+$dialogHeaderTextColor: $shade800 !default;
+$dialogHeaderFontWeight: 700 !default;
 $dialogHeaderFontSize: 1.25rem !default;
 $dialogHeaderPadding: 1.5rem !default;
 $dialogContentPadding: 0 1.5rem 2rem 1.5rem !default;
@@ -686,63 +650,64 @@ $dialogFooterPadding: 0 1.5rem 1.5rem 1.5rem !default;
 
 //confirmpopup
 $confirmPopupContentPadding: $panelContentPadding !default;
-$confirmPopupFooterPadding: 0 1rem 1rem 1rem !default;
+$confirmPopupFooterPadding: 0 1.25rem 1.25rem 1.25rem !default;
 
 //tooltip
-$tooltipBg: $shade600 !default;
+$tooltipBg: $shade700 !default;
 $tooltipTextColor: $shade000 !default;
 $tooltipPadding: $inputPadding !default;
 
 //steps
-$stepsItemBg: transparent !default;
-$stepsItemBorder: 0 none !default;
-$stepsItemTextColor: $shade100 !default;
+$stepsItemBg: $shade000 !default;
+$stepsItemBorder: 1px solid $shade200 !default;
+$stepsItemTextColor: $shade600 !default;
 $stepsItemNumberWidth: 2rem !default;
 $stepsItemNumberHeight: 2rem !default;
 $stepsItemNumberFontSize: 1.143rem !default;
-$stepsItemNumberColor: $shade000 !default;
+$stepsItemNumberColor: $shade700 !default;
 $stepsItemNumberBorderRadius: 50% !default;
-$stepsItemActiveFontWeight: 600 !default;
+$stepsItemActiveFontWeight: 700 !default;
 
 //progressbar
 $progressBarHeight: 1.5rem !default;
 $progressBarBorder: 0 none !default;
-$progressBarBg: $shade600 !default;
+$progressBarBg: $shade300 !default;
 $progressBarValueBg: $primaryColor !default;
 $progressBarValueTextColor: $primaryTextColor !default;
 
 //menu (e.g. menu, menubar, tieredmenu)
 $menuWidth: 12.5rem !default;
-$menuBg: $shade800 !default;
-$menuBorder: 1px solid $shade600 !default;
-$menuTextColor: $shade000 !default;
-$menuitemPadding: 0.75rem 1rem !default;
+$menuBg: $shade000 !default;
+$menuBorder: 1px solid $shade300 !default;
+$menuTextColor: $shade700 !default;
+$menuitemPadding: 0.75rem 1.25rem !default;
 $menuitemBorderRadius: 0 !default;
-$menuitemTextColor: $shade000 !default;
-$menuitemIconColor: $shade100 !default;
-$menuitemTextHoverColor: $shade000 !default;
-$menuitemIconHoverColor: $shade000 !default;
-$menuitemHoverBg: $hoverBg !default;
-$menuitemTextFocusColor: $shade000 !default;
-$menuitemIconFocusColor: $shade000 !default;
-$menuitemFocusBg: rgba(255, 255, 255, 0.09) !default;
-$menuitemTextFocusColor: $shade000 !default;
-$menuitemTextActiveColor: $shade000 !default;
-$menuitemIconActiveColor: $shade000 !default;
-$menuitemActiveBg: $hoverBg !default;
-$menuitemActiveFocusBg: $hoverBg !default;
+$menuitemTextColor: $shade700 !default;
+$menuitemIconColor: $shade600 !default;
+$menuitemTextHoverColor: $shade700 !default;
+$menuitemIconHoverColor: $shade600 !default;
+$menuitemHoverBg: $shade200 !default;
+$menuitemTextFocusColor: $shade700 !default;
+$menuitemIconFocusColor: $shade700 !default;
+$menuitemFocusBg: $shade300 !default;
+$menuitemTextFocusColor: $shade700 !default;
+$menuitemIconFocusColor: $shade700 !default;
+$menuitemTextActiveColor: $highlightTextColor !default;
+$menuitemIconActiveColor: $highlightTextColor !default;
+$menuitemActiveBg: $highlightBg !default;
+$menuitemActiveFocusBg: $highlightFocusBg !default;
+$menuitemActiveFocusBg: $highlightFocusBg !default;
 $menuitemSubmenuIconFontSize: 0.875rem !default;
 $submenuHeaderMargin: 0 !default;
-$submenuHeaderPadding: 0.75rem 1rem !default;
-$submenuHeaderBg: $shade800 !default;
-$submenuHeaderTextColor: $shade000 !default;
+$submenuHeaderPadding: 0.75rem 1.25rem !default;
+$submenuHeaderBg: $shade000 !default;
+$submenuHeaderTextColor: $shade800 !default;
 $submenuHeaderBorderRadius: 0 !default;
-$submenuHeaderFontWeight: 600 !default;
+$submenuHeaderFontWeight: 700 !default;
 $overlayMenuBg: $menuBg !default;
-$overlayMenuBorder: 1px solid $shade600 !default;
-$overlayMenuShadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2),
-  0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12) !default;
-$verticalMenuPadding: 0.25rem 0 !default;
+$overlayMenuBorder: 0 none !default;
+$overlayMenuShadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1) !default;
+$verticalMenuPadding: 0.5rem 0 !default;
 $menuSeparatorMargin: 0.25rem 0 !default;
 
 $breadcrumbPadding: 1rem !default;
@@ -755,7 +720,7 @@ $breadcrumbLastItemIconColor: $menuitemIconColor !default;
 $breadcrumbSeparatorColor: $menuitemTextColor !default;
 
 $horizontalMenuPadding: 0.5rem !default;
-$horizontalMenuBg: $menuBg !default;
+$horizontalMenuBg: $shade100 !default;
 $horizontalMenuBorder: $menuBorder !default;
 $horizontalMenuTextColor: $menuTextColor !default;
 $horizontalMenuRootMenuitemPadding: $menuitemPadding !default;
@@ -781,8 +746,8 @@ $tagPadding: 0.25rem 0.4rem !default;
 
 //carousel
 $carouselIndicatorsPadding: 1rem !default;
-$carouselIndicatorBg: $shade600 !default;
-$carouselIndicatorHoverBg: $hoverBg !default;
+$carouselIndicatorBg: $shade400 !default;
+$carouselIndicatorHoverBg: $shade500 !default;
 $carouselIndicatorBorderRadius: 0 !default;
 $carouselIndicatorWidth: 2rem !default;
 $carouselIndicatorHeight: 0.5rem !default;
@@ -792,30 +757,30 @@ $galleriaMaskBg: rgba(0, 0, 0, 0.9) !default;
 $galleriaCloseIconMargin: 0.5rem !default;
 $galleriaCloseIconFontSize: 2rem !default;
 $galleriaCloseIconBg: transparent !default;
-$galleriaCloseIconColor: #f8f9fa !default;
+$galleriaCloseIconColor: $shade100 !default;
 $galleriaCloseIconHoverBg: rgba(255, 255, 255, 0.1) !default;
-$galleriaCloseIconHoverColor: #f8f9fa !default;
+$galleriaCloseIconHoverColor: $shade100 !default;
 $galleriaCloseIconWidth: 4rem !default;
 $galleriaCloseIconHeight: 4rem !default;
 $galleriaCloseIconBorderRadius: 50% !default;
 
 $galleriaItemNavigatorBg: transparent !default;
-$galleriaItemNavigatorColor: #f8f9fa !default;
+$galleriaItemNavigatorColor: $shade100 !default;
 $galleriaItemNavigatorMargin: 0 0.5rem !default;
 $galleriaItemNavigatorFontSize: 2rem !default;
 $galleriaItemNavigatorHoverBg: rgba(255, 255, 255, 0.1) !default;
-$galleriaItemNavigatorHoverColor: #f8f9fa !default;
+$galleriaItemNavigatorHoverColor: $shade100 !default;
 $galleriaItemNavigatorWidth: 4rem !default;
 $galleriaItemNavigatorHeight: 4rem !default;
 $galleriaItemNavigatorBorderRadius: $borderRadius !default;
 
 $galleriaCaptionBg: rgba(0, 0, 0, 0.5) !default;
-$galleriaCaptionTextColor: #f8f9fa !default;
+$galleriaCaptionTextColor: $shade100 !default;
 $galleriaCaptionPadding: 1rem !default;
 
 $galleriaIndicatorsPadding: 1rem !default;
-$galleriaIndicatorBg: $shade600 !default;
-$galleriaIndicatorHoverBg: rgba(255, 255, 255, 0.1) !default;
+$galleriaIndicatorBg: $shade400 !default;
+$galleriaIndicatorHoverBg: $shade500 !default;
 $galleriaIndicatorBorderRadius: 50% !default;
 $galleriaIndicatorWidth: 1rem !default;
 $galleriaIndicatorHeight: 1rem !default;
@@ -826,48 +791,48 @@ $galleriaIndicatorHoverBgOnItem: rgba(255, 255, 255, 0.6) !default;
 $galleriaThumbnailContainerBg: rgba(0, 0, 0, 0.9) !default;
 $galleriaThumbnailContainerPadding: 1rem 0.25rem !default;
 $galleriaThumbnailNavigatorBg: transparent !default;
-$galleriaThumbnailNavigatorColor: #f8f9fa !default;
+$galleriaThumbnailNavigatorColor: $shade100 !default;
 $galleriaThumbnailNavigatorHoverBg: rgba(255, 255, 255, 0.1) !default;
-$galleriaThumbnailNavigatorHoverColor: #f8f9fa !default;
+$galleriaThumbnailNavigatorHoverColor: $shade100 !default;
 $galleriaThumbnailNavigatorBorderRadius: 50% !default;
 $galleriaThumbnailNavigatorWidth: 2rem !default;
 $galleriaThumbnailNavigatorHeight: 2rem !default;
 
 //divider
-$dividerHorizontalMargin: 1rem 0 !default;
-$dividerHorizontalPadding: 0 1rem !default;
-$dividerVerticalMargin: 0 1rem !default;
-$dividerVerticalPadding: 1rem 0 !default;
+$dividerHorizontalMargin: 1.25rem 0 !default;
+$dividerHorizontalPadding: 0 1.25rem !default;
+$dividerVerticalMargin: 0 1.25rem !default;
+$dividerVerticalPadding: 1.25rem 0 !default;
 $dividerSize: 1px !default;
-$dividerColor: $shade600 !default;
+$dividerColor: $shade300 !default;
 
 //avatar
-$avatarBg: $shade600 !default;
+$avatarBg: $shade300 !default;
 $avatarTextColor: $textColor !default;
 
 //chip
-$chipBg: $shade600 !default;
+$chipBg: $shade300 !default;
 $chipTextColor: $textColor !default;
 $chipBorderRadius: 16px !default;
-$chipFocusBg: $shade500 !default;
+$chipFocusBg: $shade300 !default;
 $chipFocusTextColor: $textColor !default;
 
 //scrollTop
-$scrollTopBg: $highlightBg !default;
-$scrollTopHoverBg: scale-color($highlightBg, $alpha: 24%) !default;
+$scrollTopBg: rgba(0, 0, 0, 0.7) !default;
+$scrollTopHoverBg: rgba(0, 0, 0, 0.8) !default;
 $scrollTopWidth: 3rem !default;
 $scrollTopHeight: 3rem !default;
 $scrollTopBorderRadius: 50% !default;
 $scrollTopFontSize: 1.5rem !default;
-$scrollTopTextColor: $highlightTextColor !default;
+$scrollTopTextColor: $shade100 !default;
 
 //skeleton
-$skeletonBg: rgba(255, 255, 255, 0.06) !default;
-$skeletonAnimationBg: rgba(255, 255, 255, 0.04) !default;
+$skeletonBg: $shade300 !default;
+$skeletonAnimationBg: rgba(255, 255, 255, 0.4) !default;
 
 //splitter
-$splitterGutterBg: rgba(255, 255, 255, 0.03) !default;
-$splitterGutterHandleBg: $shade600 !default;
+$splitterGutterBg: $shade100 !default;
+$splitterGutterHandleBg: $shade300 !default;
 
 //speeddial
 $speedDialButtonWidth: 4rem !default;
@@ -875,15 +840,16 @@ $speedDialButtonHeight: 4rem !default;
 $speedDialButtonIconFontSize: 1.3rem !default;
 $speedDialActionWidth: 3rem !default;
 $speedDialActionHeight: 3rem !default;
-$speedDialActionBg: $shade000 !default;
-$speedDialActionHoverBg: $shade100 !default;
-$speedDialActionTextColor: $shade900 !default;
-$speedDialActionTextHoverColor: $shade900 !default;
+$speedDialActionBg: $shade700 !default;
+$speedDialActionHoverBg: #022354 !default;
+$speedDialActionTextColor: #fff !default;
+$speedDialActionTextHoverColor: #fff !default;
 
 //dock
 $dockActionWidth: 4rem !default;
 $dockActionHeight: 4rem !default;
 $dockItemPadding: 0.5rem !default;
+$dockItemBorderRadius: $borderRadius !default;
 $dockItemBorderRadius: $borderRadius !default;
 $dockCurrentItemMargin: 1.5rem !default;
 $dockFirstItemsMargin: 1.3rem !default;
@@ -908,51 +874,54 @@ $imagePreviewActionIconFontSize: 1.5rem !default;
 $imagePreviewActionIconBorderRadius: 50% !default;
 
 :root {
-  font-family: "var(--epods--font-base)";
-  --font-family: "var(--epods--font-base)";
-  --surface-a: #{$shade800};
-  --surface-b: #{$shade900};
-  --surface-c: #{$hoverBg};
-  --surface-d: #{$shade600};
-  --surface-e: #{$shade800};
-  --surface-f: #{$shade800};
-  --text-color: #{$shade000};
-  --text-color-secondary: #{$shade100};
-  --primary-color: #{$primaryColor};
-  --primary-color-text: #{$primaryTextColor};
-  --surface-0: #121212;
-  --surface-50: #2a2a2a;
-  --surface-100: #414141;
-  --surface-200: #595959;
-  --surface-300: #717171;
-  --surface-400: #898989;
-  --surface-500: #a0a0a0;
-  --surface-600: #b8b8b8;
-  --surface-700: #d0d0d0;
-  --surface-800: #e7e7e7;
-  --surface-900: #ffffff;
-  --gray-50: #e7e7e7;
-  --gray-100: #d0d0d0;
-  --gray-200: #b8b8b8;
-  --gray-300: #a0a0a0;
-  --gray-400: #898989;
-  --gray-500: #717171;
-  --gray-600: #595959;
-  --gray-700: #414141;
-  --gray-800: #2a2a2a;
-  --gray-900: #121212;
-  --content-padding: #{$panelContentPadding};
-  --inline-spacing: #{$inlineSpacing};
-  --border-radius: #{$borderRadius};
-  --surface-ground: #121212;
-  --surface-section: #121212;
-  --surface-card: #1e1e1e;
-  --surface-overlay: #1e1e1e;
-  --surface-border: #383838;
-  --surface-hover: rgba(255, 255, 255, 0.03);
-  --maskbg: #{$maskBg};
-  --focus-ring: #{$focusShadow};
-  --highlight-bg: #{$highlightBg};
-  --highlight-text-color: #{$highlightTextColor};
-  color-scheme: dark;
+	font-family: var(--epods--font-secondary);
+	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+	font-variation-settings: normal;
+	--font-family: var(--epods--font-secondary);
+	--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+	--surface-a: #{$shade000};
+	--surface-b: #{$shade100};
+	--surface-c: #{$shade200};
+	--surface-d: #{$shade300};
+	--surface-e: #{$shade000};
+	--surface-f: #{$shade000};
+	--text-color: #{$shade700};
+	--text-color-secondary: #{$shade600};
+	--primary-color: #{$primaryColor};
+	--primary-color-text: #{$primaryTextColor};
+	--surface-0: #ffffff;
+	--surface-50: #f9fafb;
+	--surface-100: #f3f4f6;
+	--surface-200: #e5e7eb;
+	--surface-300: #d1d5db;
+	--surface-400: #9ca3af;
+	--surface-500: #6b7280;
+	--surface-600: #4b5563;
+	--surface-700: #374151;
+	--surface-800: #1f2937;
+	--surface-900: #111827;
+	--gray-50: #f9fafb;
+	--gray-100: #f3f4f6;
+	--gray-200: #e5e7eb;
+	--gray-300: #d1d5db;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-600: #4b5563;
+	--gray-700: #374151;
+	--gray-800: #1f2937;
+	--gray-900: #111827;
+	--content-padding: #{$panelContentPadding};
+	--inline-spacing: #{$inlineSpacing};
+	--border-radius: #{$borderRadius};
+	--surface-ground: #f9fafb;
+	--surface-section: #ffffff;
+	--surface-card: #ffffff;
+	--surface-overlay: #ffffff;
+	--surface-border: #dfe7ef;
+	--surface-hover: #f6f9fc;
+	--focus-ring: #{$focusShadow};
+	--maskbg: #{$maskBg};
+	--highlight-bg: #{$highlightBg};
+	--highlight-text-color: #{$highlightTextColor};
+	color-scheme: light;
 }
