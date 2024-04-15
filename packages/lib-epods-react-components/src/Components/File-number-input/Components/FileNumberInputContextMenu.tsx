@@ -19,7 +19,7 @@ const FileNumberInputContextMenu = (props) => {
 	const [css]: any = useStyletron();
 	const { items, size, disabled } = props;
 
-	const [highlightedIndex, setHighlightedIndex] = useState(0);
+	const [highlightedIndex, setHighlightedIndex] = useState(-1);
 	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(0);
 	const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
 
@@ -66,19 +66,17 @@ const FileNumberInputContextMenu = (props) => {
 						return <li
 							key={item.label + item.href}
 							tabIndex={item.disabled ? -1 : 0}
-							className={`d-flex px-s py-s text-regular align-items-center ${flexJustifyItems} ${css({
+							className={`d-flex px-s py-xxs align-items-center ${flexJustifyItems} ${css({
 								color: item.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 								...borderRadius('var(--epods--border-radius)'),
 								...cssStyleBySize(size),
 								...itemFileNumberInputStyling,
-								':hover': {
-									backgroundColor: 'var(--epods--color-bg-visited)'
-								},
 								borderColor: 'transparent',
 								borderWidth: '1px',
 								borderStyle: 'solid',
 								backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',								
 								fontFamily: highlightedIndex === index ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
+								cursor:  item.disabled ? 'default' : 'pointer',
 							})}`}
 						>
 							{item.iconBefore && (
