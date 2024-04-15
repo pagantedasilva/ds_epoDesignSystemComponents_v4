@@ -24,10 +24,11 @@ export default {
 
 export const FileNumberInputErrorState = ({ ...args }: FileNumberInputProps) => {
 	return <div className="p-m d-flex justify-content-center flex-column">
-		<p><strong>Use case:</strong> Error message for dossier number</p>
+		<p><strong>123Use case:</strong> Error message for dossier number</p>
 		<p><strong>Expected:</strong> Cursor is in the input, any interaction with the input removes the error message</p>
 		<FileNumberInput {...args}
-			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
+			// dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
+			dossiers={[]}
 			errorMessage='There are no results for [EP123456789]. Please check your entry. We need so long message because we test the case whne the error message has more than 3 lines.'
 		/>
 	</div>

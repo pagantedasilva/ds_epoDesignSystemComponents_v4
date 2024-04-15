@@ -37,6 +37,18 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 		}
 	}
 
+	async function fetchDossiersSuccess() {
+		try {
+			await new Promise((resolve, reject) => {
+				setTimeout(() => resolve([]), 3000);
+			})
+		}
+		catch (error) {
+			console.log('Error while fetching', error);
+			setErrorMessage(error);
+		}
+	}
+
 	return <div className="p-m d-flex justify-content-center flex-column">
 		<p><strong>Use case:</strong> user selects a value from the list and then there is an error message coming back from the server</p>
 		<p><strong>Expected:</strong> Error message is diplayed after the value is selected</p>
@@ -46,6 +58,8 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 				console.log('item selected', item);
 
 				await fetchDossiers();
+
+				await fetchDossiersSuccess();
 			}}
 			errorMessage={errorMessage}
 		/>
