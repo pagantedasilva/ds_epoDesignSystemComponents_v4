@@ -82,7 +82,7 @@ const FileNumberInputContextMenu = (props) => {
 					if (!dataIdAtribute) return;
 					const selectedItem = items.find(item => item.id === dataIdAtribute);
 
-					if (selectedItem) return;
+					if (!selectedItem) return;
 
 					if (selectedItem.disabled) {
 						event.preventDefault();
