@@ -68,7 +68,7 @@ const FileNumberInputContextMenu = (props) => {
 			size={size}
 			inverted
 			isOpen={isContextMenuOpen}
-			onClick={() => { 
+			onClick={() => {
 				setIsContextMenuOpen(!isContextMenuOpen);
 				setHighlightedIndex(-1);
 			}}
@@ -79,25 +79,23 @@ const FileNumberInputContextMenu = (props) => {
 					const target = event.target as HTMLLIElement;
 					const dataIdAtribute = target.getAttribute('data-id');
 
-					if (dataIdAtribute) {
-						const selectedItem = items.find(item => item.id === dataIdAtribute);
+					if (!dataIdAtribute) return;
+					const selectedItem = items.find(item => item.id === dataIdAtribute);
 
-						if (selectedItem) {
-							if (selectedItem.disabled) {
-								event.preventDefault();
-								return;		
-							} else {
-								if (selectedItem.onItemSelect) {
-									selectedItem.onItemSelect();
-									if (selectedItem.closeOnSelect) {
-										closeContextMenuAndResetIndex();
-									}
-								}
+					if (selectedItem) return;
 
-								if (selectedItem.href) {
-									window.open(selectedItem.href);
-								}
+					if (selectedItem.disabled) {
+						event.preventDefault();
+					} else {
+						if (selectedItem.onItemSelect) {
+							selectedItem.onItemSelect();
+							if (selectedItem.closeOnSelect) {
+								closeContextMenuAndResetIndex();
 							}
+						}
+
+						if (selectedItem.href) {
+							window.open(selectedItem.href);
 						}
 					}
 				}
