@@ -20,7 +20,7 @@ const FileNumberInputContextMenu = (props) => {
 	const { items, size, disabled } = props;
 
 	const [highlightedIndex, setHighlightedIndex] = useState(-1);
-	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(0);
+	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(-1);
 	const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
 
 	/**
@@ -40,6 +40,11 @@ const FileNumberInputContextMenu = (props) => {
 		return result;
 	}, [items]);
 
+	const closeContextMenuAndResetIndex = () => {
+		setIsContextMenuOpen(false);
+		setHighlightedIndex(-1);
+	}
+
 	return (
 		<Popover
 			focusLock={false}
@@ -49,21 +54,57 @@ const FileNumberInputContextMenu = (props) => {
 				width: '180px',
 				padding: '0px',
 				marginTop: 'var(--epods--space-inset-s)',
-				boxShadow: 'var(--epods--box-shadow-third-bottom)',		
+				boxShadow: 'var(--epods--box-shadow-third-bottom)',
 			})}
+			overrides={{
+				Body: {
+					style: {
+						boxShadow: 'var(--epods--box-shadow-third-bottom)',
+						...borderRadius('var(--epods--border-radius)'),
+					}
+				}
+			}}
 			placement={PLACEMENT.bottomLeft}
 			size={size}
 			inverted
 			isOpen={isContextMenuOpen}
-			onClick={() => setIsContextMenuOpen(true)}
-			onClickOutside={() => setIsContextMenuOpen(false)}
-			onEsc={() => setIsContextMenuOpen(false)}
+			onClick={() => {
+				setIsContextMenuOpen(!isContextMenuOpen);
+				setHighlightedIndex(-1);
+			}}
+			onClickOutside={closeContextMenuAndResetIndex}
+			onEsc={closeContextMenuAndResetIndex}
 			content={() => {
-				return <ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })}>
+				return <ul className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
+					const target = event.target as HTMLLIElement;
+					const dataIdAtribute = target.getAttribute('data-id');
+
+					if (!dataIdAtribute) return;
+					const selectedItem = items.find(item => item.id === dataIdAtribute);
+
+					if (!selectedItem) return;
+
+					if (selectedItem.disabled) {
+						event.preventDefault();
+					} else {
+						if (selectedItem.onItemSelect) {
+							selectedItem.onItemSelect();
+							if (selectedItem.closeOnSelect) {
+								closeContextMenuAndResetIndex();
+							}
+						}
+
+						if (selectedItem.href) {
+							window.open(selectedItem.href);
+						}
+					}
+				}
+				}>
 					{items.map((item, index) => {
 						const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
 
 						return <li
+							data-id={item.id}
 							key={item.label + item.href}
 							tabIndex={item.disabled ? -1 : 0}
 							className={`d-flex px-s py-xxs align-items-center ${flexJustifyItems} ${css({
@@ -74,9 +115,13 @@ const FileNumberInputContextMenu = (props) => {
 								borderColor: 'transparent',
 								borderWidth: '1px',
 								borderStyle: 'solid',
-								backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',								
-								fontFamily: highlightedIndex === index ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
-								cursor:  item.disabled ? 'default' : 'pointer',
+								backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
+								fontFamily: 'var(--epods--font-base)',
+								cursor: item.disabled ? 'default' : 'pointer',
+								':hover': {
+									outline: item.disabled ? '1px solid transparent' : '1px solid var(--epods--color-border-active)',
+									outlineOffset: '-1px',
+								},
 							})}`}
 						>
 							{item.iconBefore && (
@@ -121,14 +166,14 @@ const FileNumberInputContextMenu = (props) => {
 						theme="tertiary-phantom"
 						endEnhancer={() => <MoreVert size="small" title="Open menu" />}
 						onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
-							if (isContextMenuOpen && event.code === "Enter") {
+							if (isContextMenuOpen && ['Enter', 'NumpadEnter'].includes(event.code)) {
 								if (items[highlightedIndex].onItemSelect) {
 									items[highlightedIndex].onItemSelect();
 								}
 								return;
 							}
 
-							if (isContextMenuOpen) {
+							if (isContextMenuOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
 								let newIndex = enabledHighlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
 
 								if (newIndex < 0) {
