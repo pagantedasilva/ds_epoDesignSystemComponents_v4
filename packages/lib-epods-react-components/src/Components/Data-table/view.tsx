@@ -3,17 +3,38 @@ import React from 'react';
 import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
-
-import 'primereact/resources/themes/lara-light-cyan/theme.css'; //TODO: Replace with DS custom theme
+import SortingNone from '../../Icons/SortingNone';
+import ArrowDropDown from '../../Icons/ArrowDropDown';
+import ArrowDropUp from '../../Icons/ArrowDropUp';
 
 export const View = (props: IDummyProps) => {
-	const { emptyMessage, ...rest } = props;
+	const { size, emptyMessage, ...rest } = props;
+	const SORT_ICON_SIZE = '18px';
+	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
+	const _sizesMap = {
+		mini: 'p-datatable-xs',
+		compact: 'p-datatable-sm',
+		default: '',
+		large: 'p-datatable-lg',
+	};
+	const _size = _sizesMap[size || 'default'];
 
 	const feedbackEmptyMessage = (
 		<div style={{ display: 'inline-flex' }}>
 			<Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
 		</div>
 	);
+
+	const customSortIcon = (options) =>
+		options.sorted ? (
+			options.sortOrder < 0 ? (
+				<ArrowDropDown className={SORT_ICON_CLASS_NAME} size={SORT_ICON_SIZE} />
+			) : (
+				<ArrowDropUp className={SORT_ICON_CLASS_NAME} size={SORT_ICON_SIZE} />
+			)
+		) : (
+			<SortingNone className={SORT_ICON_CLASS_NAME} size={SORT_ICON_SIZE} />
+		);
 
 	return (
 		<div
@@ -23,6 +44,8 @@ export const View = (props: IDummyProps) => {
 		>
 			<DataTable
 				{...rest}
+				sortIcon={customSortIcon}
+				className={`${_size} ${props.className || ''}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
 			></DataTable>
 		</div>

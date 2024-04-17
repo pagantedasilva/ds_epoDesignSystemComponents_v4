@@ -14,9 +14,9 @@ $colors: (
 );
 
 //reused color variables
-$shade000: #ffffff !default; //surface
+$shade000: var(--epods--color-bg) !default; //surface (Original: #ffffff)
 $shade100: var(--epods--color-bg-heading) !default; //header background (Original: #f9fafb)
-$shade200: #f3f4f6 !default; //hover background
+$shade200: var(--epods--color-bg-tertiary-hover) !default; //hover background (Original: #f3f4f6)
 $shade300: var(--epods--color-border-light) !default; //border, divider (Original: #e5e7eb)
 $shade400: var(--epods--color-border) !default; //input border (Original #d1d5db)
 $shade500: #9ca3af !default; //input icon
@@ -43,7 +43,7 @@ $actionIconTransition:
 	color $transitionDuration,
 	box-shadow $transitionDuration !default;
 $listItemTransition: box-shadow $transitionDuration !default;
-$primeIconFontSize: 1rem !default;
+$primeIconFontSize: 16px !default;
 $divider: 1px solid $shade300 !default;
 $inlineSpacing: 0.5rem !default;
 $disabledOpacity: 0.6 !default;
@@ -60,8 +60,8 @@ $focusOutlineColor: $primaryLightColor !default;
 $focusOutline: 0 none !default;
 $focusOutlineOffset: 0 !default;
 $focusShadow:
-	0 0 0 2px var(--epods--color-bg) inset,
-	0 0 0 1px var(--epods--color-bg-primary) !default;
+	0 0 0 2.01px var(--epods--color-bg),
+	0 0 0 4.01px var(--epods--color-bg-primary) !default;
 
 //action icons
 $actionIconWidth: 2rem !default;
@@ -75,8 +75,8 @@ $actionIconHoverColor: $shade800 !default;
 $actionIconBorderRadius: 50% !default;
 
 //input field (e.g. inputtext, spinner, inputmask)
-$inputPadding: 0.75rem 0.75rem !default;
-$inputTextFontSize: 1rem !default;
+$inputPadding: 3px 8px !default;
+$inputTextFontSize: 16px !default;
 
 $inputBg: $shade000 !default;
 $inputTextColor: $shade700 !default;
@@ -131,7 +131,7 @@ $passwordStrongBg: #29c76f !default;
 
 //button
 $buttonPadding: 0.75rem 1.25rem !default;
-$buttonIconOnlyWidth: 3rem !default;
+$buttonIconOnlyWidth: 48px !default;
 $buttonIconOnlyPadding: 0.75rem 0 !default;
 $buttonBg: $primaryColor !default;
 $buttonTextColor: $primaryTextColor !default;
@@ -242,8 +242,8 @@ $checkboxWidth: 18px !default;
 $checkboxHeight: 18px !default;
 $checkboxBorder: 1px solid $shade400 !default;
 $checkboxIconFontSize: 14px !default;
-$checkboxActiveBorderColor: var(--epods--color-bg-primary) !default;
-$checkboxActiveBg: var(--epods--color-bg-primary) !default;
+$checkboxActiveBorderColor: $primaryColor !default;
+$checkboxActiveBg: $primaryColor !default;
 $checkboxIconActiveColor: $primaryTextColor !default;
 $checkboxActiveHoverBg: $primaryDarkerColor !default;
 $checkboxIconActiveHoverColor: $primaryTextColor !default;
@@ -493,6 +493,7 @@ $paginatorElementPadding: 0 !default;
 
 //table
 $tableBodyBorder: 1px solid $shade300 !default;
+$tableLineHeight: var(--epods--line-height-base-p) !default;
 
 $tableHeaderBorder: 0 !default;
 $tableHeaderBorderWidth: 0 !default;
@@ -514,10 +515,10 @@ $tableHeaderCellHoverBg: $shade200 !default;
 $tableHeaderCellTextHoverColor: $shade800 !default;
 $tableHeaderCellIconColor: $shade800 !default;
 $tableHeaderCellIconHoverColor: $shade800 !default;
-$tableHeaderCellHighlightBg: $highlightBg !default;
-$tableHeaderCellHighlightTextColor: $highlightTextColor !default;
-$tableHeaderCellHighlightHoverBg: $highlightBg !default;
-$tableHeaderCellHighlightTextHoverColor: $highlightTextColor !default;
+$tableHeaderCellHighlightBg: $headerHighlightBg !default;
+$tableHeaderCellHighlightTextColor: $headerHighlightTextColor !default;
+$tableHeaderCellHighlightHoverBg: $headerHighlightBg !default;
+$tableHeaderCellHighlightTextHoverColor: $headerHighlightTextColor !default;
 $tableSortableColumnBadgeSize: 1.143rem !default;
 
 $tableBodyRowBg: $shade000 !default; // REVIEW DS => TRANSPARENT???

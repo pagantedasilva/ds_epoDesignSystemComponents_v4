@@ -1,20 +1,18 @@
-import React from 'react';
+import { cleanup, render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
+import { DragAndDrop } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { fireEvent, render, screen, cleanup } from '@testing-library/react';
-import { DragAndDrop, DragAndDropProps } from '..';
 
 describe('DragAndDrop grid list', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	const DnDGrid = () => {
-		return (
-			<DragAndDrop data-testid="epo-dnd" dndTemplate="Grid" itemCount={6} columns={3} />
-		);
+		return <DragAndDrop data-testid="epo-dnd" dndTemplate="Grid" itemCount={6} columns={3} />;
 	};
 
-    xtest('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const DragNDropGrid = wrappedWithTheme(<DnDGrid />);
 		const { container } = render(<DragNDropGrid />);
 		const results = await axe(container);
@@ -28,18 +26,15 @@ describe('DragAndDrop grid list', () => {
 	});
 });
 
-
 describe('DragAndDrop Vertical list', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-	
+
 	const DnDVertical = () => {
-		return (
-			<DragAndDrop data-testid="epo-dnd" dndTemplate="Vertical" itemCount={10} />
-		);
+		return <DragAndDrop data-testid="epo-dnd" dndTemplate="Vertical" itemCount={10} />;
 	};
-	
-    test('has no a11y errors', async () => {
+
+	test('has no a11y errors', async () => {
 		const DragAndDrop = wrappedWithTheme(<DnDVertical />);
 		const { container } = render(<DragAndDrop />);
 		const results = await axe(container);
@@ -53,18 +48,15 @@ describe('DragAndDrop Vertical list', () => {
 	});
 });
 
-
 describe('DragAndDrop Horizontal list', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-    
+
 	const DnDHorizontal = () => {
-		return (
-			<DragAndDrop data-testid="epo-dnd" dndTemplate="Horizontal" itemCount={10} />
-		);
+		return <DragAndDrop data-testid="epo-dnd" dndTemplate="Horizontal" itemCount={10} />;
 	};
 
-    test('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const DragAndDrop = wrappedWithTheme(<DnDHorizontal />);
 		const { container } = render(<DragAndDrop />);
 		const results = await axe(container);
@@ -78,18 +70,15 @@ describe('DragAndDrop Horizontal list', () => {
 	});
 });
 
-
 describe('DragAndDrop MultipleVertical list', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
-    	
+
 	const DnDMultipleVertical = () => {
-		return (
-			<DragAndDrop data-testid="epo-dnd" dndTemplate="MultipleVertical" itemCount={10} />
-		);
+		return <DragAndDrop data-testid="epo-dnd" dndTemplate="MultipleVertical" itemCount={10} />;
 	};
 
-    xtest('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const DragAndDrop = wrappedWithTheme(<DnDMultipleVertical />);
 		const { container } = render(<DragAndDrop />);
 		const results = await axe(container);
@@ -101,7 +90,6 @@ describe('DragAndDrop MultipleVertical list', () => {
 		const { container } = render(<DragNDropMultipleVertical />);
 		expect(container).toMatchSnapshot();
 	});
-
 });
 
 //     fireEvent.drag(htmlEl);

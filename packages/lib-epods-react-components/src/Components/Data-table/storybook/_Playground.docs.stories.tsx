@@ -171,11 +171,10 @@ export const PlaygroundLite = ({
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
 				paginatorPosition={paginatorPosition}
-				// fixedPaginator={fixedPaginator}
 				header={header && headerBar}
 				footer={footer && footerBar}
-				// bordered={bordered}
-				// stripped={stripped}
+				showGridlines={bordered}
+				stripedRows={stripped}
 				// verticalCellAlignment={verticalCellAlignment}
 				size={size}
 				ref={dt}
@@ -184,11 +183,12 @@ export const PlaygroundLite = ({
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
-				// selection={selectedCars3}
-				// onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+				selection={selectedCars3}
+				dataKey="key"
+				onSelectionChange={(e: any) => setSelectedCars3(e.value)}
 			>
 				{!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
-				{_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
+				{_selectable && <Column selectionMode="multiple" headerStyle={{ width: '3em' }} />}
 
 				<Column
 					field="text"

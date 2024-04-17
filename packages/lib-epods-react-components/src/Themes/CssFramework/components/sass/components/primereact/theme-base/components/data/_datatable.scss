@@ -1,6 +1,6 @@
 .p-datatable {
 	border: $tableBodyBorder;
-
+	line-height: $tableLineHeight;
 	p {
 		margin: 0;
 		white-space: nowrap;
@@ -248,12 +248,13 @@
 
 		.p-datatable-thead {
 			> tr {
-				> th {
-					border-width: 1px 0 1px 1px;
-
-					&:last-child {
-						border-width: 1px;
+				&:last-child {
+					> th {
+						border-bottom-width: 1px;
 					}
+				}
+				> th {
+					border-width: 0;
 				}
 			}
 		}

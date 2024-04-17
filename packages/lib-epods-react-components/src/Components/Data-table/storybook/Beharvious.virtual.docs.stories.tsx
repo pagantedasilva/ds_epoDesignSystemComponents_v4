@@ -54,31 +54,6 @@ export default {
 	},
 };
 
-export const AaTest = () => {
-	return (
-		<>
-			<DataTable
-				value={scrollData}
-				scrollHeight="400px"
-				style={{ width: '600px', fontSize: '14px !important' }}
-				scrollable
-			>
-				<Column
-					field="year"
-					header="Year"
-					style={{ width: '150px' }}
-					className="border-right border-light"
-					frozen
-				/>
-				<Column field="brand" header="Brand" style={{ minWidth: '350px' }} />
-				<Column field="color" header="Color" style={{ minWidth: '350px' }} />
-				<Column field="color" header="Color2" style={{ minWidth: '350px' }} />
-				<Column field="color" header="Color3" frozen alignFrozen="right" style={{ minWidth: '150px' }} />
-			</DataTable>
-		</>
-	);
-};
-
 export const CustomersDemo = () => {
 	interface Country {
 		name: string;

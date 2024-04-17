@@ -184,6 +184,19 @@ export const popOverBodyStyle = (): StyleObject => {
 };
 
 export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props): React.CSSProperties => {
+	const defaultFontSize = 'var(--epods--dropdown-default-font-size)';
+	const defaultHeight = 'var(--epods--list-item-default-height)';
+	const fontSizeMap = {
+		compact: 'var(--epods--dropdown-compact-font-size)',
+		large: 'var(--epods--dropdown-large-font-size)',
+		mini: 'var(--epods--dropdown-mini-font-size)',
+	};
+	const heightMap = {
+		large: 'var(--epods--list-item-large-height)',
+		compact: 'var(--epods--list-item-compact-height)',
+		mini: 'var(--epods--list-item-mini-height)',
+	};
+
 	return {
 		...marginSize('0', '0', '5px', '0'),
 		...paddingSize(
@@ -192,28 +205,14 @@ export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, 
 			'0',
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
-		height:
-			props.size === 'large'
-				? 'var(--epods--list-item-large-height)'
-				: props.size === 'compact'
-				  ? 'var(--epods--list-item-compact-height)'
-				  : props.size === 'mini'
-				    ? 'var(--epods--list-item-mini-height)'
-				    : 'var(--epods--list-item-default-height)',
+		height: heightMap[props.size] || defaultHeight,
 		display: 'flex',
 		alignItems: 'center',
 		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 		fontWeight: '100',
 		marginLeft: 'var(--epods--dropdown-popover-padding-h)',
 		marginRight: 'var(--epods--dropdown-popover-padding-h)',
-		fontSize:
-			props.size === 'compact'
-				? 'var(--epods--dropdown-compact-font-size)'
-				: props.size === 'large'
-				  ? 'var(--epods--dropdown-large-font-size)'
-				  : props.size === 'mini'
-				    ? 'var(--epods--dropdown-mini-font-size)'
-				    : 'var(--epods--dropdown-default-font-size)',
+		fontSize: fontSizeMap[props.size] || defaultFontSize,
 		color: 'var(--epods--color-text-primary)',
 		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
@@ -240,24 +239,23 @@ export const tagOverrideDropdown = (_props) => {
 		}
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
+	const fontSizeMap = {
+		compact: 'var(--epods--tag-compact-font-size)',
+		large: 'var(--epods--tag-default-font-size)',
+		mini: 'var(--epods--tag-compact-font-size)',
+	};
 
-	const _fontSize =
-		_props.size === 'compact'
-			? 'var(--epods--tag-compact-font-size)'
-			: _props.size === 'large'
-			  ? 'var(--epods--tag-default-font-size)'
-			  : _props.size === 'mini'
-			    ? 'var(--epods--tag-compact-font-size)'
-			    : 'var(--epods--tag-default-font-size)';
+	const heightMap = {
+		compact: 'var(--epods--tag-compact-height)',
+		large: 'var(--epods--tag-default-height)',
+		mini: 'var(--epods--tag-compact-height)',
+	};
 
-	const _height =
-		_props.size === 'compact'
-			? 'var(--epods--tag-compact-height)'
-			: _props.size === 'large'
-			  ? 'var(--epods--tag-default-height)'
-			  : _props.size === 'mini'
-			    ? 'var(--epods--tag-compact-height)'
-			    : 'var(--epods--tag-default-height)';
+	const defaultFontSize = 'var(--epods--tag-default-font-size)';
+	const defaultHeight = 'var(--epods--tag-default-height)';
+
+	const _fontSize = fontSizeMap[_props.size] || defaultFontSize;
+	const _height = heightMap[_props.size] || defaultHeight;
 
 	return {
 		props: {

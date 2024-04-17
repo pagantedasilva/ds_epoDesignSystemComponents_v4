@@ -234,6 +234,12 @@
 	background: $actionIconHoverBg;
 }
 
+@mixin datatable-sizes($padding, $font-size, $line-height) {
+	padding: $padding;
+	font-size: $font-size;
+	line-height: $line-height;
+}
+
 @function tint($color, $percentage) {
 	@return mix(#fff, $color, $percentage);
 }

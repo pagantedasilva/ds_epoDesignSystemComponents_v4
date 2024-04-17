@@ -144,6 +144,7 @@ export const statuses = [
 
 export const leads = [
 	{
+		id: 1,
 		name: 'Sarah Audi',
 		country: 'Germany',
 		representative: 'Albert Ása',
@@ -152,6 +153,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 2,
 		name: 'Evan Audi',
 		country: 'Germany',
 		representative: 'Albert Ása',
@@ -160,6 +162,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 3,
 		name: 'Yeter Renault',
 		country: 'France',
 		representative: 'Albert Ása',
@@ -168,6 +171,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 4,
 		name: 'Alex Carroll',
 		country: 'Italy',
 		representative: 'Albert Ása',
@@ -176,6 +180,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 5,
 		name: 'José Ramirez',
 		country: 'Finland',
 		representative: 'Albert Ása',
@@ -184,6 +189,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 6,
 		name: 'Avaline Kori',
 		country: 'Belgium',
 		representative: 'Albert Ása',
@@ -192,6 +198,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 7,
 		name: 'Marc Honda',
 		country: 'Netherlands',
 		representative: 'Albert Ása',
@@ -200,6 +207,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 8,
 		name: 'Matt Jaguar',
 		country: 'Belgium',
 		representative: 'Albert Ása',
@@ -208,6 +216,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 9,
 		name: 'Zachery Ford',
 		country: 'Italy',
 		representative: 'Albert Ása',
@@ -216,6 +225,7 @@ export const leads = [
 		phone: '+33 93 754 7821',
 	},
 	{
+		id: 10,
 		name: 'Thomas Fiat',
 		country: 'Netherlands',
 		representative: 'Albert Ása',

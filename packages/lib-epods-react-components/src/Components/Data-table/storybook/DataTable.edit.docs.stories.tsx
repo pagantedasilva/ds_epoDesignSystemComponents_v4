@@ -49,16 +49,16 @@ export const Edit = () => {
 			<Input
 				type="text"
 				value={props.rowData[field]}
-				onChange={e => onEditorValueChange(props, e.target.value)}
+				onChange={(e) => onEditorValueChange(props, e.target.value)}
 			/>
 		);
 	};
 
-	const getDocCodeLabel = docCode => {
+	const getDocCodeLabel = (docCode) => {
 		return docCode?.label || 'NA';
 	};
 
-	const onCellClickAltCheck = event => {
+	const onCellClickAltCheck = (event) => {
 		if (!event?.altKey) {
 			event.stopPropagation();
 		}
@@ -93,7 +93,7 @@ export const Edit = () => {
 					boxSizing: 'border-box',
 					...style,
 					width: '98%',
-					...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props),
+					...optionContentStyle(false, !!data[index].props.$isHighlighted, data[index].props),
 				}}
 				{...restChildProps}
 			>
@@ -102,12 +102,12 @@ export const Edit = () => {
 		);
 	};
 
-	const VirtualDropdown = React.forwardRef((props: any, ref) => {
+	const VirtualDropdown = React.forwardRef((props: any) => {
 		const children: any = React.Children.toArray(props.children);
 
 		if (!children[0] || !children[0].props.item) {
 			return (
-				<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
+				<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }}>
 					<StyledEmptyState {...children[0].props} />
 				</StyledList>
 			);
@@ -116,7 +116,7 @@ export const Edit = () => {
 		const height = Math.min(MAX_LIST_HEIGHT, children.length * LIST_ITEM_HEIGHT);
 
 		return (
-			<StyledList ref={ref}>
+			<StyledList>
 				<FixedSizeList
 					width="100%"
 					height={height}
@@ -131,66 +131,38 @@ export const Edit = () => {
 		);
 	});
 
-	const docCodeEditor = props => {
+	const docCodeEditor = (props) => {
 		return (
 			<Dropdown
 				value={[props.rowData['docCode'] || { id: '', label: undefined }]}
 				options={docCodes}
-				onChange={e => onEditorDropdownValueChange(props, e.value[0])}
+				onChange={(e) => onEditorDropdownValueChange(props, e.value[0])}
 				overrides={{ Dropdown: { component: VirtualDropdown } }}
 			/>
 		);
 	};
 
-	const codeEditor = props => {
+	const codeEditor = (props) => {
 		return inputTextEditor(props, 'code');
 	};
 
-	const nameEditor = props => {
+	const nameEditor = (props) => {
 		return inputTextEditor(props, 'name');
 	};
 
-	const priceEditor = props => {
+	const priceEditor = (props) => {
 		return inputTextEditor(props, 'price');
 	};
 
-	const docCodeBodyTemplate = rowData => {
-		return (
-			<div
-				style={{
-					position: 'absolute',
-					top: 0,
-					bottom: 0,
-					left: 0,
-					right: 0,
-					border: '1px sold transparent',
-					zIndex: 2,
-					padding:
-						'var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s)',
-				}}
-				onClick={e => onCellClickAltCheck(e)}
-			>
-				{getDocCodeLabel(rowData.docCode)}
-			</div>
-		);
+	const docCodeBodyTemplate = (rowData) => {
+		return <div onClick={(e) => onCellClickAltCheck(e)}>{getDocCodeLabel(rowData.docCode)}</div>;
 	};
 
-	const nameBodyTempalte = rowData => {
+	const nameBodyTemplate = (rowData) => {
 		return (
 			<div
-				style={{
-					position: 'absolute',
-					top: 0,
-					bottom: 0,
-					left: 0,
-					right: 0,
-					border: '1px sold transparent',
-					zIndex: 2,
-					padding:
-						'var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s)',
-				}}
-				onClick={e => e.stopPropagation()}
-				onDoubleClick={e => {
+				onClick={(e) => e.stopPropagation()}
+				onDoubleClick={(e) => {
 					((e.target as HTMLElement).parentElement?.children[0] as HTMLElement).click();
 				}}
 			>
@@ -202,10 +174,22 @@ export const Edit = () => {
 	return (
 		<>
 			<DataTable value={products} editMode="cell">
-				<Column field="code" header="Code" editor={codeEditor}></Column>
-				<Column field="name" header="Name" body={nameBodyTempalte} editor={nameEditor}></Column>
-				<Column field="docCode" header="Doc code" body={docCodeBodyTemplate} editor={docCodeEditor}></Column>
-				<Column field="price" header="Price" editor={priceEditor}></Column>
+				<Column field="code" header="Code" editor={codeEditor} style={{ width: '25%' }}></Column>
+				<Column
+					field="name"
+					header="Name"
+					body={nameBodyTemplate}
+					editor={nameEditor}
+					style={{ width: '25%' }}
+				></Column>
+				<Column
+					field="docCode"
+					header="Doc code"
+					body={docCodeBodyTemplate}
+					editor={docCodeEditor}
+					style={{ width: '25%' }}
+				></Column>
+				<Column field="price" header="Price" editor={priceEditor} style={{ width: '25%' }}></Column>
 			</DataTable>
 		</>
 	);
