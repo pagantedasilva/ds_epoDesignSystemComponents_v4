@@ -14,17 +14,27 @@ export const KeyboardShortcutsContext = React.createContext<
 	{ state: State; dispatch: React.Dispatch<Action> } | undefined
 >(undefined);
 
-function KeyboardPanelController(props: { id?: string, disableDefault?: boolean, viewMode?: "read" | "update", offset?: string, title: any, enableSearch: boolean, enableShortcutsActions: boolean }) {
+function KeyboardPanelController(props: { 
+			id?: string, 
+			disableDefault?: boolean,
+			viewMode?: "read" | "update", 
+			offset?: string, title: any, 
+			enableSearch: boolean, 
+			enableShortcutsActions: boolean,
+			disableKSInternalDrawer: boolean
+		}) {
 	const [isOpened, setIsOpened] = React.useState(false);
 
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_DRAWER',
 		disableDefault: props.disableDefault,
 		handler: () => {
-			setIsOpened(isOpened => !isOpened);
+			console.log('useKeyboardShortcut called');
+			if (!props.disableKSInternalDrawer) {
+				setIsOpened(isOpened => !isOpened);
+			}
 		},
 	});
-
 
 	if (isOpened) {
 		return <ShortcutsListDrawer
@@ -33,8 +43,10 @@ function KeyboardPanelController(props: { id?: string, disableDefault?: boolean,
 			enableShortcutsActions={props.enableShortcutsActions}
 			showBackdrop={false}
 			viewMode={props.viewMode}
-			zIndex={10}
-			isOpen={isOpened}
+			// /**
+			//  * disableKSInternalDrawer is true then KS drawer will be managed outside of the library
+			// */
+			isOpen={props.disableKSInternalDrawer ? false : isOpened }
 			onCloseShorcuts={() => {
 				setIsOpened(false);
 			}}
@@ -96,6 +108,7 @@ type Props = {
 	title?: React.ReactNode
 	enableSearch?: boolean
 	enableShortcutsActions?: boolean
+	disableKSInternalDrawer?: boolean;
 };
 export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	const {
@@ -113,7 +126,8 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 		workspace,
 		enableSearch = false,
 		enableShortcutsActions = false,
-		title
+		title,
+		disableKSInternalDrawer = false,
 	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
@@ -218,7 +232,15 @@ export const KeyboardShortcutsProvider: React.FC<Props> = props => {
 	return (
 		// @ts-ignore
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
-			<KeyboardPanelController id={id} disableDefault={disableDefault} viewMode={viewMode} offset={offset} title={title} enableSearch={enableSearch} enableShortcutsActions={enableShortcutsActions} />
+			<KeyboardPanelController 
+					id={id} 
+					disableDefault={disableDefault} 
+					viewMode={viewMode} 
+					offset={offset} 
+					title={title} 
+					enableSearch={enableSearch} 
+					enableShortcutsActions={enableShortcutsActions} 
+					disableKSInternalDrawer={disableKSInternalDrawer}/>
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
 			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>

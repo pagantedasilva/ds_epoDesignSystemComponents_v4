@@ -13,9 +13,10 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(({
 	closeOnClickOutside = true,
 	asOverlay = true,
 	anchorPosition = 'left',
-	width = '400px',
+	width = '500px',
 	height,
 	fullHeight = false,
+	offset,
 }, ref) => {
 	const { ref: clickOutsideRef } = useOnClickOutside(() => {
 		if (closeOnClickOutside && isOpen) {
@@ -33,7 +34,8 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(({
 		anchorPosition,
 		width,
 		height,
-		fullHeight
+		fullHeight,
+		offset
 	});
 
 	return (
