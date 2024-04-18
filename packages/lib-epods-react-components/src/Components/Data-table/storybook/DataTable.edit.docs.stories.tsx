@@ -8,8 +8,8 @@ import { Column } from '../../Column';
 import { Dropdown } from '../../Dropdown';
 import { optionContentStyle } from '../../Dropdown/styles';
 import { Input } from '../../Input';
-import { editData } from '../exampleData';
-import { documentCodes } from './DFR_DOC_CODES';
+import { editData } from './mockData/exampleData';
+import { documentCodes } from './mockData/DFR_DOC_CODES';
 
 export default {
 	title: 'Information/DataTable',
@@ -102,7 +102,7 @@ export const Edit = () => {
 		);
 	};
 
-	const VirtualDropdown = React.forwardRef((props: any) => {
+	const VirtualDropdown = (props: any) => {
 		const children: any = React.Children.toArray(props.children);
 
 		if (!children[0] || !children[0].props.item) {
@@ -129,7 +129,7 @@ export const Edit = () => {
 				</FixedSizeList>
 			</StyledList>
 		);
-	});
+	};
 
 	const docCodeEditor = (props) => {
 		return (

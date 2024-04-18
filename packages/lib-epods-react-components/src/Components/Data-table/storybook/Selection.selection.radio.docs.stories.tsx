@@ -1,18 +1,11 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { ColumnGroup, DataTableProps as IPropTypes, Row } from '..';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Dropdown } from '../../Dropdown';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
-import { useStyletron } from '../../../Themes';
+import { Primary } from '@storybook/addon-docs';
+import React, { useState } from 'react';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, Wrapper, Story, PRIMARY_STORY, DocsStory, SourceContainer } from '@storybook/addon-docs';
-
+import { Column } from '../../Column';
+import { CarsData } from './mockData/exampleData';
+import { DataTableSelectionSingleChangeEvent } from 'primereact/datatable';
+import { Toggle } from '../../Toggle';
 
 export default {
 	title: 'Information/DataTable/Selection/Radio',
@@ -25,71 +18,15 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const [selectedCar2, setSelectedCar2] = useState(null);
-
-	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
-		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
-		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
-		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
-		{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
-		{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
-		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	];
-
-	const displaySelection = (data: any) => {
-		if (!data || data.length === 0) {
-			return <div style={{ textAlign: 'left' }}>No Selection</div>;
-		} else {
-			if (data instanceof Array)
-				return (
-					<ul style={{ textAlign: 'left', margin: 0 }}>
-						{data.map((car, _i) => (
-							<li key={car.vin}>{car.vin + ' - ' + car.year + ' - ' + car.brand + ' - ' + car.color}</li>
-						))}
-					</ul>
-				);
-			else
-				return (
-					<div style={{ textAlign: 'left' }}>
-						Selected Car: {data.vin + ' - ' + data.year + ' - ' + data.brand + ' - ' + data.color}
-					</div>
-				);
-		}
-	};
-
-	return (
-		<div>
-			<DataTable
-				value={dataCars}
-				footer={displaySelection(selectedCar2)}
-				selection={selectedCar2}
-				onSelectionChange={(e: any) => setSelectedCar2(e.value)}
-			>
-				<Column selectionMode="single" style={{ width: '3em' }} />
-				<Column field="vin" header="Vin" />
-				<Column field="year" header="Year" />
-				<Column field="brand" header="Brand" />
-				<Column field="color" header="Color" />
-			</DataTable>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
-export const Example = () => {
-	const [selectedCar2, setSelectedCar2] = useState(null);
+export const Radio = () => {
+	const [selectedCar, setSelectedCar] = useState<CarsData | undefined>(undefined);
+	const [rowSelection, setRowSelection] = useState(false);
 
-	const dataCars = [
+	const dataCars: CarsData[] = [
 		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
 		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
 		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
@@ -102,34 +39,30 @@ export const Example = () => {
 		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 	];
 
-	const displaySelection = (data: any) => {
-		if (!data || data.length === 0) {
-			return <div style={{ textAlign: 'left' }}>No Selection</div>;
-		} else {
-			if (data instanceof Array)
-				return (
-					<ul style={{ textAlign: 'left', margin: 0 }}>
-						{data.map((car, _i) => (
-							<li key={car.vin}>{car.vin + ' - ' + car.year + ' - ' + car.brand + ' - ' + car.color}</li>
-						))}
-					</ul>
-				);
-			else
-				return (
-					<div style={{ textAlign: 'left' }}>
-						Selected Car: {data.vin + ' - ' + data.year + ' - ' + data.brand + ' - ' + data.color}
-					</div>
-				);
-		}
+	/**
+	 * When using (selectionMode="single | radiobutton") the selection will return a single element
+	 */
+	const displaySelection = (data?: CarsData) => {
+		return data ? (
+			<div style={{ textAlign: 'left' }}>
+				Selected Car: {`${data.vin} - ${data.year} - ${data.brand} - ${data.color}`}
+			</div>
+		) : (
+			<div style={{ textAlign: 'left' }}>No Selection</div>
+		);
 	};
 
 	return (
 		<div>
+			<Toggle checked={rowSelection} labelPlacement="right" onChange={(e) => setRowSelection(e.target.checked)}>
+				Allow row selection
+			</Toggle>
 			<DataTable
 				value={dataCars}
-				footer={displaySelection(selectedCar2)}
-				selection={selectedCar2}
-				onSelectionChange={(e: any) => setSelectedCar2(e.value)}
+				footer={displaySelection(selectedCar)}
+				selection={selectedCar}
+				selectionMode={rowSelection ? 'single' : 'radiobutton'}
+				onSelectionChange={(e: DataTableSelectionSingleChangeEvent<CarsData[]>) => setSelectedCar(e.value)}
 			>
 				<Column selectionMode="single" style={{ width: '3em' }} />
 				<Column field="vin" header="Vin" />

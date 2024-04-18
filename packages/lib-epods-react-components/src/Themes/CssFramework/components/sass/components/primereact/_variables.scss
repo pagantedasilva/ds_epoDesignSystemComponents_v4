@@ -521,9 +521,9 @@ $tableHeaderCellHighlightHoverBg: $headerHighlightBg !default;
 $tableHeaderCellHighlightTextHoverColor: $headerHighlightTextColor !default;
 $tableSortableColumnBadgeSize: 1.143rem !default;
 
-$tableBodyRowBg: $shade000 !default; // REVIEW DS => TRANSPARENT???
+$tableBodyRowBg: $shade000 !default;
 $tableBodyRowTextColor: $shade700 !default;
-$tableBodyRowEvenBg: #f8f8fa !default;
+$tableBodyRowEvenBg: var(--epods--color-bg-light) !default;
 $tableBodyRowHoverBg: $shade200 !default;
 $tableBodyRowTextHoverColor: $shade700 !default;
 $tableBodyCellBorder: 1px solid $shade300 !default;

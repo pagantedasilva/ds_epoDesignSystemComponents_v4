@@ -290,7 +290,14 @@ export const sales = [
 	},
 ];
 
-export const dataCars = [
+export interface CarsData {
+	brand: string;
+	year: number;
+	color: string;
+	vin: string;
+}
+
+export const dataCars: CarsData[] = [
 	{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
 	{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
 	{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },

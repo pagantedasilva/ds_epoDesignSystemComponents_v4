@@ -2,12 +2,18 @@ import { DataTableProps, DataTableValueArray } from 'primereact/datatable';
 
 export interface ISmartState {}
 
+export declare const Size: {
+	readonly mini: 'mini';
+	readonly compact: 'compact';
+	readonly default: 'default';
+	readonly large: 'large';
+};
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
 	 * Specifies the size of the table.
 	 */
-	size?: 'mini' | 'compact' | 'default' | 'large';
+	size?: keyof typeof Size;
 }
 
 export type ISharedExternalProps = DataTableProps<DataTableValueArray>;

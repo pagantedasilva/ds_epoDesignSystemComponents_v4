@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Column } from '../../Column';
-import { useStyletron } from '../../../Themes';
-import { DataTable, DataTableProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
+import React, { useEffect, useState } from 'react';
+import { DataTable } from '..';
+import { useStyletron } from '../../../Themes';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Column } from '../../Column';
 import { Dropdown } from '../../Dropdown';
 
-
 export default {
-	title: 'Information/DataTable/ColumnsHide',
+	title: 'Information/DataTable/Behaviors',
 	component: DataTable,
 	parameters: {
 		docs: {
@@ -18,43 +17,25 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const [css] = useStyletron();
-
-	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
-		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
-		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
-		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
-		{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
-		{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
-		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	];
-	
-	return (
-		<div style={{ width: '500px' }}>
-			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
-				<Column field="vin" header="Vin" style={{ width: '20%' }} />
-				<Column field="year" header="Year" style={{ width: '40%' }} />
-				<Column field="brand" header="Brand" style={{ width: '20%' }} />
-				<Column field="color" header="Color" className={css({ width: 'auto !important' })} />
-			</DataTable>
-		</div>
-	);
-};`
-			},
 		},
 	},
 };
 
-export const Example = () => {
-	const [products, setProducts] = useState([]);
-	const [selectedColumns, setSelectedColumns] = React.useState([]);
+export const ColumnsHide = () => {
+	interface Columns {
+		field: string;
+		header: string;
+	}
+
+	interface Cars {
+		brand: string;
+		year: number;
+		color: string;
+		vin: string;
+	}
+
+	const [products, setProducts] = useState<Cars[]>([]);
+	const [selectedColumns, setSelectedColumns] = useState<Columns[]>([]);
 
 	const columns = [
 		{ field: 'brand', header: 'Brand' },
@@ -62,9 +43,7 @@ export const Example = () => {
 		{ field: 'color', header: 'Color' },
 	];
 
-	const initialColumns = [
-		{ field: 'brand', header: 'Brand' },
-	];
+	const initialColumns = [{ field: 'brand', header: 'Brand' }];
 
 	const dataCars = [
 		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
@@ -102,10 +81,10 @@ export const Example = () => {
 						icon="search"
 						multi
 						onChange={(e: any) => onColumnToggle(e)}
-						value={selectedColumns?.map(value => {
+						value={selectedColumns?.map((value) => {
 							return { id: value.field, label: value.header };
 						})}
-						options={columns?.map(value => {
+						options={columns?.map((value) => {
 							return { id: value.field, label: value.header };
 						})}
 					/>
@@ -114,10 +93,9 @@ export const Example = () => {
 		</div>
 	);
 
-
 	useEffect(() => {
-		setProducts(dataCars)
-		setSelectedColumns(initialColumns)
+		setProducts(dataCars);
+		setSelectedColumns(initialColumns);
 	}, []);
 
 	const dynamicColumns = selectedColumns.map((col, i) => {
@@ -134,4 +112,4 @@ export const Example = () => {
 			</div>
 		</div>
 	);
-}
+};

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import { dataCars, data, leads, sales, scrollData } from './mockData/exampleData';
 import { ColumnGroup, DataTable, Row } from '..';
 
 export default {
@@ -14,7 +14,6 @@ export default {
 		},
 	},
 };
-
 
 export const ColumnGroups = (props: any) => {
 	const headerGroup = (
@@ -56,7 +55,6 @@ export const ColumnGroups = (props: any) => {
 		</div>
 	);
 };
-
 
 export const RowGroups = (props: any) => {
 	const cars = dataCars;
@@ -132,7 +130,6 @@ export const RowGroups = (props: any) => {
 		</div>
 	);
 };
-
 
 export const RowSpanGroups = (props: any) => {
 	const cars = dataCars;

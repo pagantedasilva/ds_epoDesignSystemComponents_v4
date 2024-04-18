@@ -81,5 +81,18 @@
 				}
 			}
 		}
+		.p-column-resizer {
+			background: var(--epods--color-border-light);
+			border-radius: 3px;
+			margin-top: 5px !important;
+			height: 80% !important;
+			&:hover {
+				width: 5px;
+				background: var(--epods--color-border);
+			}
+		}
+		.p-row-toggler {
+			margin-right: var(--epods--space-inset-s2);
+		}
 	}
 }

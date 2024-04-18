@@ -1,23 +1,14 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { ColumnGroup, DataTableProps as IPropTypes, Row } from '..';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Dropdown } from '../../Dropdown';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
-import { useStyletron } from '../../../Themes';
+import { Primary } from '@storybook/addon-docs';
+import React from 'react';
 import { DataTable } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs';
 import { Container } from '../../../Lib/Container';
-import { TParagraph } from '../../Typography';
-
+import { useStyletron } from '../../../Themes';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Column } from '../../Column';
+import { H2, TParagraph } from '../../Typography';
 
 export default {
-	title: 'Information/DataTable/Beharvious/ColumnsResize',
+	title: 'Information/DataTable/Behaviors',
 	component: DataTable,
 	parameters: {
 		docs: {
@@ -27,52 +18,11 @@ export default {
 					<Primary />
 				</div>
 			),
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const [css] = useStyletron();
-
-	const dataCars = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		...
-		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	];
-
-	const [size, setSize] = React.useState<{ width?: any, height?: any }>({ height: 350 });
-
-	return (
-		<Container 
-			refreshRate={500} 
-			className={
-				css({ height: '380px', width: '650px', overflow: 'hidden' }) 
-				+ " resizable border rounder border-dashed p-m"
-			}
-			onChange={(_vars: any, _width: any, _height: any) => {
-				setSize({ width: _width, height: _height });
-			}}>
-			<DataTable
-				value={dataCars}
-				resizableColumns={true}
-				columnResizeMode="expand"
-				scrollable
-				scrollHeight={size?.height ? size?.height - 50 + "px" : "100%"}
-				className="width-auto"
-				tableStyle={{ width: '580px' }} >
-				<Column field="vin" header="Vin" style={{ width: '80px' }} />
-				<Column field="year" header="Year" style={{ width: '100px' }} />
-				<Column field="brand" header="Brand" style={{ width: '200px' }} />
-				<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-			</DataTable>
-		</Container>
-	);
-};`
-			},
 		},
 	},
 };
 
-export const Example = () => {
+export const ColumnsResize = () => {
 	const [css] = useStyletron();
 
 	const dataCars = [
@@ -88,65 +38,38 @@ export const Example = () => {
 		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 	];
 
-	const [size, setSize] = React.useState<{ width?: any, height?: any }>({ height: 350 });
-	const [size2, setSize2] = React.useState<{ width?: any, height?: any }>({ height: 350 });
-
-	const brandBody = value => {
-		return (<TParagraph truncate={1} className="m-0 d-block">{value.brand}</TParagraph>)
-	}
-
+	const brandBody = (value) => {
+		return (
+			<TParagraph truncate={1} className="m-0 d-block">
+				{value.brand}
+			</TParagraph>
+		);
+	};
 
 	return (
 		<>
-			<Container
-				refreshRate={500}
-				className={
-					css({ height: '380px', width: '650px', overflow: 'hidden' })
-					+ " resizable border rounder border-dashed p-m"
-				}
-				onChange={(_vars: any, _width: any, _height: any) => {
-					setSize({ width: _width, height: _height });
-				}}>
-				<DataTable
-					value={dataCars}
-					resizableColumns={true}
-					columnResizeMode="expand"
-					scrollable
-					scrollHeight={size?.height ? size?.height - 50 + "px" : "100%"}
-					className="width-auto"
-					tableStyle={{ width: '580px' }} >
-					<Column field="vin" header="Vin" style={{ width: '80px' }} />
-					<Column field="year" header="Year" style={{ width: '100px' }} />
-					<Column field="brand" header="Brand" style={{ width: '200px' }} body={brandBody} />
-					<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-				</DataTable>
-			</Container>
+			<H2>Fit mode</H2>
+			<DataTable value={dataCars} resizableColumns scrollable scrollHeight={'300px'}>
+				<Column field="vin" header="Vin" style={{ width: 'auto' }} />
+				<Column field="year" header="Year" style={{ width: '100px' }} />
+				<Column field="brand" header="Brand" style={{ width: '200px' }} body={brandBody} />
+				<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
+			</DataTable>
 			<br />
-
-			<Container
-				refreshRate={500}
-				className={
-					css({ height: '380px', width: '650px', overflow: 'hidden' })
-					+ " resizable border rounder border-dashed p-m"
-				}
-				onChange={(_vars: any, _width: any, _height: any) => {
-					setSize2({ width: _width, height: _height });
-				}}>
-				<DataTable
-					value={dataCars}
-					resizableColumns={true}
-					columnResizeMode="expand"
-					scrollable
-					scrollHeight={size2?.height ? size2?.height - 50 + "px" : "100%"}
-					className="width-auto"
-				// tableStyle={{ width: '580px' }} 
-				>
-					<Column field="vin" header="Vin" style={{ width: '80px' }} />
-					<Column field="year" header="Year" style={{ width: '100px' }} />
-					<Column field="brand" header="Brand" style={{ width: 'auto' }} body={brandBody} />
-					<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
-				</DataTable>
-			</Container >
+			<H2>Expand mode</H2>
+			<DataTable
+				value={dataCars}
+				resizableColumns
+				columnResizeMode="expand"
+				scrollable
+				scrollHeight={'300px'}
+				style={{ width: 'fit-content' }}
+			>
+				<Column field="vin" header="Vin" style={{ width: '80px' }} />
+				<Column field="year" header="Year" style={{ width: '100px' }} />
+				<Column field="brand" header="Brand" style={{ width: 'auto' }} body={brandBody} />
+				<Column field="color" header="Color" style={{ width: '200px' }} className="no-resizable" />
+			</DataTable>
 		</>
 	);
 };

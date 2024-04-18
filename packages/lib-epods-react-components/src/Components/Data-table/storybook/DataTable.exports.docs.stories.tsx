@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import { dataCars, data, leads, sales, scrollData } from './mockData/exampleData';
 import { DataTable } from '..';
 
 export default {

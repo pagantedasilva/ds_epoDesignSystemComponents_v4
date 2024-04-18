@@ -7,7 +7,7 @@ import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
-import { dataCars, leads, statuses } from '../exampleData';
+import { CarsData, dataCars, leads, statuses } from './mockData/exampleData';
 
 export default {
 	title: 'Information/DataTable',
@@ -202,12 +202,6 @@ export const Filter = () => {
 };
 
 export const Template = () => {
-	type CarsData = {
-		brand: string;
-		year: number;
-		color: string;
-		vin: string;
-	};
 
 	const [cars] = useState<CarsData[]>(dataCars);
 
