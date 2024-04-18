@@ -18,7 +18,7 @@ import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/uti
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import meta from '../../meta-data.json';
 
-const getOverrideDropdownElement = (props) => {
+const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
 		const { dropdownTopElement = null, dropdownBottomElement = null } = props;
 		return (
@@ -31,7 +31,15 @@ const getOverrideDropdownElement = (props) => {
 	});
 };
 
-export const overrides = (props, isExpanded: boolean, positive: boolean, icon: string, css, ref, selectRef) => {
+export const overrides = (
+	props: any,
+	isExpanded: boolean,
+	positive: boolean,
+	icon: string,
+	css: any,
+	ref: any,
+	selectRef: any,
+) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	return {
@@ -49,9 +57,9 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 		},
 		/* BORDES AND COLORS */
 		ControlContainer: {
-			style: ({ $isFocused, $error, $theme, $disabled }) => {
+			style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
 				return {
-					...dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly),
+					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
 					...props.ControlContainerStyle,
 					cursor: 'pointer',
 				};
@@ -80,8 +88,8 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
 				autoComplete: 'off',
-				readOnly: props.multi && props.searchable,
-				tabIndex: props.tabIndex ?? 0,
+				readOnly: props.multi && props.searchable ? true : undefined,
+				tabIndex: props.tabIndex || 0,
 				'data-epo': 'epo-dropdown-input',
 			},
 		},
@@ -99,15 +107,17 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 			},
 		},
 		ValueContainer: {
-			style: {
-				cursor: props.preset === 'multi' ? 'pointer' : undefined,
-				...valueContainerInputBadge(props),
-				...valueContainerPaddingStyles(props), // left paddings
-				color: 'var(--epods--color-text-primary)',
+			style: ({ $theme }: any) => {
+				return {
+					cursor: props.preset === 'multi' ? 'pointer' : undefined,
+					...(valueContainerInputBadge(props) as any),
+					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					color: 'var(--epods--color-text-primary)',
+				};
 			},
 			props: {
 				'data-epo': 'epo-dropdown-value-container',
-				onClick: (e) => {
+				onClick: (e: any) => {
 					if (e.detail === 2) {
 						e.preventDefault();
 						e.stopPropagation();
@@ -140,7 +150,8 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
 						}
 						size="small"
-					/>
+					/>{' '}
+					{/* grey 950 */}
 				</span>
 			),
 		},
@@ -156,8 +167,8 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 				$required,
 				$adjoined,
 				...args
-			}) => {
-				const onKeyPress = (e) => {
+			}: any) => {
+				const onKeyPress = (e: any) => {
 					e.target?.click();
 					selectRef.current.focus();
 				};
@@ -171,8 +182,9 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 							marginLeft: 'var(--epods--dropdown-action-icon-spacing)',
 						}}
 						onKeyPress={onKeyPress}
-						placement="bottom"
+						placement="left"
 						{...args}
+						// aria-label={undefined}
 						tooltipContent="Clear"
 						aria-label="Clear"
 						disableClearTooltip={props.disableClearTooltip}
@@ -208,8 +220,8 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 				);
 			},
 		},
-
 		/* DROPDOWN */
+
 		Popover: {
 			props: {
 				...props.PopoverProps,
@@ -225,14 +237,27 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 							'data-epo': `epo-dropdown-${meta.version}`,
 							part: `epo-dropdown-${meta.version}`,
 						},
+						/* component: (bodyProps: any) => {///TODO: test after v3.0
+                            return (<div style={{
+                                ...popOverBodyStyle(),
+                            }} {...{
+                                ...props.PopoverBodyProps,
+                                'data-epo': `epo-dropdown-${meta.version}`,
+                                part: `epo-dropdown-${meta.version}`,
+                            }}>
+                                <div>{props.beforeList}asdf asdf</div>
+                                <div {...bodyProps}></div>
+                                <div>{props.afterList}asdf asdf </div>
+                            </div>)
+                        } */
 					},
 				},
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $disabled }) => {
+			style: ({ $selected, $isHighlighted, $theme, $disabled }: any) => {
 				return {
-					...optionContentStyle($selected, $isHighlighted, props),
+					...(optionContentStyle($theme, $selected, $isHighlighted, props) as any),
 					cursor: $disabled ? 'default' : 'pointer',
 				};
 			},
@@ -280,6 +305,17 @@ export const overrides = (props, isExpanded: boolean, positive: boolean, icon: s
 		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
 		InputContainer: {
 			...multiSumaryDropdown(props, css),
+			// ...{ TODO: check with Marcus
+			//  props: props.searchable
+			//      ? {}
+			//      : {
+			//              ...getFormCustomProps(props),
+			//              ...props.InputProps,
+			//              ...HTMLAttrs.dataProps,
+			//              // TODO check :: readonly: props.multi && props.searchable ? true : undefined,
+			//              tabIndex: props.tabIndex || 0,
+			//        },
+			// },
 		},
 		/* INPUT AND VALUES */
 		LoadingIndicator: {},

@@ -1,16 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dropdown } from '..';
-import { Value } from '../types';
+import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 /**************************** */
 import { withStyle } from 'baseui';
 import { StyledDropdownListItem } from 'baseui/select';
-import { StyledList, StyledEmptyState, OptionListProps } from 'baseui/menu';
+import {
+	StyledList,
+	StyledEmptyState,
+	OptionListProps,
+} from 'baseui/menu';
 import { FixedSizeList } from 'react-window';
 import { optionContentStyle } from '../styles';
+import { useStyletron } from '../../../Themes';
 
 //import { useVirtual } from 'react-virtual'
+
 
 export default {
 	title: 'Forms/Dropdown/Patterns/With Many Items',
@@ -24,9 +30,15 @@ export default {
 					<Primary />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: ``
+			}
 		},
 	},
 };
+
+
 
 const LIST_ITEM_HEIGHT = 36;
 const EMPTY_LIST_HEIGHT = 72;
@@ -48,15 +60,17 @@ const FixedSizeListItem = ({
 	style: React.CSSProperties;
 }) => {
 	const { item, overrides, ...restChildProps } = data[index].props;
+	const [css] = useStyletron();
 
 	return (
 		<ListItem
+			overrides={{}}
 			key={item.id}
 			style={{
 				boxSizing: 'border-box',
 				...style,
 				width: 'calc(100% - 16px)',
-				...optionContentStyle(false, data[index].props.$isHighlighted as boolean, data[index].props),
+				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props)
 			}}
 			{...restChildProps}
 		>
@@ -65,32 +79,35 @@ const FixedSizeListItem = ({
 	);
 };
 
-const VirtualDropdown = React.forwardRef((props: any, ref: any) => {
-	const children: any = React.Children.toArray(props.children);
+const VirtualDropdown = React.forwardRef((props: any, ref) => {
+	const children = React.Children.toArray(props.children);
 	if (!children[0] || !children[0].props.item) {
 		return (
-			<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
+			<StyledList
+				$style={{ height: EMPTY_LIST_HEIGHT + 'px' }}
+				ref={ref}
+			>
 				<StyledEmptyState {...children[0].props} />
 			</StyledList>
 		);
 	}
 
-	const height = Math.min(MAX_LIST_HEIGHT, children.length * LIST_ITEM_HEIGHT);
+	const height = Math.min(
+		MAX_LIST_HEIGHT,
+		children.length * LIST_ITEM_HEIGHT,
+	);
 
 	return (
-		<StyledList
-			ref={ref}
-			style={{
-				marginTop: 'var(--epods--space-inset-negative-s2)',
-				marginBottom: 'var(--epods--space-inset-negative-xs)',
-			}}
-		>
+		<StyledList ref={ref} style={{ marginTop: "var(--epods--space-inset-negative-s2)", marginBottom: "var(--epods--space-inset-negative-xs)" }}>
 			<FixedSizeList
 				width="100%"
 				height={height}
 				itemCount={children.length}
 				itemData={children}
-				itemKey={(index: number, data: { props: OptionListProps }[]) => data[index].props.item.id}
+				itemKey={(
+					index: number,
+					data: { props: OptionListProps }[],
+				) => data[index].props.item.id}
 				itemSize={LIST_ITEM_HEIGHT}
 			>
 				{FixedSizeListItem}
@@ -111,7 +128,7 @@ export const WithManyItems = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
 		<Dropdown
-			aria-label="Dropdown with many items"
+			aria-label='Dropdown with many items'
 			options={options}
 			labelKey="id"
 			valueKey="label"
@@ -120,7 +137,7 @@ export const WithManyItems = () => {
 			value={value}
 		/>
 	);
-};
+}
 /* 
 function RowVirtualizerDynamic({ rows }) {
 	const parentRef = React.useRef()
@@ -171,6 +188,7 @@ function RowVirtualizerDynamic({ rows }) {
 		</>
 	)
 } */
+
 
 /*
 return (
