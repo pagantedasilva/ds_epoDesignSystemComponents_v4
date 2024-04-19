@@ -18,11 +18,20 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
+// import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
 
-/**
- * Behaviour:
+///---- 
+
+import { Container } from '../../Lib/Container';
+import HeaderContainer from './Components/HeaderContainer';
+import { headerRootStyles } from './styles';
+import ProductLogo from './Components/ProductLogo';
+import SidebarToggle from './Components/SidebarToggle';
+import { ButtonGroup } from '../Button-group';
+import Utilities from './Components/Utilities';
+
+/** TB updated
+ * Behaviour: 
  * 
  * List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down  
  * The cursor has to stay always in the input
@@ -38,179 +47,100 @@ import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu'
  * 
  */
 
-export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+export const View = (props: IDummyProps) => {
 	const {
-		dossiers,
+		backgroundColor = 'var(--epods--color-bg)',
 		size = 'default',
-		inputPlaceholder = 'Enter number',
-		actionIcon,
-		onListOpen,
-		onListClose,
-		onItemSelect,
-		onInputSelect,
-		onButtonClick,
-		listPlacement = PLACEMENT.bottomLeft,
-		buttonOverrides,
-		popoverMountNode,
-		ignoreBoundary,
-		buttonClassName,
-		popoverProps,
-		buttonProps,
-		popoverOverrides,
-		type = 'button',
-		arialLabel = 'Enter number',
-		actionButtonTooltip = 'Open',
-		headerList,
-		enableContextMenu = false,
-		contextMenuItems,
-		errorMessage,
-		maxListHeight,
-		autofocus,
-		defaultValue,
-		isErrorRightAligned = false,
+		toggleSidebar,
+		sidebarToggleClassName,
+		onClickSidebarToggle,
+		productLogo,
+		productLogoClassname,
+		productLogoSource,
+		productLogoAsSVG,
+		productName,
+		zIndex,
+		enableAppSwitcher,
+		onClickEnableAppSwitcher,
+		enableSettings,
+		onClickEnableSettings,
+		enableHelp,
+		onClickEnableHelp,
+		enable2ndWindow,
+		onClickEnable2ndWindow,
+		utilitiesContainerClassName,
+		extraUtilityActions, 
 		...rest
 	} = props;
+
 	const [css]: any = useStyletron();
 
-	const initialDossiers = dossiers;
-	const [isListOpen, setIsListOpen] = useState(false);
-	const [isInputFocused, setInputFocused] = useState(false);
-	const [inputValue, setInputValue] = useState(defaultValue);
-	/**
-	 * Necessary for bold string
-	 * Request: Don't bold while arrow down/up is pressed
-	 */
-	const [typedString, setTypedString] = useState('');
-	/**
-	 * Used for filtered dossiers
-	 */
-	const [filteredDossiers, setFilteredDossiers] = useState(initialDossiers);
-	/**
-	 * Used for highligting ther index in the list. 
-	 * It is not always applied based on match
-	 */
-	const [highlightedIndex, setHighlightedIndex] = useState(-1);
-	/**
-	 * Used to fill the input when
-	 * 	- on click outisde is clicked
-	 * 	- Esc key is done
-	 */
-	const [previousValue, setPreviousValue] = useState('');
-	const [isContextMenuButtonDisabled, setIsContextMenuButtonDisabled] = useState(!!errorMessage);
-	/**
-	 * Used to avoid useEffect and to restore the list once the dossier is loaded
-	 */
-	const [previousDossiers, setPreviousDossiers] = useState<string[]>([]);
-	/**
-	 * Used to id there a copy/paste action
-	 */
-	const [noOfTyping, setNoOfTyping] = useState(0);
+	const headerContainerStyle = headerRootStyles({ size, backgroundColor, zIndex });
 
-	const [isError, setIsError] = useState(!!errorMessage);
-	const [previousErrorMessage, setPreviousErrorMessage] = useState(errorMessage || '');
-	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
-
-	const [isFilteringOn, setIsFilteringOn] = useState(false);
-
-	const spanRef = useRef<any>(null);
-	const inputRef = useRef<HTMLInputElement>(null);
-	const listRef = useRef<HTMLUListElement>(null);
-
-	/**
-	 * All these for props changes
-	 */
-	if (errorMessage && previousErrorMessage !== errorMessage) {
-		setIsError(true);
-		setPreviousErrorMessage(errorMessage);
-	}
-
-	if (initialDossiers !== previousDossiers) {
-		setFilteredDossiers(initialDossiers);
-		setPreviousDossiers(initialDossiers);
-	}
-
-	if (defaultValue !== previousDefaultValue) {
-		setPreviousDefaultValue(defaultValue);
-		setInputValue(defaultValue);
-	}
-
-	const updateInputValue = (value) => {
-		setInputValue(value);
-	}
-
-	/**
-	 * Used for updating the value from parent component 
-	 * (e.g. loading backend call is done and input has to be reset)
-	 */
-	useImperativeHandle(ref, () => ({
-		updateInputValue
-	}));
-
-	useEffect(() => {
-		if (isError || autofocus) {
-			inputRef.current?.focus();
-			setInputFocused(true);
-		}
-	}, [isError, autofocus])
-
-	const containerFocusStyle = isInputFocused ?
-		{
-			...focusRingOutline,
-			...borderRadius('var(--epods--border-radius)'),
-		} : {};
-
-	const rightCaptionAlignment = isErrorRightAligned ? {
-		right: '0px'
-	} : {};
-
-	const filterData = (byBalue) => {
-		/**
-		 * The filtering is applied when: 
-		 * - more than one characters is typed
-		 * - copy/paste action is done - filtering is off when you paste smth in the input
-		 */
-		if (isFilteringOn || noOfTyping === 0) {
-			const newfilteredDossiers = dossiers.filter(dossier => dossier.toUpperCase().includes(byBalue.toUpperCase()));
-			setFilteredDossiers(newfilteredDossiers);
-			if (newfilteredDossiers.length <= 0) {
-				setIsListOpen(false);
-			}
-		} else {
-			setFilteredDossiers(initialDossiers);
-		}
-	}
-
-	const openListAndHighlightTheItem = () => {
-		/**
-		 * Open the list
-		 * Highlight the match item if input has data or not
-		 */
-		if (!isListOpen) {
-			setIsListOpen(() => {
-				if (!inputValue) {
-					if (dossiers.length <= 0) {
-						return false;
-					}
-					setHighlightedIndex(-1);
-				} else {
-					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
-					setHighlightedIndex(hindex);
-				}
-				return true;
-			});
-		}
-	}
-
-	const onInputEnterKeyDownEvent = () => {
-		if (inputValue && onInputSelect) {
-			onInputSelect(inputValue);
-			inputRef.current?.blur();
-			setInputFocused(false);
-			setIsFilteringOn(false);
-			setTypedString('');
-			setNoOfTyping(0);
-		}
-	}
-
-	return <div>Header next</div>
-});
+	return <HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
+		<div data-header="product" className='d-flex align-items-center'>
+			{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
+			{productLogo && <ProductLogo size={size} productLogoClassname={productLogoClassname} productLogoSource={productLogoSource} productLogoAsSVG={productLogoAsSVG} />}
+			{productName && <div>{productName}</div>}
+		</div>
+		<div data-header="utility-area" className='d-flex'>
+			<Utilities
+				size={size}
+				extraUtilityActions={extraUtilityActions}
+				enableAppSwitcher={enableAppSwitcher} 
+				enableSettings={enableSettings} 
+				enableHelp={enableHelp} 
+				enable2ndWindow={enable2ndWindow} 
+				onClickEnableAppSwitcher={onClickEnableAppSwitcher}
+				onClickEnableSettings={onClickEnableSettings}
+				onClickEnableHelp={onClickEnableHelp}
+				onClickEnable2ndWindow={onClickEnable2ndWindow}
+			/>
+			{/* <ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel className="ml-auto" columnGap="10px">
+				<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start'>
+					Edit
+				</Button>
+				<Button iconBefore='search' aria-label='icon button' className='ml-s justify-content-start'>
+					Search
+				</Button>
+				<Button iconBefore='chat' aria-label='icon button' className='justify-content-start'>
+					Open chat window
+				</Button>
+			</ButtonGroup> */}
+		</div>
+	</HeaderContainer>
+				<SideCanvas
+				ref={ref}
+				className={css({ zIndex: '1 !important', padding: '200px' })}
+				width="500px"
+				// offset="60px" // we need to figure if we keep value. to check depending on viewports
+				closeOnClickOutside
+				isOpen={isHeaderSideCanvasOpen}
+				onClose={() => setIsHeaderSideCanvasOpen(false)}
+				backdrop={false}
+				anchorPosition='right'>
+				<div className='pt-l'>
+					{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
+						<div className='p-m'>
+							<h2 id="aside-label" className="h1">
+								Settings content
+							</h2>
+							<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+						</div>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.HELP && (
+						<div className='p-m'>
+							<h2 id="aside-label" className="h1 pl-m">
+								Help content
+							</h2>
+							<Button onClick={() => setIsHeaderSideCanvasOpen(false)}>Close</Button>
+						</div>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
+						<div className='pt-m'>
+							<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+						</div>
+					)}
+				</div>
+			</SideCanvas>
+}

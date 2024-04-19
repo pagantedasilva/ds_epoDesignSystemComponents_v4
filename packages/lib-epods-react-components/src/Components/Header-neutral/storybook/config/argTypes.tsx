@@ -74,7 +74,7 @@ export const argTypes = {
 		},
 		control: {
 			type: 'select',
-			options: ['mini', 'compact', 'default'],
+			options: ['compact', 'default'],
 		},
 	},
 };

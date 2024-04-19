@@ -1,14 +1,15 @@
 import React from 'react';
 
-import { FileNumberInput, FileNumberInputProps } from '..';
+import { HeaderNeutral, HeaderNeutralProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'EPO/HeaderNeutral',
-	component: FileNumberInput,
+	component: HeaderNeutral,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -22,36 +23,29 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
-	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-	const [result, setResult] = React.useState('');
-	const [dValue, setdValue] = React.useState('');
+export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
+	const onClickSearch = (event) => { console.log('Click on search active'); }
 
-	return <div className="p-m d-flex align-items-center">
-		<FileNumberInput {...args}
-			autofocus
-			dossiers={dossiers}
-			inputPlaceholder='Enter number'
-			actionButtonTooltip="Open"
-			defaultValue={dValue}
-			onItemSelect={(item) => {
-				console.log('item selected', item);
-				setResult(item + ' was selected by selecting an item');
-				setdValue('');
-			}}
-			onInputSelect={(item) => {
-				console.log('input selected', item);
-				setResult(item + ' was selected from input');
-				setdValue('');
-			}}
-			onButtonClick={(item) => {
-				console.log('input selected', item);
-				setResult(item + ' was selected by clicking on action button');
-				setdValue('');
-			}}
-		/>
-		<div>
-			{result ? <p className='ml-m'>{result}</p>: null}
-		</div>
-	</div>
+	const extraButtons = [{ icon: 'search', onClickCallback: onClickSearch }];
+
+	return <HeaderNeutral
+		{...args}
+		toggleSidebar
+		onClickSidebarToggle={() => console.log('toggle on')}
+		productLogo
+		productLogoAsSVG={<MIcon
+			icon="toolbar_position_top"
+			size="var(--epods--icon-size-small)"
+			color="var(--epods--color-text-primary)"
+			title="menu icon"
+		/>}
+		productName='Digital file repository'
+		enableAppSwitcher
+		enableHelp
+		enableSettings
+		onClickEnableSettings={(event) => console.log('Settings was clicked')}
+		enable2ndWindow
+		extraUtilityActions={extraButtons}
+	// size="compact"
+	/>
 };

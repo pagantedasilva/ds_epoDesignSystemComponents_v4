@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
 import { ButtonOverrides } from 'baseui/button';
@@ -12,134 +12,127 @@ export const SIZE = {
 	compact: 'compact',
 };
 
-// Dummy and Smart shared props
-export interface ISharedOwnProps {
+export interface ISidebarToggle {
+	toggleSidebar?: boolean;
+	size?: "compact" | "default";
+	sidebarToggleClassName?: string;
+	onClickSidebarToggle?: (value) => void;
+}
+
+export interface IProductLogo {
+	size?: "compact" | "default";
 	/**
-	 *  List of dossier numbers
+	 * Enable product logo section
 	 */
-	dossiers: string[];
+	productLogo?: boolean;
 	/**
-	 * String for input placeholder
+	 * Product logo classname
 	 */
-	inputPlaceholder?: string;
+	productLogoClassname?: string;
 	/**
-	 * String for icon action (load dossier)
+	 * Product logo source
 	 */
-	actionIcon?: string;
+	productLogoSource?: string;
 	/**
-	 * Alternative mount node
+	 * Render logo as svg 
 	 */
-	popoverMountNode?: any;
+	productLogoAsSVG?: React.ReactNode;
+}
+
+export interface IUtilityButtonType {
 	/**
-	 * Callback called when list is open
+	 * Icon string to be used
 	 */
-	onListOpen?: () => void;
+	icon: string;  
 	/**
-	 *  List placement (placement of baseui/popover )
+	 * Click event called when icon is clicked
+	 * 
+	 * @param event 
+	 * @returns 
 	 */
-	listPlacement?: PLACEMENT[keyof PLACEMENT]; 
-	/**
-	 * Callback called when user clicks outside
-	 */
-	onClickOutside?: () => void;
-	/**
-	 * Button overrides from baseui
-	 */
-	buttonOverrides?: ButtonOverrides;
-	/**
-	 * List mount node
-	 */
-	listMountNode?: any;
-	/**
-	 * Button classname
-	 */
-	buttonClassName?: StyleObject;
-	/**
-	 * Popover overrides from baseui
-	 */
-	popoverOverrides?: PopoverOverrides;
-	/**
-	 * Callback called when list is closed
-	 */
-	onListClose?: () => void;
-	/**
-	 * Callback called when item list click event is triggered or enter/space key pressed
-	 */
-	onItemSelect?: (item) => void;
-	/**
-	 * Callback called when input click event is triggered or enter/space key pressed
-	 */
-	onInputSelect?: (inputValue) => void;
-	/**
-	 * Callback called when button click event is triggered
-	 */
-	onButtonClick?: (inputValue) => void;
-	/**
-	 * Props send to baseui popover 
-	 */
-	popoverProps?: any;
-	/**
-	 * Props send to baseui button 
-	 */
-	buttonProps?: any;
-	/**
-	 * allows to un stack on scroll
-	 */
-	ignoreBoundary?: boolean;
-	/**
-	 * Arial label for dossiern number input
-	 */
-	arialLabel?: string;
-	/**
-	 * Tooltip for action button
-	 */
-	actionButtonTooltip?: string;
-	/**
-	 * Header definition. Not shown if it is not set.
-	 */
-	headerList?: ReactNode;
-	/**
-	 * Enables the context menu 
-	 */
-	enableContextMenu?: React.ReactNode;
-	/**
-	 * Menu items type
-	 */
-	contextMenuItems?: TContextMenuItems[];
-	/**
-	 * Error message
-	 */
-	errorMessage?: string;
+	onClickCallback?: (event) => void;
+}
+
+export interface IUtilities {
 	/**
 	 * Component sizes
 	 */
-	size?: "mini" | "compact" | "default";
+	size?: "compact" | "default";
 	/**
-	 * The max height of the list
-	 */
-	maxListHeight?: string;
+	 * Enable app switcher icon
+	 */	
+	enableAppSwitcher?: boolean;
 	/**
-	 * Focus on the input when component is loaded
+	 * Callback called when click is trigger on app switcher icon
 	 */
-	autofocus?: boolean;
+	onClickEnableAppSwitcher?: (event) => void;
 	/**
-	 * Default Value of the input
-	 */
-	defaultValue?: string;
+	 * Enable settigns icon
+	 */	
+	enableSettings?: boolean;
 	/**
-	 * Align the error message on the right (by default is left)
-	 * Works only error message is displayed
+	 * Callback called when click is trigger on settings icon
 	 */
-	isErrorRightAligned?: boolean;
+	onClickEnableSettings?: (event) => void;
+	/**
+	 * Enable help icon
+	 */	
+	enableHelp?: boolean;
+	/**
+	 * Callback called when click is trigger on help icon
+	 */
+	onClickEnableHelp?: (event) => void;
+	/**
+	 * Enable 2nd window icon
+	 */
+	enable2ndWindow?: boolean;
+	/**
+	 * Callback called when click is trigger on 2ndWindow icon
+	 */
+	onClickEnable2ndWindow?: (event) => void;
+	/**
+	 * Classname for utility container of the header
+	 */
+	utilitiesContainerClassName?: string;
+	/**
+	 * List array of additional icons user might need in header utilities section
+	 */
+	extraUtilityActions?: IUtilityButtonType[];
 }
 
-export type TContextMenuItems = {
-	label: string;
-	iconBefore?: string;
-	iconAfter?: string;
-	disabled?: boolean;
-	href?: string;
-};
+// Dummy and Smart shared props
+interface IHeaderProps {
+	/**
+	 * Defines the background color of the header
+	 */
+	backgroundColor?: string;
+	/**
+	 * Defines the additional class namea of the header
+	 */
+	className?: string;
+	/**
+	 * Component sizes
+	 */
+	size?: "compact" | "default";
+	/**
+	 * Product name
+	 */
+	productName?: string;
+	/**
+	 * Defines left available layout. Left side of Utilities button;
+	 */
+	leftLayout?: ReactNode;
+	/**
+	 * Defines right available layout. Left side of Utilities button;
+	 */
+	rightLayout?: ReactNode;
+	/**
+	 * Defines the zIndex of the header (e.g. drawer use case)
+	 */
+	zIndex?: number;
+}
+
+export type ISharedOwnProps = IHeaderProps & IProductLogo & ISidebarToggle & IUtilities;
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
@@ -155,15 +148,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+export interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-export interface ISmartOwnState {}
+export interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -172,7 +165,7 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {}
+export interface IDummyOwnProps { }
 
 /**
  * ---------------------------------
