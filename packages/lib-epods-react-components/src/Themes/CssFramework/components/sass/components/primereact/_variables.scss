@@ -131,7 +131,7 @@ $passwordStrongBg: #29c76f !default;
 
 //button
 $buttonPadding: 0.75rem 1.25rem !default;
-$buttonIconOnlyWidth: 48px !default;
+$buttonIconOnlyWidth: 30px !default;
 $buttonIconOnlyPadding: 0.75rem 0 !default;
 $buttonBg: $primaryColor !default;
 $buttonTextColor: $primaryTextColor !default;
@@ -482,14 +482,15 @@ $paginatorPadding: 0.5rem 1rem !default;
 $paginatorElementWidth: $buttonIconOnlyWidth !default;
 $paginatorElementHeight: $buttonIconOnlyWidth !default;
 $paginatorElementBg: transparent !default;
-$paginatorElementBorder: 0 none !default;
+$paginatorElementBorder: 1px solid var(--epods--color-border) !default;
 $paginatorElementIconColor: $shade600 !default;
 $paginatorElementHoverBg: $shade200 !default;
 $paginatorElementHoverBorderColor: transparent !default;
 $paginatorElementIconHoverColor: $shade800 !default;
-$paginatorElementBorderRadius: 50% !default;
+$paginatorElementBorderRadius: var(--epods--border-radius) !default;
 $paginatorElementMargin: 0.143rem !default;
 $paginatorElementPadding: 0 !default;
+$paginatorPageElementHighlightBorderColor: var(--epods--color-border) !default;
 
 //table
 $tableBodyBorder: 1px solid $shade300 !default;

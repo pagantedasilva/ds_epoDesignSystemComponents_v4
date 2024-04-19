@@ -1,16 +1,17 @@
 import { DataTable } from 'primereact/datatable';
 import React from 'react';
-import meta from '../../meta-data.json';
-import { Feedback } from '../Feedback';
-import { IDummyProps } from './types';
-import SortingNone from '../../Icons/SortingNone';
 import ArrowDropDown from '../../Icons/ArrowDropDown';
 import ArrowDropUp from '../../Icons/ArrowDropUp';
 import ChevronRight from '../../Icons/ChevronRight';
 import KeyboardArrowDown from '../../Icons/KeyboardArrowDown';
+import SortingNone from '../../Icons/SortingNone';
+import meta from '../../meta-data.json';
+import { Feedback } from '../Feedback';
+import { IDummyProps } from './types';
 
-export const View = (props: IDummyProps) => {
-	const { size, emptyMessage, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { size = 'default', className = '', emptyMessage, ...rest } = props;
+
 	const ICON_SIZE = 'small';
 	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
 	const _sizesMap = {
@@ -19,7 +20,7 @@ export const View = (props: IDummyProps) => {
 		default: '',
 		large: 'p-datatable-lg',
 	};
-	const _size = _sizesMap[size || 'default'];
+	const _size = _sizesMap[size];
 
 	const feedbackEmptyMessage = (
 		<div style={{ display: 'inline-flex' }}>
@@ -44,14 +45,17 @@ export const View = (props: IDummyProps) => {
 			{...{ part: `epo-data-table-${meta.version}` }}
 			className={`epo-data-table-${meta.version}`}
 		>
+			{/* Need "@ts-ignore" since issues arise when using "Omit" to override `size` prop */}
+			{/* @ts-ignore */}
 			<DataTable
 				{...rest}
+				ref={ref}
 				sortIcon={customSortIcon}
 				collapsedRowIcon={<ChevronRight size={ICON_SIZE} />}
 				expandedRowIcon={<KeyboardArrowDown size={ICON_SIZE} />}
-				className={`${_size} ${props.className || ''}`}
+				className={`${_size} ${className}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
 			></DataTable>
 		</div>
 	);
-};
+});

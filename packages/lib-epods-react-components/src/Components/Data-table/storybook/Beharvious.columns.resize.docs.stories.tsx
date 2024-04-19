@@ -1,8 +1,6 @@
 import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { DataTable } from '..';
-import { Container } from '../../../Lib/Container';
-import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
 import { H2, TParagraph } from '../../Typography';
@@ -23,8 +21,6 @@ export default {
 };
 
 export const ColumnsResize = () => {
-	const [css] = useStyletron();
-
 	const dataCars = [
 		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
 		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },

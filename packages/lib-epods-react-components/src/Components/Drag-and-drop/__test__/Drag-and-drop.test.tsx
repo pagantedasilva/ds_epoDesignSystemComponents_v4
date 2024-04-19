@@ -91,15 +91,3 @@ describe('DragAndDrop MultipleVertical list', () => {
 		expect(container).toMatchSnapshot();
 	});
 });
-
-//     fireEvent.drag(htmlEl);
-//     fireEvent.dragEnd(htmlEl);
-//     fireEvent.dragEnter(htmlEl);
-//     fireEvent.dragExit(htmlEl);
-//     fireEvent.dragLeave(htmlEl);
-//     fireEvent.dragOver(htmlEl);
-// Values found manually by doing
-// `document.querySelector('.yscp_link').getBoundingClientRect()`
-// in the dev console. Add 5 to them, because it's the top left corner
-//const offset = { x: 213 + 5, y: 11 + 5 };
-//console.log(offset);

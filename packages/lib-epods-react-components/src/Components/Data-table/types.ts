@@ -8,15 +8,18 @@ export declare const Size: {
 	readonly default: 'default';
 	readonly large: 'large';
 };
+
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Specifies the size of the table.
+	 * Define to set alternative sizes. Valid values: "mini", "compact", "default" and "large".
+	 * @defaultValue default
 	 */
 	size?: keyof typeof Size;
 }
 
-export type ISharedExternalProps = DataTableProps<DataTableValueArray>;
+// We want our own size definition
+export type ISharedExternalProps = Omit<DataTableProps<DataTableValueArray>, 'size'>;
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 

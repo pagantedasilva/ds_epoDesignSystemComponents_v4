@@ -291,6 +291,7 @@ export const sales = [
 ];
 
 export interface CarsData {
+	number?: number;
 	brand: string;
 	year: number;
 	color: string;
@@ -310,48 +311,83 @@ export const dataCars: CarsData[] = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-export const scrollData = [
-	{ brand: 'VW', year: 2012, color: 'Orange' },
-	{ brand: 'Audi', year: 2011, color: 'Black' },
-	{ brand: 'Renault', year: 2005, color: 'Gray' },
-	{ brand: 'BMW', year: 2003, color: 'Blue' },
-	{ brand: 'Mercedes', year: 1995, color: 'Orange' },
-	{ brand: 'Volvo', year: 2005, color: 'Black' },
-	{ brand: 'Honda', year: 2012, color: 'Yellow' },
-	{ brand: 'Jaguar', year: 2013, color: 'Orange' },
-	{ brand: 'Ford', year: 2000, color: 'Black' },
-	{ brand: 'Fiat', year: 2013, color: 'Red' },
-	{ brand: 'VW', year: 2012, color: 'Orange' },
-	{ brand: 'Audi', year: 2011, color: 'Black' },
-	{ brand: 'Renault', year: 2005, color: 'Gray' },
-	{ brand: 'BMW', year: 2003, color: 'Blue' },
-	{ brand: 'Mercedes', year: 1995, color: 'Orange' },
-	{ brand: 'Volvo', year: 2005, color: 'Black' },
-	{ brand: 'Honda', year: 2012, color: 'Yellow' },
-	{ brand: 'Jaguar', year: 2013, color: 'Orange' },
-	{ brand: 'Ford', year: 2000, color: 'Black' },
-	{ brand: 'Fiat', year: 2013, color: 'Red' },
-	{ brand: 'VW', year: 2012, color: 'Orange' },
-	{ brand: 'Audi', year: 2011, color: 'Black' },
-	{ brand: 'Renault', year: 2005, color: 'Gray' },
-	{ brand: 'BMW', year: 2003, color: 'Blue' },
-	{ brand: 'Mercedes', year: 1995, color: 'Orange' },
-	{ brand: 'Volvo', year: 2005, color: 'Black' },
-	{ brand: 'Honda', year: 2012, color: 'Yellow' },
-	{ brand: 'Jaguar', year: 2013, color: 'Orange' },
-	{ brand: 'Ford', year: 2000, color: 'Black' },
-	{ brand: 'Fiat', year: 2013, color: 'Red' },
-	{ brand: 'VW', year: 2012, color: 'Orange' },
-	{ brand: 'Audi', year: 2011, color: 'Black' },
-	{ brand: 'Renault', year: 2005, color: 'Gray' },
-	{ brand: 'BMW', year: 2003, color: 'Blue' },
-	{ brand: 'Mercedes', year: 1995, color: 'Orange' },
-	{ brand: 'Volvo', year: 2005, color: 'Black' },
-	{ brand: 'Honda', year: 2012, color: 'Yellow' },
-	{ brand: 'Jaguar', year: 2013, color: 'Orange' },
-	{ brand: 'Ford', year: 2000, color: 'Black' },
-	{ brand: 'Fiat', year: 2013, color: 'Red' },
-];
+/**
+ * Generates a random VIN (Vehicle Identification Number).
+ * @returns {string} A random VIN.
+ */
+const generateRandomVin = (): string => {
+	const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+	let vin = '';
+	for (let i = 0; i < 17; i++) {
+		vin += characters.charAt(Math.floor(Math.random() * characters.length));
+	}
+	return vin;
+};
+
+/**
+ * Generates an array of unique car data objects.
+ * @param {number} count - The number of car data objects to generate.
+ * @returns {CarsData[]} An array of unique car data objects.
+ */
+export const generateUniqueCarsData = (count: number): CarsData[] => {
+	const carsData: CarsData[] = [];
+	const vins: Set<string> = new Set();
+
+	const carBrands = [
+		'Toyota',
+		'Ford',
+		'Honda',
+		'Chevrolet',
+		'Volkswagen',
+		'BMW',
+		'Mercedes-Benz',
+		'Audi',
+		'Hyundai',
+		'Nissan',
+	];
+
+	const colors = [
+		'Red',
+		'Blue',
+		'Green',
+		'Yellow',
+		'White',
+		'Black',
+		'Silver',
+		'Orange',
+		'Purple',
+		'Gray',
+		'Brown',
+		'Pink',
+		'Teal',
+		'Lime',
+		'Cyan',
+		'Magenta',
+		'Olive',
+		'Maroon',
+	];
+
+	while (carsData.length < count) {
+		const brand = carBrands[Math.floor(Math.random() * carBrands.length)];
+		const year = 1980 + Math.floor(Math.random() * 45);
+		const color = colors[Math.floor(Math.random() * colors.length)];
+		const vin = generateRandomVin();
+		const number = carsData.length + 1;
+
+		if (!vins.has(vin)) {
+			vins.add(vin);
+			carsData.push({ number, brand, year, color, vin });
+		}
+	}
+
+	return carsData;
+};
+
+export const giantCarDataSet: CarsData[] = generateUniqueCarsData(100000);
+export const bigCarDataSet: CarsData[] = generateUniqueCarsData(10000);
+export const midCarDataSet: CarsData[] = generateUniqueCarsData(1000);
+export const smallCarDataSet: CarsData[] = generateUniqueCarsData(100);
+export const miniCarDataSet: CarsData[] = generateUniqueCarsData(10);
 
 export const editData = [
 	{

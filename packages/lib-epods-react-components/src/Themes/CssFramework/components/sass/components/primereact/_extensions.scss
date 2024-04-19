@@ -23,6 +23,7 @@
 		}
 	}
 
+	/** TABLE **/
 	.p-datatable {
 		.p-datatable-tbody {
 			> tr {
@@ -93,6 +94,21 @@
 		}
 		.p-row-toggler {
 			margin-right: var(--epods--space-inset-s2);
+		}
+	}
+
+	/** PAGINATOR **/
+	.p-paginator {
+		.p-paginator-pages {
+			.p-paginator-page {
+				&:not(.p-highlight) {
+					border: none;
+				}
+				padding: 0px 4px;
+			}
+		}
+		.p-dropdown-trigger > .p-dropdown-trigger-icon {
+			height: 11px;
 		}
 	}
 }

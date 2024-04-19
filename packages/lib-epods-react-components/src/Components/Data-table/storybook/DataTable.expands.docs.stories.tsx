@@ -88,7 +88,6 @@ export const RowGroupsExpand = () => {
 export const Expand = () => {
 	const [expandedRows, setExpandedRows] = useState<DataTableExpandedRows>({});
 	const expandHandler = (e: DataTableRowToggleEvent) => {
-		console.log(e);
 		setExpandedRows(e.data as DataTableExpandedRows);
 	};
 

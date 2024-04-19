@@ -145,7 +145,6 @@ export const ResizeDetector = () => {
 				className="card resizable border border-light p-m"
 				refreshRate={500}
 				onChange={(_vars: any, _size: any) => {
-					console.log(_vars);
 					setVars(_vars);
 					setSize(_size);
 					if (size >= 600) {
