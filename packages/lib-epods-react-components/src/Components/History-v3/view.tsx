@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo, memo } from 'react';
+import React, { useState, useCallback, useMemo, memo, useEffect } from 'react';
 import { useStyletron } from '../../Themes';
 import { Badge } from '../../Components/Badge';
 import { H4, H5 } from '../Typography';
@@ -13,7 +13,6 @@ import LastEntryAction from './Components/LastEntryAction';
 import { getPhaseDetails } from './utils';
 import moment from 'moment';
 import { Spinner } from '../Spinner';
-import { Skeleton } from '../Skeleton';
 
 export const View = memo((props: HistoryProps) => {
     const {
@@ -44,7 +43,12 @@ export const View = memo((props: HistoryProps) => {
         );
 
         if (allPastActions.length > 0) {
-            lastActionEvent = allPastActions.sort((a, b) => new Date(b.entryDate).getTime() - new Date(a.entryDate).getTime())[0];
+            lastActionEvent = allPastActions.sort((a, b) => {
+                const dateA = isNaN(a.entryDate) ? new Date(a.entryDate).getTime() : parseInt(a.entryDate);
+                const dateB = isNaN(b.entryDate) ? new Date(b.entryDate).getTime() : parseInt(b.entryDate);
+
+                return dateB - dateA;
+            })[0];
         }
 
         return lastActionEvent;
@@ -53,41 +57,42 @@ export const View = memo((props: HistoryProps) => {
     const lastEventDate = moment(lastAction?.entryDate).format('DD.MM.YYYY');
     
     const generatePanelKey = (phase: string | null, action: any, index: number) => {
-        const phaseKey = phase ? `${phase}-${action.id}` : `null-${action.id}-${index}`;
-        return `${phaseKey}-${index}`;
+        return `${index}`;
     };
 
-    const generateDefaultState = useMemo(() => {
+    const createDefaultState = (historyEvents) => {
         const initialState = {};
         let firstCurrentActionSet = false;
         let firstPastActionSet = false;
-    
+
         historyEvents.forEach((history, historyIndex) => {
             if (history.currentAction) {
                 const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
                 initialState[currentActionKey] = !firstCurrentActionSet;
                 if (!firstCurrentActionSet) firstCurrentActionSet = true;
             }
-    
+
             history.pastActions?.forEach((pastAction, pastActionIndex) => {
                 const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
                 initialState[pastActionKey] = !firstPastActionSet && pastActionIndex === 0;
                 if (!firstPastActionSet && pastActionIndex === 0) firstPastActionSet = true;
             });
         });
-    
-        return initialState;
-    }, [historyEvents]);
 
-    const [expandedPanels, setExpandedPanels] = useState(() => generateDefaultState);
+        return initialState;
+    };
+
+    const [expandedPanels, setExpandedPanels] = useState(() => createDefaultState(historyEvents));
+
+    const generateDefaultState = useMemo(() => createDefaultState(historyEvents), [historyEvents]);
 
     const handleMainPanelToggle = useCallback(() => {
         if (!expandedMainPanel) {
-            setExpandedPanels(generateDefaultState);
+            setExpandedPanels(createDefaultState(historyEvents));
         }
         setResetExpandCollapse(prev => !prev);
         setExpandedMainPanel(!expandedMainPanel);
-    }, [expandedMainPanel, generateDefaultState]);
+    }, [expandedMainPanel]);
 
     const togglePanel = useCallback(
         (key: string) => {
@@ -116,19 +121,27 @@ export const View = memo((props: HistoryProps) => {
     );
 
     const handleExpandCollapseAll = useCallback((expand) => {
-        const newState = {};
-        historyEvents.forEach((history, historyIndex) => {
-            if (history.currentAction) {
-                const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
-                newState[currentActionKey] = expand;
-            }
+        if (!expand) {
+           setExpandedPanels(generateDefaultState);
 
-            history.pastActions?.forEach((pastAction, pastActionIndex) => {
-                const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
-                newState[pastActionKey] = expand;
+            return;
+        }
+
+        setExpandedPanels(currentExpandedPanels => {
+            const newState = { ...currentExpandedPanels };
+            historyEvents.forEach((history, historyIndex) => {
+                if (history.currentAction) {
+                    const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
+                    newState[currentActionKey] = expand;
+                }
+    
+                history.pastActions?.forEach((pastAction, pastActionIndex) => {
+                    const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
+                    newState[pastActionKey] = expand;
+                });
             });
+            return newState;
         });
-        setExpandedPanels(newState);
     }, [historyEvents]);
 
     const [css]: any = useStyletron();

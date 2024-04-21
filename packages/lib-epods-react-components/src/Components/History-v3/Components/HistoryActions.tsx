@@ -67,7 +67,7 @@ function ActionBar({
 					aria-label="Collapse"
 					disabled={isLoading}
 					tooltip={{
-						content: 'Collapse all',
+						content: 'Collapse to default',
 						placement: 'bottom',
 						ignoreBoundary: true,
 					}}
@@ -84,7 +84,7 @@ function ActionBar({
 					// onClick is fired twice, second time being undefined
 					if (typeof selected === 'number') {
 						const selectedOption = selected === 0 ? 'asc' : 'desc';
-
+						
 						onSortOrder(selectedOption);
 						setSelectedSort(selected);
 					}
