@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import { dataCars, data, leads, sales, scrollData } from './mockData/exampleData';
 import { DataTable } from '..';
 
 export default {
@@ -17,7 +17,7 @@ export default {
 
 export const Borders = () => {
 	return (
-		<DataTable value={dataCars} bordered className="m-s">
+		<DataTable value={dataCars} showGridlines className="m-s">
 			<Column field="vin" header="Vin" style={{ width: '240px' }} />
 			<Column field="year" header="Year" style={{ width: '240px' }} />
 			<Column field="brand" header="Brand" style={{ width: '240px' }} />

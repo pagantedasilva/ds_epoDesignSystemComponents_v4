@@ -72,7 +72,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 			};
 
-			localRef.handleClickOutside = function(event: MouseEvent) {
+			localRef.handleClickOutside = function (event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (localRef.justSelected) {
 					localRef.justSelected = false;
@@ -111,24 +111,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				{option.separator ? 
-				<div className={css({
-					height: '1px',
-					background: 'var(--epods--color-border-light)',
-					width: '100%',
-					marginTop: 'var(--epods--space-inset-s2)',
-					marginBottom: 'var(--epods--space-inset-s2)'
-				})}></div>
-				 :
-				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-					{itemBefore}
-					<span>{option.before}</span>
-					{/* Note: we need font-family inherit as the selected one
+				{option.separator ? (
+					<div
+						className={css({
+							height: '1px',
+							background: 'var(--epods--color-border-light)',
+							width: '100%',
+							marginTop: 'var(--epods--space-inset-s2)',
+							marginBottom: 'var(--epods--space-inset-s2)',
+						})}
+					></div>
+				) : (
+					<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+						{itemBefore}
+						<span>{option.before}</span>
+						{/* Note: we need font-family inherit as the selected one
                     is bold and the global styles for the span override this :( */}
-					<OptionLabel>{option.label}</OptionLabel>
-					<span>{option.after}</span>
-				</div>
-				}
+						<OptionLabel>{option.label}</OptionLabel>
+						<span>{option.after}</span>
+					</div>
+				)}
 			</React.Fragment>
 		);
 	};

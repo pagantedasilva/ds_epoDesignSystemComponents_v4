@@ -1,8 +1,7 @@
-import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
-import { DataTable } from 'primereact/datatable';
+import type { Meta } from '@storybook/react';
 import { Column } from 'primereact/column';
-import 'primereact/resources/themes/lara-light-indigo/theme.css'; // theme
+import { DataTable } from 'primereact/datatable';
+import React from 'react';
 
 const meta = {
 	title: 'Information/DataTable',

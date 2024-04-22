@@ -197,10 +197,10 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			props.size === 'large'
 				? 'var(--epods--list-item-large-height)'
 				: props.size === 'compact'
-				? 'var(--epods--list-item-compact-height)'
-				: props.size === 'mini'
-				? 'var(--epods--list-item-mini-height)'
-				: 'var(--epods--list-item-default-height)',
+				  ? 'var(--epods--list-item-compact-height)'
+				  : props.size === 'mini'
+				    ? 'var(--epods--list-item-mini-height)'
+				    : 'var(--epods--list-item-default-height)',
 		display: 'flex',
 		alignItems: 'center',
 		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
@@ -211,10 +211,10 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			props.size === 'compact'
 				? 'var(--epods--dropdown-compact-font-size)'
 				: props.size === 'large'
-				? 'var(--epods--dropdown-large-font-size)'
-				: props.size === 'mini'
-				? 'var(--epods--dropdown-mini-font-size)'
-				: 'var(--epods--dropdown-default-font-size)',
+				  ? 'var(--epods--dropdown-large-font-size)'
+				  : props.size === 'mini'
+				    ? 'var(--epods--dropdown-mini-font-size)'
+				    : 'var(--epods--dropdown-default-font-size)',
 		color: 'var(--epods--color-text-primary)',
 		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
@@ -241,24 +241,35 @@ export const tagOverrideDropdown = (props: any) => {
 		}
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
+	const fontSizeMap = {
+		compact: 'var(--epods--tag-compact-font-size)',
+		large: 'var(--epods--tag-default-font-size)',
+		mini: 'var(--epods--tag-compact-font-size)',
+	};
+
+	const heightMap = {
+		compact: 'var(--epods--tag-compact-height)',
+		large: 'var(--epods--tag-default-height)',
+		mini: 'var(--epods--tag-compact-height)',
+	};
 
 	const _fontSize =
 		props.size === 'compact'
 			? 'var(--epods--tag-compact-font-size)'
 			: props.size === 'large'
-			? 'var(--epods--tag-default-font-size)'
-			: props.size === 'mini'
-			? 'var(--epods--tag-compact-font-size)'
-			: 'var(--epods--tag-default-font-size)';
+			  ? 'var(--epods--tag-default-font-size)'
+			  : props.size === 'mini'
+			    ? 'var(--epods--tag-compact-font-size)'
+			    : 'var(--epods--tag-default-font-size)';
 
 	const _height =
 		props.size === 'compact'
 			? 'var(--epods--tag-compact-height)'
 			: props.size === 'large'
-			? 'var(--epods--tag-default-height)'
-			: props.size === 'mini'
-			? 'var(--epods--tag-compact-height)'
-			: 'var(--epods--tag-default-height)';
+			  ? 'var(--epods--tag-default-height)'
+			  : props.size === 'mini'
+			    ? 'var(--epods--tag-compact-height)'
+			    : 'var(--epods--tag-default-height)';
 
 	return {
 		props: {
@@ -282,13 +293,13 @@ export const tagOverrideDropdown = (props: any) => {
 							color: props.readOnly
 								? 'var(--epods--color-text-tag)'
 								: $disabled
-								? 'var(--epods--color-text-tag-disabled)'
-								: 'var(--epods--color-text-tag)',
+								  ? 'var(--epods--color-text-tag-disabled)'
+								  : 'var(--epods--color-text-tag)',
 							backgroundColor: props.readOnly
 								? 'var(--epods--color-bg-tag-indigo)'
 								: $disabled
-								? 'var(--epods--color-bg-tag-disabled)'
-								: 'var(--epods--color-bg-tag-indigo)',
+								  ? 'var(--epods--color-bg-tag-disabled)'
+								  : 'var(--epods--color-bg-tag-indigo)',
 							display: props.preset == 'multi' ? 'none' : 'inherit',
 							marginTop: '0',
 							marginBottom: '0',

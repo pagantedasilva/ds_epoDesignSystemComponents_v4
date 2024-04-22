@@ -670,7 +670,7 @@ export const cars = [
 	{ key: '6', data: { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' } },
 ];
 
-export const data2 = [
+export const data2: any = [
 	{
 		key: '62000a75258ed680b0ac022e',
 		data: {

@@ -34,8 +34,6 @@ export default {
 	},
 };
 
-
-
 export const Nested = () => {
 	const THIRD_CHILD = [
 		{ label: 'You have to update the style' },
@@ -55,6 +53,14 @@ export const Nested = () => {
 		{ label: 'with a custom component' },
 	];
 
+	const ZERO_CHILD = {
+		__ungrouped: [{ label: 'Un-grouped' }],
+		'Group 001': [
+			{ label: 'Nested item one', subList: FIRST_CHILD },
+			{ label: 'Nested item two', subList: SECOND_CHILD },
+		],
+		'   ': [{ label: 'Nested item three', subList: THIRD_CHILD }, { label: 'Nested item four' }],
+	};
 	const items = {
 		__ungrouped: [{ label: 'Un-grouped' }],
 		'Group 001': [
@@ -62,6 +68,7 @@ export const Nested = () => {
 			{ label: 'Nested item two', subList: SECOND_CHILD },
 		],
 		'   ': [{ label: 'Nested item three', subList: THIRD_CHILD }, { label: 'Nested item four' }],
+		test: [{ label: 'Nested item three', subList: ZERO_CHILD }, { label: 'Nested item four' }],
 	};
 
 	return (
