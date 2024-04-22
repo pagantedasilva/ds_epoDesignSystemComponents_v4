@@ -55,6 +55,7 @@ export const Frozen = () => {
 
 		return (
 			<Button
+				aria-label="lock row"
 				endEnhancer={icon}
 				disabled={disabled}
 				theme="tertiary"
@@ -83,7 +84,13 @@ export const Frozen = () => {
 	};
 
 	return (
-		<DataTable value={customers} frozenValue={lockedCustomers} scrollHeight="400px" scrollable>
+		<DataTable
+			value={customers}
+			frozenValue={lockedCustomers}
+			scrollHeight="400px"
+			scrollable
+			style={{ width: '600px' }}
+		>
 			<Column
 				field="year"
 				header="Year"
