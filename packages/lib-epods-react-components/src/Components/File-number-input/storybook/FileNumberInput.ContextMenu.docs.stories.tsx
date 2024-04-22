@@ -28,17 +28,21 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
 
 	const menuItems = [
 		{
+			id: 'open-in-new-tab',
 			label: 'Open in new tab',
 			iconBefore: 'open_in_new',
 			onItemSelect: () => console.log('open in new selected'),
+			closeOnSelect: true,
 		},
-		{ label: 'Open in:', iconBefore: 'apps', disabled: true },
-		{ label: 'Ansera', href: '//www.example.com/ansera' },
+		{ id: 'open-in-disabled', label: 'Open in:', iconBefore: 'apps', disabled: true },
+		{ id: 'ansera', label: 'Ansera', href: '//www.example.com/ansera', closeOnSelect: true },
 		{
+			id: 'dfr',
 			label: 'DFR',
 			iconAfter: 'launch',
 			href: '//www.example.com/dfr',
 			onItemSelect: () => console.log('DFR selected'),
+			closeOnSelect: true,
 		},
 	];
 
