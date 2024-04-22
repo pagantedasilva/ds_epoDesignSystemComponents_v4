@@ -1,3 +1,3 @@
 build:
   dir: .
-  buildCmds: "npm run install-all && npm run lerna-publish"
+  buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run lerna-publish
