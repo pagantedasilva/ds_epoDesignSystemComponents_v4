@@ -31,12 +31,18 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 
 	return (
 		<div className="p-m d-flex flex-column">
+			<p>
+				<strong>Use case:</strong> File number input is updated
+			</p>
+			<p>
+				<strong>Expected:</strong> The value has to be updated{' '}
+			</p>
 			<FileNumberInput
 				{...args}
 				ref={ref}
 				autofocus
 				dossiers={dossiers}
-				inputPlaceholder="Enter dossier number"
+				inputPlaceholder="Enter file number"
 				actionButtonTooltip="Open"
 				onItemSelect={(item) => console.log('item selected', item)}
 				onInputSelect={(value) => console.log('input selected', value)}
@@ -48,7 +54,7 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 					async function fetchDossiers() {
 						try {
 							const defaultV: string = await new Promise((resolve, reject) => {
-								setTimeout(() => resolve('ABC default'), 1000);
+								setTimeout(() => resolve('EPABA'), 1000);
 							});
 							setDefaultValue(defaultV);
 						} catch (error) {

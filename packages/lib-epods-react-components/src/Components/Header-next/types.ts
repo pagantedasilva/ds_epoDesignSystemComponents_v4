@@ -235,6 +235,22 @@ export type RightContainerHeaderType = {
 	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true.
 	 */
 	shortcuts?: KeyboardShortcutDefinition[];
+	/**
+	 * Callback called to open/close settings
+	 */
+	handleSettingsClick?: () => void;
+	/**
+	 * Callback called to open/close shortcuts
+	 */
+	handleShortcutsClick?: () => void;
+	/**
+	 * Callback called to open/close help
+	 */
+	handleHelpClick?: () => void;
+	/**
+	 * Callback called to open/close global navigation
+	 */
+	handleGlobalNavigationClick?: () => void;
 };
 
 // Dummy and Smart shared props
@@ -256,6 +272,18 @@ export interface IRestOwnProps {
 	 */
 	loggedInUser?: UserData;
 }
+
+export type ActiveKeyDrawerType = {
+	setActiveKey?: (arg: string) => void;
+};
+
+export enum ActiveSideCanvas {
+	SETTINGS= 'settings',
+	HELP = 'help',
+	APP_SWITCHER = 'app switcher',
+	KS = 'keyboard shortcuts',
+	NONE = 'none'
+};
 
 export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType & IRestOwnProps;
 

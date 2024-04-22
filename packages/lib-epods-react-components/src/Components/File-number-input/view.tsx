@@ -40,6 +40,7 @@ import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu'
  *  - Enabled (ON) on copy/paste action (see noOftypings variable)
  * 	- Enabled (ON) on 1st typing in input
  * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
+ * 	- List must be open in case of initial list being empty. The data comes after then list is open automatically if the input has the focus
  * Elements are bold depending on the input match. No bold is applied if the input is empty
  *
  */
@@ -131,6 +132,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	if (initialDossiers !== previousDossiers) {
+		/**
+		 * Use case: the list must be open if new data comes and initially there was no data in list
+		 * 	- If new data has no list then we don't display it. Otherwise, we display it.
+		 *
+		 */
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			if (initialDossiers.length > 0) {
+				setIsListOpen(true);
+			} else {
+				setIsListOpen(false);
+			}
+		}
+
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
 	}
@@ -204,11 +218,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 					setHighlightedIndex(-1);
 				} else {
+					if (dossiers.length <= 0) {
+						return false;
+					}
+
 					const hindex = dossiers.findIndex((dossier) =>
 						dossier.toUpperCase().includes(inputValue.toUpperCase()),
 					);
 					setHighlightedIndex(hindex);
 				}
+
 				return true;
 			});
 		}
@@ -229,7 +248,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<FormControl
 			className={css({ margin: '0px' })}
 			isCaptionOverlay
-			caption={isError ? errorMessage : ''}
+			caption={isError ? errorMessage : null}
 			error={isError}
 			size={size}
 			overlayCaptionMinWidth="100px"
@@ -253,7 +272,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				part: `epo-file-number-input-${meta.version}`,
 			}}
 		>
-			<div data-testid="epo-file-number-input" className="d-inline-flex">
+			<div data-testid="epo-file-number-input" className="d-inline-flex align-items-center">
 				<Popover
 					autoFocus={false}
 					focusLock={false}
@@ -365,7 +384,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						>
 							{headerList && (
 								<li
-									key="recent-dossier-key"
+									key="recent-file-key"
 									data-header="header-list"
 									tabIndex={-1}
 									className={
@@ -574,7 +593,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<Tooltip content={actionButtonTooltip}>
 							<Button
 								tabIndex={-1}
-								aria-label={inputPlaceholder}
+								aria-label={actionButtonTooltip}
+								// There is an issue with the square buttons for mini and compact size.
+								// e.g. It has to be applied force-square-height-based class
+								// Only default size has a squared shape.
 								className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
 								{...rest}
 								overrides={{

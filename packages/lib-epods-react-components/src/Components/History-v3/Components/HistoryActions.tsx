@@ -14,7 +14,7 @@ function ActionBar({
 	isHistoryExpanded,
 	onExpandCollapseAll,
 	resetExpandCollapse,
-	isLoading
+	isLoading,
 }: HistoryHeaderActions) {
 	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
 
@@ -67,8 +67,8 @@ function ActionBar({
 					aria-label="Collapse"
 					disabled={isLoading}
 					tooltip={{
-						children: '',
-						content: 'Collapse all',
+						content: 'Collapse to default',
+						children: 'Collapse to default',
 						placement: 'bottom',
 						ignoreBoundary: true,
 					}}

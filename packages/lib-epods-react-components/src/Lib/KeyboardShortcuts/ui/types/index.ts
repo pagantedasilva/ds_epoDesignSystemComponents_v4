@@ -32,7 +32,7 @@ export type TShortcutListDrawer = {
 	title?: React.ReactNode;
 	defaultGroupTitle?: string;
 	isOpen: boolean;
-	onCloseShorcuts: () => void;
+	onCloseShortcuts: () => void;
 	viewMode?: 'read' | 'update';
 	showBackdrop: boolean;
 	zIndex?: number;
