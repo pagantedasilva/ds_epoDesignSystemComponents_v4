@@ -97,10 +97,10 @@ export interface HistoryEvent {
 	id: string;
 	type: string;
 	author: any;
-	creationTime: Date | string;
+	creationTime: Date | string | number;
 	comment: string;
 	dissenting?: boolean | null | undefined;
-	isGeneratedBySystem: boolean;
+	isGeneratedBySystem?: boolean | null | undefined;
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
 	sort?: SortOrder;
@@ -128,7 +128,7 @@ export interface HistoryProps extends HistorySort {
 export interface HistoryEvents {
 	phase: string | null;
 	totalCount: number;
-	currentAction: HistoryAction | null;
+	currentAction?: HistoryAction | null;
 	pastActions: HistoryAction[];
 }
 
@@ -136,7 +136,7 @@ export interface HistoryAction {
 	id: string;
 	processName: string;
 	phase: string | null;
-	entryDate: string;
+	entryDate: string | number;
 	entryList: HistoryEvent[];
 }
 
