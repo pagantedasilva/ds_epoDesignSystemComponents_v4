@@ -32,7 +32,7 @@ on:
 jobs:
   build:
     # The type of runner that the job will run on. Should always be self-hosted
-    runs-on: [self-hosted, default]
+    runs-on: web-default
     env:
       buildTool: npm
     steps:
@@ -72,7 +72,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod"
+            buildCmds: "export NODE_OPTIONS="--max-old-space-size=6144" && npm run install-all && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up DS version
