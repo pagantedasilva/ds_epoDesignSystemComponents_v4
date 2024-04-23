@@ -96,6 +96,7 @@ export const View = memo((props: HistoryProps) => {
 
     const togglePanel = useCallback(
         (key: string) => {
+            setResetExpandCollapse(prev => !prev);
             setExpandedPanels(prevState => ({
                 ...prevState,
                 [key]: !prevState[key]
