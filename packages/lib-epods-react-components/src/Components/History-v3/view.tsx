@@ -88,7 +88,7 @@ export const View = memo((props: HistoryProps) => {
 
     const handleMainPanelToggle = useCallback(() => {
         if (!expandedMainPanel) {
-            setExpandedPanels(createDefaultState(historyEvents));
+            setExpandedPanels(generateDefaultState);
         }
         setResetExpandCollapse(prev => !prev);
         setExpandedMainPanel(!expandedMainPanel);
@@ -144,6 +144,12 @@ export const View = memo((props: HistoryProps) => {
             return newState;
         });
     }, [historyEvents]);
+
+    useEffect(() => {
+        if (historyEvents && historyEvents.length > 0) {
+            setExpandedPanels(generateDefaultState);
+        }
+    }, [historyEvents.length]);
 
     const [css]: any = useStyletron();
 
