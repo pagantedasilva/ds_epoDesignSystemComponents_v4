@@ -26,7 +26,9 @@ export const View = memo((props: HistoryProps) => {
         customActionComponents,
         historyTitle = 'Previous activities',
         enhancedHistoryBody,
-        isLoading = false
+        isLoading = false,
+        onExpandCollapseState,
+        expandCollapseState
     } = props;
     const [expandedMainPanel, setExpandedMainPanel] = useState(true);
     const [resetExpandCollapse, setResetExpandCollapse] = useState(false);
@@ -229,6 +231,8 @@ export const View = memo((props: HistoryProps) => {
                         {expandedMainPanel && <HistoryHeaderActions
                             onSortOrder={onSortOrder}
                             sortOrderDirection={sortOrderDirection}
+                            onExpandCollapseState={onExpandCollapseState}
+                            expandCollapseState={expandCollapseState}
                             onToggle={onToggle}
                             isHistoryExpanded={expanded}
                             onExpandCollapseAll={handleExpandCollapseAll}
