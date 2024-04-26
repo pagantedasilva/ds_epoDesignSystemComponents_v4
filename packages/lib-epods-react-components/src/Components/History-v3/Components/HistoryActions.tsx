@@ -11,18 +11,21 @@ function ActionBar({
 	onSortOrder,
 	onToggle,
 	sortOrderDirection,
+	expandCollapseState,
 	isHistoryExpanded,
 	onExpandCollapseAll,
+	onExpandCollapseState,
 	resetExpandCollapse,
 	isLoading,
 }: HistoryHeaderActions) {
 	const defaultSortOption = sortOrderDirection === 'asc' ? 0 : 1;
+	const defaultExpandOption = expandCollapseState === undefined ? 1 : expandCollapseState === 'expand' ? 0 : 1;
 
 	const [selectedSort, setSelectedSort] = React.useState<number>(defaultSortOption);
-	const [selectedExpandedState, setSelectedExpandedState] = React.useState<number | undefined>(undefined);
+	const [selectedExpandedState, setSelectedExpandedState] = React.useState<number | undefined>(defaultExpandOption);
 
 	React.useEffect(() => {
-		setSelectedExpandedState(undefined);
+		setSelectedExpandedState(defaultExpandOption);
 	}, [resetExpandCollapse]);
 
 	const onToggleWindow = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -40,11 +43,13 @@ function ActionBar({
 
 					if (typeof selected === 'number') {
 						setSelectedExpandedState(selected);
-						if (selected === 0) {
-							onExpandCollapseAll?.(true);
-						} else if (selected === 1) {
-							onExpandCollapseAll?.(false);
+
+						const isExpand = selected === 0;
+						if (onExpandCollapseState) {
+							onExpandCollapseState(isExpand ? 'expand' : 'collapse');
 						}
+
+						onExpandCollapseAll?.(isExpand);
 					}
 				}}
 				selected={selectedExpandedState}
