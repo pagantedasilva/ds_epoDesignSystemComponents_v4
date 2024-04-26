@@ -6,9 +6,33 @@ import { StyleObject } from '../../Themes';
 import { PopoverOverrides } from 'baseui/popover';
 import { PLACEMENT } from 'baseui/popover';
 
+export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+
+export interface ProjectData {
+	/**
+	 * Unique identifier for the project
+	 */
+	id: string | number;
+	/**
+	 * Name of the project (Label to be displayed)
+	 */
+	label: string;
+	/**
+	 * Icon name or BASE64 string associated with the project
+	 */
+	icon: string;
+	/**
+	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
+	 */
+	iconSource: TIconSource;
+	/**
+	 * URL associated with the project
+	 */
+	url?: string;
+}
+
 export const SIZE = {
 	default: 'default',
-	mini: 'mini',
 	compact: 'compact',
 };
 
@@ -17,6 +41,21 @@ export interface ISidebarToggle {
 	size?: "compact" | "default";
 	sidebarToggleClassName?: string;
 	onClickSidebarToggle?: (value) => void;
+}
+
+export enum ActiveSideCanvas {
+	SETTINGS = 'settings',
+	HELP = 'help',
+	APP_SWITCHER = 'app switcher',
+	KS = 'keyboard shortcuts',
+	SECOND_WINDOW = '2nd window',
+	NONE = 'none'
+};
+
+// type TActiveCanvas = Record<ActiveSideCanvas, string>;
+
+export interface IActiveCanvas {
+	activeSideCanvas: ActiveSideCanvas
 }
 
 export interface IProductLogo {
@@ -41,9 +80,17 @@ export interface IProductLogo {
 
 export interface IUtilityButtonType {
 	/**
+	 * Label displayed in small devices
+	 */
+	label: string;
+	/**
+	 * Type of the utility button (values of ActiveSideCanvas enum)
+	 */
+	type?: string;
+	/**
 	 * Icon string to be used
 	 */
-	icon: string;  
+	icon: string;
 	/**
 	 * Click event called when icon is clicked
 	 * 
@@ -51,6 +98,10 @@ export interface IUtilityButtonType {
 	 * @returns 
 	 */
 	onClickCallback?: (event) => void;
+	/**
+	 * Button is active when a drawer is clicked or it can be return false
+	 */
+	isActive?: () => boolean;
 }
 
 export interface IUtilities {
@@ -60,7 +111,7 @@ export interface IUtilities {
 	size?: "compact" | "default";
 	/**
 	 * Enable app switcher icon
-	 */	
+	 */
 	enableAppSwitcher?: boolean;
 	/**
 	 * Callback called when click is trigger on app switcher icon
@@ -68,7 +119,7 @@ export interface IUtilities {
 	onClickEnableAppSwitcher?: (event) => void;
 	/**
 	 * Enable settigns icon
-	 */	
+	 */
 	enableSettings?: boolean;
 	/**
 	 * Callback called when click is trigger on settings icon
@@ -76,7 +127,7 @@ export interface IUtilities {
 	onClickEnableSettings?: (event) => void;
 	/**
 	 * Enable help icon
-	 */	
+	 */
 	enableHelp?: boolean;
 	/**
 	 * Callback called when click is trigger on help icon
@@ -130,6 +181,34 @@ interface IHeaderProps {
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
 	zIndex?: number;
+	/**
+	 * Enables drag and drop on app switcher / global navigation
+	 */
+	isAppSwitcherDraggable?: boolean;
+	/**
+	 * Triggers when app switcher / global navigation changes the state
+	 */
+	onUserStateChange?: (projectData: ProjectData[]) => any;
+	/**
+	 * Title displayed in settings drawer container
+	 */
+	settingsTitle?: string;
+	/**
+	 * Settings container - ReactNode
+	 */
+	settingsContainer?: ReactNode;
+	/**
+	 * Title displayed in help drawer container
+	 */
+	helpTitle?: string;
+	/**
+	 * Settings container - ReactNode
+	 */
+	helpContainer?: ReactNode;
+	/**
+	 * Title displayed in app switcher drawer container
+	 */
+	appSwitcherTitle?: string;
 }
 
 export type ISharedOwnProps = IHeaderProps & IProductLogo & ISidebarToggle & IUtilities;

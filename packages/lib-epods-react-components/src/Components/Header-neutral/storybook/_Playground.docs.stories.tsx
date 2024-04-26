@@ -1,11 +1,15 @@
 import React from 'react';
 
-import { HeaderNeutral, HeaderNeutralProps } from '..';
+import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
+import { FileNumberInput } from '../../File-number-input';
+import { Button } from '../../Button';
+import { EqualizeViewers } from '../../../Icons/EqualizeViewers';
+import { ApplicationNumber } from '../../Application-number';
 
 export default {
 	title: 'EPO/HeaderNeutral',
@@ -24,28 +28,263 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
-	const onClickSearch = (event) => { console.log('Click on search active'); }
+	const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+	const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
+	const [isOCROpen, setIsOCROpen] = React.useState(false);
+	const [isTOCOpen, setIsTOCOpen] = React.useState(false);
+	const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
+	const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
+	const [isSidebarToggleButton, setIsSidebarToggleButton] = React.useState(true);
 
-	const extraButtons = [{ icon: 'search', onClickCallback: onClickSearch }];
+	const [isHelpEnabled, setIsHelpEnabled] = React.useState(true);
+	const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
+	const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);
+	const [is2ndWindowEnabled, setIs2ndWindowEnabled] = React.useState(true);
+	const [hasMoreUtilityButtons, setHasMoreUtilityButtons] = React.useState(true);
 
-	return <HeaderNeutral
-		{...args}
-		toggleSidebar
-		onClickSidebarToggle={() => console.log('toggle on')}
-		productLogo
-		productLogoAsSVG={<MIcon
-			icon="toolbar_position_top"
-			size="var(--epods--icon-size-small)"
-			color="var(--epods--color-text-primary)"
-			title="menu icon"
-		/>}
-		productName='Digital file repository'
-		enableAppSwitcher
-		enableHelp
-		enableSettings
-		onClickEnableSettings={(event) => console.log('Settings was clicked')}
-		enable2ndWindow
-		extraUtilityActions={extraButtons}
-	// size="compact"
-	/>
+	const onClickSearch = (event) => {
+		console.log('Click on search active');
+	}
+
+	const onClickEditFile = (event) => {
+		console.log('Click on file edit');
+	}
+
+	const extraButtons = [{
+		label: 'Search', icon: 'search', onClickCallback: onClickSearch, type: 'external'
+	}, {
+		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
+	}
+	];
+
+	const leftLayout = <>
+		<HeaderDivider />
+		<ApplicationNumber 
+			number="EP20177698" 
+			procedureType="EP" 
+			contextMenu={<Button
+				className="ml-s h-auto p-xs"
+				theme="toggle"
+				iconBefore='more_vert'/>}/>
+			<HeaderDivider />
+			<Button
+				theme="toggle"
+				isSelected={isTOCOpen}
+				onClick={() => {
+					setIsTOCOpen(!isTOCOpen);
+				}}
+				style={{
+					marginRight: 'var(--epods--space-inset-m)',
+				}}
+				size={args.size}
+			>
+				TOC / UA /CD
+			</Button>
+			<Button
+				theme="toggle"
+				endEnhancer={<EqualizeViewers size="small" />}
+				aria-label="equalise_viewers"
+				onClick={() => {
+					console.log('Equalise viewers')
+				}}
+				size={args.size}
+			/>
+			<HeaderDivider />
+		</>;
+
+		const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
+		const rightLayout = <>
+			<Button
+				theme="toggle"
+				isSelected={isOCROpen}
+				onClick={() => {
+					setIsOCROpen(!isOCROpen);
+				}}
+				iconBefore="reports_statistics"
+				style={{
+					marginRight: 'var(--epods--space-inset-m)',
+				}}
+				size={args.size}
+			>
+				OCR
+			</Button>
+			<Button
+				theme="toggle"
+				isSelected={isFamilyCCDOpen}
+				onClick={() => {
+					console.log('Family CCD panel open');
+					setIsFamilyCCDOpen(!isFamilyCCDOpen)
+				}}
+				size={args.size}
+			>
+				Family CCD
+			</Button>
+			<HeaderDivider />
+			<FileNumberInput
+				autofocus
+				dossiers={dossiers}
+				inputPlaceholder='Enter file number'
+				actionButtonTooltip="Open"
+				onItemSelect={(item) => console.log('item selected', item)}
+				onInputSelect={(value) => console.log('input selected', value)}
+				onButtonClick={(value) => console.log('button clicked', value)}
+				size={args.size}
+			/>
+			<HeaderDivider />
+		</>;
+
+		return <>
+			<HeaderNeutral
+				{...args}
+				toggleSidebar={isSidebarToggleButton}
+				onClickSidebarToggle={() => {
+					setIsSidebarOpen(!isSidebarOpen);
+					console.log('toggle on');
+				}}
+				productLogo
+				productLogoAsSVG={<MIcon
+					icon="toolbar_position_top"
+					size="var(--epods--icon-size-small)"
+					color="var(--epods--color-text-primary)"
+					title="menu icon"
+				/>}
+				productName='Digital file repository'
+				enableAppSwitcher={isAppSwitcherEnabled}
+				enableHelp={isHelpEnabled}
+				enableSettings={isSettingsEnabled}
+				onClickEnableSettings={(event) => console.log('Settings was clicked')}
+				enable2ndWindow={is2ndWindowEnabled}
+				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
+				helpContainer={<div className='pl-m'>Container of the help</div>}
+				settingsContainer={<div className='pl-m'>Container of the settings</div>}
+				leftLayout={<div className='d-flex align-items-center'>
+					{isLeftLayoutDisplayed ? leftLayout : null}
+				</div>}
+				rightLayout={<div className='d-flex align-items-center'>
+					{isRightLayoutDisplayed ? rightLayout : null}
+				</div>}
+			/>
+			<div>
+				<p className='text-bold'>Status</p>
+				<p>
+					Sidebar is {isSidebarOpen ? 'open' : 'closed'}
+				</p>
+				<p>
+					Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}
+				</p>
+				<p>
+					OCR panel is {isOCROpen ? 'open' : 'closed'}
+				</p>
+				<p className='text-bold'>Change the state show/hide Header elements</p>
+				<div>
+					<Button
+						theme="toggle"
+						isSelected={isSidebarToggleButton}
+						onClick={() => {
+							setIsSidebarToggleButton(!isSidebarToggleButton);
+						}}
+						iconBefore={isSidebarToggleButton ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{isSidebarToggleButton ? 'Hide Sidebar button' : 'Show Sidebar button'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={isLeftLayoutDisplayed}
+						onClick={() => {
+							setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
+						}}
+						iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={isRightLayoutDisplayed}
+						onClick={() => {
+							setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
+						}}
+						iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
+					</Button>
+				</div>
+				<hr></hr>
+				<div>
+					<Button
+						theme="toggle"
+						isSelected={isSettingsEnabled}
+						onClick={() => {
+							setIsSettingsEnabled(!isSettingsEnabled);
+						}}
+						iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}>
+						{isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={isHelpEnabled}
+						onClick={() => {
+							setIsHelpEnabled(!isHelpEnabled);
+						}}
+						iconBefore={isHelpEnabled ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{isHelpEnabled ? 'Hide Help button' : 'Show Help button'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={is2ndWindowEnabled}
+						onClick={() => {
+							setIs2ndWindowEnabled(!is2ndWindowEnabled);
+						}}
+						iconBefore={is2ndWindowEnabled ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{is2ndWindowEnabled ? 'Hide 2nd window button' : 'Show 2nd window button'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={isAppSwitcherEnabled}
+						onClick={() => {
+							setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
+						}}
+						iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
+					</Button>
+					<Button
+						theme="toggle"
+						isSelected={hasMoreUtilityButtons}
+						onClick={() => {
+							console.log('Change the state');
+							setHasMoreUtilityButtons(!hasMoreUtilityButtons);
+						}}
+						iconBefore={hasMoreUtilityButtons ? 'visibility_off' : 'visibility'}
+						style={{
+							marginRight: 'var(--epods--space-inset-m)',
+						}}
+					>
+						{hasMoreUtilityButtons ? 'Remove extra utilities button' : 'Add extra utilities button'}
+					</Button>
+				</div>
+			</div>
+		</>
 };

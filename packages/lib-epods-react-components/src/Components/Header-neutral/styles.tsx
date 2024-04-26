@@ -30,3 +30,10 @@ export const iconWrapperStyle = size => {
 		height: '42px',
 	};
 }
+
+export const dividerStyle = ({
+	borderLeft: '1px solid var(--epods--color-bluegrey-100)',
+	height: '24px',
+	marginLeft: 'var(--epods--space-inset-s2)',
+	marginRight: 'var(--epods--space-inset-s2)',
+})

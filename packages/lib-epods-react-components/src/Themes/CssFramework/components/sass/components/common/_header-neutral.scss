@@ -1,4 +1,14 @@
-/* Header */
+// $smartphone-xs: 1px;
+// $smartphone-plus-xs: 414px;
+// $tablet-portrait-md: 768px;
+// $tablet-landscape-lg: 960px;
+// $epo-laptop-small-xl: 1280px;
+// $epo-laptop-xl2: 1600px;
+// $epo-desktop-2017-xxl: 1921px;
+// $ultrawide-4k-xxxl: 2600px;
+// $super-ultrawide-5k-xxxl2: 5120px;
+
+/* Header-neutral*/
 [data-epo='epo-header-neutral-#{$version}'],
 :root ::part(epo-header-neutral-#{$version}) {
 	--epods--header-container-default-height: 60px;
@@ -7,4 +17,15 @@
 	--epods--header-menu-margin-left: var(--epods--space-inset-l);
 	--epods--header-menu-margin-right: var(--epods--space-inset-s);
 	--epods--header-menu-color: var(--epods--color-text-ds-blue);
+
+	--epods--header-product-name-display: none;
+	--epods--header-utility-dropdown-button-display: inline-flex;
+	--epods--header-utility-container-buttons-display: none;
+
+	@media only screen and (min-width: 1024px) {
+		--epods--header-product-name-display: block;
+		--epods--header-utility-dropdown-button-display: none;
+		--epods--header-utility-dropdown-button-display: none;
+		--epods--header-utility-container-buttons-display: flex;
+	}
 }

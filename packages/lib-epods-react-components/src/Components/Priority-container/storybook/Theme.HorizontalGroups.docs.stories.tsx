@@ -25,7 +25,11 @@ export const ButtonGroupsHorizontal = () => {
 		<div className="resizable border p-l rounded border-dashed" style={{ minHeight: '200px', maxWidth: '600px' }}>
 			<PriorityContainer
 				minWidth="0"
-				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} size="default" />}
+				dropdown={({ dropdownItems }) => { 
+					console.log('dropdownitems', dropdownItems);
+
+					return <ToggleDropdownButton children={dropdownItems} size="default" />
+				}}
 			>
 				<ButtonGroup mode="checkbox" theme="toggle" className="mx-s">
 					<Button iconBefore="mode_edit">One</Button>
