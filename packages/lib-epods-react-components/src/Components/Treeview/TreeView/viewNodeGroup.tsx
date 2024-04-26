@@ -3,6 +3,7 @@ import { Node } from './viewNode';
 
 export const NodeGroup = (props: any) => {
 	const { data, element, expandedIds, getClasses, baseClassNames, level, ...rest }: any = props;
+	console.log("NODE GROUP", props)
 	return (
 		<ul
 			role="group"
@@ -10,7 +11,7 @@ export const NodeGroup = (props: any) => {
 			style={{
 				borderLeft: '1px solid var(--epods--color-border-light)',
 				marginLeft: 'var(--epods--treeview-children-ul-margin)',
-				paddingLeft: '25px',
+				paddingLeft: rest.indentation == 'compact' ? '10px' : '25px',
 				backgroundColor: 'var(--epods--color-bg)',
 			}}
 		>
