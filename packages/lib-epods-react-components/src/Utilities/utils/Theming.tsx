@@ -4,14 +4,18 @@ import { StatefulTooltip } from '../../Components/Tooltip';
 import { StyleObject, useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
-export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...args }: any) => {
+export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size = 'default', ...args }: any) => {
 	const [css]: any = useStyletron();
 
 	return (
 		<MIcon
 			{...args}
 			icon="close"
-			size={size === 'large' ? '24px' : '18px'}
+			size={size === 'large'
+				? '24px'
+				: size === 'default'
+					? '18px'
+					: size}
 			color="var(--epods--color-text-primary)"
 			className={css({ ...style })}
 			title={null}

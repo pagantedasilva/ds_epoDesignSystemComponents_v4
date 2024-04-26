@@ -1,0 +1,27 @@
+/* Badge */
+[data-epo='epo-badge-#{$version}'],
+:root ::part(epo-badge-#{$version}) {
+	--epods--badge-default-min-width: 22px;
+	--epods--badge-large-min-width: 22px;
+	--epods--badge-compact-min-width: 19px;
+
+	--epods--badge-default-height: 22px;
+	--epods--badge-large-height: 22px;
+	--epods--badge-compact-height: 18px;
+
+	--epods--badge-default-line-height: var(--epods--line-height-base-c5);
+	--epods--badge-large-line-height: var(--epods--line-height-base-c5);
+	--epods--badge-compact-line-height: var(--epods--line-height-base-c6);
+	
+	--epods--badge-default-font-size: var(--epods--font-size-c5);
+	--epods--badge-large-font-size: var(--epods--font-size-c5);
+	--epods--badge-compact-font-size: var(--epods--font-size-c6);
+
+	--epods--badge-default-paddingX: var(--epods--space-inset-s);
+	--epods--badge-large-paddingX: var(--epods--space-inset-s);
+	--epods--badge-compact-paddingX: 6px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--badge-default-min-width: 24px;
+	}
+}

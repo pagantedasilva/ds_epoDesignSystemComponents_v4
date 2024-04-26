@@ -1,0 +1,27 @@
+import React from 'react';
+import { Button } from '..';
+
+export default {
+	title: 'Basics/Button/ThemeAndLayout/Themes',
+	component: Button,
+	args: {
+		story: "dev" // STORYBOOK :: SEARCH AND REPLACE
+	},
+};
+
+export const Themes = () => {
+	return (
+		<>
+			<Button className="mr-m mb-m">Primary</Button>
+			<Button className="mr-m mb-m" theme="secondary">
+				Secondary
+			</Button>
+			<Button className="mr-m mb-m" theme="tertiary">
+				Tertiary
+			</Button>
+			<Button className="mr-m mb-m" theme="inverted">
+			Inverted
+			</Button>
+			</>
+	);
+};

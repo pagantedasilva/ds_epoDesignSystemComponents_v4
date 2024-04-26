@@ -24,7 +24,8 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 export const buttonBaseStyle = (_props: any) => {
 	return {
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-base-semibold)', // todo check if needed
+		fontFamily: 'var(--epods--font-base)', // todo check if needed
+		fontWeight: '600',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
@@ -39,62 +40,56 @@ export const buttonBaseStyle = (_props: any) => {
 };
 
 export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
-	return props.size === 'compact'
-		? {
-			fontFamily: 'var(--epods--font-secondary-semibold)',
-			fontSize: 'var(--epods--button-compact-font-size)',
-			lineHeight: 'var(--epods--button-compact-line-height)',
-			fontWeight: 100,
-			paddingTop: 'var(--epods--button-compact-vertical-padding)', //'var(--epods--topBottom-space-button)',
-			paddingBottom: 'var(--epods--button-compact-vertical-padding)',
-			paddingLeft: 'var(--epods--button-compact-horizontal-padding)', //'var(--epods--side-space-button)',
-			paddingRight: 'var(--epods--button-compact-horizontal-padding)', //'var(--epods--side-space-button)',
-			height: 'var(--epods--button-compact-height)', //'var(--epods--height-button-compact)', // button height
-			maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
-			minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
-		}
-		: props.size === 'mini'
-			? {
-				fontFamily: 'var(--epods--font-secondary-semibold)',
-				fontSize: 'var(--epods--button-mini-font-size)',
-				lineHeight: 'var(--epods--button-mini-line-height)',
-				fontWeight: 100,
-				paddingTop: 'var(--epods--button-mini-vertical-padding)', //'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--button-mini-vertical-padding)',
-				paddingLeft: 'var(--epods--button-mini-horizontal-padding)', //'var(--epods--side-space-button)',
-				paddingRight: 'var(--epods--button-mini-horizontal-padding)', //'var(--epods--side-space-button)',
-				height: 'var(--epods--button-mini-height)', //'var(--epods--height-button)',
-				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
-				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
-			}
-			: props.size === 'large'
-				? {
-					fontFamily: 'var(--epods--font-secondary-semibold)',
-					fontSize: 'var(--epods--button-large-font-size)',
-					lineHeight: 'var(--epods--button-large-line-height)',
-					fontWeight: 100,
-					paddingTop: 'var(--epods--button-large-vertical-padding)', //'var(--epods--topBottom-space-button)',
-					paddingBottom: 'var(--epods--button-large-vertical-padding)',
-					paddingLeft: 'var(--epods--button-large-horizontal-padding)', //'var(--epods--side-space-button)',
-					paddingRight: 'var(--epods--button-large-horizontal-padding)', //'var(--epods--side-space-button)',
-					height: 'var(--epods--button-large-height)', //'var(--epods--height-button-large)',
-					maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
-					minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
-				}
-				: {
-					fontFamily: 'var(--epods--font-secondary-semibold)',
-					fontSize: 'var(--epods--button-default-font-size)',
-					lineHeight: 'var(--epods--button-default-line-height)',
-					fontWeight: 100,
-					paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
-					paddingBottom: 'var(--epods--button-default-vertical-padding)',
-					paddingLeft: onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
-					paddingRight: onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
-					height: 'var(--epods--button-default-height)', //'var(--epods--height-button)',
 
-					maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
-					minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
-				};
+	const { size = 'default' } = props
+
+
+	return {
+		fontFamily: 'var(--epods--font-base)',
+		fontWeight: '600',
+		fontSize: 'var(--epods--button-' + size + '-font-size)',
+		lineHeight: 'var(--epods--button-' + size + '-line-height)',
+		paddingTop: 'var(--epods--button-' + size + '-vertical-padding)', //'var(--epods--topBottom-space-button)',
+		paddingBottom: 'var(--epods--button-' + size + '-vertical-padding)',
+		paddingLeft: size == 'default' && onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-' + size + '-horizontal-padding)', //'var(--epods--side-space-button)',
+		paddingRight: size == 'default' && onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-' + size + '-horizontal-padding)', //'var(--epods--side-space-button)',
+		height: 'var(--epods--button-' + size + '-height)', //'var(--epods--height-button-compact)', // button height
+		maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-' + size + '-width)' : 'unset',
+		minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-' + size + '-width)' : 'unset',
+	}
+
+	/* 	return props.size === 'compact'
+			? {
+				...baseSizes(props.size),
+				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
+				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
+			}
+			: props.size === 'mini'
+				? {
+					...baseSizes(props.size),
+					maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
+					minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
+				}
+				: props.size === 'large'
+					? {
+						...baseSizes(props.size),
+						maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
+						minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
+					}
+					: {
+						fontFamily: 'var(--epods--font-base)',
+						fontWeight: '600',
+						fontSize: 'var(--epods--button-default-font-size)',
+						lineHeight: 'var(--epods--button-default-line-height)',
+						paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
+						paddingBottom: 'var(--epods--button-default-vertical-padding)',
+						paddingLeft: onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
+						paddingRight: onlyIcon(childrenText, initProps) ? 'var(--epods--space-inset-xs2)' : 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
+						height: 'var(--epods--button-default-height)', //'var(--epods--height-button)',
+	
+						maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
+						minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
+					}; */
 };
 
 export const shapes = (props: any) => {
@@ -131,9 +126,9 @@ export const buttonKinds = (
 		: _theme === 'primary'
 			? buttonThemePrimary(props, isSelected)
 			: _theme === 'secondary'
-				? buttonThemeSecondary(props, isSelected)
+				? buttonThemeGeneric(props, isSelected, 'secondary') //buttonThemeSecondary(props, isSelected)
 				: _theme === 'tertiary'
-					? buttonThemeTertiary(props, isSelected)
+					? buttonThemeGeneric(props, isSelected, 'tertiary') //buttonThemeTertiary(props, isSelected)
 					: _theme === 'tertiary-phantom'
 						? buttonThemePhantomTertiary(props, isSelected)
 						: _theme === 'toggle'
@@ -141,12 +136,16 @@ export const buttonKinds = (
 							: _theme === 'toggle-phantom'
 								? buttonThemePhantomToggle(props, isSelected)
 								: _theme === 'minimal'
-									? buttonThemeMinimal(props, isSelected)
+									? buttonThemeGeneric(props, isSelected, 'minimal') //buttonThemeMinimal(props, isSelected)
 									: _theme === 'outline'
 										? buttonThemeOutline(props, isSelected)
 										: _theme === 'tab'
 											? buttonThemeTab(props, isSelected)
-											: buttonThemePrimary(props, isSelected);
+											: _theme === 'inverted'
+												? buttonThemeGeneric(props, isSelected, 'inverted')
+												: _theme === 'minimal-inverted'
+													? buttonThemeGeneric(props, isSelected, 'minimal-inverted')
+													: buttonThemePrimary(props, isSelected);
 };
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
@@ -155,6 +154,9 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			props.isSelected || isSelected ? 'var(--epods--color-bg-primary-active)' : 'var(--epods--color-bg-primary)',
 		color: 'var(--epods--color-text-button)',
 		fill: 'var(--epods--color-text-button)',
+		...borderColor('var(--epods--color-border)'),
+		...borderWidth('var(--epods--button-primary-border-width)'),
+		...borderStyle('solid'),
 		':hover': {
 			color: 'var(--epods--color-text-button)',
 			fill: 'var(--epods--color-text-button)',
@@ -204,7 +206,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 				: 'var(--epods--color-text-button-secondary)',
 
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('1px'),
+		...borderWidth('var(--epods--button-secondary-border-width)'),
 		...borderStyle('solid'),
 
 		':hover': {
@@ -243,7 +245,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('1px'),
+		...borderWidth('var(--epods--button-tertiary-border-width)'),
 		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected
@@ -576,6 +578,62 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 			outlineColor: 'var(--epods--color-header-navigation-focus)',
 			outlineStyle: 'solid',
 			outlineWidth: '2px',
+		},
+	};
+};
+
+
+
+
+
+const buttonThemeGeneric = (props: any, isSelected: boolean, variant) => {
+	return {
+		backgroundColor:
+			props.isSelected || isSelected
+				? 'var(--epods--color-bg-' + variant + '-active)'
+				: 'var(--epods--color-bg-' + variant + ')',
+		color:
+			props.isSelected || isSelected
+				? 'var(--epods--color-text-button-' + variant + '-active)'
+				: 'var(--epods--color-text-button-' + variant + ')',
+		fill:
+			props.isSelected || isSelected
+				? 'var(--epods--color-text-button-' + variant + '-active)'
+				: 'var(--epods--color-text-button-' + variant + ')',
+
+		...borderColor('var(--epods--color-border)'),
+		...borderWidth('var(--epods--button-' + variant + '-border-width)'),
+		...borderStyle('solid'),
+
+		':hover': {
+			backgroundColor: props.disabled
+				? 'var(--epods--color-bg-' + variant + '-disabled)'
+				: 'var(--epods--color-bg-' + variant + '-hover)',
+			// Note: we need to override the styles on the css framework
+			textDecoration: 'none !important',
+		},
+		':active': {
+			backgroundColor: 'var(--epods--color-bg-' + variant + '-active)',
+			color: props.disabled
+				? 'var(--epods--color-text-button-' + variant + '-active)'
+				: 'var(--epods--color-text-button-' + variant + '-active)',
+			fill: props.disabled
+				? 'var(--epods--color-text-button-' + variant + '-active)'
+				: 'var(--epods--color-text-button-' + variant + '-active)',
+		},
+		':disabled': {
+			...borderColor('var(--epods--color-border-light)'),
+			backgroundColor: 'var(--epods--color-bg-' + variant + '-disabled)',
+			color: 'var(--epods--color-text-button-' + variant + '-disabled)',
+			fill: 'var(--epods--color-text-button-' + variant + '-disabled)',
+			cursor: 'default',
+		},
+		':focus': props.focusInset ? focusRingInset : focusRing,
+		':visited': {
+			color:
+				props.isSelected || isSelected
+					? 'var(--epods--color-text-button-' + variant + '-active)'
+					: 'var(--epods--color-text-button-' + variant + ')',
 		},
 	};
 };

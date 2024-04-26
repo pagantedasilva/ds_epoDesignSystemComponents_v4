@@ -69,6 +69,14 @@ export const Shapes = () => {
 			<Button shape="first" className="mr-m mb-m">
 				first
 			</Button>
+			<br /><br />
+
+			<Button className="mr-m mb-m" iconBefore="search" />
+			<Button shape="pill" className="mr-m mb-m"   iconBefore="search" />
+			<Button shape="round" className="mr-m mb-m"  iconBefore="search" />
+			<Button shape="square" className="mr-m mb-m" iconBefore="search" />
+			<Button shape="last" className="mr-m mb-m"   iconBefore="search" />
+			<Button shape="first" className="mr-m mb-m"  iconBefore="search" />
 		</>
 	);
 };

@@ -1,0 +1,43 @@
+/* Feedback */
+[epo-theme='corporate'] [data-epo='epo-feedback-#{$version}'],
+[epo-theme='corporate'] ::part(epo-feedback-#{$version}) {
+	--epods--feedback-height: 38px;
+	--epods--feedback-body-padding-topBottom: var(--epods--space-inset-s);
+	--epods--feedback-body-padding-rightLeft: var(--epods--space-inset-s2);
+	--epods--feedback-title-margin: var(--epods--space-inset-xs2);
+	--epods--feedback-link-padding: var(--epods--space-inset-s2);
+	--epods--feedback-text-line-height: var(--epods--line-height-c6);
+	--epods--feedback-text-font-size: var(--epods--font-size-c6);
+	--epods--feedback-static-text-line-height: 24px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--feedback-height: 40px;
+	}
+
+	--epods--feddback-icon-size: 36px;
+	
+	--epods--feedback-title-diaplay-mode: block;
+	--epods--feedback-align-items: start;
+
+	--epods--feddback-border-radius: 0;
+
+	--epods--feddback-border-info: var(--epods--color-signal-info-border);
+	--epods--feddback-bg-info: var(--epods--color-signal-info-bg);
+	--epods--feddback-icon-info: var(--epods--color-signal-info-icon);
+	--epods--feddback-text-info: var(--epods--color-text-primary);
+
+	--epods--feddback-border-warning: var(--epods--color-signal-warning-border);
+	--epods--feddback-bg-warning: var(--epods--color-signal-warning-bg);
+	--epods--feddback-icon-warning: var(--epods--color-signal-warning-icon);
+	--epods--feddback-text-warning: var(--epods--color-text-primary);
+
+	--epods--feddback-border-error: var(--epods--color-signal-error-border);
+	--epods--feddback-bg-error: var(--epods--color-signal-error-bg);
+	--epods--feddback-icon-error: var(--epods--color-signal-error-icon);
+	--epods--feddback-text-error: var(--epods--color-text-primary);
+
+	--epods--feddback-border-success: var(--epods--color-signal-success-border);
+	--epods--feddback-bg-success: var(--epods--color-signal-success-bg);
+	--epods--feddback-icon-success: var(--epods--color-signal-success-icon);
+	--epods--feddback-text-success: var(--epods--color-text-primary);
+}

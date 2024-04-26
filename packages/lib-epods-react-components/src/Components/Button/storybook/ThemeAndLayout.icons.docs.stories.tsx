@@ -52,10 +52,10 @@ export default {
 export const Icons = () => {
 	return (
 		<div style={{ height: '80px' }}>
-			<Button className="mr-s" endEnhancer={<FileDownload size="small" />} theme="toggle">
+			<Button className="mr-s" endEnhancer={<FileDownload size="medium" />} theme="toggle">
 				Download
 			</Button>
-			<Button className="mr-s" startEnhancer={<Fullscreen size="small" />} theme="toggle" isSelected>
+			<Button className="mr-s" startEnhancer={<Fullscreen size="medium" />} theme="toggle" isSelected>
 				Full screen
 			</Button>
 			<TButton tooltip={{
@@ -65,7 +65,7 @@ export const Icons = () => {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name" />
+			}} className="mr-s" endEnhancer={<Send size="medium" />} aria-label="action_name" />
 		</div>
 	);
 };

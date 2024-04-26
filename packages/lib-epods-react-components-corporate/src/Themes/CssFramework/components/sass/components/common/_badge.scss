@@ -1,0 +1,14 @@
+/* Badge */
+[epo-theme='corporate'] [data-epo='epo-badge-#{$version}'],
+[epo-theme='corporate'] ::part(epo-badge-#{$version}) {
+	--epods--badge-default-min-width: 24px;
+
+	--epods--badge-default-height: 24px;
+
+	--epods--badge-default-line-height: var(--epods--line-height-base-c6);
+	
+	--epods--badge-default-font-size: var(--epods--font-size-c6);
+
+	--epods--badge-default-paddingX: 10px;
+
+}

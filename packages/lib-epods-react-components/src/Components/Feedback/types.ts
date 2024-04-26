@@ -30,6 +30,7 @@ export interface ISharedOwnProps {
 		url?: string;
 		action?: (e?: any) => void;
 	};
+	linkOnFooter?: boolean;
 	/**
 	 * Shows the feedback title into a tooltip
 	 */

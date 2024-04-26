@@ -25,11 +25,12 @@ const CloseIconButton = ({ onClick, color }: any) => {
 					...paddingSize('0', '0', '0', '0'),
 					':hover': { backgroundColor: 'transparent' },
 					color: color || 'var(--epods--color-text-primary)',
+					height: 'auto'
 				},
 			},
 		}}
 	>
-		<CloseIcon size="large" />
+		<CloseIcon size="var(--epods--closebutton-size)" />
 	</Button>
 }
 
