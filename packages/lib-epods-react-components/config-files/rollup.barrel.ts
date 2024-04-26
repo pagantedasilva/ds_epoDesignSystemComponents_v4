@@ -89,7 +89,6 @@ export const barrel = {
 		'src/Components/History-v2/index.tsx',
 		'src/Components/History-v3/index.tsx',
 		'src/Components/PhoneInput/index.tsx',
-		'src/Components/DrupalDrawer/index.tsx',
 		// 'src/Components/Editor/index.tsx',
 		'src/Components/Plugins/StandardClauses/index.ts',
 
