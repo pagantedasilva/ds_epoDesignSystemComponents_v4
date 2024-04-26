@@ -61,6 +61,8 @@ export interface DefaultProps {
 	 * Dropdown open state
 	 */
 	isOpen: boolean;
+
+	onChangeWidth?: any
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
