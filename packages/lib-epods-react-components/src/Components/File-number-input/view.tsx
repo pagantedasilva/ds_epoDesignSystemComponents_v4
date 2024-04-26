@@ -44,7 +44,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		dossiers,
 		size = 'default',
 		inputPlaceholder = 'Enter number',
-		actionIcon,
 		onListOpen,
 		onListClose,
 		onItemSelect,

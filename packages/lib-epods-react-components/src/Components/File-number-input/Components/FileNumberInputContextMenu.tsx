@@ -23,6 +23,8 @@ const FileNumberInputContextMenu = (props) => {
 	const [enabledHighlightedIndex, setEnabledHighlightedIndex] = useState(0);
 	const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
 
+	console.log('items', items);
+
 	/**
 	 * We need internal highlight index because some items might be disabled. 
 	 * The highlight should happen only for enabled items

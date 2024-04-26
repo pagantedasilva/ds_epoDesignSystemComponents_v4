@@ -9,7 +9,7 @@ import React from 'react';
 
 export const infoDescription = {
     name: "File-number-input",
-    version: "v3.0.25",
+    version: "v3.0.64",
     category: "Basics",
     type: "Internal component",
     based: "BaseWeb",
@@ -21,7 +21,7 @@ export const infoDescription = {
     usedby: [],
     uses: ["Input", "Popover", "Tooltip", "Button", "Form-control" ],
     changelog: [
-        { type: "RELEASE", version: "3.1.41", description: "New major version released." },
+        { type: "RELEASE", version: "3.1.64", description: "New major version released." },
     ],
     overridesID: ""
 }
@@ -29,131 +29,45 @@ export const infoDescription = {
 // GROUPS: responsive (DevicesOther)
 export const examplesJson = [
     {
-        group: "Theme and layout",
-        icon: ({ size, color }: any) => <Style size={size} color={color} />,
-        examples: [
-            {
-                title: "Theme",
-                storyId: "basics-button-themeandlayout-themes--themes",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "warning" },
-                    { label: "v2.1", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-            {
-                title: "Sizes",
-                storyId: "basics-button-themeandlayout-sizes--sizes",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v2.1", theme: "warning" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-            {
-                title: "Shapes",
-                storyId: "basics-button-themeandlayout-shapes--shapes",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-            {
-                title: "Icons",
-                storyId: "basics-button-themeandlayout-icons--icons",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Full code", theme: "info" },
-                    { label: "v2.0", theme: "warning" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-            {
-                title: "Phantom Button",
-                storyId: "basics-button-themeandlayout-phantom--phantom",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v2.1", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            },
-        ]
-    },
-    {
-        group: "States",
+        group: "Variants",
         icon: ({ size, color }: any) => <Sitemap size={size} color={color} />,
         examples: [
             {
-                title: "Loading options",
-                storyId: "basics-button-states-loading--loading",
+                title: "FileNumberInput with context menu enabled",
+                storyId: "epo-filenumberinput-variants--file-number-input-with-context-menu",
                 cols: "col-md-12 col-lg-6",
                 tags: [
                     { label: "Full code", theme: "info" },
-                    { label: "v2.0", theme: "positive" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
             {
-                title: "Toggle Button",
-                storyId: "basics-button-states-toggle--toggle",
+                title: "FileNumberInput with a default value set after loading",
+                storyId: "epo-filenumberinput-variants--file-number-input-with-default-value",
                 cols: "col-md-12 col-lg-6",
-                description: <p>The <code>isSelected</code> property defines the toggle status.</p>,
                 tags: [
                     { label: "Full code", theme: "info" },
-                    { label: "v2.0", theme: "warning" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            }
-        ]
-    },
-    {
-        group: "Variants",
-        icon: ({ size, color }: any) => <Transform size={size} color={color} />,
-        examples: [
-            {
-                title: "Button as a link",
-                storyId: "basics-button-variants-link--link",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
             {
-                title: "TButton: Button with Tooltip",
-                storyId: "basics-button-variants-tooltip--tooltip",
+                title: "FileNumberInput receives an error after selectiong an item",
+                storyId: "epo-filenumberinput-variants--file-number-input-error-state-based-on-backend",
                 cols: "col-md-12 col-lg-6",
                 tags: [
-                    { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
+                    { label: "Full code", theme: "info" },
                     { label: "v3.0", theme: "positive" }
                 ]
-            }
+            },
+            {
+                title: "FileNumberInput is loaded later. Initially the list was empty",
+                storyId: "epo-filenumberinput-variants--file-number-input-dossier",
+                cols: "col-md-12 col-lg-6",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
         ]
     },
-    {
-        group: "Patterns",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-        examples: [
-            {
-                title: "Hierarchy",
-                storyId: "basics-button-patterns-hierarchy--hierarchy",
-                cols: "col-md-12",
-                tags: [
-                    { label: "Pattern", theme: "info" },
-                    { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            }
-        ]
-    }
 ]
