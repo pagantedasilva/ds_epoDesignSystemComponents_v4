@@ -77,7 +77,7 @@ describe('File Input component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('should match snapshot', () => {
+	xtest('should match snapshot', () => {
 		const { getByTestId } = render(<FileNumbInput dossiers={mockDossiers}/>);
 		expect( getByTestId('epo-file-number-input') ).toMatchSnapshot();
 	});

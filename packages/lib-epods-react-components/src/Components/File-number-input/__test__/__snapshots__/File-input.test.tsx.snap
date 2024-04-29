@@ -2,7 +2,7 @@
 
 exports[`File Input component should match snapshot 1`] = `
 <div
-  class="d-inline-flex"
+  class="d-inline-flex align-items-center"
   data-testid="epo-file-number-input"
 >
   <div
@@ -81,7 +81,7 @@ exports[`File Input component should match snapshot 1`] = `
 
 exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
 <div
-  class="d-inline-flex"
+  class="d-inline-flex align-items-center"
   data-testid="epo-file-number-input"
 >
   <div
@@ -160,7 +160,7 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
 
 exports[`File Input styles should match snapshot with contextmenu 1`] = `
 <div
-  class="d-inline-flex"
+  class="d-inline-flex align-items-center"
   data-testid="epo-file-number-input"
 >
   <div
@@ -278,7 +278,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
 <div
   aria-describedby="bui1"
   aria-errormessage="bui1"
-  class="d-inline-flex"
+  class="d-inline-flex align-items-center"
   data-testid="epo-file-number-input"
 >
   <div
