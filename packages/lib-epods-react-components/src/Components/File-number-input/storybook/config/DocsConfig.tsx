@@ -9,6 +9,7 @@ import React from 'react';
 
 export const infoDescription = {
     name: "File-number-input",
+    description: "File-number-input",
     version: "v3.0.64",
     category: "Basics",
     type: "Internal component",

@@ -18,7 +18,7 @@ export interface ISharedOwnProps {
 	 */
 	dossiers: string[];
 	/**
-	 * String for input placeholder
+	 * String for input placeholder 
 	 */
 	inputPlaceholder?: string;
 	/**

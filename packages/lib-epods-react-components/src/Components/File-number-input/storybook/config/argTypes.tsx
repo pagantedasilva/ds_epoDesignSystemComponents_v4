@@ -1,3 +1,4 @@
+import { PLACEMENT } from 'baseui/popover';
 import React from 'react';
 
 export const argTypes = {
@@ -79,7 +80,7 @@ export const argTypes = {
 	},
 	dossiers: {
 		description: 'List of items',
-		defaultValue: "['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']",
+		defaultValue: ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'],
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">dossiers</h5>
@@ -89,17 +90,17 @@ export const argTypes = {
 			category: 'Layout',
 			disable: false,
 			type: {
-				summary: 'string[]',
+				summary: 'An array of strings ',
 			},
 			defaultValue: {
-				summary: "['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']",
+				summary: "['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'],",
 			},
 		},
 		type: {
 			required: true,
 		},
 		control: {
-			type: 'string[]',
+			type: 'object',
 		},
 	},
 	popoverMountNode: {
@@ -129,7 +130,7 @@ export const argTypes = {
 	},
 	listPlacement: {
 		description: 'Placement of list',
-		defaultValue: "bottomLeft",
+		defaultValue: PLACEMENT.bottomLeft,
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">listPlacement</h5>
@@ -154,7 +155,7 @@ export const argTypes = {
 	},
 	buttonOverrides: {
 		description: 'Overrides of the action button (see baseweb docs)',
-		defaultValue: "{}",
+		defaultValue: {},
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">buttonOverrides</h5>
@@ -174,12 +175,12 @@ export const argTypes = {
 			required: false,
 		},
 		control: {
-			type: 'Object',	
+			type: 'object',	
 		},
 	},
 	popoverProps: {
 		description: 'Props for popover list',
-		defaultValue: "{}",
+		defaultValue: {},
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">popoverProps</h5>
@@ -229,7 +230,7 @@ export const argTypes = {
 	},
 	ignoreBoundary: {
 		description: 'Ignore the boundaries of the popover',
-		defaultValue: "false",
+		defaultValue: false,
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">ignoreBoundary</h5>
@@ -239,7 +240,7 @@ export const argTypes = {
 			category: 'Layout',
 			disable: false,
 			type: {
-				summary: 'false',
+				summary: 'boolean',
 			},
 			defaultValue: {
 				summary: "false",
@@ -249,7 +250,7 @@ export const argTypes = {
 			required: false,
 		},
 		control: {
-			type: 'false',	
+			type: 'boolean',	
 		},
 	},
 	arialLabel: {
@@ -314,17 +315,17 @@ export const argTypes = {
 			category: 'Layout',
 			disable: false,
 			type: {
-				summary: 'ReactNode',
+				summary: 'string',
 			},
 			defaultValue: {
-				summary: "",
+				summary: "Apply custom classname on the button",
 			},
 		},
 		type: {
 			required: false,
 		},
 		control: {
-			type: 'ReactNode',
+			type: 'string',
 		},
 	},
 	errorMessage: {
@@ -379,7 +380,7 @@ export const argTypes = {
 	},
 	autofocus: {
 		description: 'Height of the list items',
-		defaultValue: "400px",
+		defaultValue: false,
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">autofocus</h5>
@@ -389,17 +390,17 @@ export const argTypes = {
 			category: 'Layout',
 			disable: false,
 			type: {
-				summary: 'string',
+				summary: 'boolean',
 			},
 			defaultValue: {
-				summary: "400px",
+				summary: "By default is false",
 			},
 		},
 		type: {
 			required: false,
 		},
 		control: {
-			type: 'string',	
+			type: 'boolean',	
 		},
 	},
 	defaultValue: {
@@ -429,7 +430,7 @@ export const argTypes = {
 	},
 	isErrorRightAligned: {
 		description: 'Error is aligned on the right',
-		defaultValue: "",
+		defaultValue: false,
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">isErrorRightAligned</h5>
@@ -450,6 +451,61 @@ export const argTypes = {
 		},
 		control: {
 			type: 'boolean',	
+		},
+	},
+	enableContextMenu: {
+		description: 'Enable the context menu for component',
+		defaultValue: false,
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">enableContextMenu</h5>
+			</>
+		),
+		table: {
+			category: 'Layout',
+			disable: false,
+			type: {
+				summary: 'boolean',
+			},
+			defaultValue: {
+				summary: "false",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'boolean',	
+		},
+	},
+	contextMenuItems: {
+		description: 'Array of context menu items',
+		defaultValue: [
+			{ label: 'Open in new tab', iconBefore: 'open_in_new', onItemSelect: () => console.log('open in new selected') },
+			{ label: 'Open in:', iconBefore: 'apps', disabled: true },
+			{ label: 'Ansera', href: '//www.example.com/ansera' },
+			{ label: 'DFR', iconAfter: 'launch', href: '//www.example.com/dfr', onItemSelect: () => console.log('DFR selected') },
+		],
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">contextMenuItems</h5>
+			</>
+		),
+		table: {
+			category: 'Layout',
+			disable: false,
+			type: {
+				summary: 'An array of menu items',
+			},
+			defaultValue: {
+				summary: "Enter number",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'object',
 		},
 	},
 	onClickOutside: {
@@ -500,6 +556,16 @@ export const argTypes = {
 	onButtonClick: {
         description: 'Event called when user clicks on arrow button',
         table: {
+            category: 'Events',
+            type: {
+                summary: '(item) => any) | undefined',
+            },
+        }
+    },
+	story: {
+        description: 'Storybook description',
+        table: {
+			disable: true,
             category: 'Events',
             type: {
                 summary: '(item) => any) | undefined',

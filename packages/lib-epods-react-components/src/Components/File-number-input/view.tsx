@@ -56,7 +56,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonClassName,
 		popoverProps,
 		buttonProps,
-		popoverOverrides,
 		type = 'button',
 		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',

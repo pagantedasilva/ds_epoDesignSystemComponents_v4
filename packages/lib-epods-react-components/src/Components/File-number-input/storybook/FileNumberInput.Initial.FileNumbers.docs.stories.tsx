@@ -11,7 +11,7 @@ import { Button } from '../../Button';
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: "prod"
 	},
@@ -43,7 +43,7 @@ export const FileNumberInputDossiers = ({ ...args }: FileNumberInputProps) => {
 		fetchDossiers();
 	}, [])
 
-	return <div className="p-m d-flex flex-column">
+	return <div className="p-m d-flex flex-column" style={{ height: '400px', zIndex: 2 }}>
 		<p><strong>Use case:</strong> Initially, the list is empty, autofocus is enabled but, the list is not displayed due to the empty list. </p>
 		<p><strong>Expected:</strong> List must be open when dossier API returns new data</p>
 		<FileNumberInput {...args}
