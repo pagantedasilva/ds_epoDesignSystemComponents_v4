@@ -131,8 +131,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		 * 	- If new data has no list then we don't display it. Otherwise, we display it.
 		 * 
 		 */
-		if (isInputFocused && previousDossiers.length === 0 && !isListOpen && initialDossiers.length > 0) {
-			setIsListOpen(true);
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			if (initialDossiers.length > 0) {
+				setIsListOpen(true);
+			} else {
+				setIsListOpen(false);
+			}
 		}
 
 		setFilteredDossiers(initialDossiers);
@@ -203,9 +207,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 					setHighlightedIndex(-1);
 				} else {
+					if (dossiers.length <= 0) {
+						return false;
+					}	
+
 					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
 					setHighlightedIndex(hindex);
 				}
+
 				return true;
 			});
 		}
@@ -225,7 +234,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
-		caption={isError ? errorMessage : ''}
+		caption={isError ? errorMessage : null}
 		error={isError}
 		size={size}
 		overlayCaptionMinWidth='100px'
@@ -250,7 +259,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}}>
 		<div
 			data-testid="epo-file-number-input"
-			className='d-inline-flex'
+			className='d-inline-flex align-items-center'
 		>
 			<Popover
 				autoFocus={false}
@@ -359,7 +368,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					>
 						{headerList && <li
-							key='recent-dossier-key'
+							key='recent-file-key'
 							data-header="header-list"
 							tabIndex={-1}
 							className={`px-s py-xxs text-muted ` +
