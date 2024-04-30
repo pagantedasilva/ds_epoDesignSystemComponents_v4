@@ -50,7 +50,7 @@ export const FileNumberInputDossiers = ({ ...args }: FileNumberInputProps) => {
 			ref={ref}
 			autofocus
 			dossiers={dossiers}
-			inputPlaceholder='Enter dossier number'
+			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
 			onItemSelect={(item) => console.log('item selected', item)}
 			onInputSelect={(value) => console.log('input selected', value)}

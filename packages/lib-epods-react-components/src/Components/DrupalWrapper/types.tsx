@@ -1,0 +1,16 @@
+import { ReactNode } from 'react';
+
+export interface SideNavItem {
+	id: string | number;
+	children: ReactNode;
+	onClick: () => any;
+	items?: SideNavItem[];
+}
+
+export interface DrupalWrapperProps {
+	active: TActiveURL;
+	sideNavigation?: SideNavItem[];
+	children?: ReactNode;
+}
+
+export type TActiveURL = 'components' | 'guidelines' | 'accessibility' | 'resources' | 'about' | 'analytics';

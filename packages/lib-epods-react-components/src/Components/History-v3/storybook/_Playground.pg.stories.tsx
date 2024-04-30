@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -47,7 +47,22 @@ const customActionComponents = {
 	REASSIGN_LEAD_CLASS: <ChangeLeadClass />,
 };
 
+const sortByEntryDate = (actions, sortOrderDirection) =>
+	[...actions].sort((a, b) => {
+		const dateA = isNaN(a.entryDate) ? new Date(a.entryDate).getTime() : parseInt(a.entryDate);
+		const dateB = isNaN(b.entryDate) ? new Date(b.entryDate).getTime() : parseInt(b.entryDate);
+		
+		return sortOrderDirection === 'asc' ? dateA - dateB : dateB - dateA;
+	});
+
+const getSortedActions = (events, sortOrderDirection) =>
+	events.map(({ pastActions, ...rest }) => ({
+		...rest,
+		pastActions: sortByEntryDate(pastActions, sortOrderDirection),
+	}));
+
 export const PlaygroundLite = () => {
+	const [events] = useState(historyEvents);
 	const [sortOrderDirection, setCurrentSortOrder] = useState('asc' as SortOrder);
 	const [expanded, setExpanded] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
@@ -55,22 +70,26 @@ export const PlaygroundLite = () => {
 
 	useEffect(() => {
 		const fetchData = async () => {
-		  setIsLoading(true);
-	
-		  // Simulate a network request with setTimeout
-		  setTimeout(() => {
-			setIsLoading(false);
-		  }, 5000); 
+			setIsLoading(true);
+
+			// Simulate a network request with setTimeout
+			setTimeout(() => {
+				setIsLoading(false);
+			}, 5000);
 		};
-	
+
 		fetchData();
-	  }, []);
+	}, []);
 
 	const accessTime: number = Date.now();
+	const sortedEvents = useMemo(() => getSortedActions(events, sortOrderDirection), [events, sortOrderDirection]);
 
-	const onSortOrder = useCallback((sortOrder: SortOrder) => {
-		setCurrentSortOrder(sortOrder);
-	}, []);
+    const onSortOrder = useCallback(
+        (sortOrder) => {
+            setCurrentSortOrder(sortOrder);
+        },
+        []
+    );
 
 	const onToggleHistory = useCallback(() => {
 		setExpanded(!expanded);
@@ -91,7 +110,7 @@ export const PlaygroundLite = () => {
 				</div>
 			)}
 			<History
-				historyEvents={historyEvents}
+				historyEvents={sortedEvents}
 				accessTime={accessTime}
 				sortOrderDirection={sortOrderDirection}
 				expanded={expanded}
