@@ -37,7 +37,6 @@ interface ISharedOwnProps extends Partial<DefaultProps> {
 		buttonProps: UseToggleButtonReturn;
 		isOpen: boolean;
 	}) => React.ReactNode;
-
 }
 
 export interface DefaultProps {
@@ -62,7 +61,7 @@ export interface DefaultProps {
 	 */
 	isOpen: boolean;
 
-	onChangeWidth?: any
+	onChangeWidth?: (outerNavWidth: number) => void;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
