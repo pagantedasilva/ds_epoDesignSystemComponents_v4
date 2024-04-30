@@ -105,7 +105,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	let myRef = React.useRef<any>();
 
 	return (
-		<div ref={ref} data-epo="epo-accordion">
+		<div ref={ref} data-epo="epo-accordion" className={props.wrapperClassName}>
 			<Accordion
 				{...rest}
 				ref={myRef}
@@ -115,7 +115,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					if (onExpand) {
 						onExpand(expanded);
 					}
-				}}
+				}} 
 			>
 				{getItems()}
 			</Accordion>
