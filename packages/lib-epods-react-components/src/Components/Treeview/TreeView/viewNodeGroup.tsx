@@ -3,7 +3,6 @@ import { Node } from './viewNode';
 
 export const NodeGroup = (props: any) => {
 	const { data, element, expandedIds, getClasses, baseClassNames, level, ...rest }: any = props;
-	console.log("NODE GROUP", props)
 	return (
 		<ul
 			role="group"
