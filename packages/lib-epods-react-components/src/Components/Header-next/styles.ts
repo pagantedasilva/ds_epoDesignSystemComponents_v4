@@ -16,6 +16,6 @@ export const headerRootStyles = (props: any) => {
 		position: 'relative',
 		backgroundColor: props.backgroundColor,
 		color: 'var(--epods--color-text-primary)',
-		zIndex: props.zIndex,
+		zIndex: props.zIndex || 1051, //  it should be more than --epods--zindex-off-canvas: 1050;
 	};
 };

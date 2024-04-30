@@ -196,8 +196,8 @@ function ViewLocal(props: IDummyProps) {
 							<button
 								className={css(applicationNumberDossierNumber(theme))}
 								onKeyDown={event => handleOnKeyDown(event, dossierNumber, DOSSIER_NUMBER_TAG)}
-								data-epo={`epo-dossier-number-${meta.version}`}
-								data-testid="epo-dossier-number"
+								data-epo={`epo-file-number-input-${meta.version}`}
+								data-testid="epo-file-number-input"
 								onClick={() => writeToClipboard(dossierNumber, DOSSIER_NUMBER_TAG)}
 								{...restDossierNumberProps}
 							>

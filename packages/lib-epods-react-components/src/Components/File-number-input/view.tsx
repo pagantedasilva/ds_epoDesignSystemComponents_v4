@@ -18,8 +18,8 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import { containerStyleBySize, cssStyleBySize, iconSize, itemDossierNumberStyling, popoverStylesBySize } from './styles';
-import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -34,6 +34,7 @@ import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
  *  - Enabled (ON) on copy/paste action (see noOftypings variable)
  * 	- Enabled (ON) on 1st typing in input
  * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
+ * 	- List must be open in case of initial list being empty. The data comes after then list is open automatically if the input has the focus
  * Elements are bold depending on the input match. No bold is applied if the input is empty
  * 
  */
@@ -125,6 +126,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	if (initialDossiers !== previousDossiers) {
+		/**
+		 * Use case: the list must be open if new data comes and initially there was no data in list 
+		 * 	- If new data has no list then we don't display it. Otherwise, we display it.
+		 * 
+		 */
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			if (initialDossiers.length > 0) {
+				setIsListOpen(true);
+			} else {
+				setIsListOpen(false);
+			}
+		}
+
 		setFilteredDossiers(initialDossiers);
 		setPreviousDossiers(initialDossiers);
 	}
@@ -193,9 +207,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 					setHighlightedIndex(-1);
 				} else {
+					if (dossiers.length <= 0) {
+						return false;
+					}	
+
 					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
 					setHighlightedIndex(hindex);
 				}
+
 				return true;
 			});
 		}
@@ -215,7 +234,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
-		caption={isError ? errorMessage : ''}
+		caption={isError ? errorMessage : null}
 		error={isError}
 		size={size}
 		overlayCaptionMinWidth='100px'
@@ -235,12 +254,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			}
 		}}
 		{...{
-			'data-epo': `epo-dossier-number-${meta.version}`,
-			part: `epo-dossier-number-${meta.version}`,
+			'data-epo': `epo-file-number-input-${meta.version}`,
+			part: `epo-file-number-input-${meta.version}`,
 		}}>
 		<div
-			data-testid="epo-dossier-number"
-			className='d-inline-flex'
+			data-testid="epo-file-number-input"
+			className='d-inline-flex align-items-center'
 		>
 			<Popover
 				autoFocus={false}
@@ -288,7 +307,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} data-testid="dossier-number-list" onClick={(event) => {
+					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 
 						if (target.getAttribute('data-header')) {
@@ -349,7 +368,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					>
 						{headerList && <li
-							key='recent-dossier-key'
+							key='recent-file-key'
 							data-header="header-list"
 							tabIndex={-1}
 							className={`px-s py-xxs text-muted ` +
@@ -370,7 +389,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									css({
 										backgroundColor: highlightedIndex === index ? 'var(--epods--color-bg-active)' : 'transparent',
 										...cssStyleBySize(size),
-										...itemDossierNumberStyling,
+										...itemFileNumberInputStyling,
 										cursor: 'pointer',
 										outline: '1px solid transparent',
 										outlineOffset: '-1px',
@@ -462,7 +481,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						style={{ pointerEvents: "all" }}
 						placeholder={inputPlaceholder}
 						aria-label={arialLabel}
-						data-testid='epo-dossier-input'
 						disableFocusRing
 						overrides={
 							{
@@ -534,7 +552,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<Button
 							tabIndex={-1}
 							aria-label={actionButtonTooltip}
-							className={"force-square-height-based " + buttonClassName}
+							// There is an issue with the square buttons for mini and compact size. 
+							// e.g. It has to be applied force-square-height-based class 
+							// Only default size has a squared shape.
+							className={size !== 'default' ? "force-square-height-based " : "" + buttonClassName}
 							{...rest}
 							overrides={{
 								...buttonOverrides,
@@ -570,7 +591,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</div>
 			</Popover>
 			<span ref={spanRef}></span>
-			{enableContextMenu && <DossierNumberContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+			{enableContextMenu && <FileNumberInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
 		</div>
 	</FormControl>
 });

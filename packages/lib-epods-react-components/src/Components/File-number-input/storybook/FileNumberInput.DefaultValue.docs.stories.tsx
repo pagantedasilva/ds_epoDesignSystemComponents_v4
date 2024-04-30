@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DossierNumber, DossierNumberProps } from '..';
+import { FileNumberInput, FileNumberInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -9,8 +9,8 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Button } from '../../Button';
 
 export default {
-	title: 'EPO/DossierNumber/Variants',
-	component: DossierNumber,
+	title: 'EPO/FileNumberInput/Variants',
+	component: FileNumberInput,
 	argTypes: argTypes,
 	args: {
 		story: "prod"
@@ -24,17 +24,19 @@ export default {
 	},
 };
 
-export const DossierNumberWithDefaultValue = ({ ...args }: DossierNumberProps) => {
+export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProps) => {
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const [defaultValue, setDefaultValue] = React.useState('');
 	const ref=React.useRef<HTMLDivElement>(null);
 
 	return <div className="p-m d-flex flex-column">
-		<DossierNumber {...args}
+		<p><strong>Use case:</strong> File number input is updated</p>
+		<p><strong>Expected:</strong> The value has to be updated </p>
+		<FileNumberInput {...args}
 			ref={ref}
 			autofocus
 			dossiers={dossiers}
-			inputPlaceholder='Enter dossier number'
+			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
 			onItemSelect={(item) => console.log('item selected', item)}
 			onInputSelect={(value) => console.log('input selected', value)}
@@ -45,7 +47,7 @@ export const DossierNumberWithDefaultValue = ({ ...args }: DossierNumberProps) =
 			async function fetchDossiers() {
 				try {
 					const defaultV: string = await new Promise((resolve, reject) => {
-						setTimeout(() => resolve('ABC default'), 1000);
+						setTimeout(() => resolve('EPABA'), 1000);
 					})
 					setDefaultValue(defaultV);
 				}

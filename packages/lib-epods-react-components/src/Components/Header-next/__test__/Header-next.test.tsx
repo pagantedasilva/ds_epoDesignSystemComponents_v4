@@ -241,7 +241,7 @@ describe('Header-next component', () => {
 		if (button) {
 			userEvent.click(button);
 		}
-		expect(container.querySelector('.icon-close')).toBeInTheDocument();
+		expect(container.querySelector('.epods-switcher-logo')).toBeInTheDocument();
 	});
 
 	test('EPO logo has link to homepage', () => {
@@ -357,9 +357,9 @@ describe('Header-next component', () => {
 		const settings: HTMLElement = screen.getByLabelText('settings');
 		expect(settings).toBeDefined();
 		userEvent.click(settings);
-		expect(screen.getByText('Settings')).toBeInTheDocument();
-		expect(container.getElementsByClassName('drawer')[0]).toBeInTheDocument();
-		const closeButton: HTMLElement = screen.getByLabelText('Close');
+		expect(screen.getByText('Settings content')).toBeInTheDocument();
+		expect(container.querySelector("[data-epo='side-canvas-30x']")).toBeInTheDocument();
+		const closeButton: HTMLElement = screen.getByText('Close');
 		expect(closeButton).toBeDefined();
 		userEvent.click(closeButton);
 		expect(container.getElementsByClassName('drawer')[0]).not.toBeDefined();
