@@ -9,7 +9,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: "prod"
 	},
@@ -37,7 +37,7 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 		}
 	}
 
-	return <div className="p-m d-flex justify-content-center flex-column">
+	return <div className="p-m d-flex justify-content-center flex-column" style={{ height: '400px', zIndex: 2 }}>
 		<p><strong>Use case:</strong> user selects a value from the list and then there is an error message coming back from the server</p>
 		<p><strong>Expected:</strong> Error message is diplayed after the value is selected</p>
 		<FileNumberInput {...args}
