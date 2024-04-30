@@ -20,7 +20,7 @@ const RejectAllocation = ({
 	return (
 		<RejectAllocationWrapper>
 			<ArrowBack size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-red-900)' })} />
-			<RoleIndicator
+			{firstExaminer && <RoleIndicator
 				className={css({ 
 					width: 'auto !important', 
 					marginRight: 'var(--epods--space-inset-s) !important',
@@ -32,12 +32,12 @@ const RejectAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
+				name={`${firstExaminer?.firstName} ${firstExaminer?.lastName}`}
 				code="1E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
-			<RoleIndicator
+			/>}
+			{secondExaminer && <RoleIndicator
 				className={css({ 
 					width: 'auto !important', 
 					marginRight: 'var(--epods--space-inset-s) !important',
@@ -48,12 +48,12 @@ const RejectAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${secondExaminer.firstName} ${secondExaminer.lastName}`}
+				name={`${secondExaminer?.firstName} ${secondExaminer?.lastName}`}
 				code="2E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
-			<RoleIndicator
+			/>}
+			{chairperson && <RoleIndicator
 				className={css({ width: 'auto !important' })}
 				asBadge
 				outlined={chairperson?.id !== currentUserId}
@@ -61,11 +61,11 @@ const RejectAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${chairperson.firstName} ${chairperson.lastName}`}
+				name={`${chairperson?.firstName} ${chairperson?.lastName}`}
 				code="CH"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
+			/>}
 		</RejectAllocationWrapper>
 	);
 };
