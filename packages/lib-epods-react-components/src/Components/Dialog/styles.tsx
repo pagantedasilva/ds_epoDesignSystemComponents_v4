@@ -72,6 +72,25 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 	},
 };
 
+const CloseSizes: { [key: string]: { top: string; right: string;  } } = {
+	large: {
+		top: 'var(--epods--dialog-large-close-top)',
+		right: 'var(--epods--dialog-large-close-right)',
+	},
+	default: {
+		top: 'var(--epods--dialog-default-close-top)',
+		right: 'var(--epods--dialog-default-close-right)',
+	},
+	compact: {
+		top: 'var(--epods--dialog-compact-close-top)',
+		right: 'var(--epods--dialog-compact-close-right)',
+	},
+	mini: {
+		top: 'var(--epods--dialog-mini-close-top)',
+		right: 'var(--epods--dialog-mini-close-right)',
+	},
+};
+
 const setPresetDialogSize = (size: string) => {
 	return ['default', 'compact', 'mini', 'large'].includes(size);
 };
@@ -100,7 +119,7 @@ export const dialogDialogStyles = (props: IDummyProps) => {
 
 	return {
 		position: 'relative',
-		boxShadow: 'var(--epods--box-shadow-fifth-bottom)',
+		boxShadow: 'var(--epods--dialog-box-shadow)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
 		...dialogDialogColor(props.kind),
@@ -150,8 +169,8 @@ export const dialogHeaderIconStyles = (size = 'default') => {
 };
 
 export const dialogCloseIconStyle = (size = 'default') => {
-	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
-	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
+	const topPadding = setPresetDialogSize(size) ? CloseSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? CloseSizes[size].right : size;
 
 	return {
 		cursor: 'pointer',
@@ -165,11 +184,11 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 	const borderSetup = {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		...borderWidth('1px'),
+		...borderWidth('var(--epods--dialog-border-width)'),
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-text-primary)',
-		fontFamily: 'var(--epods--font-base-semibold)',
+		fontFamily: 'var(--epods--font-base)',
 	};
 	if (kind === 'positive' || kind === 'success') {
 		return {

@@ -1,0 +1,239 @@
+
+$gridsizes: 1, 2, 3, 4, 5, 6;
+$sizes: xxxs, xxs, xs, s, s1, s2, s3, m, m1, m2, m3, l, xl;
+
+.d-grid {
+    display: grid;
+}
+
+/*
+2. Template de Columnas y Filas
+- Para especificar la estructura de columnas y filas:
+*/
+
+@each $size in $gridsizes {
+	.grid-cols-#{$size} {
+		grid-template-columns: repeat(#{$size}, 1fr);
+	}
+}
+
+@each $size in $gridsizes {
+	.grid-rows-#{$size} {
+		grid-template-rows: repeat(#{$size}, 1fr);
+	}
+}
+
+/*
+2. Grid Auto Flow
+- Para controlar cómo se llenan automáticamente los ítems en el grid:
+*/
+.grid-flow-row {
+    grid-auto-flow: row;
+}
+
+.grid-flow-column {
+    grid-auto-flow: column;
+}
+
+.grid-flow-dense {
+    grid-auto-flow: dense;
+}
+
+/*
+3. Spanning Columns y Rows
+- Para permitir que un ítem abarque múltiples columnas o filas:
+*/
+
+@each $size in $gridsizes {
+	.col-span-#{$size} {
+        grid-column: span #{$size};
+	}
+}
+
+.grid-column {
+    grid-column: var(--grid-column)
+}
+
+@each $size in $gridsizes {
+	.row-span-#{$size} {
+        grid-row: span #{$size};
+	}
+}
+
+.grid-row {
+    grid-row: var(--grid-row)
+}
+
+/*
+4. Áreas del Grid
+- Definir y asignar áreas del grid para colocar ítems:
+*/
+.grid-template-areas-1 {
+    grid-template-areas:
+        "header header header"
+        "sidebar main main"
+        "footer footer footer";
+}
+
+.grid-template-areas-2 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    /* Proporciona dos columnas, una más estrecha para el avatar y otra más ancha para el contenido */
+    grid-template-rows: auto auto;
+    /* Dos filas para ajustar el contenido dinámicamente */
+    gap: 1rem;
+    /* Espacio entre las celdas del grid */
+    grid-template-areas:
+        "avatar info"
+        "avatar description";
+}
+
+.g-header {
+    grid-area: header;
+}
+
+.g-sidebar {
+    grid-area: sidebar;
+}
+
+.g-main {
+    grid-area: main;
+}
+
+.g-footer {
+    grid-area: footer;
+}
+
+.g-avatar {
+    grid-area: avatar;
+}
+
+.g-description {
+    grid-area: description;
+}
+
+.g-info {
+    grid-area: info;
+}
+
+/*
+5. Minmax para Responsive Design
+- Para tamaños flexibles de columnas y filas que responden al tamaño del viewport:
+*/
+.grid-minmax-100 {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.grid-minmax-200 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid-minmax-300 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-minmax-400 {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+
+.grid-template-columns {
+    grid-template-columns: var(--grid-template-columns)
+}
+
+/*
+6. Start y End Positions
+- Para posicionar explícitamente elementos en el grid:
+*/
+
+@each $size in $gridsizes {
+	.start-col-#{$size} {
+        grid-column-start: #{$size};
+	}
+}
+
+@each $size in $gridsizes {
+	.end-col-#{$size} {
+        grid-column-end: #{$size};
+	}
+}
+
+@each $size in $gridsizes {
+	.start-row-#{$size} {
+        grid-row-start: #{$size};
+	}
+}
+
+@each $size in $gridsizes {
+	.end-row-#{$size} {
+        grid-row-end: #{$size};
+	}
+}
+
+/*
+7. Columnas y Filas Automáticas
+- Para controlar el tamaño de las filas y columnas que no están explícitamente configuradas:
+*/
+.auto-cols-auto {
+    grid-auto-columns: auto;
+}
+
+.auto-cols-fr {
+    grid-auto-columns: 1fr;
+}
+
+.auto-rows-auto {
+    grid-auto-rows: auto;
+}
+
+.auto-rows-fr {
+    grid-auto-rows: 1fr;
+}
+
+/*
+8. Subgrid
+- Utilizar subgrids para que los elementos hijos de un grid hereden las definiciones de fila/columna del grid padre (soportado en algunos navegadores):
+*/
+.subgrid {
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+}
+
+.grid-cols-subgrid {
+    grid-template-columns: subgrid;
+}
+
+.grid-rows-subgrid {
+    grid-template-rows: subgrid;
+}
+
+/*
+9. Positions
+*/
+
+@each $size in $gridsizes {
+	.grid-row-#{$size} {
+        grid-row: #{$size};
+	}
+}
+
+@each $size in $gridsizes {
+	.grid-column-#{$size} {
+        grid-column: #{$size};
+	}
+}
+
+/*
+10. gaps
+*/
+
+@each $size in $sizes {
+	.column-gap-#{$size} {
+		column-gap: var(--epods--space-inset-#{$size});
+	}
+}
+@each $size in $sizes {
+	.row-gap-#{$size} {
+		row-gap: var(--epods--space-inset-#{$size});
+	}
+}

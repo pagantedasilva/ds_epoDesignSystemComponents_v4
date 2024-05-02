@@ -73,6 +73,7 @@ export default [
 	{ ...createCSS('utilities/sass/vendors/modules/flex.scss', 'util-flex') },
 	{ ...createCSS('utilities/sass/vendors/modules/overflow.scss', 'util-overflow') },
 	{ ...createCSS('utilities/sass/vendors/modules/others.scss', 'util-other') },
+	{ ...createCSS('utilities/sass/vendors/modules/grid.scss', 'util-grid') },
 	{ ...createCSS('utilities/sass/vendors/modules/print.scss', 'util-print') },
 
 

@@ -37,22 +37,21 @@ export const FormCardHeader = React.forwardRef((props: any, ref) => {
 
 export const FormCardList = React.forwardRef((props: any, ref) => {
     const { children, className, ...rest } = props
-	const [css] = useStyletron();
+    const [css] = useStyletron();
 
     return (
-        <dl className={`${css({
-            display: 'grid',
-            gridTemplateColumns:'fit-content(50%) auto', /* Ajusta esta relación según necesites */
-            columnGap: '22px', /* Espacio entre las columnas */
-            maxWidth: '100%',})} ${className || ''}`}>
+        <dl className={`d-grid grid-template-columns column-gap-l mw-100 ${css({
+            '--grid-template-columns': 'fit-content(50%) auto'
+        })} ${className || ''}`}>
             {children}
         </dl>
     );
 });
 
+
 export const FormCardItemLabel = React.forwardRef((props: any, ref) => {
     const { children, mode = 'grid', className, ...rest } = props
-	const [css] = useStyletron();
+    const [css] = useStyletron();
 
     return (<dt {...rest} ref={ref} className={`text-left text-ellipsis-2 ${className || ''}`} >
         {children}
@@ -61,11 +60,11 @@ export const FormCardItemLabel = React.forwardRef((props: any, ref) => {
 
 export const FormCardItemValue = React.forwardRef((props: any, ref) => {
     const { children, mode = 'grid', className, ...rest } = props
-	const [css] = useStyletron();
+    const [css] = useStyletron();
 
-    return (<dt {...rest} ref={ref} className={`text-left text-semibold text-ellipsis-2 ${css({overflow: 'hidden'})} ${className || ''}`}>
+    return (<dd {...rest} ref={ref} className={`text-left text-semibold text-ellipsis-2 ${css({ overflow: 'hidden' })} ${className || ''}`}>
         {children}
-    </dt>)
+    </dd>)
 })
 
 export const FormCard = React.forwardRef((props: any, ref) => {

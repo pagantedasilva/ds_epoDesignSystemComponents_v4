@@ -13,19 +13,21 @@ export type BadgeProps = {
 const BadgeStyles = (props) => ({
     light: {
         borderStyle: 'solid',
-        borderColor: '#333',
+        borderColor: 'var(--epods--color-corporate-cool-grey-15)',
         borderWidth: props.outline ? '1px' : '0px',
-        backgroundColor:'#DFE5E9',
-        textColor: '#333',
+		borderRadius: 'pill',
+        backgroundColor:'var(--epods--color-corporate-cool-grey-87)',
+        textColor: 'var(--epods--color-corporate-cool-grey-15)',
         fontSize: 'default',
         fontWeight: 'regular',
     },
     dark: {        
         borderStyle: 'solid',
-        borderColor: '#FFF',
+        borderColor: 'var(--epods--color-corporate-neutral-white)',
         borderWidth: props.outline ? '1px' : '0px',
-        backgroundColor:'#738296',
-        textColor: '#FFF',
+		borderRadius: 'pill',
+        backgroundColor:'var(--epods--color-corporate-cool-grey-29)',
+        textColor: 'var(--epods--color-corporate-neutral-white)',
         fontSize: 'default',
         fontWeight: 'regular',
     }
@@ -33,11 +35,9 @@ const BadgeStyles = (props) => ({
 
 export const Badge = React.forwardRef((props: BadgeProps, ref) => {
     const { children, theme= "light", className, ...rest } = props
-	const [css] = useStyletron();
-
     const _badgeStyles = BadgeStyles(props)
 
-    return (<BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${css({borderRadius: '20px'})} ${className || ''}`} >
+    return (<BaseBadge {...rest} {..._badgeStyles[theme]} ref={ref} className={`${className || ''}`} >
         {children}
     </BaseBadge>)
 })

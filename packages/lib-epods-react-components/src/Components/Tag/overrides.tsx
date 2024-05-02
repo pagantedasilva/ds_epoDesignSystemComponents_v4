@@ -80,7 +80,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 									? getDisabledTextColor(props.theme)
 									: props.actionIconColor || getTextColor(props.theme),
 							}}
-							size="var(--epods--icon-small)"
+							size="var(--epods--tag-close-icon-size)"
 						// }
 						/>
 					</Button>

@@ -14,16 +14,16 @@ export const Tag = React.forwardRef((props: TagProps, ref) => {
 
 	const _theme = {
 		light: {
-			customColor: '#DFE5E9',
-			hoverColor: '#DFE5E9',
-			activeColor: '#DFE5E9',
-			textColor: '#333',
+			customColor: 'var(--epods--color-corporate-cool-grey-87)',
+			hoverColor: 'var(--epods--color-corporate-cool-grey-87)',
+			activeColor: 'var(--epods--color-corporate-cool-grey-87)',
+			textColor: 'var(--epods--color-corporate-cool-grey-15)',
 		},
 		dark: {
-			customColor: '#738296',
-			hoverColor: '#738296',
-			activeColor: '#738296',
-			textColor: '#FFF',
+			customColor: 'var(--epods--color-corporate-cool-grey-29)',
+			hoverColor: 'var(--epods--color-corporate-cool-grey-29)',
+			activeColor: 'var(--epods--color-corporate-cool-grey-29)',
+			textColor: 'var(--epods--color-corporate-neutral-white)',
 		}
 	}
 

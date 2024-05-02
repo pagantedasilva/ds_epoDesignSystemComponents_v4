@@ -2,6 +2,14 @@
 
 @import '../../../../abstracts/breakpoints', '../../../../abstracts/mixins';
 
+.aspect-ratio-16-9 {
+	aspect-ratio: 16 / 9;
+}
+
+.aspect-ratio-4-3 {
+	aspect-ratio: 4 / 3;
+}
+
 .w-1-24 {
 	width: calc((100% / 24) * 1) !important;
 }
