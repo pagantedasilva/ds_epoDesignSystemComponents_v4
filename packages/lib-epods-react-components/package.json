@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components",
+	"name": "@epo/epods-react-components-neutral",
 	"version": "3.1.63",
 	"private": false,
 	"main": "lib/index.js",
