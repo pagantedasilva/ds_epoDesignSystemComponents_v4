@@ -16,6 +16,11 @@ on:
         default: "false"
         type: boolean
         description: "Publish components in Nexus repository"
+      publish_corporate:
+        required: true
+        default: "false"
+        type: boolean
+        description: "Publish Corporate components in Nexus repository"
       publish_editor:
         required: true
         default: "false"
@@ -72,7 +77,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod"
+            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod
           build-tool: ${{env.buildTool}}
 
       - name: Bump up DS version
@@ -82,6 +87,15 @@ jobs:
           build-config: |
             dir: "."
             buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+          build-tool: ${{env.buildTool}}
+
+      - name: Bump up Corporate version
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_corporate }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version patch && git add . && git commit -m 'Bump Corporate react components version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up Editor version
@@ -99,7 +113,16 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lerna-publish"
+            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lerna-publish
+          build-tool: ${{env.buildTool}}
+
+      - name: Build, Test and Publish Corporate Components
+        uses: ./.github/epo/composite/build
+        if: ${{ inputs.publish_corporate }}
+        with:
+          build-config: |
+            dir: "."
+            buildCmds: npm i npx && git stash && NODE_OPTIONS="--max-old-space-size=6144" npm run bootstrap && npm run lib-react-ui-corporate:build-prod && npm run lerna-publish
           build-tool: ${{env.buildTool}}
 
       - name: Static Analysis
