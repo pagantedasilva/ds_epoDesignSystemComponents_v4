@@ -95,7 +95,7 @@ jobs:
         with:
           build-config: |
             dir: "."
-            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+            buildCmds: "cd packages/lib-epods-react-components-corporate && npm version patch && git add . && git commit -m 'Bump Corporate react components version' && git push origin ${{ github.ref_name }}"
           build-tool: ${{env.buildTool}}
 
       - name: Bump up Editor version
