@@ -118,7 +118,7 @@ jobs:
 
       - name: Build, Test and Publish Corporate Components
         uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components || inputs.publish_editor }}
+        if: ${{ inputs.publish_corporate }}
         with:
           build-config: |
             dir: "."
