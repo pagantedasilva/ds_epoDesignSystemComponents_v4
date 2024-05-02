@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button as BaseButton } from '@epo/epods-react-components/src/Components/Button';
+import { Button as BaseButton } from '@epo/epods-react-components-neutral/lib/Components/Button';
 import { buttonStyles } from './styles';
 import { ButtonProps } from './types';
 

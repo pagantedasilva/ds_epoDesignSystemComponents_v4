@@ -1,6 +1,6 @@
 
 
-import { ButtonProps as BaseButtonProps } from '@epo/epods-react-components/src/Components/Button';
+import { ButtonProps as BaseButtonProps } from '@epo/epods-react-components-neutral/lib/Components/Button';
 
 export type ButtonProps =
     Omit<Omit<Omit<BaseButtonProps, 'text'>, 'startEnhancer'>, 'endEnhancer'>
