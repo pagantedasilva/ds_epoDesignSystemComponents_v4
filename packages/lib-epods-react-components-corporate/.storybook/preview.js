@@ -22,10 +22,10 @@ import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 
 //import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 //import '../../lib-epods-react-components/src/Themes/CssFramework/theme-light/sass/main.scss'; // base
-import '@epo/epods-react-components/lib/CSS/theme-light.min.css'
+import '@epo/epods-react-components-neutral/lib/CSS/theme-light.min.css'
 import '../src/Themes/CssFramework/theme-corporate/sass/main.scss'; // base
-import '@epo/epods-react-components/lib/CSS/components-baseui.min.css';
-import '@epo/epods-react-components/lib/CSS/components-primereact.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/components-baseui.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/components-primereact.min.css';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 //import '../../lib-epods-react-components-itc/lib/CSS/theme-light.min.css'
