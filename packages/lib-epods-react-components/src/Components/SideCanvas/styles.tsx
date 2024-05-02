@@ -46,7 +46,7 @@ export const useSideCanvasStyles = ({
     bottom: 0,
     opacity: 0.5,
     background: 'var(--epods--color-bg-backdrop)',
-    zIndex: 1, // 'var(--epods--zindex-modal-backdrop)',
+    zIndex: 'var(--epods--zindex-modal-backdrop)',
     display: backdrop && isOpen ? 'block' : 'none',
   });
 

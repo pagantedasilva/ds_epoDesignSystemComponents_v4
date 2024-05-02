@@ -58,7 +58,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 	];
 
 	const leftLayout = <>
-		<HeaderDivider />
 		<ApplicationNumber 
 			number="EP20177698" 
 			procedureType="EP" 

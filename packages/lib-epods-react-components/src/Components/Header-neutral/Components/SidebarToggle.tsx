@@ -12,7 +12,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
     const classname = " d-flex align-items-center justify-content-center" + (sidebarToggleClassName.length > 0 ? " " + sidebarToggleClassName : "");
 
     return <Button className={css({
-        ...iconWrapperStyle(size)
+        ...iconWrapperStyle(size),
     }) + classname}
         onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
         tabIndex={0}
@@ -20,7 +20,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
         arial-label=""
         endEnhancer={() => <MIcon
             icon="menu"
-            size="var(--epods--icon-size-small)"
+            size="var(--epods--icon-medium)"
             color="var(--epods--color-text-primary)"
             title="menu icon"
             className={classname}

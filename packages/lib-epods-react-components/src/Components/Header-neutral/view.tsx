@@ -1,35 +1,19 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useState } from 'react';
 
 
 import { useStyletron } from '../../Themes';
-import { Button } from '../Button';
-import { Tooltip } from '../Tooltip';
-import { FormControl } from '../Form-control';
-import { Input } from '../Input';
-
-import { ArrowForward } from '../../Icons/ArrowForward';
-
 import { ActiveSideCanvas, IDummyProps } from './types';
 
-import { focusRingOutline } from '../../Themes/base/focusRing';
-import { borderRadius } from '../../Utilities/utils/Theming';
-// import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
-
-///---- 
-
-import { Container } from '../../Lib/Container';
 import HeaderContainer from './Components/HeaderContainer';
 import { headerRootStyles } from './styles';
 import ProductLogo from './Components/ProductLogo';
 import SidebarToggle from './Components/SidebarToggle';
-import { ButtonGroup } from '../Button-group';
 import Utilities from './Components/Utilities';
 import { SideCanvas } from '../SideCanvas';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import { sizes } from '../Icon/styles';
-import LeftContainer from '../Header-next/components/LeftContainer';
+import HeaderDivider from './Components/HeaderDivider';
 
 /** TB updated
  * Behaviour: 
@@ -121,25 +105,24 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
 
-	const handleShortcutsClick = () => {
-		setIsHeaderSideCanvasOpen(false);
-		setActiveSideCanvas(ActiveSideCanvas.KS);
-	};
-
 	return <>
 		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
 				{productLogo && <ProductLogo size={size} productLogoClassname={productLogoClassname} productLogoSource={productLogoSource} productLogoAsSVG={productLogoAsSVG} />}
-				{productName && <div className={css({ display: 'var(--epods--header-product-name-display)' })}>{productName}</div>}
+				{productName && <div className={css({ 
+					display: 'var(--epods--header-product-name-display)', 
+					paddingRight: 'var(--epods--space-inset-s2)',
+				})}>{productName}</div>}
+				<HeaderDivider hasLeftSpacing={false} />
 			</div>
 			<div className='d-flex flex-grow-1 justify-content-between'>
-			<div>
-				{leftLayout}
-			</div>
-			<div>
-				{rightLayout}
-			</div>
+				<div>
+					{leftLayout}
+				</div>
+				<div>
+					{rightLayout}
+				</div>
 			</div>
 			<div data-header="utility-area" className='d-flex'>
 				<Utilities
@@ -164,17 +147,6 @@ export const View = (props: IDummyProps) => {
 					onClickEnable2ndWindow={onClickEnable2ndWindow}
 					activeSideCanvas={activeSideCanvas}
 				/>
-				{/* <ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel className="ml-auto" columnGap="10px">
-				<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start'>
-					Edit
-				</Button>
-				<Button iconBefore='search' aria-label='icon button' className='ml-s justify-content-start'>
-					Search
-				</Button>
-				<Button iconBefore='chat' aria-label='icon button' className='justify-content-start'>
-					Open chat window
-				</Button>
-			</ButtonGroup> */}
 			</div>
 		</HeaderContainer>
 		<SideCanvas

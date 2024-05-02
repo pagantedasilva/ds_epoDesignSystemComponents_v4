@@ -18,14 +18,16 @@
 	--epods--header-menu-margin-right: var(--epods--space-inset-s);
 	--epods--header-menu-color: var(--epods--color-text-ds-blue);
 
-	--epods--header-product-name-display: none;
-	--epods--header-utility-dropdown-button-display: inline-flex;
-	--epods--header-utility-container-buttons-display: none;
-
-	@media only screen and (min-width: 1024px) {
-		--epods--header-product-name-display: block;
-		--epods--header-utility-dropdown-button-display: none;
-		--epods--header-utility-dropdown-button-display: none;
-		--epods--header-utility-container-buttons-display: flex;
+	@media only screen and (max-width: 959px) {
+		--epods--header-utility-dropdown-button-display: inline-flex;
+		--epods--header-utility-container-buttons-display: none;
 	}
+
+	@media only screen and (max-width:  $epo-laptop-small-xl) {
+		--epods--header-product-name-display: none;
+	}
+
+	--epods--header-product-name-display: block;
+	--epods--header-utility-dropdown-button-display: none;
+	--epods--header-utility-container-buttons-display: flex;
 }

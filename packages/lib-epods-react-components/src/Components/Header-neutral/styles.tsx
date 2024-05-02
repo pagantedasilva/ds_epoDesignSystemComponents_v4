@@ -31,9 +31,13 @@ export const iconWrapperStyle = size => {
 	};
 }
 
-export const dividerStyle = ({
-	borderLeft: '1px solid var(--epods--color-bluegrey-100)',
-	height: '24px',
-	marginLeft: 'var(--epods--space-inset-s2)',
-	marginRight: 'var(--epods--space-inset-s2)',
-})
+export const dividerStyle = ({ hasLeftSpacing = true, hasRightSpacing = true }) => {
+	console.log(hasLeftSpacing, hasRightSpacing)
+
+	return {
+		borderLeft: '1px solid var(--epods--color-bluegrey-100)',
+		height: '24px',
+		marginLeft: hasLeftSpacing ? 'var(--epods--space-inset-s2)' : '0px',
+		marginRight: hasRightSpacing ? 'var(--epods--space-inset-s2)' : '0px',
+	}
+}

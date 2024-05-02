@@ -58,6 +58,17 @@ export interface IActiveCanvas {
 	activeSideCanvas: ActiveSideCanvas
 }
 
+export interface IDividerHeader {
+	/**
+	 * By defult is true. Set false to remove it.
+	 */
+	hasLeftSpacing?: boolean;
+	/**
+	 * By defult is true. Set false to remove it.
+	 */
+	hasRightSpacing?: boolean;
+}
+
 export interface IProductLogo {
 	size?: "compact" | "default";
 	/**

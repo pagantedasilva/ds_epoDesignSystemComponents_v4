@@ -25,7 +25,9 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
     activeSideCanvas,
 }) => {
     const [css]: any = useStyletron();
-    const classname = " d-flex align-items-center " + (utilitiesContainerClassName.length > 0 ? " " + utilitiesContainerClassName : "");
+    const classname = css({
+        display: 'var(--epods--header-utility-container-buttons-display)'
+    }) + " align-items-center " + (utilitiesContainerClassName.length > 0 ? " " + utilitiesContainerClassName : "");
     const iconContainerClassname = " d-flex align-items-center justify-content-center " + css({
         ':hover': {
             cursor: 'pointer'
@@ -76,35 +78,6 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         }
     };
 
-    // return <PriorityContainer
-    //     containerClassName="flex-grow-1"    
-    //     minWidth="0"
-    //     dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} size="default" />}
-    // >
-    //     {/* <ButtonGroup mode="radio" theme="tertiary" className={classname}> */}
-    //     {/* <div className={classname}> */}
-    //         {utilitiesButtons.map(({ type, icon, onClickCallback, isActive }) => {
-    //             return <Button className={iconContainerClassname}
-    //                 isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
-    //                 onClick={(event) => {
-    //                     onClickCallback && onClickCallback(event);
-    //                 }}
-    //                 theme="tertiary-phantom"
-    //                 endEnhancer={() => <MIcon
-    //                     icon={icon}
-    //                     size="var(--epods--icon-size-small)"
-    //                     color="var(--epods--color-text-primary)"
-    //                     title="menu icon"
-    //                     className={classname}
-    //                 />}
-    //             />
-    //         })}
-    //     {/* </div> */}
-    //     {/* </ButtonGroup> */}
-    // </PriorityContainer>
-
-     // className={css({ display: 'none' })}
-
     return <>
         <DropdownButton
             className={css({ display: 'var(--epods--header-utility-dropdown-button-display) !important' })}
@@ -135,13 +108,12 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
-                    // tabIndex={utilitiesButtons.length - index - 1}
                     tabIndex={0}
                     theme="tertiary-phantom"
                     arial-label={`${icon} label`}
                     endEnhancer={() => <MIcon
                         icon={icon}
-                        size="var(--epods--icon-size-small)"
+                        size="var(--epods--icon-medium)"
                         color="var(--epods--color-text-primary)"
                         title="menu icon"
                         className={classname}
