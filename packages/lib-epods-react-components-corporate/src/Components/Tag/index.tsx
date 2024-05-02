@@ -1,7 +1,7 @@
 import React from 'react';
 import { TagPropsBase } from './types';
 //*/ Develop
-import { Tag as BaseTag } from '../../../../lib-epods-react-components/src/Components/Tag';
+import { Tag as BaseTag } from '@epo/epods-react-components/src/Components/Tag';
 /*/
 //Build
 import { Tag as BaseTag } from '@epo/ epods-react-components/lib/Components/Tag';

@@ -18,9 +18,9 @@ const BadgeStyles = (props) => ({
 		borderRadius: 'pill',
         backgroundColor:'var(--epods--color-corporate-cool-grey-87)',
         textColor: 'var(--epods--color-corporate-cool-grey-15)',
-        fontSize: 'default',
+        fontSize: 'regular',
         fontWeight: 'regular',
-    },
+    } as any,
     dark: {        
         borderStyle: 'solid',
         borderColor: 'var(--epods--color-corporate-neutral-white)',
@@ -28,9 +28,9 @@ const BadgeStyles = (props) => ({
 		borderRadius: 'pill',
         backgroundColor:'var(--epods--color-corporate-cool-grey-29)',
         textColor: 'var(--epods--color-corporate-neutral-white)',
-        fontSize: 'default',
+        fontSize: 'regular',
         fontWeight: 'regular',
-    }
+    } as any
 })
 
 export const Badge = React.forwardRef((props: BadgeProps, ref) => {
