@@ -1,5 +1,15 @@
+import peerDepsExternal from 'rollup-plugin-peer-deps-external';
+import commonjs from '@rollup/plugin-commonjs';
 import postcss from 'rollup-plugin-postcss';
+import typescript from 'rollup-plugin-typescript2';
+import sass from 'rollup-plugin-sass';
+import del from 'rollup-plugin-delete';
+import { barrel } from './rollup.barrel.ts';
+import json from '@rollup/plugin-json';
 import pkg from '../package.json';
+import image from '@rollup/plugin-image';
+
+var external = require('@yelo/rollup-node-external');
 
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
@@ -35,6 +45,71 @@ function createCSS(path, item, cls = false) {
 }
 
 export default [
+	//*
+	{
+		input: [
+			// comented for UMD
+			...barrel.input,
+		],
+		//input: 'src/index.tsx', // un-comented for UMD
+		output: [
+			// {
+			// 	file: 'dist/bundle.js',
+			// 	format: 'umd',
+			// 	name: 'MyModuleName',
+			// 	inlineDynamicImports: true
+
+			// },
+			{
+				dir: distFolder,
+				format: 'cjs',
+				name: 'Example',
+				sourcemap: true,
+			},
+			// {
+			// 	dir: distFolder,
+			// 	format: 'es',
+			// 	name: 'Example',
+			// 	sourcemap: true,
+			// },
+		],
+		external: external(), // comented for UMD
+		preserveModules: true, // Important if we want to code split  // comented for UMD
+		plugins: [
+			peerDepsExternal(),
+			postcss({
+				extract: false,
+				modules: true,
+				use: ['sass'],
+			}),
+			image(),
+			commonjs(),
+			typescript({
+				clean: true,
+				useTsconfigDeclarationDir: true,
+			}),
+			sass({
+				insert: true,
+			}),
+			del({
+				targets: '../node_modules',
+				hook: 'buildEnd',
+			}),
+			clear({
+				targets: [distFolder], // required, point out which directories should be cleared.
+				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+			}),
+			json(),
+			// copy({
+			// 	targets: [
+			// 		{
+			// 			src: 'css-releases/',
+			// 			dest: distFolder,
+			// 		},
+			// 	],
+			// }),
+		],
+	},
 	{ ...createCSS('reset/index.js', 'reset', true) },
 	{ ...createCSS('reboot/index.js', 'reboot') },
 	{ ...createCSS('typography/index.js', 'typography') },
