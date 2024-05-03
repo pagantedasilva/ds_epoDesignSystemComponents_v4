@@ -255,7 +255,7 @@ export const overrides = (
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $theme, $disabled, ...rest }: any) => {
+			style: ({ $selected, $isHighlighted, $theme, $disabled }: any) => {
 				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any), cursor: $disabled ? 'default' : 'pointer' };
 			},
 			props: {

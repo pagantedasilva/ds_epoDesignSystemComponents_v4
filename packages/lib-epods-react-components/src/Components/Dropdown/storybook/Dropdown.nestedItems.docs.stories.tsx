@@ -54,7 +54,6 @@ export const NestedItems = (args: any) => {
 	const [isFlagOpen, setFlagOpen] = useState<boolean>(false);
 
 	const selectHandler = (params) => {
-		console.log(params, params.value)
 
 		if (params.value[0].id == '1') {
 			setItems(FIRST_CHILD)
