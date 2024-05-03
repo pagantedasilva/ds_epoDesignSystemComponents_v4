@@ -9,7 +9,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: "prod"
 	},
@@ -33,7 +33,7 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
 		{ id: 'dfr', label: 'DFR', iconAfter: 'launch', href: '//www.example.com/dfr', onItemSelect: () => console.log('DFR selected'), closeOnSelect: true },
 	];
 
-	return <div className="p-m">
+	return <div className="p-m " style={{ height: '400px', zIndex: 2 }}>
 		<FileNumberInput {...args} 
 			dossiers={['EP15168899', 'EP06804383','EP20177698','133166451','EP16188638','15168899']}
 			enableContextMenu

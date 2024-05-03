@@ -9,7 +9,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig'
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: "prod"
 	},
@@ -28,7 +28,7 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 	async function fetchDossiers() {
 		try {
 			await new Promise((resolve, reject) => {
-				setTimeout(() => reject('Doosier number failed loading'), 1000);
+				setTimeout(() => reject('Promise - Dossier number failed loading'), 1000);
 			})
 		}
 		catch (error) {
@@ -37,11 +37,21 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 		}
 	}
 
-	return <div className="p-m d-flex justify-content-center flex-column">
+	return <div className="p-m d-flex justify-content-center flex-column" style={{ height: '400px', zIndex: 2 }}>
 		<p><strong>Use case:</strong> user selects a value from the list and then there is an error message coming back from the server</p>
 		<p><strong>Expected:</strong> Error message is diplayed after the value is selected</p>
 		<FileNumberInput {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
+			onInputSelect={async (item) => {
+				console.log('item selected', item);
+
+				await fetchDossiers();
+			}}
+			onButtonClick={async (item) => {
+				console.log('item selected', item);
+
+				await fetchDossiers();
+			}}
 			onItemSelect={async (item) => {
 				console.log('item selected', item);
 
