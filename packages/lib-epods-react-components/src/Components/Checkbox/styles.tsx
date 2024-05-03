@@ -48,7 +48,7 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<any, 'div', any>(
 	'div',
-	({ $disabled, $theme, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
+	({ $disabled, labelplacement, size, checkboxSize, textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelplacement === 'left';
 
@@ -75,7 +75,7 @@ interface ICheckboxIcon {
 	className: string;
 }
 
-export const CheckboxIcon = (theme: any) => {
+export const CheckboxIcon = () => {
 	return {
 		fill: 'var(--epods--color-text-inverted)',
 		color: 'var(--epods--color-text-inverted)',

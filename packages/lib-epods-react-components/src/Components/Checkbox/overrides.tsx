@@ -51,8 +51,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
 						return (
-							//TODO: find a way of using:
-							// - theme.checkbox.tickIconFont
 							<CheckboxCustomIcon
 								isfocused={$isFocused.toString()}
 								disabled={$disabled}
@@ -84,7 +82,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
 						color="var(--epods--color-text-inverted)"
 						size="small"
-						style={CheckboxIcon(theme)}
+						style={CheckboxIcon()}
 					/>
 				),
 			},
