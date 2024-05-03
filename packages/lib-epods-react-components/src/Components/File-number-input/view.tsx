@@ -219,6 +219,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	const onInputEnterKeyDownEvent = () => {
+		setPreviousErrorMessage('');
 		if (inputValue && onInputSelect) {
 			onInputSelect(inputValue);
 			inputRef.current?.blur();
@@ -592,6 +593,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							onClick={() => {
 								if (inputValue && onButtonClick) {
 									onButtonClick(inputValue);
+									setPreviousErrorMessage('');
 									setIsListOpen(false);
 									setInputFocused(false);
 									inputRef.current?.blur();
