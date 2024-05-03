@@ -1,5 +1,5 @@
 import React from "react"
-import { Feedback as BaseFeedback, FeedbackProps as BaseFeedbackProps } from "@epo/epods-react-components-neutral/lib/Components/Feedback"
+import { Feedback as BaseFeedback, FeedbackProps as BaseFeedbackProps } from "@epo/epods-react-components-neutral/src/Components/Feedback"
 
 export type FeedbackProps = BaseFeedbackProps
 

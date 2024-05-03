@@ -1,7 +1,7 @@
 
     /* Invert all elements on the body while attempting to not alter the hue substantially. */
     body.dark {
-      filter: invert(90%) hue-rotate(180deg);
+      filter: invert(95%) hue-rotate(180deg);
     }
   
     /* Workarounds and optical adjustments. */
@@ -17,7 +17,7 @@
   
     /* Do not invert media (revert the invert). */
     body.dark img, body.dark video, body.dark iframe  {
-      filter: invert(90%) hue-rotate(180deg);
+      filter: invert(95%) hue-rotate(180deg);
     }
   
     /*
