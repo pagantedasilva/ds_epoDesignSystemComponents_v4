@@ -1,12 +1,3 @@
-/**:root,
-[epo-theme='light'],
-.light {**/
-
-/**
-[epo-theme='corporate-dark'],
-.corporate-dark { 
-*/
-
 [epo-theme='corporate'],
 .corporate { 
 	/***/
@@ -23,9 +14,9 @@
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 
-	--epods--font-base: var(--epods--font-secondary);
-	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
-	--epods--font-base-bold: var(--epods--font-secondary-bold);
+	--epods--font-base: var(--epods--font-primary);
+	--epods--font-base-semibold: var(--epods--font-primary-semibold);
+	--epods--font-base-bold: var(--epods--font-primary-bold);
 	
 	/***/
 	/* Font Family Droid_Sans_Mono */
@@ -46,25 +37,25 @@
 	--epods--color-text-ds-dark: var(--epods--color-bluegrey-800);
 
 	/* Borders */
-	--epods--color-border: var(--epods--color-bluegrey-500);
-	--epods--color-border-light: var(--epods--color-bluegrey-100); /* CUSTOM */
+	--epods--color-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-border-light: var(--epods--color-corporate-cool-grey-87); /* CUSTOM */
 	--epods--color-border-active: var(--epods--color-grey-950);
 	--epods--color-border-bg: var(--epods--color-grey-0);
-	--epods--color-border-focus: var(--epods--color-bg-primary);
+	--epods--color-border-focus: var(--epods--color-cyan-a-400);
 
 	/* Backgrounds */
 	--epods--color-bg-canvas: var(--epods--color-grey-100);
 	--epods--color-bg: var(--epods--color-grey-0);
-	--epods--color-bg-light: var(--epods--color-grey-50); //NEW TABLE STRIPPED
+	--epods--color-bg-light: var(--epods--color-corporate-cool-grey-97); //NEW TABLE STRIPPED
 	--epods--color-bg-transparent: transparent;
 	--epods--color-bg-first-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-second-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-third-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-forth-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-fifth-elevation: var(--epods--color-grey-0);
-	--epods--color-bg-primary: var(--epods--color-blue-a-700);
-	--epods--color-bg-secondary: var(--epods--color-bluegrey-50);
-	--epods--color-bg-tertiary: var(--epods--color-grey-0);
+	--epods--color-bg-primary: var(--epods--color-corporate-blue-400);
+	--epods--color-bg-secondary: var(--epods--color-corporate-grey-500);
+	--epods--color-bg-tertiary: var(--epods--color-corporate-cool-grey-87);
 	--epods--color-bg-toggle: var(--epods--color-grey-0);
 	--epods--color-bg-heading: var(--epods--color-grey-100);
 	--epods--color-bg-inactive: var(--epods--color-bluegrey-100);
@@ -80,68 +71,66 @@
 
 	/* Hover */
 	--epods--color-bg-hover: var(--epods--color-bluegrey-50);
-	--epods--color-bg-primary-hover: var(--epods--color-blue-700);
-	--epods--color-bg-secondary-hover: var(--epods--color-bluegrey-100);
-	--epods--color-bg-tertiary-hover: var(--epods--color-bluegrey-50);
+	--epods--color-bg-primary-hover: var(--epods--color-corporate-primary-blue-58);
+	--epods--color-bg-secondary-hover: var(--epods--color-corporate-cool-grey-35);
+	--epods--color-bg-tertiary-hover: var(--epods--color-corporate-cool-grey-94);
 	--epods--color-bg-toggle-hover: var(--epods--color-bluegrey-100);
 	--epods--color-bg-heading-hover: var(--epods--color-bluegrey-50);
 	--epods--color-bg-inactive-boxes-hover: var(--epods--color-bluegrey-100);
 
 	/* Active */
 	--epods--color-bg-active: var(--epods--color-blue-50);
-	--epods--color-bg-primary-active: var(--epods--color-blue-900);
-	--epods--color-bg-secondary-active: var(--epods--color-bluegrey-200);
-	--epods--color-bg-tertiary-active: var(--epods--color-bluegrey-100);
+	--epods--color-bg-primary-active: var(--epods--color-corporate-primary-blue-36);
+	--epods--color-bg-secondary-active: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-bg-tertiary-active: var(--epods--color-corporate-cool-grey-78);
 	--epods--color-bg-toggle-active: var(--epods--color-blue-50);
 	--epods--color-bg-highlight-active: var(--epods--color-blue-a-100);
 
 	/* Disabled */
-	--epods--color-bg-primary-disabled: var(--epods--color-blue-100);
-	--epods--color-bg-secondary-disabled: var(--epods--color-grey-0);
-	--epods--color-bg-tertiary-disabled: var(--epods--color-grey-0);
+	--epods--color-bg-primary-disabled: var(--epods--color-corporate-primary-blue-88);
+	--epods--color-bg-secondary-disabled: var(--epods--color-corporate-cool-grey-87);
+	--epods--color-bg-tertiary-disabled: var(--epods--color-corporate-cool-grey-97);
 	--epods--color-bg-toggle-disabled: var(--epods--color-grey-0);
 	--epods--color-bg-inactive-boxes-disabled: var(--epods--color-bluegrey-50);
 
 	/* Signals success */
-	--epods--color-signal-success-bg: var(--epods--color-lightgreen-50);
-	--epods--color-signal-success-border: var(--epods--color-lightgreen-800);
-	--epods--color-signal-success-text: var(--epods--color-lightgreen-900);
-	--epods--color-signal-success-icon: var(--epods--color-lightgreen-900);
+	--epods--color-signal-success-bg: var(--epods--color-corporate-success-bg);
+	--epods--color-signal-success-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-success-text: var(--epods--color-corporate-success-text);
+	--epods--color-signal-success-icon: var(--epods--color-corporate-success-text);
 
 	/* Signals warning */
-	--epods--color-signal-warning-bg: var(--epods--color-orange-50);
-	--epods--color-signal-warning-border: var(--epods--color-orange-800);
-	--epods--color-signal-warning-text: var(--epods--color-orange-900);
-	--epods--color-signal-warning-icon: var(--epods--color-orange-900);
+	--epods--color-signal-warning-bg: var(--epods--color-corporate-warning-bg);
+	--epods--color-signal-warning-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-warning-text: var(--epods--color-corporate-warning-text);
+	--epods--color-signal-warning-icon: var(--epods--color-corporate-warning-text);
 
 	/* Signals error */
-	--epods--color-signal-error-bg: var(--epods--color-deeporange-50);
-	--epods--color-signal-error-border: var(--epods--color-deeporange-800);
-	--epods--color-signal-error-text: var(--epods--color-deeporange-900);
-	--epods--color-signal-error-icon: var(--epods--color-deeporange-900);
+	--epods--color-signal-error-bg: var(--epods--color-corporate-error-bg);
+	--epods--color-signal-error-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-error-text: var(--epods--color-corporate-error-text);
+	--epods--color-signal-error-icon: var(--epods--color-corporate-error-text);
 
 	/* Signals info */
-	--epods--color-signal-info-bg: var(--epods--color-blue-50);
-	--epods--color-signal-info-border: var(--epods--color-blue-800);
-	--epods--color-signal-info-text: var(--epods--color-blue-900);
-	--epods--color-signal-info-icon: var(--epods--color-blue-900);
+	--epods--color-signal-info-bg: var(--epods--color-corporate-info-bg);
+	--epods--color-signal-info-border: var(--epods--color-corporate-cool-grey-78);
+	--epods--color-signal-info-text: var(--epods--color-corporate-info-text);
+	--epods--color-signal-info-icon: var(--epods--color-corporate-info-text);
 
-	--epods--color-signal-neutral-border: var(
-		--epods--color-border
-	); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
+	--epods--color-signal-neutral-border: var(--epods--color-border); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
 
 	/* Button text */
-	--epods--color-text-button: var(--epods--color-grey-0);
-	--epods--color-text-button-secondary: var(--epods--color-bluegrey-600);
-	--epods--color-text-button-secondary-hover: var(--epods--color-bluegrey-700); // NEW
-	--epods--color-text-button-secondary-active: var(--epods--color-bluegrey-800);
-	--epods--color-text-button-secondary-disabled: var(--epods--color-bluegrey-200);
-	--epods--color-text-button-tertiary: var(--epods--color-bluegrey-700);
-	--epods--color-text-button-tertiary-hover: var(--epods--color-bluegrey-700);
-	--epods--color-text-button-tertiary-active: var(--epods--color-bluegrey-800);
+	--epods--color-text-button: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-secondary: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-secondary-hover: var(--epods--color-corporate-neutral-white); // NEW
+	--epods--color-text-button-secondary-active: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-secondary-disabled: var(--epods--color-corporate-neutral-white);
+	--epods--color-text-button-tertiary: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-tertiary-hover: var(--epods--color-corporate-cool-grey-15);
+	--epods--color-text-button-tertiary-active: var(--epods--color-corporate-cool-grey-15);
 	--epods--color-text-button-toggle-hover: var(--epods--color-bluegrey-800);
 	--epods--color-text-button-toggle-active: var(--epods--color-blue-900);
-	--epods--color-text-button-tertiary-disabled: var(--epods--color-bluegrey-200); // also for toggle
+	--epods--color-text-button-tertiary-disabled: var(--epods--color-corporate-cool-grey-73); // also for toggle
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
@@ -213,11 +202,9 @@
 	/* Skeleton colors
 	bad name conventions 
 	 */
-	--epods--skeleton-background: linear-gradient(
-		99deg,
-		var(--epods--color-grey-100) 0%,
-		var(--epods--color-grey-200) 100%
-	);
+	 --epods--skeleton-background: linear-gradient(99deg,
+	 var(--epods--color-grey-100) 0%,
+	 var(--epods--color-grey-200) 100%);
 
 	/*
 	OLD VARIABLES
@@ -344,7 +331,7 @@
 	--epods--color-draggable-overlay: var(--epods--color-bluegrey-100);
 	--epods--color-draggable-hover-background: var(--epods--color-bluegrey-50);
 	--epods--color-draggable-active-border: var(--epods--color-grey-950);
-	--epods--color-draggable-border-radius: 4px;
+	--epods--color-draggable-border-radius:  var(--epods--border-radius);
 
 	/**
 	Text Editor // CKEditor
@@ -358,4 +345,9 @@
 	--epods--list-item-hover-border: 1px solid var(--epods--color-border-active);
 	--epods--list-item-transparent-border: 1px solid transparent;
 	--epods--list-item-border-radius: var(--epods--border-radius);
+
+	/**
+	Close Button
+	*/
+	--epods--closebutton-size: 18px;
 }
