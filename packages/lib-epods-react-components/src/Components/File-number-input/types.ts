@@ -3,7 +3,6 @@ import { ReactNode } from 'react';
 import { ButtonProps } from 'baseui/button';
 import { ButtonOverrides } from 'baseui/button';
 import { StyleObject } from '../../Themes';
-import { PopoverOverrides } from 'baseui/popover';
 import { PLACEMENT } from 'baseui/popover';
 
 export const SIZE = {
@@ -19,13 +18,9 @@ export interface ISharedOwnProps {
 	 */
 	dossiers: string[];
 	/**
-	 * String for input placeholder
+	 * String for input placeholder 
 	 */
 	inputPlaceholder?: string;
-	/**
-	 * String for icon action (load dossier)
-	 */
-	actionIcon?: string;
 	/**
 	 * Alternative mount node
 	 */
@@ -47,17 +42,9 @@ export interface ISharedOwnProps {
 	 */
 	buttonOverrides?: ButtonOverrides;
 	/**
-	 * List mount node
-	 */
-	listMountNode?: any;
-	/**
 	 * Button classname
 	 */
 	buttonClassName?: StyleObject;
-	/**
-	 * Popover overrides from baseui
-	 */
-	popoverOverrides?: PopoverOverrides;
 	/**
 	 * Callback called when list is closed
 	 */
@@ -101,7 +88,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Enables the context menu 
 	 */
-	enableContextMenu?: React.ReactNode;
+	enableContextMenu?: boolean;
 	/**
 	 * Menu items type
 	 */

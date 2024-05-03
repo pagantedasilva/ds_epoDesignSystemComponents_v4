@@ -6,15 +6,15 @@ import { Button } from '../../Button';
 import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
 import { SidebarItem } from './SidebarItem';
 
-export const DrupalSideNav = (props: { items: SideNavItem[]; root: string }) => {
+export const DrupalSideNav = (props: { items?: SideNavItem[]; root: string }) => {
 	const [css] = useStyletron();
 	const initialItems = useMemo(() => props.items, [props.items]);
 
-	const [items, setItems] = useState<SideNavItem[]>(initialItems);
+	const [items, setItems] = useState<SideNavItem[] | undefined>(initialItems);
 	const [isNestedItem, setIsNestedItem] = useState<boolean>(false);
 
 	const displayNestedMenu = (index: number) => {
-		setItems(items[index].items!);
+		setItems(items![index].items!);
 		setIsNestedItem(true);
 	};
 
@@ -24,7 +24,7 @@ export const DrupalSideNav = (props: { items: SideNavItem[]; root: string }) => 
 		setIsNestedItem(false);
 	};
 
-	const sidebarItems = items.map((item: SideNavItem, index: number) => {
+	const sidebarItems = items?.map((item: SideNavItem, index: number) => {
 		const displayRoot = isNestedItem && index === 0;
 		return (
 			<li key={item.id} className={css({ padding: 0, margin: 0 })}>
