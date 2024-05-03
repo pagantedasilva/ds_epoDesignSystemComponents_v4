@@ -30,7 +30,7 @@ import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 //import '../../lib-epods-react-components-itc/lib/CSS/theme-light.min.css'
 //import '../../lib-epods-react-components-itc/lib/CSS/components-baseui.min.css'
-import './dark.scss'
+import './dark.css'
 
 
 import '../src/Themes/CssFramework/typography/sass/main.scss';
