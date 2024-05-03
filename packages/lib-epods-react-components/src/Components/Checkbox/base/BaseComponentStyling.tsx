@@ -30,7 +30,7 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 	} = HTMLAttrs.rest;
 	return {
 		Root: {
-			style: ({ $theme, $checked, $isFocused) }: any) => {
+			style: ({ $theme, $checked, $isFocused }: any) => {
 				return CheckboxRoot($theme, props, $checked, $isFocused);
 			},
 			props: {
