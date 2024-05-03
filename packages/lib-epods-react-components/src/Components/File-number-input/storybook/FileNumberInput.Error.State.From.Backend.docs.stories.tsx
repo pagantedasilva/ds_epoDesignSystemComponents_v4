@@ -32,7 +32,7 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 			})
 		}
 		catch (error) {
-			// console.log('Error while fetching', error);
+			console.log('Error while fetching', error);
 			setErrorMessage(error);
 		}
 	}
