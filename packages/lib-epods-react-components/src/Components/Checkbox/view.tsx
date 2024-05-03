@@ -10,7 +10,7 @@ import * as meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, checkmarkType, children, size, ...rest } = props;
+	const { overrides, checkmarkType, children, size = 'default', ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [, theme] = useStyletron();
 
@@ -33,7 +33,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				}
 			/>
 			{
-				props.description && (
+				props.description && !props.isListItem && (
 					<CheckboxDescription
 						data-epo={`epo-checkbox-${meta.version}`}
 						part={`epo-checkbox-${meta.version}`}

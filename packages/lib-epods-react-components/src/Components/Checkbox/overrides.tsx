@@ -31,8 +31,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 	} = HTMLAttrs.rest;
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return CheckboxRoot($theme, props);
+			style: ({ $checked, $isFocused, $theme }: any) => {
+				return CheckboxRoot($theme, props, $checked, $isFocused);
 			},
 			props: {
 				...getBaseCustomProps(props),
