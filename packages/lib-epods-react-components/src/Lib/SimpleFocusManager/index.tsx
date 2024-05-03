@@ -30,6 +30,11 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		return null;
 	};
 
+	const preventAndAct = (e, action) => {
+		e.preventDefault();
+		action();
+	};
+
 	const handleKeyDown = (e: any, dataKey: number = 0, length = 0, optionalInputRef = null) => {
 		const _inputRef: any = optionalInputRef || inputRef.current
 
@@ -48,7 +53,6 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 
 		const ArrowDownPreventDisabled = (dataKey) => {
 			const newPosition = (+dataKey + 1) % length;
-			console.log("ArrowDownPreventDisabled :: ", length, '[' + config.itemFlag + '="' + newPosition + '"]', parent)
 			const focussableElements = '[' + config.itemFlag + '="' + newPosition + '"]';
 			if (parent.querySelector(focussableElements).hasAttribute('disabled')) {
 				ArrowDownPreventDisabled(dataKey + 1)
@@ -79,73 +83,58 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		const END = 35;
 		const ARROW_UP = 38;
 		const ARROW_DOWN = 40;
+		const ARROW_LEFT = 37;
+		const ARROW_RIGHT = 39;
+		const NUMPAD_0 = 96;
+		const NUMPAD_9 = 105;
+		const CHARS_0 = 48;
+		const CHARS_Z = 90;
+		const SYMBOL_0 = 186;
+		const SYMBOL_N = 222;
 
 
 		if (config.nextAndPrevious) {	
-			if (e.keyCode == 37) {
-				e.preventDefault();
-				ArrowUpPreventDisabled(dataKey)
+			if (e.keyCode == ARROW_LEFT) {
+				preventAndAct(e, ArrowUpPreventDisabled(dataKey));
 			}
 	
-			if (e.keyCode == 39) {
-				e.preventDefault();
-				ArrowDownPreventDisabled(dataKey)
+			if (e.keyCode == ARROW_RIGHT) {
+				preventAndAct(e, ArrowDownPreventDisabled(dataKey));
 			}
-
-			/* if (config.nested.index && config.nested.parent) {
-				parent = findParent(e.target, 0, config.nested.parent);
-				if (e.keyCode === ARROW_UP) {
-					console.log("ARROW_UP", e)
-					e.preventDefault();
-					ArrowUpPreventDisabled(config.nested.index)
-				}
-				if (e.keyCode === ARROW_DOWN) {
-					console.log("ARROW_DOWN", e)
-					e.preventDefault();
-					ArrowDownPreventDisabled(config.nested.index)
-				}
-			} */
 		}
 
 		if (config.quickNextAndPrevious) {	
-			if (e.keyCode == 37) {
-				e.preventDefault();
-				focusPrevious();
+			if (e.keyCode == ARROW_LEFT) {
+				preventAndAct(e, focusPrevious());
 			}
 	
-			if (e.keyCode == 39) {
-				e.preventDefault();
-				focusNext();
+			if (e.keyCode == ARROW_RIGHT) {
+				preventAndAct(e, focusNext());
 			}
 		}
 
 		if (config.listManagement) {
 	
 			if (e.keyCode === HOME) {
-				e.preventDefault();
-				HomePreventDisabled(dataKey)
+				preventAndAct(e, HomePreventDisabled(dataKey));
 			}
 			if (e.keyCode === END) {
-				e.preventDefault();
-				EndPreventDisabled(dataKey)
+				preventAndAct(e, EndPreventDisabled(dataKey));
 			}
 			if (e.keyCode === ARROW_UP) {
-				console.log("ARROW_UP", e)
-				e.preventDefault();
-				ArrowUpPreventDisabled(dataKey)
+				preventAndAct(e, ArrowUpPreventDisabled(dataKey));
 			}
 			if (e.keyCode === ARROW_DOWN) {
-				e.preventDefault();
-				ArrowDownPreventDisabled(dataKey)
+				preventAndAct(e, ArrowDownPreventDisabled(dataKey));
 			}
 		}
 
 		if (_inputRef && config.inputControler) {
-			if ((e.keyCode >= 48 && e.keyCode <= 90)       // characters and numbers
-				|| (e.keyCode >= 96 && e.keyCode <= 105)   // numpad
-				|| (e.keyCode >= 186 && e.keyCode <= 222)  // symbols
-				|| config.xaxisarrows && e.keyCode == 37
-				|| config.xaxisarrows && e.keyCode == 39) {   // arrows
+			if ((e.keyCode >= CHARS_0 && e.keyCode <= CHARS_Z)       // characters and numbers
+				|| (e.keyCode >= NUMPAD_0 && e.keyCode <= NUMPAD_9)   // numpad
+				|| (e.keyCode >= SYMBOL_0 && e.keyCode <= SYMBOL_N)  // symbols
+				|| config.xaxisarrows && e.keyCode == ARROW_LEFT
+				|| config.xaxisarrows && e.keyCode == ARROW_RIGHT) {  
 				_inputRef.focus();
 				return;
 			}
