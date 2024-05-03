@@ -35,6 +35,7 @@ export const Node = (props: NodeProps) => {
 		clickAction,
 		state,
 		size,
+		indentation,
 	} = props;
 
 	const handleExpand = (event: any) => {
@@ -147,6 +148,7 @@ export const Node = (props: NodeProps) => {
 				multiSelect,
 			}),
 			size: size,
+			indentation: indentation,
 			disabled: disabledIds.has(element.id),
 			'aria-disabled': disabledIds.has(element.id),
 			...{ 'data-elementid': element.id, 'data-elementname': element.name },
@@ -166,6 +168,7 @@ export const Node = (props: NodeProps) => {
 				multiSelect,
 			}),
 			size: size,
+			indentation: indentation,
 			disabled: disabledIds.has(element.id),
 			'data-disabled': disabledIds.has(element.id),
 			...{ 'data-elementid': element.id, 'data-elementname': element.name },
