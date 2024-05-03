@@ -84,6 +84,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	asOverlay,
 	hasSubitems,
 	className,
+	color,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -91,6 +92,15 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
+
+	const colorScheme = () => {
+		switch (color) {
+			case 'error':
+				return 'var(--epods--color-red-400)';
+			default:
+				return 'inherit';
+		}
+	};
 
 	useEffect(() => {
 		// @ts-ignore
@@ -125,6 +135,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 							'var(--epods--line-height-h5)',
 						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						color: colorScheme(),
 					})}
 				/>
 			) : null}
@@ -138,6 +149,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 							'var(--epods--line-height-h5)',
 						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						color: colorScheme(),
 					})}
 				>
 					{icon}
@@ -149,7 +161,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
 					...STYLES.LABEL,
 					flexGrow: '1',
-					color: 'inherit',
+					color: colorScheme(),
 				})}`}
 			>
 				{children}
@@ -184,7 +196,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
-
 export const SidebarContext = React.createContext({
 	isCollapsed: false,
 });
@@ -209,6 +220,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	hideCollapseButton = false,
 	asOverlay = false,
 	expandAsOverlay = false,
+	onlyExpandOnClick = false,
 	onChange,
 	size = 'default',
 	...rest
@@ -241,7 +253,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			if (expandAsOverlay === false) {
 				setIsContentPushed(!isContentPushed);
 			} else {
-				setIsCollapsed(false);
+				setIsCollapsed(!isCollapsed);
 				setIsHoverActive(true);
 				setIsContentPushedAsOverlay(!isContentPushedAsOverlay);
 			}
@@ -250,7 +262,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	};
 
 	const onMouseEnter = (event: any) => {
-		if (!isContentPushed) {
+		if (!isContentPushed && !onlyExpandOnClick) {
 			setIsCollapsed(false);
 			setIsHoverActive(true);
 			onChange && onChange({ isCollapsed: false, ...event });

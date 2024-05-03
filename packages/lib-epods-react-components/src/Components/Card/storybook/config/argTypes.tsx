@@ -37,6 +37,15 @@ export const argTypes = {
 			category: 'Theme and layout',
 		},
 	},
+	bodyBackgroundColor: {
+		description: 'Body background color',
+		table: {
+			category: 'Theme and layout',
+		},
+		control: {
+			type: 'color',
+		},
+	},
 	expanded: {
 		description: 'Expands the card using all the available height',
 		table: {

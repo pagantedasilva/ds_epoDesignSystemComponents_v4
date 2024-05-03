@@ -15,8 +15,9 @@ module.exports = {
 	// testMatch: ["**/*.steps.js"],
 	moduleNameMapper: {
 		'^.+\\.(css|less|scss)$': 'ts-jest',
-		'\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+		'\\.(jpg|jpeg|png|gif|eot|otf|webp|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__mocks__/fileMock.ts',
+		'^.+\\.svg$': '<rootDir>/svgTransform.js',
 		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
 	setupFilesAfterEnv: ['<rootDir>setupTests.ts'],
@@ -41,6 +42,7 @@ module.exports = {
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/types.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
+		'!src/Components/Examiner/**',
 		'!src/Components/Filter/**',
 		'!src/Components/Patterns/**',
 		'!src/Components/Plugins/**/MockData',
@@ -57,9 +59,13 @@ module.exports = {
 		'!src/Components/Drag-and-drop/**',
 		'!src/Components/Drag-and-drop-v2/**',
 		'!src/Components/Drag-and-drop-v3/**',
+		'!src/Components/DrupalWrapper/**',
 		'!src/Components/Editor/**',
 		'!src/Components/External-panel/**',
 		'!src/Components/Flexlayout/**',
+		'!src/Components/Implode/**',
+		'!src/Components/Item/**',
+		'!src/Components/ItemList/**',
 		'!src/Components/Shell/**',
 		'!src/Components/Toolbar/**',
 		// Legacy components (unmaintained)

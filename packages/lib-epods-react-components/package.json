@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.1.32",
+	"version": "3.1.76",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -27,7 +27,8 @@
 		"primereact": "6.6.0",
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.3",
-		"react-highlight-words": "0.17.0",
+		"react-focus-lock": "^2.2.1",
+		"react-highlight-words": "0.18.0",
 		"react-hotkeys-hook": "3.3.2",
 		"react-resize-detector": "^7.0.0",
 		"react-speech-recognition": "3.8.2",
@@ -47,7 +48,7 @@
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Settings-panel --verbose --env=jsdom --passWithNoTests --updateSnapshot",
+		"test:single": "jest Header-next --verbose --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",

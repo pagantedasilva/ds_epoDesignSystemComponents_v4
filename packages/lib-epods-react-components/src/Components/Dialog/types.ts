@@ -61,9 +61,9 @@ export interface ISharedOwnProps {
 	 */
 	layout?: 'auto' | 'default' | 'full';
 	/**
-	 * Footer of the dialog
+	 * Disable tooltip of clear input
 	 */
-	// footer?: ReactNode;
+	disableClearTooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

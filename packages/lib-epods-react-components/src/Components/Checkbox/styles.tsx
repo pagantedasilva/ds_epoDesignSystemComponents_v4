@@ -92,7 +92,7 @@ interface ICheckboxCustomIcon {
 	className: string;
 	checkmarkiconactive?: any;
 	checked?: boolean;
-}
+	}
 
 export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	'i',
@@ -121,14 +121,46 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	},
 );
 
-export const CheckboxRoot = ($theme: any, props: any) => {
+export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+	console.log("isItemList", isfocused)
+	const itemList = props.isListItem ? {
+		borderWidth: '1px',
+		borderStyle: 'solid',
+		borderRadius: '4px',
+		borderColor: isfocused ? 'var(--epods--color-border-active)' : 'transparent',
+		backgroundColor: isfocused
+				? 'var(--epods--color-bg-tertiary-active)'
+				: 'transparent',
+		outline: 'none',
+		paddingLeft: 'var(--epods--space-inset-s)',
+		paddingRight: 'var(--epods--space-inset-s)',
+		paddingTop: 'var(--epods--space-inset-xs)',
+		paddingBottom: 'var(--epods--space-inset-xs)',
+
+	} : {}
+	const itemListHover = props.isListItem ? {
+		':hover': {
+			borderWidth: '1px',
+			borderStyle: 'solid',
+			borderRadius: '4px',
+			borderColor: 'var(--epods--color-border-active)',
+			backgroundColor: 'var(--epods--color-bg-tertiary-active)',
+			outline: 'none',
+			paddingLeft: 'var(--epods--space-inset-s)',
+			paddingRight: 'var(--epods--space-inset-s)',
+			paddingTop: 'var(--epods--space-inset-xs)',
+			paddingBottom: 'var(--epods--space-inset-xs)',
+		}
+	} : {}
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0', '0', '0'),
+		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...aligment,
 		position: 'relative' as any,
+		...itemList,
+		...itemListHover
 	};
 };
 
@@ -290,18 +322,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...(!$disabled && $isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				  // shadow on the focusRingNGap
-				  focusRing
+				// shadow on the focusRingNGap
+				focusRing
 				: {
-						...focusRingNoGap,
-						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
-				  }
+					...focusRingNoGap,
+					boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
+				}
 			: {}),
 	};
 };

@@ -174,11 +174,12 @@ const HeaderV2 = ({ ...args }) => {
 			<Header
 				{...args}
 				backgroundColor="var(--epods--color-bg)"
-				zIndex={101}
 				onClickKeyboardShortcut={() => console.log('Shortcut clicked')}
 				epoLogo
 				epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 				epoLogoTargetUrl="https://www.epo.org"
+				help
+				onClickHelp={() => console.log('Click help pressed')}
 			/>
 		</div>
 	);
@@ -191,7 +192,6 @@ const HeaderV2all = ({ ...args }) => {
 			languageSelector
 			hamburgerMenu
 			backgroundColor="var(--epods--color-bg)"
-			zIndex={101}
 			epoLogo
 			epoLogoSrcPath="https://www.epo.org/themes/custom/epo_org/logo.svg"
 			epoLogoTargetUrl="https://www.epo.org"
@@ -296,9 +296,9 @@ export const PlaygroundLite = ({ ...args }) => {
 
 export const HeaderV2KS = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_2'>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_2' disableKSInternalDrawer>
 			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
-			<HeaderV2 {...args} />
+			<HeaderV2 {...args} help keyboard/>
 		</KeyboardShortcutsProvider>
 	);
 };
@@ -349,10 +349,9 @@ export const HeaderV2ALL = ({ ...args }) => {
 	}, [loggedUserId]);
 
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_3'>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_3' disableKSInternalDrawer>
 			<HeaderV2all data-testid="epo-header-test"
 				backgroundColor="var(--epods--color-bg)"
-				zIndex={101}
 				epoLogo
 				onClickEpoLogo={() => console.log('EPO logo click test')}
 				neutralLogo={
@@ -392,7 +391,6 @@ export const HeaderV2ALL = ({ ...args }) => {
 				onClickHelp={() => console.log('test click help')}
 				isAppSwitcherDraggable
 				loggedInUser={loggedInUser} />
-			{/* <HeaderV2all loggedInUser={loggedInUser} {...args} /> */}
 			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<div className="p-m" style={{ position: 'relative', zIndex: '1' }}>
 				<FormControl
@@ -420,7 +418,7 @@ export const HeaderV2ALL = ({ ...args }) => {
 
 export const HeaderV2DisabledDefault = ({ ...args }) => {
 	return (
-		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_4'>
+		<KeyboardShortcutsProvider allShortcuts={headerShortcuts} offset="65px" workspace='HEADER_STORY_4' disableKSInternalDrawer>
 			<style>{`body{margin: 0 !important; padding: 0 !important;}`}</style>
 			<HeaderV2 {...args} />
 		</KeyboardShortcutsProvider>

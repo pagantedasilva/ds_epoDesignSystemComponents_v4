@@ -8,6 +8,7 @@ import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 
 //* SERVE remove 1st slash to switch between SERVE or BUILD commented section
+import '../src/Themes/CssFramework/abstracts/iconography/variables.scss';
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';

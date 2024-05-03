@@ -23,6 +23,23 @@ export const argTypes = {
 		},
 		control: {
 			type: 'select',
+			options: ['compact', 'compact2', 'default'],
+		},
+		defaultValue: 'default',
+	},
+	indentation: {
+		description: 'Tree density',
+		table: {
+			category: 'Control',
+			type: {
+				summary: ['compact', 'default'],
+			},
+			defaultValue: {
+				summary: 'default',
+			},
+		},
+		control: {
+			type: 'select',
 			options: ['compact', 'default'],
 		},
 		defaultValue: 'default',

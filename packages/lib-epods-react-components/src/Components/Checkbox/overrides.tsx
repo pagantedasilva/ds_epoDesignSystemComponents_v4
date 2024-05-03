@@ -31,8 +31,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 	const { size = 'default', checkboxSize = 'default' } = props;
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return CheckboxRoot($theme, props);
+			style: ({ $checked, $isFocused, $theme }: any) => {
+				return CheckboxRoot($theme, props, $checked, $isFocused);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -44,7 +44,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, props);
+				return CheckboxLabel($theme, $disabled, props) as any;
 			},
 		},
 		Checkmark: {

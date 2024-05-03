@@ -31,8 +31,8 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 	const { size = 'default', checkboxSize = 'default' } = props;
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return CheckboxRoot($theme, props);
+			style: ({ $theme, $checked, $isFocused }: any) => {
+				return CheckboxRoot($theme, props, $checked, $isFocused);
 			},
 			props: {
 				...getBaseCustomProps(props),
