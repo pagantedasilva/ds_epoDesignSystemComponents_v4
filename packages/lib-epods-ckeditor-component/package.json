@@ -24,7 +24,7 @@
 	},
 	"dependencies": {
 		"@epo/epods-ckeditor-build": "*",
-		"@epo/epods-react-components": "*"
+		"@epo/epods-react-components-neutral": "*"
 	},
 	"peerDependencies": {
 		"react": ">= 16.8.0 < 18",
