@@ -104,7 +104,6 @@ export const SearchList = () => {
 
 
 	const onClickHandler = (item) => {
-		console.log(item)
 		setSelectedOption([item.id])
 	}
 

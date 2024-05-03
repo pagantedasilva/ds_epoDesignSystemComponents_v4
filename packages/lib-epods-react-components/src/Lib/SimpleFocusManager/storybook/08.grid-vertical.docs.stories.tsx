@@ -80,7 +80,6 @@ export const GridVertical = () => {
 			acc[item.country].push(item);
 			return acc;
 		}, {});
-		console.log(_cardItems)
 		setCards(_cardItems)
 	}, [items]);
 
@@ -115,7 +114,6 @@ export const GridVertical = () => {
 							>
 								{Object.entries(cards).map((item, index) => {
 									const cardsLength = Object.keys(cards).length;
-									console.log("cardsLength", cardsLength)
 									return (<CardItem key={index} item={item}
 										data-kb-key-card={index}
 										onKeyDown={(e) => {
@@ -132,3 +130,4 @@ export const GridVertical = () => {
 		</div>
 	);
 };
+

@@ -101,7 +101,6 @@ const useSelectHandler = () => {
 	const [selectedOption, setSelectedOption] = useState<string[]>([]);
 
 	const onClickHandler = (item) => {
-		console.log(item)
 		setSelectedOption([item.id])
 	}
 
@@ -126,7 +125,6 @@ export const SearchList = () => {
 
 	const handleOnChange = (e) => {
 		setValue(e.target.value)
-		console.log(inputRef)
 	}
 
 	return (

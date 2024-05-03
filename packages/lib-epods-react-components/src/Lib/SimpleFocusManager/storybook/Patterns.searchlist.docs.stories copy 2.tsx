@@ -66,25 +66,6 @@ const items = [
 			</Button>
 		</div>
 	},
-	/* 	{
-			id: "7", label: 'Item Seven', icon: 'search', items: [
-				{ id: "71", onClick: () => { console.log("click 71") }, label: 'Item Seven.One' },
-				{ id: "72", onClick: () => { console.log("click 72") }, label: 'Item Seven.Two' },
-			]
-		},
-		{
-			id: "8", label: 'Item Eight', icon: 'search', split: true,
-			splitContent: <h5 className="border-bottom border-light m-0 mb-s">Title:</h5>,
-			items: [
-				{ id: "81", onClick: () => { console.log("click 81") }, label: 'Item Eight.One' },
-				{
-					id: "82", label: 'Item Eight.Two', split: true, items: [
-						{ id: "821", label: 'Item Eight.Two.One' },
-						{ id: "822", label: 'Item Eight.Two.Two' },
-					]
-				},
-			]
-		}, */
 ]
 
 const Item = ({ item, mainButtonProps, ...rest }) => {
@@ -99,7 +80,6 @@ const useSelectHandler = () => {
 	const [selectedOption, setSelectedOption] = useState<string[]>([]);
 
 	const onClickHandler = (item) => {
-		console.log(item)
 		setSelectedOption([item.id])
 	}
 
@@ -128,7 +108,6 @@ export const SearchList = () => {
 
 
 	const onClickHandler = (item) => {
-		console.log(item)
 		setSelectedOption([item.id])
 	}
 
