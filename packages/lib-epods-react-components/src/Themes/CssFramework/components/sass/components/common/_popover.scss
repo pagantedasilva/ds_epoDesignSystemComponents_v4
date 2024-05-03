@@ -1,8 +1,10 @@
 /* Popover */
 [data-epo='epo-popover-#{$version}'],
 [data-epo='epo-tooltip-#{$version}'],
+[data-epo='epo-file-number-input-#{$version}'],
 :root ::part(epo-popover-#{$version}),
-:root ::part(epo-tooltip-#{$version}) {
+:root ::part(epo-tooltip-#{$version}),
+:root ::part(epo-file-number-input-#{$version}) {
 	--epods--popover-text: var(--epods--color-text-inverted);
 	--epods--popover-background: var(--epods--color-bg-overlays);
 
@@ -54,4 +56,14 @@
 		--epods--popover-compact-size: 382px;
 		--epods--popover-mini-size: 337px;
 	}
+}
+
+div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] {
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+ 
+div[data-epo="epo-popover-30x"] div[data-baseweb="popover"] ul[data-epo="epo-list-30x"] {
+    box-shadow: var(--epods--box-shadow-third-bottom);
 }

@@ -1,21 +1,33 @@
-import React, { useEffect, useState, ReactNode, KeyboardEvent } from 'react';
+import { UniqueIdentifier } from '@dnd-kit/core';
+import { rectSortingStrategy } from '@dnd-kit/sortable';
+import React, { ReactNode, useEffect, useRef, useState } from 'react';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import * as meta from '../../meta-data.json';
+import { ProjectData } from '../Header-next/types';
 import { AppCard } from './AppCard';
 import { MultipleContainers } from './components/MultipleContainers';
-import { rectSortingStrategy } from '@dnd-kit/sortable';
+import { EPO_APPS } from './EPOApps';
 import { ISmartProps } from './types';
-import { ProjectData, UserData } from '../Header-next/types';
-import { UniqueIdentifier } from '@dnd-kit/core';
-import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+
+const SWITCHER_STORAGE_KEY = 'ds-app-switcher-0';
 
 export const View = (props: ISmartProps) => {
 	const [projectCards, setProjectCards] = useState<ReactNode[]>([]);
-	const { userData, isDraggable, onStateChange, dragOverlayZIndex = 0 } = props;
-	const projects = userData?.projects ?? [];
+	const [projects, setProjects] = useState<ProjectData[]>(EPO_APPS);
+	const [items, setItems] = useState<{ projects: Array<string | number> }>({ projects: [] });
+	const { isDraggable, onStateChange, dragOverlayZIndex = 0 } = props;
+	const didMount = useRef(false);
 
 	useEffect(() => {
+		// Checking for saved data on initial render call
+		const appSwitcherData = localStorage.getItem(SWITCHER_STORAGE_KEY);
+		if (!didMount.current && appSwitcherData && appSwitcherData?.length > 0) {
+			setProjects(JSON.parse(appSwitcherData));
+			didMount.current = true;
+		}
 		setProjectCards(projects.map((project: ProjectData) => <AppCard key={project.id} project={project} />));
-	}, []);
+		setItems({ projects: transformToSimpleArray(projects) });
+	}, [projects]);
 
 	return (
 		<div data-epo={`epo-appSwitcher-${meta.version}`}>
@@ -25,7 +37,7 @@ export const View = (props: ISmartProps) => {
 					columns={4}
 					strategy={rectSortingStrategy}
 					children={projectCards}
-					items={{ projects: transformToSimpleArray(projects) }}
+					items={items}
 					wrapperStyle={() => ({
 						width: 92,
 						height: 116,
@@ -35,17 +47,16 @@ export const View = (props: ISmartProps) => {
 					vertical
 					onStateChange={newState => {
 						const newProjects = updateUserData(newState.projects, projects);
-						const newUserData: UserData = {
-							...(userData as UserData),
-							projects: newProjects,
-						};
-						onStateChange && onStateChange(newUserData);
+						onStateChange && onStateChange(newProjects?.length > 0 ? newProjects : projects);
+						if (newProjects?.length > 0) {
+							localStorage.setItem(SWITCHER_STORAGE_KEY, JSON.stringify(newProjects));
+						}
 					}}
 				/>
 			) : (
 				<FocusManager enableLooping whitelistSelector="section" direction={ArrowDirection.LeftRight}>
 					<div className="epods-switcher-no-drag">
-						{projects.map(project => {
+						{projectCards.map((project: ReactNode) => {
 							return project;
 						})}
 					</div>
@@ -68,7 +79,5 @@ const simpleArrayToProjectObject = (
 };
 
 const transformToSimpleArray = (projectArray: ProjectData[]): Array<string | number> => {
-	const simpleArray: Array<string | number> = [];
-	projectArray.forEach(project => simpleArray.push(project.id));
-	return simpleArray;
+	return projectArray.map(project => project.id);
 };

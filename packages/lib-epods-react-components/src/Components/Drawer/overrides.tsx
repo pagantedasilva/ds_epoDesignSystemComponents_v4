@@ -18,7 +18,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			component: ({ onClick }: any) => (
 				<div style={{ width: '35px' }}>
 					<div style={{ position: 'relative', zIndex: '2' }}> {/* drawerUtilitiesStyles(props) */}
-						<CloseIconComponent onClick={onClick} style={{ position: 'absolute', marginLeft: props.dettachable ? '5px' : '-5px', ...drawerCloseStyles(props), right: '5px' }} />
+						<CloseIconComponent disableClearTooltip={props.disableClearTooltip} onClick={onClick} style={{ position: 'absolute', marginLeft: props.dettachable ? '5px' : '-5px', ...drawerCloseStyles(props), right: '5px' }} />
 					</div>
 					<div style={{ position: 'relative', zIndex: '1' }}>
 						{props.dettachable && <Button

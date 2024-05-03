@@ -1,12 +1,31 @@
 import { ReactNode } from 'react';
 import { KeyboardShortcutDefinition } from '../../Lib/KeyboardShortcuts';
 
+export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
+
 export interface ProjectData {
+	/**
+	 * Unique identifier for the project
+	 */
 	id: string | number;
+	/**
+	 * Name of the project (Label to be displayed)
+	 */
 	label: string;
+	/**
+	 * Icon name or BASE64 string associated with the project
+	 */
 	icon: string;
+	/**
+	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
+	 */
+	iconSource: TIconSource;
+	/**
+	 * URL associated with the project
+	 */
 	url?: string;
 }
+
 export interface UserData {
 	/**
 	 * Unique identifier of a logged-in user
@@ -195,7 +214,7 @@ export type RightContainerHeaderType = {
 	/**
 	 * Triggers when app switcher / global navigation changes the state
 	 */
-	onUserStateChange?: (userData: UserData) => {};
+	onUserStateChange?: (projectData: ProjectData[]) => any;
 	/**
 	 * Defines the onClick event for the global navigation button
 	 */
@@ -216,6 +235,22 @@ export type RightContainerHeaderType = {
 	 * Displays shortcuts in the shortcuts drawer. Used only when keyboardShortcuts prop is true.
 	 */
 	shortcuts?: KeyboardShortcutDefinition[];
+	/**
+	 * Callback called to open/close settings
+	 */
+	handleSettingsClick?: () => void;
+	/**
+	 * Callback called to open/close shortcuts
+	 */
+	handleShortcutsClick?: () => void;
+	/**
+	 * Callback called to open/close help
+	 */
+	handleHelpClick?: () => void;
+	/**
+	 * Callback called to open/close global navigation
+	 */
+	handleGlobalNavigationClick?: () => void;
 };
 
 // Dummy and Smart shared props
@@ -237,6 +272,18 @@ export interface IRestOwnProps {
 	 */
 	loggedInUser?: UserData;
 }
+
+export type ActiveKeyDrawerType = {
+	setActiveKey?: (arg: string) => void;
+};
+
+export enum ActiveSideCanvas {
+	SETTINGS= 'settings',
+	HELP = 'help',
+	APP_SWITCHER = 'app switcher',
+	KS = 'keyboard shortcuts',
+	NONE = 'none'
+};
 
 export type ISharedOwnProps = LeftContainerHeaderType & RightContainerHeaderType & IRestOwnProps;
 

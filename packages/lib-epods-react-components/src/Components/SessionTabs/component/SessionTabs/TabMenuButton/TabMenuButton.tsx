@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
@@ -29,6 +29,8 @@ export interface TabMenuButtonProps {
 	callToClose: any;
 	tabIndex: string | number;
 	closeContextMenu?: any;
+	className?: string;
+	controlsOnDisabledTabs: boolean;
 }
 
 const SESS_TITLE_MAX_LEN = 35;
@@ -59,6 +61,8 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 	callToClose,
 	tabIndex,
 	closeContextMenu,
+	className,
+	controlsOnDisabledTabs,
 }) => {
 	const [css, theme] = useStyletron();
 
@@ -67,13 +71,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			inputRef.current.focus({ preventScroll: true });
 		}
 	}, [isTabEditing]);
-
-	// display: ((isActive && !isTabEditing) || isDisabled) && showOptions ? 'flex' : 'none',
-
-	const isDropDownVisible = () => {
-		if (!showOptions) return false;
-		if ((isActive && !isTabEditing) || isDisabled) return true;
-	};
 
 	return (
 		<SessionTab
@@ -84,6 +81,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			ref={tabRef}
 			edit={isTabEditing}
 			phantom={phantom}
+			className={className}
 		>
 			<div
 				className={css({
@@ -140,23 +138,33 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 			</div>
 
 			{!dropdownOptions?.length && !isTabEditing ? (
-				<span style={{ width: '14px', display: 'block' }} />
+				<></>
 			) : (
 				<div
 					className={css({
-						display: isDropDownVisible() ? 'flex' : 'none',
+						display:
+							((isActive && !isTabEditing) || (isDisabled && controlsOnDisabledTabs)) && showOptions
+								? 'flex'
+								: 'none',
 						marginLeft: '4px',
 					})}
 					onClick={e => e.stopPropagation()}
 				>
 					<DropdownButton
-						tabIndex={isDisabled ? -1 : 0}
+						tabIndex={0}
 						disabled={false}
 						icon="more_vert"
 						aria-label="tab options"
 						iconChevron={false}
 						theme="minimal"
-						styleListContainer={{ textAlign: 'left', width: '300px' }}
+						styleListContainer={{
+							textAlign: 'left',
+							width: '300px',
+							maxHeight: '780px',
+							overflowY: 'auto',
+							scrollbarWidth: undefined,
+							scrollbarColor: undefined,
+						}}
 						size="compact"
 						ignoreBoundary={true}
 						popoverProps={{ returnFocus: false }}

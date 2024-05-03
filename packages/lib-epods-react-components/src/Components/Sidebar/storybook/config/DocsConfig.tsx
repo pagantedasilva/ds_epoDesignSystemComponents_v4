@@ -69,6 +69,16 @@ export const examplesJson = [
                 ]
             },
             {
+				title: 'NestedSubmenus',
+				storyId: 'navigation-sidebar-patterns-submenus--nested-submenus',
+				cols: 'col-md-12',
+				tags: [
+					{ label: 'Pattern', theme: 'info' },
+					{ label: 'v2.0', theme: 'danger' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+            {
                 title: "Connected item",
                 storyId: "navigation-sidebar-patterns-connected-items--submenus",
                 cols: "col-md-12",

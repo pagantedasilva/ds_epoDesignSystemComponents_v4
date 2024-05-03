@@ -4,11 +4,7 @@ import { Tooltip } from '../../Components/Tooltip';
 import { useStyletron } from '../../Themes';
 import { paddingSize, CloseIcon } from './Theming';
 
-/**
- * Used in Feedback and Notification components
- */
-export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
-	const [css] = useStyletron();
+const CloseIconButton = ({ onClick, color }: any) => {
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -18,27 +14,39 @@ export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
 		}
 	};
 
+	return <Button
+		onKeyPress={onKeyPress}
+		onClick={onClick}
+		theme="minimal"
+		aria-label="Close"
+		overrides={{
+			BaseButton: {
+				style: {
+					...paddingSize('0', '0', '0', '0'),
+					':hover': { backgroundColor: 'transparent' },
+					color: color || 'var(--epods--color-text-primary)',
+				},
+			},
+		}}
+	>
+		<CloseIcon size="large" />
+	</Button>
+}
+
+/**
+ * Used in Feedback and Notification components
+ */
+export const CloseButtonComponent = ({ onClick, color, style = {}, disableClearTooltip = false }: any) => {
+	const [css] = useStyletron();
+
 	return (
 		<div className={css(style)}>
-			<Tooltip content="Close">
-				<Button
-					onKeyPress={onKeyPress}
-					onClick={onClick}
-					theme="minimal"
-					aria-label="Close"
-					overrides={{
-						BaseButton: {
-							style: {
-								...paddingSize('0', '0', '0', '0'),
-								':hover': { backgroundColor: 'transparent' },
-								color: color || 'var(--epods--color-text-primary)',
-							},
-						},
-					}}
-				>
-					<CloseIcon size="large" />
-				</Button>
-			</Tooltip>
+			{disableClearTooltip ? <CloseIconButton onClick={onClick} color={color} /> :
+				<Tooltip content="Close">
+					<span>
+						<CloseIconButton onClick={onClick} color={color} />
+					</span>
+				</Tooltip>}
 		</div>
 	);
 };

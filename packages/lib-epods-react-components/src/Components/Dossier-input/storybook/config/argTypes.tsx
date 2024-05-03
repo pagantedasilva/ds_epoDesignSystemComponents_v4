@@ -101,6 +101,20 @@ export const argTypes = {
             disable: true
         }
     },
+    disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            category: 'Theme and layout',
+            type: {
+                summary: 'Boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
     size: {
         description: 'Defines the size of the component based on a list of presets',
         table: {

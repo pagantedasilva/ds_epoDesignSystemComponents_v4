@@ -37,6 +37,7 @@ export interface ISharedOwnProps {
 	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
 	 */
 	textDisplayMode?: TTextDisplayMode;
+	isListItem?: boolean;
 }
 
 // External libraries props shared between smart and dummy

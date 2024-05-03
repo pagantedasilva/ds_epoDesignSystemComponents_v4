@@ -34,6 +34,7 @@ interface ISharedOwnProps {
 	hideCollapseButton?: boolean;
 	asOverlay?: boolean;
 	expandAsOverlay?: boolean;
+	onlyExpandOnClick?: boolean;
 	fixable?: boolean;
 	resizable?: boolean;
 	size?: TSize;
