@@ -28,7 +28,7 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 	async function fetchDossiers() {
 		try {
 			await new Promise((resolve, reject) => {
-				setTimeout(() => reject('Doosier number failed loading'), 1000);
+				setTimeout(() => reject('Promise - Dossier number failed loading'), 1000);
 			})
 		}
 		catch (error) {
@@ -42,6 +42,16 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 		<p><strong>Expected:</strong> Error message is diplayed after the value is selected</p>
 		<FileNumberInput {...args}
 			dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}
+			onInputSelect={async (item) => {
+				console.log('item selected', item);
+
+				await fetchDossiers();
+			}}
+			onButtonClick={async (item) => {
+				console.log('item selected', item);
+
+				await fetchDossiers();
+			}}
 			onItemSelect={async (item) => {
 				console.log('item selected', item);
 
