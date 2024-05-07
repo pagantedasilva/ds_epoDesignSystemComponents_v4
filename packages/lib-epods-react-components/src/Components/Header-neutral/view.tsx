@@ -5,7 +5,7 @@ import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
 import HeaderContainer from './Components/HeaderContainer';
-import { headerRootStyles } from './styles';
+import { headerRootStyles, sideCanvasTitleStyle } from './styles';
 import ProductLogo from './Components/ProductLogo';
 import SidebarToggle from './Components/SidebarToggle';
 import Utilities from './Components/Utilities';
@@ -152,18 +152,18 @@ export const View = (props: IDummyProps) => {
 		<SideCanvas
 			ref={ref}
 			className={css({ zIndex: '1 !important', padding: '200px' })}
-			width="500px"
-			offset={size === 'compact' ? "8px" : "26px"}
+			// width="500px"
+			offset={size === 'compact' ? "52px" : "70px"}
 			closeOnClickOutside
 			isOpen={isHeaderSideCanvasOpen}
 			onClose={() => setIsHeaderSideCanvasOpen(false)}
 			backdrop={true}
 			anchorPosition='right'>
-			<div className='pt-l'>
+			<div>
 				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
 					<div>
 						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 id="aside-label" className="h1">
+							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{settingsTitle}
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
@@ -174,7 +174,7 @@ export const View = (props: IDummyProps) => {
 				{activeSideCanvas === ActiveSideCanvas.HELP && (
 					<div>
 						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 id="aside-label" className="h1">
+							<h2 className="h1">
 								{helpTitle}
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
@@ -185,7 +185,7 @@ export const View = (props: IDummyProps) => {
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
 					<div>
 						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 id="aside-label" className="h1">
+							<h2 className="h1">
 								{appSwitcherTitle}
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />

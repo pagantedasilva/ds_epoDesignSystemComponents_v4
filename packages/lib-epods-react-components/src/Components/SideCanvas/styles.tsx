@@ -6,7 +6,7 @@ interface SideCanvasStylesProps {
   shadow: boolean;
   asOverlay: boolean;
   anchorPosition: 'left' | 'right' | 'top' | 'bottom';
-  width: string;
+  width?: string;
   height?: string;
   fullHeight: boolean;
   offset?: string;
@@ -30,7 +30,7 @@ export const useSideCanvasStyles = ({
     top: offset || 0,
     bottom: 0,
     [anchorPosition]: 0,
-    width,
+    width: width || 'var(--epods--side-canvas-width)',
     height: fullHeight ? '100vh' : height || 'auto',
     background: 'var(--epods--color-grey-0)',
     zIndex: 'var(--epods--zindex-off-canvas)',

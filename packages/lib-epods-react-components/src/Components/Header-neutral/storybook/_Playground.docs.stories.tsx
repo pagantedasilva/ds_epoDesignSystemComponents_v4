@@ -135,6 +135,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 		return <>
 			<HeaderNeutral
 				{...args}
+				size='compact'
 				toggleSidebar={isSidebarToggleButton}
 				onClickSidebarToggle={() => {
 					setIsSidebarOpen(!isSidebarOpen);
@@ -143,7 +144,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				productLogo
 				productLogoAsSVG={<MIcon
 					icon="toolbar_position_top"
-					size="var(--epods--icon-size-small)"
+					size="var(--epods--icon-size-medium)"
 					color="var(--epods--color-text-primary)"
 					title="menu icon"
 				/>}

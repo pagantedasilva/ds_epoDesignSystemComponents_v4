@@ -37,3 +37,10 @@ export const dividerStyle = ({ hasLeftSpacing = true, hasRightSpacing = true }) 
 	marginLeft: hasLeftSpacing ? 'var(--epods--space-inset-s2)' : '0px',
 	marginRight: hasRightSpacing ? 'var(--epods--space-inset-s2)' : '0px',
 })
+
+export const sideCanvasTitleStyle = {
+	fontSize: '20px',
+	lineHeight: '26px',
+	fontWeight: 700,
+	margin: '0px',
+}

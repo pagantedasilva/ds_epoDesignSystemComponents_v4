@@ -1,0 +1,9 @@
+/* Header-neutral*/
+[data-epo='side-canvas-#{$version}'],
+:root ::part(side-canvas-#{$version}) {
+	--epods--side-canvas-width: 382px;
+
+	@media only screen and (max-width: 959px) {
+		--epods--side-canvas-width: 348px;
+	}
+}
