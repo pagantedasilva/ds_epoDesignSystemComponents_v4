@@ -1,45 +1,27 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 
 import { TreeTable } from 'primereact/treetable';
 import { ISmartProps } from './types';
 import meta from '../../meta-data.json';
 
-export const View = (props: ISmartProps) => {
-	const {
-		rootref,
-		testId = 'epo-data-tree',
-		stripped,
-		bordered,
-		size,
-		verticalHeaderAlignment = 'middle',
-		verticalCellAlignment = 'middle',
-		...rest
-	} = props;
-	const _stripped = stripped ? 'p-treetable-striped ' : '';
-	const _bordered = bordered ? 'p-treetable-gridlines ' : '';
+export const View = forwardRef((props: ISmartProps, ref: any) => {
+	const { size = 'default', className = '', ...rest } = props;
 	const _sizesMap = {
 		mini: 'p-treetable-xs ',
 		compact: 'p-treetable-sm ',
 		default: '',
 		large: 'p-treetable-lg ',
 	};
-	const _size = _sizesMap[size || 'default'];
-
-	const _headerAlignment = 'p-treetable-header-' + verticalHeaderAlignment;
-	const _cellAlignment = 'p-treetable-cell-' + verticalCellAlignment;
+	const _size = _sizesMap[size];
 
 	return (
 		<div
-			data-testid={testId}
+			data-testid="epo-data-tree"
 			data-epo={`epo-data-tree-${meta.version}`}
 			{...{ part: `epo-data-tree-${meta.version}` }}
 			className={`epo-data-tree-${meta.version}`}
 		>
-			<TreeTable
-				ref={rootref}
-				{...rest}
-				className={`${props.className} ${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAlignment}`}
-			></TreeTable>
+			<TreeTable ref={ref} {...rest} className={`${_size} ${className}`}></TreeTable>
 		</div>
 	);
-};
+});

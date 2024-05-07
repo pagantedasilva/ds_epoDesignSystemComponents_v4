@@ -21,7 +21,7 @@ module.exports = {
 		'../src/Components/Checkbox/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Contextmenu-next/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		// '../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/Data-tree/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
