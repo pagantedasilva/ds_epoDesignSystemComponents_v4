@@ -149,8 +149,8 @@ export default {
 							</FormControlFieldset>
 						</>
 					);
-				};`
-			}
+				};`,
+			},
 		},
 	},
 };
@@ -170,6 +170,7 @@ export const Example = (args: IPropTypes) => {
 							checked={valueFirst}
 							onChange={(e: any) => setValueFirst(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Long checkbox item label'}
 						</Checkbox>
@@ -181,6 +182,7 @@ export const Example = (args: IPropTypes) => {
 							checked={valueSecond}
 							onChange={(e: any) => setValueSecond(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
@@ -193,6 +195,7 @@ export const Example = (args: IPropTypes) => {
 							checked={valueThird}
 							onChange={(e: any) => setValueThird(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -208,6 +211,7 @@ export const Example = (args: IPropTypes) => {
 							description={args.description || 'Optional text'}
 							checked={valueFirst}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
 							{args.children || 'Long checkbox item label'}
@@ -219,6 +223,7 @@ export const Example = (args: IPropTypes) => {
 							description={args.description || 'Optional text'}
 							checked={valueSecond}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueSecond(e.target.checked)}
 							error
 						>
@@ -233,6 +238,7 @@ export const Example = (args: IPropTypes) => {
 							error
 							checked={valueThird}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
@@ -240,7 +246,12 @@ export const Example = (args: IPropTypes) => {
 					</div>
 				</div>
 			</FormControlFieldset>
-			<FormControlFieldset className="mb-m w-fitcontent mw-100" caption="Caption group" label="Disabled:" disabled>
+			<FormControlFieldset
+				className="mb-m w-fitcontent mw-100"
+				caption="Caption group"
+				label="Disabled:"
+				disabled
+			>
 				<div className="d-flex flex-wrap w-100">
 					<div className="mr-m">
 						<Checkbox
@@ -249,6 +260,7 @@ export const Example = (args: IPropTypes) => {
 							description={args.description || 'Optional text'}
 							checked={valueFirst}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
 							{args.children || 'Long checkbox item label'}
@@ -260,6 +272,7 @@ export const Example = (args: IPropTypes) => {
 							description={args.description || 'Optional text'}
 							checked={valueSecond}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueSecond(e.target.checked)}
 							disabled
 						>
@@ -274,6 +287,7 @@ export const Example = (args: IPropTypes) => {
 							disabled
 							checked={valueThird}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}

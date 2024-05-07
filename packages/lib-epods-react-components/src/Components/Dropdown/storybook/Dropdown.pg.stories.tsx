@@ -18,7 +18,7 @@ export default {
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
 		textMultiSummary: {
-			table: { category: 'Theming and layout' }
+			table: { category: 'Theming and layout' },
 		},
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
@@ -26,7 +26,7 @@ export default {
 		size: {
 			table: { category: 'Theming and layout' },
 			control: { type: 'radio', options: ['mini', 'compact', 'default', 'large'] },
-			defaultValue: 'default'
+			defaultValue: 'default',
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
@@ -137,7 +137,12 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={options}
-					itemAfter={<div className={css({ textAlign: 'center' })}><Link href="#">See all results</Link></div>}
+					itemAfter={
+						<div className={css({ textAlign: 'center' })}>
+							<Link href="#">See all results</Link>
+						</div>
+					}
+					dropdownTopElement={<p className="border rounded bg-canvas p-m m-s">Top element</p>}
 				></Dropdown>
 			</FormControl>
 		</div>

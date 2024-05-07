@@ -25,6 +25,7 @@ export const TreeView = React.forwardRef(function TreeView(
 		clickAction,
 		onBlur,
 		size,
+		indentation,
 		...other
 	}: TreeviewProps,
 	ref,
@@ -103,6 +104,7 @@ export const TreeView = React.forwardRef(function TreeView(
 					togglableSelect={togglableSelect}
 					clickAction={clickAction || clickActions.select}
 					size={size}
+					indentation={indentation}
 				/>
 			))}
 		</ul>

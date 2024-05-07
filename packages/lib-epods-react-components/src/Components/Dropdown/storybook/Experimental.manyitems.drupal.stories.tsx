@@ -22,7 +22,6 @@ export default {
 	title: 'Forms/Dropdown/Patterns/With Many Items',
 	component: Dropdown,
 	parameters: {
-		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -127,6 +126,7 @@ for (let i = 0; i < 10000; i += 1) {
 export const WithManyItems = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
+		<div style={{ width: '400px' }}>
 		<Dropdown
 			aria-label='Dropdown with many items'
 			options={options}
@@ -136,6 +136,7 @@ export const WithManyItems = () => {
 			onChange={({ value }) => setValue(value)}
 			value={value}
 		/>
+		</div>
 	);
 }
 /* 

@@ -101,6 +101,7 @@ export default {
 
 export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css] = useStyletron();
 	const afterOptions = (color: string) => {
 		return {
 			marginRight: '8px',
@@ -114,7 +115,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 	};
 
 	return (
-		<div style={{ width: '400px', height: '260px' }}>
+		<div style={{ width: '350px', height: '260px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -136,7 +137,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							),
 						},
 						{
-							label: 'Aquamarine',
+							label: 'Aquamarine Aquamarine Aquamarine Aquamarine',
 							id: '#7FFFD4',
 							after: (
 								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
@@ -148,20 +149,10 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 						{
 							label: 'Azure',
 							id: '#F0FFFF',
-							after: (
-								<>
-									<span style={afterOptions('#F0FFFF')}></span> #F0FFFF
-								</>
-							),
 						},
 						{
 							label: 'Beige',
 							id: '#F5F5DC',
-							after: (
-								<>
-									<span style={afterOptions('#F5F5DC')}></span> #F5F5DC
-								</>
-							),
 						},
 					]}
 					labelKey="label"

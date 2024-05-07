@@ -172,7 +172,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-text-primary)',
-		fontFamily: 'var(--epods--font-base-semibold)',
+		fontFamily: 'var(--epods--font-base)',
 	};
 	if (kind === 'positive' || kind === 'success') {
 		return {

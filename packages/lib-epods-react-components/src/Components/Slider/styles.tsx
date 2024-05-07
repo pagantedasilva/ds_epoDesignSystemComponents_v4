@@ -61,11 +61,11 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					justifyContent: 'center',
 					...borderRadius('50%'),
 					...borderWidth('1px'),
-					borderColor: 'var(--epods--color-border)',
+					borderColor: props.disabled ? "var(--epods--color-border-light)" : 'var(--epods--color-border)',
 					borderStyle: 'solid',
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
-
+					color: props.disabled ? "var(--epods--color-text-disabled)" : "var(--epods--color-text-primary)",
 					fontSize: 'var(--epods--font-size-p)',
 					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 					':focus': props.disabled ? null : focusRing,
@@ -112,14 +112,14 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				return {
 					top: 'unset',
 					fontFamily: "var(--epods--font-base)",
-					color: 'var(--epods--color-grey-950)',
+					color: "inherit",
 					outline: 'none',
 					backgroundColor: 'none',
 				};
 			}
 			return {
 				fontFamily: "var(--epods--font-base)",
-				color: "var(--epods--color-text-primary)",
+				color: "inherit",
 				fontSize: "var(--epods--font-size-p)",
 				lineHeight: "var(--epods--line-height-p)",
 				top: $theme.slider.thumbValueTop,

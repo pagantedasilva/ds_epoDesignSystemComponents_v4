@@ -44,7 +44,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		dossiers,
 		size = 'default',
 		inputPlaceholder = 'Enter number',
-		actionIcon,
 		onListOpen,
 		onListClose,
 		onItemSelect,
@@ -57,7 +56,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonClassName,
 		popoverProps,
 		buttonProps,
-		popoverOverrides,
 		type = 'button',
 		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',
@@ -221,6 +219,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	const onInputEnterKeyDownEvent = () => {
+		setPreviousErrorMessage('');
 		if (inputValue && onInputSelect) {
 			onInputSelect(inputValue);
 			inputRef.current?.blur();
@@ -230,6 +229,28 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			setNoOfTyping(0);
 		}
 	}
+
+	/**
+	 * This method must be moved in utils later
+	 */
+	const isKeyPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => {
+		if (event.code) {
+			return event.code.toLowerCase() === lookFor.toLowerCase();
+		}
+
+		if (event.key) {
+			return event.key.toLowerCase() === lookFor.toLowerCase();
+		}
+	}, []);
+
+	const isEnterPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'Enter') || isKeyPressed(event, 'NumpadEnter');
+	}, []);
+
+
+	const isArrowUpDownPressed =  React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
+	}, []);
 
 	return <FormControl
 		className={css({ margin: '0px' })}
@@ -411,7 +432,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-						if (['Enter', 'NumpadEnter'].includes(event.code)) {
+						if (isEnterPressed(event)) {
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
@@ -432,20 +453,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return;
 						}
 
-						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+						if (isError && !isListOpen && isArrowUpDownPressed(event)) {
 							setIsError(false);
 							openListAndHighlightTheItem();
 						}
 
-						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
-							if (event.code === "ArrowUp") {
+						if (isListOpen && isArrowUpDownPressed(event)) {
+							if (isKeyPressed(event, "ArrowUp")) {
 								event.preventDefault();
 							}
 
 							setIsError(false);
 							setHighlightedIndex(0);
 
-							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+							let newIndex = highlightedIndex + (isKeyPressed(event, "ArrowDown") ? 1 : -1)
 							if (newIndex < 0) {
 								newIndex = filteredDossiers.length - 1;
 							}
@@ -572,6 +593,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							onClick={() => {
 								if (inputValue && onButtonClick) {
 									onButtonClick(inputValue);
+									setPreviousErrorMessage('');
 									setIsListOpen(false);
 									setInputFocused(false);
 									inputRef.current?.blur();
