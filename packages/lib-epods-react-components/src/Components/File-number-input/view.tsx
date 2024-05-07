@@ -230,6 +230,28 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}
 
+	/**
+	 * This method must be moved in utils later
+	 */
+	const isKeyPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => {
+		if (event.code) {
+			return event.code.toLowerCase() === lookFor.toLowerCase();
+		}
+
+		if (event.key) {
+			return event.key.toLowerCase() === lookFor.toLowerCase();
+		}
+	}, []);
+
+	const isEnterPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'Enter') || isKeyPressed(event, 'NumpadEnter');
+	}, []);
+
+
+	const isArrowUpDownPressed =  React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
+	}, []);
+
 	return <FormControl
 		className={css({ margin: '0px' })}
 		isCaptionOverlay
@@ -410,7 +432,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+<<<<<<< HEAD
 						if (['Enter', 'NumpadEnter'].includes(event.code) || ['Enter', 'NumpadEnter'].includes(event.key)) {
+=======
+						if (isEnterPressed(event)) {
+>>>>>>> 5f811ea996623eea17e7de109b55f4a9c84ef662
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
@@ -431,20 +457,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return;
 						}
 
-						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+						if (isError && !isListOpen && isArrowUpDownPressed(event)) {
 							setIsError(false);
 							openListAndHighlightTheItem();
 						}
 
-						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
-							if (event.code === "ArrowUp") {
+						if (isListOpen && isArrowUpDownPressed(event)) {
+							if (isKeyPressed(event, "ArrowUp")) {
 								event.preventDefault();
 							}
 
 							setIsError(false);
 							setHighlightedIndex(0);
 
-							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+							let newIndex = highlightedIndex + (isKeyPressed(event, "ArrowDown") ? 1 : -1)
 							if (newIndex < 0) {
 								newIndex = filteredDossiers.length - 1;
 							}

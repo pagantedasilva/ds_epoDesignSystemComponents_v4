@@ -28,10 +28,11 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 		positive,
 		...rest
 	} = HTMLAttrs.rest;
+	const { size = 'default', checkboxSize = 'default' } = props;
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
-				return CheckboxRoot($theme, props);
+			style: ({ $theme, $checked, $isFocused }: any) => {
+				return CheckboxRoot($theme, props, $checked, $isFocused);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -73,6 +74,7 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 					$checked,
 					$isIndeterminate,
 					props,
+					checkboxSize,
 				);
 			},
 			props: {
@@ -81,14 +83,14 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
 						color="var(--epods--color-text-button)"
 						size="18px"
-						style={CheckboxIcon(theme)}
+						style={CheckboxIcon()}
 					/>
 				),
 			},
 		},
 		Input: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxInput($theme, $disabled);
+				return CheckboxInput($theme, $disabled, checkboxSize);
 			},
 			props: {
 				...getFormCustomProps(props),
