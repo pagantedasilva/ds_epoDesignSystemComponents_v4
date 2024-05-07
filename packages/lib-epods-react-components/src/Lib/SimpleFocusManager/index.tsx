@@ -4,6 +4,9 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 	const parentRef = React.useRef<any>(null);
 	const inputRef = React.useRef<any>(null); // deafult value: {current: null} (?)
 
+	/**
+	 * Constants
+	 */
 	const MAX_PARENT_LIMIT = 3;
 
 	const HOME = 36;
@@ -19,6 +22,11 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 	const SYMBOL_0 = 186;
 	const SYMBOL_N = 222;
 
+	const DEFAULT_ITEM_FLAG = 'data-kb-key'
+
+	/**
+	 * Config
+	 */
 	const config = {
 		...{
 			xaxisarrows: true,
@@ -31,7 +39,10 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		}, ...customConfig
 	}
 
-	/* TODO: review / refactor target argument */
+	/**
+	 * Utilties
+	 */
+	// TODO: review / refactor target argument
 	const findParentRecursively: any = (target: any, loop: number, customParentRef = null) => {
 		const _parentRef = customParentRef || parentRef
 		if (loop > MAX_PARENT_LIMIT) {
@@ -48,74 +59,67 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		action();
 	};
 
-	const handleKeyDown = (e: any, dataKey: number = 0, length = 0, optionalInputRef = null) => {
+
+	/**
+	 * Hook actions
+	 */
+	const handleKeyDown = (e: any, itemPosition: number = 0, length = 0, optionalInputRef = null) => {
 		const _inputRef: any = optionalInputRef || inputRef.current
 
 		const parent = findParentRecursively(e.target, 0);
 
+		/**
+		 * Utilities
+		 */
 		const getElementToFocus = (newPosition) => {
-			return '[' + config.itemFlag + '="' + newPosition + '"]';
+			return parent.querySelector('[' + config.itemFlag + '="' + newPosition + '"]');
 		}
 
-		/* 
-		TODO: review not working
-		const checkDisabledAnsAct = (elementToFocus, action) => {
-			if (parent.querySelector(elementToFocus).hasAttribute('disabled')) {
-				action()
-			} else {
-				parent.querySelector(elementToFocus).focus();
-			}
-		} */
+		const isDisabled = (element) => element.hasAttribute("disabled");
 
-		const ArrowUpPreventDisabled = (dataKey) => {
-			const newPosition = dataKey == 0 ? length - 1 : +dataKey - 1;
+		/**
+		 * Recursive methods for focus navigation
+		 */
+		const ArrowUpKeyPress = (itemPosition) => {
+			const newPosition = itemPosition == 0 ? length - 1 : +itemPosition - 1;
 			const elementToFocus = getElementToFocus(newPosition);
-
-			if (parent.querySelector(elementToFocus).hasAttribute('disabled')) {
-				ArrowUpPreventDisabled(dataKey - 1)
-			} else {
-				parent.querySelector(elementToFocus).focus();
-			}
+			isDisabled(elementToFocus)
+				? ArrowUpKeyPress(itemPosition - 1)
+				: elementToFocus.focus();
 		}
 
-		const ArrowDownPreventDisabled = (dataKey) => {
-			const newPosition = (+dataKey + 1) % length;
+		const ArrowDownKeyPress = (itemPosition) => {
+			const newPosition = (+itemPosition + 1) % length;
 			const elementToFocus = getElementToFocus(newPosition);
-
-			if (parent.querySelector(elementToFocus).hasAttribute('disabled')) {
-				ArrowDownPreventDisabled(dataKey + 1)
-			} else {
-				parent.querySelector(elementToFocus).focus();
-			}
+			isDisabled(elementToFocus)
+				? ArrowDownKeyPress(itemPosition + 1)
+				: elementToFocus.focus();
 		}
 
-		const HomePreventDisabled = (dataKey, newPosition = 0) => {
+		const HomeKeyPress = (itemPosition, newPosition = 0) => {
 			const elementToFocus = getElementToFocus(newPosition);
-
-			if (parent.querySelector(elementToFocus).hasAttribute('disabled')) {
-				HomePreventDisabled(dataKey, newPosition + 1)
-			} else {
-				parent.querySelector(elementToFocus).focus();
-			}
+			isDisabled(elementToFocus)
+				? HomeKeyPress(itemPosition, newPosition + 1)
+				: elementToFocus.focus();
 		}
 
-		const EndPreventDisabled = (dataKey, newPosition = length - 1) => {
+		const EndKeyPress = (itemPosition, newPosition = length - 1) => {
 			const elementToFocus = getElementToFocus(newPosition);
-
-			if (parent.querySelector(elementToFocus).hasAttribute('disabled')) {
-				EndPreventDisabled(dataKey, newPosition - 1)
-			} else {
-				parent.querySelector(elementToFocus).focus();
-			}
+			isDisabled(elementToFocus)
+				? EndKeyPress(itemPosition, newPosition - 1)
+				: elementToFocus.focus();
 		}
 
+		/**
+		 * Key interactions
+		 */
 		if (config.nextAndPrevious) {
 			switch (e.keyCode) {
 				case ARROW_LEFT:
-					preventAndAct(e, ArrowUpPreventDisabled(dataKey));
+					preventAndAct(e, () => (ArrowUpKeyPress(itemPosition)));
 					break;
 				case ARROW_RIGHT:
-					preventAndAct(e, ArrowDownPreventDisabled(dataKey));
+					preventAndAct(e, () => (ArrowDownKeyPress(itemPosition)));
 					break;
 				default:
 					break;
@@ -125,10 +129,10 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		if (config.quickNextAndPrevious) {
 			switch (e.keyCode) {
 				case ARROW_LEFT:
-					preventAndAct(e, focusPrevious());
+					preventAndAct(e, () => (focusPrevious()));
 					break;
 				case ARROW_RIGHT:
-					preventAndAct(e, focusNext());
+					preventAndAct(e, () => (focusNext()));
 					break;
 				default:
 					break;
@@ -138,16 +142,16 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		if (config.listManagement) {
 			switch (e.keyCode) {
 				case HOME:
-					preventAndAct(e, HomePreventDisabled(dataKey));
+					preventAndAct(e, () => (HomeKeyPress(itemPosition)));
 					break;
 				case END:
-					preventAndAct(e, EndPreventDisabled(dataKey));
+					preventAndAct(e, () => (EndKeyPress(itemPosition)));
 					break;
 				case ARROW_UP:
-					preventAndAct(e, ArrowUpPreventDisabled(dataKey));
+					preventAndAct(e, () => (ArrowUpKeyPress(itemPosition)));
 					break;
 				case ARROW_DOWN:
-					preventAndAct(e, ArrowDownPreventDisabled(dataKey));
+					preventAndAct(e, () => (ArrowDownKeyPress(itemPosition)));
 					break;
 				default:
 					break;
@@ -162,7 +166,7 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		const keyCodeRanges = {
 			charactersAndNumbers: [CHARS_0, CHARS_Z],   // A-Z and 0-9 (characters & numbers)
 			numpad: [NUMPAD_0, NUMPAD_9],               // Numpad 0-9 (numpad)
-			symbols: [SYMBOL_0, SYMBOL_N],             // ;=,-./` and '[...] (symbols)
+			symbols: [SYMBOL_0, SYMBOL_N],              // ;=,-./` and '[...] (symbols)
 		};
 
 		// Check if number is within specified range
@@ -180,6 +184,9 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		}
 	};
 
+	/**
+	 * Utilities
+	 */
 	const getFocusableElements = (referencedItem) => {
 		const FOCUSABLE_SELECTORS = 'button:not([disabled]), [href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]:not([disabled]))';
 		return referencedItem.current.querySelectorAll(FOCUSABLE_SELECTORS)
@@ -193,6 +200,9 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		}
 	}
 
+	/**
+	 * Hook actions
+	 */
 	const focusFirst = () => {
 		if (parentRef.current) {
 			const focusableElements = getFocusableElements(parentRef);
@@ -232,7 +242,7 @@ export const useSimpleFocusManager = (customConfig = {}) => {
 		}
 	}
 
-	const itemFlag = 'data-kb-key'
+	const itemFlag = DEFAULT_ITEM_FLAG
 
 	return { handleKeyDown, focusFirst, focusNext, focusPrevious, setupParent, itemFlag, parentRef, inputRef }
 }
