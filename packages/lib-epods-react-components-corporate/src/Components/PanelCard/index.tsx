@@ -1,52 +1,67 @@
-import React from 'react';
-import { Card } from '../Card';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
+import React, { ForwardedRef } from 'react';
+
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { marginSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
+import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 
-export type PanelCardProps = {
-	children?: React.ReactNode;
-	theme?: 'default' | 'info';
-	header?;
-	headerIcon?;
-	footer?;
-} & React.ComponentPropsWithRef<'div'>;
+import { footerRootStyles, getThemebackground, headerRootStyles, rootStyles } from './styles';
+import { PanelCardBodyProps, PanelCardFooterProps, PanelCardHeaderProps, PanelCardProps } from './types';
 
-export const PanelCard = React.forwardRef((props: any, ref) => {
-	const { children, className, theme = 'default', header, headerIcon, footer, ...rest } = props;
-    const [css] = useStyletron();
-
-	const _theme = theme == 'default' ? {backgroundColor: "var(--epods--color-bg-light)"} : {backgroundColor: "var(--epods--color-bg-info)"}
+export const PanelCard = React.forwardRef((props: PanelCardProps, ref: ForwardedRef<HTMLDivElement>) => {
+	const { children, className, theme = 'default', overrides, ...rest } = props;
+	const [css] = useStyletron();
+	const _theme = getThemebackground(theme)
 
 	return (
-		<div {...rest} ref={ref} className={`${className || ''} ${css({..._theme})} rounded p-m border`}>
-			{(header || headerIcon) && (
-				<div className={`d-flex pb-m border-bottom mb-m align-items-center ${css({
-					gap: "var(--epods--space-inset-m)"
-				})}`}>
-					<MIcon icon={headerIcon} color="var(--epods--color-corporate-blue-500)" />
-					<h4 className='m-0'>{header}</h4>
-				</div>
-			)}
+		<div {...rest} ref={ref} className={`${className || ''} ${css({
+			...rootStyles,
+			..._theme,
+			...overrides?.style
+		})}`}>
 			{children}
-			{footer && <div className="d-flex pt-m border-top mt-m">{footer}</div>}
 		</div>
 	);
 });
 
-export const PanelCardFooter = React.forwardRef((props: any, ref) => {
-	const {children, ...rest} = props
-	return (<div className="d-flex pt-m border-top mt-m" {...rest}>
+export const PanelCardHeader = React.forwardRef((props: PanelCardHeaderProps, ref: ForwardedRef<HTMLDivElement>) => {
+	const { children, headerIcon, className, iconColor, overrides, ...rest } = props
+	const [css] = useStyletron();
+
+	return (
+		<div className={`${className || ''} ${css({
+			...headerRootStyles,
+			...overrides?.Root?.style
+		})}`} {...rest} ref={ref}>
+			{headerIcon &&
+				<MIcon icon={headerIcon}
+					size={'var(--epods--panelcard-header-icon-size)'}
+					color={iconColor || "var(--epods--panelcard-header-icon-color)"}
+					className={css({...overrides?.Icon?.style})}
+					{...overrides?.Icon?.props}
+				/>
+			}
+			<h4 className={css({
+				...marginSize('0', '0', '0', '0'),
+				...overrides?.Title?.style
+			})}
+				{...overrides?.Title?.props}
+			>{children}</h4>
+		</div>)
+})
+
+export const PanelCardBody = React.forwardRef((props: PanelCardBodyProps, ref: ForwardedRef<HTMLDivElement>) => {
+	const { children, ...rest } = props
+
+	return (<div {...rest} ref={ref}>
 		{children}
 	</div>)
 })
 
+export const PanelCardFooter = React.forwardRef((props: PanelCardFooterProps, ref: ForwardedRef<HTMLDivElement>) => {
+	const { children, className, ...rest } = props
+	const [css] = useStyletron();
 
-
-export const PanelCardFooter = React.forwardRef((props: any, ref) => {
-	const {children, ...rest} = props
-	return (<div className="d-flex pt-m border-top mt-m" {...rest}>
+	return (<div className={`${className || ''} ${css({...footerRootStyles})}`} {...rest} ref={ref}>
 		{children}
 	</div>)
 })
-
-

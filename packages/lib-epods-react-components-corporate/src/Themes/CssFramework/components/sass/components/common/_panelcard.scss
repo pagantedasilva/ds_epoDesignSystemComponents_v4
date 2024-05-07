@@ -1,0 +1,17 @@
+:root,
+[epo-theme='corporate'] {
+    --epods--panelcard-radius: 4px;
+    --epods--panelcard-padding-top: var(--epods--space-inset-m);
+    --epods--panelcard-padding-bottom: var(--epods--space-inset-m);
+    --epods--panelcard-padding-right: var(--epods--space-inset-m);
+    --epods--panelcard-padding-left: var(--epods--space-inset-m);
+    --epods--panelcard-border-color: var(--epods--color-border);
+
+    --epods--panelcard-header-padding-bottom: var(--epods--space-inset-m);
+    --epods--panelcard-header-margin-bottom: var(--epods--space-inset-m);
+    --epods--panelcard-header-icon-color: var(--epods--color-corporate-blue-500);
+    --epods--panelcard-header-icon-size: 20px;
+
+    --epods--panelcard-footer-padding-top: var(--epods--space-inset-m);
+    --epods--panelcard-footer-margin-top: var(--epods--space-inset-m);
+}
