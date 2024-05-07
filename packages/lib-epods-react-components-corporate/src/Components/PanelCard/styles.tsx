@@ -5,6 +5,7 @@ export const rootStyles = {
     paddingRight: 'var(--epods--panelcard-padding-right)',
     paddingLeft: 'var(--epods--panelcard-padding-left)',
     border: '1px solid var(--epods--panelcard-border-color)',
+    maxWidth: 'var(--epods--panelcard-width)'
 }
 
 export const getThemebackground = (theme) => {

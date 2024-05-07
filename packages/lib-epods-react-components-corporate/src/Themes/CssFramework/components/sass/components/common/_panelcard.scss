@@ -14,4 +14,25 @@
 
     --epods--panelcard-footer-padding-top: var(--epods--space-inset-m);
     --epods--panelcard-footer-margin-top: var(--epods--space-inset-m);
+
+
+    --epods--panelcard-width: 344px;
+	
+	@media screen and (min-width: $smartphone-plus-xs) {
+		--epods--panelcard-width: 536px;
+    }
+    
+	@media screen and (min-width: $tablet-portrait-md) {
+        --epods--panelcard-width: 224px;
+	}
+    
+	@media screen and (min-width: $tablet-landscape-lg) {
+        --epods--panelcard-width: 292px;
+	}
+    
+	@media screen and (min-width: $epo-laptop-small-xl) {
+        --epods--panelcard-width: 384px;
+	}
+
+
 }
