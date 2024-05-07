@@ -1,5 +1,7 @@
 import React from 'react';
-import { PanelCard } from '..';
+import { PanelCard, PanelCardProps } from '..';
+import { Button } from '@epo/epods-react-components-neutral/src/Components';
+import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 
 export default {
 	title: 'Information/Panel Card',
@@ -27,13 +29,24 @@ export default {
 				type: 'select',
 				options: ['default', 'info'],
 			},
-		},},
+		},
+		headerIcon: {
+			description: 'Icon for the header',
+			table: {
+				category: 'Layout',
+			},
+			defaultValue: 'info',
+		},
+	},
 };
 
-export const _Playground = (args) => {
+const Footer = <Button theme="secondary" iconBefore='arrow_forward'>Card Action 1</Button>
+
+export const _Playground = ({ header = "Card title", headerIcon = "info", footer = Footer, ...args}: PanelCardProps) => {
+	const [css] = useStyletron();
 	return (
-		<PanelCard {...args}>
-			Hola
+		<PanelCard className={css({backgroundColor: "red"})} header={header} headerIcon={headerIcon} footer={footer} {...args}>
+			<div>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
 		</PanelCard>
 	);
 };
