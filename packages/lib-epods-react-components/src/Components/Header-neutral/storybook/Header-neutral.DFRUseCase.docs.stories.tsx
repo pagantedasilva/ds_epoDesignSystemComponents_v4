@@ -80,7 +80,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
 	const items = [
-		{ id: 1, label: 'OCR', callback: () => setIsOCROpen(!isOCROpen) },
+		{ id: 1, label: 'OCR', callback: () => { setIsOCROpen(!isOCROpen); console.log('OCR dropdown called'); } },
 		{ id: 2, label: 'Family CCD', callback: () => setIsFamilyCCDOpen(!isFamilyCCDOpen) },
 	];
 	const rightLayout = <>
@@ -93,7 +93,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				styleListContainer={{
 					width: '300px',
 				}}
-				onItemSelect={(item: any) => {
+				onItemSelect={({item}:any) => {
+					console.log(item);
 					if (item.callback) {
 						item.callback();
 					}
