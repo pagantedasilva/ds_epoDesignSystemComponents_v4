@@ -4,6 +4,7 @@ import * as meta from '../../../meta-data.json';
 
 import { useStyletron } from '../../../Themes';
 import { headerRootStyles } from '../styles';
+import { IDummyProps } from '../types';
 
 const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 'default', ...rest }: IDummyProps) => {
 	const [css]: any = useStyletron();
