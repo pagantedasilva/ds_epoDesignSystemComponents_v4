@@ -31,14 +31,11 @@ export interface ProjectData {
 	url?: string;
 }
 
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-};
+export type TSize = 'default' | 'compact';
 
 export interface ISidebarToggle {
 	toggleSidebar?: boolean;
-	size?: "compact" | "default";
+	size?: TSize;
 	sidebarToggleClassName?: string;
 	onClickSidebarToggle?: (value) => void;
 }
@@ -51,8 +48,6 @@ export enum ActiveSideCanvas {
 	SECOND_WINDOW = '2nd window',
 	NONE = 'none'
 };
-
-// type TActiveCanvas = Record<ActiveSideCanvas, string>;
 
 export interface IActiveCanvas {
 	activeSideCanvas: ActiveSideCanvas
@@ -119,7 +114,7 @@ export interface IUtilities {
 	/**
 	 * Component sizes
 	 */
-	size?: "compact" | "default";
+	size?: TSize;
 	/**
 	 * Enable app switcher icon
 	 */
@@ -175,7 +170,7 @@ interface IHeaderProps {
 	/**
 	 * Component sizes
 	 */
-	size?: "compact" | "default";
+	size?: TSize;
 	/**
 	 * Product name
 	 */
@@ -263,5 +258,4 @@ export interface IDummyOwnProps { }
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
 }

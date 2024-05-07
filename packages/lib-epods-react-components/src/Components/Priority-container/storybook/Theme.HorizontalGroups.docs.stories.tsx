@@ -26,8 +26,6 @@ export const ButtonGroupsHorizontal = () => {
 			<PriorityContainer
 				minWidth="0"
 				dropdown={({ dropdownItems }) => { 
-					console.log('dropdownitems', dropdownItems);
-
 					return <ToggleDropdownButton children={dropdownItems} size="default" />
 				}}
 			>
