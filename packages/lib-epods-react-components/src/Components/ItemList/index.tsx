@@ -93,8 +93,6 @@ export const MainButtonOption = React.forwardRef(({ item, isSelected, onToggle, 
 			}}
 			className={css(mainButtonStyle(item))}
 			{...rest}
-			/* onKeyDown={(e: any) => { focusNextElement(e, item['data-key'], item['data-disabledcount']); return true }} */
-			/* data-keybutton={item['data-key']} */
 		>
 
 			{enhancer && <div className={css({ flexShrink: 0, display: 'flex' })}>
@@ -174,7 +172,10 @@ export const Item = React.memo((props: any) => {
 				{...rest}
 			>
 				<div id={String(id)} className={css(basicItemOptionStyle(selected, isSubitemsOpen))} >
-					{/* {(!split && items)
+					{/*
+					TODO: EXPERIMENTAL TEST AND REVIEW
+
+					{(!split && items)
 						? <>
 							<StatefulPopover focusLock / * renderAll * / autoFocus inverted placement="right"
 								mountNode={subitemsRef.current}
@@ -199,7 +200,10 @@ export const Item = React.memo((props: any) => {
 						</div>}
 				</div>
 			</div>
-			{/* {split &&
+			{/*
+				TODO: EXPERIMENTAL TEST AND REVIEW 
+				
+				{split &&
 				<div className={"mr-xs pl-s border-left border-light"}>
 					<StatefulPopover focusLock / * renderAll * / autoFocus inverted placement="right"
 						ignoreBoundaries

@@ -1,19 +1,12 @@
-import React, { useCallback, useState } from 'react';
-import { StyleObject, useStyletron } from '../../Themes';
-import * as meta from '../../meta-data.json';
-import { containerStyle, utilEnhancerStyle, customLayoutStyle, splitButtonStyle, ListItemStyle, basicItemOptionStyle } from './styles';
-import { MIcon, NoIcon } from '../Icon';
-
-
-/* const ItemWrapper = React.forwardRef(({...rest}: any, ref) => {
-	const [css] = useStyletron();
-    return (<div {...rest} ref={ref} className={css(containerStyle)}>
-
-    </div>)
-})
+/**
+ * EXPERIMENTAL TEST POC
  */
 
-
+import React, { useState } from 'react';
+import { StyleObject, useStyletron } from '../../Themes';
+import * as meta from '../../meta-data.json';
+import { MIcon, NoIcon } from '../Icon';
+import { ListItemStyle, basicItemOptionStyle, containerStyle, utilEnhancerStyle } from './styles';
 
 export const utilClassName = ({ className, props, disabled, selected, size }: any) => {
 	const _hoverDisabled = disabled ? { borderColor: "transparent" } : {}
@@ -130,14 +123,12 @@ export const MainButtonOption = React.forwardRef(({ id, children, icon, disabled
 			}}
 			className={css(mainButtonStyle(disabled))}
 			{...rest}
-			/* onKeyDown={(e: any) => { focusNextElement(e, item['data-key'], item['data-disabledcount']); return true }} */
-			/* data-keybutton={item['data-key']} */
 		>
 
 			{enhancer && <div className={css({ flexShrink: 0, display: 'flex' })}>
 				{enhancer}
 			</div>}
-			<div /* className={css(customLayoutStyle(item))} */>
+			<div>
 				<div className={css({
 					flexGrow: '1',
 					textOverflow: 'ellipsis',
