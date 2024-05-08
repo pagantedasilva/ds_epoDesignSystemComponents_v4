@@ -1,14 +1,15 @@
 
  ## Behaviour:
  
- - List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down  
- - The cursor has to stay always in the input
- - The highlight item is not always done (see below)
-    - no highliht (-1) when there is an empty string
-    - highlight is done when there is a match and an input value 
-    - Arrow down will highlight the 1st item of the list then another key down move down
- - Filtering (ON/OFF) is not always activ (filter the items list based on input match)
- - Enabled (ON) on copy/paste action (see noOftypings variable)
- - Enabled (ON) on 1st typing in input
- - Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
- - Elements are bold depending on the input match. No bold is applied if the input is empty
+ - Header has sidebar, product logo, product name, left layout, right layout, utilities buttons
+ - Sidebar can be enabled/disabled and it has an onClick event defined
+ - Product logo can be enabled/disabled and it has an onClick defined
+ - Product name can be enabled/disabled
+ - Left layout has a ReactNode type. 
+ - Right layout has a ReactNode type. 
+ - Left layout has a ReactNode type. 
+ - Utilities buttons
+   - displayed always on the right
+   - enable/disable all or only few
+   - each one has an onClick event
+   - supports extra buttons that they will rendered on the left of default ones

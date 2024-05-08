@@ -34,9 +34,21 @@ export interface ProjectData {
 export type TSize = 'default' | 'compact';
 
 export interface ISidebarToggle {
+	/**
+	 * Enables the sidebar 
+	 */
 	toggleSidebar?: boolean;
+	/**
+	 * Size
+	 */
 	size?: TSize;
+	/**
+	 * Classname of the sidebar icon
+	 */
 	sidebarToggleClassName?: string;
+	/**
+	 * Event called when user clicks on
+	 */
 	onClickSidebarToggle?: (value) => void;
 }
 
@@ -65,7 +77,7 @@ export interface IDividerHeader {
 }
 
 export interface IProductLogo {
-	size?: "compact" | "default";
+	size?: TSize;
 	/**
 	 * Enable product logo section
 	 */
@@ -163,10 +175,6 @@ interface IHeaderProps {
 	 * Defines the background color of the header
 	 */
 	backgroundColor?: string;
-	/**
-	 * Defines the additional class namea of the header
-	 */
-	className?: string;
 	/**
 	 * Component sizes
 	 */

@@ -15,23 +15,6 @@ import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
 
-/** TB updated
- * Behaviour: 
- * 
- * List is open onFocus, onChange, onClick (case of error state) or using Arrow up/down  
- * The cursor has to stay always in the input
- * The highlight item is not always done (see below)
- * 	- no highliht (-1) when there is an empty string
- *  - highlight is done when there is a match and an input value 
- *  - Arrow down will highlight the 1st item of the list then another key down move down
- * Filtering (ON/OFF) is not always activ (filter the items list based on input match)
- *  - Enabled (ON) on copy/paste action (see noOftypings variable)
- * 	- Enabled (ON) on 1st typing in input
- * 	- Disabled (OFF) when any of onListClose, onItemSelect, onInputSelect is called
- * Elements are bold depending on the input match. No bold is applied if the input is empty
- * 
- */
-
 export const View = (props: IDummyProps) => {
 	const {
 		backgroundColor = 'var(--epods--color-bg)',
@@ -110,8 +93,8 @@ export const View = (props: IDummyProps) => {
 			<div data-header="product" className='d-flex align-items-center'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
 				{productLogo && <ProductLogo size={size} productLogoClassname={productLogoClassname} productLogoSource={productLogoSource} productLogoAsSVG={productLogoAsSVG} />}
-				{productName && <div className={css({ 
-					display: 'var(--epods--header-product-name-display)', 
+				{productName && <div className={css({
+					display: 'var(--epods--header-product-name-display)',
 					paddingRight: 'var(--epods--space-inset-s2)',
 				})}>{productName}</div>}
 				<HeaderDivider hasLeftSpacing={false} />
@@ -152,7 +135,6 @@ export const View = (props: IDummyProps) => {
 		<SideCanvas
 			ref={ref}
 			className={css({ zIndex: '1 !important', padding: '200px' })}
-			// width="500px"
 			offset={size === 'compact' ? "52px" : "70px"}
 			closeOnClickOutside
 			isOpen={isHeaderSideCanvasOpen}
@@ -174,7 +156,7 @@ export const View = (props: IDummyProps) => {
 				{activeSideCanvas === ActiveSideCanvas.HELP && (
 					<div>
 						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 className="h1">
+							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{helpTitle}
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
@@ -185,7 +167,7 @@ export const View = (props: IDummyProps) => {
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
 					<div>
 						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 className="h1">
+							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{appSwitcherTitle}
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />

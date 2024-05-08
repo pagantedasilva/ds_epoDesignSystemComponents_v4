@@ -8,20 +8,20 @@ import React from 'react';
 // TODO: to have one only place for all assets
 
 export const infoDescription = {
-    name: "File-number-input",
-    version: "v3.0.25",
+    name: "Header-neutral",
+    version: "v3.1.75",
     category: "Basics",
     type: "Internal component",
     based: "BaseWeb",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/epo/fileinput/",
-    figma: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=4064-347458&mode=design&t=SrhOYTckQ1Ao4x0W-0",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/epo-fileInput--playground-lite",
+    drupal: "https://batavia.internal.epo.org/designsystemmaster/epo/header-neutral/",
+    figma: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/iGKUJw3rkXw5XuybIe6Kdi/UI-kit-3.1---Next-(BETA)?type=design&node-id=2377-112980&mode=design&t=o8waEv3QQs104xzj-0",
+    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/story/epo-headerneutral--playground-lite",
     repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
     original: "/",
     usedby: [],
-    uses: ["Input", "Popover", "Tooltip", "Button", "Form-control" ],
+    uses: ["MIcon", "Button", "DropdownButton", "SideCanvas" ],
     changelog: [
-        { type: "RELEASE", version: "3.1.41", description: "New major version released." },
+        { type: "RELEASE", version: "3.1.75", description: "New major version released." },
     ],
     overridesID: ""
 }
