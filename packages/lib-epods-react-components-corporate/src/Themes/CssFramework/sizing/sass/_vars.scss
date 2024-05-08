@@ -1,5 +1,5 @@
-:root,
-:host {
+[epo-theme='corporate'],
+.corporate {
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -105,68 +105,6 @@
 	--epods--max-width-3: 660px;
 	--epods--max-width-4: 540px;
 	--epods--max-width-5: 480px;
-	/***/
-	/* Spacing - Inset square */
-	/* ------------------------- */
-	--epods--space-inset-xxxs: 2px;
-	--epods--space-inset-xxs: 2px;
-	--epods--space-inset-xs: 3px;
-	--epods--space-inset-xs2: 4px;
-	--epods--space-inset-s: 7px;
-	--epods--space-inset-s2: 11px;
-	--epods--space-inset-s3: 12px;
-	--epods--space-inset-m: 14px;
-	--epods--space-inset-m1: 18px;
-	--epods--space-inset-m2: 21px;
-	--epods--space-inset-l: 28px;
-	--epods--space-inset-xl: 56px;
-
-	/***/
-	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
-	/* ------------------------- */
-	--epods--space-inset-negative-xxxs: -2px;
-	--epods--space-inset-negative-xxs: -2px;
-	--epods--space-inset-negative-xs: -3px;
-	--epods--space-inset-negative-xs2: -4px;
-	--epods--space-inset-negative-s: -7px;
-	--epods--space-inset-negative-s2: -11px;
-	--epods--space-inset-negative-m: -14px;
-	--epods--space-inset-negative-m2: -21px;
-	--epods--space-inset-negative-l: -28px;
-	--epods--space-inset-negative-xl: -56px;
-
-	/***/
-	/* Spacing - Stack */
-	/* ------------------------- */
-	--epods--space-stack-xxs: 0 0 2px 0;
-	--epods--space-stack-xs: 0 0 3px 0;
-	--epods--space-stack-s: 0 0 7px 0;
-	--epods--space-stack-m: 0 0 14px 0;
-	--epods--space-stack-l: 0 0 28px 0;
-	--epods--space-stack-xl: 0 0 56px 0;
-
-	/***/
-	/* Spacing - Inline */
-	/* ------------------------- */
-	--epods--space-inline-xxs: 0 2px 0 0;
-	--epods--space-inline-xs: 0 3px 0 0;
-	--epods--space-inline-s: 0 7px 0 0;
-	--epods--space-inline-m: 0 14px 0 0;
-	--epods--space-inline-l: 0 28px 0 0;
-	--epods--space-inline-xl: 0 56px 0 0;
-
-	/***/
-	/* Spacing - Inset Squish */
-	/* ------------------------- */
-	--epods--space-inset-squish-s: 3px 7px;
-	--epods--space-inset-squish-m: 7px 14px;
-	--epods--space-inset-squish-l: 14px 28px;
-
-	/***/
-	/* Spacing - Inset Strech */
-	/* ------------------------- */
-	--epods--space-inset-strech-s: 11px 7px;
-	--epods--space-inset-strech-m: 22px 14px;
 
 	/***/
 	/* Icon sizes */
@@ -195,71 +133,68 @@
 	/* TODO: review the use of this variable */
 	--epods--card-img-size: 170px;
 
-	// XL and up variables
-	@media screen and (min-width: $epo-laptop-xl2) {
-		/***/
-		/* Spacing - Inset square */
-		/* ------------------------- */
-		--epods--space-inset-xxxs: 2px;
-		--epods--space-inset-xxs: 2px;
-		--epods--space-inset-xs: 4px;
-		--epods--space-inset-xs2: 4px;
-		--epods--space-inset-s: 8px;
-		--epods--space-inset-s2: 12px;
-		--epods--space-inset-s3: 14px;
-		--epods--space-inset-m: 16px;
-		--epods--space-inset-m1: 20px;
-		--epods--space-inset-m2: 24px;
-		--epods--space-inset-l: 32px;
-		--epods--space-inset-xl: 64px;
+	/***/
+	/* Spacing - Inset square */
+	/* ------------------------- */
+	--epods--space-inset-xxxs: 2px;
+	--epods--space-inset-xxs: 2px;
+	--epods--space-inset-xs: 4px;
+	--epods--space-inset-xs2: 4px;
+	--epods--space-inset-s: 8px;
+	--epods--space-inset-s2: 12px;
+	--epods--space-inset-s3: 14px;
+	--epods--space-inset-m: 16px;
+	--epods--space-inset-m1: 20px;
+	--epods--space-inset-m2: 24px;
+	--epods--space-inset-l: 32px;
+	--epods--space-inset-xl: 64px;
 
-		/***/
-		/* Spacing - Inset NEATIVE */
-		/* ------------------------- */
-		--epods--space-inset-negative-xxxs: -2px;
-		--epods--space-inset-negative-xxs: -2px;
-		--epods--space-inset-negative-xs: -4px;
-		--epods--space-inset-negative-xs2: -4px;
-		--epods--space-inset-negative-s: -8px;
-		--epods--space-inset-negative-s2: -12px;
-		--epods--space-inset-negative-m: -16px;
-		--epods--space-inset-negative-m2: -24px;
-		--epods--space-inset-negative-l: -32px;
-		--epods--space-inset-negative-xl: -64px;
+	/***/
+	/* Spacing - Inset NEATIVE */
+	/* ------------------------- */
+	--epods--space-inset-negative-xxxs: -2px;
+	--epods--space-inset-negative-xxs: -2px;
+	--epods--space-inset-negative-xs: -4px;
+	--epods--space-inset-negative-xs2: -4px;
+	--epods--space-inset-negative-s: -8px;
+	--epods--space-inset-negative-s2: -12px;
+	--epods--space-inset-negative-m: -16px;
+	--epods--space-inset-negative-m2: -24px;
+	--epods--space-inset-negative-l: -32px;
+	--epods--space-inset-negative-xl: -64px;
 
-		/***/
-		/* Spacing - Stack */
-		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 2px 0;
-		--epods--space-stack-xs: 0 0 4px 0;
-		--epods--space-stack-s: 0 0 8px 0;
-		--epods--space-stack-m: 0 0 16px 0;
-		--epods--space-stack-l: 0 0 32px 0;
-		--epods--space-stack-xl: 0 0 64px 0;
+	/***/
+	/* Spacing - Stack */
+	/* ------------------------- */
+	--epods--space-stack-xxs: 0 0 2px 0;
+	--epods--space-stack-xs: 0 0 4px 0;
+	--epods--space-stack-s: 0 0 8px 0;
+	--epods--space-stack-m: 0 0 16px 0;
+	--epods--space-stack-l: 0 0 32px 0;
+	--epods--space-stack-xl: 0 0 64px 0;
 
-		/***/
-		/* Spacing - Inline */
-		/* ------------------------- */
-		--epods--space-inline-xxs: 0 2px 0 0;
-		--epods--space-inline-xs: 0 4px 0 0;
-		--epods--space-inline-s: 0 8px 0 0;
-		--epods--space-inline-m: 0 16px 0 0;
-		--epods--space-inline-l: 0 32px 0 0;
-		--epods--space-inline-xl: 0 64px 0 0;
+	/***/
+	/* Spacing - Inline */
+	/* ------------------------- */
+	--epods--space-inline-xxs: 0 2px 0 0;
+	--epods--space-inline-xs: 0 4px 0 0;
+	--epods--space-inline-s: 0 8px 0 0;
+	--epods--space-inline-m: 0 16px 0 0;
+	--epods--space-inline-l: 0 32px 0 0;
+	--epods--space-inline-xl: 0 64px 0 0;
 
-		/***/
-		/* Spacing - Inset Squish */
-		/* ------------------------- */
-		--epods--space-inset-squish-s: 4px 8px;
-		--epods--space-inset-squish-m: 8px 16px;
-		--epods--space-inset-squish-l: 16px 32px;
+	/***/
+	/* Spacing - Inset Squish */
+	/* ------------------------- */
+	--epods--space-inset-squish-s: 4px 8px;
+	--epods--space-inset-squish-m: 8px 16px;
+	--epods--space-inset-squish-l: 16px 32px;
 
-		/***/
-		/* Spacing - Inset Strech */
-		/* ------------------------- */
-		--epods--space-inset-strech-s: 12px 8px;
-		--epods--space-inset-strech-m: 24px 16px;
-	}
+	/***/
+	/* Spacing - Inset Strech */
+	/* ------------------------- */
+	--epods--space-inset-strech-s: 12px 8px;
+	--epods--space-inset-strech-m: 24px 16px;
 
 	/* z-Index */
 	--epods--zindex-switcher-card-expanded: 2;
@@ -280,16 +215,13 @@
 	--epods--toolbar-button-height: 36px;
 	--epods--toolbar-button-width: 40px;
 	--epods--icon-size-sidebar: 20px;
-	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-item-height: 50px;
 	--epods--sidebar-width: 292px;
 	--epods--sidebar-width-collapsed: 96px;
 	--epods--color-sidebar-selected-border-left: var(--epods--color-blue-50);
 	--epods--color-sidebar-selected-border-right: var(--epods--color-blue-100);
 	--epods--color-sidebar-hover: var(--epods--color-bluegrey-50);
 
-	@media only screen and (min-width: $epo-laptop-xl2) {
-		--epods--sidebar-item-height: 50px;
-	}
 
 	--epods--breakpoint-smartphone-xs: 1px;
 	--epods--breakpoint-smartphone-plus-xs: 414px;
@@ -303,23 +235,12 @@
 
 	/* App Switcher */
 
-	--epods--app-switcher-width: 78px;
-	--epods--app-switcher-height: 105px;
-	--epods--app-switcher-text-width: 64px;
+	--epods--app-switcher-width: 84px;
+	--epods--app-switcher-height: 108px;
+	--epods--app-switcher-text-width: 68px;
 	--epods--app-switcher-text-height: 36px;
-	--epods--app-switcher-logo-width: 64px;
-	--epods--app-switcher-logo-height: 58px;
-	--epods--app-switcher-gird-gap: 2px;
-	--epods--app-switcher-p-logo-bottom: 6px;
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--app-switcher-width: 84px;
-		--epods--app-switcher-height: 108px;
-		--epods--app-switcher-text-width: 68px;
-		--epods--app-switcher-text-height: 36px;
-		--epods--app-switcher-logo-width: 68px;
-		--epods--app-switcher-logo-height: 60px;
-		--epods--app-switcher-gird-gap: 4px;
-		--epods--app-switcher-p-logo-bottom: 8px;
-	}
+	--epods--app-switcher-logo-width: 68px;
+	--epods--app-switcher-logo-height: 60px;
+	--epods--app-switcher-gird-gap: 4px;
+	--epods--app-switcher-p-logo-bottom: 8px;
 }
