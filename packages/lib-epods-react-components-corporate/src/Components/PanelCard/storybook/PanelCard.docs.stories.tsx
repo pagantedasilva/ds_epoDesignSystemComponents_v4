@@ -1,7 +1,7 @@
 import React from 'react';
-import { PanelCard, PanelCardBody, PanelCardFooter, PanelCardHeader, PanelCardProps } from '..';
+import { PanelCard, PanelCardBody, PanelCardFooter, PanelCardHeader } from '..';
 import { Button } from '@epo/epods-react-components-neutral/src/Components';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { PanelCardProps } from '../types';
 
 export default {
 	title: 'Information/Panel Card',
@@ -15,11 +15,9 @@ export default {
 				disable: false,
 				type: {
 					summary: 'String',
-					//detail: 'something really really long',
 				},
 				defaultValue: {
 					summary: 'default',
-					//detail: 'Something'
 				},
 			},
 			type: {
@@ -47,7 +45,6 @@ export default {
 const Footer = <Button theme="secondary" iconBefore='arrow_forward'>Card Action 1</Button>
 
 export const _Playground = ({ header = "Card title", headerIcon = "info", footer = Footer, ...args }: PanelCardProps) => {
-	const [css] = useStyletron();
 	return (
 		<PanelCard {...args}>
 			<PanelCardHeader headerIcon={headerIcon}>
