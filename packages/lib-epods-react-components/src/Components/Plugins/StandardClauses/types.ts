@@ -7,6 +7,7 @@ interface StandardClause {
 }
 interface StandardClauseItems {
   id: string,
+  category?: string,
   title: string,
   description: string,
   isDisabled?: boolean,
@@ -14,13 +15,13 @@ interface StandardClauseItems {
 interface StandardClausesContentProps {
   t?: (text: string) => string,
   handleClose: () => void,
-  handleSave: (txt: string) => void,
+  handleSave: (txt: string, clause?: StandardClauseItems) => void,
   standardCausesData: StandardClause[],
 }
 interface StandardClausesDialogProps {
   openModal: boolean,
   handleClose: () => void,
-  handleSave: (text: string) => void,
+  handleSave: (text: string, clause?: StandardClauseItems) => void,
   standardCauses: StandardClause[],
   mountNode?: ReactNode,
 }
