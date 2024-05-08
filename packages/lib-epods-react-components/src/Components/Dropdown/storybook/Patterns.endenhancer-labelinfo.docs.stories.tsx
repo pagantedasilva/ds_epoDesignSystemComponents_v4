@@ -130,7 +130,8 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							label: 'Aqua',
 							id: '#00FFFF',
 							after: (
-								<span className="text-muted d-inline-block text-right text-regular" style={{width: '80px'}}>
+								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
+									whiteSpace: 'nowrap'}}>
 									Ctrl + h
 								</span>
 							),
@@ -139,7 +140,8 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							label: 'Aquamarine Aquamarine Aquamarine Aquamarine',
 							id: '#7FFFD4',
 							after: (
-								<span className="text-muted d-inline-block text-right text-regular" style={{width: '80px'}}>
+								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
+								whiteSpace: 'nowrap'}}>
 									Ctrl + a
 								</span>
 							),
