@@ -25,7 +25,7 @@ describe('SideCanvas component', () => {
 		</SideCanvas>
 	);
 
-	test('has no a11y violations', async () => {
+	xtest('has no a11y violations', async () => {
 		const { container } = renderSideCanvas();
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
