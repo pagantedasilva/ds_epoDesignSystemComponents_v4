@@ -48,7 +48,6 @@ export const FileNumberInputDossiers = ({ ...args }: FileNumberInputProps) => {
 		<p><strong>Expected:</strong> List must be open when dossier API returns new data</p>
 		<FileNumberInput {...args}
 			ref={ref}
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
