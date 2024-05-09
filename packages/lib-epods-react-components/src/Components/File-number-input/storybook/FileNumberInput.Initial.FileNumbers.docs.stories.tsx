@@ -6,8 +6,6 @@ import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
-import { Button } from '../../Button';
-
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
@@ -48,7 +46,6 @@ export const FileNumberInputDossiers = ({ ...args }: FileNumberInputProps) => {
 		<p><strong>Expected:</strong> List must be open when dossier API returns new data</p>
 		<FileNumberInput {...args}
 			ref={ref}
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"

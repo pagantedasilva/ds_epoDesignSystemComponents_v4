@@ -34,7 +34,6 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 		<p><strong>Expected:</strong> Cursor is in the input, any interaction with the input removes the error message</p>
 		<FileNumberInput {...args}
 			ref={ref}
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
