@@ -6,8 +6,6 @@ import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig'
 
-import { Button } from '../../Button';
-
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,

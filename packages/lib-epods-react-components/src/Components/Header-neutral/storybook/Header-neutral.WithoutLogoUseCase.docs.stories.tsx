@@ -36,8 +36,6 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
 	const [isFamilyCCDOpen, setIsFamilyCCDOpen] = React.useState(false);
 	const [isOCROpen, setIsOCROpen] = React.useState(false);
 	const [isTOCOpen, setIsTOCOpen] = React.useState(false);
-	// const [isRightLayoutDisplayed, setIsRightLayoutDisplayed] = React.useState(true);
-	// const [isLeftLayoutDisplayed, setIsLeftLayoutDisplayed] = React.useState(true);
 
 	const [isSettingsEnabled, setIsSettingsEnabled] = React.useState(true);
 	const [isAppSwitcherEnabled, setIsAppSwitcherEnabled] = React.useState(true);

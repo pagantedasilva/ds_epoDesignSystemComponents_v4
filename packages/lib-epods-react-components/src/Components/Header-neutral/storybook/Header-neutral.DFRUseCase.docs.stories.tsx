@@ -15,7 +15,6 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './DFR.scss';
-import useWindowSize from '../../../Lib/FlexLayout/utils/hooks/useWindowSize';
 
 export default {
 	title: 'EPO/HeaderNeutral/Variants',
