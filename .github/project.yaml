@@ -6,6 +6,6 @@ build:
 staticAnalysis:
   # defaults to ["onCommit", "onPullRequest", "onRelease"] - running analysis on every commit, PR and on managed branches
   enabled: ["onCommit","onPullRequest", "onRelease"]
-  projectName": "DES - EPO Design System Develop"
-  projectKey: "des:epo-design-system-develop"
+  projectName": "DES - EPO Design System v4"
+  projectKey: "des:epo-design-system-v4"
   failOnSonarQube: false
