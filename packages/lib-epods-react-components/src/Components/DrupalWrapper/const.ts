@@ -1,33 +1,4 @@
-import { SideNavItem } from './types';
 import { StyleObject } from 'styletron-react';
-
-export const ANALYTICS_SIDE_NAV: SideNavItem[] = [
-	{
-		id: '1_ADOPTION_LEVEL',
-		label: 'Adoption level',
-		onClick: () => (location.href = 'https://google.com'),
-		items: [{ id: '1.1_TEST', label: 'This is a test', onClick: () => (location.href = 'https://google.com') }],
-	},
-	{
-		id: '2_LIBRARY_IN_APPS',
-		label: 'Library in Apps',
-		onClick: () => (location.href = 'https://google.com'),
-	},
-	{
-		id: '3_UI_KIT',
-		label: 'UI kit',
-		onClick: () => (location.href = 'https://google.com'),
-		items: [
-			{ id: '2.1_TEST', label: 'This is a test', onClick: () => (location.href = 'https://google.com') },
-			{ id: '2.2_TEST', label: 'This is a test', onClick: () => (location.href = 'https://google.com') },
-		],
-	},
-	{
-		id: '4_WEBSITE',
-		label: 'Webiste',
-		onClick: () => (location.href = 'https://google.com'),
-	},
-];
 
 export const SIDEBAR_BASE_STYLES: StyleObject = {
 	height: '48px',

@@ -202,7 +202,6 @@ export const Filter = () => {
 };
 
 export const Template = () => {
-
 	const [cars] = useState<CarsData[]>(dataCars);
 
 	const colorTemplate = (data: CarsData) => <span style={{ color: data['color'] }}>{data['color']}</span>;

@@ -27,32 +27,33 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
 	const [result, setResult] = React.useState('');
 	const [dValue, setdValue] = React.useState('');
 
-	return (
-		<div className="p-m d-flex align-items-center">
-			<FileNumberInput
-				{...args}
-				autofocus
-				dossiers={dossiers}
-				inputPlaceholder="Enter number"
-				actionButtonTooltip="Open"
-				defaultValue={dValue}
-				onItemSelect={(item) => {
-					console.log('item selected', item);
-					setResult(item + ' was selected by selecting an item');
-					setdValue('');
-				}}
-				onInputSelect={(item) => {
-					console.log('input selected', item);
-					setResult(item + ' was selected from input');
-					setdValue('');
-				}}
-				onButtonClick={(item) => {
-					console.log('input selected', item);
-					setResult(item + ' was selected by clicking on action button');
-					setdValue('');
-				}}
-			/>
-			<div>{result ? <p className="ml-m">{result}</p> : null}</div>
+	return (<div className="p-m d-flex" style={{ height: '400px', zIndex: 2 }}>
+		<FileNumberInput {...args}
+			autofocus
+			dossiers={dossiers}
+			inputPlaceholder='Enter number'
+			actionButtonTooltip="Open"
+			defaultValue={dValue}
+			onItemSelect={(item) => {
+				console.log('item selected', item);
+				setResult(item + ' was selected by selecting an item');
+				setdValue('');
+			}}
+			onInputSelect={(item) => {
+				console.log('input selected', item);
+				setResult(item + ' was selected from input');
+				setdValue('');
+			}}
+			onButtonClick={(item) => {
+				console.log('input selected', item);
+				setResult(item + ' was selected by clicking on action button');
+				setdValue('');
+			}}
+		/>
+		<div>
+			{result ? <p className='ml-m'>{result}</p>: null}
 		</div>
+		</div>
+
 	);
 };

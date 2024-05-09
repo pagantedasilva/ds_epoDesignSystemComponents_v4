@@ -24,7 +24,7 @@ export const SidebarItem = (props: { item: SideNavItem; onClickNextLevel?: () =>
 			})}
 			onClick={item.onClick}
 		>
-			<p className="m-0">{item.label}</p>
+			{item.children}
 			{!!item?.items && (
 				<Button
 					iconBefore="keyboard_arrow_right"

@@ -9,12 +9,11 @@ import { ReactNode } from 'react';
  */
 // Custom props shared between smart and dummy
 
-
-export declare const Size : {
-	readonly default: "default",
-	readonly compact: "compact",
-	readonly mini: "mini",
-	readonly large: "large",
+export declare const Size: {
+	readonly default: 'default';
+	readonly compact: 'compact';
+	readonly mini: 'mini';
+	readonly large: 'large';
 };
 
 /**
@@ -22,11 +21,10 @@ export declare const Size : {
  */
 export type TSize = keyof typeof Size | string;
 
-export declare const TTextDisplayMode : {
-	readonly truncated: 'truncated',
-	readonly wrapped: 'wrapped',
+export declare const TTextDisplayMode: {
+	readonly truncated: 'truncated';
+	readonly wrapped: 'wrapped';
 };
- 
 
 export interface ISharedOwnProps {
 	/**
@@ -42,13 +40,18 @@ export interface ISharedOwnProps {
 	 */
 	description?: ReactNode;
 	/**
-	 * Sizes of the checkbox
+	 * Sizes of the checkbox label
 	 */
 	size?: TSize;
+	/**
+	 * Sizes of the checkbox
+	 */
+	checkboxSize?: 'large' | 'default' | 'compact' | 'mini' | string;
 	/**
 	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
 	 */
 	textDisplayMode?: keyof typeof TTextDisplayMode;
+	isListItem?: boolean;
 }
 
 // External libraries props shared between smart and dummy
