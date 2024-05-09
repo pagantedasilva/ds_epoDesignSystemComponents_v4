@@ -1,0 +1,40 @@
+:root,
+[epo-theme='corporate'] {
+    --epods--contentcard-root-radius: 4px;
+    --epods--contentcard-root-border-color: var(--epods--color-border);
+    --epods--contentcard-root-width: 344px;
+    
+    --epods--contentcard-content-padding-top: var(--epods--space-inset-m);
+    --epods--contentcard-content-padding-bottom: var(--epods--space-inset-m);
+    --epods--contentcard-content-padding-right: var(--epods--space-inset-m);
+    --epods--contentcard-content-padding-left: var(--epods--space-inset-m);
+    
+    --epods--contentcard-tag-padding: 3px 12px 5px;
+    --epods--contentcard-tag-radius: 4px;
+    --epods--contentcard-tag-top: var(--epods--space-inset-m);
+    --epods--contentcard-tag-color: var(--epods--color-corporate-neutral-white);
+    --epods--contentcard-tag-background-color: var(--epods--color-corporate-cool-grey-15);
+
+    --epods--contentcard-button-top: var(--epods--space-inset-s);
+    --epods--contentcard-button-right: var(--epods--space-inset-s);
+    --epods--contentcard-button-gap: var(--epods--space-inset-s);
+    
+
+
+    @media screen and (min-width: $smartphone-plus-xs) {
+        --epods--contentcard-width: 536px;
+    }
+    
+	@media screen and (min-width: $tablet-portrait-md) {
+        --epods--contentcard-width: 224px;
+	}
+    
+	@media screen and (min-width: $tablet-landscape-lg) {
+        --epods--contentcard-width: 292px;
+	}
+    
+	@media screen and (min-width: $epo-laptop-small-xl) {
+        --epods--contentcard-width: 384px;
+	}	
+
+}
