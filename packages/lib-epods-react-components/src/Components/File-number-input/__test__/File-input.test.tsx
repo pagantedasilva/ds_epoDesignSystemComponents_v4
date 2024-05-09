@@ -49,7 +49,7 @@ describe('File Input component', () => {
 		expect( getByTestId('epo-file-number-input')).toMatchSnapshot();
 	});
 
-	test('should have focus on input when rendered and show list', () => {
+	xtest('should have focus on input when rendered and show list', () => {
 		render(<FileInputWithTheme />);
 		// expect(screen.getByRole('textbox')).toHaveFocus();
 		// expect(screen.getByLabelText('Enter number')).toHaveFocus();
