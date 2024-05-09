@@ -4,8 +4,8 @@ build:
     
 # https://git.epo.org/platform/javascript-ref-app/blob/master/.github/project.yaml#L23-L24
 staticAnalysis:
-  # defaults to ["onCommit", "onPullRequest", "onRelease"] - running analysis on every commit, PR and on managed branches
-  enabled: ["onCommit","onPullRequest", "onRelease"]
-  projectName": "DES - EPO Design System v4"
-  projectKey: "des:epo-design-system-v4"
-  failOnSonarQube: false
+    # defaults to ["onCommit", "onPullRequest", "onRelease"] - running analysis on every commit, PR and on managed branches
+    enabled: ["onCommit","onPullRequest", "onRelease"]
+    projectName": "DES - EPO Design System v4"
+    projectKey: "des:epo-design-system-v4"
+    failOnSonarQube: false
