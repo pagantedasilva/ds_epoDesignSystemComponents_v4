@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 28. https://dequeuniversity.com/rules/axe/4.8/html-lang-valid -->
+<html lang="eng">
+  <head>
+    <title>Example page with some accessibility issues</title>
+  </head>
+  <body>
+    <main>
+      <!-- 24. https://dequeuniversity.com/rules/axe/4.8/empty-heading -->
+      <h3></h3>
+      <h2>This is a static sample page with some accessibility issues</h2>
+      <!-- 34. https://dequeuniversity.com/rules/axe/4.8/list -->
+      <ul id="example-accessibility-violations">
+        <li>This text box has no accessible label: 
+          <!-- 32. https://dequeuniversity.com/rules/axe/4.8/label -->
+          <input type="text">
+        </li>
+        <li>This text's color contrast is too low: <span style="color: #A2A2A2">low-contrast text</span></li>
+        <li>This text has an invalid "role" attribute: 
+          <!-- 14. https://dequeuniversity.com/rules/axe/4.8/aria-roles -->
+          <span role="invalid">span with invalid role</a>
+        </li>
+        <!-- 34. https://dequeuniversity.com/rules/axe/4.8/list -->
+        <p>This element should not be inside the ul.</p>
+      </ul>
+      <li>This is a li element not contained</li>
+      <!-- 17. https://dequeuniversity.com/rules/axe/4.8/aria-tooltip-name -->
+      <div role="tooltip" id="alempty" aria-label=""></div>
+      <div style="background-color:#7a7a7a;color:#0000ff;padding:20px;">
+        <!-- Heading levels should only increase by one
+        Rule ID: heading-order Ruleset: axe-core 4.7 User Impact: Moderate 
+        Guidelines: Deque Best Practice -->
+        <h4>Title of div with contrast issue</h4>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer fermentum imperdiet iaculis. Pellentesque convallis suscipit justo. Duis tincidunt urna porttitor est vehicula rhoncus quis ut lacus. Morbi tellus diam, rutrum ac hendrerit auctor, volutpat et risus. Vivamus ac lacus consequat felis varius auctor quis id est. Nam lectus felis, malesuada suscipit lectus vel, egestas suscipit orci. Sed mollis enim nisi, in congue felis malesuada id.</p>
+      </div>
+      <!-- 43. https://dequeuniversity.com/rules/axe/4.8/tabindex -->
+      <iframe
+        srcdoc="<button>Click me</button>"
+        tabindex="1"
+        title="iframe"
+      > 
+    </iframe>
+      <div style="background: #FFF">
+        <p style="color: #000; opacity: .3">
+            This black text with 30% opacity has a contrast ratio of 2.1:1 on the white background.
+        </p>
+      </div>
+      <table>
+          <caption>Teddy bear collectors:</caption>
+        <tr> 
+          <th scope="row">Last Name</th>
+          <!-- 25. https://dequeuniversity.com/rules/axe/4.8/empty-table-header -->
+          <th></th>
+          <th scope="col">City</th>
+        </tr>
+        <tr>
+          <td>Zeki</td>
+          <td>Rome</td>
+          <td>Min</td>
+        </tr>
+      </table>
+    </main>
+  </body>
+</html>
