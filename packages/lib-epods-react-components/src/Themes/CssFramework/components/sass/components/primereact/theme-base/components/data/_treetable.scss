@@ -150,6 +150,8 @@
 
 // theme
 .p-treetable {
+	border: $tableBodyBorder;
+	line-height: $tableLineHeight;
 	.p-paginator-top {
 		border-width: $tableTopPaginatorBorderWidth;
 		border-radius: 0;
@@ -201,6 +203,7 @@
 
 	.p-sortable-column {
 		outline-color: $focusOutlineColor;
+		outline-offset: -1px;
 
 		.p-sortable-column-icon {
 			color: $tableHeaderCellIconColor;
@@ -265,7 +268,7 @@
 			}
 
 			&:focus-visible {
-				outline: 0.15rem solid $focusOutlineColor;
+				outline-color: $focusOutlineColor;
 				outline-offset: -0.15rem;
 			}
 

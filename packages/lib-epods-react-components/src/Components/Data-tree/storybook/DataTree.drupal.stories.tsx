@@ -1,4 +1,3 @@
-import { ChevronRight } from 'baseui/icon';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { DataTree, Row } from '..';
 import { Dropdown } from '../..';
@@ -22,6 +21,8 @@ import {
 	dataBMCD,
 	folderStructureData,
 } from './exampleData';
+import { Toolbar } from '../../Paginator/templates';
+import ChevronRight from '../../../Icons/ChevronRight';
 
 export default {
 	title: 'Information/DataTree',
@@ -302,7 +303,7 @@ export const ToolbarPaginator = () => {
 			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			paginatorTemplate="Toolbar"
+			paginatorTemplate={Toolbar}
 			paginator
 			rows={3}
 		>

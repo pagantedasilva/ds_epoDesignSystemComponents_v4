@@ -1,5 +1,5 @@
 import { Dropdown } from 'primereact/dropdown';
-import { PaginatorTemplate, PaginatorTemplateOptions } from 'primereact/paginator';
+import { PaginatorCurrentPageReportOptions, PaginatorTemplate, PaginatorTemplateOptions } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
 import { borderColor, marginSize } from '../../Utilities/utils/Theming';
@@ -7,6 +7,7 @@ import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Input } from '../Input';
 import { IDummyProps } from './types';
+import { Event } from '../../Icons/Event';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -250,9 +251,9 @@ type TItem = {
 	id: number;
 };
 
-const CurrentPageReportWithSearch = (props: IDummyProps) => {
+const CurrentPageReportWithSearch = (options: PaginatorCurrentPageReportOptions) => {
 	let items: TItem[] = [];
-	const totalPages = Math.ceil(props.totalRecords / props.rows);
+	const totalPages = Math.ceil(options.totalRecords / options.rows);
 
 	for (let i = 1; i < totalPages + 1; i++) {
 		items.push({
@@ -260,12 +261,21 @@ const CurrentPageReportWithSearch = (props: IDummyProps) => {
 			id: i,
 		});
 	}
+	const [currentPage, setCurrentPage] = React.useState<string>('1');
+	const [first, setFirst] = React.useState<number>(0);
+
+	const onPageInputKeyDown = (event, options: PaginatorCurrentPageReportOptions) => {
+		const page = parseInt(event.value[0]?.id);
+		let _first = first;
+		_first = currentPage ? options.rows * (page - 1) : 0;
+		setFirst(_first);
+		console.log(Event);
+		setCurrentPage(event.value[0].id);
+	};
 
 	return (
 		<span>
 			<DSDropdown
-				id="epo-dropdown-97586"
-				name="epo-dropdown-97586"
 				ControlContainerStyle={{
 					minWidth: '56px',
 					maxWidth: '70px',
@@ -275,8 +285,8 @@ const CurrentPageReportWithSearch = (props: IDummyProps) => {
 				clearable={false}
 				preset="combo"
 				placeholder=" "
-				value={props.page}
-				onChange={(e) => onDropdownPageChange(e, props)}
+				value={[{ label: currentPage, id: currentPage }]}
+				onChange={(e) => onPageInputKeyDown(e, options)}
 				options={items}
 				className="paginator-combo-select"
 				maxDropdownHeight="200px"
@@ -508,9 +518,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="First page"
 				iconAfter="first_page"
 				theme="tertiary"
+				className="first-page-toolbar"
 				onClick={options.onClick}
 				disabled={options.disabled}
-				className="first-page-toolbar"
 			></Button>
 		);
 	},
@@ -550,6 +560,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 			></Button>
 		);
 	},
+	CurrentPageReport: (options: PaginatorCurrentPageReportOptions) => CurrentPageReportWithSearch(options),
 };
 
 export const getPaginatorTemplate = (props: IDummyProps) => {
@@ -607,7 +618,7 @@ export const getPaginatorTemplate = (props: IDummyProps) => {
 			break;
 
 		case 'Toolbar':
-			Toolbar.CurrentPageReport = CurrentPageReportWithSearch(props);
+			// Toolbar.CurrentPageReport = CurrentPageReportWithSearch(props);
 			paginatorStyle = Toolbar;
 			break;
 
