@@ -254,7 +254,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}, []);
 
 	return <FormControl
-		className={css({ margin: '0px', maxWitdh: '100px' })}
+		className={css({ margin: '0px' })}
 		isCaptionOverlay={isErrorDisplayedAsOverlay}
 		caption={isError ? errorMessage : null}
 		error={isError}
