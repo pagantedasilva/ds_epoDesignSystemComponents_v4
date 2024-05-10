@@ -7,9 +7,11 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import meta from '../../meta-data.json';
+import ReactFocusLock from 'react-focus-lock';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const { focusLock = true } = props
 	const closeOffset = props.offset
 		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ' + 10px)'
 		: 'calc(var(--epods--drawer-close-spacing-top) + 10px)';
@@ -82,11 +84,11 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 
 				let _dettached = dettached
 					? {
-							height: '80vh',
-							width: '80vw',
-							left: '10vw',
-							top: '10vh',
-					  }
+						height: '80vh',
+						width: '80vw',
+						left: '10vw',
+						top: '10vh',
+					}
 					: {};
 				return {
 					...drawerContainerStyle(_shadow, $theme),
@@ -95,19 +97,36 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			},
 		},
 		Root: {
-			style: {
-				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
-				width: props.showBackdrop ? 'auto' : 'fit-content',
-			},
-			props: {
-				'data-epo': `epo-drawer-${meta.version}`,
-				part: `epo-drawer-${meta.version}`,
-				id: props.id,
-				className: props.className,
-				...HTMLAttrs.ariaProps,
-				...HTMLAttrs.dataProps,
-				...getBaseCustomProps(props),
-			},
+			component: ({ children, ...propsRoot }) => {
+				const allProps = {
+					...propsRoot,
+					'data-epo': `epo-drawer-${meta.version}`,
+					part: `epo-drawer-${meta.version}`,
+					id: props.id,
+					className: props.className,
+					...HTMLAttrs.ariaProps,
+					...HTMLAttrs.dataProps,
+					...getBaseCustomProps(props),
+					style: {
+						zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
+						width: props.showBackdrop ? 'auto' : 'fit-content',
+					}
+				}
+				/**
+				 * Baseweb bug: component has a bug with the focus lock
+				 */
+				return (<>
+					{focusLock
+						? <ReactFocusLock>
+							: <div {...allProps}>
+								{children}
+							</div>
+						</ReactFocusLock>
+						: <div {...allProps}>
+							{children}
+						</div>}
+				</>)
+			}
 		},
 	};
 };

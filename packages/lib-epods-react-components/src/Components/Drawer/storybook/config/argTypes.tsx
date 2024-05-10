@@ -20,6 +20,17 @@ export const argTypes = {
         },
         control: { type: 'boolean' },
     },
+    focusLock: {
+        description: 'Defines if the focus can move out of the Drawer',
+        table: {
+            category: 'Control',
+            type: {
+                summary: "boolean'",
+            },
+        },
+        control: { type: 'boolean' },
+        defaultValue: true,
+    },
     anchor: {
         description: 'Window side from which the drawer originates',
         table: {
@@ -64,6 +75,7 @@ export const argTypes = {
                 {'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
             </>
         ),
+        control: { type: 'text' },
         defaultValue: '50px'
     },
     showBackdrop: {
@@ -75,6 +87,7 @@ export const argTypes = {
     //removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
     zIndex: {
         description: 'Sets the z-index attribute',
+        control: { type: 'text' },
         table: { category: 'Control' }
     },
     children: {
