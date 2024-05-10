@@ -239,7 +239,7 @@ exports[`File Input styles should match snapshot with contextmenu 1`] = `
   >
     <button
       aria-label="false"
-      class="force-square-height-based ml-xs epo_cp epo_cq epo_bv epo_cr epo_cs epo_ct epo_cu epo_cv epo_b1 epo_b3 epo_b2 epo_b4 epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_gk epo_gl epo_gm epo_gn epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_ba epo_bb epo_b8 epo_b9 epo_dl epo_dm epo_dn epo_do epo_dp epo_c2 epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_at epo_dy epo_bn epo_dz epo_e0 epo_go epo_gp epo_gq epo_gr epo_e1 epo_e2 epo_e3 epo_e4 epo_e5"
+      class="force-square-height-based ml-xs epo_cp epo_cq epo_bv epo_cr epo_cs epo_ct epo_cu epo_cv epo_b1 epo_b3 epo_b2 epo_b4 epo_cg epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_gn epo_go epo_gp epo_gq epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_ba epo_bb epo_b8 epo_b9 epo_dl epo_dm epo_dn epo_do epo_dp epo_c2 epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_at epo_dy epo_bn epo_dz epo_e0 epo_gr epo_gs epo_gt epo_gu epo_e1 epo_e2 epo_e3 epo_e4 epo_e5"
       data-active="false"
       data-baseweb="button"
       data-disabled="false"
@@ -288,7 +288,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
     tabindex="-1"
   >
     <div
-      class="epo_au epo_av epo_aw epo_ar epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_gu epo_gv epo_gw epo_gx epo_gy epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx"
+      class="epo_au epo_av epo_aw epo_ar epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_gx epo_gy epo_gz epo_h0 epo_h1 epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx"
       data-baseweb="input"
       data-epo="epo-input-30x"
       part="epo-input-30x"
