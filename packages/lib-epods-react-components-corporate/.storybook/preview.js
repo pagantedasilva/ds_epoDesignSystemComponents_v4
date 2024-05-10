@@ -8,23 +8,15 @@ import addHeadWarning from './head-warning'; // BUILD
 import { ThemeSwitcherPG } from './ThemeSwitcherPG';
 
 //* SERVE remove 1st slash to switch between SERVE or BUILD commented section
+
+// RESETS
+import '@epo/epods-react-components-neutral/lib/CSS/reset.min.css'; // reset + reboot (new one)
+
+// FOUNDATIONS
+import '@epo/epods-react-components-neutral/lib/CSS/color-palette.min.css'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
-import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
-import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
+import '@epo/epods-react-components-neutral/lib/CSS/sizing.min.css'; // root
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
-
-
-//import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
-//import '../../lib-epods-react-components/src/Themes/CssFramework/theme-light/sass/main.scss'; // base
-import '@epo/epods-react-components-neutral/lib/CSS/theme-light.min.css'
-import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
-import '@epo/epods-react-components-neutral/lib/CSS/components-baseui.min.css';
-import '@epo/epods-react-components-neutral/lib/CSS/components-primereact.min.css';
-import '../src/Themes/CssFramework/components/sass/components/common';
-import '../src/Themes/CssFramework/components/sass/components/primereact';
-//import '../../lib-epods-react-components-itc/lib/CSS/theme-light.min.css'
-//import '../../lib-epods-react-components-itc/lib/CSS/components-baseui.min.css'
-import './dark.css'
 
 // CSS FONTS AND ICON
 import '@epo/epods-react-components-neutral/lib/CSS/fontface-neutral.min.css';
@@ -33,10 +25,19 @@ import '@epo/epods-react-components-neutral/lib/CSS/typography.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/fontface-epoicons-full.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/iconography-full.min.css';
 
+// THEME
+import '@epo/epods-react-components-neutral/lib/CSS/theme-light.min.css'
+import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
+import '@epo/epods-react-components-neutral/lib/CSS/components.min.css';
+import '../src/Themes/CssFramework/components/sass/components/common';
+import '../src/Themes/CssFramework/components/sass/components/primereact';
+import './dark.css'
+
 // CSS UTILITIES
 import '@epo/epods-react-components-neutral/lib/CSS/utilities.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/container.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/utilities-responsive.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/grid.min.css'; //layout
 
 /*/ // BUILD
 import './CSS/reset.min.css'; // root
