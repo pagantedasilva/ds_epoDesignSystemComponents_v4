@@ -327,14 +327,41 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						if (onListClose) {
 							onListClose();
 						}
-					}}
-					onEsc={() => {
-						setIsListOpen(false);
-						setInputFocused(false);
-						setInputValue(previousValue);
-						setFilteredDossiers(initialDossiers);
-						if (onListClose) {
-							onListClose();
+					}
+				}}
+				showArrow={false}
+				placement={listPlacement}
+				mountNode={popoverMountNode || spanRef.current}
+				ignoreBoundary={ignoreBoundary}
+				isOpen={isListOpen}
+				popoverMargin={8}
+				size={size}
+				onClickOutside={() => {
+					setIsListOpen(false);
+					setInputFocused(false);
+					setInputValue(previousValue);
+					setFilteredDossiers(initialDossiers);
+					if (onListClose) {
+						onListClose();
+					}
+				}}
+				onEsc={() => {
+					setIsListOpen(false);
+					setInputFocused(false);
+					setInputValue(previousValue);
+					setFilteredDossiers(initialDossiers);
+					if (onListClose) {
+						onListClose();
+					}
+				}}
+				inverted
+				content={() =>
+					<ul ref={listRef} data-testid='epo-fileinput-recent-list' className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
+						const target = event.target as HTMLLIElement;
+
+						if (target.getAttribute('data-header')) {
+							event.preventDefault();
+							return;
 						}
 					}}
 					inverted
@@ -590,79 +617,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									setInputFocused(false);
 								}
 							}}
-							value={inputValue}
-							onChange={(event) => {
-								const {
-									target: { value },
-								} = event;
-
-								setIsError(false);
-								setIsContextMenuButtonDisabled(true);
-								setIsFilteringOn(() => {
-									filterData(value);
-									return true;
-								});
-
-								openListAndHighlightTheItem();
-								filterData(value);
-								setNoOfTyping(noOfTyping + 1);
-								setInputValue(value.toUpperCase());
-								setTypedString(value.toUpperCase());
-							}}
-						/>
-						<Tooltip content={actionButtonTooltip}>
-							<Button
-								tabIndex={-1}
-								aria-label={actionButtonTooltip}
-								// There is an issue with the square buttons for mini and compact size.
-								// e.g. It has to be applied force-square-height-based class
-								// Only default size has a squared shape.
-								className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
-								{...rest}
-								overrides={{
-									...buttonOverrides,
-									BaseButton: {
-										style: () => {
-											return {
-												borderRight: 'none',
-												borderTop: 'none',
-												borderBottom: 'none',
-											};
-										},
-									},
-								}}
-								onClick={() => {
-									if (inputValue && onButtonClick) {
-										onButtonClick(inputValue);
-										setPreviousErrorMessage('');
-										setIsListOpen(false);
-										setInputFocused(false);
-										inputRef.current?.blur();
-										setInputFocused(false);
-										setIsFilteringOn(false);
-										setTypedString('');
-										setNoOfTyping(0);
-									}
-								}}
-								size={size}
-								type={type}
-								theme="tertiary"
-								shape="last"
-								{...buttonProps}
-								startEnhancer={<ArrowForward size={iconSize(size)} />}
-							/>
-						</Tooltip>
-					</div>
-				</Popover>
-				<span ref={spanRef}></span>
-				{enableContextMenu && (
-					<FileNumberInputContextMenu
-						items={contextMenuItems}
-						size={size}
-						disabled={isError || isContextMenuButtonDisabled}
-					/>
-				)}
-			</div>
-		</FormControl>
-	);
+							size={size}
+							type={type}
+							theme='tertiary'
+							shape='last'
+							{...buttonProps}
+							startEnhancer={<ArrowForward size={iconSize(size)} />} />
+					</Tooltip>
+				</div>
+			</Popover>
+			<span ref={spanRef}></span>
+			{enableContextMenu && <FileNumberInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
+		</div>
+	</FormControl>
 });

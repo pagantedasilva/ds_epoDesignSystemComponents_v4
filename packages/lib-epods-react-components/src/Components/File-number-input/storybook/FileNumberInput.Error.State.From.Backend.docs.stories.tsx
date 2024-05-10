@@ -29,9 +29,9 @@ export const FileNumberInputErrorStateBasedOnBackend = ({ ...args }: FileNumberI
 		try {
 			await new Promise((resolve, reject) => {
 				setTimeout(() => reject('Promise - Dossier number failed loading'), 1000);
-			});
-		} catch (error) {
-			console.log('Error while fetching', error);
+			})
+		}
+		catch (error) {
 			setErrorMessage(error);
 		}
 	}

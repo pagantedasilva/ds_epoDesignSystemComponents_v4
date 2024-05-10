@@ -14,7 +14,7 @@ export const SIZE = {
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 *  List of dossier numbers
+	 *  List of file numbers
 	 */
 	dossiers: string[];
 	/**
@@ -70,11 +70,11 @@ export interface ISharedOwnProps {
 	 */
 	buttonProps?: any;
 	/**
-	 * allows to un stack on scroll
+	 * Allows to un stack on scroll
 	 */
 	ignoreBoundary?: boolean;
 	/**
-	 * Arial label for dossiern number input
+	 * Arial label for file number input
 	 */
 	arialLabel?: string;
 	/**

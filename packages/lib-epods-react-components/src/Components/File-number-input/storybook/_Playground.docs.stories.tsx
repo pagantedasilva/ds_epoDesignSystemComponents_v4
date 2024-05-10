@@ -29,7 +29,6 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
 
 	return (<div className="p-m d-flex" style={{ height: '400px', zIndex: 2 }}>
 		<FileNumberInput {...args}
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter number'
 			actionButtonTooltip="Open"
