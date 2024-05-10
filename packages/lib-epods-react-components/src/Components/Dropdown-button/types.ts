@@ -11,7 +11,7 @@ export type TItem = {
 	icon?: React.ReactNode | boolean;
 	colorIcon?: string;
 	checked?: boolean;
-	custom?: any; // forced to any
+	[key: string]: any; // forced to any
 };
 
 export type ItemT = TItem;
@@ -176,9 +176,9 @@ export interface ISharedOwnProps {
 	 */
 	popoverListOverrides?: MenuOverrides;
 	/**
-	 * 
+	 *
 	 */
-	buttonOverrides?: ButtonOverrides
+	buttonOverrides?: ButtonOverrides;
 	/**
 	 * Props to be passed to the popover
 	 */
