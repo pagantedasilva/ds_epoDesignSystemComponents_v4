@@ -108,7 +108,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 					...HTMLAttrs.dataProps,
 					...getBaseCustomProps(props),
 					style: {
-						zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
+						zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as string),
 						width: props.showBackdrop ? 'auto' : 'fit-content',
 					}
 				}
