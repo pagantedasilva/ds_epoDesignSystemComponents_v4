@@ -1,13 +1,13 @@
-import { drawerBodyStyle, drawerCloseStyles, drawerUtilitiesStyles, drawerContainerStyle } from './styles';
 import React from 'react';
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { ISmartProps } from './types';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import ReactFocusLock from 'react-focus-lock';
+import meta from '../../meta-data.json';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import meta from '../../meta-data.json';
-import ReactFocusLock from 'react-focus-lock';
+import { drawerBodyStyle, drawerCloseStyles, drawerContainerStyle } from './styles';
+import { ISmartProps } from './types';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -20,8 +20,6 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			component: ({ onClick }: any) => (
 				<div style={{ width: '35px' }}>
 					<div style={{ position: 'relative', zIndex: '2' }}>
-						{' '}
-						{/* drawerUtilitiesStyles(props) */}
 						<CloseIconComponent
 							disableClearTooltip={props.disableClearTooltip}
 							onClick={onClick}
@@ -117,14 +115,17 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 				 */
 				return (<>
 					{focusLock
-						? <ReactFocusLock>
-							: <div {...allProps}>
+						?
+						<ReactFocusLock>
+							<div {...allProps}>
 								{children}
 							</div>
 						</ReactFocusLock>
-						: <div {...allProps}>
+						:
+						<div {...allProps}>
 							{children}
-						</div>}
+						</div>
+					}
 				</>)
 			}
 		},

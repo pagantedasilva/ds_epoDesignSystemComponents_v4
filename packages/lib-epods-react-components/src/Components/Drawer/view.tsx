@@ -1,11 +1,11 @@
-import React, { ReactNode } from 'react';
-import { Drawer as DrawerBW } from 'baseui/drawer';
 import { mergeOverrides, styled } from 'baseui';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
-import { drawerTitlesText } from './styles';
+import { Drawer as DrawerBW } from 'baseui/drawer';
+import React, { ReactNode } from 'react';
 import { StyleObject } from 'styletron-react';
 import { useStyletron } from '../../Themes';
+import { overrides as customOverrides } from './overrides';
+import { drawerTitlesText } from './styles';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {

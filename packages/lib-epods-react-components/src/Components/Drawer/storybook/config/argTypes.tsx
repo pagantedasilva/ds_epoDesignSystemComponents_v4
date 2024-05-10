@@ -1,5 +1,4 @@
 import React from "react";
-import { getStorybookBaseTableConfig } from "src/Utilities/types/SharedProps";
 
 export const playgroundArgTypes = {
     dettachable: {
