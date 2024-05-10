@@ -96,15 +96,23 @@ export const argTypes = {
     },
     maintitle: {
         description: 'Title on top of the drawer',
-        table: { category: 'Content' },
+        table: {
+            category: 'Content',
+            type: {
+                summary: 'ReactNode',
+            },
+        },
         control: { type: 'object' },
-        defaultValue: 'Title'
     },
     subtitle: {
         description: 'Subtitle on top of the drawer',
-        table: { category: 'Content' },
+        table: {
+            category: 'Content',
+            type: {
+                summary: 'ReactNode',
+            },
+        },
         control: { type: 'object' },
-        defaultValue: 'Subtitle'
     },
     onBackdropClick: {
         description: 'Calls an onBackdropClick event',
