@@ -1,15 +1,7 @@
 import React from "react";
+import { getStorybookBaseTableConfig } from "src/Utilities/types/SharedProps";
 
-export const argTypes = {
-    isOpen: {
-        description: 'Sets the status of the drawer',
-        table: {
-            category: 'Control',
-            type: {
-                summary: "boolean'",
-            },
-        }
-    },
+export const playgroundArgTypes = {
     dettachable: {
         description: 'Sets the status of the drawer',
         table: {
@@ -30,16 +22,6 @@ export const argTypes = {
         },
         control: { type: 'boolean' },
         defaultValue: true,
-    },
-    anchor: {
-        description: 'Window side from which the drawer originates',
-        table: {
-            category: 'Control',
-            type: {
-                summary: "'top', 'bottom', 'left', 'right'",
-            },
-        },
-        control: { disable: true, type: 'select', options: ['top', 'bottom', 'left', 'right'] },
     },
     closeable: {
         description: 'If true, adds a close drawer icon button',
@@ -159,3 +141,158 @@ export const argTypes = {
     tabIndex: { table: { disable: true } },
     'input-props': { table: { disable: true } },
 }
+
+
+export const argTypes = {
+    disableClearTooltip: {
+        description: 'Clear tooltip is not displayed',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+        },
+        defaultValue: false,
+        control: { type: 'boolean' }
+    },
+    noLateralMargins: {
+        description: 'Removes the inner padding',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+        },
+        control: { type: 'boolean' },
+    },
+    dettachable: {
+        description: 'Sets the status of the drawer',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+        },
+        control: { type: 'boolean' },
+    },
+    zIndex: {
+        description: 'Sets the z-index attribute',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'number',
+            },
+        },
+        control: { type: 'text' },
+    },
+    offset: {
+        description: 'Adds a margin on the top, for the content and the close button',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'string',
+            },
+        },
+        control: { type: 'text' },
+    },
+    isOpen: {
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+        },
+        control: { type: 'boolean' },
+        defaultValue: false
+    },
+    anchor: {
+        description: 'Window side from which the drawer originates',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: "'top', 'bottom', 'left', 'right'",
+            },
+        },
+        control: { disable: true, type: 'select', options: ['top', 'bottom', 'left', 'right'] },
+        defaultValue: 'left',
+    },
+    closeable: {
+        description: 'If true, adds a close drawer icon button',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'boolean',
+            },
+        },
+        control: { type: 'boolean' },
+        defaultValue: true
+    },
+    size: {
+        description: 'Defines the size of the component',
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: '\'default\', \'full\', \'auto\'',
+            },
+        },
+        control: { type: 'select', options: ['default', 'full', 'auto'] },
+        defaultValue: 'default'
+    },
+    maintitle: {
+        description: 'Title on top of the drawer',
+        table: {
+            category: 'Content',
+            type: {
+                summary: 'ReactNode',
+            },
+        },
+        control: { type: 'object' },
+    },
+    subtitle: {
+        description: 'Subtitle on top of the drawer',
+        table: {
+            category: 'Content',
+            type: {
+                summary: 'ReactNode',
+            },
+        },
+        control: { type: 'object' },
+    },
+    showBackdrop: {
+        table: {
+            table: { category: 'Content' },
+            type: {
+                summary: 'Boolean',
+            },
+        },
+        control: { type: 'boolean' },
+    },
+    children: { table: { category: 'Content' } },
+    onBackdropClick: {
+        description: 'Calls an onBackdropClick event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: "((event: MouseEvent) => any)",
+            },
+        }
+    },
+    onClose: {
+        description: 'Calls an onClose event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: '((args: { closeSource?: "closeButton" | "backdrop" | "escape"; }) => any) | undefined',
+            },
+        }
+    },
+    onEscapeKeyDown: {
+        description: 'Calls an onEscapeKeyDown event',
+        table: {
+            category: 'Events',
+            type: {
+                summary: "((event: KeyboardEvent) => any)",
+            },
+        }
+    },
+};

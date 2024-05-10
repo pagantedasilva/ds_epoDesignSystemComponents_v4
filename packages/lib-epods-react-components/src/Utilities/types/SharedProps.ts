@@ -29,7 +29,7 @@ export const getFormCustomProps = (props: any) => {
 export const getStorybookBaseTableConfig = {
 	className: { table: { disable: true } },
 	//'root-key': { table: { category: 'Root item properties' } },
-	id: {
+	'id': {
 		description: 'Sets the id attribute to the root or the main interactive element (if it exists)',
 		table: {
 			category: 'Root item properties',
