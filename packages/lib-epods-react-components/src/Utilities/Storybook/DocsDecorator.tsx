@@ -3,14 +3,14 @@ import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Dialog } from '../../Components/Dialog';
-import { C6, H3, H5, Label, Paragraph } from '../../Components/Typography';
+import { H3, Label } from '../../Components/Typography';
 import { Container } from '../../Lib/Container';
 import { BaseProvider, Theme, useStyletron } from '../../Themes/';
 import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
-import { DecoratorProvider, useDecorator } from './decoratorContext';
 import { FullProps } from './DocsApi';
 import { HeaderElement } from './DocsHeader';
-import { breakpoint3, ComponentInfo, ExampleItem } from './_helpers';
+import { ExampleItem, breakpoint3 } from './_helpers';
+import { DecoratorProvider, useDecorator } from './decoratorContext';
 
 const engine = new Styletron({ prefix: 'epo-docs-' });
 
@@ -148,8 +148,9 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 
 									{/** EXAMPLES */}
 									<div
-										className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'
-											}`}
+										className={`container-fluid ${
+											state.page !== 'examples' ? 'd-none' : 'section-examples'
+										}`}
 									>
 										{/* <ButtonGroup theme="toggle">
                                                                 {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
@@ -214,110 +215,10 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 									</div>
 								</Container>
 							)}
-
-							{/** CHANELOG AND INFO PANELS 
-							{(state.changelog || state.info) && (
-								<div
-									style={{ ...infoPanelDisplay() } as any}
-									className={`p-m ml-s scrollable-y border-left border-light d-flex flex-column flex-sh rink-0 border border-light rounded bg p-abs olute w-10 0`}
-								>
-									{state.info && (
-										<div style={{ width: '250px' }}>
-											<H3>Info</H3>
-											<span className="hr mx-xs" />
-											<div className="d-flex">
-												<Label size="mini" className="mr-xs">
-													Version:
-												</Label>
-												<Paragraph size="mini">
-													<span className="table-tag info ml-s">
-														{infoDescription.version}
-													</span>
-												</Paragraph>
-											</div>
-											<div className="d-flex">
-												<Label size="mini" className="mr-xs">
-													Category:
-												</Label>
-												<Paragraph size="mini">{infoDescription.category}</Paragraph>
-											</div>
-											<div className="d-flex">
-												<Label size="mini" className="mr-xs">
-													Type:
-												</Label>
-												<Paragraph size="mini">{infoDescription.type}</Paragraph>
-											</div>
-											{infoDescription.based && (
-												<div className="d-flex">
-													<Label size="mini" className="mr-xs">
-														Based on:
-													</Label>
-													<Paragraph size="mini">{infoDescription.based} component</Paragraph>
-												</div>
-											)}
-
-											{infoDescription.usedby && (
-												<>
-													<H5 className="mt-m">Used by:</H5>
-													<ul>
-														{infoDescription.usedby.map((item: any, j: number) => {
-															return (
-																<li key={j}>
-																	<Paragraph size="mini" className="mb-s">
-																		{item}
-																	</Paragraph>
-																</li>
-															);
-														})}
-													</ul>
-												</>
-											)}
-
-											{infoDescription.uses && (
-												<>
-													<H5 className="mt-m">Uses:</H5>
-													<ul>
-														{infoDescription.uses.map((item: any, j: number) => {
-															return (
-																<li key={j}>
-																	<Paragraph size="mini" className="mb-s">
-																		{item}
-																	</Paragraph>
-																</li>
-															);
-														})}
-													</ul>
-												</>
-											)}
-										</div>
-									)}
-									{state.changelog && (
-										<div className={state.info ? 'mt-l pt-m' : ''} style={{ width: '250px' }}>
-											<H3>Change log</H3>
-											<span className="hr mx-xs" />
-
-											{infoDescription.changelog.map((item: any, j: number) => {
-												return (
-													<C6 key={j} className="mb-s">
-														<span className="table-tag info mr-s">{item.type}</span>
-														<span className="table-tag info mr-s">{item.version}</span>
-														{item.description}
-													</C6>
-												);
-											})}
-										</div>
-									)}
-								</div>
-							)}*/}
 						</div>
 					</div>
 				</div>
 			</Container>
-			{/* <Drawer noLateralMargins isOpen={!isCollapsed} anchor={"left"} offset="60px" closeable={false} onBackdropClick={() => setIsCollapsed(true)} size="auto">
-                <div style={{ width: '300px' }}>
-                    <TreeElement />
-                </div>
-            </Drawer> */}
 			<Dialog
 				layout="full"
 				isOpen={!!openStory}
@@ -325,7 +226,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 				closeable
 				className={css({ marginTop: '60px' })}
 			>
-				<iframe src={openStory} className="w-100 h-100 border-0"></iframe>
+				<iframe src={openStory} title="story frame" className="w-100 h-100 border-0"></iframe>
 			</Dialog>
 		</div>
 	);
