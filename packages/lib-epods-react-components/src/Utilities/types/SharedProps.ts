@@ -44,7 +44,7 @@ export const getStorybookBaseTableConfig = {
 		table: {
 			category: 'Root item properties',
 			type: {
-				summary: 'any',
+				summary: 'object',
 			},
 		},
 		control: { type: 'object' }
@@ -65,7 +65,7 @@ export const getStorybookBaseTableConfig = {
 		table: {
 			category: 'Root item properties',
 			type: {
-				summary: 'any',
+				summary: 'object',
 			},
 		},
 		control: { type: 'object' }
