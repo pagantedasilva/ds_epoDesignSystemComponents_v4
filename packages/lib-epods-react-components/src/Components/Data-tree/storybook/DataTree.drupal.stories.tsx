@@ -240,7 +240,7 @@ export const Paginator = () => {
 		</DataTree>
 	);
 };
-
+/* DO NOT REMOVE TO BE REVIEWED W/PAGINATOR
 export const ToolbarPaginator = () => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
@@ -373,7 +373,7 @@ export const ToolbarPaginator = () => {
 		</DataTree>
 	);
 };
-
+*/
 export const Sort = () => {
 	return (
 		<>
@@ -622,19 +622,7 @@ export const Lazy = () => {
 		}, 500);
 	};
 	return (
-		<DataTree
-			value={nodes}
-			lazy
-			// totalRecords={totalRecords}
-			// first={first}
-			// rows={rows}
-			onPage={onPage}
-			onExpand={onExpand}
-			loading={loading}
-			paginatorTemplate="Toolbar"
-			paginator
-			rows={3}
-		>
+		<DataTree value={nodes} lazy onPage={onPage} onExpand={onExpand} loading={loading}>
 			<Column field="name" header="Name" expander></Column>
 			<Column field="size" header="Size"></Column>
 			<Column field="type" header="Type"></Column>
