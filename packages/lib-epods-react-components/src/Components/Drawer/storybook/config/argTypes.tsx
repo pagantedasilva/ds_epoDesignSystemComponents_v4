@@ -45,7 +45,12 @@ export const playgroundArgTypes = {
     },
     size: {
         description: 'Defines the size of the component',
-        table: { category: 'Control' },
+        table: {
+            category: 'Content',
+            type: {
+                summary: 'Boolean',
+            },
+        },
         control: { type: 'select', options: ['default', 'full', 'auto'] },
         defaultValue: 'auto'
     },
@@ -259,6 +264,7 @@ export const argTypes = {
         control: { type: 'object' },
     },
     showBackdrop: {
+        description: 'Whether the backdrop should be shown or not',
         table: {
             table: { category: 'Content' },
             type: {

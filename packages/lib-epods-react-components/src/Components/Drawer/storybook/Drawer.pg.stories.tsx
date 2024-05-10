@@ -22,32 +22,72 @@ export default {
 			table: { disable: true }
 		},
 		closeable: {
-			table: { category: 'Control' },
+			description: 'If true, adds a close drawer icon button',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'Boolean',
+				},
+			},
+			control: { type: 'boolean' },
 			defaultValue: true
 		},
 		size: {
-			table: { category: 'Control' },
+			description: 'Defines the size of the component',
+			table: {
+				category: 'Control',
+				type: {
+					summary: 'Boolean',
+				},
+			},
 			control: { type: 'select', options: ['default', 'full', 'auto'] },
 			defaultValue: 'auto'
 		},
 		offset: {
+			description: 'Adds a margin on the top, for the content and the close button',
 			table: { category: 'Control', },
 			name: (
 				<>
 					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
 				</>
 			),
+			control: { type: 'text' },
+			defaultValue: '50px'
 		},
 		showBackdrop: {
-			table: { category: 'Control' },
+			description: 'Whether the backdrop should be shown or not',
+			table: {
+				table: { category: 'Control' },
+				type: {
+					summary: 'Boolean',
+				},
+			},
 			control: { type: 'boolean' },
 			defaultValue: true
 		},
 		//removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
-		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
-		subtitle: { table: { category: 'Content' }, defaultValue: 'Subtitle' },
+		maintitle: {
+			description: 'Title on top of the drawer',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			control: { type: 'object' },
+		},
+		subtitle: {
+			description: 'Subtitle on top of the drawer',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			control: { type: 'object' },
+		},
 		onBackdropClick: { table: { disable: true } },
 		onClose: { table: { disable: true } },
 		onEscapeKeyDown: { table: { disable: true } },
