@@ -96,11 +96,15 @@ export const argTypes = {
     },
     maintitle: {
         description: 'Title on top of the drawer',
-        table: { category: 'Content' }, defaultValue: 'Title'
+        table: { category: 'Content' },
+        control: { type: 'object' },
+        defaultValue: 'Title'
     },
     subtitle: {
         description: 'Subtitle on top of the drawer',
-        table: { category: 'Content' }, defaultValue: 'Subtitle'
+        table: { category: 'Content' },
+        control: { type: 'object' },
+        defaultValue: 'Subtitle'
     },
     onBackdropClick: {
         description: 'Calls an onBackdropClick event',
@@ -131,7 +135,8 @@ export const argTypes = {
     },
     noLateralMargins: {
         description: 'Removes the inner padding',
-        table: { category: 'Control' }
+        table: { category: 'Control' },
+        control: { type: 'boolean' },
     },
     // -----------------------------------
     id: { table: { disable: true } },
