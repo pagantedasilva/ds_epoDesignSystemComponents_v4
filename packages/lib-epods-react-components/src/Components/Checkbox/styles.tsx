@@ -43,6 +43,7 @@ export const CheckboxDescription = styled<'div', any, any>(
 	({ $disabled, labelplacement, size = 'default', textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelplacement === 'left';
+		console.log(isLabelOnLeft);
 
 		return {
 			marginLeft: isLabelOnLeft
