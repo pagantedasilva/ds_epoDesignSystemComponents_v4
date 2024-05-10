@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -6,11 +6,11 @@ const Highlighter = require('react-highlight-words');
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
-import { Popover } from '../Popover';
 import { Button } from '../Button';
-import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 import { Input } from '../Input';
+import { Popover } from '../Popover';
+import { Tooltip } from '../Tooltip';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
@@ -18,6 +18,7 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 import {
 	containerStyleBySize,
 	cssStyleBySize,
@@ -25,7 +26,6 @@ import {
 	itemFileNumberInputStyling,
 	popoverStylesBySize,
 } from './styles';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -327,47 +327,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						if (onListClose) {
 							onListClose();
 						}
-					}
-				}}
-				showArrow={false}
-				placement={listPlacement}
-				mountNode={popoverMountNode || spanRef.current}
-				ignoreBoundary={ignoreBoundary}
-				isOpen={isListOpen}
-				popoverMargin={8}
-				size={size}
-				onClickOutside={() => {
-					setIsListOpen(false);
-					setInputFocused(false);
-					setInputValue(previousValue);
-					setFilteredDossiers(initialDossiers);
-					if (onListClose) {
-						onListClose();
-					}
-				}}
-				onEsc={() => {
-					setIsListOpen(false);
-					setInputFocused(false);
-					setInputValue(previousValue);
-					setFilteredDossiers(initialDossiers);
-					if (onListClose) {
-						onListClose();
-					}
-				}}
-				inverted
-				content={() =>
-					<ul ref={listRef} data-testid='epo-fileinput-recent-list' className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
-						const target = event.target as HTMLLIElement;
-
-						if (target.getAttribute('data-header')) {
-							event.preventDefault();
-							return;
+					}}
+					onEsc={() => {
+						setIsListOpen(false);
+						setInputFocused(false);
+						setInputValue(previousValue);
+						setFilteredDossiers(initialDossiers);
+						if (onListClose) {
+							onListClose();
 						}
 					}}
 					inverted
 					content={() => (
 						<ul
 							ref={listRef}
+							data-testid="epo-fileinput-recent-list"
 							className={'m-0 p-0 ' + css({ listStyleType: 'none' })}
 							onClick={(event) => {
 								const target = event.target as HTMLLIElement;
@@ -611,23 +585,85 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									filterData(inputValue);
 								}
 							}}
-							onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+							onKeyDown={(event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 								if (event.key === 'Tab') {
 									setIsListOpen(false);
 									setInputFocused(false);
 								}
 							}}
-							size={size}
-							type={type}
-							theme='tertiary'
-							shape='last'
-							{...buttonProps}
-							startEnhancer={<ArrowForward size={iconSize(size)} />} />
-					</Tooltip>
-				</div>
-			</Popover>
-			<span ref={spanRef}></span>
-			{enableContextMenu && <FileNumberInputContextMenu items={contextMenuItems} size={size} disabled={isError || isContextMenuButtonDisabled} />}
-		</div>
-	</FormControl>
+							value={inputValue}
+							onChange={(event) => {
+								const {
+									target: { value },
+								} = event;
+
+								setIsError(false);
+								setIsContextMenuButtonDisabled(true);
+								setIsFilteringOn(() => {
+									filterData(value);
+									return true;
+								});
+
+								openListAndHighlightTheItem();
+								filterData(value);
+								setNoOfTyping(noOfTyping + 1);
+								setInputValue(value.toUpperCase());
+								setTypedString(value.toUpperCase());
+							}}
+						/>
+						<Tooltip content={actionButtonTooltip}>
+							<Button
+								tabIndex={-1}
+								aria-label={actionButtonTooltip}
+								// There is an issue with the square buttons for mini and compact size.
+								// e.g. It has to be applied force-square-height-based class
+								// Only default size has a squared shape.
+								className={size !== 'default' ? 'force-square-height-based ' : '' + buttonClassName}
+								{...rest}
+								overrides={{
+									...buttonOverrides,
+									BaseButton: {
+										style: () => {
+											return {
+												borderRight: 'none',
+												borderTop: 'none',
+												borderBottom: 'none',
+											};
+										},
+									},
+								}}
+								onClick={() => {
+									if (inputValue && onButtonClick) {
+										onButtonClick(inputValue);
+										setPreviousErrorMessage('');
+										setIsListOpen(false);
+										setInputFocused(false);
+										inputRef.current?.blur();
+										setInputFocused(false);
+										setIsFilteringOn(false);
+										setTypedString('');
+										setNoOfTyping(0);
+									}
+								}}
+								size={size}
+								type={type}
+								theme="tertiary"
+								shape="last"
+								{...buttonProps}
+								startEnhancer={<ArrowForward size={iconSize(size)} />}
+							/>
+						</Tooltip>
+					</div>
+				</Popover>
+				<span ref={spanRef}></span>
+				{enableContextMenu && (
+					<FileNumberInputContextMenu
+						items={contextMenuItems}
+						size={size}
+						disabled={isError || isContextMenuButtonDisabled}
+					/>
+				)}
+			</div>
+		</FormControl>
+	);
 });
