@@ -9,7 +9,7 @@ type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: React.LegacyRef<DrawerBW> | undefined) => {
 	const { maintitle: mainTitle, subtitle, overrides, ...rest } = props;
 	const [isDetached, setDetached] = React.useState(false);
-	const myRef = React.useRef();
+	const myRef = React.useRef<any>();
 
 	const onDetach = () => {
 		setDetached((_d: boolean) => !_d);
