@@ -29,7 +29,7 @@ export interface ISharedOwnProps {
 	 */
 	noLateralMargins?: boolean;
 	/**
-	 * 
+	 * Makes the drawer detachable from where it appears initially fixed.
 	 */
 	dettachable?: boolean;
 	/**

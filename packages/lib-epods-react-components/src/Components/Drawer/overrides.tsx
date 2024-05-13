@@ -72,14 +72,13 @@ export const overrides = (props: ISmartProps, onDetach: () => void, detached: bo
 		},
 		DrawerContainer: {
 			style: () => {
-				let _shadowMap: StyleObject = {
+				let _shadowMap: {[key in 'left' | 'right' | 'top' | 'bottom']: string} = {
 					left: 'var(--epods--box-shadow-forth-right)',
 					right: 'var(--epods--box-shadow-forth-left)',
 					top: 'var(--epods--box-shadow-forth-bottom)',
 					bottom: 'var(--epods--box-shadow-forth-top)',
 				};
-				let _shadow = 'var(--epods--box-shadow-forth-left)';
-				_shadow = _shadowMap[props.anchor]?.toString() || _shadow;
+				const _shadow: string = _shadowMap[props.anchor] || 'var(--epods--box-shadow-forth-left)';
 
 				let _detached = detached
 					? {
