@@ -1,21 +1,14 @@
-import React, { useState } from 'react';
 import Fuse from 'fuse.js';
+import React, { useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
-import { Button } from '../../Button';
-import { Link } from '../../Link';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Badge } from '../../Badge';
 import { Card, CardProps } from '../../Card';
-import { CardFooter } from '../../Card/view';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
-import { Avatar } from '../../Avatar';
 import { MIcon } from '../../Icon';
-import { useStyletron } from '../../../Themes';
-import { Textarea } from '../../Textarea';
-import { Tag } from '../../Tag';
-import { FormControl } from '../../Form-control';
 import { Input } from '../../Input';
+import { Tag } from '../../Tag';
 import cars from './testData2.json';
 
 export default {

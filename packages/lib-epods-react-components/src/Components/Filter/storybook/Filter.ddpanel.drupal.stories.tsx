@@ -1,14 +1,13 @@
 import React from 'react';
 
-import { Button } from '../../Button';
-import { Badge } from '../../Badge';
-import { Card } from '../../Card';
-import { Tag } from '../../Tag';
-import { Checkbox, CheckboxProps } from '../../Checkbox';
-import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
-import { ExternalPanel } from '../../External-panel';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Card } from '../../Card';
+import { Checkbox, CheckboxProps } from '../../Checkbox';
+import { ExternalPanel } from '../../External-panel';
+import { Tag } from '../../Tag';
 
 export default {
 	title: 'Filters/ExternalPanelFilter',
