@@ -10,4 +10,4 @@ const HeaderDivider: React.FunctionComponent<IDividerHeader> = (props) => {
     return <div className={css({...dividerStyle(props)})}></div>;
 }
 
-export default HeaderDivider;
+export { HeaderDivider };

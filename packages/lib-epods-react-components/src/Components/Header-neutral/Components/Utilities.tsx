@@ -114,9 +114,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                     endEnhancer={() => <MIcon
                         icon={icon}
                         size="var(--epods--icon-medium)"
-                        color="var(--epods--color-text-primary)"
-                        title="menu icon"
-                        className={classname}
+                        title={`menu ${icon} icon`}
                     />}
                 />
             })}
