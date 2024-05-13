@@ -158,6 +158,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			productName='Digital file repository'
 			enableAppSwitcher={isAppSwitcherEnabled}
 			enableSettings={isSettingsEnabled}
+			settingsTitle='Settings'
+			appSwitcherTitle='Apps and services'
 			onClickEnableSettings={(event) => console.log('Settings was clicked')}
 			settingsContainer={<div className='pl-m'>Container of the settings</div>}
 			leftLayout={<div className='d-flex align-items-center'>
