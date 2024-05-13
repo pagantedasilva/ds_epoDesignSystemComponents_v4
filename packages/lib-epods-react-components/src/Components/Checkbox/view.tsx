@@ -7,7 +7,7 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
-export const View = React.forwardRef((props: EpoType, ref: any) => {
+export const View = React.forwardRef((props: EpoType, ref: React.LegacyRef<Checkbox> | undefined) => {
 	const { overrides, checkmarkType, children, size, ...rest } = props;
 	return (
 		<div
@@ -28,7 +28,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						data-epo={`epo-checkbox-${meta.version}`}
 						part={`epo-checkbox-${meta.version}`}
 						disabled={props.disabled ? 'disabled' : undefined}
-						labelplacement={props.labelPlacement}
+						labelPlacement={props.labelPlacement}
 						textDisplayMode={props.textDisplayMode}
 						size={props.size}
 					>

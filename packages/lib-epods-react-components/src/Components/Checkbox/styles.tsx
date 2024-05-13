@@ -1,14 +1,15 @@
 import { styled } from 'baseui';
+import { LabelPlacement } from 'baseui/checkbox';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import {
 	borderColor,
+	borderRadius,
 	borderStyle,
 	borderWidth,
-	borderRadius,
 	marginSize,
 	paddingSize,
 } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
+import { IDummyProps, TSize } from './types';
 
 export const CheckBoxFontSize = {
 	mini: 'var(--epods--checkbox-label-mini-font-size)',
@@ -38,12 +39,20 @@ export const CaptionLineHeight = {
 	large: 'var(--epods--checkbox-caption-large-line-height)',
 };
 
-export const CheckboxDescription = styled<'div', any, any>(
+interface ICheckboxDescription {
+	'data-epo': string;
+	part: string;
+	disabled?: string;
+	labelPlacement?: LabelPlacement | undefined;
+	size?: TSize;
+	textDisplayMode?: "truncated" | "wrapped" | undefined;
+}
+
+export const CheckboxDescription = styled<'div', ICheckboxDescription>(
 	'div',
-	({ $disabled, labelplacement, size = 'default', textDisplayMode = 'truncated' }) => {
+	({ disabled, labelPlacement, size = 'default', textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
-		const isLabelOnLeft = labelplacement === 'left';
-		console.log(isLabelOnLeft);
+		const isLabelOnLeft = labelPlacement === 'left';
 
 		return {
 			marginLeft: isLabelOnLeft
@@ -55,7 +64,7 @@ export const CheckboxDescription = styled<'div', any, any>(
 			lineHeight: CaptionLineHeight[size],
 			fontFamily: 'var(--epods--font-base)',
 			fontSize: CaptionFontSize[size],
-			color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
+			color: disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--checkbox-caption-color)',
 			overflow: isTruncated ? 'hidden' : 'visible',
 			whiteSpace: isTruncated ? 'nowrap' : 'normal',
 			textOverflow: isTruncated ? 'ellipsis' : 'clip',
@@ -74,19 +83,19 @@ export const CheckboxIcon = () => {
 };
 
 interface ICheckboxCustomIcon {
-	isfocused: string;
+	isFocused: string;
 	disabled: boolean;
-	children: any;
+	children: React.ReactNode;
 	className: string;
-	checkmarkiconactive?: any;
+	checkmarkIconActive?: string;
 	checked?: boolean;
 }
 
 export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 	'i',
-	({ checked, checkmarkiconactive, isfocused, disabled, $theme }) => {
+	({ checked, checkmarkIconActive, isFocused, disabled, $theme }) => {
 		const colorStatus = checked
-			? checkmarkiconactive || $theme.colors.tickFillSelected
+			? checkmarkIconActive || $theme.colors.tickFillSelected
 			: 'var(--epods--checkbox-tickFill)';
 		return {
 			width: '16px',
@@ -102,7 +111,7 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 			verticalAlign: '0',
 			cursor: disabled ? 'not-allowed' : 'pointer',
 			textShadow:
-				isfocused === 'true'
+				isFocused === 'true'
 					? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
 					: 'none',
 		};
@@ -275,18 +284,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...(!$disabled && $isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				  // shadow on the focusRingNGap
-				  focusRing
+				// shadow on the focusRingNGap
+				focusRing
 				: {
-						...focusRingNoGap,
-						boxShadow: `${styles['boxShadow']}, ${focusRingNoGap.boxShadow}`,
-				  }
+					...focusRingNoGap,
+					boxShadow: `${styles['boxShadow']}, ${focusRingNoGap.boxShadow}`,
+				}
 			: {}),
 	};
 };

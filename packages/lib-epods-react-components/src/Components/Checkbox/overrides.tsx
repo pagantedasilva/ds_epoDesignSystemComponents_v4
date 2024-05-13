@@ -51,10 +51,10 @@ export const overrides = (props) => {
 				? ({ $isFocused, $disabled, $checked }: any) => {
 						return (
 							<CheckboxCustomIcon
-								isfocused={$isFocused.toString()}
+								isFocused={$isFocused.toString()}
 								disabled={$disabled}
 								className={'material-icons'}
-								checkmarkiconactive={props.checkmarkIconActive}
+								checkmarkIconActive={props.checkmarkIconActive}
 								checked={$checked}
 							>
 								{props.checkmarkIcon}
