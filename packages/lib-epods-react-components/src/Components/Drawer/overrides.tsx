@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { CSSProperties } from 'react';
 import ReactFocusLock from 'react-focus-lock';
-import { parseStyleObject } from '../../Utilities/utils/Funtions/parseStyleObject';
 import { StyleObject } from 'styletron-standard';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
@@ -38,7 +37,7 @@ export const overrides = (props: ISmartProps, onDetach: () => void, detached: bo
 							<Button
 								style={{
 									position: 'absolute',
-									...parseStyleObject(drawerCloseStyles(props)),
+									...(drawerCloseStyles(props) as CSSProperties),
 									top: closeOffset,
 									right: '3px',
 								}}
