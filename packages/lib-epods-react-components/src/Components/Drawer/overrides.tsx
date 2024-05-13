@@ -1,7 +1,8 @@
 import React from 'react';
 import ReactFocusLock from 'react-focus-lock';
+import { parseStyleObject } from '../../Utilities/utils/Funtions/parseStyleObject';
+import { StyleObject } from 'styletron-standard';
 import meta from '../../meta-data.json';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
@@ -9,12 +10,13 @@ import { Button } from '../Button';
 import { drawerBodyStyle, drawerCloseStyles, drawerContainerStyle } from './styles';
 import { ISmartProps } from './types';
 
-export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
+export const overrides = (props: ISmartProps, onDetach: () => void, detached: boolean) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { focusLock = true } = props
 	const closeOffset = props.offset
 		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ' + 10px)'
 		: 'calc(var(--epods--drawer-close-spacing-top) + 10px)';
+
 	return {
 		Close: {
 			component: ({ onClick }: any) => (
@@ -36,13 +38,13 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 							<Button
 								style={{
 									position: 'absolute',
-									...(drawerCloseStyles(props) as any),
+									...parseStyleObject(drawerCloseStyles(props)),
 									top: closeOffset,
 									right: '3px',
 								}}
 								theme="toggle-phantom"
-								isSelected={dettached}
-								onClick={onDettach}
+								isSelected={detached}
+								onClick={onDetach}
 								iconBefore="pin"
 							/>
 						)}
@@ -51,9 +53,9 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			),
 		},
 		DrawerBody: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...drawerBodyStyle(props, $theme),
+					...drawerBodyStyle(props),
 				};
 			},
 			props: {
@@ -70,17 +72,17 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			},
 		},
 		DrawerContainer: {
-			style: ({ $theme }: any) => {
-				let _shadowMap: any = {
+			style: () => {
+				let _shadowMap: StyleObject = {
 					left: 'var(--epods--box-shadow-forth-right)',
 					right: 'var(--epods--box-shadow-forth-left)',
 					top: 'var(--epods--box-shadow-forth-bottom)',
 					bottom: 'var(--epods--box-shadow-forth-top)',
 				};
 				let _shadow = 'var(--epods--box-shadow-forth-left)';
-				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
+				_shadow = _shadowMap[props.anchor]?.toString() || _shadow;
 
-				let _dettached = dettached
+				let _detached = detached
 					? {
 						height: '80vh',
 						width: '80vw',
@@ -89,8 +91,8 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 					}
 					: {};
 				return {
-					...drawerContainerStyle(_shadow, $theme),
-					..._dettached,
+					...drawerContainerStyle(_shadow),
+					..._detached,
 				};
 			},
 		},
@@ -106,7 +108,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 					...HTMLAttrs.dataProps,
 					...getBaseCustomProps(props),
 					style: {
-						zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as string),
+						zIndex: props.zIndex || 'var(--epods--zindex-modal-backdrop)',
 						width: props.showBackdrop ? 'auto' : 'fit-content',
 					}
 				}

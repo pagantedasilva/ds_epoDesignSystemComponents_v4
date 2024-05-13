@@ -9,9 +9,13 @@ export const Drawer = React.forwardRef((props: DrawerProps, ref: any) => {
 });
 
 export const DrawerTitle = (props: ISmartProps) => {
-	return <DrawerTitleView {...props} children={props.children as ReactNode} />;
+	// props.children can be React.ReactNode or (() => React.ReactNode)
+	const children = typeof props.children === 'function' ? props.children() : props.children;
+	return <DrawerTitleView {...props} children={children} />;
 };
 
 export const DrawerSubtitle = (props: ISmartProps) => {
-	return <DrawerSubtitleView {...props} children={props.children as ReactNode} />;
+	// props.children can be React.ReactNode or (() => React.ReactNode)
+	const children = typeof props.children === 'function' ? props.children() : props.children;
+	return <DrawerSubtitleView {...props} children={children} />;
 };
