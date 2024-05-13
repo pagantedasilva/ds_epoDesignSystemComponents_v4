@@ -1,6 +1,8 @@
 import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const headerRootStyles = ({ zIndex, size, backgroundColor }) => {
+	console.log('backgroundColor', backgroundColor);
+
 	return {
 		height: size == 'compact'
 			? 'var(--epods--header-container-compact-height)'

@@ -135,7 +135,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 		return <>
 			<HeaderNeutral
 				{...args}
-				size='compact'
 				toggleSidebar={isSidebarToggleButton}
 				onClickSidebarToggle={() => {
 					setIsSidebarOpen(!isSidebarOpen);
@@ -144,13 +143,14 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				productLogo
 				productLogoAsSVG={<MIcon
 					icon="toolbar_position_top"
-					size="var(--epods--icon-size-medium)"
-					color="var(--epods--color-text-primary)"
+					size="var(--epods--icon-medium)"
 					title="menu icon"
 				/>}
 				productName='Digital file repository'
 				enableAppSwitcher={isAppSwitcherEnabled}
 				enableHelp={isHelpEnabled}
+				settingsTitle='Settings'
+				appSwitcherTitle='Apps and services'
 				enableSettings={isSettingsEnabled}
 				onClickEnableSettings={(event) => console.log('Settings was clicked')}
 				enable2ndWindow={is2ndWindowEnabled}

@@ -1,35 +1,9 @@
 import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
-import { ButtonOverrides } from 'baseui/button';
-import { StyleObject } from '../../Themes';
-import { PopoverOverrides } from 'baseui/popover';
-import { PLACEMENT } from 'baseui/popover';
+import { ProjectData } from '../AppSwitcher/types';
 
 export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
-
-export interface ProjectData {
-	/**
-	 * Unique identifier for the project
-	 */
-	id: string | number;
-	/**
-	 * Name of the project (Label to be displayed)
-	 */
-	label: string;
-	/**
-	 * Icon name or BASE64 string associated with the project
-	 */
-	icon: string;
-	/**
-	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
-	 */
-	iconSource: TIconSource;
-	/**
-	 * URL associated with the project
-	 */
-	url?: string;
-}
 
 export type TSize = 'default' | 'compact';
 

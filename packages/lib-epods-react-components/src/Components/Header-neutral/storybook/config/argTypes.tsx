@@ -3,7 +3,7 @@ import React from 'react';
 export const argTypes = {
 	backgroundColor: {
 		description: 'Background of the header',
-		defaultValue: "",
+		defaultValue: "var(--epods--color-bg)",
 		name: (
 			<>
 				<h5 className="m-0 mb-xs">backgroundColor</h5>

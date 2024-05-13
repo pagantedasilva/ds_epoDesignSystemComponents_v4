@@ -152,8 +152,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			productLogo
 			productLogoAsSVG={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
+				size="var(--epods--icon-size-medium)"
 				title="menu icon"
 			/>}
 			productName='Digital file repository'
