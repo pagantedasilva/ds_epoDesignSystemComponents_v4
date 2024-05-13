@@ -92,7 +92,7 @@ export const ContentCardText = React.forwardRef((props: any, ref: ForwardedRef<H
 	const { children, className, ...rest } = props
 	const [css] = useStyletron();
 
-	return (<p className={`${className || ''} ${css({...textRootStyles})} c6`} {...rest} ref={ref}>
+	return (<p className={`${className || ''} ${css({...textRootStyles})}`} {...rest} ref={ref}>
 		{children}
 	</p>)
 })

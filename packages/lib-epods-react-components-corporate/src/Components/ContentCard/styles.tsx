@@ -30,11 +30,9 @@ export const tagRootStyles = {
     borderRadius: '0 var(--epods--contentcard-tag-radius) var(--epods--contentcard-tag-radius) 0',
     color: 'var(--epods--contentcard-tag-color)',
     backgroundColor: 'var(--epods--contentcard-tag-background-color)',
-    
-    // TODO review
-    fontSize: '12px',
-    fontWeight: '600',
-    lineHeight: '16px',
+    fontSize: 'var(--epods--font-size-c6)',
+    lineHeight: 'var(--epods--line-height-c6)',
+    fontFamily: 'var(--epods--font-base-semibold)'
 } as StyleObject;
 
 export const buttonMenuRootStyles = {
@@ -47,11 +45,9 @@ export const buttonMenuRootStyles = {
 
 export const informationRootStyles = {
     color: 'var(--epods--contentcard-information-color)',
-
-    // TODO review
-    fontSize: '14px',
-    fontWeight: '600',
-    lineHeight: '20px',
+    fontSize: 'var(--epods--font-size-c5s)',
+    lineHeight: 'var(--epods--line-height-c5s)',
+    fontFamily: 'var(--epods--font-base-semibold)'
 } as StyleObject;
 
 export const titleRootStyles = {
@@ -69,6 +65,8 @@ export const keyPointsRootStyles = {
 export const textRootStyles = {
     marginTop: 'var(--epods--contentcard-text-margin-top)',
     marginBottom: 'var(--epods--contentcard-text-margin-bottom)',
+    fontSize: 'var(--epods--font-size-c5s)',
+    lineHeight: 'var(--epods--line-height-c5s)'
 } as StyleObject;
 
 export const tagSectionRootStyles = {
@@ -97,12 +95,10 @@ export const overlayRootStyles = {
 } as StyleObject;
 
 export const overlayTitleRootStyles = {
-
-    //TODO review
-    fontSize: '25px',
+    fontSize: 'var(--epods--font-size-h3)',
+    lineHeight: 'var(--epods--line-height-h3)',
+    fontFamily: 'var(--epods--font-base-bold)',
     fontStyle: 'italic',
-    fontWeight: '800',
-    lineHeight: '32px',
 } as StyleObject;
 
 export const overlayDividerRootStyles = {

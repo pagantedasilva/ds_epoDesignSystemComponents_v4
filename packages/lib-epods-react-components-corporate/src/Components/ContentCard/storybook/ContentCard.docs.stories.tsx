@@ -7,6 +7,8 @@ import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/Locati
 import { Tag } from '../../Tag';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 
 export default {
 	title: 'Information/Content Card',
@@ -52,11 +54,11 @@ export const _Playground = ({ ...args }: any) => {
 				</ContentCardInformation>
 				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
 				<ContentCardKeyPoints>
-					<h6 className="m-0 d-flex align-items-center flex-wrap">
-						<div className="m-xs d-flex align-items-center text-nowrap"><LocationOn className={css({marginRight: '2px'})} size="16px"/>The Hague</div>
-						<div className="m-xs d-flex align-items-center text-nowrap">· <LocationOn className={css({marginRight: '2px'})} size="16px"/>Munich</div>
-						<div className="m-xs d-flex align-items-center text-nowrap">· <LocationOn className={css({marginRight: '2px'})} size="16px"/>Location 3</div>
-					</h6>
+					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
+						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>The Hague</div>
+						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Munich</div>
+						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Location 3</div>
+					</Implode>
 				</ContentCardKeyPoints>
 				<ContentCardText>Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...</ContentCardText>
 				<ContentCardTagSection>

@@ -1,9 +1,10 @@
 import React from 'react';
 import { Children, cloneElement } from "react";
 import { useStyletron } from '../../Themes';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 
-export const Implode = React.forwardRef((props: { children: any, separator: string, start?: string, end?: string, className?: string, listClassName?: string }, ref: any) => {
+export const Implode = React.forwardRef((props: { children: any, separator: any, start?: string, end?: string, className?: string, listClassName?: string }, ref: any) => {
 	const [css] = useStyletron();
 	const arrayChildren = Children.toArray(props.children);
 	return (
@@ -13,13 +14,14 @@ export const Implode = React.forwardRef((props: { children: any, separator: stri
 				display: "flex",
 				alignItems: 'center'
 			})} ${props.className || ''}`}>
-			{props.start && <div className={css({ marginRight: "var(--space-inset-xs)" })}>{props.start}</div>}
+			{props.start && <div className={css({ marginRight: "var(--epods--space-inset-xs)" })}>{props.start}</div>}
 			<ul
 				className={`${css({
 					listStyle: "none",
 					display: "flex",
 					alignItems: 'center',
-					padding: '0'
+					...paddingSize('0','0','0','0'),
+					...marginSize('0','0','0','0'),
 				})} ${props.listClassName || ''}`}
 				ref={ref}
 			>
@@ -38,7 +40,7 @@ export const Implode = React.forwardRef((props: { children: any, separator: stri
 								})}
 							</div>
 							{!isLast && (
-								<div className={css({ marginRight: "var(--space-inset-xs)", marginLeft: "var(--space-inset-xs)" })}>
+								<div className={css({ marginRight: "var(--epods--space-inset-xs)", marginLeft: "var(--epods--space-inset-xs)" })}>
 									{props.separator}
 								</div>
 							)}
@@ -46,7 +48,7 @@ export const Implode = React.forwardRef((props: { children: any, separator: stri
 					);
 				})}
 			</ul>
-			{props.end && <div className={css({ marginLeft: "var(--space-inset-xs)" })}>{props.end}</div>}
+			{props.end && <div className={css({ marginLeft: "var(--epods--space-inset-xs)" })}>{props.end}</div>}
 		</div>
 	);
 });
