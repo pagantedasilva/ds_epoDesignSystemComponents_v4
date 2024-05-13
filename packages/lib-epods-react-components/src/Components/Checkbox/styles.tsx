@@ -122,7 +122,7 @@ export const CheckboxRoot = (props) => {
 	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0', '0', '0'),
+		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...alignment,
 		position: 'relative',
@@ -132,6 +132,7 @@ export const CheckboxRoot = (props) => {
 export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
 	const { size = 'default', textDisplayMode = 'truncated' } = props;
 	const isTruncated = textDisplayMode === 'truncated';
+	console.log('CheckBoxLineHeight', CheckBoxLineHeight[size])
 
 	return {
 		paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
