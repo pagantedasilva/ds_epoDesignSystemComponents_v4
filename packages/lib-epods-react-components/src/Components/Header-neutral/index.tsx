@@ -1,7 +1,8 @@
 import React from 'react';
-import { ISmartProps, ProjectData as ProjectDataAlias, IUtilityButtonType as IUtilityButtonTypeAlias} from './types';
+import { ISmartProps, IUtilityButtonType as IUtilityButtonTypeAlias} from './types';
 import { View } from './view';
 import { HeaderDivider as _HeaderDivider } from './Components/HeaderDivider';
+import { ProjectData as ProjectDataAlias } from '../AppSwitcher/types';
 
 export type HeaderNeutralProps = Omit<ISmartProps, 'css' | '$style'>;;
 
