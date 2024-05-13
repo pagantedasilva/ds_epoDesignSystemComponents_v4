@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import React, { useState } from 'react';
+import React, { ChangeEvent, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -110,7 +110,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 									id={`burguer-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valuePizza[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valuePizza.slice(0, index),
 											e.target.checked,
@@ -132,7 +132,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 									id={`pizza-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueBurger[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueBurger.slice(0, index),
 											e.target.checked,
@@ -229,7 +229,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={car.value}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const target = e.target as HTMLInputElement;
 										const newArr = [
 											...checkedCars.slice(0, index),
@@ -322,7 +322,7 @@ export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
 										id={`test-id-${index}`}
 										name={`test-name-${index}`}
 										checked={car.value}
-										onChange={(e: any) => {
+										onChange={(e: ChangeEvent<HTMLInputElement>) => {
 											const target = e.target as HTMLInputElement;
 											const newArr = [
 												...checkedCars.slice(0, index),

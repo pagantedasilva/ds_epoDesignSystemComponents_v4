@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { ChangeEvent, useState } from 'react';
 
 import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
 import { Card, CardProps } from '../../Card';
@@ -12,6 +13,59 @@ import { Tag } from '../../Tag';
 export default {
 	title: 'Filters/FilterOnCard',
 	component: Card,
+	/* argTypes: {
+		icon: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			description: 'Icon for the header',
+			control: { type: 'object' },
+		},
+		header: {
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			description: 'Header of the card',
+			control: { type: 'object' },
+		},
+		headerEllipsis: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'Boolean',
+				},
+			},
+			description: 'Cuts the header text and adds "..." at the end',
+			control: { type: 'boolean' },
+		},
+		hideHeader: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'Boolean',
+				},
+			},
+			description: 'Hides the header',
+			control: { type: 'boolean' },
+		},
+		id: {
+			table: {
+				category: 'Root item properties',
+				type: {
+					summary: 'string',
+				},
+			},
+			description: 'Sets the id attribute to the root or the main interactive element (if it exists)',
+			control: { type: 'string' },
+		},
+		...getStorybookBaseTableConfig,
+	}, */
 	parameters: {
 		docs: {
 			page: () => (
@@ -85,7 +139,7 @@ export default {
 													id={\`test-id-\${index}\`}
 													name={\`test-name-\${index}\`}
 													checked={valueCheckbox[index]}
-													onChange={(e: any) => {
+													onChange={(e: ChangeEvent<HTMLInputElement>) => {
 														const newArr = [
 															...valueCheckbox.slice(0, index),
 															e.target.checked,
@@ -107,7 +161,7 @@ export default {
 													id={\`test-id-\${index}\`}
 													name={\`test-name-\${index}\`}
 													checked={valueNewCheckbox[index]}
-													onChange={(e: any) => {
+													onChange={(e: ChangeEvent<HTMLInputElement>) => {
 														const newArr = [
 															...valueNewCheckbox.slice(0, index),
 															e.target.checked,
@@ -199,7 +253,7 @@ export const Example = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueCheckbox[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueCheckbox.slice(0, index),
 											e.target.checked,
@@ -208,7 +262,7 @@ export const Example = ({ ...args }: CardProps) => {
 										setValueCheckbox(newArr);
 									}}
 								>
-									<div className={isCheckboxHighlighted && css({ fontFamily: `var(--epods--font-base-bold)` })}>
+									<div className={css({ ...isCheckboxHighlighted && ({ fontFamily: `var(--epods--font-base-bold)` }) })}>
 										Checkbox {index + 1}
 									</div>
 								</Checkbox>
@@ -221,7 +275,7 @@ export const Example = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueNewCheckbox[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueNewCheckbox.slice(0, index),
 											e.target.checked,
@@ -230,7 +284,7 @@ export const Example = ({ ...args }: CardProps) => {
 										setValueNewCheckbox(newArr);
 									}}
 								>
-									<div className={isNewCheckboxHighlighted && css({ fontFamily: `var(--epods--font-base-bold)` })}>
+									<div className={css({ ...isNewCheckboxHighlighted && ({ fontFamily: `var(--epods--font-base-bold)` }) })}>
 										New checkbox {index + 1}
 									</div>
 								</Checkbox>
