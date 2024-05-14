@@ -5,6 +5,11 @@ import { FilterList } from '../../../Icons/FilterList';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { BasicItem, SplitItem, SubListItem } from '../../List';
+export default {
+	title: 'Overlays/ContextMenu/Experimental/Item Component',
+	component: ContextMenu,
+	argTypes: {
+		// -----------------------------------
 		id: { table: { disable: true } },
 		key: { table: { disable: true } },
 		ref: { table: { disable: true } },
