@@ -29,30 +29,6 @@ export default {
 	},
 	parameters: {
 		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
-
-	const setRandomPosition = (e: MouseEvent) => {
-		e.stopPropagation()
-		visibleOnPosition({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight });
-	}
-
-	return (
-		<div>
-			<Button onClick={setRandomPosition}>Set random position</Button>
-			<ContextMenu {...menuProps} closeOnClick>
-				<ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto" />
-				</ContextMenuItem>
-			</ContextMenu>
-		</div>
-	);
-}`
-			},
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
