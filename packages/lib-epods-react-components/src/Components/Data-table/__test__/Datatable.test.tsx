@@ -5,7 +5,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 import { DataTable } from '../';
 import { Column } from '../../Column';
-import { data } from './mockData/exampleData';
+import { data } from '../storybook/mockData/exampleData';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
