@@ -1,0 +1,29 @@
+:root,
+[epo-theme='corporate'] {
+
+    --epods--calendarbadge-root-width: 48px;
+    --epods--calendarbadge-root-shadow: 0px 4px 24px 0px var(--epods--color-corporate-neutral-grey-transparent-40);
+    --epods--calendarbadge-root-border-radius: var(--epods--border-radius);
+    --epods--calendarbadge-root-padding: 1px;
+    --epods--calendarbadge-root-padding-top: 0;
+    --epods--calendarbadge-root-padding-right: var(--epods--calendarbadge-root-padding);
+    --epods--calendarbadge-root-padding-bottom: var(--epods--calendarbadge-root-padding);
+    --epods--calendarbadge-root-padding-left: var(--epods--calendarbadge-root-padding);
+    
+    --epods--calendarbadge-month-padding-top: var(--epods--space-inset-xxs);
+    --epods--calendarbadge-month-padding-right: var(--epods--space-inset-xs);
+    --epods--calendarbadge-month-padding-bottom: var(--epods--space-inset-xxs);
+    --epods--calendarbadge-month-padding-left: var(--epods--space-inset-xs);
+    --epods--calendarbadge-month-font-size: 10px;
+    --epods--calendarbadge-month-line-height: 10px;
+    
+    --epods--calendarbadge-day-border-radius: calc(var(--epods--calendarbadge-root-border-radius) - var(--epods--calendarbadge-root-padding));
+    --epods--calendarbadge-day-padding-top: 6px;
+    --epods--calendarbadge-day-padding-right: var(--epods--space-inset-xs);
+    --epods--calendarbadge-day-padding-bottom: 7px;
+    --epods--calendarbadge-day-padding-left: var(--epods--space-inset-xs);
+    --epods--calendarbadge-day-background-color: #8C8F91;
+    --epods--calendarbadge-day-color: var(--epods--color-corporate-neutral-white);
+    --epods--calendarbadge-day-font-size: 20px;
+    --epods--calendarbadge-day-line-height: 16px;
+}
