@@ -4,7 +4,7 @@ import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Column } from '../../Column';
 
-import { dataCars } from '../exampleData';
+import { dataCars } from './mockData/exampleData';
 
 export default {
 	title: 'Information/DataTable/Responsivenesss/Native',

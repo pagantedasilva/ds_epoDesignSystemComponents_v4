@@ -51,7 +51,14 @@ export interface ISharedOwnProps {
 	 * Controls how the text is displayed: either truncated or wrapped into multiple lines
 	 */
 	textDisplayMode?: keyof typeof TTextDisplayMode;
+	/**
+	 * Display the checkbox as a item list
+	 */
 	isListItem?: boolean;
+	/**
+	 * Injects CSS classes to the label HTML item
+	 */
+	labelClassName?: string
 }
 
 // External libraries props shared between smart and dummy

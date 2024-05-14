@@ -102,6 +102,24 @@ export const argTypes = {
         },
         defaultValue: 'default'
     },
+    checkboxSize: {
+        description: "Defines the size of the component based on a list of presets",
+        table: {
+            category: 'Theme and layout',
+            disable: false,
+            type: {
+                summary: ['mini', 'compact', 'default', 'large'],
+            },
+            defaultValue: {
+                summary: 'default',
+            }
+        },
+        control: {
+            type: 'select',
+            options: ['mini', 'compact', 'default', 'large'],
+        },
+        defaultValue: 'default'
+    },
     textDisplayMode: {
         description: 'Controls how the text is displayed: either truncated or wrapped into multiple lines',
         table: {
@@ -118,6 +136,23 @@ export const argTypes = {
             options: ['truncated', 'wrapped']
         },
         defaultValue: 'truncated'
+    },
+    labelClassName: {
+        description: "TBD",
+        table: {
+            category: 'Theme and layout',
+            disable: false,
+            type: {
+                summary: 'string',
+            },
+            defaultValue: {
+                summary: '',
+            }
+        },
+        control: {
+            type: 'text',
+        },
+        defaultValue: '',
     },
     checkmarkIcon: {
         description: "TBD",

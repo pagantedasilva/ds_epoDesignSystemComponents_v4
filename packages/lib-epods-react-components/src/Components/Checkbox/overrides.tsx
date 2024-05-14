@@ -55,6 +55,9 @@ export const overrides = (props) => {
 			},
 		},
 		Label: {
+			props: {
+				className: props.labelClassName
+			},
 			style: ({ $disabled }) => {
 				return CheckboxLabel($disabled, props);
 			},
