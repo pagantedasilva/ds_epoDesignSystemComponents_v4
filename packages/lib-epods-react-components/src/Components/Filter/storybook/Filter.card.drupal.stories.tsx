@@ -2,7 +2,6 @@ import React, { ChangeEvent, useState } from 'react';
 
 import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
 import { Card, CardProps } from '../../Card';
@@ -13,59 +12,6 @@ import { Tag } from '../../Tag';
 export default {
 	title: 'Filters/FilterOnCard',
 	component: Card,
-	/* argTypes: {
-		icon: {
-			table: {
-				category: 'Theme and layout',
-				type: {
-					summary: 'ReactNode',
-				},
-			},
-			description: 'Icon for the header',
-			control: { type: 'object' },
-		},
-		header: {
-			table: {
-				category: 'Content',
-				type: {
-					summary: 'ReactNode',
-				},
-			},
-			description: 'Header of the card',
-			control: { type: 'object' },
-		},
-		headerEllipsis: {
-			table: {
-				category: 'Theme and layout',
-				type: {
-					summary: 'Boolean',
-				},
-			},
-			description: 'Cuts the header text and adds "..." at the end',
-			control: { type: 'boolean' },
-		},
-		hideHeader: {
-			table: {
-				category: 'Theme and layout',
-				type: {
-					summary: 'Boolean',
-				},
-			},
-			description: 'Hides the header',
-			control: { type: 'boolean' },
-		},
-		id: {
-			table: {
-				category: 'Root item properties',
-				type: {
-					summary: 'string',
-				},
-			},
-			description: 'Sets the id attribute to the root or the main interactive element (if it exists)',
-			control: { type: 'string' },
-		},
-		...getStorybookBaseTableConfig,
-	}, */
 	parameters: {
 		docs: {
 			page: () => (
