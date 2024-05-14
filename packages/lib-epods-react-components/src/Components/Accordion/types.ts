@@ -119,7 +119,7 @@ export interface ISharedOwnProps {
 		/**
 	 * Injects a className attribute in the root tag
 	 */
-		wrapperClassName?: string
+	wrapperClassName?: string
 }
 
 type ISharedExternalProps = Omit<AccordionProps, "stateReducer"> & StatefulPanelProps; // External libraries props shared between smart and dummy
