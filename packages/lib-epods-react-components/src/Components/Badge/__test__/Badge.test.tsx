@@ -20,6 +20,10 @@ describe('Badge Component Tests', () => {
 	});
 
 	test('has snapshot render successfully', () => {
+		// Removed console.error from testing logs (DOM element warning `tooltipPlacement`)
+		beforeEach(() => {
+			jest.spyOn(console, 'error').mockImplementation(() => {});
+		});
 		const badge = render(
 			<Badge theme="red" size="default" tooltipPlacement="auto">
 				<div>This is a div to test snapshots of the Badge component.</div>

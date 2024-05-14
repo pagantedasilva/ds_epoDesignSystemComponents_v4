@@ -18,7 +18,7 @@ export default {
 			options: ['default', 'compact'],
 		},
 		children: { table: { category: 'Content' } },
-		id: { table: { category: 'Root item properties' } },
+
 		...getStorybookBaseTableConfig,
 	},
 };

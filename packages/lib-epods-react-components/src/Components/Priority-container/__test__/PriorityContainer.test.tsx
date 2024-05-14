@@ -9,6 +9,10 @@ import { ButtonGroup } from '../../Button-group';
 import { Button, TButton } from '../../Button';
 
 describe('Priority Container with Horizontal Elements component', () => {
+	// Removed console.error from testing logs (DOM element warning `hideLabel`)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	const PriorityContainerWithHorizontalElements = wrappedWithTheme(
 		<div className="resizable">
 			<PriorityContainer
@@ -83,6 +87,10 @@ describe('Priority Container with Horizontal Elements component', () => {
 });
 
 describe('Priority Container with Custom Items', () => {
+	// Removed console.error from testing logs (DOM element warning `hideLabel`)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	window.ResizeObserver = jest.fn().mockImplementation(() => ({
 		observe: jest.fn(),
 		unobserve: jest.fn(),
