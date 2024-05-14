@@ -144,7 +144,7 @@ export interface IUtilities {
 }
 
 // Dummy and Smart shared props
-interface IHeaderProps {
+interface IHeaderNeutralProps {
 	/**
 	 * Defines the background color of the header
 	 */
@@ -199,7 +199,7 @@ interface IHeaderProps {
 	appSwitcherTitle?: string;
 }
 
-export type ISharedOwnProps = IHeaderProps & IProductLogo & ISidebarToggle & IUtilities;
+export type ISharedOwnProps = IHeaderNeutralProps & IProductLogo & ISidebarToggle & IUtilities;
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
