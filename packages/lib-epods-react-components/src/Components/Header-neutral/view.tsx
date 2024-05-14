@@ -180,4 +180,4 @@ export const View = (props: IDummyProps) => {
 			</div>
 		</SideCanvas>
 	</>
-}
+};
