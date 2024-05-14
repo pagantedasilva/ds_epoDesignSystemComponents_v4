@@ -1,5 +1,5 @@
 import { StyleObject } from "src/Themes";
-import { paddingSize, marginSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
+import { paddingSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
 
 export const rootStyles = {
     width: 'var(--epods--calendarbadge-root-width)',
