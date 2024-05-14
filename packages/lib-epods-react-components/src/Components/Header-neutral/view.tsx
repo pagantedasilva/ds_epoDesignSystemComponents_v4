@@ -13,7 +13,7 @@ import { SideCanvas } from '../SideCanvas';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import { HeaderDivider } from './Components/HeaderDivider';
+import HeaderDivider from './Components/HeaderDivider';
 
 export const View = (props: IDummyProps) => {
 	const {
