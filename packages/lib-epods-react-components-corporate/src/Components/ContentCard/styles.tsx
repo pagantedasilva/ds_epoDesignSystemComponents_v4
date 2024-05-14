@@ -3,6 +3,7 @@ import { StyleObject } from "styletron-react";
 export const rootStyles = {
     zIndex: '0',
     position: 'relative',
+    overflow: 'hidden',
     borderRadius: 'var(--epods--contentcard-root-radius)',
     border: '1px solid var(--epods--contentcard-root-border-color)',
     maxWidth: 'var(--epods--contentcard-root-width)'
@@ -19,14 +20,17 @@ export const contentRootStyles = {
 } as StyleObject;
 
 export const noMediaRootStyles = {
-    height: '40px',
+    height: 'var(--epods--space-inset-l)',
 } as StyleObject;
 
 export const tagRootStyles = {
     zIndex: '2',
     position: 'absolute',
     top: 'var(--epods--contentcard-tag-top)',
-    padding: 'var(--epods--contentcard-tag-padding)',
+    paddingTop: 'var(--epods--contentcard-tag-padding-top)',
+    paddingBottom: 'var(--epods--contentcard-tag-padding-bottom)',
+    paddingRight: 'var(--epods--contentcard-tag-padding-right)',
+    paddingLeft: 'var(--epods--contentcard-tag-padding-left)',
     borderRadius: '0 var(--epods--contentcard-tag-radius) var(--epods--contentcard-tag-radius) 0',
     color: 'var(--epods--contentcard-tag-color)',
     backgroundColor: 'var(--epods--contentcard-tag-background-color)',
@@ -72,6 +76,9 @@ export const textRootStyles = {
 export const tagSectionRootStyles = {
     paddingTop: 'var(--epods--contentcard-tagsection-padding-top)',
     paddingBottom: 'var(--epods--contentcard-tagsection-padding-bottom)',
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 'var(--epods--space-inset-xs)'
 } as StyleObject;
 
 export const footerRootStyles = {
@@ -88,9 +95,12 @@ export const overlayRootStyles = {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 'var(--epods-contentcard-overlay-padding)',
+    paddingTop: 'var(var(--epods--contentcard-overlay-padding-top)',
+    paddingBottom: 'var(--epods--contentcard-overlay-padding-bottom)',
+    paddingRight: 'var(--epods--contentcard-overlay-padding-right)',
+    paddingLeft: 'var(--epods--contentcard-overlay-padding-left)',
     backgroundColor: '#00000066',
-    color: 'var(--epods-contentcard-overlay-color)',
+    color: 'var(--epods--contentcard-overlay-color)',
     textAlign: 'center',
 } as StyleObject;
 
@@ -102,13 +112,12 @@ export const overlayTitleRootStyles = {
 } as StyleObject;
 
 export const overlayDividerRootStyles = {
-    backgroundColor: 'var(--epods-contentcard-overlaydivider-background-color)',
-    margin: 'var(--epods-contentcard-overlaydivider-margin)',
-    width: 'var(--epods-contentcard-overlaydivider-width)',
-    height: 'var(--epods-contentcard-overlaydivider-height)',
+    backgroundColor: 'var(--epods--contentcard-overlaydivider-background-color)',
+    margin: 'var(--epods--contentcard-overlaydivider-margin)',
+    width: 'var(--epods--contentcard-overlaydivider-width)',
+    height: 'var(--epods--contentcard-overlaydivider-height)',
 } as StyleObject;
 
 export const overlayTextRootStyles = {
     margin: 0,
 } as StyleObject;
-

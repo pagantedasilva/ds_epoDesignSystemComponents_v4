@@ -6,12 +6,12 @@ export default {
 	title: 'Information/CalendarBadge',
 	component: CalendarBadge,
 	argTypes: {
-
+		overrides: { table: { disable: false } },
 	},
 }
 
 
-export const Playground = ({ children = "EPC 2023 April", ...args }: CalendarBadgeProps) => {
+export const Playground = ({ ...args }: CalendarBadgeProps) => {
 	return <CalendarBadge {...args}>
 		<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
 		<CalendarBadgeDay>30</CalendarBadgeDay>

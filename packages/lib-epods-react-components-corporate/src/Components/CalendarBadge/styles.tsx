@@ -9,7 +9,7 @@ export const rootStyles = {
     'var(--epods--calendarbadge-root-padding-right)',
     'var(--epods--calendarbadge-root-padding-bottom)',
     'var(--epods--calendarbadge-root-padding-left)'),
-    
+    backgroundColor: 'var(--epods--calendarbadge-root-background-color)'
 } as StyleObject;
 
 export const calendarMonthStyles = {

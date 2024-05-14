@@ -1,16 +1,10 @@
 import React, { ForwardedRef } from 'react';
 import { rootStyles, contentRootStyles, noMediaRootStyles, tagRootStyles, buttonMenuRootStyles, informationRootStyles, titleRootStyles, keyPointsRootStyles, textRootStyles, tagSectionRootStyles, footerRootStyles, overlayRootStyles, overlayTitleRootStyles, overlayDividerRootStyles, overlayTextRootStyles } from './styles';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import { Button } from '../Button';
-import { InsertPhotoOutline } from "@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline";
-import { ThumbUp } from "@epo/epods-react-components/lib/Icons/ThumbUp";
-import { DotView } from "@epo/epods-react-components/lib/Icons/DotView";
-import { LocationOn } from "@epo/epods-react-components/lib/Icons/LocationOn";
-import { Tag } from '../Tag';
 
 
 export const ContentCard = React.forwardRef((props: any, ref: ForwardedRef<HTMLDivElement>) => {
-	const { children, className, theme = 'default', overrides, ...rest } = props;
+	const { children, className, overrides, ...rest } = props;
 	const [css] = useStyletron();
 
 	return (
