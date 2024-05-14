@@ -49,13 +49,7 @@ describe('File Input component', () => {
 		expect( getByTestId('epo-file-number-input')).toMatchSnapshot();
 	});
 
-	xtest('should have focus on input when rendered and show list', () => {
-		render(<FileInputWithTheme />);
-		// expect(screen.getByRole('textbox')).toHaveFocus();
-		// expect(screen.getByLabelText('Enter number')).toHaveFocus();
-		expect(screen.getByLabelText('Open')).toHaveFocus(); // The button?
-		// expect(screen.queryAllByRole('listitem').length).toBeGreaterThan(0);
-	});
+	// The cursor has to stay always in the input
 
 	test('should show file list when is clicked', () => {
 		render(<FileInputWithTheme />);
@@ -92,32 +86,72 @@ describe('File Input component', () => {
 		expect(mockonInputSelect).toHaveBeenCalled();
 	});
 
-	// Tab should close list? and unfocus input
-
-	xtest('should show error message w/ invalid data input', () => {
+	xtest('should trigger onItemSelect when pressed Enter on file list item', () => {
 		render(<FileInputWithTheme />);
-
+		const searchFile: HTMLElement = screen.getByRole('textbox');
+		userEvent.click(searchFile);
+		expect(searchFile).toHaveFocus();
+		const recentList = screen.queryAllByRole('listitem');
+		expect(recentList).toBeDefined();
+		keyboard('{ArrowDown}');
+		keyboard('{ArrowDown}');
+		keyboard('{Enter}');
+		// userEvent.type(searchFile, '{enter}');
+		expect(mockonItemSelect).toHaveBeenCalled();
 	});
 
-	xtest('should focus other list file number when pressed Arrow Up/Down', () => {
+	// no highliht (-1) when there is an empty string
+
+	test('should highlight other list file number when pressed Arrow Up/Down', () => {
+		window.HTMLElement.prototype.scrollIntoView = function() {};
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
 		expect(searchFile).toBeDefined();
 		userEvent.click(searchFile);
 		expect(searchFile).toHaveFocus();
-		console.log(searchFile.textContent);
-		keyboard('{ArrowDown}');
 		const recentList = screen.queryAllByRole('listitem');
-		// expect(recentList[1]).toHaveFocus();// focus is on input=searchFile and not seeing the list
+		expect(recentList[0]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
+		keyboard('{ArrowDown}');
+		expect(recentList[0]).toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(searchFile.getAttribute('value')).toBe(recentList[0].getAttribute('data-item'));
+		keyboard('{ArrowDown}');
+		expect(recentList[0]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(recentList[1]).toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(searchFile.getAttribute('value')).toBe(recentList[1].getAttribute('data-item'));
+		keyboard('{ArrowUp}');
+		expect(recentList[0]).toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
+		expect(searchFile.getAttribute('value')).toBe(recentList[0].getAttribute('data-item'));
 	});
-
-	xtest('should search file number when pressed Enter on file list item', () => {
+	
+	test('should highlight last list item when pressed ArrowUp after render', () => {
+		window.HTMLElement.prototype.scrollIntoView = function() {};
 		render(<FileInputWithTheme />);
-		expect(mockonItemSelect).toHaveBeenCalled();
+		const searchFile: HTMLElement = screen.getByRole('textbox');
+		expect(searchFile).toBeDefined();
+		userEvent.click(searchFile);		
+		const recentList = screen.queryAllByRole('listitem');
+		keyboard('{ArrowUp}');
+		expect(searchFile.getAttribute('value')).toBe(recentList[recentList.length-1].getAttribute('data-item'));
 	});
 
-	// click outside
+	// highlight is done when there is a match and an input value 
 
+	test('should close list item when click outside', () => {
+		window.HTMLElement.prototype.scrollIntoView = function() {};
+		render(<FileInputWithTheme />);
+		const searchFile: HTMLElement = screen.getByRole('textbox');
+		expect(searchFile).toBeDefined();
+		userEvent.click(searchFile);		
+		expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
+		userEvent.click(screen.getByTestId('epo-file-number-input'));
+		expect(screen.queryAllByRole('listitem').length).toBe(0);
+	});
+
+	// Tab should close list? and unfocus input
+	
 	test('tooltip is rendered on hover', async () => {
 		// const { container } = render(<FileInputWithTheme />);
 		// const button = container.querySelector("button[aria-label='Enter number']");
@@ -129,6 +163,14 @@ describe('File Input component', () => {
 		}
 		await new Promise(r => setTimeout(r, 500));
 		expect(screen.getByRole('tooltip')).toBeInTheDocument();
+	});
+	
+	xtest('should have focus on input when rendered and show list', () => {
+		render(<FileInputWithTheme />);
+		// expect(screen.getByRole('textbox')).toHaveFocus();
+		// expect(screen.getByLabelText('Enter number')).toHaveFocus();
+		expect(screen.getByLabelText('Open')).toHaveFocus(); // The button?
+		// expect(screen.queryAllByRole('listitem').length).toBeGreaterThan(0);
 	});
 });
 
