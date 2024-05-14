@@ -28,11 +28,18 @@ export interface ISharedOwnProps {
 	 * Remove paddings for full width content like navigation lists
 	 */
 	noLateralMargins?: boolean;
+	/**
+	 * Makes the drawer detachable from where it appears initially fixed.
+	 */
 	dettachable?: boolean;
 	/**
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+	/**
+	 * Defines if the focus can move out of the drawer
+	 */
+	focusLock?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy
