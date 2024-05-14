@@ -1,12 +1,11 @@
 import React from 'react';
-import { ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '..';
-import { Paragraph } from '../../Typography';
+import { ContextMenu, ContextMenuItem, ContextMenuProps, useContextMenu } from '..';
 
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Overlays/ContextMenu',
