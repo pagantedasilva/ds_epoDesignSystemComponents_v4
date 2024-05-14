@@ -1,25 +1,26 @@
-import { drawerBodyStyle, drawerCloseStyles, drawerUtilitiesStyles, drawerContainerStyle } from './styles';
-import React from 'react';
+import React, { CSSProperties } from 'react';
+import ReactFocusLock from 'react-focus-lock';
+import { StyleObject } from 'styletron-standard';
+import meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import meta from '../../meta-data.json';
+import { drawerBodyStyle, drawerCloseStyles, drawerContainerStyle } from './styles';
+import { ISmartProps } from './types';
 
-export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onDettach: any, dettached: boolean) => {
+export const overrides = (props: ISmartProps, onDetach: () => void, detached: boolean) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const { focusLock = true } = props
 	const closeOffset = props.offset
 		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ' + 10px)'
 		: 'calc(var(--epods--drawer-close-spacing-top) + 10px)';
+
 	return {
 		Close: {
 			component: ({ onClick }: any) => (
 				<div style={{ width: '35px' }}>
 					<div style={{ position: 'relative', zIndex: '2' }}>
-						{' '}
-						{/* drawerUtilitiesStyles(props) */}
 						<CloseIconComponent
 							disableClearTooltip={props.disableClearTooltip}
 							onClick={onClick}
@@ -36,13 +37,13 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 							<Button
 								style={{
 									position: 'absolute',
-									...(drawerCloseStyles(props) as any),
+									...(drawerCloseStyles(props) as CSSProperties),
 									top: closeOffset,
 									right: '3px',
 								}}
 								theme="toggle-phantom"
-								isSelected={dettached}
-								onClick={onDettach}
+								isSelected={detached}
+								onClick={onDetach}
 								iconBefore="pin"
 							/>
 						)}
@@ -51,9 +52,9 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			),
 		},
 		DrawerBody: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...drawerBodyStyle(props, $theme),
+					...drawerBodyStyle(props),
 				};
 			},
 			props: {
@@ -70,44 +71,63 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 			},
 		},
 		DrawerContainer: {
-			style: ({ $theme }: any) => {
-				let _shadowMap: any = {
+			style: () => {
+				let _shadowMap: {[key in 'left' | 'right' | 'top' | 'bottom']: string} = {
 					left: 'var(--epods--box-shadow-forth-right)',
 					right: 'var(--epods--box-shadow-forth-left)',
 					top: 'var(--epods--box-shadow-forth-bottom)',
 					bottom: 'var(--epods--box-shadow-forth-top)',
 				};
-				let _shadow = 'var(--epods--box-shadow-forth-left)';
-				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
+				const _shadow: string = _shadowMap[props.anchor] || 'var(--epods--box-shadow-forth-left)';
 
-				let _dettached = dettached
+				let _detached = detached
 					? {
-							height: '80vh',
-							width: '80vw',
-							left: '10vw',
-							top: '10vh',
-					  }
+						height: '80vh',
+						width: '80vw',
+						left: '10vw',
+						top: '10vh',
+					}
 					: {};
 				return {
-					...drawerContainerStyle(_shadow, $theme),
-					..._dettached,
+					...drawerContainerStyle(_shadow),
+					..._detached,
 				};
 			},
 		},
 		Root: {
-			style: {
-				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
-				width: props.showBackdrop ? 'auto' : 'fit-content',
-			},
-			props: {
-				'data-epo': `epo-drawer-${meta.version}`,
-				part: `epo-drawer-${meta.version}`,
-				id: props.id,
-				className: props.className,
-				...HTMLAttrs.ariaProps,
-				...HTMLAttrs.dataProps,
-				...getBaseCustomProps(props),
-			},
+			component: ({ children, ...propsRoot }) => {
+				const allProps = {
+					...propsRoot,
+					'data-epo': `epo-drawer-${meta.version}`,
+					part: `epo-drawer-${meta.version}`,
+					id: props.id,
+					className: props.className,
+					...HTMLAttrs.ariaProps,
+					...HTMLAttrs.dataProps,
+					...getBaseCustomProps(props),
+					style: {
+						zIndex: props.zIndex || 'var(--epods--zindex-modal-backdrop)',
+						width: props.showBackdrop ? 'auto' : 'fit-content',
+					}
+				}
+				/**
+				 * Baseweb bug: component has a bug with the focus lock
+				 */
+				return (<>
+					{focusLock
+						?
+						<ReactFocusLock>
+							<div {...allProps}>
+								{children}
+							</div>
+						</ReactFocusLock>
+						:
+						<div {...allProps}>
+							{children}
+						</div>
+					}
+				</>)
+			}
 		},
 	};
 };
