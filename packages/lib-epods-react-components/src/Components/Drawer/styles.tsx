@@ -1,8 +1,9 @@
-import { marginSize } from '../../Utilities/utils/Theming';
 import { StyleObject } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
+import { marginSize } from '../../Utilities/utils/Theming';
+import { ISmartProps } from './types';
 
-export const drawerCloseStyles = (props: any) => {
+export const drawerCloseStyles = (props: ISmartProps): StyleObject => {
 	/* TODO review the properties forwarding */
 	const closeOffset = props.offset
 		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ')'
@@ -14,22 +15,10 @@ export const drawerCloseStyles = (props: any) => {
 		top: closeOffset,
 		fill: 'var(--epods--color-text-primary) !important',
 		':focus': focusRing,
-	} as StyleObject;
+	};
 };
 
-export const drawerUtilitiesStyles = (props: any) => {
-	/* TODO review the properties forwarding */
-	const closeOffset = props.offset
-		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ')'
-		: 'var(--epods--drawer-close-spacing-top)';
-	return {
-		position: 'absolute',
-		right: '3px',
-		top: closeOffset,
-	} as StyleObject;
-};
-
-export const drawerBodyStyle = (props: any, $theme: any) => {
+export const drawerBodyStyle = (props: ISmartProps): StyleObject => {
 	return {
 		color: 'var(--epods--drawer-text-color)',
 		fontFamily: 'var(--epods--font-base)',
@@ -45,7 +34,7 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 	};
 };
 
-export const drawerContainerStyle = (shadow: any, $theme: any) => {
+export const drawerContainerStyle = (shadow: string): StyleObject => {
 	return {
 		boxShadow: shadow,
 		backgroundColor: 'var(--epods--color-bg)',
@@ -53,7 +42,7 @@ export const drawerContainerStyle = (shadow: any, $theme: any) => {
 	};
 };
 
-export const drawerTitlesText = (heading: string) => {
+export const drawerTitlesText = (heading: string): StyleObject => {
 	return {
 		fontSize: 'var(--epods--drawer-' + heading + '-size)',
 		fontFamily: heading === 'h1' ? 'var(--epods--font-base-bold)' : 'var(--epods--font-base-semibold)',
