@@ -1,8 +1,9 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTitle } from '../..';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection, ContentCardTitle } from '../..';
 import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../../../Themes';
+import { Tag } from '../../../Tag';
 
 export default {
 	title: 'Information/Content Card/Variants/Graphical',
@@ -29,6 +30,12 @@ export const _Graphical = ({ ...args }: any) => {
 			</div>
 			<ContentCardContent>
 				<ContentCardTitle>EPO & the world of tomorrow</ContentCardTitle>
+				<ContentCardTagSection className="pb-0">
+					<Tag className="m-0" closeable={false}>2023</Tag>
+					<Tag className="m-0" closeable={false}>Statistics</Tag>
+					<Tag className="m-0" closeable={false}>Tag 3</Tag>
+					<Tag className="m-0" closeable={false}>Tag 4</Tag>
+				</ContentCardTagSection>
 			</ContentCardContent>
 		</ContentCard>
 	);

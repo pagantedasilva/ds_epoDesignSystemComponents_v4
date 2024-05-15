@@ -1,12 +1,12 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
-import { Button } from '../../../Button';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
+import { Button } from '../../../Button';
+import { Tag } from '../../../Tag';
 
 export default {
 	title: 'Information/Content Card/Variants/Video Basic',
@@ -39,14 +39,13 @@ export const _VideoBasic = ({ ...args }: any) => {
 					</Implode>
 				</ContentCardInformation>
 				<ContentCardTitle>Animated infographic with highlights of the Patent Index - the annual statistics published by the European Patent Office (EPO)</ContentCardTitle>
-				<ContentCardKeyPoints>
-					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>The Hague</div>
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Munich</div>
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Location 3</div>
-					</Implode>
-				</ContentCardKeyPoints>
 				<ContentCardText>Animated infographic with highlights of the Patent Index - the annual statistics published by the European Patent Office (EPO)</ContentCardText>
+				<ContentCardTagSection className="pb-0">
+					<Tag className="m-0" closeable={false}>2023</Tag>
+					<Tag className="m-0" closeable={false}>Statistics</Tag>
+					<Tag className="m-0" closeable={false}>Tag 3</Tag>
+					<Tag className="m-0" closeable={false}>Tag 4</Tag>
+				</ContentCardTagSection>
 			</ContentCardContent>
 		</ContentCard>
 	);

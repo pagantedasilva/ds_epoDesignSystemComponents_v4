@@ -36,7 +36,7 @@ export const _News = ({ ...args }: any) => {
 				</ContentCardInformation>
 				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
 				<ContentCardText>Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...</ContentCardText>
-				<ContentCardTagSection>
+				<ContentCardTagSection className="pb-0">
 					<Tag className="m-0" closeable={false}>2023</Tag>
 					<Tag className="m-0" closeable={false}>Statistics</Tag>
 					<Tag className="m-0" closeable={false}>Tag 3</Tag>

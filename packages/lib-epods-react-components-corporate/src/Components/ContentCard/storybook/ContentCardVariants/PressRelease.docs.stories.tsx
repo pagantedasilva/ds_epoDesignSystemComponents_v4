@@ -1,7 +1,7 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import { useStyletron } from '../../../../Themes';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardNoMedia, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
+import { Button } from '../../../Button';
+import { Tag } from '../../../Tag';
 
 export default {
 	title: 'Information/Content Card/Variants/Press Release',
@@ -9,19 +9,13 @@ export default {
 };
 
 export const _PressRelease = ({ ...args }: any) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Press Release</ContentCardTag>
-				<div className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1'
-				})}>
-					<InsertPhotoOutline color='#BABEC1' size="180px"/>
-				</div>
+			<ContentCardButtonMenu>
+ 				<Button theme="secondary" iconAfter="more_horiz" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
+ 			</ContentCardButtonMenu>
+			 <ContentCardNoMedia />
 			<ContentCardContent>
 				<ContentCardInformation>
 					<div className="d-flex align-items-center text-nowrap h6">19.11.2023</div>	
@@ -29,6 +23,12 @@ export const _PressRelease = ({ ...args }: any) => {
 				<ContentCardTitle>EPO Annual Review 2022 reflects organisation's rapid transformation</ContentCardTitle>
 				<ContentCardText>The EPO published its Annual Review 2022 today. The publication  highlights a year of rapid transformatio...</ContentCardText>
 			</ContentCardContent>
+			<ContentCardTagSection className="pb-0">
+				<Tag className="m-0" closeable={false}>Tag 1</Tag>
+				<Tag className="m-0" closeable={false}>Tag 2</Tag>
+				<Tag className="m-0" closeable={false}>Tag 3</Tag>
+				<Tag className="m-0" closeable={false}>Tag 4</Tag>
+			</ContentCardTagSection>
 		</ContentCard>
 	);
 };

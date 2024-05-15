@@ -1,9 +1,6 @@
 import React from 'react';
-
 import { ContentCard, ContentCardContent, ContentCardFooter, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardTagSection, ContentCardTitle } from '../..';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
-
-
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';

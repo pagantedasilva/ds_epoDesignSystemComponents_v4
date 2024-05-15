@@ -95,7 +95,7 @@ export const overlayRootStyles = {
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 'var(var(--epods--contentcard-overlay-padding-top)',
+    paddingTop: 'var(--epods--contentcard-overlay-padding-top)',
     paddingBottom: 'var(--epods--contentcard-overlay-padding-bottom)',
     paddingRight: 'var(--epods--contentcard-overlay-padding-right)',
     paddingLeft: 'var(--epods--contentcard-overlay-padding-left)',
