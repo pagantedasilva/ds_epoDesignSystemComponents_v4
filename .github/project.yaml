@@ -1,11 +1,11 @@
 build:
     dir: .
-    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run lerna-publish
-    
+    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run build-prod
+
 # https://git.epo.org/platform/javascript-ref-app/blob/master/.github/project.yaml#L23-L24
 staticAnalysis:
     # defaults to ["onCommit", "onPullRequest", "onRelease"] - running analysis on every commit, PR and on managed branches
-    enabled: ["develop"]
-    projectName: "DES - EPO Design System v4"
-    projectKey: "des:epo-design-system-v4"
+    enabled: ['develop']
+    projectName: 'DES - EPO Design System v4'
+    projectKey: 'des:epo-design-system-v4'
     failOnSonarQube: false

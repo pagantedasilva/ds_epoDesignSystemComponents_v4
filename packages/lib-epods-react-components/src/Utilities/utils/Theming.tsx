@@ -65,25 +65,28 @@ const CloseIconWrapper = ({ onClick, tooltipContent, onKeyPress, ...rest }) => {
 		}
 	};
 
-	return <span
-		role="button"
-		tabIndex={0}
-		onClick={onClick}
-		onKeyPress={onKeyPressLocal}
-		aria-label={tooltipContent}
-		className={css({
-			display: 'flex',
-			cursor: 'pointer',
-			borderRadius: '2px',
-			':focus': focusRing,
-			width: 'fit-content',
-		})}
-	>
-		<CloseIcon {...rest} />
-	</span>
-}
+	return (
+		<span
+			role="button"
+			tabIndex={0}
+			onClick={onClick}
+			onKeyPress={onKeyPressLocal}
+			aria-label={tooltipContent}
+			className={css({
+				display: 'flex',
+				cursor: 'pointer',
+				borderRadius: '2px',
+				':focus': focusRing,
+				width: 'fit-content',
+			})}
+		>
+			<CloseIcon {...rest} />
+		</span>
+	);
+};
 
 export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
+	// TODO: REVIEW 'onHover' (Warning: Unknown event handler property `onHover`. It will be ignored.)
 	const {
 		onClick,
 		onHover,
@@ -120,8 +123,9 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 
 	return (
 		<div ref={mountNode} className={css(style)} data-epo="close-button">
-			{disableClearTooltip ?
-				<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} /> :
+			{disableClearTooltip ? (
+				<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
+			) : (
 				<StatefulTooltip
 					content={<span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
 					// @ts-ignore
@@ -130,9 +134,15 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 					ignoreBoundary
 				>
 					<span>
-						<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
+						<CloseIconWrapper
+							onClick={onClick}
+							tooltipContent={tooltipContent}
+							onKeyPress={onKeyPress}
+							{...args}
+						/>
 					</span>
-				</StatefulTooltip>}
+				</StatefulTooltip>
+			)}
 		</div>
 	);
 };
