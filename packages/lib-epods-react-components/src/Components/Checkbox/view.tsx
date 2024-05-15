@@ -7,7 +7,7 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 
 type EpoType = Omit<ISmartProps, 'css'>;
-export const View = React.forwardRef((props: EpoType, ref: React.LegacyRef<Checkbox> | undefined) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, checkmarkType, children, size, ...rest } = props;
 	return (
 		<div

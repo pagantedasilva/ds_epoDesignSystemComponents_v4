@@ -122,7 +122,7 @@ export const CheckboxRoot = (props) => {
 	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
-		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
+		...marginSize('0', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...alignment,
 		position: 'relative',
