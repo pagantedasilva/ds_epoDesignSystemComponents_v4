@@ -1,20 +1,11 @@
 import React from 'react';
-
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTitle } from '..';
 import { Button } from '../../Button';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardFooter, ContentCardInformation, ContentCardKeyPoints, ContentCardNoMedia, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '..';
-
-
-import { useStyletron } from '../../../Themes';
-import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
-import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
-import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
-import { Tag } from '../../Tag';
-import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { useStyletron } from '../../../Themes';
 
 export default {
-	title: 'Information/ContentCard/Variants/Graphical',
+	title: 'Information/Content Card/Variants/Graphical',
 	component: ContentCard,
 };
 
