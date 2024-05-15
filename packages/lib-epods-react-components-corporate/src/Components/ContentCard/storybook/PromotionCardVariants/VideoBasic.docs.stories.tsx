@@ -9,7 +9,7 @@ import { Implode } from '@epo/epods-react-components-neutral/src/Components/Impl
 import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Promotion Card/Video Basic',
+	title: 'Information/Promotion Card/Variants/Video Basic',
 	component: ContentCard,
 };
 

@@ -1,11 +1,11 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTitle } from '..';
-import { Button } from '../../Button';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTitle } from '../..';
+import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import { useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Content Card/Variants/Graphical',
+	title: 'Information/Promotion Card/Variants/Graphical',
 	component: ContentCard,
 };
 

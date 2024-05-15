@@ -1,10 +1,10 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardText, ContentCardTitle } from '..';
+import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import { useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Content Card/Variants/Press Release',
+	title: 'Information/Promotion Card/Variants/Press Release',
 	component: ContentCard,
 };
 

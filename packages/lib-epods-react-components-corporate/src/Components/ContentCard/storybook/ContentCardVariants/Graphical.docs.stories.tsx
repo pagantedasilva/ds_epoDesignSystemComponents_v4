@@ -5,7 +5,7 @@ import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icon
 import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Promotion Card/Graphical',
+	title: 'Information/Content Card/Variants/Graphical',
 	component: ContentCard,
 };
 

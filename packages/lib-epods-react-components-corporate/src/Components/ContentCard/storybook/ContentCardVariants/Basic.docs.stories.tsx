@@ -1,22 +1,19 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
-import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Promotion Card/News',
+	title: 'Information/Content Card/Basic',
 	component: ContentCard,
 };
 
-export const _News = ({ ...args }: any) => {
+export const _Basic = ({ ...args }: any) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
-			<ContentCardTag>News</ContentCardTag>
+			<ContentCardTag>Page</ContentCardTag>
 			<div className={css({
 				height: '216px',
 				display: 'flex',
@@ -27,14 +24,7 @@ export const _News = ({ ...args }: any) => {
 				<InsertPhotoOutline color='#BABEC1' size="180px"/>
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
-					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6"><ThumbUp className="m-xxxs" size="16px"/> 2</div>
-					</Implode>
-					<div>by President</div>
-				</ContentCardInformation>
-				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
+				<ContentCardTitle>Report on e-GCC meeting</ContentCardTitle>
 				<ContentCardText>Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...</ContentCardText>
 				<ContentCardTagSection>
 					<Tag className="m-0" closeable={false}>2023</Tag>

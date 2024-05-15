@@ -1,10 +1,10 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '..';
-import { Button } from '../../Button';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
+import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { Language } from '@epo/epods-react-components-neutral/lib/Icons/Language';
-import { useStyletron } from '../../../Themes';
-import { Tag } from '../../Tag';
+import { useStyletron } from '../../../../Themes';
+import { Tag } from '../../../Tag';
 
 export default {
 	title: 'Information/Content Card/Variants/Video Advanced',

@@ -1,12 +1,12 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardText, ContentCardTitle } from '..';
-import { Button } from '../../Button';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
+import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
-import { useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../../Themes';
 
 export default {
 	title: 'Information/Content Card/Variants/Video Basic',

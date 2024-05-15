@@ -1,14 +1,14 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '..';
+import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
-import { useStyletron } from '../../../Themes';
-import { Tag } from '../../Tag';
+import { useStyletron } from '../../../../Themes';
+import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/News',
+	title: 'Information/Promotion Card/Variants/News',
 	component: ContentCard,
 };
 

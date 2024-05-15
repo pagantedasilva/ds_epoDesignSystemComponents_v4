@@ -1,50 +1,54 @@
 import React from 'react';
 
-import { Button } from '../../Button';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardFooter, ContentCardInformation, ContentCardKeyPoints, ContentCardNoMedia, ContentCardTag, ContentCardTagSection, ContentCardText, ContentCardTitle } from '..';
+import { ContentCard, ContentCardContent, ContentCardFooter, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardTagSection, ContentCardTitle } from '../..';
+import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
 
 
-import { useStyletron } from '../../../Themes';
-import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
-import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
-import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
-import { Tag } from '../../Tag';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
+import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
+import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
+import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import { useStyletron } from '../../../../Themes';
+import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/Artist',
+	title: 'Information/Promotion Card/Variants/Events',
 	component: ContentCard,
 };
 
-export const _Basic = ({ ...args }: any) => {
+export const _Events = ({ ...args }: any) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
-			<ContentCardTag>Page</ContentCardTag>
-			<ContentCardButtonMenu>
-				<Button theme="secondary" iconAfter="zoom_in" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
-				<Button theme="secondary" iconAfter="more_horiz" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
-			</ContentCardButtonMenu>
-			<ContentCardNoMedia />
-				{/* <div className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1'
+			<ContentCardTag>Event</ContentCardTag>
+			<div className={css({
+				position: 'relative',
+				height: '216px',
+				display: 'flex',
+				justifyContent: 'center',
+				alignItems: 'center',
+				backgroundColor: '#E9EEF1'
+			})}>
+				<InsertPhotoOutline color='#BABEC1' size="180px"/>
+				<CalendarBadge className={css({
+					position: 'absolute',
+					right: 'var(--epods--space-inset-xs)',
+					bottom: 'var(--epods--space-inset-xs)',
 				})}>
-					<InsertPhotoOutline color='#BABEC1' size="180px"/>
-				</div> */}
+					<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
+					<CalendarBadgeDay>30</CalendarBadgeDay>
+				</CalendarBadge>
+			</div>
 			<ContentCardContent>
 				<ContentCardInformation>
 					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
 						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
 						<div className="d-flex align-items-center text-nowrap h6"><ThumbUp className="m-xxxs" size="16px"/> 2</div>
 					</Implode>
-					<div>by President / President / President / President / President</div>
 				</ContentCardInformation>
-				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
+				<ContentCardTitle>Examination Matters 2023</ContentCardTitle>
 				<ContentCardKeyPoints>
 					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
 						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>The Hague</div>
@@ -52,10 +56,9 @@ export const _Basic = ({ ...args }: any) => {
 						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Location 3</div>
 					</Implode>
 				</ContentCardKeyPoints>
-				<ContentCardText>Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...</ContentCardText>
 				<ContentCardTagSection>
-					<Tag className="m-0" closeable={false}>Tag 1</Tag>
-					<Tag className="m-0" closeable={false}>Tag 2</Tag>
+					<Tag className="m-0" closeable={false}>2023</Tag>
+					<Tag className="m-0" closeable={false}>EPO Tech Day 2023</Tag>
 					<Tag className="m-0" closeable={false}>Tag 3</Tag>
 					<Tag className="m-0" closeable={false}>Tag 4</Tag>
 				</ContentCardTagSection>
