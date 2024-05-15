@@ -31,6 +31,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					labelplacement={props.labelPlacement}
 					textDisplayMode={props.textDisplayMode}
 					size={props.size}
+					checkboxSize={props.checkboxSize}
 				>
 					{props.description}
 				</CheckboxDescription>

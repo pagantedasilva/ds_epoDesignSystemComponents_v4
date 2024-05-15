@@ -54,7 +54,7 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<'div', any, any>(
 	'div',
-	({ $disabled, labelplacement, size = 'default', checkboxSize, textDisplayMode = 'truncated' }) => {
+	({ $disabled, labelplacement, size = 'default', checkboxSize = 'default', textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelplacement === 'left';
 
