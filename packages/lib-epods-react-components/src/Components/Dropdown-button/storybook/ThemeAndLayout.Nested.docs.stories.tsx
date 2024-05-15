@@ -58,16 +58,20 @@ export const Nested = () => {
 		'Group 001': [
 			{ label: 'Nested item one', subList: FIRST_CHILD },
 			{ label: 'Nested item two', subList: SECOND_CHILD },
+			{ divider: true },
+			{ label: 'Nested item three', subList: THIRD_CHILD }, 
+			{ label: 'Nested item four' }
 		],
-		'   ': [{ label: 'Nested item three', subList: THIRD_CHILD }, { label: 'Nested item four' }],
 	};
 	const items = {
 		__ungrouped: [{ label: 'Un-grouped' }],
 		'Group 001': [
 			{ label: 'Nested item one', subList: FIRST_CHILD },
 			{ label: 'Nested item two', subList: SECOND_CHILD },
+			{ divider: true },
+			{ label: 'Nested item three', subList: THIRD_CHILD }, 
+			{ label: 'Nested item four' }
 		],
-		'   ': [{ label: 'Nested item three', subList: THIRD_CHILD }, { label: 'Nested item four' }],
 		test: [{ label: 'Nested item three', subList: ZERO_CHILD }, { label: 'Nested item four' }],
 	};
 

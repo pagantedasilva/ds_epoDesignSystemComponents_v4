@@ -6,11 +6,12 @@ import { IDummyProps as PopoverProps } from '../Popover/typesStateless';
 
 export type TItem = {
 	id?: number | string;
-	label: string;
+	label?: string;
 	disabled?: boolean;
 	icon?: React.ReactNode | boolean;
 	colorIcon?: string;
 	checked?: boolean;
+	divider?: boolean;
 	[key: string]: any; // forced to any
 };
 

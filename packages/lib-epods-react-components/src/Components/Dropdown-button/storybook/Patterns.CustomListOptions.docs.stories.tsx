@@ -45,7 +45,7 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		color: listItemColor,
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary)',
-		height: 'var(--epods--line-height-p)',
+		//height: 'var(--epods--line-height-p)',
 		marginLeft: 0,
 		paddingTop: 'var(--epods--space-inset-m)',
 		paddingBottom: 'var(--epods--space-inset-m)',
@@ -84,9 +84,10 @@ const overridesSample = {
 	Option: {
 		props: {
 			getItemLabel,
-			getChildMenu: (item: any) => {
-				return item.subList ? <RenderChildComponents items={item.subList} /> : null;
-			},
+			/* TODO: not working properly
+			getChildMenu: (item) => {
+				return item.subList ? <RenderChildComponents items={item.subList} {...rest} /> : null;
+			}, */
 			overrides: {
 				ListItem: {
 					style: listItemStyle,
@@ -114,9 +115,10 @@ const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 			Option: {
 				props: {
 					getItemLabel,
-					getChildMenu: (item: any) => {
-						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
-					},
+					/* TODO: not working properly
+					getChildMenu: (item, rest) => {
+						return item.subList ? <RenderChildComponents items={item.subList} {...rest}/> : null;
+					}, */
 					overrides: {
 						ListItem: {
 							style: listItemStyle,
@@ -199,7 +201,7 @@ export const CustomListOptions = () => {
 				styleListContainer={{
 					width: '300px',
 				}}
-				overrides={overridesSample}
+				popoverListOverrides={overridesSample}
 			/>
 		</>
 	);
