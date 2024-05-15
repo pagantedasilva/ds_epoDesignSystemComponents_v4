@@ -8,7 +8,7 @@ export default {
 	component: ContentCard,
 };
 
-export const _Basic = ({ ...args }: any) => {
+export const _Stories = ({ ...args }: any) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

@@ -17,25 +17,22 @@ export default {
 	component: ContentCard,
 };
 
-export const _Basic = ({ ...args }: any) => {
+export const _FAQ = ({ ...args }: any) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>FAQ</ContentCardTag>
-			<ContentCardButtonMenu>
- 				<Button theme="secondary" iconAfter="more_horiz" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
- 			</ContentCardButtonMenu>
 			 <ContentCardNoMedia />
 			<ContentCardContent>
 				<ContentCardTitle>EPO Annual Review 2022 reflects organisation's rapid transformation</ContentCardTitle>
 				<ContentCardText>The EPO published its Annual Review 2022 today. The publication  highlights a year of rapid transformatio...</ContentCardText>
-			</ContentCardContent>
 			<ContentCardTagSection className="pb-0">
-				<Tag className="m-0" closeable={false}>2023</Tag>
-				<Tag className="m-0" closeable={false}>Statistics</Tag>
+				<Tag className="m-0" closeable={false}>Award</Tag>
+				<Tag className="m-0" closeable={false}>Tag 2</Tag>
 				<Tag className="m-0" closeable={false}>Tag 3</Tag>
 				<Tag className="m-0" closeable={false}>Tag 4</Tag>
 			</ContentCardTagSection>
+			</ContentCardContent>
 		</ContentCard>
 	);
 };
