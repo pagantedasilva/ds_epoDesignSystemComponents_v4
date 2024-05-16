@@ -25,7 +25,7 @@ export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string 
 export const tabWrapperStyles = (props: IDummyProps): StyleObject => {
 	return {
 		position: 'relative',
-		marginLeft: props.arrows ? '1px' : '',
+		marginLeft: props.arrows ? '1px' : 'inherit',
 	};
 };
 
