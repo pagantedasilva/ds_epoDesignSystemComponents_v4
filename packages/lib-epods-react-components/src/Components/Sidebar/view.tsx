@@ -96,7 +96,13 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const colorScheme = () => {
 		switch (color) {
 			case 'error':
-				return 'var(--epods--color-red-400)';
+				return 'var(--epods--color-signal-error-text)';
+			case 'success':
+				return 'var(--epods--color-signal-success-text)';
+			case 'info':
+				return 'var(--epods--color-signal-info-text)';
+			case 'warning':
+				return 'var(--epods--color-signal-warning-text)';
 			default:
 				return 'inherit';
 		}
@@ -173,9 +179,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					className={css(
 						isCollapsed
 							? {
-									position: 'absolute',
-									right: '2px',
-							  }
+								position: 'absolute',
+								right: '2px',
+							}
 							: {},
 					)}
 				/>
@@ -299,10 +305,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
 		: css({
-				position: 'relative',
-				width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
-				...sidebarContainerHeight,
-		  });
+			position: 'relative',
+			width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
+			...sidebarContainerHeight,
+		});
 
 	const OverlayButton: StyletronComponent<any, any> = StyledSidebarItemAsButton;
 

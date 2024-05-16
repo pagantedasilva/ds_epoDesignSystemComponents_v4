@@ -11,6 +11,7 @@ export type SidebarItemProps = {
 	size?: TSize;
 	hasSubitems?: boolean;
 	className?: string;
+	color?: 'error' | 'warning' | 'success' | 'info'
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
