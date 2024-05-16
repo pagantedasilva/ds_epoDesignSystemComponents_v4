@@ -22,13 +22,13 @@ export const _PressRelease = ({ ...args }: any) => {
 				</ContentCardInformation>
 				<ContentCardTitle>EPO Annual Review 2022 reflects organisation's rapid transformation</ContentCardTitle>
 				<ContentCardText>The EPO published its Annual Review 2022 today. The publication  highlights a year of rapid transformatio...</ContentCardText>
+				<ContentCardTagSection className="pb-0">
+					<Tag className="m-0" closeable={false}>Tag 1</Tag>
+					<Tag className="m-0" closeable={false}>Tag 2</Tag>
+					<Tag className="m-0" closeable={false}>Tag 3</Tag>
+					<Tag className="m-0" closeable={false}>Tag 4</Tag>
+				</ContentCardTagSection>
 			</ContentCardContent>
-			<ContentCardTagSection className="pb-0">
-				<Tag className="m-0" closeable={false}>Tag 1</Tag>
-				<Tag className="m-0" closeable={false}>Tag 2</Tag>
-				<Tag className="m-0" closeable={false}>Tag 3</Tag>
-				<Tag className="m-0" closeable={false}>Tag 4</Tag>
-			</ContentCardTagSection>
 		</ContentCard>
 	);
 };

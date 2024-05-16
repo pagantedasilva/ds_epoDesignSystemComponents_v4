@@ -7,7 +7,7 @@ export const rootStyles = {
     borderRadius: 'var(--epods--contentcard-root-radius)',
     border: '1px solid var(--epods--contentcard-root-border-color)',
     maxWidth: 'var(--epods--contentcard-root-width)'
-}
+} as StyleObject;
 
 export const contentRootStyles = {
     display: 'flex',
@@ -31,7 +31,10 @@ export const tagRootStyles = {
     paddingBottom: 'var(--epods--contentcard-tag-padding-bottom)',
     paddingRight: 'var(--epods--contentcard-tag-padding-right)',
     paddingLeft: 'var(--epods--contentcard-tag-padding-left)',
-    borderRadius: '0 var(--epods--contentcard-tag-radius) var(--epods--contentcard-tag-radius) 0',
+    borderStartStartRadius: '0',
+    borderStartEndRadius: 'var(--epods--contentcard-tag-radius)',
+    borderEndEndRadius: 'var(--epods--contentcard-tag-radius)',
+    borderEndStartRadius: '0',
     color: 'var(--epods--contentcard-tag-color)',
     backgroundColor: 'var(--epods--contentcard-tag-background-color)',
     fontSize: 'var(--epods--font-size-c6)',
