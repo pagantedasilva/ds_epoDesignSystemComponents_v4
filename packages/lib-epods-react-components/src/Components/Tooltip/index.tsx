@@ -1,11 +1,11 @@
-import { ISmartProps } from './types';
-import { StatefulTooltip as StatefullView } from './viewStateful';
-import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../Popover';
 import React from 'react';
+import { Popover, PopoverProps, StatefulPopover, StatefulPopoverProps } from '../Popover';
+import { ISmartProps } from './types';
+import { StatefulTooltip as StatefulView } from './viewStateful';
 
 export type TooltipProps = Omit<ISmartProps, 'css'>;
 
-export const StatefulTooltip = StatefullView;
+export const StatefulTooltip = StatefulView;
 
 export const Tooltip = React.forwardRef(
 	(

@@ -1,4 +1,5 @@
 import { StyleObject } from 'styletron-react';
+import { TooltipProps } from '.';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 
@@ -16,13 +17,13 @@ const PopoverLineHeight: { [key: string]: string } = {
 	mini: 'var(--epods--popover-mini-line-height)',
 };
 
-export const tooltipBaseStyle = ($theme: any, props: any) => {
+export const tooltipBaseStyle = (props: TooltipProps): StyleObject => {
 
-	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(props.size);
-	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[props.size] : props.size;
+	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(props.size || 'default');
+	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[props.size || 'default'] : props.size;
 
-	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(props.size);
-	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[props.size] : props.size;
+	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(props.size || 'default');
+	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[props.size || 'default'] : props.size;
 
 	return {
 		backgroundColor: 'var(--epods--color-bg-overlays)',
@@ -38,24 +39,25 @@ export const tooltipBaseStyle = ($theme: any, props: any) => {
 		),
 		fontSize: fontSize,
 		lineHeight: lineHeight,
-		zIndex: 'var(--epods--zindex-tooltip)' as any,
+		zIndex: 'var(--epods--zindex-tooltip)',
 		':hover': {
 			cursor: 'pointer',
 		},
 	};
 };
 
-export const tooltipArrow = ($theme: any) => {
+export const tooltipArrow = (): StyleObject => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-overlays)',
 	};
 };
 
-export const tooltipBody = ($theme: any) => {
+export const tooltipBody = (): StyleObject => {
 	return {
 		boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
 		'@media print': {
 			visibility: 'hidden',
 		},
-	} as StyleObject;
+		borderRadius: '0px'
+	};
 };

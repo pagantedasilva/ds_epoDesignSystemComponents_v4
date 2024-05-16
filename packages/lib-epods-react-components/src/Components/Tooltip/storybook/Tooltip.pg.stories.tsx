@@ -1,10 +1,8 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { Tooltip } from '../';
-import { Button } from '../../Button';
-import { TooltipProps } from '../';
+import { Tooltip, TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { Link } from '../../Link';
+import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 export default {
 	title: 'Drupal/Overlays/Tooltip',

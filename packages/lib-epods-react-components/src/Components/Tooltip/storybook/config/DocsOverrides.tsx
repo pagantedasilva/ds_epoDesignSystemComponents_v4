@@ -1,11 +1,9 @@
 import React from 'react';
-import { ButtonGroup } from '../../../Button-group';
 import { Button } from '../../../Button';
+import { ButtonGroup } from '../../../Button-group';
 import { Checkbox } from '../../../Checkbox';
-import { Toggle } from '../../../Toggle';
 import { Link } from '../../../Link';
-import { FileDownload } from '../../../../Icons/FileDownload';
-import { Send } from '../../../../Icons/Send';
+import { Toggle } from '../../../Toggle';
 
 export const ButtonGroupOverrides = () => {
 	const [showCode, setShowCode] = React.useState(true);
@@ -65,11 +63,11 @@ export const ButtonGroupOverrides = () => {
 						overrides={{
 							Root: root
 								? {
-										style: {
-											outline: `var(--epods--color-signal-warning-border) solid`,
-											backgroundColor: 'var(--epods--color-signal-warning-bg)',
-										},
-								  }
+									style: {
+										outline: `var(--epods--color-signal-warning-border) solid`,
+										backgroundColor: 'var(--epods--color-signal-warning-bg)',
+									},
+								}
 								: {},
 						}}
 					>

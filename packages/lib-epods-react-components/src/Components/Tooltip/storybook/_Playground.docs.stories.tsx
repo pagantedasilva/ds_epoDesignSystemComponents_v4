@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import React from 'react';
 import { Tooltip, TooltipProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
@@ -6,6 +6,7 @@ import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
+
 export default {
 	title: 'Overlays/Tooltip',
 	component: Tooltip,
