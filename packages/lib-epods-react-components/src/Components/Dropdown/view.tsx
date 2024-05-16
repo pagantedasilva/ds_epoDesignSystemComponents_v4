@@ -112,26 +112,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				{option.separator ? 
-				(<div className={css({
-					height: '1px',
-					background: 'var(--epods--color-border-light)',
-					width: '100%',
-					marginTop: '0',
-					marginBottom: '0'
-				})}></div>) :
-				(<div style={{ display: 'flex', alignItems: 'center', width: '100%', 
-				height: 'var(--epods--list-item-' + size + '-height)' }}>
+				<div style={{
+					display: 'flex', alignItems: 'center', width: '100%',
+					height: 'var(--epods--list-item-' + size + '-height)'
+				}}>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* 
 					Note: we need font-family inherit as the selected one
                     is bold and the global styles for the span override this :( 
-						*/}
-						<OptionLabel>{option.label}</OptionLabel>
-						<span>{option.after}</span>
-					</div>
-				)}
+					*/}
+					<OptionLabel>{option.label}</OptionLabel>
+					<span>{option.after}</span>
+				</div>
 			</React.Fragment>
 		);
 	};
