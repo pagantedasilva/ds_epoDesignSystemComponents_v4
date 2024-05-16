@@ -184,7 +184,6 @@ const TabsNext = (props) => {
 						tooltip={{
 							content: title,
 							placement: 'bottomLeft',
-							children: '',
 						}}
 						aria-label={title}
 						onKeyDown={e => {

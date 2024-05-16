@@ -103,7 +103,6 @@ function ActionBar({
 					data-qa="sort-asc"
 					disabled={isLoading}
 					tooltip={{
-						children: '',
 						content: 'Oldest first',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -115,7 +114,6 @@ function ActionBar({
 					aria-label="Sort Descending"
 					disabled={isLoading}
 					tooltip={{
-						children: '',
 						content: 'Most recent first',
 						placement: 'bottom',
 						ignoreBoundary: true,
@@ -129,7 +127,6 @@ function ActionBar({
 				data-qa="history-toggle"
 				onClick={onToggleWindow}
 				tooltip={{
-					children: '',
 					content: 'Toggle screen',
 					placement: 'bottom',
 					ignoreBoundary: true,
