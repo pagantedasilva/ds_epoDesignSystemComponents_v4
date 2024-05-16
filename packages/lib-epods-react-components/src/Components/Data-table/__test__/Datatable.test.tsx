@@ -1,18 +1,16 @@
-import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 import { DataTable } from '../';
-import { Column } from '../../Column';
-import { data } from '../storybook/mockData/exampleData';
-import { Input } from '../../Input';
+import { Badge } from '../../Badge';
 import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
-import { Badge } from '../../Badge';
-import { BaseProvider } from '../../../Themes';
-import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
+import { data } from '../storybook/mockData/exampleData';
 
 const DataTableComponent = () => {
 	const onChange = jest.fn((event: any) => event.value);
@@ -142,11 +140,11 @@ const DataTableComponent = () => {
 };
 
 describe('Datatable component', () => {
-	const DatatableWithThemeDefault = wrappedWithTheme(
-		<BaseProvider theme={Theme}>
-			<DataTableComponent data-testid="epo-datatable" />
-		</BaseProvider>,
-	);
+	// https://github.com/jsdom/jsdom/issues/2177
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
+	const DatatableWithThemeDefault = wrappedWithTheme(<DataTableComponent data-testid="epo-datatable" />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
