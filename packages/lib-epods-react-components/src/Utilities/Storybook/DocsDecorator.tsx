@@ -1,4 +1,4 @@
-import { Description, DocsContainer, Subtitle } from '@storybook/addon-docs/blocks';
+import { Description, DocsContainer, Subtitle } from '@storybook/addon-docs';
 import React from 'react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
