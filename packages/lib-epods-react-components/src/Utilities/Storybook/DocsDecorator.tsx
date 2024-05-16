@@ -9,7 +9,7 @@ import { BaseProvider, Theme, useStyletron } from '../../Themes/';
 import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
 import { FullProps } from './DocsApi';
 import { HeaderElement } from './DocsHeader';
-import { ExampleItem, breakpoint3 } from './_helpers';
+import { ExampleItem } from './_helpers';
 import { DecoratorProvider, useDecorator } from './decoratorContext';
 
 const engine = new Styletron({ prefix: 'epo-docs-' });
@@ -25,7 +25,12 @@ export const Decorator = (
 	return {
 		docs: {
 			container: ({ children, context }: any) => (
-				<DocsContainer context={context} />
+				// @ts-ignore
+				<DocsContainer context={context}>
+					<StyletronProvider value={engine}>
+						<BaseProvider theme={Theme}>{children}</BaseProvider>
+					</StyletronProvider>
+				</DocsContainer>
 			),
 			page: () => {
 				return (
@@ -68,7 +73,6 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 					<HeaderElement
 						componentName={infoDescription && infoDescription.name}
 						mode={infoDescription.mode}
-						infoDescription={infoDescription}
 						examplesJson={examplesJson}
 					/>
 				</div>

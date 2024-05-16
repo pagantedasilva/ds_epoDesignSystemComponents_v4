@@ -9,7 +9,7 @@ const meta: Meta<StatefulTooltipProps> = {
 	title: 'Overlays/Tooltip/Variants/Stateful',
 	component: StatefulTooltip,
 	argTypes: statefulTooltipArgs,
-	render: ({...args}: StatefulTooltipProps) => (
+	render: ({ ...args }: StatefulTooltipProps) => (
 		<StatefulTooltip
 			{...args}
 			content="Tooltip "
