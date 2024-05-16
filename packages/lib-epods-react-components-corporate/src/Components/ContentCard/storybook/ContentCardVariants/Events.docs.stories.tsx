@@ -11,7 +11,7 @@ import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/Events',
+	title: 'Cards/Content Card/Variants/Events',
 	component: ContentCard,
 };
 

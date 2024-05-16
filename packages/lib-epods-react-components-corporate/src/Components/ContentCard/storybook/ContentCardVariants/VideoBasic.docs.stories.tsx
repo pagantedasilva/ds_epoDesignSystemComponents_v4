@@ -9,7 +9,7 @@ import { Button } from '../../../Button';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/Video Basic',
+	title: 'Cards/Content Card/Variants/Video Basic',
 	component: ContentCard,
 };
 

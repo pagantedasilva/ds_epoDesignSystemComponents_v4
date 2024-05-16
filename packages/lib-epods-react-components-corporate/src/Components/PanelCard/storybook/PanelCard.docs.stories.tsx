@@ -4,7 +4,7 @@ import { Button } from '@epo/epods-react-components-neutral/src/Components';
 import { PanelCardProps } from '../types';
 
 export default {
-	title: 'Information/Panel Card',
+	title: 'Cards/Panel Card',
 	component: PanelCard,
 	argTypes: {
 		theme: {

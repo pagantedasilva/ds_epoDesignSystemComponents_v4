@@ -5,13 +5,13 @@ import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icon
 import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Content Card/Variants/EIA Finalists',
+	title: 'Cards/Content Card/Variants/EIA Finalists',
 	component: ContentCard,
 };
 
 export const _EIAFinalists = ({ ...args }: any) => {
 	const [css] = useStyletron();
-	
+
 	const VoteIcon = () => {
 		return(
 			<svg className={css({position: 'absolute'})} width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

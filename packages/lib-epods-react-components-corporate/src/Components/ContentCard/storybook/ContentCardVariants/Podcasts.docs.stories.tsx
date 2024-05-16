@@ -14,7 +14,7 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 
 export default {
-	title: 'Information/Content Card/Variants/Podcasts',
+	title: 'Cards/Content Card/Variants/Podcasts',
 	component: ContentCard,
 };
 

@@ -10,7 +10,7 @@ import { Implode } from '@epo/epods-react-components-neutral/src/Components/Impl
 import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Content Card/Variants/Small Ads',
+	title: 'Cards/Content Card/Variants/Small Ads',
 	component: ContentCard,
 };
 

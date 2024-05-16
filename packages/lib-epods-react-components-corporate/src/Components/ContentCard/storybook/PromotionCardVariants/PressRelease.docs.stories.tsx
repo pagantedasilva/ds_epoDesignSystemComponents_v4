@@ -4,7 +4,7 @@ import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icon
 import { useStyletron } from '../../../../Themes';
 
 export default {
-	title: 'Information/Promotion Card/Variants/Press Release',
+	title: 'Cards/Promotion Card/Variants/Press Release',
 	component: ContentCard,
 };
 

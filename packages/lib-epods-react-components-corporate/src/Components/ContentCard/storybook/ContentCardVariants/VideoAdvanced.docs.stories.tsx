@@ -7,7 +7,7 @@ import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/Video Advanced',
+	title: 'Cards/Content Card/Variants/Video Advanced',
 	component: ContentCard,
 };
 

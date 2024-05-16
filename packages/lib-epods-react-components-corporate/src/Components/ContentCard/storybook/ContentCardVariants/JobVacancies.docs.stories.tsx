@@ -5,7 +5,7 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 
 export default {
-	title: 'Information/Content Card/Variants/Job Vacancies',
+	title: 'Cards/Content Card/Variants/Job Vacancies',
 	component: ContentCard,
 };
 

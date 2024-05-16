@@ -4,7 +4,7 @@ import { Button } from '../../../Button';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Content Card/Variants/Press Release',
+	title: 'Cards/Content Card/Variants/Press Release',
 	component: ContentCard,
 };
 

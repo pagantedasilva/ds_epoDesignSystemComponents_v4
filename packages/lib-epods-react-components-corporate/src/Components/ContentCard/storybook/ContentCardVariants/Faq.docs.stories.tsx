@@ -13,7 +13,7 @@ import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 
 export default {
-	title: 'Information/Content Card/Variants/FAQ',
+	title: 'Cards/Content Card/Variants/FAQ',
 	component: ContentCard,
 };
 

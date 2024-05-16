@@ -5,7 +5,7 @@ import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 
 export default {
-	title: 'Information/Promotion Card/Basic',
+	title: 'Cards/Promotion Card/Basic',
 	component: ContentCard,
 };
 
