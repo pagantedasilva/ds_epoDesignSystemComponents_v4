@@ -33,7 +33,7 @@
 **/env-config.js
 
 # built css
-*/lib*/**/*.css
+*/lib/**/*.css
 .out
 
 node_modules

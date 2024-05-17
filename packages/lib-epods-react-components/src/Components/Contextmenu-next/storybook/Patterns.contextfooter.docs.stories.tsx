@@ -1,15 +1,10 @@
+import { Primary } from '@storybook/addon-docs';
+import React, { useState } from 'react';
+import ReactFocusLock from 'react-focus-lock';
+import { ContextFooter, ContextMenu, ContextMenuItem, ContextMenuProps, useContextMenu } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Stories } from '@storybook/addon-docs';
-import React, { MouseEvent, useState } from 'react';
-import { ContextFooter, ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '..';
-import { List, BasicItem, SplitItem, SubListItem } from '../../List';
-import { RadioGroup } from '../../Radio-group';
-import { Radio } from '../../Radio';
-import { Slider } from '../../Slider';
-import { Theme, useStyletron } from '../../../Themes';
-import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Button } from '../../Button';
-import { FilterList } from '../../../Icons/FilterList'
+
 export default {
 	title: 'Overlays/ContextMenu/Patterns/Context Footer Component',
 	component: ContextMenu,
@@ -38,46 +33,6 @@ export default {
 	},
 	parameters: {
 		docs: {
-			source: {
-				type: 'code',
-				code: `export const Example = () => {
-	const [show, setshow] = useState<any>(false);
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
-
-	return (
-		<div>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
-			<ContextMenu {...menuProps} closeOnClick>
-				<ContextMenuItem>
-					<div className="px-m" style={{ minWidth: '200px' }}>Some information...</div>
-				</ContextMenuItem>
-				{show && <ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto" />
-				</ContextMenuItem>}
-				<ContextMenuItem>
-					<ContextFooter>
-						<div></div>
-						<div>
-							<Button
-								theme="tertiary-phantom"
-								className="mr-s"
-								onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
-								{show ? "Show info" : "Hide info"}
-							</Button>
-							<Button
-								onClick={() => setshow(false)}>
-								Close
-							</Button>
-						</div>
-					</ContextFooter>
-				</ContextMenuItem>
-			</ContextMenu>
-		</div>
-	);
-}`
-			},
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
@@ -100,29 +55,31 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 		<div style={{ height: '200px' }}>
 			<h5 onContextMenu={onContextMenu}>Right-click to see the menu</h5>
 			<ContextMenu {...props} closeOnClick>
-				<ContextMenuItem>
-					<p className="p-m m-0" style={{ minWidth: '200px' }}>Some information...</p>
-				</ContextMenuItem>
-				{show && <ContextMenuItem>
-					<PlaceholderComponent className="m-m w-auto" />
-				</ContextMenuItem>}
-				<ContextMenuItem>
-					<ContextFooter>
-						<div></div>
-						<div>
-							<Button
-								theme="tertiary-phantom"
-								className="mr-s"
-								onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
-								{show ? "Hide info" : "Show info"}
-							</Button>
-							<Button
-								onClick={() => setshow(false)}>
-								Close
-							</Button>
-						</div>
-					</ContextFooter>
-				</ContextMenuItem>
+				<ReactFocusLock>
+					<ContextMenuItem>
+						<p className="p-m m-0" style={{ minWidth: '200px' }}>Some information...</p>
+					</ContextMenuItem>
+					{show && <ContextMenuItem>
+						<PlaceholderComponent className="m-m w-auto" />
+					</ContextMenuItem>}
+					<ContextMenuItem>
+						<ContextFooter>
+							<div></div>
+							<div>
+								<Button
+									theme="tertiary-phantom"
+									className="mr-s"
+									onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
+									{show ? "Hide info" : "Show info"}
+								</Button>
+								<Button
+									onClick={() => setshow(false)}>
+									Close
+								</Button>
+							</div>
+						</ContextFooter>
+					</ContextMenuItem>
+				</ReactFocusLock>
 			</ContextMenu>
 		</div>
 	);

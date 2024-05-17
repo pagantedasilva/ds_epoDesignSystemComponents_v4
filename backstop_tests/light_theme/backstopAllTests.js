@@ -12,6 +12,7 @@ var myDataTreeScenarios = require('./backstopDataTree').scenarios;
 var myDatepickerScenarios = require('./backstopDatepicker').scenarios;
 var myDialogScenarios = require('./backstopDialog').scenarios;
 var myDossierinputScenarios = require('./backstopDossierinput').scenarios;
+var myDossiernumberScenarios = require('./backstopDossiernumber').scenarios;
 var myDrawerScenarios = require('./backstopDrawer').scenarios;
 var myDropdownScenarios = require('./backstopDropdown').scenarios;
 var myDropdownButtonScenarios = require('./backstopDropdownButton').scenarios;
@@ -60,6 +61,7 @@ var allScenarios = [].concat(
 	myDatepickerScenarios,
 	myDialogScenarios,
 	myDossierinputScenarios,
+	myDossiernumberScenarios,
 	myDrawerScenarios,
 	myDropdownScenarios,
 	myDropdownButtonScenarios,

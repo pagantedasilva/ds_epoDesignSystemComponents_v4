@@ -21,6 +21,8 @@ export const ContextFooter = styled('div', () => {
         width: '100%',
     };
 });
+
+// TODO: ColorSelector needs to be a standalone component
 // Must be HEX colors because of the react-color lib
 const colorPickerColors = [
     '#BE0F05',

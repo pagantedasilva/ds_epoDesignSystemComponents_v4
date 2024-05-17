@@ -110,10 +110,16 @@ export interface ISharedOwnProps {
 	 * Returns an array of the nodes that are expanded
 	 */
 	onExpand?: (expandedTabs: Key[]) => any;
-
-	/** Handler called each time the component state changes.
-     * Used to override default state-change functionality. */
+	/** 
+	 * Handler called each time the component state changes.
+     * Used to override default state-change functionality. 
+	 * 
+	 */
 	stateReducer?: StateReducer;
+		/**
+	 * Injects a className attribute in the root tag
+	 */
+	wrapperClassName?: string
 }
 
 type ISharedExternalProps = Omit<AccordionProps, "stateReducer"> & StatefulPanelProps; // External libraries props shared between smart and dummy

@@ -5,12 +5,9 @@ import Highlighter from 'react-highlight-words';
 import { Primary } from '@storybook/addon-docs';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Badge } from '../../Badge';
-import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
-import { Dialog, DialogFooter } from '../../Dialog';
+import { Dialog } from '../../Dialog';
 import { Input } from '../../Input';
-import { Link } from '../../Link';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
 import items from './testDataSidebar.json';
 
@@ -27,12 +24,54 @@ export default {
 			),
 			source: {
 				type: 'code',
+				code: `<>
+				<Input
+					placeholder="Search"
+					aria-label="Search input"
+					onChange={handleOnSearch}
+					iconBefore="search"
+					clearable
+					value={query}
+					className="my-m"
+				/>
+				<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
+					{itemResults.map((item, index) => {
+						const concatItemString = \`\${item.brand} \${item.type} \${item.year}\`;
+						return (
+							<div key={index}>
+								<Checkbox
+									aria-label="Checkbox label"
+									data-attr="custom attr"
+									className={\`test-class mb-m\`}
+									id={\`test-id-\${index}\`}
+									name={\`test-name-\${index}\`}
+									checked={item.checked}
+									onChange={() => {
+										handleUpdate(item.id);
+									}}
+								>
+									<Highlighter
+										highlightClassName={css({
+											color: \`var(--epods--color-text-primary)\`,
+											fontFamily: \`var(--epods--font-base-bold)\`,
+											background: 'transparent',
+										})}
+										searchWords={[query]}
+										autoEscape
+										textToHighlight={concatItemString}
+									/>
+								</Checkbox>
+							</div>
+						);
+					})}
+				</div>
+			</>`,
 			},
 		},
 	},
 };
 
-export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
+export const DialogLogicBody = ({ updateItemsCount }: any) => {
 	const [checkedItems, setCheckedItems] = useState(items);
 	const [query, setQuery] = useState('');
 	const [css] = useStyletron();
@@ -62,12 +101,6 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 		const checked = checkedItems.map(({ checked }) => checked);
 		const numberOfChecked = checked.filter(Boolean).length;
 		updateItemsCount(numberOfChecked);
-	};
-
-	const deselectAllCheckboxes = () => {
-		checkedItems.forEach((item) => (item.checked = false));
-		setCheckedItems([...checkedItems]);
-		updateItemsCount(0);
 	};
 
 	return (
@@ -117,16 +150,7 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 };
 
 export const Example = () => {
-	const [isOpen, setIsOpen] = useState(false);
 	const [isVisible, setVisible] = useState(true);
-
-	const handleUpdateItems = (count: number) => {
-		console.log('items count: ', count);
-	};
-
-	const handleClose = () => {
-		setIsOpen(false);
-	};
 	const [css] = useStyletron();
 
 	return (
@@ -142,8 +166,6 @@ export const Example = () => {
 				className={css({
 					backgroundColor: 'var(--epods--color-bg)',
 					height: '100%',
-					/* overflowX: 'hidden',
-					overflowY: 'hidden', */
 				})}
 			>
 				<Sidebar
