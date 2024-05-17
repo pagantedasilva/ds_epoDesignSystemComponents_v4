@@ -77,29 +77,31 @@ const initialState = {
 	arrow: { top: 0, left: 0 },
 };
 
+export interface layerTooltipProps {
+	content?: React.ReactNode;
+	size?: 'default' | 'large' | 'compact' | 'mini';
+	placement?:
+	| 'bottom'
+	| 'left'
+	| 'right'
+	| 'top'
+	| 'auto'
+	| 'bottomRight'
+	| 'rightBottom'
+	| 'topLeft'
+	| 'topRight'
+	| 'rightTop'
+	| 'bottomLeft'
+	| 'leftBottom'
+	| 'leftTop';
+	mouseTooltipDelay?: number;
+	mouseTooltipLifetime?: number;
+	triggerType?: 'click' | 'hover';
+	children?: React.ReactNode;
+}
+
 export class LayerTooltip extends React.Component<
-	{
-		content?: React.ReactNode;
-		size?: 'default' | 'large' | 'compact' | 'mini';
-		placement?:
-		| 'bottom'
-		| 'left'
-		| 'right'
-		| 'top'
-		| 'auto'
-		| 'bottomRight'
-		| 'rightBottom'
-		| 'topLeft'
-		| 'topRight'
-		| 'rightTop'
-		| 'bottomLeft'
-		| 'leftBottom'
-		| 'leftTop';
-		mouseTooltipDelay?: number;
-		mouseTooltipLifetime?: number;
-		triggerType?: 'click' | 'hover';
-		children?: React.ReactNode;
-	},
+	layerTooltipProps,
 	typeof initialState
 > {
 	anchorRef1: React.RefObject<any> = React.createRef();

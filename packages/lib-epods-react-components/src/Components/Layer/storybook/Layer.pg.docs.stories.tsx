@@ -1,27 +1,29 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
+import { LayerTooltip, layerTooltipProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { LayerTooltip } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
+import { argTypes } from './argTypes';
+
 export default {
 	title: 'Experimental/Layer Tooltip Demo',
 	component: LayerTooltip,
-	argTypes: {
-		size: { options: ["mini", "compact", "default", "large"] },
-		mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
-		mouseTooltipDelay: { type: 'number', defaultValue: '400' },
-		triggerType: {
-			defaultValue: 'hover',
-			options: ['hover', 'click'],
-			control: { type: 'select', options: ['hover', 'click'], }
-		},
-	},
+	argTypes: argTypes,
 	parameters: {
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition
-				code: ``,
+				code: `<div style={{ margin: '125px auto 125px 500px' }}>
+				<LayerTooltip {...args} content={
+					<Paragraph size={args.size} className="m-0 text-inverted">
+						Tether component provides a behavior where its content positioned relatively to a provided anchor element.
+					</Paragraph>} >
+					<Button ellipsis onClick={() => alert("Button event")}>
+						Hover me
+					</Button>
+				</LayerTooltip>
+			</div>`,
 			},
 			page: () => (
 				<div className="docstable">
@@ -34,7 +36,7 @@ export default {
 	},
 };
 
-export const LayerTooltipDemo = (args: any) => {
+export const LayerTooltipDemo = (args: layerTooltipProps) => {
 	return (
 		<div style={{ margin: '125px auto 125px 500px' }}>
 			<LayerTooltip {...args} content={
