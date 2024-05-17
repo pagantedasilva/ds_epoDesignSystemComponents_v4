@@ -21,8 +21,7 @@ export const argTypes = {
     },
     mouseTooltipLifetime: {
         description: 'Defines the lifetime of the tooltip in milliseconds.',
-        type: 'number',
-        defaultValue: '5000',
+        defaultValue: 5000,
         table: {
             type: {
                 summary: 'number',
@@ -32,8 +31,7 @@ export const argTypes = {
     },
     mouseTooltipDelay: {
         description: 'Defines the delay before the tooltip appears in milliseconds.',
-        type: 'number',
-        defaultValue: '400',
+        defaultValue: 400,
         table: {
             type: {
                 summary: 'number',

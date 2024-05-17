@@ -1,12 +1,13 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
-import { LayerTooltip, layerTooltipProps } from '..';
+import { LayerTooltip, LayerTooltipProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 import { argTypes } from './argTypes';
 
-export default {
+const meta: Meta<LayerTooltipProps> = {
 	title: 'Drupal/Overlays/LayerTooltip',
 	component: LayerTooltip,
 	argTypes: argTypes,
@@ -35,10 +36,7 @@ export default {
 			),
 		},
 	},
-};
-
-export const PlaygroundLite = (args: layerTooltipProps) => {
-	return (
+	render: ({ ...args }: LayerTooltipProps) => (
 		<div style={{ margin: '125px auto 125px 500px' }}>
 			<LayerTooltip {...args} content={
 				<Paragraph size={args.size} className="m-0 text-inverted">
@@ -49,5 +47,12 @@ export const PlaygroundLite = (args: layerTooltipProps) => {
 				</Button>
 			</LayerTooltip>
 		</div>
-	)
+	),
+};
+export default meta;
+type Story = StoryObj<LayerTooltipProps>;
+
+export const PlaygroundLite: Story = {
+	args: {
+	},
 };

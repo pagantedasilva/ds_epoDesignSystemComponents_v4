@@ -77,7 +77,7 @@ const initialState = {
 	arrow: { top: 0, left: 0 },
 };
 
-export interface layerTooltipProps {
+export interface LayerTooltipProps {
 	content?: React.ReactNode;
 	size?: 'default' | 'large' | 'compact' | 'mini';
 	placement?:
@@ -101,7 +101,7 @@ export interface layerTooltipProps {
 }
 
 export class LayerTooltip extends React.Component<
-	layerTooltipProps,
+	LayerTooltipProps,
 	typeof initialState
 > {
 	anchorRef1: React.RefObject<any> = React.createRef();
