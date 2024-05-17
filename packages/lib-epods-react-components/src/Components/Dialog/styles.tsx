@@ -91,7 +91,10 @@ export const dialogRootStyles = (props: IDummyProps): StyleObject => {
 
 export const dialogDialogStyles = (props: IDummyProps): StyleObject => {
 	const { size = 'default', layout } = props;
-	const width = layout != 'full' ? (setPresetDialogSize(size) ? ModalSizes[size] : size) : '100%';
+	let width = undefined;
+	if (layout != 'auto') {
+		width = layout != 'full' ? (setPresetDialogSize(size) ? ModalSizes[size] : size) : '100%' as any;
+	}
 
 	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
 	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
@@ -167,7 +170,7 @@ const dialogDialogColor = (kind?: KIND) => {
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-text-primary)',
-		fontFamily: 'var(--epods--font-base-semibold)',
+		fontFamily: 'var(--epods--font-base)',
 	};
 	if (kind === 'positive' || kind === 'success') {
 		return {

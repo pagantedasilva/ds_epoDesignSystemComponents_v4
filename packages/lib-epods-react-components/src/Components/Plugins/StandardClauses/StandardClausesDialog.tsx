@@ -1,7 +1,7 @@
 import React from 'react';
 import { Dialog } from '../../Dialog';
 import { StandardClausesContent } from './StandardClausesContext';
-import { StandardClausesDialogProps } from './types';
+import { StandardClauseItems, StandardClausesDialogProps } from './types';
 
 export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	openModal,
@@ -17,8 +17,8 @@ export const StandardClausesDialog: React.FC<StandardClausesDialogProps> = ({
 	}, [openModal]);
 
 	const onHandleSave = React.useCallback(
-		(txt: string) => {
-			handleSave(txt);
+		(txt: string, clause?: StandardClauseItems) => {
+			handleSave(txt, clause);
 		},
 		[handleSave],
 	);

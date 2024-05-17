@@ -82,7 +82,7 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 				{/** HEADER */}
 				<div className="" style={{ zIndex: 2 }}>
 					<HeaderElement
-						componentName={infoDescription.name} /* onGlobalMenu={() => setIsCollapsed(!isCollapsed)} */
+						componentName={infoDescription && infoDescription.name} /* onGlobalMenu={() => setIsCollapsed(!isCollapsed)} */
 						mode={infoDescription.mode}
 						infoDescription={infoDescription}
 						examplesJson={examplesJson}

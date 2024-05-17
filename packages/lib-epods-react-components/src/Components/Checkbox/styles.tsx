@@ -48,6 +48,20 @@ interface ICheckboxDescription {
 	textDisplayMode?: "truncated" | "wrapped" | undefined;
 }
 
+export const CheckBoxSize: any = {
+	mini: 'var(--epods--checkbox-size-mini)',
+	compact: 'var(--epods--checkbox-size-default)',
+	default: 'var(--epods--checkbox-size-default)',
+	large: 'var(--epods--checkbox-size-large)',
+};
+
+export const CheckboxCaptionLeftMargin: any = {
+	mini: 'var(--epods--checkbox-caption-margin-mini)',
+	compact: 'var(--epods--checkbox-caption-margin-default)',
+	default: 'var(--epods--checkbox-caption-margin-default)',
+	large: 'var(--epods--checkbox-caption-margin-large)',
+};
+
 export const CheckboxDescription = styled<'div', ICheckboxDescription>(
 	'div',
 	({ disabled, labelPlacement, size = 'default', textDisplayMode = 'truncated' }) => {
@@ -57,7 +71,7 @@ export const CheckboxDescription = styled<'div', ICheckboxDescription>(
 		return {
 			marginLeft: isLabelOnLeft
 				? 'var(--epods--checkbox-label-horizontal-padding)'
-				: 'var(--epods--checkbox-caption-margin)',
+				: CheckboxCaptionLeftMargin[size],
 			marginBottom: 'var(--epods--space-inset-s)',
 			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
 			textAlign: isLabelOnLeft ? 'right' : 'left',
@@ -71,6 +85,11 @@ export const CheckboxDescription = styled<'div', ICheckboxDescription>(
 		};
 	},
 );
+
+interface ICheckboxIcon {
+	children: any;
+	className: string;
+}
 
 export const CheckboxIcon = () => {
 	return {
@@ -118,14 +137,47 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 	},
 );
 
-export const CheckboxRoot = (props) => {
+export const CheckboxRoot = (props: any, isFocused: boolean) => {
 	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+
+	const itemList = props.isListItem
+		? {
+				borderWidth: '1px',
+				borderStyle: 'solid',
+				borderRadius: '4px',
+				borderColor: isFocused ? 'var(--epods--color-border-active)' : 'transparent',
+				backgroundColor: isFocused ? 'var(--epods--color-bg-tertiary-active)' : 'transparent',
+				outline: 'none',
+				paddingLeft: 'var(--epods--space-inset-s)',
+				paddingRight: 'var(--epods--space-inset-s)',
+				paddingTop: 'var(--epods--space-inset-xs)',
+				paddingBottom: 'var(--epods--space-inset-xs)',
+		  }
+		: {};
+	const itemListHover = props.isListItem
+		? {
+				':hover': {
+					borderWidth: '1px',
+					borderStyle: 'solid',
+					borderRadius: '4px',
+					borderColor: 'var(--epods--color-border-active)',
+					backgroundColor: 'var(--epods--color-bg-tertiary-active)',
+					outline: 'none',
+					paddingLeft: 'var(--epods--space-inset-s)',
+					paddingRight: 'var(--epods--space-inset-s)',
+					paddingTop: 'var(--epods--space-inset-xs)',
+					paddingBottom: 'var(--epods--space-inset-xs)',
+				},
+		  }
+		: {};
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0', '0', '0'),
+		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),
 		...paddingSize('0', '0', '0', '0'),
 		...alignment,
-		position: 'relative',
+		position: 'relative' as any,
+		...itemList,
+		...itemListHover,
 	};
 };
 
@@ -147,11 +199,11 @@ export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
 	};
 };
 
-export const CheckboxInput = ($disabled: boolean) => {
+export const CheckboxInput = ($disabled: boolean, checkboxSize: string) => {
 	return {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
-		height: 'var(--epods--checkbox-size-base)',
-		width: 'var(--epods--checkbox-size-base)',
+		height: CheckBoxSize[checkboxSize],
+		width: CheckBoxSize[checkboxSize],
 		zIndex: 2,
 	};
 };
@@ -264,6 +316,7 @@ export const CheckboxCheckmark = (
 	$checked: boolean,
 	$isIndeterminate: boolean,
 	props,
+	checkboxSize: string,
 ) => {
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
@@ -273,10 +326,9 @@ export const CheckboxCheckmark = (
 	return {
 		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
-		height: 'var(--epods--checkbox-size-base)',
-		width: 'var(--epods--checkbox-size-base)',
-		marginTop: 'var(--epods--space-inset-xs)',
-		alignSelf: 'baseline',
+		height: CheckBoxSize[checkboxSize],
+		width: CheckBoxSize[checkboxSize],
+		position: 'static',
 		...borderStyle('solid'),
 		...borderWidth('1px'),
 		...borderColor('transparent'),

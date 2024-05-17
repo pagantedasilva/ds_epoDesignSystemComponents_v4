@@ -8,6 +8,10 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Badge Component Tests', () => {
+	// Removed console.error from testing logs (DOM element warning `tooltipPlacement`)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
 
 	afterEach(cleanup);

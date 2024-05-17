@@ -23,7 +23,7 @@ export default {
 		expanded: { table: { disable: true } },
 		hideSeparator: { table: { disable: true } },
 		children: { table: { category: 'Content' } },
-		id: { table: { category: 'Root item properties' } },
+
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -166,7 +166,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 	const fuse = new Fuse(cars, options);
 
 	const results = fuse.search(query);
-	const carResults = query ? results.map(result => result.item) : cars;
+	const carResults = query ? results.map((result) => result.item) : cars;
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
@@ -252,7 +252,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 				</Card>
 				<pre className="mt-xl">
 					<div>Search results score</div>
-					{results.map(res => {
+					{results.map((res) => {
 						return <div>{Number(res.score)}</div>;
 					})}
 				</pre>

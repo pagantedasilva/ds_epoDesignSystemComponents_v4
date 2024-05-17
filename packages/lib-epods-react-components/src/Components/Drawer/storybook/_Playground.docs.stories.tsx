@@ -1,27 +1,27 @@
 import React, { useState } from 'react';
 import { Drawer, DrawerProps } from '..';
+import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { ArrowUpward } from '../../../Icons/ArrowUpward'
-import { ArrowBack } from '../../../Icons/ArrowBack'
-import { ArrowForward } from '../../../Icons/ArrowForward'
-import { ArrowDownward } from '../../../Icons/ArrowDownward'
+import { ArrowBack } from '../../../Icons/ArrowBack';
+import { ArrowDownward } from '../../../Icons/ArrowDownward';
+import { ArrowForward } from '../../../Icons/ArrowForward';
+import { ArrowUpward } from '../../../Icons/ArrowUpward';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { playgroundArgTypes } from './config/argTypes';
 
 export default {
 	title: 'Overlays/Drawer',
 	component: Drawer,
-	argTypes: argTypes,
+	argTypes: playgroundArgTypes,
 	args: {
 		story: "prod"
 	},
 	parameters: {
-		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, playgroundArgTypes)
 	},
 };
 
@@ -35,8 +35,7 @@ export const PlaygroundLite = ({
 	const [openDrawer2, setOpenDrawer2] = useState(false);
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
-	const [detail, showDetail] = useState(false);
-	const spanRef = React.useRef(null);
+	const spanRef = React.useRef();
 	return (
 		<div className="p-m" style={{ height: '400px', zIndex: 2 }}>
 			<Button

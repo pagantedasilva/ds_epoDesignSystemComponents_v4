@@ -1,38 +1,37 @@
-import React, { ReactNode } from 'react';
-import { Drawer as DrawerBW } from 'baseui/drawer';
 import { mergeOverrides, styled } from 'baseui';
-import { IDummyProps } from './types';
+import { Drawer as DrawerBW } from 'baseui/drawer';
+import React from 'react';
 import { overrides as customOverrides } from './overrides';
 import { drawerTitlesText } from './styles';
-import { StyleObject } from 'styletron-react';
-import { useStyletron } from '../../Themes';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
-export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { maintitle, subtitle, overrides, ...rest } = props;
-	const [isDettached, setDettached] = React.useState(false);
-	const [css, theme] = useStyletron();
+export const View = React.forwardRef((props: EpoType, ref: React.LegacyRef<DrawerBW> | undefined) => {
+	const { maintitle: mainTitle, subtitle, overrides, ...rest } = props;
+	const [isDetached, setDetached] = React.useState(false);
 	const myRef = React.useRef<any>();
 
-	const onDettach = (event: any) => {
-		setDettached((_d: boolean) => !_d);
+	const onDetach = () => {
+		setDetached((_d: boolean) => !_d);
 	};
 
 	const DrawerComponent = () => {
+		const children = typeof props.children === 'function' ? props.children() : props.children;
+
 		return (
 			<DrawerBW
 				{...rest}
 				ref={ref}
 				overrides={
 					overrides
-						? mergeOverrides(customOverrides(props, theme, css, onDettach, isDettached), overrides as any)
-						: customOverrides(props, theme, css, onDettach, isDettached)
+						? mergeOverrides(customOverrides(props, onDetach, isDetached), overrides)
+						: customOverrides(props, onDetach, isDetached)
 				}
 				mountNode={myRef.current}
 			>
-				{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
+				{mainTitle && <DrawerTitleView>{mainTitle}</DrawerTitleView>}
 				{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
-				{props.children as ReactNode}
+				{children}
 			</DrawerBW>
 		);
 	};
@@ -45,9 +44,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 });
 
 export const DrawerTitleView = styled('h1', () => {
-	return drawerTitlesText('h1') as StyleObject;
+	return drawerTitlesText('h1');
 });
 
 export const DrawerSubtitleView = styled('h2', () => {
-	return drawerTitlesText('h2') as StyleObject;
+	return drawerTitlesText('h2');
 });
