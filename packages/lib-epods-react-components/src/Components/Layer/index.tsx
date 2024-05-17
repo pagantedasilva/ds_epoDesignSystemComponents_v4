@@ -1,10 +1,33 @@
-import * as React from 'react';
-import { Layer, TetherBehavior, TETHER_PLACEMENT } from 'baseui/layer';
 import { useStyletron } from 'baseui';
-import { tooltipBaseStyle } from '../Tooltip/styles';
+import { Layer, NormalizedOffsets, PopperDataObject, TetherBehavior } from 'baseui/layer';
+import * as React from 'react';
 import { TooltipProps } from '../Tooltip';
+import { tooltipBaseStyle } from '../Tooltip/styles';
 
-function Wrapper(props: any) {
+function Wrapper(props: {
+	forwardedRef: React.RefObject<any>;
+	offset: {
+		top: number;
+		left: number;
+	};
+	color: string;
+	placement:
+	| 'bottom'
+	| 'left'
+	| 'right'
+	| 'top'
+	| 'auto'
+	| 'bottomRight'
+	| 'rightBottom'
+	| 'topLeft'
+	| 'topRight'
+	| 'rightTop'
+	| 'bottomLeft'
+	| 'leftBottom'
+	| 'leftTop';
+	triggerType: 'click' | 'hover';
+	children: React.ReactNode;
+}) {
 	const [css] = useStyletron();
 	const { offset, children, forwardedRef } = props;
 	return (
@@ -59,19 +82,19 @@ export class LayerTooltip extends React.Component<
 		content?: React.ReactNode;
 		size?: 'default' | 'large' | 'compact' | 'mini';
 		placement?:
-			| 'bottom'
-			| 'left'
-			| 'right'
-			| 'top'
-			| 'auto'
-			| 'bottomRight'
-			| 'rightBottom'
-			| 'topLeft'
-			| 'topRight'
-			| 'rightTop'
-			| 'bottomLeft'
-			| 'leftBottom'
-			| 'leftTop';
+		| 'bottom'
+		| 'left'
+		| 'right'
+		| 'top'
+		| 'auto'
+		| 'bottomRight'
+		| 'rightBottom'
+		| 'topLeft'
+		| 'topRight'
+		| 'rightTop'
+		| 'bottomLeft'
+		| 'leftBottom'
+		| 'leftTop';
 		mouseTooltipDelay?: number;
 		mouseTooltipLifetime?: number;
 		triggerType?: 'click' | 'hover';
@@ -79,14 +102,14 @@ export class LayerTooltip extends React.Component<
 	},
 	typeof initialState
 > {
-	anchorRef1: any = React.createRef();
-	arrowRef1: any = React.createRef();
-	innerRef1: any = React.createRef();
-	popperRef1: any = React.createRef();
+	anchorRef1: React.RefObject<any> = React.createRef();
+	arrowRef1: React.RefObject<any> = React.createRef();
+	innerRef1: React.RefObject<any> = React.createRef();
+	popperRef1: React.RefObject<any> = React.createRef();
 
 	state = initialState;
 
-	fromPopperPlacement = (placement: string): any | null => {
+	fromPopperPlacement = (placement: string): string | null => {
 		const popoverPlacement: string = placement
 			.replace(/(top|bottom)-start$/, '$1Left')
 			.replace(/(top|bottom)-end$/, '$1Right')
@@ -95,13 +118,12 @@ export class LayerTooltip extends React.Component<
 		return popoverPlacement || null;
 	};
 
-	onPopperUpdate: any = (order: string, normalizedOffsets: any, data: any) => {
+	onPopperUpdate = (order: string, normalizedOffsets: NormalizedOffsets, data: PopperDataObject): void => {
 		const _placement = this.fromPopperPlacement(data.placement) || 'top';
 
-		let newPos = normalizedOffsets.arrow;
+		let newPos: React.CSSProperties = { ...normalizedOffsets.arrow };
 
 		/** TODO: TOP and RIGHT need mediaQueries */
-
 		if (_placement?.includes('bottom')) {
 			newPos = {
 				width: '16px',
@@ -112,8 +134,8 @@ export class LayerTooltip extends React.Component<
 				borderBottomColor: 'var(--epods--color-bg-overlays)',
 				transform: 'none',
 				background: 'transparent',
-				top: newPos.top - 16,
-				left: newPos.left,
+				top: parseInt(newPos?.top?.valueOf()?.toString() || '0') - 16,
+				left: (newPos?.left || 0),
 			};
 		}
 
@@ -143,7 +165,7 @@ export class LayerTooltip extends React.Component<
 				transform: 'none',
 				background: 'transparent',
 				top: newPos.top,
-				left: newPos.left - 16,
+				left: parseInt(newPos?.left?.valueOf()?.toString() || '0') - 16,
 			};
 		}
 
@@ -168,8 +190,8 @@ export class LayerTooltip extends React.Component<
 		} as any);
 	};
 
-	timeoutId: any = null;
-	timeoutId2: any = null;
+	timeoutId: NodeJS.Timeout | null = null;
+	timeoutId2: NodeJS.Timeout | null = null;
 
 	render() {
 		return (
@@ -215,7 +237,7 @@ export class LayerTooltip extends React.Component<
 							arrowRef={this.arrowRef1.current}
 							popperRef={this.popperRef1.current}
 							onPopperUpdate={(...args) => {
-								this.onPopperUpdate(1, ...args);
+								this.onPopperUpdate('1', ...args);
 							}}
 							placement={this.props.placement || 'auto'}
 						>
@@ -263,7 +285,7 @@ export interface withTooltipProps {
 	tooltip?: TooltipProps;
 }
 
-export const withLayerTooltip = (WrapperComponent: any) => {
+export const withLayerTooltip = (WrapperComponent: (props: any) => React.JSX.Element) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps> {
 		render() {
 			const { tooltip, ...rest } = this.props;
@@ -274,7 +296,7 @@ export const withLayerTooltip = (WrapperComponent: any) => {
 			if (tooltip?.content) {
 				return (
 					<LayerTooltip placement={pos} content={tooltip.content} triggerType={tType}>
-						<span /* {...anchorProps} */>
+						<span>
 							<WrapperComponent {...rest} tabIndex={0} />
 						</span>
 					</LayerTooltip>
