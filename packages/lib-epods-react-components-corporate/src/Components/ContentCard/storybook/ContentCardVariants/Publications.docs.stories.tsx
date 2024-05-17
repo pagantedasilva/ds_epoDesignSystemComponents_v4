@@ -1,7 +1,13 @@
 import React from 'react';
 
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
-
+import {
+	ContentCard,
+	ContentCardContent,
+	ContentCardInformation,
+	ContentCardTag,
+	ContentCardText,
+	ContentCardTitle,
+} from '../..';
 
 import { BookOpenVariant } from '@epo/epods-react-components-neutral/lib/Icons/BookOpenVariant';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
@@ -19,35 +25,47 @@ export const _Publications = ({ ...args }: any) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Publications</ContentCardTag>
-			<div className={css({
-				height: '216px',
-				display: 'flex',
-				justifyContent: 'center',
-				alignItems: 'center',
-				backgroundColor: '#E9EEF1'
-			})}>
-				<div className={css({
-					background: 'linear-gradient(#99d7c9,#007387,#000000)',
-					height: '100%',
-					aspectRatio: '1 / 1.41',
+			<div
+				className={css({
+					height: '216px',
 					display: 'flex',
 					justifyContent: 'center',
 					alignItems: 'center',
-				})}>
-					<BookOpenVariant color='#BABEC1' size="60px"/>
+					backgroundColor: '#E9EEF1',
+				})}
+			>
+				<div
+					className={css({
+						background: 'linear-gradient(#99d7c9,#007387,#000000)',
+						height: '100%',
+						aspectRatio: '1 / 1.41',
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
+					})}
+				>
+					<BookOpenVariant color="#BABEC1" size="60px" />
 				</div>
 			</div>
 			<ContentCardContent>
 				<ContentCardInformation>
-					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
+					<Implode
+						separator={<MIcon icon="dot_view" size="11px" />}
+						className="flex-wrap"
+						listClassName="flex-wrap"
+					>
 						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6"><ThumbUp className="m-xxxs" size="16px"/> 2</div>
+						<div className="d-flex align-items-center text-nowrap h6">
+							<ThumbUp className="m-xxxs" size="16px" /> 2
+						</div>
 					</Implode>
 				</ContentCardInformation>
 				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
-				<ContentCardText>Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the ...</ContentCardText>
+				<ContentCardText>
+					Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the
+					...
+				</ContentCardText>
 			</ContentCardContent>
 		</ContentCard>
 	);
 };
-

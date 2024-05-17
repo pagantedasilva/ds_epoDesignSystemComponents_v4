@@ -1,5 +1,15 @@
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardFooter, ContentCardInformation, ContentCardKeyPoints, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
+import {
+	ContentCard,
+	ContentCardButtonMenu,
+	ContentCardContent,
+	ContentCardFooter,
+	ContentCardInformation,
+	ContentCardKeyPoints,
+	ContentCardTag,
+	ContentCardText,
+	ContentCardTitle,
+} from '../..';
 import { Button } from '../../../Button';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
@@ -20,18 +30,41 @@ export const _SmallAds = ({ ...args }: any) => {
 		<ContentCard {...args}>
 			<ContentCardTag>Small Ads</ContentCardTag>
 			<ContentCardButtonMenu>
-				<Button theme="secondary" iconAfter="play_arrow" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
-				<Button theme="secondary" iconAfter="mode_edit" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
-				<Button theme="secondary" iconAfter="delete" aria-label="action_name" onlyIcon shape="pill" size='compact'/>
+				<Button
+					theme="secondary"
+					iconAfter="play_arrow"
+					aria-label="action_name"
+					onlyIcon
+					shape="pill"
+					size="compact"
+				/>
+				<Button
+					theme="secondary"
+					iconAfter="mode_edit"
+					aria-label="action_name"
+					onlyIcon
+					shape="pill"
+					size="compact"
+				/>
+				<Button
+					theme="secondary"
+					iconAfter="delete"
+					aria-label="action_name"
+					onlyIcon
+					shape="pill"
+					size="compact"
+				/>
 			</ContentCardButtonMenu>
-			<div className={css({
-				height: '216px',
-				display: 'flex',
-				justifyContent: 'center',
-				alignItems: 'center',
-				backgroundColor: '#E9EEF1'
-			})}>
-				<InsertPhotoOutline color='#BABEC1' size="180px"/>
+			<div
+				className={css({
+					height: '216px',
+					display: 'flex',
+					justifyContent: 'center',
+					alignItems: 'center',
+					backgroundColor: '#E9EEF1',
+				})}
+			>
+				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
 				<ContentCardInformation>
@@ -40,17 +73,32 @@ export const _SmallAds = ({ ...args }: any) => {
 				<ContentCardTitle>Mid century modern desk, made in Denmark</ContentCardTitle>
 				<ContentCardText>100€ (NB)</ContentCardText>
 				<ContentCardKeyPoints>
-					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Munich</div>
-						<div className="d-flex align-items-center text-nowrap h6"><LocalOffer className="mr-xxxs" size="16px"/>Offer</div>
+					<Implode
+						separator={<MIcon icon="dot_view" size="11px" />}
+						className="flex-wrap"
+						listClassName="flex-wrap"
+					>
+						<div className="d-flex align-items-center text-nowrap h6">
+							<LocationOn className="mr-xxxs" size="16px" />
+							Munich
+						</div>
+						<div className="d-flex align-items-center text-nowrap h6">
+							<LocalOffer className="mr-xxxs" size="16px" />
+							Offer
+						</div>
 					</Implode>
 				</ContentCardKeyPoints>
-				<ContentCardFooter className={css({display: 'flex', alignItems: 'center', color: 'var(--epods--color-corporate-success-text)'})}>
-					<DotView/>
+				<ContentCardFooter
+					className={css({
+						display: 'flex',
+						alignItems: 'center',
+						color: 'var(--epods--color-corporate-success-text)',
+					})}
+				>
+					<DotView />
 					<h6 className="m-0">Active</h6>
 				</ContentCardFooter>
 			</ContentCardContent>
 		</ContentCard>
 	);
 };
-

@@ -1,7 +1,23 @@
 import React, { ForwardedRef } from 'react';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 
-import { buttonMenuRootStyles, contentRootStyles, footerRootStyles, informationRootStyles, keyPointsRootStyles, noMediaRootStyles, overlayDividerRootStyles, overlayRootStyles, overlayTextRootStyles, overlayTitleRootStyles, rootStyles, tagRootStyles, tagSectionRootStyles, textRootStyles, titleRootStyles } from './styles';
+import {
+	buttonMenuRootStyles,
+	contentRootStyles,
+	footerRootStyles,
+	informationRootStyles,
+	keyPointsRootStyles,
+	noMediaRootStyles,
+	overlayDividerRootStyles,
+	overlayRootStyles,
+	overlayTextRootStyles,
+	overlayTitleRootStyles,
+	rootStyles,
+	tagRootStyles,
+	tagSectionRootStyles,
+	textRootStyles,
+	titleRootStyles,
+} from './styles';
 import { ContentCardSubcomponentProps } from './types';
 
 const createContentCardSubcomponent = (styles: object, elementType = 'div') => {
@@ -17,7 +33,6 @@ const createContentCardSubcomponent = (styles: object, elementType = 'div') => {
 		);
 	});
 };
-
 
 export const ContentCard = createContentCardSubcomponent(rootStyles);
 export const ContentCardNoMedia = createContentCardSubcomponent(noMediaRootStyles);

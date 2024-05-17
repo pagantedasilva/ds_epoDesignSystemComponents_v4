@@ -1,5 +1,14 @@
 import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardInformation, ContentCardKeyPoints, ContentCardNoMedia, ContentCardTag, ContentCardText, ContentCardTitle } from '../..';
+import {
+	ContentCard,
+	ContentCardContent,
+	ContentCardInformation,
+	ContentCardKeyPoints,
+	ContentCardNoMedia,
+	ContentCardTag,
+	ContentCardText,
+	ContentCardTitle,
+} from '../..';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
@@ -20,18 +29,30 @@ export const _JobVacancies = ({ ...args }: any) => {
 				</ContentCardInformation>
 				<ContentCardTitle>Team Managers Patent Examination</ContentCardTitle>
 				<ContentCardKeyPoints>
-					<Implode separator={<MIcon icon="dot_view" size="11px" />} className="flex-wrap" listClassName="flex-wrap">
+					<Implode
+						separator={<MIcon icon="dot_view" size="11px" />}
+						className="flex-wrap"
+						listClassName="flex-wrap"
+					>
 						<div className="d-flex align-items-center text-nowrap h6">DG1</div>
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>The Hague</div>
-						<div className="d-flex align-items-center text-nowrap h6"><LocationOn className="mr-xxxs" size="16px"/>Munich</div>
+						<div className="d-flex align-items-center text-nowrap h6">
+							<LocationOn className="mr-xxxs" size="16px" />
+							The Hague
+						</div>
+						<div className="d-flex align-items-center text-nowrap h6">
+							<LocationOn className="mr-xxxs" size="16px" />
+							Munich
+						</div>
 						<div className="d-flex align-items-center text-nowrap h6">Job group 6</div>
 						<div className="d-flex align-items-center text-nowrap h6">Call for interest</div>
 						<div className="d-flex align-items-center text-nowrap h6">Closure 04.10.2020</div>
 					</Implode>
 				</ContentCardKeyPoints>
-				<ContentCardText>The EPO published its Annual Review 2022 today. The publication highlights a year of rapid transformatio...</ContentCardText>
+				<ContentCardText>
+					The EPO published its Annual Review 2022 today. The publication highlights a year of rapid
+					transformatio...
+				</ContentCardText>
 			</ContentCardContent>
 		</ContentCard>
 	);
 };
-

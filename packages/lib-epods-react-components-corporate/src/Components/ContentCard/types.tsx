@@ -1,4 +1,4 @@
-import { StyleObject } from "styletron-react";
+import { StyleObject } from 'styletron-react';
 
 export type ContentCardSubcomponentProps = {
 	children?: React.ReactNode;

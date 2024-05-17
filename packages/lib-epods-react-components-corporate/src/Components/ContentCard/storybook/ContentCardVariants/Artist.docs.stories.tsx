@@ -12,14 +12,16 @@ export const _Artist = ({ ...args }: any) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
-			<div className={css({
-				height: '216px',
-				display: 'flex',
-				justifyContent: 'center',
-				alignItems: 'center',
-				backgroundColor: '#E9EEF1'
-			})}>
-				<InsertPhotoOutline color='#BABEC1' size="180px"/>
+			<div
+				className={css({
+					height: '216px',
+					display: 'flex',
+					justifyContent: 'center',
+					alignItems: 'center',
+					backgroundColor: '#E9EEF1',
+				})}
+			>
+				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
 				<ContentCardTitle>Report on e-GCC meeting</ContentCardTitle>
@@ -27,4 +29,3 @@ export const _Artist = ({ ...args }: any) => {
 		</ContentCard>
 	);
 };
-

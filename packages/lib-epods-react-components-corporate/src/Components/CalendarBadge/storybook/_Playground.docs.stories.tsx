@@ -8,12 +8,13 @@ export default {
 	argTypes: {
 		overrides: { table: { disable: false } },
 	},
-}
-
+};
 
 export const Playground = ({ ...args }: CalendarBadgeProps) => {
-	return <CalendarBadge {...args}>
-		<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
-		<CalendarBadgeDay>30</CalendarBadgeDay>
-	</CalendarBadge>;
+	return (
+		<CalendarBadge {...args}>
+			<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
+			<CalendarBadgeDay>30</CalendarBadgeDay>
+		</CalendarBadge>
+	);
 };
