@@ -129,6 +129,7 @@ module.exports = {
 		'storybook-dark-mode',
 		'storybook-addon-themes',
 		'@storybook/addon-queryparams',
+		"storybook-custom-theme-switcher",
 		'storybook-addon-designs',
 		{
 			name: '@storybook/addon-postcss',
