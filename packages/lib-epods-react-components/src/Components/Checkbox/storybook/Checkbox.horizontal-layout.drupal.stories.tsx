@@ -167,6 +167,7 @@ export const Example = (args) => {
 							checked={valueFirst}
 							onChange={(e) => setValueFirst(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Long checkbox item label'}
 						</Checkbox>
@@ -178,6 +179,7 @@ export const Example = (args) => {
 							checked={valueSecond}
 							onChange={(e) => setValueSecond(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
@@ -190,6 +192,7 @@ export const Example = (args) => {
 							checked={valueThird}
 							onChange={(e) => setValueThird(e.target.checked)}
 							size={args.size}
+							checkboxSize={args.checkboxSize}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -205,7 +208,8 @@ export const Example = (args) => {
 							description={args.description || 'Optional text'}
 							checked={valueFirst}
 							size={args.size}
-							onChange={(e) => setValueFirst(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
 							{args.children || 'Long checkbox item label'}
 						</Checkbox>
@@ -216,7 +220,8 @@ export const Example = (args) => {
 							description={args.description || 'Optional text'}
 							checked={valueSecond}
 							size={args.size}
-							onChange={(e) => setValueSecond(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							error
 						>
 							{args.children || 'Checkbox label'}
@@ -230,7 +235,8 @@ export const Example = (args) => {
 							error
 							checked={valueThird}
 							size={args.size}
-							onChange={(e) => setValueThird(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -251,7 +257,8 @@ export const Example = (args) => {
 							description={args.description || 'Optional text'}
 							checked={valueFirst}
 							size={args.size}
-							onChange={(e) => setValueFirst(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
 							{args.children || 'Long checkbox item label'}
 						</Checkbox>
@@ -262,7 +269,8 @@ export const Example = (args) => {
 							description={args.description || 'Optional text'}
 							checked={valueSecond}
 							size={args.size}
-							onChange={(e) => setValueSecond(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							disabled
 						>
 							{args.children || 'Checkbox label'}
@@ -276,7 +284,8 @@ export const Example = (args) => {
 							disabled
 							checked={valueThird}
 							size={args.size}
-							onChange={(e) => setValueThird(e.target.checked)}
+							checkboxSize={args.checkboxSize}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>

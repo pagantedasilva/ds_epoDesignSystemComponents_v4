@@ -1,0 +1,31 @@
+import React from "react"
+
+import { useStyletron } from '../../../Themes';
+
+import { ISidebarToggle } from "../types";
+import { iconWrapperStyle } from "../styles";
+import { MIcon } from "../../Icon";
+import { Button } from "../../Button";
+
+const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickSidebarToggle, sidebarToggleClassName = "" }) => {
+    const [css]: any = useStyletron();
+    const classname = " d-flex align-items-center justify-content-center" + (sidebarToggleClassName.length > 0 ? " " + sidebarToggleClassName : "");
+
+    return <Button className={css({
+        ...iconWrapperStyle(size),
+    }) + classname}
+        onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
+        tabIndex={0}
+        theme="tertiary-phantom"
+        arial-label=""
+        endEnhancer={() => <MIcon
+            icon="menu"
+            size="var(--epods--icon-medium)"
+            color="var(--epods--color-text-primary)"
+            title="menu icon"
+            className={classname}
+        />}
+    />
+}
+
+export default SidebarToggle;

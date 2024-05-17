@@ -1,10 +1,10 @@
 const { readFile, writeFile, mkdir } = require('fs/promises');
 const { join } = require('path');
 const decodedEditor = '${decodeURIComponent(encodedEditor)}';
+const { dsStyles } = require('./lib/ds-css');
 
 const exportHTML = encodedEditor => `
 const encodedEditor ="${encodedEditor}";
-
 export default function() {
 return \` 
 <html>
@@ -13,7 +13,9 @@ return \`
     <script>
         ${decodedEditor}
     </script>
-
+    <style>
+        ${dsStyles}
+    </style>
     <style>
         body {
             margin: 0px;
@@ -76,7 +78,6 @@ return \`
                 resizeObserver.observe(iframe.contentWindow.document.body);
             }
         }
-
         function themeChange(isDarkMode, iframe) {
             if(iframe) {
                 let theme = 'light';
@@ -86,7 +87,6 @@ return \`
                 iframe.contentWindow.document.getElementById('epods-epo-editor').className = theme;
             }
         }
-
         function setErrorState(error, iframe) {
             if(iframe) {
                 let theme = '';
@@ -102,6 +102,7 @@ return \`
 \`
 }
 `;
+
 const libDir = join(process.cwd(), 'src', 'Components', 'Editor', 'lib');
 mkdir(libDir, { recursive: true })
 	.then(() => readFile(join(process.cwd(), 'dist', 'index.js'), 'utf-8'))

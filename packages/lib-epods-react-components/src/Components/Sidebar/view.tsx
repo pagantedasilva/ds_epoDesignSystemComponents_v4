@@ -84,6 +84,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	asOverlay,
 	hasSubitems,
 	className,
+	color,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -91,6 +92,21 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const Component: StyletronComponent<any, any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
+
+	const colorScheme = () => {
+		switch (color) {
+			case 'error':
+				return 'var(--epods--color-signal-error-text)';
+			case 'success':
+				return 'var(--epods--color-signal-success-text)';
+			case 'info':
+				return 'var(--epods--color-signal-info-text)';
+			case 'warning':
+				return 'var(--epods--color-signal-warning-text)';
+			default:
+				return 'inherit';
+		}
+	};
 
 	useEffect(() => {
 		// @ts-ignore
@@ -125,6 +141,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 							'var(--epods--line-height-h5)',
 						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						color: colorScheme(),
 					})}
 				/>
 			) : null}
@@ -138,6 +155,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 							'var(--epods--line-height-h5)',
 						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						color: colorScheme(),
 					})}
 				>
 					{icon}
@@ -149,7 +167,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
 					...STYLES.LABEL,
 					flexGrow: '1',
-					color: 'inherit',
+					color: colorScheme(),
 				})}`}
 			>
 				{children}
@@ -161,9 +179,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					className={css(
 						isCollapsed
 							? {
-									position: 'absolute',
-									right: '2px',
-							  }
+								position: 'absolute',
+								right: '2px',
+							}
 							: {},
 					)}
 				/>
@@ -241,7 +259,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			if (expandAsOverlay === false) {
 				setIsContentPushed(!isContentPushed);
 			} else {
-				setIsCollapsed(false);
+				setIsCollapsed(!isCollapsed);
 				setIsHoverActive(true);
 				setIsContentPushedAsOverlay(!isContentPushedAsOverlay);
 			}
@@ -287,10 +305,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
 		: css({
-				position: 'relative',
-				width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
-				...sidebarContainerHeight,
-		  });
+			position: 'relative',
+			width: 'var(--epods--sidebar-overlay-' + size + '-collapsed-width)',
+			...sidebarContainerHeight,
+		});
 
 	const OverlayButton: StyletronComponent<any, any> = StyledSidebarItemAsButton;
 

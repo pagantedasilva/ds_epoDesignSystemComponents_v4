@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Dropdown } from '..';
 import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 /**************************** */
 import { withStyle } from 'baseui';
 import { StyledDropdownListItem } from 'baseui/select';
@@ -98,7 +98,7 @@ const VirtualDropdown = React.forwardRef((props: any, ref) => {
 	);
 
 	return (
-		<StyledList ref={ref} style={{ marginTop: "var(--epods--space-inset-negative-s2)", marginBottom: "var(--epods--space-inset-negative-xs)" }}>
+		<StyledList ref={ref} style={{marginTop: "var(--epods--space-inset-negative-s2)", marginBottom: "var(--epods--space-inset-negative-xs)"}}>
 			<FixedSizeList
 				width="100%"
 				height={height}

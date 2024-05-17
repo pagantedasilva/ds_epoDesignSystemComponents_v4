@@ -14,6 +14,18 @@ import meta from '../../meta-data.json';
 
 export const overrides = (props) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const {
+		checkmarkIcon,
+		checkmarkIconActive,
+		autoFocus,
+		inputRef,
+		labelPlacement,
+		isFocused,
+		isIndeterminate,
+		children,
+		error,
+		positive,
+	} = HTMLAttrs.rest;
 
 	let icon;
 	switch (true) {
@@ -28,10 +40,11 @@ export const overrides = (props) => {
 			break;
 	}
 
+	const { checkboxSize = 'default' } = props;
 	return {
 		Root: {
-			style: () => {
-				return CheckboxRoot(props);
+			style: ({ $isFocused }) => {
+				return CheckboxRoot(props, $isFocused);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -42,16 +55,19 @@ export const overrides = (props) => {
 			},
 		},
 		Label: {
+			props: {
+				className: props.labelClassName
+			},
 			style: ({ $disabled }) => {
 				return CheckboxLabel($disabled, props);
 			},
 		},
 		Checkmark: {
 			component: props.checkmarkIcon
-				? ({ $isFocused, $disabled, $checked }: any) => {
+				? ({ $isFocused, $disabled, $checked }) => {
 						return (
 							<CheckboxCustomIcon
-								isfocused={$isFocused.toString()}
+								isFocused={$isFocused.toString()}
 								disabled={$disabled}
 								className={'material-icons'}
 								checkmarkiconactive={props.checkmarkIconActive}
@@ -63,7 +79,15 @@ export const overrides = (props) => {
 				  }
 				: undefined,
 			style: ({ $isFocused, $isHovered, $disabled, $checked, $isIndeterminate }) => {
-				return CheckboxCheckmark($isFocused, $isHovered, $disabled, $checked, $isIndeterminate, props);
+				return CheckboxCheckmark(
+					$isFocused,
+					$isHovered,
+					$disabled,
+					$checked,
+					$isIndeterminate,
+					props,
+					checkboxSize,
+				);
 			},
 			props: {
 				children: (
@@ -73,7 +97,7 @@ export const overrides = (props) => {
 		},
 		Input: {
 			style: ({ $disabled }) => {
-				return CheckboxInput($disabled);
+				return CheckboxInput($disabled, checkboxSize);
 			},
 			props: {
 				...getFormCustomProps(props),

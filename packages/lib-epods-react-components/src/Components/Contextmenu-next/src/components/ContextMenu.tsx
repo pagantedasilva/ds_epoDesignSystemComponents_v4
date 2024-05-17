@@ -14,7 +14,7 @@ export const ContextMenu = forwardRef(({
     closeOnClick = false,
     size = "default",
     style,
-    textDisplayMode = 'truncated',
+    textDisplayMode = 'wrapped', //'truncated', // TODO :: issue with this property, it does not allow to open submenus
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
     const [css] = useStyletron();

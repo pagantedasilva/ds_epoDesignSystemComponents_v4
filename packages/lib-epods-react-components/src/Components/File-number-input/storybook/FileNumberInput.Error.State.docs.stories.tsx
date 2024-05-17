@@ -9,7 +9,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: 'prod',
 	},
@@ -24,7 +24,7 @@ export default {
 
 export const FileNumberInputErrorState = ({ ...args }: FileNumberInputProps) => {
 	return (
-		<div className="p-m d-flex justify-content-center flex-column">
+		<div className="p-m d-flex justify-content-center flex-column" style={{ height: '400px', zIndex: 2 }}>
 			<p>
 				<strong>Use case:</strong> Error message for dossier number
 			</p>
