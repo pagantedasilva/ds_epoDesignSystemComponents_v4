@@ -44,6 +44,7 @@ interface ICheckboxDescription {
 	part: string;
 	disabled?: string;
 	labelPlacement?: LabelPlacement | undefined;
+	checkboxSize?: TSize;
 	size?: TSize;
 	textDisplayMode?: "truncated" | "wrapped" | undefined;
 }
@@ -64,14 +65,14 @@ export const CheckboxCaptionLeftMargin: any = {
 
 export const CheckboxDescription = styled<'div', ICheckboxDescription>(
 	'div',
-	({ disabled, labelPlacement, size = 'default', textDisplayMode = 'truncated' }) => {
+	({ disabled, labelPlacement, size = 'default', checkboxSize = 'default', textDisplayMode = 'truncated' }) => {
 		const isTruncated = textDisplayMode === 'truncated';
 		const isLabelOnLeft = labelPlacement === 'left';
 
 		return {
 			marginLeft: isLabelOnLeft
 				? 'var(--epods--checkbox-label-horizontal-padding)'
-				: CheckboxCaptionLeftMargin[size],
+				: CheckboxCaptionLeftMargin[checkboxSize],
 			marginBottom: 'var(--epods--space-inset-s)',
 			marginRight: isLabelOnLeft ? '42px' : 'var(--epods--checkbox-label-horizontal-padding)',
 			textAlign: isLabelOnLeft ? 'right' : 'left',
