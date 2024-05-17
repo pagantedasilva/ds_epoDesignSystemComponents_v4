@@ -1,14 +1,13 @@
-import React from 'react';
+import React, { ChangeEvent } from 'react';
 
-import { Button } from '../../Button';
-import { Badge } from '../../Badge';
-import { Card } from '../../Card';
-import { Tag } from '../../Tag';
-import { Checkbox, CheckboxProps } from '../../Checkbox';
-import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
-import { ExternalPanel } from '../../External-panel';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Card } from '../../Card';
+import { Checkbox, CheckboxProps } from '../../Checkbox';
+import { ExternalPanel } from '../../External-panel';
+import { Tag } from '../../Tag';
 
 export default {
 	title: 'Filters/ExternalPanelFilter',
@@ -46,7 +45,7 @@ export default {
 										<Checkbox
 											aria-label="Checkbox label"
 											description={args.description || 'Optional text'}
-											onChange={(e: any) => {
+											onChange={(e: ChangeEvent<HTMLInputElement>) => {
 												const target = e.target as HTMLInputElement;
 												checkItemA1(target.checked);
 												checkItemA2(target.checked);
@@ -63,7 +62,7 @@ export default {
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[0]}
-														onChange={(e: any) => {
+														onChange={(e: ChangeEvent<HTMLInputElement>) => {
 															const target = e.target as HTMLInputElement;
 															checkItemA1(target.checked);
 														}}
@@ -76,7 +75,7 @@ export default {
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[1]}
-														onChange={(e: any) => {
+														onChange={(e: ChangeEvent<HTMLInputElement>) => {
 															const target = e.target as HTMLInputElement;
 															checkItemA2(target.checked);
 														}}
@@ -91,7 +90,7 @@ export default {
 										<Checkbox
 											aria-label="Checkbox label"
 											description={args.description || 'Optional text'}
-											onChange={(e: any) => {
+											onChange={(e: ChangeEvent<HTMLInputElement>) => {
 												const target = e.target as HTMLInputElement;
 												checkItemB1(target.checked);
 												checkItemB2(target.checked);
@@ -108,7 +107,7 @@ export default {
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[2]}
-														onChange={(e: any) => {
+														onChange={(e: ChangeEvent<HTMLInputElement>) => {
 															const target = e.target as HTMLInputElement;
 															checkItemB1(target.checked);
 														}}
@@ -121,7 +120,7 @@ export default {
 														aria-label="Checkbox label"
 														description={args.description || 'Optional text'}
 														checked={checkedItems[3]}
-														onChange={(e: any) => {
+														onChange={(e: ChangeEvent<HTMLInputElement>) => {
 															const target = e.target as HTMLInputElement;
 															checkItemB2(target.checked);
 														}}
@@ -145,7 +144,7 @@ export default {
 					const [checkB2, setCheckB2] = React.useState(false);
 					const [expanded, setExpanded] = React.useState(false);
 				
-					const handleClick = (_e: any) => {
+					const handleClick = () => {
 						setExpanded(!expanded);
 					};
 				
@@ -171,7 +170,7 @@ export default {
 								theme="tertiary"
 								iconBefore="filter_funnel_outline"
 								iconAfter="keyboard_arrow_down"
-								onClick={(e: any) => handleClick(e)}
+								onClick={() => handleClick()}
 							>
 								<Badge theme="green" className="ml-xs">
 									{[checkA1, checkA2, checkB1, checkB2].filter(Boolean).length}
@@ -251,7 +250,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 				<div>
 					<Checkbox
 						description={args.description || 'Optional text'}
-						onChange={(e: any) => {
+						onChange={(e: ChangeEvent<HTMLInputElement>) => {
 							const target = e.target as HTMLInputElement;
 							checkItemA1(target.checked);
 							checkItemA2(target.checked);
@@ -266,7 +265,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[0]}
-								onChange={(e: any) => {
+								onChange={(e: ChangeEvent<HTMLInputElement>) => {
 									const target = e.target as HTMLInputElement;
 									checkItemA1(target.checked);
 								}}
@@ -278,7 +277,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[1]}
-								onChange={(e: any) => {
+								onChange={(e: ChangeEvent<HTMLInputElement>) => {
 									const target = e.target as HTMLInputElement;
 									checkItemA2(target.checked);
 								}}
@@ -291,7 +290,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 				<div>
 					<Checkbox
 						description={args.description || 'Optional text'}
-						onChange={(e: any) => {
+						onChange={(e: ChangeEvent<HTMLInputElement>) => {
 							const target = e.target as HTMLInputElement;
 							checkItemB1(target.checked);
 							checkItemB2(target.checked);
@@ -306,7 +305,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[2]}
-								onChange={(e: any) => {
+								onChange={(e: ChangeEvent<HTMLInputElement>) => {
 									const target = e.target as HTMLInputElement;
 									checkItemB1(target.checked);
 								}}
@@ -318,7 +317,7 @@ const CheckboxNestedGroup = (props, args: CheckboxProps) => {
 							<Checkbox
 								description={args.description || 'Optional text'}
 								checked={checkedItems[3]}
-								onChange={(e: any) => {
+								onChange={(e: ChangeEvent<HTMLInputElement>) => {
 									const target = e.target as HTMLInputElement;
 									checkItemB2(target.checked);
 								}}
@@ -340,7 +339,7 @@ export const Example = () => {
 	const [checkB2, setCheckB2] = React.useState(false);
 	const [expanded, setExpanded] = React.useState(false);
 
-	const handleClick = (_e: any) => {
+	const handleClick = () => {
 		setExpanded(!expanded);
 	};
 
@@ -366,7 +365,7 @@ export const Example = () => {
 				theme="tertiary"
 				iconBefore="filter_funnel_outline"
 				iconAfter="keyboard_arrow_down"
-				onClick={(e: any) => handleClick(e)}
+				onClick={() => handleClick()}
 			>
 				<Badge theme="green" className="ml-xs">
 					{[checkA1, checkA2, checkB1, checkB2].filter(Boolean).length}
