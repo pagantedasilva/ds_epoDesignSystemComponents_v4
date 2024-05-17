@@ -1,7 +1,7 @@
 import { StyleObject } from 'src/Themes';
 import { paddingSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
 
-export const rootStyles = {
+export const rootStyles: StyleObject = {
 	width: 'var(--epods--calendarbadge-root-width)',
 	boxShadow: 'var(--epods--calendarbadge-root-shadow)',
 	borderRadius: 'var(--epods--calendarbadge-root-border-radius)',
@@ -12,9 +12,9 @@ export const rootStyles = {
 		'var(--epods--calendarbadge-root-padding-left)',
 	),
 	backgroundColor: 'var(--epods--calendarbadge-root-background-color)',
-} as StyleObject;
+};
 
-export const calendarMonthStyles = {
+export const calendarMonthStyles: StyleObject = {
 	...paddingSize(
 		'var(--epods--calendarbadge-month-padding-top)',
 		'var(--epods--calendarbadge-month-padding-right)',
@@ -28,9 +28,9 @@ export const calendarMonthStyles = {
 	textTransform: 'uppercase',
 	fontSize: 'var(--epods--calendarbadge-month-font-size)',
 	lineHeight: 'var(--epods--calendarbadge-month-line-height)',
-} as StyleObject;
+};
 
-export const calendarDayStyles = {
+export const calendarDayStyles: StyleObject = {
 	...paddingSize(
 		'var(--epods--calendarbadge-day-padding-top)',
 		'var(--epods--calendarbadge-day-padding-right)',
@@ -47,4 +47,4 @@ export const calendarDayStyles = {
 	fontFamily: 'var(--epods--font-primary)',
 	fontSize: 'var(--epods--calendarbadge-day-font-size)',
 	lineHeight: 'var(--epods--calendarbadge-day-line-height)',
-} as StyleObject;
+};
