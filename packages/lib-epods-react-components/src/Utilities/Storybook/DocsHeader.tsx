@@ -3,6 +3,7 @@ import { useStyletron } from "styletron-react";
 import { Tabs } from '../../Components/Tabs';
 import { useDecorator } from './decoratorContext';
 
+
 export const SubHeaderContainer = (props: any) => {
     const [css]: any = useStyletron();
     const { size = 'default' } = props;
@@ -83,7 +84,7 @@ export const HeaderMenu = (props: any) => {
     );
 };
 
-export const HeaderElement = ({ mode, examplesJson }: any) => {
+export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescription, examplesJson, ...args }: any) => {
     const [css]: any = useStyletron();
     return (
         <SubHeaderContainer
