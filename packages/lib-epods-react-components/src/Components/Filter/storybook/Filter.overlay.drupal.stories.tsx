@@ -1,18 +1,17 @@
-import React, { useState } from 'react';
 import Fuse from 'fuse.js';
+import React, { useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
-import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Checkbox } from '../../Checkbox';
-import { Input } from '../../Input';
-import { Dialog } from '../../Dialog';
-import { DialogFooter } from '../../Dialog';
-import { useStyletron } from '../../../Themes';
-import items from './testData.json';
 import { Primary } from '@storybook/addon-docs';
+import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Badge } from '../../Badge';
+import { Button } from '../../Button';
+import { Checkbox } from '../../Checkbox';
+import { Dialog, DialogFooter } from '../../Dialog';
+import { Input } from '../../Input';
+import { Link } from '../../Link';
+import items from './testData.json';
 
 export default {
 	title: 'Filters/FilterOnOverlayDialog',
@@ -244,9 +243,6 @@ export const DialogLogicBody = ({ updateItemsCount, handleClose }: any) => {
 			<DialogFooter className="border-top py-m justify-content-between">
 				<Link as="button" onClick={() => deselectAllCheckboxes()}>Clear all</Link>
 				<div>
-					{/* <Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
-						Cancel
-					</Button> */}
 					<Button theme="primary" onClick={() => handleClose()}>Close</Button>
 				</div>
 			</DialogFooter>
