@@ -1,15 +1,14 @@
 import React from 'react';
-import { avatarStyles, nameStyles, rootStyles } from './styles';
 import { StyleObject } from 'styletron-react';
-import { Tooltip } from '../Tooltip';
+import { ExaminerProps } from '.';
 import { Container } from '../../Lib/Container';
 import { useStyletron } from '../../Themes';
-import { ExaminerProps } from '.';
+import { Tooltip } from '../Tooltip';
+import { avatarStyles, nameStyles, rootStyles } from './styles';
 
 const Avatar = ({
 	code,
 	avatarProps = { className: '' },
-	...props
 }: { code?: string; avatarProps?: any } & Omit<React.ComponentProps<'div'>, 'ref'>) => {
 	const { className, ...restAvatarProps } = avatarProps;
 	const [css] = useStyletron();
@@ -28,7 +27,6 @@ type NameProps = {
 	truncateOnSignal?: any;
 	clampHeight?: number;
 	clampLine?: number;
-	tooltipDelay?: number;
 	letterBreak?: boolean;
 } & Omit<React.ComponentProps<'p'>, 'ref'>;
 
@@ -39,10 +37,8 @@ const Name = ({
 	truncateOnSignal,
 	clampHeight = 40,
 	clampLine = 2,
-	tooltipDelay = 1000,
 	refreshInterval = 2000,
 	letterBreak = false,
-	...props
 }: NameProps) => {
 	const { className, ...restNameProps } = nameProps;
 	const [css] = useStyletron();
@@ -179,7 +175,6 @@ export const View = (
 		tooltipDelay,
 		refreshInterval,
 		letterBreak,
-		...props
 	}: ExaminerProps,
 	ref: any,
 ) => {

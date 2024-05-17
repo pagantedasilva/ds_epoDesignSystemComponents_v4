@@ -1,12 +1,10 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Examiner, ExaminerProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { argTypes } from './config/argTypes'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
 import { Button } from '../../Button';
+import { argTypes } from './config/argTypes';
+import { examplesJson, infoDescription } from './config/DocsConfig';
 
 export default {
 	title: 'EPO/Examiner',
@@ -20,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: any) => {
+export const PlaygroundLite = ({ ...args }: ExaminerProps) => {
 	const [signal, setSignal] = React.useState(false);
 	return (
 		<>
