@@ -1,6 +1,6 @@
 import React from 'react';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '..';
-import { CalendarBadgeProps } from '../types';
+import { CalendarBadgeStandardProps } from '../types';
 
 export default {
 	title: 'Information/CalendarBadge',
@@ -10,7 +10,7 @@ export default {
 	},
 };
 
-export const Playground = ({ ...args }: CalendarBadgeProps) => {
+export const Playground = ({ ...args }: CalendarBadgeStandardProps) => {
 	return (
 		<CalendarBadge {...args}>
 			<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
