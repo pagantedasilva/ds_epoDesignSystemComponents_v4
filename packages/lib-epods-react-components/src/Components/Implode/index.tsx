@@ -7,7 +7,7 @@ export const Implode = React.forwardRef(
 	(
 		props: {
 			children: any;
-			separator: any;
+			separator: React.ReactNode;
 			start?: string;
 			end?: string;
 			className?: string;
