@@ -185,7 +185,6 @@ export const CheckboxRoot = (props: any, isFocused: boolean) => {
 export const CheckboxLabel = ($disabled: boolean, props: IDummyProps) => {
 	const { size = 'default', textDisplayMode = 'truncated' } = props;
 	const isTruncated = textDisplayMode === 'truncated';
-	console.log('CheckBoxLineHeight', CheckBoxLineHeight[size])
 
 	return {
 		paddingLeft: props.children ? 'var(--epods--space-inset-s)' : '0',
