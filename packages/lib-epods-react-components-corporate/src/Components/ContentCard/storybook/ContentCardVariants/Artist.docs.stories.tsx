@@ -2,13 +2,14 @@ import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Artist',
 	component: ContentCard,
 };
 
-export const _Artist = ({ ...args }: any) => {
+export const _Artist = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

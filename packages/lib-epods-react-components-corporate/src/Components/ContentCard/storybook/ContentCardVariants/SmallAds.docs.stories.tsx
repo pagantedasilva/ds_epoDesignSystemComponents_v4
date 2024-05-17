@@ -18,13 +18,14 @@ import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/Locati
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Small Ads',
 	component: ContentCard,
 };
 
-export const _SmallAds = ({ ...args }: any) => {
+export const _SmallAds = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

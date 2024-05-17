@@ -12,13 +12,14 @@ import {
 } from '../..';
 import { Button } from '../../../Button';
 import { Tag } from '../../../Tag';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Press Release',
 	component: ContentCard,
 };
 
-export const _PressRelease = ({ ...args }: any) => {
+export const _PressRelease = ({ ...args }: ContentCardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Press Release</ContentCardTag>

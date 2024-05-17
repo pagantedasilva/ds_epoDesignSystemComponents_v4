@@ -9,13 +9,14 @@ import {
 	ContentCardTitle,
 } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Social Media',
 	component: ContentCard,
 };
 
-export const _SocialMedia = ({ ...args }: any) => {
+export const _SocialMedia = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

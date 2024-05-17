@@ -12,13 +12,14 @@ import {
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Job Vacancies',
 	component: ContentCard,
 };
 
-export const _JobVacancies = ({ ...args }: any) => {
+export const _JobVacancies = ({ ...args }: ContentCardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Job vacancies</ContentCardTag>

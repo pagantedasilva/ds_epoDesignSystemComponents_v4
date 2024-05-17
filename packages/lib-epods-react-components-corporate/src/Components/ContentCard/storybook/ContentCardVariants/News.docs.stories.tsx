@@ -14,13 +14,14 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/News',
 	component: ContentCard,
 };
 
-export const _News = ({ ...args }: any) => {
+export const _News = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

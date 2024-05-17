@@ -10,13 +10,14 @@ import {
 import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/EIA Finalists',
 	component: ContentCard,
 };
 
-export const _EIAFinalists = ({ ...args }: any) => {
+export const _EIAFinalists = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 
 	const VoteIcon = () => {

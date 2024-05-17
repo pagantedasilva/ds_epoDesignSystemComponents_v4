@@ -16,13 +16,14 @@ import { Implode } from '@epo/epods-react-components-neutral/src/Components/Impl
 import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
 import { Tag } from '../../../Tag';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Video Basic',
 	component: ContentCard,
 };
 
-export const _VideoBasic = ({ ...args }: any) => {
+export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

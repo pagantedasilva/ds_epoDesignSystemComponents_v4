@@ -9,13 +9,14 @@ import {
 } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Promotion Card/Variants/Press Release',
 	component: ContentCard,
 };
 
-export const _PressRelease = ({ ...args }: any) => {
+export const _PressRelease = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

@@ -14,13 +14,14 @@ import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icon
 import { Language } from '@epo/epods-react-components-neutral/lib/Icons/Language';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Video Advanced',
 	component: ContentCard,
 };
 
-export const _VideoAdvanced = ({ ...args }: any) => {
+export const _VideoAdvanced = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

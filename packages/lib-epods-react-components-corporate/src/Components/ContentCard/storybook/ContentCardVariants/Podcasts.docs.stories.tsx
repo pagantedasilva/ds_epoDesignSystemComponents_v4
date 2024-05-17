@@ -12,13 +12,14 @@ import {
 	ContentCardTitle,
 } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Podcasts',
 	component: ContentCard,
 };
 
-export const _Podcasts = ({ ...args }: any) => {
+export const _Podcasts = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>

@@ -10,13 +10,14 @@ import {
 } from '../..';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
+import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/FAQ',
 	component: ContentCard,
 };
 
-export const _FAQ = ({ ...args }: any) => {
+export const _FAQ = ({ ...args }: ContentCardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
