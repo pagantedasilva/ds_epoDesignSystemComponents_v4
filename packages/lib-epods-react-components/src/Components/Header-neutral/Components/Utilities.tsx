@@ -154,7 +154,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 									icon={icon}
 									size="var(--epods--icon-medium)"
 									color="var(--epods--color-text-primary)"
-									title="menu icon"
+									title={`menu ${icon} icon`}
 									className={classname}
 								/>
 							)}

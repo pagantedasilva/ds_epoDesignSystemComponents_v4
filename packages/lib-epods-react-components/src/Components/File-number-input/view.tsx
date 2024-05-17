@@ -73,6 +73,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		autofocus,
 		defaultValue,
 		isErrorRightAligned = false,
+		isErrorDisplayedAsOverlay = true,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -178,11 +179,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		  }
 		: {};
 
-	const rightCaptionAlignment = isErrorRightAligned
-		? {
-				right: '0px',
-		  }
-		: {};
+	const rightCaptionAlignment = isErrorRightAligned ? {
+		right: '0px', 
+	} : {};
 
 	const filterData = (byBalue) => {
 		/**
@@ -267,7 +266,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<FormControl
 			className={css({ margin: '0px' })}
-			isCaptionOverlay
+			isCaptionOverlay={isErrorDisplayedAsOverlay}
 			caption={isError ? errorMessage : null}
 			error={isError}
 			size={size}
@@ -284,6 +283,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				Caption: {
 					style: () => ({
 						...rightCaptionAlignment,
+					maxWidth: '400px',
 					}),
 				},
 			}}
