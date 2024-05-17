@@ -8,7 +8,6 @@ import {
 	ContentCardText,
 	ContentCardTitle,
 } from '../..';
-import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 import { ContentCardSubcomponentProps } from '../../types';
 
@@ -18,7 +17,6 @@ export default {
 };
 
 export const _FAQ = ({ ...args }: ContentCardSubcomponentProps) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>FAQ</ContentCardTag>
