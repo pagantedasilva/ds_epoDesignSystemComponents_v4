@@ -1,12 +1,12 @@
-import React from 'react';
 import { Panel } from 'baseui/accordion';
-import { IDummyProps } from './types';
+import React from 'react';
+import meta from '../../meta-data.json';
 import {
+	externalPanelContentStyles,
 	externalPanelPanelContainerCoverStyles,
 	externalPanelPanelContainerStyles,
-	externalPanelContentStyles,
 } from './styles';
-import meta from '../../meta-data.json';
+import { IDummyProps } from './types';
 
 export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { layout = 'default', cover, ...rest } = props;
