@@ -70,7 +70,7 @@ export const overrides = (props) => {
 								isFocused={$isFocused.toString()}
 								disabled={$disabled}
 								className={'material-icons'}
-								checkmarkiconactive={props.checkmarkIconActive}
+								checkmarkIconActive={props.checkmarkIconActive}
 								checked={$checked}
 							>
 								{props.checkmarkIcon}
