@@ -40,7 +40,7 @@ type NameProps = {
 	size?: string;
 	asBadge?: boolean;
 	minLength?: number;
-	getText?: any;
+	getText?: (text: string) => void;
 } & Omit<React.ComponentProps<'p'>, 'ref'>;
 
 const Name = ({
@@ -50,32 +50,29 @@ const Name = ({
 	truncateOnSignal,
 	clampHeight = 40,
 	clampLine = 2,
-	tooltipDelay = 1000,
 	tooltipPlacement,
 	refreshInterval = 2000,
 	letterBreak = false,
-	size,
 	asBadge = false,
-	minLength = 3,
 	getText
 }: NameProps) => {
 	const { className, ...restNameProps } = nameProps;
 	const [css] = useStyletron();
 
 	let myRef = React.createRef<any>();
-	let intervalID: any;
+	let intervalID: NodeJS.Timeout;
 
 	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
 	const elementToAdd = '...';
 	const [isTruncated, setIsTruncated] = React.useState(false);
 
-	const getTextAndLength = (nodeObj: any, text: any = null) => {
+	const getTextAndLength = (nodeObj: any, text: React.ReactNode) => {
 		if (nodeObj === null) {
 			return {};
 		}
 		return {
-			text: text ? text?.trim() : nodeObj.textContent?.trim(),
-			length: text ? text?.trim().length : nodeObj.textContent?.trim()?.length,
+			text: typeof text === 'string' ? text?.trim() : nodeObj.textContent?.trim(),
+			length: typeof text === 'string' ? text?.trim().length : nodeObj.textContent?.trim()?.length,
 		};
 	};
 
@@ -166,7 +163,6 @@ const Name = ({
 								truncateOnIntervals || truncateOnSignal,
 								letterBreak,
 								clampLine,
-								size,
 								asBadge,
 							) as StyleObject,
 						)}`}
@@ -184,7 +180,6 @@ const Name = ({
 							truncateOnIntervals || truncateOnSignal,
 							letterBreak,
 							clampLine,
-							size,
 							asBadge,
 						) as StyleObject,
 					)}`}
@@ -208,7 +203,6 @@ export const View = (
 		truncateOnResize,
 		truncateOnSignal,
 		truncateOnIntervals,
-		clampHeight,
 		clampLine,
 		tooltipDelay,
 		refreshInterval,
@@ -262,9 +256,6 @@ export const View = (
 							size={size}
 							asBadge={asBadge}
 							minLength={minLength}
-							getText={(t: string) => {
-								//console.log(t)
-							}}
 							tooltipPlacement={nameTooltipPlacement}
 							tooltipText={tooltipContent}
 						>
@@ -301,9 +292,6 @@ export const View = (
 							size={size}
 							asBadge={asBadge}
 							minLength={minLength}
-							getText={(t: string) => {
-								//console.log(t)
-							}}
 							tooltipPlacement={nameTooltipPlacement}
 							tooltipText={tooltipContent}
 						>
