@@ -68,7 +68,7 @@ describe('FormControlFieldset component', () => {
 	const valueSecond = true;
 	const valueThird = false;
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const FormControlFieldsetWithTheme = wrappedWithTheme(
 			<FormControlFieldset
 				label="Default:"

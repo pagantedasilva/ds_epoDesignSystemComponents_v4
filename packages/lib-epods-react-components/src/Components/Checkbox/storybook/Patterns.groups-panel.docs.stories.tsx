@@ -41,10 +41,10 @@ export const NestedGroupsWithPanels = () => {
 				title={
 					<div
 						className="w-100"
-						onClick={(e) => {
+						onClick={e => {
 							e.stopPropagation();
 						}}
-						onKeyDown={(e) => {
+						onKeyDown={e => {
 							e.stopPropagation();
 						}}
 					>
@@ -97,10 +97,10 @@ export const NestedGroupsWithPanels = () => {
 						title={
 							<div
 								className="w-100"
-								onClick={(e) => {
+								onClick={e => {
 									e.stopPropagation();
 								}}
-								onKeyDown={(e) => {
+								onKeyDown={e => {
 									e.stopPropagation();
 								}}
 							>

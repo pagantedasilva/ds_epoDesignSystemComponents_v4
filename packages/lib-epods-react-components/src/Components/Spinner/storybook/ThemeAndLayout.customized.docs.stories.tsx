@@ -10,7 +10,7 @@ export default {
 		presetSize: { table: { category: 'Theming and size' } },
 		theme: { table: { category: 'Theming and size' } },
 		size: { table: { category: 'Theming and size' } },
-		id: { table: { category: 'Root item properties' } },
+
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {

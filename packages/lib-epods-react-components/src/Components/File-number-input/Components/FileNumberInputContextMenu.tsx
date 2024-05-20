@@ -62,7 +62,14 @@ const FileNumberInputContextMenu = (props) => {
 						boxShadow: 'var(--epods--box-shadow-third-bottom)',
 						...borderRadius('var(--epods--border-radius)'),
 					}
-				}
+				},
+				Inner: {
+					style: () => {
+						return {
+							...borderRadius('var(--epods--border-radius)'),
+						};
+					},
+				},
 			}}
 			placement={PLACEMENT.bottomLeft}
 			size={size}

@@ -59,6 +59,10 @@ export interface ISharedOwnProps {
 	 */
 	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	/**
+	 * 
+	 */
+	onClearClick?: (e: any) => void;
+	/**
 	 * Disable focusRing - Necessary when input focus is use in complex components
 	 */
 	disableFocusRing?: boolean;

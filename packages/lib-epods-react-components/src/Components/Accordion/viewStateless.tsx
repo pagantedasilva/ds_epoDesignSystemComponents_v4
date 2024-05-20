@@ -25,7 +25,7 @@ export const StatelessView = React.forwardRef((props: IDummyProps & StatelessAcc
 	};
 
 	return (
-		<div ref={ref} data-epo="epo-accordion">
+		<div ref={ref} data-epo="epo-accordion" className={props.wrapperClassName}>
 			<StatelessAccordion {...rest}>{getItems()}</StatelessAccordion>
 		</div>
 	);

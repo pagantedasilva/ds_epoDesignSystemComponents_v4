@@ -29,14 +29,7 @@ describe('Popover component', () => {
 		expect(screen.getByText('Popover stateful example')).toBeInTheDocument();
 	});
 
-	test('displays the content message', async () => {
-		render(<DPComponentDefault />);
-
-		await fireEvent.click(screen.getByText('Popover stateful example'));
-		expect(screen.getByText('Popovers display short messages.')).toBeInTheDocument();
-	});
-
-	test('is closed when onClose event is called', async () => {
+	test('Displays the content message & is closed when onClose event is called', async () => {
 		const DPComponent = wrappedWithTheme(
 			<StatefulPopover
 				placement="right"
@@ -54,19 +47,21 @@ describe('Popover component', () => {
 				<Button theme="tertiary">Stateful popover example</Button>
 			</StatefulPopover>,
 		);
+		render(<DPComponent />);
 
-		const { queryByText } = render(<DPComponent />);
-
-		await fireEvent.click(screen.getByText('Stateful popover example'));
-
+		fireEvent.click(screen.getByText('Stateful popover example'));
 		expect(screen.getByText('Popover message')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('Close'));
 
-		expect(queryByText('Close')).toBeNull();
+		fireEvent.click(screen.getByText('Close'));
+		expect(screen.queryByText('Close')).toBeNull();
 	});
 });
 
 describe('Stateless component', () => {
+	// Removed console.error from testing logs (Act warnings)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	test('is rendered', () => {
 		const onClick = jest.fn();
 
@@ -74,6 +69,42 @@ describe('Stateless component', () => {
 			<Popover
 				isOpen
 				placement="right"
+				content={
+					<div className="m-s">
+						<p>
+							Press <kbd>tab</kbd> key
+						</p>
+						<Input aria-label="first input"></Input>
+						<br />
+						<Button theme="tertiary" onClick={onClick}>
+							Close
+						</Button>
+					</div>
+				}
+			>
+				<span role="button">Stateless popover stateful example</span>
+			</Popover>,
+		);
+
+		render(<DPComponent />);
+		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();
+		expect(screen.getByText('Close')).toBeInTheDocument();
+	});
+});
+
+describe('Stateless component with anchorProps', () => {
+	// Removed console.error from testing logs (Act warnings)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
+	test('is rendered', () => {
+		const onClick = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<Popover
+				isOpen
+				placement="right"
+				anchorProps={{ 'data-testid': 'anchor-props-test' }}
 				content={
 					<div className="m-s">
 						<p>
@@ -94,45 +125,15 @@ describe('Stateless component', () => {
 
 		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();
 		expect(screen.getByText('Close')).toBeInTheDocument();
+		expect(screen.getByTestId('anchor-props-test')).toBeInTheDocument();
 	});
 });
 
-describe('Stateless component with anchorProps', () => {
-	test('is rendered', () => {
-		const onClick = jest.fn();
-
-		const DPComponent = wrappedWithTheme(
-			<Popover
-				isOpen
-				placement="right"
-				anchorProps="anchorPropsTest"
-				content={
-					<div className="m-s">
-						<p>
-							Press <kbd>tab</kbd> key
-						</p>
-						<Input aria-label="first input"></Input>
-						<br />
-						<Button theme="tertiary" onClick={onClick}>
-							Close
-						</Button>
-					</div>
-				}
-			>
-				<span role="button">Stateless popover stateful example</span>
-			</Popover>,
-		);
-		const { container } = render(<DPComponent />);
-
-		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();
-		expect(screen.getByText('Close')).toBeInTheDocument();
-		expect(
-			container.querySelector("div[data-baseweb='popover'][anchorprops='anchorPropsTest']"),
-		).toBeInTheDocument();
+describe('Stateless component with various props (overrides, showArrow, etc.)', () => {
+	// Removed console.error from testing logs (Act warnings)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
 	});
-});
-
-describe('Stateless component with various props (overrides, anchorProps, etc.)', () => {
 	test('is rendered', () => {
 		const DPComponent = wrappedWithTheme(
 			<Popover
@@ -143,7 +144,6 @@ describe('Stateless component with various props (overrides, anchorProps, etc.)'
 				)}
 				isOpen={false}
 				showArrow={true}
-				anchorProps="test"
 				overrides={{
 					Inner: {
 						style: {
@@ -163,7 +163,7 @@ describe('Stateless component with various props (overrides, anchorProps, etc.)'
 				<h1>Test</h1>
 			</Popover>,
 		);
-		const { container } = render(<DPComponent />);
+		render(<DPComponent />);
 
 		expect(screen.getByText('Test')).toBeInTheDocument();
 	});
@@ -193,9 +193,12 @@ describe('StatefulPopover and UncontrolledPopover variants', () => {
 		expect(items).toHaveLength(1);
 	});
 
-	test('StatefulPopover with anchorProps true', () => {
+	test('StatefulPopover with anchorProps', () => {
 		const DPComponentDefault = wrappedWithTheme(
-			<StatefulPopover content="Popovers display short messages." anchorProps="Test">
+			<StatefulPopover
+				content="Popovers display short messages."
+				anchorProps={{ 'data-testid': 'anchor-props-test' }}
+			>
 				<Button theme="tertiary">Popover stateful example</Button>
 			</StatefulPopover>,
 		);
@@ -208,14 +211,14 @@ describe('StatefulPopover and UncontrolledPopover variants', () => {
 			fireEvent.click(button);
 		}
 
-		// arrow is displayed
-		var items = container.querySelectorAll("div[data-baseweb='popover'][anchorprops='Test'] > *");
-		expect(items).toHaveLength(2);
+		expect(screen.getByTestId('anchor-props-test')).toBeInTheDocument();
 	});
 
 	test('UncontrolledPopover with content, showArrow and overrides as undefined', () => {
 		const DPComponentDefault = wrappedWithTheme(
-			<UncontrolledPopover content="Popovers display short messages." showArrow />,
+			<UncontrolledPopover content="Popovers display short messages." showArrow={undefined}>
+				<div>Element</div>
+			</UncontrolledPopover>,
 		);
 
 		const { container } = render(<DPComponentDefault />);
@@ -224,7 +227,9 @@ describe('StatefulPopover and UncontrolledPopover variants', () => {
 
 	test('UncontrolledPopover with content as undefined, showArrow as false and overrides as true', () => {
 		const DPComponentDefault = wrappedWithTheme(
-			<UncontrolledPopover content={undefined} showArrow={false} overrides={true} />,
+			<UncontrolledPopover content={undefined} showArrow={false} overrides={true}>
+				<div>Element</div>
+			</UncontrolledPopover>,
 		);
 
 		const { container } = render(<DPComponentDefault />);

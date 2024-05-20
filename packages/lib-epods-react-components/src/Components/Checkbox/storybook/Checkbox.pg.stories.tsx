@@ -19,6 +19,14 @@ export default {
 				defaultValue: 'default',
 			},
 		},
+		checkboxSize: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default', 'large'],
+				defaultValue: 'default',
+			},
+		},
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
 		labelPlacement: { table: { disable: true } },
@@ -68,6 +76,7 @@ export const PlaygroundLite = ({
 	children = 'Checkbox label',
 	description = 'Optional text',
 	size,
+	checkboxSize,
 	...args
 }: CheckboxProps) => {
 	const [value, setValue] = useState(false);
@@ -85,7 +94,8 @@ export const PlaygroundLite = ({
 				description={description}
 				checked={value}
 				size={size}
-				onChange={(e) => {
+				checkboxSize={checkboxSize}
+				onChange={(e: any) => {
 					setValue(e.target.checked);
 					args.onChange && args.onChange(e);
 				}}
