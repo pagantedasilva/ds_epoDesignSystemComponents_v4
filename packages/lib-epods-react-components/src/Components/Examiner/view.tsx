@@ -46,7 +46,7 @@ const Name = ({
 	let myRef = React.createRef<any>();
 	let intervalID;
 
-	const BASE_OFFSET_HEIGHT = clampHeight; //2 lines of text
+	const BASE_OFFSET_HEIGHT = clampHeight;
 	const elementToAdd = '...';
 	const [isTruncated, setIsTruncated] = React.useState(false);
 
@@ -55,8 +55,8 @@ const Name = ({
 			return {};
 		}
 		return {
-			text: text && text !== null ? (text as string).trim() : nodeObj.textContent?.trim(),
-			length: text && text !== null ? (text as string).trim().length : nodeObj.textContent?.trim()?.length,
+			text: text && text !== null ? text.trim() : nodeObj.textContent?.trim(),
+			length: text && text !== null ? text.trim().length : nodeObj.textContent?.trim()?.length,
 		};
 	};
 
