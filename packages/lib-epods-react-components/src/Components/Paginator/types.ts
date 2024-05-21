@@ -1,4 +1,4 @@
-import { PaginatorProps } from "primereact/paginator";
+import { PaginatorProps } from 'primereact/paginator';
 
 export type FirstPageLinkType = React.ReactNode;
 

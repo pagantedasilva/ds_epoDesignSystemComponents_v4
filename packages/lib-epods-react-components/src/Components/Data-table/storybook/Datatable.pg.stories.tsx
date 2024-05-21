@@ -5,7 +5,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
-import { data2 as data } from '../../Data-tree/exampleData';
+import { data2 as data } from '../../Data-tree/storybook/exampleData';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 
@@ -29,7 +29,6 @@ export default {
 export const PlaygroundLite = ({
 	header,
 	footer,
-	reordenable,
 	sortable,
 	bordered,
 	stripped,
@@ -175,17 +174,14 @@ export const PlaygroundLite = ({
 		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
 				paginatorTemplate={paginatorTemplate}
-				rowsPerPage={rowsPerPage}
+				rows={rowsPerPage}
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
 				paginatorPosition={paginatorPosition}
-				fixedPaginator={fixedPaginator}
 				header={header && headerBar}
 				footer={footer && footerBar}
-				bordered={bordered}
-				stripped={stripped}
-				verticalHeaderAlignment={verticalHeaderAlignment}
-				verticalCellAlignment={verticalCellAlignment}
+				showGridlines={bordered}
+				stripedRows={stripped}
 				size={size}
 				ref={dt}
 				value={items}
