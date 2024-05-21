@@ -42,7 +42,7 @@
 		background: $inputBg;
 		width: $checkboxWidth;
 		height: $checkboxHeight;
-		color: $textColor;
+		color: var(--epods--color-text-button);
 		border-radius: $borderRadius;
 		transition: $formElementTransition;
 		outline-color: transparent;
