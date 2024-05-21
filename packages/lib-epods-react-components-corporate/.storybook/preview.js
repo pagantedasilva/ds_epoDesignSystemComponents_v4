@@ -35,6 +35,7 @@ import './dark.css'
 
 // CSS UTILITIES
 import '@epo/epods-react-components-neutral/lib/CSS/utilities.min.css';
+import '../src/Themes/CssFramework/utilities/sass/main.scss';
 import '@epo/epods-react-components-neutral/lib/CSS/container.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/utilities-responsive.min.css';
 import '@epo/epods-react-components-neutral/lib/CSS/grid.min.css'; //layout
