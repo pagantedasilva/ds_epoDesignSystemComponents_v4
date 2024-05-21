@@ -39,7 +39,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Plugins',
 	'/src/Components/Slider',
 	'/src/Components/Progress-steps',
-	'/src/Components/Role-indicator',
 	'/src/Components/SessionTabs',
 	'/src/Components/Settings-panel',
 	'/src/Components/Shell',
