@@ -18,7 +18,11 @@ export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any)
 	};
 	const isPresetSize = ['relative', 'fit-content', 'default'].includes(layout);
 	const sizeDefinition = isPresetSize ? layouts[layout] : layout;
-	console.log('REST :: ', rest);
+	
+	const MyHeaderComponent = () => {
+		return <></>;
+	};
+
 	return (
 		<Panel
 			ref={ref}
@@ -35,7 +39,7 @@ export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any)
 						? externalPanelPanelContainerCoverStyles(sizeDefinition)
 						: externalPanelPanelContainerStyles(sizeDefinition),
 				},
-				Header: { component: (componentProps: any) => <></> },
+				Header: { component: MyHeaderComponent },
 				Content: externalPanelContentStyles(props),
 			}}
 		>
