@@ -53,7 +53,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Toggle',
 	'/src/Components/Toolbar',
 	'/src/Components/Tooltip',
-	'/src/Components/Treeview',
 	'/src/Components/Typography',
 	'/src/Components/Upload',
 ];
