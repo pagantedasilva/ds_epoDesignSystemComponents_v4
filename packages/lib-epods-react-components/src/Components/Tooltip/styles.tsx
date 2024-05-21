@@ -18,12 +18,13 @@ const PopoverLineHeight: { [key: string]: string } = {
 };
 
 export const tooltipBaseStyle = (props: TooltipProps): StyleObject => {
+	const { size = 'default' } = props;
 
-	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(props.size || 'default');
-	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[props.size || 'default'] : props.size;
+	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : props.size;
 
-	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(props.size || 'default');
-	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[props.size || 'default'] : props.size;
+	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
+	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : props.size;
 
 	return {
 		backgroundColor: 'var(--epods--color-bg-overlays)',
