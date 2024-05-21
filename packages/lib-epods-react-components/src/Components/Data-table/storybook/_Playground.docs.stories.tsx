@@ -3,7 +3,7 @@ import { DataTable } from '..';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
-import { data2 as data } from '../../Data-tree/exampleData';
+import { data2 as data } from '../../Data-tree/storybook/exampleData';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 
@@ -24,20 +24,16 @@ export default {
 export const PlaygroundLite = ({
 	header,
 	footer,
-	reordenable,
 	sortable,
 	bordered,
 	stripped,
 	filter,
-	selectable,
 	size,
-	verticalCellAlignment,
 	paginatorTemplate,
 	paginatorPosition,
-	fixedPaginator,
-	rowsPerPage,
 	alwaysShowPaginator,
 	paginator,
+	rows,
 }: any) => {
 	const [items, setItems] = useState(data);
 
@@ -167,7 +163,7 @@ export const PlaygroundLite = ({
 		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
 				paginatorTemplate={paginatorTemplate}
-				rows={rowsPerPage}
+				rows={rows}
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
 				paginatorPosition={paginatorPosition}
@@ -175,7 +171,6 @@ export const PlaygroundLite = ({
 				footer={footer && footerBar}
 				showGridlines={bordered}
 				stripedRows={stripped}
-				// verticalCellAlignment={verticalCellAlignment}
 				size={size}
 				ref={dt}
 				value={items}

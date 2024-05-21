@@ -120,7 +120,7 @@ export const VirtualScrolling = () => {
 
 	return (
 		<div className="d-flex flex-column">
-			<p>Changing the toggle might cause the page to froze some seconds due to the large amount of data</p>
+			<p>Changing the toggle might cause the page to freeze some seconds due to the large amount of data</p>
 			<div className="mb-s">
 				<Toggle
 					className="mr-s"
