@@ -6,7 +6,7 @@ import {
 	PaginatorNextPageLinkOptions,
 	PaginatorPrevPageLinkOptions,
 	PaginatorTemplate,
-	PaginatorTemplateOptions
+	PaginatorTemplateOptions,
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
@@ -273,9 +273,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 	const [currentPage, setCurrentPage] = React.useState<string>('1');
 
 	const onPageInputKeyDown = (event, options: PaginatorJumpToPageInputOptions) => {
-		console.log(options);
 		const page = parseInt(event.option.id);
-		console.log(page);
 		options.onChange(1, rows);
 		setCurrentPage(page.toString());
 	};
