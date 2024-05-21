@@ -42,6 +42,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {},
 			component: ({ onClick }) => {
 				return !props.hideHeader ? (
+					// TODO: REVIEW onHover issue (Warning: Unknown event handler property `onHover`. It will be ignored.)
 					<CloseIconComponent
 						size="large"
 						onClick={onClick}

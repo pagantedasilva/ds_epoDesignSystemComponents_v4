@@ -97,12 +97,13 @@ const getButtonClassName = (props: IDummyProps, index: number, orientation: stri
 	return buttonBaseStyles(props.theme, orientation);
 };
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, overrides, disableKeyboardSupport, orientation = 'horizontal', hideLabel, ...rest } = props;
 	const [css] = useStyletron();
 	return (
 		<ButtonGroup
 			{...rest}
+			ref={ref}
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 		>
 			{
@@ -131,4 +132,4 @@ export const View = (props: IDummyProps) => {
 			}
 		</ButtonGroup>
 	);
-};
+});

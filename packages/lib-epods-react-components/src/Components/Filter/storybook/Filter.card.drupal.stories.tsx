@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { ChangeEvent, useState } from 'react';
 
+import { Primary } from '@storybook/addon-docs';
+import { useStyletron } from '../../../Themes';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
 import { Card, CardProps } from '../../Card';
-import { useStyletron } from '../../../Themes';
 import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
 import { Tag } from '../../Tag';
-import { Primary } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Filters/FilterOnCard',
@@ -85,7 +85,7 @@ export default {
 													id={\`test-id-\${index}\`}
 													name={\`test-name-\${index}\`}
 													checked={valueCheckbox[index]}
-													onChange={(e: any) => {
+													onChange={(e: ChangeEvent<HTMLInputElement>) => {
 														const newArr = [
 															...valueCheckbox.slice(0, index),
 															e.target.checked,
@@ -107,7 +107,7 @@ export default {
 													id={\`test-id-\${index}\`}
 													name={\`test-name-\${index}\`}
 													checked={valueNewCheckbox[index]}
-													onChange={(e: any) => {
+													onChange={(e: ChangeEvent<HTMLInputElement>) => {
 														const newArr = [
 															...valueNewCheckbox.slice(0, index),
 															e.target.checked,
@@ -166,6 +166,7 @@ export const Example = ({ ...args }: CardProps) => {
 				}}
 			>
 				<Card
+					{...args}
 					expanded
 					header={<div style={{ display: 'flex' }}>
 						<div>Card title</div>
@@ -198,7 +199,7 @@ export const Example = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueCheckbox[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueCheckbox.slice(0, index),
 											e.target.checked,
@@ -207,7 +208,7 @@ export const Example = ({ ...args }: CardProps) => {
 										setValueCheckbox(newArr);
 									}}
 								>
-									<div className={isCheckboxHighlighted && css({ fontFamily: `var(--epods--font-base-bold)` })}>
+									<div className={css({ ...isCheckboxHighlighted && ({ fontFamily: `var(--epods--font-base-bold)` }) })}>
 										Checkbox {index + 1}
 									</div>
 								</Checkbox>
@@ -220,7 +221,7 @@ export const Example = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueNewCheckbox[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueNewCheckbox.slice(0, index),
 											e.target.checked,
@@ -229,7 +230,7 @@ export const Example = ({ ...args }: CardProps) => {
 										setValueNewCheckbox(newArr);
 									}}
 								>
-									<div className={isNewCheckboxHighlighted && css({ fontFamily: `var(--epods--font-base-bold)` })}>
+									<div className={css({ ...isNewCheckboxHighlighted && ({ fontFamily: `var(--epods--font-base-bold)` }) })}>
 										New checkbox {index + 1}
 									</div>
 								</Checkbox>

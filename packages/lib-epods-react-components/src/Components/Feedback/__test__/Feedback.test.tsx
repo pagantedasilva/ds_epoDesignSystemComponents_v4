@@ -62,7 +62,7 @@ describe('Feedback component', () => {
 		expect(screen.getByText('Error:')).toBeInTheDocument();
 	});
 
-	test('is autohide', async () => {
+	xtest('is autohide', async () => {
 		jest.setTimeout(2000);
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback

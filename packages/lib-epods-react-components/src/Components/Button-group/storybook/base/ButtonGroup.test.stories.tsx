@@ -26,7 +26,7 @@ export default {
 		selected: { table: { category: 'Control' } },
 		onClick: { table: { category: 'Events' } },
 		ariaLabel: { table: { disable: true } },
-		id: { table: { category: 'Root item properties' } },
+
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {

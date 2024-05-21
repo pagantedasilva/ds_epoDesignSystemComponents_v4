@@ -1,13 +1,13 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { Drawer, DrawerProps } from '..';
-import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Button } from '../../Button';
 
-import { ArrowUpward } from '../../../Icons/ArrowUpward'
-import { ArrowBack } from '../../../Icons/ArrowBack'
-import { ArrowForward } from '../../../Icons/ArrowForward'
-import { ArrowDownward } from '../../../Icons/ArrowDownward'
+import { ArrowBack } from '../../../Icons/ArrowBack';
+import { ArrowDownward } from '../../../Icons/ArrowDownward';
+import { ArrowForward } from '../../../Icons/ArrowForward';
+import { ArrowUpward } from '../../../Icons/ArrowUpward';
 
 
 
@@ -22,32 +22,71 @@ export default {
 			table: { disable: true }
 		},
 		closeable: {
-			table: { category: 'Control' },
+			description: 'If true, adds a close drawer icon button',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'Boolean',
+				},
+			},
+			control: { type: 'boolean' },
 			defaultValue: true
 		},
 		size: {
-			table: { category: 'Control' },
+			description: 'Defines the size of the component',
+			table: {
+				category: 'Control',
+				type: {
+					summary: 'Boolean',
+				},
+			},
 			control: { type: 'select', options: ['default', 'full', 'auto'] },
 			defaultValue: 'auto'
 		},
 		offset: {
+			description: 'Adds a margin on the top, for the content and the close button',
 			table: { category: 'Control', },
 			name: (
 				<>
 					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
 				</>
 			),
+			control: { type: 'text' },
+			defaultValue: '50px'
 		},
 		showBackdrop: {
-			table: { category: 'Control' },
+			description: 'Whether the backdrop should be shown or not',
+			table: {
+				table: { category: 'Control' },
+				type: {
+					summary: 'Boolean',
+				},
+			},
 			control: { type: 'boolean' },
 			defaultValue: true
 		},
-		//removeBackdrop: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
-		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
-		subtitle: { table: { category: 'Content' }, defaultValue: 'Subtitle' },
+		maintitle: {
+			description: 'Title on top of the drawer',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			control: { type: 'object' },
+		},
+		subtitle: {
+			description: 'Subtitle on top of the drawer',
+			table: {
+				category: 'Content',
+				type: {
+					summary: 'ReactNode',
+				},
+			},
+			control: { type: 'object' },
+		},
 		onBackdropClick: { table: { disable: true } },
 		onClose: { table: { disable: true } },
 		onEscapeKeyDown: { table: { disable: true } },
@@ -85,6 +124,112 @@ export default {
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: `<div className="p-m" style={{ height: '400px', zIndex: 2 }}>
+				<Button
+					aria-label="anchor top"
+					className="m-s"
+					onClick={() => {
+						setOpenDrawer1(true);
+					}}
+					startEnhancer={<ArrowUpward size="small" />}
+				>From top</Button>
+				<Button
+					aria-label="anchor left"
+					className="m-s"
+					onClick={() => {
+						setOpenDrawer2(true);
+					}}
+					startEnhancer={<ArrowBack size="small" />}
+				>From left</Button>
+				<Button
+					aria-label="anchor right"
+					className="m-s"
+					onClick={() => {
+						setOpenDrawer3(true);
+					}}
+					startEnhancer={<ArrowForward size="small" />}
+				>From right</Button>
+				<Button
+					aria-label="anchor bottom"
+					className="m-s"
+					onClick={() => {
+						setOpenDrawer4(true);
+					}}
+					startEnhancer={<ArrowDownward size="small" />}
+				>From bottom</Button>
+				<Drawer
+					{...args}
+					mountNode={spanRef.current}
+					maintitle={maintitle}
+					subtitle={subtitle}
+					showBackdrop={showBackdrop}
+					anchor="top"
+					isOpen={openDrawer1}
+					onClose={() => {
+						setOpenDrawer1(false);
+					}}
+				>
+					<PlaceholderComponent />
+					<Button className="m-m" onClick={() => {
+						setOpenDrawer1(false);
+					}}>Got it</Button>
+				</Drawer>
+				<Drawer
+					{...args}
+					mountNode={spanRef.current}
+					maintitle={maintitle}
+					subtitle={subtitle}
+					showBackdrop={showBackdrop}
+					anchor="left"
+					isOpen={openDrawer2}
+					onClose={() => {
+						setOpenDrawer2(false);
+					}}
+				>
+					<PlaceholderComponent />
+					<Button className="m-m" onClick={() => {
+						setOpenDrawer2(false);
+					}}>Got it</Button>
+				</Drawer>
+				<Drawer
+					{...args}
+					mountNode={spanRef.current}
+					maintitle={maintitle}
+					subtitle={subtitle}
+					showBackdrop={showBackdrop}
+					anchor="right"
+					isOpen={openDrawer3}
+					onClose={() => {
+						setOpenDrawer3(false);
+					}}
+				>
+					<PlaceholderComponent />
+					<Button className="m-m" onClick={() => {
+						setOpenDrawer3(false);
+					}}>Got it</Button>
+				</Drawer>
+				<Drawer
+					{...args}
+					mountNode={spanRef.current}
+					maintitle={maintitle}
+					subtitle={subtitle}
+					showBackdrop={showBackdrop}
+					anchor="bottom"
+					isOpen={openDrawer4}
+					onClose={() => {
+						setOpenDrawer4(false);
+					}}
+				>
+					<PlaceholderComponent />
+					<Button className="m-m" onClick={() => {
+						setOpenDrawer4(false);
+					}}>Got it</Button>
+				</Drawer>
+				<div ref={spanRef}></div>
+			</div>`,
+			},
 		},
 	},
 };
@@ -99,7 +244,6 @@ export const PlaygroundLite = ({
 	const [openDrawer2, setOpenDrawer2] = useState(true);
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
-	const [detail, showDetail] = useState(false);
 	const spanRef = React.useRef(null);
 	return (
 		<div className="p-m" style={{ height: '400px', zIndex: 2 }}>

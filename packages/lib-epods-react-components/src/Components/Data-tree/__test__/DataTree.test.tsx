@@ -148,6 +148,10 @@ const DataTreeComponent = (props: any) => {
 };
 
 describe('DataTree component', () => {
+	// https://github.com/jsdom/jsdom/issues/2177
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	const testId = 'epo-data-tree';
 	const DataTreeWithThemeDefault = wrappedWithTheme(<DataTreeComponent testId={testId} />);
 

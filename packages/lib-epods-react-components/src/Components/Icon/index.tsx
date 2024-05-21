@@ -36,6 +36,7 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
 	);
 });
 
+// Review if forwardRef is working properly
 export const MIcon = React.memo(_MIcon);
 
 export const NoIcon = React.forwardRef((props: any, ref: any) => {
@@ -58,7 +59,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 					MaxWidth: sizeDefinition,
 					MaxHeight: sizeDefinition,
 					boxSizing: 'content-box',
-					display: 'block'
+					display: 'block',
 				},
 				...style,
 			})}`}
