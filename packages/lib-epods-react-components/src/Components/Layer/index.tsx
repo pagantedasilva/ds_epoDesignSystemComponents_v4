@@ -3,31 +3,9 @@ import { Layer, NormalizedOffsets, PopperDataObject, TetherBehavior } from 'base
 import * as React from 'react';
 import { TooltipProps } from '../Tooltip';
 import { tooltipBaseStyle } from '../Tooltip/styles';
+import { LayerTooltipProps, WrapperProps } from './types';
 
-function Wrapper(props: {
-	forwardedRef: React.RefObject<any>;
-	offset: {
-		top: number;
-		left: number;
-	};
-	color: string;
-	placement:
-	| 'bottom'
-	| 'left'
-	| 'right'
-	| 'top'
-	| 'auto'
-	| 'bottomRight'
-	| 'rightBottom'
-	| 'topLeft'
-	| 'topRight'
-	| 'rightTop'
-	| 'bottomLeft'
-	| 'leftBottom'
-	| 'leftTop';
-	triggerType: 'click' | 'hover';
-	children: React.ReactNode;
-}) {
+function Wrapper(props: WrapperProps) {
 	const [css] = useStyletron();
 	const { offset, children, forwardedRef } = props;
 	return (
@@ -77,29 +55,6 @@ const initialState = {
 	arrow: { top: 0, left: 0 },
 };
 
-export interface LayerTooltipProps {
-	content?: React.ReactNode;
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	placement?:
-	| 'bottom'
-	| 'left'
-	| 'right'
-	| 'top'
-	| 'auto'
-	| 'bottomRight'
-	| 'rightBottom'
-	| 'topLeft'
-	| 'topRight'
-	| 'rightTop'
-	| 'bottomLeft'
-	| 'leftBottom'
-	| 'leftTop';
-	mouseTooltipDelay?: number;
-	mouseTooltipLifetime?: number;
-	triggerType?: 'click' | 'hover';
-	children?: React.ReactNode;
-}
-
 export class LayerTooltip extends React.Component<
 	LayerTooltipProps,
 	typeof initialState
@@ -126,62 +81,46 @@ export class LayerTooltip extends React.Component<
 		let newPos: React.CSSProperties = { ...normalizedOffsets.arrow };
 
 		/** TODO: TOP and RIGHT need mediaQueries */
+		const basePos = {
+			width: '16px',
+			height: '16px',
+			borderWidth: '8px',
+			borderStyle: 'solid',
+			borderColor: 'transparent',
+			transform: 'none',
+			background: 'transparent',
+			top: newPos.top,
+			left: newPos.left,
+		};
+
 		if (_placement?.includes('bottom')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderBottomColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
 				top: parseInt(newPos?.top?.valueOf()?.toString() || '0') - 16,
-				left: (newPos?.left || 0),
 			};
 		}
 
 		if (_placement?.includes('top')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderTopColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
 				top: newPos.top + this.innerRef1.current.offsetHeight + 6,
-				left: newPos.left,
 			};
 		}
 
 		if (_placement?.includes('right')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderRightColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
-				top: newPos.top,
 				left: parseInt(newPos?.left?.valueOf()?.toString() || '0') - 16,
 			};
 		}
 
 		if (_placement?.includes('left')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderLeftColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
-				top: newPos.top,
 				left: newPos.left + this.innerRef1.current.offsetWidth + 14,
 			};
 		}
@@ -216,17 +155,6 @@ export class LayerTooltip extends React.Component<
 						},
 						onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === 'hover' }),
 						onBlur: () => this.setState({ isFirstOpen: false }),
-						// TODO: Review the below code
-						// onClick: () => {
-						//     this.setState({ isFirstOpen: this.props.triggerType === "click" })
-
-						//     let subChildren: any = this.props.children;
-						//     if (typeof subChildren === 'object') {
-						//         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-						//         subChildren?.props?.onClick && subChildren?.props?.onClick()
-						//     }
-
-						// },
 						ref: this.anchorRef1,
 					})}
 				{this.state.isFirstOpen ? (
