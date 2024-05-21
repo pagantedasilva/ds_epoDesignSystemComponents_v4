@@ -23,4 +23,26 @@
 	--epods--flippingcard-back-padding-bottom: var(--epods--space-inset-m2);
 	--epods--flippingcard-back-padding-right: var(--epods--space-inset-m2);
 	--epods--flippingcard-back-padding-left: var(--epods--space-inset-m2);
+	--epods--flippingcard-back-background-color: #bfc6cf;
+	--epods--flippingcard-back-border-color: #bfc6cf;
+
+	@media screen and (min-width: $smartphone-plus-xs) {
+		--epods--flippingcard-root-width: 536px;
+		--epods--flippingcard-root-height: 715px;
+	}
+
+	@media screen and (min-width: $tablet-portrait-md) {
+		--epods--flippingcard-root-width: 344px;
+		--epods--flippingcard-root-height: 459px;
+	}
+
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--flippingcard-root-width: 292px;
+		--epods--flippingcard-root-height: 389px;
+	}
+
+	@media screen and (min-width: $epo-laptop-small-xl) {
+		--epods--flippingcard-root-width: 384px;
+		--epods--flippingcard-root-height: 512px;
+	}
 }

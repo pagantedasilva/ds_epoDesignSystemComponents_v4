@@ -1,6 +1,5 @@
 [epo-theme='corporate'],
 .corporate {
-	
 	/***/
 	/* Font size Typography */
 	/* ------------------------- */
@@ -31,7 +30,7 @@
 	--epods--line-height-c5s: 20px;
 	--epods--line-height-c6: 18px;
 
-	@media screen and (min-width: $tablet-landscape-lg) {	
+	@media screen and (min-width: $tablet-landscape-lg) {
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
@@ -39,7 +38,7 @@
 		--epods--font-size-h2: 31px;
 		--epods--font-size-h3: 25px;
 		--epods--font-size-h4: 20px;
-		
+
 		/***/
 		/* Line height Typography */
 		/* ------------------------- */

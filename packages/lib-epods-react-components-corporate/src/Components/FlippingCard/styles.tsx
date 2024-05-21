@@ -2,20 +2,8 @@ import { StyleObject } from 'src/Themes';
 import { paddingSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
 
 export const rootStyles: StyleObject = {
-	// width: 'var(--epods--flippingcard-root-width)',
-	// boxShadow: 'var(--epods--flippingcard-root-shadow)',
-	// borderRadius: 'var(--epods--flippingcard-root-border-radius)',
-	// ...paddingSize(
-	// 	'var(--epods--flippingcard-root-padding-top)',
-	// 	'var(--epods--flippingcard-root-padding-right)',
-	// 	'var(--epods--flippingcard-root-padding-bottom)',
-	// 	'var(--epods--flippingcard-root-padding-left)',
-	// ),
-	// backgroundColor: 'var(--epods--flippingcard-root-background-color)',
-	backgroundColor: 'transparent',
-	width: 'var(--epods--flippingcard-root-width)',
+	maxWidth: 'var(--epods--flippingcard-root-width)',
 	height: 'var(--epods--flippingcard-root-height)',
-	border: '1px solid #f1f1f1',
 	perspective: '1000px',
 	zIndex: '0',
 };
@@ -24,11 +12,17 @@ export const rootInnerStyles: StyleObject = {
 	position: 'relative',
 	width: '100%',
 	height: '100%',
+	borderRadius: 'var(--epods--border-radius)',
 	transition: 'transform 0.8s',
 	transformStyle: 'preserve-3d',
-	':hover': {
-		transform: 'rotateY(180deg)',
-	},
+	// ':hover': {
+	// 	transform: 'rotateY(180deg)',
+	// },
+};
+
+export const rootFlip: StyleObject = {
+	transform: 'rotateY(180deg)',
+	// transform: rotateY(180deg)
 };
 
 export const cardPositioningStyles: StyleObject = {
@@ -55,6 +49,7 @@ export const overlayRootStyles: StyleObject = {
 	backgroundColor: '#00000066',
 	color: 'var(--epods--flippingcard-overlay-color)',
 	textAlign: 'center',
+	borderRadius: 'var(--epods--border-radius)',
 };
 
 export const overlayTitleStyles: StyleObject = {
@@ -77,6 +72,8 @@ export const closeButtonStyle: StyleObject = {
 };
 
 export const cardBackStyles: StyleObject = {
+	border: '1px solid var(--epods--flippingcard-back-border-color)',
+	borderRadius: 'var(--epods--border-radius)',
 	position: 'absolute',
 	width: '100%',
 	height: '100%',
