@@ -94,6 +94,18 @@ const DialogHeader = styled('div', ({ $theme }: any) => {
 	};
 });
 
+export const DialogBody = styled('div', () => {
+    return {
+        borderTopWidth: 'var(--epods--dialog-header-separator-width)',
+        borderTopStyle: 'solid',
+        borderTopColor: 'var(--epods--color-bluegrey-500)',
+        paddingTop: 'var(--epods--dialog-top-body-padding)',
+        paddingRight: 'var(--epods--dialog-right-body-padding)',
+        paddingBottom: 'var(--epods--dialog-bottom-body-padding)',
+        paddingLeft: 'var(--epods--dialog-left-body-padding)',
+    }
+})
+
 export const DialogFooter = styled('div', () => {
 	return {
 		borderTopWidth: '1px',

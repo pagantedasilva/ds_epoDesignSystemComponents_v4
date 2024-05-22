@@ -12,3 +12,4 @@ export const Dialog = React.forwardRef((props: DialogProps, ref: any) => {
 });
 
 export { DialogFooter } from './view';
+export { DialogBody } from './view';

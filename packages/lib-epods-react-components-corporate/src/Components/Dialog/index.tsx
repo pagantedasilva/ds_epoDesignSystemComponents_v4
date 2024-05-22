@@ -1,7 +1,7 @@
 import React from "react"
 import { styled, useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 
-import { Dialog as BaseDialog, DialogProps as BaseDialogProps, DialogFooter as BaseDialogFooter } from '@epo/epods-react-components-neutral/src/Components/Dialog';
+import { Dialog as BaseDialog, DialogProps as BaseDialogProps, DialogBody as BaseDialogBody, DialogFooter as BaseDialogFooter } from '@epo/epods-react-components-neutral/src/Components/Dialog';
 import { css } from "@storybook/theming";
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from "@epo/epods-react-components-neutral/src/Components/Dialog/styles";
 import { MIcon } from "@epo/epods-react-components-neutral/src/Components/Icon";
@@ -19,6 +19,7 @@ export const Dialog = React.forwardRef((props: DialogProps, ref) => {
 })
 
 export const DialogFooter = BaseDialogFooter
+export const DialogBody = BaseDialogBody
 
 
 /* export const DialogFooter = styled('div', () => {
@@ -37,18 +38,6 @@ export const DialogFooter = BaseDialogFooter
         gap: 'var(--epods--space-inset-s)'
     };
 }); */
-
-export const DialogBody = styled('div', () => {
-    return {
-        borderTopWidth: 'var(--epods--dialog-header-separator-width)',
-        borderTopStyle: 'solid',
-        borderTopColor: 'var(--epods--color-bluegrey-500)',
-        paddingTop: 'var(--epods--dialog-top-body-padding)',
-        paddingRight: 'var(--epods--dialog-right-body-padding)',
-        paddingBottom: 'var(--epods--dialog-bottom-body-padding)',
-        paddingLeft: 'var(--epods--dialog-left-body-padding)',
-    }
-})
 
 
 /* export const DialogHeader = styled('div', ({ $theme }: any) => {
