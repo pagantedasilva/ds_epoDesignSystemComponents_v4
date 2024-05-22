@@ -4,6 +4,7 @@ import React from 'react';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
 import { Badge } from '../../../../Components/Badge';
 import { ArrowForward } from '../../../../Icons/ArrowForward';
+import { getUserRole } from '../../utils';
 
 export interface TransferProps {
 	proposer?: Person;
@@ -19,6 +20,7 @@ interface Person {
 	id: string;
 	firstName: string;
 	lastName: string;
+	role?: string;
 }
 
 const Transfer = ({ proposer, newProposer, teamManager, newTeamManager, leadClass, newLeadClass, currentUserId }: TransferProps) => {
@@ -32,7 +34,7 @@ const Transfer = ({ proposer, newProposer, teamManager, newTeamManager, leadClas
 			letterBreak
 			size="mini"
 			name={`${person?.firstName} ${person?.lastName}`}
-			code="LM"
+			code={getUserRole(person?.role || 'MANAGER')}
 			nameTooltipPlacement="right"
 			tooltipPlacement="right"
 		/>
