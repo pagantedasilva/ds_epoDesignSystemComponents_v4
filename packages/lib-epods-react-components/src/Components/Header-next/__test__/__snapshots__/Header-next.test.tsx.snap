@@ -373,7 +373,7 @@ exports[`Header-next component is rendered 1`] = `
     >
       <div
         aria-label="John Doe"
-        class="epo_ew epo_ex epo_ey epo_ez epo_f0 epo_b0 epo_ce epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6"
+        class="epo_ew epo_ex epo_ey epo_ez epo_f0 epo_b0 epo_ce epo_f1 epo_f2 epo_ds epo_f3 epo_f4 epo_f5 epo_f6"
         data-baseweb="avatar"
         data-epo="epo-avatar-30x"
         name="John Doe"
@@ -386,7 +386,7 @@ exports[`Header-next component is rendered 1`] = `
         />
         <div
           aria-hidden="true"
-          class="epo_bh epo_c0 epo_bj epo_c1 epo_f9 epo_an epo_ah epo_by epo_ar"
+          class="epo_ds epo_f9 epo_bj epo_c1 epo_fa epo_an epo_ah epo_by epo_ar"
         >
           JD
         </div>
