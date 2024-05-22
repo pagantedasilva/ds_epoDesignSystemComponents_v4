@@ -1,6 +1,6 @@
 import { SideNavItem } from '../types';
 import { useStyletron } from '../../../Themes';
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { SIDEBAR_BASE_STYLES, NO_BORDER, ACTIVE_LINK } from '../const';
 import { Button } from '../../Button';
 import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
