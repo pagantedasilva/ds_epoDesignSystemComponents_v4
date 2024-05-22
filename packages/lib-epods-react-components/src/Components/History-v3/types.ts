@@ -155,6 +155,7 @@ export interface HistoryHeaderActions extends HistorySort, HistoryExpand {
 	onExpandCollapseAll?: (expand: boolean) => void;
 	resetExpandCollapse: boolean;
 	isLoading: boolean;
+	onSelectPanel: boolean;
 }
 
 export type SortOrder = 'asc' | 'desc';
