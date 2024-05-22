@@ -1,40 +1,58 @@
-import React, { useState } from 'react';
-import { StatefulTooltip } from './TooltipDoc';
-import { Link } from '../../Link';
-import { TooltipProps } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Tooltip, StatelessTooltip } from '..';
+import React from 'react';
+import { StatelessTooltip } from '..';
+import { argTypes } from './config/argTypes';
 
-import { Textarea } from '../../Textarea';
+import { Meta, StoryObj } from '@storybook/react';
+import { TooltipProps } from 'baseui/tooltip';
 import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { StatefulTooltip as BaseTooltip } from '../base';
 
-export default {
+const meta: Meta<TooltipProps> = {
 	title: 'Overlays/Tooltip/Behaviours/Tooltip On Disabled Items',
-	component: StatefulTooltip,
-	argsType: {},
+	component: StatelessTooltip,
 	parameters: {
 		docs: {
-			description: {
-				component: '',
-			},
-		},
+			source: {
+				type: 'code',
+				code: `
+				// When the children item is disabled, we use an StatelessTooltip with an isOpen prop.
+
+			   <span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
+				   <StatelessTooltip
+					   {...args} content="Tooltips display short messages" isOpen={isOpen}>
+					   <Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
+						   Hover here
+					   </Button>
+				   </StatelessTooltip>
+			   </span>`
+			}
+		}
 	},
+	argTypes: argTypes,
+	render: ({ ...args }: TooltipProps) => {
+		StatelessTooltip.displayName = "StatelessTooltip";
+		Button.displayName = "Button";
+		const [isOpen, setOpen] = React.useState(false);
+
+		return (
+			/**
+			 * When the children item is disabled, we use an StatelessTooltip with an isOpen prop. 
+			 * */
+			<span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
+				<StatelessTooltip
+					{...args} content="Tooltips display short messages" isOpen={isOpen}>
+					<Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
+						Hover here
+					</Button>
+				</StatelessTooltip>
+			</span>
+		);
+	}
 };
+export default meta;
 
-
-export const TooltipOnDisabledItems = () => {
-	const [isOpen, setOpen] = React.useState(false);
-
-	return (
-		<span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
-			<StatelessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right">
-				<Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
-					Hover here
-				</Button>
-			</StatelessTooltip>
-		</span>
-	);
+type Story = StoryObj<TooltipProps>;
+export const TooltipOnDisabledItems: Story = {
+	args: {
+		placement: 'right'
+	},
 };
