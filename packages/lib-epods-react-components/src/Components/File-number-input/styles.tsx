@@ -17,7 +17,10 @@ export const containerStyleBySize = (size) => {
 		borderColor: 'var(--epods--color-border)',
 		borderWidth: '1px',
 		borderStyle: 'solid',
-		borderRadius: '4px',
+		borderTopLeftRadius: '4px',
+		borderTopRightRadius: '4px',
+		borderBottomRightRadius: '4px',
+		borderBottomLeftRadius: '4px',
 		':hover': {
 			borderColor: 'var(--epods--color-border-active)',
 		},

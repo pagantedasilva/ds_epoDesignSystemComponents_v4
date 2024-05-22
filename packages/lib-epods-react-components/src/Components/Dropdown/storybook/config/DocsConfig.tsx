@@ -76,6 +76,16 @@ export const examplesJson = [
                     { label: "v3.0", theme: "positive" }
                 ]
             },
+            {
+                title: "Popover enhancers",
+                storyId: "forms-dropdown-patterns-popover-enhancer--popover-enhancer",
+                cols: "col-md-12 col-lg-6",
+                tags: [
+                    { label: "Pattern", theme: "info" },
+                    { label: "v2.0", theme: "danger" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
         ]
     },
     {

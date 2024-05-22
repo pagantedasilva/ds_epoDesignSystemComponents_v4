@@ -1,9 +1,10 @@
-import React from 'react';
-
 import { Primary } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-
+import React from 'react';
 import { DrupalWrapper } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { IItems } from '../../Breadcrumbs/types';
+import { Breadcrumbs } from '../../Breadcrumbs';
+import { SideNavItem } from '../types';
 
 export default {
 	title: 'Seed/DrupalWrapper',
@@ -23,17 +24,70 @@ export default {
 	},
 };
 
-
-
 export const Example = () => {
+	const ANALYTICS_SIDE_NAV: SideNavItem[] = [
+		{
+			id: '1_ADOPTION_LEVEL',
+			children: 'Adoption level',
+			onClick: () => (location.href = 'https://google.com'),
+			items: [
+				{
+					id: '1.1_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
+			],
+			isActive: false,
+		},
+		{
+			id: '2_LIBRARY_IN_APPS',
+			children: 'Library in Apps',
+			onClick: () => (location.href = 'https://google.com'),
+			isActive: true,
+		},
+		{
+			id: '3_UI_KIT',
+			children: 'UI kit',
+			onClick: () => (location.href = 'https://google.com'),
+			items: [
+				{
+					id: '2.1_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
+				{
+					id: '2.2_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
+			],
+			isActive: false,
+		},
+		{
+			id: '4_WEBSITE',
+			children: 'Webiste',
+			onClick: () => (location.href = 'https://google.com'),
+			isActive: false,
+		},
+	];
+	const values: IItems[] = [
+		{ home: true, href: 'javascript:void(0)' },
+		{ label: 'Services', href: 'javascript:void(0)' },
+		{ label: 'Platforms', href: 'javascript:void(0)' },
+		{ label: 'Technologies', href: 'javascript:void(0)' },
+	];
 
 	return (
-		<DrupalWrapper active="about" >
+		<DrupalWrapper active="analytics" sideNavigation={ANALYTICS_SIDE_NAV}>
 			<style>
 				{`body {
 					padding: 0 !important
 				}`}
 			</style>
+			<Breadcrumbs className="pt-m p-bm" items={values} />
 			<p>Children</p>
 		</DrupalWrapper>
 	);
