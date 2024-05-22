@@ -160,10 +160,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 		<HeaderNeutral
 			{...args}
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-medium)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
 			appSwitcherTitle='Apps and services'
 			settingsTitle='Settings'
