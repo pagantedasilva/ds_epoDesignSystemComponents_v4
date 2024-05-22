@@ -6,7 +6,7 @@ import { Badge, Button, Column, DataTree } from '../..';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
-import { data } from '../exampleData';
+import { data } from '../storybook/exampleData';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
