@@ -42,7 +42,7 @@ export const Icons = () => {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" iconAfter="send" aria-label="action_name" />
+			}} className="mr-s" endEnhancer={<Send size="medium" />} aria-label="action_name" />
 		</div>
 	);
 };
