@@ -33,7 +33,6 @@ export const cardPositioningStyles: StyleObject = {
 };
 
 export const overlayRootStyles: StyleObject = {
-	zIndex: 1,
 	position: 'absolute',
 	top: 0,
 	height: '100%',
@@ -73,6 +72,7 @@ export const closeButtonStyle: StyleObject = {
 
 export const cardBackStyles: StyleObject = {
 	border: '1px solid var(--epods--flippingcard-back-border-color)',
+	backgroundColor: 'var(--epods--flippingcard-back-background-color)',
 	borderRadius: 'var(--epods--border-radius)',
 	position: 'absolute',
 	width: '100%',
