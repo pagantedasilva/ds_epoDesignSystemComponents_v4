@@ -149,11 +149,11 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 	return <>
 		<HeaderNeutral
 			{...args}
+			toggleSidebar
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-medium)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
 			productName='Digital file repository'
 			enableAppSwitcher={isAppSwitcherEnabled}

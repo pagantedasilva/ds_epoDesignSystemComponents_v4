@@ -57,17 +57,17 @@ export interface IProductLogo {
 	 */
 	productLogo?: boolean;
 	/**
+	 * Enable product logo section
+	 */
+	tooltipProductLogo?: string;
+	/**
 	 * Product logo classname
 	 */
 	productLogoClassname?: string;
 	/**
-	 * Product logo source
+	 * Render logo as ReactNode
 	 */
-	productLogoSource?: string;
-	/**
-	 * Render logo as svg 
-	 */
-	productLogoAsSVG?: React.ReactNode;
+	productLogoContainer?: React.ReactNode;
 }
 
 export interface IUtilityButtonType {
@@ -158,13 +158,21 @@ interface IHeaderNeutralProps {
 	 */
 	productName?: string;
 	/**
-	 * Defines left available layout. Left side of Utilities button;
+	 * Defines left available layout
 	 */
 	leftLayout?: ReactNode;
 	/**
 	 * Defines right available layout. Left side of Utilities button;
 	 */
 	rightLayout?: ReactNode;
+	/**
+	 * Defines classname of left available layout
+	 */
+	leftLayoutClassname?: ReactNode;
+	/**
+	 * Defines classname of right available layout. Left side of Utilities button;
+	 */
+	rightLayoutClassname?: ReactNode;
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
