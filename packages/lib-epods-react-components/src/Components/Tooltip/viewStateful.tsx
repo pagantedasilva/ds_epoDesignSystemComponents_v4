@@ -1,5 +1,5 @@
-import React from 'react';
 import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
+import React from 'react';
 import { MIcon } from '../Icon';
 import { overrides } from './overrides';
 import { IDummyProps } from './types';

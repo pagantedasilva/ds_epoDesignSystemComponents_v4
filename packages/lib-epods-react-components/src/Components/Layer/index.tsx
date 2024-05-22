@@ -19,7 +19,7 @@ function Wrapper(props: WrapperProps) {
 					visibility: 'hidden',
 				},
 				minWidth: '42px',
-				...tooltipBaseStyle({}, props),
+				...tooltipBaseStyle(props),
 				marginLeft: ['left', 'right', 'auto', 'rightBottom', 'rightTop', 'leftBottom', 'leftTop'].includes(
 					props.placement,
 				)
