@@ -37,8 +37,8 @@ describe('Tooltip component', () => {
 
 	test('is rendered when the user hovers the link', () => {
 		render(<TooltipWithThemeDefault />);
-
-		screen.getByText('Tooltip stateful example in links').focus();
+		
+		fireEvent.focusIn(screen.getByText('Tooltip stateful example in links'));
 		expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
 	});
 

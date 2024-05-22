@@ -2,6 +2,7 @@ import React from 'react';
 import { Popover, PopoverProps, StatefulPopover, StatefulPopoverProps } from '../Popover';
 import { ISmartProps } from './types';
 import { StatefulTooltip as StatefulView } from './viewStateful';
+import { ACCESSIBILITY_TYPE, TRIGGER_TYPE } from 'baseui/popover';
 
 export type TooltipProps = Omit<ISmartProps, 'css'>;
 
@@ -10,9 +11,9 @@ export const StatefulTooltip = StatefulView;
 export const Tooltip = React.forwardRef(
 	(
 		{
-			triggerType = 'hover',
+			triggerType = TRIGGER_TYPE.hover,
 			ignoreBoundary = true,
-			accessibilityType = 'tooltip',
+			accessibilityType = ACCESSIBILITY_TYPE.menu,
 			onMouseEnterDelay = 500,
 			...props
 		}: StatefulPopoverProps,
