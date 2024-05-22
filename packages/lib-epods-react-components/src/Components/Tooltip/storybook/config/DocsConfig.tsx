@@ -1,10 +1,7 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
-import { ButtonGroupOverrides } from './DocsOverrides'
 import React from 'react';
+import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ButtonGroupOverrides } from './DocsOverrides';
 
 export const infoDescription = {
     name: "Toggle",
@@ -32,7 +29,7 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Tooltip on disabled items",
+                title: "Tooltip On Disabled Items",
                 storyId: "overlays-tooltip-behaviours-tooltip-on-disabled-items--tooltip-on-disabled-items",
                 cols: "col-12 col-md-6",
                 tags: [
@@ -44,25 +41,19 @@ export const examplesJson = [
         ]
     },
     {
-        group: "Patterns",
+        group: "Variants",
         icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
         examples: [
             {
-                title: "Anchors",
-                storyId: "overlays-tooltip-patterns-define-anchor--define-anchor",
+                title: "Stateful",
+                storyId: "overlays-tooltip-variants-stateful--stateful",
                 cols: "col-12 col-md-6",
                 tags: [
                     { label: "Basic", theme: "info" },
                     { label: "v2.0", theme: "warning" },
                     { label: "v3.0", theme: "positive" }
                 ]
-            }
-        ]
-    },
-    {
-        group: "Variants",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-        examples: [
+            },
             {
                 title: "Stateless",
                 storyId: "overlays-tooltip-variants-stateless--stateless",

@@ -9,7 +9,7 @@ import { BaseProvider, Theme, useStyletron } from '../../Themes/';
 import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
 import { FullProps } from './DocsApi';
 import { HeaderElement } from './DocsHeader';
-import { ExampleItem, breakpoint3 } from './_helpers';
+import { ExampleItem } from './_helpers';
 import { DecoratorProvider, useDecorator } from './decoratorContext';
 
 const engine = new Styletron({ prefix: 'epo-docs-' });
@@ -25,6 +25,7 @@ export const Decorator = (
 	return {
 		docs: {
 			container: ({ children, context }: any) => (
+				// @ts-ignore
 				<DocsContainer context={context}>
 					<StyletronProvider value={engine}>
 						<BaseProvider theme={Theme}>{children}</BaseProvider>
@@ -52,23 +53,11 @@ export const Decorator = (
 
 export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes }: any) => {
 	const { state } = useDecorator();
-	const { dispatch } = useDecorator();
 	const [css]: any = useStyletron();
-	//const [isCollapsed, setIsCollapsed] = React.useState(true);
 	const [openStory, setOpenStory] = React.useState<any>(false);
 
 	const [size, setSize] = React.useState(0);
 	const [size2, setSize2] = React.useState(0);
-
-	const infoPanelDisplay = () => {
-		if (size2 < breakpoint3) {
-			return {
-				position: 'aboslute',
-				right: '0',
-				height: '100%',
-			};
-		}
-	};
 
 	return (
 		<div data-themeswitcher="theme-switcher-control" className="vh-100 w-100 overflow-hidden text-primary light">
@@ -82,20 +71,14 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 				{/** HEADER */}
 				<div className="" style={{ zIndex: 2 }}>
 					<HeaderElement
-						componentName={infoDescription && infoDescription.name} /* onGlobalMenu={() => setIsCollapsed(!isCollapsed)} */
+						componentName={infoDescription && infoDescription.name}
 						mode={infoDescription.mode}
-						infoDescription={infoDescription}
 						examplesJson={examplesJson}
 					/>
 				</div>
 
 				{/** MAIN AREA */}
 				<div className={'d-flex h-100 overflow-hidden flex-grow-1 ' + css({ backgroundColor: '#f8f9fa' })}>
-					{/** EXAMPLES SIDEBAR */}
-					{/* <div className={`${state.page !== 'examples' ? 'd-none' : ''} bg-color h-100`} style={{ zIndex: "2" }} >
-                        <SidebarMenu size={size} examplesJson={examplesJson} infoDescription={infoDescription} />
-                    </div> */}
-
 					{/** EXPERIMENTAL MODE PAGE */}
 					{infoDescription.mode == 'page' && (
 						<div className={`bg-color h-100`} style={{ zIndex: '2' }}>
@@ -124,13 +107,9 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 										_size != size2 && setSize2(_size);
 									}}
 								>
-									{/*  <h2 className="mt-m">
-                                        {capitalizeFirstLetter(state.page)}
-                                    </h2> */}
 
 									{/** HOME */}
 									<div className={state.page !== 'playground' ? 'd-none' : 'section-playground'}>
-										{/* <ComponentInfo infoDescription={infoDescription} /> */}
 										<Subtitle />
 										<Description />
 										{infoDescription.mode == 'page' && ArgsTable}
@@ -148,18 +127,9 @@ export const Layout = ({ Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDe
 
 									{/** EXAMPLES */}
 									<div
-										className={`container-fluid ${
-											state.page !== 'examples' ? 'd-none' : 'section-examples'
-										}`}
+										className={`container-fluid ${state.page !== 'examples' ? 'd-none' : 'section-examples'
+											}`}
 									>
-										{/* <ButtonGroup theme="toggle">
-                                                                {examplesJson && examplesJson.map((examplesProps: any, i: number) => (
-                                                                    <Button key={i} startEnhancer={<examplesProps.icon size="small" color="var(--epods--color-text-button-toggle)" />} />
-                                                                ))}
-                                                                <Button >
-                                                                    asdf
-                                                                </Button>
-                                                            </ButtonGroup> */}
 										<Label>Legend:</Label>
 										<p>
 											<span className={`info table-tag mb-0`}>Basic</span>: Basic examples
