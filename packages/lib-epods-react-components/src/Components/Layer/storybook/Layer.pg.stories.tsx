@@ -1,11 +1,12 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
-import { LayerTooltip, LayerTooltipProps } from '..';
+import { LayerTooltip } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 import { argTypes } from './argTypes';
+import { LayerTooltipProps } from '../types';
 
 const meta: Meta<LayerTooltipProps> = {
 	title: 'Drupal/Overlays/LayerTooltip',

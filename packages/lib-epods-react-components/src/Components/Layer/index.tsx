@@ -211,8 +211,11 @@ export class LayerTooltip extends React.Component<
 	}
 }
 
+interface OptionalChildrenTooltipProps extends Omit<TooltipProps, 'children'> {
+	children?: React.ReactNode,
+}
 export interface withTooltipProps {
-	tooltip?: TooltipProps;
+	tooltip?: OptionalChildrenTooltipProps;
 }
 
 export const withLayerTooltip = (WrapperComponent: (props: any) => React.JSX.Element) => {

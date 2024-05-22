@@ -1,4 +1,6 @@
-export interface WrapperProps {
+import { TooltipProps } from "../Tooltip";
+
+export interface WrapperProps extends TooltipProps {
 	forwardedRef: React.RefObject<any>;
 	offset: {
 		top: number;
