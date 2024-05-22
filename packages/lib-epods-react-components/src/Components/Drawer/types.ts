@@ -61,6 +61,7 @@ export interface ISharedOwnProps {
 	showBackdrop?: boolean;
 }
 
+// Omitted some obligatory props on migration for compability reasons with the previous version.
 type ISharedExternalProps = Omit<DrawerProps, 'animate' | 'isOpen' | 'autoFocus' | 'closeable' | 'overrides' | 'size' | 'anchor' | 'showBackdrop'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
