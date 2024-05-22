@@ -13,7 +13,7 @@ export const Tooltip = React.forwardRef(
 		{
 			triggerType = TRIGGER_TYPE.hover,
 			ignoreBoundary = true,
-			accessibilityType = ACCESSIBILITY_TYPE.menu,
+			accessibilityType = ACCESSIBILITY_TYPE.tooltip,
 			onMouseEnterDelay = 500,
 			...props
 		}: StatefulPopoverProps,
