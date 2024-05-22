@@ -3,7 +3,8 @@ import { ReactNode } from 'react';
 export interface SideNavItem {
 	id: string | number;
 	children: ReactNode;
-	onClick: () => any;
+	onClick: () => void;
+	isActive: boolean;
 	items?: SideNavItem[];
 }
 

@@ -28,30 +28,49 @@ export const Example = () => {
 	const ANALYTICS_SIDE_NAV: SideNavItem[] = [
 		{
 			id: '1_ADOPTION_LEVEL',
-			children: <a>Adoption level</a>,
+			children: 'Adoption level',
 			onClick: () => (location.href = 'https://google.com'),
 			items: [
-				{ id: '1.1_TEST', children: 'This is a test', onClick: () => (location.href = 'https://google.com') },
+				{
+					id: '1.1_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
 			],
+			isActive: false,
 		},
 		{
 			id: '2_LIBRARY_IN_APPS',
 			children: 'Library in Apps',
 			onClick: () => (location.href = 'https://google.com'),
+			isActive: true,
 		},
 		{
 			id: '3_UI_KIT',
 			children: 'UI kit',
 			onClick: () => (location.href = 'https://google.com'),
 			items: [
-				{ id: '2.1_TEST', children: 'This is a test', onClick: () => (location.href = 'https://google.com') },
-				{ id: '2.2_TEST', children: 'This is a test', onClick: () => (location.href = 'https://google.com') },
+				{
+					id: '2.1_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
+				{
+					id: '2.2_TEST',
+					children: 'This is a test',
+					onClick: () => (location.href = 'https://google.com'),
+					isActive: false,
+				},
 			],
+			isActive: false,
 		},
 		{
 			id: '4_WEBSITE',
 			children: 'Webiste',
 			onClick: () => (location.href = 'https://google.com'),
+			isActive: false,
 		},
 	];
 	const values: IItems[] = [
