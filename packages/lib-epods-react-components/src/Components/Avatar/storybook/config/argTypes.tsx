@@ -5,9 +5,6 @@ export const argTypes = {
         description: 'Name of the component',
         name: <>
             <h5 className="m-0 mb-xs">name</h5>
-            <div>
-                <span className="table-tag">v3.0</span>
-            </div>
         </>,
         table: {
             category: 'Content',
@@ -25,14 +22,11 @@ export const argTypes = {
         description: 'Image of the avatar',
         name: <>
             <h5 className="m-0 mb-xs">src<small style={{ color: '#666' }}>{'(image url)'}</small></h5>
-            <div>
-                <span className="table-tag">v3.0</span>
-            </div>
         </>,
         table: {
             category: 'Content',
             type: {
-                summary: "String",
+                summary: "https://picsum.photos/id/433/72",
             },
             defaultValue: {
                 summary: 'undefined',
@@ -41,32 +35,28 @@ export const argTypes = {
         control: { type: 'text' },
     },
 
-    size: {
-        description: 'Defines the size variant of the component',
-        defaultValue: undefined,
-        name: <>
-            <h5 className="m-0 mb-xs">size</h5>
-            <div>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>,
-        table: {
-            category: 'Theme',
-            disable: false,
-            type: {
-                summary: "String",
-            },
-            defaultValue: {
-                summary: 'default',
-            }
-        },
-        type: {
-            required: false,
-        },
-        control: {
-            type: 'text',
-        }
-    },
+	size: {
+		description: 'Defines the size variant of the component',
+		defaultValue: undefined,
+		name: (<h5 className="m-0 mb-xs">size</h5>),
+		table: {
+			category: 'Theme',
+			disable: false,
+			type: {
+				summary: 'String',
+			},
+			defaultValue: {
+				summary: 'default',
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'select',
+			options: ['mini', 'compact', 'default', 'large', 'x-large'],
+		},
+	},
     // -----------------------------------
     id: { table: { disable: true } },
     key: { table: { disable: true } },

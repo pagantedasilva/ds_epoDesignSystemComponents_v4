@@ -2,18 +2,19 @@ import { ISmartProps } from './types';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
-	const { overrides, ...rest } = props;
+	const { overrides, size = 'default', ...rest } = props;
 	return {
 		Root: {
-			style: ({ $theme, $size }: any) => {
+			style: () => {
 				return {
-					backgroundColor: 'var(--epods--color-bg-avatar)',
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
+					backgroundColor: 'var(--epods--avatar-background)',
+					fontFamily: 'var(--epods--font-base)',
+					width: 'var(--epods--avartar-'+size+'-size)',
+					minWidth: 'var(--epods--avartar-'+size+'-size)',
+					maxWidth: 'var(--epods--avartar-'+size+'-size)',
+					height: 'var(--epods--avartar-'+size+'-size)',
+					minHeight: 'var(--epods--avartar-'+size+'-size)',
+					maxHeight: 'var(--epods--avartar-'+size+'-size)',
 				};
 			},
 			props: {
@@ -24,16 +25,16 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Avatar: {
-			style: ({ $theme, $size, $didImageFailToLoad }: any) => {
-				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--color-bg-avatar)' } : {};
+			style: ({ $didImageFailToLoad }: any) => {
+				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--avatar-background)' } : {};
 				return {
 					...bg,
-					width: $size ? $size : $theme.avatar.size,
-					minWidth: $size ? $size : $theme.avatar.size,
-					maxWidth: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
-					minHeight: $size ? $size : $theme.avatar.size,
-					maxHeight: $size ? $size : $theme.avatar.size,
+					width: 'var(--epods--avartar-'+size+'-size)',
+					minWidth: 'var(--epods--avartar-'+size+'-size)',
+					maxWidth: 'var(--epods--avartar-'+size+'-size)',
+					height: 'var(--epods--avartar-'+size+'-size)',
+					minHeight: 'var(--epods--avartar-'+size+'-size)',
+					maxHeight: 'var(--epods--avartar-'+size+'-size)',
 				};
 			},
 		},
@@ -42,9 +43,10 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'aria-hidden': true,
 			},
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					fontFamily: $theme.avatar.fontFamily,
+					fontFamily: 'var(--epods--font-base)',
+					fontSize: 'var(--epods--avartar-'+size+'-font-size)',
 					color: 'var(--epods--color-text-inverted)',
 				};
 			},

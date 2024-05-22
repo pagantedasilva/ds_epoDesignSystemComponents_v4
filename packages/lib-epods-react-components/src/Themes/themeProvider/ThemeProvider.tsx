@@ -402,9 +402,6 @@ const baseTheme = createTheme(primitives, overrides);
 export const Theme: any = {
 	...baseTheme,
 	//Add here custom colors and vars
-	avatar: {
-		...components.CustomAvatar,
-	},
 	textarea: {
 		...components.CustomTextarea,
 		...components.CustomTextareaColors,

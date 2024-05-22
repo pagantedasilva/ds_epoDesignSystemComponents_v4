@@ -7,7 +7,9 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+    size?: 'mini' | 'compact' | 'default' | 'large' | 'x-large'
+}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = AvatarProps & Omit<React.ComponentProps<'div'>, 'ref'>;
