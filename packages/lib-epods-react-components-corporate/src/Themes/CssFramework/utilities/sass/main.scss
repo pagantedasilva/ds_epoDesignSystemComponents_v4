@@ -1,0 +1,14 @@
+[epo-theme='corporate'] {
+    .text-small {
+        font-size: var(--epods--font-size-c5s) !important;
+    }
+    .line-height-small {
+        line-height: var(--epods--line-height-c5s) !important;
+    }
+    .text-extra-small {
+        font-size: var(--epods--font-size-c6) !important;
+    }
+    .line-height-extra-small {
+        line-height: var(--epods--line-height-c6) !important;
+    }
+}
