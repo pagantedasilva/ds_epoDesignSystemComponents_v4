@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { ButtonGroup } from '..';
-import { Button, TButton } from '../../Button';
-import { StatefulPopover } from '../../Popover';
 import { withTooltip } from '../../../Utilities/hoc/withTooltip';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { Button, TButton } from '../../Button';
+import { StatefulPopover } from '../../Popover';
 
 export default {
 	title: 'Basics/ButtonGroup/Patterns/Tooltips',

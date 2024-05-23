@@ -37,7 +37,6 @@ export const Icons = () => {
 				tooltip={{
 					content: 'Close',
 					placement: 'bottomLeft',
-					children: '',
 				}}
 				className="mr-s"
 				iconBefore="close"
@@ -48,7 +47,6 @@ export const Icons = () => {
 				tooltip={{
 					content: 'Send',
 					placement: 'bottomLeft',
-					children: '',
 				}}
 				className="mr-s"
 				endEnhancer={<Send size="small" />}

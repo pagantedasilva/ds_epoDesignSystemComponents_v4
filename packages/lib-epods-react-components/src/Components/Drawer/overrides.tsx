@@ -78,7 +78,7 @@ export const overrides = (props: ISmartProps, onDetach: () => void, detached: bo
 					top: 'var(--epods--box-shadow-forth-bottom)',
 					bottom: 'var(--epods--box-shadow-forth-top)',
 				};
-				const _shadow: string = _shadowMap[props.anchor] || 'var(--epods--box-shadow-forth-left)';
+				const _shadow: string = _shadowMap[props.anchor ?? ''] ?? 'var(--epods--box-shadow-forth-left)';
 
 				let _detached = detached
 					? {
