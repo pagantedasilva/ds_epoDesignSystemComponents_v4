@@ -145,7 +145,6 @@ export const Name = ({
 								truncateOnIntervals || truncateOnSignal,
 								letterBreak,
 								clampLine,
-								size,
 								asBadge,
 							) as StyleObject,
 						)}`}
@@ -163,7 +162,6 @@ export const Name = ({
 							truncateOnIntervals || truncateOnSignal,
 							letterBreak,
 							clampLine,
-							size,
 							asBadge,
 						) as StyleObject,
 					)}`}
