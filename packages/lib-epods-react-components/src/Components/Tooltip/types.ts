@@ -41,8 +41,8 @@ export interface TETHER_PLACEMENT {
 	leftBottom: 'leftBottom';
 	left: 'left';
 	leftTop: 'leftTop';
-  }
-  
+}
+
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 
 /**
@@ -76,10 +76,14 @@ export interface ISharedOwnProps {
 	 */
 	BodyStyle?: object;
 	size?: TSize;
+	/** Content that should trigger the popover to be shown (also acts as the anchor against
+	 * which the popover will be positioned).
+	 */
+	children?: React.ReactNode;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = StatefulTooltipProps;
+type ISharedExternalProps = Omit<StatefulTooltipProps, 'children' | 'content'>;
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
 /**
@@ -91,15 +95,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+export interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -108,7 +112,7 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {}
+export interface IDummyOwnProps { }
 
 /**
  * ---------------------------------

@@ -37,15 +37,15 @@ describe('Priority Container with Horizontal Elements component', () => {
 				<ButtonGroup mode="radio" theme="tertiary" className="mx-s" data-testid="third-group">
 					<TButton
 						iconBefore="hdr_on"
-						tooltip={{ children: '', content: 'HDR on', placement: 'bottom' }}
+						tooltip={{ content: 'HDR on', placement: 'bottom' }}
 					></TButton>
 					<TButton
 						iconBefore="hdr_off"
-						tooltip={{ children: '', content: 'HDR off', placement: 'bottom' }}
+						tooltip={{ content: 'HDR off', placement: 'bottom' }}
 					></TButton>
 					<TButton
 						iconBefore="mode_edit"
-						tooltip={{ children: '', content: 'Edit', placement: 'bottom' }}
+						tooltip={{ content: 'Edit', placement: 'bottom' }}
 					></TButton>
 				</ButtonGroup>
 			</PriorityContainer>
@@ -157,21 +157,21 @@ describe('Priority Container with Custom Items', () => {
 						<ButtonGroup mode="radio" theme="tertiary" hideLabel data-testid="3rd-group">
 							<TButton
 								iconBefore="hdr_on"
-								tooltip={{ children: '', content: 'HDR on', placement: 'bottom' }}
+								tooltip={{ content: 'HDR on', placement: 'bottom' }}
 								className="justify-content-start text-regular"
 							>
 								HDR on
 							</TButton>
 							<TButton
 								iconBefore="hdr_off"
-								tooltip={{ children: '', content: 'HDR off', placement: 'bottom' }}
+								tooltip={{ content: 'HDR off', placement: 'bottom' }}
 								className="justify-content-start text-regular"
 							>
 								HDR off
 							</TButton>
 							<TButton
 								iconBefore="mode_edit"
-								tooltip={{ children: '', content: 'Edit', placement: 'bottom' }}
+								tooltip={{ content: 'Edit', placement: 'bottom' }}
 								className="justify-content-start text-regular"
 							>
 								Edit configuration
