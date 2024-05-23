@@ -1,5 +1,24 @@
 import { TooltipProps } from "../Tooltip";
 
+export type PlacementType =
+	| 'bottom'
+	| 'left'
+	| 'right'
+	| 'top'
+	| 'auto'
+	| 'bottomRight'
+	| 'rightBottom'
+	| 'topLeft'
+	| 'topRight'
+	| 'rightTop'
+	| 'bottomLeft'
+	| 'leftBottom'
+	| 'leftTop';
+
+export type TriggerType = 'click' | 'hover';
+
+export type SizeType = 'default' | 'large' | 'compact' | 'mini';
+
 export interface WrapperProps extends TooltipProps {
 	forwardedRef: React.RefObject<any>;
 	offset: {
@@ -7,43 +26,17 @@ export interface WrapperProps extends TooltipProps {
 		left: number;
 	};
 	color: string;
-	placement:
-	| 'bottom'
-	| 'left'
-	| 'right'
-	| 'top'
-	| 'auto'
-	| 'bottomRight'
-	| 'rightBottom'
-	| 'topLeft'
-	| 'topRight'
-	| 'rightTop'
-	| 'bottomLeft'
-	| 'leftBottom'
-	| 'leftTop';
-	triggerType: 'click' | 'hover';
+	placement: PlacementType;
+	triggerType: TriggerType;
 	children: React.ReactNode;
 }
 
 export interface LayerTooltipProps {
 	content?: React.ReactNode;
-	size?: 'default' | 'large' | 'compact' | 'mini';
-	placement?:
-	| 'bottom'
-	| 'left'
-	| 'right'
-	| 'top'
-	| 'auto'
-	| 'bottomRight'
-	| 'rightBottom'
-	| 'topLeft'
-	| 'topRight'
-	| 'rightTop'
-	| 'bottomLeft'
-	| 'leftBottom'
-	| 'leftTop';
+	size?: SizeType;
+	placement?: PlacementType;
 	mouseTooltipDelay?: number;
 	mouseTooltipLifetime?: number;
-	triggerType?: 'click' | 'hover';
+	triggerType?: TriggerType;
 	children?: React.ReactNode;
 }
