@@ -43,7 +43,7 @@ export const argTypes = {
 			category: 'Theme',
 			disable: false,
 			type: {
-				summary: 'String',
+				summary: 'mini | compact | default | large | x-large',
 			},
 			defaultValue: {
 				summary: 'default',
@@ -52,10 +52,7 @@ export const argTypes = {
 		type: {
 			required: false,
 		},
-		control: {
-			type: 'select',
-			options: ['mini', 'compact', 'default', 'large', 'x-large'],
-		},
+        control: { type: 'text' },
 	},
     // -----------------------------------
     id: { table: { disable: true } },

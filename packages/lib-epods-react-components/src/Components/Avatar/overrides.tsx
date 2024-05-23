@@ -3,20 +3,37 @@ import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const { overrides, size = 'default', ...rest } = props;
+
+	const TSIZE = {
+		mini: 'mini',
+		compact: 'compact',
+		default: 'default',
+		large: 'large',
+		'x-large': 'x-large'
+	}
+
+	let _globalSize = size
+	let _globalFontSize = 'var(--epods--font-size-p)'
+	if (Object.values(TSIZE).includes(size)) {
+		_globalSize = 'var(--epods--avartar-'+size+'-size)'
+		_globalFontSize = 'var(--epods--avartar-'+size+'-font-size)'
+	}
+
 	return {
 		Root: {
 			style: () => {
 				return {
 					backgroundColor: 'var(--epods--avatar-background)',
 					fontFamily: 'var(--epods--font-base)',
-					width: 'var(--epods--avartar-'+size+'-size)',
-					minWidth: 'var(--epods--avartar-'+size+'-size)',
-					maxWidth: 'var(--epods--avartar-'+size+'-size)',
-					height: 'var(--epods--avartar-'+size+'-size)',
-					minHeight: 'var(--epods--avartar-'+size+'-size)',
-					maxHeight: 'var(--epods--avartar-'+size+'-size)',
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
 				};
 			},
+
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
@@ -29,12 +46,12 @@ export const overrides = (props: ISmartProps) => {
 				const bg = $didImageFailToLoad ? { backgroundColor: 'var(--epods--avatar-background)' } : {};
 				return {
 					...bg,
-					width: 'var(--epods--avartar-'+size+'-size)',
-					minWidth: 'var(--epods--avartar-'+size+'-size)',
-					maxWidth: 'var(--epods--avartar-'+size+'-size)',
-					height: 'var(--epods--avartar-'+size+'-size)',
-					minHeight: 'var(--epods--avartar-'+size+'-size)',
-					maxHeight: 'var(--epods--avartar-'+size+'-size)',
+					width: _globalSize,
+					minWidth: _globalSize,
+					maxWidth: _globalSize,
+					height: _globalSize,
+					minHeight: _globalSize,
+					maxHeight: _globalSize,
 				};
 			},
 		},
@@ -46,7 +63,7 @@ export const overrides = (props: ISmartProps) => {
 			style: () => {
 				return {
 					fontFamily: 'var(--epods--font-base)',
-					fontSize: 'var(--epods--avartar-'+size+'-font-size)',
+					fontSize: _globalFontSize,
 					color: 'var(--epods--color-text-inverted)',
 				};
 			},

@@ -148,12 +148,12 @@ describe('Avatar name variations - with empty name ("")', () => {
 describe('Avatar style variations - with name and size', () => {
 	const expectedAttr = {
 		backgroundColor: 'var(--epods--avatar-background)',
-		width: '72px',
-		minWidth: '72px',
-		maxWidth: '72px',
-		height: '72px',
-		minHeight: '72px',
-		maxHeight: '72px',
+		width: 'var(--epods--avartar-x-large-size)',
+		minWidth: 'var(--epods--avartar-x-large-size)',
+		maxWidth: 'var(--epods--avartar-x-large-size)',
+		height: 'var(--epods--avartar-x-large-size)',
+		minHeight: 'var(--epods--avartar-x-large-size)',
+		maxHeight: 'var(--epods--avartar-x-large-size)',
 		borderBottomLeftRadius: '50%',
 		borderBottomRightRadius: '50%',
 		borderTopLeftRadius: '50%',
@@ -204,7 +204,7 @@ describe('Avatar style variations - with name, size and src', () => {
 	const validSrc = 'https://picsum.photos/130';
 
 	const AvatarComponent = wrappedWithTheme(
-		<Avatar name={'Florinel Maierean'} size={'large'} src={validSrc}></Avatar>,
+		<Avatar name={'Florinel Maierean'} size={'200px'} src={validSrc}></Avatar>,
 	);
 
 	afterEach(cleanup);
@@ -469,12 +469,12 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 
 	test('Avatar Style with size and didImageFailToLoad undefined', () => {
 		const avatarExpAns = {
-			width: '200px',
-			minWidth: '200px',
-			maxWidth: '200px',
-			height: '200px',
-			minHeight: '200px',
-			maxHeight: '200px',
+			width: 'var(--epods--avartar-default-size)',
+			minWidth: 'var(--epods--avartar-default-size)',
+			maxWidth: 'var(--epods--avartar-default-size)',
+			height: 'var(--epods--avartar-default-size)',
+			minHeight: 'var(--epods--avartar-default-size)',
+			maxHeight: 'var(--epods--avartar-default-size)',
 		};
 
 		const overridesCust = customOverrides({
@@ -486,7 +486,7 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 			$theme: {
 				avatar: {
 					background: 'var(--epods--avatar-background)',
-					size: '200px',
+					size: 'var(--epods--avartar-default-size)',
 				},
 			},
 			$size: undefined,
@@ -498,14 +498,14 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 		expect(avatarAns).toEqual(avatarExpAns);
 	});
 
-	xtest('Avatar Style with size undefined but didImageFailToLoad defined', () => {
+	test('Avatar Style with size undefined but didImageFailToLoad defined', () => {
 		const avatarExpAns = {
-			width: '200px',
-			minWidth: '200px',
-			maxWidth: '200px',
-			height: '200px',
-			minHeight: '200px',
-			maxHeight: '200px',
+			width: 'var(--epods--avartar-default-size)',
+			minWidth: 'var(--epods--avartar-default-size)',
+			maxWidth: 'var(--epods--avartar-default-size)',
+			height: 'var(--epods--avartar-default-size)',
+			minHeight: 'var(--epods--avartar-default-size)',
+			maxHeight: 'var(--epods--avartar-default-size)',
 			backgroundColor: 'var(--epods--avatar-background)',
 		};
 
@@ -518,7 +518,7 @@ describe('Overrides - Calling Style default functions for Root, Avatar', () => {
 			$theme: {
 				avatar: {
 					background: 'var(--epods--avatar-background)',
-					size: '200px',
+					size: 'var(--epods--avartar-default-size)',
 				},
 			},
 			$size: undefined,
