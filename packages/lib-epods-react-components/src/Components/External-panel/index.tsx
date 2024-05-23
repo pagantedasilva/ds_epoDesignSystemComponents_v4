@@ -1,4 +1,3 @@
-import React from 'react';
 import { ISmartProps } from './types';
 import { ExternalPanelView } from './view';
 
