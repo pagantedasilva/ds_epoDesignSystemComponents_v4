@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { StatefulTooltip } from '../TooltipDoc';
-import { Link } from '../../../Link';
-import { TooltipProps } from '../..';
+import { Tooltip, TooltipProps } from '../..';
 import { getStorybookBaseTableConfig } from '../../../../Utilities/types/SharedProps';
-import { Tooltip, StatelessTooltip } from '../..';
+import { Link } from '../../../Link';
+import { StatefulTooltip } from '../TooltipDoc';
 
-import { Textarea } from '../../../Textarea';
-import { Button } from '../../../Button';
 import { useStyletron } from '../../../../Themes';
+import { Button } from '../../../Button';
 import { FormControl } from '../../../Form-control';
+import { Textarea } from '../../../Textarea';
 import { StatefulTooltip as BaseTooltip } from '../../base';
 
 export default {
@@ -30,10 +29,8 @@ export default {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
-	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;

@@ -41,7 +41,6 @@ function ActionBar({ className, onSortOrder, onToggle, sortOrderDirection, isHis
 						content: 'Oldest first',
 						placement: 'bottom',
 						ignoreBoundary: true,
-						children: '',
 					}}
 				></TButton>
 				<TButton
@@ -52,7 +51,6 @@ function ActionBar({ className, onSortOrder, onToggle, sortOrderDirection, isHis
 						content: 'Most recent first',
 						placement: 'bottom',
 						ignoreBoundary: true,
-						children: '',
 					}}
 				></TButton>
 			</ButtonGroup>
@@ -66,7 +64,6 @@ function ActionBar({ className, onSortOrder, onToggle, sortOrderDirection, isHis
 					content: 'Toggle screen',
 					placement: 'bottom',
 					ignoreBoundary: true,
-					children: '',
 				}}
 				isSelected={isHistoryExpanded}
 				startEnhancer={isHistoryExpanded ? <Collapsed /> : <Expand />}
