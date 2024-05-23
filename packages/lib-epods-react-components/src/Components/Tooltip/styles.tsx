@@ -2,7 +2,6 @@ import { StyleObject } from 'styletron-react';
 import { TooltipProps } from '.';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
-
 const PopoverFontSize: { [key: string]: string } = {
 	large: 'var(--epods--popover-large-font-size)',
 	default: 'var(--epods--popover-default-font-size)',
@@ -21,10 +20,10 @@ export const tooltipBaseStyle = (props: TooltipProps): StyleObject => {
 	const { size = 'default' } = props;
 
 	const isPresetPopoverFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : props.size;
+	const fontSize = isPresetPopoverFontSize ? PopoverFontSize[size] : size;
 
 	const isPresetPopoverLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
-	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : props.size;
+	const lineHeight = isPresetPopoverLineHeight ? PopoverLineHeight[size] : size;
 
 	return {
 		backgroundColor: 'var(--epods--color-bg-overlays)',

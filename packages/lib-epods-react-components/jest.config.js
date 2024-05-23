@@ -26,7 +26,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Implode',
 	'/src/Components/Item',
 	'/src/Components/ItemList',
-	'/src/Components/Layer',
 	'/src/Components/Link',
 	'/src/Components/List',
 	'/src/Components/List-nested',
