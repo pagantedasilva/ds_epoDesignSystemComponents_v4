@@ -6,6 +6,7 @@ import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
+
 export default {
 	title: 'Overlays/Tooltip',
 	component: Tooltip,
