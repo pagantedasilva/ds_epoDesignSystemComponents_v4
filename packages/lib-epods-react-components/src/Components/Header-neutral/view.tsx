@@ -106,12 +106,8 @@ export const View = (props: IDummyProps) => {
 				<HeaderDivider hasLeftSpacing={false} />
 			</div>
 			<div className='d-flex flex-grow-1 justify-content-between'>
-				<div>
-					{leftLayout}
-				</div>
-				<div>
-					{rightLayout}
-				</div>
+				{leftLayout}
+				{rightLayout}
 			</div>
 			<div className='d-flex' data-epo="header-right-container">
 				<Utilities

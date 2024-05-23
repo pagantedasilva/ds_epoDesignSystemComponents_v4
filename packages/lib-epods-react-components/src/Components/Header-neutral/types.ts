@@ -168,11 +168,11 @@ interface IHeaderNeutralProps {
 	/**
 	 * Defines classname of left available layout
 	 */
-	leftLayoutClassname?: ReactNode;
+	leftLayoutClassname?: string;
 	/**
 	 * Defines classname of right available layout. Left side of Utilities button;
 	 */
-	rightLayoutClassname?: ReactNode;
+	rightLayoutClassname?: string;
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
