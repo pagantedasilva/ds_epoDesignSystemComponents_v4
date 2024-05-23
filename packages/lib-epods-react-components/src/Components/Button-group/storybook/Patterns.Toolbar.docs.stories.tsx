@@ -1,15 +1,14 @@
 import React from 'react';
 
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { StyleObject, useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
-import { TButton } from '../../Button';
 import { ButtonGroup } from '..';
-import { Container } from '../../../Lib/Container';
-import { DropdownButton } from '../../Dropdown-button';
 import { MoreHoriz } from '../../../Icons/MoreHoriz';
+import { Container } from '../../../Lib/Container';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
+import { StyleObject, useStyletron } from '../../../Themes';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Button, TButton } from '../../Button';
 import { ContextMenuItem } from '../../Contextmenu-next';
+import { DropdownButton } from '../../Dropdown-button';
 import { BasicItem } from '../../List';
 import { ToolbarMoreButton } from '../../Toolbar/Dropdown-button/view';
 
@@ -43,7 +42,7 @@ const ButtonWrapperStyle = {
 const breakpoint1 = 460;
 const breakpoint2 = 370;
 
-export const ToolbarBasicPattern = (props: {children: React.ReactNode}) => {
+export const ToolbarBasicPattern = (props: { children: React.ReactNode }) => {
     const [css] = useStyletron();
     const [size, setSize] = React.useState(0);
     const [selected, setSelected] = React.useState<any>(null);
@@ -149,8 +148,8 @@ export const Responsive = () => {
                 onChange={(_vars: any, _size: any) => {
                     setSize(_size);
                 }}>
-                 <div className="d-flex">
-                    <ButtonGroup 
+                <div className="d-flex">
+                    <ButtonGroup
                         className="mr-m"
                         mode={'checkbox'}
                         theme="toggle">

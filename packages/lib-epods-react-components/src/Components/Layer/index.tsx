@@ -1,10 +1,11 @@
-import * as React from 'react';
-import { Layer, TetherBehavior, TETHER_PLACEMENT } from 'baseui/layer';
 import { useStyletron } from 'baseui';
-import { tooltipBaseStyle } from '../Tooltip/styles';
+import { Layer, NormalizedOffsets, PopperDataObject, TetherBehavior } from 'baseui/layer';
+import * as React from 'react';
 import { TooltipProps } from '../Tooltip';
+import { tooltipBaseStyle } from '../Tooltip/styles';
+import { LayerTooltipProps, WrapperProps } from './types';
 
-function Wrapper(props: any) {
+function Wrapper(props: WrapperProps) {
 	const [css] = useStyletron();
 	const { offset, children, forwardedRef } = props;
 	return (
@@ -18,7 +19,7 @@ function Wrapper(props: any) {
 					visibility: 'hidden',
 				},
 				minWidth: '42px',
-				...tooltipBaseStyle({}, props),
+				...tooltipBaseStyle(props),
 				marginLeft: ['left', 'right', 'auto', 'rightBottom', 'rightTop', 'leftBottom', 'leftTop'].includes(
 					props.placement,
 				)
@@ -55,38 +56,17 @@ const initialState = {
 };
 
 export class LayerTooltip extends React.Component<
-	{
-		content?: React.ReactNode;
-		size?: 'default' | 'large' | 'compact' | 'mini';
-		placement?:
-			| 'bottom'
-			| 'left'
-			| 'right'
-			| 'top'
-			| 'auto'
-			| 'bottomRight'
-			| 'rightBottom'
-			| 'topLeft'
-			| 'topRight'
-			| 'rightTop'
-			| 'bottomLeft'
-			| 'leftBottom'
-			| 'leftTop';
-		mouseTooltipDelay?: number;
-		mouseTooltipLifetime?: number;
-		triggerType?: 'click' | 'hover';
-		children?: React.ReactNode;
-	},
+	LayerTooltipProps,
 	typeof initialState
 > {
-	anchorRef1: any = React.createRef();
-	arrowRef1: any = React.createRef();
-	innerRef1: any = React.createRef();
-	popperRef1: any = React.createRef();
+	anchorRef1: React.RefObject<any> = React.createRef();
+	arrowRef1: React.RefObject<any> = React.createRef();
+	innerRef1: React.RefObject<any> = React.createRef();
+	popperRef1: React.RefObject<any> = React.createRef();
 
 	state = initialState;
 
-	fromPopperPlacement = (placement: string): any | null => {
+	fromPopperPlacement = (placement: string): string | null => {
 		const popoverPlacement: string = placement
 			.replace(/(top|bottom)-start$/, '$1Left')
 			.replace(/(top|bottom)-end$/, '$1Right')
@@ -95,69 +75,52 @@ export class LayerTooltip extends React.Component<
 		return popoverPlacement || null;
 	};
 
-	onPopperUpdate: any = (order: string, normalizedOffsets: any, data: any) => {
+	onPopperUpdate = (order: string, normalizedOffsets: NormalizedOffsets, data: PopperDataObject): void => {
 		const _placement = this.fromPopperPlacement(data.placement) || 'top';
 
-		let newPos = normalizedOffsets.arrow;
+		let newPos: React.CSSProperties = { ...normalizedOffsets.arrow };
 
 		/** TODO: TOP and RIGHT need mediaQueries */
+		const basePos = {
+			width: '16px',
+			height: '16px',
+			borderWidth: '8px',
+			borderStyle: 'solid',
+			borderColor: 'transparent',
+			transform: 'none',
+			background: 'transparent',
+			top: newPos.top,
+			left: newPos.left,
+		};
 
 		if (_placement?.includes('bottom')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderBottomColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
-				top: newPos.top - 16,
-				left: newPos.left,
+				top: parseInt(newPos?.top?.valueOf()?.toString() || '0') - 16,
 			};
 		}
 
 		if (_placement?.includes('top')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderTopColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
 				top: newPos.top + this.innerRef1.current.offsetHeight + 6,
-				left: newPos.left,
 			};
 		}
 
 		if (_placement?.includes('right')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderRightColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
-				top: newPos.top,
-				left: newPos.left - 16,
+				left: parseInt(newPos?.left?.valueOf()?.toString() || '0') - 16,
 			};
 		}
 
 		if (_placement?.includes('left')) {
 			newPos = {
-				width: '16px',
-				height: '16px',
-				borderWidth: '8px',
-				borderStyle: 'solid',
-				borderColor: 'transparent',
+				...basePos,
 				borderLeftColor: 'var(--epods--color-bg-overlays)',
-				transform: 'none',
-				background: 'transparent',
-				top: newPos.top,
 				left: newPos.left + this.innerRef1.current.offsetWidth + 14,
 			};
 		}
@@ -168,8 +131,8 @@ export class LayerTooltip extends React.Component<
 		} as any);
 	};
 
-	timeoutId: any = null;
-	timeoutId2: any = null;
+	timeoutId: NodeJS.Timeout | null = null;
+	timeoutId2: NodeJS.Timeout | null = null;
 
 	render() {
 		return (
@@ -192,17 +155,6 @@ export class LayerTooltip extends React.Component<
 						},
 						onFocus: () => this.setState({ isFirstOpen: this.props.triggerType === 'hover' }),
 						onBlur: () => this.setState({ isFirstOpen: false }),
-						// TODO: Review the below code
-						// onClick: () => {
-						//     this.setState({ isFirstOpen: this.props.triggerType === "click" })
-
-						//     let subChildren: any = this.props.children;
-						//     if (typeof subChildren === 'object') {
-						//         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-						//         subChildren?.props?.onClick && subChildren?.props?.onClick()
-						//     }
-
-						// },
 						ref: this.anchorRef1,
 					})}
 				{this.state.isFirstOpen ? (
@@ -215,7 +167,7 @@ export class LayerTooltip extends React.Component<
 							arrowRef={this.arrowRef1.current}
 							popperRef={this.popperRef1.current}
 							onPopperUpdate={(...args) => {
-								this.onPopperUpdate(1, ...args);
+								this.onPopperUpdate('1', ...args);
 							}}
 							placement={this.props.placement || 'auto'}
 						>
@@ -259,11 +211,14 @@ export class LayerTooltip extends React.Component<
 	}
 }
 
+interface OptionalChildrenTooltipProps extends Omit<TooltipProps, 'children'> {
+	children?: React.ReactNode,
+}
 export interface withTooltipProps {
-	tooltip?: TooltipProps;
+	tooltip?: OptionalChildrenTooltipProps;
 }
 
-export const withLayerTooltip = (WrapperComponent: any) => {
+export const withLayerTooltip = (WrapperComponent: (props: any) => React.JSX.Element) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps> {
 		render() {
 			const { tooltip, ...rest } = this.props;
@@ -274,7 +229,7 @@ export const withLayerTooltip = (WrapperComponent: any) => {
 			if (tooltip?.content) {
 				return (
 					<LayerTooltip placement={pos} content={tooltip.content} triggerType={tType}>
-						<span /* {...anchorProps} */>
+						<span>
 							<WrapperComponent {...rest} tabIndex={0} />
 						</span>
 					</LayerTooltip>

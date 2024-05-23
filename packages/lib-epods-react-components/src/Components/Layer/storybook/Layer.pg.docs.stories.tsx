@@ -1,27 +1,31 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
+import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { LayerTooltip } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { Paragraph } from '../../Typography';
-export default {
+import { argTypes } from './argTypes';
+import { LayerTooltipProps } from '../types';
+
+const meta: Meta<LayerTooltipProps> = {
 	title: 'Experimental/Layer Tooltip Demo',
 	component: LayerTooltip,
-	argTypes: {
-		size: { options: ["mini", "compact", "default", "large"] },
-		mouseTooltipLifetime: { type: 'number', defaultValue: '5000' },
-		mouseTooltipDelay: { type: 'number', defaultValue: '400' },
-		triggerType: {
-			defaultValue: 'hover',
-			options: ['hover', 'click'],
-			control: { type: 'select', options: ['hover', 'click'], }
-		},
-	},
+	argTypes: argTypes,
 	parameters: {
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition
-				code: ``,
+				code: `<div style={{ margin: '125px auto 125px 500px' }}>
+				<LayerTooltip {...args} content={
+					<Paragraph size={args.size} className="m-0 text-inverted">
+						Tether component provides a behavior where its content positioned relatively to a provided anchor element.
+					</Paragraph>} >
+					<Button ellipsis onClick={() => alert("Button event")}>
+						Hover me
+					</Button>
+				</LayerTooltip>
+			</div>`,
 			},
 			page: () => (
 				<div className="docstable">
@@ -32,10 +36,7 @@ export default {
 			),
 		},
 	},
-};
-
-export const LayerTooltipDemo = (args: any) => {
-	return (
+	render: ({ ...args }: LayerTooltipProps) => (
 		<div style={{ margin: '125px auto 125px 500px' }}>
 			<LayerTooltip {...args} content={
 				<Paragraph size={args.size} className="m-0 text-inverted">
@@ -46,5 +47,12 @@ export const LayerTooltipDemo = (args: any) => {
 				</Button>
 			</LayerTooltip>
 		</div>
-	)
+	),
+};
+export default meta;
+type Story = StoryObj<LayerTooltipProps>;
+
+export const LayerTooltipDemo: Story = {
+	args: {
+	},
 };

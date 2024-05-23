@@ -1,45 +1,40 @@
-import React, { useState } from 'react';
+import { Meta, StoryObj } from '@storybook/react';
+import { PopoverProps } from 'baseui/popover';
+import React from 'react';
+import { StatelessTooltip } from '..';
 import { StatefulTooltip } from './TooltipDoc';
-import { Link } from '../../Link';
-import { TooltipProps } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Tooltip, StatelessTooltip } from '..';
+import { statelessTooltipArgs } from './config/argTypes';
 
-import { Textarea } from '../../Textarea';
-import { Button } from '../../Button';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
-import { StatefulTooltip as BaseTooltip } from '../base';
-
-export default {
+const meta: Meta<PopoverProps> = {
 	title: 'Overlays/Tooltip/Variants/Stateless',
 	component: StatefulTooltip,
-	argsType: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
+	argTypes: statelessTooltipArgs,
+	render: ({ ...args }: PopoverProps) => {
+		const [isOpen, setOpen] = React.useState(false);
+
+		return (
+			<p className="pl-xl">
+				<StatelessTooltip
+					{...args}
+					content="Tooltips display short messages"
+					isOpen={isOpen}
+					placement="right"
+					onMouseEnter={() => setOpen(true)}
+					onMouseLeave={() => setOpen(false)}
+				>
+					<span role="button" tabIndex={0}>
+						Hover here
+					</span>
+				</StatelessTooltip>
+			</p>
+		);
 	},
 };
+export default meta;
 
-export const Stateless = (args: TooltipProps) => {
-	const [isOpen, setOpen] = React.useState(false);
+type Story = StoryObj<PopoverProps>;
+export const Stateless: Story = {
+	args: {
 
-	return (
-		<p className="pl-xl">
-			<StatelessTooltip
-				content="Tooltips display short messages"
-				isOpen={isOpen}
-				placement="right"
-				onMouseEnter={() => setOpen(true)}
-				onMouseLeave={() => setOpen(false)}
-			>
-				<span role="button" tabIndex={0}>
-					Click here
-				</span>
-			</StatelessTooltip>
-		</p>
-	);
+	},
 };

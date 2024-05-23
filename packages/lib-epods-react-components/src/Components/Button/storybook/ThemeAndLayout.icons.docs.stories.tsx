@@ -1,12 +1,11 @@
 import React from 'react';
 
-import { Button, ButtonProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { TButton } from '..';
-import { Fullscreen } from '../../../Icons/Fullscreen';
+import { Primary } from '@storybook/addon-docs';
+import { Button, TButton } from '..';
 import { FileDownload } from '../../../Icons/FileDownload';
+import { Fullscreen } from '../../../Icons/Fullscreen';
 import { Send } from '../../../Icons/Send';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Basics/Button/ThemeAndLayout/Icons',

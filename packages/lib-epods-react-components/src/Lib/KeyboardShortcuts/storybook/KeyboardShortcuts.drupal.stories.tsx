@@ -1,6 +1,5 @@
 import React from 'react';
-import { useStyletron } from 'styletron-react';
-import { StyleObject } from 'styletron-react';
+import { StyleObject, useStyletron } from 'styletron-react';
 import { TButton } from '../../../Components/Button';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
@@ -195,7 +194,7 @@ function StartVoiceRecognition() {
 	return null;
 }
 
-export const Base = ({ children = 50, ...args }: any) => {
+export const Base = () => {
     const [css] = useStyletron();
 
     const trStyles = {
