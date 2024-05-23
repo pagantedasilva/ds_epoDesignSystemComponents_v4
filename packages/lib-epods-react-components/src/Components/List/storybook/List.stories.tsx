@@ -163,7 +163,7 @@ const getItemLabel = (item: TItem) => {
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
 			{hasSubItems(item) && (
-				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
 			)}
 		</div>
 	);
@@ -293,7 +293,7 @@ export const ListWithCustomLabels = () => {
 
 			{
 				hasListSubItems(item) && (
-					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+					<MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
 				)
 			}
 		</div>}
@@ -405,7 +405,7 @@ export const ListWithCustomComponents = () => {
 				</div>
 				{
 					hasListSubItems(item) && (
-						<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+						<MIcon icon="navigate_next" size="var(--epods--icon-small)" title="navigate_next" />
 					)
 				}</>
 		)

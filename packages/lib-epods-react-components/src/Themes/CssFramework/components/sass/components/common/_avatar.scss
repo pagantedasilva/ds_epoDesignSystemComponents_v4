@@ -2,5 +2,17 @@
 [data-epo='epo-avatar-#{$version}'],
 :root ::part(epo-avatar-#{$version}) {
 	--epods--avatar-background: var(--epods--color-bg-avatar);
-	--epods--avartar-size: 30px;
+	--epods--avatar-text-color: var(--epods--color-text-inverted);
+
+	--epods--avartar-x-large-size: 72px;
+	--epods--avartar-large-size: 48px;
+	--epods--avartar-default-size: 36px;
+	--epods--avartar-compact-size: 30px;
+	--epods--avartar-mini-size: 26px;
+	
+	--epods--avartar-x-large-font-size: 20px;
+	--epods--avartar-large-font-size: 20px;
+	--epods--avartar-default-font-size: 18px;
+	--epods--avartar-compact-font-size: var(--epods--font-size-p);
+	--epods--avartar-mini-font-size: 14px;
 }
