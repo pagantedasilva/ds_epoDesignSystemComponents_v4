@@ -18,6 +18,23 @@ export const argTypes = {
         },
         defaultValue: false
     },
+    isListItem: {
+        description: "Renders as a list item",
+        table: {
+            category: 'Theme and layout',
+            disable: false,
+            type: {
+                summary: 'boolean',
+            },
+            defaultValue: {
+                summary: false,
+            }
+        },
+        control: {
+            type: 'boolean',
+        },
+        defaultValue: false
+    },
     disabled: {
         description: "Renders component in disabled state",
         table: {

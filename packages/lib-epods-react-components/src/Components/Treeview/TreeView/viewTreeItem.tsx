@@ -133,10 +133,13 @@ export const LinkLabel = ({ ...args }: any) => {
 	);
 };
 
-export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
+export const LabelArrow = ({ isOpen, isBranch, onClick, indentation }: any) => {
 	const [css] = useStyletron();
-	if (!isBranch) {
+	if (!isBranch && indentation != 'compact') {
 		return <div className="mr-s" style={{ width: '18px' }}></div>;
+	}
+	if (!isBranch && indentation == 'compact') {
+		return <></>;
 	}
 	const clickProps = onClick
 		? {

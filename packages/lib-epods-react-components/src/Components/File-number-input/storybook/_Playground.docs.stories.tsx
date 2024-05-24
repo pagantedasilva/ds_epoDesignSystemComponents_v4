@@ -27,9 +27,8 @@ export const PlaygroundLite = ({ ...args }: FileNumberInputProps) => {
 	const [result, setResult] = React.useState('');
 	const [dValue, setdValue] = React.useState('');
 
-	return <div className="p-m d-flex align-items-center">
+	return <div className="p-m d-flex" style={{ height: '400px', zIndex: 2 }}>
 		<FileNumberInput {...args}
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter number'
 			actionButtonTooltip="Open"

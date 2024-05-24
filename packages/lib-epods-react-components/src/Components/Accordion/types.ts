@@ -79,6 +79,10 @@ export interface ISharedOwnProps {
 	 * Returns an array of the nodes that are expanded
 	 */
 	onExpand?: (expandedTabs: ReactText[]) => any;
+	/**
+	 * Injects a className attribute in the root tag
+	 */
+	wrapperClassName?: string
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

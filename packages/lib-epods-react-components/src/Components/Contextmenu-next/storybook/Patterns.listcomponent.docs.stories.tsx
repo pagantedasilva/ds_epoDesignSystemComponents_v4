@@ -97,7 +97,10 @@ export default {
 export const ListComponent = ({ size, ...args }: ContextMenuProps) => {
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
 	const props = { ...menuProps, size };
-	function onShow() { console.log('Show'); }
+	const customRef = React.useRef<HTMLElement | null>(null);
+	function onShow() { console.log('Show'); 
+		customRef && customRef.current && customRef.current.focus()
+	}
 	function onHide() { console.log('Hide'); }
 
 	const SECOND_CHILD = [
@@ -118,15 +121,18 @@ export const ListComponent = ({ size, ...args }: ContextMenuProps) => {
 	];
 	const [toastKey, setToastKey] = useState<any>("");
 
+
 	return (
 		<div style={{ height: '300px' }}>
-			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
+			<h4 onContextMenu={onContextMenu} role="button" tabIndex={0}>Right-click to see the menu</h4>
 			<hr />
 			<p><b>Selected item: </b> {toastKey} </p>
 
-			<ContextMenu {...props} closeOnClick className="p-0">
+			<ContextMenu {...props} closeOnClick className="p-0" >
 				<ContextMenuItem>
 					<List
+					ref={customRef}
+
 						size={props.size as any}
 						styleListContainer={{ width: '250px' }}
 						/* hideFocusRing */

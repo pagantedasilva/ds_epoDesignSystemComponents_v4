@@ -94,6 +94,9 @@ export interface TreeviewProps extends React.ComponentProps<'ul'> {
 
 	/** */
 	size?: TreeViewSize;
+
+	/** */
+	indentation?: TreeViewSize;
 }
 
 export interface NodeProps extends React.ComponentProps<'li'> {
@@ -120,4 +123,5 @@ export interface NodeProps extends React.ComponentProps<'li'> {
 	clickAction: any;
 	state: any;
 	size: any;
+	indentation?: any
 }

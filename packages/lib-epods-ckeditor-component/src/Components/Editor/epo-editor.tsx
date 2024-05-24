@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import '@epo/epods-react-components/lib/CSS/base-host.min.css';
-import '@epo/epods-react-components/lib/CSS/iconography-full.min.css';
-import '@epo/epods-react-components/lib/CSS/fontface-epoicons-full.min.css';
-import '@epo/epods-react-components/lib/CSS/components.min.css';
-import '@epo/epods-react-components/lib/CSS/utilities.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/base-host.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/iconography-full.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/fontface-epoicons-full.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/components.min.css';
+import '@epo/epods-react-components-neutral/lib/CSS/utilities.min.css';
 
 import doc from './lib/ckeditor';
 

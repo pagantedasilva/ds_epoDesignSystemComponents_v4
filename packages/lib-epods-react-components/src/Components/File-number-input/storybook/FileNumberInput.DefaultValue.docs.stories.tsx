@@ -11,7 +11,7 @@ import { Button } from '../../Button';
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: "prod"
 	},
@@ -29,14 +29,13 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 	const [defaultValue, setDefaultValue] = React.useState('');
 	const ref=React.useRef<HTMLDivElement>(null);
 
-	return <div className="p-m d-flex flex-column">
+	return <div className="p-m d-flex flex-column" style={{ height: '400px', zIndex: 2 }}>
 		<p><strong>Use case:</strong> Error message for dossier number</p>
 		<p><strong>Expected:</strong> Cursor is in the input, any interaction with the input removes the error message</p>
 		<FileNumberInput {...args}
 			ref={ref}
-			autofocus
 			dossiers={dossiers}
-			inputPlaceholder='Enter dossier number'
+			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
 			onItemSelect={(item) => console.log('item selected', item)}
 			onInputSelect={(value) => console.log('input selected', value)}
@@ -47,7 +46,7 @@ export const FileNumberInputWithDefaultValue = ({ ...args }: FileNumberInputProp
 			async function fetchDossiers() {
 				try {
 					const defaultV: string = await new Promise((resolve, reject) => {
-						setTimeout(() => resolve('ABC default'), 1000);
+						setTimeout(() => resolve('EPABA'), 1000);
 					})
 					setDefaultValue(defaultV);
 				}

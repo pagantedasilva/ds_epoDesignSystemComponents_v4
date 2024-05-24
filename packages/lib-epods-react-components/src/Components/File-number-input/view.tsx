@@ -44,7 +44,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		dossiers,
 		size = 'default',
 		inputPlaceholder = 'Enter number',
-		actionIcon,
 		onListOpen,
 		onListClose,
 		onItemSelect,
@@ -57,7 +56,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonClassName,
 		popoverProps,
 		buttonProps,
-		popoverOverrides,
 		type = 'button',
 		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',
@@ -69,6 +67,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		autofocus,
 		defaultValue,
 		isErrorRightAligned = false,
+		isErrorDisplayedAsOverlay = true,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -131,8 +130,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		 * 	- If new data has no list then we don't display it. Otherwise, we display it.
 		 * 
 		 */
-		if (isInputFocused && previousDossiers.length === 0 && !isListOpen && initialDossiers.length > 0) {
-			setIsListOpen(true);
+		if (isInputFocused && previousDossiers.length === 0 && !isListOpen) {
+			if (initialDossiers.length > 0) {
+				setIsListOpen(true);
+			} else {
+				setIsListOpen(false);
+			}
 		}
 
 		setFilteredDossiers(initialDossiers);
@@ -170,7 +173,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		} : {};
 
 	const rightCaptionAlignment = isErrorRightAligned ? {
-		right: '0px'
+		right: '0px', 
 	} : {};
 
 	const filterData = (byBalue) => {
@@ -203,15 +206,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 					setHighlightedIndex(-1);
 				} else {
+					if (dossiers.length <= 0) {
+						return false;
+					}	
+
 					const hindex = dossiers.findIndex(dossier => dossier.toUpperCase().includes(inputValue.toUpperCase()));
 					setHighlightedIndex(hindex);
 				}
+
 				return true;
 			});
 		}
 	}
 
 	const onInputEnterKeyDownEvent = () => {
+		setPreviousErrorMessage('');
 		if (inputValue && onInputSelect) {
 			onInputSelect(inputValue);
 			inputRef.current?.blur();
@@ -222,10 +231,32 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}
 
+	/**
+	 * This method must be moved in utils later
+	 */
+	const isKeyPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => {
+		if (event.code) {
+			return event.code.toLowerCase() === lookFor.toLowerCase();
+		}
+
+		if (event.key) {
+			return event.key.toLowerCase() === lookFor.toLowerCase();
+		}
+	}, []);
+
+	const isEnterPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'Enter') || isKeyPressed(event, 'NumpadEnter');
+	}, []);
+
+
+	const isArrowUpDownPressed =  React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
+	}, []);
+
 	return <FormControl
 		className={css({ margin: '0px' })}
-		isCaptionOverlay
-		caption={isError ? errorMessage : ''}
+		isCaptionOverlay={isErrorDisplayedAsOverlay}
+		caption={isError ? errorMessage : null}
 		error={isError}
 		size={size}
 		overlayCaptionMinWidth='100px'
@@ -240,7 +271,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			},
 			Caption: {
 				style: () => ({
-					...rightCaptionAlignment
+					...rightCaptionAlignment,
+					maxWidth: '400px'
 				})
 			}
 		}}
@@ -250,7 +282,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}}>
 		<div
 			data-testid="epo-file-number-input"
-			className='d-inline-flex'
+			className='d-inline-flex align-items-center'
 		>
 			<Popover
 				autoFocus={false}
@@ -283,6 +315,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}
@@ -292,13 +325,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
+					<ul ref={listRef} data-testid='epo-fileinput-recent-list' className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 
 						if (target.getAttribute('data-header')) {
@@ -359,7 +393,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}}
 					>
 						{headerList && <li
-							key='recent-dossier-key'
+							key='recent-file-key'
 							data-header="header-list"
 							tabIndex={-1}
 							className={`px-s py-xxs text-muted ` +
@@ -402,7 +436,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-						if (['Enter', 'NumpadEnter'].includes(event.code)) {
+						if (isEnterPressed(event)) {
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
@@ -423,20 +457,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return;
 						}
 
-						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+						if (isError && !isListOpen && isArrowUpDownPressed(event)) {
 							setIsError(false);
 							openListAndHighlightTheItem();
 						}
 
-						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
-							if (event.code === "ArrowUp") {
+						if (isListOpen && isArrowUpDownPressed(event)) {
+							if (isKeyPressed(event, "ArrowUp")) {
 								event.preventDefault();
 							}
 
 							setIsError(false);
 							setHighlightedIndex(0);
 
-							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+							let newIndex = highlightedIndex + (isKeyPressed(event, "ArrowDown") ? 1 : -1)
 							if (newIndex < 0) {
 								newIndex = filteredDossiers.length - 1;
 							}
@@ -563,6 +597,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							onClick={() => {
 								if (inputValue && onButtonClick) {
 									onButtonClick(inputValue);
+									setPreviousErrorMessage('');
 									setIsListOpen(false);
 									setInputFocused(false);
 									inputRef.current?.blur();
