@@ -17,7 +17,6 @@ describe('File Input component', () => {
 	const mockonButtonClick = jest.fn((item) => {(item + ' was selected by clicking on action button')});
 	
 	const FileNumbInput = ({ ...args }: FileNumberInputProps) => {
-		const [result, setResult] = React.useState('');
 		return <div className="p-m d-flex align-items-center">
 			<FileNumberInput {...args}
 				autoFocus
@@ -27,9 +26,6 @@ describe('File Input component', () => {
 				onInputSelect={mockonInputSelect}
 				onButtonClick={mockonButtonClick}
 			/>
-			<div>
-				{result ? <p className='ml-m'>{result}</p>: null}
-			</div>
 		</div>
 	}
 	const FileInputWithTheme = wrappedWithTheme(<FileNumbInput dossiers={dossiers} />);
@@ -78,7 +74,7 @@ describe('File Input component', () => {
 		expect(searchFile).toBeDefined();
 		userEvent.click(searchFile);
 		expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
-		userEvent.type(searchFile, 'testquery{enter}');
+		act(() => { userEvent.type(searchFile, 'testquery{enter}'); });
 		expect(screen.queryAllByRole('listitem').length).toBe(0);
 	});
 	
@@ -126,15 +122,15 @@ describe('File Input component', () => {
 		const recentList = screen.queryAllByRole('listitem');
 		expect(recentList[0]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
-		keyboard('{ArrowDown}');
+		act(() => { keyboard('{ArrowDown}'); });
 		expect(recentList[0]).toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(searchFile.getAttribute('value')).toBe(recentList[0].getAttribute('data-item'));
-		keyboard('{ArrowDown}');
+		act(() => { keyboard('{ArrowDown}'); });
 		expect(recentList[0]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(recentList[1]).toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(searchFile.getAttribute('value')).toBe(recentList[1].getAttribute('data-item'));
-		keyboard('{ArrowUp}');
+		act(() => { keyboard('{ArrowUp}'); });
 		expect(recentList[0]).toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(recentList[1]).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
 		expect(searchFile.getAttribute('value')).toBe(recentList[0].getAttribute('data-item'));
@@ -147,7 +143,7 @@ describe('File Input component', () => {
 		expect(searchFile).toBeDefined();
 		userEvent.click(searchFile);		
 		const recentList = screen.queryAllByRole('listitem');
-		keyboard('{ArrowUp}');
+		act(() => { keyboard('{ArrowUp}'); });
 		expect(searchFile.getAttribute('value')).toBe(recentList[recentList.length-1].getAttribute('data-item'));
 	});
 
@@ -156,7 +152,7 @@ describe('File Input component', () => {
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
 		expect(searchFile).toBeDefined();
-		userEvent.type(searchFile, '88');
+		act(() => { userEvent.type(searchFile, '88'); });
 		const dossiersList = screen.queryAllByRole('listitem');
 		expect(dossiersList.length).toBe(3);
 		expect(dossiersList[0].querySelector('mark')).not.toHaveStyle('font-family: var(--epods--font-base-bold);');
@@ -174,7 +170,7 @@ describe('File Input component', () => {
 		expect(screen.queryAllByRole('listitem').length).toBe(0);
 	});
 
-	test('should close list item and unfocus input when press Tab key', () => {
+	test('should close list item when press Tab key', () => {
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
 		expect(searchFile).toBeDefined();
@@ -182,7 +178,6 @@ describe('File Input component', () => {
 		expect(screen.getByTestId('epo-fileinput-recent-list').textContent).toBe(dossiers.join(''));
 		keyboard('{Tab}');
 		expect(screen.queryAllByRole('listitem').length).toBe(0);
-		// expect(screen.getByTestId('ArrowForwardIcon')).toHaveFocus();
 	});
 	
 	test('tooltip is rendered on hover', async () => {
@@ -257,16 +252,12 @@ describe('File Input styles', () => {
 
 	// error state
 	const FileNumbInputError = ({ ...args }: FileNumberInputProps) => {
-		const [result, setResult] = React.useState('');
 		return <div className="p-m d-flex align-items-center">
 			<FileNumberInput {...args}
 				inputPlaceholder='Enter number'
 				dossiers={dossiers}
 				errorMessage='There are no results for [EP123456789]. Please check your entry. We need so long message because we test the case whne the error message has more than 3 lines.'
 			/>
-			<div>
-				{result ? <p className='ml-m'>{result}</p>: null}
-			</div>
 		</div>
 	}
 	const FileNumberInputWithError = wrappedWithTheme(<FileNumbInputError dossiers={dossiers}/>);
@@ -306,9 +297,6 @@ describe('File Input w/ Context Menu', () => {
 	
 	// w context menu button
 	const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps) => {
-		const [result, setResult] = React.useState('');
-		const [dValue, setdValue] = React.useState('');
-	
 		const menuItems = [
 			{ label: 'Open in new tab', iconBefore: 'open_in_new', onItemSelect: () => console.log('open in new selected') },
 			{ label: 'Open in:', iconBefore: 'apps', disabled: true },
@@ -325,9 +313,6 @@ describe('File Input w/ Context Menu', () => {
 				onInputSelect={mockonInputSelect}
 				onButtonClick={mockonButtonClick}
 			/>
-			<div>
-				{result ? <p className='ml-m'>{result}</p>: null}
-			</div>
 		</div>
 	};
 	const FileNumberContext = wrappedWithTheme(<FileNumberInputWithContextMenu dossiers={dossiers} />);
@@ -390,28 +375,34 @@ describe('File Input w/ Context Menu', () => {
 	test('should call onItemSelect when an enabled item is highlighted and ENTER is pressed', () => {
 		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-		userEvent.type(screen.getByText('Item 1'), '{enter}')
+		act(() => { userEvent.type(screen.getByText('Item 1'), '{enter}'); });
 		expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
 	});
 
 	test('should call onItemSelect when an enabled item is highlighted and NumpadENTER is pressed', () => {
 		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-		userEvent.type(screen.getByText('Item 1'), '{numpadenter}')
+		act(() => { 
+			userEvent.type(screen.getByText('Item 1'), '{numpadenter}');
+		});
 		expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
 	});
 
 	test('should call onItemSelect when an enabled item is clicked', () => {
 		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-		fireEvent.click(screen.getByText('Item 1'));
+		act(() => { 
+			fireEvent.click(screen.getByText('Item 1'));
+		});
 		expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
 	});
 
 	test('should not call onItemSelect when a disabled item is clicked', () => {
 		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-		fireEvent.click(screen.getByText('Item 3'));
+		act(() => { 
+			fireEvent.click(screen.getByText('Item 3'));
+		});
 		expect(items[1].onItemSelect).not.toHaveBeenCalled();
 	});
 
