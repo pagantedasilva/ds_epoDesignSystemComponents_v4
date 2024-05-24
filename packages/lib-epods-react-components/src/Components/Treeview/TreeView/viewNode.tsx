@@ -25,8 +25,8 @@ export const Node = (props: NodeProps) => {
 		nodeRefs,
 		baseClassNames,
 		nodeRenderer,
-		setsize,
-		posinset,
+		setSize,
+		posInSet,
 		level,
 		propagateCollapse,
 		propagateSelect,
@@ -38,7 +38,7 @@ export const Node = (props: NodeProps) => {
 		indentation,
 	} = props;
 
-	const handleExpand = (event: any) => {
+	const handleExpand = (event: KeyboardEvent) => {
 		if (event.ctrlKey || event.altKey || event.shiftKey) return;
 		if (expandedIds.has(element.id) && propagateCollapse) {
 			const ids = [element.id, ...getDescendants(data, element.id, new Set())];
@@ -46,6 +46,7 @@ export const Node = (props: NodeProps) => {
 				type: treeTypes.collapseMany,
 				ids,
 				lastInteractedWith: element.id,
+				id: '',
 			});
 		} else {
 			dispatch({
@@ -63,15 +64,14 @@ export const Node = (props: NodeProps) => {
 			lastInteractedWith: element.id,
 		});
 
-	const handleSelect = (event: any) => {
+	const handleSelect = (event: KeyboardEvent) => {
 		if (event.shiftKey) {
 			let ids = getAccessibleRange({
 				data,
 				expandedIds,
 				from: lastUserSelect,
 				to: element.id,
-				lastInteractedWith: element.id,
-			}).filter((id: any) => !disabledIds.has(id));
+			}).filter((id: string) => !disabledIds.has(id));
 			ids = propagateSelect ? propagatedIds(data, ids, disabledIds) : ids;
 			dispatch({
 				type: treeTypes.exclusiveChangeSelectMany,
@@ -79,6 +79,7 @@ export const Node = (props: NodeProps) => {
 				multiSelect,
 				ids,
 				lastInteractedWith: element.id,
+				id: '',
 			});
 		} else if (event.ctrlKey || clickAction === clickActions.select) {
 			//Select
@@ -96,6 +97,7 @@ export const Node = (props: NodeProps) => {
 					select: togglableSelect ? !selectedIds.has(element.id) : true,
 					multiSelect,
 					lastInteractedWith: element.id,
+					id: '',
 				});
 		} else if (clickAction === clickActions.exclusiveSelect) {
 			dispatch({
@@ -113,7 +115,7 @@ export const Node = (props: NodeProps) => {
 		}
 	};
 
-	const getClasses = (className: any) => {
+	const getClasses = (className: string) => {
 		let _return = '';
 		if (expandedIds.has(element.id)) {
 			_return = _return + ` ${className}--expanded`;
@@ -139,8 +141,8 @@ export const Node = (props: NodeProps) => {
 				onClick == null ? composeHandlers(handleSelect, handleFocus) : composeHandlers(onClick, handleFocus),
 			ref: (x: any) => (nodeRefs.current[element.id] = x),
 			className: getClasses(baseClassNames.node) + ' ' + baseClassNames.leaf,
-			'aria-setsize': setsize,
-			'aria-posinset': posinset,
+			'aria-setSize': setSize,
+			'aria-posInSet': posInSet,
 			'aria-level': level,
 			'aria-selected': getAriaSelected({
 				isSelected: selectedIds.has(element.id),
@@ -185,8 +187,8 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				multiSelect,
 			})}
-			aria-setsize={setsize}
-			aria-posinset={posinset}
+			aria-setSize={setSize}
+			aria-posInSet={posInSet}
 			aria-level={level}
 			{...{ disabled: disabledIds.has(element.id) }}
 			aria-disabled={disabledIds.has(element.id)}
@@ -203,8 +205,8 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				dispatch,
 				getNodeProps: getBranchProps,
-				setsize,
-				posinset,
+				setSize,
+				posInSet,
 				level,
 				handleSelect,
 				handleExpand,
@@ -227,8 +229,8 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				dispatch,
 				getNodeProps: getLeafProps,
-				setsize,
-				posinset,
+				setSize,
+				posInSet,
 				level,
 				handleSelect,
 				handleExpand: () => null,
