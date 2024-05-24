@@ -1,10 +1,9 @@
-import React from 'react';
-import { FlippingCard, FlippingCardFront, FlippingCardOverlay, FlippingCardOverlayTitle, FlippingCardBack } from '..';
-import { FlippingCardStandardProps } from '../types';
-import { useStyletron } from '../../../Themes';
-
-import { Button } from '../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import React from 'react';
+import { FlippingCard, FlippingCardBack, FlippingCardFront, FlippingCardOverlay, FlippingCardOverlayTitle } from '..';
+import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { FlippingCardStandardProps } from '../types';
 
 export default {
 	title: 'Cards/Flipping Card',

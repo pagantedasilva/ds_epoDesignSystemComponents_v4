@@ -22,12 +22,12 @@ import { ContentCardSubcomponentProps } from './types';
 
 const createContentCardSubcomponent = (styles: object, elementType = 'div') => {
 	return React.forwardRef((props: ContentCardSubcomponentProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className, overrides, ...rest } = props;
+		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const Element = elementType;
 
 		return (
-			<Element className={`${className || ''} ${css({ ...styles, ...overrides?.style })}`} {...rest} ref={ref}>
+			<Element className={`${className} ${css({ ...styles, ...overrides?.style })}`} {...rest} ref={ref}>
 				{children}
 			</Element>
 		);

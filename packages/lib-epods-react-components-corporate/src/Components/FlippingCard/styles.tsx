@@ -1,5 +1,4 @@
 import { StyleObject } from 'src/Themes';
-import { paddingSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
 
 export const rootStyles: StyleObject = {
 	maxWidth: 'var(--epods--flippingcard-root-width)',
@@ -15,14 +14,10 @@ export const rootInnerStyles: StyleObject = {
 	borderRadius: 'var(--epods--border-radius)',
 	transition: 'transform 0.8s',
 	transformStyle: 'preserve-3d',
-	// ':hover': {
-	// 	transform: 'rotateY(180deg)',
-	// },
 };
 
 export const rootFlip: StyleObject = {
 	transform: 'rotateY(180deg)',
-	// transform: rotateY(180deg)
 };
 
 export const cardPositioningStyles: StyleObject = {
@@ -33,7 +28,6 @@ export const cardPositioningStyles: StyleObject = {
 };
 
 export const overlayRootStyles: StyleObject = {
-	zIndex: 1,
 	position: 'absolute',
 	top: 0,
 	height: '100%',
@@ -73,6 +67,7 @@ export const closeButtonStyle: StyleObject = {
 
 export const cardBackStyles: StyleObject = {
 	border: '1px solid var(--epods--flippingcard-back-border-color)',
+	backgroundColor: 'var(--epods--flippingcard-back-background-color)',
 	borderRadius: 'var(--epods--border-radius)',
 	position: 'absolute',
 	width: '100%',
