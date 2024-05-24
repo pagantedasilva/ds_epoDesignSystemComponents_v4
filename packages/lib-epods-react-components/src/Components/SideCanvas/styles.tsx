@@ -27,7 +27,8 @@ export const useSideCanvasStyles = ({
 
   const sideCanvasStyle = css({
     position: asOverlay ? 'fixed' : 'absolute',
-    top: offset || 0,
+    top: 0,
+    paddingTop: offset || 0,
     bottom: 0,
     [anchorPosition]: 0,
     width: width || 'var(--epods--side-canvas-width)',

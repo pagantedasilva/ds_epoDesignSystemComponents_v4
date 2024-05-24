@@ -4,10 +4,10 @@ import { dividerStyle } from "../styles";
 
 import { useStyletron } from '../../../Themes';
 
-const HeaderDivider: React.FunctionComponent<IDividerHeader> = (props) => {
+const HeaderDivider = (props: IDividerHeader) => {
     const [css]: any = useStyletron();
 
     return <div className={css({...dividerStyle(props)})}></div>;
 }
 
-export { HeaderDivider };
+export default HeaderDivider;

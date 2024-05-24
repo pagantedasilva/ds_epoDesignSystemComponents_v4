@@ -315,6 +315,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}
@@ -324,6 +325,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}

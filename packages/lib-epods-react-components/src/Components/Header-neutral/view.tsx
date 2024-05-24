@@ -12,7 +12,9 @@ import { SideCanvas } from '../SideCanvas';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import { HeaderDivider } from './Components/HeaderDivider';
+import HeaderDivider from './Components/HeaderDivider';
+import { Button } from '../Button';
+import { MIcon } from '../Icon';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -23,8 +25,7 @@ export const View = (props: IDummyProps) => {
 		onClickSidebarToggle,
 		productLogo,
 		productLogoClassname,
-		productLogoSource,
-		productLogoAsSVG,
+		productLogoContainer,
 		productName,
 		zIndex,
 		enableAppSwitcher,
@@ -46,12 +47,17 @@ export const View = (props: IDummyProps) => {
 		appSwitcherTitle = "App switcher",
 		leftLayout,
 		rightLayout,
+		leftLayoutClassname,
+		rightLayoutClassname,
+		tooltipProductLogo,
 		...rest
 	} = props;
 
 	const [css]: any = useStyletron();
 
-	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(ActiveSideCanvas.NONE);
+	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
+		return ActiveSideCanvas.NONE;
+	});
 	const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 
 	const clearSideCanvas = () => {
@@ -63,7 +69,7 @@ export const View = (props: IDummyProps) => {
 		clearSideCanvas();
 	}
 
-	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-header-epo", epoDataAttributeValue: "header-right-container" });
+	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-epo", epoDataAttributeValue: "header-right-container" });
 	const headerContainerStyle = headerRootStyles({ size, backgroundColor, zIndex });
 
 	const handleSettingsClick = () => {
@@ -91,7 +97,7 @@ export const View = (props: IDummyProps) => {
 		<HeaderContainer data-testid='epo-header-neutral' backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center' data-testid='epo-header-product-name'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
-				{productLogo && <ProductLogo size={size} productLogoClassname={productLogoClassname} productLogoSource={productLogoSource} productLogoAsSVG={productLogoAsSVG} />}
+				{productLogo && <ProductLogo tooltipProductLogo={tooltipProductLogo} size={size} productLogoClassname={productLogoClassname} productLogoContainer={productLogoContainer} />}
 				{productName && <div className={css({
 					display: 'var(--epods--header-product-name-display)',
 					paddingRight: 'var(--epods--space-inset-s2)',
@@ -99,14 +105,14 @@ export const View = (props: IDummyProps) => {
 				<HeaderDivider hasLeftSpacing={false} />
 			</div>
 			<div className='d-flex flex-grow-1 justify-content-between'>
-				<div>
-					{leftLayout}
-				</div>
-				<div>
-					{rightLayout}
-				</div>
+				{leftLayout}
+				{rightLayout}
 			</div>
+<<<<<<< HEAD
 			<div data-header="utility-area" className='d-flex' data-testid='epo-header-utility-area'>
+=======
+			<div className='d-flex' data-epo="header-right-container">
+>>>>>>> develop
 				<Utilities
 					size={size}
 					extraUtilityActions={extraUtilityActions}

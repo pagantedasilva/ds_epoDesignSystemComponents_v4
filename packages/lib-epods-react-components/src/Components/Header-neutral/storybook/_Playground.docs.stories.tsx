@@ -88,7 +88,6 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				size={args.size}
 			/>
-			<HeaderDivider />
 		</>;
 
 		const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -135,16 +134,16 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 		return <>
 			<HeaderNeutral
 				{...args}
+				tooltipProductLogo={"Digital File Repository"}
 				toggleSidebar={isSidebarToggleButton}
 				onClickSidebarToggle={() => {
 					setIsSidebarOpen(!isSidebarOpen);
 					console.log('toggle on');
 				}}
 				productLogo
-				productLogoAsSVG={<MIcon
+				productLogoContainer={<MIcon
 					icon="toolbar_position_top"
 					size="var(--epods--icon-medium)"
-					title="menu icon"
 				/>}
 				productName='Digital file repository'
 				enableAppSwitcher={isAppSwitcherEnabled}
@@ -155,6 +154,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				onClickEnableSettings={(event) => console.log('Settings was clicked')}
 				enable2ndWindow={is2ndWindowEnabled}
 				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
+				helpTitle='Help'
 				helpContainer={<div className='pl-m'>Container of the help</div>}
 				settingsContainer={<div className='pl-m'>Container of the settings</div>}
 				leftLayout={<div className='d-flex align-items-center'>

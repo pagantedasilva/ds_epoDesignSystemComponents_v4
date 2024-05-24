@@ -15,7 +15,7 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 
 	}
 
 	return (
-		<header data-epo={`epo-header-neutral-${meta.version}`} data-header-epo="header-right-container" className={cssClass} {...rest}>
+		<header data-epo={`epo-header-neutral-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);

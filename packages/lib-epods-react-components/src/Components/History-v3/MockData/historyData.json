@@ -10,6 +10,52 @@
         "entryDate": "1713170582170",
         "entryList": [
           {
+            "id": "83ef9b86-954e-4dd6-bb6e-dd010ff65f13",
+            "type": "comment",
+            "author": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "role": "MANAGER"
+            },
+            "creationTime": "2024-05-22T12:47:22.913+00:00",
+            "comment": "Here is a new!",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "TRANSFER",
+            "taskKey": "default",
+            "actionData": {
+                "teamManager": {
+                    "id": "SB95294",
+                    "firstName": "Stavroula",
+                    "lastName": "Boutsidi",
+                    "directorate": "1208",
+                    "team": null,
+                    "role": "MANAGER"
+                },
+                "director": null,
+                "firstExaminer": null,
+                "secondExaminer": null,
+                "chairperson": null,
+                "proposer": {
+                    "id": "SB95294",
+                    "firstName": "Stavroula",
+                    "lastName": "Boutsidi",
+                    "directorate": "1208",
+                    "team": null,
+                    "role": "MANAGER"
+                },
+                "newProposer": {
+                    "id": "RS96824",
+                    "firstName": "Rodopi",
+                    "lastName": "Stenou",
+                    "directorate": "1203",
+                    "team": null,
+                    "role": "DIRECTOR"
+                }
+            }
+        },
+          {
             "id": "9c8ea5ac-6d7c-4a73-83c2-923ff53e2aab",
             "type": "comment",
             "author": {
