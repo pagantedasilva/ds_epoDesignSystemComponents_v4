@@ -186,7 +186,7 @@ export const treeReducer = (state: stateType, action: actionType): stateType => 
 			if (action.multiSelect && action.ids) {
 				const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
 				if (action.select) {
-					const setIds = new Set(ids);
+					const setIds = new Set<string>(ids);
 					selectedIds = new Set([...Array.from(state.selectedIds), ...Array.from(setIds)]);
 				} else {
 					selectedIds = difference(state.selectedIds, new Set<string>(ids));
@@ -299,7 +299,7 @@ export const useTree = ({
 		halfSelectedIds,
 		lastAction,
 		lastInteractedWith,
-	}: any = state;
+	} = state;
 	const prevSelectedIds: Set<string> = usePrevious(selectedIds) || new Set<string>();
 	const toggledIds: any = symmetricDifference(selectedIds, prevSelectedIds) || [];
 
@@ -342,7 +342,7 @@ export const useTree = ({
 	//Update parent if a child changes
 	useEffect(() => {
 		if (propagateSelectUpwards && multiSelect) {
-			const idsToUpdate: Set<any> = new Set(toggledIds);
+			const idsToUpdate: Set<string> = new Set(toggledIds);
 			if (lastInteractedWith) {
 				idsToUpdate.add(lastInteractedWith);
 			}
@@ -405,5 +405,5 @@ export const useTree = ({
 		}
 	}, [tabbableId, nodeRefs, lastInteractedWith]);
 
-	return {state, dispatch};
+	return { state, dispatch };
 };

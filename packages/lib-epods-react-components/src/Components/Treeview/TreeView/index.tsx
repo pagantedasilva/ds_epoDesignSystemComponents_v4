@@ -87,8 +87,8 @@ export const TreeView = React.forwardRef(function TreeView(
 					key={x}
 					data={data}
 					element={data[x]}
-					setsize={data[0].children.length}
-					posinset={index + 1}
+					setSize={data[0].children.length}
+					posInSet={index + 1}
 					level={1}
 					{...state}
 					state={state}
