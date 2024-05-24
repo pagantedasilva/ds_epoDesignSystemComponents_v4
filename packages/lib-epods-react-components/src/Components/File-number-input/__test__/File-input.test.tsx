@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, act } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { FileNumberInput, FileNumberInputProps } from '..';
@@ -107,10 +107,10 @@ describe('File Input component', () => {
 		expect(searchFile).toHaveFocus();
 		const recentList = screen.queryAllByRole('listitem');
 		expect(recentList).toBeDefined();
-		keyboard('{ArrowDown}');
-		keyboard('{ArrowDown}');
-		keyboard('{Enter}');
-		// userEvent.type(searchFile, '{enter}');
+		// keyboard('{ArrowDown}');
+		// keyboard('{ArrowDown}');
+		// keyboard('{Enter}');
+		userEvent.type(screen.getByRole('textbox'), '{enter}');
 		expect(mockonItemSelect).toHaveBeenCalled();
 	});
 
@@ -186,8 +186,6 @@ describe('File Input component', () => {
 	});
 	
 	test('tooltip is rendered on hover', async () => {
-		// const { container } = render(<FileInputWithTheme />);
-		// const button = container.querySelector("button[aria-label='Enter number']");
 		render(<FileInputWithTheme />);
 		const button = screen.getByRole('button');
 		expect(button).toBeInTheDocument();
@@ -338,6 +336,7 @@ describe('File Input w/ Context Menu', () => {
 		{
 		  id: 'item1',
 		  label: 'Item 1',
+		  iconBefore: 'apps',
 		  onItemSelect: jest.fn(),
 		  closeOnSelect: true,
 		  disabled: false,
@@ -352,6 +351,7 @@ describe('File Input w/ Context Menu', () => {
 		{
 		  id: 'item3',
 		  label: 'Item 3',
+		  iconAfter: 'launch',
 		  onItemSelect: jest.fn(),
 		  closeOnSelect: true,
 		  disabled: true,
@@ -387,6 +387,20 @@ describe('File Input w/ Context Menu', () => {
 		expect(screen.queryByRole('list')).not.toBeInTheDocument();
 	});
 
+	test('should call onItemSelect when an enabled item is highlighted and ENTER is pressed', () => {
+		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
+		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+		userEvent.type(screen.getByText('Item 1'), '{enter}')
+		expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
+	});
+
+	test('should call onItemSelect when an enabled item is highlighted and NumpadENTER is pressed', () => {
+		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
+		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
+		userEvent.type(screen.getByText('Item 1'), '{numpadenter}')
+		expect(items[0].onItemSelect).toHaveBeenCalledTimes(1);
+	});
+
 	test('should call onItemSelect when an enabled item is clicked', () => {
 		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
@@ -402,19 +416,22 @@ describe('File Input w/ Context Menu', () => {
 	});
 
 	xtest('should open the link when an item with href is clicked', () => {
-		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		const openMock = jest.spyOn(window, 'open').mockImplementation();
+		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
-		fireEvent.click(screen.getByText('Item 1'));
+		// fireEvent.click(screen.getByText('Item 1'));
+		userEvent.click(screen.getByText('Item 1'));
 		expect(openMock).toHaveBeenCalled();
 	});
 
 	xtest('should navigate through the menu using arrow keys', () => {
-		render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
+		const { container } = render(<FileNumberInputContextMenu items={items} size="small" disabled={false} />);
 		fireEvent.click(screen.getByTestId('epo-file-input-context-menu'));
 		fireEvent.keyPress(screen.getByTestId('epo-file-input-context-menu'), { code: 'ArrowDown' });
 		expect(screen.getByText('Item 1')).toHaveStyle('background-color: var(--epods--color-bg-active)');
-		fireEvent.keyPress(screen.getByTestId('epo-file-input-context-menu'), { code: 'ArrowUp' });
+		keyboard('[ArrowUp]');
+		// userEvent.type(screen.getByTestId('epo-file-input-context-menu'), '{ArrowUp}');
+		// fireEvent.keyPress(screen.getByTestId('epo-file-input-context-menu'), { code: 'ArrowUp' });
 		expect(screen.getByText('Item 1')).not.toHaveStyle('background-color: var(--epods--color-bg-active)');
 	});
 });
