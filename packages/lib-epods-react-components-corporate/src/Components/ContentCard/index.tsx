@@ -27,7 +27,7 @@ const createContentCardSubcomponent = (styles: object, elementType = 'div') => {
 		const Element = elementType;
 
 		return (
-			<Element className={`${className} ${css({ ...styles, ...overrides?.style })}`} {...rest} ref={ref}>
+			<Element className={`${css({ ...styles, ...overrides?.style })} ${className || ''} `} {...rest} ref={ref}>
 				{children}
 			</Element>
 		);
