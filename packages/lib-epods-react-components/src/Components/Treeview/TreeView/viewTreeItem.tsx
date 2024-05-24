@@ -1,11 +1,10 @@
 import React from 'react';
+import { MIcon } from '../../../Components/Icon';
+import { styled, Theme, useStyletron } from '../../../Themes';
+import { paddingSize } from '../../../Utilities/utils/Theming';
 import { TreeView } from './';
 import { flattenTree } from './utils';
-import { styled, Theme, useStyletron } from '../../../Themes';
-import { MIcon } from '../../../Components/Icon';
-import { paddingSize } from '../../../Utilities/utils/Theming';
-export { TreeView };
-export { flattenTree };
+export { flattenTree, TreeView };
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
 	const isSelected =

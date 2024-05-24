@@ -1,13 +1,11 @@
-import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
 import { TreeView } from '../';
 import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem } from '../../';
 import { wrappedWithTheme } from '../../../../Utilities/test/test-utils';
 import { Badge } from '../../../Badge';
-// import { Basic as BasicTreeview } from '../../storybook/ThemeAndLayout.basic.docs.stories';
-// import { Directories as DirectoryTreeView } from '../../storybook/ThemeAndLayout.directory.docs.stories';
 
 describe('Treeview component', () => {
 	const folder = {

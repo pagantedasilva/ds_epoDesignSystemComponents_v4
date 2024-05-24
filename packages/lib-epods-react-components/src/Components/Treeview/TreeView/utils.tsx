@@ -9,8 +9,8 @@ export const composeHandlers = (...handlers: any) => (event: any) => {
 	}
 };
 
-export const difference = (a: Set<[]>, b: Set<[]>) => {
-	const s = new Set();
+export const difference = (a: Set<string>, b: Set<string>): Set<string> => {
+	const s = new Set<string>();
 	a.forEach(v => {
 		if (!b.has(v)) {
 			s.add(v);
@@ -19,7 +19,7 @@ export const difference = (a: Set<[]>, b: Set<[]>) => {
 	return s;
 };
 
-export const symmetricDifference = (a: Set<[]>, b: Set<[]>) => {
+export const symmetricDifference = (a: Set<string>, b: Set<string>) => {
 	//const dAB: Set<[]> = difference(a, b) as Set<[]>
 	//return new Set([...difference(a, b), ...difference(b, a)]);
 	//console.log('symmetricDifference', a, b, difference(a, b), difference(b, a));
