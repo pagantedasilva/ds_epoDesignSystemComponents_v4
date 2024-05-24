@@ -1,9 +1,8 @@
-//import { DocAvatar as Avatar } from './AvatarDoc';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { ExternalPanel, ExternalPanelProps } from '../index';
-import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Button } from '../../Button';
+import { ExternalPanel, ExternalPanelProps } from '../index';
 
 export default {
 	title: 'Experimental/External Panel Demo',

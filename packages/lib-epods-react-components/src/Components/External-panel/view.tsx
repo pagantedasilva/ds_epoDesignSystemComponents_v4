@@ -1,12 +1,12 @@
-import React from 'react';
 import { Panel } from 'baseui/accordion';
-import { IDummyProps } from './types';
+import React from 'react';
+import meta from '../../meta-data.json';
 import {
+	externalPanelContentStyles,
 	externalPanelPanelContainerCoverStyles,
 	externalPanelPanelContainerStyles,
-	externalPanelContentStyles,
 } from './styles';
-import meta from '../../meta-data.json';
+import { IDummyProps } from './types';
 
 export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { layout = 'default', cover, ...rest } = props;
@@ -18,7 +18,11 @@ export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any)
 	};
 	const isPresetSize = ['relative', 'fit-content', 'default'].includes(layout);
 	const sizeDefinition = isPresetSize ? layouts[layout] : layout;
-	console.log('REST :: ', rest);
+	
+	const MyHeaderComponent = () => {
+		return <></>;
+	};
+
 	return (
 		<Panel
 			ref={ref}
@@ -35,7 +39,7 @@ export const ExternalPanelView = React.forwardRef((props: IDummyProps, ref: any)
 						? externalPanelPanelContainerCoverStyles(sizeDefinition)
 						: externalPanelPanelContainerStyles(sizeDefinition),
 				},
-				Header: { component: (componentProps: any) => <></> },
+				Header: { component: MyHeaderComponent },
 				Content: externalPanelContentStyles(props),
 			}}
 		>

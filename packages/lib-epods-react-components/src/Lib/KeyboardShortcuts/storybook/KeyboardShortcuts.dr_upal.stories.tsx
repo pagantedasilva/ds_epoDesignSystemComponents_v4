@@ -1,14 +1,8 @@
-import { styled } from 'baseui';
 import React from 'react';
-import { useStyletron } from 'styletron-react';
-import { StyleObject } from 'styletron-react';
+import { StyleObject, useStyletron } from 'styletron-react';
 import { TButton } from '../../../Components/Button';
-import { Button } from '../../../Components';
-import { MIcon } from '../../../Components/Icon';
-import { focusRing } from '../../../Themes/base/focusRing';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
-import { Story } from '@storybook/addon-docs';
 
 export default {
 	title: 'Experimental/KeyboardShortcuts',
@@ -200,7 +194,7 @@ function StartVoiceRecognition() {
 	return null;
 }
 
-export const Base = ({ children = 50, ...args }: any) => {
+export const Base = () => {
 	const [css] = useStyletron();
 
 	const trStyles = {
