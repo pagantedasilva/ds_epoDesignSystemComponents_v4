@@ -1,14 +1,14 @@
 /* Textarea */
-[data-epo='epo-input-#{$version}'],
-[data-epo='epo-phone-input-#{$version}'],
-[data-epo='epo-table-#{$version}'],
-[data-epo='epo-data-table-#{$version}'],
-:root ::part(epo-input-#{$version}),
-:root ::part(epo-phone-input-#{$version}),
-:root ::part(epo-table-#{$version}),
-:root ::part(epo-data-table-#{$version}),
-[data-epo='epo-data-tree-#{$version}'],
-[data-epo='epo-data-table-#{$version}'] {
+[epo-theme='corporate'] [data-epo='epo-input-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-phone-input-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-table-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'],
+[epo-theme='corporate'] ::part(epo-input-#{$version}),
+[epo-theme='corporate'] ::part(epo-phone-input-#{$version}),
+[epo-theme='corporate'] ::part(epo-table-#{$version}),
+[epo-theme='corporate'] ::part(epo-data-table-#{$version}),
+[epo-theme='corporate'] [data-epo='epo-data-tree-#{$version}'],
+[epo-theme='corporate'] [data-epo='epo-data-table-#{$version}'] {
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 	--epods--color-input-text: var(--epods--color-text-primary);
@@ -24,10 +24,10 @@
 	--epods--padding-left-input: 8px;
 	--epods--padding-color-height-input: 14px;
 
-	--epods--input-large-height: 36px;
-	--epods--input-default-height: 30px;
-	--epods--input-compact-height: 26px;
-	--epods--input-mini-height: 22px;
+	--epods--input-large-height: 52px;
+	--epods--input-default-height: 36px;
+	--epods--input-compact-height: 30px;
+	--epods--input-mini-height: 26px;
 
 	/*
 	 It has the same values independent on the viewport

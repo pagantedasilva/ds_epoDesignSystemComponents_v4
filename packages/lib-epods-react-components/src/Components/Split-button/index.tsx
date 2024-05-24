@@ -92,7 +92,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes & Omit<React.Comp
 				aria-label='Optional actions'
 				buttongroupShape="last"
 				styleListContainer={{
-					width: '110px',
+					width: 'content-fit',
 				}}
 				popoverPlacement={'bottomRight'}
 				icon={null as any}

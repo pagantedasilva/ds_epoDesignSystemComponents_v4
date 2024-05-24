@@ -19,7 +19,15 @@ export default {
 			control: {
 				type: 'select',
 				options: ['mini', 'compact', 'default', 'large'],
-				defaultValue: 'default'
+				defaultValue: 'default',
+			},
+		},
+		checkboxSize: {
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['mini', 'compact', 'default', 'large'],
+				defaultValue: 'default',
 			},
 		},
 		checkmarkIcon: { table: { disable: true } },
@@ -67,7 +75,13 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: CheckboxProps) => {
+export const PlaygroundLite = ({
+	children = 'Checkbox label',
+	description = 'Optional text',
+	size,
+	checkboxSize,
+	...args
+}: CheckboxProps) => {
 	const [value, setValue] = useState(false);
 	return (
 		<div
@@ -83,6 +97,7 @@ export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Opt
 				description={description}
 				checked={value}
 				size={size}
+				checkboxSize={checkboxSize}
 				onChange={(e: any) => {
 					setValue(e.target.checked);
 					args.onChange && args.onChange(e);

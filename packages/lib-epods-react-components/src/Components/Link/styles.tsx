@@ -34,7 +34,7 @@ const getLineHeight = (size: TSize) => {
 export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme: typeof Theme; size: TSize }) => {
 	return {
 		textDecoration: 'none',
-		fontFamily: theme.link.linkTextFamily,
+		fontFamily: 'var(--epods--font-base)',
 		fontWeight: 'normal',
 		fontSize: getFontSize(size),
 		lineHeight: getLineHeight(size),
@@ -73,7 +73,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 
 export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disabled, $theme, size = 'default' }) => ({
 	textDecoration: 'none',
-	fontFamily: $theme.link.linkTextFamily,
+	fontFamily: 'var(--epods--font-base)',
 	fontWeight: 'normal',
 	fontSize: getFontSize(size),
 	lineHeight: getLineHeight(size),

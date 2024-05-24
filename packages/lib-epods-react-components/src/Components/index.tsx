@@ -80,6 +80,7 @@ export { Header } from './Header';
 export { Paginator } from './Paginator';
 export { SplitButton } from './Split-button';
 export { FileNumberInput } from './File-number-input';
+export { HeaderNeutral } from './Header-neutral';
 
 /**
  * CKEDITOR PLUGINS

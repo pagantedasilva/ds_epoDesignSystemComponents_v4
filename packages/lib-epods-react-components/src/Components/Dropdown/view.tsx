@@ -42,6 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		labelKey = 'label',
 		valueKey = 'id',
 		positive = false,
+		size = 'default',
 		overrides,
 		getOptionLabel,
 	} = props;
@@ -116,11 +117,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					height: '1px',
 					background: 'var(--epods--color-border-light)',
 					width: '100%',
-					marginTop: 'var(--epods--space-inset-s2)',
-					marginBottom: 'var(--epods--space-inset-s2)'
+					marginTop: '0',
+					marginBottom: '0'
 				})}></div>
 				 :
-				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+				<div style={{ display: 'flex', alignItems: 'center', width: '100%', 
+				height: 'var(--epods--list-item-' + size + '-height)' }}>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one

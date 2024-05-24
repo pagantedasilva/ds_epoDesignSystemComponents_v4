@@ -20,8 +20,8 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: ``
-			}
+				code: ``,
+			},
 		},
 	},
 };
@@ -39,7 +39,6 @@ export const NestedGroupsWithPanels = () => {
 	};
 	return (
 		<div style={{ width: '400px' }}>
-
 			<StatefulPanel
 				hideSeparator
 				hideShadow
@@ -47,7 +46,15 @@ export const NestedGroupsWithPanels = () => {
 				size="mini"
 				initialState={{ expanded: true }}
 				title={
-					<div className="w-100" onClick={(e) => { e.stopPropagation(); }} onKeyDown={(e) => { e.stopPropagation(); }}>
+					<div
+						className="w-100"
+						onClick={e => {
+							e.stopPropagation();
+						}}
+						onKeyDown={e => {
+							e.stopPropagation();
+						}}
+					>
 						<Checkbox
 							className={css({ width: 'calc(100% - 20px)' })}
 							aria-label="Checkbox label"
@@ -61,9 +68,10 @@ export const NestedGroupsWithPanels = () => {
 						>
 							Indeterminate checkbox if not all subcheckboxes are checked
 						</Checkbox>
-					</div>}
+					</div>
+				}
 			>
-				<div className='pl-s ml-l'>
+				<div className="pl-s ml-l">
 					<Checkbox
 						className="mb-xs"
 						aria-label="Checkbox label"
@@ -86,8 +94,7 @@ export const NestedGroupsWithPanels = () => {
 						Second subcheckbox
 					</Checkbox>
 				</div>
-				<div className='ml-l'>
-
+				<div className="ml-l">
 					<StatefulPanel
 						hideSeparator
 						hideShadow
@@ -95,7 +102,15 @@ export const NestedGroupsWithPanels = () => {
 						size="mini"
 						initialState={{ expanded: true }}
 						title={
-							<div className="w-100" onClick={(e) => { e.stopPropagation(); }} onKeyDown={(e) => { e.stopPropagation(); }}>
+							<div
+								className="w-100"
+								onClick={e => {
+									e.stopPropagation();
+								}}
+								onKeyDown={e => {
+									e.stopPropagation();
+								}}
+							>
 								<Checkbox
 									className={css({ width: 'calc(100% - 20px)' })}
 									aria-label="Checkbox label"
@@ -108,10 +123,11 @@ export const NestedGroupsWithPanels = () => {
 									checked={checkA && checkB}
 								>
 									Indeterminate checkbox if not all subcheckboxes are checked
-								</Checkbox></div>
+								</Checkbox>
+							</div>
 						}
 					>
-						<div className='pl-s ml-l'>
+						<div className="pl-s ml-l">
 							<Checkbox
 								className="mb-xs"
 								aria-label="Checkbox label"
