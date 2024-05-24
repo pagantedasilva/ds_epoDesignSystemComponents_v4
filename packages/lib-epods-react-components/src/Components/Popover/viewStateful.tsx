@@ -1,7 +1,7 @@
 import React from 'react';
 import { mergeOverrides } from 'baseui';
 import { StatefulPopover as BWStatefulPopover } from 'baseui/popover';
-import { IDummyProps } from './typesStateful';
+import { IDummyProps, State } from './typesStateful';
 import { overrides as customOverrides } from './overrides';
 
 export const StatefulPopover = (props: IDummyProps) => {

@@ -126,7 +126,7 @@ describe('History with sort descending', () => {
 			fireEvent.focus(authorRoles[0].firstElementChild);
 		}
 
-		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
+		expect(container.querySelector('div[data-epo="epo-popover-30x"]')).toBeInTheDocument();
 	});
 
 	test('should have overflow control styles on event author element and not on comments', () => {

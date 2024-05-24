@@ -253,7 +253,7 @@ describe('History with list layout and sort descending', () => {
         fireEvent.focus(authorRoles[0]);
 
         expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument()
-        expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument()
+        expect(container.querySelector('div[data-epo="epo-popover-30x"]')).toBeInTheDocument()
     })
 
     test('should have overflow control styles on event author element and not on comments', () => {
@@ -478,7 +478,7 @@ describe('History with grid layout and sort ascending', () => {
         fireEvent.focus(authorRoles[0]);
 
         expect(screen.getByText('ROLE: Jean François')).toBeInTheDocument()
-        expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument()
+        expect(container.querySelector('div[data-epo="epo-popover-30x"]')).toBeInTheDocument()
     })
 
     xtest('should have overflow control styles on comments and not on event author element', () => {
