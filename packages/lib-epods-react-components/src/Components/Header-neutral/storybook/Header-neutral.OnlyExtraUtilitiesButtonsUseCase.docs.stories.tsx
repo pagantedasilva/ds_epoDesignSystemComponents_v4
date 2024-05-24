@@ -162,10 +162,11 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			productLogo
 			productLogoAsSVG={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
+				size="var(--epods--icon-size-medium)"
 				title="menu icon"
 			/>}
+			appSwitcherTitle='Apps and services'
+			settingsTitle='Settings'
 			productName='Digital file repository'
 			leftLayout={<div className='d-flex align-items-center'>
 				{leftLayout}
