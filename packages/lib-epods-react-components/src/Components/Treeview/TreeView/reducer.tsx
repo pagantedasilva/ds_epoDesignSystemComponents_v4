@@ -2,7 +2,7 @@ import { Dispatch, ReducerAction, ReducerState, useEffect, useReducer } from 're
 import { treeTypes } from './types';
 import { difference, focusRef, isBranchNode, propagateSelectChange, symmetricDifference, usePrevious } from './utils';
 
-type actionType = {
+export type actionType = {
 	keepFocus?: boolean;
 	NotUserAction?: boolean;
 	NotUserActions?: boolean;
@@ -14,14 +14,14 @@ type actionType = {
 	multiSelect?: boolean;
 };
 
-type stateType = {
+export type stateType = {
 	expandedIds: Set<string>;
 	disabledIds: Set<string>;
 	halfSelectedIds: Set<string>;
 	selectedIds: Set<string>;
 	tabbableId: string;
 	lastUserSelect: string;
-	isFocused?: boolean;
+	isFocused: boolean;
 	lastAction?: string;
 	lastInteractedWith?: string;
 };
@@ -405,5 +405,5 @@ export const useTree = ({
 		}
 	}, [tabbableId, nodeRefs, lastInteractedWith]);
 
-	return [state, dispatch];
+	return {state, dispatch};
 };

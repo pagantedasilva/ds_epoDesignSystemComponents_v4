@@ -31,7 +31,7 @@ export const TreeView = React.forwardRef(function TreeView(
 	ref,
 ) {
 	const nodeRefs = useRef({});
-	const [state, dispatch]: any = useTree({
+	const {state, dispatch} = useTree({
 		data,
 		defaultExpandedIds,
 		defaultSelectedIds,
@@ -64,7 +64,7 @@ export const TreeView = React.forwardRef(function TreeView(
 							treeState: state,
 							dispatch,
 						});
-					dispatch({ type: treeTypes.blur });
+					dispatch({ type: treeTypes.blur, id: '' });
 				});
 			}}
 			onKeyDown={handleKeyDown({
@@ -73,7 +73,6 @@ export const TreeView = React.forwardRef(function TreeView(
 				expandedIds: state.expandedIds,
 				selectedIds: state.selectedIds,
 				disabledIds: state.disabledIds,
-				halfSelectedIds: state.halfSelectedIds,
 				dispatch,
 				propagateCollapse,
 				propagateSelect,
@@ -99,7 +98,6 @@ export const TreeView = React.forwardRef(function TreeView(
 					nodeRenderer={nodeRenderer}
 					propagateCollapse={propagateCollapse}
 					propagateSelect={propagateSelect}
-					propagateSelectUpwards={propagateSelectUpwards}
 					multiSelect={multiSelect}
 					togglableSelect={togglableSelect}
 					clickAction={clickAction || clickActions.select}

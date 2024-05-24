@@ -29,14 +29,14 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
 		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: 'var(--epods--treeview-border-style)',
 		borderRightWidth: 'var(--epods--treeview-border-width)',
-		borderRightColor: isSelected ? 'var(--epods--color-bg-primary)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--color-bg-primary)' : 'transparent',
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
 	} as any;
 });
 
-export const TreeItemElement = styled<'div', any, typeof Theme>('div', ({ ...props }: any) => {
+export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
 	return {
 		marginRight: 'var(--epods--space-inset-s)',
 	};

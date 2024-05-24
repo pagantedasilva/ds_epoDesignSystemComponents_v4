@@ -15,7 +15,7 @@ export const argTypes = {
 		table: {
 			category: 'Control',
 			type: {
-				summary: ['compact', 'default'],
+				summary: ['compact', 'compact2', 'default'],
 			},
 			defaultValue: {
 				summary: 'default',

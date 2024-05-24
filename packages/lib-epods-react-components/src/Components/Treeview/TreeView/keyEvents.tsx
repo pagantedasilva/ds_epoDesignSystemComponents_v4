@@ -1,14 +1,30 @@
+import { KeyboardEvent } from 'react';
+import { actionType } from './reducer';
 import { treeTypes } from './types';
 import {
+	getAccessibleRange,
 	getDescendants,
 	getLastAccessible,
 	getNextAccessible,
 	getParent,
 	getPreviousAccessible,
 	isBranchNode,
-	getAccessibleRange,
 	propagatedIds,
 } from './utils';
+
+type handleKeyDownProps = {
+	data: any[];
+	expandedIds: Set<string>;
+	selectedIds: Set<string>;
+	disabledIds: Set<string>;
+	tabbableId: string;
+	dispatch: React.Dispatch<actionType>;
+	propagateCollapse: boolean;
+	propagateSelect: boolean;
+	multiSelect: boolean;
+	expandOnKeyboardSelect: boolean;
+	togglableSelect: boolean;
+};
 
 export const handleKeyDown = ({
 	data,
@@ -22,7 +38,7 @@ export const handleKeyDown = ({
 	multiSelect,
 	expandOnKeyboardSelect,
 	togglableSelect,
-}: any) => (event: any) => {
+}: handleKeyDownProps) => (event: KeyboardEvent) => {
 	const element = data[tabbableId];
 	const id = element.id;
 	if (event.ctrlKey) {
@@ -38,6 +54,7 @@ export const handleKeyDown = ({
 				select: Array.from(selectedIds).filter(id => !disabledIds.has(id)).length !== ids.length,
 				ids,
 				lastInteractedWith: element.id,
+				id: '',
 			});
 		} else if (event.shiftKey && (event.key === 'Home' || event.key === 'End')) {
 			const newId = event.key === 'Home' ? data[0].children[0] : getLastAccessible(data, id, expandedIds);
@@ -52,6 +69,7 @@ export const handleKeyDown = ({
 				multiSelect,
 				select: true,
 				ids: propagateSelect ? propagatedIds(data, range, disabledIds) : range,
+				id: '',
 			});
 			dispatch({
 				type: treeTypes.focus,
@@ -74,6 +92,7 @@ export const handleKeyDown = ({
 						select: true,
 						multiSelect,
 						lastInteractedWith: previous,
+						id: '',
 					});
 					dispatch({
 						type: treeTypes.focus,
@@ -93,6 +112,7 @@ export const handleKeyDown = ({
 						multiSelect,
 						select: true,
 						lastInteractedWith: next,
+						id: '',
 					});
 					dispatch({
 						type: treeTypes.focus,
@@ -140,6 +160,7 @@ export const handleKeyDown = ({
 						type: treeTypes.collapseMany,
 						ids,
 						lastInteractedWith: element.id,
+						id: '',
 					});
 				} else {
 					dispatch({
@@ -201,6 +222,7 @@ export const handleKeyDown = ({
 				type: treeTypes.expandMany,
 				ids: nodes,
 				lastInteractedWith: id,
+				id: '',
 			});
 			return;
 		}
@@ -223,6 +245,7 @@ export const handleKeyDown = ({
 					select: togglableSelect ? !selectedIds.has(id) : true,
 					multiSelect,
 					lastInteractedWith: id,
+					id: '',
 				});
 			expandOnKeyboardSelect && dispatch({ type: treeTypes.toggle, id, lastInteractedWith: id });
 			return;
