@@ -17,7 +17,7 @@ import { useStyletron } from '../../../../Themes';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { Tag } from '../../../Tag';
 
 export default {

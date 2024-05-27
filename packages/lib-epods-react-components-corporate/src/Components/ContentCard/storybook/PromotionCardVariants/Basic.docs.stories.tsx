@@ -4,7 +4,7 @@ import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection 
 import { useStyletron } from '../../../../Themes';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { Tag } from '../../../Tag';
 
 export default {

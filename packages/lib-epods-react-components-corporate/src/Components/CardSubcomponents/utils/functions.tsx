@@ -1,13 +1,6 @@
 import React, { ForwardedRef } from 'react';
-import { StyleObject } from 'styletron-react';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-
-export type CardSubcomponentProps = {
-	children?: React.ReactNode;
-	overrides?: {
-		style?: StyleObject;
-	};
-} & React.ComponentPropsWithRef<any>;
+import { CardSubcomponentProps } from '../types';
 
 export const createCardSubcomponent = (styles: object, elementType = 'div') => {
 	return React.forwardRef((props: CardSubcomponentProps, ref: ForwardedRef<HTMLElement>) => {

@@ -18,7 +18,7 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Events',

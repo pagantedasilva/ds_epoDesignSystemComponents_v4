@@ -5,7 +5,7 @@ import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/EIA Finalists',

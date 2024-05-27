@@ -6,7 +6,7 @@ import { ContentCard, ContentCardContent, ContentCardKeyPoints, ContentCardNoMed
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Job Vacancies',

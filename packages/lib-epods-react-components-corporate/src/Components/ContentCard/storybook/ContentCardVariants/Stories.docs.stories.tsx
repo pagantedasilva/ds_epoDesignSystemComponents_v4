@@ -9,7 +9,7 @@ import {
 	ContentCardTag,
 } from '../..';
 import { useStyletron } from '../../../../Themes';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Stories',

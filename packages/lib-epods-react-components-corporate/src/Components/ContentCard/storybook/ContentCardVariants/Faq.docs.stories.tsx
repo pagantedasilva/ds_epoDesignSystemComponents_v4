@@ -1,7 +1,7 @@
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardNoMedia, ContentCardTag, ContentCardTagSection } from '../..';
 import { Tag } from '../../../Tag';
-import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 
