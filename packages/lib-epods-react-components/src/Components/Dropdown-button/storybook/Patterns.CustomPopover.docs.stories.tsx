@@ -58,8 +58,10 @@ export const CustomListOptions = () => {
 		borderRadius: '6px',
 	});
 
-	const [itemsPerLevel, setItemsPerLevel] = React.useState([5]);
-	const [numberOfItems, setNumberOfItems] = React.useState([20]);
+	const [itemsPerLevel, setItemsPerLevel] = React.useState([3]);
+	const [numberOfItems, setNumberOfItems] = React.useState([10]);
+
+	const items = generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator);
 
 	return (
 		<div
@@ -76,7 +78,7 @@ export const CustomListOptions = () => {
 				})}
 			>
 				<div className={sliderCard}>
-					<p>Items per level</p>
+					<p>Number of levels</p>
 					<Slider
 						value={itemsPerLevel}
 						onChange={({ value }) => value && setItemsPerLevel(value)}
@@ -87,7 +89,7 @@ export const CustomListOptions = () => {
 				</div>
 
 				<div className={sliderCard}>
-					<p>Number of levels</p>
+					<p>Items per level</p>
 					<Slider
 						value={numberOfItems}
 						onChange={({ value }) => value && setNumberOfItems(value)}
@@ -112,7 +114,7 @@ export const CustomListOptions = () => {
 						onItemSelect={(item: any) => {
 							console.log(`${item.item.label} selected`);
 						}}
-						items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
+						items={items}
 						styleListContainer={{
 							width: '300px',
 						}}
@@ -132,20 +134,13 @@ export const CustomListOptions = () => {
 							width: '300px',
 						}}
 						// overrides={overridesSample}
-						nestedComponent={
-							<NestedMenusNew
-								items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
-							/>
-						}
+						nestedComponent={<NestedMenusNew items={items} />}
 					/>
 				</div>
 
 				<div className={cardClass}>
 					<h3>New drop dropdown</h3>
-					<DropdownMenu
-						items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
-						label={'test'}
-					/>
+					<DropdownMenu items={items} label={'test'} />
 				</div>
 			</div>
 		</div>
@@ -158,11 +153,17 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 
 		return Array.from({ length: numItems }, (_, index) => {
 			const content = contentGenerator(level, index);
+			let sublist: any = undefined;
+			if (index % 2 === 0 && level < depth) {
+				sublist = generateItem(level + 1);
+			} else {
+				sublist = undefined;
+			}
 			return {
 				icon: content.icon,
 				label: content.label,
-				custom: { subLabel: content.subLabel },
-				subList: level < depth ? generateItem(level + 1) : undefined,
+				// custom: { subLabel: content.subLabel },
+				subList: sublist,
 			};
 		});
 	};
@@ -173,5 +174,5 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 const exampleContentGenerator = (level, index) => ({
 	icon: level % 2 === 0 ? 'folder' : 'description',
 	label: <div>{`Level ${level} Item ${index + 1} div`}</div>,
-	subLabel: `Level ${level} SubLabel ${index + 1}`,
+	// subLabel: `Level ${level} SubLabel ${index + 1}`,
 });

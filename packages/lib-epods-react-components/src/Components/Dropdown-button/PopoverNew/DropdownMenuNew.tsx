@@ -25,6 +25,7 @@ import {
 } from '@floating-ui/react';
 import * as React from 'react';
 import { useStyletron } from 'styletron-react';
+import { Button } from '../../Button';
 
 const MenuContext = React.createContext<{
 	getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -44,16 +45,19 @@ interface MenuProps {
 	label: string;
 	nested?: boolean;
 	children?: React.ReactNode;
+	icon?: any;
 }
 
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
-	({ children, label, ...props }, forwardedRef) => {
+	({ children, label, icon, ...props }, forwardedRef) => {
 		const [css] = useStyletron();
 
 		const rootMenuClass = css({
 			// fontSize: '16px',
 			// borderRadius: '6px',
 			// border: '1px solid pink',
+			width: 'fit-content',
+			// height: 'fit-content',
 			':hover': {
 				background: 'lightblue',
 			},
@@ -63,39 +67,45 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 		});
 
 		const menuClass = css({
-			background: 'rgba(255, 255, 255, 0.8)',
 			padding: '4px',
 			borderRadius: '6px',
 			outline: '0',
+			display: 'flex',
+			flexDirection: 'column',
+			gap: '8px',
+			// width: '300px',
 			maxHeight: '50vh',
 			overflowY: 'auto',
+			boxShadow: 'var(--epods--box-shadow-third-bottom)',
+			background: 'var(--epods--color-bg-third-elevation)',
+			border: '1px solid lightgrey',
 		});
 
 		const menuItemClass = css({
 			display: 'flex',
-			justifyContent: 'space-between',
+			justifyContent: 'start',
 			alignItems: 'center',
-			background: 'none',
-			width: '100%',
-			border: 'none',
-			borderRadius: '4px',
-			fontSize: '16px',
-			textAlign: 'left',
-			lineHeight: '1.8',
-			minWidth: '110px',
-			margin: '0',
-			outline: '0',
-			':focus': {
-				background: 'purple',
-				color: 'white',
-			},
-			'[data-nested][data-open]:not([data-focus-inside])': {
-				background: 'green',
-				color: 'white',
-			},
-			'[data-focus-inside][data-open]': {
-				background: 'orange',
-			},
+			// background: 'none',
+			// width: '100%',
+			// border: 'none',
+			// borderRadius: '4px',
+			// fontSize: '16px',
+			// textAlign: 'left',
+			// lineHeight: '1.8',
+			// minWidth: '110px',
+			// margin: '0',
+			// outline: '0',
+			// ':focus': {
+			// 	background: 'purple',
+			// 	color: 'white',
+			// },
+			// '[data-nested][data-open]:not([data-focus-inside])': {
+			// 	background: 'green',
+			// 	color: 'white',
+			// },
+			// '[data-focus-inside][data-open]': {
+			// 	background: 'orange',
+			// },
 		});
 
 		const [isOpen, setIsOpen] = React.useState(false);
@@ -187,7 +197,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 
 		return (
 			<FloatingNode id={nodeId}>
-				<button
+				{/* <button
 					ref={useMergeRefs([refs.setReference, item.ref, forwardedRef])}
 					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
 					role={isNested ? 'menuitem' : undefined}
@@ -212,7 +222,33 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 							▶
 						</span>
 					)}
-				</button>
+				</button> */}
+				<Button
+					ref={useMergeRefs([refs.setReference, item.ref, forwardedRef])}
+					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
+					role={isNested ? 'menuitem' : undefined}
+					data-open={isOpen ? '' : undefined}
+					data-nested={isNested ? '' : undefined}
+					data-focus-inside={hasFocusInside ? '' : undefined}
+					className={menuItemClass}
+					{...getReferenceProps(
+						parent.getItemProps({
+							...props,
+							onFocus(event: React.FocusEvent<HTMLButtonElement>) {
+								props.onFocus?.(event);
+								setHasFocusInside(false);
+								parent.setHasFocusInside(true);
+							},
+						}),
+					)}
+					iconBefore={icon}
+					iconAfter={isNested ? 'keyboard_arrow_right' : undefined}
+					size="default"
+					aria-label={label}
+					theme="tertiary-phantom"
+				>
+					{label}
+				</Button>
 				<MenuContext.Provider
 					value={{
 						activeIndex,
@@ -252,12 +288,13 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 interface MenuItemProps {
 	label: string;
 	disabled?: boolean;
+	icon: string;
 }
 
 export const MenuItem = React.forwardRef<
 	HTMLButtonElement,
 	MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ label, disabled, ...props }, forwardedRef) => {
+>(({ label, disabled, icon, ...props }, forwardedRef) => {
 	const [css] = useStyletron();
 	const menu = React.useContext(MenuContext);
 	const item = useListItem({ label: disabled ? null : label });
@@ -289,12 +326,9 @@ export const MenuItem = React.forwardRef<
 	});
 
 	return (
-		<button
-			{...props}
+		<Button
 			ref={useMergeRefs([item.ref, forwardedRef])}
-			type="button"
 			role="menuitem"
-			className={buttonClass}
 			tabIndex={isActive ? 0 : -1}
 			disabled={disabled}
 			{...menu.getItemProps({
@@ -307,10 +341,39 @@ export const MenuItem = React.forwardRef<
 					menu.setHasFocusInside(true);
 				},
 			})}
+			iconBefore={icon}
+			size="default"
+			aria-label={label}
+			theme="tertiary-phantom"
+			// className={menuItemClass}
 		>
 			{label}
-		</button>
+		</Button>
 	);
+
+	// return (
+	// 	<button
+	// 		{...props}
+	// 		ref={useMergeRefs([item.ref, forwardedRef])}
+	// 		type="button"
+	// 		role="menuitem"
+	// 		className={buttonClass}
+	// 		tabIndex={isActive ? 0 : -1}
+	// 		disabled={disabled}
+	// 		{...menu.getItemProps({
+	// 			onClick(event: React.MouseEvent<HTMLButtonElement>) {
+	// 				props.onClick?.(event);
+	// 				tree?.events.emit('click');
+	// 			},
+	// 			onFocus(event: React.FocusEvent<HTMLButtonElement>) {
+	// 				props.onFocus?.(event);
+	// 				menu.setHasFocusInside(true);
+	// 			},
+	// 		})}
+	// 	>
+	// 		{label}
+	// 	</button>
+	// );
 });
 
 export const Menu = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
