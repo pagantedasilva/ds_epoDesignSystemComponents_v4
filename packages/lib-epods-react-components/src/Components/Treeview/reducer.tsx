@@ -26,236 +26,274 @@ export type stateType = {
 	lastInteractedWith?: string;
 };
 
+const collapseReduce = (state: stateType, action: actionType) => {
+	const expandedIds = new Set(state.expandedIds);
+	expandedIds.delete(action.id);
+	return {
+		...state,
+		expandedIds,
+		tabbableId: action.id,
+		isFocused: true,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const collapseManyReduce = (state: stateType, action: actionType) => {
+	const expandedIds = new Set(state.expandedIds);
+	if (action.ids) {
+		for (const id of action.ids) {
+			expandedIds.delete(id);
+		}
+	}
+	return {
+		...state,
+		expandedIds,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const expandReduce = (state: stateType, action: actionType) => {
+	const expandedIds = new Set(state.expandedIds);
+	expandedIds.add(action.id);
+	return {
+		...state,
+		expandedIds,
+		tabbableId: action.id,
+		isFocused: true,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const expandManyReduce = (state: stateType, action: actionType) => {
+	if (action.ids) {
+		const expandedIds = new Set([...state.expandedIds, ...action.ids]);
+		return {
+			...state,
+			expandedIds,
+			lastAction: action.type,
+			lastInteractedWith: action.lastInteractedWith,
+		};
+	}
+	return {
+		...state,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const toggleReduce = (state: stateType, action: actionType) => {
+	const expandedIds = new Set(state.expandedIds);
+	if (state.expandedIds.has(action.id)) expandedIds.delete(action.id);
+	else expandedIds.add(action.id);
+	return {
+		...state,
+		expandedIds,
+		tabbableId: action.id,
+		isFocused: true,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const halfSelectReduce = (state: stateType, action: actionType) => {
+	if (state.disabledIds.has(action.id)) return state;
+	const halfSelectedIds = new Set(state.halfSelectedIds);
+	const selectedIds = new Set(state.selectedIds);
+	halfSelectedIds.add(action.id);
+	selectedIds.delete(action.id);
+	return {
+		...state,
+		selectedIds,
+		halfSelectedIds,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const selectReduce = (state: stateType, action: actionType) => {
+	if (state.disabledIds.has(action.id)) return state;
+	let selectedIds;
+	if (action.multiSelect) {
+		selectedIds = new Set(state.selectedIds);
+		selectedIds.add(action.id);
+	} else {
+		selectedIds = new Set();
+		selectedIds.add(action.id);
+	}
+
+	const halfSelectedIds = new Set(state.halfSelectedIds);
+	halfSelectedIds.delete(action.id);
+	return {
+		...state,
+		selectedIds,
+		halfSelectedIds,
+		tabbableId: action.keepFocus ? state.tabbableId : action.id,
+		isFocused: true,
+		lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const deselectReduce = (state: stateType, action: actionType) => {
+	if (state.disabledIds.has(action.id)) return state;
+	let selectedIds;
+	if (action.multiSelect) {
+		selectedIds = new Set(state.selectedIds);
+		selectedIds.delete(action.id);
+	} else {
+		selectedIds = new Set();
+	}
+	const halfSelectedIds = new Set(state.halfSelectedIds);
+	halfSelectedIds.delete(action.id);
+	return {
+		...state,
+		selectedIds,
+		halfSelectedIds,
+		tabbableId: action.keepFocus ? state.tabbableId : action.id,
+		isFocused: true,
+		lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const toggleSelectReduce = (state: stateType, action: actionType) => {
+	if (state.disabledIds.has(action.id)) return state;
+	let selectedIds;
+	const isSelected = state.selectedIds.has(action.id);
+	if (action.multiSelect) {
+		selectedIds = new Set(state.selectedIds);
+		if (isSelected) selectedIds.delete(action.id);
+		else selectedIds.add(action.id);
+	} else {
+		selectedIds = new Set();
+		if (!isSelected) selectedIds.add(action.id);
+	}
+
+	const halfSelectedIds = new Set(state.halfSelectedIds);
+	halfSelectedIds.delete(action.id);
+	return {
+		...state,
+		selectedIds,
+		halfSelectedIds,
+		tabbableId: action.id,
+		isFocused: true,
+		lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const changeSelectManyReduce = (state: stateType, action: actionType) => {
+	let selectedIds: Set<string>;
+	if (action.multiSelect && action.ids) {
+		const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
+		if (action.select) {
+			const setIds = new Set<string>(ids);
+			selectedIds = new Set([...Array.from(state.selectedIds), ...Array.from(setIds)]);
+		} else {
+			selectedIds = difference(state.selectedIds, new Set<string>(ids));
+		}
+		const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
+		return {
+			...state,
+			selectedIds,
+			halfSelectedIds,
+			lastAction: action.type,
+			lastInteractedWith: action.lastInteractedWith,
+		};
+	}
+	return state;
+}
+
+const exclusiveChangeSelectManyReduce = (state: stateType, action: actionType) => {
+	let selectedIds;
+	const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
+	if (action.multiSelect) {
+		if (action.select) {
+			selectedIds = new Set(ids);
+		} else {
+			selectedIds = difference(state.selectedIds, new Set(ids));
+		}
+		const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
+		return {
+			...state,
+			selectedIds,
+			halfSelectedIds,
+			lastAction: action.type,
+			lastInteractedWith: action.lastInteractedWith,
+		};
+	}
+	return state;
+}
+
+const focusReduce = (state: stateType, action: actionType) => {
+	return {
+		...state,
+		tabbableId: action.id,
+		isFocused: true,
+		lastAction: action.type,
+		lastInteractedWith: action.lastInteractedWith,
+	};
+}
+
+const blurReduce = (state: stateType, action: actionType) => {
+	return {
+		...state,
+		isFocused: false,
+	};
+}
+
+const disableReduce = (state: stateType, action: actionType) => {
+	const disabledIds = new Set(state.disabledIds);
+	disabledIds.add(action.id);
+	return {
+		...state,
+		disabledIds,
+	};
+}
+
+const enableReduce = (state: stateType, action: actionType) => {
+	const disabledIds = new Set(state.disabledIds);
+	disabledIds.delete(action.id);
+	return {
+		...state,
+		disabledIds,
+	};
+}
+
 export const treeReducer = (state: stateType, action: actionType): stateType => {
-	switch (action.type) {
-		case treeTypes.collapse: {
-			const expandedIds = new Set(state.expandedIds);
-			expandedIds.delete(action.id);
-			return {
-				...state,
-				expandedIds,
-				tabbableId: action.id,
-				isFocused: true,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.collapseMany: {
-			const expandedIds = new Set(state.expandedIds);
-			if (action.ids) {
-				for (const id of action.ids) {
-					expandedIds.delete(id);
-				}
-			}
-			return {
-				...state,
-				expandedIds,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.expand: {
-			const expandedIds = new Set(state.expandedIds);
-			expandedIds.add(action.id);
-			return {
-				...state,
-				expandedIds,
-				tabbableId: action.id,
-				isFocused: true,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.expandMany: {
-			if (action.ids) {
-				const expandedIds = new Set([...state.expandedIds, ...action.ids]);
-				return {
-					...state,
-					expandedIds,
-					lastAction: action.type,
-					lastInteractedWith: action.lastInteractedWith,
-				};
-			}
-			return {
-				...state,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.toggle: {
-			const expandedIds = new Set(state.expandedIds);
-			if (state.expandedIds.has(action.id)) expandedIds.delete(action.id);
-			else expandedIds.add(action.id);
-			return {
-				...state,
-				expandedIds,
-				tabbableId: action.id,
-				isFocused: true,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.halfSelect: {
-			if (state.disabledIds.has(action.id)) return state;
-			const halfSelectedIds = new Set(state.halfSelectedIds);
-			const selectedIds = new Set(state.selectedIds);
-			halfSelectedIds.add(action.id);
-			selectedIds.delete(action.id);
-			return {
-				...state,
-				selectedIds,
-				halfSelectedIds,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.select: {
-			if (state.disabledIds.has(action.id)) return state;
-			let selectedIds;
-			if (action.multiSelect) {
-				selectedIds = new Set(state.selectedIds);
-				selectedIds.add(action.id);
-			} else {
-				selectedIds = new Set();
-				selectedIds.add(action.id);
-			}
+	const actionReducers = {
+		[treeTypes.collapse]: collapseReduce,
+		[treeTypes.collapseMany]: collapseManyReduce,
+		[treeTypes.expand]: expandReduce,
+		[treeTypes.expandMany]: expandManyReduce,
+		[treeTypes.toggle]: toggleReduce,
+		[treeTypes.halfSelect]: halfSelectReduce,
+		[treeTypes.select]: selectReduce,
+		[treeTypes.deselect]: deselectReduce,
+		[treeTypes.toggleSelect]: toggleSelectReduce,
+		[treeTypes.changeSelectMany]: changeSelectManyReduce,
+		[treeTypes.exclusiveChangeSelectMany]: exclusiveChangeSelectManyReduce,
+		[treeTypes.focus]: focusReduce,
+		[treeTypes.blur]: blurReduce,
+		[treeTypes.disable]: disableReduce,
+		[treeTypes.enable]: enableReduce,
+	};
 
-			const halfSelectedIds = new Set(state.halfSelectedIds);
-			halfSelectedIds.delete(action.id);
-			return {
-				...state,
-				selectedIds,
-				halfSelectedIds,
-				tabbableId: action.keepFocus ? state.tabbableId : action.id,
-				isFocused: true,
-				lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.deselect: {
-			if (state.disabledIds.has(action.id)) return state;
-			let selectedIds;
-			if (action.multiSelect) {
-				selectedIds = new Set(state.selectedIds);
-				selectedIds.delete(action.id);
-			} else {
-				selectedIds = new Set();
-			}
-			const halfSelectedIds = new Set(state.halfSelectedIds);
-			halfSelectedIds.delete(action.id);
-			return {
-				...state,
-				selectedIds,
-				halfSelectedIds,
-				tabbableId: action.keepFocus ? state.tabbableId : action.id,
-				isFocused: true,
-				lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.toggleSelect: {
-			if (state.disabledIds.has(action.id)) return state;
-			let selectedIds;
-			const isSelected = state.selectedIds.has(action.id);
-			if (action.multiSelect) {
-				selectedIds = new Set(state.selectedIds);
-				if (isSelected) selectedIds.delete(action.id);
-				else selectedIds.add(action.id);
-			} else {
-				selectedIds = new Set();
-				if (!isSelected) selectedIds.add(action.id);
-			}
+	const reduceFn = actionReducers[action.type || ''];
 
-			const halfSelectedIds = new Set(state.halfSelectedIds);
-			halfSelectedIds.delete(action.id);
-			return {
-				...state,
-				selectedIds,
-				halfSelectedIds,
-				tabbableId: action.id,
-				isFocused: true,
-				lastUserSelect: action.NotUserAction ? state.lastUserSelect : action.id,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		}
-		case treeTypes.changeSelectMany: {
-			let selectedIds: Set<string>;
-			if (action.multiSelect && action.ids) {
-				const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
-				if (action.select) {
-					const setIds = new Set<string>(ids);
-					selectedIds = new Set([...Array.from(state.selectedIds), ...Array.from(setIds)]);
-				} else {
-					selectedIds = difference(state.selectedIds, new Set<string>(ids));
-				}
-				const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
-				return {
-					...state,
-					selectedIds,
-					halfSelectedIds,
-					lastAction: action.type,
-					lastInteractedWith: action.lastInteractedWith,
-				};
-			}
-			return state;
-		}
-		case treeTypes.exclusiveChangeSelectMany: {
-			let selectedIds;
-			const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
-			if (action.multiSelect) {
-				if (action.select) {
-					selectedIds = new Set(ids);
-				} else {
-					selectedIds = difference(state.selectedIds, new Set(ids));
-				}
-				const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
-				return {
-					...state,
-					selectedIds,
-					halfSelectedIds,
-					lastAction: action.type,
-					lastInteractedWith: action.lastInteractedWith,
-				};
-			}
-			return state;
-		}
-		case treeTypes.focus:
-			return {
-				...state,
-				tabbableId: action.id,
-				isFocused: true,
-				lastAction: action.type,
-				lastInteractedWith: action.lastInteractedWith,
-			};
-		case treeTypes.blur:
-			return {
-				...state,
-				isFocused: false,
-			};
-		case treeTypes.disable: {
-			const disabledIds = new Set(state.disabledIds);
-			disabledIds.add(action.id);
-			return {
-				...state,
-				disabledIds,
-			};
-		}
-		case treeTypes.enable: {
-			const disabledIds = new Set(state.disabledIds);
-			disabledIds.delete(action.id);
-			return {
-				...state,
-				disabledIds,
-			};
-		}
-		default:
-			//throw new Error("Invalid action passed to the reducer");
-			return state;
+	if (reduceFn) {
+		return reduceFn(state, action);
+	} else {
+		return state;
 	}
 };
+
 
 type useTreeProps = {
 	data: any[];
