@@ -5,6 +5,9 @@ import { TItem } from '../types';
 import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
 import { NestedMenusNew } from '../PopoverNew/NestedMenusNew';
+import { DropdownMenu } from '../PopoverNew/DropdownMenu';
+import { useStyletron } from 'styletron-react';
+import { Slider, SliderProps } from '../../Slider';
 
 export default {
 	title: 'Basics/DropdownButton/Patterns/Custom list popover',
@@ -33,23 +36,119 @@ export default {
 };
 
 export const CustomListOptions = () => {
+	const [css] = useStyletron();
+
+	const cardClass = css({
+		display: 'flex',
+		flexDirection: 'column',
+		width: '250px',
+		border: '1px solid grey;',
+		borderRadius: '6px',
+		gap: '8px',
+		padding: '8px',
+	});
+
+	const sliderCard = css({
+		display: 'flex',
+		flexDirection: 'column',
+		gap: '8px',
+		padding: '8px',
+		width: '350px',
+		border: '1px solid grey;',
+		borderRadius: '6px',
+	});
+
+	const [itemsPerLevel, setItemsPerLevel] = React.useState([5]);
+	const [numberOfItems, setNumberOfItems] = React.useState([20]);
+
 	return (
-		<>
-			<p>TODO: Description</p>
-			<DropdownButton
-				aria-label="edit"
-				icon="mode_edit"
-				onItemSelect={(item: any) => {
-					console.log(`${item.item.label} selected`);
-				}}
-				styleListContainer={{
-					width: '300px',
-				}}
-				// overrides={overridesSample}
-				nestedComponent={<NestedMenusNew items={generateNestedList(3, 40, exampleContentGenerator)} />}
-			/>
-			<NestedMenusNew items={generateNestedList(3, 40, exampleContentGenerator)} />
-		</>
+		<div
+			className={css({
+				display: 'flex',
+				flexDirection: 'column',
+				gap: '8px',
+			})}
+		>
+			<div
+				className={css({
+					display: 'flex',
+					gap: '8px',
+				})}
+			>
+				<div className={sliderCard}>
+					<p>Items per level</p>
+					<Slider
+						value={itemsPerLevel}
+						onChange={({ value }) => value && setItemsPerLevel(value)}
+						onFinalChange={({ value }) => setItemsPerLevel(value)}
+						max={6}
+						min={1}
+					/>
+				</div>
+
+				<div className={sliderCard}>
+					<p>Number of levels</p>
+					<Slider
+						value={numberOfItems}
+						onChange={({ value }) => value && setNumberOfItems(value)}
+						onFinalChange={({ value }) => setNumberOfItems(value)}
+						max={40}
+						min={5}
+					/>
+				</div>
+			</div>
+
+			<div
+				className={css({
+					display: 'flex',
+					gap: '8px',
+				})}
+			>
+				<div className={cardClass}>
+					<h3>OLD dropdown</h3>
+					<DropdownButton
+						aria-label="edit"
+						icon="mode_edit"
+						onItemSelect={(item: any) => {
+							console.log(`${item.item.label} selected`);
+						}}
+						items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
+						styleListContainer={{
+							width: '300px',
+						}}
+						// overrides={overridesSample}
+					/>
+				</div>
+
+				<div className={cardClass}>
+					<h3>First proof of concept</h3>
+					<DropdownButton
+						aria-label="edit"
+						icon="mode_edit"
+						onItemSelect={(item: any) => {
+							console.log(`${item.item.label} selected`);
+						}}
+						styleListContainer={{
+							width: '300px',
+						}}
+						// overrides={overridesSample}
+						nestedComponent={
+							<NestedMenusNew
+								items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
+							/>
+						}
+					/>
+				</div>
+
+				<div className={cardClass}>
+					<h3>New drop dropdown</h3>
+					<DropdownMenu
+						items={generateNestedList(itemsPerLevel, numberOfItems, exampleContentGenerator)}
+						label={'test'}
+					/>
+				</div>
+			</div>
+		</div>
 	);
 };
 
@@ -73,6 +172,6 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 
 const exampleContentGenerator = (level, index) => ({
 	icon: level % 2 === 0 ? 'folder' : 'description',
-	label: `Level ${level} Item ${index + 1}`,
+	label: <div>{`Level ${level} Item ${index + 1} div`}</div>,
 	subLabel: `Level ${level} SubLabel ${index + 1}`,
 });

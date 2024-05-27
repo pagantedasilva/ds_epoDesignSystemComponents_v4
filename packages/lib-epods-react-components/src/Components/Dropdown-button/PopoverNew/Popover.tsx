@@ -6,6 +6,8 @@ import {
 	flip,
 	shift,
 	useClick,
+	useHover,
+	safePolygon,
 	useDismiss,
 	useRole,
 	useInteractions,
@@ -59,10 +61,17 @@ export function usePopover({
 	const click = useClick(context, {
 		enabled: controlledOpen == null,
 	});
+
+	const hover = useHover(context, {
+		enabled: controlledOpen == null,
+		delay: { open: 75 },
+		handleClose: safePolygon({ blockPointerEvents: true }),
+	});
+
 	const dismiss = useDismiss(context);
 	const role = useRole(context);
 
-	const interactions = useInteractions([click, dismiss, role]);
+	const interactions = useInteractions([hover, dismiss, role]);
 
 	return React.useMemo(
 		() => ({
