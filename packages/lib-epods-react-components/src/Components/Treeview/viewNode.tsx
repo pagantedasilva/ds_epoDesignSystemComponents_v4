@@ -212,7 +212,7 @@ export const Node = (props: NodeProps) => {
 				handleExpand,
 				treeState: state,
 			})}
-			<NodeGroup getClasses={getClasses} {...props} /> {/* //element={element} */}
+			<NodeGroup getClasses={getClasses} {...props} />
 		</li>
 	) : (
 		<li

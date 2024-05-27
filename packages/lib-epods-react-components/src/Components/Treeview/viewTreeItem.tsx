@@ -25,7 +25,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
 		...paddingSize(verticalPadding, horizontalPadding, verticalPadding, horizontalPadding),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
-		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+		color: 'var(--epods--color-text-primary)',
 		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: 'var(--epods--treeview-border-style)',
 		borderRightWidth: 'var(--epods--treeview-border-width)',
