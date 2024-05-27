@@ -13,4 +13,4 @@ jobs:
             runs-on: design-system-default
             build-tool: npm
             node-version: 20
-            axe-linter-config-file: axe-linter-config.yaml
+            axe-linter-config-file: axe-linter.yml
