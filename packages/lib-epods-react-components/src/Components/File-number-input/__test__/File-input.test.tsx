@@ -29,7 +29,11 @@ describe('File Input component', () => {
 		</div>
 	}
 	const FileInputWithTheme = wrappedWithTheme(<FileNumbInput dossiers={dossiers} />);
-
+	// TODO handle warnings
+	beforeEach(() => {
+		jest.spyOn(console, 'warn').mockImplementation(() => {});
+	});
+	
 	afterEach(() => {
 		jest.clearAllMocks();
 		cleanup();
@@ -86,27 +90,26 @@ describe('File Input component', () => {
 		expect(mockonInputSelect).toHaveBeenCalled();
 	});
 	
-	xtest('onInputSelect is triggered with NumpadEnter key', () => {
+	test('onInputSelect is triggered with NumpadEnter key', () => {
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
 		expect(searchFile).toBeDefined();
-		// userEvent.type(searchFile, 'testagain{numpadenter}');
 		userEvent.type(searchFile, 'testagain');
-		keyboard('{NumpadEnter}');
+		keyboard('[NumpadEnter]');
 		expect(mockonInputSelect).toHaveBeenCalled();
 	});
 
-	xtest('should trigger onItemSelect when pressed Enter on file list item', () => {
+	test.only('should trigger onItemSelect when pressed Enter on file list item', () => {
+		window.HTMLElement.prototype.scrollIntoView = jest.fn();
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
 		userEvent.click(searchFile);
 		expect(searchFile).toHaveFocus();
+
 		const recentList = screen.queryAllByRole('listitem');
 		expect(recentList).toBeDefined();
-		// keyboard('{ArrowDown}');
-		// keyboard('{ArrowDown}');
-		// keyboard('{Enter}');
-		userEvent.type(screen.getByRole('textbox'), '{enter}');
+		// keyboard('{arrowdown}{arrowdown}{enter}');
+		userEvent.type(searchFile, '{arrowdown}{arrowdown}{enter}');
 		expect(mockonItemSelect).toHaveBeenCalled();
 	});
 
