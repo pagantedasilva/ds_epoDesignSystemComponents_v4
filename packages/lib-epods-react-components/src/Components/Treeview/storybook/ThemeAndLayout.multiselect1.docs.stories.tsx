@@ -3,12 +3,12 @@ import React from 'react';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '..';
-import { TreeView } from '../index';
-import { Card } from '../../Card';
-import { Button } from '../../Button';
-import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
+import { flattenTree, LabelArrow, LabelCheckBox, LabelIcon, TreeItem } from '..';
 import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { Card } from '../../Card';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 
 export default {
     title: 'Navigation/Treeview/Theme and layout/Multiselect Option 01',
@@ -64,11 +64,11 @@ export default {
                 
                 const data = flattenTree(folder);
                 
-                export const Example = () => {
+                export const MultiselectOption01 = () => {
                     const [text, setText] = React.useState('');
                     const [selected, setSelected] = React.useState<any>(null);
                     const [css] = useStyletron();
-                    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+                    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
                     return (
                         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
                             <div
@@ -91,11 +91,11 @@ export default {
                                     propagateSelectUpwards
                                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                                    onSelect={({ treeState }) => {
                                         console.log(treeState.selectedIds);
                                         setSelected(treeState.selectedIds);
                                     }}
-                                    onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+                                    onExpand={({ isExpanded, element }) => isExpanded && setText(element.name)}
                                     togglableSelect
                                     nodeRenderer={({
                                         element,
@@ -105,13 +105,13 @@ export default {
                                         isDisabled,
                                         isHalfSelected,
                                         getNodeProps,
-                                        level,
                                         handleSelect,
                                         handleExpand,
                                         dispatch,
                                     }) => {
                                         return (
                                             <TreeItem
+                                                aria-label="button"
                                                 {...getNodeProps({ onClick: handleSelect })}
                                             >
                                                 <LabelContainer>
@@ -123,12 +123,13 @@ export default {
                                                         }}
                                                         variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
                                                     />
-                                                    <LabelIcon icon="home" />
+                                                    <LabelIcon icon="home" aria-label="home" />
                                                     <Label>{element.name}</Label>
                                                     <LabelActions>
                                                         <Button
                                                             theme="tertiary"
                                                             size="compact"
+                                                            aria-label="toogle"
                                                             onClick={(e: any) => {
                                                                 e.stopPropagation();
                                                                 dispatch({
@@ -215,7 +216,7 @@ export const MultiselectOption01 = () => {
     const [text, setText] = React.useState('');
     const [selected, setSelected] = React.useState<any>(null);
     const [css] = useStyletron();
-    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
     return (
         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
             <div
@@ -238,11 +239,11 @@ export const MultiselectOption01 = () => {
                     propagateSelectUpwards
                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                    onSelect={({ treeState }) => {
                         console.log(treeState.selectedIds);
                         setSelected(treeState.selectedIds);
                     }}
-                    onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+                    onExpand={({ isExpanded, element }) => isExpanded && setText(element.name)}
                     togglableSelect
                     nodeRenderer={({
                         element,
@@ -252,7 +253,6 @@ export const MultiselectOption01 = () => {
                         isDisabled,
                         isHalfSelected,
                         getNodeProps,
-                        level,
                         handleSelect,
                         handleExpand,
                         dispatch,

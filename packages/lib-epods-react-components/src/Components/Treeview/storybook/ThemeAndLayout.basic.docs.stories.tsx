@@ -4,11 +4,11 @@ import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { flattenTree, LabelArrow, TreeItem } from '..';
-import { TreeView } from '../index';
-import { Card } from '../../Card';
-import { Badge } from '../../Badge';
-import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 import { useStyletron } from '../../../Themes';
+import { Badge } from '../../Badge';
+import { Card } from '../../Card';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 
 export default {
     title: 'Navigation/Treeview/Theme and layout/Basic',
@@ -64,7 +64,7 @@ export default {
                 
                 const data = flattenTree(folder);
                 
-                export const Example = () => {
+                export const Basic = () => {
                     const [text, setText] = React.useState('');
                     const [css] = useStyletron();
                     return (
@@ -85,7 +85,7 @@ export default {
                                     data={data}
                                     className="basic"
                                     aria-label="basic example tree"
-                                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                                    onSelect={({ element, isSelected }) => {
                                         isSelected && setText(element.name);
                                     }}
                                     nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
@@ -188,7 +188,7 @@ export const Basic = () => {
                     data={data}
                     className="basic"
                     aria-label="basic example tree"
-                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                    onSelect={({ element, isSelected }) => {
                         isSelected && setText(element.name);
                     }}
                     nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (

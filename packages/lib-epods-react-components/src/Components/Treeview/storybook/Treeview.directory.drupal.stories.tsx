@@ -3,12 +3,12 @@ import React from 'react';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { flattenTree, LabelArrow, TreeItem, LabelIcon } from '../';
-import { TreeView } from '../index';
-import { Card } from '../../Card';
-import { Button } from '../../Button';
-import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
+import { flattenTree, LabelArrow, LabelIcon, TreeItem } from '../';
 import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { Card } from '../../Card';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 
 export default {
     title: 'Drupal/Navigation/Treeview/Directories',
@@ -85,20 +85,15 @@ export default {
                                 <TreeView
                                     data={data}
                                     aria-label="directory tree"
-                                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                                    onSelect={({ element, isSelected }) => {
                                         isSelected && setText(element.name);
                                     }}
                                     nodeRenderer={({
                                         element,
                                         isBranch,
                                         isExpanded,
-                                        isSelected,
                                         isDisabled,
-                                        isHalfSelected,
                                         getNodeProps,
-                                        level,
-                                        handleSelect,
-                                        handleExpand,
                                         dispatch,
                                     }) => (
                                         <TreeItem {...getNodeProps()}>
@@ -209,20 +204,15 @@ export const Example = () => {
                 <TreeView
                     data={data}
                     aria-label="directory tree"
-                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                    onSelect={({ element, isSelected }) => {
                         isSelected && setText(element.name);
                     }}
                     nodeRenderer={({
                         element,
                         isBranch,
                         isExpanded,
-                        isSelected,
                         isDisabled,
-                        isHalfSelected,
                         getNodeProps,
-                        level,
-                        handleSelect,
-                        handleExpand,
                         dispatch,
                     }) => (
                         <TreeItem {...getNodeProps()}>
