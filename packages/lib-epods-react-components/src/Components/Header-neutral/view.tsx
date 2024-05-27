@@ -135,7 +135,7 @@ export const View = (props: IDummyProps) => {
 		<SideCanvas
 			ref={ref}
 			className={css({ zIndex: '1 !important', padding: '200px' })}
-			offset={size === 'compact' ? "52px" : "70px"}
+			offset={size === 'compact' ? "42px" : "60px"}
 			closeOnClickOutside
 			isOpen={isHeaderSideCanvasOpen}
 			onClose={() => setIsHeaderSideCanvasOpen(false)}
@@ -144,7 +144,7 @@ export const View = (props: IDummyProps) => {
 			<div>
 				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
 					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
+						<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
 							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{settingsTitle}
 							</h2>
@@ -155,7 +155,7 @@ export const View = (props: IDummyProps) => {
 				)}
 				{activeSideCanvas === ActiveSideCanvas.HELP && (
 					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
+						<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
 							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{helpTitle}
 							</h2>
@@ -166,7 +166,7 @@ export const View = (props: IDummyProps) => {
 				)}
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
 					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
+						<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
 							<h2 className={css({ ...sideCanvasTitleStyle })}>
 								{appSwitcherTitle}
 							</h2>
@@ -180,4 +180,4 @@ export const View = (props: IDummyProps) => {
 			</div>
 		</SideCanvas>
 	</>
-}
+};

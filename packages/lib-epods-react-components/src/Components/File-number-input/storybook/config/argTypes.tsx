@@ -453,6 +453,31 @@ export const argTypes = {
 			type: 'boolean',	
 		},
 	},
+	isErrorDisplayedAsOverlay: {
+		description: 'Display error message as an overlay',
+		defaultValue: true,
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">isErrorDisplayedAsOverlay</h5>
+			</>
+		),
+		table: {
+			category: 'Layout',
+			disable: false,
+			type: {
+				summary: 'boolean',
+			},
+			defaultValue: {
+				summary: "false",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'boolean',	
+		},
+	},
 	enableContextMenu: {
 		description: 'Enable the context menu for component',
 		defaultValue: false,
