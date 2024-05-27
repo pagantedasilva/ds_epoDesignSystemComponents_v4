@@ -18,14 +18,14 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 
 export default {
 	title: 'Cards/Content Card/Variants/Events',
 	component: ContentCard,
 };
 
-export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Events = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -53,7 +53,7 @@ export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
 				</CalendarBadge>
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
 						className="flex-wrap"
@@ -64,8 +64,8 @@ export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
-				</ContentCardInformation>
-				<ContentCardTitle>Examination Matters 2023</ContentCardTitle>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Examination Matters 2023</CardTitleSubcomponent>
 				<ContentCardKeyPoints>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}

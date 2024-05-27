@@ -1,24 +1,18 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardTitle,
-} from '../..';
-import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { Button } from '../../../Button';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Graphical',
 	component: ContentCard,
 };
 
-export const _Graphical = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Graphical = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -53,7 +47,7 @@ export const _Graphical = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardTitle>EPO & the world of tomorrow</ContentCardTitle>
+				<CardTitleSubcomponent>EPO & the world of tomorrow</CardTitleSubcomponent>
 				<ContentCardTagSection className="pb-0">
 					<Tag className="m-0" closeable={false}>
 						2023

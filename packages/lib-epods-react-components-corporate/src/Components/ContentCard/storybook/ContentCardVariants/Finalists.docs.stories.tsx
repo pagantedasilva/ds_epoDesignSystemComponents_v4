@@ -1,23 +1,18 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardTag,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
-import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag } from '../..';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { Button } from '../../../Button';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 
 export default {
 	title: 'Cards/Content Card/Variants/EIA Finalists',
 	component: ContentCard,
 };
 
-export const _EIAFinalists = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _EIAFinalists = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 
 	const VoteIcon = () => {
@@ -64,10 +59,10 @@ export const _EIAFinalists = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardTitle>EPO & the world of tomorrow</ContentCardTitle>
-				<ContentCardText>
+				<CardTitleSubcomponent>EPO & the world of tomorrow</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					Updates on public holidays, death insurance and the education & childcare reform
-				</ContentCardText>
+				</CardTextSubcomponent>
 			</ContentCardContent>
 		</ContentCard>
 	);

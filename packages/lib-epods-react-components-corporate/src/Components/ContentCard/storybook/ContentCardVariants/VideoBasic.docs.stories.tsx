@@ -1,29 +1,23 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardInformation,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Video Basic',
 	component: ContentCard,
 };
 
-export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _VideoBasic = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -50,7 +44,7 @@ export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
 						className="flex-wrap"
@@ -62,15 +56,15 @@ export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
-				</ContentCardInformation>
-				<ContentCardTitle>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>
 					Animated infographic with highlights of the Patent Index - the annual statistics published by the
 					European Patent Office (EPO)
-				</ContentCardTitle>
-				<ContentCardText>
+				</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					Animated infographic with highlights of the Patent Index - the annual statistics published by the
 					European Patent Office (EPO)
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<ContentCardTagSection className="pb-0">
 					<Tag className="m-0" closeable={false}>
 						2023

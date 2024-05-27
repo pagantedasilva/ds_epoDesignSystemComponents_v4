@@ -1,27 +1,22 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardContent,
-	ContentCardInformation,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import React from 'react';
+import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/News',
 	component: ContentCard,
 };
 
-export const _News = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _News = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -38,7 +33,7 @@ export const _News = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
 						className="flex-wrap"
@@ -50,12 +45,12 @@ export const _News = ({ ...args }: ContentCardSubcomponentProps) => {
 						</div>
 					</Implode>
 					<div>by President</div>
-				</ContentCardInformation>
-				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
-				<ContentCardText>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Long night of museums in Munich</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the
 					...
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<ContentCardTagSection className="pb-0">
 					<Tag className="m-0" closeable={false}>
 						2023

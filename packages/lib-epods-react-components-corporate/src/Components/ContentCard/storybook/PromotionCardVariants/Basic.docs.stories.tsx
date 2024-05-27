@@ -1,23 +1,18 @@
-import React from 'react';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
-import {
-	ContentCard,
-	ContentCardContent,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
+import React from 'react';
+import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Promotion Card/Basic',
 	component: ContentCard,
 };
 
-export const _Basic = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Basic = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -34,11 +29,11 @@ export const _Basic = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardTitle>Report on e-GCC meeting</ContentCardTitle>
-				<ContentCardText>
+				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					Presentation of the film ”Exploring Art at the European Patent Office” & night tours on art in the
 					...
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<ContentCardTagSection>
 					<Tag className="m-0" closeable={false}>
 						2023

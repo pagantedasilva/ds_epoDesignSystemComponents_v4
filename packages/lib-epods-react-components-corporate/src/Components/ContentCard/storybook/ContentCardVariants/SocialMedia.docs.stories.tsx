@@ -1,22 +1,18 @@
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import React from 'react';
-import {
-	ContentCard,
-	ContentCardContent,
-	ContentCardInformation,
-	ContentCardTag,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
+import { ContentCard, ContentCardContent, ContentCardTag } from '../..';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 
 export default {
 	title: 'Cards/Content Card/Variants/Social Media',
 	component: ContentCard,
 };
 
-export const _SocialMedia = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _SocialMedia = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 
 	const FacebookIcon = () => {
@@ -105,15 +101,15 @@ export const _SocialMedia = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-				</ContentCardInformation>
-				<ContentCardTitle>Long night of museums in Munich</ContentCardTitle>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Long night of museums in Munich</CardTitleSubcomponent>
 
-				<ContentCardText>
+				<CardTextSubcomponent>
 					If you know of any SMEs or #startups in the field of #3Dprinting, share this playlist with them. It
 					include expert advice on trends, IP rights & new economic models: bit.ly/3jEBF0W
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<div
 					className={css({
 						display: 'flex',

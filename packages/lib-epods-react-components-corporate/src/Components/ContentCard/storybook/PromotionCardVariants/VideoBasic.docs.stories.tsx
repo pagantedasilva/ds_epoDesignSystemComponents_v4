@@ -1,29 +1,23 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardInformation,
-	ContentCardKeyPoints,
-	ContentCardTag,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
-import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardKeyPoints, ContentCardTag } from '../..';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { Button } from '../../../Button';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 
 export default {
 	title: 'Cards/Promotion Card/Variants/Video Basic',
 	component: ContentCard,
 };
 
-export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _VideoBasic = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -50,7 +44,7 @@ export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
 						className="flex-wrap"
@@ -62,11 +56,11 @@ export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
-				</ContentCardInformation>
-				<ContentCardTitle>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>
 					Animated infographic with highlights of the Patent Index - the annual statistics published by the
 					European Patent Office (EPO)
-				</ContentCardTitle>
+				</CardTitleSubcomponent>
 				<ContentCardKeyPoints>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
@@ -87,10 +81,10 @@ export const _VideoBasic = ({ ...args }: ContentCardSubcomponentProps) => {
 						</div>
 					</Implode>
 				</ContentCardKeyPoints>
-				<ContentCardText>
+				<CardTextSubcomponent>
 					Animated infographic with highlights of the Patent Index - the annual statistics published by the
 					European Patent Office (EPO)
-				</ContentCardText>
+				</CardTextSubcomponent>
 			</ContentCardContent>
 		</ContentCard>
 	);

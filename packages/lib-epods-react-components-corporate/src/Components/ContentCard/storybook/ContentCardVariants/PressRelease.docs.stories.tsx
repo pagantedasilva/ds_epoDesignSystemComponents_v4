@@ -3,23 +3,23 @@ import {
 	ContentCard,
 	ContentCardButtonMenu,
 	ContentCardContent,
-	ContentCardInformation,
 	ContentCardNoMedia,
 	ContentCardTag,
 	ContentCardTagSection,
-	ContentCardText,
-	ContentCardTitle,
 } from '../..';
 import { Button } from '../../../Button';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Press Release',
 	component: ContentCard,
 };
 
-export const _PressRelease = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _PressRelease = ({ ...args }: CardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Press Release</ContentCardTag>
@@ -35,14 +35,16 @@ export const _PressRelease = ({ ...args }: ContentCardSubcomponentProps) => {
 			</ContentCardButtonMenu>
 			<ContentCardNoMedia />
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">19.11.2023</div>
-				</ContentCardInformation>
-				<ContentCardTitle>EPO Annual Review 2022 reflects organisation's rapid transformation</ContentCardTitle>
-				<ContentCardText>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>
+					EPO Annual Review 2022 reflects organisation's rapid transformation
+				</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					The EPO published its Annual Review 2022 today. The publication highlights a year of rapid
 					transformatio...
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<ContentCardTagSection className="pb-0">
 					<Tag className="m-0" closeable={false}>
 						Tag 1

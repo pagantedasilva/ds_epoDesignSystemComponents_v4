@@ -1,27 +1,21 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardInformation,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
-import { Button } from '../../../Button';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { Language } from '@epo/epods-react-components-neutral/lib/Icons/Language';
+import React from 'react';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { Button } from '../../../Button';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Promotion Card/Variants/Video Advanced',
 	component: ContentCard,
 };
 
-export const _VideoAdvanced = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _VideoAdvanced = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -48,16 +42,16 @@ export const _VideoAdvanced = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">
 						<Language className="m-xxxs" size="16px" />
 						English
 					</div>
-				</ContentCardInformation>
-				<ContentCardTitle>Report on e-GCC meeting</ContentCardTitle>
-				<ContentCardText>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+				<CardTextSubcomponent>
 					Updates on public holidays, death insurance and the education & childcare reform
-				</ContentCardText>
+				</CardTextSubcomponent>
 				<ContentCardTagSection>
 					<Tag className="m-0" closeable={false}>
 						2023

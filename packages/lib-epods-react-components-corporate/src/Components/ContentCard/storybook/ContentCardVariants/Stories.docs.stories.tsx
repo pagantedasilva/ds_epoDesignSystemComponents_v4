@@ -1,3 +1,4 @@
+import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import React from 'react';
 import {
 	ContentCard,
@@ -7,16 +8,15 @@ import {
 	ContentCardOverlayTitle,
 	ContentCardTag,
 } from '../..';
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/utils/functions';
 
 export default {
 	title: 'Cards/Content Card/Variants/Stories',
 	component: ContentCard,
 };
 
-export const _Stories = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Stories = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
