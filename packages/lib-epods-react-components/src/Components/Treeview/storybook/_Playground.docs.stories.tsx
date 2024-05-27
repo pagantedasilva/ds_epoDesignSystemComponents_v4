@@ -5,8 +5,8 @@ import { useStyletron } from '../../../Themes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Badge } from '../../Badge';
 import { Card } from '../../Card';
-import { TreeView } from '../TreeView';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 import { argTypes } from './config/argTypes';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 

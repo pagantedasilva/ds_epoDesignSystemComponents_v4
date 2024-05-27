@@ -1,11 +1,11 @@
 import React from 'react';
 
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
-import { TreeView } from '../TreeView';
+import { TreeView } from '../index';
 import { Card } from '../../Card';
 import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {

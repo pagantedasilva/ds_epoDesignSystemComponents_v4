@@ -1,8 +1,8 @@
 import React from 'react';
-import { MIcon } from '../../../Components/Icon';
-import { styled, Theme, useStyletron } from '../../../Themes';
-import { paddingSize } from '../../../Utilities/utils/Theming';
-import { TreeView } from './';
+import { MIcon } from '../Icon';
+import { styled, Theme, useStyletron } from '../../Themes';
+import { paddingSize } from '../../Utilities/utils/Theming';
+import { TreeView } from './index';
 import { flattenTree } from './utils';
 export { flattenTree, TreeView };
 

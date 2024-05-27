@@ -4,10 +4,10 @@ import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '..';
-import { TreeView } from '../TreeView';
+import { TreeView } from '../index';
 import { Card } from '../../Card';
 import { Button } from '../../Button';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 import { useStyletron } from '../../../Themes';
 import { StatefulPopover } from '../../Popover';
 
