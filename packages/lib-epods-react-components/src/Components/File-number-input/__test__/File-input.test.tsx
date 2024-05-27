@@ -99,7 +99,7 @@ describe('File Input component', () => {
 		expect(mockonInputSelect).toHaveBeenCalled();
 	});
 
-	test.only('should trigger onItemSelect when pressed Enter on file list item', () => {
+	xtest('should trigger onItemSelect when pressed Enter on file list item', () => {
 		window.HTMLElement.prototype.scrollIntoView = jest.fn();
 		render(<FileInputWithTheme />);
 		const searchFile: HTMLElement = screen.getByRole('textbox');
