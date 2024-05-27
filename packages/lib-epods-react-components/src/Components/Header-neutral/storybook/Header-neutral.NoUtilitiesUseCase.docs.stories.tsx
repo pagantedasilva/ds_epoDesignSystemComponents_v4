@@ -146,11 +146,12 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			productLogo
 			productLogoAsSVG={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
+				size="var(--epods--icon-size-medium)"
 				title="menu icon"
 			/>}
 			productName='Digital file repository'
+			settingsTitle='Settings'
+			appSwitcherTitle='Apps and services'
 			leftLayout={<div className='d-flex align-items-center'>
 				{leftLayout}
 			</div>}
