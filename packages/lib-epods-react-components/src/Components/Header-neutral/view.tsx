@@ -108,11 +108,7 @@ export const View = (props: IDummyProps) => {
 				{leftLayout}
 				{rightLayout}
 			</div>
-<<<<<<< HEAD
-			<div data-header="utility-area" className='d-flex' data-testid='epo-header-utility-area'>
-=======
-			<div className='d-flex' data-epo="header-right-container">
->>>>>>> develop
+			<div className='d-flex' data-epo="header-right-container" data-testid='epo-header-utility-area'>
 				<Utilities
 					size={size}
 					extraUtilityActions={extraUtilityActions}
