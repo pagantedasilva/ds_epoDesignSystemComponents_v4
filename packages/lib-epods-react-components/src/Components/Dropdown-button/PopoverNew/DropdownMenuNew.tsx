@@ -24,6 +24,7 @@ import {
 	useTypeahead,
 } from '@floating-ui/react';
 import * as React from 'react';
+import { useStyletron } from 'styletron-react';
 
 const MenuContext = React.createContext<{
 	getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -47,6 +48,56 @@ interface MenuProps {
 
 export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & React.HTMLProps<HTMLButtonElement>>(
 	({ children, label, ...props }, forwardedRef) => {
+		const [css] = useStyletron();
+
+		const rootMenuClass = css({
+			// fontSize: '16px',
+			// borderRadius: '6px',
+			// border: '1px solid pink',
+			':hover': {
+				background: 'lightblue',
+			},
+			'[data-open]': {
+				background: 'orange',
+			},
+		});
+
+		const menuClass = css({
+			background: 'rgba(255, 255, 255, 0.8)',
+			padding: '4px',
+			borderRadius: '6px',
+			outline: '0',
+			maxHeight: '50vh',
+			overflowY: 'auto',
+		});
+
+		const menuItemClass = css({
+			display: 'flex',
+			justifyContent: 'space-between',
+			alignItems: 'center',
+			background: 'none',
+			width: '100%',
+			border: 'none',
+			borderRadius: '4px',
+			fontSize: '16px',
+			textAlign: 'left',
+			lineHeight: '1.8',
+			minWidth: '110px',
+			margin: '0',
+			outline: '0',
+			':focus': {
+				background: 'purple',
+				color: 'white',
+			},
+			'[data-nested][data-open]:not([data-focus-inside])': {
+				background: 'green',
+				color: 'white',
+			},
+			'[data-focus-inside][data-open]': {
+				background: 'orange',
+			},
+		});
+
 		const [isOpen, setIsOpen] = React.useState(false);
 		const [hasFocusInside, setHasFocusInside] = React.useState(false);
 		const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
@@ -73,8 +124,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 
 		const hover = useHover(context, {
 			enabled: isNested,
-			delay: { open: 75 },
-			handleClose: safePolygon({ blockPointerEvents: true }),
+			handleClose: safePolygon(),
 		});
 		const click = useClick(context, {
 			event: 'mousedown',
@@ -144,7 +194,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 					data-open={isOpen ? '' : undefined}
 					data-nested={isNested ? '' : undefined}
 					data-focus-inside={hasFocusInside ? '' : undefined}
-					className={isNested ? 'MenuItem' : 'RootMenu'}
+					className={isNested ? menuItemClass : rootMenuClass}
 					{...getReferenceProps(
 						parent.getItemProps({
 							...props,
@@ -183,7 +233,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 								>
 									<div
 										ref={refs.setFloating}
-										className="Menu"
+										className={menuClass}
 										style={floatingStyles}
 										{...getFloatingProps()}
 									>
@@ -208,10 +258,35 @@ export const MenuItem = React.forwardRef<
 	HTMLButtonElement,
 	MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ label, disabled, ...props }, forwardedRef) => {
+	const [css] = useStyletron();
 	const menu = React.useContext(MenuContext);
 	const item = useListItem({ label: disabled ? null : label });
 	const tree = useFloatingTree();
 	const isActive = item.index === menu.activeIndex;
+
+	const buttonClass = css({
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		width: '100%',
+		border: 'none',
+		borderRadius: '4px',
+		fontSize: '16px',
+		textAlign: 'left',
+		lineHeight: '1.8',
+		minWidth: '110px',
+		// margin: '0',
+		// outline: '0',
+		':focus': {
+			background: 'brown',
+		},
+		'[data-nested][data-open]:not([data-focus-inside])': {
+			background: 'yellow',
+		},
+		'[data-focus-inside][data-open]': {
+			background: 'blue',
+		},
+	});
 
 	return (
 		<button
@@ -219,7 +294,7 @@ export const MenuItem = React.forwardRef<
 			ref={useMergeRefs([item.ref, forwardedRef])}
 			type="button"
 			role="menuitem"
-			className="MenuItem"
+			className={buttonClass}
 			tabIndex={isActive ? 0 : -1}
 			disabled={disabled}
 			{...menu.getItemProps({
