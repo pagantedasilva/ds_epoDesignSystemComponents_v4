@@ -6,7 +6,7 @@ import { DashboardCardStandardProps } from './types';
 
 export const DashboardCardCarousel = React.forwardRef(
 	(props: DashboardCardStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className, overrides, ...rest } = props;
+		const { children, className, overrides, infiniteLoop = true, ...rest } = props;
 		const [css] = useStyletron();
 
 		const carouselRef = useRef(null);
@@ -17,15 +17,19 @@ export const DashboardCardCarousel = React.forwardRef(
 		};
 
 		return (
-			<div className={`${className || ''} ${css({ ...overrides?.style })} dashboard-card`} {...rest} ref={ref}>
+			<div
+				className={`${className || ''} ${css({ ...overrides?.style })} dashboard-card-carousel`}
+				{...rest}
+				ref={ref}
+			>
 				<Carousel
 					ref={carouselRef}
 					value={cards}
 					itemTemplate={cardTemplate}
 					numVisible={1}
 					numScroll={1}
-					circular
 					page={1}
+					circular={infiniteLoop}
 				/>
 			</div>
 		);

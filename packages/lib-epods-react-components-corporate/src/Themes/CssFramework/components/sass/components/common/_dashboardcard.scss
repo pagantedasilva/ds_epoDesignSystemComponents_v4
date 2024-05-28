@@ -1,41 +1,26 @@
 :root,
 [epo-theme='corporate'] {
-	// --epods--calendarbadge-root-width: 48px;
-	// --epods--calendarbadge-root-shadow: 0px 4px 24px 0px var(--epods--color-corporate-neutral-grey-transparent-40);
-	// --epods--calendarbadge-root-background-color: var(--epods--color-corporate-neutral-white);
-	// --epods--calendarbadge-root-border-radius: var(--epods--border-radius);
-	// --epods--calendarbadge-root-padding: 1px;
-	// --epods--calendarbadge-root-padding-top: 0;
-	// --epods--calendarbadge-root-padding-right: var(--epods--calendarbadge-root-padding);
-	// --epods--calendarbadge-root-padding-bottom: var(--epods--calendarbadge-root-padding);
-	// --epods--calendarbadge-root-padding-left: var(--epods--calendarbadge-root-padding);
+	--epods--dashboardcard-root-padding-top: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-padding-right: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-padding-bottom: 0;
+	--epods--dashboardcard-root-padding-left: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-width: 311px;
 
-	// --epods--calendarbadge-month-padding-top: var(--epods--space-inset-xxs);
-	// --epods--calendarbadge-month-padding-right: var(--epods--space-inset-xs);
-	// --epods--calendarbadge-month-padding-bottom: var(--epods--space-inset-xxs);
-	// --epods--calendarbadge-month-padding-left: var(--epods--space-inset-xs);
-	// --epods--calendarbadge-month-font-size: 10px;
-	// --epods--calendarbadge-month-line-height: 10px;
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--dashboardcard-root-width: 352px;
+	}
 
-	// --epods--calendarbadge-day-border-radius: calc(
-	// 	var(--epods--calendarbadge-root-border-radius) - var(--epods--calendarbadge-root-padding)
-	// );
-	// --epods--calendarbadge-day-padding-top: 6px;
-	// --epods--calendarbadge-day-padding-right: var(--epods--space-inset-xs);
-	// --epods--calendarbadge-day-padding-bottom: 7px;
-	// --epods--calendarbadge-day-padding-left: var(--epods--space-inset-xs);
-	// --epods--calendarbadge-day-background-color: #8c8f91;
-	// --epods--calendarbadge-day-color: var(--epods--color-corporate-neutral-white);
-	// --epods--calendarbadge-day-font-size: 20px;
-	// --epods--calendarbadge-day-line-height: 16px;
+	--epods--dashboardcard-carouselindicators-margin-top: var(--epods--space-inset-m2);
 
-	.dashboard-card {
-		max-width: 311px;
-		padding: var(--epods--space-inset-m1) var(--epods--space-inset-m1) 0;
+	--epods--dashboardcard-carouselbuttons-size: var(--epods--space-inset-l);
+	--epods--dashboardcard-carouselbuttons-display: none;
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--dashboardcard-carouselbuttons-display: flex;
+	}
 
-		@media screen and (min-width: $tablet-landscape-lg) {
-			max-width: 352px;
-		}
+	.dashboard-card-carousel {
+		padding: var(--epods--dashboardcard-root-padding-top) var(--epods--dashboardcard-root-padding-right)
+			var(--epods--dashboardcard-root-padding-bottom) var(--epods--dashboardcard-root-padding-left);
 
 		.p-carousel {
 			position: relative;
@@ -48,7 +33,7 @@
 			.p-carousel-indicators {
 				bottom: 0;
 				width: 100%;
-				margin-top: var(--epods--space-inset-m2);
+				margin-top: var(--epods--dashboardcard-carouselindicators-margin-top);
 				align-items: center;
 				gap: var(--epods--space-inset-m);
 				.p-carousel-indicator {
@@ -68,11 +53,12 @@
 
 			.p-carousel-next,
 			.p-carousel-prev {
+				display: var(--epods--dashboardcard-carouselbuttons-display);
 				position: absolute;
 				z-index: 1;
 				bottom: 65%;
-				width: var(--epods--space-inset-l);
-				height: var(--epods--space-inset-l);
+				width: var(--epods--dashboardcard-carouselbuttons-size);
+				height: var(--epods--dashboardcard-carouselbuttons-size);
 				padding: 6px;
 				border: none;
 				background-color: var(--epods--color-corporate-neutral-white);
