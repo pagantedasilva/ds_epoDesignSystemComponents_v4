@@ -1,16 +1,17 @@
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import React from 'react';
-import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTitle } from '../..';
+import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag } from '../..';
 import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
-import { ContentCardSubcomponentProps } from '../../types';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Promotion Card/Variants/Graphical',
 	component: ContentCard,
 };
 
-export const _Graphical = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Graphical = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -45,7 +46,7 @@ export const _Graphical = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardTitle>EPO & the world of tomorrow</ContentCardTitle>
+				<CardTitleSubcomponent>EPO & the world of tomorrow</CardTitleSubcomponent>
 			</ContentCardContent>
 		</ContentCard>
 	);

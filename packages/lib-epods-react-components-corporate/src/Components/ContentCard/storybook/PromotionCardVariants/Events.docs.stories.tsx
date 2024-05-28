@@ -1,31 +1,31 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardContent,
-	ContentCardFooter,
-	ContentCardInformation,
-	ContentCardKeyPoints,
-	ContentCardTag,
-	ContentCardTagSection,
-	ContentCardTitle,
-} from '../..';
-import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import React from 'react';
+import {
+	ContentCard,
+	ContentCardContent,
+	ContentCardFooter,
+	ContentCardKeyPoints,
+	ContentCardTag,
+	ContentCardTagSection,
+} from '../..';
 import { useStyletron } from '../../../../Themes';
+import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { Tag } from '../../../Tag';
-import { ContentCardSubcomponentProps } from '../../types';
 
 export default {
 	title: 'Cards/Promotion Card/Variants/Events',
 	component: ContentCard,
 };
 
-export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Events = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -53,7 +53,7 @@ export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
 				</CalendarBadge>
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
 						className="flex-wrap"
@@ -64,8 +64,8 @@ export const _Events = ({ ...args }: ContentCardSubcomponentProps) => {
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
-				</ContentCardInformation>
-				<ContentCardTitle>Examination Matters 2023</ContentCardTitle>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Examination Matters 2023</CardTitleSubcomponent>
 				<ContentCardKeyPoints>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}

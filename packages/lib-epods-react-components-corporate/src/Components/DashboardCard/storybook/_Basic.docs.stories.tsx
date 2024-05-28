@@ -5,8 +5,10 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import { DashboardCardCarousel } from '..';
 import { useStyletron } from '../../../Themes';
-import { ContentCard, ContentCardInformation, ContentCardTitle } from '../../ContentCard';
+import { ContentCard } from '../../ContentCard';
 import { DashboardCardStandardProps } from '../types';
+import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
+import { CardInformationSubcomponent } from '../../CardSubcomponents/Information';
 
 export default {
 	title: 'Cards/Dashboard Card',
@@ -33,7 +35,7 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 					<InsertPhotoOutline color="#BABEC1" size="180px" />
 				</div>
 				<div className="pt-s">
-					<ContentCardInformation>
+					<CardInformationSubcomponent className="mb-xxs">
 						<Implode
 							separator={<MIcon icon="dot_view" size="11px" />}
 							className="flex-wrap"
@@ -45,11 +47,11 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 								<ThumbUp className="m-xxxs" size="16px" /> 2
 							</div>
 						</Implode>
-					</ContentCardInformation>
-					<ContentCardTitle>
+					</CardInformationSubcomponent>
+					<CardTitleSubcomponent>
 						Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore magna aliqua.
-					</ContentCardTitle>
+					</CardTitleSubcomponent>
 				</div>
 			</ContentCard>
 			<ContentCard style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}>
@@ -65,7 +67,7 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 					<InsertPhotoOutline color="#BABEC1" size="180px" />
 				</div>
 				<div className="pt-s">
-					<ContentCardInformation>
+					<CardInformationSubcomponent className="mb-xxs">
 						<Implode
 							separator={<MIcon icon="dot_view" size="11px" />}
 							className="flex-wrap"
@@ -77,11 +79,11 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 								<ThumbUp className="m-xxxs" size="16px" /> 2
 							</div>
 						</Implode>
-					</ContentCardInformation>
-					<ContentCardTitle>
+					</CardInformationSubcomponent>
+					<CardTitleSubcomponent>
 						Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore magna aliqua.
-					</ContentCardTitle>
+					</CardTitleSubcomponent>
 				</div>
 			</ContentCard>
 			<ContentCard style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}>
@@ -97,7 +99,7 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 					<InsertPhotoOutline color="#BABEC1" size="180px" />
 				</div>
 				<div className="pt-s">
-					<ContentCardInformation>
+					<CardInformationSubcomponent className="mb-xxs">
 						<Implode
 							separator={<MIcon icon="dot_view" size="11px" />}
 							className="flex-wrap"
@@ -109,11 +111,11 @@ export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
 								<ThumbUp className="m-xxxs" size="16px" /> 2
 							</div>
 						</Implode>
-					</ContentCardInformation>
-					<ContentCardTitle>
+					</CardInformationSubcomponent>
+					<CardTitleSubcomponent>
 						Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore magna aliqua.
-					</ContentCardTitle>
+					</CardTitleSubcomponent>
 				</div>
 			</ContentCard>
 		</DashboardCardCarousel>

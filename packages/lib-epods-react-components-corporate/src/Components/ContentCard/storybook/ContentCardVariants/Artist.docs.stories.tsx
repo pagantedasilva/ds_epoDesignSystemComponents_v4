@@ -1,15 +1,16 @@
-import React from 'react';
-import { ContentCard, ContentCardContent, ContentCardTitle } from '../..';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import React from 'react';
+import { ContentCard, ContentCardContent } from '../..';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Artist',
 	component: ContentCard,
 };
 
-export const _Artist = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _Artist = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -25,7 +26,7 @@ export const _Artist = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardTitle>Report on e-GCC meeting</ContentCardTitle>
+				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
 			</ContentCardContent>
 		</ContentCard>
 	);
