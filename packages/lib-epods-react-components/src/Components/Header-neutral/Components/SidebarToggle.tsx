@@ -16,6 +16,13 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
     }) + classname}
         onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
         tabIndex={0}
+        overrides={{
+            BaseButton: {
+                style: () => ({
+                    ...iconWrapperStyle(size),
+                })
+            }
+        }}
         theme="tertiary-phantom"
         arial-label=""
         endEnhancer={() => <MIcon
