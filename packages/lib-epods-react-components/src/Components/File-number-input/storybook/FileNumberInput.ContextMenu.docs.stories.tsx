@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { FileNumberInput, FileNumberInputProps } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
@@ -9,7 +9,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 export default {
 	title: 'EPO/FileNumberInput/Variants',
 	component: FileNumberInput,
-	argTypes: argTypes,
+	argTypes: {},
 	args: {
 		story: 'prod',
 	},
@@ -28,22 +28,26 @@ export const FileNumberInputWithContextMenu = ({ ...args }: FileNumberInputProps
 
 	const menuItems = [
 		{
+			id: 'open-in-new-tab',
 			label: 'Open in new tab',
 			iconBefore: 'open_in_new',
 			onItemSelect: () => console.log('open in new selected'),
+			closeOnSelect: true,
 		},
-		{ label: 'Open in:', iconBefore: 'apps', disabled: true },
-		{ label: 'Ansera', href: '//www.example.com/ansera' },
+		{ id: 'open-in-disabled', label: 'Open in:', iconBefore: 'apps', disabled: true },
+		{ id: 'ansera', label: 'Ansera', href: '//www.example.com/ansera', closeOnSelect: true },
 		{
+			id: 'dfr',
 			label: 'DFR',
 			iconAfter: 'launch',
 			href: '//www.example.com/dfr',
 			onItemSelect: () => console.log('DFR selected'),
+			closeOnSelect: true,
 		},
 	];
 
 	return (
-		<div className="p-m">
+		<div className="p-m " style={{ height: '400px', zIndex: 2 }}>
 			<FileNumberInput
 				{...args}
 				dossiers={['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899']}

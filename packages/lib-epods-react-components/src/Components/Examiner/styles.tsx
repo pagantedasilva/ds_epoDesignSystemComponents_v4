@@ -1,4 +1,4 @@
-import { focusRing, focusRingInset } from "../../Themes/base/focusRing";
+import { focusRingInset } from "../../Themes/base/focusRing";
 import { borderColor, borderWidth } from "../../Utilities/utils/Theming";
 
 export const rootStyles = {

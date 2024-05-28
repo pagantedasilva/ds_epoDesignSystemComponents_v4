@@ -1,8 +1,9 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import React, { useState } from 'react';
 import { DataTable } from '..';
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { Column } from '../../Column';
+import { CarsData, dataCars } from './mockData/exampleData';
+import { DataTableExpandedRows, DataTableRowToggleEvent } from 'primereact/datatable';
 
 export default {
 	title: 'Information/DataTable/Expands',
@@ -16,12 +17,12 @@ export default {
 	},
 };
 
-export const RowGroupsExpand = (props: any) => {
+export const RowGroupsExpand = () => {
 	const cars = dataCars;
 
-	const [expandedRowGroups, setExpandedRowGroups] = useState([]);
+	const [expandedRowGroups, setExpandedRowGroups] = useState<CarsData[]>([]);
 
-	const headerTemplate = (data: any) => {
+	const headerTemplate = (data: CarsData) => {
 		return (
 			<>
 				<span
@@ -42,52 +43,36 @@ export const RowGroupsExpand = (props: any) => {
 		);
 	};
 
-	const calculateCarTotal = (name: any) => {
-		let total = 0;
-
-		if (cars) {
-			cars.map((car: any) => {
-				if (car.color === name) {
-					total++;
-				}
-			});
-		}
-
-		return total;
+	const calculateCarTotal = (color: string) => {
+		return cars ? cars.filter((car) => car.color === color).length : 0;
 	};
 
-	const footerTemplate = (data: any) => {
+	const footerTemplate = (car: CarsData) => {
 		return (
 			<>
 				<td colSpan={3} style={{ textAlign: 'right' }}>
 					<b>Total colors</b>
 				</td>
 				<td>
-					<b>{calculateCarTotal(data.color)}</b>
+					<b>{calculateCarTotal(car.color)}</b>
 				</td>
 			</>
 		);
 	};
-
-	const onRowGroupExpand = (_event: any) => { };
-
-	const onRowGroupCollapse = (_event: any) => { };
 
 	return (
 		<div className="card">
 			<DataTable
 				value={cars}
 				rowGroupMode="subheader"
-				groupField="color"
-				bordered
+				groupRowsBy="color"
+				showGridlines
 				sortMode="single"
 				sortField="color"
 				sortOrder={1}
 				expandableRowGroups
 				expandedRows={expandedRowGroups}
 				onRowToggle={(e: any) => setExpandedRowGroups(e.data)}
-				onRowExpand={onRowGroupExpand}
-				onRowCollapse={onRowGroupCollapse}
 				rowGroupHeaderTemplate={headerTemplate}
 				rowGroupFooterTemplate={footerTemplate}
 			>
@@ -101,9 +86,9 @@ export const RowGroupsExpand = (props: any) => {
 };
 
 export const Expand = () => {
-	const [expandedRows, setExpandedRows] = useState();
-	const expandHandler = (e: any) => {
-		setExpandedRows(e.data);
+	const [expandedRows, setExpandedRows] = useState<DataTableExpandedRows>({});
+	const expandHandler = (e: DataTableRowToggleEvent) => {
+		setExpandedRows(e.data as DataTableExpandedRows);
 	};
 
 	const rowExpansionTemplate = () => {
@@ -118,7 +103,7 @@ export const Expand = () => {
 		<DataTable
 			value={dataCars}
 			expandedRows={expandedRows}
-			onRowToggle={(e: any) => expandHandler(e)}
+			onRowToggle={(e: DataTableRowToggleEvent) => expandHandler(e)}
 			rowExpansionTemplate={rowExpansionTemplate}
 			dataKey="vin"
 		>

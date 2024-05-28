@@ -25,6 +25,7 @@ export const PriorityContainerView: React.FC<IDummyProps> = (props) => {
 
 	React.useEffect(() => {
 		isEnoughSpace();
+		props.onChangeWidth && props.onChangeWidth(outerNavWidth)
 	}, [state.children, state.dropdownItems, outerNavWidth]);
 
 	const isEnoughSpace = debounce(() => {

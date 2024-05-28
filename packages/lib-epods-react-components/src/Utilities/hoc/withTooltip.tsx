@@ -27,8 +27,12 @@ export const addTooltip =
 			return result;
 		};
 
+interface OptionalChildrenTooltipProps extends Omit<TooltipProps, 'children'> {
+	children?: React.ReactNode,
+}
+
 export interface withTooltipProps {
-	tooltip?: TooltipProps;
+	tooltip?: OptionalChildrenTooltipProps;
 	RootRef?: any;
 	anchor?: any;
 	ref?: any;
@@ -38,6 +42,10 @@ export const withTooltip = (WrapperComponent: any) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
 		render() {
 			const { tooltip, anchor = {}, ...rest } = this.props;
+
+			if (tooltip && !tooltip.children) {
+				tooltip.children = '';
+			  }
 
 			const pos = tooltip?.placement ? tooltip.placement : 'auto';
 			const ignoreBoundary = tooltip?.ignoreBoundary ? tooltip.ignoreBoundary : false;

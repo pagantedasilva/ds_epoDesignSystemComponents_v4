@@ -1,57 +1,61 @@
 import { DataTable } from 'primereact/datatable';
 import React from 'react';
+import ArrowDropDown from '../../Icons/ArrowDropDown';
+import ArrowDropUp from '../../Icons/ArrowDropUp';
+import ChevronRight from '../../Icons/ChevronRight';
+import KeyboardArrowDown from '../../Icons/KeyboardArrowDown';
+import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
 
-export const View = (props: IDummyProps) => {
-	const {
-		value = [],
-		rootref,
-		stripped,
-		bordered,
-		size,
-		emptyMessage,
-		verticalHeaderAlignment = 'middle',
-		verticalCellAlignment = 'middle',
-		rootClassName,
-		onAllRowsSelect,
-		...rest
-	} = props;
-	const _stripped = stripped ? 'p-datatable-striped ' : '';
-	const _bordered = bordered ? 'p-datatable-gridlines ' : '';
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { size = 'default', className = '', emptyMessage, ...rest } = props;
+
+	const ICON_SIZE = 'small';
+	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s';
 	const _sizesMap = {
 		mini: 'p-datatable-xs',
 		compact: 'p-datatable-sm',
 		default: '',
 		large: 'p-datatable-lg',
 	};
-	const _size = _sizesMap[size || 'default'];
-
-	const _headerAlignment = 'p-datatable-header-' + verticalHeaderAlignment;
-
-	const _cellAlignment = 'p-datatable-cell-' + verticalCellAlignment;
+	const _size = _sizesMap[size];
 
 	const feedbackEmptyMessage = (
 		<div style={{ display: 'inline-flex' }}>
-			<Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage as string} children />
+			<Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
 		</div>
 	);
+
+	const customSortIcon = (options) =>
+		options.sorted ? (
+			options.sortOrder < 0 ? (
+				<ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
+			) : (
+				<ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
+			)
+		) : (
+			<SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
+		);
 
 	return (
 		<div
 			data-epo={`epo-data-table-${meta.version}`}
 			{...{ part: `epo-data-table-${meta.version}` }}
-			className={`epo-data-table-${meta.version} ${rootClassName}`}
+			className={`epo-data-table-${meta.version}`}
 		>
+			{/* Need "@ts-ignore" since issues arise when using "Omit" to override `size` prop */}
+			{/* @ts-ignore */}
 			<DataTable
-				ref={rootref}
-				value={value || []}
 				{...rest}
-				className={`${_stripped} ${_bordered} ${_size} ${_headerAlignment} ${_cellAlignment} ${props.className}`}
+				ref={ref}
+				sortIcon={customSortIcon}
+				collapsedRowIcon={<ChevronRight size={ICON_SIZE} />}
+				expandedRowIcon={<KeyboardArrowDown size={ICON_SIZE} />}
+				className={`${_size} ${className}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
-				onAllRowsSelect={onAllRowsSelect}
 			></DataTable>
 		</div>
 	);
-};
+});

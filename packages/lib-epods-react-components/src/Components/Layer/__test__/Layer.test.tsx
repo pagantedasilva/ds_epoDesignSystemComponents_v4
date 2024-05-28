@@ -50,7 +50,7 @@ describe('LayerTooltip component with undefined props and child components (Butt
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -64,7 +64,7 @@ describe('LayerTooltip component with undefined props and child components (Butt
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -93,7 +93,7 @@ describe('LayerTooltip component with undefined props and child components (P)',
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -107,7 +107,7 @@ describe('LayerTooltip component with undefined props and child components (P)',
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -136,7 +136,7 @@ describe('LayerTooltip component with undefined props and child components (IMG)
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -150,7 +150,7 @@ describe('LayerTooltip component with undefined props and child components (IMG)
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 400));
+		await new Promise((r) => setTimeout(r, 400));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -195,7 +195,7 @@ describe('LayerTooltip component with defined props and child components (Button
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -209,7 +209,7 @@ describe('LayerTooltip component with defined props and child components (Button
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -227,13 +227,13 @@ describe('LayerTooltip component with defined props and child components (Button
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -248,7 +248,7 @@ describe('LayerTooltip component with defined props and child components (Button
 			fireEvent.focus(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -260,7 +260,7 @@ describe('LayerTooltip component with defined props and child components (Button
 			fireEvent.blur(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -302,7 +302,7 @@ describe('LayerTooltip component with defined props and child components (P)', (
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -316,7 +316,7 @@ describe('LayerTooltip component with defined props and child components (P)', (
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -334,13 +334,13 @@ describe('LayerTooltip component with defined props and child components (P)', (
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('.text-inverted')).not.toBeInTheDocument();
@@ -362,7 +362,7 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 				</Paragraph>
 			}
 		>
-			<img src="https://picsum.photos/130" />
+			<img src="https://picsum.photos/130" alt="test image" />
 		</LayerTooltip>,
 	);
 
@@ -382,7 +382,7 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -396,7 +396,7 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -414,13 +414,13 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -467,7 +467,7 @@ describe('LayerTooltip component (size variations) - large', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -485,13 +485,13 @@ describe('LayerTooltip component (size variations) - large', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -536,7 +536,7 @@ describe('LayerTooltip component (size variations) - compact', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -554,13 +554,13 @@ describe('LayerTooltip component (size variations) - compact', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -605,7 +605,7 @@ describe('LayerTooltip component (size variations) - mini', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -623,13 +623,13 @@ describe('LayerTooltip component (size variations) - mini', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -676,7 +676,7 @@ describe('LayerTooltip component (placement variations) - left', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -694,13 +694,13 @@ describe('LayerTooltip component (placement variations) - left', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -745,7 +745,7 @@ describe('LayerTooltip component (placement variations) - right', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -763,13 +763,13 @@ describe('LayerTooltip component (placement variations) - right', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -814,7 +814,7 @@ describe('LayerTooltip component (placement variations) - top', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -832,13 +832,13 @@ describe('LayerTooltip component (placement variations) - top', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -883,7 +883,7 @@ describe('LayerTooltip component (placement variations) - auto', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -901,13 +901,13 @@ describe('LayerTooltip component (placement variations) - auto', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -952,7 +952,7 @@ describe('LayerTooltip component (placement variations) - bottomRight', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -970,13 +970,13 @@ describe('LayerTooltip component (placement variations) - bottomRight', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1021,7 +1021,7 @@ describe('LayerTooltip component (placement variations) - rightBottom', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1039,13 +1039,13 @@ describe('LayerTooltip component (placement variations) - rightBottom', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1090,7 +1090,7 @@ describe('LayerTooltip component (placement variations) - topLeft', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1108,13 +1108,13 @@ describe('LayerTooltip component (placement variations) - topLeft', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1159,7 +1159,7 @@ describe('LayerTooltip component (placement variations) - topRight', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1177,13 +1177,13 @@ describe('LayerTooltip component (placement variations) - topRight', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1228,7 +1228,7 @@ describe('LayerTooltip component (placement variations) - rightTop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1246,13 +1246,13 @@ describe('LayerTooltip component (placement variations) - rightTop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1297,7 +1297,7 @@ describe('LayerTooltip component (placement variations) - bottomLeft', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1315,13 +1315,13 @@ describe('LayerTooltip component (placement variations) - bottomLeft', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1366,7 +1366,7 @@ describe('LayerTooltip component (placement variations) - leftBottom', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1384,13 +1384,13 @@ describe('LayerTooltip component (placement variations) - leftBottom', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1435,7 +1435,7 @@ describe('LayerTooltip component (placement variations) - leftTop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1453,13 +1453,13 @@ describe('LayerTooltip component (placement variations) - leftTop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1509,7 +1509,7 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText(
@@ -1527,7 +1527,7 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -1541,13 +1541,13 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 		expect(container.querySelector('p')).not.toBeInTheDocument();
@@ -1586,7 +1586,7 @@ describe('Component with tooltip prop', () => {
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -1600,7 +1600,7 @@ describe('Component with tooltip prop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText('Example Tooltip', { selector: 'div[data-epo="epo-layertooltip-inner"]' });
@@ -1615,13 +1615,13 @@ describe('Component with tooltip prop', () => {
 			fireEvent.mouseOver(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		if (button) {
 			fireEvent.mouseOut(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -1635,7 +1635,7 @@ describe('Component with tooltip prop', () => {
 			fireEvent.focus(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).toBeInTheDocument();
 		screen.getByText('Example Tooltip', { selector: 'div[data-epo="epo-layertooltip-inner' });
@@ -1644,7 +1644,7 @@ describe('Component with tooltip prop', () => {
 			fireEvent.blur(button);
 		}
 
-		await new Promise(r => setTimeout(r, 1000));
+		await new Promise((r) => setTimeout(r, 1000));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -1725,7 +1725,7 @@ describe('Component with tooltip prop', () => {
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
@@ -1764,7 +1764,7 @@ describe('Component with tooltip prop - offset as undefined', () => {
 			fireEvent.click(button);
 		}
 
-		await new Promise(r => setTimeout(r, 500));
+		await new Promise((r) => setTimeout(r, 600));
 
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});

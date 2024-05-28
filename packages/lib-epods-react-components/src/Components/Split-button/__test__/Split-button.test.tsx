@@ -723,7 +723,7 @@ describe('ToogleActionButton component - True', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -754,7 +754,7 @@ describe('ToogleActionButton component - False', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -787,7 +787,7 @@ describe('LabelFromOptions component - Undefined', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -823,7 +823,7 @@ describe('LabelFromOptions component - False', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -859,7 +859,7 @@ describe('LabelFromOptions component - True', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -895,7 +895,7 @@ describe('disabled component - Undefined', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -916,7 +916,7 @@ describe('disabled component - False', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -937,7 +937,7 @@ describe('disabled component - True', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();

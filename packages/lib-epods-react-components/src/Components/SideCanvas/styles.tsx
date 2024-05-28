@@ -6,9 +6,10 @@ interface SideCanvasStylesProps {
   shadow: boolean;
   asOverlay: boolean;
   anchorPosition: 'left' | 'right' | 'top' | 'bottom';
-  width: string;
+  width?: string;
   height?: string;
   fullHeight: boolean;
+  offset?: string;
 }
 
 export const useSideCanvasStyles = ({
@@ -19,20 +20,21 @@ export const useSideCanvasStyles = ({
   anchorPosition,
   width,
   height,
-  fullHeight
+  offset,
+  fullHeight,
 }: SideCanvasStylesProps) => {
   const [css] = useStyletron();
 
   const sideCanvasStyle = css({
     position: asOverlay ? 'fixed' : 'absolute',
-    top: 0,
+    top: offset || 0,
     bottom: 0,
     [anchorPosition]: 0,
-    width,
+    width: width || 'var(--epods--side-canvas-width)',
     height: fullHeight ? '100vh' : height || 'auto',
     background: 'var(--epods--color-grey-0)',
     zIndex: 'var(--epods--zindex-off-canvas)',
-    boxShadow: shadow ? '0px 0px 10px rgba(0, 0, 0, 0.1)' : 'none',
+    boxShadow: shadow ? 'var(--epods--box-shadow-forth-left)' : 'none',
     display: isOpen ? 'block' : 'none',
   });
 

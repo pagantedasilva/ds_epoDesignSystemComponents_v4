@@ -5,63 +5,71 @@ export const argTypes = {
 		description: 'Cuts the header text and adds "..." at the end',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
+		control: { type: 'boolean' },
 		defaultValue: false,
 	},
 	title: {
 		description: 'Title on the header',
 		table: {
 			category: 'Content',
+			type: { summary: 'text' },
+			defaultValue: { summary: '' },
 		},
-		type: 'text',
-		defaultValue: 'Panel header ',
+		control: { type: 'text' },
+		defaultValue: 'Panel header',
 	},
 	hideSeparator: {
 		description: 'Hides the horizontal separator of the header',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	hideBorder: {
 		description: 'Hides the border of the panel',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	hideBorderTop: {
 		description: 'Hides the top border of the panel',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	hideBorderBottom: {
 		description: 'Hides the bottom border of the panel',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	hideShadow: {
 		description: 'Hides the shadow of the panel',
 		table: {
 			category: 'Theme',
-			disable: false,
+			type: { summary: 'boolean' },
+			defaultValue: { summary: false },
 		},
-		type: 'boolean',
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	rounded: {
 		description: 'Defines the variant of the component',
@@ -77,18 +85,8 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				// summary: "String",
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'rounded',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
+			type: { summary: 'TRounded' },
+			defaultValue: { summary: 'rounded' },
 		},
 		control: {
 			type: 'select',
@@ -120,18 +118,8 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				//summary: "String",
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'default',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
+			type: { summary: 'TRounded' },
+			defaultValue: { summary: 'default' },
 		},
 		control: {
 			type: 'select',
@@ -152,18 +140,8 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				// summary: "String",
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'default',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
+			type: { summary: 'Size' },
+			defaultValue: { summary: 'default' },
 		},
 		control: {
 			type: 'select',
@@ -184,22 +162,10 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
+			type: { summary: 'string' },
+			defaultValue: { summary: 'transparent' },
 		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
+		control: { type: 'color' },
 	},
 	contentBackground: {
 		description: 'Defines the variant of the component',
@@ -215,22 +181,10 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'transparent',
-				//detail: 'Something'
-			},
+			type: { summary: 'string' },
+			defaultValue: { summary: 'transparent' },
 		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'text',
-		},
+		control: { type: 'color' },
 	},
 	chevronPlacement: {
 		description: 'Defines the variant of the component',
@@ -246,18 +200,8 @@ export const argTypes = {
 		),
 		table: {
 			category: 'Theme',
-			disable: false,
-			type: {
-				summary: 'String',
-				//detail: 'something really really long',
-			},
-			defaultValue: {
-				summary: 'left',
-				//detail: 'Something'
-			},
-		},
-		type: {
-			required: false,
+			type: { summary: 'TChevronPlacement' },
+			defaultValue: { summary: 'left' },
 		},
 		control: {
 			type: 'select',
@@ -268,9 +212,11 @@ export const argTypes = {
 		description: 'Content on the panel',
 		table: {
 			category: 'Content',
-			type: {
-				summary: 'ReactNode',
-			},
+			type: { summary: 'ReactNode' },
+			disable: true,
+		},
+		control: {
+			type: 'text',
 		},
 	},
 	//action: { table: {  category: 'Theme' } },

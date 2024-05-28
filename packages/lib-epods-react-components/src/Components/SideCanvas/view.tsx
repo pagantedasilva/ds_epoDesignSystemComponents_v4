@@ -15,9 +15,10 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
 			closeOnClickOutside = true,
 			asOverlay = true,
 			anchorPosition = 'left',
-			width = '400px',
+			width,
 			height,
 			fullHeight = false,
+			offset,
 		},
 		ref,
 	) => {
@@ -38,6 +39,7 @@ export const View = forwardRef<HTMLDivElement, IDummyProps>(
 			width,
 			height,
 			fullHeight,
+			offset,
 		});
 
 		return (

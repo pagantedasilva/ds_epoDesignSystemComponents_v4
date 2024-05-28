@@ -1,28 +1,25 @@
 export const argTypes = {
 	disabled: {
-		table: { category: 'Theme and layout' },
+		table: { category: 'Theme and layout', type: { summary: 'boolean' } },
 		description: 'Renders component in disabled state',
-		type: { summary: 'boolean' },
+
 		control: { type: 'boolean' },
 	},
 	iconBefore: {
-		table: { category: 'Theme and layout' },
+		table: { category: 'Theme and layout', type: { summary: 'ReactNode' } },
 		control: { type: 'text' },
 		description: 'An icon rendered at the start of the input',
-		type: { summary: 'ReactNode' },
 	},
 	iconAfter: {
-		table: { category: 'Theme and layout' },
+		table: { category: 'Theme and layout', type: { summary: 'ReactNode' } },
 		description: 'An icon rendered at the end of the input',
 		control: { type: 'text' },
-		type: { summary: 'ReactNode' },
 		defaultValue: 'open_in_new',
 	},
 	children: { table: { disable: true } },
 	size: {
-		table: { category: 'Theme and layout' },
+		table: { category: 'Theme and layout', type: { summary: 'string' } },
 		description: 'Sizes of the link',
-		type: { summary: 'string' },
 		control: { type: 'select', options: ['mini', 'compact', 'default'] },
 		defaultValue: 'default',
 	},

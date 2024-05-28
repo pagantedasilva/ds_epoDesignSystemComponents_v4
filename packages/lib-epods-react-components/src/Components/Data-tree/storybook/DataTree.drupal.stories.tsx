@@ -1,4 +1,3 @@
-import { ChevronRight } from 'baseui/icon';
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { DataTree, Row } from '..';
 import { Dropdown } from '../..';
@@ -21,7 +20,9 @@ import {
 	data,
 	dataBMCD,
 	folderStructureData,
-} from '../exampleData';
+} from './exampleData';
+import { Toolbar } from '../../Paginator/templates';
+import ChevronRight from '../../../Icons/ChevronRight';
 
 export default {
 	title: 'Information/DataTree',
@@ -116,7 +117,7 @@ export const Paginator = () => {
 		globalFilter1: setGlobalFilter1,
 	};
 
-	const getHeader = globalFilterKey => {
+	const getHeader = (globalFilterKey) => {
 		return (
 			<>
 				<div className="p-treetable-title p-treetable-divider">
@@ -124,7 +125,7 @@ export const Paginator = () => {
 					<div className="p-treetable-search">
 						<Input
 							type="search"
-							onChange={e => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
+							onChange={(e) => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
 							placeholder="Global Search"
 							aria-label="Real label"
 							iconBefore="search"
@@ -138,26 +139,26 @@ export const Paginator = () => {
 	let header1 = getHeader('globalFilter1');
 	const placeholder = 'Placeholder';
 
-	const textBodyTemplate = value => {
+	const textBodyTemplate = (value) => {
 		return <p>{value.data.text}</p>;
 	};
 
-	const tagBodyTemplate = value => {
+	const tagBodyTemplate = (value) => {
 		return <Tag closeable={false}>{value.data.tag}</Tag>;
 	};
 
-	const linkBodyTemplate = value => {
+	const linkBodyTemplate = (value) => {
 		return <Link>{value.data.link}</Link>;
 	};
-	const descriptionBodyTemplate = value => {
+	const descriptionBodyTemplate = (value) => {
 		return <p>{value.data.description}</p>;
 	};
 
-	const badgeBodyTemplate = value => {
+	const badgeBodyTemplate = (value) => {
 		return <Badge theme="grey">{value.data.badge}</Badge>;
 	};
 
-	const buttonBodyTemplate = value => {
+	const buttonBodyTemplate = (value) => {
 		return <Button theme="tertiary">{value.data.button}</Button>;
 	};
 
@@ -171,7 +172,7 @@ export const Paginator = () => {
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 			paginator
-			rowsPerPage={3}
+			rows={3}
 		>
 			<Column
 				field="title"
@@ -239,7 +240,7 @@ export const Paginator = () => {
 		</DataTree>
 	);
 };
-
+/* DO NOT REMOVE TO BE REVIEWED W/PAGINATOR
 export const ToolbarPaginator = () => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
@@ -248,7 +249,7 @@ export const ToolbarPaginator = () => {
 		globalFilter1: setGlobalFilter1,
 	};
 
-	const getHeader = globalFilterKey => {
+	const getHeader = (globalFilterKey) => {
 		return (
 			<>
 				<div className="p-treetable-title p-treetable-divider">
@@ -256,7 +257,7 @@ export const ToolbarPaginator = () => {
 					<div className="p-treetable-search">
 						<Input
 							type="search"
-							onChange={e => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
+							onChange={(e) => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
 							placeholder="Global Search"
 							aria-label="Real label"
 							iconBefore="search"
@@ -270,26 +271,26 @@ export const ToolbarPaginator = () => {
 	let header1 = getHeader('globalFilter1');
 	const placeholder = 'Placeholder';
 
-	const textBodyTemplate = value => {
+	const textBodyTemplate = (value) => {
 		return <p>{value.data.text}</p>;
 	};
 
-	const tagBodyTemplate = value => {
+	const tagBodyTemplate = (value) => {
 		return <Tag closeable={false}>{value.data.tag}</Tag>;
 	};
 
-	const linkBodyTemplate = value => {
+	const linkBodyTemplate = (value) => {
 		return <Link>{value.data.link}</Link>;
 	};
-	const descriptionBodyTemplate = value => {
+	const descriptionBodyTemplate = (value) => {
 		return <p>{value.data.description}</p>;
 	};
 
-	const badgeBodyTemplate = value => {
+	const badgeBodyTemplate = (value) => {
 		return <Badge theme="grey">{value.data.badge}</Badge>;
 	};
 
-	const buttonBodyTemplate = value => {
+	const buttonBodyTemplate = (value) => {
 		return <Button theme="tertiary">{value.data.button}</Button>;
 	};
 
@@ -302,9 +303,9 @@ export const ToolbarPaginator = () => {
 			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			paginatorTemplate="Toolbar"
+			paginatorTemplate={Toolbar}
 			paginator
-			rowsPerPage={3}
+			rows={3}
 		>
 			<Column
 				field="title"
@@ -372,7 +373,7 @@ export const ToolbarPaginator = () => {
 		</DataTree>
 	);
 };
-
+*/
 export const Sort = () => {
 	return (
 		<>
@@ -442,13 +443,7 @@ export const Filter = (props: any) => {
 	);
 
 	return (
-		<DataTree
-			forwardedRef={dt}
-			value={cars}
-			header={header}
-			globalFilter={globalFilter}
-			emptyMessage="No records found"
-		>
+		<DataTree ref={dt} value={cars} header={header} globalFilter={globalFilter} emptyMessage="No records found">
 			<Column field="vin" header="Vin" filter filterPlaceholder="Vin starts with" expander />
 			<Column field="year" header="Year" filter filterPlaceholder="Year contains" filterMatchMode="contains" />
 			<Column field="brand" header="Brand" filter filterElement={brandFilter} />
@@ -627,19 +622,7 @@ export const Lazy = () => {
 		}, 500);
 	};
 	return (
-		<DataTree
-			value={nodes}
-			lazy
-			// totalRecords={totalRecords}
-			// first={first}
-			// rows={rows}
-			onPage={onPage}
-			onExpand={onExpand}
-			loading={loading}
-			paginatorTemplate="Toolbar"
-			paginator
-			rowsPerPage={3}
-		>
+		<DataTree value={nodes} lazy onPage={onPage} onExpand={onExpand} loading={loading}>
 			<Column field="name" header="Name" expander></Column>
 			<Column field="size" header="Size"></Column>
 			<Column field="type" header="Type"></Column>
@@ -722,7 +705,7 @@ export const Bmcd = () => {
 
 	const expandAll = () => {
 		const expandedNodes: { [key: string]: boolean } = {};
-		nodes.forEach(node => {
+		nodes.forEach((node) => {
 			if (node.children && node.children.length > 0) expandedNodes[node.key] = true;
 		});
 		setExpandedNodeKeys(expandedNodes);
@@ -732,29 +715,29 @@ export const Bmcd = () => {
 		setExpandedNodeKeys({});
 	};
 
-	const contractNode = nodeKey => {
+	const contractNode = (nodeKey) => {
 		const expandedKeys = { ...expandedNodeKeys };
 		delete expandedKeys[nodeKey];
 		setExpandedNodeKeys(expandedKeys);
 	};
 
-	const expandNode = nodeKey => {
+	const expandNode = (nodeKey) => {
 		setExpandedNodeKeys({ ...expandedNodeKeys, [nodeKey]: true });
 	};
 
-	const selectionChange = value => {
+	const selectionChange = (value) => {
 		const updateSelection = { ...value };
 		const updatedNodes = [...nodes];
 		const data = asyncDataBMCD; // Request to BackEnd
 
 		// After data is fetched
-		updatedNodes.forEach(node => {
+		updatedNodes.forEach((node) => {
 			if (value[node.key]) {
 				node.data = { ...node.data, ...data[node.key] };
 				isNodeSelectable(node) || delete updateSelection[node.key];
 			}
 			if (node.children && node.children.length > 0) {
-				node.children.forEach(childNode => {
+				node.children.forEach((childNode) => {
 					if (value[childNode.key]) {
 						childNode.data = { ...childNode.data, ...data[childNode.key] };
 						isNodeSelectable(childNode) || delete updateSelection[childNode.key];
@@ -771,7 +754,7 @@ export const Bmcd = () => {
 	 * @param {BMCDParent} node
 	 * @returns {boolean} selectable state
 	 */
-	const isNodeSelectable = node => {
+	const isNodeSelectable = (node) => {
 		// Node shouldn't be selectable if count === 0
 		if (node.data.count === 0) {
 			const expandedKeys = { ...expandedNodeKeys };
@@ -786,7 +769,7 @@ export const Bmcd = () => {
 
 	const isTableFullyExpanded = () => {
 		const expandableNodes: string[] = [];
-		nodes.forEach(node => {
+		nodes.forEach((node) => {
 			if (node.children && node.children.length > 0) expandableNodes.push(node.key);
 		});
 		const isFullExpanded = expandableNodes.length === Object.keys(expandedNodeKeys).length;
@@ -920,8 +903,8 @@ export const Bmcd = () => {
 				selectionMode="checkbox"
 				size="compact"
 				selectionKeys={selectedNodeKeys}
-				onSelectionChange={e => selectionChange(e.value)}
-				onToggle={e => setExpandedNodeKeys(e.value)}
+				onSelectionChange={(e) => selectionChange(e.value)}
+				onToggle={(e) => setExpandedNodeKeys(e.value)}
 				resizableColumns
 				columnResizeMode="fit"
 			>
@@ -942,20 +925,20 @@ export const SelectAll = () => {
 
 	const selectAllNodes = () => {
 		auxSelect = {};
-		nodes.forEach(node => recursiveSelection(node));
+		nodes.forEach((node) => recursiveSelection(node));
 		setSelectedNodeKeys(auxSelect);
 	};
 
 	const unselectAllNodes = () => setSelectedNodeKeys([]);
 
-	const recursiveSelection = node => {
+	const recursiveSelection = (node) => {
 		auxSelect[node.key] = {
 			checked: true,
 			partialChecked: false,
 		};
 
 		if (node.children) {
-			node.children.forEach(child => {
+			node.children.forEach((child) => {
 				recursiveSelection(child);
 			});
 		}
@@ -973,7 +956,7 @@ export const SelectAll = () => {
 				selectionMode="checkbox"
 				value={nodes}
 				selectionKeys={selectedNodeKeys}
-				onSelectionChange={e => setSelectedNodeKeys(e.value)}
+				onSelectionChange={(e) => setSelectedNodeKeys(e.value)}
 			>
 				<Column field="name" header="Name" expander></Column>
 				<Column field="size" header="Size"></Column>

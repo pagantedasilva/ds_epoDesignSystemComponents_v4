@@ -6,12 +6,13 @@ import { IDummyProps as PopoverProps } from '../Popover/typesStateless';
 
 export type TItem = {
 	id?: number | string;
-	label: string;
+	label?: string;
 	disabled?: boolean;
 	icon?: React.ReactNode | boolean;
 	colorIcon?: string;
 	checked?: boolean;
-	custom?: any; // forced to any
+	divider?: boolean;
+	[key: string]: any; // forced to any
 };
 
 export type ItemT = TItem;
@@ -176,9 +177,9 @@ export interface ISharedOwnProps {
 	 */
 	popoverListOverrides?: MenuOverrides;
 	/**
-	 * 
+	 *
 	 */
-	buttonOverrides?: ButtonOverrides
+	buttonOverrides?: ButtonOverrides;
 	/**
 	 * Props to be passed to the popover
 	 */

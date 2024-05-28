@@ -1,21 +1,14 @@
-import React, { useState } from 'react';
 import Fuse from 'fuse.js';
+import React, { ChangeEvent, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
-import { Button } from '../../Button';
-import { Link } from '../../Link';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Badge } from '../../Badge';
 import { Card, CardProps } from '../../Card';
-import { CardFooter } from '../../Card/view';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
-import { Avatar } from '../../Avatar';
 import { MIcon } from '../../Icon';
-import { useStyletron } from '../../../Themes';
-import { Textarea } from '../../Textarea';
-import { Tag } from '../../Tag';
-import { FormControl } from '../../Form-control';
 import { Input } from '../../Input';
+import { Tag } from '../../Tag';
 import cars from './testData2.json';
 
 export default {
@@ -30,7 +23,7 @@ export default {
 		expanded: { table: { disable: true } },
 		hideSeparator: { table: { disable: true } },
 		children: { table: { category: 'Content' } },
-		id: { table: { category: 'Root item properties' } },
+
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -117,7 +110,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 									id={`burguer-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valuePizza[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valuePizza.slice(0, index),
 											e.target.checked,
@@ -139,7 +132,7 @@ export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 									id={`pizza-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueBurger[index]}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const newArr = [
 											...valueBurger.slice(0, index),
 											e.target.checked,
@@ -173,7 +166,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 	const fuse = new Fuse(cars, options);
 
 	const results = fuse.search(query);
-	const carResults = query ? results.map(result => result.item) : cars;
+	const carResults = query ? results.map((result) => result.item) : cars;
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
@@ -236,7 +229,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={car.value}
-									onChange={(e: any) => {
+									onChange={(e: ChangeEvent<HTMLInputElement>) => {
 										const target = e.target as HTMLInputElement;
 										const newArr = [
 											...checkedCars.slice(0, index),
@@ -259,7 +252,7 @@ export const CardWithFilter = ({ ...args }: CardProps) => {
 				</Card>
 				<pre className="mt-xl">
 					<div>Search results score</div>
-					{results.map(res => {
+					{results.map((res) => {
 						return <div>{Number(res.score)}</div>;
 					})}
 				</pre>
@@ -329,7 +322,7 @@ export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
 										id={`test-id-${index}`}
 										name={`test-name-${index}`}
 										checked={car.value}
-										onChange={(e: any) => {
+										onChange={(e: ChangeEvent<HTMLInputElement>) => {
 											const target = e.target as HTMLInputElement;
 											const newArr = [
 												...checkedCars.slice(0, index),

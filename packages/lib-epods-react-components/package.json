@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.1.62",
+	"version": "3.1.82",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -13,9 +13,9 @@
 	"scripts": {
 		"build-css": "rollup --config config-files/rollup-css-only.config.js",
 		"build-prod": "rollup --config config-files/rollup.config.js",
-		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
+		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Badge --verbose --env=jsdom --passWithNoTests",
+		"test:single": "jest Tab --verbose --env=jsdom --passWithNoTests",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -56,10 +56,11 @@
 		"lodash.debounce": "4.0.8",
 		"moment": "2.29.4",
 		"nanoid": "5.0.3",
-		"primeicons": "6.0.1",
-		"primereact": "10.2.1",
+		"primeicons": "7.0.0",
+		"primereact": "10.6.3",
 		"react-color": "2.19.3",
 		"react-draggable": "4.4.6",
+		"react-focus-lock": "^2.2.1",
 		"react-highlight-words": "0.20.0",
 		"react-hotkeys-hook": "4.4.1",
 		"react-resize-detector": "9.1.0",

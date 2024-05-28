@@ -1,7 +1,7 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import React from 'react';
 import { DataTable } from '..';
+import { Column } from '../../Column';
+import { dataCars } from './mockData/exampleData';
 
 export default {
 	title: 'Information/DataTable/ThemeAndLayout/Sizes',
@@ -33,7 +33,7 @@ export const Sizes = () => {
 			</DataTable>
 			<br />
 			<h4>Default size</h4>
-			<DataTable value={dataCars.slice(0, 4)} >
+			<DataTable value={dataCars.slice(0, 4)}>
 				<Column field="brand" header="Brand" style={{ width: '240px' }} />
 				<Column field="year" header="Year" style={{ width: '240px' }} />
 				<Column field="color" header="Color" />

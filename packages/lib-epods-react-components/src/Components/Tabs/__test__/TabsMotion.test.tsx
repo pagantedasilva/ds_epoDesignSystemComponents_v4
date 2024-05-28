@@ -10,6 +10,10 @@ import { MIcon } from '../../Icon';
 import { customTabOverrides } from '../overrides';
 import { View } from '../view';
 
+// TODO: Review warning
+// Warning: The tag <create> is unrecognized in this browser.
+// If you meant to render a React component, start its name with an uppercase letter.
+
 describe('Tabs-motion component', () => {
 	const TabsWithThemeDefault = wrappedWithTheme(
 		<Tabs data-testid="epo-tabs">

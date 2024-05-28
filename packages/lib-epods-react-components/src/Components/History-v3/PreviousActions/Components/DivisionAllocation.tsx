@@ -16,7 +16,7 @@ const DivisionAllocation = ({
 }) => {
 	return (
 		<DivisionAllocationWrapper>
-			<RoleIndicator
+			{firstExaminer && <RoleIndicator
 				className="mr-s w-auto"
 				asBadge
 				outlined={firstExaminer?.id !== currentUserId}
@@ -24,12 +24,12 @@ const DivisionAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
+				name={`${firstExaminer?.firstName} ${firstExaminer?.lastName}`}
 				code="1E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
-			<RoleIndicator
+			/>}
+			{secondExaminer && <RoleIndicator
 				className="mr-s w-auto"
 				asBadge
 				outlined={secondExaminer?.id !== currentUserId}
@@ -37,12 +37,12 @@ const DivisionAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${secondExaminer.firstName} ${secondExaminer.lastName}`}
+				name={`${secondExaminer?.firstName} ${secondExaminer?.lastName}`}
 				code="2E"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
-			<RoleIndicator
+			/>}
+			{chairperson && <RoleIndicator
 				className="w-auto"
 				asBadge
 				outlined={chairperson?.id !== currentUserId}
@@ -50,11 +50,11 @@ const DivisionAllocation = ({
 				clampLine={1}
 				clampHeight={40}
 				size="mini"
-				name={`${chairperson.firstName} ${chairperson.lastName}`}
+				name={`${chairperson?.firstName} ${chairperson?.lastName}`}
 				code="CH"
 				nameTooltipPlacement="right"
 				tooltipPlacement="right"
-			/>
+			/>}
 		</DivisionAllocationWrapper>
 	);
 };

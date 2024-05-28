@@ -91,6 +91,7 @@ export const PlaygroundLite = (args: any) => {
 			>
 				<TreeView
 					size={args.size}
+					indentation={args.indentation}
 					data={data}
 					aria-label="Checkbox tree"
 					multiSelect
@@ -125,7 +126,7 @@ export const PlaygroundLite = (args: any) => {
 								onFocus={() => setText(element.name)}
 							>
 								<LabelContainer>
-									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} />}
+									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} indentation={args.indentation}/>}
 									{args.showCheckboxes && (
 										<LabelCheckBox
 											onClick={e => {

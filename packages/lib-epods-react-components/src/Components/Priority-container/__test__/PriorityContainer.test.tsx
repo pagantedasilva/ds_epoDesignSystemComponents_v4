@@ -9,12 +9,18 @@ import { ButtonGroup } from '../../Button-group';
 import { Button, TButton } from '../../Button';
 
 describe('Priority Container with Horizontal Elements component', () => {
+	// Removed console.error from testing logs (DOM element warning `hideLabel`)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	const PriorityContainerWithHorizontalElements = wrappedWithTheme(
-		<div className='resizable'>
+		<div className="resizable">
 			<PriorityContainer
 				containerClassName="priority-container"
 				minWidth="0"
-				dropdown={({ dropdownItems }) => <ToggleDropdownButton children={dropdownItems} data-testid='toggle-button' />}
+				dropdown={({ dropdownItems }) => (
+					<ToggleDropdownButton children={dropdownItems} data-testid="toggle-button" />
+				)}
 			>
 				<ButtonGroup mode="checkbox" theme="toggle" className="mx-s" data-testid="first-group">
 					<Button iconBefore="mode_edit">One</Button>
@@ -29,9 +35,18 @@ describe('Priority Container with Horizontal Elements component', () => {
 				</ButtonGroup>
 
 				<ButtonGroup mode="radio" theme="tertiary" className="mx-s" data-testid="third-group">
-					<TButton iconBefore="hdr_on" tooltip={{ content: 'HDR on', placement: 'bottom' }}></TButton>
-					<TButton iconBefore="hdr_off" tooltip={{ content: 'HDR off', placement: 'bottom' }}></TButton>
-					<TButton iconBefore="mode_edit" tooltip={{ content: 'Edit', placement: 'bottom' }}></TButton>
+					<TButton
+						iconBefore="hdr_on"
+						tooltip={{ content: 'HDR on', placement: 'bottom' }}
+					></TButton>
+					<TButton
+						iconBefore="hdr_off"
+						tooltip={{ content: 'HDR off', placement: 'bottom' }}
+					></TButton>
+					<TButton
+						iconBefore="mode_edit"
+						tooltip={{ content: 'Edit', placement: 'bottom' }}
+					></TButton>
 				</ButtonGroup>
 			</PriorityContainer>
 		</div>,
@@ -72,6 +87,10 @@ describe('Priority Container with Horizontal Elements component', () => {
 });
 
 describe('Priority Container with Custom Items', () => {
+	// Removed console.error from testing logs (DOM element warning `hideLabel`)
+	beforeEach(() => {
+		jest.spyOn(console, 'error').mockImplementation(() => {});
+	});
 	window.ResizeObserver = jest.fn().mockImplementation(() => ({
 		observe: jest.fn(),
 		unobserve: jest.fn(),
@@ -80,71 +99,100 @@ describe('Priority Container with Custom Items', () => {
 
 	const PriorityContainerCustom = (props: any) => {
 		return (
-			<div className='resizable' style={{ width: `${props.width}px` }}>
+			<div className="resizable" style={{ width: `${props.width}px` }}>
 				<div style={{ height: '45px', display: 'flex', alignItems: 'center' }}>
-					<PriorityContainer isOpen data-testid='epo-priority' minWidth='0' dropdown={({ dropdownItems }) => (
-						<ToggleDropdownButton
-							data-testid='toogle-button'
-							children={dropdownItems}
-							size={props.size ? props.size : 'default'}
-							theme={props.theme ? props.theme : 'tertiary'}
-							popoverPlacement={props.placement ? props.placement : 'bottom'}
-							itemProps={{ orientation: 'vertical', hideLabel: false }} />)}
+					<PriorityContainer
+						isOpen
+						data-testid="epo-priority"
+						minWidth="0"
+						dropdown={({ dropdownItems }) => (
+							<ToggleDropdownButton
+								data-testid="toogle-button"
+								children={dropdownItems}
+								size={props.size ? props.size : 'default'}
+								theme={props.theme ? props.theme : 'tertiary'}
+								popoverPlacement={props.placement ? props.placement : 'bottom'}
+								itemProps={{ orientation: 'vertical', hideLabel: false }}
+							/>
+						)}
 						containerClassName="flex-grow-1"
-						parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}	>
-						<ButtonGroup mode='checkbox' theme='toggle' hideLabel data-testid='1st-group'>
-							<Button iconBefore='mode_edit' className='justify-content-start text-regular'>
+						parentStyle={{ columnGap: 'var(--epods--space-inset-s)' }}
+					>
+						<ButtonGroup mode="checkbox" theme="toggle" hideLabel data-testid="1st-group">
+							<Button iconBefore="mode_edit" className="justify-content-start text-regular">
 								Edit
 							</Button>
-							<Button iconBefore='search' className='justify-content-start text-regular'>
+							<Button iconBefore="search" className="justify-content-start text-regular">
 								Search
 							</Button>
-							<Button iconBefore='chat' className='justify-content-start text-regular'>
+							<Button iconBefore="chat" className="justify-content-start text-regular">
 								Open chat window
 							</Button>
 						</ButtonGroup>
 
-						<ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel data-testid='2nd-group'>
-							<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start text-regular'>
+						<ButtonGroup mode="checkbox" selected={[1]} theme="toggle" hideLabel data-testid="2nd-group">
+							<Button
+								iconBefore="mode_edit"
+								aria-label="icon button"
+								className="justify-content-start text-regular"
+							>
 								Edit
 							</Button>
-							<Button iconBefore='search' aria-label='icon button' className='justify-content-start text-regular'>
+							<Button
+								iconBefore="search"
+								aria-label="icon button"
+								className="justify-content-start text-regular"
+							>
 								Search
 							</Button>
-							<Button iconBefore='chat' aria-label='icon button' className='justify-content-start text-regular'>
+							<Button
+								iconBefore="chat"
+								aria-label="icon button"
+								className="justify-content-start text-regular"
+							>
 								Open chat window
 							</Button>
 						</ButtonGroup>
 
-						<ButtonGroup mode='radio' theme='tertiary' hideLabel data-testid='3rd-group' >
+						<ButtonGroup mode="radio" theme="tertiary" hideLabel data-testid="3rd-group">
 							<TButton
-								iconBefore='hdr_on'
+								iconBefore="hdr_on"
 								tooltip={{ content: 'HDR on', placement: 'bottom' }}
-								className='justify-content-start text-regular'	>
+								className="justify-content-start text-regular"
+							>
 								HDR on
 							</TButton>
 							<TButton
-								iconBefore='hdr_off'
+								iconBefore="hdr_off"
 								tooltip={{ content: 'HDR off', placement: 'bottom' }}
-								className='justify-content-start text-regular'		>
+								className="justify-content-start text-regular"
+							>
 								HDR off
 							</TButton>
 							<TButton
-								iconBefore='mode_edit'
+								iconBefore="mode_edit"
 								tooltip={{ content: 'Edit', placement: 'bottom' }}
-								className='justify-content-start text-regular' >
+								className="justify-content-start text-regular"
+							>
 								Edit configuration
 							</TButton>
 						</ButtonGroup>
 					</PriorityContainer>
-					<ButtonGroup mode='checkbox' selected={[1]} theme='toggle' hideLabel className="ml-auto" data-testid='epo-bttgroup'>
-						<Button iconBefore='mode_edit' aria-label='icon button' className='justify-content-start'>
+					<ButtonGroup
+						mode="checkbox"
+						selected={[1]}
+						theme="toggle"
+						hideLabel
+						className="ml-auto"
+						data-testid="epo-bttgroup"
+					>
+						<Button iconBefore="mode_edit" aria-label="icon button" className="justify-content-start">
 							Edit
 						</Button>
-						<Button iconBefore='search' aria-label='icon button' className='justify-content-start'>
+						<Button iconBefore="search" aria-label="icon button" className="justify-content-start">
 							Search
 						</Button>
-						<Button iconBefore='chat' aria-label='icon button' className='justify-content-start'>
+						<Button iconBefore="chat" aria-label="icon button" className="justify-content-start">
 							Open chat window
 						</Button>
 					</ButtonGroup>
@@ -169,7 +217,7 @@ describe('Priority Container with Custom Items', () => {
 	});
 
 	test('should render with primary theme and size large', () => {
-		const CustomPC = wrappedWithTheme(<PriorityContainerCustom theme='primary' size='large' />);
+		const CustomPC = wrappedWithTheme(<PriorityContainerCustom theme="primary" size="large" />);
 		render(<CustomPC />);
 		expect(screen.getAllByTestId(/priority/).length).toBeGreaterThan(0);
 	});
@@ -189,14 +237,15 @@ describe('ToggleDropdownButton component', () => {
 	test('is rendered with object Props', async () => {
 		const ToggleDropdownButtonWithTheme = wrappedWithTheme(
 			<ToggleDropdownButton
-				data-testid='toggle-button'
+				data-testid="toggle-button"
 				className="test"
 				children={[<h1>Test</h1>]}
 				size={'default'}
 				theme={'primary'}
 				popoverPlacement={'bottom'}
 				ignoreBoundary={true}
-				itemProps={{ orientation: 'vertical', hideLabel: false }} />
+				itemProps={{ orientation: 'vertical', hideLabel: false }}
+			/>,
 		);
 		const { container } = render(<ToggleDropdownButtonWithTheme />);
 		expect(container).toBeInTheDocument();
@@ -205,14 +254,15 @@ describe('ToggleDropdownButton component', () => {
 	test('is rendered with array itemProps', async () => {
 		const ToggleDropdownButtonWithTheme = wrappedWithTheme(
 			<ToggleDropdownButton
-				data-testid='toggle-button'
+				data-testid="toggle-button"
 				className="test"
 				children={[<h1>Test</h1>]}
 				size={'default'}
 				theme={'primary'}
 				popoverPlacement={'bottom'}
 				ignoreBoundary={true}
-				itemProps={[{ orientation: 'vertical', hideLabel: false }]} />
+				itemProps={[{ orientation: 'vertical', hideLabel: false }]}
+			/>,
 		);
 		const { container } = render(<ToggleDropdownButtonWithTheme />);
 		expect(container).toBeInTheDocument();

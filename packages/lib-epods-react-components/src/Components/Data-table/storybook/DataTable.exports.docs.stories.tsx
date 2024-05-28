@@ -1,8 +1,8 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Column } from '../../Column';
-import { Button } from '../../Button';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import React, { useRef } from 'react';
 import { DataTable } from '..';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { dataCars } from './mockData/exampleData';
 
 export default {
 	title: 'Information/DataTable/Export',
@@ -16,7 +16,7 @@ export default {
 	},
 };
 
-export const Example = () => {
+export const Export = () => {
 	const cars = dataCars;
 	const dt = useRef<any>(null);
 

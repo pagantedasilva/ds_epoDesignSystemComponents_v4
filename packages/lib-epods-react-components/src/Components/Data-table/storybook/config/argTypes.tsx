@@ -145,6 +145,7 @@ export const argTypes = {
 	paginator: {
 		description: 'If true, pagination is enabled',
 		table: { category: 'Pagination' },
+		control: { type: 'boolean' },
 		type: {
 			summary: 'boolean',
 		},
@@ -153,6 +154,11 @@ export const argTypes = {
 	paginatorPosition: {
 		description: 'Position of the paginator options are "top", "bottom" or "both"',
 		table: { category: 'Pagination' },
+		control: {
+			type: 'select',
+			options: ['top', 'bottom', 'both'],
+			defaultValue: 'bottom',
+		},
 		type: {
 			summary: 'string',
 		},

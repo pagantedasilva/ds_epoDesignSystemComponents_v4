@@ -1,7 +1,9 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
+import { DataTable } from '..';
 import { Column } from '../../Column';
-import { dataCars, data, leads, sales, scrollData } from '../exampleData';
-import { ColumnGroup, DataTable, Row } from '..';
+import { dataCars, sales } from './mockData/exampleData';
+import { ColumnGroup } from 'primereact/columngroup';
+import { Row } from 'primereact/row';
 
 export default {
 	title: 'Information/DataTable/Groups',
@@ -15,8 +17,7 @@ export default {
 	},
 };
 
-
-export const ColumnGroups = (props: any) => {
+export const ColumnGroups = () => {
 	const headerGroup = (
 		<ColumnGroup>
 			<Row>
@@ -57,8 +58,7 @@ export const ColumnGroups = (props: any) => {
 	);
 };
 
-
-export const RowGroups = (props: any) => {
+export const RowGroups = () => {
 	const cars = dataCars;
 
 	const calculateCarTotal = (name: any) => {
@@ -115,8 +115,8 @@ export const RowGroups = (props: any) => {
 				<DataTable
 					value={cars}
 					rowGroupMode="subheader"
-					groupField="color"
-					bordered
+					groupRowsBy="color"
+					showGridlines
 					sortMode="single"
 					sortField="color"
 					sortOrder={1}
@@ -133,8 +133,7 @@ export const RowGroups = (props: any) => {
 	);
 };
 
-
-export const RowSpanGroups = (props: any) => {
+export const RowSpanGroups = () => {
 	const cars = dataCars;
 
 	const representativeBodyTemplate = (data: any) => {
@@ -161,8 +160,8 @@ export const RowSpanGroups = (props: any) => {
 			<DataTable
 				value={cars}
 				rowGroupMode="rowspan"
-				groupField="color"
-				bordered
+				groupRowsBy="color"
+				showGridlines
 				sortMode="single"
 				sortField="color"
 				sortOrder={1}

@@ -20,52 +20,58 @@ const RejectAllocation = ({
 	return (
 		<RejectAllocationWrapper>
 			<ArrowBack size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-red-900)' })} />
-			<RoleIndicator
-				className={css({
-					width: 'auto !important',
-					marginRight: 'var(--epods--space-inset-s) !important',
-					marginLeft: 'var(--epods--space-inset-s) !important',
-				})}
-				asBadge
-				outlined={firstExaminer?.id !== currentUserId}
-				letterBreak
-				clampLine={1}
-				clampHeight={40}
-				size="mini"
-				name={`${firstExaminer.firstName} ${firstExaminer.lastName}`}
-				code="1E"
-				nameTooltipPlacement="right"
-				tooltipPlacement="right"
-			/>
-			<RoleIndicator
-				className={css({
-					width: 'auto !important',
-					marginRight: 'var(--epods--space-inset-s) !important',
-				})}
-				asBadge
-				outlined={secondExaminer?.id !== currentUserId}
-				letterBreak
-				clampLine={1}
-				clampHeight={40}
-				size="mini"
-				name={`${secondExaminer.firstName} ${secondExaminer.lastName}`}
-				code="2E"
-				nameTooltipPlacement="right"
-				tooltipPlacement="right"
-			/>
-			<RoleIndicator
-				className={css({ width: 'auto !important' })}
-				asBadge
-				outlined={chairperson?.id !== currentUserId}
-				letterBreak
-				clampLine={1}
-				clampHeight={40}
-				size="mini"
-				name={`${chairperson.firstName} ${chairperson.lastName}`}
-				code="CH"
-				nameTooltipPlacement="right"
-				tooltipPlacement="right"
-			/>
+			{firstExaminer && (
+				<RoleIndicator
+					className={css({
+						width: 'auto !important',
+						marginRight: 'var(--epods--space-inset-s) !important',
+						marginLeft: 'var(--epods--space-inset-s) !important',
+					})}
+					asBadge
+					outlined={firstExaminer?.id !== currentUserId}
+					letterBreak
+					clampLine={1}
+					clampHeight={40}
+					size="mini"
+					name={`${firstExaminer?.firstName} ${firstExaminer?.lastName}`}
+					code="1E"
+					nameTooltipPlacement="right"
+					tooltipPlacement="right"
+				/>
+			)}
+			{secondExaminer && (
+				<RoleIndicator
+					className={css({
+						width: 'auto !important',
+						marginRight: 'var(--epods--space-inset-s) !important',
+					})}
+					asBadge
+					outlined={secondExaminer?.id !== currentUserId}
+					letterBreak
+					clampLine={1}
+					clampHeight={40}
+					size="mini"
+					name={`${secondExaminer?.firstName} ${secondExaminer?.lastName}`}
+					code="2E"
+					nameTooltipPlacement="right"
+					tooltipPlacement="right"
+				/>
+			)}
+			{chairperson && (
+				<RoleIndicator
+					className={css({ width: 'auto !important' })}
+					asBadge
+					outlined={chairperson?.id !== currentUserId}
+					letterBreak
+					clampLine={1}
+					clampHeight={40}
+					size="mini"
+					name={`${chairperson?.firstName} ${chairperson?.lastName}`}
+					code="CH"
+					nameTooltipPlacement="right"
+					tooltipPlacement="right"
+				/>
+			)}
 		</RejectAllocationWrapper>
 	);
 };
