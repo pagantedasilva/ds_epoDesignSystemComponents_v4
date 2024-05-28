@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 
-export type ContentCardSubcomponentProps = {
+export type CardSubcomponentProps = {
 	children?: React.ReactNode;
 	overrides?: {
 		style?: StyleObject;

@@ -50,30 +50,10 @@ export const buttonMenuRootStyles: StyleObject = {
 	gap: 'var(--epods--contentcard-buttonmenu-gap)',
 };
 
-export const informationRootStyles: StyleObject = {
-	color: 'var(--epods--contentcard-information-color)',
-	fontSize: 'var(--epods--font-size-c5s)',
-	lineHeight: 'var(--epods--line-height-c5s)',
-	fontFamily: 'var(--epods--font-base-semibold)',
-};
-
-export const titleRootStyles: StyleObject = {
-	color: 'var(--epods--contentcard-title-color)',
-	marginTop: 'var(--epods--contentcard-title-margin-top)',
-	marginBottom: 'var(--epods--contentcard-title-margin-bottom)',
-};
-
 export const keyPointsRootStyles: StyleObject = {
 	color: 'var(--epods--contentcard-keypoints-color)',
 	paddingTop: 'var(--epods--contentcard-keypoints-padding-top)',
 	paddingBottom: 'var(--epods--contentcard-keypoints-padding-bottom)',
-};
-
-export const textRootStyles: StyleObject = {
-	marginTop: 'var(--epods--contentcard-text-margin-top)',
-	marginBottom: 'var(--epods--contentcard-text-margin-bottom)',
-	fontSize: 'var(--epods--font-size-c5s)',
-	lineHeight: 'var(--epods--line-height-c5s)',
 };
 
 export const tagSectionRootStyles: StyleObject = {

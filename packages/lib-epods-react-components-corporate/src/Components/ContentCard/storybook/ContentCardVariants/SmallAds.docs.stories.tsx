@@ -1,31 +1,31 @@
-import React from 'react';
-import {
-	ContentCard,
-	ContentCardButtonMenu,
-	ContentCardContent,
-	ContentCardFooter,
-	ContentCardInformation,
-	ContentCardKeyPoints,
-	ContentCardTag,
-	ContentCardText,
-	ContentCardTitle,
-} from '../..';
-import { Button } from '../../../Button';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
 import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import { LocalOffer } from '@epo/epods-react-components-neutral/lib/Icons/LocalOffer';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
+import React from 'react';
+import {
+	ContentCard,
+	ContentCardButtonMenu,
+	ContentCardContent,
+	ContentCardFooter,
+	ContentCardKeyPoints,
+	ContentCardTag,
+} from '../..';
 import { useStyletron } from '../../../../Themes';
-import { ContentCardSubcomponentProps } from '../../types';
+import { Button } from '../../../Button';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
 	title: 'Cards/Content Card/Variants/Small Ads',
 	component: ContentCard,
 };
 
-export const _SmallAds = ({ ...args }: ContentCardSubcomponentProps) => {
+export const _SmallAds = ({ ...args }: CardSubcomponentProps) => {
 	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
@@ -68,11 +68,11 @@ export const _SmallAds = ({ ...args }: ContentCardSubcomponentProps) => {
 				<InsertPhotoOutline color="#BABEC1" size="180px" />
 			</div>
 			<ContentCardContent>
-				<ContentCardInformation>
+				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-				</ContentCardInformation>
-				<ContentCardTitle>Mid century modern desk, made in Denmark</ContentCardTitle>
-				<ContentCardText>100€ (NB)</ContentCardText>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>Mid century modern desk, made in Denmark</CardTitleSubcomponent>
+				<CardTextSubcomponent>100€ (NB)</CardTextSubcomponent>
 				<ContentCardKeyPoints>
 					<Implode
 						separator={<MIcon icon="dot_view" size="11px" />}
