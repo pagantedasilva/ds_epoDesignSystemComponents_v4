@@ -20,7 +20,7 @@ export const DrupalSideNav = (props: { sideNavigation: TSideNavigation; root: st
 		setIsNestedItem(true);
 	};
 
-	const displayRootMenu = (e: React.MouseEvent) => {
+	const displayRootMenu = (e: React.SyntheticEvent<HTMLButtonElement, Event>) => {
 		e.stopPropagation();
 		setItems(navigationItems);
 		setIsNestedItem(false);
