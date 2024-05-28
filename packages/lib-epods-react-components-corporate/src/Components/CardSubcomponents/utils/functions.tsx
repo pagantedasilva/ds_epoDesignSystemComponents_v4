@@ -9,7 +9,7 @@ export const createCardSubcomponent = (styles: object, elementType = 'div') => {
 		const Element = elementType;
 
 		return (
-			<Element className={`${css({ ...styles, ...overrides?.style })} ${className || ''} `} {...rest} ref={ref}>
+			<Element className={`${css({ ...styles, ...overrides?.style })} ${className}`} {...rest} ref={ref}>
 				{children}
 			</Element>
 		);
