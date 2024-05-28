@@ -1,23 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Menu, MenuItem } from './DropdownMenuNew';
-import { Button } from '../../Button';
-
-const DsButton = () => {
-	return <Button iconBefore="mode_edit" iconAfter="keyboard_arrow_down" size="default" aria-label="Edit" />;
-};
-
 export const DropdownMenu = (props: any) => {
-	const { items, label } = props;
+	const { items, buttonComponent, onClick } = props;
 
 	return (
-		<Menu label={<DsButton />}>
-			<SubMenu items={items} />
+		<Menu label={buttonComponent}>
+			<SubMenu items={items} onClick={onClick} />
 		</Menu>
 	);
 };
 
 const SubMenu = (props: any) => {
-	const { items } = props;
+	const { items, onClick } = props;
 
 	return (
 		<>
@@ -29,7 +23,7 @@ const SubMenu = (props: any) => {
 						</Menu>
 					);
 				} else {
-					return <MenuItem label={item.label} icon={item.icon} />;
+					return <MenuItem label={item.label} icon={item.icon} onClick={onClick} item={item} />;
 				}
 			})}
 		</>

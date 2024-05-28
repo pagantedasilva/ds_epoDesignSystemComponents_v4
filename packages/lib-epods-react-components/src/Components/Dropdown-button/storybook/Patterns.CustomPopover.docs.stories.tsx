@@ -8,6 +8,7 @@ import { NestedMenusNew } from '../PopoverNew/NestedMenusNew';
 import { DropdownMenu } from '../PopoverNew/DropdownMenu';
 import { useStyletron } from 'styletron-react';
 import { Slider, SliderProps } from '../../Slider';
+import { Button } from '../../Button';
 
 export default {
 	title: 'Basics/DropdownButton/Patterns/Custom list popover',
@@ -114,7 +115,7 @@ export const CustomListOptions = () => {
 						onItemSelect={(item: any) => {
 							console.log(`${item.item.label} selected`);
 						}}
-						items={items}
+						items={items as any}
 						styleListContainer={{
 							width: '300px',
 						}}
@@ -139,8 +140,22 @@ export const CustomListOptions = () => {
 				</div>
 
 				<div className={cardClass}>
-					<h3>New drop dropdown</h3>
-					<DropdownMenu items={items} label={'test'} />
+					<h3>NEW dropdown</h3>
+					<DropdownMenu
+						items={items}
+						buttonComponent={
+							<Button
+								iconBefore="mode_edit"
+								iconAfter="keyboard_arrow_down"
+								size="default"
+								aria-label="Edit"
+							/>
+						}
+						onClick={(selectedItem: any) => {
+							alert('element Clicked');
+							console.log('selectedItem?.item.actionId', selectedItem?.item.actionId);
+						}}
+					/>
 				</div>
 			</div>
 		</div>
@@ -162,7 +177,6 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 			return {
 				icon: content.icon,
 				label: content.label,
-				// custom: { subLabel: content.subLabel },
 				subList: sublist,
 			};
 		});
@@ -174,5 +188,4 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 const exampleContentGenerator = (level, index) => ({
 	icon: level % 2 === 0 ? 'folder' : 'description',
 	label: <div>{`Level ${level} Item ${index + 1} div`}</div>,
-	// subLabel: `Level ${level} SubLabel ${index + 1}`,
 });
