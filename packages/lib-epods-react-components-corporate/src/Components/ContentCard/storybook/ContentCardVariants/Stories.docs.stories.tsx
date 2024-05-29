@@ -1,4 +1,4 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import React from 'react';
 import {
 	ContentCard,
@@ -21,17 +21,11 @@ export const _Stories = ({ ...args }: CardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Stories</ContentCardTag>
-			<div
+			<StorybookImageMock
 				className={css({
-					height: 'var(--epods-contentcard-overlay-height)',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
+					height: 'var(--epods-contentcard-overlay-height) !important',
 				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			/>
 			<ContentCardOverlay>
 				<ContentCardOverlayTitle>In search of a better tomorrow</ContentCardOverlayTitle>
 				<ContentCardOverlayDivider />

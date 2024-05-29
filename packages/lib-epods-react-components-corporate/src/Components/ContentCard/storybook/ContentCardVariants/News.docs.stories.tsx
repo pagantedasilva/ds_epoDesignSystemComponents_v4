@@ -1,4 +1,5 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
@@ -21,17 +22,7 @@ export const _News = ({ ...args }: CardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>News</ContentCardTag>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<Implode

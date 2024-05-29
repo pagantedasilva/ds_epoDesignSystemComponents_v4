@@ -4,6 +4,7 @@ import { FlippingCard, FlippingCardBack, FlippingCardFront, FlippingCardOverlay,
 import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { FlippingCardStandardProps } from '../types';
+import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 
 export default {
 	title: 'Cards/Flipping Card',
@@ -18,17 +19,7 @@ export const _FlippingCard = ({ ...args }: FlippingCardStandardProps) => {
 	return (
 		<FlippingCard {...args}>
 			<FlippingCardFront>
-				<div
-					className={css({
-						height: '100%',
-						display: 'flex',
-						justifyContent: 'center',
-						alignItems: 'center',
-						backgroundColor: '#E9EEF1',
-					})}
-				>
-					<InsertPhotoOutline color="#BABEC1" size="180px" />
-				</div>
+				<StorybookImageMock className={css({ height: '100% !important' })} />
 				<FlippingCardOverlay>
 					<FlippingCardOverlayTitle>A musical, dramatic, literary or artistic work?</FlippingCardOverlayTitle>
 				</FlippingCardOverlay>

@@ -1,4 +1,5 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
@@ -32,17 +33,7 @@ export const _VideoBasic = ({ ...args }: CardSubcomponentProps) => {
 					size="compact"
 				/>
 			</ContentCardButtonMenu>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<Implode

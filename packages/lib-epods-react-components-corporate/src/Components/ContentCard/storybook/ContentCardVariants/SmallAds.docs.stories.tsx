@@ -1,5 +1,6 @@
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+
 import { LocalOffer } from '@epo/epods-react-components-neutral/lib/Icons/LocalOffer';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
@@ -56,17 +57,7 @@ export const _SmallAds = ({ ...args }: CardSubcomponentProps) => {
 					size="compact"
 				/>
 			</ContentCardButtonMenu>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>

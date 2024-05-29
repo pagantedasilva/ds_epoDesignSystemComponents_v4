@@ -1,4 +1,5 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardTag } from '../..';
 import { useStyletron } from '../../../../Themes';
@@ -17,17 +18,7 @@ export const _PressRelease = ({ ...args }: CardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Press Release</ContentCardTag>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">19.11.2023</div>

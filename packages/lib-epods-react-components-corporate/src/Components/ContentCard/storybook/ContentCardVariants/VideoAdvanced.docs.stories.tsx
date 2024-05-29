@@ -1,4 +1,5 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
+
 import { Language } from '@epo/epods-react-components-neutral/lib/Icons/Language';
 import React from 'react';
 import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
@@ -30,17 +31,7 @@ export const _VideoAdvanced = ({ ...args }: CardSubcomponentProps) => {
 					size="compact"
 				/>
 			</ContentCardButtonMenu>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<div className="d-flex align-items-center text-nowrap h6">
