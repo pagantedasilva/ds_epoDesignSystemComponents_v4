@@ -59,7 +59,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -69,6 +70,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			theme="toggle"
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			onClick={() => {
 				console.log('Equalise viewers')
 			}}
@@ -113,7 +117,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -122,6 +127,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			<Button
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
+				style={{
+					textWrap: 'nowrap'
+				}}
 				onClick={() => {
 					console.log('Family CCD panel open');
 					setIsFamilyCCDOpen(!isFamilyCCDOpen)
