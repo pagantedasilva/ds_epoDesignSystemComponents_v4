@@ -54,6 +54,9 @@ export const keyPointsRootStyles: StyleObject = {
 	color: 'var(--epods--contentcard-keypoints-color)',
 	paddingTop: 'var(--epods--contentcard-keypoints-padding-top)',
 	paddingBottom: 'var(--epods--contentcard-keypoints-padding-bottom)',
+	fontSize: 'var(--epods--font-size-c5s)',
+	lineHeight: 'var(--epods--line-height-c5s)',
+	fontFamily: 'var(--epods--font-base-semibold)',
 };
 
 export const tagSectionRootStyles: StyleObject = {

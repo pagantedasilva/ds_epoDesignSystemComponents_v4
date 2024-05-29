@@ -3,9 +3,9 @@ import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardKeyPoints, ContentCardNoMedia, ContentCardTag } from '../..';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
-import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {
@@ -20,7 +20,7 @@ export const _JobVacancies = ({ ...args }: CardSubcomponentProps) => {
 			<ContentCardNoMedia />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
-					<div className="d-flex align-items-center text-nowrap h6">19.11.2023</div>
+					<div>19.11.2023</div>
 				</CardInformationSubcomponent>
 				<CardTitleSubcomponent>Team Managers Patent Examination</CardTitleSubcomponent>
 				<ContentCardKeyPoints>
@@ -29,18 +29,18 @@ export const _JobVacancies = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">DG1</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>DG1</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							The Hague
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Munich
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">Job group 6</div>
-						<div className="d-flex align-items-center text-nowrap h6">Call for interest</div>
-						<div className="d-flex align-items-center text-nowrap h6">Closure 04.10.2020</div>
+						<div>Job group 6</div>
+						<div>Call for interest</div>
+						<div>Closure 04.10.2020</div>
 					</Implode>
 				</ContentCardKeyPoints>
 				<CardTextSubcomponent>
