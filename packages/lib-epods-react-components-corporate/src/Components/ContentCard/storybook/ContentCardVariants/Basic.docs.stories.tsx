@@ -1,7 +1,6 @@
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
-import { useStyletron } from '../../../../Themes';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
@@ -13,21 +12,10 @@ export default {
 };
 
 export const _Basic = ({ ...args }: CardSubcomponentProps) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Page</ContentCardTag>
-			<div
-				className={css({
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
-				})}
-			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
-			</div>
+			<StorybookImageMock />
 			<ContentCardContent>
 				<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
 				<CardTextSubcomponent>

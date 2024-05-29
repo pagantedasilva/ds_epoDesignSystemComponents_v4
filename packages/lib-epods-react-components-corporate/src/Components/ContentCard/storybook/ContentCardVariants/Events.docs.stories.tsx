@@ -3,15 +3,13 @@ import {
 	ContentCard,
 	ContentCardContent,
 	ContentCardFooter,
-	ContentCardInformation,
 	ContentCardKeyPoints,
 	ContentCardTag,
 	ContentCardTagSection,
-	ContentCardTitle,
 } from '../..';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
-import { InsertPhotoOutline } from '@epo/epods-react-components-neutral/lib/Icons/InsertPhotoOutline';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
@@ -19,6 +17,8 @@ import { Implode } from '@epo/epods-react-components-neutral/src/Components/Impl
 import { useStyletron } from '../../../../Themes';
 import { Tag } from '../../../Tag';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
+import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
+import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
 
 export default {
 	title: 'Cards/Content Card/Variants/Events',
@@ -30,17 +30,12 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Event</ContentCardTag>
-			<div
+
+			<StorybookImageMock
 				className={css({
 					position: 'relative',
-					height: '216px',
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					backgroundColor: '#E9EEF1',
 				})}
 			>
-				<InsertPhotoOutline color="#BABEC1" size="180px" />
 				<CalendarBadge
 					className={css({
 						position: 'absolute',
@@ -51,7 +46,7 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 					<CalendarBadgeMonth>Jan</CalendarBadgeMonth>
 					<CalendarBadgeDay>30</CalendarBadgeDay>
 				</CalendarBadge>
-			</div>
+			</StorybookImageMock>
 			<ContentCardContent>
 				<CardInformationSubcomponent>
 					<Implode
@@ -59,8 +54,8 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>30.01.2023</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
@@ -72,15 +67,15 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							The Hague
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Munich
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Location 3
 						</div>

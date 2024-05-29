@@ -36,7 +36,7 @@ export const _PressRelease = ({ ...args }: CardSubcomponentProps) => {
 			<ContentCardNoMedia />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
-					<div className="d-flex align-items-center text-nowrap h6">19.11.2023</div>
+					<div>19.11.2023</div>
 				</CardInformationSubcomponent>
 				<CardTitleSubcomponent>
 					EPO Annual Review 2022 reflects organisation's rapid transformation
