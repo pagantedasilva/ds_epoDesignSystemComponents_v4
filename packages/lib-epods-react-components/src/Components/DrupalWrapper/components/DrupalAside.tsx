@@ -1,10 +1,10 @@
 import React from 'react';
 import { useStyletron } from '../../../Themes';
-import { SideNavItem, TActiveURL } from '../types';
+import { SideNavItem, TActiveURL, TSideNavigation } from '../types';
 import { DrupalNavButton } from './DrupalNavButton';
 import { DrupalSideNav } from './DrupalSideNav';
 
-export const DrupalAside = ({ active, sideNavigation }: { active: TActiveURL; sideNavigation?: SideNavItem[] }) => {
+export const DrupalAside = ({ active, sideNavigation }: { active: TActiveURL; sideNavigation?: TSideNavigation }) => {
 	const [css] = useStyletron();
 
 	return (
@@ -77,7 +77,9 @@ export const DrupalAside = ({ active, sideNavigation }: { active: TActiveURL; si
 					/>
 				</div>
 			</div>
-			{active == 'analytics' && <DrupalSideNav items={sideNavigation} root="Analytics"  />}
+			{active == 'analytics' && sideNavigation && (
+				<DrupalSideNav sideNavigation={sideNavigation} root="Analytics" />
+			)}
 		</nav>
 	);
 };
