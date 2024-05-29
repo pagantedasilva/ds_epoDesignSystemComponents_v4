@@ -12,10 +12,6 @@ export const DashboardCardCarousel = React.forwardRef(
 		const carouselRef = useRef(null);
 		const cards = React.Children.toArray(children);
 
-		const cardTemplate = card => {
-			return card;
-		};
-
 		return (
 			<div
 				className={`${className || ''} ${css({ ...overrides?.style })} dashboard-card-carousel`}
@@ -25,7 +21,9 @@ export const DashboardCardCarousel = React.forwardRef(
 				<Carousel
 					ref={carouselRef}
 					value={cards}
-					itemTemplate={cardTemplate}
+					itemTemplate={card => {
+						return card;
+					}}
 					numVisible={1}
 					numScroll={1}
 					page={1}

@@ -9,6 +9,7 @@ import { ContentCard } from '../../ContentCard';
 import { DashboardCardStandardProps } from '../types';
 import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
 import { CardInformationSubcomponent } from '../../CardSubcomponents/Information';
+import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 
 export default {
 	title: 'Cards/Dashboard Card',
@@ -31,107 +32,42 @@ export default {
 	},
 };
 
+const storyCard = (likes: number) => {
+	return (
+		<ContentCard
+			key={`storybook-dashboard-card-${likes}`}
+			style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}
+		>
+			<StorybookImageMock />
+			<div className="pt-s">
+				<CardInformationSubcomponent className="mb-xxs">
+					<Implode
+						separator={<MIcon icon="dot_view" size="11px" />}
+						className="flex-wrap"
+						listClassName="flex-wrap"
+					>
+						<div>23.01.2023</div>
+						<div>10:30 min</div>
+						<div className="d-flex align-items-center text-nowrap">
+							<ThumbUp className="m-xxxs" size="16px" /> {likes}
+						</div>
+					</Implode>
+				</CardInformationSubcomponent>
+				<CardTitleSubcomponent>
+					Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua.
+				</CardTitleSubcomponent>
+			</div>
+		</ContentCard>
+	);
+};
+
 export const _DashboardCard = ({ ...args }: DashboardCardStandardProps) => {
-	const [css] = useStyletron();
+	const mockLikes = [3, 5, 9];
 	return (
 		<div style={{ maxWidth: 'var(--epods--dashboardcard-root-width)' }}>
 			<DashboardCardCarousel key={JSON.stringify(args)} {...args}>
-				<ContentCard key="1" style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}>
-					<div
-						className={css({
-							height: '216px',
-							display: 'flex',
-							justifyContent: 'center',
-							alignItems: 'center',
-							backgroundColor: '#E9EEF1',
-						})}
-					>
-						<InsertPhotoOutline color="#BABEC1" size="180px" />
-					</div>
-					<div className="pt-s">
-						<CardInformationSubcomponent className="mb-xxs">
-							<Implode
-								separator={<MIcon icon="dot_view" size="11px" />}
-								className="flex-wrap"
-								listClassName="flex-wrap"
-							>
-								<div className="d-flex align-items-center text-nowrap h6">23.01.2023</div>
-								<div className="d-flex align-items-center text-nowrap h6">10:30 min</div>
-								<div className="d-flex align-items-center text-nowrap h6">
-									<ThumbUp className="m-xxxs" size="16px" /> 2
-								</div>
-							</Implode>
-						</CardInformationSubcomponent>
-						<CardTitleSubcomponent>
-							Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
-							ut labore et dolore magna aliqua. (1)
-						</CardTitleSubcomponent>
-					</div>
-				</ContentCard>
-				<ContentCard key="2" style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}>
-					<div
-						className={css({
-							height: '216px',
-							display: 'flex',
-							justifyContent: 'center',
-							alignItems: 'center',
-							backgroundColor: '#E9EEF1',
-						})}
-					>
-						<InsertPhotoOutline color="#BABEC1" size="180px" />
-					</div>
-					<div className="pt-s">
-						<CardInformationSubcomponent className="mb-xxs">
-							<Implode
-								separator={<MIcon icon="dot_view" size="11px" />}
-								className="flex-wrap"
-								listClassName="flex-wrap"
-							>
-								<div className="d-flex align-items-center text-nowrap h6">23.01.2023</div>
-								<div className="d-flex align-items-center text-nowrap h6">10:30 min</div>
-								<div className="d-flex align-items-center text-nowrap h6">
-									<ThumbUp className="m-xxxs" size="16px" /> 2
-								</div>
-							</Implode>
-						</CardInformationSubcomponent>
-						<CardTitleSubcomponent>
-							Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
-							ut labore et dolore magna aliqua. (2)
-						</CardTitleSubcomponent>
-					</div>
-				</ContentCard>
-				<ContentCard key="3" style={{ '--epods--contentcard-root-width': 'none', border: 'none' }}>
-					<div
-						className={css({
-							height: '216px',
-							display: 'flex',
-							justifyContent: 'center',
-							alignItems: 'center',
-							backgroundColor: '#E9EEF1',
-						})}
-					>
-						<InsertPhotoOutline color="#BABEC1" size="180px" />
-					</div>
-					<div className="pt-s">
-						<CardInformationSubcomponent className="mb-xxs">
-							<Implode
-								separator={<MIcon icon="dot_view" size="11px" />}
-								className="flex-wrap"
-								listClassName="flex-wrap"
-							>
-								<div className="d-flex align-items-center text-nowrap h6">23.01.2023</div>
-								<div className="d-flex align-items-center text-nowrap h6">10:30 min</div>
-								<div className="d-flex align-items-center text-nowrap h6">
-									<ThumbUp className="m-xxxs" size="16px" /> 2
-								</div>
-							</Implode>
-						</CardInformationSubcomponent>
-						<CardTitleSubcomponent>
-							Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
-							ut labore et dolore magna aliqua. (3)
-						</CardTitleSubcomponent>
-					</div>
-				</ContentCard>
+				{mockLikes.map(likes => storyCard(likes))}
 			</DashboardCardCarousel>
 		</div>
 	);
