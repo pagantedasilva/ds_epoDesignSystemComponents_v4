@@ -8,7 +8,7 @@ on:
 jobs:
     pipeline:
         name: Pipeline
-        uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.2
+        uses: platform/workflow-collection/.github/workflows/generic-workflow.yaml@5.4
         with:
             runs-on: design-system-default
             build-tool: npm
