@@ -1,11 +1,9 @@
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-
 import { Language } from '@epo/epods-react-components-neutral/lib/Icons/Language';
 import React from 'react';
 import { ContentCard, ContentCardButtonMenu, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
-import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
@@ -17,7 +15,6 @@ export default {
 };
 
 export const _VideoAdvanced = ({ ...args }: CardSubcomponentProps) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Video</ContentCardTag>
@@ -34,7 +31,7 @@ export const _VideoAdvanced = ({ ...args }: CardSubcomponentProps) => {
 			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
-					<div className="d-flex align-items-center text-nowrap h6">
+					<div className="d-flex align-items-center text-nowrap">
 						<Language className="m-xxxs" size="16px" />
 						English
 					</div>

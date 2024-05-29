@@ -1,12 +1,10 @@
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { Implode } from '@epo/epods-react-components-neutral/src/Components/Implode';
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardTag } from '../..';
-import { useStyletron } from '../../../../Themes';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
@@ -17,7 +15,6 @@ export default {
 };
 
 export const _Podcasts = ({ ...args }: CardSubcomponentProps) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Podcasts</ContentCardTag>
@@ -29,8 +26,8 @@ export const _Podcasts = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>30.01.2023</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>

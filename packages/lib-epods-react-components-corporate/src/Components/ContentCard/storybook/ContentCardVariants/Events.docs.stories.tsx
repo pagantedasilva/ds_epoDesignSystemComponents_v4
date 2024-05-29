@@ -54,8 +54,8 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>30.01.2023</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
@@ -67,15 +67,15 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							The Hague
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Munich
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Location 3
 						</div>

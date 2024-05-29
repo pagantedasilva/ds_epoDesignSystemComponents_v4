@@ -1,4 +1,3 @@
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import React from 'react';
 import {
 	ContentCard,
@@ -9,6 +8,7 @@ import {
 	ContentCardTag,
 } from '../..';
 import { useStyletron } from '../../../../Themes';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 
 export default {

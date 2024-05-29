@@ -1,5 +1,4 @@
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { ThumbUp } from '@epo/epods-react-components-neutral/lib/Icons/ThumbUp';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
@@ -16,6 +15,7 @@ import {
 import { useStyletron } from '../../../../Themes';
 import { CalendarBadge, CalendarBadgeDay, CalendarBadgeMonth } from '../../../CalendarBadge';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
 import { Tag } from '../../../Tag';
@@ -53,8 +53,8 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>30.01.2023</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>
@@ -66,15 +66,15 @@ export const _Events = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							The Hague
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Munich
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Location 3
 						</div>

@@ -1,8 +1,6 @@
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-
 import React from 'react';
 import { ContentCard, ContentCardContent, ContentCardTag, ContentCardTagSection } from '../..';
-import { useStyletron } from '../../../../Themes';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
@@ -14,7 +12,6 @@ export default {
 };
 
 export const _Basic = ({ ...args }: CardSubcomponentProps) => {
-	const [css] = useStyletron();
 	return (
 		<ContentCard {...args}>
 			<ContentCardTag>Page</ContentCardTag>

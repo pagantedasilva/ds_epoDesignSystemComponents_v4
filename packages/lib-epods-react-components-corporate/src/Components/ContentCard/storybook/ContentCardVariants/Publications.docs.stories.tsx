@@ -49,8 +49,8 @@ export const _Publications = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div>30.01.2023</div>
+						<div className="d-flex align-items-center text-nowrap">
 							<ThumbUp className="m-xxxs" size="16px" /> 2
 						</div>
 					</Implode>

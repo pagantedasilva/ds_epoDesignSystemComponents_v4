@@ -1,6 +1,4 @@
 import { DotView } from '@epo/epods-react-components-neutral/lib/Icons/DotView';
-import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
-
 import { LocalOffer } from '@epo/epods-react-components-neutral/lib/Icons/LocalOffer';
 import { LocationOn } from '@epo/epods-react-components-neutral/lib/Icons/LocationOn';
 import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
@@ -17,6 +15,7 @@ import {
 import { useStyletron } from '../../../../Themes';
 import { Button } from '../../../Button';
 import { CardInformationSubcomponent } from '../../../CardSubcomponents/Information';
+import { StorybookImageMock } from '../../../CardSubcomponents/StorybookImageMock';
 import { CardTextSubcomponent } from '../../../CardSubcomponents/Text';
 import { CardTitleSubcomponent } from '../../../CardSubcomponents/Title';
 import { CardSubcomponentProps } from '../../../CardSubcomponents/types';
@@ -60,7 +59,7 @@ export const _SmallAds = ({ ...args }: CardSubcomponentProps) => {
 			<StorybookImageMock />
 			<ContentCardContent>
 				<CardInformationSubcomponent>
-					<div className="d-flex align-items-center text-nowrap h6">30.01.2023</div>
+					<div>30.01.2023</div>
 				</CardInformationSubcomponent>
 				<CardTitleSubcomponent>Mid century modern desk, made in Denmark</CardTitleSubcomponent>
 				<CardTextSubcomponent>100€ (NB)</CardTextSubcomponent>
@@ -70,11 +69,11 @@ export const _SmallAds = ({ ...args }: CardSubcomponentProps) => {
 						className="flex-wrap"
 						listClassName="flex-wrap"
 					>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocationOn className="mr-xxxs" size="16px" />
 							Munich
 						</div>
-						<div className="d-flex align-items-center text-nowrap h6">
+						<div className="d-flex align-items-center text-nowrap">
 							<LocalOffer className="mr-xxxs" size="16px" />
 							Offer
 						</div>
