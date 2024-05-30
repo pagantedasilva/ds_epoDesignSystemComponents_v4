@@ -131,4 +131,79 @@
 			height: 11px;
 		}
 	}
+	
+	/** FILE UPLOAD **/
+	.p-fileUplaod {
+		.p-fileUpload-container {
+			padding: 0;
+			border: dashed 1px;
+			border-radius: 5px;
+			border-color: var(--epods--color-border);
+		}
+		.p-fileUpload-button-icon {
+			padding-right: 4px;
+		}
+		.p-fileUpload-button {
+			font-size: var(--epods--button-default-font-size);
+			line-height: var(--epods--button-default-line-height);
+			font-weight: 600;
+			padding-left: 14px;
+			padding-right: 14px;
+			padding-top: var(--epods--button-default-vertical-padding);
+			padding-bottom: var(--epods--button-default-vertical-padding);
+			height: var(--epods--button-default-height);
+			
+			&:hover {
+				text-decoration: none !important;
+			}
+		}
+		.p-fileUpload-emptyTemplate {
+			display: flex;
+			align-items: center;
+			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
+		}
+		
+		.p-fileUpload-icon {
+			align-self: center;
+		}
+		
+		.p-fileUpload-dragDropLabel {
+			padding-left: 10px;
+			text-overflow: ellipsis;
+			align-self: center;
+		}
+		
+		.p-fileUpload-headerTemplate {
+			border: none;
+			padding-left: 0px;
+			padding-right: 0px;
+		}
+		
+		.p-fileUpload-containerStyle {
+			display: flex;
+			align-items: center;
+			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
+		}
+		
+		.p-fileUpload-nameStyle {
+			flex: 1 1 auto;
+			flex-grow: 1;
+			text-align: left;
+			width: 64%;
+		}
+		
+		.p-fileUpload-sizeStyle {
+			text-align: center;
+			flex: 1 1 auto;
+		}
+		
+		.p-fileUpload-removeElementStyle {
+			flex: 1 1 auto;
+		}
+		
+		.p-fileUpload-removeButton {
+			background-color: transparent;
+			color: var(--epods--color-text-primary);
+		}
+	}	
 }
