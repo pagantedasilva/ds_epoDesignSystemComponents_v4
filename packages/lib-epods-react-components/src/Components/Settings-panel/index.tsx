@@ -18,8 +18,8 @@ export const SettingsPanel = ({
     showAutosave,
     onAutosaveClick,
     onResetSettings,
-    onCancel = (e) => { alert("Cancel settings") },
-    onSave = (e) => { alert("Save settings") },
+    onCancel,
+    onSave,
     closeable,
     onClose
 }: settingPanelProps) => {
@@ -81,7 +81,7 @@ export const SettingsPanel = ({
                     </div>
                 </Checkbox>
             </div>}
-            <div className="px-m d-flex justify-content-between flex-shrink-0">
+            {(onResetSettings || onCancel || onSave) && <div className="px-m d-flex justify-content-between flex-shrink-0">
                 <div>
                     {onResetSettings &&
                         <Button iconBefore="reset" size="compact" theme="tertiary"
@@ -102,7 +102,7 @@ export const SettingsPanel = ({
                         Save
                     </Button>}
                 </div>
-            </div>
+            </div>}
             {closeable && <div className="position-absolute flex-shrink-0"
                 data-epo="settings-panel-close"
                 style={{
