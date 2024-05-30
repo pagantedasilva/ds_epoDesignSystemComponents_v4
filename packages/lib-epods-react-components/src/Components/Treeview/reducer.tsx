@@ -8,7 +8,7 @@ export type actionType = {
 	NotUserActions?: boolean;
 	select?: boolean;
 	ids?: Array<string | undefined>;
-	id?: string | undefined;
+	id?: string;
 	lastInteractedWith?: string;
 	type?: typeof treeTypes[keyof typeof treeTypes];
 	multiSelect?: boolean;
@@ -19,11 +19,11 @@ export type stateType = {
 	disabledIds: Set<string | undefined>;
 	halfSelectedIds: Set<string | undefined>;
 	selectedIds: Set<string | undefined>;
-	tabbableId: string | undefined;
-	lastUserSelect: string | undefined;
+	tabbableId?: string;
+	lastUserSelect?: string;
 	isFocused: boolean;
-	lastAction?: string | undefined;
-	lastInteractedWith?: string | undefined;
+	lastAction?: string;
+	lastInteractedWith?: string;
 };
 
 const collapseReduce = (state: stateType, action: actionType): stateType & actionType => {
