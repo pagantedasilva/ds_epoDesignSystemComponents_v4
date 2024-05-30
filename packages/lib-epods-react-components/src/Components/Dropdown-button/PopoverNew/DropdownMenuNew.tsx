@@ -25,7 +25,7 @@ import {
 } from '@floating-ui/react';
 import * as React from 'react';
 import { useStyletron } from 'styletron-react';
-import { Button } from '../../Button';
+import { PopoverListItem } from './PopoverListItem';
 
 const MenuContext = React.createContext<{
 	getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -52,61 +52,19 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 	({ children, label, icon, ...props }, forwardedRef) => {
 		const [css] = useStyletron();
 
-		const rootMenuClass = css({
-			// fontSize: '16px',
-			// borderRadius: '6px',
-			// border: '1px solid pink',
-			width: 'fit-content',
-			padding: '0',
-			// height: 'fit-content',
-			// ':hover': {
-			// 	background: 'lightblue',
-			// },
-			// '[data-open]': {
-			// 	background: 'orange',
-			// },
-		});
-
 		const menuClass = css({
 			padding: '4px',
 			borderRadius: '6px',
 			outline: '0',
 			display: 'flex',
 			flexDirection: 'column',
-			gap: '8px',
-			// width: '300px',
+			gap: '4px',
+			width: '300px',
 			maxHeight: '80vh',
 			overflowY: 'auto',
 			boxShadow: 'var(--epods--box-shadow-third-bottom)',
 			background: 'var(--epods--color-bg-third-elevation)',
 			border: '1px solid lightgrey',
-		});
-
-		const menuItemClass = css({
-			display: 'flex',
-			justifyContent: 'start',
-			alignItems: 'center',
-			// background: 'none',
-			// width: '100%',
-			// border: 'none',
-			// borderRadius: '4px',
-			// fontSize: '16px',
-			// textAlign: 'left',
-			// lineHeight: '1.8',
-			// minWidth: '110px',
-			// margin: '0',
-			// outline: '0',
-			// ':focus': {
-			// 	background: 'purple',
-			// 	color: 'white',
-			// },
-			// '[data-nested][data-open]:not([data-focus-inside])': {
-			// 	background: 'green',
-			// 	color: 'white',
-			// },
-			// '[data-focus-inside][data-open]': {
-			// 	background: 'orange',
-			// },
 		});
 
 		const [isOpen, setIsOpen] = React.useState(false);
@@ -198,14 +156,19 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 
 		return (
 			<FloatingNode id={nodeId}>
-				<Button
+				<button
 					ref={useMergeRefs([refs.setReference, item.ref, forwardedRef])}
 					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
 					role={isNested ? 'menuitem' : undefined}
 					data-open={isOpen ? '' : undefined}
 					data-nested={isNested ? '' : undefined}
 					data-focus-inside={hasFocusInside ? '' : undefined}
-					className={isNested ? menuItemClass : rootMenuClass}
+					className={css({
+						backgroundColor: 'transparent',
+						border: 'none',
+						padding: '0',
+						width: isNested ? '100%' : 'fit-content',
+					})}
 					{...getReferenceProps(
 						parent.getItemProps({
 							...props,
@@ -216,14 +179,10 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 							},
 						}),
 					)}
-					iconBefore={icon}
-					iconAfter={isNested ? 'keyboard_arrow_right' : undefined}
-					size="default"
 					aria-label={label}
-					theme="tertiary-phantom"
 				>
-					{label}
-				</Button>
+					{isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
+				</button>
 				<MenuContext.Provider
 					value={{
 						activeIndex,
@@ -272,17 +231,19 @@ export const MenuItem = React.forwardRef<
 	HTMLButtonElement,
 	MenuItemProps & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ item, disabled, icon, label, ...props }, forwardedRef) => {
+	const [css] = useStyletron();
 	const menu = React.useContext(MenuContext);
 	const listItem = useListItem({ label: disabled ? null : label });
 	const tree = useFloatingTree();
 	const isActive = listItem.index === menu.activeIndex;
 
 	return (
-		<Button
+		<button
 			ref={useMergeRefs([listItem.ref, forwardedRef])}
 			role="menuitem"
 			tabIndex={isActive ? 0 : -1}
-			disabled={disabled}
+			disabled={item.disabled}
+			aria-disabled={item.disabled}
 			{...menu.getItemProps({
 				onClick(event: React.MouseEvent<HTMLButtonElement>) {
 					props.onClick?.({ event, item } as any);
@@ -293,14 +254,16 @@ export const MenuItem = React.forwardRef<
 					menu.setHasFocusInside(true);
 				},
 			})}
-			iconBefore={item.icon}
-			size="default"
 			aria-label={item.label}
-			theme="tertiary-phantom"
-			// className={menuItemClass}
+			className={css({
+				backgroundColor: 'white',
+				border: 'none',
+				padding: '0',
+				width: '100%',
+			})}
 		>
-			{item.label}
-		</Button>
+			{React.cloneElement(<PopoverListItem />, { item, label, icon, disabled: item.disabled })}
+		</button>
 	);
 });
 
