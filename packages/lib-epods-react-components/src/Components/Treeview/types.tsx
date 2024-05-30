@@ -106,12 +106,12 @@ export interface NodeProps extends React.ComponentProps<'li'> {
 	dispatch: React.Dispatch<actionType>;
 	data: any[];
 	selectedIds: Set<string | undefined>;
-	tabbableId: string | undefined;
+	tabbableId?: string;
 	isFocused: boolean;
 	expandedIds: Set<string | undefined>;
 	disabledIds: Set<string | undefined>;
 	halfSelectedIds: Set<string | undefined>;
-	lastUserSelect: string | undefined;
+	lastUserSelect?: string;
 	nodeRefs: React.MutableRefObject<{}>;
 	baseClassNames: any;
 	nodeRenderer: any;
