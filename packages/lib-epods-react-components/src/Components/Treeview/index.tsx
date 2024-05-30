@@ -66,12 +66,12 @@ export const TreeView = React.forwardRef(function TreeView(
 							treeState: state,
 							dispatch,
 						});
-					dispatch({ type: treeTypes.blur, id: '' });
+					dispatch({ type: treeTypes.blur });
 				});
 			}}
 			onKeyDown={handleKeyDown({
 				data,
-				tabbableId: state.tabbableId,
+				tabbableId: state.tabbableId || '',
 				expandedIds: state.expandedIds,
 				selectedIds: state.selectedIds,
 				disabledIds: state.disabledIds,

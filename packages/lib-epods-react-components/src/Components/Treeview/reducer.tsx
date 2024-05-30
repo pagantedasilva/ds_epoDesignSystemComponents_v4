@@ -7,26 +7,26 @@ export type actionType = {
 	NotUserAction?: boolean;
 	NotUserActions?: boolean;
 	select?: boolean;
-	ids?: string[];
-	id: string;
+	ids?: Array<string | undefined>;
+	id?: string | undefined;
 	lastInteractedWith?: string;
 	type?: typeof treeTypes[keyof typeof treeTypes];
 	multiSelect?: boolean;
 };
 
 export type stateType = {
-	expandedIds: Set<string>;
-	disabledIds: Set<string>;
-	halfSelectedIds: Set<string>;
-	selectedIds: Set<string>;
-	tabbableId: string;
-	lastUserSelect: string;
+	expandedIds: Set<string | undefined>;
+	disabledIds: Set<string | undefined>;
+	halfSelectedIds: Set<string | undefined>;
+	selectedIds: Set<string | undefined>;
+	tabbableId: string | undefined;
+	lastUserSelect: string | undefined;
 	isFocused: boolean;
-	lastAction?: string;
-	lastInteractedWith?: string;
+	lastAction?: string | undefined;
+	lastInteractedWith?: string | undefined;
 };
 
-const collapseReduce = (state: stateType, action: actionType) => {
+const collapseReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const expandedIds = new Set(state.expandedIds);
 	expandedIds.delete(action.id);
 	return {
@@ -39,12 +39,10 @@ const collapseReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const collapseManyReduce = (state: stateType, action: actionType) => {
+const collapseManyReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const expandedIds = new Set(state.expandedIds);
-	if (action.ids) {
-		for (const id of action.ids) {
-			expandedIds.delete(id);
-		}
+	for (const id of action.ids || []) {
+		expandedIds.delete(id);
 	}
 	return {
 		...state,
@@ -54,7 +52,7 @@ const collapseManyReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const expandReduce = (state: stateType, action: actionType) => {
+const expandReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const expandedIds = new Set(state.expandedIds);
 	expandedIds.add(action.id);
 	return {
@@ -67,24 +65,17 @@ const expandReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const expandManyReduce = (state: stateType, action: actionType) => {
-	if (action.ids) {
-		const expandedIds = new Set([...state.expandedIds, ...action.ids]);
-		return {
-			...state,
-			expandedIds,
-			lastAction: action.type,
-			lastInteractedWith: action.lastInteractedWith,
-		};
-	}
+const expandManyReduce = (state: stateType, action: actionType): stateType & actionType => {
+	const expandedIds = new Set([...state.expandedIds, ...action.ids || []]);
 	return {
 		...state,
+		expandedIds,
 		lastAction: action.type,
 		lastInteractedWith: action.lastInteractedWith,
 	};
 }
 
-const toggleReduce = (state: stateType, action: actionType) => {
+const toggleReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const expandedIds = new Set(state.expandedIds);
 	if (state.expandedIds.has(action.id)) expandedIds.delete(action.id);
 	else expandedIds.add(action.id);
@@ -98,7 +89,7 @@ const toggleReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const halfSelectReduce = (state: stateType, action: actionType) => {
+const halfSelectReduce = (state: stateType, action: actionType): stateType & actionType => {
 	if (state.disabledIds.has(action.id)) return state;
 	const halfSelectedIds = new Set(state.halfSelectedIds);
 	const selectedIds = new Set(state.selectedIds);
@@ -113,7 +104,7 @@ const halfSelectReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const selectReduce = (state: stateType, action: actionType) => {
+const selectReduce = (state: stateType, action: actionType): stateType & actionType => {
 	if (state.disabledIds.has(action.id)) return state;
 	let selectedIds;
 	if (action.multiSelect) {
@@ -138,7 +129,7 @@ const selectReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const deselectReduce = (state: stateType, action: actionType) => {
+const deselectReduce = (state: stateType, action: actionType): stateType & actionType => {
 	if (state.disabledIds.has(action.id)) return state;
 	let selectedIds;
 	if (action.multiSelect) {
@@ -161,7 +152,7 @@ const deselectReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const toggleSelectReduce = (state: stateType, action: actionType) => {
+const toggleSelectReduce = (state: stateType, action: actionType): stateType & actionType => {
 	if (state.disabledIds.has(action.id)) return state;
 	let selectedIds;
 	const isSelected = state.selectedIds.has(action.id);
@@ -188,15 +179,15 @@ const toggleSelectReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const changeSelectManyReduce = (state: stateType, action: actionType) => {
-	let selectedIds: Set<string>;
-	if (action.multiSelect && action.ids) {
-		const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
+const changeSelectManyReduce = (state: stateType, action: actionType): stateType & actionType => {
+	let selectedIds;
+	const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
+	if (action.multiSelect) {
 		if (action.select) {
-			const setIds = new Set<string>(ids);
+			const setIds = new Set(ids);
 			selectedIds = new Set([...Array.from(state.selectedIds), ...Array.from(setIds)]);
 		} else {
-			selectedIds = difference(state.selectedIds, new Set<string>(ids));
+			selectedIds = difference(state.selectedIds, new Set(ids));
 		}
 		const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
 		return {
@@ -210,7 +201,7 @@ const changeSelectManyReduce = (state: stateType, action: actionType) => {
 	return state;
 }
 
-const exclusiveChangeSelectManyReduce = (state: stateType, action: actionType) => {
+const exclusiveChangeSelectManyReduce = (state: stateType, action: actionType): stateType & actionType => {
 	let selectedIds;
 	const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
 	if (action.multiSelect) {
@@ -231,7 +222,7 @@ const exclusiveChangeSelectManyReduce = (state: stateType, action: actionType) =
 	return state;
 }
 
-const focusReduce = (state: stateType, action: actionType) => {
+const focusReduce = (state: stateType, action: actionType): stateType & actionType => {
 	return {
 		...state,
 		tabbableId: action.id,
@@ -241,14 +232,14 @@ const focusReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const blurReduce = (state: stateType, action: actionType) => {
+const blurReduce = (state: stateType, action: actionType): stateType & actionType => {
 	return {
 		...state,
 		isFocused: false,
 	};
 }
 
-const disableReduce = (state: stateType, action: actionType) => {
+const disableReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const disabledIds = new Set(state.disabledIds);
 	disabledIds.add(action.id);
 	return {
@@ -257,7 +248,7 @@ const disableReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-const enableReduce = (state: stateType, action: actionType) => {
+const enableReduce = (state: stateType, action: actionType): stateType & actionType => {
 	const disabledIds = new Set(state.disabledIds);
 	disabledIds.delete(action.id);
 	return {
@@ -266,7 +257,7 @@ const enableReduce = (state: stateType, action: actionType) => {
 	};
 }
 
-export const treeReducer = (state: stateType, action: actionType): stateType => {
+export const treeReducer = (state: stateType, action: actionType): stateType & actionType => {
 	const actionReducers = {
 		[treeTypes.collapse]: collapseReduce,
 		[treeTypes.collapseMany]: collapseManyReduce,
@@ -319,7 +310,10 @@ export const useTree = ({
 	multiSelect,
 	propagateSelectUpwards,
 }: useTreeProps) => {
-	const [state, dispatch]: [ReducerState<(state: stateType, action: actionType) => stateType>, Dispatch<ReducerAction<(state: stateType, action: actionType) => stateType>>] = useReducer(treeReducer, {
+	const [state, dispatch]: [
+		ReducerState<(state: stateType, action: actionType) => stateType>,
+		Dispatch<ReducerAction<(state: stateType, action: actionType) => stateType>>
+	] = useReducer(treeReducer, {
 		expandedIds: new Set<string>(defaultExpandedIds),
 		disabledIds: new Set<string>(defaultDisabledIds),
 		halfSelectedIds: new Set<string>(),
@@ -338,7 +332,7 @@ export const useTree = ({
 		lastAction,
 		lastInteractedWith,
 	} = state;
-	const prevSelectedIds: Set<string> = usePrevious(selectedIds) || new Set<string>();
+	const prevSelectedIds: Set<string | undefined> = usePrevious(selectedIds) || new Set<string>();
 	const toggledIds: any = symmetricDifference(selectedIds, prevSelectedIds) || [];
 
 	useEffect(() => {
@@ -360,7 +354,7 @@ export const useTree = ({
 		}
 	}, [data, selectedIds, expandedIds, disabledIds, halfSelectedIds, toggledIds, onSelect, state]);
 
-	const prevExpandedIds: Set<string> = usePrevious(expandedIds) || new Set<string>();
+	const prevExpandedIds: Set<string | undefined> = usePrevious(expandedIds) || new Set<string>();
 	useEffect(() => {
 		const toggledExpandIds: any = symmetricDifference(expandedIds, prevExpandedIds) || [];
 		if (onExpand) {

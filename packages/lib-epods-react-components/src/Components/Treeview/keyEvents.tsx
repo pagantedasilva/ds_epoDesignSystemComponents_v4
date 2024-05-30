@@ -14,9 +14,9 @@ import {
 
 type handleKeyDownProps = {
 	data: any[];
-	expandedIds: Set<string>;
-	selectedIds: Set<string>;
-	disabledIds: Set<string>;
+	expandedIds: Set<string | undefined>;
+	selectedIds: Set<string | undefined>;
+	disabledIds: Set<string | undefined>;
 	tabbableId: string;
 	dispatch: React.Dispatch<actionType>;
 	propagateCollapse: boolean;
@@ -54,7 +54,6 @@ export const handleKeyDown = ({
 				select: Array.from(selectedIds).filter(id => !disabledIds.has(id)).length !== ids.length,
 				ids,
 				lastInteractedWith: element.id,
-				id: '',
 			});
 		} else if (event.shiftKey && (event.key === 'Home' || event.key === 'End')) {
 			const newId = event.key === 'Home' ? data[0].children[0] : getLastAccessible(data, id, expandedIds);
@@ -69,7 +68,6 @@ export const handleKeyDown = ({
 				multiSelect,
 				select: true,
 				ids: propagateSelect ? propagatedIds(data, range, disabledIds) : range,
-				id: '',
 			});
 			dispatch({
 				type: treeTypes.focus,
@@ -92,7 +90,6 @@ export const handleKeyDown = ({
 						select: true,
 						multiSelect,
 						lastInteractedWith: previous,
-						id: '',
 					});
 					dispatch({
 						type: treeTypes.focus,
@@ -112,7 +109,6 @@ export const handleKeyDown = ({
 						multiSelect,
 						select: true,
 						lastInteractedWith: next,
-						id: '',
 					});
 					dispatch({
 						type: treeTypes.focus,
@@ -160,7 +156,6 @@ export const handleKeyDown = ({
 						type: treeTypes.collapseMany,
 						ids,
 						lastInteractedWith: element.id,
-						id: '',
 					});
 				} else {
 					dispatch({
@@ -222,7 +217,6 @@ export const handleKeyDown = ({
 				type: treeTypes.expandMany,
 				ids: nodes,
 				lastInteractedWith: id,
-				id: '',
 			});
 			return;
 		}
@@ -245,7 +239,6 @@ export const handleKeyDown = ({
 					select: togglableSelect ? !selectedIds.has(id) : true,
 					multiSelect,
 					lastInteractedWith: id,
-					id: '',
 				});
 			expandOnKeyboardSelect && dispatch({ type: treeTypes.toggle, id, lastInteractedWith: id });
 			return;

@@ -46,7 +46,6 @@ export const Node = (props: NodeProps) => {
 				type: treeTypes.collapseMany,
 				ids,
 				lastInteractedWith: element.id,
-				id: '',
 			});
 		} else {
 			dispatch({
@@ -69,7 +68,7 @@ export const Node = (props: NodeProps) => {
 			let ids = getAccessibleRange({
 				data,
 				expandedIds,
-				from: lastUserSelect,
+				from: lastUserSelect || '',
 				to: element.id,
 			}).filter((id: string) => !disabledIds.has(id));
 			ids = propagateSelect ? propagatedIds(data, ids, disabledIds) : ids;
@@ -79,7 +78,6 @@ export const Node = (props: NodeProps) => {
 				multiSelect,
 				ids,
 				lastInteractedWith: element.id,
-				id: '',
 			});
 		} else if (event.ctrlKey || clickAction === clickActions.select) {
 			//Select
@@ -97,7 +95,6 @@ export const Node = (props: NodeProps) => {
 					select: togglableSelect ? !selectedIds.has(element.id) : true,
 					multiSelect,
 					lastInteractedWith: element.id,
-					id: '',
 				});
 		} else if (clickAction === clickActions.exclusiveSelect) {
 			dispatch({
@@ -141,8 +138,8 @@ export const Node = (props: NodeProps) => {
 				onClick == null ? composeHandlers(handleSelect, handleFocus) : composeHandlers(onClick, handleFocus),
 			ref: (x: any) => (nodeRefs.current[element.id] = x),
 			className: getClasses(baseClassNames.node) + ' ' + baseClassNames.leaf,
-			'aria-setSize': setSize,
-			'aria-posInSet': posInSet,
+			'aria-setsize': setSize,
+			'aria-posinset': posInSet,
 			'aria-level': level,
 			'aria-selected': getAriaSelected({
 				isSelected: selectedIds.has(element.id),
@@ -187,8 +184,8 @@ export const Node = (props: NodeProps) => {
 				isDisabled: disabledIds.has(element.id),
 				multiSelect,
 			})}
-			aria-setSize={setSize}
-			aria-posInSet={posInSet}
+			aria-setsize={setSize}
+			aria-posinset={posInSet}
 			aria-level={level}
 			{...{ disabled: disabledIds.has(element.id) }}
 			aria-disabled={disabledIds.has(element.id)}
