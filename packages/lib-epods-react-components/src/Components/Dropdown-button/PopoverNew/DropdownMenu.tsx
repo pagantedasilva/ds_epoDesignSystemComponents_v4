@@ -1,6 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { Menu, MenuItem } from './DropdownMenuNew';
-import { useStyletron } from 'styletron-react';
 import { PopoverSeparator } from './PopoverListItem';
 
 export const DropdownMenu = (props: any) => {
@@ -25,7 +24,7 @@ const RecursiveSubMenu = (props: any) => {
 				if (item.subList) {
 					return (
 						<Menu label={item.label} icon={item.icon}>
-							<RecursiveSubMenu items={item.subList} />
+							<RecursiveSubMenu items={item.subList} onClick={onClick} />
 						</Menu>
 					);
 				} else {

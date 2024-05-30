@@ -52,21 +52,6 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 	({ children, label, icon, ...props }, forwardedRef) => {
 		const [css] = useStyletron();
 
-		const menuClass = css({
-			padding: '4px',
-			borderRadius: '6px',
-			outline: '0',
-			display: 'flex',
-			flexDirection: 'column',
-			gap: '4px',
-			width: '300px',
-			maxHeight: '80vh',
-			overflowY: 'auto',
-			boxShadow: 'var(--epods--box-shadow-third-bottom)',
-			background: 'var(--epods--color-bg-third-elevation)',
-			border: '1px solid lightgrey',
-		});
-
 		const [isOpen, setIsOpen] = React.useState(false);
 		const [hasFocusInside, setHasFocusInside] = React.useState(false);
 		const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
@@ -201,14 +186,27 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 									initialFocus={isNested ? -1 : 0}
 									returnFocus={!isNested}
 								>
-									<div
+									<ul
 										ref={refs.setFloating}
-										className={menuClass}
+										className={css({
+											padding: '4px',
+											borderRadius: '6px',
+											outline: '0',
+											display: 'flex',
+											flexDirection: 'column',
+											gap: '4px',
+											width: '300px',
+											maxHeight: '80vh',
+											overflowY: 'auto',
+											boxShadow: 'var(--epods--box-shadow-third-bottom)',
+											background: 'var(--epods--color-bg-third-elevation)',
+											border: '1px solid lightgrey',
+										})}
 										style={floatingStyles}
 										{...getFloatingProps()}
 									>
 										{children}
-									</div>
+									</ul>
 								</FloatingFocusManager>
 							</FloatingPortal>
 						)}
@@ -262,7 +260,7 @@ export const MenuItem = React.forwardRef<
 				width: '100%',
 			})}
 		>
-			{React.cloneElement(<PopoverListItem />, { item, label, icon, disabled: item.disabled })}
+			{React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
 		</button>
 	);
 });

@@ -1,15 +1,8 @@
-import * as React from 'react';
+import React from 'react';
 import { useStyletron } from 'styletron-react';
 import { MIcon } from '../../Icon';
 
-interface PopoverListItemProps {
-	label: string | any;
-	icon?: any;
-	disabled?: boolean;
-	isNested?: boolean;
-}
-
-export const PopoverListItem = (props: PopoverListItemProps) => {
+export const PopoverListItem = (props: any) => {
 	const [css] = useStyletron();
 
 	const {
@@ -83,6 +76,8 @@ export const PopoverSeparator = () => {
 			className={css({
 				borderTop: '1px solid var(--epods--color-border-light)',
 				width: '95%',
+				marginTop: 0,
+				marginBottom: 0,
 			})}
 		></hr>
 	);
