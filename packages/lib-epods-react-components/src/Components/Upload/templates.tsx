@@ -1,4 +1,4 @@
-/* import { FileUploadHeaderTemplateOptions, FileUploadSelectEvent, FileUploadUploadEvent, ItemTemplateOptions } from "primereact/fileupload";
+import { FileUploadHeaderTemplateOptions, FileUploadSelectEvent, FileUploadUploadEvent, ItemTemplateOptions } from "primereact/fileupload";
 import React from 'react';
 import { FileUploadProps } from ".";
 import { Button } from "../Button";
@@ -7,14 +7,14 @@ import { languageProvider } from "./i18n";
 
 const EmptyTemplate = ({ dragDropLabel }: any) => {
     return (
-        <div className={'p-m-0 p-fileUpload-emptyTemplate'}>
+        <div className="p-m-0 p-fileupload-emptyTemplate">
             <MIcon
-                className="p-fileUpload-icon"
+                className="p-fileupload-icon"
                 icon="file_upload"
                 color="var(--epods--color-text-secondary)"
                 size="var(--epods--icon-small)"
             />
-            <span className="p-fileUpload-dragDropLabel">
+            <span className="p-fileupload-dragDropLabel">
                 {dragDropLabel}
             </span>
         </div>
@@ -64,7 +64,7 @@ export const getHeaderTemplate = (totalSize: number, options: FileUploadHeaderTe
 
     return (
         <div
-            className={`${className} p-fileUpload-headerTemplate`}
+            className={`${className} p-fileupload-headerTemplate`}
             style={{ backgroundColor: 'transparent', display: 'flex', alignItems: 'center' }}
         >
             {chooseButton}
@@ -76,24 +76,33 @@ export const getHeaderTemplate = (totalSize: number, options: FileUploadHeaderTe
     );
 };
 
-export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
+export const getItemTemplate = (setTotalSize: React.Dispatch<React.SetStateAction<number>>, file: any, options: ItemTemplateOptions) => {
     const removeButton = (
         <Button
             aria-label='delete-item'
             theme="minimal"
-            className="p-fileUpload-removeButton"
-            onClick={() => { options.removeElement.props.children.props.onClick() }}
+            className="p-fileupload-removeButton"
+            onClick={() => {
+                options.removeElement.props.children.props.onClick();
+
+                let _totalSize = 0;
+
+                options.files.forEach((file) => {
+                    _totalSize += file.size || 0;
+                });
+
+                setTotalSize(_totalSize);
+            }}
         >
             <MIcon icon="close" />
         </Button>
     );
 
     return (
-        <div className="p-fileUpload-containerStyle">
-            <div className="p-fileUpload-nameStyle">{file.name}</div>
-            <div className="p-fileUpload-sizeStyle">{file.size / 1000}KB</div>
-            <div className="p-fileUpload-removeElementStyle">{removeButton}</div>
+        <div className="p-m-0 p-fileupload-emptyTemplate">
+            <div className="p-fileupload-nameStyle">{file.name}</div>
+            <div className="p-fileupload-sizeStyle">{file.size / 1000}KB</div>
+            <div className="p-fileupload-removeElementStyle">{removeButton}</div>
         </div>
     );
 };
- */

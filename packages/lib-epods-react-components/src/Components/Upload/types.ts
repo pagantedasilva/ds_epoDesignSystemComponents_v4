@@ -27,7 +27,10 @@ export interface ISmartOwnStateToDummyProps {}
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 // Props needed only by the dummy component
-export interface IDummyOwnProps {}
+export interface IDummyOwnProps {
+	// Props needed only by the dummy component
+	rootref?: any;
+}
 
 // Types for event handlings
 export interface IHandlers {}

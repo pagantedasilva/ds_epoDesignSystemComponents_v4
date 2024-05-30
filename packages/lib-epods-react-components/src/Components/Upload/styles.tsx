@@ -1,4 +1,3 @@
-/* 
 import React from 'react';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { MIcon } from '../Icon';
@@ -17,11 +16,11 @@ const createButtonOptions = (
 ) => ({
     label: label || languageProvider.en[label + 'Label'],
     icon: icon,
-    //className: "p-fileUpload-button",
+    className: "p-fileupload-button",
     style: {
-         ...borderColor('var(--epods--color-border)'),
+        ...borderColor('var(--epods--color-border)'),
         ...borderWidth('1px'),
-        ...borderStyle('solid'), 
+        ...borderStyle('solid'),
         ...noMarginRight && { marginRight: '0px' },
         backgroundColor: backgroundColor,
         color: textColor,
@@ -44,13 +43,13 @@ const createButtonOptions = (
         },
         ':visited': {
             color: textColor,
-        }, 
+        },
     }
 });
 
 export const chooseOptions = createButtonOptions(
     'choose',
-    <MIcon icon="add" size="small" className="p-fileUpload-button-icon" />,
+    <MIcon icon="add" size="small" className="p-fileupload-button-icon" />,
     'var(--epods--color-bg-tertiary)',
     'var(--epods--color-text-button-tertiary)',
     'var(--epods--color-bg-tertiary-hover)',
@@ -62,7 +61,7 @@ export const chooseOptions = createButtonOptions(
 
 export const uploadOptions = createButtonOptions(
     'upload',
-    <MIcon icon="file_upload" size="small" className="p-fileUpload-button-icon" />,
+    <MIcon icon="file_upload" size="small" className="p-fileupload-button-icon" />,
     'var(--epods--color-bg-primary)',
     'var(--epods--color-text-button)',
     'var(--epods--color-bg-primary-hover)',
@@ -74,7 +73,7 @@ export const uploadOptions = createButtonOptions(
 
 export const cancelOptions = createButtonOptions(
     'cancel',
-    <MIcon icon="delete_sweep" color='inherit' size="small" className="p-fileUpload-button-icon" />,
+    <MIcon icon="delete_sweep" color='inherit' size="small" className="p-fileupload-button-icon" />,
     'var(--epods--color-bg-secondary)',
     'var(--epods--color-text-button-secondary)',
     'var(--epods--color-bg-secondary-hover)',
@@ -82,4 +81,4 @@ export const cancelOptions = createButtonOptions(
     'var(--epods--color-text-button-secondary-disabled)',
     'var(--epods--color-bg-secondary-disabled)',
     false
-); */
+);
