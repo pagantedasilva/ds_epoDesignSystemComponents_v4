@@ -16,6 +16,7 @@ import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent
 import HeaderDivider from './Components/HeaderDivider';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
+import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -94,6 +95,15 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
 
+	const renderSettingsContent = () => {
+		const { settingsContainer } = props;
+
+		if (typeof settingsContainer === 'function') {
+			return settingsContainer({ close: clearSideCanvas });
+		}
+		return settingsContainer;
+	};
+
 	return <>
 		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center'>
@@ -152,7 +162,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{settingsContainer}
+						{renderSettingsContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.HELP && (

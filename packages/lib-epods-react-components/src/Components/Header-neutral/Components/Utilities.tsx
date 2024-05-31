@@ -7,7 +7,6 @@ import { iconWrapperStyle } from "../styles";
 import { MIcon } from "../../Icon";
 import { Button } from "../../Button";
 import { DropdownButton } from "../../Dropdown-button";
-import { sizes } from "src/Components/SidebarLegacy/icon/styles";
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
     size,

@@ -110,6 +110,10 @@ export interface IUtilities {
 	 */
 	onClickEnableAppSwitcher?: (event) => void;
 	/**
+	 * Close app switcher drawer
+	 */
+	closeAppSwitcher?: () => void;
+	/**
 	 * Enable settigns icon
 	 */
 	enableSettings?: boolean;
@@ -118,6 +122,10 @@ export interface IUtilities {
 	 */
 	onClickEnableSettings?: (event) => void;
 	/**
+	 * Close settings drawer
+	 */
+	closeSettings?: (event) => void;
+	/**
 	 * Enable help icon
 	 */
 	enableHelp?: boolean;
@@ -125,6 +133,10 @@ export interface IUtilities {
 	 * Callback called when click is trigger on help icon
 	 */
 	onClickEnableHelp?: (event) => void;
+	/**
+	 * Close help drawer
+	 */
+	closeHelp?: (event) => void;
 	/**
 	 * Enable 2nd window icon
 	 */
