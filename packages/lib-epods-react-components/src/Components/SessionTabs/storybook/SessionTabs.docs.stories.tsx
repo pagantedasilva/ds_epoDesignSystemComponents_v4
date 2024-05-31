@@ -274,10 +274,6 @@ export const PlaygroundLite = (args: any) => {
 		});
 	};
 
-	console.log('dropdownOptions', dropdownOptions);
-
-	console.log('tabsWithCustomMenu', tabsWithCustomMenu);
-
 	return (
 		<div className="p-m">
 			<TabsNext

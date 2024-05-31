@@ -170,7 +170,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							/>
 						}
 						onClick={(selectedItem: any) => {
-							console.log('Click NEW', selectedItem);
 							if (selectedItem?.item.actionId === 'rename') {
 								setTabEditing(true);
 							} else {
