@@ -170,6 +170,7 @@ yarn config set network-timeout 600000 -g
     - Install WSL in VSCode
     - Install git credentials core <https://gitforwindows.org/>
     - Search after git-credential-manager-core.exe (you need it later) and save the path [C:\Users\<USERNAME>\AppData\Local\GitHubDesktop\app-3.2.6\resources\app\git\mingw64\bin\git-credential-manager-core.exe]
+    - Alternatives: [/mnt/c/Users/<USERNAME>/AppData/Local/Programs/Git/mingw64/bin/git-credential-manager-core.exe]
 
 2. Setup wsl
     - If you run into issues here: From the Start Menu, open the Control Panel and click on the Programs and Features applet. On the left side, you will see a link 'Turn Windows features on or off', click it and change to the opposite setting.

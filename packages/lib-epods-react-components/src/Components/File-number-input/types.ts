@@ -118,6 +118,11 @@ export interface ISharedOwnProps {
 	 * Works only error message is displayed
 	 */
 	isErrorRightAligned?: boolean;
+	/**
+	 * Display error message as an overlay (default is true)
+	 * 
+	 */
+	isErrorDisplayedAsOverlay?: boolean;
 }
 
 export type TContextMenuItems = {

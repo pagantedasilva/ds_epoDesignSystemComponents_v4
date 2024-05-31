@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -6,11 +6,11 @@ const Highlighter = require('react-highlight-words');
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
+import { Popover } from '../Popover';
 import { Button } from '../Button';
+import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 import { Input } from '../Input';
-import { Popover } from '../Popover';
-import { Tooltip } from '../Tooltip';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
@@ -18,7 +18,6 @@ import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderRadius } from '../../Utilities/utils/Theming';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 import {
 	containerStyleBySize,
 	cssStyleBySize,
@@ -26,6 +25,7 @@ import {
 	itemFileNumberInputStyling,
 	popoverStylesBySize,
 } from './styles';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -73,6 +73,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		autofocus,
 		defaultValue,
 		isErrorRightAligned = false,
+		isErrorDisplayedAsOverlay = true,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -267,7 +268,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<FormControl
 			className={css({ margin: '0px' })}
-			isCaptionOverlay
+			isCaptionOverlay={isErrorDisplayedAsOverlay}
 			caption={isError ? errorMessage : null}
 			error={isError}
 			size={size}
@@ -284,6 +285,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				Caption: {
 					style: () => ({
 						...rightCaptionAlignment,
+						maxWidth: '400px',
 					}),
 				},
 			}}
@@ -324,6 +326,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						setInputFocused(false);
 						setInputValue(previousValue);
 						setFilteredDossiers(initialDossiers);
+						setTypedString('');
 						if (onListClose) {
 							onListClose();
 						}
@@ -333,6 +336,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						setInputFocused(false);
 						setInputValue(previousValue);
 						setFilteredDossiers(initialDossiers);
+						setTypedString('');
 						if (onListClose) {
 							onListClose();
 						}

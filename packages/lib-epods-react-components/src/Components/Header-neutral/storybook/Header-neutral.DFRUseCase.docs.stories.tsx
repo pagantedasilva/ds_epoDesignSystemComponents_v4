@@ -74,7 +74,6 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -150,15 +149,15 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 		<HeaderNeutral
 			{...args}
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
 			productName='Digital file repository'
 			enableAppSwitcher={isAppSwitcherEnabled}
 			enableSettings={isSettingsEnabled}
+			settingsTitle='Settings'
+			appSwitcherTitle='Apps and services'
 			onClickEnableSettings={(event) => console.log('Settings was clicked')}
 			settingsContainer={<div className='pl-m'>Container of the settings</div>}
 			leftLayout={<div className='d-flex align-items-center'>

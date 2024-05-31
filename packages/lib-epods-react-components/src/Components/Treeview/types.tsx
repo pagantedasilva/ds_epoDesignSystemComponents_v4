@@ -1,3 +1,5 @@
+import { actionType, stateType } from "./reducer";
+
 export const baseClassNames = {
 	root: 'tree',
 	node: 'tree-node',
@@ -101,27 +103,27 @@ export interface TreeviewProps extends React.ComponentProps<'ul'> {
 
 export interface NodeProps extends React.ComponentProps<'li'> {
 	element: any;
-	dispatch: any;
-	data: any;
-	selectedIds: any;
-	tabbableId: any;
-	isFocused: any;
-	expandedIds: any;
-	disabledIds: any;
-	halfSelectedIds: any;
-	lastUserSelect: any;
-	nodeRefs: any;
+	dispatch: React.Dispatch<actionType>;
+	data: any[];
+	selectedIds: Set<string | undefined>;
+	tabbableId?: string;
+	isFocused: boolean;
+	expandedIds: Set<string | undefined>;
+	disabledIds: Set<string | undefined>;
+	halfSelectedIds: Set<string | undefined>;
+	lastUserSelect?: string;
+	nodeRefs: React.MutableRefObject<{}>;
 	baseClassNames: any;
 	nodeRenderer: any;
-	setsize: any;
-	posinset: any;
-	level: any;
-	propagateCollapse: any;
-	propagateSelect: any;
-	multiSelect: any;
-	togglableSelect: any;
-	clickAction: any;
-	state: any;
-	size: any;
-	indentation?: any
+	setSize: number;
+	posInSet: number;
+	level: number;
+	propagateCollapse: boolean;
+	propagateSelect: boolean;
+	multiSelect: boolean;
+	togglableSelect: boolean;
+	clickAction: typeof clickActions[keyof typeof clickActions];
+	state: stateType;
+	size?: TreeViewSize;
+	indentation?: TreeViewSize
 }

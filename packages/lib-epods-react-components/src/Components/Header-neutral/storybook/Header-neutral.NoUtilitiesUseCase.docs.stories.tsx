@@ -69,7 +69,6 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -144,13 +143,13 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 		<HeaderNeutral
 			{...args}
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
 			productName='Digital file repository'
+			settingsTitle='Settings'
+			appSwitcherTitle='Apps and services'
 			leftLayout={<div className='d-flex align-items-center'>
 				{leftLayout}
 			</div>}

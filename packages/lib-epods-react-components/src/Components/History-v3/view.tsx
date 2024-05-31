@@ -242,6 +242,26 @@ export const View = memo((props: HistoryProps) => {
                     </HistoryHeader>
                 }
             >
+                {isLoading && (
+                    <div className={`${css({
+                        position: 'relative',
+                        height: '342px',
+                        width: '100%'
+                    })}`}>
+                        <div className={css({
+                            position: 'absolute',
+                            top: '0',
+                            left: '0',
+                            right: '0',
+                            bottom: '0',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                        })}>
+                            <Spinner loadingText size="large" />
+                        </div>
+                    </div>
+                )}
                 {!isLoading && !noPreviousActions && historyEvents.map((history, historyIndex) => (
                     <React.Fragment key={historyIndex}>
                         {history.currentAction && history.currentAction.entryList?.length > 0 && (
@@ -406,43 +426,22 @@ export const View = memo((props: HistoryProps) => {
                             ))}
                     </React.Fragment>
                 ))}
-                {isLoading && <div className={`${css({
-                    position: 'relative',
-                    height: '342px',
-                    width: '100%'
-                })}`}>
-                    <div className={
-                        css({
-                            position: 'absolute',
-                            top: '0',
-                            left: '0',
-                            right: '0',
-                            bottom: '0',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                        })
-                    }>
-                        <Spinner loadingText size="large" />
+                {!isLoading && noPreviousActions && (
+                    <div className="d-flex m-m">
+                        <H4
+                            id="history-header"
+                            className={`history-header ${css({
+                                marginBottom: 'auto !important',
+                                fontWeight: '600 !important',
+                                color: 'var(--epods--color-bluegrey-800) !important',
+                            })}`}
+                        >
+                            {historyTitle}
+                        </H4>
+                        <Badge className="ml-s history-badge">0</Badge>
                     </div>
-                </div>}
+                )}
             </Panel>
-            {noPreviousActions && (
-                <div className="d-flex m-m">
-                    <H4
-                        id="history-header"
-                        className={`history-header ${css({
-                            marginBottom: 'auto !important',
-                            fontWeight: '600 !important',
-                            color: 'var(--epods--color-bluegrey-800) !important',
-                        })}`}
-                    >
-                        {historyTitle}
-                    </H4>
-                    <Badge className="ml-s history-badge">0</Badge>
-                </div>
-            )}
         </HistoryContainer>
     );
-    
 });
