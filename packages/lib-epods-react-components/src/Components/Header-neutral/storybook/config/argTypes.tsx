@@ -522,6 +522,31 @@ export const argTypes = {
 			type: 'boolean',
 		},
 	},
+	tooltipProductLogo: {
+		description: 'product logo tooltip',
+		defaultValue: "",
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">tooltipProductLogo</h5>
+			</>
+		),
+		table: {
+			category: 'Layout',
+			disable: false,
+			type: {
+				summary: 'string',
+			},
+			defaultValue: {
+				summary: "",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'string',
+		},
+	},
 	productLogoClassname: {
 		description: 'Classname of th eproduct logo',
 		defaultValue: "",
@@ -547,37 +572,12 @@ export const argTypes = {
 			type: 'string',
 		},
 	},
-	productLogoSource: {
-		description: 'Src path of the logo. You need productLogo enabled',
-		defaultValue: "",
-		name: (
-			<>
-				<h5 className="m-0 mb-xs">productLogoSource</h5>
-			</>
-		),
-		table: {
-			category: 'Layout',
-			disable: false,
-			type: {
-				summary: 'string',
-			},
-			defaultValue: {
-				summary: "",
-			},
-		},
-		type: {
-			required: false,
-		},
-		control: {
-			type: 'string',
-		},
-	},
-	productLogoAsSVG: {
+	productLogoContainer: {
 		description: 'Render what icon is required (svg recommended)',
 		defaultValue: "",
 		name: (
 			<>
-				<h5 className="m-0 mb-xs">productLogoAsSVG</h5>
+				<h5 className="m-0 mb-xs">productLogoContainer</h5>
 			</>
 		),
 		table: {

@@ -58,7 +58,7 @@ export default [
 				dir: distFolder,
 				format: 'cjs',
 				name: 'Example',
-				sourcemap: true,
+				sourcemap: false,
 			},
 		],
 		external: external(), // comented for UMD

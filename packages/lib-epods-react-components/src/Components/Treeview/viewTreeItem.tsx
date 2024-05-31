@@ -1,11 +1,10 @@
 import React from 'react';
-import { TreeView } from './';
+import { MIcon } from '../Icon';
+import { styled, Theme, useStyletron } from '../../Themes';
+import { paddingSize } from '../../Utilities/utils/Theming';
+import { TreeView } from './index';
 import { flattenTree } from './utils';
-import { styled, Theme, useStyletron } from '../../../Themes';
-import { MIcon } from '../../../Components/Icon';
-import { paddingSize } from '../../../Utilities/utils/Theming';
-export { TreeView };
-export { flattenTree };
+export { flattenTree, TreeView };
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: any) => {
 	const isSelected =
@@ -26,18 +25,18 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ ...props }: a
 		...paddingSize(verticalPadding, horizontalPadding, verticalPadding, horizontalPadding),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
-		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+		color: 'var(--epods--color-text-primary)',
 		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: 'var(--epods--treeview-border-style)',
 		borderRightWidth: 'var(--epods--treeview-border-width)',
-		borderRightColor: isSelected ? 'var(--epods--color-bg-primary)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--color-bg-primary)' : 'transparent',
 		':hover': {
 			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
 	} as any;
 });
 
-export const TreeItemElement = styled<'div', any, typeof Theme>('div', ({ ...props }: any) => {
+export const TreeItemElement = styled<any, 'div', typeof Theme>('div', () => {
 	return {
 		marginRight: 'var(--epods--space-inset-s)',
 	};

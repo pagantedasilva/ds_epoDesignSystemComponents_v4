@@ -14,6 +14,11 @@ export const SIDEBAR_BASE_STYLES: StyleObject = {
 	alignItems: 'center',
 };
 
+export const ACTIVE_LINK: StyleObject = {
+	borderRight: '5px solid #066ae3',
+	background: 'linear-gradient(0deg, #E3F2FD, #E3F2FD), linear-gradient(0deg, #CFD8DC, #CFD8DC) !important',
+};
+
 export const NO_BORDER: StyleObject = {
 	borderTopWidth: '0',
 	borderBottomWidth: '0',
@@ -21,7 +26,7 @@ export const NO_BORDER: StyleObject = {
 	borderLeftWidth: '0',
 };
 
-export const BORDER_RADIUS_0 = {
+export const BORDER_RADIUS_0: StyleObject = {
 	borderTopRightRadius: '0',
 	borderTopLeftRadius: '0',
 	borderBottomRightRadius: '0',
