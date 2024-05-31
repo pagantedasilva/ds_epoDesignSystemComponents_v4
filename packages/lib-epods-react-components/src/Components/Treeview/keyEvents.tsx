@@ -1,14 +1,30 @@
+import { KeyboardEvent } from 'react';
+import { actionType } from './reducer';
 import { treeTypes } from './types';
 import {
+	getAccessibleRange,
 	getDescendants,
 	getLastAccessible,
 	getNextAccessible,
 	getParent,
 	getPreviousAccessible,
 	isBranchNode,
-	getAccessibleRange,
 	propagatedIds,
 } from './utils';
+
+type handleKeyDownProps = {
+	data: any[];
+	expandedIds: Set<string | undefined>;
+	selectedIds: Set<string | undefined>;
+	disabledIds: Set<string | undefined>;
+	tabbableId: string;
+	dispatch: React.Dispatch<actionType>;
+	propagateCollapse: boolean;
+	propagateSelect: boolean;
+	multiSelect: boolean;
+	expandOnKeyboardSelect: boolean;
+	togglableSelect: boolean;
+};
 
 export const handleKeyDown = ({
 	data,
@@ -22,7 +38,7 @@ export const handleKeyDown = ({
 	multiSelect,
 	expandOnKeyboardSelect,
 	togglableSelect,
-}: any) => (event: any) => {
+}: handleKeyDownProps) => (event: KeyboardEvent) => {
 	const element = data[tabbableId];
 	const id = element.id;
 	if (event.ctrlKey) {
