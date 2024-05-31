@@ -69,6 +69,7 @@ module.exports = {
 		'../src/Components/Spinner/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Split-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/Steps/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Tabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/SessionTabs/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/PanelResizer__PoC/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
