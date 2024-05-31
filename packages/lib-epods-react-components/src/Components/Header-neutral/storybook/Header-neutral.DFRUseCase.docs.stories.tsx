@@ -15,7 +15,6 @@ import { Badge } from '../../Badge';
 import { useStyletron } from '../../../Themes';
 
 import './DFR.scss';
-import { SettingsPanel } from '../../Settings-panel';
 
 export default {
 	title: 'EPO/HeaderNeutral/Variants',

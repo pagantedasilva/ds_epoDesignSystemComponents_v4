@@ -14,9 +14,6 @@ import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
-import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
 
 export const View = (props: IDummyProps) => {
 	const {
