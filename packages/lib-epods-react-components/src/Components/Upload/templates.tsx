@@ -21,29 +21,6 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
     );
 };
 
-export const onTemplateSelect = (
-    totalSize: number, setTotalSize: React.Dispatch<React.SetStateAction<number>>, e: FileUploadSelectEvent
-) => {
-    let _totalSize = totalSize;
-    let files = e.files;
-
-    Object.keys(files).forEach((key) => {
-        _totalSize += files[key].size || 0;
-    });
-
-    setTotalSize(_totalSize);
-};
-
-export const onTemplateUpload = (setTotalSize: React.Dispatch<React.SetStateAction<number>>, e: FileUploadUploadEvent) => {
-    let _totalSize = 0;
-
-    e.files.forEach((file) => {
-        _totalSize += file.size || 0;
-    });
-
-    setTotalSize(_totalSize);
-};
-
 export const emptyTemplate = (props: FileUploadProps) => {
     return (
         <EmptyTemplate
@@ -59,7 +36,7 @@ export const emptyTemplate = (props: FileUploadProps) => {
     );
 };
 
-export const getHeaderTemplate = (totalSize: number, options: FileUploadHeaderTemplateOptions) => {
+export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
     const { className, chooseButton, uploadButton, cancelButton } = options;
 
     return (
@@ -69,14 +46,14 @@ export const getHeaderTemplate = (totalSize: number, options: FileUploadHeaderTe
         >
             {chooseButton}
             <div className="flex align-items-center gap-3 ml-auto">
-                {totalSize ? cancelButton : (<></>)}
+                {cancelButton}
                 {uploadButton}
             </div>
         </div>
     );
 };
 
-export const getItemTemplate = (setTotalSize: React.Dispatch<React.SetStateAction<number>>, file: any, options: ItemTemplateOptions) => {
+export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
     const removeButton = (
         <Button
             aria-label='delete-item'
@@ -84,14 +61,6 @@ export const getItemTemplate = (setTotalSize: React.Dispatch<React.SetStateActio
             className="p-fileupload-removeButton"
             onClick={() => {
                 options.removeElement.props.children.props.onClick();
-
-                let _totalSize = 0;
-
-                options.files.forEach((file) => {
-                    _totalSize += file.size || 0;
-                });
-
-                setTotalSize(_totalSize);
             }}
         >
             <MIcon icon="close" />
