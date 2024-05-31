@@ -145,10 +145,10 @@
 	/** FILE UPLOAD **/
 	.p-fileupload {
 		.p-fileupload-container {
-			padding: 0;
 			border: dashed 1px;
 			border-radius: 5px;
 			border-color: var(--epods--color-border);
+			padding: var(--epods--space-inset-l) var(--epods--space-inset-l) !important;
 		}
 
 		.p-fileupload-button-icon {
@@ -164,16 +164,15 @@
 			padding-top: var(--epods--button-default-vertical-padding);
 			padding-bottom: var(--epods--button-default-vertical-padding);
 			height: var(--epods--button-default-height);
-
-			&:hover {
-				text-decoration: none !important;
-			}
 		}
 
-		.p-fileupload-emptyTemplate {
+		.p-fileupload-button:hover {
+			text-decoration: none !important;
+		}
+
+		.p-fileupload-containerTemplate {
 			display: flex;
 			align-items: center;
-			padding: var(--epods--space-inset-l) var(--epods--space-inset-l) !important;
 		}
 
 		.p-fileupload-icon {

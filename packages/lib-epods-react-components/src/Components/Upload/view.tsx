@@ -11,6 +11,10 @@ export const View = (props: IDummyProps) => {
 	const { rootref, ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
 
+	const getChooseLabel = () => {
+		return chooseOptions(props.mode, props.auto, props.chooseLabel);
+	}
+
 	return (
 		<div
 			data-testid={'epo-ds-fileupload-testid'}
@@ -24,11 +28,12 @@ export const View = (props: IDummyProps) => {
 				itemTemplate={(file: object, options: ItemTemplateOptions) => getItemTemplate(file, options)}
 				emptyTemplate={(props: FileUploadProps) => emptyTemplate(props)}
 				headerTemplate={(options: FileUploadHeaderTemplateOptions) => getHeaderTemplate(options)}
-				chooseOptions={chooseOptions}
-				uploadOptions={uploadOptions}
-				cancelOptions={cancelOptions}
+				chooseOptions={chooseOptions(props.mode, props.auto, props.chooseLabel, props.chooseOptions)}
+				uploadOptions={uploadOptions(props.uploadOptions)}
+				cancelOptions={cancelOptions(props.cancelOptions)}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
+				multiple={props.multiple || true}
 				contentClassName="p-fileupload-container"
 				{...getBaseCustomProps(props)} />
 		</div>

@@ -45,14 +45,17 @@ export default {
 export const ClearMethod = () => {
 	const myRefCustomClear: any = React.createRef();
 	return (
-		<div style={{ display: 'flex', maxWidth: '700px' }}>
-			<FileUpload
-				ref={myRefCustomClear}
-				name="uploadErrorMessage"
-				accept="image/*"
-				maxFileSize={60000}
-				url="./upload.php"
-			/>
+		<div style={{ display: 'flex' }}>
+			<div style={{ width: '700px' }}>
+				<FileUpload
+					ref={myRefCustomClear}
+					name="uploadErrorMessage"
+					accept="image/*"
+					maxFileSize={60000}
+					url="./upload.php"
+				/>
+			</div>
+
 			<Button className="mt-s ml-l" onClick={() => myRefCustomClear.current.clear()}>
 				clear
 			</Button>
