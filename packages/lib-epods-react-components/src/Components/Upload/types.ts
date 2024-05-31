@@ -4,7 +4,14 @@ export interface ISmartState {}
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	/**
+	 * Label of the drag and drop area.
+	 */
 	dragDropLabel?: string;
+	/**
+	 * Unique identifier for test purposes.
+	 */
+	testId?: string;
 }
 
 // We want our own size definition

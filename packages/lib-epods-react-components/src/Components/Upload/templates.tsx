@@ -57,9 +57,7 @@ export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 			aria-label="delete-item"
 			theme="minimal"
 			className="p-fileupload-removeButton"
-			onClick={() => {
-				options.removeElement.props.children.props.onClick();
-			}}
+			onClick={() => options.removeElement.props.children.props.onClick()}
 		>
 			<MIcon icon="close" />
 		</Button>
