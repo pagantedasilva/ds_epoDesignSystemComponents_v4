@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export const composeHandlers = (...handlers: any) => (event: any) => {
+export const composeHandlers = (...handlers: any) => (event: Event) => {
 	for (const handler of handlers) {
 		handler && handler(event);
 		if (event.defaultPrevented) {
@@ -9,8 +9,8 @@ export const composeHandlers = (...handlers: any) => (event: any) => {
 	}
 };
 
-export const difference = (a: Set<[]>, b: Set<[]>) => {
-	const s = new Set();
+export const difference = (a: Set<string | undefined>, b: Set<string | undefined>): Set<string | undefined> => {
+	const s = new Set<string | undefined>();
 	a.forEach(v => {
 		if (!b.has(v)) {
 			s.add(v);
@@ -19,23 +19,19 @@ export const difference = (a: Set<[]>, b: Set<[]>) => {
 	return s;
 };
 
-export const symmetricDifference = (a: Set<[]>, b: Set<[]>) => {
-	//const dAB: Set<[]> = difference(a, b) as Set<[]>
-	//return new Set([...difference(a, b), ...difference(b, a)]);
-	//console.log('symmetricDifference', a, b, difference(a, b), difference(b, a));
+export const symmetricDifference = (a: Set<string | undefined>, b: Set<string | undefined>) => {
 	return new Set([...difference(a, b), ...difference(b, a)]);
-	//return new Set([...dAB, ...new Set([]), ...Array.from(difference(b, a))]);
 };
 
-export const usePrevious = (x: any) => {
-	const ref = useRef();
+export const usePrevious = (x: Set<string | undefined>) => {
+	const ref = useRef<Set<string | undefined>>(new Set());
 	useEffect(() => {
 		ref.current = x;
 	}, [x]);
 	return ref.current;
 };
 
-export const isBranchNode = (data: any, i: any) => data[i].children != null && data[i].children.length > 0;
+export const isBranchNode = (data: any[], i: string) => data[i].children != null && data[i].children.length > 0;
 
 export const focusRef = (ref: any) => {
 	if (ref != null && ref.focus) {
@@ -43,11 +39,11 @@ export const focusRef = (ref: any) => {
 	}
 };
 
-export const getParent = (data: any, id: any) => {
+export const getParent = (data: any[], id: string) => {
 	return data[id].parent;
 };
 
-export const getDescendants = (data: any, i: any, disabledIds: any) => {
+export const getDescendants = (data: any[], i: string, disabledIds: Set<string | undefined>) => {
 	const descendants: any[] = [];
 	const getDescendantsHelper = (data: any, id: any) => {
 		const node = data[id];
@@ -61,7 +57,7 @@ export const getDescendants = (data: any, i: any, disabledIds: any) => {
 	return descendants;
 };
 
-export const getSibling = (data: any, id: any, diff: any) => {
+export const getSibling = (data: any[], id: string, diff: number) => {
 	const parentId = getParent(data, id);
 	if (parentId != null) {
 		const parent = data[parentId];
@@ -74,7 +70,7 @@ export const getSibling = (data: any, id: any, diff: any) => {
 	return null;
 };
 
-export const getLastAccessible = (data: any, id: any, expandedIds: any) => {
+export const getLastAccessible = (data: any[], id: string, expandedIds: Set<string | undefined>) => {
 	let node = data[id];
 	const isRoot = data[0].id === id;
 	if (isRoot) {
@@ -86,7 +82,7 @@ export const getLastAccessible = (data: any, id: any, expandedIds: any) => {
 	return node.id;
 };
 
-export const getPreviousAccessible = (data: any, id: any, expandedIds: any) => {
+export const getPreviousAccessible = (data: any[], id: string, expandedIds: Set<string | undefined>) => {
 	if (id === data[0].children[0]) {
 		return null;
 	}
@@ -97,7 +93,7 @@ export const getPreviousAccessible = (data: any, id: any, expandedIds: any) => {
 	return getLastAccessible(data, previous, expandedIds);
 };
 
-export const getNextAccessible = (data: any, id: any, expandedIds: any) => {
+export const getNextAccessible = (data: any[], id: string, expandedIds: Set<string | undefined>) => {
 	let nodeId = data[id].id;
 	if (isBranchNode(data, nodeId) && expandedIds.has(nodeId)) {
 		return data[nodeId].children[0];
@@ -117,13 +113,13 @@ export const getNextAccessible = (data: any, id: any, expandedIds: any) => {
 	}
 };
 
-export const propagateSelectChange = (data: any, ids: any, selectedIds: any, disabledIds: any) => {
+export const propagateSelectChange = (data: any[], ids: Set<string | undefined>, selectedIds: Set<string | undefined>, disabledIds: Set<string | undefined>) => {
 	const changes = { every: new Set(), some: new Set(), none: new Set() };
 	for (const id of ids) {
 		let currentId = id;
 		const keepLooping = true;
 		while (true === keepLooping) {
-			const parent = getParent(data, currentId);
+			const parent = getParent(data, currentId || '');
 			if (!parent || parent === 0 || disabledIds.has(parent)) break;
 			const enabledChildren = data[parent].children.filter((x: any) => !disabledIds.has(x));
 			if (enabledChildren.length === 0) break;
@@ -143,7 +139,9 @@ export const propagateSelectChange = (data: any, ids: any, selectedIds: any, dis
 	return changes;
 };
 
-export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
+export const getAccessibleRange = (
+	{ data, expandedIds, from, to }: { data: any[], expandedIds: Set<string | undefined>, from: string, to: string }
+) => {
 	const range: any = [];
 	const max_loop = Object.keys(data).length;
 	let count = 0;
@@ -167,11 +165,11 @@ export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
 	return range;
 };
 
-export const flattenTree = function(tree: any) {
+export const flattenTree = function (tree: any) {
 	let count = 0;
 	const flattenedTree: any[] = [];
 
-	const flattenTreeHelper = function(tree: any, parent: any) {
+	const flattenTreeHelper = function (tree: any, parent: any) {
 		tree.id = count;
 		tree.parent = parent;
 		flattenedTree[count] = tree;
@@ -187,13 +185,15 @@ export const flattenTree = function(tree: any) {
 	return flattenedTree;
 };
 
-export const getAriaSelected = ({ isSelected, isDisabled, multiSelect }: any) => {
+export const getAriaSelected = (
+	{ isSelected, isDisabled, multiSelect }: { isSelected: boolean, isDisabled: boolean, multiSelect: boolean }
+) => {
 	if (isDisabled) return undefined;
 	if (multiSelect) return isSelected;
 	return isSelected ? true : undefined;
 };
 
-export const propagatedIds = (data: any, ids: any, disabledIds: any) =>
+export const propagatedIds = (data: any[], ids: string[], disabledIds: Set<string | undefined>) =>
 	ids.concat(
 		...ids.filter((id: any) => isBranchNode(data, id)).map((id: any) => getDescendants(data, id, disabledIds)),
 	);

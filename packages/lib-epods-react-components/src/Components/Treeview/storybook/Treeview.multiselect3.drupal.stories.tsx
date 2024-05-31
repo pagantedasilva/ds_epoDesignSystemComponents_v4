@@ -3,12 +3,12 @@ import React from 'react';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
-import { TreeView } from '../TreeView';
-import { Card } from '../../Card';
-import { Badge } from '../../Badge';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { flattenTree, LabelArrow, LabelCheckBox, LabelIcon, TreeItem } from '../';
 import { useStyletron } from '../../../Themes';
+import { Badge } from '../../Badge';
+import { Card } from '../../Card';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 
 export default {
     title: 'Drupal/Navigation/Treeview/SelectAndMultiselectOption',
@@ -69,7 +69,7 @@ export default {
                     const [text, setText] = React.useState('');
                     const [selected, setSelected] = React.useState<any>(null);
                     const [css] = useStyletron();
-                    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+                    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
                     return (
                         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
                             <div
@@ -94,24 +94,21 @@ export default {
                                     defaultDisabledIds={[4, 5]}
                                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                                    onSelect={({ treeState }) => {
                                         console.log(treeState.selectedIds);
                                         setSelected(treeState.selectedIds);
                                     }}
-                                    onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+                                    onExpand={({ isExpanded, element}) => isExpanded && setText(element.name)}
                                     togglableSelect
                                     nodeRenderer={({
                                         element,
                                         isBranch,
                                         isExpanded,
                                         isSelected,
-                                        isDisabled,
                                         isHalfSelected,
                                         getNodeProps,
-                                        level,
                                         handleSelect,
                                         handleExpand,
-                                        dispatch,
                                     }) => {
                                         return (
                                             <TreeItem
@@ -211,7 +208,7 @@ export const Example = () => {
     const [text, setText] = React.useState('');
     const [selected, setSelected] = React.useState<any>(null);
     const [css] = useStyletron();
-    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
     return (
         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
             <div
@@ -236,24 +233,21 @@ export const Example = () => {
                     defaultDisabledIds={[4, 5]}
                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                    onSelect={({ treeState }) => {
                         console.log(treeState.selectedIds);
                         setSelected(treeState.selectedIds);
                     }}
-                    onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+                    onExpand={({ isExpanded, element}) => isExpanded && setText(element.name)}
                     togglableSelect
                     nodeRenderer={({
                         element,
                         isBranch,
                         isExpanded,
                         isSelected,
-                        isDisabled,
                         isHalfSelected,
                         getNodeProps,
-                        level,
                         handleSelect,
                         handleExpand,
-                        dispatch,
                     }) => {
                         return (
                             <TreeItem
