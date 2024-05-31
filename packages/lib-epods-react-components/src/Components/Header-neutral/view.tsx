@@ -101,6 +101,15 @@ export const View = (props: IDummyProps) => {
 		return settingsContainer;
 	};
 
+	const renderHelpContent = () => {
+		const { helpContainer } = props;
+
+		if (typeof helpContainer === 'function') {
+			return helpContainer({ close: clearSideCanvas });
+		}
+		return helpContainer;
+	};
+
 	return <>
 		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center'>
@@ -170,7 +179,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{helpContainer}
+						{renderHelpContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
