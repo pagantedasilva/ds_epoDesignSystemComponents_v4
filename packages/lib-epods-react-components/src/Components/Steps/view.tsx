@@ -51,7 +51,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 			>
 				<LinkingLine $position={position} $isFinal={isFinal} $itemIndex={itemIndex} $shape={variant}></LinkingLine>
-				<StepBullet $shape={variant} $position={position} $itemIndex={itemIndex} >
+				<StepBullet $shape={variant} $position={position}>
 					{!variant?.includes('icon') ? (itemIndex + 1) : (
 						<MIcon
 							icon={icon}
