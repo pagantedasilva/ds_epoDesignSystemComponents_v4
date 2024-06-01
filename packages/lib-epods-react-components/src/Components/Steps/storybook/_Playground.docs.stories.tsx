@@ -23,14 +23,14 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	activeIndex,
+	// activeIndex,
 	variant,
 	readOnly,
 	icon,
 	...args
 }: ISmartProps) => {
 
-	const [_activeIndex, _setActiveIndex] = React.useState(1);
+	// const [_activeIndex, _setActiveIndex] = React.useState(1);
 
 	return (
 		<div
@@ -42,14 +42,15 @@ export const PlaygroundLite = ({
 		>
 			<Steps
 				// model={items}
-				onSelect={(event: any) => {
-					console.log(event.index);
-					_setActiveIndex(event.index);
-				}}
-				activeIndex={_activeIndex}
+				// onSelect={(event: any) => {
+				// 	console.log(event.index);
+				// 	_setActiveIndex(event.index);
+				// }}
+				// activeIndex={_activeIndex}
 				variant={variant}
 				icon={icon}
-				readOnly={readOnly} />
+				// readOnly={readOnly} 
+				/>
 		</div>
 	);
 };

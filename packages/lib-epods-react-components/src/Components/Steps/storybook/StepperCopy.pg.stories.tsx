@@ -1,5 +1,5 @@
 import React from 'react';
-import { StepperCopy } from '..';
+import { Steps } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -8,7 +8,7 @@ import { ISmartProps } from '../types';
 
 export default {
 	title: 'Drupal/Navigation/StepperCopy',
-	component: StepperCopy,
+	component: Steps,
 	argTypes: {
 		id: { table: { disable: true } },
 		activeIndex: { table: { disable: true } },
@@ -36,7 +36,13 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, icon, ...args }: ISmartProps) => {
+export const PlaygroundLite = ({
+	activeIndex,
+	// model, 
+	variant,
+	readOnly,
+	icon,
+	...args }: ISmartProps) => {
 	//const [activeIndex] = React.useState(1);
 	const [_activeIndex, _setActiveIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
@@ -49,7 +55,8 @@ export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, icon, ..
 				height: '250px',
 			}}
 		>
-			<StepperCopy model={items}
+			<Steps
+				//  model={items}
 				onSelect={(event: any) => {
 					console.log(event.index);
 					_setActiveIndex(event.index);
