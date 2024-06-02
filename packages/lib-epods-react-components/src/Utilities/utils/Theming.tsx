@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { ForwardedRef } from 'react';
 import { MIcon } from '../../Components/Icon';
-import { StatefulTooltip } from '../../Components/Tooltip';
+import { StatelessTooltip } from '../../Components/Tooltip';
 import { StyleObject, useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
@@ -50,7 +50,7 @@ interface CloseIconComponentProps {
 	disableClearTooltip?: boolean;
 }
 
-const CloseIconWrapper = ({ onClick, tooltipContent, onKeyPress, ...rest }) => {
+const CloseIconWrapper = React.forwardRef(({ onClick, tooltipContent, onKeyPress, ...rest }: any, ref: ForwardedRef<HTMLSpanElement>) => {
 	const [css] = useStyletron();
 
 	const onKeyPressLocal = (e: any) => {
@@ -66,6 +66,7 @@ const CloseIconWrapper = ({ onClick, tooltipContent, onKeyPress, ...rest }) => {
 	};
 
 	return <span
+		ref={ref}
 		role="button"
 		tabIndex={0}
 		onClick={onClick}
@@ -81,7 +82,7 @@ const CloseIconWrapper = ({ onClick, tooltipContent, onKeyPress, ...rest }) => {
 	>
 		<CloseIcon {...rest} />
 	</span>
-}
+})
 
 export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: CloseIconComponentProps) => {
 	const {
@@ -114,25 +115,26 @@ export const CloseIconComponent: React.FC<CloseIconComponentProps> = (props: Clo
 		disableClearTooltip = false,
 		...args
 	} = props;
+	const [isTooltipOpen, setTooltipOpen] = React.useState(false)
 	// TODO: move the Hook React.useRef to a real functional component
 	const mountNode = React.useRef<HTMLDivElement | null>(null);
 	const [css] = useStyletron();
 
 	return (
-		<div ref={mountNode} className={css(style)} data-epo="close-button">
-			{disableClearTooltip ?
-				<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} /> :
-				<StatefulTooltip
-					content={<span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
-					// @ts-ignore
-					mountNode={mountNode.current}
-					placement={placement}
-					ignoreBoundary
-				>
-					<span>
-						<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress} {...args} />
-					</span>
-				</StatefulTooltip>}
+		<div className={css(style)} data-epo="close-button"
+		onMouseEnter={() => setTooltipOpen(true)}
+		onMouseLeave={() => setTooltipOpen(false)}>
+			<StatelessTooltip
+				isOpen={isTooltipOpen}
+				content={disableClearTooltip ? '' : <span className={css({ wordBreak: 'keep-all' })}>{tooltipContent}</span>}
+				// @ts-ignore
+				mountNode={mountNode.current}
+				placement={placement}
+				ignoreBoundary
+			>
+				<CloseIconWrapper onClick={onClick} tooltipContent={tooltipContent} onKeyPress={onKeyPress}  {...args} />
+			</StatelessTooltip>
+			<span ref={mountNode}></span>
 		</div>
 	);
 };
