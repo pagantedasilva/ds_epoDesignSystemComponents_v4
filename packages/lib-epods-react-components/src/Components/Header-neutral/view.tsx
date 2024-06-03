@@ -14,8 +14,6 @@ import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -94,6 +92,24 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
 
+	const renderSettingsContent = () => {
+		const { settingsContainer } = props;
+
+		if (typeof settingsContainer === 'function') {
+			return settingsContainer({ close: clearSideCanvas });
+		}
+		return settingsContainer;
+	};
+
+	const renderHelpContent = () => {
+		const { helpContainer } = props;
+
+		if (typeof helpContainer === 'function') {
+			return helpContainer({ close: clearSideCanvas });
+		}
+		return helpContainer;
+	};
+
 	return <>
 		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center'>
@@ -152,7 +168,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{settingsContainer}
+						{renderSettingsContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.HELP && (
@@ -163,7 +179,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{helpContainer}
+						{renderHelpContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (

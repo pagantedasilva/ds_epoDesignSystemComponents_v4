@@ -198,7 +198,7 @@ interface IHeaderNeutralProps {
 	 */
 	helpTitle?: string;
 	/**
-	 * Settings container - ReactNode
+	 * Help container - ReactNode
 	 */
 	helpContainer?: ReactNode;
 	/**
