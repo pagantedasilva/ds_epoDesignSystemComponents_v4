@@ -70,6 +70,11 @@ export const overrides = (
 		},
 		/* SPACING */
 		SingleValue: {
+			style: () => {
+				return {
+					height: 'auto',
+				};
+			},
 			props: {
 				'data-epo': 'epo-dropdown-single-value',
 				'data-testid': 'epo-dropdown-single-value',
@@ -106,11 +111,11 @@ export const overrides = (
 			},
 		},
 		ValueContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
 					...(valueContainerInputBadge(props) as any),
-					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					...(valueContainerPaddingStyles(props) as any), // left paddings
 					color: 'var(--epods--color-text-primary)',
 				};
 			},
@@ -125,7 +130,6 @@ export const overrides = (
 						e.preventDefault();
 						e.stopPropagation();
 						e.target.closest('[part="epo-dropdown-30x"]').click();
-						return false;
 					}
 				},
 			},
@@ -305,7 +309,7 @@ export const overrides = (
 			props: {
 				role: 'listbox',
 				...(props.preset === undefined || props.preset !== 'multi') && {
-					'aria-label': `Selected ${props.value[0].label}.`,
+					'aria-label': `Selected ${props.value[0] ? props.value[0].label : ''}.`,
 				},
 			},
 			// ...{ TODO: check with Marcus

@@ -132,8 +132,9 @@ export const defaultPaddingContainerStyles = {
 };
 
 // dropdownPaddingComboStyles
-export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
+export const valueContainerPaddingStyles = (props: IDummyProps) => {
 	const _size = props.size || 'default';
+
 	return {
 		minHeight: 'var(--epods--dropdown-' + _size + '-height)',
 		alignContent: 'center',
@@ -267,6 +268,34 @@ export const tagOverrideDropdown = (props: any) => {
 						'data-epo': 'epo-dropdown-tag-override',
 					},
 					style: ({ $disabled }: any) => {
+
+						console.log({
+							paddingRight: $disabled ? '8px' : '0',
+							paddingLeft: '8px',
+							paddingTop: props.size === 'mini' || props.size === 'compact' ? '0' : '0',
+							paddingBottom: props.size === 'mini' || props.size === 'compact' ? '0' : '1px',
+							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
+							...borderWidth('1px'),
+							...tagBorderColor($disabled),
+							color: props.readOnly
+								? 'var(--epods--color-text-tag)'
+								: $disabled
+								  ? 'var(--epods--color-text-tag-disabled)'
+								  : 'var(--epods--color-text-tag)',
+							backgroundColor: props.readOnly
+								? 'var(--epods--color-bg-tag-indigo)'
+								: $disabled
+								  ? 'var(--epods--color-bg-tag-disabled)'
+								  : 'var(--epods--color-bg-tag-indigo)',
+							display: props.preset == 'multi' ? 'none' : 'inherit',
+							marginTop: '0',
+							marginBottom: '0',
+							marginLeft: '0',
+							':focus': {
+								...focusRing,
+							},
+							height: _height,
+						})
 						return {
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
