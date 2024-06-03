@@ -3,7 +3,7 @@ import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
-import { DropdownMenu } from '../../../../Dropdown-button/PopoverNew/DropdownMenu';
+import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
 import { Button } from '../../../../Button';
 
 export interface TabMenuButtonProps {
@@ -152,7 +152,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					})}
 					onClick={e => e.stopPropagation()}
 				>
-					<DropdownMenu
+					<FloatingDropdownMenu
 						items={dropdownOptions}
 						buttonComponent={
 							<Button
