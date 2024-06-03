@@ -3,6 +3,8 @@ import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
+import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
+import { Button } from '../../../../Button';
 
 export interface TabMenuButtonProps {
 	name: string;
@@ -150,7 +152,33 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					})}
 					onClick={e => e.stopPropagation()}
 				>
-					<DropdownButton
+					<FloatingDropdownMenu
+						items={dropdownOptions}
+						buttonComponent={
+							<Button
+								iconBefore="more_vert"
+								size="compact"
+								aria-label="Tab options"
+								theme="tertiary-phantom"
+								className={css({
+									aspectRatio: '1 / 1 !important',
+									minWidth: 'unset !important',
+									overflow: 'hidden',
+									width: '18px !important',
+									':focus': focusRingInset,
+								})}
+							/>
+						}
+						onClick={(selectedItem: any) => {
+							if (selectedItem?.item.actionId === 'rename') {
+								setTabEditing(true);
+							} else {
+								onDropdownAction(selectedItem, id);
+							}
+						}}
+					/>
+
+					{/* <DropdownButton
 						tabIndex={0}
 						disabled={false}
 						icon="more_vert"
@@ -188,7 +216,7 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						onOpenCallback={() => {
 							closeContextMenu();
 						}}
-					/>
+					/> */}
 				</div>
 			)}
 		</SessionTab>
