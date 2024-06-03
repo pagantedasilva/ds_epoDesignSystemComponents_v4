@@ -241,17 +241,6 @@ export const tagOverrideDropdown = (props: any) => {
 		}
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
-	const fontSizeMap = {
-		compact: 'var(--epods--tag-compact-font-size)',
-		large: 'var(--epods--tag-default-font-size)',
-		mini: 'var(--epods--tag-compact-font-size)',
-	};
-
-	const heightMap = {
-		compact: 'var(--epods--tag-compact-height)',
-		large: 'var(--epods--tag-default-height)',
-		mini: 'var(--epods--tag-compact-height)',
-	};
 
 	const _fontSize =
 		props.size === 'compact'
@@ -388,7 +377,7 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 	if (props.preset === 'multi') {
 		return {
 			component: (_props: any) => {
-				const { children, ...restProps } = _props;
+				const { children } = _props;
 				return (
 					<div
 						data-epo="epo-dropdown-multi-summary"
@@ -398,9 +387,6 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 							flex: '1',
 							...inputSizesStyle(props),
 						})}
-						onClick={(e: any) => {
-							return true;
-						}}
 					>
 						{props.value?.length > 0 && (
 							<span className={css({ color: 'var(--epods--color-text-primary)' })}>

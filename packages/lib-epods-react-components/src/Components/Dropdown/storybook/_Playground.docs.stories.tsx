@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown, DropdownProps } from '..';
 import { useStyletron } from '../../../Themes';
-import { Value } from '../types';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
+import { Value } from '../types';
 
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 import { MIcon } from '../../Icon';
@@ -25,7 +24,8 @@ export default {
 };
 
 export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
-	
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css, theme] = useStyletron();
 	let options = [
 		{ label: 'AntiqueWhite', id: '#FAEBD7' },
 		{ label: 'Aqua', id: '#00FFFF' },
@@ -47,15 +47,23 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 		),
 	};
 	return (
-		<Dropdown
+		<div
+			className="p-xs my-0"
+			style={{
+				width: '400px',
+				height: '300px',
+			}}
+		>
+			<Dropdown
 				data-testid="epo-dropdown"
 				id="epo-dropdown-97586"
 				value={[{ label: 'Azure', id: '#F0FFFF' }]}
 				searchable={false}
 				clearable={false}
 				itemBefore={beforeOptions}
-				onChange={() => undefined}
+				onChange={() => null}
 				options={options}
 			/>
+		</div>
 	);
 };

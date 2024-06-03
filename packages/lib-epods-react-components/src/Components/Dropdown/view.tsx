@@ -7,10 +7,9 @@ import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
-
-const SelectComponent = require('baseui/select/select-component').default;
-const MultiValue = require('baseui/select/multi-value').default;
-const SingleValue = require('baseui/select/value').default;
+import SelectComponent from 'baseui/select/select-component';
+import MultiValue from 'baseui/select/multi-value';
+import SingleValue from 'baseui/select/value';
 
 /**
  * Used to use the expected ref - to be removed when we update bseui library
@@ -112,10 +111,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				<div style={{
-					display: 'flex', alignItems: 'center', width: '100%',
-					height: 'var(--epods--list-item-' + size + '-height)'
-				}}>
+				<div
+					style={{
+						display: 'flex',
+						alignItems: 'center',
+						width: '100%',
+						height: 'var(--epods--list-item-' + size + '-height)',
+					}}
+				>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* 

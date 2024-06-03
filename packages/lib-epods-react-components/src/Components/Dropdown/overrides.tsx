@@ -42,6 +42,8 @@ export const overrides = (
 ) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
+	console.log('props', props);
+
 	return {
 		Root: {
 			style: () => {
@@ -69,7 +71,9 @@ export const overrides = (
 		/* SPACING */
 		SingleValue: {
 			style: () => {
-				return { ...inputSizesStyle(props) };
+				return {
+					/* ...inputSizesStyle(props) */
+				};
 			},
 			props: {
 				'data-epo': 'epo-dropdown-single-value',
@@ -238,18 +242,18 @@ export const overrides = (
 							part: `epo-dropdown-${meta.version}`,
 						},
 						/* component: (bodyProps: any) => {///TODO: test after v3.0
-                            return (<div style={{
-                                ...popOverBodyStyle(),
-                            }} {...{
-                                ...props.PopoverBodyProps,
-                                'data-epo': `epo-dropdown-${meta.version}`,
-                                part: `epo-dropdown-${meta.version}`,
-                            }}>
-                                <div>{props.beforeList}asdf asdf</div>
-                                <div {...bodyProps}></div>
-                                <div>{props.afterList}asdf asdf </div>
-                            </div>)
-                        } */
+							return (<div style={{
+								...popOverBodyStyle(),
+							}} {...{
+								...props.PopoverBodyProps,
+								'data-epo': `epo-dropdown-${meta.version}`,
+								part: `epo-dropdown-${meta.version}`,
+							}}>
+								<div>{props.beforeList}asdf asdf</div>
+								<div {...bodyProps}></div>
+								<div>{props.afterList}asdf asdf </div>
+							</div>)
+						} */
 					},
 				},
 			},
@@ -305,6 +309,12 @@ export const overrides = (
 		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
 		InputContainer: {
 			...multiSumaryDropdown(props, css),
+			props: {
+				role: 'listbox',
+				...(props.preset === undefined || props.preset !== 'multi') && {
+					'aria-label': `Selected ${props.value[0].label}.`,
+				},
+			},
 			// ...{ TODO: check with Marcus
 			//  props: props.searchable
 			//      ? {}
