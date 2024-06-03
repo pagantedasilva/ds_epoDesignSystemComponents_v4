@@ -1,0 +1,77 @@
+import { StyleObject } from 'src/Themes';
+
+const XLBreakpoint = '@media screen and (min-width: 1700px)';
+
+export const rootStyles: StyleObject = {
+	position: 'sticky',
+	display: 'flex',
+	justifyContent: 'center',
+};
+
+export const rootInnerStyles: StyleObject = {
+	width: '100%',
+	maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+	marginRight: 'var(--epods--corporateheader-root-y-margin)',
+	marginLeft: 'var(--epods--corporateheader-root-y-margin)',
+	display: 'flex',
+	justifyContent: 'space-between',
+};
+
+export const logoSectionRootStyles: StyleObject = {
+	flexGrow: '1',
+	flexBasis: '0',
+};
+
+export const tabSectionRootStyles: StyleObject = {
+	display: 'none',
+	[XLBreakpoint]: {
+		display: 'flex',
+	},
+};
+
+export const buttonSectionRootStyles: StyleObject = {
+	flexGrow: '1',
+	flexBasis: '0',
+	display: 'flex',
+	justifyContent: 'flex-end',
+};
+
+export const hideInMenuStyles: StyleObject = {
+	display: 'none',
+	[XLBreakpoint]: {
+		display: 'flex',
+	},
+};
+
+export const hideButtonStyles: StyleObject = {
+	display: 'none',
+};
+
+export const showButtonsStyles: StyleObject = {
+	display: 'block',
+};
+
+export const menuRootStyles: StyleObject = {
+	position: 'absolute',
+	backgroundColor: 'grey',
+	width: '100%',
+	height: '200px',
+	zIndex: '-1',
+	transition: 'transform 0.5s',
+	right: '0',
+};
+
+export const closedMenuRootStyles: StyleObject = {
+	transform: 'translateX(100%)',
+	[XLBreakpoint]: {
+		bottom: '0',
+		transform: 'translateX(0)',
+	},
+};
+export const openedMenuRootStyles: StyleObject = {
+	transform: 'translateX(0)',
+	[XLBreakpoint]: {
+		bottom: '0',
+		transform: 'translateY(100%)',
+	},
+};
