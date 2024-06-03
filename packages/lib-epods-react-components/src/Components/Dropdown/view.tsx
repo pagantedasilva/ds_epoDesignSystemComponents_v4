@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
-import { IDummyProps } from './types';
-import { localeDropdown } from './i18n';
-import { presets } from './presets';
-import { OptionLabel } from './styles';
-import { overrides as customOverrides } from './overrides';
-import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
-import SelectComponent from 'baseui/select/select-component';
 import MultiValue from 'baseui/select/multi-value';
+import SelectComponent from 'baseui/select/select-component';
 import SingleValue from 'baseui/select/value';
+import React, { useState } from 'react';
+import { LocaleProvider, useStyletron } from '../../Themes';
+import { localeDropdown } from './i18n';
+import { overrides as customOverrides } from './overrides';
+import { presets } from './presets';
+import { OptionLabel } from './styles';
+import { IDummyProps } from './types';
 
 /**
  * Used to use the expected ref - to be removed when we update bseui library

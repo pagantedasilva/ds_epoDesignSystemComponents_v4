@@ -27,14 +27,11 @@ export const dropdownStatusStyle = (
 	$positive: boolean,
 	$isFocused: boolean,
 	$disabled: boolean,
-	$theme: any,
 	readOnly: any,
 ) => {
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--color-bg-input)',
-				//...focusRingNoGap,
-				//...borderColor('transparent !important'),
 				':focus-within': {
 					...borderColor('transparent !important'),
 					...focusRingNoGap,
@@ -165,7 +162,6 @@ export const clearIconStyle = () => {
  */
 export const popOverBodyStyle = () => {
 	return {
-		// width: '900px',
 		zIndex: 100,
 		marginTop: 'var(--epods--space-inset-s)',
 		boxShadow: 'var(--epods--box-shadow-third-bottom)',
@@ -184,7 +180,7 @@ export const popOverBodyStyle = () => {
 	};
 };
 
-export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: any, props: any) => {
+export const optionContentStyle = ($selected: any, $isHighlighted: any, props: any) => {
 	return {
 		...marginSize('0', '0', '5px', '0'),
 		...paddingSize(
@@ -270,7 +266,7 @@ export const tagOverrideDropdown = (props: any) => {
 						'aria-label': 'tag',
 						'data-epo': 'epo-dropdown-tag-override',
 					},
-					style: ({ $theme, $disabled }: any) => {
+					style: ({ $disabled }: any) => {
 						return {
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
@@ -294,7 +290,6 @@ export const tagOverrideDropdown = (props: any) => {
 							marginBottom: '0',
 							marginLeft: '0',
 							':focus': {
-								//boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 								...focusRing,
 							},
 							height: _height,

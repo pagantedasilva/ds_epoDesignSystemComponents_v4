@@ -1,22 +1,22 @@
-import React from 'react';
 import { StyledDropdown } from 'baseui/select';
+import React from 'react';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { CloseIconComponent, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import meta from '../../meta-data.json';
+import { MIcon } from '../Icon';
 import {
 	dropdownStatusStyle,
-	valueContainerPaddingStyles,
-	valueContainerInputBadge,
-	optionContentStyle,
-	inputSizesStyle,
 	inputPresetMultiStyle,
-	rootStyle,
-	popOverBodyStyle,
+	inputSizesStyle,
 	multiSumaryDropdown,
+	optionContentStyle,
+	popOverBodyStyle,
+	rootStyle,
 	tagOverrideDropdown,
+	valueContainerInputBadge,
+	valueContainerPaddingStyles,
 } from './styles';
-import { MIcon } from '../Icon';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -59,9 +59,9 @@ export const overrides = (
 		},
 		/* BORDES AND COLORS */
 		ControlContainer: {
-			style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
+			style: ({ $isFocused, $error, $disabled }: any) => {
 				return {
-					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
+					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, props.readOnly) as any),
 					...props.ControlContainerStyle,
 					cursor: 'pointer',
 				};
@@ -70,11 +70,6 @@ export const overrides = (
 		},
 		/* SPACING */
 		SingleValue: {
-			style: () => {
-				return {
-					/* ...inputSizesStyle(props) */
-				};
-			},
 			props: {
 				'data-epo': 'epo-dropdown-single-value',
 				'data-testid': 'epo-dropdown-single-value',
@@ -155,7 +150,6 @@ export const overrides = (
 						}
 						size="small"
 					/>{' '}
-					{/* grey 950 */}
 				</span>
 			),
 		},
@@ -188,7 +182,6 @@ export const overrides = (
 						onKeyPress={onKeyPress}
 						placement="left"
 						{...args}
-						// aria-label={undefined}
 						tooltipContent="Clear"
 						aria-label="Clear"
 						disableClearTooltip={props.disableClearTooltip}
@@ -259,9 +252,9 @@ export const overrides = (
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $theme, $disabled }: any) => {
+			style: ({ $selected, $isHighlighted, $disabled }: any) => {
 				return {
-					...(optionContentStyle($theme, $selected, $isHighlighted, props) as any),
+					...(optionContentStyle($selected, $isHighlighted, props) as any),
 					cursor: $disabled ? 'default' : 'pointer',
 				};
 			},
@@ -328,6 +321,5 @@ export const overrides = (
 			// },
 		},
 		/* INPUT AND VALUES */
-		LoadingIndicator: {},
 	};
 };

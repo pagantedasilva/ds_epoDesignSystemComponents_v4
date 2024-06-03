@@ -9,7 +9,6 @@ import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
-import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Forms/Dropdown',
@@ -26,26 +25,14 @@ export default {
 export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
-	let options = [
+	const options = [
 		{ label: 'AntiqueWhite', id: '#FAEBD7' },
+		{ separator: true, disabled: true },
 		{ label: 'Aqua', id: '#00FFFF' },
 		{ label: 'Aquamarine', id: '#7FFFD4' },
 		{ label: 'Azure', id: '#F0FFFF' },
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
-	const beforeOptions = {
-		default: () => (
-			<span style={{ paddingRight: '8px' }}>
-				<MIcon icon="check" color="transparent" />
-			</span>
-		),
-		selected: () => (
-			<span style={{ paddingRight: '8px' }}>
-				{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
-				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
-			</span>
-		),
-	};
 	return (
 		<div
 			className="p-xs my-0"
@@ -54,16 +41,34 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: Dro
 				height: '300px',
 			}}
 		>
-			<Dropdown
-				data-testid="epo-dropdown"
-				id="epo-dropdown-97586"
-				value={[{ label: 'Azure', id: '#F0FFFF' }]}
-				searchable={false}
-				clearable={false}
-				itemBefore={beforeOptions}
-				onChange={() => null}
-				options={options}
-			/>
+			<FormControl
+				disabled={disabled}
+				error={error}
+				positive={positive}
+				size={size}
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
+				<Dropdown
+					{...args}
+					error={error}
+					size={size}
+					className={css({ maxWidth: '400px' })}
+					id="epo-dropdown-97586"
+					value={value}
+					onChange={(params) => setValue(params.value)}
+					options={options}
+					itemAfter={
+						<div className={css({ textAlign: 'center' })}>
+							<Link href="#">See all results</Link>
+						</div>
+					}
+				></Dropdown>
+			</FormControl>
 		</div>
 	);
 };
