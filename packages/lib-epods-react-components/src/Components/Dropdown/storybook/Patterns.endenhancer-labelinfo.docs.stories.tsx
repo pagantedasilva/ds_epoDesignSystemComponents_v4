@@ -1,11 +1,10 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
 import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { MIcon } from '../../Icon';
+import { FormControl } from '../../Form-control';
+import { ISmartProps, Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/End Enhancer Label Info',
@@ -93,8 +92,8 @@ export default {
 			</FormControl>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
@@ -130,8 +129,10 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							label: 'Aqua',
 							id: '#00FFFF',
 							after: (
-								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
-									whiteSpace: 'nowrap'}}>
+								<span
+									className="text-muted d-inline-block text-right text-regular"
+									style={{ width: 'fit-content', whiteSpace: 'nowrap' }}
+								>
 									Ctrl + h
 								</span>
 							),
@@ -140,8 +141,10 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 							label: 'Aquamarine Aquamarine Aquamarine Aquamarine',
 							id: '#7FFFD4',
 							after: (
-								<span className="text-muted d-inline-block text-right text-regular" style={{width: 'fit-content',
-								whiteSpace: 'nowrap'}}>
+								<span
+									className="text-muted d-inline-block text-right text-regular"
+									style={{ width: 'fit-content', whiteSpace: 'nowrap' }}
+								>
 									Ctrl + a
 								</span>
 							),
@@ -160,7 +163,7 @@ export const EndEnhancerLabelInfo = (args: ISmartProps) => {
 					searchable={false}
 					clearable={false}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>

@@ -1,11 +1,10 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
-import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { FormControl } from '../../Form-control';
 import { MIcon } from '../../Icon';
+import { Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/Start Enhancer Status',
@@ -63,13 +62,13 @@ export default {
 			</FormControl>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-export const StartEnhancerStatus = (args: ISmartProps) => {
+export const StartEnhancerStatus = () => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: () => (
@@ -95,13 +94,13 @@ export const StartEnhancerStatus = (args: ISmartProps) => {
 			>
 				<Dropdown
 					labelKey="label"
-					id='dynamicId-201'
+					id="dynamicId-201"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
 					itemBefore={beforeOptions}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'Aqua', id: '#00FFFF' },
 						{ label: 'Aquamarine', id: '#7FFFD4' },

@@ -1,11 +1,9 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
-import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { MIcon } from '../../Icon';
+import { FormControl } from '../../Form-control';
+import { Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/Start Enhancer Label Info',
@@ -61,13 +59,13 @@ export default {
 			</FormControl>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-export const StartEnhancerLabelInfo = (args: ISmartProps) => {
+export const StartEnhancerLabelInfo = () => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const beforeOptions = (color: string) => {
@@ -103,12 +101,12 @@ export const StartEnhancerLabelInfo = (args: ISmartProps) => {
 						{ label: 'Beige', id: '#F5F5DC', before: () => <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
-					id='dynamicId-101'
+					id="dynamicId-101"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>
