@@ -1,4 +1,4 @@
-import { borderRadius, 	marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const containerStyleBySize = (size) => {
 	const containerSizes = {
@@ -14,15 +14,17 @@ export const containerStyleBySize = (size) => {
 	}
 
 	return {
-		borderColor: 'var(--epods--color-border)',
-		borderWidth: '1px',
-		borderStyle: 'solid',
+		// borderColor: 'var(--epods--color-border)',
+		// borderWidth: '0px',
+		// borderStyle: 'solid',
 		borderTopLeftRadius: '4px',
 		borderTopRightRadius: '4px',
 		borderBottomRightRadius: '4px',
 		borderBottomLeftRadius: '4px',
 		':hover': {
-			borderColor: 'var(--epods--color-border-active)',
+			// borderColor: 'var(--epods--color-border-active)',
+			// borderWidth: '1px',
+			// borderStyle: 'solid',
 		},
 		...containerSizes[size]
 	}
