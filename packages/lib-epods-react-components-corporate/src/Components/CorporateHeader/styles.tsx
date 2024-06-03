@@ -6,6 +6,8 @@ export const rootStyles: StyleObject = {
 	position: 'sticky',
 	display: 'flex',
 	justifyContent: 'center',
+	overflowX: 'clip',
+	zIndex: 'var(--epods--corporateheader-root-zindex)',
 };
 
 export const rootInnerStyles: StyleObject = {
@@ -62,6 +64,7 @@ export const menuRootStyles: StyleObject = {
 };
 
 export const closedMenuRootStyles: StyleObject = {
+	overflow: 'hidden',
 	transform: 'translateX(100%)',
 	[XLBreakpoint]: {
 		bottom: '0',

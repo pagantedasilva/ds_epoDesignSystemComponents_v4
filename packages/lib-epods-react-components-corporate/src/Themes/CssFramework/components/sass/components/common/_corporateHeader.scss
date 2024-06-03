@@ -2,32 +2,9 @@
 [epo-theme='corporate'] {
 	--epods-corporateheader-breakpoint-xl: 1700px;
 
+	--epods--corporateheader-root-zindex: 1051;
 	--epods--corporateheader-root-maxwidth: 1540px;
 	--epods--corporateheader-root-y-margin: 36px;
-
-	.CorporateHeaderRoot {
-		// .MenuRootStyles {
-		// 	position: absolute;
-		// 	background-color: grey;
-		// 	width: 100%;
-		// 	height: 200px;
-		// 	z-index: -1;
-		// 	right: 0;
-		// 	transform: translateX(100%);
-		// 	transition: translateX 0.5s;
-		// 	@media screen and (min-width: 1700px) {
-		// 		bottom: 0;
-		// 		transform: unset;
-		// 	}
-
-		// 	&.opened {
-		// 		transform: translateX(0);
-		// 		@media screen and (min-width: 1700px) {
-		// 			transform: translateY(100%);
-		// 		}
-		// 	}
-		// }
-	}
 
 	@media screen and (min-width: $smartphone-plus-xs) {
 	}

@@ -30,7 +30,10 @@ export const CorporateHeader = React.forwardRef(
 
 		return (
 			<div
-				className={`CorporateHeaderRoot ${className} ${css({ ...rootStyles, ...overrides?.style })}`}
+				className={`${className} ${css({
+					...rootStyles,
+					...overrides?.style,
+				})}`}
 				{...rest}
 				ref={ref}
 			>
@@ -38,13 +41,16 @@ export const CorporateHeader = React.forwardRef(
 					className={`${css({
 						...rootInnerStyles,
 						...overrides?.style,
-						// ...(isOpened && rootFlip),
 					})}`}
 				>
 					<CorporateHeaderContext.Provider value={value}>{children}</CorporateHeaderContext.Provider>
 				</div>
+
 				<div
-					className={css({ ...menuRootStyles, ...(isOpened ? openedMenuRootStyles : closedMenuRootStyles) })}
+					className={css({
+						...menuRootStyles,
+						...(isOpened ? openedMenuRootStyles : closedMenuRootStyles),
+					})}
 				>
 					Opened menu
 				</div>
