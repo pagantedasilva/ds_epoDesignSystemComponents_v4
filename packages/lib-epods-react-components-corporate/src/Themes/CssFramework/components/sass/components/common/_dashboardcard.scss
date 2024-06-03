@@ -1,0 +1,101 @@
+:root,
+[epo-theme='corporate'] {
+	--epods--dashboardcard-root-padding-top: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-padding-right: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-padding-bottom: 0;
+	--epods--dashboardcard-root-padding-left: var(--epods--space-inset-m1);
+	--epods--dashboardcard-root-width: 311px;
+
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--dashboardcard-root-width: 352px;
+	}
+
+	--epods--dashboardcard-carouselindicators-margin-top: var(--epods--space-inset-m2);
+
+	--epods--dashboardcard-carouselbuttons-size: var(--epods--space-inset-l);
+	--epods--dashboardcard-carouselbuttons-display: none;
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--dashboardcard-carouselbuttons-display: flex;
+	}
+
+	.dashboard-card-carousel {
+		padding: var(--epods--dashboardcard-root-padding-top) var(--epods--dashboardcard-root-padding-right)
+			var(--epods--dashboardcard-root-padding-bottom) var(--epods--dashboardcard-root-padding-left);
+
+		.p-carousel {
+			position: relative;
+			z-index: 0;
+
+			.p-link:hover {
+				cursor: pointer;
+			}
+
+			.p-carousel-indicators {
+				bottom: 0;
+				width: 100%;
+				margin-top: var(--epods--dashboardcard-carouselindicators-margin-top);
+				align-items: center;
+				gap: var(--epods--space-inset-m);
+				.p-carousel-indicator {
+					& > * {
+						width: var(--epods--space-inset-s2);
+						height: var(--epods--space-inset-s2);
+						border-radius: 50%;
+						background-color: black;
+						border: none;
+					}
+					&.p-highlight > * {
+						width: var(--epods--space-inset-m);
+						height: var(--epods--space-inset-m);
+					}
+				}
+			}
+
+			.p-carousel-next,
+			.p-carousel-prev {
+				display: var(--epods--dashboardcard-carouselbuttons-display);
+				position: absolute;
+				z-index: 1;
+				bottom: 65%;
+				width: var(--epods--dashboardcard-carouselbuttons-size);
+				height: var(--epods--dashboardcard-carouselbuttons-size);
+				padding: 6px;
+				border: none;
+				background-color: var(--epods--color-corporate-neutral-white);
+				border-radius: 50%;
+
+				&.p-carousel-prev {
+					left: 0;
+					transform: translateX(-50%);
+				}
+				&.p-carousel-next {
+					right: 0;
+					transform: translateX(50%);
+				}
+				&.p-carousel-next {
+					right: 0;
+					transform: translateX(50%);
+				}
+
+				& .p-carousel-prev-icon,
+				& .p-carousel-next-icon {
+					display: flex;
+					&:before {
+						font-family: 'EPO-DS-Custom-Icon-Font-V2';
+						align-content: center;
+					}
+				}
+				& .p-carousel-prev-icon {
+					&:before {
+						content: 'arrow_back';
+					}
+				}
+				& .p-carousel-next-icon {
+					&:before {
+						content: 'arrow_forward';
+					}
+				}
+			}
+		}
+	}
+}
