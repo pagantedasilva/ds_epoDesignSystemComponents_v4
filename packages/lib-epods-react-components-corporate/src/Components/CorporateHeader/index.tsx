@@ -14,6 +14,7 @@ import {
 	closedMenuRootStyles,
 } from './styles';
 import { CorporateHeaderStandardProps } from './types';
+import CorporateHeaderHamburgerButton from './subcomponents/CorporateHeaderHamburgerButton';
 
 const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
@@ -141,9 +142,11 @@ export const CorporateHeaderButtonSection = React.forwardRef(
 					<Button theme="minimal" onlyIcon iconBefore="home" />
 				</div>
 				{children}
-				<button className={css({})} onClick={() => setIsOpened(lastState => !lastState)}>
-					{isOpened ? 'opened' : 'closed'}
-				</button>
+				<CorporateHeaderHamburgerButton
+					ariaLabel={'Open menu button'}
+					opened={isOpened}
+					onToggle={() => setIsOpened(lastState => !lastState)}
+				/>
 			</div>
 		);
 	},
