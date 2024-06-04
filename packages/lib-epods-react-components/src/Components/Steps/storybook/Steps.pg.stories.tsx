@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ISmartProps } from '../types';
 
 export default {
-	title: 'Drupal/Navigation/StepperCopy',
+	title: 'Drupal/Navigation/Steps',
 	component: Steps,
 	argTypes: {
 		id: { table: { disable: true } },
@@ -43,7 +43,6 @@ export const PlaygroundLite = ({
 	readOnly,
 	icon,
 	...args }: ISmartProps) => {
-	//const [activeIndex] = React.useState(1);
 	const [_activeIndex, _setActiveIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 

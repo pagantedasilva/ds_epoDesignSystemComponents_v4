@@ -1,26 +1,18 @@
 import React, { useEffect } from 'react';
-
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import { StepBullet, StepText, LinkingLine } from './styles';
 import { MIcon } from '../Icon';
-
 import { Steps } from 'primereact/steps';
-
 import meta from '../../meta-data.json';
 
 import './styles.css';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { 
-		testId = 'epo-step',
-		variant = 'square-number', 
-		icon, 
-		readOnly,
-		...rest } = props;
-	const cssVersion = `epo-stepper-${meta.version}`;
+	const { testId = 'epo-step', variant = 'square-number', icon, readOnly, ...rest } = props;
+	// const cssVersion = `epo-stepper-${meta.version}`;
 
-	const [activeIndex, setActiveIndex] = React.useState(0);
+	const [activeIndex, setActiveIndex] = React.useState(2);
 
 	useEffect(() => { console.log(`Cambió a ${activeIndex}`) }, [activeIndex]);
 
@@ -41,15 +33,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const itemRenderer = (item, itemIndex) => {
 		const position = (activeIndex === itemIndex) ? 'active' : (activeIndex < itemIndex) ? 'next' : 'previous';
-		const isFinal = itemIndex === items.length-1;
+		const isFinal = itemIndex === items.length - 1;
 
 		return (
-			<div
-				onClick={() => {
-					setActiveIndex(itemIndex)
-				}
-				}
-			>
+			<div onClick={() => { setActiveIndex(itemIndex) }} >
 				<LinkingLine $position={position} $isFinal={isFinal} $itemIndex={itemIndex} $shape={variant}></LinkingLine>
 				<StepBullet $shape={variant} $position={position}>
 					{!variant?.includes('icon') ? (itemIndex + 1) : (
@@ -65,15 +52,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		);
 	};
 
-	// 
+
+
 
 	return (
+		<div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
 			<Steps
 				ref={ref}
-				{...rest}
 				model={items}
-				{...getBaseCustomProps(props)}
 				readOnly={readOnly}
+				{...getBaseCustomProps(props)}
+				{...rest}
 			/>
+		</div>
 	);
 });
