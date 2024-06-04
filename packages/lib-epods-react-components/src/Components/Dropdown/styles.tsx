@@ -12,6 +12,7 @@ import {
 import { Badge } from '../Badge';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
+import { StyleObject } from 'styletron-standard';
 
 export const rootStyle = () => {
 	return {
@@ -27,7 +28,7 @@ export const dropdownStatusStyle = (
 	$positive: boolean,
 	$isFocused: boolean,
 	$disabled: boolean,
-	readOnly: any,
+	readOnly: boolean,
 ) => {
 	const focusCrtl = $isFocused
 		? {
@@ -89,7 +90,7 @@ export const InputDefaultSize = {
 /**
  * SPACING
  */
-export const inputSizesStyle = (props: any) => {
+export const inputSizesStyle = (props: IDummyProps) => {
 	const _size = props.size || 'default';
 	return {
 		fontSize: 'var(--epods--dropdown-' + _size + '-font-size)',
@@ -99,7 +100,7 @@ export const inputSizesStyle = (props: any) => {
 	};
 };
 
-export const inputPresetMultiStyle = (props: any) => {
+export const inputPresetMultiStyle = (props: IDummyProps) => {
 	let hideInput = {};
 	if (props.preset === 'multi' || props.preset === 'multi-tags') {
 		hideInput = {
@@ -181,7 +182,7 @@ export const popOverBodyStyle = () => {
 	};
 };
 
-export const optionContentStyle = ($selected: any, $isHighlighted: any, props: any) => {
+export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props: IDummyProps) => {
 	return {
 		...marginSize('0', '0', '5px', '0'),
 		...paddingSize(
@@ -220,7 +221,7 @@ export const optionContentStyle = ($selected: any, $isHighlighted: any, props: a
  * TAGS OVERRIDES
  */
 
-export const tagOverrideDropdown = (props: any) => {
+export const tagOverrideDropdown = (props: IDummyProps) => {
 	const tagBorderColor = (disabled: boolean) => {
 		if (props.readOnly) {
 			return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');
@@ -259,7 +260,7 @@ export const tagOverrideDropdown = (props: any) => {
 						'aria-label': 'tag',
 						'data-epo': 'epo-dropdown-tag-override',
 					},
-					style: ({ $disabled }: any) => {
+					style: ({ $disabled }: { $disabled: boolean }) => {
 						return {
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
@@ -300,7 +301,7 @@ export const tagOverrideDropdown = (props: any) => {
 						'aria-hidden': 'false',
 						'aria-label': 'Remove',
 					},
-					style: ({ $disabled }: any) => {
+					style: ({ $disabled }: { $disabled: boolean }) => {
 						return {
 							display: $disabled ? 'none' : 'inherit',
 							borderBottomLeftRadius: '0',
@@ -361,10 +362,10 @@ export const tagOverrideDropdown = (props: any) => {
 /**
  * CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS
  */
-export const multiSumaryDropdown = (props: any, css: any) => {
+export const multiSumaryDropdown = (props: IDummyProps, css: (a: StyleObject) => string) => {
 	if (props.preset === 'multi') {
 		return {
-			component: (_props: any) => {
+			component: (_props: IDummyProps) => {
 				const { children } = _props;
 				return (
 					<div
@@ -376,7 +377,7 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 							...inputSizesStyle(props),
 						})}
 					>
-						{props.value?.length > 0 && (
+						{props.value && props.value?.length > 0 && (
 							<span className={css({ color: 'var(--epods--color-text-primary)' })}>
 								{props.textMultiSummary}
 							</span>

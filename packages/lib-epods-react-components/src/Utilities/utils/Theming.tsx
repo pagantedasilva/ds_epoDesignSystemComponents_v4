@@ -19,13 +19,13 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...
 	);
 };
 
-interface CloseIconComponentProps {
+export interface CloseIconComponentProps {
 	onClick?: any;
 	onHover?: any;
 	onKeyPress?: any;
 	style?: StyleObject;
 	role?: 'button';
-	placement?: 'bottom';
+	placement?: 'bottom' | 'left';
 	tabIndex?: 0;
 	$clearable?: any;
 	$creatable?: any;

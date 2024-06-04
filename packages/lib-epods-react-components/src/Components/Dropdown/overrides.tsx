@@ -1,8 +1,8 @@
-import { StyledDropdown } from 'baseui/select';
+import { SelectOverrides, StyledDropdown } from 'baseui/select';
 import React from 'react';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { CloseIconComponent, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { CloseIconComponent, CloseIconComponentProps, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 import {
@@ -17,8 +17,10 @@ import {
 	valueContainerInputBadge,
 	valueContainerPaddingStyles,
 } from './styles';
+import { IDummyProps } from './types';
+import { StyleObject } from 'styletron-standard';
 
-const getOverrideDropdownElement = (props: any) => {
+const getOverrideDropdownElement = (props: IDummyProps) => {
 	return React.forwardRef<any, any>((p, ref) => {
 		const { dropdownTopElement = null, dropdownBottomElement = null } = props;
 		return (
@@ -32,14 +34,14 @@ const getOverrideDropdownElement = (props: any) => {
 };
 
 export const overrides = (
-	props: any,
+	props: IDummyProps,
 	isExpanded: boolean,
 	positive: boolean,
 	icon: string,
-	css: any,
+	css: (a: StyleObject) => string,
 	ref: any,
 	selectRef: any,
-) => {
+): SelectOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	return {
@@ -57,9 +59,17 @@ export const overrides = (
 		},
 		/* BORDES AND COLORS */
 		ControlContainer: {
-			style: ({ $isFocused, $error, $disabled }: any) => {
+			style: ({
+				$isFocused,
+				$error,
+				$disabled,
+			}: {
+				$isFocused: boolean;
+				$error: boolean;
+				$disabled: boolean;
+			}) => {
 				return {
-					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, props.readOnly) as any),
+					...dropdownStatusStyle($error, positive, $isFocused, $disabled, !!props.readOnly),
 					...props.ControlContainerStyle,
 					cursor: 'pointer',
 				};
@@ -87,7 +97,6 @@ export const overrides = (
 			},
 			props: {
 				...getFormCustomProps(props),
-				...props.InputProps,
 				...HTMLAttrs.ariaProps,
 				autoComplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
@@ -112,8 +121,8 @@ export const overrides = (
 			style: () => {
 				return {
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
-					...(valueContainerInputBadge(props) as any),
-					...(valueContainerPaddingStyles(props) as any), // left paddings
+					...valueContainerInputBadge(props),
+					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
 				};
 			},
@@ -167,7 +176,17 @@ export const overrides = (
 				$required,
 				$adjoined,
 				...args
-			}: any) => {
+			}: {
+				$isFocused: boolean;
+				$isFocusVisible: boolean;
+				$disabled: boolean;
+				$size: string;
+				$error: boolean;
+				$positive: boolean;
+				$required: boolean;
+				$adjoined: boolean;
+				args: CloseIconComponentProps;
+			}) => {
 				const onKeyPress = (e: any) => {
 					e.target?.click();
 					selectRef.current.focus();
@@ -194,7 +213,7 @@ export const overrides = (
 		IconsContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : 'var(--epods--space-inset-s)', // Trick to hide the original icon
+					paddingRight: 'var(--epods--space-inset-s)', // Trick to hide the original icon
 				};
 			},
 			props: {
@@ -241,9 +260,17 @@ export const overrides = (
 			},
 		},
 		OptionContent: {
-			style: ({ $selected, $isHighlighted, $disabled }: any) => {
+			style: ({
+				$selected,
+				$isHighlighted,
+				$disabled,
+			}: {
+				$selected: boolean;
+				$isHighlighted: boolean;
+				$disabled: boolean;
+			}) => {
 				return {
-					...(optionContentStyle($selected, $isHighlighted, props) as any),
+					...optionContentStyle($selected, $isHighlighted, props),
 					cursor: $disabled ? 'default' : 'pointer',
 				};
 			},
@@ -294,7 +321,7 @@ export const overrides = (
 			props: {
 				role: 'listbox',
 				...((props.preset === undefined || props.preset !== 'multi') && {
-					'aria-label': `Selected ${props.value[0] ? props.value[0].label : ''}.`,
+					'aria-label': `Selected ${props.value ? (props.value[0] ? props.value[0].label : '') : ''}.`,
 				}),
 			},
 		},

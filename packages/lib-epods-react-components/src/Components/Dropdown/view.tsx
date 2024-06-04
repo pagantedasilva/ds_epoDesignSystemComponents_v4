@@ -10,6 +10,7 @@ import { overrides as customOverrides } from './overrides';
 import { presets } from './presets';
 import { OptionLabel } from './styles';
 import { IDummyProps } from './types';
+import { Option } from 'baseui/select';
 
 /**
  * Used to use the expected ref - to be removed when we update bseui library
@@ -90,20 +91,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [combinedRef]);
 
-	const elementBefore = (_props: any, option: any, item: any) => {
+	const elementBefore = (_props: IDummyProps, option: Option, item: string) => {
 		if (_props.itemBefore) {
 			if (_props.preset == 'multi') {
 				return item == 'selected'
-					? presets(option, _props.textMultiSummary).multi.itemBefore.selected
-					: presets(option, _props.textMultiSummary).multi.itemBefore.default;
+					? presets(option, _props.textMultiSummary?.toString()).multi.itemBefore.selected
+					: presets(option, _props.textMultiSummary?.toString()).multi.itemBefore.default;
 			}
 			return item == 'selected' ? _props.itemBefore.selected?.() : _props.itemBefore.default?.();
 		}
 	};
 
-	const getLabel = ({ option }: any) => {
+	const getLabel = ({ option }: Option) => {
 		const itemBefore =
-			props.value && props.value.find((element: any) => element.id == option.id) ? (
+			props.value && props.value.find((element: Option) => element.id == option.id) ? (
 				<span>{elementBefore(props, option, 'selected')}</span>
 			) : (
 				<span>{elementBefore(props, option, 'default')}</span>
@@ -142,7 +143,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		);
 	};
 
-	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef) as any;
+	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef);
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
@@ -166,7 +167,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						setIsExpanded(false);
 						props.onClose && props.onClose();
 					}}
-					overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+					overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				/>
 				<span ref={mountNodeRef}></span>
 			</div>
