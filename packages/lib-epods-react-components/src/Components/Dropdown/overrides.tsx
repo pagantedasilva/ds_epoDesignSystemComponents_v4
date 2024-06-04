@@ -238,19 +238,6 @@ export const overrides = (
 							'data-epo': `epo-dropdown-${meta.version}`,
 							part: `epo-dropdown-${meta.version}`,
 						},
-						/* component: (bodyProps: any) => {///TODO: test after v3.0
-							return (<div style={{
-								...popOverBodyStyle(),
-							}} {...{
-								...props.PopoverBodyProps,
-								'data-epo': `epo-dropdown-${meta.version}`,
-								part: `epo-dropdown-${meta.version}`,
-							}}>
-								<div>{props.beforeList}asdf asdf</div>
-								<div {...bodyProps}></div>
-								<div>{props.afterList}asdf asdf </div>
-							</div>)
-						} */
 					},
 				},
 			},
@@ -308,22 +295,10 @@ export const overrides = (
 			...multiSumaryDropdown(props, css),
 			props: {
 				role: 'listbox',
-				...(props.preset === undefined || props.preset !== 'multi') && {
+				...((props.preset === undefined || props.preset !== 'multi') && {
 					'aria-label': `Selected ${props.value[0] ? props.value[0].label : ''}.`,
-				},
+				}),
 			},
-			// ...{ TODO: check with Marcus
-			//  props: props.searchable
-			//      ? {}
-			//      : {
-			//              ...getFormCustomProps(props),
-			//              ...props.InputProps,
-			//              ...HTMLAttrs.dataProps,
-			//              // TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-			//              tabIndex: props.tabIndex || 0,
-			//        },
-			// },
 		},
-		/* INPUT AND VALUES */
 	};
 };

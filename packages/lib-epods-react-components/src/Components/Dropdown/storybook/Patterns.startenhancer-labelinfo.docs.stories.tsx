@@ -1,9 +1,9 @@
-import { Primary } from '@storybook/addon-docs';
+import { Primary } from '@storybook/addon-docs/blocks';
 import React, { useState } from 'react';
 import { Dropdown } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { FormControl } from '../../Form-control';
-import { Value } from '../types';
+import { ISmartProps, Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/Start Enhancer Label Info',
@@ -91,14 +91,10 @@ export const StartEnhancerLabelInfo = () => {
 			>
 				<Dropdown
 					options={[
-						{ label: 'Aqua', id: '#00FFFF', before: () => <span style={beforeOptions('#00FFFF')}></span> },
-						{
-							label: 'Aquamarine',
-							id: '#7FFFD4',
-							before: () => <span style={beforeOptions('#7FFFD4')}></span>,
-						},
-						{ label: 'Azure', id: '#F0FFFF', before: () => <span style={beforeOptions('#F0FFFF')}></span> },
-						{ label: 'Beige', id: '#F5F5DC', before: () => <span style={beforeOptions('#F5F5DC')}></span> },
+						{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
+						{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
+						{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
+						{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
 					]}
 					labelKey="label"
 					id="dynamicId-101"

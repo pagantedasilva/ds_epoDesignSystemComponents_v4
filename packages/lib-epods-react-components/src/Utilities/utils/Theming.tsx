@@ -195,8 +195,8 @@ export const marginSize = (top: string, right: string, bottom: string, left: str
 export const paddingSize = (top: string, right: string, bottom: string, left: string) => {
 	return {
 		paddingTop: top,
-		paddingBottom: bottom,
 		paddingRight: right,
+		paddingBottom: bottom,
 		paddingLeft: left,
 	};
 };

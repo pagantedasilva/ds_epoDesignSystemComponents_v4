@@ -190,14 +190,6 @@ export const optionContentStyle = ($selected: any, $isHighlighted: any, props: a
 			'0',
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
-		height:
-			props.size === 'large'
-				? 'var(--epods--list-item-large-height)'
-				: props.size === 'compact'
-				  ? 'var(--epods--list-item-compact-height)'
-				  : props.size === 'mini'
-				    ? 'var(--epods--list-item-mini-height)'
-				    : 'var(--epods--list-item-default-height)',
 		display: 'flex',
 		alignItems: 'center',
 		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
@@ -268,7 +260,6 @@ export const tagOverrideDropdown = (props: any) => {
 						'data-epo': 'epo-dropdown-tag-override',
 					},
 					style: ({ $disabled }: any) => {
-
 						console.log({
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
@@ -295,7 +286,7 @@ export const tagOverrideDropdown = (props: any) => {
 								...focusRing,
 							},
 							height: _height,
-						})
+						});
 						return {
 							paddingRight: $disabled ? '8px' : '0',
 							paddingLeft: '8px',
@@ -336,7 +327,7 @@ export const tagOverrideDropdown = (props: any) => {
 						'aria-hidden': 'false',
 						'aria-label': 'Remove',
 					},
-					style: ({ $theme, $disabled }: any) => {
+					style: ({ $disabled }: any) => {
 						return {
 							display: $disabled ? 'none' : 'inherit',
 							borderBottomLeftRadius: '0',
