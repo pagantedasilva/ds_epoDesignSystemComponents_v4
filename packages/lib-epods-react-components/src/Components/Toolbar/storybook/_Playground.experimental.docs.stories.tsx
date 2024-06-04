@@ -50,9 +50,9 @@ export const ToolbarExample = (args: ToolbarProps) => {
                 </ButtonGroup>
                 <ButtonGroup mode={'checkbox'} selected={[1]}
                     theme="toggle">
-                    <Button iconBefore="mode_edit"></Button>
-                    <Button iconBefore="search"></Button>
-                    <Button iconBefore="chat"></Button>
+                    <Button iconBefore="mode_edit">{''}</Button>
+                    <Button iconBefore="search">{''}</Button>
+                    <Button iconBefore="chat">{''}</Button>
                 </ButtonGroup>
                 <ToolbarMoreButton />
             </Toolbar>
