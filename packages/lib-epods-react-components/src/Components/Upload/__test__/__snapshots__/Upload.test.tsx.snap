@@ -2,10 +2,10 @@
 
 exports[`Upload component upload list Delete All button is pressed 1`] = `
 <div
-  class="epo-upload-30x undefined"
-  data-epo="epo-upload-30x"
+  class="`epo-upload-${meta.version}` undefined"
+  data-epo=`epo-upload-${meta.version}`
   data-testid="epo-upload-clear"
-  part="epo-upload-30x"
+  part=`epo-upload-${meta.version}`
 >
   <div
     class="p-fileupload p-fileupload-advanced p-component"

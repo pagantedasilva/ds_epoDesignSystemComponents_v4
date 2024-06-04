@@ -9,6 +9,8 @@ import { ArrowForward } from '../../../Icons/ArrowForward';
 import { RoleIndicator } from '../../Role-indicator';
 import TaskKeys from '../MockData/ActionStatusLabels';
 
+import meta from '../../../meta-data.json';
+
 describe('History with no events', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -121,7 +123,7 @@ describe('History with no events', () => {
         const { container } = render(<HistoryNoEvent />);
         expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
         const events = container.querySelectorAll('div[tabindex="0"]');
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent('' + events.length); //badge must contain the number of events
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent('' + events.length); //badge must contain the number of events
         expect(screen.getByLabelText('Display list', { selector: 'button' })).toBeInTheDocument(); //#bui1__anchor
         expect(screen.getByLabelText('Display grid', { selector: 'button' })).toBeInTheDocument(); //#bui2__anchor
         expect(screen.getByLabelText('Sort Ascending', { selector: 'button' })).toBeInTheDocument(); //#bui3__anchor

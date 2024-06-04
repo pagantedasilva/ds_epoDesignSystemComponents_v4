@@ -16,6 +16,7 @@ import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+
 import meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
@@ -125,7 +126,7 @@ export const overrides = (
 					if (props.preset === 'multi') {
 						e.preventDefault();
 						e.stopPropagation();
-						e.target.closest('[part="epo-dropdown-30x"]').click();
+						e.target.closest(`[part="epo-dropdown${meta.version}"]`).click();
 						return false;
 					}
 				},

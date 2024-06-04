@@ -4,7 +4,7 @@ exports[`Slider component is rendered and disabled 1`] = `
 <div
   class="epo_ae epo_af epo_ag epo_ah"
   data-baseweb="slider"
-  data-epo="epo-slider-30x"
+  data-epo=`epo-slider-${meta.version}`
   data-testid="epo-slider-disabled"
 >
   <div

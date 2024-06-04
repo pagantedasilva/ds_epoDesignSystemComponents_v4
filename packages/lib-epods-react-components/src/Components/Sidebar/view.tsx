@@ -10,11 +10,12 @@ import { IDummyProps } from './types';
 import { Tooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
-import meta from '../../meta-data.json';
 import { LayerTooltip } from '../Layer';
 import { Popover, StatefulPopover } from '../Popover';
 import { Button } from '../Button';
 import { focusRingInset, focusRingOutline } from '../../Themes/base/focusRing';
+
+import meta from '../../meta-data.json';
 
 const cloneWithProp = (child: React.ReactElement<any, string | React.JSXElementConstructor<any>>, prop: any) =>
 	React.cloneElement(child, { ...prop });
@@ -417,7 +418,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
 						onMouseLeave={onMouseLeave}
-						data-epo="epo-sidebar-30x"
+						data-epo={`epo-sidebar-${meta.version}`}
+
 					>
 						<MIcon
 							icon={iconType}

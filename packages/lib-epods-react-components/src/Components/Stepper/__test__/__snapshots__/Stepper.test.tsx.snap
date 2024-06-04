@@ -2,8 +2,8 @@
 
 exports[`Stepper Component is rendered with circle-number variant 1`] = `
 <div
-  class="epo-stepper-30x"
-  data-epo="epo-stepper-30x"
+  class=`epo-stepper-${meta.version}`
+  data-epo=`epo-stepper-${meta.version}`
   data-testid="epo-step"
 >
   <div
@@ -119,8 +119,8 @@ exports[`Stepper Component is rendered with circle-number variant 1`] = `
 
 exports[`Stepper Component is rendered with dot variant 1`] = `
 <div
-  class="epo-stepper-30x"
-  data-epo="epo-stepper-30x"
+  class=`epo-stepper-${meta.version}`
+  data-epo=`epo-stepper-${meta.version}`
   data-testid="epo-step"
 >
   <div
@@ -236,8 +236,8 @@ exports[`Stepper Component is rendered with dot variant 1`] = `
 
 exports[`Stepper Component is rendered with square-icon variant 1`] = `
 <div
-  class="epo-stepper-30x"
-  data-epo="epo-stepper-30x"
+  class=`epo-stepper-${meta.version}`
+  data-epo=`epo-stepper-${meta.version}`
   data-testid="epo-step"
 >
   <div
@@ -353,8 +353,8 @@ exports[`Stepper Component is rendered with square-icon variant 1`] = `
 
 exports[`Stepper Component is rendered with square-icon-center variant 1`] = `
 <div
-  class="epo-stepper-30x"
-  data-epo="epo-stepper-30x"
+  class=`epo-stepper-${meta.version}`
+  data-epo=`epo-stepper-${meta.version}`
   data-testid="epo-step"
 >
   <div
@@ -470,8 +470,8 @@ exports[`Stepper Component is rendered with square-icon-center variant 1`] = `
 
 exports[`Stepper Component is rendered with square-number variant 1`] = `
 <div
-  class="epo-stepper-30x"
-  data-epo="epo-stepper-30x"
+  class=`epo-stepper-${meta.version}`
+  data-epo=`epo-stepper-${meta.version}`
   data-testid="epo-step"
 >
   <div

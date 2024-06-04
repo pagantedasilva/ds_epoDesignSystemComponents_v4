@@ -4,7 +4,7 @@ exports[`Badge component story tests Snapshot render Info successfully 1`] = `
 <div>
   <span
     class=""
-    data-epo="epo-badge-30x"
+    data-epo=`epo-badge-${meta.version}`
   >
     <div>
       This is a div to test snapshots of the Badge component's story Info.
@@ -26,7 +26,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -41,7 +41,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -56,7 +56,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -71,7 +71,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -86,7 +86,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -101,7 +101,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -116,7 +116,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -131,7 +131,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -146,7 +146,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -161,7 +161,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
@@ -176,7 +176,7 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
       </p>
       <span
         class=" mr-l mb-m"
-        data-epo="epo-badge-30x"
+        data-epo=`epo-badge-${meta.version}`
       >
         <div>
           This is a div to test snapshots of the Badge component's story Themes.
