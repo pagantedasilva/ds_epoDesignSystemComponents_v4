@@ -42,8 +42,6 @@ export const overrides = (
 ) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
-	console.log('props', props);
-
 	return {
 		Root: {
 			style: () => {
