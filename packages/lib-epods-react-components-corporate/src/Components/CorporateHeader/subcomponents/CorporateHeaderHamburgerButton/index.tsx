@@ -1,6 +1,6 @@
 import React from 'react';
-import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { Button } from '../../../Button';
 
 interface CorporateHeaderHamburgerButtonProps {
 	ariaLabel: string;
@@ -26,7 +26,11 @@ const CorporateHeaderHamburgerButton: React.FC<CorporateHeaderHamburgerButtonPro
 			type="button"
 			onClick={onToggle}
 		>
-			{opened ? <MIcon icon="close" /> : <MIcon icon="menu" />}
+			{opened ? (
+				<Button theme="minimal" onlyIcon iconBefore="close" />
+			) : (
+				<Button theme="minimal" onlyIcon iconBefore="menu" />
+			)}
 		</button>
 	);
 };

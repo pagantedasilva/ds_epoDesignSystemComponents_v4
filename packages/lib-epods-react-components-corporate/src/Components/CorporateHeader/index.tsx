@@ -12,6 +12,7 @@ import {
 	menuRootStyles,
 	openedMenuRootStyles,
 	closedMenuRootStyles,
+	rootWrapperStyles,
 } from './styles';
 import { CorporateHeaderStandardProps } from './types';
 import CorporateHeaderHamburgerButton from './subcomponents/CorporateHeaderHamburgerButton';
@@ -38,6 +39,7 @@ export const CorporateHeader = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
+				<div className={css({ ...rootWrapperStyles })}></div>
 				<div
 					className={`${css({
 						...rootInnerStyles,

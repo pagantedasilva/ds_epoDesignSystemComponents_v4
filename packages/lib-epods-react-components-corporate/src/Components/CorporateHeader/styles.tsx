@@ -4,10 +4,22 @@ const XLBreakpoint = '@media screen and (min-width: 1700px)';
 
 export const rootStyles: StyleObject = {
 	position: 'sticky',
+	top: '0',
+	left: '0',
 	display: 'flex',
 	justifyContent: 'center',
 	overflowX: 'clip',
 	zIndex: 'var(--epods--corporateheader-root-zindex)',
+};
+
+export const rootWrapperStyles: StyleObject = {
+	position: 'absolute',
+	top: '0',
+	left: '0',
+	width: '100%',
+	height: '100%',
+	backgroundColor: 'var(--epods--corporateheader-root-background-color)',
+	zIndex: '-1',
 };
 
 export const rootInnerStyles: StyleObject = {
@@ -55,10 +67,10 @@ export const showButtonsStyles: StyleObject = {
 
 export const menuRootStyles: StyleObject = {
 	position: 'absolute',
-	backgroundColor: 'grey',
+	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
 	width: '100%',
 	height: '200px',
-	zIndex: '-1',
+	zIndex: '-2',
 	transition: 'transform 0.5s',
 	right: '0',
 };
