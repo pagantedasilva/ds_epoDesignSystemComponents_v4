@@ -7,6 +7,7 @@ import {
 } from '..';
 import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
+import CorporateHeaderNavigationItem from '../subcomponents/NavigationItem';
 import { useStyletron } from '../../../Themes';
 import { CorporateHeaderStandardProps } from '../types';
 import { ContentCard, ContentCardContent } from '../../ContentCard';
@@ -21,13 +22,23 @@ export default {
 	},
 };
 
+const tabSection = (
+	<CorporateHeaderTabSection>
+		<CorporateHeaderNavigationItem value="Searching for patents">
+			<div>test</div>
+			<div>test</div>
+		</CorporateHeaderNavigationItem>
+		<CorporateHeaderNavigationItem value="Applying for a patent" />
+	</CorporateHeaderTabSection>
+);
+
 export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	const [css] = useStyletron();
 	return (
 		<>
 			<CorporateHeader {...args}>
 				<CorporateHeaderLogoSection>Logo</CorporateHeaderLogoSection>
-				<CorporateHeaderTabSection>Tabs</CorporateHeaderTabSection>
+				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderSearch />
 					<CorporateHeaderLanguage hideInMenu />

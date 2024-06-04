@@ -16,22 +16,19 @@ const CorporateHeaderHamburgerButton: React.FC<CorporateHeaderHamburgerButtonPro
 	const [css] = useStyletron();
 
 	return (
-		<button
-			aria-label={ariaLabel}
-			className={`hamburger hamburger--slider ${opened ? 'is-active' : ''} ${css({
+		<div
+			className={`${opened ? 'is-active' : ''} ${css({
 				border: 0,
 				padding: 0,
 				background: 'none',
 			})}`}
-			type="button"
-			onClick={onToggle}
 		>
 			{opened ? (
-				<Button theme="minimal" onlyIcon iconBefore="close" />
+				<Button theme="minimal" aria-label={ariaLabel} onlyIcon iconBefore="close" onClick={onToggle} />
 			) : (
-				<Button theme="minimal" onlyIcon iconBefore="menu" />
+				<Button theme="minimal" aria-label={ariaLabel} onlyIcon iconBefore="menu" onClick={onToggle} />
 			)}
-		</button>
+		</div>
 	);
 };
 

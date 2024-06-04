@@ -8,3 +8,7 @@ export type CorporateHeaderStandardProps = {
 export type MenuItemProps = {
 	hideInMenu?: boolean;
 } & React.ComponentProps<'div'>;
+
+export type NavigationItemProps = {
+	value?: string;
+} & React.ComponentProps<'div'>;
