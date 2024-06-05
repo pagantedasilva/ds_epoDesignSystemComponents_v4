@@ -12,18 +12,18 @@ import {
 	tabSectionRootStyles,
 } from './styles';
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
-import { CorporateHeaderStandardProps } from './types';
+import { CorporateHeaderStandardProps, CorporateHeaderNavigationItemProps } from './types';
 import { CorporateHeaderMenu } from './logics/Menu';
 
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
 	setIsOpened: React.Dispatch<React.SetStateAction<boolean>>;
-	level1Items?: Array<React.ForwardedRef<HTMLElement>>;
-	setLevel1Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
-	level2Items?: Array<React.ForwardedRef<HTMLElement>>;
-	setLevel2Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
-	level3Items?: Array<React.ForwardedRef<HTMLElement>>;
-	setLevel3Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
+	level1Items?: CorporateHeaderNavigationItemProps;
+	setLevel1Items: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
+	selectedLevel1Props?: CorporateHeaderNavigationItemProps;
+	setSelectedLevel1Props: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
+	selectedLevel2Props?: CorporateHeaderNavigationItemProps;
+	setSelectedLevel2Props: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
 } | null>(null);
 
 export const CorporateHeader = React.forwardRef(
@@ -31,9 +31,9 @@ export const CorporateHeader = React.forwardRef(
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const [isOpened, setIsOpened] = useState(true);
-		const [level1Items, setLevel1Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
-		const [level2Items, setLevel2Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
-		const [level3Items, setLevel3Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
+		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
+		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
+		const [selectedLevel2Props, setSelectedLevel2Props] = useState<CorporateHeaderNavigationItemProps>([]);
 
 		const value = useMemo(
 			() => ({
@@ -41,12 +41,12 @@ export const CorporateHeader = React.forwardRef(
 				setIsOpened,
 				level1Items,
 				setLevel1Items,
-				level2Items,
-				setLevel2Items,
-				level3Items,
-				setLevel3Items,
+				selectedLevel1Props,
+				setSelectedLevel1Props,
+				selectedLevel2Props,
+				setSelectedLevel2Props,
 			}),
-			[isOpened, level1Items, level2Items, level3Items],
+			[isOpened, level1Items, selectedLevel1Props, selectedLevel2Props],
 		);
 
 		return (

@@ -24,21 +24,42 @@ export default {
 	},
 };
 
+const cardData = Array(7).fill({
+	title: 'Report on e-GCC meeting',
+});
+
+const renderContentCards = () =>
+	cardData.map((data, index) => (
+		<ContentCard key={index}>
+			<StorybookImageMock />
+			<ContentCardContent>
+				<CardTitleSubcomponent>{data.title}</CardTitleSubcomponent>
+			</ContentCardContent>
+		</ContentCard>
+	));
+
 const tabSection = (
 	<CorporateHeaderTabSection>
 		<CorporateHeaderNavigationItemLvl1 value="Searching for patents">
-			<CorporateHeaderNavigationItemLvl2 value="Level 2 item">
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+			<CorporateHeaderNavigationItemLvl2 value="1-1 item">
+				<CorporateHeaderNavigationItemLvl3 value="1-1-1 item" />
+				<CorporateHeaderNavigationItemLvl3 value="1-1-2 item" />
+				<CorporateHeaderNavigationItemLvl3 value="1-1-3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="1-1-4 item" />
 			</CorporateHeaderNavigationItemLvl2>
-			<CorporateHeaderNavigationItemLvl2 value="Level 2 item">
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
-				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+			<CorporateHeaderNavigationItemLvl2 value="1-2 item">
+				<CorporateHeaderNavigationItemLvl3 value="Level 1-2-1 item" />
+				<CorporateHeaderNavigationItemLvl3 value="Level 1-2-2 item" />
 			</CorporateHeaderNavigationItemLvl2>
 		</CorporateHeaderNavigationItemLvl1>
-		<CorporateHeaderNavigationItemLvl1 value="Applying for a patent" />
+		<CorporateHeaderNavigationItemLvl1 value="Applying for a patent">
+			<CorporateHeaderNavigationItemLvl2 value="2-1 item">
+				<CorporateHeaderNavigationItemLvl3 value="2-1-1 item" />
+				<CorporateHeaderNavigationItemLvl3 value="2-1-2 item" />
+				<CorporateHeaderNavigationItemLvl3 value="2-1-3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="2-1-4 item" />
+			</CorporateHeaderNavigationItemLvl2>
+		</CorporateHeaderNavigationItemLvl1>
 	</CorporateHeaderTabSection>
 );
 
@@ -55,94 +76,8 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 
-			<div className="p-l d-flex justify-content-between">
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-			</div>
-			<div className="p-l d-flex justify-content-between">
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-				<ContentCard {...args}>
-					<StorybookImageMock />
-					<ContentCardContent>
-						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
-					</ContentCardContent>
-				</ContentCard>
-			</div>
+			<div className="p-l d-flex justify-content-between">{renderContentCards()}</div>
+			<div className="p-l d-flex justify-content-between">{renderContentCards()}</div>
 		</>
 	);
 };

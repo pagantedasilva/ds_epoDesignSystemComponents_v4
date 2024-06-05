@@ -12,3 +12,5 @@ export type MenuItemProps = {
 export type NavigationItemProps = {
 	value?: string;
 } & React.ComponentProps<'div'>;
+
+export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps & NavigationItemProps;

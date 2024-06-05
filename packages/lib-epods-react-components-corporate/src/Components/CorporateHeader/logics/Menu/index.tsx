@@ -49,9 +49,14 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 		throw new Error('CorporateHeaderMenuLevel2 must be used within a CorporateHeader');
 	}
 
-	const { level2Items } = context;
+	const { selectedLevel1Props } = context;
 
-	return <div>{level2Items}</div>;
+	return (
+		<div>
+			<div>{selectedLevel1Props?.value}</div>
+			<div>{selectedLevel1Props?.children}</div>
+		</div>
+	);
 };
 
 const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show: boolean }> = () => {
@@ -62,7 +67,12 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 		throw new Error('CorporateHeaderMenuLevel3 must be used within a CorporateHeader');
 	}
 
-	const { level3Items } = context;
+	const { selectedLevel2Props } = context;
 
-	return <div>{level3Items}</div>;
+	return (
+		<div>
+			<div>{selectedLevel2Props?.value}</div>
+			<div>{selectedLevel2Props?.children}</div>
+		</div>
+	);
 };
