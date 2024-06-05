@@ -110,7 +110,6 @@ const config = {
 		'/src/Components/Item',
 		'/src/Components/ItemList',
 		'/src/Components/Shell',
-		'/src/Components/Toolbar',
 		// Legacy components (unmaintained)
 		'/src/Components/Numbered-steps',
 		'/src/Components/Progress-steps',
