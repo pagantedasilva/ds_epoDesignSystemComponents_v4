@@ -52,7 +52,7 @@ const Backdrop = styled('div', {
 // 	zIndex: 1600,
 // });
 
-const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
+const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }: any) => {
 	return (
 		<Select
 			type={TYPE.search}
@@ -100,7 +100,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 				OptionContent: {
 					style: ({ $selected, $isHighlighted }: any) => {
 						return {
-							...(optionContentStyle($selected, $isHighlighted, rest) as any),
+							...(optionContentStyle($selected, $isHighlighted, rest)),
 							overflow: 'hidden',
 							whiteSpace: 'nowrap',
 							textOverflow: 'ellipsis',
