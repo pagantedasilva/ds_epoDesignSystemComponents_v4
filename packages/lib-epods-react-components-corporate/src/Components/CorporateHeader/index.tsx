@@ -1,37 +1,53 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { createContext, ForwardedRef, useContext, useMemo, useState, useEffect } from 'react';
+import React, { createContext, ForwardedRef, useContext, useEffect, useMemo, useState } from 'react';
 import { Button } from '../Button';
 import {
+	buttonSectionRootStyles,
+	hideButtonStyles,
+	logoSectionRootStyles,
 	rootInnerStyles,
 	rootStyles,
-	logoSectionRootStyles,
-	buttonSectionRootStyles,
-	tabSectionRootStyles,
-	hideButtonStyles,
-	showButtonsStyles,
-	menuRootStyles,
-	openedMenuRootStyles,
-	closedMenuRootStyles,
 	rootWrapperStyles,
+	showButtonsStyles,
+	tabSectionRootStyles,
 } from './styles';
+import CorporateHeaderHamburgerButton from './views/HamburgerButton';
 import { CorporateHeaderStandardProps } from './types';
-import CorporateHeaderHamburgerButton from './subcomponents/HamburgerButton';
+import { CorporateHeaderMenu } from './logics/Menu';
 
-const CorporateHeaderContext = createContext<{
+export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
 	setIsOpened: React.Dispatch<React.SetStateAction<boolean>>;
 	level1Items?: Array<React.ForwardedRef<HTMLElement>>;
 	setLevel1Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
+	level2Items?: Array<React.ForwardedRef<HTMLElement>>;
+	setLevel2Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
+	level3Items?: Array<React.ForwardedRef<HTMLElement>>;
+	setLevel3Items: React.Dispatch<React.SetStateAction<Array<React.ForwardedRef<HTMLElement>>>>;
 } | null>(null);
 
 export const CorporateHeader = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const [isOpened, setIsOpened] = useState(false);
+		const [isOpened, setIsOpened] = useState(true);
 		const [level1Items, setLevel1Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
+		const [level2Items, setLevel2Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
+		const [level3Items, setLevel3Items] = useState<Array<React.ForwardedRef<HTMLElement>>>([]);
 
-		const value = useMemo(() => ({ isOpened, setIsOpened, level1Items, setLevel1Items }), [isOpened, level1Items]);
+		const value = useMemo(
+			() => ({
+				isOpened,
+				setIsOpened,
+				level1Items,
+				setLevel1Items,
+				level2Items,
+				setLevel2Items,
+				level3Items,
+				setLevel3Items,
+			}),
+			[isOpened, level1Items, level2Items, level3Items],
+		);
 
 		return (
 			<div
@@ -42,24 +58,18 @@ export const CorporateHeader = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				<div className={css({ ...rootWrapperStyles })}></div>
-				<div
-					className={`${css({
-						...rootInnerStyles,
-						...overrides?.style,
-					})}`}
-				>
-					<CorporateHeaderContext.Provider value={value}>{children}</CorporateHeaderContext.Provider>
-				</div>
-
-				<div
-					className={css({
-						...menuRootStyles,
-						...(isOpened ? openedMenuRootStyles : closedMenuRootStyles),
-					})}
-				>
-					{level1Items}
-				</div>
+				<CorporateHeaderContext.Provider value={value}>
+					<div className={css({ ...rootWrapperStyles })}></div>
+					<div
+						className={`${css({
+							...rootInnerStyles,
+							...overrides?.style,
+						})}`}
+					>
+						{children}
+					</div>
+					<CorporateHeaderMenu />
+				</CorporateHeaderContext.Provider>
 			</div>
 		);
 	},
@@ -135,38 +145,6 @@ export const CorporateHeaderButtonSection = React.forwardRef(
 
 		if (!context) {
 			throw new Error('CorporateHeaderButtonSection must be used within a CorporateHeader');
-		}
-
-		const { isOpened, setIsOpened } = context;
-
-		return (
-			<div
-				className={`${className} ${css({ ...buttonSectionRootStyles, ...overrides?.style })}`}
-				{...rest}
-				ref={ref}
-			>
-				<div className={css({ ...(isOpened && showButtonsStyles), ...(!isOpened && hideButtonStyles) })}>
-					<Button theme="minimal" onlyIcon iconBefore="home" />
-				</div>
-				{children}
-				<CorporateHeaderHamburgerButton
-					ariaLabel={'Open menu button'}
-					opened={isOpened}
-					onToggle={() => setIsOpened(lastState => !lastState)}
-				/>
-			</div>
-		);
-	},
-);
-
-export const CorporateHeaderMenuLevel1 = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
-		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
-
-		if (!context) {
-			throw new Error('CorporateHeaderMenuLevel1 must be used within a CorporateHeader');
 		}
 
 		const { isOpened, setIsOpened } = context;

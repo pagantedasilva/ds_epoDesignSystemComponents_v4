@@ -7,7 +7,9 @@ import {
 } from '..';
 import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
-import CorporateHeaderNavigationItem from '../subcomponents/NavigationItem';
+import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
+import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
+import CorporateHeaderNavigationItemLvl3 from '../logics/NavigationItemLvl3';
 import { useStyletron } from '../../../Themes';
 import { CorporateHeaderStandardProps } from '../types';
 import { ContentCard, ContentCardContent } from '../../ContentCard';
@@ -24,11 +26,19 @@ export default {
 
 const tabSection = (
 	<CorporateHeaderTabSection>
-		<CorporateHeaderNavigationItem value="Searching for patents">
-			<div>test</div>
-			<div>test</div>
-		</CorporateHeaderNavigationItem>
-		<CorporateHeaderNavigationItem value="Applying for a patent" />
+		<CorporateHeaderNavigationItemLvl1 value="Searching for patents">
+			<CorporateHeaderNavigationItemLvl2 value="Level 2 item">
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+			</CorporateHeaderNavigationItemLvl2>
+			<CorporateHeaderNavigationItemLvl2 value="Level 2 item">
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+				<CorporateHeaderNavigationItemLvl3 value="Level 3 item" />
+			</CorporateHeaderNavigationItemLvl2>
+		</CorporateHeaderNavigationItemLvl1>
+		<CorporateHeaderNavigationItemLvl1 value="Applying for a patent" />
 	</CorporateHeaderTabSection>
 );
 
@@ -45,7 +55,51 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 
-			<div className="p-l">
+			<div className="p-l d-flex justify-content-between">
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+				<ContentCard {...args}>
+					<StorybookImageMock />
+					<ContentCardContent>
+						<CardTitleSubcomponent>Report on e-GCC meeting</CardTitleSubcomponent>
+					</ContentCardContent>
+				</ContentCard>
+			</div>
+			<div className="p-l d-flex justify-content-between">
 				<ContentCard {...args}>
 					<StorybookImageMock />
 					<ContentCardContent>
