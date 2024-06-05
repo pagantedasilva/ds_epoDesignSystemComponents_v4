@@ -10,7 +10,11 @@ import { ISmartProps } from '../types';
 export default {
 	title: 'Navigation/Steps',
 	component: Steps,
-	argTypes: argTypes,
+	argTypes: {
+		readOnly: argTypes.readOnly,
+		variant: argTypes.variant,
+		defaultIcon: argTypes.defaultIcon
+	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
 	},
@@ -21,24 +25,23 @@ export const PlaygroundLite = ({
 	setActiveIndex,
 	variant,
 	readOnly,
-	icon,
+	defaultIcon,
 	...args
 }: ISmartProps) => {
 
 	const [_activeIndex, _setActiveIndex] = React.useState(activeIndex);
 
-	const itemsLabels: string[] = [];
-	const itemsIcons: string[] = [];
-
 	return (
-		<Steps
-			activeIndex={_activeIndex}
-			setActiveIndex={() => _setActiveIndex}
-			variant={variant}
-			itemsLabels= {itemsLabels}
-			itemsIcons={itemsIcons}
-			icon={icon}
-			readOnly={readOnly}
-		/>
+		<div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
+			<Steps
+				activeIndex={_activeIndex}
+				setActiveIndex={() => _setActiveIndex}
+				variant={variant}
+				defaultIcon={defaultIcon}
+				readOnly={readOnly}
+				customIcons=''
+				customLabels=''
+			/>
+		</div>
 	);
 };

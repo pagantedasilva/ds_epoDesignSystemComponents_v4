@@ -15,11 +15,23 @@ export const argTypes = {
         control: { type: 'boolean' },
         defaultValue: false
     },
-    icon: {
+    defaultIcon: {
         description: 'Defines the icon on icon variants',
         table: { category: 'Content' },
         control: { type: 'text' },
-        defaultValue: "mode_edit"
+        defaultValue: ''
+    },
+    customLabels: {
+        description: 'Defines the labels of the steps',
+        table: { category: 'Content' },
+        control: { type: 'text' },
+        defaultValue: 'Label 1, Label 2, Label 3, Label 4'
+    },
+    customIcons: {
+        description: 'Defines the icons of the steps',
+        table: { category: 'Content' },
+        control: { type: 'text' },
+        defaultValue: 'person, chair, cash, check'
     },
     variant: {
         description: 'Defines the variant of the component',

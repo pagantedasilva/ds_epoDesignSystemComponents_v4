@@ -55,10 +55,13 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the customizable icon
 	 */
-	icon?: string;
+	defaultIcon?: string;
+	defaultLabels?: string;
 	/**
 	 * Defines the icons and labels of the steps
 	 */
+	customLabels?: string;
+	customIcons?: string;
 	itemsIcons?: string[];
 	itemsLabels?: string[];
 }

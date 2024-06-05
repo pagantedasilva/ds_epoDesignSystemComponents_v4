@@ -7,28 +7,32 @@ export default {
 	title: 'Navigation/Steps/Patterns/Custom Icons',
 	component: Steps,
 	argTypes: {
-		readOnly: argTypes.readOnly
+		readOnly: argTypes.readOnly,
+		customIcons: argTypes.customIcons,
+		customLabels: argTypes.customLabels
 	}
 }
 
 export const CustomIcons = ({
-	activeIndex, // ??
-	readOnly
+	activeIndex,
+	readOnly,
+	customIcons,
+	customLabels,
+	...args
 }: ISmartProps) => {
 
 	const [_activeIndex, _setActiveIndex] = React.useState(activeIndex);
 
-	const itemsLabels: string[] = ['Personal', 'Seat', 'Payment', 'Confirmation'];
-	const itemsIcons: string[] = ['person', 'chair', 'cash', 'check'];
-
 	return (
-		<Steps
-			activeIndex={_activeIndex}
-			setActiveIndex={() => _setActiveIndex}
-			variant={'square-icon'}
-			itemsLabels= {itemsLabels}
-			itemsIcons={itemsIcons}
-			readOnly={readOnly}
-		/>
+		<div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
+			<Steps
+				activeIndex={_activeIndex}
+				setActiveIndex={() => _setActiveIndex}
+				variant={'square-icon'}
+				customLabels={customLabels}
+				customIcons={customIcons}
+				readOnly={readOnly}
+			/>
+		</div>
 	);
 }
