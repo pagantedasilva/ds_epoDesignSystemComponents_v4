@@ -52,8 +52,15 @@ export interface ISharedOwnProps {
 	variant?: 'circle-number' | 'square-number' | 'square-icon';
 
 	ref?: React.MutableRefObject<HTMLButtonElement>;
-
+	/**
+	 * Defines the customizable icon
+	 */
 	icon?: string;
+	/**
+	 * Defines the icons and labels of the steps
+	 */
+	itemsIcons?: string[];
+	itemsLabels?: string[];
 }
 
 export type ISharedProps = ISharedOwnProps;

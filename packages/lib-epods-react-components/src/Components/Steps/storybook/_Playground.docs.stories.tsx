@@ -26,13 +26,17 @@ export const PlaygroundLite = ({
 }: ISmartProps) => {
 
 	const [_activeIndex, _setActiveIndex] = React.useState(activeIndex);
-	const _customIcons = ['home', 'mode_edit', 'warning', 'chat'];
+
+	const itemsLabels: string[] = [];
+	const itemsIcons: string[] = [];
 
 	return (
 		<Steps
 			activeIndex={_activeIndex}
 			setActiveIndex={() => _setActiveIndex}
 			variant={variant}
+			itemsLabels= {itemsLabels}
+			itemsIcons={itemsIcons}
 			icon={icon}
 			readOnly={readOnly}
 		/>

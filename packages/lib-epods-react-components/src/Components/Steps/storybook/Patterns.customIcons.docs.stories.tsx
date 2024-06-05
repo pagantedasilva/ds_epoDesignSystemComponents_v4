@@ -18,12 +18,16 @@ export const CustomIcons = ({
 
 	const [_activeIndex, _setActiveIndex] = React.useState(activeIndex);
 
+	const itemsLabels: string[] = ['Personal', 'Seat', 'Payment', 'Confirmation'];
+	const itemsIcons: string[] = ['person', 'chair', 'cash', 'check'];
+
 	return (
 		<Steps
 			activeIndex={_activeIndex}
 			setActiveIndex={() => _setActiveIndex}
 			variant={'square-icon'}
-			icon='mode_edit'
+			itemsLabels= {itemsLabels}
+			itemsIcons={itemsIcons}
 			readOnly={readOnly}
 		/>
 	);

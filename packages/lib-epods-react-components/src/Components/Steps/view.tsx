@@ -9,7 +9,7 @@ import meta from '../../meta-data.json';
 import './styles.css';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { testId = 'epo-step', variant = 'square-number', icon, readOnly, ...rest } = props;
+	const { testId = 'epo-step', variant = 'square-number', itemsIcons, itemsLabels, icon, readOnly, ...rest } = props;
 	// const cssVersion = `epo-stepper-${meta.version}`;
 
 	const [activeIndex, setActiveIndex] = React.useState(2);
@@ -18,16 +18,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const items = [
 		{
-			label: 'Personal',
+			icon: itemsIcons && itemsIcons[0] ? itemsIcons[0] : icon,
+			label: itemsLabels ? itemsLabels[0] : '',
 			template: (item) => itemRenderer(item, 0)
 		}, {
-			label: 'Seat',
+			icon: itemsIcons && itemsIcons[1] ? itemsIcons[1] : icon,
+			label: itemsLabels ? itemsLabels[1] : '',
 			template: (item) => itemRenderer(item, 1)
 		}, {
-			label: 'Payment',
+			icon: itemsIcons && itemsIcons[2] ? itemsIcons[2] : icon,
+			label: itemsLabels ? itemsLabels[2] : '',
 			template: (item) => itemRenderer(item, 2)
 		}, {
-			label: 'Confirmation',
+			icon: itemsIcons && itemsIcons[3] ? itemsIcons[3] : icon,
+			label: itemsLabels ? itemsLabels[3] : '',
 			template: (item) => itemRenderer(item, 3)
 		}];
 
@@ -41,7 +45,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<StepBullet $shape={variant} $position={position}>
 					{!variant?.includes('icon') ? (itemIndex + 1) : (
 						<MIcon
-							icon={icon}
+							icon={item.icon}
 							size="24px"
 							style={{ color: position === 'next' && 'var(--epods--color-bluegrey-800)' }}
 						></MIcon>)}
@@ -51,9 +55,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			</div>
 		);
 	};
-
-
-
 
 	return (
 		<div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
