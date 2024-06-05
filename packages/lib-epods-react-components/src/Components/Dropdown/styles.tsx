@@ -182,7 +182,7 @@ export const popOverBodyStyle = () => {
 	};
 };
 
-export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props: IDummyProps) => {
+export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, props: any) => {
 	return {
 		...marginSize('0', '0', '5px', '0'),
 		...paddingSize(

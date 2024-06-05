@@ -104,8 +104,8 @@ export const BaseComponentStyling = (props: any) => ({
 		),
 	},
 	OptionContent: {
-		style: ({ $selected, $isHighlighted, $theme }: any) => {
-			return { ...(optionContentStyle($theme, $selected, $isHighlighted, { preset: 'single' }) as any) };
+		style: ({ $selected, $isHighlighted }: any) => {
+			return { ...(optionContentStyle($selected, $isHighlighted, { preset: 'single' })) };
 		},
 	},
 	DropdownListItem: {

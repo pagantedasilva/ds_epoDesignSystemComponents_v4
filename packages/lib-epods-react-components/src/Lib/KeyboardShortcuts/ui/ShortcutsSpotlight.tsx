@@ -39,20 +39,7 @@ const Backdrop = styled('div', {
 	...dialogBackdropStyles,
 });
 
-// const Transcript = styled('span', {
-// 	position: 'absolute',
-// 	left: '36px',
-// 	right: '48px',
-// 	top: '50%',
-// 	transform: 'translateY(-50%)',
-// 	display: 'block',
-// 	whiteSpace: 'nowrap',
-// 	overflow: 'hidden',
-// 	textOverflow: 'ellipsis',
-// 	zIndex: 1600,
-// });
-
-const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }: any) => {
+const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }: SelectProps) => {
 	return (
 		<Select
 			type={TYPE.search}
@@ -100,7 +87,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }: any) => {
 				OptionContent: {
 					style: ({ $selected, $isHighlighted }: any) => {
 						return {
-							...(optionContentStyle($selected, $isHighlighted, rest)),
+							...optionContentStyle($selected, $isHighlighted, rest),
 							overflow: 'hidden',
 							whiteSpace: 'nowrap',
 							textOverflow: 'ellipsis',
@@ -134,7 +121,6 @@ export const ShortcutsSpotlight: React.FC<{
 }> = ({ onComplete }) => {
 	const { state } = useKeyboardManagerState();
 
-	const controlRef = React.useRef<HTMLInputElement | HTMLDivElement>(null);
 	const shortcuts = Object.values(state.shortcuts);
 	const fuse = new Fuse(shortcuts, {
 		includeMatches: true,
@@ -146,30 +132,6 @@ export const ShortcutsSpotlight: React.FC<{
 		threshold: 0.5,
 	});
 	const [results, setResults] = React.useState([]);
-	// TODO: stackoverflow.com/questions/63288798/typescript-error-on-importing-fuse-js-library
-
-	// const [isLoading, setIsLoading] = React.useState(false); // TODO: review 3.0 @Joao
-	/* React.useEffect(() => {
-		if (transcript.indexOf('stop') !== -1) {
-			resetTranscript();
-			SpeechRecognition.stopListening();
-			setIsListening(false);
-			onComplete();
-		}
-	}, [onComplete, resetTranscript, transcript]);
-
-	React.useLayoutEffect(() => {
-		if (initialFocusOnMic) {
-			// @ts-ignore
-			const button: HTMLButtonElement | undefined | null =
-				controlRef.current?.parentElement?.parentElement?.nextElementSibling?.nextElementSibling;
-			if (button) {
-				setTimeout(() => {
-					button.click();
-				}, 100);
-			}
-		}
-	}, [initialFocusOnMic, controlRef, resetTranscript]); */
 
 	const handleInputChange = function (term: string) {
 		if (!term) {
@@ -187,11 +149,10 @@ export const ShortcutsSpotlight: React.FC<{
 				<CustomSelect
 					autoFocus
 					aria-label="Type shortcut label or use voice input"
-					// controlRef={controlRef}
 					escapeClearsValue={true}
 					placeholder={'Type shortcut label or use voice input'}
 					options={results}
-					filterOptions={(options, filterValue) => {
+					filterOptions={(options) => {
 						return options.filter((resultItem) => {
 							if (['START_VOICE_SHORTCUT', 'TOGGLE_SHORTCUTS_SPOTLIGHT'].includes(resultItem.item.id)) {
 								return false;
