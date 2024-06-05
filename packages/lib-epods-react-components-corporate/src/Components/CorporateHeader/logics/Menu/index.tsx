@@ -1,5 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { CorporateHeaderContext } from '../..';
 import { closedMenuRootStyles, menuRootStyles, openedMenuRootStyles } from '../../styles';
 import { CorporateHeaderStandardProps } from '../../types';

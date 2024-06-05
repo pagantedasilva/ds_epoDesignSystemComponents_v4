@@ -1,5 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { createContext, ForwardedRef, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, ForwardedRef, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 import { Button } from '../Button';
 import {
 	buttonSectionRootStyles,
@@ -18,6 +18,8 @@ import { CorporateHeaderMenu } from './logics/Menu';
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
 	setIsOpened: React.Dispatch<React.SetStateAction<boolean>>;
+	selectedItemProps?: CorporateHeaderNavigationItemProps | null;
+	setSelectedItemProps: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps | null>>;
 	level1Items?: CorporateHeaderNavigationItemProps;
 	setLevel1Items: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
 	selectedLevel1Props?: CorporateHeaderNavigationItemProps;
@@ -31,6 +33,7 @@ export const CorporateHeader = React.forwardRef(
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const [isOpened, setIsOpened] = useState(true);
+		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
 		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
 		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
 		const [selectedLevel2Props, setSelectedLevel2Props] = useState<CorporateHeaderNavigationItemProps>([]);
@@ -39,6 +42,8 @@ export const CorporateHeader = React.forwardRef(
 			() => ({
 				isOpened,
 				setIsOpened,
+				selectedItemProps,
+				setSelectedItemProps,
 				level1Items,
 				setLevel1Items,
 				selectedLevel1Props,
@@ -46,7 +51,7 @@ export const CorporateHeader = React.forwardRef(
 				selectedLevel2Props,
 				setSelectedLevel2Props,
 			}),
-			[isOpened, level1Items, selectedLevel1Props, selectedLevel2Props],
+			[isOpened, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props],
 		);
 
 		return (
