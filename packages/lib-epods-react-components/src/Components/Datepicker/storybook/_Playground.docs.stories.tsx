@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ size, formatString, warning, readOnly, disabled, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({ error, positive, size, formatString, warning, readOnly, disabled, ...args }: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -36,20 +36,23 @@ export const PlaygroundLite = ({ size, formatString, warning, readOnly, disabled
 			}}
 		>
 			<FormControl
+				caption="Optional help text"
+				error={error}
+				positive={positive}
+				disabled={readOnly ? true: disabled}
+				warning={warning}
+				size={size}
 				label={
 					<>
-						Datepicker: <span className="regular">(optional)</span>
+						Input example <span className="regular">(optional)</span>
 					</>
 				}
-				caption={() => 'caption'}
-				size={size}
 			>
 				<Datepicker
 					id="dtp-001"
 					{...args}
 					size={size}
 					formatString={formatString}
-					readOnly={readOnly}
 					warning={warning}
 					disabled={disabled}
 					trapTabbing
