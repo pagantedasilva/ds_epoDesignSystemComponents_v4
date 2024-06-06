@@ -14,3 +14,14 @@ export type NavigationItemProps = {
 } & React.ComponentProps<'div'>;
 
 export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps & NavigationItemProps;
+
+export type CorporateHeaderNavigationItemViewProps = {
+	value?: string;
+	hasChildren: boolean;
+	isSelected: boolean;
+	onClick: () => void;
+} & React.ComponentProps<'div'>;
+
+export type CorporateHeaderNavigationItemTabProps = {
+	originalProps?: CorporateHeaderNavigationItemProps;
+} & React.ComponentProps<'div'>;

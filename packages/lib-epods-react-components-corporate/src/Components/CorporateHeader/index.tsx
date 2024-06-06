@@ -14,6 +14,7 @@ import {
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
 import { CorporateHeaderStandardProps, CorporateHeaderNavigationItemProps } from './types';
 import { CorporateHeaderMenu } from './logics/Menu';
+import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
 
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
@@ -32,7 +33,7 @@ export const CorporateHeader = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const [isOpened, setIsOpened] = useState(true);
+		const [isOpened, setIsOpened] = useState(false);
 		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
 		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
 		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
@@ -116,6 +117,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 		);
 	},
 );
+
 export const CorporateHeaderTabSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
@@ -128,7 +130,7 @@ export const CorporateHeaderTabSection = React.forwardRef(
 
 		useEffect(() => {
 			context.setLevel1Items(children);
-		}, []);
+		}, [children, context]);
 
 		return (
 			<div
@@ -136,7 +138,14 @@ export const CorporateHeaderTabSection = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				{children}
+				<div>
+					{React.Children.map(children, child => {
+						if (React.isValidElement<CorporateHeaderNavigationItemProps>(child)) {
+							return <CorporateHeaderNavigationItemTab originalProps={child.props} />;
+						}
+						return child;
+					})}
+				</div>
 			</div>
 		);
 	},

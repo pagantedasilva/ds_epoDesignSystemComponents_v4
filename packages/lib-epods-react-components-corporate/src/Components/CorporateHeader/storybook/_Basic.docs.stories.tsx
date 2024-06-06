@@ -76,8 +76,12 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 
-			<div className="p-l d-flex justify-content-between">{renderContentCards()}</div>
-			<div className="p-l d-flex justify-content-between">{renderContentCards()}</div>
+			<div className={`p-l d-flex justify-content-between ${css({ gap: 'var(--epods--space-inset-m)' })}`}>
+				{renderContentCards()}
+			</div>
+			<div className={`p-l d-flex justify-content-between ${css({ gap: 'var(--epods--space-inset-m)' })}`}>
+				{renderContentCards()}
+			</div>
 		</>
 	);
 };
