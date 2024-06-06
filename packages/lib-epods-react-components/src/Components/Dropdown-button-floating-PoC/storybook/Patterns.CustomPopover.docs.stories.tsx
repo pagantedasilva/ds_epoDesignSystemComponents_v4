@@ -165,7 +165,12 @@ const generateNestedList = (depth, numItems, contentGenerator) => {
 	return generateItem(1);
 };
 
-const exampleContentGenerator = (level, index) => ({
-	icon: level % 2 === 0 ? 'folder' : 'description',
-	label: <div>{`Level ${level} Item ${index + 1} div`}</div>,
-});
+const exampleContentGenerator = (level, index) => {
+	const icons = ['folder', 'description', undefined];
+	const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+	
+	return({
+		icon: randomIcon,
+		label: <div>{`Level ${level} Item ${index + 1} div`}</div>,
+	});
+};
