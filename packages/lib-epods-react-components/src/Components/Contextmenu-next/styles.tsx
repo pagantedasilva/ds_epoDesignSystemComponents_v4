@@ -1,4 +1,4 @@
-import { SIZE } from "./src/types";
+import { SIZE } from './src/types';
 
 export const labelIconStyles = () => {
 	return {

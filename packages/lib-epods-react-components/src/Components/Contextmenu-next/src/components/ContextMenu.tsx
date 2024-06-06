@@ -1,46 +1,53 @@
-import { ForwardedRef, forwardRef } from 'react';
-import { ContextMenuProps } from '../types';
-import React from 'react';
-import { useStyletron, StyleObject } from './../../../../Themes';
+import React, { ForwardedRef, forwardRef } from 'react';
 import meta from '../../../../meta-data.json';
-import { borderColor, borderRadius, borderStyle, borderWidth } from './../../../../Utilities/utils/Theming';
-import { ContextMenuFontSize, ContextMenuStyle } from '../../styles';
+import { ContextMenuFontSize } from '../../styles';
+import { ContextMenuProps } from '../types';
+import { StyleObject, useStyletron } from './../../../../Themes';
+import { borderColor, borderRadius, borderWidth } from './../../../../Utilities/utils/Theming';
 
-export const ContextMenu = forwardRef(({
-    anchorPoint,
-    visible,
-    children,
-    className,
-    closeOnClick = false,
-    size = "default",
-    style,
-    textDisplayMode = 'wrapped', //'truncated', // TODO :: issue with this property, it does not allow to open submenus
-    ...rest
-}: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
-    const [css] = useStyletron();
-    const isTruncated = textDisplayMode === 'truncated';
-    
-    const classNames = 'contextmenu ' + className + ' ' + css({
-        ...borderColor('var(--epods--color-border-light)'),
-        borderStyle: 'solid',
-        ...borderWidth('var(--epods--border-width)'),
-        ...borderRadius('var(--epods--border-radius)'),
-        boxShadow: 'var(--epods--box-shadow-forth-bottom)',
-        position: 'fixed',
-        minWidth: '200px',
-        backgroundColor: 'var(--epods--color-bg-third-elevation)',
-        padding: '0px 0px',
-        zIndex: 'var(--epods--zindex-context-menu)',
-    });
+export const ContextMenu = forwardRef(
+	(
+		{
+			anchorPoint,
+			visible,
+			children,
+			className,
+			closeOnClick = false,
+			size = 'default',
+			style,
+			textDisplayMode = 'wrapped', //'truncated', // TODO :: issue with this property, it does not allow to open submenus
+			...rest
+		}: ContextMenuProps,
+		ref: ForwardedRef<HTMLDivElement>,
+	) => {
+		const [css] = useStyletron();
+		const isTruncated = textDisplayMode === 'truncated';
 
-    const menuStyle: StyleObject = {
-        ...style as any,
-        padding: `var(--epods--contextmenu-padding)`,
-        fontSize: ContextMenuFontSize[size],
-        overflow: isTruncated ? 'hidden' : 'initial',
-        whiteSpace: isTruncated ? 'nowrap' : 'normal',
-        textOverflow: isTruncated ? 'ellipsis' : 'clip',
-    };
+		const classNames =
+			'contextmenu ' +
+			className +
+			' ' +
+			css({
+				...borderColor('var(--epods--color-border-light)'),
+				borderStyle: 'solid',
+				...borderWidth('var(--epods--border-width)'),
+				...borderRadius('var(--epods--border-radius)'),
+				boxShadow: 'var(--epods--box-shadow-forth-bottom)',
+				position: 'fixed',
+				minWidth: '200px',
+				backgroundColor: 'var(--epods--color-bg-third-elevation)',
+				padding: '0px 0px',
+				zIndex: 'var(--epods--zindex-context-menu)',
+			});
+
+		const menuStyle: StyleObject = {
+			...(style as any),
+			padding: `var(--epods--contextmenu-padding)`,
+			fontSize: ContextMenuFontSize[size],
+			overflow: isTruncated ? 'hidden' : 'initial',
+			whiteSpace: isTruncated ? 'nowrap' : 'normal',
+			textOverflow: isTruncated ? 'ellipsis' : 'clip',
+		};
 
 		const menuStyleInline = {
 			left: anchorPoint.x,
