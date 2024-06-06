@@ -21,7 +21,8 @@ export interface ISharedOwnProps {
 		| 'toggle'
 		| 'outline'
 		| 'tertiary-phantom'
-		| 'toggle-phantom';
+		| 'toggle-phantom'
+		| 'input';
 	/**
 	 * Text within the button
 	 */

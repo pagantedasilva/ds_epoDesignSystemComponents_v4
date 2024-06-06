@@ -146,7 +146,9 @@ export const buttonKinds = (
 										? buttonThemeOutline(props, isSelected)
 										: _theme === 'tab'
 											? buttonThemeTab(props, isSelected)
-											: buttonThemePrimary(props, isSelected);
+											: _theme === 'input'
+												? buttonThemeInput(props, isSelected)
+												: buttonThemePrimary(props, isSelected);
 };
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
@@ -579,3 +581,12 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		},
 	};
 };
+
+const buttonThemeInput = (props: any, isSelected: boolean) => {
+	let theme = buttonThemeTertiary(props, isSelected);
+	theme.backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':hover'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':active'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':disabled'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	return theme;
+}
