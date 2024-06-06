@@ -25,9 +25,8 @@ export default {
 				type: 'select',
 				options: ['mini', 'compact', 'default', 'large'],
 			},
-			defaultValue: 'default'
+			defaultValue: 'default',
 		},
-
 	},
 	parameters: {
 		docs: {
@@ -42,13 +41,16 @@ export default {
 };
 
 export const ListComponent = ({ size, ...args }: ContextMenuProps) => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
+	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
 	const props = { ...menuProps, size };
 	const customRef = React.useRef<HTMLElement | null>(null);
-	function onShow() { console.log('Show'); 
-		customRef && customRef.current && customRef.current.focus()
+	function onShow() {
+		console.log('Show');
+		customRef && customRef.current && customRef.current.focus();
 	}
-	function onHide() { console.log('Hide'); }
+	function onHide() {
+		console.log('Hide');
+	}
 
 	const SECOND_CHILD = [
 		{ label: 'You have to update the style' },
@@ -66,28 +68,31 @@ export const ListComponent = ({ size, ...args }: ContextMenuProps) => {
 		{ label: 'Nested item Two', icon: 'mode_edit', subList: SECOND_CHILD },
 		{ label: 'Nested item Three', icon: 'mode_edit' },
 	];
-	const [toastKey, setToastKey] = useState<any>("");
-
+	const [toastKey, setToastKey] = useState<any>('');
 
 	return (
 		<div style={{ height: '300px' }}>
-			<h4 onContextMenu={onContextMenu} role="button" tabIndex={0}>Right-click to see the menu</h4>
+			<h4 onContextMenu={onContextMenu} role="button" tabIndex={0}>
+				Right-click to see the menu
+			</h4>
 			<hr />
-			<p><b>Selected item: </b> {toastKey} </p>
+			<p>
+				<b>Selected item: </b> {toastKey}{' '}
+			</p>
 
-			<ContextMenu {...props} closeOnClick className="p-0" >
+			<ContextMenu {...props} closeOnClick className="p-0">
 				<ContextMenuItem>
 					<List
-					ref={customRef}
-
+						ref={customRef}
 						size={props.size as any}
 						styleListContainer={{ width: '250px' }}
-						/* hideFocusRing */
 						items={items}
-						onItemSelect={(item: any) => { setToastKey(item.item.label) }}
+						onItemSelect={(item: any) => {
+							setToastKey(item.item.label);
+						}}
 					/>
 				</ContextMenuItem>
 			</ContextMenu>
 		</div>
 	);
-}
+};

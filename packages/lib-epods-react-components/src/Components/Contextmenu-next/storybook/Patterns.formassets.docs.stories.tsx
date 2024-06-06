@@ -35,11 +35,15 @@ export default {
 };
 
 export const FormAssets = () => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+	function onShow() {
+		console.log('Show');
+	}
+	function onHide() {
+		console.log('Hide');
+	}
 
-	const [value, setValue] = useState<any>("1");
+	const [value, setValue] = useState<any>('1');
 
 	return (
 		<div style={{ height: '250px' }}>
@@ -49,20 +53,27 @@ export const FormAssets = () => {
 				<ReactFocusLock>
 					<ContextMenuItem>
 						<div className="my-m px-s">
-							<label {...{ for: "radio-selectors" }} className="text-semibold mt-s mb-m d-block">Select an option</label>
+							<label {...{ for: 'radio-selectors' }} className="text-semibold mt-s mb-m d-block">
+								Select an option
+							</label>
 							<RadioGroup
 								name="option"
 								value={value}
-								onChange={(e: any) => { setValue(e.target.value); console.log(e.target.value) }}
+								onChange={(e: any) => {
+									setValue(e.target.value);
+									console.log(e.target.value);
+								}}
 								id="radio-selectors"
 							>
-								<Radio className="w-100 mb-xs" value="1" size='mini'>
+								<Radio className="w-100 mb-xs" value="1" size="mini">
 									Long radio-group item label
 								</Radio>
-								<Radio className="w-100 mb-xs" value="2" size='mini'>
+								<Radio className="w-100 mb-xs" value="2" size="mini">
 									Radio label
 								</Radio>
-								<Radio className="w-100" value="4" size='mini'>Radio label</Radio>
+								<Radio className="w-100" value="4" size="mini">
+									Radio label
+								</Radio>
 							</RadioGroup>
 						</div>
 					</ContextMenuItem>
@@ -70,4 +81,4 @@ export const FormAssets = () => {
 			</ContextMenu>
 		</div>
 	);
-}
+};

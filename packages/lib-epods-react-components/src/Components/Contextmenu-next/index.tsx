@@ -1,62 +1,33 @@
-import React, { useEffect, useState } from 'react';
-import { CirclePicker, SketchPicker } from 'react-color';
+import React, { FC, useEffect, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
-import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Input } from '../Input';
 import { BasicItem } from '../List';
+import { ColorSelector } from './src/components/ColorSelector';
 import { labelContentStyles, labelIconStyles, labelSubmenuIconStyles } from './styles';
 export * from './src/components/ContextMenu';
 export * from './src/components/ContextMenuItem';
 export * from './src/hooks/useContextMenu';
 export * from './src/types';
 
-export const ContextFooter = styled('div', () => {
-	return {
-		display: 'flex',
-		justifyContent: 'flex-end',
-		alignItems: 'center',
-		marginTop: 'var(--epods--space-inset-m)',
-		padding: 'var(--epods--space-inset-s)',
-		width: '100%',
-	};
-});
+export const ContextFooter = styled('div', () => ({
+	display: 'flex',
+	justifyContent: 'flex-end',
+	alignItems: 'center',
+	marginTop: 'var(--epods--space-inset-m)',
+	padding: 'var(--epods--space-inset-s)',
+	width: '100%',
+}));
 
-// TODO: ColorSelector needs to be a standalone component
-// Must be HEX colors because of the react-color lib
-const colorPickerColors = [
-	'#BE0F05',
-	'#C62828',
-	'#BF360C',
-	'#E64A19',
-	'#F57F17',
-	'#FDD835',
-	'#FFEE58',
-	'#43A047',
-	'#006064',
-	'#0097A7',
-	'#26C6DA',
-	'#2196F3',
-	'#64B5F6',
-	'#BBDEFB',
-	'#673AB7',
-	'#311B92',
-	'#CE93D8',
-	'#BA68C8',
-	'#AD1457',
-	'#F06292',
-	'#FCE4EC',
-	'#795548',
-	'#BCAAA4',
-	'#E0E0E0',
-	'#546E7A',
-	'#424242',
-	'#0B0C0C',
-];
+interface LabelViewProps {
+	children?: React.ReactNode;
+	icon?: string;
+	tagColor?: string;
+	submenu?: boolean;
+}
 
-export const LabelView = (props: any) => {
-	const { children, icon, tagColor, submenu } = props;
-	const [css]: any = useStyletron();
+export const LabelView: FC<LabelViewProps> = ({ children, icon, tagColor, submenu }) => {
+	const [css] = useStyletron();
 	return (
 		<div style={{ display: 'flex' }}>
 			<div className={css(labelIconStyles())}>
@@ -72,8 +43,19 @@ export const LabelView = (props: any) => {
 	);
 };
 
-export const TagSubMenu = (props: any) => {
-	const { tags = [], onClick, onCreateTag } = props;
+interface Tag {
+	color: string;
+	name: string;
+	[key: string]: string;
+}
+
+interface TagSubMenuProps {
+	tags?: Tag[];
+	onClick?: (e: any, tag: Tag) => void;
+	onCreateTag?: (name: string, color: string) => void;
+}
+
+export const TagSubMenu: FC<TagSubMenuProps> = ({ tags = [], onClick, onCreateTag }) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [hasFocus, setFocus] = useState(false);
 	const [isColorPickerVisible, setIsColorPickerVisible] = useState(false);
@@ -82,9 +64,10 @@ export const TagSubMenu = (props: any) => {
 	const [randomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
 	const lowercasedFilter = searchValue.toLowerCase();
 	const [css] = useStyletron();
-	const filteredTags = tags.filter((item: { [x: string]: string }): any => {
-		return Object.keys(item).some((key) => item[key].toLowerCase().includes(lowercasedFilter));
-	});
+
+	const filteredTags = tags.filter((item) =>
+		Object.keys(item).some((key) => item[key].toLowerCase().includes(lowercasedFilter)),
+	);
 
 	const handleSelectedColor = (color: { hex: React.SetStateAction<string> }, event: any) => {
 		setColorPickerColor(color.hex);
@@ -101,7 +84,7 @@ export const TagSubMenu = (props: any) => {
 	};
 
 	const handleCreateTagClick = () => {
-		if (colorPickerColor !== '') {
+		if (colorPickerColor !== '' && onCreateTag) {
 			onCreateTag(searchValue, colorPickerColor);
 			resetForm();
 		}
@@ -126,21 +109,19 @@ export const TagSubMenu = (props: any) => {
 						autoFocus
 					/>
 				</div>
-				{filteredTags && filteredTags.length > 0 ? (
+				{filteredTags.length > 0 ? (
 					<div className="tagsContainer">
-						{filteredTags.map((tag: { color: string; name: string }, _key: any): any => {
-							return (
-								<BasicItem
-									key={_key}
-									label={
-										<LabelView icon="tag" tagColor={tag.color}>
-											{tag.name}
-										</LabelView>
-									}
-									onClick={(e: any) => onClick && onClick(e, tag)}
-								/>
-							);
-						})}
+						{filteredTags.map((tag, index) => (
+							<BasicItem
+								key={index}
+								label={
+									<LabelView icon="tag" tagColor={tag.color}>
+										{tag.name}
+									</LabelView>
+								}
+								onClick={(e) => (onClick ? onClick(e, tag) : null)}
+							/>
+						))}
 					</div>
 				) : (
 					<div className="noTagContainer">
@@ -158,56 +139,15 @@ export const TagSubMenu = (props: any) => {
 					</div>
 				)}
 				{isColorPickerVisible && hasFocus && searchValue !== '' && (
-					<div className={`createTagContainer background`}>
-						<div className={`colorPickerWrapper ${css({ display: 'block !important' })}`}>
-							<CirclePicker
-								width="100%"
-								circleSize={23}
-								circleSpacing={7}
-								color={colorPickerColor}
-								colors={colorPickerColors}
-								onChangeComplete={handleSelectedColor}
-							/>
-							<div
-								className={css({
-									display: 'flex',
-									justifyContent: 'right',
-									alignItems: 'center',
-									marginTop: 'var(--epods--space-inset-s)',
-								})}
-							>
-								<span
-									className={css({
-										height: '24px',
-										width: '24px',
-										borderRadius: '12px',
-										display: 'inline-block',
-										marginRight: 'var(--epods--space-inset-s)',
-										backgroundColor: colorPickerColor || 'transparent',
-									})}
-								></span>
-								<Button
-									iconBefore="add"
-									theme="tertiary"
-									shape="pill"
-									// className="customColorPickerButton"
-									onClick={handleSketchPickerClick}
-								>{''}</Button>
-							</div>
-						</div>
-						{isSliderColorPickerVisible ? (
-							<div className="colorPickerPopover">
-								<div className="cover" onClick={() => setIsSliderColorPickerVisible(false)} />
-								<SketchPicker color={colorPickerColor} onChange={handleSelectedColor} />
-							</div>
-						) : null}
-						<div className="buttonsWrapper">
-							<Button theme="secondary" onClick={() => setIsColorPickerVisible(false)}>
-								Cancel
-							</Button>
-							<Button onClick={handleCreateTagClick}>Create</Button>
-						</div>
-					</div>
+					<ColorSelector
+						setIsColorPickerVisible={setIsColorPickerVisible}
+						setIsSliderColorPickerVisible={setIsSliderColorPickerVisible}
+						handleCreateTagClick={handleCreateTagClick}
+						isSliderColorPickerVisible={isSliderColorPickerVisible}
+						colorPickerColor={colorPickerColor}
+						handleSelectedColor={handleSelectedColor}
+						handleSketchPickerClick={handleSketchPickerClick}
+					/>
 				)}
 			</div>
 		</div>

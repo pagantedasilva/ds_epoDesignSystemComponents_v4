@@ -32,16 +32,19 @@ export default {
 	},
 };
 
-
 export const RandomPosition = () => {
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	function onShow() {
+		console.log('Show');
+	}
+	function onHide() {
+		console.log('Hide');
+	}
 
 	const setRandomPosition = (e: MouseEvent) => {
-		e.stopPropagation()
+		e.stopPropagation();
 		visibleOnPosition({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight });
-	}
+	};
 
 	return (
 		<div style={{ height: '200px' }}>
@@ -53,6 +56,4 @@ export const RandomPosition = () => {
 			</ContextMenu>
 		</div>
 	);
-}
-
-
+};
