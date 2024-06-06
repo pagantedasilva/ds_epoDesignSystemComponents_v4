@@ -101,7 +101,8 @@ export const InputEpoCustoms = (
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
-	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme, !!props.phantom) : {};
+	// const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme, !!props.phantom) : {};
+	const readonlyCtrl = props.readOnly && !props.disabled ? InputDisabledStyles($theme) : {}; // Done to make readOnly and disable look the same
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
 	const readOnlyColorType =
 		props.readOnly && props.disabled ? { backgroundColor: $theme.colors.inputFillReadOnly } : {};
