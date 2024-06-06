@@ -3,6 +3,7 @@ import React, { useContext, useState } from 'react';
 import { CorporateHeaderContext } from '../..';
 import { closedMenuRootStyles, menuRootStyles, openedMenuRootStyles } from '../../styles';
 import { CorporateHeaderStandardProps } from '../../types';
+import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
@@ -51,9 +52,20 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 
 	const { selectedLevel1Props } = context;
 
+	const onPreviousClick = () => {
+		context.setSelectedLevel1Props([]);
+		context.setSelectedLevel2Props([]);
+	};
+
 	return (
 		<div>
-			<div>{selectedLevel1Props?.value}</div>
+			{selectedLevel1Props?.value && (
+				<CorporateHeaderNavigationItemView
+					value={selectedLevel1Props?.value}
+					isPrevious
+					onClick={onPreviousClick}
+				/>
+			)}
 			<div>{selectedLevel1Props?.children}</div>
 		</div>
 	);
@@ -69,9 +81,19 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 
 	const { selectedLevel2Props } = context;
 
+	const onPreviousClick = () => {
+		context.setSelectedLevel2Props([]);
+	};
+
 	return (
 		<div>
-			<div>{selectedLevel2Props?.value}</div>
+			{selectedLevel2Props?.value && (
+				<CorporateHeaderNavigationItemView
+					value={selectedLevel2Props?.value}
+					isPrevious
+					onClick={onPreviousClick}
+				/>
+			)}
 			<div>{selectedLevel2Props?.children}</div>
 		</div>
 	);

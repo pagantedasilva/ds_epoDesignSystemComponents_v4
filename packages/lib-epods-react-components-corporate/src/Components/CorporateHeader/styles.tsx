@@ -1,6 +1,6 @@
 import { StyleObject } from 'src/Themes';
 
-const XLBreakpoint = '@media screen and (min-width: 1700px)';
+export const CorporateHeaderXLBreakpoint = '@media screen and (min-width: 1700px)';
 
 export const rootStyles: StyleObject = {
 	position: 'sticky',
@@ -38,7 +38,7 @@ export const logoSectionRootStyles: StyleObject = {
 
 export const tabSectionRootStyles: StyleObject = {
 	display: 'none',
-	[XLBreakpoint]: {
+	[CorporateHeaderXLBreakpoint]: {
 		display: 'flex',
 	},
 };
@@ -52,7 +52,7 @@ export const buttonSectionRootStyles: StyleObject = {
 
 export const hideInMenuStyles: StyleObject = {
 	display: 'none',
-	[XLBreakpoint]: {
+	[CorporateHeaderXLBreakpoint]: {
 		display: 'flex',
 	},
 };
@@ -69,23 +69,23 @@ export const menuRootStyles: StyleObject = {
 	position: 'absolute',
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
 	width: '100%',
-	height: '200px',
 	zIndex: '-2',
 	transition: 'transform 0.5s',
 	right: '0',
+	paddingTop: '42px',
 };
 
 export const closedMenuRootStyles: StyleObject = {
 	overflow: 'hidden',
 	transform: 'translateX(100%)',
-	[XLBreakpoint]: {
+	[CorporateHeaderXLBreakpoint]: {
 		bottom: '0',
 		transform: 'translateX(0)',
 	},
 };
 export const openedMenuRootStyles: StyleObject = {
 	transform: 'translateX(0)',
-	[XLBreakpoint]: {
+	[CorporateHeaderXLBreakpoint]: {
 		bottom: '0',
 		transform: 'translateY(100%)',
 	},

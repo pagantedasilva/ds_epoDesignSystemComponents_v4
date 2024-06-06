@@ -17,9 +17,11 @@ export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps & 
 
 export type CorporateHeaderNavigationItemViewProps = {
 	value?: string;
-	hasChildren: boolean;
-	isSelected: boolean;
-	onClick: () => void;
+	hasChildren?: boolean;
+	isSelected?: boolean;
+	isPrevious?: boolean;
+	notification?: number;
+	onClick?: () => void;
 } & React.ComponentProps<'div'>;
 
 export type CorporateHeaderNavigationItemTabProps = {

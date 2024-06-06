@@ -6,18 +6,23 @@ import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 
 const CorporateHeaderNavigationItemLvl1 = React.forwardRef(
 	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, value } = props;
+		const { children, value, onClick } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderContext);
 		const [isSelected, setIsSelected] = useState(false);
 
 		useEffect(() => {
-			setIsSelected(props === context?.selectedItemProps);
-		}, [context?.selectedItemProps, props]);
+			if (children) {
+				setIsSelected(value === context?.selectedLevel1Props?.value);
+			} else {
+				setIsSelected(props === context?.selectedItemProps);
+			}
+		}, [context?.selectedItemProps, context?.selectedLevel1Props, props]);
 
 		const itemClick = () => {
-			context?.setSelectedLevel1Props(props);
-			context?.setSelectedLevel2Props({});
+			children && context?.setSelectedLevel1Props(props);
+			!children && context?.setSelectedLevel1Props([]);
+			context?.setSelectedLevel2Props([]);
 			context?.setSelectedItemProps(props);
 		};
 
@@ -26,7 +31,10 @@ const CorporateHeaderNavigationItemLvl1 = React.forwardRef(
 				value={value}
 				isSelected={isSelected}
 				hasChildren={!!children}
-				onClick={itemClick}
+				onClick={() => {
+					itemClick();
+					onClick?.();
+				}}
 			/>
 		);
 	},

@@ -60,6 +60,7 @@ const tabSection = (
 				<CorporateHeaderNavigationItemLvl3 value="2-1-4 item" />
 			</CorporateHeaderNavigationItemLvl2>
 		</CorporateHeaderNavigationItemLvl1>
+		<CorporateHeaderNavigationItemLvl1 value="Law & practice"></CorporateHeaderNavigationItemLvl1>
 	</CorporateHeaderTabSection>
 );
 
@@ -76,10 +77,18 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 
-			<div className={`p-l d-flex justify-content-between ${css({ gap: 'var(--epods--space-inset-m)' })}`}>
+			<div
+				className={`p-l d-flex justify-content-between flex-wrap ${css({
+					gap: 'var(--epods--space-inset-m)',
+				})}`}
+			>
 				{renderContentCards()}
 			</div>
-			<div className={`p-l d-flex justify-content-between ${css({ gap: 'var(--epods--space-inset-m)' })}`}>
+			<div
+				className={`p-l d-flex justify-content-between flex-wrap ${css({
+					gap: 'var(--epods--space-inset-m)',
+				})}`}
+			>
 				{renderContentCards()}
 			</div>
 		</>

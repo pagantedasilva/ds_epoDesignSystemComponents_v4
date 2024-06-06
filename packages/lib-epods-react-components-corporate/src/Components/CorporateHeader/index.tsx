@@ -33,7 +33,7 @@ export const CorporateHeader = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const [isOpened, setIsOpened] = useState(false);
+		const [isOpened, setIsOpened] = useState(true);
 		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
 		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
 		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);

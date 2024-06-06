@@ -11,13 +11,29 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 		const context = useContext(CorporateHeaderContext);
 		const [isSelected, setIsSelected] = useState(false);
 
+		// useEffect(() => {
+		// 	setIsSelected(originalProps === context?.selectedItemProps);
+		// }, [context?.selectedItemProps, props]);
+
+		// const itemClick = () => {
+		// 	context?.setSelectedLevel1Props(originalProps);
+		// 	context?.setSelectedLevel2Props({});
+		// 	context?.setSelectedItemProps(originalProps);
+		// 	context?.setIsOpened(true);
+		// };
+
 		useEffect(() => {
-			setIsSelected(originalProps === context?.selectedItemProps);
-		}, [context?.selectedItemProps, props]);
+			if (originalProps.children) {
+				setIsSelected(originalProps.value === context?.selectedLevel1Props?.value);
+			} else {
+				setIsSelected(originalProps.value === context?.selectedItemProps?.value);
+			}
+		}, [context?.selectedItemProps, context?.selectedLevel1Props, props]);
 
 		const itemClick = () => {
-			context?.setSelectedLevel1Props(originalProps);
-			context?.setSelectedLevel2Props({});
+			originalProps.children && context?.setSelectedLevel1Props(originalProps);
+			!originalProps.children && context?.setSelectedLevel1Props([]);
+			context?.setSelectedLevel2Props([]);
 			context?.setSelectedItemProps(originalProps);
 			context?.setIsOpened(true);
 		};
