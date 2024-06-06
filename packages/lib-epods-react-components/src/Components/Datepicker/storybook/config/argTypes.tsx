@@ -94,6 +94,19 @@ export const argTypes = {
 		},
 		type: 'boolean',
 	},
+	password: {
+		description: 'Renders selected dates in hidden password mode',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	size: {
 		description: 'Defines the size of the component based on a list of presets',
 		table: {

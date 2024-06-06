@@ -6,6 +6,7 @@ import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
 import { overridesShared as calendarOverrides } from '../Calendar-base/overrides';
+import { Input, MaskedInput } from 'baseui/input';
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css] = useStyletron();
@@ -29,9 +30,9 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 
 export const overrides = (props, dataProps, dataAria, IOverrides) => {
 	const InputOver = IOverrides
-		? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
-		: overridesInput(props, dataProps);
-
+	? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
+	: overridesInput(props, dataProps);
+	
 	const getPlaceholder = () => {
 		if (props.range) {
 			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
@@ -39,6 +40,12 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
 		}
 	};
+	
+	const formatDateAsPassword = (date) => {
+		if (!date) return '';
+		return '\u2022'.repeat(date.length);
+	}
+
 	return {
 		Root: {
 			props: {
@@ -78,7 +85,15 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 				...IOverrides?.props,
 				// readOnly: props.readOnly ? 'readonly' : false,
 				disable: !!props.disable,
+				password: !!props.password
 			},
+			component: ({value, ...props})=> {
+				return (
+				props.password 
+				? <MaskedInput {...props} value={formatDateAsPassword(value)}></MaskedInput>
+				: <Input {...props} value={value}></Input>
+				)
+			}
 		},
 		...calendarOverrides(),
 	};

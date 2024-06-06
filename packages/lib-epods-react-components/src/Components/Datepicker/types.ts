@@ -17,6 +17,10 @@ export interface ISharedOwnProps {
 	 */
 	readOnly?: boolean;
 	/**
+	 * Renders selected dates as a hidden password
+	 */
+	password?: boolean;
+	/**
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;

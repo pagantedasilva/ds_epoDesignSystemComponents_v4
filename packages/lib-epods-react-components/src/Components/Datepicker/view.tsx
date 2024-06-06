@@ -20,6 +20,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		warning,
 		readOnly,
 		disabled,
+		password,
 		...rest
 	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);

@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, size, formatString, warning, readOnly, disabled, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({ error, positive, size, formatString, warning, readOnly, disabled, password, ...args }: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -55,6 +55,7 @@ export const PlaygroundLite = ({ error, positive, size, formatString, warning, r
 					formatString={formatString}
 					warning={warning}
 					disabled={disabled}
+					password={password}
 					trapTabbing
 					maxDate={maxDate}
 					value={value}
