@@ -36,10 +36,14 @@ export const InputSpacing = ($theme: any, props: IDummyProps) => {
 	};
 };
 
-const InputContainerFocused = ($theme: any, $isFocused: boolean) => {
+const InputContainerFocused = ($theme: any, $isFocused: boolean, size: string = 'default') => {
 	return {
 		...($isFocused ? focusRingNoGap : {}),
 		...borderColor('transparent !important'),
+		// The input height must decrease to 22px when is focused and the size is 'default'
+		height: size === 'default' ? 'var(--epods--input-mini-height)' : `var(--epods--input-${size}-height)`,
+		position: 'relative',
+		top: size === 'default' ? '4px' : '0px'
 	};
 };
 
@@ -95,9 +99,9 @@ export const InputEpoCustoms = (
 	$warning: boolean,
 	props: IDummyProps,
 ) => {
-	const { disableFocusRing = false } = props;
+	const { disableFocusRing = false, size} = props;
 
-	const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+	const focusCtrl = !disableFocusRing && $isFocused ? InputContainerFocused($theme, $isFocused, size) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
