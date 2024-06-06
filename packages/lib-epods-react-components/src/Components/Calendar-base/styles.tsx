@@ -83,7 +83,7 @@ export const DayStyles = ({
 		':before': {
 			height: $theme.calendar.dayHeight,
 			top: 0,
-			left: 0,
+			// left: undefined,
 			...rangeBackgroundColor,
 		},
 		':after': {
