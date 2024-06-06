@@ -8,6 +8,7 @@ import {
 	DatepickerSpacingWeek,
 	DatepickerMonthSelectorOption,
 	DatepickerSpacingMonthSelector,
+	MonthContainerStyles,
 } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { useStyletron } from '../../Themes';
@@ -48,6 +49,9 @@ export const overridesShared = (): DatepickerOverrides => {
 		},
 		CalendarContainer: {
 			style: ({ $theme }) => DatepickerSpacingGlobal($theme),
+		},
+		MonthContainer: {
+			style: (props) => MonthContainerStyles(props),
 		},
 		MonthYearSelectButton: {
 			style: () => {
@@ -99,6 +103,7 @@ export const overridesShared = (): DatepickerOverrides => {
 		},
 		Day: {
 			style: (props) => DayStyles(props),
+		
 		},
 	};
 };

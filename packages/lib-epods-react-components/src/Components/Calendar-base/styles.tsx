@@ -1,10 +1,18 @@
 import { styled, StyleObject, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { relative } from 'path';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any, any> = styled('div', {
 	height: '20px',
 });
+
+export const MonthContainerStyles = ($thwmw: typeof Theme): StyleObject => {
+	return {
+		margin: 'var(--epods--space-inset-negative-s2)',
+		gap: '0px'
+	}
+};
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme): StyleObject => {
 	return {
@@ -122,6 +130,8 @@ export const DatepickerSpacingGlobal = (theme: typeof Theme): StyleObject => {
 		paddingRight: theme.calendar.containerPaddingHorizontal,
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
+		margin: '0px',
+		padding: '0px',
 	};
 };
 
