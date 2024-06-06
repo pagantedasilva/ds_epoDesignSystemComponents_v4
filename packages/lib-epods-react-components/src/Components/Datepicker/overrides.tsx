@@ -18,7 +18,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 			size={_iconSize}
 			color="var(--epods--color-text-primary)"
 			className={css({
-				marginRight: 'var(--epods--space-inset-negative-xs2)',
+				marginRight: 'var(--epods--space-inset-negative-splus)',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -63,7 +63,6 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 					borderRightColor: 'var(--epods--color-border)',
 					borderBottomColor: 'var(--epods--color-border)',
 					borderLeftColor: 'var(--epods--color-border)',
-					padding: '0',
 				},
 			},
 		},
