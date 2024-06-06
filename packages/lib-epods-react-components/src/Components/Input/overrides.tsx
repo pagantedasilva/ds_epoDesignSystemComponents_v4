@@ -28,6 +28,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		onBlur,
 		inputRef,
 		className,
+		warning,
 		error,
 		positive,
 		iconBefore,
@@ -35,7 +36,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		clearable,
 		endEnhancer,
 		startEnhancer,
-		warning,
 		disableClearTooltip,
 		onClearClick,
 		...rest
@@ -45,7 +45,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
 	return {
 		Root: {
-			style: ({ $theme, $isFocused, $error, $positive }: any) => {
+			style: ({ $theme, $isFocused, $error, $warning, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, rest),
 					...InputBaseStyle($theme, props, $isFocused),

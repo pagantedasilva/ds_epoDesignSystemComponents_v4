@@ -17,6 +17,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		locale = enGB,
 		clearable,
 		value,
+		warning,
 		readOnly,
 		disabled,
 		...rest

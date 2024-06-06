@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ size, formatString, readOnly, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({ size, formatString, warning, readOnly, disabled, ...args }: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -50,6 +50,8 @@ export const PlaygroundLite = ({ size, formatString, readOnly, ...args }: Datepi
 					size={size}
 					formatString={formatString}
 					readOnly={readOnly}
+					warning={warning}
+					disabled={disabled}
 					trapTabbing
 					maxDate={maxDate}
 					value={value}

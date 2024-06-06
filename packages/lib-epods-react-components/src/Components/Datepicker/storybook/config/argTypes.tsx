@@ -29,6 +29,19 @@ export const argTypes = {
 			disable: true,
 		},
 	},
+	warning: {
+		description: 'Renders component in error state',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	error: {
 		description: 'Renders component in error state',
 		table: {

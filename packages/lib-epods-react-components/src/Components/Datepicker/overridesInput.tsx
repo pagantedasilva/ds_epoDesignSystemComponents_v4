@@ -28,7 +28,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 				return {
 					...InputBaseFontStyle($theme, props),
 					...InputBaseStyle($theme, props, $isFocused),
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, false, props),
+					...InputEpoCustoms($theme, $isFocused, $error, $positive, !!props.warning, props),
 				};
 			},
 			props: {

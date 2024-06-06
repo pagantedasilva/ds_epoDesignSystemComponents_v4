@@ -9,6 +9,10 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 export interface ISharedOwnProps {
 	required?: boolean;
 	/**
+	 * Renders component in warning state
+	 */
+	warning?: boolean;
+	/**
 	 * Renders component in readonly state
 	 */
 	readOnly?: boolean;
