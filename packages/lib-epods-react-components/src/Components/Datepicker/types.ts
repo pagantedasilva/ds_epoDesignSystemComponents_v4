@@ -24,6 +24,10 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+	/**
+ * Renders multiple calendars horizontally or vertically
+ */
+	orientation?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -40,15 +44,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+export interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-export interface ISmartOwnState {}
+export interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -66,4 +70,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {}
+export interface IHandlers { }

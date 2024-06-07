@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Datepicker } from 'baseui/datepicker';
+import { Datepicker, ORIENTATION } from 'baseui/datepicker';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
@@ -21,6 +21,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		readOnly,
 		disabled,
 		password,
+		placeholder,
+		orientation,
 		...rest
 	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -51,6 +53,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				value={value}
 				clearable={!!(clearable && value)}
 				disabled={readOnly ? true : disabled}
+				orientation={orientation === 'horizontal' ? ORIENTATION.horizontal : ORIENTATION.vertical}
 			/>
 			{formatString}
 		</>

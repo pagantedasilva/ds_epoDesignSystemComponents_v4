@@ -29,15 +29,20 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 };
 
 export const overrides = (props, dataProps, dataAria, IOverrides) => {
+	console.log({props});
 	const InputOver = IOverrides
 	? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
 	: overridesInput(props, dataProps);
 	
-	const getPlaceholder = () => {
-		if (props.range) {
-			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
+	const getPlaceholder = (placeholder) => {
+		if (placeholder === '') {
+			if (props.range) {
+				return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
+			} else {
+					return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
+			}
 		} else {
-			return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
+			return placeholder;
 		}
 	};
 	
@@ -78,7 +83,7 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 				id: props.id,
 				...dataAria,
 				...getFormCustomProps(props),
-				placeholder: getPlaceholder(),
+				placeholder: getPlaceholder(props.placeholder),
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				overrides: { ...InputOver },

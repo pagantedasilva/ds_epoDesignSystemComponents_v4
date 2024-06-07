@@ -18,7 +18,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, size, formatString, warning, readOnly, disabled, password, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({ required, placeholder, error, positive, size, formatString, warning, readOnly, disabled, password, orientation, ...args }: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -36,10 +36,11 @@ export const PlaygroundLite = ({ error, positive, size, formatString, warning, r
 			}}
 		>
 			<FormControl
+				required={required}
 				caption="Optional help text"
 				error={error}
 				positive={positive}
-				disabled={readOnly ? true: disabled}
+				disabled={readOnly ? true : disabled}
 				warning={warning}
 				size={size}
 				label={
@@ -50,7 +51,7 @@ export const PlaygroundLite = ({ error, positive, size, formatString, warning, r
 			>
 				<Datepicker
 					id="dtp-001"
-					{...args}
+					placeholder={placeholder}
 					size={size}
 					formatString={formatString}
 					warning={warning}
@@ -64,6 +65,8 @@ export const PlaygroundLite = ({ error, positive, size, formatString, warning, r
 						console.log('changed');
 					}}
 					mountNode={ref.current}
+					orientation={orientation}
+					{...args}
 				/>
 			</FormControl>
 		</div>
