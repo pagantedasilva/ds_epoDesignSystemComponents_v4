@@ -1,5 +1,7 @@
 import { StyleObject } from 'src/Themes';
 
+export const CorporateHeaderMDBreakpoint = '@media screen and (min-width: 768px)';
+export const CorporateHeaderLGBreakpoint = '@media screen and (min-width: 1024px)';
 export const CorporateHeaderXLBreakpoint = '@media screen and (min-width: 1700px)';
 
 export const rootStyles: StyleObject = {
@@ -63,30 +65,4 @@ export const hideButtonStyles: StyleObject = {
 
 export const showButtonsStyles: StyleObject = {
 	display: 'block',
-};
-
-export const menuRootStyles: StyleObject = {
-	position: 'absolute',
-	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
-	width: '100%',
-	zIndex: '-2',
-	transition: 'transform 0.5s',
-	right: '0',
-	paddingTop: '42px',
-};
-
-export const closedMenuRootStyles: StyleObject = {
-	overflow: 'hidden',
-	transform: 'translateX(100%)',
-	[CorporateHeaderXLBreakpoint]: {
-		bottom: '0',
-		transform: 'translateX(0)',
-	},
-};
-export const openedMenuRootStyles: StyleObject = {
-	transform: 'translateX(0)',
-	[CorporateHeaderXLBreakpoint]: {
-		bottom: '0',
-		transform: 'translateY(100%)',
-	},
 };

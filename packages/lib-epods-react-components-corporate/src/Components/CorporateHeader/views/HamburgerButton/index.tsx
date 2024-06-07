@@ -21,6 +21,7 @@ const CorporateHeaderHamburgerButton: React.FC<CorporateHeaderHamburgerButtonPro
 				border: 0,
 				padding: 0,
 				background: 'none',
+				zIndex: 1,
 			})}`}
 		>
 			{opened ? (

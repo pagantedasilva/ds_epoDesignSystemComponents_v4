@@ -19,6 +19,8 @@ import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
 	setIsOpened: React.Dispatch<React.SetStateAction<boolean>>;
+	selectedMenu: number;
+	setSelectedMenu: React.Dispatch<React.SetStateAction<number>>;
 	selectedItemProps?: CorporateHeaderNavigationItemProps | null;
 	setSelectedItemProps: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps | null>>;
 	level1Items?: CorporateHeaderNavigationItemProps;
@@ -34,6 +36,7 @@ export const CorporateHeader = React.forwardRef(
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const [isOpened, setIsOpened] = useState(true);
+		const [selectedMenu, setSelectedMenu] = useState(0);
 		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
 		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
 		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
@@ -43,6 +46,8 @@ export const CorporateHeader = React.forwardRef(
 			() => ({
 				isOpened,
 				setIsOpened,
+				selectedMenu,
+				setSelectedMenu,
 				selectedItemProps,
 				setSelectedItemProps,
 				level1Items,
@@ -52,7 +57,7 @@ export const CorporateHeader = React.forwardRef(
 				selectedLevel2Props,
 				setSelectedLevel2Props,
 			}),
-			[isOpened, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props],
+			[isOpened, selectedMenu, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props],
 		);
 
 		return (
