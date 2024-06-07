@@ -342,6 +342,8 @@ export const Paragraph = (
 	);
 };
 
+export const TParagraph = withLayerTooltip(Paragraph);
+
 export const Label = (
 	props: {
 		size?: 'mini' | 'compact' | 'default' | 'large';
