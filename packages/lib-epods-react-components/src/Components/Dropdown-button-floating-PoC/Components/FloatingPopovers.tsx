@@ -40,7 +40,6 @@ const liCss = {
 	padding: '0',
 	listStyleType: "none",
 	border: "var(--epods--list-item-transparent-border)",
-
 	':focus': hoverFocusLiCss,
 	':focus-visible': hoverFocusLiCss,
 }
@@ -162,7 +161,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 		return (
 			<FloatingNode id={nodeId}>
 				<li
-					ref={useMergeRefs([refs.setReference, item.ref, forwardedRef])}
+					ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
 					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
 					role={isNested ? 'menuitem' : undefined}
 					data-open={isOpen ? '' : undefined}
@@ -216,6 +215,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 											boxShadow: 'var(--epods--box-shadow-third-bottom)',
 											background: 'var(--epods--color-bg-third-elevation)',
 											border: '1px solid lightgrey',
+											zIndex: 'var(--epods--zindex-dropdown)',
 										})}
 										style={floatingStyles}
 										{...getFloatingProps()}
@@ -252,7 +252,7 @@ export const MenuItem = React.forwardRef<
 
 	return (
 		<li
-			ref={useMergeRefs([listItem.ref, forwardedRef])}
+			ref={useMergeRefs<HTMLElement>([listItem.ref, forwardedRef])}
 			role="menuitem"
 			tabIndex={isActive ? 0 : -1}
 			aria-disabled={item.disabled}

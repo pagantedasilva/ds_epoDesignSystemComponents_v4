@@ -138,6 +138,28 @@ export const CustomListOptions = () => {
 					/>
 				</div>
 			</div>
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'column',
+					width: '850px',
+					border: '1px solid grey;',
+					borderRadius: '6px',
+					gap: '8px',
+					padding: '8px',
+					zIndex: "1",
+					background: "lightgrey"
+				})}
+			>
+				<h3>Z index 1</h3>
+				<p></p>
+				{/* <div className={css({
+					zIndex: "1",
+					width: "1000px"
+				})}> */}
+					
+				{/* </div> */}
+			</div>
 		</div>
 	);
 };
