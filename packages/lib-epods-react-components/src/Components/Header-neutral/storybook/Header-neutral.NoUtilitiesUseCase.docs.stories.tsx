@@ -54,7 +54,8 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -64,6 +65,9 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			theme="toggle"
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			onClick={() => {
 				console.log('Equalise viewers')
 			}}
@@ -108,7 +112,8 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -117,6 +122,9 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			<Button
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
+				style={{
+					textWrap: 'nowrap'
+				}}	
 				onClick={() => {
 					console.log('Family CCD panel open');
 					setIsFamilyCCDOpen(!isFamilyCCDOpen)
@@ -128,7 +136,6 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 		</div>
 		<HeaderDivider />
 		<FileNumberInput
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"

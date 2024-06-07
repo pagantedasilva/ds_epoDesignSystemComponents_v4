@@ -7,7 +7,6 @@ import { iconWrapperStyle } from "../styles";
 import { MIcon } from "../../Icon";
 import { Button } from "../../Button";
 import { DropdownButton } from "../../Dropdown-button";
-import { sizes } from "src/Components/SidebarLegacy/icon/styles";
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
     size,
@@ -49,7 +48,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 label: extraIcon.label,
             }));
 
-            utilities =  [...extraUtilitiesIcons];
+            utilities = [...extraUtilitiesIcons];
         }
 
         if (enable2ndWindow) {
@@ -79,11 +78,18 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 
     return <>
         <DropdownButton
-            className={css({ 
+            className={css({
                 display: 'var(--epods--header-utility-dropdown-button-display) !important',
                 ...iconWrapperStyle(size),
                 alignItems: 'center',
             })}
+            buttonOverrides={{
+                BaseButton: {
+                    style: () => ({
+                        ...iconWrapperStyle(size),
+                    })
+                }
+            }}
             size={size}
             iconChevron=''
             theme="tertiary-phantom"
@@ -92,7 +98,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 width: '220px',
             }}
             onItemSelect={selectedItem => {
-                const { item: { onClickCallback }} = selectedItem;
+                const { item: { onClickCallback } } = selectedItem;
                 if (onClickCallback) {
                     onClickCallback();
                 }
@@ -116,6 +122,16 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                     tabIndex={0}
                     theme="tertiary-phantom"
                     arial-label={`${icon} label`}
+                    /**
+                     * Used only for header buttons. All the header buttons different width & height
+                     */
+                    overrides={{
+                        BaseButton: {
+                            style: () => ({
+                                ...iconWrapperStyle(size),
+                            })
+                        }
+                    }}
                     endEnhancer={() => <MIcon
                         icon={icon}
                         size="var(--epods--icon-medium)"

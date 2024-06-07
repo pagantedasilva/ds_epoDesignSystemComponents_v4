@@ -8,17 +8,17 @@ exports[`File Input component should match snapshot 1`] = `
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
     tabindex="-1"
   >
     <div
-      class="epo_ax epo_ay epo_az epo_au epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0"
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
       data-baseweb="input"
       data-epo="epo-input-30x"
       part="epo-input-30x"
     >
       <div
-        class="epo_ay epo_au epo_c1 epo_b9 epo_ba epo_bf epo_c2 epo_bh epo_c3 epo_c4 epo_c5 epo_bq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca"
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_b9 epo_bx epo_bb epo_by epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
         data-baseweb="base-input"
       >
         <input
@@ -26,7 +26,7 @@ exports[`File Input component should match snapshot 1`] = `
           aria-label="Enter number"
           aria-required="false"
           autocomplete="off"
-          class="epo_ax epo_c5 epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_au epo_br epo_bq epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_bf epo_bg epo_bh epo_bi epo_c4 epo_cq epo_cr epo_bx"
+          class="epo_at epo_c0 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_aq epo_bl epo_bk epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_b9 epo_ba epo_bb epo_bc epo_bz epo_cl epo_cm epo_br"
           inputmode="text"
           overrides="[object Object]"
           placeholder="Enter number"
@@ -42,7 +42,7 @@ exports[`File Input component should match snapshot 1`] = `
       aria-expanded="true"
       aria-haspopup="true"
       aria-label="Open"
-      class="undefined epo_cs epo_ct epo_by epo_cu epo_cv epo_cw epo_cx epo_cy epo_b4 epo_b6 epo_b5 epo_b7 epo_cj epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_bd epo_be epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_aw epo_e3 epo_bq epo_e4 epo_bl epo_bm epo_bk epo_bj epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh"
+      class="undefined epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_bf epo_bg epo_be epo_bd epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7"
       data-baseweb="button"
       data-epo="epo-button-30x"
       data-size="default"
@@ -56,12 +56,12 @@ exports[`File Input component should match snapshot 1`] = `
       type="button"
     >
       <div
-        class="epo_ay epo_dg epo_c4"
+        class="epo_au epo_d8 epo_bz"
       >
         <svg
           aria-hidden="true"
           as="svg"
-          class="undefined epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
           data-testid="ArrowForwardIcon"
           focusable="false"
           viewBox="0 0 1100 1100"
@@ -87,17 +87,17 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
     tabindex="-1"
   >
     <div
-      class="epo_ax epo_ay epo_az epo_au epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0"
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
       data-baseweb="input"
       data-epo="epo-input-30x"
       part="epo-input-30x"
     >
       <div
-        class="epo_ay epo_au epo_c1 epo_b9 epo_ba epo_bf epo_c2 epo_bh epo_c3 epo_c4 epo_c5 epo_bq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca"
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_b9 epo_bx epo_bb epo_by epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
         data-baseweb="base-input"
       >
         <input
@@ -105,7 +105,7 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
           aria-label="Number input"
           aria-required="false"
           autocomplete="off"
-          class="epo_ax epo_c5 epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_au epo_br epo_bq epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_bf epo_bg epo_bh epo_bi epo_c4 epo_cq epo_cr epo_bx"
+          class="epo_at epo_c0 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_aq epo_bl epo_bk epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_b9 epo_ba epo_bb epo_bc epo_bz epo_cl epo_cm epo_br"
           inputmode="text"
           overrides="[object Object]"
           placeholder="No placeholder"
@@ -121,7 +121,7 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
       aria-expanded="true"
       aria-haspopup="true"
       aria-label="Button"
-      class="undefined epo_cs epo_ct epo_by epo_cu epo_cv epo_cw epo_cx epo_cy epo_b4 epo_b6 epo_b5 epo_b7 epo_cj epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_bd epo_be epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_aw epo_e3 epo_bq epo_e4 epo_bl epo_bm epo_bk epo_bj epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh"
+      class="undefined epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_bf epo_bg epo_be epo_bd epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7"
       data-baseweb="button"
       data-epo="epo-button-30x"
       data-size="default"
@@ -135,12 +135,12 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
       type="button"
     >
       <div
-        class="epo_ay epo_dg epo_c4"
+        class="epo_au epo_d8 epo_bz"
       >
         <svg
           aria-hidden="true"
           as="svg"
-          class="undefined epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
           data-testid="ArrowForwardIcon"
           focusable="false"
           viewBox="0 0 1100 1100"
@@ -160,25 +160,23 @@ exports[`File Input styles should match snapshot with auto listPlacement 1`] = `
 
 exports[`File Input styles should match snapshot with error state 1`] = `
 <div
-  aria-describedby="bui1"
-  aria-errormessage="bui1"
   class="d-inline-flex align-items-center"
   data-testid="epo-file-number-input"
 >
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_bb epo_bd epo_be epo_bc epo_as epo_at epo_g0 epo_g1 epo_g2 epo_g3"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
     tabindex="-1"
   >
     <div
-      class="epo_ax epo_ay epo_az epo_au epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_h0 epo_h1 epo_h2 epo_h3 epo_h4 epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0"
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
       data-baseweb="input"
       data-epo="epo-input-30x"
       part="epo-input-30x"
     >
       <div
-        class="epo_ay epo_au epo_c1 epo_b9 epo_ba epo_bf epo_c2 epo_bh epo_c3 epo_c4 epo_c5 epo_bq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca"
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_b9 epo_bx epo_bb epo_by epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
         data-baseweb="base-input"
       >
         <input
@@ -186,7 +184,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
           aria-label="Enter number"
           aria-required="false"
           autocomplete="off"
-          class="epo_ax epo_c5 epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_au epo_br epo_bq epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_bf epo_bg epo_bh epo_bi epo_c4 epo_cq epo_cr epo_bx"
+          class="epo_at epo_c0 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_aq epo_bl epo_bk epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_b9 epo_ba epo_bb epo_bc epo_bz epo_cl epo_cm epo_br"
           inputmode="text"
           overrides="[object Object]"
           placeholder="Enter number"
@@ -201,7 +199,7 @@ exports[`File Input styles should match snapshot with error state 1`] = `
       aria-expanded="false"
       aria-haspopup="true"
       aria-label="Open"
-      class="undefined epo_cs epo_ct epo_by epo_cu epo_cv epo_cw epo_cx epo_cy epo_b4 epo_b6 epo_b5 epo_b7 epo_cj epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_bd epo_be epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_aw epo_e3 epo_bq epo_e4 epo_bl epo_bm epo_bk epo_bj epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh"
+      class="undefined epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_bf epo_bg epo_be epo_bd epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7"
       data-baseweb="button"
       data-epo="epo-button-30x"
       data-size="default"
@@ -215,12 +213,12 @@ exports[`File Input styles should match snapshot with error state 1`] = `
       type="button"
     >
       <div
-        class="epo_ay epo_dg epo_c4"
+        class="epo_au epo_d8 epo_bz"
       >
         <svg
           aria-hidden="true"
           as="svg"
-          class="undefined epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
           data-testid="ArrowForwardIcon"
           focusable="false"
           viewBox="0 0 1100 1100"
@@ -404,17 +402,17 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
   <div
     aria-expanded="false"
     aria-haspopup="true"
-    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap"
     tabindex="-1"
   >
     <div
-      class="epo_ax epo_ay epo_az epo_au epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0"
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
       data-baseweb="input"
       data-epo="epo-input-30x"
       part="epo-input-30x"
     >
       <div
-        class="epo_ay epo_au epo_c1 epo_b9 epo_ba epo_bf epo_c2 epo_bh epo_c3 epo_c4 epo_c5 epo_bq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca"
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_b9 epo_bx epo_bb epo_by epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
         data-baseweb="base-input"
       >
         <input
@@ -422,7 +420,7 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
           aria-label="Enter number"
           aria-required="false"
           autocomplete="off"
-          class="epo_ax epo_c5 epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_au epo_br epo_bq epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_bf epo_bg epo_bh epo_bi epo_c4 epo_cq epo_cr epo_bx"
+          class="epo_at epo_c0 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_aq epo_bl epo_bk epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_b9 epo_ba epo_bb epo_bc epo_bz epo_cl epo_cm epo_br"
           inputmode="text"
           overrides="[object Object]"
           placeholder="Enter number"
@@ -437,7 +435,7 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
       aria-expanded="false"
       aria-haspopup="true"
       aria-label="Open"
-      class="undefined epo_cs epo_ct epo_by epo_cu epo_cv epo_cw epo_cx epo_cy epo_b4 epo_b6 epo_b5 epo_b7 epo_cj epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_bd epo_be epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_aw epo_e3 epo_bq epo_e4 epo_bl epo_bm epo_bk epo_bj epo_e5 epo_e6 epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh"
+      class="undefined epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_bf epo_bg epo_be epo_bd epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7"
       data-baseweb="button"
       data-epo="epo-button-30x"
       data-size="default"
@@ -451,12 +449,12 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
       type="button"
     >
       <div
-        class="epo_ay epo_dg epo_c4"
+        class="epo_au epo_d8 epo_bz"
       >
         <svg
           aria-hidden="true"
           as="svg"
-          class="undefined epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
           data-testid="ArrowForwardIcon"
           focusable="false"
           viewBox="0 0 1100 1100"
@@ -477,7 +475,7 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
   >
     <button
       aria-label="false"
-      class="force-square-height-based ml-xs epo_cs epo_ct epo_by epo_cu epo_cv epo_cw epo_cx epo_cy epo_b4 epo_b6 epo_b5 epo_b7 epo_cj epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_bd epo_be epo_bb epo_bc epo_do epo_dp epo_dq epo_dr epo_ds epo_c5 epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_aw epo_e3 epo_bq epo_e4 epo_ii epo_ij epo_ik epo_il epo_e5 epo_im epo_in epo_e8 epo_e9 epo_ee"
+      class="force-square-height-based ml-xs epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_al epo_ao epo_dg epo_dh epo_di epo_dj epo_dk epo_c0 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_gq epo_gr epo_gs epo_gt epo_dx epo_gu epo_gv epo_e0 epo_e1 epo_e6"
       data-active="false"
       data-baseweb="button"
       data-disabled="false"
@@ -490,12 +488,12 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
     >
        
       <div
-        class="epo_ay epo_de epo_c4"
+        class="epo_au epo_d6 epo_bz"
       >
         <svg
           aria-hidden="true"
           as="svg"
-          class="undefined epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
           data-testid="MoreVertIcon"
           focusable="false"
           title="Open menu"
@@ -510,5 +508,85 @@ exports[`File Input w/ Context Menu should match snapshot with contextmenu 1`] =
     </button>
     <span />
   </div>
+</div>
+`;
+
+exports[`File Input styles should match snapshot with error state 1`] = `
+<div
+  aria-describedby="bui1"
+  aria-errormessage="bui1"
+  class="d-inline-flex align-items-center"
+  data-testid="epo-file-number-input"
+>
+  <div
+    aria-expanded="false"
+    aria-haspopup="true"
+    class="d-inline-flex epo_al epo_am epo_an epo_ao epo_ap epo_fu epo_fv epo_fw epo_fx"
+    tabindex="-1"
+  >
+    <div
+      class="epo_at epo_au epo_av epo_aq epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_al epo_ao epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_gy epo_bf epo_bg epo_gz epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
+      data-baseweb="input"
+      data-epo="epo-input-30x"
+      part="epo-input-30x"
+    >
+      <div
+        class="epo_au epo_aq epo_bw epo_b5 epo_b6 epo_b9 epo_bx epo_bb epo_by epo_bz epo_c0 epo_bk epo_c1 epo_c2 epo_c3 epo_c4 epo_c5"
+        data-baseweb="base-input"
+      >
+        <input
+          aria-invalid="true"
+          aria-label="Enter number"
+          aria-required="false"
+          autocomplete="off"
+          class="epo_at epo_c0 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_aq epo_bl epo_bk epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_b9 epo_ba epo_bb epo_bc epo_bz epo_cl epo_cm epo_br"
+          inputmode="text"
+          overrides="[object Object]"
+          placeholder="Enter number"
+          style="pointer-events: all;"
+          tabindex="0"
+          type="text"
+          value=""
+        />
+      </div>
+    </div>
+    <button
+      aria-expanded="false"
+      aria-haspopup="true"
+      aria-label="Open"
+      class="undefined epo_cn epo_co epo_bs epo_cp epo_aw epo_ay epo_cq epo_az epo_b0 epo_b2 epo_b1 epo_b3 epo_ce epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_am epo_an epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_as epo_dv epo_bk epo_dw epo_bf epo_bg epo_be epo_bd epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7"
+      data-baseweb="button"
+      data-epo="epo-button-30x"
+      data-size="default"
+      data-theme="tertiary"
+      id="bui3__anchor"
+      overrides="[object Object]"
+      part="epo-button-30x"
+      shape="last"
+      tabindex="-1"
+      theme="tertiary"
+      type="button"
+    >
+      <div
+        class="epo_au epo_d8 epo_bz"
+      >
+        <svg
+          aria-hidden="true"
+          as="svg"
+          class="undefined epo_e8 epo_e9 epo_ea epo_eb epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei"
+          data-testid="ArrowForwardIcon"
+          focusable="false"
+          viewBox="0 0 1100 1100"
+        >
+          <path
+            d="M512 854l342-342-342-342-60 60 238 240h-520v84h520l-238 240z"
+            transform="scale(1,1)"
+          />
+        </svg>
+      </div>
+       
+    </button>
+  </div>
+  <span />
 </div>
 `;
