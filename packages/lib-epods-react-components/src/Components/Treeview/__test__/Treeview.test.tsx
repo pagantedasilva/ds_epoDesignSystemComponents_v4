@@ -1,21 +1,21 @@
-import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
+import { useStyletron } from 'styletron-react';
 import {
 	flattenTree,
 	Label,
 	LabelActions,
 	LabelArrow,
+	LabelCheckBox,
 	LabelContainer,
+	LabelIcon,
 	TreeItem,
 	TreeView,
-	LabelCheckBox,
-	LabelIcon,
 } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
-import { keyboard } from '@testing-library/user-event/dist/keyboard';
-import { useStyletron } from 'styletron-react';
 
 const folder = {
 	name: '',
@@ -121,9 +121,33 @@ describe('Treeview component', () => {
 	});
 
 	test('is rendered with base icons', async () => {
-		const { container } = render(<TreeViewWithThemeBasic />);
+		const onSelect = jest.fn();
+
+		const TreeViewFlatComponent = wrappedWithTheme(
+			<TreeView
+				data={dataFlat}
+				className="basic"
+				aria-label="basic example tree"
+				onSelect={onSelect}
+				nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
+					<TreeItem {...getNodeProps()}>
+						<LabelContainer>
+							<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+							<Label>{element.name}</Label>
+							<LabelActions>
+								100{' '}
+								<Badge className="ml-s" theme="green">
+									1
+								</Badge>
+							</LabelActions>
+						</LabelContainer>
+					</TreeItem>
+				)}
+			/>,
+		);
+		const { container } = render(<TreeViewFlatComponent />);
 		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
-		fireEvent.click(screen.getByText('Fruits'));
+		await fireEvent.click(screen.getByText('Fruits'));
 		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 	});
 
@@ -232,9 +256,9 @@ describe('Treeview with checkboxes', () => {
 						propagateSelectUpwards
 						defaultSelectedIds={[]}
 						defaultDisabledIds={[]}
-						onClick={() => {}}
-						onFocus={() => {}}
-						onSelect={() => {}}
+						onClick={() => { }}
+						onFocus={() => { }}
+						onSelect={() => { }}
 						onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
 						togglableSelect
 						nodeRenderer={({
@@ -362,7 +386,7 @@ describe('Treeview with checkboxes', () => {
 		}
 	});
 
-	test('should select all items when pressed "ctrl+a" after expanding a branch', () => {
+	test('should select all items when pressed "ctrl+a" after expanding a branch', async () => {
 		const TreeTest = wrappedWithTheme(<TreeviewChecks />);
 		render(<TreeTest />);
 
@@ -381,7 +405,9 @@ describe('Treeview with checkboxes', () => {
 		fireEvent.click(drinksBranch);
 		fireEvent.click(vegBranch);
 
-		keyboard('{Control>}a{/Control}');
+		userEvent.keyboard('{Control>}a{/Control}');
+
+		await new Promise(r => setTimeout(r, 100));
 
 		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]').length;
 		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]').length;
@@ -407,14 +433,16 @@ describe('Treeview with checkboxes', () => {
 	/* ctrl+shft+home select everything to 1st item
 	ctrl+shft+end select everything to last item */
 
-	test('should select Fruits branch when pressed "Shift + arrowUp" after expanding Drinks branch', () => {
+	test('should select Fruits branch when pressed "Shift + arrowUp" after expanding Drinks branch', async () => {
 		render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 		const drinksBranch = screen.getByText('Drinks');
 		const vegBranch = screen.getByText('Vegetables');
 
 		fireEvent.click(drinksBranch);
-		keyboard('{Shift>}[ArrowUp]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowUp]{/Shift}');
+
+		await new Promise(r => setTimeout(r, 100));
 
 		expect(fruitsBranch.parentElement?.parentElement?.parentElement as HTMLElement).toHaveAttribute(
 			'aria-selected',
@@ -443,7 +471,7 @@ describe('Treeview with checkboxes', () => {
 		
 		fireEvent.click(fruitsBranch); // expand
 		fireEvent.click(fruitsBranch); // colapse
-		keyboard('{Shift>}[ArrowUp]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowUp]{/Shift}');
 		
 		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
 		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]');
@@ -464,7 +492,7 @@ describe('Treeview with checkboxes', () => {
 		}; */
 	}
 
-	test('should select Apple Juice leaf when pressed "Shift + arrowDown" after expanding Drinks branch', () => {
+	test('should select Apple Juice leaf when pressed "Shift + arrowDown" after expanding Drinks branch', async () => {
 		const { container } = render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 		const drinksBranch = screen.getByText('Drinks');
@@ -474,7 +502,9 @@ describe('Treeview with checkboxes', () => {
 		if (selected1 != null) { console.log(selected1.outerHTML); } */
 
 		fireEvent.click(drinksBranch);
-		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowDown]{/Shift}');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		// expanding branches to later check children
 		fireEvent.click(fruitsBranch);
@@ -511,7 +541,7 @@ describe('Treeview with checkboxes', () => {
 		expect(vegsSelectedAfterKeys.length).toBe(0);
 	});
 
-	test('should select Drinks branch when pressed "Shift + arrowDown" after expanding and collapsing Fruits branch', () => {
+	test('should select Drinks branch when pressed "Shift + arrowDown" after expanding and collapsing Fruits branch', async () => {
 		render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 		const drinksBranch = screen.getByText('Drinks');
@@ -519,7 +549,9 @@ describe('Treeview with checkboxes', () => {
 
 		fireEvent.click(fruitsBranch); //expand
 		fireEvent.click(fruitsBranch); // colapse
-		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowDown]{/Shift}');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		// expanding branches to later check children
 		fireEvent.click(drinksBranch);
@@ -559,7 +591,7 @@ describe('Treeview with checkboxes', () => {
 		
 		fireEvent.click(vegBranch); // expand
 		fireEvent.click(vegBranch); // colapse
-		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowDown]{/Shift}');
 		
 		const vegList = vegBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
 		const vegsSelectedAfterKeys = vegList.querySelectorAll('[aria-selected="true"]');
@@ -583,12 +615,14 @@ describe('Treeview with checkboxes', () => {
 	*/
 	}
 
-	test('should focus Avocados leaf when pressed ArrowDown after expanding Fruits branch', () => {
+	test('should focus Avocados leaf when pressed ArrowDown after expanding Fruits branch', async () => {
 		const { container } = render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 
 		fireEvent.click(fruitsBranch);
-		keyboard('[ArrowDown]');
+		userEvent.keyboard('[ArrowDown]');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		const focusedItems = container.querySelectorAll('div[class*="focused"]'); // find item with class containing focused
 		/* console.log('# focused items: '+focusedItems.length)
@@ -601,13 +635,15 @@ describe('Treeview with checkboxes', () => {
 		expect(focusedItems[0].textContent).toContain('Avocados');
 	});
 
-	test('should focus Drinks branch when pressed ArrowDown after expanding and collapsing Fruits branch', () => {
+	test('should focus Drinks branch when pressed ArrowDown after expanding and collapsing Fruits branch', async () => {
 		const { container } = render(<TreeviewChecks />);
 		const fruitsBranch = screen.getByText('Fruits');
 
 		fireEvent.click(fruitsBranch); //expand
 		fireEvent.click(fruitsBranch); //collapse
-		keyboard('[ArrowDown]');
+		userEvent.keyboard('[ArrowDown]');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		const focusedItems = container.querySelectorAll('div[class*="focused"]');
 		/* console.log('# focused items: '+focusedItems.length)
@@ -626,7 +662,7 @@ describe('Treeview with checkboxes', () => {
 
 		fireEvent.click(vegBranch); //expand
 		fireEvent.click(vegBranch); //collapse
-		keyboard('[ArrowDown]');
+		userEvent.keyboard('[ArrowDown]');
 
 		const focusedItems = container.querySelectorAll('div[class*="focused"]');
 		expect(focusedItems.length).toBe(1);
@@ -649,7 +685,7 @@ describe('Treeview with checkboxes', () => {
 		} */
 		// expect(focusedItemsBefore[0].textContent).toContain('Fruits');
 
-		keyboard('ArrowRight');
+		userEvent.keyboard('ArrowRight');
 		// console.log('------------------- After Keys',fruitsBranch.outerHTML);
 
 		const focusedItemsAfter = fruitsBranch.querySelectorAll('div[class*="focused"]');
@@ -662,7 +698,7 @@ describe('Treeview with checkboxes', () => {
 		// expect(focusedItemsAfter[0].textContent).toContain('Avocados'); // but is Oranges instead!
 	});
 
-	test('should expand branch when pressed ArrowRight after expanding and collapsing branch', () => {
+	test('should expand branch when pressed ArrowRight after expanding and collapsing branch', async () => {
 		render(<TreeViewWithCheckboxes />);
 		// const vegsBranch = screen.getByText('Vegetables');
 		const vegsBranch = screen.getByText('Vegetables').parentElement?.parentElement as HTMLElement;
@@ -673,7 +709,9 @@ describe('Treeview with checkboxes', () => {
 
 		fireEvent.click(vegsBranch); // expand
 		fireEvent.click(vegsBranch); // collapse
-		keyboard('[ArrowRight]');
+		userEvent.keyboard('[ArrowRight]');
+
+		await new Promise(r => setTimeout(r, 100));
 
 		expect(screen.queryByText('Beets')).toBeInTheDocument();
 		expect(screen.queryByText('Carrots')).toBeInTheDocument();
@@ -681,12 +719,12 @@ describe('Treeview with checkboxes', () => {
 	});
 
 	/*
-	keyboard('[ArrowLeft]');
-	keyboard('[ArrowUp]');
-	keyboard('{Enter}');  OR  keyboard(' ');  OR  keyboard('{Spacebar}'); »»»» do the same
+	userEvent.keyboard('[ArrowLeft]');
+	userEvent.keyboard('[ArrowUp]');
+	userEvent.keyboard('{Enter}');  OR  userEvent.keyboard(' ');  OR  userEvent.keyboard('{Spacebar}'); »»»» do the same
 	when pressed any letter, it finds the next item that starts with that letter. Ex. expand fruits to see Avocados, bananas, berries, etc, expand Drinks to see apple juie, chocolate, cofee, etc. When pressed letter 'a', it will focus apple juice*/
 
-	test('should expand all branches when focus on any branch, after press asterisk * key', () => {
+	test('should expand all branches when focus on any branch, after press asterisk * key', async () => {
 		render(<TreeViewWithCheckboxes />);
 
 		fireEvent.click(screen.getByText('Drinks'));
@@ -700,7 +738,9 @@ describe('Treeview with checkboxes', () => {
 		expect(screen.queryByText('Carrots')).not.toBeInTheDocument();
 		expect(screen.queryByText('Celery')).not.toBeInTheDocument();
 
-		keyboard('*');
+		userEvent.keyboard('*');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		expect(screen.queryByText('Avocados')).toBeInTheDocument();
 		expect(screen.queryByText('Bananas')).toBeInTheDocument();
@@ -710,7 +750,7 @@ describe('Treeview with checkboxes', () => {
 		expect(screen.queryByText('Celery')).toBeInTheDocument();
 	});
 
-	test('should focus 1st branch when focus on another branch, after press Home key', () => {
+	test('should focus 1st branch when focus on another branch, after press Home key', async () => {
 		const { container } = render(<TreeViewWithCheckboxes />);
 
 		fireEvent.click(screen.getByText('Drinks'));
@@ -719,14 +759,16 @@ describe('Treeview with checkboxes', () => {
 		expect(focusedItems.length).toBe(1);
 		expect(focusedItems[0].textContent).toContain('Drinks');
 
-		keyboard('[Home]');
+		userEvent.keyboard('[Home]');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		const focusedItemsAfter = container.querySelectorAll('div[class*="focused"]');
 		expect(focusedItemsAfter.length).toBe(1);
 		expect(focusedItemsAfter[0].textContent).toContain('Fruits');
 	});
 
-	test('should focus last branch when focus on another branch, after press End key', () => {
+	test('should focus last branch when focus on another branch, after press End key', async () => {
 		const { container } = render(<TreeViewWithCheckboxes />);
 
 		fireEvent.click(screen.getByText('Drinks'));
@@ -735,7 +777,9 @@ describe('Treeview with checkboxes', () => {
 		expect(focusedItems.length).toBe(1);
 		expect(focusedItems[0].textContent).toContain('Drinks');
 
-		keyboard('[End]');
+		userEvent.keyboard('[End]');
+		
+		await new Promise(r => setTimeout(r, 100));
 
 		const focusedItemsAfter = container.querySelectorAll('div[class*="focused"]');
 		expect(focusedItemsAfter.length).toBe(1);
@@ -790,9 +834,9 @@ describe('Treeview with checkboxes and Disabled items', () => {
 						propagateSelectUpwards
 						defaultSelectedIds={[15]}
 						defaultDisabledIds={[2, 11, 15]}
-						onClick={() => {}}
-						onFocus={() => {}}
-						onSelect={() => {}}
+						onClick={() => { }}
+						onFocus={() => { }}
+						onSelect={() => { }}
 						onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
 						togglableSelect
 						nodeRenderer={({
@@ -915,7 +959,7 @@ describe('Treeview with checkboxes and Disabled items', () => {
 		expect(teasSelected[1].textContent).toContain('Matcha');
 	});
 
-	test('should not select disabled leafs when parent item is selected', () => {
+	test('should not select disabled leafs when parent item is selected', async () => {
 		render(<TreeviewChecksWithDisabledThemed />);
 		const fruitsBranch = screen.getByText('Fruits').parentElement?.parentElement as HTMLElement;
 		const fruitsBranchCheck = fruitsBranch.querySelector('i.icon-check') as HTMLElement;
@@ -924,6 +968,8 @@ describe('Treeview with checkboxes and Disabled items', () => {
 		const fruitsList = fruitsBranch.nextElementSibling as HTMLElement;
 
 		fireEvent.click(fruitsBranchCheck);
+
+		await new Promise(r => setTimeout(r, 100));
 
 		// All selected
 		expect(fruitsBranch).toHaveAttribute('data-selected', 'true');
@@ -943,7 +989,7 @@ describe('Treeview with checkboxes and Disabled items', () => {
 		);
 	});
 
-	test('should not select disabled items when pressed "ctrl+a" after expanding a branch', () => {
+	test('should not select disabled items when pressed "ctrl+a" after expanding a branch', async () => {
 		render(<TreeviewChecksWithDisabledThemed />);
 
 		const fruitsBranch = screen.getByText('Fruits');
@@ -960,7 +1006,9 @@ describe('Treeview with checkboxes and Disabled items', () => {
 		fireEvent.click(drinksBranch);
 		fireEvent.click(vegBranch);
 
-		keyboard('{Control>}a{/Control}');
+		userEvent.keyboard('{Control>}a{/Control}');
+
+		await new Promise(r => setTimeout(r, 100));
 
 		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]').length;
 		const drinksSelectedAfterKeys = drinkList.querySelectorAll('[aria-selected="true"]').length;
@@ -1008,7 +1056,7 @@ describe('Treeview with checkboxes and Disabled items', () => {
 		const fruitsBranch = screen.getByText('Fruits');
 
 		fireEvent.click(fruitsBranch);
-		keyboard('{Shift>}[ArrowDown]{/Shift}');
+		userEvent.keyboard('{Shift>}[ArrowDown]{/Shift}');
 
 		const fruitsList = fruitsBranch.parentElement?.parentElement?.nextElementSibling as HTMLElement;
 		const fruitsSelectedAfterKeys = fruitsList.querySelectorAll('[aria-selected="true"]');

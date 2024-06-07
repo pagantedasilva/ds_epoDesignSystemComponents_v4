@@ -1,16 +1,15 @@
 import React from 'react';
 
-import { IPropTypes } from './ButtonGroupDoc';
 import { Button, TButton } from '../../Button';
+import { IPropTypes } from './ButtonGroupDoc';
 
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { ButtonGroup } from '..';
-import { Tooltip } from '../../Tooltip';
-import { DropdownButton } from '../../Dropdown-button';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Badge } from '../../Badge';
+import { DropdownButton } from '../../Dropdown-button';
 import { TItem } from '../../Dropdown-button/types';
-import { Popover, StatefulPopover } from '../../Popover';
+import { Popover } from '../../Popover';
 
 export default {
 	title: 'Drupal/Basics/Button-group',

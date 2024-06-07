@@ -2,14 +2,11 @@ import React from 'react';
 
 import { useStyletron } from '../../../Themes';
 
-import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
-import { iconWrapperStyle } from '../styles';
-import { MIcon } from '../../Icon';
 import { Button } from '../../Button';
-import { PriorityContainer } from '../../Priority-container';
-import ToggleDropdownButton from '../../Priority-container/Components/ToggleDropdownButton';
-import { ButtonGroup } from '../../Button-group';
 import { DropdownButton } from '../../Dropdown-button';
+import { MIcon } from '../../Icon';
+import { iconWrapperStyle } from '../styles';
+import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 	size,
@@ -39,9 +36,10 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 				cursor: 'pointer',
 			},
 			...iconWrapperStyle(size),
+			marginRight: 'var(--epods--space-inset-xs2)',
 		});
 
-	const utilitiesButtons = React.useMemo(() => {
+	const utilitiesButtons = () => {
 		let utilities: IUtilityButtonType[] = [];
 
 		/**
@@ -103,7 +101,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 		}
 
 		return utilities;
-	}, [enableAppSwitcher, enableSettings, enableHelp, enable2ndWindow, extraUtilityActions]);
+	};
 
 	const isSelectedInternalButton = (type) => {
 		if (Object.values(ActiveSideCanvas).includes(activeSideCanvas)) {
@@ -114,9 +112,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 	return (
 		<>
 			<DropdownButton
-				className={css({ display: 'var(--epods--header-utility-dropdown-button-display) !important' })}
-				icon={''}
-				iconChevron="more_horiz"
+				className={css({
+					display: 'var(--epods--header-utility-dropdown-button-display) !important',
+					...iconWrapperStyle(size),
+					alignItems: 'center',
+				})}
+				size={size}
+				iconChevron=""
 				theme="tertiary-phantom"
 				aria-label="open utility buttons list"
 				styleListContainer={{
@@ -130,33 +132,26 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 						onClickCallback();
 					}
 				}}
-				items={utilitiesButtons.map(({ label, icon, onClickCallback, type, isActive }) => {
+				items={utilitiesButtons().map(({ label, icon, onClickCallback, type, isActive }) => {
 					return { label, icon, type, onClickCallback, isActive };
 				})}
-			/>
+			>
+				<MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
+			</DropdownButton>
 			<div className={classname}>
-				{utilitiesButtons.map(({ type, icon, onClickCallback, isActive }, index) => {
+				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive }, index) => {
 					return (
 						<Button
 							className={iconContainerClassname}
-							style={{
-								order: `${utilitiesButtons.length} - ${index}`,
-							}}
 							isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
 							onClick={(event) => {
 								onClickCallback && onClickCallback(event);
 							}}
 							tabIndex={0}
 							theme="tertiary-phantom"
-							arial-label={`${icon} label`}
+							aria-label={`${icon} label`}
 							endEnhancer={() => (
-								<MIcon
-									icon={icon}
-									size="var(--epods--icon-medium)"
-									color="var(--epods--color-text-primary)"
-									title="menu icon"
-									className={classname}
-								/>
+								<MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
 							)}
 						/>
 					);

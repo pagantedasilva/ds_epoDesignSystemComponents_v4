@@ -72,7 +72,6 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -150,6 +149,8 @@ export const WithoutLogoUseCase = ({ ...args }: HeaderNeutralProps) => {
 			productName='Digital file repository'
 			enableAppSwitcher={isAppSwitcherEnabled}
 			enableSettings={isSettingsEnabled}
+			appSwitcherTitle='Apps and services'
+			settingsTitle='Settings'
 			onClickEnableSettings={(event) => console.log('Settings was clicked')}
 			settingsContainer={<div className='pl-m'>Container of the settings</div>}
 			leftLayout={<div className='d-flex align-items-center'>

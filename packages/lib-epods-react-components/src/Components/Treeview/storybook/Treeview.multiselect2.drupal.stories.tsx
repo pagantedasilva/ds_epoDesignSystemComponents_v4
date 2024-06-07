@@ -3,13 +3,13 @@ import React from 'react';
 import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
-import { TreeView } from '../TreeView';
-import { Card } from '../../Card';
-import { Button } from '../../Button';
-import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
+import { flattenTree, LabelArrow, LabelCheckBox, LabelIcon, TreeItem } from '../';
 import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
+import { Card } from '../../Card';
 import { StatefulPopover } from '../../Popover';
+import { TreeView } from '../index';
+import { Label, LabelActions, LabelContainer } from '../viewTreeItem';
 
 export default {
     title: 'Drupal/Navigation/Treeview/MultiselectOption02',
@@ -70,7 +70,7 @@ export default {
                     const [text, setText] = React.useState('');
                     const [selected, setSelected] = React.useState<any>(null);
                     const [css] = useStyletron();
-                    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+                    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
                     return (
                         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
                             <div
@@ -94,7 +94,7 @@ export default {
                                     defaultDisabledIds={[4, 5]}
                                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                                    onSelect={({ treeState }) => {
                                         console.log(treeState.selectedIds);
                                         setSelected(treeState.selectedIds);
                                     }}
@@ -104,13 +104,10 @@ export default {
                                         isBranch,
                                         isExpanded,
                                         isSelected,
-                                        isDisabled,
                                         isHalfSelected,
                                         getNodeProps,
-                                        level,
                                         handleSelect,
                                         handleExpand,
-                                        dispatch,
                                     }) => {
                                         return (
                                             <TreeItem {...getNodeProps({ onClick: handleExpand })}>
@@ -132,14 +129,15 @@ export default {
                                                             ignoreBoundary
                                                             content={<span>Edit details</span>}
                                                         >
-                                                            <span>
-                                                                <Button
-                                                                    size="compact"
-                                                                    theme="secondary"
-                                                                    iconBefore="mode_edit"
-                                                                    onClick={() => setText(element.name)}
-                                                                />
-                                                            </span>
+                                                            <Button
+                                                                tabIndex={0}
+                                                                size="compact"
+                                                                theme="secondary"
+                                                                name="edit"
+                                                                title="edit"
+                                                                iconBefore="mode_edit"
+                                                                onClick={() => setText(element.name)}
+                                                            />
                                                         </StatefulPopover>
                                                     </LabelActions>
                                                 </LabelContainer>
@@ -218,7 +216,7 @@ export const Example = () => {
     const [text, setText] = React.useState('');
     const [selected, setSelected] = React.useState<any>(null);
     const [css] = useStyletron();
-    const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+    const tifOptions = selected && Array.from(selected).map((value, key) => <p key={key}>{data[value as any].name}</p>);
     return (
         <div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
             <div
@@ -242,7 +240,7 @@ export const Example = () => {
                     defaultDisabledIds={[4, 5]}
                     onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
                     onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
-                    onSelect={({ treeState, element, isSelected, ...rest }) => {
+                    onSelect={({ treeState }) => {
                         console.log(treeState.selectedIds);
                         setSelected(treeState.selectedIds);
                     }}
@@ -252,13 +250,10 @@ export const Example = () => {
                         isBranch,
                         isExpanded,
                         isSelected,
-                        isDisabled,
                         isHalfSelected,
                         getNodeProps,
-                        level,
                         handleSelect,
                         handleExpand,
-                        dispatch,
                     }) => {
                         return (
                             <TreeItem {...getNodeProps({ onClick: handleExpand })}>

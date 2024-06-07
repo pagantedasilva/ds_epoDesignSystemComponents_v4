@@ -69,7 +69,6 @@ export const PlaygroundLite = (args: ButtonGroupProps) => {
 					tooltip={{
 						content: 'Go to applications',
 						placement: 'bottomLeft',
-						children: '',
 					}}
 					iconBefore="apps"
 					aria-label="Apps"

@@ -21,7 +21,6 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
         endEnhancer={() => <MIcon
             icon="menu"
             size="var(--epods--icon-medium)"
-            color="var(--epods--color-text-primary)"
             title="menu icon"
             className={classname}
         />}

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { StyleObject, Theme, useStyletron } from '../../Themes';
+import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
+import meta from '../../meta-data.json';
 import { Button } from '../Button';
 import { MIcon, NoIcon } from '../Icon';
-import { Popover } from '../Popover';
-import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
-import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
-import meta from '../../meta-data.json';
 import { TItem } from '../List/types';
+import { Popover } from '../Popover';
 import { UncontrolledPopover } from '../Popover/view';
 
 type TUtilClassname = {
@@ -27,7 +27,7 @@ export const ListItemStyle = ({
 	$selected,
 	$isHighlighted,
 	$disabled,
-	size,
+	size = 'default',
 	isCustom,
 }: {
 	$theme: typeof Theme;
@@ -38,6 +38,12 @@ export const ListItemStyle = ({
 	isCustom?: boolean;
 }) => {
 	const _hoverDisabled = $disabled ? { borderColor: 'transparent' } : {};
+	const fontSizeMap = {
+		compact: 'var(--epods--dropdown-compact-font-size)',
+		large: 'var(--epods--dropdown-large-font-size)',
+		mini: 'var(--epods--dropdown-mini-font-size)',
+		default: 'var(--epods--dropdown-default-font-size)',
+	};
 
 	return {
 		display: 'flex',
@@ -45,14 +51,7 @@ export const ListItemStyle = ({
 		justifyContent: 'space-between',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontWeight: '100',
-		fontSize:
-			size === 'compact'
-				? 'var(--epods--dropdown-compact-font-size)'
-				: size === 'large'
-				  ? 'var(--epods--dropdown-large-font-size)'
-				  : size === 'mini'
-				    ? 'var(--epods--dropdown-mini-font-size)'
-				    : 'var(--epods--dropdown-default-font-size)',
+		fontSize: fontSizeMap[size],
 		...marginSize(
 			'var(--epods--space-inset-xs)',
 			'var(--epods--space-inset-xs)',
@@ -676,10 +675,12 @@ export const ButtonLists = ({ items }: any) => {
 	});
 
 	return (
-		<FocusManager direction={ArrowDirection.UpDown} whitelistSelector='button[data-epo="list-option-button"]' enableLooping>
-			<ul className={css({ padding: 0, margin: 0, listStyle: "none" })}>
-				{_items}
-			</ul>
+		<FocusManager
+			direction={ArrowDirection.UpDown}
+			whitelistSelector='button[data-epo="list-option-button"]'
+			enableLooping
+		>
+			<ul className={css({ padding: 0, margin: 0, listStyle: 'none' })}>{_items}</ul>
 		</FocusManager>
 	);
 };
