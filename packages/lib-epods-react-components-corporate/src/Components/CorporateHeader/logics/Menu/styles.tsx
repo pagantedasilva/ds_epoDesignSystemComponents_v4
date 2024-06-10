@@ -60,6 +60,13 @@ export const showMenu1Styles: StyleObject = {
 	},
 };
 
+export const showMenu3Styles: StyleObject = {
+	display: 'block',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'none',
+	},
+};
+
 export const hideMenuStyles: StyleObject = {
 	display: 'none',
 	[CorporateHeaderXLBreakpoint]: {
@@ -68,6 +75,10 @@ export const hideMenuStyles: StyleObject = {
 };
 
 export const hideMenu1Styles: StyleObject = {
+	display: 'none',
+};
+
+export const hideMenu3Styles: StyleObject = {
 	display: 'none',
 };
 

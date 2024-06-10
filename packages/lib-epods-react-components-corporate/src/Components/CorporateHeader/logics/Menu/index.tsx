@@ -11,13 +11,17 @@ import {
 	showMenu1Styles,
 	hideMenuStyles,
 	hideMenu1Styles,
+	showMenu3Styles,
+	hideMenu3Styles,
 	level2ChildrenWrapperStyles,
 	level2ChildrenListStyles,
+	level2RightStyles,
 } from './styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 import CorporateHeaderNavigationItemLvl2 from '../NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl2Left from '../NavigationItemLvl2Left';
+import CorporateHeaderNavigationItemLvl2Right from '../NavigationItemLvl2Right';
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
@@ -106,12 +110,12 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 		return null;
 	});
 
-	// const NavigationItemLvl2RightComponent = React.Children.map(selectedLevel1Props?.children, child => {
-	// 	if (child.type === CorporateHeaderNavigationItemLvl2) {
-	// 		return child;
-	// 	}
-	// 	return null;
-	// });
+	const NavigationItemLvl2RightComponent = React.Children.map(selectedLevel1Props?.children, child => {
+		if (child.type === CorporateHeaderNavigationItemLvl2Right) {
+			return child;
+		}
+		return null;
+	});
 
 	return (
 		<>
@@ -132,6 +136,10 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 					<div className={css({ ...level2ChildrenWrapperStyles })}>
 						{NavigationItemLvl2LeftComponent}
 						<div className={css({ ...level2ChildrenListStyles })}>{NavigationItemLvl2Components}</div>
+						{context.selectedMenu !== 3 && NavigationItemLvl2RightComponent}
+						{context.selectedMenu === 3 && (
+							<div className={css({ ...level2RightStyles })}>{context.selectedLevel2Props?.children}</div>
+						)}
 					</div>
 				</div>
 			)}
@@ -159,7 +167,7 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 				<div
 					className={css({
 						...menuCommonStyles,
-						...(context.selectedMenu === 3 ? showMenuStyles : hideMenuStyles),
+						...(context.selectedMenu === 3 ? showMenu3Styles : hideMenu3Styles),
 					})}
 				>
 					{selectedLevel2Props?.value && (

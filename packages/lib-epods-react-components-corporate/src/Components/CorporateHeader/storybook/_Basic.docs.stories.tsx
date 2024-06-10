@@ -11,6 +11,7 @@ import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
 import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl3 from '../logics/NavigationItemLvl3';
 import CorporateHeaderNavigationItemLvl2Left from '../logics/NavigationItemLvl2Left';
+import CorporateHeaderNavigationItemLvl2Right from '../logics/NavigationItemLvl2Right';
 import { useStyletron } from '../../../Themes';
 import { CorporateHeaderStandardProps } from '../types';
 import { ContentCard, ContentCardContent } from '../../ContentCard';
@@ -43,6 +44,7 @@ const tabSection = (
 	<CorporateHeaderTabSection>
 		<CorporateHeaderNavigationItemLvl1 value="Searching for patents">
 			<CorporateHeaderNavigationItemLvl2Left>test left</CorporateHeaderNavigationItemLvl2Left>
+			<CorporateHeaderNavigationItemLvl2Right>test right</CorporateHeaderNavigationItemLvl2Right>
 			<CorporateHeaderNavigationItemLvl2 value="1-1 item">
 				<CorporateHeaderNavigationItemLvl3 value="1-1-1 item" />
 				<CorporateHeaderNavigationItemLvl3 value="1-1-2 item" />
