@@ -1,15 +1,9 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React, { useRef, useState } from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarMenuItem } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
-import { Button } from '../../Button';
-import { Popover, StatefulPopover } from '../../Popover';
-import { useUID } from 'react-uid';
-import useOnClickOutside from '../../../Utilities/hooks/useOnClickOutside'
 import ReactFocusLock from 'react-focus-lock';
 
 export default {
