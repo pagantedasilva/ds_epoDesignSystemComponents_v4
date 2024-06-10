@@ -280,10 +280,11 @@ export const View = memo((props: HistoryProps) => {
                                             <TopLeft>
                                                 {history.phase && history.currentAction.phase && <Badge
                                                     id="phase-header-badge"
+                                                    size="compact"
                                                     backgroundColor={getPhaseDetails(history.currentAction.phase)?.backgroundColor}
-                                                    className={`history-header-badge ml-s mr-m my-auto ${css({
+                                                    className={`phase-header-badge mr-s my-auto ${css({
                                                         minWidth: 'max-content !important',
-                                                        color: 'var(--epods--color-text-inverted)'
+                                                        color: 'var(--epods--color-text-inverted) !important'
                                                     })}`}
                                                 >
                                                     {history.currentAction.phase}

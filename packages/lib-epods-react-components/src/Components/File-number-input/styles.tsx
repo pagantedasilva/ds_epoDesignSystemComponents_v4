@@ -14,10 +14,10 @@ export const containerStyleBySize = (size) => {
 	}
 
 	return {
-		borderTopLeftRadius: '4px',
-		borderTopRightRadius: '4px',
-		borderBottomRightRadius: '4px',
-		borderBottomLeftRadius: '4px',
+		borderTopLeftRadius: 'var(--epods--border-radius)',
+		borderTopRightRadius: 'var(--epods--border-radius)',
+		borderBottomRightRadius: 'var(--epods--border-radius)',
+		borderBottomLeftRadius: 'var(--epods--border-radius)',
 		...containerSizes[size]
 	}
 }
