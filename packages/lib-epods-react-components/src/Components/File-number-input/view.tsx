@@ -173,8 +173,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const containerFocusStyle = isInputFocused ?
 		{
 			...focusRingOutline,
-			// ...focusRingInset,
-			// ...focusRingNoGap,
 			...borderRadius('var(--epods--border-radius)'),
 		} : {};
 
