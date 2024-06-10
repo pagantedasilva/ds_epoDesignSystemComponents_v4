@@ -119,6 +119,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
+                    key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
                     arial-label={`${icon} label`}

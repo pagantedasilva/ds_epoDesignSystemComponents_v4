@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 import * as meta from '../../../meta-data.json';
 
@@ -6,7 +6,8 @@ import { useStyletron } from '../../../Themes';
 import { headerRootStyles } from '../styles';
 import { IDummyProps } from '../types';
 
-const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 'default', ...rest }: IDummyProps) => {
+const HeaderContainer = (props: IDummyProps) => {
+	const { className, children, backgroundColor, zIndex, size = 'default', ...rest } = props;
 	const [css]: any = useStyletron();
 
 	let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size }));

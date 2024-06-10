@@ -548,7 +548,7 @@ export const argTypes = {
 		},
 	},
 	productLogoClassname: {
-		description: 'Classname of th eproduct logo',
+		description: 'Classname of the product logo',
 		defaultValue: "",
 		name: (
 			<>
@@ -595,6 +595,31 @@ export const argTypes = {
 		},
 		control: {
 			type: 'ReactNode',
+		},
+	},
+	showProductLogoTooltipWhenViewportWidthHas: {
+		description: 'Shows product name as a tooltip when the viewport is less then value. The prop is corelated with the product name. See DFR usecase storybook.',
+		defaultValue: "",
+		name: (
+			<>
+				<h5 className="m-0 mb-xs">showProductLogoTooltipWhenViewportWidthHas</h5>
+			</>
+		),
+		table: {
+			category: 'Layout',
+			disable: false,
+			type: {
+				summary: 'number',
+			},
+			defaultValue: {
+				summary: "1280",
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'number',
 		},
 	},
 	toggleSidebar: {
