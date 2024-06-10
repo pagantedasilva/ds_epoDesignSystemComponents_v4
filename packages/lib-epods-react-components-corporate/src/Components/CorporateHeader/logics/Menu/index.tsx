@@ -11,9 +11,13 @@ import {
 	showMenu1Styles,
 	hideMenuStyles,
 	hideMenu1Styles,
+	level2ChildrenWrapperStyles,
+	level2ChildrenListStyles,
 } from './styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
+import CorporateHeaderNavigationItemLvl2 from '../NavigationItemLvl2';
+import CorporateHeaderNavigationItemLvl2Left from '../NavigationItemLvl2Left';
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
@@ -88,6 +92,27 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 		context.setSelectedLevel2Props([]);
 	};
 
+	const NavigationItemLvl2Components = React.Children.map(selectedLevel1Props?.children, child => {
+		if (child.type === CorporateHeaderNavigationItemLvl2) {
+			return child;
+		}
+		return null;
+	});
+
+	const NavigationItemLvl2LeftComponent = React.Children.map(selectedLevel1Props?.children, child => {
+		if (child.type === CorporateHeaderNavigationItemLvl2Left) {
+			return child;
+		}
+		return null;
+	});
+
+	// const NavigationItemLvl2RightComponent = React.Children.map(selectedLevel1Props?.children, child => {
+	// 	if (child.type === CorporateHeaderNavigationItemLvl2) {
+	// 		return child;
+	// 	}
+	// 	return null;
+	// });
+
 	return (
 		<>
 			{selectedLevel1Props?.children && (
@@ -104,7 +129,10 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 							onClick={onPreviousClick}
 						/>
 					)}
-					<div>{selectedLevel1Props?.children}</div>
+					<div className={css({ ...level2ChildrenWrapperStyles })}>
+						{NavigationItemLvl2LeftComponent}
+						<div className={css({ ...level2ChildrenListStyles })}>{NavigationItemLvl2Components}</div>
+					</div>
 				</div>
 			)}
 		</>

@@ -3,6 +3,7 @@ import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint, CorporateHead
 
 const rootXLStyles: StyleObject = {
 	zIndex: '-1',
+	backgroundColor: 'var(--epods--corporateheader-menu-background-color-xl)',
 };
 
 export const rootStyles: StyleObject = {
@@ -36,7 +37,11 @@ export const contentWrapperStyles: StyleObject = {
 	position: 'relative',
 	width: '100%',
 	height: '100%',
-	[CorporateHeaderXLBreakpoint]: {},
+	[CorporateHeaderXLBreakpoint]: {
+		maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+		marginRight: 'auto',
+		marginLeft: 'auto',
+	},
 };
 
 export const menuCommonStyles: StyleObject = {
@@ -64,4 +69,37 @@ export const hideMenuStyles: StyleObject = {
 
 export const hideMenu1Styles: StyleObject = {
 	display: 'none',
+};
+
+export const level2ChildrenWrapperStyles: StyleObject = {
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'grid',
+		gridTemplateColumns: 'repeat(3, 1fr)',
+		gap: 'var(--epods--space-inset-m2)',
+		maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+		marginRight: 'auto',
+		marginLeft: 'auto',
+	},
+};
+
+export const level2LeftStyles: StyleObject = {
+	display: 'none',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'block',
+		gridColumn: '1 / span 1',
+	},
+};
+
+export const level2RightStyles: StyleObject = {
+	display: 'none',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'block',
+		gridColumn: '3 / span 1',
+	},
+};
+
+export const level2ChildrenListStyles: StyleObject = {
+	[CorporateHeaderXLBreakpoint]: {
+		gridColumn: '2 / span 1',
+	},
 };
