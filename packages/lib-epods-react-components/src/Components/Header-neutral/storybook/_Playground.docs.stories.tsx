@@ -165,7 +165,16 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				enable2ndWindow={is2ndWindowEnabled}
 				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
 				helpTitle='Help'
-				helpContainer={<div className='pl-m'>Container of the help</div>}
+				helpContainer={({ close }) => {
+					return <div>
+						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+						<div className="px-m d-flex justify-content-end">
+							<div>
+								<Button onClick={() => close()}>Close</Button>						
+							</div>
+						</div>
+					</div>
+				}}
 				settingsContainer={<div className='pl-m'>Container of the settings</div>}
 				leftLayout={<div className='d-flex align-items-center'>
 					{isLeftLayoutDisplayed ? leftLayout : null}
