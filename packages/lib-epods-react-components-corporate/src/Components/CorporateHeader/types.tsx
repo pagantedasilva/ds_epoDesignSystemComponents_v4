@@ -5,6 +5,10 @@ export type CorporateHeaderStandardProps = {
 	};
 } & React.ComponentPropsWithRef<any>;
 
+export type BorderBottomProps = {
+	isScrolled?: boolean;
+} & React.ComponentProps<'div'>;
+
 export type MenuItemProps = {
 	hideInMenu?: boolean;
 } & React.ComponentProps<'div'>;

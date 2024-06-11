@@ -4,6 +4,9 @@ import { rootStyles } from './styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import { CorporateHeaderContext } from '../..';
 import { EpoLogo } from './assets/EpoLogo';
+import { EpoLogoText } from './assets/EpoLogoText';
+import { CorporateHeaderMDBreakpoint } from '../../styles';
+
 export const CorporateHeaderLogoSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
@@ -16,10 +19,52 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 
 		const { isOpened, setIsOpened, isScrolled } = context;
 
+		const leftLogoSize = () => {
+			if (isScrolled) {
+				return {
+					transition: '0.5s',
+					width: '52px',
+					height: '52px',
+					[CorporateHeaderMDBreakpoint]: {
+						width: '74px',
+						height: '74px',
+					},
+				};
+			} else {
+				return {
+					transition: '0.5s',
+					width: '74px',
+					height: '74px',
+				};
+			}
+		};
+
+		const rightLogoSize = () => {
+			if (isScrolled) {
+				return {
+					width: '0',
+					height: '0',
+					transition: '0.5s',
+					[CorporateHeaderMDBreakpoint]: {
+						display: 'block',
+						width: '74px',
+						height: '74px',
+					},
+				};
+			} else {
+				return {
+					transition: '0.5s',
+					width: '74px',
+					height: '74px',
+				};
+			}
+		};
+
 		return (
 			<div className={`${className} ${css({ ...rootStyles, ...overrides?.style })}`} {...rest} ref={ref}>
-				<div>
-					<EpoLogo />
+				<div className={css({ display: 'flex' })}>
+					<EpoLogo className={css({ ...leftLogoSize() })} />
+					<EpoLogoText className={css({ ...rightLogoSize() })} />
 				</div>
 			</div>
 		);

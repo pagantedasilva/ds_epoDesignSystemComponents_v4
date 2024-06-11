@@ -11,6 +11,7 @@ import {
 	tabSectionRootStyles,
 } from './styles';
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
+import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
 import { CorporateHeaderStandardProps, CorporateHeaderNavigationItemProps } from './types';
 import { CorporateHeaderMenu } from './logics/Menu';
 import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
@@ -84,6 +85,18 @@ export const CorporateHeader = React.forwardRef(
 			}
 		}, [isOpened]);
 
+		useEffect(() => {
+			const handleScroll = () => {
+				setIsScrolled(window.scrollY > 0);
+			};
+
+			window.addEventListener('scroll', handleScroll);
+
+			return () => {
+				window.removeEventListener('scroll', handleScroll);
+			};
+		}, []);
+
 		return (
 			<div
 				className={`${className} ${css({
@@ -105,6 +118,7 @@ export const CorporateHeader = React.forwardRef(
 					</div>
 					<CorporateHeaderMenu />
 				</CorporateHeaderContext.Provider>
+				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
 			</div>
 		);
 	},
