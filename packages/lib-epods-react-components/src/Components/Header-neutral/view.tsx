@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
@@ -115,8 +114,8 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return <>
-		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
-			<div data-header="product" className='d-flex align-items-center'>
+		<HeaderContainer data-testid='epo-header-neutral' backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
+			<div data-header="product" className='d-flex align-items-center' data-testid='epo-header-product-name'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
 				{productLogo && <ProductLogo 
 					tooltipProductLogo={tooltipProductLogo} 
@@ -135,7 +134,7 @@ export const View = (props: IDummyProps) => {
 				{leftLayout}
 				{rightLayout}
 			</div>
-			<div className='d-flex' data-epo="header-right-container">
+			<div className='d-flex' data-epo="header-right-container" data-testid='epo-header-utility-area'>
 				<Utilities
 					size={size}
 					extraUtilityActions={extraUtilityActions}
@@ -161,6 +160,7 @@ export const View = (props: IDummyProps) => {
 			</div>
 		</HeaderContainer>
 		<SideCanvas
+		data-testid='epo-header-sidecanvas'
 			ref={ref}
 			className={css({ zIndex: '1 !important', padding: '200px' })}
 			offset={size === 'compact' ? "42px" : "60px"}
