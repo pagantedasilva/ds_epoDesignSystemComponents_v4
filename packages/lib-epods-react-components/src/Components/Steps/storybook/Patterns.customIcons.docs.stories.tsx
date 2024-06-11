@@ -23,6 +23,23 @@ export const CustomIcons = ({
 
 	const [_activeIndex, _setActiveIndex] = React.useState(activeIndex);
 
+	
+    const items = [
+		{
+			icon: 'apps',
+			label: '1'
+		},
+		{
+			icon: 'mode_edit',
+			label: '2'
+		},
+		{
+			icon: 'home',
+			label: '3'
+		},
+	];
+	
+
 	return (
 		<div className="p-m my-0" style={{ width: '500px', height: '250px' }}>
 			<Steps

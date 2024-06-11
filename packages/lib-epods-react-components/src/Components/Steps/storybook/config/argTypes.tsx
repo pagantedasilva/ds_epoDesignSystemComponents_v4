@@ -2,7 +2,6 @@ export const argTypes = {
     story: { table: { disable: true } },
     id: { table: { disable: true } },
     activeIndex: { table: { disable: true } },
-    model: { table: { disable: true } },
     style: { table: { disable: true } },
     className: { table: { disable: true } },
     onSelect: { table: { disable: true } },
@@ -33,11 +32,29 @@ export const argTypes = {
         control: { type: 'text' },
         defaultValue: 'person, chair, cash, check'
     },
+    model: {
+        table: {category: 'Content'},
+        control: {type: 'object'},
+        defaultValue: [
+            {
+                icon: 'apps',
+                label: 'Label 1'
+            },
+            {
+                icon: 'mode_edit',
+                label: 'Label 2'
+            },
+            {
+                icon: 'home',
+                label: 'Label 3'
+            },
+        ],
+    },
     variant: {
         description: 'Defines the variant of the component',
         table: { category: 'Content', type: 'select' },
         control: { type: 'select', options: ['square-number', 'circle-number', 'square-icon'] },
-        defaultValue: 'Square',
+        defaultValue: 'square-icon',
         type: { summary: ['square-number', 'circle-number', 'square-icon'] }
     }
 }

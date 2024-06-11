@@ -1,8 +1,0 @@
-.p-steps .p-steps-item:before {
-  border-top: none;
-}
-
-.p-steps .p-steps-item {
-  justify-content: left;
-  flex-basis: 0;
-}
