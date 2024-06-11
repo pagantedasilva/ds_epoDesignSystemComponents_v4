@@ -156,6 +156,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 	return <>
 		<HeaderNeutral
 			{...args}
+			tooltipProductLogo={"Digital File Repository"}
+			showProductLogoTooltipWhenViewportWidthHas={900}
 			productLogo
 			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
@@ -169,10 +171,15 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			onClickEnableSettings={(event) => console.log('Settings was clicked')}
 			settingsContainer={({ close }) => {
 				return <div>
-					<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-					<div className="px-m d-flex justify-content-end">
-						<div>
-							<Button onClick={() => close()}>Apply</Button>						
+					<div className="h-100">
+						Content of settings
+					</div>
+					<div>
+						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+						<div className="px-m d-flex justify-content-end">
+							<div>
+								<Button onClick={() => close()}>Apply</Button>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -182,7 +189,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 					<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
 					<div className="px-m d-flex justify-content-end">
 						<div>
-							<Button onClick={() => close()}>Close</Button>						
+							<Button onClick={() => close()}>Close</Button>
 						</div>
 					</div>
 				</div>

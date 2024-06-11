@@ -14,6 +14,8 @@ import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
 
+import { useResizeDetector } from '../../Lib/ResizeDetector';
+
 export const View = (props: IDummyProps) => {
 	const {
 		backgroundColor = 'var(--epods--color-bg)',
@@ -48,10 +50,12 @@ export const View = (props: IDummyProps) => {
 		leftLayoutClassname,
 		rightLayoutClassname,
 		tooltipProductLogo,
+		showProductLogoTooltipWhenViewportWidthHas,
 		...rest
 	} = props;
 
 	const [css]: any = useStyletron();
+	const { width, height, ref: headerRef } = useResizeDetector<HTMLElement>({});
 
 	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
 		return ActiveSideCanvas.NONE;
@@ -113,7 +117,13 @@ export const View = (props: IDummyProps) => {
 		<HeaderContainer data-testid='epo-header-neutral' backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 			<div data-header="product" className='d-flex align-items-center' data-testid='epo-header-product-name'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
-				{productLogo && <ProductLogo tooltipProductLogo={tooltipProductLogo} size={size} productLogoClassname={productLogoClassname} productLogoContainer={productLogoContainer} />}
+				{productLogo && <ProductLogo 
+					tooltipProductLogo={tooltipProductLogo} 
+					size={size} 
+					productLogoClassname={productLogoClassname} 
+					productLogoContainer={productLogoContainer} 
+					tooltipPlacement={toggleSidebar ? 'bottom' : 'bottomLeft' } 
+					showProductLogoTooltipWhenViewportWidthHas={showProductLogoTooltipWhenViewportWidthHas} />}
 				{productName && <div className={css({
 					display: 'var(--epods--header-product-name-display)',
 					paddingRight: 'var(--epods--space-inset-s2)',

@@ -19,17 +19,21 @@ export const PopoverListItem = (props: any) => {
 			className={css({
 				display: 'flex',
 				alignItems: 'center',
-				width: '100%',
-				borderRadius: 'var(--epods--list-item-border-radius)',
-				padding: 'var(--epods--space-inset-xs)',
-				height: '30px',
+				// borderRadius: 'var(--epods--list-item-border-radius)',
+				// margin: 'var(--epods--space-inset-xs)',
+
+				paddingTop: 'var(--epods--space-inset-xs)',
+				paddingRight: 'var(--epods--space-inset-s)',
+				paddingBottom: 'var(--epods--space-inset-xs)',
+				paddingLeft: 'var(--epods--space-inset-s)',
+
 				justifyContent: 'space-between',
 				gap: '7px',
-
+				border: "var(--epods--list-item-transparent-border)",
 				cursor: disabled ? 'default' : 'pointer',
 				':hover': {
 					backgroundColor: disabled ? undefined : 'var(--epods--color-bg-visited)',
-					border: disabled ? undefined : 'var(--epods--list-item-hover-border)',
+					// border: disabled ? undefined : 'var(--epods--list-item-hover-border)',
 				},
 				':disabled, [aria-disabled="true"]': {
 					backgroundColor: 'transparent !important',
@@ -42,7 +46,6 @@ export const PopoverListItem = (props: any) => {
 					display: 'flex',
 					alignItems: 'center',
 					gap: '6px',
-					paddingLeft: !icon ? '24px' : undefined, // 18px the icon with + 6px gap
 				})}
 			>
 				{icon && <MIcon icon={icon} />}
@@ -51,7 +54,7 @@ export const PopoverListItem = (props: any) => {
 						fontFamily: 'var(--epods--font-secondary)',
 						fontWeight: '100',
 						fontSize: '16px',
-						// size === 'compact'
+						// size === 'compact' // TODO: Check why size conditions not work and apply it to fontSize
 						// 	? 'var(--epods--dropdown-compact-font-size)'
 						// 	: size === 'large'
 						// 	? 'var(--epods--dropdown-large-font-size)'

@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
 import { ProjectData } from '../AppSwitcher/types';
+import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
 
@@ -68,6 +69,17 @@ export interface IProductLogo {
 	 * Render logo as ReactNode
 	 */
 	productLogoContainer?: React.ReactNode;
+	/**
+	 * Render logo as ReactNode
+	 */
+	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Shows product name as a tooltip when th eviewport is less then value.
+	 * The prop is corelated with the product name
+	 * See DFR usecase storybook
+	 * Default value: 1280px
+	 */
+	showProductLogoTooltipWhenViewportWidthHas?: number;
 }
 
 export interface IUtilityButtonType {

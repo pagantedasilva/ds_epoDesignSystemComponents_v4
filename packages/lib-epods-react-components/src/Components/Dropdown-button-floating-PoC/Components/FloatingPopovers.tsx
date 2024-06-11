@@ -1,3 +1,5 @@
+import * as React from 'react';
+
 import {
 	autoUpdate,
 	flip,
@@ -23,9 +25,26 @@ import {
 	useRole,
 	useTypeahead,
 } from '@floating-ui/react';
-import * as React from 'react';
+
 import { useStyletron } from 'styletron-react';
 import { PopoverListItem } from './PopoverListItem';
+
+const hoverFocusLiCss = {
+	border: 'var(--epods--list-item-hover-border)',
+	borderRadius: 'var(--epods--list-item-border-radius)',	
+}
+
+const liCss = {
+	backgroundColor: 'transparent',
+	outline: "none",
+	padding: '0',
+	listStyleType: "none",
+	border: "var(--epods--list-item-transparent-border)",
+	':focus': hoverFocusLiCss,
+	':focus-visible': hoverFocusLiCss,
+}
+
+
 
 const MenuContext = React.createContext<{
 	getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -141,19 +160,14 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 
 		return (
 			<FloatingNode id={nodeId}>
-				<button
-					ref={useMergeRefs([refs.setReference, item.ref, forwardedRef])}
+				<li
+					ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
 					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
 					role={isNested ? 'menuitem' : undefined}
 					data-open={isOpen ? '' : undefined}
 					data-nested={isNested ? '' : undefined}
 					data-focus-inside={hasFocusInside ? '' : undefined}
-					className={css({
-						backgroundColor: 'transparent',
-						border: 'none',
-						padding: '0',
-						width: isNested ? '100%' : 'fit-content',
-					})}
+					className={css(liCss)}
 					{...getReferenceProps(
 						parent.getItemProps({
 							...props,
@@ -167,7 +181,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 					aria-label={label}
 				>
 					{isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
-				</button>
+				</li>
 				<MenuContext.Provider
 					value={{
 						activeIndex,
@@ -189,18 +203,19 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 									<ul
 										ref={refs.setFloating}
 										className={css({
-											padding: '4px',
+											padding: 'var(--epods--space-inset-xs)',
 											borderRadius: '6px',
 											outline: '0',
 											display: 'flex',
 											flexDirection: 'column',
-											gap: '4px',
+											gap: 'var(--epods--space-inset-s)',
 											width: '300px',
 											maxHeight: '80vh',
 											overflowY: 'auto',
 											boxShadow: 'var(--epods--box-shadow-third-bottom)',
 											background: 'var(--epods--color-bg-third-elevation)',
 											border: '1px solid lightgrey',
+											zIndex: 'var(--epods--zindex-dropdown)',
 										})}
 										style={floatingStyles}
 										{...getFloatingProps()}
@@ -236,11 +251,10 @@ export const MenuItem = React.forwardRef<
 	const isActive = listItem.index === menu.activeIndex;
 
 	return (
-		<button
-			ref={useMergeRefs([listItem.ref, forwardedRef])}
+		<li
+			ref={useMergeRefs<HTMLElement>([listItem.ref, forwardedRef])}
 			role="menuitem"
 			tabIndex={isActive ? 0 : -1}
-			disabled={item.disabled}
 			aria-disabled={item.disabled}
 			{...menu.getItemProps({
 				onClick(event: React.MouseEvent<HTMLButtonElement>) {
@@ -253,15 +267,10 @@ export const MenuItem = React.forwardRef<
 				},
 			})}
 			aria-label={item.label}
-			className={css({
-				backgroundColor: 'white',
-				border: 'none',
-				padding: '0',
-				width: '100%',
-			})}
+			className={css(liCss)}
 		>
 			{React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
-		</button>
+		</li>
 	);
 });
 
