@@ -1,6 +1,3 @@
-import { ThemeColors } from '../theme-colors';
-import { ColorPalette } from '../../base/colorPalette';
-
 export const Treeview = {};
 
 export const CustomTreeview = {
