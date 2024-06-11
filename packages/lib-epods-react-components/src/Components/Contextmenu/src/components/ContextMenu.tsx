@@ -2,8 +2,8 @@ import React, { ForwardedRef, forwardRef } from 'react';
 import meta from '../../../../meta-data.json';
 import { ContextMenuFontSize } from '../../styles';
 import { ContextMenuProps } from '../types';
-import { StyleObject, useStyletron } from './../../../../Themes';
-import { borderColor, borderRadius, borderWidth } from './../../../../Utilities/utils/Theming';
+import { StyleObject, useStyletron } from '../../../../Themes';
+import { borderColor, borderRadius, borderWidth } from '../../../../Utilities/utils/Theming';
 
 export const ContextMenu = forwardRef(
 	(

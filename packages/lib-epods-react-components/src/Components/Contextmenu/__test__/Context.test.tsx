@@ -2,7 +2,7 @@ import { cleanup, render } from '@testing-library/react';
 import { toHaveNoViolations } from 'jest-axe';
 import React from 'react';
 
-import { ContextFooter, ContextMenu, ContextMenuItem, LabelView, TagSubMenu } from '../';
+import { ContextFooter, ContextMenu, ContextMenuItem, LabelView, TagSubMenu } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 
