@@ -4,7 +4,6 @@ import { Button } from '../Button';
 import {
 	buttonSectionRootStyles,
 	hideButtonStyles,
-	logoSectionRootStyles,
 	rootInnerStyles,
 	rootStyles,
 	rootWrapperStyles,
@@ -19,6 +18,8 @@ import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
 	setIsOpened: React.Dispatch<React.SetStateAction<boolean>>;
+	isScrolled: boolean;
+	setIsScrolled: React.Dispatch<React.SetStateAction<boolean>>;
 	selectedMenu: number;
 	setSelectedMenu: React.Dispatch<React.SetStateAction<number>>;
 	selectedItemProps?: CorporateHeaderNavigationItemProps | null;
@@ -35,7 +36,8 @@ export const CorporateHeader = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const [isOpened, setIsOpened] = useState(true);
+		const [isOpened, setIsOpened] = useState(false);
+		const [isScrolled, setIsScrolled] = useState(false);
 		const [selectedMenu, setSelectedMenu] = useState(0);
 		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
 		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
@@ -46,6 +48,8 @@ export const CorporateHeader = React.forwardRef(
 			() => ({
 				isOpened,
 				setIsOpened,
+				isScrolled,
+				setIsScrolled,
 				selectedMenu,
 				setSelectedMenu,
 				selectedItemProps,
@@ -57,8 +61,28 @@ export const CorporateHeader = React.forwardRef(
 				selectedLevel2Props,
 				setSelectedLevel2Props,
 			}),
-			[isOpened, selectedMenu, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props],
+			[
+				isOpened,
+				isScrolled,
+				selectedMenu,
+				selectedItemProps,
+				level1Items,
+				selectedLevel1Props,
+				selectedLevel2Props,
+			],
 		);
+
+		useEffect(() => {
+			if (isOpened === false) {
+				setTimeout(() => {
+					setSelectedMenu(0);
+					setSelectedItemProps(null);
+					setLevel1Items([]);
+					setSelectedLevel1Props([]);
+					setSelectedLevel2Props([]);
+				}, 500);
+			}
+		}, [isOpened]);
 
 		return (
 			<div
@@ -81,43 +105,6 @@ export const CorporateHeader = React.forwardRef(
 					</div>
 					<CorporateHeaderMenu />
 				</CorporateHeaderContext.Provider>
-			</div>
-		);
-	},
-);
-
-// const createCorporateHeaderSubcomponent = (styles: object) => {
-// 	return React.forwardRef((props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-// 		const { children, className = '', overrides, ...rest } = props;
-// 		const [css] = useStyletron();
-
-// 		return (
-// 			<div className={`${className} ${css({ ...styles, ...overrides?.style })}`} {...rest} ref={ref}>
-// 				{children}
-// 			</div>
-// 		);
-// 	});
-// };
-
-export const CorporateHeaderLogoSection = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
-		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
-
-		if (!context) {
-			throw new Error('CorporateHeaderLogoSection must be used within a CorporateHeader');
-		}
-
-		const { isOpened, setIsOpened } = context;
-
-		return (
-			<div
-				className={`${className} ${css({ ...logoSectionRootStyles, ...overrides?.style })}`}
-				{...rest}
-				ref={ref}
-			>
-				{children}
 			</div>
 		);
 	},

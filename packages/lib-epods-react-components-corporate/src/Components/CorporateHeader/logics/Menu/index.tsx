@@ -1,27 +1,28 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { CorporateHeaderContext } from '../..';
-import {
-	closedRootStyles,
-	rootStyles,
-	openedRootStyles,
-	menuCommonStyles,
-	contentWrapperStyles,
-	showMenuStyles,
-	showMenu1Styles,
-	hideMenuStyles,
-	hideMenu1Styles,
-	showMenu3Styles,
-	hideMenu3Styles,
-	level2ChildrenWrapperStyles,
-	level2ChildrenListStyles,
-	level2RightStyles,
-} from './styles';
+import { Button } from '../../../Button';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 import CorporateHeaderNavigationItemLvl2 from '../NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl2Left from '../NavigationItemLvl2Left';
 import CorporateHeaderNavigationItemLvl2Right from '../NavigationItemLvl2Right';
+import {
+	closedRootStyles,
+	contentWrapperStyles,
+	hideMenu1Styles,
+	hideMenu3Styles,
+	hideMenuStyles,
+	level2ChildrenListStyles,
+	level2ChildrenWrapperStyles,
+	level2RightStyles,
+	menuCommonStyles,
+	openedRootStyles,
+	rootStyles,
+	showMenu1Styles,
+	showMenu3Styles,
+	showMenuStyles,
+} from './styles';
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
@@ -54,6 +55,7 @@ export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () =>
 				<CorporateHeaderMenuLevel1 />
 				<CorporateHeaderMenuLevel2 />
 				<CorporateHeaderMenuLevel3 />
+				<CloseButtonXL />
 			</div>
 		</div>
 	);
@@ -181,5 +183,33 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 				</div>
 			)}
 		</>
+	);
+};
+
+const CloseButtonXL: React.FC<CorporateHeaderStandardProps> = () => {
+	const [css] = useStyletron();
+	const context = useContext(CorporateHeaderContext);
+
+	if (!context) {
+		throw new Error('CorporateHeaderMenuLevel3 must be used within a CorporateHeader');
+	}
+
+	return (
+		<div
+			className={css({
+				position: 'absolute',
+				top: '0',
+				right: '0',
+				transform: 'translateX(100%) translateY(calc(-100% - 12px))',
+			})}
+		>
+			<Button
+				theme="minimal"
+				aria-label="Close button"
+				onlyIcon
+				iconBefore="close"
+				onClick={() => context.setIsOpened(lastState => !lastState)}
+			/>
+		</div>
 	);
 };

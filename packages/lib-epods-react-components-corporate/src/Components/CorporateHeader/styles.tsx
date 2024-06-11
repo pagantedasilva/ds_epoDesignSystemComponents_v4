@@ -33,11 +33,6 @@ export const rootInnerStyles: StyleObject = {
 	justifyContent: 'space-between',
 };
 
-export const logoSectionRootStyles: StyleObject = {
-	flexGrow: '1',
-	flexBasis: '0',
-};
-
 export const tabSectionRootStyles: StyleObject = {
 	display: 'none',
 	[CorporateHeaderXLBreakpoint]: {

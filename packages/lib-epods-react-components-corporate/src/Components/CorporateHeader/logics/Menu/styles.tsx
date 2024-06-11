@@ -12,7 +12,8 @@ export const rootStyles: StyleObject = {
 	width: '100%',
 	transition: 'transform 0.5s',
 	right: '0',
-	paddingTop: '42px',
+	paddingTop: '64px',
+	paddingBottom: '64px',
 };
 
 export const closedRootStyles: StyleObject = {

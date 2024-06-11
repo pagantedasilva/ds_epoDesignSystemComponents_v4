@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import { Button } from '../../../Button';
+import { rootStyles } from './styles';
 
 interface CorporateHeaderHamburgerButtonProps {
 	ariaLabel: string;
@@ -16,14 +17,7 @@ const CorporateHeaderHamburgerButton: React.FC<CorporateHeaderHamburgerButtonPro
 	const [css] = useStyletron();
 
 	return (
-		<div
-			className={`${opened ? 'is-active' : ''} ${css({
-				border: 0,
-				padding: 0,
-				background: 'none',
-				zIndex: 1,
-			})}`}
-		>
+		<div className={`${opened ? 'is-active' : ''} ${css({ ...rootStyles })}`}>
 			{opened ? (
 				<Button theme="minimal" aria-label={ariaLabel} onlyIcon iconBefore="close" onClick={onToggle} />
 			) : (
