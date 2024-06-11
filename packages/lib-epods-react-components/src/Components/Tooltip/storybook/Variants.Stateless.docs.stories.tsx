@@ -23,7 +23,7 @@ const meta: Meta<PopoverProps> = {
 					onMouseLeave={() => setOpen(false)}
 				>
 					<span role="button" tabIndex={0}>
-						Hover here
+						Click here
 					</span>
 				</StatelessTooltip>
 			</p>
