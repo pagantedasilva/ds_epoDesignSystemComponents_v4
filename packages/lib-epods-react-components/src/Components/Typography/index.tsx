@@ -1,10 +1,12 @@
 import { useStyletron } from 'baseui';
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { StyleObject } from 'src/Themes';
 import { withTooltip } from './../../Utilities/hoc/withTooltip';
 import meta from '../../meta-data.json';
 import { withLayerTooltip } from '../Layer';
 import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu-next';
+import { Tooltip } from '../Tooltip';
+import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 const _type = {
 	P: {
@@ -100,89 +102,151 @@ const _type = {
 };
 
 type IParagraph = {
-	size?: 'mini' | 'compact' | 'default' | 'large';
+	styles?: 'P' | 'H1' | 'H2' | 'H3' | 'H4' | 'H5' | 'H6' | 'C5' | 'C5s' | 'C6';
 	limitWidth?: boolean;
 } & React.ComponentProps<'p'>;
 
-export const BaseParagraph = ({ ...props }: { styles: 'P' | 'C5' | 'C5s' | 'C6' } & IParagraph) => {
-	const { className, styles, ...rest } = props;
+export const BaseParagraph = ({ ...props }: IParagraph) => {
+	const { className, styles = 'P', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<p data-epo={`epo-c6-${meta.version}`} className={`${css(_type[styles])} ${className}`} {...rest}>
+		<p data-epo={`epo-p-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</p>
 	);
 };
 
+type TruncatedProps = {
+	truncate?: boolean | number;
+	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT],
+	tooltipIgnoreBoundary?: boolean,
+}
+
+export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, ref: any) => {
+	const { className, styles = 'P', truncate = 1, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
+	const [titleHasEllipsis, setTitleHasEllipsis] = useState(false);
+	const [css] = useStyletron();
+
+	const isTextClamped = (e) => e.target.scrollHeight > e.target.clientHeight;
+	const isTextTruncate = (e) => e.target.scrollWidth > e.target.clientWidth;
+
+	const handleTitleHasEllipsis = (e) => {
+		setTitleHasEllipsis(isTextClamped(e) || isTextTruncate(e));
+	}
+
+	const setEllipsis = (lines: typeof props.truncate) => {
+		return truncate
+			? ({
+				display: '-webkit-box',
+				'-webkit-line-clamp': lines === true ? 1 : lines,
+				'-webkit-box-orient': 'vertical',
+				overflow: 'hidden',
+				whiteSpace: 'normal',
+			} as StyleObject)
+			: {};
+	};
+
+	return (
+		<Tooltip ignoreBoundary={tooltipIgnoreBoundary} placement={tooltipPlacement} content={titleHasEllipsis ? props.children : ''}>
+			<span
+				ref={ref}
+				data-epo={`epo-span-${meta.version}`}
+				className={`${className} ${css({
+					..._type[styles],
+					...setEllipsis(truncate),
+				})}`}
+				onMouseOver={handleTitleHasEllipsis}
+				{...rest}>
+				{props.children}
+			</span>
+		</Tooltip>
+	);
+});
+
+export const SPAN = React.forwardRef((props: IParagraph, ref: any) => {
+	const { className, styles = 'P', ...rest } = props;
+	const [css] = useStyletron();
+
+	return (
+		<span
+			ref={ref}
+			data-epo={`epo-span-${meta.version}`}
+			className={`${className} ${css(_type[styles])}`}
+			{...rest}>
+			{props.children}
+		</span>
+	);
+});
+
 export const H1 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H1', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h1 data-epo={`epo-h1-${meta.version}`} className={`${css(_type['H1'])} ${className}`} {...rest}>
+		<h1 data-epo={`epo-h1-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h1>
 	);
 };
 
 export const H2 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H2', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h2 data-epo={`epo-h2-${meta.version}`} className={`${css(_type['H2'])} ${className}`} {...rest}>
+		<h2 data-epo={`epo-h2-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h2>
 	);
 };
 
 export const H3 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H3', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h3 data-epo={`epo-h3-${meta.version}`} className={`${css(_type['H3'])} ${className}`} {...rest}>
+		<h3 data-epo={`epo-h3-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h3>
 	);
 };
 
 export const H4 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H4', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h4 data-epo={`epo-h4-${meta.version}`} className={`${css(_type['H4'])} ${className}`} {...rest}>
+		<h4 data-epo={`epo-h4-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h4>
 	);
 };
 
 export const H5 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H5', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h5 data-epo={`epo-h5-${meta.version}`} className={`${css(_type['H5'])} ${className}`} {...rest}>
+		<h5 data-epo={`epo-h5-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h5>
 	);
 };
 
 export const H6 = (props: IParagraph) => {
-	const { className, ...rest } = props;
+	const { className, styles = 'H6', ...rest } = props;
 
 	const [css] = useStyletron();
 
 	return (
-		<h6 data-epo={`epo-h6-${meta.version}`} className={`${css(_type['H6'])} ${className}`} {...rest}>
+		<h6 data-epo={`epo-h6-${meta.version}`} className={`${className} ${css(_type[styles])}`} {...rest}>
 			{props.children}
 		</h6>
 	);
@@ -204,16 +268,17 @@ export const C6 = (props: IParagraph) => {
 	return <BaseParagraph styles="C6" {...props} />;
 };
 
-export const _Paragraph = (
+export const Paragraph = (
 	props: {
+		size?: 'mini' | 'compact' | 'default' | 'large';
 		truncate?: boolean | number;
 		columnWidth?: number;
 		columnCount?: number;
-		contextualContent?: React.ReactNode;
+		//contextualContent?: React.ReactNode;
 		paragraphRef?: any;
 	} & IParagraph,
 ) => {
-	const { className, truncate, contextualContent, paragraphRef, ...rest } = props;
+	const { className, truncate, paragraphRef, ...rest } = props;
 	const [css] = useStyletron();
 
 	const sizes = (_s: typeof props.size) => {
@@ -229,79 +294,46 @@ export const _Paragraph = (
 	const setEllipsis = (lines: typeof props.truncate) => {
 		return props.truncate
 			? ({
-					display: '-webkit-box',
-					'-webkit-line-clamp': lines === true ? 1 : lines,
-					'-webkit-box-orient': 'vertical',
-					overflow: 'hidden',
-			  } as StyleObject)
+				display: '-webkit-box',
+				'-webkit-line-clamp': lines === true ? 1 : lines,
+				'-webkit-box-orient': 'vertical',
+				overflow: 'hidden',
+			} as StyleObject)
 			: {};
 	};
 
 	const columsCount = (columnCount?: typeof props.columnCount) => {
 		return columnCount
 			? {
-					columnCount: columnCount,
-					columnGap: 'var(--epods--space-inset-l)',
-					columnRuleStyle: 'solid',
-					columnRuleWidth: '1px',
-					columnRuleColor: 'var(--epods--color-border-light)',
-			  }
+				columnCount: columnCount,
+				columnGap: 'var(--epods--space-inset-l)',
+				columnRuleStyle: 'solid',
+				columnRuleWidth: '1px',
+				columnRuleColor: 'var(--epods--color-border-light)',
+			}
 			: {};
 	};
 	const columsWidth = (columnWidth?: typeof props.columnWidth) => {
 		return columnWidth
 			? {
-					columnWidth: columnWidth + 'px',
-					columnGap: 'var(--epods--space-inset-l)',
-					columnRuleStyle: 'solid',
-					columnRuleWidth: '1px',
-					columnRuleColor: 'var(--epods--color-border-light)',
-			  }
+				columnWidth: columnWidth + 'px',
+				columnGap: 'var(--epods--space-inset-l)',
+				columnRuleStyle: 'solid',
+				columnRuleWidth: '1px',
+				columnRuleColor: 'var(--epods--color-border-light)',
+			}
 			: {};
 	};
-
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() {
-		console.log('Show');
-	}
-	function onHide() {
-		console.log('Hide');
-	}
-
-	if (contextualContent) {
-		return (
-			<>
-				<p
-					data-epo={`epo-paragraph-${meta.version}`}
-					className={`${css({
-						...sizes(props.size),
-						...setEllipsis(truncate),
-						...columsCount(props.columnCount),
-						...columsWidth(props.columnWidth),
-					})} ${className}`}
-					tabIndex={0}
-					onContextMenu={onContextMenu}
-					{...rest}
-					ref={paragraphRef}
-				>
-					{props.children}
-				</p>
-				<ContextMenu {...menuProps} closeOnClick>
-					<ContextMenuItem>{contextualContent}</ContextMenuItem>
-				</ContextMenu>
-			</>
-		);
-	}
 
 	return (
 		<p
 			data-epo={`epo-paragraph-${meta.version}`}
-			className={`${css({
+			className={`${className} ${css({
 				...sizes(props.size),
 				...setEllipsis(truncate),
 				...columsCount(props.columnCount),
 				...columsWidth(props.columnWidth),
-			})} ${className}`}
+			})}`}
 			{...rest}
 			ref={paragraphRef}
 		>
@@ -309,47 +341,26 @@ export const _Paragraph = (
 		</p>
 	);
 };
-export const Paragraph = withLayerTooltip(_Paragraph);
 
-export const TParagraph = (props: any) => {
-	let myRef = React.useRef<any>();
-	const isTextClamped = () => myRef?.current?.scrollHeight > myRef?.current?.clientHeight;
-	const isTextTruncate = () => myRef?.current?.scrollWidth > myRef?.current?.clientWidth;
+export const TParagraph = withLayerTooltip(Paragraph);
 
-	const [isTruncated, setIsTruncated] = React.useState({});
-
-	React.useEffect(() => {
-		setIsTruncated(_tt());
-	}, [myRef]);
-
-	const _tt = () => {
-		if (isTextClamped() || isTextTruncate()) {
-			return {
-				tooltip: {
-					triggerType: 'hover',
-					content: (
-						<Paragraph size={props.size} className="m-0 text-inverted">
-							{props.children}
-						</Paragraph>
-					),
-				},
-			};
-		}
-		return {};
-	};
-
-	return <Paragraph paragraphRef={myRef} {...props} {...isTruncated} />;
-};
-
-export const _Label = (
+export const Label = (
 	props: {
-		truncate?: boolean | number;
+		size?: 'mini' | 'compact' | 'default' | 'large';
 		$as?: string;
-	} & IParagraph &
+	} & TruncatedProps & IParagraph &
 		React.ComponentProps<'a'>,
 ) => {
-	const { className, limitWidth = false, truncate, $as, ...rest } = props;
+	const { className, limitWidth = false, truncate, $as, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
+	const [titleHasEllipsis, setTitleHasEllipsis] = useState(false);
 	const [css] = useStyletron();
+
+	const isTextClamped = (e) => e.target.scrollHeight > e.target.clientHeight;
+	const isTextTruncate = (e) => e.target.scrollWidth > e.target.clientWidth;
+
+	const handleTitleHasEllipsis = (e) => {
+		setTitleHasEllipsis(isTextClamped(e) || isTextTruncate(e));
+	}
 
 	const sizes = (_s?: 'mini' | 'compact' | 'default' | 'large') => {
 		if (_s == 'mini') {
@@ -375,29 +386,25 @@ export const _Label = (
 	const setEllipsis = (lines: typeof props.truncate) => {
 		return props.truncate
 			? ({
-					display: '-webkit-box',
-					'-webkit-line-clamp': lines === true ? 1 : lines,
-					'-webkit-box-orient': 'vertical',
-					overflow: 'hidden',
-			  } as StyleObject)
+				display: '-webkit-box',
+				'-webkit-line-clamp': lines === true ? 1 : lines,
+				'-webkit-box-orient': 'vertical',
+				overflow: 'hidden',
+			} as StyleObject)
 			: {};
 	};
 
-	const width = (_limitWidth: typeof props.limitWidth) => {
-		return _limitWidth ? { width: '480px' } : {};
-	};
-
 	return (
-		<>
+		<Tooltip ignoreBoundary={tooltipIgnoreBoundary} placement={tooltipPlacement} content={titleHasEllipsis ? props.children : ''}>
 			{$as == 'a' ? (
 				<a
 					data-epo={`epo-label-${meta.version}`}
-					className={`${css({
+					className={`${className} ${css({
 						...sizes(props.size),
 						...setEllipsis(truncate),
-						...width(limitWidth),
 						marginBottom: '0px',
-					})} ${className}`}
+					})}`}
+					onMouseOver={handleTitleHasEllipsis}
 					{...rest}
 				>
 					{props.children}
@@ -405,30 +412,36 @@ export const _Label = (
 			) : (
 				<p
 					data-epo={`epo-label-${meta.version}`}
-					className={`${css({
+					className={`${className} ${css({
 						...sizes(props.size),
 						...setEllipsis(truncate),
-						...width(limitWidth),
 						marginBottom: '0px',
-					})} ${className}`}
+					})}`}
+					onMouseOver={handleTitleHasEllipsis}
 					{...rest}
 				>
 					{props.children}
 				</p>
 			)}
-		</>
+		</Tooltip>
 	);
 };
 
-export const Label = withLayerTooltip(_Label);
-
-const _Caption = (
+export const Caption = (
 	props: {
-		truncate?: boolean | number;
-	} & IParagraph,
+		size?: 'mini' | 'compact' | 'default' | 'large';
+	} & TruncatedProps & IParagraph,
 ) => {
-	const { className, limitWidth = false, truncate, ...rest } = props;
+	const { className, limitWidth = false, truncate, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
+	const [titleHasEllipsis, setTitleHasEllipsis] = useState(false);
 	const [css] = useStyletron();
+
+	const isTextClamped = (e) => e.target.scrollHeight > e.target.clientHeight;
+	const isTextTruncate = (e) => e.target.scrollWidth > e.target.clientWidth;
+
+	const handleTitleHasEllipsis = (e) => {
+		setTitleHasEllipsis(isTextClamped(e) || isTextTruncate(e));
+	}
 
 	const sizes = (_s: typeof props.size) => {
 		if (_s == 'large') {
@@ -448,31 +461,27 @@ const _Caption = (
 	const setEllipsis = (lines: typeof props.truncate) => {
 		return props.truncate
 			? ({
-					display: '-webkit-box',
-					'-webkit-line-clamp': lines === true ? 1 : lines,
-					'-webkit-box-orient': 'vertical',
-					overflow: 'hidden',
-			  } as StyleObject)
+				display: '-webkit-box',
+				'-webkit-line-clamp': lines === true ? 1 : lines,
+				'-webkit-box-orient': 'vertical',
+				overflow: 'hidden',
+			} as StyleObject)
 			: {};
 	};
 
-	const width = (_limitWidth: typeof props.limitWidth) => {
-		return _limitWidth ? { width: '480px' } : {};
-	};
-
 	return (
-		<span
-			data-epo={`epo-caption-${meta.version}`}
-			className={`${css({
-				...sizes(props.size),
-				...setEllipsis(truncate),
-				...width(limitWidth),
-			})} ${className}`}
-			{...rest}
-		>
-			{props.children}
-		</span>
+		<Tooltip ignoreBoundary={tooltipIgnoreBoundary} placement={tooltipPlacement} content={titleHasEllipsis ? props.children : ''}>
+			<span
+				data-epo={`epo-caption-${meta.version}`}
+				className={`${className} ${css({
+					...sizes(props.size),
+					...setEllipsis(truncate),
+				})}`}
+				onMouseOver={handleTitleHasEllipsis}
+				{...rest}
+			>
+				{props.children}
+			</span>
+		</Tooltip>
 	);
 };
-
-export const Caption = withTooltip(_Caption);
