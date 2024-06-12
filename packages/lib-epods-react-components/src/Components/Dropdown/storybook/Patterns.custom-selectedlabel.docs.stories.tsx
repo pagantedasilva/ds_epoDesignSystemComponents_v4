@@ -1,11 +1,9 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
-import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { MIcon } from '../../Icon';
+import { FormControl } from '../../Form-control';
+import { Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/Custom Selected Label',
@@ -72,13 +70,13 @@ export default {
 			</FormControl>
 		</div>
 	);
-};`
-			}
+};`,
+			},
 		},
 	},
 };
 
-export const CustomSelectedLabel = (args: ISmartProps) => {
+export const CustomSelectedLabel = () => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const customValueLabel = ({ option }: any) => {
@@ -125,7 +123,7 @@ export const CustomSelectedLabel = (args: ISmartProps) => {
 					clearable={false}
 					getValueLabel={customValueLabel}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 				/>
 			</FormControl>
 		</div>

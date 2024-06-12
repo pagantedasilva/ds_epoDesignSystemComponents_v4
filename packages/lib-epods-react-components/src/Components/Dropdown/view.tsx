@@ -1,16 +1,15 @@
+import { mergeOverrides } from 'baseui';
+import { Option } from 'baseui/select';
+import MultiValue from 'baseui/select/multi-value';
+import SelectComponent from 'baseui/select/select-component';
+import SingleValue from 'baseui/select/value';
 import React, { useState } from 'react';
-import { IDummyProps } from './types';
+import { LocaleProvider, useStyletron } from '../../Themes';
 import { localeDropdown } from './i18n';
+import { overrides as customOverrides } from './overrides';
 import { presets } from './presets';
 import { OptionLabel } from './styles';
-import { overrides as customOverrides } from './overrides';
-import { LocaleProvider, useStyletron } from '../../Themes';
-import { mergeOverrides } from 'baseui';
-import { Overrides } from 'baseui/overrides';
-
-const SelectComponent = require('baseui/select/select-component').default;
-const MultiValue = require('baseui/select/multi-value').default;
-const SingleValue = require('baseui/select/value').default;
+import { IDummyProps } from './types';
 
 /**
  * Used to use the expected ref - to be removed when we update bseui library
@@ -33,6 +32,17 @@ function useCombinedRefs(...refs: any) {
 
 	return targetRef;
 }
+
+const elementBefore = (_props: IDummyProps, option: Option, item: string) => {
+	if (_props.itemBefore) {
+		if (_props.preset == 'multi') {
+			return item == 'selected'
+				? presets(option, _props.textMultiSummary?.toString()).multi.itemBefore.selected
+				: presets(option, _props.textMultiSummary?.toString()).multi.itemBefore.default;
+		}
+		return item == 'selected' ? _props.itemBefore.selected?.() : _props.itemBefore.default?.();
+	}
+};
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
@@ -91,20 +101,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [combinedRef]);
 
-	const elementBefore = (_props: any, option: any, item: any) => {
-		if (_props.itemBefore) {
-			if (_props.preset == 'multi') {
-				return item == 'selected'
-					? presets(option, _props.textMultiSummary).multi.itemBefore.selected
-					: presets(option, _props.textMultiSummary).multi.itemBefore.default;
-			}
-			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
-		}
-	};
-
-	const getLabel = ({ option }: any) => {
+	const getLabel = ({ option }: Option) => {
 		const itemBefore =
-			props.value && props.value.find((element: any) => element.id == option.id) ? (
+			props.value && props.value.find((element: Option) => element.id == option.id) ? (
 				<span>{elementBefore(props, option, 'selected')}</span>
 			) : (
 				<span>{elementBefore(props, option, 'default')}</span>
@@ -112,24 +111,38 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				<div style={{
-					display: 'flex', alignItems: 'center', width: '100%',
-					height: 'var(--epods--list-item-' + size + '-height)'
-				}}>
-					{itemBefore}
-					<span>{option.before}</span>
-					{/* 
-					Note: we need font-family inherit as the selected one
-                    is bold and the global styles for the span override this :( 
-					*/}
-					<OptionLabel>{option.label}</OptionLabel>
-					<span>{option.after}</span>
-				</div>
+				{option.separator ? (
+					<div
+						className={css({
+							height: '1px',
+							background: 'var(--epods--color-border-light)',
+							width: '100%',
+							marginTop: '0',
+							marginBottom: '0',
+						})}
+					></div>
+				) : (
+					<div
+						style={{
+							display: 'flex',
+							alignItems: 'center',
+							width: '100%',
+							height: 'var(--epods--list-item-' + size + '-height)',
+						}}
+					>
+						<span className={css({ paddingTop: '3px' })}>{itemBefore}</span>
+						<span>{option.before}</span>
+						{/* Note: we need font-family inherit as the selected one
+					is bold and the global styles for the span override this :( */}
+						<OptionLabel>{option.label}</OptionLabel>
+						<span>{option.after}</span>
+					</div>
+				)}
 			</React.Fragment>
 		);
 	};
 
-	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef) as any;
+	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef);
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
@@ -153,7 +166,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						setIsExpanded(false);
 						props.onClose && props.onClose();
 					}}
-					overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+					overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				/>
 				<span ref={mountNodeRef}></span>
 			</div>

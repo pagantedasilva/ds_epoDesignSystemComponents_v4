@@ -86,8 +86,8 @@ export const overrides = (
 		ValueContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					...(valueContainerInputBadge(props) as any),
-					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					...valueContainerInputBadge(props),
+					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
 				};
 			},
