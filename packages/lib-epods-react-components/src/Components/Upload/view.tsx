@@ -17,19 +17,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { testId = 'epo-upload', onError, onUpload, ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
 	const [update, setUpdate] = useState(false);
-	let myRef: FileUpload | null;
 
-	const handleUpload = () => {
-		if (myRef !== null) {
-			myRef.upload();
+	const myRef: any = React.createRef();
+
+	const getRef = () => {
+		if (!ref) {
+			return myRef;
 		}
+		return ref;
 	};
 
 	const handleClear = () => {
-		if (myRef !== null) {
-			myRef.clear();
-			setUpdate((prev) => !prev); // Force re-render
-		}
+		getRef().current.clear();
+		setUpdate((prev) => !prev); // Force re-render
 	};
 
 	const handleOnUpload = (e: FileUploadUploadEvent) => {
@@ -55,9 +55,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		>
 			<FileUpload
 				key={update} // Use key to force a new mount of the component
-				ref={(ref) => {
-					myRef = ref;
-				}}
+				ref={getRef()}
 				{...rest}
 				itemTemplate={(file: object, options: ItemTemplateOptions) => getItemTemplate(file, options)}
 				emptyTemplate={(props: FileUploadProps) => emptyTemplate(props)}
@@ -65,7 +63,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				chooseOptions={chooseOptions(props.mode, props.auto, props.chooseLabel, props.chooseOptions)}
 				uploadOptions={uploadOptions(props.uploadOptions)}
 				cancelOptions={cancelOptions(props.cancelOptions)}
-				uploadHandler={handleUpload}
 				onUpload={handleOnUpload}
 				onError={handleOnError}
 				mode={props.mode || 'advanced'}
