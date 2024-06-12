@@ -159,9 +159,7 @@ As a developer, please check and verify the accessibility of your developments a
 - W3C WAI (Web Accessibility Initiative): <https://www.w3.org/WAI/tips/developing/>
 - W3C ARIA Authoring Practices Guide (APG): <https://www.w3.org/WAI/ARIA/apg/>
 
-Additional information can be found in EPO's confluence:
-
-- <https://confluence-p.internal.epo.org/display/DSM/Accessibility>
+Additional information can be found in DS' [drupal](https://designsystem.internal.epo.org/resources-and-support/getting-started/developers/accessibility).
 
 ### VS Code Plugins
 
