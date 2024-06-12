@@ -58,7 +58,7 @@ export const LabelContainer = (props: any) => {
 				display: 'flex',
 				alignItems: 'center',
 				overflow: 'hidden',
-				padding: '2px',
+				padding: '4px',
 				margin: '-2px',
 			}}
 		>
