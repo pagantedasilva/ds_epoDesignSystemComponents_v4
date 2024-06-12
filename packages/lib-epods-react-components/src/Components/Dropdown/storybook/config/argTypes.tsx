@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const argTypes = {
 	preset: {
 		description: 'Configuration for the dropdown',
@@ -105,19 +103,19 @@ export const argTypes = {
 		table: { category: 'Theme and layout' },
 	},
 	disableClearTooltip: {
-        description: 'Clear tooltip is not displayed',
-        table: {
-            category: 'Theme and layout',
-            type: {
-                summary: 'Boolean',
-            },
-            defaultValue: {
-                summary: false,
-            }
-        },
-        defaultValue: false,
-        control: { type: 'boolean' }
-    },
+		description: 'Clear tooltip is not displayed',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		defaultValue: false,
+		control: { type: 'boolean' },
+	},
 	isLoading: {
 		description: 'Defines if the select is in a loading (async) state',
 		table: { category: 'Theme and layout' },
