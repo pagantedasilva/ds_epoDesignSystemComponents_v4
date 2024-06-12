@@ -1,4 +1,5 @@
 import { StyleObject } from 'src/Themes';
+import { CorporateHeaderMDBreakpoint } from '../../styles';
 
 export const rootWrapperStyles: StyleObject = {
 	height: '2px',
@@ -44,4 +45,7 @@ export const scrolledLeftStyles: StyleObject = {
 	height: '100%',
 	backgroundColor: 'var(--epods--color-corporate-red)',
 	width: 'calc(var(--epods--corporateheader-root-x-padding) + 52px)',
+	[CorporateHeaderMDBreakpoint]: {
+		width: 'calc(var(--epods--corporateheader-root-x-padding) + 75px)',
+	},
 };

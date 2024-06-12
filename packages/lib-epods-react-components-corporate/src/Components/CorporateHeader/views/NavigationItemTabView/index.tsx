@@ -1,11 +1,7 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React from 'react';
 import { CorporateHeaderNavigationItemViewProps } from '../../types';
-import { StyleObject } from 'src/Themes';
-
-export const rootStyles: StyleObject = {
-	padding: 'var(--epods--space-inset-m)',
-};
+import { rootStyles, rootSelectedStyles, rootUnselectedStyles, textStyles } from './styles';
 
 const CorporateHeaderNavigationItemTabView: React.FC<CorporateHeaderNavigationItemViewProps> = ({
 	value,
@@ -15,9 +11,12 @@ const CorporateHeaderNavigationItemTabView: React.FC<CorporateHeaderNavigationIt
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ ...rootStyles })} onClick={onClick}>
-			tab - {isSelected ? 'true' : 'false'} - {value}
-		</div>
+		<button
+			className={css({ ...rootStyles, ...(isSelected ? rootSelectedStyles : rootUnselectedStyles) })}
+			onClick={onClick}
+		>
+			<div className={css({ ...textStyles })}>{value}</div>
+		</button>
 	);
 };
 
