@@ -6,14 +6,14 @@
 
 ## Working with the DS
 
-The design system (DS) team uses [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/) to work within the EPO environment (Citrix VDI). In this section you will find an step by step explanation on how to setup WSL and the DS project to be able to run and work with it. 
+The design system (DS) team uses [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/) to work within the EPO environment (Citrix VDI). In this section you will find an step-by-step explanation of how to setup WSL and the DS project, to be able to run and work with it. 
 
 >[!WARNING]  
 >In the following sections you will find a [list of the software](#software-and-tooling) and the [setup](setup-wsl) the DS team uses, feel free to use the tooling and environment you are most comfortable with, but we only support the software and setup mentioned in this guide.
 
 ### Software and tooling
 >[!NOTE]
->As mentioned in the PDF onboarding you to EPO and CITRIX, the EPO has an internal folder **`W:/EPM/Software`** with some of the necessary installers, those installers will be allowed to use higher privileges within the VDI so it is recommended installing from there if possible.   
+>As mentioned in the PDF onboarding you to EPO and CITRIX, the EPO has an internal folder **`W:/EPM/Software`** with some of the necessary installers. Those installers will be allowed to use higher privileges within the VDI, so it is recommended installing from there if possible.   
 
 All the software mentioned should be straightforward to find and install, no higher privileges required. Please check any and all installers before running them. All the software in this section should be installed within the Windows machine.
 
@@ -22,20 +22,18 @@ All the software mentioned should be straightforward to find and install, no hig
 * Set up `Git`, follow GitHub's [documentation](https://docs.github.com/en/get-started/getting-started-with-git/set-up-git#setting-up-git).
 
 #### Extra information & sources
-
 * Developing in WSL within VScode: [official documentation](https://code.visualstudio.com/docs/remote/wsl).
 * Git & GitHub: GitHub's [documentation](https://docs.github.com).
 
 ### Setup WSL
-
-It is recommended to read WSL's [official documentation](https://learn.microsoft.com/en-us/windows/wsl) before proceeding. It is not mandatory but will help you understand what you are doing and why. All of the steps that are shown on these guide come from the official WSL documentation. We will link the specific sections matching each step.
+It is recommended to read WSL's [official documentation](https://learn.microsoft.com/en-us/windows/wsl) before proceeding. It is not mandatory but will help you understand what you are doing and why. All the steps that are shown in this guide come from the official WSL documentation. We will link the specific sections matching each step.
 
 The DS is using the Linux distribution `Ubuntu-22.04` it should be supported until Apr 2032 as per [Ubuntu's release cycle](https://ubuntu.com/about/release-cycle). Same as with the tooling, you are welcome to use any OS you are comfortable with, but the DS team will only give support to the one specified in this guide.
 
-In this section you will need to use different terminals. We recommend using windows' program `Terminal` that allows for different terminals to live within the same window. 
+In this section you will need to use different terminals. We recommend using Windows' program `Terminal` that allows for different terminals to live within the same window. 
 
 #### Install WSL in Windows
-To install WSL you will need to open `PowerShell` terminal and run the following command: `wsl --install -d Ubuntu-22.04`. This command will install WSL and the ubuntu distribution in one go. Installing might take a few minutes, and you will need to restart the VDI after this installation process.
+To install WSL you will need to open `PowerShell` terminal and run the following command: `wsl --install -d Ubuntu-22.04`. This command will install WSL and the Ubuntu distribution in one go. Installation may take a few minutes, and you will need to restart the VDI after this process.
 
 >[!IMPORTANT]
 >The next steps and commands will be executed within the WSL. To open a terminal into the WSL you can either open the `WSL` app or open it from the `Terminal` selector.
@@ -48,20 +46,20 @@ To install WSL you will need to open `PowerShell` terminal and run the following
 >|:--:| 
 >|*Terminal APP selector*|
 >
-### Setup NodeJS on WSL
 
-The DS team uses `NVM` a node version manager to quickly install and switch between versions of NodeJS. To install and setup NodeJS you will need to follow the steps below matching the [official WSL documentation](https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl?source=recommendations#install-nvm-nodejs-and-npm).
+### Setup NodeJS on WSL
+The DS team uses `NVM`, a node version manager, to quickly install and switch between versions of NodeJS. To install and setup NodeJS you will need to follow the steps below, matching the [official WSL documentation](https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-wsl?source=recommendations#install-nvm-nodejs-and-npm).
 
 First, install cURL (a tool used for downloading content from the internet in the command-line) with:
 ```shell
 sudo apt-get install curl
 ```
-Then install nvm, with
+Then install NVM, with
 ```shell
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
 ```
 >[!NOTE]
->Installing a newer version of NVM using cURL will replace the older one, leaving the version of Node you've used NVM to install intact. For more information, see the[ GitHub project page for the latest release information on NVM](https://github.com/nvm-sh/nvm).
+>Installing a newer version of NVM using cURL will replace the older one, leaving the version of Node you've used NVM to install intact. For more information, see the [GitHub project page for the latest release information on NVM](https://github.com/nvm-sh/nvm).
 
 To verify installation, enter: `command -v nvm`. This should return **_nvm_**, if you receive **_command not found_** or no response at all, close your current terminal, reopen it, and try again.
 
@@ -106,8 +104,7 @@ git config --global credential.helper "/mnt/c/Users/<USERNAME>/AppData/Local/Pro
 ```
  
 #### GitHub token
-
-For security reasons EPO works with personal access tokens (PAT). Please follow the [steps provided by platforms](https://git.epo.org/platform/docs/blob/master/gh-migration/individuals.md#setup) to setup your token if you still don't have it
+For security reasons EPO works with personal access tokens (PAT). Please follow the [steps provided by Platforms](https://git.epo.org/platform/docs/blob/master/gh-migration/individuals.md#setup) to setup your token if you still don't have it.
 
 #### Cloning the DS repository
 Now that we have all the necessary configurations and our token setup, we are ready to clone the DS repository. 
@@ -121,9 +118,7 @@ git clone https://git.epo.org/web/ds_epoDesignSystemComponents.git
 
 ### Running DS
 >[!WARNING]
-> The installing & building steps DS might take quite some time, unless an error pops up, do not terminate the process even if it seems frozen. The process might take up to 20min~30min depending on your machine.
-
-Now that we have all the necessary software configured, we are ready to run the DS. 
+> The installing & building steps of DS might take quite some time, unless an error pops up, do not terminate the process even if it seems frozen. The process might take up to 20min~30min depending on your machine.
 
 First, we will need to access the folder that the DS is contained (usually _ds_epoDesignSystemComponents_).
 ```shell
@@ -134,7 +129,6 @@ To start the DS we will need to install all the dependencies and build the proje
 npm run install-all
 ```
 Once all the dependencies are installed, we can build the project:
-
 ```shell
 npm run build-prod
 ```
@@ -150,7 +144,7 @@ For extra information about the setup, please take a look at the [Environment se
 
 ## EPO accessibility (a11y) requirements
 
-Please be aware, that every delivered EPO product and service must fulfill the EPO accessibility requirements (WCAG 2.1 AA).
+Please be aware that every delivered EPO product and service must fulfill the EPO accessibility requirements (WCAG 2.1 AA).
 Therefore, please read the EPO Accessibility Guidelines.
 
 To check and verify the accessibility in your Chrome browser, please install one of the following extensions:
@@ -159,7 +153,7 @@ To check and verify the accessibility in your Chrome browser, please install one
 - [AccessibilityInsights](https://accessibilityinsights.io/downloads/)
 - [IBM Equal Access Accessibility Checker](https://chrome.google.com/webstore/detail/ibm-equal-access-accessib/lkcagbfjnkomcinoddgooolagloogehp)
 
-Developers should start here - please check and verify the accessibility of your developments at least once a week.
+As a developer, please check and verify the accessibility of your developments at least once a week.
 
 - EPO Design System Documentation: <https://designsystem.internal.epo.org/>
 - W3C WAI (Web Accessibility Initiative): <https://www.w3.org/WAI/tips/developing/>
@@ -186,11 +180,9 @@ It´s highly recommended to also install the following plugins in your VS Code:
 - [HTMLHint](https://marketplace.visualstudio.com/items?itemName=mkaufman.HTMLHint)
 
 
-
-
 ## Environment setup
 
-To setup the environment you will need to follow the next steps to install dependencies and build the necessary files.
+To set up the environment, you will need follow the next steps to install dependencies and build the necessary files.
 
 ### Installing dependencies
 
@@ -228,7 +220,7 @@ If you want your modifications of one package to be reflected to other packages 
 
 **NOTE:** Make sure that, for local development, _SERVE_ part of the code in `preview.js` and `manager.js` files inside of the `.storybook` folder are uncommented and _BUILD_ part of a code is commented.
 
-To start up the storybook you will need to run the following command after [installing the dependencies](#installing-dependencies) and [building the project](#building-the-project).
+To start the storybook you will need to run the following command after [installing the dependencies](#installing-dependencies) and [building the project](#building-the-project).
 
 ```shell
 npm run lib-react-ui:storybook
@@ -267,7 +259,8 @@ Once this finishes, storybook should automatically open up in your browser.
 
 - Get the code from <https://git.epo.org/web/ds_epoDesignSystemDrupal>
 - Go to DsRepo/sites folder
-- Change the CSS from preview.js and manager.js from serve to build (meaning to uncomment and comment the appropriate one)
+- Change the CSS, from preview.js and manager.js, from serve to build (meaning to uncomment and comment the appropriate one)
+<!-- like in  ## Starting storybook ? -->
 - Run the storybook command on your local machine depending on your target branch
 - Copy storybook-v3 folder + logo + upload.php
 - Login in CI, <https://ci.internal.epo.org/master01/job/DesignSystem/job/Drupal/>
@@ -286,6 +279,6 @@ npm run lib-react-ui:test
 
 Further additional and essential developer documentation, incl. accessibility requirements, can be found in the EPO Design System [Drupal page](https://designsystem.internal.epo.org/).
 
-Visit the [open doors session section](https://designsystem.internal.epo.org/resources-and-support/open-door-sessions) for more information on how to contact the Design system team.
+Visit the [open doors session section](https://designsystem.internal.epo.org/resources-and-support/open-door-sessions) for more information on how to contact the Design System team.
 
 To learn React, check out the [React documentation](https://react.dev/).
