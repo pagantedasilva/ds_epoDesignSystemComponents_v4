@@ -1,4 +1,10 @@
-import { FileUpload, FileUploadHeaderTemplateOptions, ItemTemplateOptions } from 'primereact/fileupload';
+import {
+	FileUpload,
+	FileUploadErrorEvent,
+	FileUploadHeaderTemplateOptions,
+	FileUploadUploadEvent,
+	ItemTemplateOptions,
+} from 'primereact/fileupload';
 import React, { useRef } from 'react';
 import { FileUploadProps } from '.';
 import meta from '../../meta-data.json';
@@ -35,8 +41,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				chooseOptions={chooseOptions(props.mode, props.auto, props.chooseLabel, props.chooseOptions)}
 				uploadOptions={uploadOptions(props.uploadOptions)}
 				cancelOptions={cancelOptions(props.cancelOptions)}
-				onUpload={() => getRef().current.clear()}
-				onError={() => getRef().current.clear()}
+				onUpload={(event: FileUploadUploadEvent) => {
+					if (props.onUpload) props.onUpload(event);
+					getRef().current.clear();
+				}}
+				onError={(event: FileUploadErrorEvent) => {
+					if (props.onError) props.onError(event);
+					getRef().current.clear();
+				}}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				multiple={props.multiple || true}

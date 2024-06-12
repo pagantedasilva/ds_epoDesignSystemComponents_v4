@@ -85,6 +85,7 @@ export const UploadWithError = () => {
 	const [isUploadError, setIsUploadError] = React.useState<any>(false);
 
 	const onError = () => {
+		console.log('HAY ERROR')
 		setIsUploadError(true);
 	};
 
