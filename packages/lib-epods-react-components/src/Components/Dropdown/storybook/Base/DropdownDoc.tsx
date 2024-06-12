@@ -1,6 +1,6 @@
-import React, { FC, ReactNode } from 'react';
-import { ISmartCustomProps, OnChangeParams, Value } from '../../types';
+import React, { FC } from 'react';
 import { Dropdown as BaseDropdown } from '../../index';
+import { ISmartCustomProps, OnChangeParams, Value } from '../../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
@@ -185,7 +185,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	className?: any; */
 }
 
-export const Dropdown: FC<IPropTypes> = props => {
+export const Dropdown: FC<IPropTypes> = (props) => {
 	return <BaseDropdown {...props} />;
 };
 
