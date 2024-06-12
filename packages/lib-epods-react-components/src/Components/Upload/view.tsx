@@ -5,7 +5,7 @@ import {
 	FileUploadUploadEvent,
 	ItemTemplateOptions,
 } from 'primereact/fileupload';
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import { FileUploadProps } from '.';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
@@ -14,15 +14,36 @@ import { emptyTemplate, getHeaderTemplate, getItemTemplate } from './templates';
 import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { testId = 'epo-upload', ...rest } = props;
+	const { testId = 'epo-upload', onError, onUpload, ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
-	const myRef = useRef();
+	const [update, setUpdate] = useState(false);
+	let myRef: FileUpload | null;
 
-	const getRef = () => {
-		if (!ref) {
-			return myRef;
+	const handleUpload = () => {
+		if (myRef !== null) {
+			myRef.upload();
 		}
-		return ref;
+	};
+
+	const handleClear = () => {
+		if (myRef !== null) {
+			myRef.clear();
+			setUpdate((prev) => !prev); // Force re-render
+		}
+	};
+
+	const handleOnUpload = (e: FileUploadUploadEvent) => {
+		handleClear();
+		if (onUpload) {
+			onUpload(e); // Call the provided onUpload method via props.
+		}
+	};
+
+	const handleOnError = (e: FileUploadErrorEvent) => {
+		handleClear();
+		if (onError) {
+			onError(e); // Call the provided onError method via props.
+		}
 	};
 
 	return (
@@ -33,7 +54,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			className={cssVersion + ' ' + props.mode + ' p-fileUpload '}
 		>
 			<FileUpload
-				ref={getRef()}
+				key={update} // Use key to force a new mount of the component
+				ref={(ref) => {
+					myRef = ref;
+				}}
 				{...rest}
 				itemTemplate={(file: object, options: ItemTemplateOptions) => getItemTemplate(file, options)}
 				emptyTemplate={(props: FileUploadProps) => emptyTemplate(props)}
@@ -41,14 +65,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				chooseOptions={chooseOptions(props.mode, props.auto, props.chooseLabel, props.chooseOptions)}
 				uploadOptions={uploadOptions(props.uploadOptions)}
 				cancelOptions={cancelOptions(props.cancelOptions)}
-				onUpload={(event: FileUploadUploadEvent) => {
-					if (props.onUpload) props.onUpload(event);
-					getRef().current.clear();
-				}}
-				onError={(event: FileUploadErrorEvent) => {
-					if (props.onError) props.onError(event);
-					getRef().current.clear();
-				}}
+				uploadHandler={handleUpload}
+				onUpload={handleOnUpload}
+				onError={handleOnError}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				multiple={props.multiple || true}
