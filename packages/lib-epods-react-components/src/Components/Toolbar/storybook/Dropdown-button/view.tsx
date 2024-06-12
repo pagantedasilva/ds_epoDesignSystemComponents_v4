@@ -1,16 +1,16 @@
 import { useStyletron } from 'baseui';
 import React from 'react';
-import { Button, ButtonProps } from '../../Button';
+import { Button, ButtonProps } from '../../../Button';
 
-import { DropdownButton, DropdownButtonProps } from '../../Dropdown-button';
+import { DropdownButton, DropdownButtonProps } from '../../../Dropdown-button';
 
-import { Chat } from '../../../Icons/Chat';
-import { ModeEdit } from '../../../Icons/ModeEdit';
-import { MoreHoriz } from '../../../Icons/MoreHoriz';
-import { Search } from '../../../Icons/Search';
+import { Chat } from '../../../../Icons/Chat';
+import { ModeEdit } from '../../../../Icons/ModeEdit';
+import { MoreHoriz } from '../../../../Icons/MoreHoriz';
+import { Search } from '../../../../Icons/Search';
 
-import { focusRingInset } from '../../../Themes/base/focusRing';
-import { Badge } from '../../Badge';
+import { focusRingInset } from '../../../../Themes/base/focusRing';
+import { Badge } from '../../../Badge';
 import {
 	NestedComponentWrapper,
 	StyledButtonGroup,

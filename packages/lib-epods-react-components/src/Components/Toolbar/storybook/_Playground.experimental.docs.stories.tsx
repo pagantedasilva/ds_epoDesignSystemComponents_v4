@@ -4,7 +4,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
-import { ToolbarMoreButton } from '../Dropdown-button/view';
+import { ToolbarMoreButton } from './Dropdown-button/view';
 
 export default {
     title: 'Experimental/Toolbar Example',

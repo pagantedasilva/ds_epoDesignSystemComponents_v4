@@ -1,6 +1,6 @@
 import { styled, StyletronComponent } from 'styletron-react';
-import { borderRadius, borderColor, paddingSize, marginSize } from '../../../Utilities/utils/Theming';
-import { ButtonGroup } from '../../Button-group';
+import { borderRadius, borderColor, paddingSize, marginSize } from '../../../../Utilities/utils/Theming';
+import { ButtonGroup } from '../../../Button-group';
 
 export const NestedComponentWrapper: StyletronComponent<any, any> = styled('div', {
 	backgroundColor: 'var(--epods--color-bg-heading)',
