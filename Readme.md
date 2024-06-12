@@ -258,7 +258,6 @@ Once this finishes, storybook should automatically open up in your browser.
 - Get the code from <https://git.epo.org/web/ds_epoDesignSystemDrupal>
 - Go to DsRepo/sites folder
 - Change the CSS, from preview.js and manager.js, from serve to build (meaning to uncomment and comment the appropriate one)
-<!-- like in  ## Starting storybook ? -->
 - Run the storybook command on your local machine depending on your target branch
 - Copy storybook-v3 folder + logo + upload.php
 - Login in CI, <https://ci.internal.epo.org/master01/job/DesignSystem/job/Drupal/>
