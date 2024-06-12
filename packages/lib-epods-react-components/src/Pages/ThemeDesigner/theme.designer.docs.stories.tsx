@@ -81,7 +81,7 @@ const FixedSizeListItem = ({
 				boxSizing: 'border-box',
 				...style,
 				width: '98%',
-				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props),
+				...optionContentStyle(false, !!data[index].props.$isHighlighted, data[index].props),
 			}}
 			{...restChildProps}
 		>
