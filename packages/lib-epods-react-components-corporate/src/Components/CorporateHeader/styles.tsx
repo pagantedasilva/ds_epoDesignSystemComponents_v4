@@ -43,14 +43,6 @@ export const rootInnerStyles: StyleObject = {
 	),
 };
 
-export const tabSectionRootStyles: StyleObject = {
-	display: 'none',
-	[CorporateHeaderXLBreakpoint]: {
-		display: 'flex',
-		alignItems: 'center',
-	},
-};
-
 export const buttonSectionRootStyles: StyleObject = {
 	flexGrow: '1',
 	flexBasis: '0',

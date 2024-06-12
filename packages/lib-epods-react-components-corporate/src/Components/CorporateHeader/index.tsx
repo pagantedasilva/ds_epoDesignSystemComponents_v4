@@ -8,7 +8,6 @@ import {
 	rootStyles,
 	rootWrapperStyles,
 	showButtonsStyles,
-	tabSectionRootStyles,
 } from './styles';
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
 import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
@@ -119,37 +118,6 @@ export const CorporateHeader = React.forwardRef(
 					<CorporateHeaderMenu />
 				</CorporateHeaderContext.Provider>
 				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
-			</div>
-		);
-	},
-);
-
-export const CorporateHeaderTabSection = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
-		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
-
-		if (!context) {
-			throw new Error('CorporateHeaderTabSection must be used within a CorporateHeader');
-		}
-
-		useEffect(() => {
-			context.setLevel1Items(children);
-		}, [children, context]);
-
-		return (
-			<div
-				className={`${className} ${css({ ...tabSectionRootStyles, ...overrides?.style })}`}
-				{...rest}
-				ref={ref}
-			>
-				{React.Children.map(children, child => {
-					if (React.isValidElement<CorporateHeaderNavigationItemProps>(child)) {
-						return <CorporateHeaderNavigationItemTab originalProps={child.props} />;
-					}
-					return child;
-				})}
 			</div>
 		);
 	},

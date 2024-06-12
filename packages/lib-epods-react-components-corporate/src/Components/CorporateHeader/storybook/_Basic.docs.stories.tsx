@@ -1,6 +1,7 @@
 import React from 'react';
-import { CorporateHeader, CorporateHeaderButtonSection, CorporateHeaderTabSection } from '..';
+import { CorporateHeader, CorporateHeaderButtonSection } from '..';
 import { CorporateHeaderLogoSection } from '../sections/Logo';
+import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
 import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
@@ -54,7 +55,7 @@ const tabSection = (
 		</CorporateHeaderNavigationItemLvl1>
 		<CorporateHeaderNavigationItemLvl1 value="Applying for a patent">
 			<CorporateHeaderNavigationItemLvl2 value="2-1 item">
-				<CorporateHeaderNavigationItemLvl3 value="2-1-1 item">testinho</CorporateHeaderNavigationItemLvl3>
+				<CorporateHeaderNavigationItemLvl3 value="2-1-1 item"></CorporateHeaderNavigationItemLvl3>
 				<CorporateHeaderNavigationItemLvl3 value="2-1-2 item" />
 				<CorporateHeaderNavigationItemLvl3 value="2-1-3 item" />
 				<CorporateHeaderNavigationItemLvl3 value="2-1-4 item" />
