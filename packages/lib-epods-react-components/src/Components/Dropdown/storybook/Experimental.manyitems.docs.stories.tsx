@@ -1,20 +1,19 @@
 import { Primary } from '@storybook/addon-docs/blocks';
+import React, { LegacyRef } from 'react';
+import { Dropdown } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Value } from '../types';
+/**************************** */
 import { withStyle } from 'baseui';
 import { OptionListProps, StyledEmptyState, StyledList } from 'baseui/menu';
 import { StyledDropdownListItem } from 'baseui/select';
-import React from 'react';
 import { FixedSizeList } from 'react-window';
-import { Dropdown } from '..';
-import { useStyletron } from '../../../Themes';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { optionContentStyle } from '../styles';
-import { Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/With Many Items',
 	component: Dropdown,
 	parameters: {
-		epo: 'drupal-playground',
 		docs: {
 			page: () => (
 				<div className="docstable">
@@ -50,17 +49,15 @@ const FixedSizeListItem = ({
 	style: React.CSSProperties;
 }) => {
 	const { item, overrides, ...restChildProps } = data[index].props;
-	const [css] = useStyletron();
 
 	return (
 		<ListItem
-			overrides={{}}
 			key={item.id}
 			style={{
 				boxSizing: 'border-box',
 				...style,
 				width: 'calc(100% - 16px)',
-				...optionContentStyle({}, false, data[index].props.$isHighlighted, data[index].props),
+				...optionContentStyle(false, !!data[index].props.$isHighlighted, data[index].props),
 			}}
 			{...restChildProps}
 		>
@@ -69,7 +66,7 @@ const FixedSizeListItem = ({
 	);
 };
 
-const VirtualDropdown = React.forwardRef((props: any, ref) => {
+const VirtualDropdown = React.forwardRef((props: any, ref: LegacyRef<HTMLUListElement>) => {
 	const children = React.Children.toArray(props.children);
 	if (!children[0] || !children[0].props.item) {
 		return (
@@ -114,14 +111,16 @@ for (let i = 0; i < 10000; i += 1) {
 export const WithManyItems = () => {
 	const [value, setValue] = React.useState<Value>([]);
 	return (
-		<Dropdown
-			aria-label="Dropdown with many items"
-			options={options}
-			labelKey="id"
-			valueKey="label"
-			overrides={{ Dropdown: { component: VirtualDropdown } }}
-			onChange={({ value }) => setValue(value)}
-			value={value}
-		/>
+		<div style={{ width: '400px' }}>
+			<Dropdown
+				aria-label="Dropdown with many items"
+				options={options}
+				labelKey="id"
+				valueKey="label"
+				overrides={{ Dropdown: { component: VirtualDropdown } }}
+				onChange={({ value }) => setValue(value)}
+				value={value}
+			/>
+		</div>
 	);
 };
