@@ -6,7 +6,7 @@ export const rootStyles: StyleObject = {
 	border: 0,
 	padding: 0,
 	background: 'none',
-	zIndex: 1,
+	zIndex: 2,
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'none',
 	},

@@ -2,7 +2,8 @@ import { StyleObject } from 'src/Themes';
 import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint, CorporateHeaderLGBreakpoint } from '../../styles';
 
 const rootXLStyles: StyleObject = {
-	zIndex: '-1',
+	top: 'unset',
+	zIndex: '-2',
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color-xl)',
 };
 
@@ -11,9 +12,11 @@ export const rootStyles: StyleObject = {
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
 	width: '100%',
 	transition: 'transform 0.5s',
+	top: '0',
 	right: '0',
 	paddingTop: '64px',
 	paddingBottom: '64px',
+	zIndex: '1',
 };
 
 export const closedRootStyles: StyleObject = {

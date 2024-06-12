@@ -13,7 +13,7 @@ import {
 import CorporateHeaderHamburgerButton from './views/HamburgerButton';
 import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
 import { CorporateHeaderStandardProps, CorporateHeaderNavigationItemProps } from './types';
-import { CorporateHeaderMenu } from './logics/Menu';
+import { CorporateHeaderMenu } from './sections/Menu';
 import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
 
 export const CorporateHeaderContext = createContext<{
@@ -144,14 +144,12 @@ export const CorporateHeaderTabSection = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				<div>
-					{React.Children.map(children, child => {
-						if (React.isValidElement<CorporateHeaderNavigationItemProps>(child)) {
-							return <CorporateHeaderNavigationItemTab originalProps={child.props} />;
-						}
-						return child;
-					})}
-				</div>
+				{React.Children.map(children, child => {
+					if (React.isValidElement<CorporateHeaderNavigationItemProps>(child)) {
+						return <CorporateHeaderNavigationItemTab originalProps={child.props} />;
+					}
+					return child;
+				})}
 			</div>
 		);
 	},

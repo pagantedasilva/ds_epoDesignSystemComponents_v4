@@ -4,9 +4,9 @@ import { CorporateHeaderContext } from '../..';
 import { Button } from '../../../Button';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
-import CorporateHeaderNavigationItemLvl2 from '../NavigationItemLvl2';
-import CorporateHeaderNavigationItemLvl2Left from '../NavigationItemLvl2Left';
-import CorporateHeaderNavigationItemLvl2Right from '../NavigationItemLvl2Right';
+import CorporateHeaderNavigationItemLvl2 from '../../logics/NavigationItemLvl2';
+import CorporateHeaderNavigationItemLvl2Left from '../../logics/NavigationItemLvl2Left';
+import CorporateHeaderNavigationItemLvl2Right from '../../logics/NavigationItemLvl2Right';
 import {
 	closedRootStyles,
 	contentWrapperStyles,

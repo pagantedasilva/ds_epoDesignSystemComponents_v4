@@ -47,6 +47,7 @@ export const tabSectionRootStyles: StyleObject = {
 	display: 'none',
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'flex',
+		alignItems: 'center',
 	},
 };
 
@@ -55,6 +56,8 @@ export const buttonSectionRootStyles: StyleObject = {
 	flexBasis: '0',
 	display: 'flex',
 	justifyContent: 'flex-end',
+	alignItems: 'center',
+	gap: 'var(--epods--space-inset-s)',
 };
 
 export const hideInMenuStyles: StyleObject = {

@@ -1,6 +1,6 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext } from 'react';
-import { rootStyles } from './styles';
+import { rootStyles, titleStyles } from './styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import { CorporateHeaderContext } from '../..';
 import { EpoLogo } from './assets/EpoLogo';
@@ -66,6 +66,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 					<EpoLogo className={css({ ...leftLogoSize() })} />
 					<EpoLogoText className={css({ ...rightLogoSize() })} />
 				</div>
+				<div className={css({ ...titleStyles })}>{children}</div>
 			</div>
 		);
 	},

@@ -3,7 +3,7 @@ import React, { ForwardedRef, useContext, useEffect, useState } from 'react';
 import { CorporateHeaderContext } from '../..';
 import { CorporateHeaderNavigationItemProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
-import { level2LeftStyles } from '../Menu/styles';
+import { level2LeftStyles } from '../../sections/Menu/styles';
 
 const CorporateHeaderNavigationItemLvl2Left = React.forwardRef(
 	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
