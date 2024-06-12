@@ -1,6 +1,6 @@
-import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
 import { Dropdown } from '../';
 
@@ -109,12 +109,12 @@ describe('DropDown component', () => {
 
 	test('with status check before', async () => {
 		const beforeOptions = {
-			default: (
+			default: () => (
 				<span style={{ paddingRight: '8px' }}>
 					<MIcon icon="check" color="transparent" />
 				</span>
 			),
-			selected: (
+			selected: () => (
 				<span style={{ paddingRight: '8px' }}>
 					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
