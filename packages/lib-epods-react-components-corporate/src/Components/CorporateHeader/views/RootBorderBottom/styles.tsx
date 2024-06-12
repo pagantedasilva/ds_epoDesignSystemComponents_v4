@@ -1,0 +1,47 @@
+import { StyleObject } from 'src/Themes';
+
+export const rootWrapperStyles: StyleObject = {
+	height: '2px',
+	width: '100%',
+	display: 'flex',
+};
+
+export const rootStyles: StyleObject = {
+	display: 'flex',
+	width: '100%',
+	maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+};
+
+export const leftFillerStyles: StyleObject = {
+	height: '100%',
+	width: 'auto',
+	flexGrow: '1',
+	backgroundColor: 'var(--epods--color-corporate-red)',
+};
+
+export const rightFillerStyles: StyleObject = {
+	height: '100%',
+	width: 'auto',
+	flexGrow: '1',
+	backgroundColor: 'var(--epods--color-corporate-grey-500)',
+};
+
+export const rightStyles: StyleObject = {
+	height: '100%',
+	flexGrow: '1',
+	backgroundColor: 'var(--epods--color-corporate-grey-500)',
+};
+
+export const leftStyles: StyleObject = {
+	transition: '0.5s',
+	height: '100%',
+	width: 'calc(var(--epods--corporateheader-root-x-padding) + 75px)',
+	backgroundColor: 'var(--epods--color-corporate-red)',
+};
+
+export const scrolledLeftStyles: StyleObject = {
+	transition: '0.5s',
+	height: '100%',
+	backgroundColor: 'var(--epods--color-corporate-red)',
+	width: 'calc(var(--epods--corporateheader-root-x-padding) + 52px)',
+};
