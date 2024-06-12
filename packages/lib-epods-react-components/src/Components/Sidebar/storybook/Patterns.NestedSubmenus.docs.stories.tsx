@@ -3,8 +3,7 @@ import React, { useRef, useState } from 'react';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarMenuItem } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { useStyletron } from '../../../Themes';
-import ReactFocusLock from 'react-focus-lock';
+import { useStyletron, ReactFocusLock } from '../../../Themes';
 
 export default {
 	title: 'Navigation/Sidebar/Patterns/NestedSubmenus',
