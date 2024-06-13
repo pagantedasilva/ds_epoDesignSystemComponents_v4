@@ -7,6 +7,10 @@ export const argTypes = {
 		options: ['positive', 'info', 'warning', 'negative', 'nuetral'],
 		type: 'select',
 	},
+	showIcon: {
+		table: { category: 'Theming and layout' },
+		type: 'boolean',
+	},
 	closeable: {
 		description: 'If true, adds a close feedback icon button',
 		table: { category: 'Theming and layout' },

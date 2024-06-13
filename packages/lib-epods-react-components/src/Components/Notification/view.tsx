@@ -52,7 +52,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			kind={undefined}
 			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides) : customOverrides(rest)}
 		>
-			{!showIcon && (
+			{showIcon && (
 				<div>
 					<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
 				</div>
