@@ -619,7 +619,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									filterData(inputValue);
 								}
 							}}
-							onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+							onKeyDown={(event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 								if (event.key === 'Tab') {
 									setIsListOpen(false);
 									setInputFocused(false);
