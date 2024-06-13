@@ -130,7 +130,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							height: 'var(--epods--list-item-' + size + '-height)',
 						}}
 					>
-						<span className={css({ paddingTop: '3px' })}>{itemBefore}</span>
+						<span>{itemBefore}</span>
 						<span>{option.before}</span>
 						{/* Note: we need font-family inherit as the selected one
 					is bold and the global styles for the span override this :( */}
