@@ -125,13 +125,12 @@ export const overrides = (
 					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
 					fontSize:
-						props.size === 'compact'
-							? 'var(--epods--dropdown-compact-font-size)'
-							: props.size === 'large'
-							  ? 'var(--epods--dropdown-large-font-size)'
-							  : props.size === 'mini'
-							    ? 'var(--epods--dropdown-mini-font-size)'
-							    : 'var(--epods--dropdown-default-font-size)',
+						{
+							compact: 'var(--epods--dropdown-compact-font-size)',
+							large: 'var(--epods--dropdown-large-font-size)',
+							mini: 'var(--epods--dropdown-mini-font-size)',
+							default: 'var(--epods--dropdown-default-font-size)'
+						}[props.size || 'default'],
 				};
 			},
 			props: {

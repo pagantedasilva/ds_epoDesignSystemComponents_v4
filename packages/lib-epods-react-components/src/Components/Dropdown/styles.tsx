@@ -197,14 +197,12 @@ export const optionContentStyle = ($selected: boolean, $isHighlighted: boolean, 
 		fontWeight: '100',
 		marginLeft: 'var(--epods--dropdown-popover-padding-h)',
 		marginRight: 'var(--epods--dropdown-popover-padding-h)',
-		fontSize:
-			props.size === 'compact'
-				? 'var(--epods--dropdown-compact-font-size)'
-				: props.size === 'large'
-				  ? 'var(--epods--dropdown-large-font-size)'
-				  : props.size === 'mini'
-				    ? 'var(--epods--dropdown-mini-font-size)'
-				    : 'var(--epods--dropdown-default-font-size)',
+		fontSize: {
+			compact: 'var(--epods--dropdown-compact-font-size)',
+			large: 'var(--epods--dropdown-large-font-size)',
+			mini: 'var(--epods--dropdown-mini-font-size)',
+			default: 'var(--epods--dropdown-default-font-size)',
+		}[props.size || 'default'],
 		color: 'var(--epods--color-text-primary)',
 		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
@@ -232,23 +230,19 @@ export const tagOverrideDropdown = (props: IDummyProps) => {
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
 
-	const _fontSize =
-		props.size === 'compact'
-			? 'var(--epods--tag-compact-font-size)'
-			: props.size === 'large'
-			  ? 'var(--epods--tag-default-font-size)'
-			  : props.size === 'mini'
-			    ? 'var(--epods--tag-compact-font-size)'
-			    : 'var(--epods--tag-default-font-size)';
+	const _fontSize = {
+		compact: 'var(--epods--tag-compact-font-size)',
+		large: 'var(--epods--tag-default-font-size)',
+		mini: 'var(--epods--tag-compact-font-size)',
+		default: 'var(--epods--tag-default-font-size)',
+	}[props.size || 'default'];
 
-	const _height =
-		props.size === 'compact'
-			? 'var(--epods--tag-compact-height)'
-			: props.size === 'large'
-			  ? 'var(--epods--tag-default-height)'
-			  : props.size === 'mini'
-			    ? 'var(--epods--tag-compact-height)'
-			    : 'var(--epods--tag-default-height)';
+	const _height = {
+		compact: 'var(--epods--tag-compact-height)',
+		large: 'var(--epods--tag-default-height)',
+		mini: 'var(--epods--tag-compact-height)',
+		default: 'var(--epods--tag-default-height)',
+	}[props.size || 'default'];
 
 	return {
 		props: {
