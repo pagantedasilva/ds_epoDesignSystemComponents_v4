@@ -23,7 +23,7 @@ export default {
 	},
 };
 
-const cardData = Array(7).fill({
+const cardData = Array(21).fill({
 	title: 'Report on e-GCC meeting',
 });
 
@@ -85,13 +85,13 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 			>
 				{renderContentCards()}
 			</div>
-			<div
+			{/* <div
 				className={`p-l d-flex justify-content-between flex-wrap ${css({
 					gap: 'var(--epods--space-inset-m)',
 				})}`}
 			>
 				{renderContentCards()}
-			</div>
+			</div> */}
 		</>
 	);
 };
