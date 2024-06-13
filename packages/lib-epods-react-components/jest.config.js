@@ -46,9 +46,7 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Time-picker',
 	'/src/Components/Toaster',
 	'/src/Components/Toggle',
-	'/src/Components/Toolbar',
 	'/src/Components/Typography',
-	'/src/Components/Upload',
 ];
 
 /** @type {import('jest').Config} */
@@ -110,7 +108,6 @@ const config = {
 		'/src/Components/Item',
 		'/src/Components/ItemList',
 		'/src/Components/Shell',
-		'/src/Components/Toolbar',
 		// Legacy components (unmaintained)
 		'/src/Components/Numbered-steps',
 		'/src/Components/Progress-steps',

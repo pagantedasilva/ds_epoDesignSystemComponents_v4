@@ -11,10 +11,9 @@ export const toolbarChildStyle = (size: string) => {
 			size === 'mini'
 				? 'var(--epods--toolbar-mini-child-margin)'
 				: size === 'compact'
-				? 'var(--epods--toolbar-compact-child-margin)'
-				: size === 'large'
-				? 'var(--epods--toolbar-large-child-margin)'
-				: 'var(--epods--toolbar-default-child-margin)',
-		// marginBottom: '8px',
+				  ? 'var(--epods--toolbar-compact-child-margin)'
+				  : size === 'large'
+				    ? 'var(--epods--toolbar-large-child-margin)'
+				    : 'var(--epods--toolbar-default-child-margin)',
 	};
 };
