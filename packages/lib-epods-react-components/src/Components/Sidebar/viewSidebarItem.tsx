@@ -9,13 +9,11 @@ import { Tooltip } from '../Tooltip';
 import { STYLES, SidebarSizes, itemStyles } from './styles';
 import { SidebarContext } from './utils';
 
+export const StyledSidebarItem = styled<'a', SidebarItemProps, typeof Theme>('a', itemStyles);
 
-export const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
-
-export const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
+export const StyledSidebarItemAsButton = styled<'button', SidebarItemProps, typeof Theme>('button', itemStyles);
 export const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) =>
-	as === 'button' ? StyledSidebarItemAsButton : styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
-
+	as === 'button' ? StyledSidebarItemAsButton : styled<any, SidebarItemProps, typeof Theme>(as, itemStyles);
 
 export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
@@ -35,7 +33,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 }) => {
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
-	const Component: StyletronComponent<any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
+	const Component: StyletronComponent<any, any> = as === 'a' ? StyledSidebarItem : renderAsButtonOrNot(as);
 
 	const itemRef = React.useRef<any>();
 
@@ -59,7 +57,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 		isFocused && itemRef.current?.focus();
 	}, [isFocused]);
 
-	const Item: React.FC = props => (
+	const Item: React.FC = (props) => (
 		<Component
 			ref={itemRef}
 			icon={icon}
@@ -135,7 +133,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 	if (hasTooltip && isCollapsed && isCollapsible) {
 		return (
-			<Tooltip content={children} placement="right" >
+			<Tooltip content={children} placement="right">
 				<div>
 					<Item />
 				</div>
