@@ -21,7 +21,7 @@ import {
 const ToolbarMoreOption = (props: ButtonProps & { label: string; icon: React.ReactNode }) => {
 	const [css] = useStyletron();
 	const { className, startEnhancer, icon, label, ...rest } = props;
-	console.log('rest', rest);
+
 	return (
 		<Button
 			className={css({ ':focus': { ...focusRingInset } }) + ' ' + className + ' '}
