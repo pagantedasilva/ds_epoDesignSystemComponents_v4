@@ -85,6 +85,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
+	const hiddenRef = React.createRef<HTMLDivElement>();
 
 	// The component instance will be extended
 	// with whatever you return from the callback passed
@@ -125,6 +126,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const spanRef = React.useRef<HTMLSpanElement>(null);
 	const [isOpen, setOpen] = React.useState(false);
 	const [buttonWidth, setButtonWidth] = React.useState<number>(0);
+	const [wasLoading, setWasLoading] = React.useState<boolean>(!!props.isLoading);
 	const [isPrevPopoverOpen, setIsPrevPopoverOpen] = React.useState(isPopoverOpen);
 
 	if (isPopoverOpen !== isPrevPopoverOpen) {
@@ -169,69 +171,146 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	 * Overrides style while loding to prevent button to resize (Bug: BaseWeb 13.0)
 	 */
 	React.useEffect(() => {
-		setButtonWidth(buttonRef?.current?.offsetWidth || 0);
-	}, [buttonRef?.current]);
+		setButtonWidth(wasLoading ? hiddenRef?.current?.offsetWidth || 0 : buttonRef?.current?.offsetWidth || 0);
+	}, [hiddenRef?.current, buttonRef?.current]);
+
+	React.useEffect(() => {
+		if (!props.isLoading) {
+			setWasLoading(false);
+		}
+	}, [props.isLoading]);
 
 	return (
-		<div
-			data-testid="epo-dropdownpanel"
-			ref={buttonRef}
-			className={`${props.className} ${css({ display: 'inline-flex' })}`}
-			{...props.rootProps}
-			{...{
-				'data-epo': `epo-dropdownpanel-${meta.version}`,
-				part: `epo-dropdownpanel-${meta.version}`,
-			}}
-		>
-			<Popover
-				focusLock
-				placement={popoverPlacement}
-				mountNode={popoverMountNode || spanRef.current || undefined}
-				ignoreBoundary={ignoreBoundary}
-				showArrow={showArrow}
-				isOpen={isOpen}
-				onClick={() => {
-					const _getOpen = !isOpen;
-					setOpen(!isOpen);
-					_getOpen && onOpenCallback && onOpenCallback();
+		<>
+			<div
+				data-testid="epo-dropdownpanel"
+				ref={buttonRef}
+				className={`${props.className} ${css({ display: 'inline-flex' })}`}
+				{...props.rootProps}
+				{...{
+					'data-epo': `epo-dropdownpanel-${meta.version}`,
+					part: `epo-dropdownpanel-${meta.version}`,
 				}}
-				onClickOutside={() => {
-					closeDropdownButton();
-				}}
-				onEsc={() => {
-					setOpen(false);
-					if (onClose) {
-						onClose();
-					}
-				}}
-				inverted
-				content={PopoverContent(props, setOpen, closeDropdownButton)}
-				overrides={
-					popoverOverrides ? mergeOverrides(customPopoverOverrides, popoverOverrides) : customPopoverOverrides
-				}
-				{...popoverProps}
 			>
-				<Button
-					disabled={disabled}
-					iconAfter={chevronIcon}
-					onClick={(e) => {
-						if (onClick) onClick(e);
+				<Popover
+					focusLock
+					placement={popoverPlacement}
+					mountNode={popoverMountNode || spanRef.current || undefined}
+					ignoreBoundary={ignoreBoundary}
+					showArrow={showArrow}
+					isOpen={isOpen}
+					onClick={() => {
+						const _getOpen = !isOpen;
+						setOpen(!isOpen);
+						_getOpen && onOpenCallback && onOpenCallback();
 					}}
-					style={props.isLoading ? { width: `${buttonWidth}` } : {}}
-					{..._icon}
-					{...rest}
-					overrides={buttonOverrides}
-					size={size}
-					isSelected={isOpen}
-					shape={buttonGroupShape || shape}
-					className={`${buttonClassName} ${css(props.isLoading ? { width: `${buttonWidth}px` } : {})}`}
-					onKeyDown={onKeyDownHandler}
-					type={type}
+					onClickOutside={() => {
+						closeDropdownButton();
+					}}
+					onEsc={() => {
+						setOpen(false);
+						if (onClose) {
+							onClose();
+						}
+					}}
+					inverted
+					content={PopoverContent(props, setOpen, closeDropdownButton)}
+					overrides={
+						popoverOverrides
+							? mergeOverrides(customPopoverOverrides, popoverOverrides)
+							: customPopoverOverrides
+					}
+					{...popoverProps}
 				>
-					{children || (icon && ' ')}
-				</Button>
-			</Popover>
-			<span ref={spanRef}></span>
-		</div>
+					<Button
+						disabled={disabled}
+						iconAfter={chevronIcon}
+						onClick={(e) => {
+							if (onClick) onClick(e);
+						}}
+						style={props.isLoading ? { width: `${buttonWidth}` } : {}}
+						{..._icon}
+						{...rest}
+						overrides={buttonOverrides}
+						size={size}
+						isSelected={isOpen}
+						shape={buttonGroupShape || shape}
+						className={`${buttonClassName} ${css(
+							props.isLoading ? { width: `${buttonWidth}px !important`, display: 'block' } : {},
+						)}`}
+						onKeyDown={onKeyDownHandler}
+						type={type}
+					>
+						{children || (icon && ' ')}
+					</Button>
+				</Popover>
+				<span ref={spanRef}></span>
+			</div>
+			{wasLoading && props.isLoading && (
+				<div
+					data-testid="epo-dropdownpanel"
+					ref={hiddenRef}
+					className={`${props.className} ${css({ display: 'inline-flex' })}`}
+					{...props.rootProps}
+					{...{
+						'data-epo': `epo-dropdownpanel-${meta.version}`,
+						part: `epo-dropdownpanel-${meta.version}`,
+					}}
+					style={{ visibility: 'hidden', position: 'absolute', top: -9999, left: -9999 }}
+				>
+					<Popover
+						focusLock
+						placement={popoverPlacement}
+						mountNode={popoverMountNode || spanRef.current || undefined}
+						ignoreBoundary={ignoreBoundary}
+						showArrow={showArrow}
+						isOpen={isOpen}
+						onClick={() => {
+							const _getOpen = !isOpen;
+							setOpen(!isOpen);
+							_getOpen && onOpenCallback && onOpenCallback();
+						}}
+						onClickOutside={() => {
+							closeDropdownButton();
+						}}
+						onEsc={() => {
+							setOpen(false);
+							if (onClose) {
+								onClose();
+							}
+						}}
+						inverted
+						content={PopoverContent(props, setOpen, closeDropdownButton)}
+						overrides={
+							popoverOverrides
+								? mergeOverrides(customPopoverOverrides, popoverOverrides)
+								: customPopoverOverrides
+						}
+						{...popoverProps}
+					>
+						<Button
+							disabled={disabled}
+							iconAfter={chevronIcon}
+							onClick={(e) => {
+								if (onClick) onClick(e);
+							}}
+							{..._icon}
+							{...rest}
+							isLoading={false}
+							overrides={buttonOverrides}
+							size={size}
+							isSelected={isOpen}
+							shape={buttonGroupShape || shape}
+							className={`${buttonClassName}`}
+							onKeyDown={onKeyDownHandler}
+							type={type}
+						>
+							{children || (icon && ' ')}
+						</Button>
+					</Popover>
+					<span ref={spanRef}></span>
+				</div>
+			)}
+		</>
 	);
 });
