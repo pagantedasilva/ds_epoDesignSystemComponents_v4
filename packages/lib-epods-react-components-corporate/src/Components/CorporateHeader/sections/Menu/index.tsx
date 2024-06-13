@@ -133,6 +133,7 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 							value={selectedLevel1Props?.value}
 							isPrevious
 							onClick={onPreviousClick}
+							notification={selectedLevel1Props?.notification}
 						/>
 					)}
 					<div className={css({ ...level2ChildrenWrapperStyles })}>
@@ -177,6 +178,7 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 							value={selectedLevel2Props?.value}
 							isPrevious
 							onClick={onPreviousClick}
+							notification={selectedLevel2Props?.notification}
 						/>
 					)}
 					<div>{selectedLevel2Props?.children}</div>

@@ -6,7 +6,7 @@ import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 
 const CorporateHeaderNavigationItemLvl3 = React.forwardRef(
 	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
-		const { onClick, value } = props;
+		const { onClick, value, notification } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderContext);
 		const [isSelected, setIsSelected] = useState(false);
@@ -27,6 +27,7 @@ const CorporateHeaderNavigationItemLvl3 = React.forwardRef(
 					itemClick();
 					onClick?.();
 				}}
+				notification={notification}
 			/>
 		);
 	},

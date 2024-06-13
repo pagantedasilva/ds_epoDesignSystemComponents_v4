@@ -33,6 +33,11 @@ export const rootSelectedStyles: StyleObject = {
 	},
 };
 
+export const textWrapperStyles: StyleObject = {
+	display: 'flex',
+	gap: 'var(--epods--space-inset-xxs)',
+};
+
 export const textStyles: StyleObject = {
 	fontSize: 'var(--epods--font-size-h6)',
 	fontHeight: 'var(--epods--font-height-h6)',

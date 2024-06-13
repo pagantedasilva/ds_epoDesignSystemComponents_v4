@@ -11,17 +11,6 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 		const context = useContext(CorporateHeaderContext);
 		const [isSelected, setIsSelected] = useState(false);
 
-		// useEffect(() => {
-		// 	setIsSelected(originalProps === context?.selectedItemProps);
-		// }, [context?.selectedItemProps, props]);
-
-		// const itemClick = () => {
-		// 	context?.setSelectedLevel1Props(originalProps);
-		// 	context?.setSelectedLevel2Props({});
-		// 	context?.setSelectedItemProps(originalProps);
-		// 	context?.setIsOpened(true);
-		// };
-
 		useEffect(() => {
 			if (originalProps.children) {
 				setIsSelected(originalProps.value === context?.selectedLevel1Props?.value);
@@ -44,6 +33,7 @@ const CorporateHeaderNavigationItemTab = React.forwardRef(
 				isSelected={isSelected}
 				hasChildren={!!originalProps.children}
 				onClick={itemClick}
+				notification={originalProps.notification}
 			/>
 		);
 	},
