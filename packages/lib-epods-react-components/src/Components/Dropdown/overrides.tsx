@@ -124,6 +124,13 @@ export const overrides = (
 					...valueContainerInputBadge(props),
 					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
+					fontSize:
+						{
+							compact: 'var(--epods--dropdown-compact-font-size)',
+							large: 'var(--epods--dropdown-large-font-size)',
+							mini: 'var(--epods--dropdown-mini-font-size)',
+							default: 'var(--epods--dropdown-default-font-size)'
+						}[props.size || 'default'],
 				};
 			},
 			props: {
