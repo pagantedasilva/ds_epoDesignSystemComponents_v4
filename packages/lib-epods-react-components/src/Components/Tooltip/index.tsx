@@ -31,17 +31,7 @@ export const Tooltip = React.forwardRef(
 						style: () => {
 							return {
 								width: 'unset',
-								paddingTop: 0,
-								paddingBottom: 0,
-								height: '30px',
-								display: 'flex',
-								alignItems: 'center',
 							};
-						},
-					},
-					Body: {
-						style: () => {
-							return { left: '-3px', boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)' };
 						},
 					},
 				}}
