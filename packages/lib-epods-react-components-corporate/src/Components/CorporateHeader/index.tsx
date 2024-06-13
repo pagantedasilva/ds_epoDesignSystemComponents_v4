@@ -1,19 +1,9 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { createContext, ForwardedRef, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
-import { Button } from '../Button';
-import {
-	buttonSectionRootStyles,
-	hideButtonStyles,
-	rootInnerStyles,
-	rootStyles,
-	rootWrapperStyles,
-	showButtonsStyles,
-} from './styles';
-import CorporateHeaderHamburgerButton from './views/HamburgerButton';
-import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
-import { CorporateHeaderStandardProps, CorporateHeaderNavigationItemProps } from './types';
+import React, { createContext, ForwardedRef, ReactNode, useEffect, useMemo, useState } from 'react';
 import { CorporateHeaderMenu } from './sections/Menu';
-import CorporateHeaderNavigationItemTab from './logics/NavigationItemTab';
+import { rootInnerStyles, rootStyles, rootWrapperStyles } from './styles';
+import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from './types';
+import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
 
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
@@ -118,38 +108,6 @@ export const CorporateHeader = React.forwardRef(
 					<CorporateHeaderMenu />
 				</CorporateHeaderContext.Provider>
 				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
-			</div>
-		);
-	},
-);
-
-export const CorporateHeaderButtonSection = React.forwardRef(
-	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
-		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
-
-		if (!context) {
-			throw new Error('CorporateHeaderButtonSection must be used within a CorporateHeader');
-		}
-
-		const { isOpened, setIsOpened } = context;
-
-		return (
-			<div
-				className={`${className} ${css({ ...buttonSectionRootStyles, ...overrides?.style })}`}
-				{...rest}
-				ref={ref}
-			>
-				<div className={css({ ...(isOpened && showButtonsStyles), ...(!isOpened && hideButtonStyles) })}>
-					<Button theme="minimal" onlyIcon iconBefore="home" />
-				</div>
-				{children}
-				<CorporateHeaderHamburgerButton
-					ariaLabel={'Open menu button'}
-					opened={isOpened}
-					onToggle={() => setIsOpened(lastState => !lastState)}
-				/>
 			</div>
 		);
 	},

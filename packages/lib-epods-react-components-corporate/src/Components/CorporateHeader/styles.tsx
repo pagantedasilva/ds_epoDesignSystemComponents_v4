@@ -43,26 +43,9 @@ export const rootInnerStyles: StyleObject = {
 	),
 };
 
-export const buttonSectionRootStyles: StyleObject = {
-	flexGrow: '1',
-	flexBasis: '0',
-	display: 'flex',
-	justifyContent: 'flex-end',
-	alignItems: 'center',
-	gap: 'var(--epods--space-inset-s)',
-};
-
 export const hideInMenuStyles: StyleObject = {
 	display: 'none',
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'flex',
 	},
-};
-
-export const hideButtonStyles: StyleObject = {
-	display: 'none',
-};
-
-export const showButtonsStyles: StyleObject = {
-	display: 'block',
 };

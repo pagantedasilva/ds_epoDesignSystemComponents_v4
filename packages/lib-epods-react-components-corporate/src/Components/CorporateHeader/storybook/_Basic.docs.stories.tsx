@@ -1,5 +1,5 @@
 import React from 'react';
-import { CorporateHeader, CorporateHeaderButtonSection } from '..';
+import { CorporateHeader } from '..';
 import { CorporateHeaderLogoSection } from '../sections/Logo';
 import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
@@ -87,13 +87,6 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 			>
 				{renderContentCards()}
 			</div>
-			{/* <div
-				className={`p-l d-flex justify-content-between flex-wrap ${css({
-					gap: 'var(--epods--space-inset-m)',
-				})}`}
-			>
-				{renderContentCards()}
-			</div> */}
 		</>
 	);
 };
