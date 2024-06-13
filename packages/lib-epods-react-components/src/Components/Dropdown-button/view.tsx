@@ -167,6 +167,70 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 	const chevronIcon = chevronIconLookup[typeof iconChevron];
 
+	const hiddenRender = () => (
+		<div
+			data-testid="epo-dropdownpanel"
+			ref={hiddenRef}
+			className={`${props.className} ${css({ display: 'inline-flex' })}`}
+			{...props.rootProps}
+			{...{
+				'data-epo': `epo-dropdownpanel-${meta.version}`,
+				part: `epo-dropdownpanel-${meta.version}`,
+			}}
+			style={{ visibility: 'hidden', position: 'absolute', top: -9999, left: -9999 }}
+		>
+			<Popover
+				focusLock
+				placement={popoverPlacement}
+				mountNode={popoverMountNode || spanRef.current || undefined}
+				ignoreBoundary={ignoreBoundary}
+				showArrow={showArrow}
+				isOpen={isOpen}
+				onClick={() => {
+					const _getOpen = !isOpen;
+					setOpen(!isOpen);
+					_getOpen && onOpenCallback && onOpenCallback();
+				}}
+				onClickOutside={() => {
+					closeDropdownButton();
+				}}
+				onEsc={() => {
+					setOpen(false);
+					if (onClose) {
+						onClose();
+					}
+				}}
+				inverted
+				content={PopoverContent(props, setOpen, closeDropdownButton)}
+				overrides={
+					popoverOverrides ? mergeOverrides(customPopoverOverrides, popoverOverrides) : customPopoverOverrides
+				}
+				{...popoverProps}
+			>
+				<Button
+					disabled={disabled}
+					iconAfter={chevronIcon}
+					onClick={(e) => {
+						if (onClick) onClick(e);
+					}}
+					{..._icon}
+					{...rest}
+					isLoading={false}
+					overrides={buttonOverrides}
+					size={size}
+					isSelected={isOpen}
+					shape={buttonGroupShape || shape}
+					className={`${buttonClassName}`}
+					onKeyDown={onKeyDownHandler}
+					type={type}
+				>
+					{children || (icon && ' ')}
+				</Button>
+			</Popover>
+			<span ref={spanRef}></span>
+		</div>
+	);
+
 	/**
 	 * Overrides style while loding to prevent button to resize (Bug: BaseWeb 13.0)
 	 */
@@ -246,76 +310,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				</Popover>
 				<span ref={spanRef}></span>
 			</div>
-			{wasLoading && props.isLoading && (
-				/**
+			{wasLoading &&
+				props.isLoading /**
 				 * This will be rendered only the first time we render the button with isLoading = true
+				 * This will be a hidden JSX element.
 				 * When isLoading changes to false, this will never render again.
 				 * This is for knowing the width the final button will have.
-				 */
-				<div
-					data-testid="epo-dropdownpanel"
-					ref={hiddenRef}
-					className={`${props.className} ${css({ display: 'inline-flex' })}`}
-					{...props.rootProps}
-					{...{
-						'data-epo': `epo-dropdownpanel-${meta.version}`,
-						part: `epo-dropdownpanel-${meta.version}`,
-					}}
-					style={{ visibility: 'hidden', position: 'absolute', top: -9999, left: -9999 }}
-				>
-					<Popover
-						focusLock
-						placement={popoverPlacement}
-						mountNode={popoverMountNode || spanRef.current || undefined}
-						ignoreBoundary={ignoreBoundary}
-						showArrow={showArrow}
-						isOpen={isOpen}
-						onClick={() => {
-							const _getOpen = !isOpen;
-							setOpen(!isOpen);
-							_getOpen && onOpenCallback && onOpenCallback();
-						}}
-						onClickOutside={() => {
-							closeDropdownButton();
-						}}
-						onEsc={() => {
-							setOpen(false);
-							if (onClose) {
-								onClose();
-							}
-						}}
-						inverted
-						content={PopoverContent(props, setOpen, closeDropdownButton)}
-						overrides={
-							popoverOverrides
-								? mergeOverrides(customPopoverOverrides, popoverOverrides)
-								: customPopoverOverrides
-						}
-						{...popoverProps}
-					>
-						<Button
-							disabled={disabled}
-							iconAfter={chevronIcon}
-							onClick={(e) => {
-								if (onClick) onClick(e);
-							}}
-							{..._icon}
-							{...rest}
-							isLoading={false}
-							overrides={buttonOverrides}
-							size={size}
-							isSelected={isOpen}
-							shape={buttonGroupShape || shape}
-							className={`${buttonClassName}`}
-							onKeyDown={onKeyDownHandler}
-							type={type}
-						>
-							{children || (icon && ' ')}
-						</Button>
-					</Popover>
-					<span ref={spanRef}></span>
-				</div>
-			)}
+				 */ &&
+				hiddenRender()}
 		</>
 	);
 });
