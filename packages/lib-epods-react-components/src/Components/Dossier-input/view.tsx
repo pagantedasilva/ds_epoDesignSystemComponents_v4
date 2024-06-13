@@ -122,8 +122,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		...rest
 	} = props;
 
-	console.log('props', props);
-
 	const [isExpanded, setIsExpanded] = useState<boolean>(false);
 	const [css] = useStyletron();
 	const localStorageDossiersString = localStorage.getItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY);
