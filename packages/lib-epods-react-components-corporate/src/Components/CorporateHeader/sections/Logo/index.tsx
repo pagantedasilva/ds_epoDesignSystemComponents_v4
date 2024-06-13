@@ -9,7 +9,7 @@ import { CorporateHeaderMDBreakpoint } from '../../styles';
 
 export const CorporateHeaderLogoSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, className = '', overrides, ...rest } = props;
+		const { children, value, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderContext);
 
@@ -17,7 +17,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 			throw new Error('CorporateHeaderLogoSection must be used within a CorporateHeader');
 		}
 
-		const { isOpened, setIsOpened, isScrolled } = context;
+		const { isScrolled } = context;
 
 		const leftLogoSize = () => {
 			if (isScrolled) {
@@ -62,11 +62,14 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 
 		return (
 			<div className={`${className} ${css({ ...rootStyles, ...overrides?.style })}`} {...rest} ref={ref}>
-				<div className={css({ display: 'flex' })}>
-					<EpoLogo className={css({ ...leftLogoSize() })} />
-					<EpoLogoText className={css({ ...rightLogoSize() })} />
-				</div>
-				<div className={css({ ...titleStyles })}>{children}</div>
+				{!children && (
+					<div className={css({ display: 'flex' })}>
+						<EpoLogo className={css({ ...leftLogoSize() })} />
+						<EpoLogoText className={css({ ...rightLogoSize() })} />
+					</div>
+				)}
+				{children && children}
+				<div className={css({ ...titleStyles })}>{value}</div>
 			</div>
 		);
 	},

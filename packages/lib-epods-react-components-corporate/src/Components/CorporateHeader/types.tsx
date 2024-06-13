@@ -18,6 +18,10 @@ export type NavigationItemProps = {
 	notification?: number;
 } & React.ComponentProps<'div'>;
 
+export type LogoSectionProps = CorporateHeaderStandardProps & {
+	value?: string;
+} & React.ComponentProps<'div'>;
+
 export type CorporateHeaderNavigationItemProps = CorporateHeaderStandardProps & NavigationItemProps;
 
 export type CorporateHeaderNavigationItemViewProps = {

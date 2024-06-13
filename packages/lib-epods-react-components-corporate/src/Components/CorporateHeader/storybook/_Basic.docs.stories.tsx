@@ -14,6 +14,8 @@ import { CorporateHeaderStandardProps } from '../types';
 import { ContentCard, ContentCardContent } from '../../ContentCard';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
+import { EpoLogo } from '../sections/Logo/assets/EpoLogo';
+import { EpoLogoText } from '../sections/Logo/assets/EpoLogoText';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -40,8 +42,8 @@ const renderContentCards = () =>
 const tabSection = (
 	<CorporateHeaderTabSection>
 		<CorporateHeaderNavigationItemLvl1 value="Searching for patents">
-			<CorporateHeaderNavigationItemLvl2Left>test left</CorporateHeaderNavigationItemLvl2Left>
-			<CorporateHeaderNavigationItemLvl2Right>test right</CorporateHeaderNavigationItemLvl2Right>
+			<CorporateHeaderNavigationItemLvl2Left>Test content</CorporateHeaderNavigationItemLvl2Left>
+			<CorporateHeaderNavigationItemLvl2Right>More test content</CorporateHeaderNavigationItemLvl2Right>
 			<CorporateHeaderNavigationItemLvl2 value="1-1 item">
 				<CorporateHeaderNavigationItemLvl3 value="1-1-1 item" />
 				<CorporateHeaderNavigationItemLvl3 value="1-1-2 item" />
@@ -70,7 +72,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	return (
 		<>
 			<CorporateHeader {...args}>
-				<CorporateHeaderLogoSection>EPO Service Name</CorporateHeaderLogoSection>
+				<CorporateHeaderLogoSection value="EPO Service Name" />
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderSearch />
