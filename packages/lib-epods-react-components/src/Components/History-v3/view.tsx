@@ -58,8 +58,8 @@ export const View = memo((props: HistoryProps) => {
 
     const lastEventDate = moment(lastAction?.entryDate).format('DD.MM.YYYY');
     
-    const generatePanelKey = (phase: string | null, action: any, index: number) => {
-        return `${index}`;
+    const generatePanelKey = (historyIndex: number, isCurrentAction = false) => {
+        return isCurrentAction ? `current-${historyIndex}` : `past-${historyIndex}`;
     };
 
     const createDefaultState = (historyEvents) => {
@@ -69,14 +69,14 @@ export const View = memo((props: HistoryProps) => {
 
         historyEvents.forEach((history, historyIndex) => {
             if (history.currentAction) {
-                const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
+                const currentActionKey = generatePanelKey(historyIndex, true);
                 initialState[currentActionKey] = !firstCurrentActionSet;
                 if (!firstCurrentActionSet) firstCurrentActionSet = true;
             }
 
-            history.pastActions?.forEach((pastAction, pastActionIndex) => {
-                const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
-                initialState[pastActionKey] = !firstPastActionSet && pastActionIndex === 0;
+            history.pastActions?.forEach((_pastAction, pastActionIndex) => {
+                const pastActionKey = generatePanelKey(pastActionIndex);
+                initialState[pastActionKey] = !history.currentAction && !firstPastActionSet && pastActionIndex === 0;
                 if (!firstPastActionSet && pastActionIndex === 0) firstPastActionSet = true;
             });
         });
@@ -134,12 +134,12 @@ export const View = memo((props: HistoryProps) => {
             const newState = { ...currentExpandedPanels };
             historyEvents.forEach((history, historyIndex) => {
                 if (history.currentAction) {
-                    const currentActionKey = generatePanelKey(history.phase, history.currentAction, historyIndex);
+                    const currentActionKey = generatePanelKey(historyIndex, true);
                     newState[currentActionKey] = expand;
                 }
     
-                history.pastActions?.forEach((pastAction, pastActionIndex) => {
-                    const pastActionKey = generatePanelKey(history.phase, pastAction, pastActionIndex);
+                history.pastActions?.forEach((_pastAction, pastActionIndex) => {
+                    const pastActionKey = generatePanelKey(pastActionIndex);
                     newState[pastActionKey] = expand;
                 });
             });
@@ -263,7 +263,7 @@ export const View = memo((props: HistoryProps) => {
                     </div>
                 )}
                 {!isLoading && !noPreviousActions && historyEvents.map((history, historyIndex) => (
-                    <React.Fragment key={historyIndex}>
+                    <>
                         {history.currentAction && history.currentAction.entryList?.length > 0 && (
                             <Panel
                                 hideBorder
@@ -271,19 +271,20 @@ export const View = memo((props: HistoryProps) => {
                                 accordionList
                                 theme="phantom"
                                 size="compact"
-                                key={generatePanelKey(history.phase, history.currentAction, historyIndex)}
-                                onClick={() => togglePanel(generatePanelKey(history.phase, history.currentAction, historyIndex))}
-                                expanded={expandedPanels[generatePanelKey(history.phase, history.currentAction, historyIndex)]}
+                                key={generatePanelKey(historyIndex, true)}
+                                onClick={() => togglePanel(generatePanelKey(historyIndex, true))}
+                                expanded={expandedPanels[generatePanelKey(historyIndex, true)]}
                                 title={
                                     <HistoryHeader>
                                         <TopContainer className="w-100">
                                             <TopLeft>
                                                 {history.phase && history.currentAction.phase && <Badge
                                                     id="phase-header-badge"
+                                                    size="compact"
                                                     backgroundColor={getPhaseDetails(history.currentAction.phase)?.backgroundColor}
-                                                    className={`history-header-badge ml-s mr-m my-auto ${css({
+                                                    className={`phase-header-badge mr-s my-auto ${css({
                                                         minWidth: 'max-content !important',
-                                                        color: 'var(--epods--color-text-inverted)'
+                                                        color: 'var(--epods--color-text-inverted) !important'
                                                     })}`}
                                                 >
                                                     {history.currentAction.phase}
@@ -312,7 +313,7 @@ export const View = memo((props: HistoryProps) => {
                                                     </Badge>
                                                 )}
                                             </TopLeft>
-                                            {!expandedPanels[generatePanelKey(history.phase, history.currentAction, historyIndex)] && (
+                                            {!expandedPanels[generatePanelKey(historyIndex, true)] && (
                                                 <TopRight>
                                                     <LastEntryAction
                                                         entries={history.currentAction?.entryList}
@@ -346,11 +347,11 @@ export const View = memo((props: HistoryProps) => {
                         {history?.pastActions &&
                             history.pastActions.map((pastAction, pastActionIndex) => (
                                 <Panel
-                                    key={generatePanelKey(history.phase, pastAction, pastActionIndex)}
-                                    onClick={() => togglePanel(generatePanelKey(history.phase, pastAction, pastActionIndex))}
-                                    expanded={expandedPanels[generatePanelKey(history.phase, pastAction, pastActionIndex)]}
+                                    key={generatePanelKey(pastActionIndex)}
+                                    onClick={() => togglePanel(generatePanelKey(pastActionIndex))}
+                                    expanded={expandedPanels[generatePanelKey(pastActionIndex)]}
                                     hideBorder
-                                    onKeyDown={(event: KeyboardEvent) => onKeyDown(event, generatePanelKey(history.phase, pastAction, pastActionIndex))}
+                                    onKeyDown={(event: KeyboardEvent) => onKeyDown(event, generatePanelKey(pastActionIndex))}
                                     hideSeparator
                                     accordionList
                                     theme="phantom"
@@ -393,7 +394,7 @@ export const View = memo((props: HistoryProps) => {
                                                         </Badge>
                                                     )}
                                                 </TopLeft>
-                                                {!expandedPanels[generatePanelKey(history.phase, pastAction, pastActionIndex)] && (
+                                                {!expandedPanels[generatePanelKey(pastActionIndex)] && (
                                                     <TopRight>
                                                         <LastEntryAction
                                                             entries={pastAction.entryList}
@@ -423,8 +424,8 @@ export const View = memo((props: HistoryProps) => {
                                         ))}
                                     </VerticalLineContainer>
                                 </Panel>
-                            ))}
-                    </React.Fragment>
+                        ))}
+                    </>
                 ))}
                 {!isLoading && noPreviousActions && (
                     <div className="d-flex m-m">

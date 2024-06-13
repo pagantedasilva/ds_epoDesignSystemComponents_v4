@@ -205,6 +205,7 @@ export const CheckboxInput = ($disabled: boolean, checkboxSize: string) => {
 		height: CheckBoxSize[checkboxSize],
 		width: CheckBoxSize[checkboxSize],
 		zIndex: 2,
+		opacity: 0.01
 	};
 };
 

@@ -70,6 +70,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 	} & React.ComponentProps<typeof SidebarItem>;
 
+	// TODO: replace with common SidebarMenuItem component
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
 		const menuId = useId();
 

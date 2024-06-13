@@ -7,6 +7,7 @@ import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import { MIcon } from '../Icon';
 
 type EpoType = IDummyProps;
 
@@ -19,8 +20,30 @@ const limitText = (text: string, characterLimit = 200) => {
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css] = useStyletron();
-	const { overrides, ...rest } = props;
+	const { overrides, showIcon, ...rest } = props;
 	const textToShow = props.text ? limitText(props.text) : undefined;
+
+	let kindIcon = 'chat';
+	let colorIcon = 'var(--epods--color-text-ds-blue)';
+
+	if (props.theme === 'positive') {
+		kindIcon = 'check_circle';
+		colorIcon = 'var(--epods--color-signal-success-icon)';
+	}
+
+	if (props.theme === 'warning') {
+		kindIcon = 'warning';
+		colorIcon = 'var(--epods--color-signal-warning-icon)';
+	}
+
+	if (props.theme === 'negative') {
+		kindIcon = 'feedback_error';
+		colorIcon = 'var(--epods--color-signal-error-icon)';
+	}
+	if (props.theme === 'info') {
+		kindIcon = 'info';
+		colorIcon = 'var(--epods--color-signal-info-icon)';
+	}
 
 	return (
 		<ToastBW
@@ -29,38 +52,50 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			kind={undefined}
 			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides) : customOverrides(rest)}
 		>
-			{props.title && (
+			{!showIcon && (
 				<div>
-					<h4
-						className={css({
-							marginTop: 'var(--epods--space-inset-s)',
-							color: 'var(--epods--color-text-primary)',
-						})}
-					>
-						{props.title}
-					</h4>
+					<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
 				</div>
 			)}
-			<span style={notificationTextStyle}>{textToShow}</span>
-			{props.children}
-			{(props.externalLink || props.link) && (
-				<div style={notificationActionStyle}>
-					{props.externalLink && (
-						<Button
-							className={css(props.link ? notificationExternalLinkStyle : {})}
-							theme="tertiary"
-							onClick={props.externalLink.action}
+			<div style={{ flexGrow: '1' }}>
+				{props.title && (
+					<div>
+						<h4
+							className={css({
+								marginTop: '0',
+								marginBottom: 'var(--epods--space-inset-m)',
+								color: 'var(--epods--color-text-primary)',
+							})}
 						>
-							{props.externalLink.text}
-						</Button>
-					)}
-					{props.link && (
-						<Link href={props.link.url} onClick={props.link.action} tabIndex={0}>
-							{props.link.text}
-						</Link>
-					)}
-				</div>
-			)}
+							{props.title}
+						</h4>
+					</div>
+				)}
+				<span style={notificationTextStyle}>{textToShow}</span>
+				{props.children}
+				{(props.externalLink || props.link) && (
+					<div style={notificationActionStyle}>
+						{props.externalLink && (
+							<Button
+								className={css(props.link ? notificationExternalLinkStyle : {})}
+								theme="tertiary"
+								onClick={props.externalLink.action ? props.externalLink.action : undefined}
+							>
+								{props.externalLink.text}
+							</Button>
+						)}
+						{props.link && (
+							<Link
+								href={props.link.url ? props.link.url : undefined}
+								onClick={props.link.action ? props.link.action : undefined}
+								tabIndex={0}
+							>
+								{props.link.text}
+							</Link>
+						)}
+					</div>
+				)}
+			</div>
 		</ToastBW>
 	);
 });

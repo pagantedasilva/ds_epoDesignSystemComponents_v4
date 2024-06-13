@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
@@ -14,8 +13,8 @@ import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
+
+import { useResizeDetector } from '../../Lib/ResizeDetector';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -51,10 +50,12 @@ export const View = (props: IDummyProps) => {
 		leftLayoutClassname,
 		rightLayoutClassname,
 		tooltipProductLogo,
+		showProductLogoTooltipWhenViewportWidthHas,
 		...rest
 	} = props;
 
 	const [css]: any = useStyletron();
+	const { width, height, ref: headerRef } = useResizeDetector<HTMLElement>({});
 
 	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
 		return ActiveSideCanvas.NONE;
@@ -94,11 +95,35 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
 
+	const renderSettingsContent = () => {
+		const { settingsContainer } = props;
+
+		if (typeof settingsContainer === 'function') {
+			return settingsContainer({ close: clearSideCanvas });
+		}
+		return settingsContainer;
+	};
+
+	const renderHelpContent = () => {
+		const { helpContainer } = props;
+
+		if (typeof helpContainer === 'function') {
+			return helpContainer({ close: clearSideCanvas });
+		}
+		return helpContainer;
+	};
+
 	return <>
-		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
-			<div data-header="product" className='d-flex align-items-center'>
+		<HeaderContainer data-testid='epo-header-neutral' backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
+			<div data-header="product" className='d-flex align-items-center' data-testid='epo-header-product-name'>
 				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
-				{productLogo && <ProductLogo tooltipProductLogo={tooltipProductLogo} size={size} productLogoClassname={productLogoClassname} productLogoContainer={productLogoContainer} />}
+				{productLogo && <ProductLogo 
+					tooltipProductLogo={tooltipProductLogo} 
+					size={size} 
+					productLogoClassname={productLogoClassname} 
+					productLogoContainer={productLogoContainer} 
+					tooltipPlacement={toggleSidebar ? 'bottom' : 'bottomLeft' } 
+					showProductLogoTooltipWhenViewportWidthHas={showProductLogoTooltipWhenViewportWidthHas} />}
 				{productName && <div className={css({
 					display: 'var(--epods--header-product-name-display)',
 					paddingRight: 'var(--epods--space-inset-s2)',
@@ -109,7 +134,7 @@ export const View = (props: IDummyProps) => {
 				{leftLayout}
 				{rightLayout}
 			</div>
-			<div className='d-flex' data-epo="header-right-container">
+			<div className='d-flex' data-epo="header-right-container" data-testid='epo-header-utility-area'>
 				<Utilities
 					size={size}
 					extraUtilityActions={extraUtilityActions}
@@ -135,6 +160,7 @@ export const View = (props: IDummyProps) => {
 			</div>
 		</HeaderContainer>
 		<SideCanvas
+		data-testid='epo-header-sidecanvas'
 			ref={ref}
 			className={css({ zIndex: '1 !important', padding: '200px' })}
 			offset={size === 'compact' ? "42px" : "60px"}
@@ -152,7 +178,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{settingsContainer}
+						{renderSettingsContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.HELP && (
@@ -163,7 +189,7 @@ export const View = (props: IDummyProps) => {
 							</h2>
 							<CloseButtonComponent onClick={() => clearSideCanvas()} />
 						</div>
-						{helpContainer}
+						{renderHelpContent()}
 					</div>
 				)}
 				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (

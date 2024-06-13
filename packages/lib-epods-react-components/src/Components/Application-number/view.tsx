@@ -148,7 +148,7 @@ function ViewLocal(props: IDummyProps) {
 			data-epo={`epo-application-number-${meta.version}`}
 			className={css({ display: 'inline-flex', flexDirection: 'column' })}
 		>
-			<div className={css({ display: 'flex' })}>
+			<div className="d-flex align-items-center">
 				<div
 					className={css(cssApplicationNumberContainer(theme))}
 					onClick={() => writeToClipboard(labelApplicationNumber, APPLICATION_NUMBER_TAG)}
