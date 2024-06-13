@@ -4,11 +4,6 @@ import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { ApplicationNumberThemes } from './themes';
 
-/**
- * UX team recommends to use a fixed padding 
- */
-const topBottomPadding = '4px';
-
 export const applicationPhaseStyle = (phase: string) => {
 	const { label, ...rest } = getPhaseDetails(phase);
 
@@ -18,8 +13,8 @@ export const applicationPhaseStyle = (phase: string) => {
 		fontWeight: 'normal',
 		borderTopLeftRadius: 'var(--epods--border-radius)',
 		borderBottomLeftRadius: 'var(--epods--border-radius)',
-		paddingTop: topBottomPadding,
-		paddingBottom: topBottomPadding,
+		paddingTop: 'var(--epods--application-number-padding-vertical)',
+		paddingBottom: 'var(--epods--application-number-padding-vertical)',
 		paddingLeft: 'var(--epods--application-number-phase-left-padding)',
 		paddingRight: 'var(--epods--application-number-phase-right-padding)',
 		fontSize: 'var(--epods--application-number-font-size)',
@@ -40,8 +35,8 @@ export const applicationLanguageStyle = (procedureCode: string) => {
 		fontWeight: 'normal',
 		borderTopRightRadius: 'var(--epods--border-radius)',
 		borderBottomRightRadius: 'var(--epods--border-radius)',
-		paddingTop: topBottomPadding,
-		paddingBottom: topBottomPadding,
+		paddingTop: 'var(--epods--application-number-padding-vertical)',
+		paddingBottom: 'var(--epods--application-number-padding-vertical)',
 		paddingLeft: ApplicationNumberThemes.languageLeftPadding,
 		paddingRight: ApplicationNumberThemes.languageRightPadding,
 		fontSize: 'var(--epods--application-number-font-size)',
