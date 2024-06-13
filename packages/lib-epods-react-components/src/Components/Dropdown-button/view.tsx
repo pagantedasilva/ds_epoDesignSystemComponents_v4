@@ -247,6 +247,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<span ref={spanRef}></span>
 			</div>
 			{wasLoading && props.isLoading && (
+				/**
+				 * This will be rendered only the first time we render the button with isLoading = true
+				 * When isLoading changes to false, this will never render again.
+				 * This is for knowing the width the final button will have.
+				 */
 				<div
 					data-testid="epo-dropdownpanel"
 					ref={hiddenRef}
