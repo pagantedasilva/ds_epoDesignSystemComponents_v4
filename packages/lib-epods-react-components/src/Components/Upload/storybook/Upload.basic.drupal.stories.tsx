@@ -1,9 +1,9 @@
+import { Primary } from '@storybook/addon-docs';
 import React from 'react';
-import { FileUpload } from './UploadDoc';
-import { Button } from '../../Button';
 import { FileUpload as _FileUpload } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary } from '@storybook/addon-docs';
+import { Button } from '../../Button';
+import { FileUpload } from './UploadDoc';
 
 export default {
 	title: 'Drupal/Forms/File-upload/CustomClear',
@@ -37,7 +37,7 @@ export default {
 			</Button>
 		</div>
 	);
-};`
+};`,
 			},
 		},
 	},
@@ -54,9 +54,9 @@ export const Example = () => {
 				url="./upload.php"
 				multiple={false}
 				mode="basic"
-				ref={myRefBasic} />
-			<Button size='mini' className="ml-s" theme="tertiary-phantom"
-				onClick={() => myRefBasic.current.clear()}>
+				ref={myRefBasic}
+			/>
+			<Button size="mini" className="ml-s" theme="tertiary-phantom" onClick={() => myRefBasic.current.clear()}>
 				clear
 			</Button>
 		</div>
