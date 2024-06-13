@@ -31,7 +31,6 @@ module.exports = {
 		'../src/Components/Dropdown-button/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dropdown-button-floating-PoC/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Dropdown/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Examiner/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/External-panel/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',

@@ -9,6 +9,10 @@ import { Tooltip } from '../Tooltip';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 const _type = {
+	SPAN: {
+		marginTop: '0',
+		marginBottom: '0',
+	},
 	P: {
 		fontWeight: '100',
 		marginTop: '0',
@@ -120,12 +124,13 @@ export const BaseParagraph = ({ ...props }: IParagraph) => {
 
 type TruncatedProps = {
 	truncate?: boolean | number;
+	letterBreak?: boolean;
 	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT],
 	tooltipIgnoreBoundary?: boolean,
 }
 
 export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, ref: any) => {
-	const { className, styles = 'P', truncate = 1, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
+	const { className, styles = 'P', truncate = 1, letterBreak = false, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
 	const [titleHasEllipsis, setTitleHasEllipsis] = useState(false);
 	const [css] = useStyletron();
 
@@ -136,7 +141,7 @@ export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, r
 		setTitleHasEllipsis(isTextClamped(e) || isTextTruncate(e));
 	}
 
-	const setEllipsis = (lines: typeof props.truncate) => {
+	const setEllipsis = (lines: typeof props.truncate, letterBreak: boolean = false) => {
 		return truncate
 			? ({
 				display: '-webkit-box',
@@ -144,6 +149,7 @@ export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, r
 				'-webkit-box-orient': 'vertical',
 				overflow: 'hidden',
 				whiteSpace: 'normal',
+				wordBreak: letterBreak ? 'break-all' : 'keep-all'
 			} as StyleObject)
 			: {};
 	};
@@ -155,7 +161,7 @@ export const Truncated = React.forwardRef((props: TruncatedProps & IParagraph, r
 				data-epo={`epo-span-${meta.version}`}
 				className={`${className} ${css({
 					..._type[styles],
-					...setEllipsis(truncate),
+					...setEllipsis(truncate, letterBreak),
 				})}`}
 				onMouseOver={handleTitleHasEllipsis}
 				{...rest}>
