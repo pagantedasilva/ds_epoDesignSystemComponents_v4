@@ -40,7 +40,8 @@ export interface ISharedOwnProps {
 		| 'toggle'
 		| 'outline'
 		| 'tertiary-phantom'
-		| 'toggle-phantom';
+		| 'toggle-phantom'
+		| 'input';
 	/**
 	 * Defines the shape of the component
 	 */

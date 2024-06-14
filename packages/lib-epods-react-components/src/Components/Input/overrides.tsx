@@ -122,7 +122,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$adjoined,
 				...args
 			}: any) => (
-				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} onClick={onClearClick} />
+				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} 
+				onClick={(e) => {
+					args.onClick(e)
+					onClearClick && onClearClick(e)
+				}} />
 			),
 		},
 		MaskToggleButton: {

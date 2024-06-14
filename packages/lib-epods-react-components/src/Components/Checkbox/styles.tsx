@@ -187,6 +187,7 @@ export const CheckboxInput = ($theme: any, $disabled: boolean, checkboxSize: str
 		height: CheckBoxSize[checkboxSize],
 		width: CheckBoxSize[checkboxSize],
 		zIndex: 2,
+		opacity: 0.01
 	};
 };
 

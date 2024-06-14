@@ -4,16 +4,18 @@ import { SidebarGroupProps } from '.';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { Popover } from '../Popover';
 import { SidebarItem } from './viewSidebarItem';
+import {  PLACEMENT } from "baseui/popover";
 
 type SidebarMenuItemProps = {
 	id: string;
 	isCollapsible: boolean;
 	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
-	callToClose?: any
+	callToClose?: any;
+	popoverPlacement?: "rightTop" | "auto" | "topLeft" | "top" | "topRight" | "right" | "rightBottom" | "bottomRight" | "bottom" | "bottomLeft" | "leftBottom" | "left" | "leftTop";
 } & React.ComponentProps<typeof SidebarItem>;
 
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
-	const { id, isCollapsible = true, subItems, callToClose } = props;
+	const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop } = props;
 	const menuId = useUID();
 	const [isOpened, setIsOpened] = React.useState(false);
 	const [isFocused, setIsFocused] = React.useState<any>(null);
@@ -44,14 +46,13 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 						},
 					})
 				}
-				placement="rightTop"
+				placement={popoverPlacement}
 				accessibilityType={'none'}
 				triggerType={'click'}
 				isOpen={isOpened}
 				mountNode={mountRef.current}
                 onEsc={() => {
                     setIsOpened(false)
-                    console.log(itemRef)
                     setIsFocused(Math.random()) // TODO: experimental
                 }}
                 
