@@ -76,12 +76,12 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>
-						<CorporateHeaderLanguage hideInMenu />
-						<CorporateHeaderLanguage hideInMenu />
-						<CorporateHeaderLanguage hideInMenu />
-						<CorporateHeaderLanguage hideInMenu />
-						<CorporateHeaderLanguage hideInMenu />
-						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage />
+						<CorporateHeaderLanguage />
+						<CorporateHeaderLanguage />
+						<CorporateHeaderLanguage />
+						<CorporateHeaderLanguage />
+						<CorporateHeaderLanguage />
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch />
 					<CorporateHeaderSearch />
