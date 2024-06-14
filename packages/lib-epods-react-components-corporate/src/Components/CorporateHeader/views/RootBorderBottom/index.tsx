@@ -1,19 +1,25 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React from 'react';
-
-import { BorderBottomProps } from '../../types';
+import React, { useContext } from 'react';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
+import { CorporateHeaderStandardProps } from '../../types';
 import {
+	leftFillerStyles,
+	leftStyles,
+	rightFillerStyles,
+	rightStyles,
 	rootStyles,
 	rootWrapperStyles,
-	leftFillerStyles,
 	scrolledLeftStyles,
-	leftStyles,
-	rightStyles,
-	rightFillerStyles,
 } from './styles';
 
-const CorporateHeaderRootBorderBottom: React.FC<BorderBottomProps> = ({ isScrolled }) => {
+const CorporateHeaderRootBorderBottom: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
+	const functionalContext = useContext(CorporateHeaderFunctionalContext);
+
+	if (!functionalContext) {
+		throw new Error('CorporateHeaderRootBorderBottom must be inside CorporateHeader');
+	}
+	const { isScrolled } = functionalContext;
 
 	return (
 		<div className={css({ ...rootWrapperStyles })}>

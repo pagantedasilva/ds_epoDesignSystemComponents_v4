@@ -7,6 +7,8 @@ import { CorporateHeaderMenu } from './sections/Menu';
 import { rootInnerStyles, rootStyles, rootWrapperStyles } from './styles';
 import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from './types';
 import CorporateHeaderRootBorderBottom from './views/RootBorderBottom';
+import { CorporateHeaderMenuButtons } from './sections/Menu/Buttons';
+import CorporateHeaderHamburgerButton from './views/HamburgerButton';
 
 export const CorporateHeaderContext = createContext<{
 	isOpened: boolean;
@@ -47,7 +49,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 			throw new Error('CorporateHeader contexts are not properly initialized');
 		}
 
-		const { isOpened, isScrolled } = functionalContext;
+		const { isOpened, setIsOpened, isScrolled } = functionalContext;
 		const {
 			setSelectedMenu,
 			setSelectedItemProps,
@@ -78,15 +80,23 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 				ref={ref}
 			>
 				<div className={css({ ...rootWrapperStyles })}></div>
-				<div
-					className={`${css({
-						...rootInnerStyles,
-						...overrides?.style,
-					})}`}
-				>
-					{children}
+				<div className={css({ display: 'flex', width: '100%' })}>
+					<div
+						className={`${css({
+							...rootInnerStyles,
+							...overrides?.style,
+						})}`}
+					>
+						{children}
+					</div>
+					<CorporateHeaderHamburgerButton
+						ariaLabel={'Open menu button'}
+						opened={isOpened}
+						onToggle={() => setIsOpened(lastState => !lastState)}
+					/>
 				</div>
 				<CorporateHeaderMenu />
+				<CorporateHeaderMenuButtons />
 				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
 			</div>
 		);

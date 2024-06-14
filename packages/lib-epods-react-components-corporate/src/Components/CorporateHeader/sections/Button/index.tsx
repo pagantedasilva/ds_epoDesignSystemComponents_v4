@@ -50,11 +50,6 @@ export const CorporateHeaderButtonSection = React.forwardRef(
 					</div>
 					{shownButtons}
 					<div className={css({ ...hideInMenuStyles })}>{hiddenButtons}</div>
-					<CorporateHeaderHamburgerButton
-						ariaLabel={'Open menu button'}
-						opened={isOpened}
-						onToggle={() => setIsOpened(lastState => !lastState)}
-					/>
 				</div>
 			</>
 		);

@@ -31,13 +31,11 @@ export const rootWrapperStyles: StyleObject = {
 export const rootInnerStyles: StyleObject = {
 	width: '100%',
 	maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
-	// marginRight: 'var(--epods--corporateheader-root-y-margin)',
-	// marginLeft: 'var(--epods--corporateheader-root-y-margin)',
 	display: 'flex',
 	justifyContent: 'space-between',
 	...paddingSize(
 		'var(--epods--corporateheader-root-y-padding)',
-		'var(--epods--corporateheader-root-x-padding)',
+		'0',
 		'var(--epods--corporateheader-root-y-padding)',
 		'var(--epods--corporateheader-root-x-padding)',
 	),

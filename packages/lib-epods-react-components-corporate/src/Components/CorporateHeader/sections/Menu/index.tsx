@@ -23,6 +23,7 @@ import {
 	showMenu1Styles,
 	showMenu3Styles,
 	showMenuStyles,
+	closeButtonXLStyles,
 } from './styles';
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
@@ -202,10 +203,7 @@ const CloseButtonXL: React.FC<CorporateHeaderStandardProps> = () => {
 	return (
 		<div
 			className={css({
-				position: 'absolute',
-				top: '0',
-				right: '0',
-				transform: 'translateX(100%) translateY(calc(-100% - 12px))',
+				...closeButtonXLStyles,
 			})}
 		>
 			<Button

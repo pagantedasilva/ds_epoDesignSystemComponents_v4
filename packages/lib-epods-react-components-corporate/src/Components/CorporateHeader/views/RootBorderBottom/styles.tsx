@@ -2,7 +2,7 @@ import { StyleObject } from 'src/Themes';
 import { CorporateHeaderMDBreakpoint } from '../../styles';
 
 export const rootWrapperStyles: StyleObject = {
-	height: '2px',
+	height: 'var(--epods--corporateheader-root-border-bottom-bar-height)',
 	width: '100%',
 	display: 'flex',
 };

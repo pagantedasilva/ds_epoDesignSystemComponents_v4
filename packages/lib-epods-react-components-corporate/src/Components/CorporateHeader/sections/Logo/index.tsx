@@ -17,10 +17,10 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 			throw new Error('CorporateHeaderLogoSection must be used within a CorporateHeader');
 		}
 
-		const { isScrolled } = context;
+		const { isOpened, isScrolled } = context;
 
 		const leftLogoSize = () => {
-			if (isScrolled) {
+			if (isScrolled && !isOpened) {
 				return {
 					transition: '0.5s',
 					width: '52px',
@@ -40,7 +40,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 		};
 
 		const rightLogoSize = () => {
-			if (isScrolled) {
+			if (isScrolled && !isOpened) {
 				return {
 					width: '0',
 					height: '0',

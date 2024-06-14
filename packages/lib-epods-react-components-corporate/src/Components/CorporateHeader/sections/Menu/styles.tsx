@@ -5,6 +5,8 @@ const rootXLStyles: StyleObject = {
 	top: 'unset',
 	zIndex: '-2',
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color-xl)',
+	paddingTop: '64px',
+	paddingBottom: '64px',
 };
 
 export const rootStyles: StyleObject = {
@@ -12,11 +14,9 @@ export const rootStyles: StyleObject = {
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
 	width: '100%',
 	transition: 'transform 0.5s',
-	top: '0',
+	top: 'calc(100% - var(--epods--corporateheader-root-border-bottom-bar-height))',
 	right: '0',
-	paddingTop: '64px',
-	paddingBottom: '64px',
-	zIndex: '1',
+	zIndex: '2',
 };
 
 export const closedRootStyles: StyleObject = {
@@ -116,5 +116,16 @@ export const level2RightStyles: StyleObject = {
 export const level2ChildrenListStyles: StyleObject = {
 	[CorporateHeaderXLBreakpoint]: {
 		gridColumn: '2 / span 1',
+	},
+};
+
+export const closeButtonXLStyles: StyleObject = {
+	display: 'none',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'block',
+		position: 'absolute',
+		top: '0',
+		right: '0',
+		transform: 'translateX(100%) translateY(calc(-100% - 12px))',
 	},
 };
