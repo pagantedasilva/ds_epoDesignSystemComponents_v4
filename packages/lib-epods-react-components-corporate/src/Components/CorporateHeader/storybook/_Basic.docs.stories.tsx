@@ -1,21 +1,21 @@
 import React from 'react';
 import { CorporateHeader } from '..';
-import { CorporateHeaderLogoSection } from '../sections/Logo';
-import { CorporateHeaderTabSection } from '../sections/Tabs';
-import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
-import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
-import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
-import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
-import CorporateHeaderNavigationItemLvl3 from '../logics/NavigationItemLvl3';
-import CorporateHeaderNavigationItemLvl2Left from '../logics/NavigationItemLvl2Left';
-import CorporateHeaderNavigationItemLvl2Right from '../logics/NavigationItemLvl2Right';
 import { useStyletron } from '../../../Themes';
-import { CorporateHeaderStandardProps } from '../types';
-import { ContentCard, ContentCardContent } from '../../ContentCard';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
-import { EpoLogo } from '../sections/Logo/assets/EpoLogo';
-import { EpoLogoText } from '../sections/Logo/assets/EpoLogoText';
+import { ContentCard, ContentCardContent } from '../../ContentCard';
+import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
+import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
+import CorporateHeaderNavigationItemLvl2Left from '../logics/NavigationItemLvl2Left';
+import CorporateHeaderNavigationItemLvl2Right from '../logics/NavigationItemLvl2Right';
+import CorporateHeaderNavigationItemLvl3 from '../logics/NavigationItemLvl3';
+import { CorporateHeaderLogoSection } from '../sections/Logo';
+import { CorporateHeaderTabSection } from '../sections/Tabs';
+import { CorporateHeaderButtonSection } from '../sections/Button';
+import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
+import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
+import { CorporateHeaderStandardProps } from '../types';
+import CorporateHeaderHideInMenuButtons from '../sections/Button/HideInMenu';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -75,8 +75,17 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				<CorporateHeaderLogoSection value="EPO Service Name" />
 				{tabSection}
 				<CorporateHeaderButtonSection>
+					<CorporateHeaderHideInMenuButtons>
+						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage hideInMenu />
+						<CorporateHeaderLanguage hideInMenu />
+					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch />
-					<CorporateHeaderLanguage hideInMenu />
+					<CorporateHeaderSearch />
+					<CorporateHeaderSearch />
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 

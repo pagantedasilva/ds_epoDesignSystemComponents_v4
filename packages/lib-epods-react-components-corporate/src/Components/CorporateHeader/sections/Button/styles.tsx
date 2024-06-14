@@ -1,4 +1,5 @@
 import { StyleObject } from 'src/Themes';
+import { CorporateHeaderXLBreakpoint } from '../../styles';
 
 export const rootStyles: StyleObject = {
 	flexGrow: '1',
@@ -15,4 +16,11 @@ export const hideButtonStyles: StyleObject = {
 
 export const showButtonsStyles: StyleObject = {
 	display: 'block',
+};
+
+export const hideInMenuStyles: StyleObject = {
+	display: 'none',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'flex',
+	},
 };

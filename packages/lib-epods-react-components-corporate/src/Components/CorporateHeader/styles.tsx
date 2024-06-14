@@ -42,10 +42,3 @@ export const rootInnerStyles: StyleObject = {
 		'var(--epods--corporateheader-root-x-padding)',
 	),
 };
-
-export const hideInMenuStyles: StyleObject = {
-	display: 'none',
-	[CorporateHeaderXLBreakpoint]: {
-		display: 'flex',
-	},
-};
