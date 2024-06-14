@@ -1,14 +1,19 @@
 import React, { forwardRef } from 'react';
 
-import { TreeTable } from 'primereact/treetable';
+import { ChevronDown, ChevronRight } from 'baseui/icon';
+import { TreeNode } from 'primereact/treenode';
+import { TreeTable, TreeTableTogglerTemplateOptions } from 'primereact/treetable';
+import { useStyletron } from 'styletron-react';
 import ArrowDropDown from '../../Icons/ArrowDropDown';
 import ArrowDropUp from '../../Icons/ArrowDropUp';
 import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
+import { Button } from '../Button';
 import { ISmartProps } from './types';
 
 export const View = forwardRef((props: ISmartProps, ref: any) => {
 	const { size = 'default', className = '', ...rest } = props;
+	const [css] = useStyletron();
 
 	const ICON_SIZE = 'small';
 	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s mb-n-xs';
@@ -31,6 +36,20 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 			<SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 		);
 
+	const togglerTemplate = (node: TreeNode, options: TreeTableTogglerTemplateOptions) => {
+		return (
+			<Button
+				size="mini"
+				className={options.containerClassName}
+				style={{ ...options.buttonStyle, padding: 0, marginRight: '8px' }}
+				onClick={options.onClick}
+				startEnhancer={options.expanded ? <ChevronDown /> : <ChevronRight />}
+				theme="toggle-phantom"
+				aria-label={options.expanded ? 'close' : 'open'}
+			/>
+		);
+	};
+
 	return (
 		<div
 			data-testid="epo-data-tree"
@@ -38,7 +57,14 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 			{...{ part: `epo-data-tree-${meta.version}` }}
 			className={`epo-data-tree-${meta.version}`}
 		>
-			<TreeTable ref={ref} {...rest} rowHover sortIcon={customSortIcon} className={`${_size} ${className}`}></TreeTable>
+			<TreeTable
+				ref={ref}
+				{...rest}
+				rowHover
+				sortIcon={customSortIcon}
+				className={`${_size} ${className}`}
+				togglerTemplate={togglerTemplate}
+			></TreeTable>
 		</div>
 	);
 });
