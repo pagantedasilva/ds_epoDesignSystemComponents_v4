@@ -31,7 +31,7 @@ export const overrides = (props: TooltipProps) => {
 				return { ...tooltipBody() };
 			},
 		},
-		
+
 		Arrow: {
 			style: () => {
 				return {

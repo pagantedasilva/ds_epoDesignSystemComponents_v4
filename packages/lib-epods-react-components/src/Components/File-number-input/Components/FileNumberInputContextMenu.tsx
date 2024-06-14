@@ -163,8 +163,9 @@ const FileNumberInputContextMenu = (props) => {
 			mountNode={ref.current}
 			showArrow={false}>
 			<div>
-				<LayerTooltip placement='auto' triggerType='hover' mouseTooltipLifetime={100} mouseTooltipDelay={2000} content="More actions">
+				<LayerTooltip placement='auto' triggerType='hover' mouseTooltipLifetime={1000} mouseTooltipDelay={2000} content="More actions">
 					<Button
+						data-testid='epo-file-input-context-menu'
 						isSelected={isContextMenuOpen}
 						aria-label={disabled}
 						disabled={disabled}

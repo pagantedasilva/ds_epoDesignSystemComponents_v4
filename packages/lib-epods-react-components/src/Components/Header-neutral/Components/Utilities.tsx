@@ -2,11 +2,11 @@ import React from 'react';
 
 import { useStyletron } from '../../../Themes';
 
+import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
+import { iconWrapperStyle } from '../styles';
+import { MIcon } from '../../Icon';
 import { Button } from '../../Button';
 import { DropdownButton } from '../../Dropdown-button';
-import { MIcon } from '../../Icon';
-import { iconWrapperStyle } from '../styles';
-import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 	size,
@@ -117,6 +117,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					...iconWrapperStyle(size),
 					alignItems: 'center',
 				})}
+				buttonOverrides={{
+					BaseButton: {
+						style: () => ({
+							...iconWrapperStyle(size),
+						}),
+					},
+				}}
 				size={size}
 				iconChevron=""
 				theme="tertiary-phantom"
@@ -147,9 +154,20 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 							onClick={(event) => {
 								onClickCallback && onClickCallback(event);
 							}}
+							key={'' + type + index}
 							tabIndex={0}
 							theme="tertiary-phantom"
 							aria-label={`${icon} label`}
+							/**
+							 * Used only for header buttons. All the header buttons different width & height
+							 */
+							overrides={{
+								BaseButton: {
+									style: () => ({
+										...iconWrapperStyle(size),
+									}),
+								},
+							}}
 							endEnhancer={() => (
 								<MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
 							)}
