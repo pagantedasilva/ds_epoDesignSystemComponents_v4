@@ -307,14 +307,17 @@
 			border: var(--epods--border-width) dashed var(--epods--color-text-primary-action);
 		}
 
+		// Each fileupload row of item has bottom padding of 14px.
 		.p-fileupload-row>div {
 			padding: 0 0 14px;
 		}
 
+		// First fileupload row of item has top margin of 4px.
 		.p-fileupload-container.p-fileupload-content>*:last-child>*:first-child>div {
 			margin: 4px 0 0;
 		}
 
+		// Last fileupload row of item has bottom margin of 4px and no padding.
 		.p-fileupload-container.p-fileupload-content>*:last-child>*:last-child>div {
 			margin: 0 0 4px;
 			padding: 0;
