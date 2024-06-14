@@ -147,6 +147,96 @@
 			padding: var(--epods--space-inset-l) var(--epods--space-inset-l) !important;
 		}
 
+		.p-fileupload-buttonbar .p-button {
+			margin-right: 0;
+
+			&.p-fileupload-upload-button {
+				background-color: var(--epods--color-bg-primary);
+				color: var(--epods--color-text-button);
+				fill: var(--epods--color-text-button);
+
+				&:hover {
+					color: var(--epods--color-text-button);
+					fill: var(--epods--color-text-button);
+					background-color: var(--epods--color-bg-primary-hover);
+				}
+
+				&:active {
+					color: var(--epods--color-text-button);
+					fill: var(--epods--color-text-button);
+					background-color: var(--epods--color-bg-primary-active);
+				}
+
+				&:disabled {
+					background-color: var(--epods--color-bg-primary-disabled);
+					color: var(--epods--color-text-button);
+					fill: var(--epods--color-text-button);
+					border-width: 0 !important;
+					cursor: 'default';
+				}
+
+				&:visited {
+					color: var(--epods--color-text-button);
+				}
+			}
+
+			&.p-fileupload-choose-button {
+				background-color: var(--epods--color-bg-tertiary);
+				color: var(--epods--color-text-button-tertiary);
+				fill: var(--epods--color-text-button-tertiary);
+
+				&:hover {
+					color: var(--epods--color-text-button-tertiary);
+					fill: var(--epods--color-text-button-tertiary);
+					background-color: var(--epods--color-bg-tertiary-hover);
+				}
+
+				&:active {
+					color: var(--epods--color-text-button-tertiary);
+					fill: var(--epods--color-text-button-tertiary);
+					background-color: var(--epods--color-bg-tertiary-active);
+				}
+
+				&:disabled {
+					background-color: var(--epods--color-bg-tertiary-disabled);
+					color: var(--epods--color-text-button-tertiary-disabled);
+					fill: var(--epods--color-text-button-tertiary-disabled);
+					cursor: 'default';
+				}
+
+				&:visited {
+					color: var(--epods--color-text-button-tertiary);
+				}
+			}
+
+			&.p-fileupload-cancel-button {
+				background-color: var(--epods--color-bg-secondary);
+				color: var(--epods--color-text-button-secondary);
+				fill: var(--epods--color-text-button-secondary);
+				margin-right: var(--epods--space-inset-s);
+
+				&:hover {
+					color: var(--epods--color-text-button-secondary);
+					fill: var(--epods--color-text-button-secondary);
+					background-color: var(--epods--color-bg-secondary-hover);
+				}
+
+				&:active {
+					color: var(--epods--color-text-button-secondary);
+					fill: var(--epods--color-text-button-secondary);
+					background-color: var(--epods--color-bg-secondary-active);
+				}
+
+				&:disabled {
+					visibility: hidden;
+				}
+
+				&:visited {
+					color: var(--epods--color-text-button-secondary);
+				}
+			}
+		}
+
 		.p-fileupload-button-icon {
 			padding-right: 4px;
 		}
@@ -208,94 +298,9 @@
 			color: var(--epods--color-text-primary);
 		}
 
-		.p-fileupload-cancel-button {
-			background-color: var(--epods--color-bg-secondary);
-			color: var(--epods--color-text-button-secondary);
-			fill: var(--epods--color-text-button-secondary);
-
-			&:hover {
-				color: var(--epods--color-text-button-secondary);
-				fill: var(--epods--color-text-button-secondary);
-				background-color: var(--epods--color-bg-secondary-hover);
-			}
-
-			&:active {
-				color: var(--epods--color-text-button-secondary);
-				fill: var(--epods--color-text-button-secondary);
-				background-color: var(--epods--color-bg-secondary-active);
-			}
-
-			&:disabled {
-				visibility: hidden;
-			}
-
-			&:visited {
-				color: var(--epods--color-text-button-secondary);
-			}
-		}
-
 		.p-fileupload-highlight {
 			background-color: var(--epods--color-bg-active);
 			border: var(--epods--border-width) dashed var(--epods--color-text-primary-action);
-		}
-
-		.p-fileupload-upload-button {
-			background-color: var(--epods--color-bg-primary);
-			color: var(--epods--color-text-button);
-			fill: var(--epods--color-text-button);
-
-			&:hover {
-				color: var(--epods--color-text-button);
-				fill: var(--epods--color-text-button);
-				background-color: var(--epods--color-bg-primary-hover);
-			}
-
-			&:active {
-				color: var(--epods--color-text-button);
-				fill: var(--epods--color-text-button);
-				background-color: var(--epods--color-bg-primary-active);
-			}
-
-			&:disabled {
-				background-color: var(--epods--color-bg-primary-disabled);
-				color: var(--epods--color-text-button);
-				fill: var(--epods--color-text-button);
-				border-width: 0 !important;
-				cursor: 'default';
-			}
-
-			&:visited {
-				color: var(--epods--color-text-button);
-			}
-		}
-
-		.p-fileupload-choose-button {
-			background-color: var(--epods--color-bg-tertiary);
-			color: var(--epods--color-text-button-tertiary);
-			fill: var(--epods--color-text-button-tertiary);
-
-			&:hover {
-				color: var(--epods--color-text-button-tertiary);
-				fill: var(--epods--color-text-button-tertiary);
-				background-color: var(--epods--color-bg-tertiary-hover);
-			}
-
-			&:active {
-				color: var(--epods--color-text-button-tertiary);
-				fill: var(--epods--color-text-button-tertiary);
-				background-color: var(--epods--color-bg-tertiary-active);
-			}
-
-			&:disabled {
-				background-color: var(--epods--color-bg-tertiary-disabled);
-				color: var(--epods--color-text-button-tertiary-disabled);
-				fill: var(--epods--color-text-button-tertiary-disabled);
-				cursor: 'default';
-			}
-
-			&:visited {
-				color: var(--epods--color-text-button-tertiary);
-			}
 		}
 	}
 }
