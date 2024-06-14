@@ -1,5 +1,5 @@
-import { StyleObject } from 'src/Themes';
 import { paddingSize } from '@epo/epods-react-components-neutral/src/Utilities/utils/Theming';
+import { StyleObject } from 'src/Themes';
 
 export const CorporateHeaderMDBreakpoint = '@media screen and (min-width: 768px)';
 export const CorporateHeaderLGBreakpoint = '@media screen and (min-width: 1024px)';

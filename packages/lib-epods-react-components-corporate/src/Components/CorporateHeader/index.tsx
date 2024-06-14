@@ -1,5 +1,8 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { createContext, ForwardedRef, ReactNode, useEffect, useMemo, useState } from 'react';
+import React, { createContext, ForwardedRef, useContext, useEffect } from 'react';
+import { CorporateHeaderContextProvider } from './contexts/ContextProvider';
+import { CorporateHeaderMenuContext } from './contexts/Menu';
+import { CorporateHeaderFunctionalContext } from './contexts/Visual';
 import { CorporateHeaderMenu } from './sections/Menu';
 import { rootInnerStyles, rootStyles, rootWrapperStyles } from './styles';
 import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from './types';
@@ -24,43 +27,34 @@ export const CorporateHeaderContext = createContext<{
 
 export const CorporateHeader = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
+		return (
+			<CorporateHeaderContextProvider>
+				<CorporateHeaderWithProvider {...props} ref={ref} />
+			</CorporateHeaderContextProvider>
+		);
+	},
+);
+
+export const CorporateHeaderWithProvider = React.forwardRef(
+	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const [isOpened, setIsOpened] = useState(false);
-		const [isScrolled, setIsScrolled] = useState(false);
-		const [selectedMenu, setSelectedMenu] = useState(0);
-		const [selectedItemProps, setSelectedItemProps] = useState<ReactNode | null>(null);
-		const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
-		const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
-		const [selectedLevel2Props, setSelectedLevel2Props] = useState<CorporateHeaderNavigationItemProps>([]);
 
-		const value = useMemo(
-			() => ({
-				isOpened,
-				setIsOpened,
-				isScrolled,
-				setIsScrolled,
-				selectedMenu,
-				setSelectedMenu,
-				selectedItemProps,
-				setSelectedItemProps,
-				level1Items,
-				setLevel1Items,
-				selectedLevel1Props,
-				setSelectedLevel1Props,
-				selectedLevel2Props,
-				setSelectedLevel2Props,
-			}),
-			[
-				isOpened,
-				isScrolled,
-				selectedMenu,
-				selectedItemProps,
-				level1Items,
-				selectedLevel1Props,
-				selectedLevel2Props,
-			],
-		);
+		const functionalContext = useContext(CorporateHeaderFunctionalContext);
+		const menuContext = useContext(CorporateHeaderMenuContext);
+
+		if (!functionalContext || !menuContext) {
+			throw new Error('CorporateHeader contexts are not properly initialized');
+		}
+
+		const { isOpened, isScrolled } = functionalContext;
+		const {
+			setSelectedMenu,
+			setSelectedItemProps,
+			setLevel1Items,
+			setSelectedLevel1Props,
+			setSelectedLevel2Props,
+		} = menuContext;
 
 		useEffect(() => {
 			if (isOpened === false) {
@@ -74,18 +68,6 @@ export const CorporateHeader = React.forwardRef(
 			}
 		}, [isOpened]);
 
-		useEffect(() => {
-			const handleScroll = () => {
-				setIsScrolled(window.scrollY > 0);
-			};
-
-			window.addEventListener('scroll', handleScroll);
-
-			return () => {
-				window.removeEventListener('scroll', handleScroll);
-			};
-		}, []);
-
 		return (
 			<div
 				className={`${className} ${css({
@@ -95,18 +77,16 @@ export const CorporateHeader = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				<CorporateHeaderContext.Provider value={value}>
-					<div className={css({ ...rootWrapperStyles })}></div>
-					<div
-						className={`${css({
-							...rootInnerStyles,
-							...overrides?.style,
-						})}`}
-					>
-						{children}
-					</div>
-					<CorporateHeaderMenu />
-				</CorporateHeaderContext.Provider>
+				<div className={css({ ...rootWrapperStyles })}></div>
+				<div
+					className={`${css({
+						...rootInnerStyles,
+						...overrides?.style,
+					})}`}
+				>
+					{children}
+				</div>
+				<CorporateHeaderMenu />
 				<CorporateHeaderRootBorderBottom isScrolled={isScrolled} />
 			</div>
 		);

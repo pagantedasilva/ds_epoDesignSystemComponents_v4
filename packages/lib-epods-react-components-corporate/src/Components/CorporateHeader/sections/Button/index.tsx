@@ -1,17 +1,17 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { ForwardedRef, ReactElement, ReactNode, useContext, useEffect, useState } from 'react';
-import { CorporateHeaderContext } from '../..';
+import React, { ForwardedRef, ReactNode, useContext, useEffect, useState } from 'react';
 import { Button } from '../../../Button';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderHamburgerButton from '../../views/HamburgerButton';
 import CorporateHeaderHideInMenuButtons from './HideInMenu';
-import { hideButtonStyles, rootStyles, showButtonsStyles, hideInMenuStyles } from './styles';
+import { hideButtonStyles, hideInMenuStyles, rootStyles, showButtonsStyles } from './styles';
 
 export const CorporateHeaderButtonSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
+		const context = useContext(CorporateHeaderFunctionalContext);
 		const [shownButtons, setShownButtons] = useState<ReactNode[]>([]);
 		const [hiddenButtons, setHiddenButtons] = useState<ReactNode[]>([]);
 

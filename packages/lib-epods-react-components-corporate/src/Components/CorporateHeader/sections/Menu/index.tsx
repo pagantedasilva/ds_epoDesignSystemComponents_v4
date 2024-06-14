@@ -1,12 +1,13 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { useContext, useEffect } from 'react';
-import { CorporateHeaderContext } from '../..';
 import { Button } from '../../../Button';
-import { CorporateHeaderStandardProps } from '../../types';
-import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
+import { CorporateHeaderMenuContext } from '../../contexts/Menu';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
 import CorporateHeaderNavigationItemLvl2 from '../../logics/NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl2Left from '../../logics/NavigationItemLvl2Left';
 import CorporateHeaderNavigationItemLvl2Right from '../../logics/NavigationItemLvl2Right';
+import { CorporateHeaderStandardProps } from '../../types';
+import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 import {
 	closedRootStyles,
 	contentWrapperStyles,
@@ -26,23 +27,25 @@ import {
 
 export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
-	const context = useContext(CorporateHeaderContext);
+	const menuContext = useContext(CorporateHeaderMenuContext);
+	const functionalContext = useContext(CorporateHeaderFunctionalContext);
 
-	if (!context) {
+	if (!menuContext || !functionalContext) {
 		throw new Error('CorporateHeaderMenu must be used within a CorporateHeader');
 	}
 
-	const { isOpened } = context;
+	const { isOpened } = functionalContext;
+	const { setSelectedMenu, level1Items, selectedLevel1Props, selectedLevel2Props } = menuContext;
 
 	useEffect(() => {
 		let openedMenu = 1;
-		if (context.selectedLevel2Props?.children) {
+		if (selectedLevel2Props?.children) {
 			openedMenu = 3;
-		} else if (context.selectedLevel1Props?.children) {
+		} else if (selectedLevel1Props?.children) {
 			openedMenu = 2;
 		}
-		context.setSelectedMenu(openedMenu);
-	}, [context.level1Items, context.selectedLevel1Props, context.selectedLevel2Props]);
+		setSelectedMenu(openedMenu);
+	}, [level1Items, selectedLevel1Props, selectedLevel2Props]);
 
 	return (
 		<div
@@ -63,7 +66,7 @@ export const CorporateHeaderMenu: React.FC<CorporateHeaderStandardProps> = () =>
 
 const CorporateHeaderMenuLevel1: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
-	const context = useContext(CorporateHeaderContext);
+	const context = useContext(CorporateHeaderMenuContext);
 
 	if (!context) {
 		throw new Error('CorporateHeaderMenuLevel1 must be used within a CorporateHeader');
@@ -85,7 +88,7 @@ const CorporateHeaderMenuLevel1: React.FC<CorporateHeaderStandardProps> = () => 
 
 const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show: boolean }> = () => {
 	const [css] = useStyletron();
-	const context = useContext(CorporateHeaderContext);
+	const context = useContext(CorporateHeaderMenuContext);
 
 	if (!context) {
 		throw new Error('CorporateHeaderMenuLevel2 must be used within a CorporateHeader');
@@ -152,7 +155,7 @@ const CorporateHeaderMenuLevel2: React.FC<CorporateHeaderStandardProps & { show:
 
 const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show: boolean }> = () => {
 	const [css] = useStyletron();
-	const context = useContext(CorporateHeaderContext);
+	const context = useContext(CorporateHeaderMenuContext);
 
 	if (!context) {
 		throw new Error('CorporateHeaderMenuLevel3 must be used within a CorporateHeader');
@@ -190,9 +193,9 @@ const CorporateHeaderMenuLevel3: React.FC<CorporateHeaderStandardProps & { show:
 
 const CloseButtonXL: React.FC<CorporateHeaderStandardProps> = () => {
 	const [css] = useStyletron();
-	const context = useContext(CorporateHeaderContext);
+	const functionalContext = useContext(CorporateHeaderFunctionalContext);
 
-	if (!context) {
+	if (!functionalContext) {
 		throw new Error('CorporateHeaderMenuLevel3 must be used within a CorporateHeader');
 	}
 
@@ -210,7 +213,7 @@ const CloseButtonXL: React.FC<CorporateHeaderStandardProps> = () => {
 				aria-label="Close button"
 				onlyIcon
 				iconBefore="close"
-				onClick={() => context.setIsOpened(lastState => !lastState)}
+				onClick={() => functionalContext.setIsOpened(lastState => !lastState)}
 			/>
 		</div>
 	);

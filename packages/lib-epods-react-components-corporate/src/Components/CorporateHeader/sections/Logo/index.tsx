@@ -1,17 +1,17 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext } from 'react';
-import { rootStyles, titleStyles } from './styles';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
+import { CorporateHeaderMDBreakpoint } from '../../styles';
 import { CorporateHeaderStandardProps } from '../../types';
-import { CorporateHeaderContext } from '../..';
 import { EpoLogo } from './assets/EpoLogo';
 import { EpoLogoText } from './assets/EpoLogoText';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { rootStyles, titleStyles } from './styles';
 
 export const CorporateHeaderLogoSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, value, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
+		const context = useContext(CorporateHeaderFunctionalContext);
 
 		if (!context) {
 			throw new Error('CorporateHeaderLogoSection must be used within a CorporateHeader');

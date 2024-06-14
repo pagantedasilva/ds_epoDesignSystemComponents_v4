@@ -1,14 +1,12 @@
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext, useEffect, useState } from 'react';
-import { CorporateHeaderContext } from '../..';
+import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderNavigationItemProps } from '../../types';
 import CorporateHeaderNavigationItemView from '../../views/NavigationItemView';
 
 const CorporateHeaderNavigationItemLvl3 = React.forwardRef(
 	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
 		const { onClick, value, notification } = props;
-		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
+		const context = useContext(CorporateHeaderMenuContext);
 		const [isSelected, setIsSelected] = useState(false);
 
 		useEffect(() => {

@@ -1,15 +1,15 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext, useEffect } from 'react';
+import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import CorporateHeaderNavigationItemTab from '../../logics/NavigationItemTab';
-import { tabSectionRootStyles } from './styles';
 import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from '../../types';
-import { CorporateHeaderContext } from '../..';
+import { tabSectionRootStyles } from './styles';
 
 export const CorporateHeaderTabSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderContext);
+		const context = useContext(CorporateHeaderMenuContext);
 
 		if (!context) {
 			throw new Error('CorporateHeaderTabSection must be used within a CorporateHeader');
