@@ -1,89 +1,90 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
-import { focusRing, focusRingOutline } from '../../Themes/base/focusRing';
+import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { ApplicationNumberThemes } from './themes';
 
-export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
-	const { label, ...rest } = getPhaseDetails(phase, theme);
+export const applicationPhaseStyle = (phase: string) => {
+	const { label, ...rest } = getPhaseDetails(phase);
 
 	return {
 		display: 'flex',
 		alignItems: 'center',
 		fontWeight: 'normal',
-		borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
-		borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
-		paddingTop: theme.applicationNumber.phaseTopPadding,
-		paddingBottom: theme.applicationNumber.phaseBottomPadding,
-		paddingLeft: theme.applicationNumber.phaseLeftPadding,
-		paddingRight: theme.applicationNumber.phaseRightPadding,
-		fontSize: theme.applicationNumber.fontSize,
+		borderTopLeftRadius: 'var(--epods--border-radius)',
+		borderBottomLeftRadius: 'var(--epods--border-radius)',
+		paddingTop: 'var(--epods--application-number-padding-vertical)',
+		paddingBottom: 'var(--epods--application-number-padding-vertical)',
+		paddingLeft: 'var(--epods--application-number-phase-left-padding)',
+		paddingRight: 'var(--epods--application-number-phase-right-padding)',
+		fontSize: 'var(--epods--application-number-font-size)',
 		fontFamily: 'var(--epods--font-secondary)',
-		lineHeight: theme.applicationNumber.lineHeight,
+		lineHeight: 'var(--epods--application-number-line-height)',
 		':focus': focusRing,
 		...rest,
 	};
 };
 
-export const applicationLanguageStyle = (procedureCode: string, theme: typeof Theme) => {
-	const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
+export const applicationLanguageStyle = (procedureCode: string) => {
+	const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
 	return {
 		border: 'none',
 		display: 'flex',
 		alignItems: 'center',
 		fontWeight: 'normal',
-		borderTopRightRadius: theme.applicationNumber.languageBorderTopRightRadius,
-		borderBottomRightRadius: theme.applicationNumber.languageBorderBottomRightRadius,
-		paddingTop: theme.applicationNumber.languageTopPadding,
-		paddingBottom: theme.applicationNumber.languageBottomPadding,
-		paddingLeft: theme.applicationNumber.languageLeftPadding,
-		paddingRight: theme.applicationNumber.languageRightPadding,
-		fontSize: theme.applicationNumber.fontSize,
+		borderTopRightRadius: 'var(--epods--border-radius)',
+		borderBottomRightRadius: 'var(--epods--border-radius)',
+		paddingTop: 'var(--epods--application-number-padding-vertical)',
+		paddingBottom: 'var(--epods--application-number-padding-vertical)',
+		paddingLeft: ApplicationNumberThemes.languageLeftPadding,
+		paddingRight: ApplicationNumberThemes.languageRightPadding,
+		fontSize: 'var(--epods--application-number-font-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 		color: languageStyle.language.color,
 		backgroundColor: languageStyle.language.backgroundColor,
-		lineHeight: theme.applicationNumber.lineHeight,
+		lineHeight: 'var(--epods--application-number-line-height)',
 		':focus': focusRing,
 	};
 };
 
-export const applicationProcedureStyle = (procedureCode: string, theme: typeof Theme, phase?: string) => {
-	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
+export const applicationProcedureStyle = (procedureCode: string, phase?: string) => {
+	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
 	const borderLeftRadius = {
-		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
-		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
+		borderTopLeftRadius: !phase ? 'var(--epods--border-radius)' : '0px',
+		borderBottomLeftRadius: !phase ? 'var(--epods--border-radius)' : '0px',
 	};
 
 	return {
 		display: 'flex',
 		alignItems: 'center',
 		fontWeight: 'normal',
-		paddingTop: theme.applicationNumber.procedureTopPadding,
-		paddingBottom: theme.applicationNumber.procedureBottomPadding,
-		paddingLeft: theme.applicationNumber.procedureLeftPadding,
-		paddingRight: theme.applicationNumber.procedureRightPadding,
+		paddingTop: ApplicationNumberThemes.procedureTopPadding,
+		paddingBottom: ApplicationNumberThemes.procedureBottomPadding,
+		paddingLeft: ApplicationNumberThemes.procedureLeftPadding,
+		paddingRight: ApplicationNumberThemes.procedureRightPadding,
 
 		borderTopColor: procedureStyle.procedure.borderTopColor,
 		borderRightColor: procedureStyle.procedure.borderRightColor,
 		borderBottomColor: procedureStyle.procedure.borderBottomColor,
 		borderLeftColor: procedureStyle.procedure.borderLeftColor,
 		...borderStyle('solid'),
-		...borderWidth(theme.applicationNumber.procedureBorderWidth),
+		...borderWidth('1px'),
 
-		fontSize: theme.applicationNumber.fontSize,
+		fontSize: 'var(--epods--application-number-font-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 
 		color: procedureStyle.procedure.color,
 		backgroundColor: procedureStyle.procedure.backgroundColor,
-		lineHeight: theme.applicationNumber.lineHeight,
+		lineHeight: 'var(--epods--application-number-line-height)',
 		...borderLeftRadius,
 		':focus': focusRing,
 	};
 };
 
-export const applicationNumberDossierLines = (procedureCode: string, theme: typeof Theme) => {
-	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
+export const applicationNumberDossierLines = (procedureCode: string) => {
+	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode);
 
 	return {
 		position: 'relative',
@@ -99,25 +100,25 @@ export const applicationNumberDossierLines = (procedureCode: string, theme: type
 	};
 };
 
-export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
+export const applicationNumberDossierNumber = () => ({
 	marginTop: '2px',
 	marginLeft: '2px',
 	paddingLeft: '2px',
-	fontSize: theme.applicationNumber.fontSize,
+	fontSize: 'var(--epods--application-number-font-size)',
 	fontFamily: 'var(--epods--font-secondary)',
-	lineHeight: theme.applicationNumber.lineHeight,
+	lineHeight: 'var(--epods--application-number-line-height)',
 	border: 'none',
 	backgroundColor: 'transparent',
 	color: 'var(--epods--color-text-primary)',
 });
 
-export const applicationNumberPublicationNumber = (theme: typeof Theme) => ({
+export const applicationNumberPublicationNumber = () => ({
 	marginTop: '2px',
 	marginLeft: '2px',
 	paddingLeft: '2px',
-	fontSize: theme.applicationNumber.fontSize,
+	fontSize: 'var(--epods--application-number-font-size)',
 	fontFamily: 'var(--epods--font-secondary)',
-	lineHeight: theme.applicationNumber.lineHeight,
+	lineHeight: 'var(--epods--application-number-line-height)',
 	border: 'none',
 	backgroundColor: 'transparent',
 	color: 'var(--epods--color-text-primary)',
@@ -138,7 +139,7 @@ const noneBorders = {
 	borderLeftColor: 'transparent',
 };
 
-const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
+const cssDefaultPhaseStyling = () => ({
 	code: 'D',
 	label: '',
 	color: 'var(--epods--color-bg)',
@@ -157,7 +158,7 @@ const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
 	borderLeftColor: 'var(--epods--color-text-primary)',
 });
 
-export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
+export const cssApplicationNumberContainer = () => ({
 	borderTopWidth: '0px',
 	borderRightWidth: '0px',
 	borderBottomWidth: '0px',
@@ -172,61 +173,61 @@ export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
 	borderLeftColor: 'var(--epods--color-grey-0)',
 	backgroundColor: 'var(--epods--color-grey-0)',
 	display: 'flex',
-	borderRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
+	borderRadius: 'var(--epods--border-radius)',
 });
 
-export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Theme) => {
+export const getPhaseDetails = (phaseKey: string = 'default') => {
 	const phase: TPhaseColors = {
 		search: {
 			code: 'S',
 			label: 'Search',
-			color: theme.applicationNumber.phaseSearchColor,
-			backgroundColor: theme.applicationNumber.phaseSearchBackgroundColor,
+			color: ApplicationNumberThemes.phaseSearchColor,
+			backgroundColor: ApplicationNumberThemes.phaseSearchBackgroundColor,
 			...noneBorders,
 		},
 		examination: {
 			code: 'E',
 			label: 'Examination',
-			color: theme.applicationNumber.phaseExaminationColor,
-			backgroundColor: theme.applicationNumber.phaseExaminationBackgroundColor,
+			color: ApplicationNumberThemes.phaseExaminationColor,
+			backgroundColor: ApplicationNumberThemes.phaseExaminationBackgroundColor,
 			...noneBorders,
 		},
 		opposition: {
 			code: 'O',
 			label: 'Opposition',
-			color: theme.applicationNumber.phaseOppositionColor,
-			backgroundColor: theme.applicationNumber.phaseOppositionBackgroundColor,
+			color: ApplicationNumberThemes.phaseOppositionColor,
+			backgroundColor: ApplicationNumberThemes.phaseOppositionBackgroundColor,
 			...noneBorders,
 		},
 		appeal: {
 			code: 'A',
 			label: 'Appeal',
-			color: theme.applicationNumber.phaseAppealColor,
-			backgroundColor: theme.applicationNumber.phaseAppealBackgroundColor,
+			color: ApplicationNumberThemes.phaseAppealColor,
+			backgroundColor: ApplicationNumberThemes.phaseAppealBackgroundColor,
 			...noneBorders,
 		},
 		'post grand': {
 			code: 'P',
 			label: 'Post grand',
-			color: theme.applicationNumber.phasePostGrandColor,
-			backgroundColor: theme.applicationNumber.phasePostGrandBackgroundColor,
+			color: ApplicationNumberThemes.phasePostGrandColor,
+			backgroundColor: ApplicationNumberThemes.phasePostGrandBackgroundColor,
 			...noneBorders,
 		},
 		intake: {
 			code: 'I',
 			label: 'Intake',
-			color: theme.applicationNumber.phaseIntakeColor,
-			backgroundColor: theme.applicationNumber.phaseIntakeBackgroundColor,
+			color: ApplicationNumberThemes.phaseIntakeColor,
+			backgroundColor: ApplicationNumberThemes.phaseIntakeBackgroundColor,
 			...noneBorders,
 		},
 		'receiving section office': {
 			code: 'R',
 			label: 'Receiving Section Office',
-			color: theme.applicationNumber.phaseReceivingSectionOfficeColor,
-			backgroundColor: theme.applicationNumber.phaseReceivingSectionOfficeBackgroundColor,
+			color: ApplicationNumberThemes.phaseReceivingSectionOfficeColor,
+			backgroundColor: ApplicationNumberThemes.phaseReceivingSectionOfficeBackgroundColor,
 			...noneBorders,
 		},
-		default: cssDefaultPhaseStyling(theme),
+		default: cssDefaultPhaseStyling(),
 	};
 	const key = phaseKey.toLowerCase();
 	const phaseColors = {
@@ -247,204 +248,204 @@ export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Them
 		borderLeftColor: phase[key].borderLeftColor,
 	};
 
-	return phaseColors || cssDefaultPhaseStyling(theme);
+	return phaseColors || cssDefaultPhaseStyling();
 };
 
-const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = 'DEFAULT', theme: typeof Theme) => {
+const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = 'DEFAULT') => {
 	const applicationNumberMap: TProcedureLanguageColors = {
 		PCT: {
 			id: 'PCT',
 			label: 'PCT',
 			procedure: {
-				color: theme.applicationNumber.procedurePCTColor,
-				backgroundColor: theme.applicationNumber.procedurePCTBackgroundColor,
-				...borderColor(theme.applicationNumber.procedurePCTBorderColor),
+				color: ApplicationNumberThemes.procedurePCTColor,
+				backgroundColor: ApplicationNumberThemes.procedurePCTBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedurePCTBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languagePCTColor,
-				backgroundColor: theme.applicationNumber.languagePCTBackgroundColor,
+				color: ApplicationNumberThemes.languagePCTColor,
+				backgroundColor: ApplicationNumberThemes.languagePCTBackgroundColor,
 			},
 		},
 		EP: {
 			id: 'EP',
 			label: 'EP',
 			procedure: {
-				color: theme.applicationNumber.procedureEPColor,
-				backgroundColor: theme.applicationNumber.procedureEPBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureEPBorderColor),
+				color: ApplicationNumberThemes.procedureEPColor,
+				backgroundColor: ApplicationNumberThemes.procedureEPBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureEPBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageEPColor,
-				backgroundColor: theme.applicationNumber.languageEPBackgroundColor,
+				color: ApplicationNumberThemes.languageEPColor,
+				backgroundColor: ApplicationNumberThemes.languageEPBackgroundColor,
 			},
 		},
 		FA: {
 			id: 'FA',
 			label: 'National Search/FA',
 			procedure: {
-				color: theme.applicationNumber.procedureFAColor,
-				backgroundColor: theme.applicationNumber.procedureFABackgroundColor,
-				...borderColor(theme.applicationNumber.procedureFABorderColor),
+				color: ApplicationNumberThemes.procedureFAColor,
+				backgroundColor: ApplicationNumberThemes.procedureFABackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureFABorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageFAColor,
-				backgroundColor: theme.applicationNumber.languageFABackgroundColor,
+				color: ApplicationNumberThemes.languageFAColor,
+				backgroundColor: ApplicationNumberThemes.languageFABackgroundColor,
 			},
 		},
 		FS: {
 			id: 'FS',
 			label: 'National Search/FS',
 			procedure: {
-				color: theme.applicationNumber.procedureFSColor,
-				backgroundColor: theme.applicationNumber.procedureFSBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureFSBorderColor),
+				color: ApplicationNumberThemes.procedureFSColor,
+				backgroundColor: ApplicationNumberThemes.procedureFSBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureFSBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageFSColor,
-				backgroundColor: theme.applicationNumber.languageFSBackgroundColor,
+				color: ApplicationNumberThemes.languageFSColor,
+				backgroundColor: ApplicationNumberThemes.languageFSBackgroundColor,
 			},
 		},
 		BO: {
 			id: 'BO',
 			label: 'National Search/BO',
 			procedure: {
-				color: theme.applicationNumber.procedureBOColor,
-				backgroundColor: theme.applicationNumber.procedureBOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureBOBorderColor),
+				color: ApplicationNumberThemes.procedureBOColor,
+				backgroundColor: ApplicationNumberThemes.procedureBOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureBOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageBOColor,
-				backgroundColor: theme.applicationNumber.languageBOBackgroundColor,
+				color: ApplicationNumberThemes.languageBOColor,
+				backgroundColor: ApplicationNumberThemes.languageBOBackgroundColor,
 			},
 		},
 		GO: {
 			id: 'GO',
 			label: 'National Search/GO',
 			procedure: {
-				color: theme.applicationNumber.procedureGOColor,
-				backgroundColor: theme.applicationNumber.procedureGOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureGOBorderColor),
+				color: ApplicationNumberThemes.procedureGOColor,
+				backgroundColor: ApplicationNumberThemes.procedureGOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureGOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageGOColor,
-				backgroundColor: theme.applicationNumber.languageGOBackgroundColor,
+				color: ApplicationNumberThemes.languageGOColor,
+				backgroundColor: ApplicationNumberThemes.languageGOBackgroundColor,
 			},
 		},
 		RO: {
 			id: 'RO',
 			label: 'National Search/RO',
 			procedure: {
-				color: theme.applicationNumber.procedureROColor,
-				backgroundColor: theme.applicationNumber.procedureROBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureROBorderColor),
+				color: ApplicationNumberThemes.procedureROColor,
+				backgroundColor: ApplicationNumberThemes.procedureROBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureROBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageROColor,
-				backgroundColor: theme.applicationNumber.languageROBackgroundColor,
+				color: ApplicationNumberThemes.languageROColor,
+				backgroundColor: ApplicationNumberThemes.languageROBackgroundColor,
 			},
 		},
 		CO: {
 			id: 'CD',
 			label: 'National Search/CO',
 			procedure: {
-				color: theme.applicationNumber.procedureCDColor,
-				backgroundColor: theme.applicationNumber.procedureCDBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureCOBorderColor),
+				color: ApplicationNumberThemes.procedureCOColor,
+				backgroundColor: ApplicationNumberThemes.procedureCOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureCOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageCOColor,
-				backgroundColor: theme.applicationNumber.languageCOBackgroundColor,
+				color: ApplicationNumberThemes.languageCOColor,
+				backgroundColor: ApplicationNumberThemes.languageCOBackgroundColor,
 			},
 		},
 		IO: {
 			id: 'IO',
 			label: 'National Search/IO',
 			procedure: {
-				color: theme.applicationNumber.procedureIOColor,
-				backgroundColor: theme.applicationNumber.procedureIOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureIOBorderColor),
+				color: ApplicationNumberThemes.procedureIOColor,
+				backgroundColor: ApplicationNumberThemes.procedureIOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureIOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageIOColor,
-				backgroundColor: theme.applicationNumber.languageIOBackgroundColor,
+				color: ApplicationNumberThemes.languageIOColor,
+				backgroundColor: ApplicationNumberThemes.languageIOBackgroundColor,
 			},
 		},
 		MO: {
 			id: 'MO',
 			label: 'National Search/MO',
 			procedure: {
-				color: theme.applicationNumber.procedureMOColor,
-				backgroundColor: theme.applicationNumber.procedureMOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureMOBorderColor),
+				color: ApplicationNumberThemes.procedureMOColor,
+				backgroundColor: ApplicationNumberThemes.procedureMOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureMOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageMOColor,
-				backgroundColor: theme.applicationNumber.languageMOBackgroundColor,
+				color: ApplicationNumberThemes.languageMOColor,
+				backgroundColor: ApplicationNumberThemes.languageMOBackgroundColor,
 			},
 		},
 		SN: {
 			id: 'SN',
 			label: 'National Search/SN',
 			procedure: {
-				color: theme.applicationNumber.procedureSNColor,
-				backgroundColor: theme.applicationNumber.procedureSNBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureSNBorderColor),
+				color: ApplicationNumberThemes.procedureSNColor,
+				backgroundColor: ApplicationNumberThemes.procedureSNBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureSNBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageSNColor,
-				backgroundColor: theme.applicationNumber.languageSNBackgroundColor,
+				color: ApplicationNumberThemes.languageSNColor,
+				backgroundColor: ApplicationNumberThemes.languageSNBackgroundColor,
 			},
 		},
 		LT: {
 			id: 'LT',
 			label: 'National Search/LT',
 			procedure: {
-				color: theme.applicationNumber.procedureLTColor,
-				backgroundColor: theme.applicationNumber.procedureLTBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureLTBorderColor),
+				color: ApplicationNumberThemes.procedureLTColor,
+				backgroundColor: ApplicationNumberThemes.procedureLTBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureLTBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageLTColor,
-				backgroundColor: theme.applicationNumber.languageLTBackgroundColor,
+				color: ApplicationNumberThemes.languageLTColor,
+				backgroundColor: ApplicationNumberThemes.languageLTBackgroundColor,
 			},
 		},
 		NO: {
 			id: 'NO',
 			label: 'National Search/NO',
 			procedure: {
-				color: theme.applicationNumber.procedureNOColor,
-				backgroundColor: theme.applicationNumber.procedureNOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureNOBorderColor),
+				color: ApplicationNumberThemes.procedureNOColor,
+				backgroundColor: ApplicationNumberThemes.procedureNOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureNOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageNOColor,
-				backgroundColor: theme.applicationNumber.languageNOBackgroundColor,
+				color: ApplicationNumberThemes.languageNOColor,
+				backgroundColor: ApplicationNumberThemes.languageNOBackgroundColor,
 			},
 		},
 		TO: {
 			id: 'TO',
 			label: 'National Search/TO',
 			procedure: {
-				color: theme.applicationNumber.procedureTOColor,
-				backgroundColor: theme.applicationNumber.procedureTOBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureTOBorderColor),
+				color: ApplicationNumberThemes.procedureTOColor,
+				backgroundColor: ApplicationNumberThemes.procedureTOBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureTOBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageTOColor,
-				backgroundColor: theme.applicationNumber.languageTOBackgroundColor,
+				color: ApplicationNumberThemes.languageTOColor,
+				backgroundColor: ApplicationNumberThemes.languageTOBackgroundColor,
 			},
 		},
 		DEFAULT: {
 			id: 'default',
 			label: 'National Search/default',
 			procedure: {
-				color: theme.applicationNumber.procedureDefaultColor,
-				backgroundColor: theme.applicationNumber.procedureDefaultBackgroundColor,
-				...borderColor(theme.applicationNumber.procedureDefaultBorderColor),
+				color: ApplicationNumberThemes.procedureDefaultColor,
+				backgroundColor: ApplicationNumberThemes.procedureDefaultBackgroundColor,
+				...borderColor(ApplicationNumberThemes.procedureDefaultBorderColor),
 			},
 			language: {
-				color: theme.applicationNumber.languageDefaultColor,
-				backgroundColor: theme.applicationNumber.languageDefaultBackgroundColor,
+				color: ApplicationNumberThemes.languageDefaultColor,
+				backgroundColor: ApplicationNumberThemes.languageDefaultBackgroundColor,
 			},
 		},
 	};

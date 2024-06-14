@@ -9,7 +9,7 @@ import { Popover, StatefulPopover } from '../Popover';
 import { TRIGGER_TYPE, PLACEMENT } from 'baseui/popover';
 import { Tooltip } from '../Tooltip';
 import { STYLES, SidebarSizes, SplitItemSizes, getSize } from './styles';
-import { SidebarContext } from './view';
+import { SidebarContext } from './utils';
 
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
@@ -167,7 +167,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			<ConditionalTooltip>
 				<Button
 					ref={itemRef}
-					data-epo="epo-sidebar-item"
 					theme="toggle-phantom"
 					isSelected={isactive == 'true' ? true : false}
 					shape="square"
@@ -249,7 +248,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{/*Right button */}
 			{isSplitted && (
 				<div
-					data-epo="epo-sidebar-item"
 					className={css({
 						width: rightButtonWidth,
 						display: 'flex',
@@ -259,6 +257,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				>
 					<PopoverWrapper>
 						<Button
+						data-epo='epo-sidebar-item'
 							theme="toggle-phantom"
 							isSelected={isPopoverOpen}
 							shape="square"

@@ -1,7 +1,6 @@
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import React from 'react';
-import { FeedbackError } from '../../Icons/FeedbackError';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
 import { StatefulTooltip } from '../Tooltip';
@@ -17,50 +16,45 @@ import {
 	snackbarTitleStyle,
 	staticBodyContentStyle,
 } from './styles';
-import { IDummyProps, KIND } from './types';
-
-const AUTOMATIC_TITLES = {
-	info: 'Information',
-	positive: 'Success',
-	warning: 'Warning',
-	negative: 'Error',
-};
-
-const getKindIconAndColor = (kind: keyof typeof KIND): { kindIcon: string; colorIcon: string } => {
-	switch (kind) {
-		case 'positive':
-			return {
-				kindIcon: 'check_circle',
-				colorIcon: 'var(--epods--color-signal-success-icon)',
-			};
-		case 'negative':
-			return {
-				kindIcon: 'error',
-				colorIcon: 'var(--epods--color-signal-error-icon)',
-			};
-		case 'warning':
-			return {
-				kindIcon: 'warning',
-				colorIcon: 'var(--epods--color-signal-warning-icon)',
-			};
-		default:
-			return {
-				kindIcon: 'info',
-				colorIcon: 'var(--epods--color-signal-info-icon)',
-			};
-	}
-};
+import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', theme, phantom = false, hideIcon, displayTitleOnTooltip, overrides, ...rest } = props;
+	const { kind = 'info', theme, phantom = false, displayTitleOnTooltip, overrides, ...rest } = props;
 
+	let _kind = theme || kind;
+	let displayBlock = props.displayBlock;
 	const [css] = useStyletron();
+	let kindIcon = 'info';
+	let colorIcon = 'var(--epods--color-signal-info-icon)';
+	let hideIcon = props.hideIcon;
 
-	const displayBlock = phantom || props.displayBlock;
-	const _kind = theme || kind;
-	const { kindIcon, colorIcon } = getKindIconAndColor(_kind);
+	if (_kind === 'positive') {
+		kindIcon = 'check_circle';
+		colorIcon = 'var(--epods--color-signal-success-icon)';
+	}
 
-	const title = !props.displayTitleOnTooltip ? props.title || AUTOMATIC_TITLES[kind] + ':' : '';
+	if (_kind === 'warning') {
+		kindIcon = 'warning';
+		colorIcon = 'var(--epods--color-signal-warning-icon)';
+	}
+
+	if (_kind === 'negative') {
+		kindIcon = 'feedback_error';
+		colorIcon = 'var(--epods--color-signal-error-icon)';
+	}
+
+	if (phantom) {
+		displayBlock = true;
+	}
+
+	const automaticTitles: any = {
+		info: 'Information',
+		positive: 'Success',
+		warning: 'Warning',
+		negative: 'Error',
+	};
+
+	const title = !props.displayTitleOnTooltip ? props.title || automaticTitles[kind] + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -71,7 +65,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	const _overrides = overrides
-		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides)
+		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides as any)
 		: customOverrides({ ...props, displayBlock, kind: _kind, phantom });
 
 	return (
@@ -91,27 +85,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									<StatefulTooltip
 										placement={'bottom'}
 										ignoreBoundary
-										content={props.title ?? AUTOMATIC_TITLES[kind]}
+										content={props.title || automaticTitles[kind]}
 									>
-										{kindIcon === 'error' ? (
-											<FeedbackError tabindex="0" color={colorIcon} size={'28px'} />
-										) : (
-											<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
-										)}
+										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
 									</StatefulTooltip>
 								) : (
-									<>
-										{kindIcon === 'error' ? (
-											<FeedbackError color={colorIcon} size={'28px'} aria-hidden="true" />
-										) : (
-											<MIcon
-												icon={kindIcon}
-												color={colorIcon}
-												size={'24px'}
-												aria-hidden="true"
-											></MIcon>
-										)}
-									</>
+									<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
 								)}
 							</div>
 						)}

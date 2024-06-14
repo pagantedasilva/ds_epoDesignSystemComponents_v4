@@ -1,4 +1,4 @@
-export const ApplicationNumber = {
+export const ApplicationNumberThemes = {
 	phaseSearchColor: 'var(--epods--color-grey-0)',
 	phaseSearchBackgroundColor: 'var(--epods--color-green-600)',
 	phaseExaminationColor: 'var(--epods--color-grey-0)',
@@ -14,20 +14,11 @@ export const ApplicationNumber = {
 	phaseReceivingSectionOfficeColor: 'var(--epods--color-grey-950)',
 	phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-yellow-800)',
 
-	phaseBorderTopLeftRadius: 'var(--epods--border-radius)',
-	phaseBorderBottomLeftRadius: 'var(--epods--border-radius)',
-
 	phaseTopPadding: 'var(--epods--space-inset-xs)',
 	phaseBottomPadding: 'var(--epods--space-inset-xs)',
 
-	phaseLeftPadding: 'var(--epods--application-number-phase-left-padding)',
-	phaseRightPadding: 'var(--epods--application-number-phase-right-padding)',
-
 	languageColor: 'var(--epods--color-grey-0)',
 	languageBackgroundColor: 'var(--epods--color-grey-1000)',
-
-	languageBorderTopRightRadius: 'var(--epods--border-radius)',
-	languageBorderBottomRightRadius: 'var(--epods--border-radius)',
 
 	languageTopPadding: 'var(--epods--space-inset-xs)',
 	languageBottomPadding: 'var(--epods--space-inset-xs)',
@@ -128,11 +119,4 @@ export const ApplicationNumber = {
 	procedureTOBorderColor: 'var(--epods--color-red-900)',
 	languageTOColor: 'var(--epods--color-grey-0)',
 	languageTOBackgroundColor: 'var(--epods--color-red-900)',
-
-	procedureBorderColor: 'var(--epods--color-grey-1000)',
-	procedureBorderWidth: '1px',
-
-	height: 'var(--epods--application-number-height)',
-	fontSize: 'var(--epods--application-number-font-size)',
-	lineHeight: 'var(--epods--application-number-line-height)',
 };

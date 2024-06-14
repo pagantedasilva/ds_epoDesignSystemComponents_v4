@@ -51,10 +51,18 @@ export const LabelFromOptions = ({ label, items = _items }) => {
 	);
 };
 
-export const ToogleActionButton = ({ label, items = _items }) => {
+export const ToggleActionButton = ({ label, items = _items }) => {
 	return (
 		<div className="p-m" style={{ height: '200px' }}>
 			<SplitButton toggleActionButton label={label} items={items} />
+		</div>
+	);
+};
+
+export const ThemeSecondary = ({ label, items = _items }) => {
+	return (
+		<div className="p-m" style={{ height: '200px' }}>
+			<SplitButton theme="secondary" label={label} items={items} labeledBy="icon" />
 		</div>
 	);
 };

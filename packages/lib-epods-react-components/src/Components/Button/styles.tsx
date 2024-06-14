@@ -91,6 +91,7 @@ export const buttonKinds = (props: ButtonProps, isSelected: boolean) => {
 		outline: buttonThemeOutline,
 		'tertiary-phantom': buttonThemePhantomTertiary,
 		'toggle-phantom': buttonThemePhantomToggle,
+		input: buttonThemeInput,
 	};
 	const selectedThemeFunction = themesMap[theme] || buttonThemePrimary;
 	return selectedThemeFunction(theme, isSelected);
@@ -475,4 +476,13 @@ const buttonThemeTab = (props: ButtonProps, isSelected: boolean) => {
 		},
 		':focus': props.focusInset ? focusRingInset : focusRing,
 	};
+};
+
+const buttonThemeInput = (props: any, isSelected: boolean) => {
+	let theme = buttonThemeTertiary(props, isSelected);
+	theme.backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':hover'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':active'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':disabled'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	return theme;
 };

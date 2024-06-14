@@ -1,16 +1,5 @@
 export const barrel = {
 	input: [
-		// 'src/index.base.tsx',
-		// 'src/base/button-group/index.tsx',
-		// 'src/base/checkbox/index.tsx',
-		// 'src/base/datepicker/index.tsx',
-		// 'src/base/select/index.tsx',
-		// 'src/base/form-control/index.tsx',
-		// 'src/base/popover/index.tsx',
-		// 'src/base/tooltip/index.tsx',
-		// 'src/base/input/index.tsx',
-		// 'src/base/textarea/index.tsx',
-		// 'src/base/dialog/index.tsx',
 		'src/index.tsx',
 		'src/Themes/index.tsx',
 		'src/Utilities/hoc/index.tsx',
@@ -88,6 +77,7 @@ export const barrel = {
 		'src/Components/History-v2/index.tsx',
 		'src/Components/History-v3/index.tsx',
 		'src/Components/PhoneInput/index.tsx',
+		'src/Components/Settings-panel/index.tsx',
 		// 'src/Components/Editor/index.tsx',
 		'src/Components/Plugins/StandardClauses/index.ts',
 

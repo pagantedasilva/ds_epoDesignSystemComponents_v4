@@ -415,7 +415,8 @@ export const Theme: any = {
 	button: {
 		...components.customButtons,
 	},
-	radio: { // TODO: check to delete
+	radio: {
+		// TODO: check to delete
 		...components.CustomRadio,
 	},
 	tab: {
@@ -430,7 +431,8 @@ export const Theme: any = {
 	feedback: {
 		...components.CustomFeedback,
 	},
-	checkbox: { // TODO: check to delete
+	checkbox: {
+		// TODO: check to delete
 		...components.CustomCheckbox,
 	},
 	toggle: {
@@ -477,9 +479,6 @@ export const Theme: any = {
 	},
 	skeleton: {
 		...components.Skeleton,
-	},
-	applicationNumber: {
-		...components.ApplicationNumber,
 	},
 	spinner: {
 		...components.Spinner,
