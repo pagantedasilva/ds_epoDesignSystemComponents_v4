@@ -259,6 +259,10 @@
 		.p-fileupload-containerTemplate {
 			display: flex;
 			align-items: center;
+
+			>div {
+				height: 24px;
+			}
 		}
 
 		.p-fileupload-icon {
@@ -302,5 +306,19 @@
 			background-color: var(--epods--color-bg-active);
 			border: var(--epods--border-width) dashed var(--epods--color-text-primary-action);
 		}
+
+		.p-fileupload-row>div {
+			padding: 0 0 14px;
+		}
+
+		.p-fileupload-container.p-fileupload-content>*:last-child>*:first-child>div {
+			margin: 4px 0 0;
+		}
+
+		.p-fileupload-container.p-fileupload-content>*:last-child>*:last-child>div {
+			margin: 0 0 4px;
+			padding: 0;
+		}
+
 	}
 }
