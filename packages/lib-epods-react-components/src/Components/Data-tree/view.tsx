@@ -39,8 +39,8 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 	const togglerTemplate = (node: TreeNode, options: TreeTableTogglerTemplateOptions) => {
 		return (
 			<Button
-				className={options.containerClassName}
-				style={{ ...options.buttonStyle, padding: 0, marginRight: '4px', minWidth: 0, height: 'inherit' }}
+				className={`${options.containerClassName} p-treetable-toggle`}
+				style={{ ...options.buttonStyle }}
 				onClick={options.onClick}
 				startEnhancer={options.expanded ? <ChevronDown /> : <ChevronRight />}
 				theme="toggle-phantom"

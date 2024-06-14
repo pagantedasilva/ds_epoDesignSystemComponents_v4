@@ -117,16 +117,35 @@
 			padding: var(--epods--space-inset-s);
 		}
 
+		.p-treetable-tbody>tr>td {
+			padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
+		}
+
+		&.p-treetable-sm .p-treetable-tbody>tr>td {
+			padding: var(--epods--space-inset-s)
+		}
+
+		.p-treetable-toggle {
+			padding: 0;
+			margin-right: 4px;
+			min-width: 0;
+			height: 32px;
+		}
+
 		.p-treetable-search {
 			max-width: 300px;
 		}
 
-		.p-treetable-thead>tr>th {
+		.p-treetable-thead>tr:not(:last-of-type)>th {
 			border: none;
 
 			&.p-filter-column {
 				padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
 			}
+		}
+
+		.p-treetable-thead>tr>th.p-filter-column {
+			padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
 		}
 
 		.p-column-resizer {
