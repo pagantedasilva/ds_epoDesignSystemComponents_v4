@@ -1,7 +1,7 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, ReactNode, useContext, useEffect, useState } from 'react';
 import { Button } from '../../../Button';
-import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 import { CorporateHeaderStandardProps } from '../../types';
 import CorporateHeaderHamburgerButton from '../../views/HamburgerButton';
 import CorporateHeaderHideInMenuButtons from './HideInMenu';

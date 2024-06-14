@@ -2,7 +2,7 @@ import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { createContext, ForwardedRef, useContext, useEffect } from 'react';
 import { CorporateHeaderContextProvider } from './contexts/ContextProvider';
 import { CorporateHeaderMenuContext } from './contexts/Menu';
-import { CorporateHeaderFunctionalContext } from './contexts/Visual';
+import { CorporateHeaderFunctionalContext } from './contexts/Functional';
 import { CorporateHeaderMenu } from './sections/Menu';
 import { rootInnerStyles, rootStyles, rootWrapperStyles } from './styles';
 import { CorporateHeaderNavigationItemProps, CorporateHeaderStandardProps } from './types';

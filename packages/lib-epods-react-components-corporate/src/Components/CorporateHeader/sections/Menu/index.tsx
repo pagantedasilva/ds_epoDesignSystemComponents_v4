@@ -2,7 +2,7 @@ import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { useContext, useEffect } from 'react';
 import { Button } from '../../../Button';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
-import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 import CorporateHeaderNavigationItemLvl2 from '../../logics/NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl2Left from '../../logics/NavigationItemLvl2Left';
 import CorporateHeaderNavigationItemLvl2Right from '../../logics/NavigationItemLvl2Right';

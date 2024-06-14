@@ -1,6 +1,6 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, useContext } from 'react';
-import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 import { CorporateHeaderMDBreakpoint } from '../../styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import { EpoLogo } from './assets/EpoLogo';

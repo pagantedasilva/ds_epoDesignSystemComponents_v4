@@ -2,7 +2,7 @@ import React, { ForwardedRef, useContext, useEffect, useState } from 'react';
 import { CorporateHeaderNavigationItemProps } from '../../types';
 import CorporateHeaderNavigationItemTabView from '../../views/NavigationItemTabView';
 import { CorporateHeaderMenuContext } from '../../contexts/Menu';
-import { CorporateHeaderFunctionalContext } from '../../contexts/Visual';
+import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
 
 const CorporateHeaderNavigationItemTab = React.forwardRef(
 	(props: CorporateHeaderNavigationItemProps, ref: ForwardedRef<HTMLElement>) => {
