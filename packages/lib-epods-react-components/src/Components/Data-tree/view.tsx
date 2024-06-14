@@ -38,7 +38,7 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 			{...{ part: `epo-data-tree-${meta.version}` }}
 			className={`epo-data-tree-${meta.version}`}
 		>
-			<TreeTable ref={ref} {...rest} sortIcon={customSortIcon} className={`${_size} ${className}`}></TreeTable>
+			<TreeTable ref={ref} {...rest} rowHover sortIcon={customSortIcon} className={`${_size} ${className}`}></TreeTable>
 		</div>
 	);
 });
