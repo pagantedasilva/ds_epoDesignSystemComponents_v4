@@ -16,6 +16,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
     }) + classname}
         onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
         tabIndex={0}
+        id="ds-header-hamburger-menu-button"
         /**
          * Used only for header buttons. All the header buttons different width & height
          */

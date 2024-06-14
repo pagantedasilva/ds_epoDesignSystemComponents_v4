@@ -52,19 +52,43 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         }
 
         if (enable2ndWindow) {
-            utilities = [...utilities, { label: '2nd window', type: ActiveSideCanvas.SECOND_WINDOW, icon: 'window_expand', onClickCallback: onClickEnable2ndWindow }]
+            utilities = [...utilities, { 
+                label: '2nd window', 
+                type: ActiveSideCanvas.SECOND_WINDOW, 
+                icon: 'window_expand', 
+                onClickCallback: onClickEnable2ndWindow,
+                matomoId: 'ds-header-second-window-button'
+            }]
         }
 
         if (enableHelp) {
-            utilities = [...utilities, { label: 'Help', type: ActiveSideCanvas.HELP, icon: 'help', onClickCallback: onClickEnableHelp }]
+            utilities = [...utilities, { 
+                label: 'Help', 
+                type: ActiveSideCanvas.HELP, 
+                icon: 'help', 
+                onClickCallback: onClickEnableHelp,
+                matomoId: 'ds-header-help-button'
+            }]
         }
 
         if (enableSettings) {
-            utilities = [...utilities, { label: 'Settings', type: ActiveSideCanvas.SETTINGS, icon: 'settings', onClickCallback: onClickEnableSettings }]
+            utilities = [...utilities, { 
+                label: 'Settings', 
+                type: ActiveSideCanvas.SETTINGS, 
+                icon: 'settings', 
+                onClickCallback: onClickEnableSettings,
+                matomoId: 'ds-header-settings-button'
+            }]
         }
 
         if (enableAppSwitcher) {
-            utilities = [...utilities, { label: 'App switcher', type: ActiveSideCanvas.APP_SWITCHER, icon: 'apps', onClickCallback: onClickEnableAppSwitcher }]
+            utilities = [...utilities, { 
+                label: 'App switcher', 
+                type: ActiveSideCanvas.APP_SWITCHER, 
+                icon: 'apps', 
+                onClickCallback: onClickEnableAppSwitcher,
+                matomoId: 'ds-header-app-switcher-button'
+            }]
         }
 
         return utilities;
