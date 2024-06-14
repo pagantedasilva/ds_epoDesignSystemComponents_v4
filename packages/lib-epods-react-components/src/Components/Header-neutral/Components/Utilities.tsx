@@ -137,12 +137,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
             />
         </DropdownButton>
         <div className={classname}>
-            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive }, index) => {
+            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
                 return <Button className={iconContainerClassname}
                     isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
+                    id={matomoId}
                     key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
