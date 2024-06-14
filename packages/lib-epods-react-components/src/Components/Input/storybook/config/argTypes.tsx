@@ -28,6 +28,7 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	iconBefore: {
 		description: 'An icon rendered at the start of the input',
