@@ -7,7 +7,7 @@ module.exports = {
 		builder: 'webpack5',
 	},
 	stories: [
-		// '../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../../lib-epods-ckeditor-component/src/Components/Editor/storybook/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Accordion/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Application-number/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Aside/**/*.stories.@(tsx|mdx)',
@@ -83,7 +83,7 @@ module.exports = {
 		'../src/Components/Treeview/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Typography/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		// '../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
+		'../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Icons/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
@@ -119,7 +119,6 @@ module.exports = {
 		'../src/Components/File-number-input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DrupalWrapper/**/*.stories.@(tsx|mdx)',
 		'../src/Components/AppSwitcher/**/*.stories.@(tsx|mdx)',
-		// '../src/Components/Editor/**/*.stories.@(tsx|mdx)',
 	],
 
 	addons: [
