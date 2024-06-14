@@ -43,7 +43,7 @@ export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
 			style={{ backgroundColor: 'transparent', display: 'flex', alignItems: 'center' }}
 		>
 			{chooseButton}
-			<div className="flex align-items-center gap-3 ml-auto">
+			<div className="flex align-items-center ml-auto">
 				{cancelButton}
 				{uploadButton}
 			</div>
@@ -66,7 +66,7 @@ export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 	return (
 		<div className="p-m-0 p-fileupload-containerTemplate">
 			<div className="p-fileupload-nameStyle">{file.name}</div>
-			<div className="p-fileupload-sizeStyle">{file.size / 1000}KB</div>
+			<div className="p-fileupload-sizeStyle">{(file.size / 1000000).toFixed(3)} MB</div>
 			<div className="p-fileupload-removeElementStyle">{removeButton}</div>
 		</div>
 	);
