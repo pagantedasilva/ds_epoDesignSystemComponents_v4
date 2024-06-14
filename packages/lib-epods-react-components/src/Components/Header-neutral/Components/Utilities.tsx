@@ -144,6 +144,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                         onClickCallback && onClickCallback(event);
                     }}
                     id={matomoId}
+                    data-matomo={icon}
                     key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
