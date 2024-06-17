@@ -26,7 +26,7 @@ const getMenuStyle = (style, isTruncated, size) => ({
 	...(style as any),
 	padding: `var(--epods--contextmenu-padding)`,
 	fontSize: ContextMenuFontSize[size],
-	overflow: /* isTruncated ? 'hidden' :  TODO: TEST HIDDEN */'initial',
+	overflow: 'initial',
 	whiteSpace: isTruncated ? 'nowrap' : 'normal',
 	textOverflow: isTruncated ? 'ellipsis' : 'clip',
 });
@@ -46,7 +46,7 @@ export const ContextMenu = forwardRef(
 			closeOnClick = false,
 			size = 'default',
 			style,
-			textDisplayMode = 'truncated', // TODO: Test
+			textDisplayMode = 'wrapped',
 			...rest
 		}: ContextMenuProps,
 		ref: ForwardedRef<HTMLDivElement>,
