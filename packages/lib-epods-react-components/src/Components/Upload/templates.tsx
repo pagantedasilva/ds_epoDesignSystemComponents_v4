@@ -56,7 +56,7 @@ export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 		<Button
 			aria-label={`Delete file ${file.name}`}
 			theme="minimal"
-			size='mini'
+			size="mini"
 			className="p-fileupload-removeButton"
 			onClick={() => options.removeElement.props.children.props.onClick()}
 		>
@@ -67,7 +67,11 @@ export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 	return (
 		<div className="p-m-0 p-fileupload-containerTemplate">
 			<div className="p-fileupload-nameStyle">{file.name}</div>
-			<div className="p-fileupload-sizeStyle">{(file.size / 1000000).toFixed(3)} MB</div>
+			<div className="p-fileupload-sizeStyle">
+				{file.size >= 1000000
+					? (file.size / 1000000).toFixed(3) + ' MB'
+					: (file.size / 1000).toFixed(3) + ' KB'}
+			</div>
 			<div className="p-fileupload-removeElementStyle">{removeButton}</div>
 		</div>
 	);
