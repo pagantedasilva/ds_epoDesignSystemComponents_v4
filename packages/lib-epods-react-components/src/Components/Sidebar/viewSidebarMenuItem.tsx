@@ -1,31 +1,10 @@
 import { PLACEMENT } from 'baseui/popover';
 import React from 'react';
 import { useUID } from 'react-uid';
-import { SidebarGroupProps } from '.';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { Popover } from '../Popover';
+import { SidebarMenuItemProps } from './types';
 import { SidebarItem } from './viewSidebarItem';
-
-type SidebarMenuItemProps = {
-	id: string;
-	isCollapsible: boolean;
-	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
-	callToClose?: any;
-	popoverPlacement?:
-		| 'rightTop'
-		| 'auto'
-		| 'topLeft'
-		| 'top'
-		| 'topRight'
-		| 'right'
-		| 'rightBottom'
-		| 'bottomRight'
-		| 'bottom'
-		| 'bottomLeft'
-		| 'leftBottom'
-		| 'left'
-		| 'leftTop';
-} & React.ComponentProps<typeof SidebarItem>;
 
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 	const { id, isCollapsible = true, subItems, callToClose, popoverPlacement = PLACEMENT.rightTop } = props;

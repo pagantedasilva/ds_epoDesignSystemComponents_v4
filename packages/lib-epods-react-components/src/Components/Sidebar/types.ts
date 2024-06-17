@@ -1,4 +1,6 @@
 import { ReactNode } from 'react';
+import { PLACEMENT } from 'baseui/popover';
+import { SidebarItem } from '.';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
@@ -85,3 +87,11 @@ interface IDummyOwnProps {
 export interface IHandlers {
 	onIsCollapsedChange?: (isCollansed: boolean) => void;
 }
+
+export type SidebarMenuItemProps = {
+	id: string;
+	isCollapsible: boolean;
+	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+	callToClose?: any;
+	popoverPlacement?: typeof PLACEMENT[keyof typeof PLACEMENT];
+} & React.ComponentProps<typeof SidebarItem>;
