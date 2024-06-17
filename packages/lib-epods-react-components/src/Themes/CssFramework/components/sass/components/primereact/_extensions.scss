@@ -104,11 +104,6 @@
 			font-family: var(--epods--font-base-bold);
 		}
 
-		.p-treetable-toggler>.p-treetable-toggler-icon {
-			height: 10px;
-			width: 10px;
-		}
-
 		.p-inputtext {
 			width: 100%;
 		}
@@ -126,10 +121,11 @@
 		}
 
 		.p-treetable-toggle {
-			padding: 0;
-			margin-right: 4px;
-			min-width: 0;
-			height: 32px;
+			padding: 0 !important;
+			margin-right: 6px !important;
+			min-width: 0 !important;
+			width: var(--epods--icon-x-small) !important;
+			height: var(--epods--icon-x-small) !important;
 		}
 
 		.p-treetable-search {

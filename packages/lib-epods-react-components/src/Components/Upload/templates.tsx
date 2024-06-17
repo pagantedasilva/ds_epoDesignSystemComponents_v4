@@ -54,8 +54,9 @@ export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
 export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 	const removeButton = (
 		<Button
-			aria-label="delete-item"
+			aria-label={`Delete file ${file.name}`}
 			theme="minimal"
+			size='mini'
 			className="p-fileupload-removeButton"
 			onClick={() => options.removeElement.props.children.props.onClick()}
 		>
