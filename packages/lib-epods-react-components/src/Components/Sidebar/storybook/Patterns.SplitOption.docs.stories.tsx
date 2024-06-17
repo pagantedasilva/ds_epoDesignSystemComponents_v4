@@ -54,7 +54,6 @@ type SidebarMenuItemProps = {
 
 function SidebarMenuItem(props: SidebarMenuItemProps) {
 	const menuId = useId();
-	const [isOpened, setIsOpened] = React.useState(false);
 
 	return (
 		<SidebarSplitItem
@@ -62,7 +61,7 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
 			{...props}
 			hasSubitems={props.hasSubitems}
 			subItems={props.subItems}
-			aria-expanded={isOpened}
+			aria-expanded={false}
 			aria-controls={menuId}
 			icon={props.icon}
 			customTooltip={props.customTooltip}

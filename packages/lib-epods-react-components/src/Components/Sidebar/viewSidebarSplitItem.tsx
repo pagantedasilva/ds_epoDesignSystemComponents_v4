@@ -124,10 +124,8 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					content={subItems}
 					placement={PLACEMENT.rightTop}
 					ignoreBoundary
-					// TODO: Make content accesible
-					// focusLock={true}
-					// returnFocus={true}
-					// showArrow={false}
+					autoFocus={false}
+					returnFocus={true}
 					showArrow={false}
 					overrides={{
 						Inner: {
@@ -188,9 +186,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				<div
 					className={css({
 						...STYLES.LABEL,
-						// todo: do not hardcode widths
-						//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
-						maxWidth: isSplitted ? '115px' : '145px',
+						maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
 					})}
 				>
 					{children}
@@ -199,7 +195,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		</>
 	);
 
-	const Item: React.FC = (props) => (
+	const Item: React.FC = () => (
 		<div
 			className={css({
 				display: 'flex',
@@ -216,12 +212,11 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			})}
 		>
 			{/*Left button */}
-
 			<ConditionalTooltip>
 				<Button
 					ref={itemRef}
 					theme="toggle-phantom"
-					isSelected={isactive == 'true' ? true : false}
+					isSelected={isactive === 'true'}
 					shape="square"
 					disabled={disabled}
 					onClick={onClick}
