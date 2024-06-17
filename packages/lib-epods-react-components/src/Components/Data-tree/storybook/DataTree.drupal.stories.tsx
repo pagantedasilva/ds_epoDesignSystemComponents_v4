@@ -1,6 +1,7 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { DataTree, Row } from '..';
 import { Dropdown } from '../..';
+import ChevronRight from '../../../Icons/ChevronRight';
 import { Email } from '../../../Icons/Email';
 import { KeyboardArrowDown } from '../../../Icons/KeyboardArrowDown';
 import { Badge } from '../../Badge';
@@ -21,8 +22,6 @@ import {
 	dataBMCD,
 	folderStructureData,
 } from './exampleData';
-import { Toolbar } from '../../Paginator/templates';
-import ChevronRight from '../../../Icons/ChevronRight';
 
 export default {
 	title: 'Information/DataTree',
@@ -403,9 +402,7 @@ export const Filter = (props: any) => {
 
 	const onBrandChange = (event: any) => {
 		if (event.value.length == 0) {
-			// dt.current.filter([], 'brand', 'equals');
 		} else {
-			// dt.current.filter(event.value[0].id, 'brand', 'equals');
 			setSelectedBrand([event.value[0]]);
 		}
 	};
@@ -414,18 +411,20 @@ export const Filter = (props: any) => {
 		console.log(event);
 		if (event.value.length == 0) {
 			console.log('if', dt);
-			// dt.current.filter([], 'color', 'equals');
 		} else {
 			console.log('else', dt);
-			// dt.current.filter(event.value[0].id, 'color', 'equals');
 			setSelectedColors([event.value[0]]);
 		}
 	};
 
 	const header = (
 		<div style={{ textAlign: 'left' }}>
-			<i className="pi pi-search" style={{ margin: '4px 4px 0 0' }}></i>
-			<Input placeholder="Global Search" type="search" onChange={(e: any) => setGlobalFilter(e.target.value)} />
+			<Input
+				iconBefore="search"
+				placeholder="Global Search"
+				type="search"
+				onChange={(e: any) => setGlobalFilter(e.target.value)}
+			/>
 		</div>
 	);
 
