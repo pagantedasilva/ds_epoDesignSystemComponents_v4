@@ -40,10 +40,6 @@ const InputContainerFocused = ($theme: any, $isFocused: boolean, size: string = 
 	return {
 		...($isFocused ? focusRingNoGap : {}),
 		...borderColor('transparent !important'),
-		// The input height must decrease to 22px when is focused and the size is 'default'
-		height: size === 'default' ? 'var(--epods--input-mini-height)' : `var(--epods--input-${size}-height)`,
-		position: 'relative',
-		top: size === 'default' ? '4px' : '0px'
 	};
 };
 
