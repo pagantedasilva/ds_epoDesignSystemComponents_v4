@@ -1,4 +1,5 @@
 import { useStyletron } from 'baseui';
+import { PLACEMENT, TRIGGER_TYPE } from 'baseui/popover';
 import React, { useEffect, useMemo, useState } from 'react';
 import { SidebarItemProps } from '.';
 import { focusRingInset } from '../../Themes/base/focusRing';
@@ -6,7 +7,6 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
-import { TRIGGER_TYPE, PLACEMENT } from 'baseui/popover';
 import { Tooltip } from '../Tooltip';
 import { STYLES, SidebarSizes, SplitItemSizes, getSize } from './styles';
 import { SidebarContext } from './utils';
@@ -87,7 +87,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
 	}, [size, isSplitted, isCollapsed]);
 
-	const PopoverWrapper = props => {
+	const PopoverWrapper = (props) => {
 		if (triggerType === TRIGGER_TYPE.click) {
 			return (
 				<Popover
@@ -101,12 +101,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 					accessibilityType={'menu'}
 					triggerType={TRIGGER_TYPE.click}
 					showArrow={false}
-					onClick={e => {
-						setIsPopoverOpen(prev => {
+					onClick={(e) => {
+						setIsPopoverOpen((prev) => {
 							return !prev;
 						});
 					}}
-					onClickOutside={e => {
+					onClickOutside={(e) => {
 						setIsPopoverOpen(false);
 					}}
 					onEsc={() => {
@@ -146,7 +146,60 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		}
 	};
 
-	const Item: React.FC = props => (
+	const ButtonContent = () => (
+		<>
+			{icon && typeof icon == 'string' ? (
+				<MIcon
+					icon={icon}
+					size={'x-small'}
+					className={css({
+						...STYLES.ICON,
+						height:
+							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+							'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+					})}
+				/>
+			) : null}
+
+			{icon && typeof icon !== 'string' ? (
+				<div
+					className={css({
+						...STYLES.ICON,
+						height:
+							`${SidebarSizes[size || 'default'].lineHeight} !important` ||
+							'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+					})}
+				>
+					{icon}
+				</div>
+			) : null}
+
+			<div
+				// a11y-todo: ...if isCollapsed then add class "sr-only")
+				className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
+					...STYLES.LABEL,
+					flexGrow: '1',
+				})}`}
+			>
+				<div
+					className={css({
+						...STYLES.LABEL,
+						// todo: do not hardcode widths
+						//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
+						maxWidth: isSplitted ? '115px' : '145px',
+					})}
+				>
+					{children}
+				</div>
+			</div>
+		</>
+	);
+
+	const Item: React.FC = (props) => (
 		<div
 			className={css({
 				display: 'flex',
@@ -192,57 +245,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						},
 					}}
 				>
-					{icon && typeof icon == 'string' ? (
-						<MIcon
-							icon={icon}
-							size={'x-small'}
-							className={css({
-								...STYLES.ICON,
-								height:
-									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-									'var(--epods--line-height-h5)',
-								lineHeight:
-									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-							})}
-						/>
-					) : null}
-
-					{icon && typeof icon !== 'string' ? (
-						<div
-							className={css({
-								...STYLES.ICON,
-								height:
-									`${SidebarSizes[size || 'default'].lineHeight} !important` ||
-									'var(--epods--line-height-h5)',
-								lineHeight:
-									SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
-								...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
-							})}
-						>
-							{icon}
-						</div>
-					) : null}
-
-					<div
-						// a11y-todo: ...if isCollapsed then add class "sr-only")
-						className={`${isCollapsed && isCollapsible && 'sr-only'} ${css({
-							...STYLES.LABEL,
-							flexGrow: '1',
-						})}`}
-					>
-						<div
-							className={css({
-								...STYLES.LABEL,
-								// todo: refactor this and its parent into a single container
-								// todo: do not hardcode widths
-								//maxWidth: !subItems ? '100%' : 'calc(100% - 35px)',
-								maxWidth: isSplitted ? '115px' : '145px',
-							})}
-						>
-							{children}
-						</div>
-					</div>
+					<ButtonContent />
 				</Button>
 			</ConditionalTooltip>
 			{/*Right button */}
@@ -257,7 +260,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 				>
 					<PopoverWrapper>
 						<Button
-						data-epo='epo-sidebar-item'
+							data-epo="epo-sidebar-item"
 							theme="toggle-phantom"
 							isSelected={isPopoverOpen}
 							shape="square"
@@ -280,7 +283,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 									},
 								},
 							}}
-						/>
+						>
+							{''}
+						</Button>
 					</PopoverWrapper>
 				</div>
 			)}

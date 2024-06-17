@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
@@ -54,15 +54,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------

@@ -1,10 +1,9 @@
 /* eslint-disable no-script-url */
-import React from 'react';
-import { render, screen, cleanup, waitFor, fireEvent, prettyDOM } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Sidebar, SidebarItem, SidebarGroup } from '../';
+import React from 'react';
+import { Sidebar, SidebarGroup, SidebarItem } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { debug } from 'console';
 
 describe('Sidebar with no children', () => {
 	afterEach(cleanup);
@@ -13,7 +12,7 @@ describe('Sidebar with no children', () => {
 	//when there are no items, there should be an error
 	const SidebarNoItems = wrappedWithTheme(<Sidebar data-testid="epo-sidebar" data-testId="sidebarNoItems"></Sidebar>);
 	test('should throw an error when no children or bottomGroup are passed', () => {
-		expect(function() {
+		expect(function () {
 			render(<SidebarNoItems />);
 		}).toThrow(Error);
 		// OR expect().toThrow('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
@@ -143,10 +142,10 @@ describe('Sidebar with Overlay style', () => {
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
+		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle(`width:${sidebarExpandedWidth}`);
 	});
 
-	xtest('should expand when hover menu items', () => {
+	test('should expand when hover menu items', () => {
 		const { container } = render(<SidebarOverlay />);
 
 		expect(screen.getByText('Button item')).toBeInTheDocument();

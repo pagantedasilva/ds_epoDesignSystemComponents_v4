@@ -1,17 +1,30 @@
+import { PLACEMENT } from 'baseui/popover';
 import React from 'react';
 import { useUID } from 'react-uid';
 import { SidebarGroupProps } from '.';
 import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { Popover } from '../Popover';
 import { SidebarItem } from './viewSidebarItem';
-import {  PLACEMENT } from "baseui/popover";
 
 type SidebarMenuItemProps = {
 	id: string;
 	isCollapsible: boolean;
 	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 	callToClose?: any;
-	popoverPlacement?: "rightTop" | "auto" | "topLeft" | "top" | "topRight" | "right" | "rightBottom" | "bottomRight" | "bottom" | "bottomLeft" | "leftBottom" | "left" | "leftTop";
+	popoverPlacement?:
+		| 'rightTop'
+		| 'auto'
+		| 'topLeft'
+		| 'top'
+		| 'topRight'
+		| 'right'
+		| 'rightBottom'
+		| 'bottomRight'
+		| 'bottom'
+		| 'bottomLeft'
+		| 'leftBottom'
+		| 'left'
+		| 'leftTop';
 } & React.ComponentProps<typeof SidebarItem>;
 
 export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
@@ -21,15 +34,15 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 	const [isFocused, setIsFocused] = React.useState<any>(null);
 
 	React.useEffect(() => {
-		setIsOpened(false)
-	}, [callToClose])
+		setIsOpened(false);
+	}, [callToClose]);
 
 	const mountRef = React.useRef<any>(null);
 	const itemRef = React.useRef<any>(null);
 
 	const { ref } = useOnClickOutside(() => {
-		setIsOpened(false)
-	})
+		setIsOpened(false);
+	});
 
 	return (
 		<div ref={ref} id={id}>
@@ -38,7 +51,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 				ignoreBoundary
 				autoFocus={true}
 				focusLock={true}
-                returnFocus
+				returnFocus
 				content={() =>
 					subItems({
 						groupProps: {
@@ -51,15 +64,14 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 				triggerType={'click'}
 				isOpen={isOpened}
 				mountNode={mountRef.current}
-                onEsc={() => {
-                    setIsOpened(false)
-                    setIsFocused(Math.random()) // TODO: experimental
-                }}
-                
+				onEsc={() => {
+					setIsOpened(false);
+					setIsFocused(Math.random()); // TODO: experimental
+				}}
 			>
 				<div>
 					<SidebarItem
-                        isFocused={isFocused}  // TODO: experimental
+						isFocused={isFocused} // TODO: experimental
 						as="button"
 						{...props}
 						hasSubitems
@@ -69,7 +81,7 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 						isCollapsible={isCollapsible}
 						className="test-classname"
 						onClick={() => setIsOpened(!isOpened)}
-                        hasTooltip={!isOpened}
+						hasTooltip={!isOpened}
 					>
 						{props.children}
 					</SidebarItem>
@@ -78,4 +90,4 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 			<span ref={mountRef}></span>
 		</div>
 	);
-}
+};
