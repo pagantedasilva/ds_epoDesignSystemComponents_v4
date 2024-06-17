@@ -87,6 +87,7 @@ module.exports = {
 			label: 'to fit tabs',
 			url: baseUrl + 'iframe.html?id=navigation-tabs--playground-lite&args=fill:fixed&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['#tabs-bui1-tab-1'],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 3.4,
