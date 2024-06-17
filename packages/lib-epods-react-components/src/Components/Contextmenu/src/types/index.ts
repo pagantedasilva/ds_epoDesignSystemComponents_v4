@@ -47,4 +47,24 @@ export interface ContextMenuReturn {
 	closeContextMenu: () => void;
 }
 
+export interface ColorSelectorProps {
+	setIsColorPickerVisible: (value: React.SetStateAction<boolean>) => void;
+	setIsSliderColorPickerVisible: (value: React.SetStateAction<boolean>) => void;
+	handleCreateTagClick: () => void;
+	isSliderColorPickerVisible: boolean;
+	colorPickerColor?: string;
+	handleSelectedColor?: (color: { hex: React.SetStateAction<string> }, event: any) => void;
+	handleSketchPickerClick?: () => void;
+}
+
+export interface ColorCircleProps {
+	color?: string;
+}
+
+export interface ColorPickerWrapperProps {
+	colorPickerColor?: string;
+	handleSelectedColor?: (color: { hex: React.SetStateAction<string> }, event: any) => void;
+	handleSketchPickerClick?: () => void;
+}
+
 export const DF = () => {};

@@ -2,6 +2,7 @@ import React from 'react';
 import { CirclePicker, SketchPicker } from 'react-color';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../../Button';
+import { ColorCircleProps, ColorPickerWrapperProps, ColorSelectorProps } from '../types';
 
 // Must be HEX colors because of the react-color lib
 const colorPickerColors = [
@@ -33,26 +34,6 @@ const colorPickerColors = [
 	'#424242',
 	'#0B0C0C',
 ];
-
-interface ColorSelectorProps {
-	setIsColorPickerVisible: (value: React.SetStateAction<boolean>) => void;
-	setIsSliderColorPickerVisible: (value: React.SetStateAction<boolean>) => void;
-	handleCreateTagClick: () => void;
-	isSliderColorPickerVisible: boolean;
-	colorPickerColor?: string;
-	handleSelectedColor?: (color: { hex: React.SetStateAction<string> }, event: any) => void;
-	handleSketchPickerClick?: () => void;
-}
-
-interface ColorCircleProps {
-	color?: string;
-}
-
-interface ColorPickerWrapperProps {
-	colorPickerColor?: string;
-	handleSelectedColor?: (color: { hex: React.SetStateAction<string> }, event: any) => void;
-	handleSketchPickerClick?: () => void;
-}
 
 const ColorCircle: React.FC<ColorCircleProps> = ({ color }) => {
 	const [css] = useStyletron();
