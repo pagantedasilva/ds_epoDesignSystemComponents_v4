@@ -126,6 +126,7 @@ export const View = (props: IDummyProps) => {
 
 	return (
 		<>
+			{/*@ts-ignore*/}
 			<MatomoProvider value={instance}>
 				<HeaderContainer
 					backgroundColor={backgroundColor}
