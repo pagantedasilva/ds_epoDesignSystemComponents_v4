@@ -4,11 +4,13 @@ import React, { useId } from 'react';
 import { Sidebar, SidebarGroup, SidebarGroupProps, SidebarItem, SideBarProps, SidebarSplitItem } from '..';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Navigation/Sidebar/Patterns/Split Option',
 	component: Sidebar,
 	argTypes: {
+		...argTypes,
 		size: {
 			description: 'Defines the size of the component based on a list of presets',
 			table: { category: 'Theme and layout' },

@@ -4,10 +4,14 @@ import React from 'react';
 import { Sidebar, SidebarGroup, SidebarItem, SidebarMenuItem } from '..';
 import { ReactFocusLock, useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Navigation/Sidebar/Patterns/NestedSubmenus',
 	component: Sidebar,
+	argTypes: {
+		...argTypes,
+	},
 	parameters: {
 		docs: {
 			page: () => (
