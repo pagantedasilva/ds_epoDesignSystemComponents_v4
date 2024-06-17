@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
 
-import { ChevronDown, ChevronRight } from 'baseui/icon';
 import { TreeNode } from 'primereact/treenode';
 import { TreeTable, TreeTableTogglerTemplateOptions } from 'primereact/treetable';
 import { useStyletron } from 'styletron-react';
@@ -41,10 +40,11 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 			<Button
 				className={`${options.containerClassName} p-treetable-toggle`}
 				style={{ ...options.buttonStyle }}
+				size="large"
 				onClick={options.onClick}
-				startEnhancer={options.expanded ? <ChevronDown /> : <ChevronRight />}
+				iconBefore={options.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}
 				theme="toggle-phantom"
-				aria-label={options.expanded ? 'close' : 'open'}
+				aria-label={options.expanded ? 'Close data tree' : 'Open data tree'}
 			/>
 		);
 	};
