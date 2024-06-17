@@ -1,25 +1,24 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import React, { ForwardedRef, ReactNode, useContext, useEffect, useState } from 'react';
-import { Button } from '../../../Button';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
+import { CorporateHeaderMenuContext } from '../../contexts/Menu';
 import { CorporateHeaderStandardProps } from '../../types';
-import CorporateHeaderHamburgerButton from '../../views/HamburgerButton';
 import CorporateHeaderHideInMenuButtons from './HideInMenu';
-import { hideButtonStyles, hideInMenuStyles, rootStyles, showButtonsStyles } from './styles';
+import { hideInMenuStyles, rootStyles } from './styles';
 
 export const CorporateHeaderButtonSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
-		const context = useContext(CorporateHeaderFunctionalContext);
 		const [shownButtons, setShownButtons] = useState<ReactNode[]>([]);
-		const [hiddenButtons, setHiddenButtons] = useState<ReactNode[]>([]);
+		const functionalContext = useContext(CorporateHeaderFunctionalContext);
+		const menuContext = useContext(CorporateHeaderMenuContext);
 
-		if (!context) {
+		if (!functionalContext || !menuContext) {
 			throw new Error('CorporateHeaderButtonSection must be used within a CorporateHeader');
 		}
 
-		const { isOpened, setIsOpened } = context;
+		const { menuButtons, setMenuButtons } = menuContext;
 
 		useEffect(() => {
 			const shown: ReactNode[] = [];
@@ -36,22 +35,14 @@ export const CorporateHeaderButtonSection = React.forwardRef(
 			});
 
 			setShownButtons(shown);
-			setHiddenButtons(hidden);
-
-			console.log(shown);
-			console.log(hidden);
+			setMenuButtons(hidden);
 		}, []);
 
 		return (
-			<>
-				<div className={`${className} ${css({ ...rootStyles, ...overrides?.style })}`} {...rest} ref={ref}>
-					<div className={css({ ...(isOpened && showButtonsStyles), ...(!isOpened && hideButtonStyles) })}>
-						<Button theme="minimal" onlyIcon iconBefore="home" />
-					</div>
-					{shownButtons}
-					<div className={css({ ...hideInMenuStyles })}>{hiddenButtons}</div>
-				</div>
-			</>
+			<div className={`${className} ${css({ ...rootStyles, ...overrides?.style })}`} {...rest} ref={ref}>
+				{shownButtons}
+				<div className={css({ ...hideInMenuStyles })}>{menuButtons}</div>
+			</div>
 		);
 	},
 );

@@ -12,6 +12,8 @@ export const CorporateHeaderMenuContext = createContext<{
 	setSelectedLevel1Props: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
 	selectedLevel2Props?: CorporateHeaderNavigationItemProps;
 	setSelectedLevel2Props: React.Dispatch<React.SetStateAction<CorporateHeaderNavigationItemProps>>;
+	menuButtons?: ReactNode[];
+	setMenuButtons: React.Dispatch<React.SetStateAction<ReactNode[]>>;
 } | null>(null);
 
 export const CorporateHeaderMenuProvider = ({ children }: { children: ReactNode }) => {
@@ -20,6 +22,7 @@ export const CorporateHeaderMenuProvider = ({ children }: { children: ReactNode 
 	const [level1Items, setLevel1Items] = useState<CorporateHeaderNavigationItemProps>([]);
 	const [selectedLevel1Props, setSelectedLevel1Props] = useState<CorporateHeaderNavigationItemProps>([]);
 	const [selectedLevel2Props, setSelectedLevel2Props] = useState<CorporateHeaderNavigationItemProps>([]);
+	const [menuButtons, setMenuButtons] = useState<ReactNode[]>([]);
 
 	const value = useMemo(
 		() => ({
@@ -33,8 +36,10 @@ export const CorporateHeaderMenuProvider = ({ children }: { children: ReactNode 
 			setSelectedLevel1Props,
 			selectedLevel2Props,
 			setSelectedLevel2Props,
+			menuButtons,
+			setMenuButtons,
 		}),
-		[selectedMenu, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props],
+		[selectedMenu, selectedItemProps, level1Items, selectedLevel1Props, selectedLevel2Props, menuButtons],
 	);
 
 	return <CorporateHeaderMenuContext.Provider value={value}>{children}</CorporateHeaderMenuContext.Provider>;

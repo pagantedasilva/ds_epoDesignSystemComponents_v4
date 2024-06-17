@@ -14,10 +14,6 @@ export const hideButtonStyles: StyleObject = {
 	display: 'none',
 };
 
-export const showButtonsStyles: StyleObject = {
-	display: 'block',
-};
-
 export const hideInMenuStyles: StyleObject = {
 	display: 'none',
 	[CorporateHeaderXLBreakpoint]: {

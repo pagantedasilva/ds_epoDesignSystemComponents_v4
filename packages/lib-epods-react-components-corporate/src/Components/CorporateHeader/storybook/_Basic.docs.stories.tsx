@@ -72,7 +72,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	return (
 		<>
 			<CorporateHeader {...args}>
-				<CorporateHeaderLogoSection value="EPO Service Name" />
+				<CorporateHeaderLogoSection value="EPO Service Name"></CorporateHeaderLogoSection>
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>

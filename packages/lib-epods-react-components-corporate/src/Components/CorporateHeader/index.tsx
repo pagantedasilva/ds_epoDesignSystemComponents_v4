@@ -80,7 +80,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 				ref={ref}
 			>
 				<div className={css({ ...rootWrapperStyles })}></div>
-				<div className={css({ display: 'flex', width: '100%' })}>
+				<div className={css({ display: 'flex', width: '100%', justifyContent: 'center' })}>
 					<div
 						className={`${css({
 							...rootInnerStyles,

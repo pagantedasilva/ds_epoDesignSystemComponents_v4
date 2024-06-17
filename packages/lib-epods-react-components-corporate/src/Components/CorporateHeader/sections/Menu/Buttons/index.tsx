@@ -15,6 +15,7 @@ export const CorporateHeaderMenuButtons: React.FC<CorporateHeaderStandardProps> 
 	}
 
 	const { isOpened } = functionalContext;
+	const { menuButtons } = menuContext;
 
 	return (
 		<div
@@ -23,7 +24,7 @@ export const CorporateHeaderMenuButtons: React.FC<CorporateHeaderStandardProps> 
 				...(isOpened ? openedRootStyles : closedRootStyles),
 			})}
 		>
-			menu buttons
+			{menuButtons}
 		</div>
 	);
 };

@@ -1,17 +1,6 @@
 import { StyleObject } from 'src/Themes';
 import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint, CorporateHeaderLGBreakpoint } from '../../../styles';
 
-const rootXLStyles: StyleObject = {
-	top: 'unset',
-	zIndex: '-2',
-	backgroundColor: 'var(--epods--corporateheader-menu-background-color-xl)',
-	paddingTop: '64px',
-	paddingBottom: '64px',
-	[CorporateHeaderXLBreakpoint]: {
-		display: 'none',
-	},
-};
-
 export const rootStyles: StyleObject = {
 	paddingTop: 'var(--epods--space-inset-m2)',
 	paddingRight: 'var(--epods--space-inset-m)',
@@ -25,22 +14,17 @@ export const rootStyles: StyleObject = {
 	top: '0',
 	right: '0',
 	zIndex: '1',
+	display: 'flex',
+	gap: 'var(--epods--space-inset-m2)',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'none',
+	},
 };
 
 export const closedRootStyles: StyleObject = {
 	overflow: 'hidden',
 	transform: 'translateX(100%)',
-	[CorporateHeaderXLBreakpoint]: {
-		bottom: '0',
-		transform: 'translateX(0)',
-		...rootXLStyles,
-	},
 };
 export const openedRootStyles: StyleObject = {
 	transform: 'translateX(0)',
-	[CorporateHeaderXLBreakpoint]: {
-		bottom: '0',
-		transform: 'translateY(100%)',
-		...rootXLStyles,
-	},
 };
