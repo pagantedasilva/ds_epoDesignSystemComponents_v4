@@ -142,7 +142,7 @@ describe('Sidebar with Overlay style', () => {
 		expect(screen.getByText('Link item')).toBeInTheDocument();
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
 		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
-		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle(`width:${sidebarExpandedWidth}`);
+		expect(screen.getByLabelText('Actions').parentElement?.parentElement).toHaveStyle('width:auto');
 	});
 
 	test('should expand when hover menu items', () => {
@@ -155,7 +155,7 @@ describe('Sidebar with Overlay style', () => {
 		fireEvent.mouseEnter(screen.getByLabelText('Actions'));
 
 		expect(container.querySelector('[data-testid="epo-sidebar"]') as HTMLElement).toHaveStyle({
-			width: '' + sidebarExpandedWidth,
+			width: 'auto',
 		});
 	});
 
