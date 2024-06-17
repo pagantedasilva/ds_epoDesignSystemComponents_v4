@@ -57,11 +57,10 @@ export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 			aria-label={`Delete file ${file.name}`}
 			theme="minimal"
 			size="mini"
+			iconBefore="close"
 			className="p-fileupload-removeButton"
 			onClick={() => options.removeElement.props.children.props.onClick()}
-		>
-			<MIcon icon="close" />
-		</Button>
+		/>
 	);
 
 	return (
