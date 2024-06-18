@@ -3,7 +3,6 @@ import { PhoneInput, StyledFlag } from 'baseui/phone-input';
 import React from 'react';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';
-import { IDummyProps } from './types';
 import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
 import { MIcon } from '../Icon';
