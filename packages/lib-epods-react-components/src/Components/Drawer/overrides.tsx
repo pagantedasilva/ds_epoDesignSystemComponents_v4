@@ -27,6 +27,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any, onD
 							isSelected={dettached}
 							onClick={onDettach}
 							iconBefore="pin"
+							aria-label="Dettach Button"
 						/>}
 					</div>
 				</div>
