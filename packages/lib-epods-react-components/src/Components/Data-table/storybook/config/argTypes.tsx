@@ -324,7 +324,7 @@ export const argTypes = {
 				'ItemsLabelBorder',
 				'Toolbar',
 			],
-			defaultValue: 'bottom',
+			defaultValue: 'Toolbar',
 		},
 		type: {
 			summary: 'string',
