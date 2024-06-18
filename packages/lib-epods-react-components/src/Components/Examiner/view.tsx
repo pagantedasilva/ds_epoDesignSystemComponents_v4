@@ -198,7 +198,7 @@ export const View = (
 						setResizeSignal(data);
 					}}
 				>
-					<Avatar avatarProps={avatarProps} code={code} aria-label='Avatar Image' />
+					<Avatar avatarProps={avatarProps} code={code} />
 					<Name
 						{...nameProps}
 						truncateOnIntervals={truncateOnIntervals}
@@ -215,7 +215,7 @@ export const View = (
 			)}
 			{!truncateOnResize && (
 				<>
-					<Avatar avatarProps={avatarProps} code={code} aria-label='Avatar Image' />
+					<Avatar avatarProps={avatarProps} code={code} />
 					<Name
 						{...nameProps}
 						truncateOnIntervals={truncateOnIntervals}
