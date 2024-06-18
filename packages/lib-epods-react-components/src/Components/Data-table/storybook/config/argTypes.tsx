@@ -1,6 +1,6 @@
 export const argTypes = {
 	header: {
-		description: 'Show header',
+		description: 'Show custom header content of the table.',
 		table: {
 			category: 'Example properties',
 			type: {
@@ -14,7 +14,7 @@ export const argTypes = {
 	},
 	footer: {
 		type: 'boolean',
-		description: 'Show footer',
+		description: 'Show custom footer content of the table.',
 		table: {
 			category: 'Example properties',
 			type: {
@@ -27,7 +27,7 @@ export const argTypes = {
 		},
 	},
 	filter: {
-		description: 'Show filter',
+		description: 'Defines if columns can be filtered.',
 		table: {
 			category: 'Example properties',
 			type: {
@@ -40,7 +40,7 @@ export const argTypes = {
 		},
 	},
 	sortable: {
-		description: 'Allow sort',
+		description: 'Defines if columns are sortable.',
 		table: {
 			category: 'Example properties',
 			type: {
@@ -55,7 +55,7 @@ export const argTypes = {
 	reordenable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 	selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 	size: {
-		description: 'Allow sort',
+		description: 'Define to set alternative sizes. Valid values: "mini", "compact", "default" and "large".',
 		table: {
 			category: 'Experimental (non-validated)',
 			type: {
@@ -64,8 +64,8 @@ export const argTypes = {
 		},
 		control: { type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' },
 	},
-	stripped: {
-		description: 'Is stripped',
+	stripedRows: {
+		description: 'Whether to displays rows with alternating colors.',
 		table: {
 			category: 'Experimental (non-validated)',
 			type: {
@@ -78,8 +78,8 @@ export const argTypes = {
 		},
 		type: 'boolean',
 	},
-	bordered: {
-		description: 'Is bordered',
+	showGridlines: {
+		description: 'Whether to show grid lines between cells.',
 		table: {
 			category: 'Experimental (non-validated)',
 			type: {
@@ -92,7 +92,7 @@ export const argTypes = {
 		},
 		type: 'boolean',
 	},
-	verticalCellAlignment: {
+	/* verticalCellAlignment: {
 		description: 'Has vertical cell alignment',
 		table: {
 			category: 'Experimental (non-validated)',
@@ -104,7 +104,7 @@ export const argTypes = {
 		control: {
 			type: 'boolean',
 		},
-	},
+	}, */
 	loading: {
 		description: 'Displays a loading graphic to indicate data load is in progress',
 		table: {
@@ -132,22 +132,6 @@ export const argTypes = {
 			type: 'text',
 		},
 	},
-
-	/* header: {
-        description: 'Header content of the table',
-        table: { category: 'Theme and layout', },
-        type: {
-            summary: 'ReactNode'
-        }
-    }, */
-
-	/* footer: {
-        description: 'Footer content of the table',
-        table: { category: 'Theme and layout', },
-        type: {
-            summary: 'ReactNode'
-        }
-    }, */
 
 	headerColumnGroup: {
 		description: 'ColumnGroup component for the header',
@@ -201,7 +185,7 @@ export const argTypes = {
 		},
 	},
 
-	autoLayout: {
+/* 	autoLayout: {
 		description: 'Defines whether the cell widths scale according to their content or not',
 		table: {
 			category: 'Theme and layout',
@@ -213,7 +197,7 @@ export const argTypes = {
 		control: {
 			type: 'boolean',
 		},
-	},
+	}, */
 
 	value: {
 		description: 'Array of objects to display',
@@ -448,6 +432,7 @@ export const argTypes = {
 				summary: 'number',
 			},
 		},
+		defaultValue: 5,
 		control: {
 			type: 'number',
 		},
@@ -488,9 +473,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -502,9 +486,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -516,9 +499,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -530,9 +512,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -544,9 +525,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -558,9 +538,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -572,9 +551,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -586,9 +564,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -600,9 +577,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -614,9 +590,8 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
-		defaultValue: '',
 		control: {
-			type: 'text',
+			type: 'any',
 		},
 	},
 
@@ -731,7 +706,7 @@ export const argTypes = {
 			type: 'text',
 		},
 	},
-	responsive: {
+	/* responsive: {
 		description: 'Defines whether the columns should be stacked in smaller screens',
 		table: {
 			category: 'Theme and layout',
@@ -743,7 +718,7 @@ export const argTypes = {
 		control: {
 			type: 'boolean',
 		},
-	},
+	}, */
 	resizableColumns: {
 		description: 'When enabled, columns can be resized using drag and drop',
 		table: {
@@ -763,10 +738,10 @@ export const argTypes = {
 		table: {
 			category: 'Theme and layout',
 			type: {
-				summary: 'string',
+				summary: ['fit', 'expand'],
 			},
 		},
-		defaultValue: '',
+		defaultValue: 'fit',
 		control: {
 			type: 'text',
 		},
@@ -784,7 +759,7 @@ export const argTypes = {
 			type: 'boolean',
 		},
 	},
-	groupField: {
+/* 	groupField: {
 		description: 'Used for row grouping',
 		table: {
 			category: 'Theme and layout',
@@ -796,7 +771,7 @@ export const argTypes = {
 		control: {
 			type: 'text',
 		},
-	},
+	}, */
 	rowHover: {
 		description: 'When enabled, the background of rows change on hover',
 		table: {
@@ -970,7 +945,7 @@ export const argTypes = {
 			type: 'text',
 		},
 	},
-	virtualScroll: {
+/* 	virtualScroll: {
 		description: 'Whether the data should be loaded on demand during scroll',
 		table: {
 			category: 'Control',
@@ -982,7 +957,7 @@ export const argTypes = {
 		control: {
 			type: 'boolean',
 		},
-	},
+	}, */
 	virtualScrollDelay: {
 		description: 'Delay in virtual scroll before doing a call to lazy load',
 		table: {
@@ -1108,10 +1083,10 @@ export const argTypes = {
 		table: {
 			category: 'Control',
 			type: {
-				summary: 'string',
+				summary: ['session', 'local', 'custom'],
 			},
 		},
-		defaultValue: '',
+		defaultValue: 'session',
 		control: {
 			type: 'text',
 		},
@@ -1338,7 +1313,6 @@ export const argTypes = {
 	rootClassName: { table: { category: 'HTML attributes' } },
 	//paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 	//alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
-	rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
 	paginatorTemplate: {
 		table: { category: 'Pagination' },
 		control: {
