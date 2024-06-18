@@ -14,6 +14,7 @@ const SidebarToggle: React.FunctionComponent<ISidebarToggle> = ({ size, onClickS
     return <Button className={css({
         ...iconWrapperStyle(size),
     }) + classname}
+        aria-label="Menu Button"
         onClick={(event) => onClickSidebarToggle && onClickSidebarToggle(event)}
         tabIndex={0}
         id="ds-header-hamburger-menu-button"
