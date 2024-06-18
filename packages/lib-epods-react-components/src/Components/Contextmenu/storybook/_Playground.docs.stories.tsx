@@ -53,7 +53,7 @@ export const Playground = ({ size, ...args }: ContextMenuProps) => {
 			>
 				Right-click to see the menu 2
 			</h4>
-			<ContextMenu {...props} closeOnClick>
+			<ContextMenu {...props} {...args}>
 				<ContextMenuItem>
 					<PlaceholderComponent className="m-m w-auto">{state}</PlaceholderComponent>
 				</ContextMenuItem>
