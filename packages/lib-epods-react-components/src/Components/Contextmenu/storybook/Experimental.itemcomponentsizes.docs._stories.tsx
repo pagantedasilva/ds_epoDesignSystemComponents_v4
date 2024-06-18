@@ -33,21 +33,26 @@ export default {
 	},
 };
 
-
 export const ItemComponentSizes = () => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+	function onShow() {
+		console.log('Show');
+	}
+	function onHide() {
+		console.log('Hide');
+	}
 
-	const [toast, setToast] = useState<any>("");
+	const [toast, setToast] = useState<any>('');
 
 	return (
 		<div style={{ height: '450px' }}>
 			<h4 onContextMenu={onContextMenu}>Right-click to see the menu</h4>
 			<hr />
-			<p><b>Selected item: </b> {toast} </p>
+			<p>
+				<b>Selected item: </b> {toast}{' '}
+			</p>
 
-			<ContextMenu {...menuProps} /* closeOnClick */>
+			<ContextMenu {...menuProps}>
 				<FocusManager direction={ArrowDirection.UpDown}>
 					<ContextMenuItem>
 						<div style={{ width: '250px' }}>
@@ -56,72 +61,113 @@ export const ItemComponentSizes = () => {
 								autoFocus
 								size="mini"
 								label="Individual item 01"
-								onClick={(e) => { setToast("Individual item 01"); }}
-								onKeyPress={(e) => { setToast("Individual item 01"); }}
+								onClick={(e) => {
+									setToast('Individual item 01');
+								}}
+								onKeyPress={(e) => {
+									setToast('Individual item 01');
+								}}
 							/>
 							<SplitItem
 								size="mini"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subItemPosition="rightTop" />
+								subItemPosition="rightTop"
+							/>
 							<SubListItem
 								size="mini"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subListItemPosition="rightTop" />
+								subListItemPosition="rightTop"
+							/>
 
 							<label className="text-semibold m-xs">Compact</label>
 							<BasicItem
 								size="compact"
 								label="Individual item 01"
-								onClick={(e) => { setToast("Individual item 01"); }}
-								onKeyPress={(e) => { setToast("Individual item 01"); }}
+								onClick={(e) => {
+									setToast('Individual item 01');
+								}}
+								onKeyPress={(e) => {
+									setToast('Individual item 01');
+								}}
 							/>
 							<SplitItem
 								size="compact"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subItemPosition="rightTop" />
+								subItemPosition="rightTop"
+							/>
 							<SubListItem
 								size="compact"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subListItemPosition="rightTop" />
+								subListItemPosition="rightTop"
+							/>
 
 							<label className="text-semibold m-xs">Large</label>
 							<BasicItem
 								size="large"
 								label="Individual item 01"
-								onClick={(e) => { setToast("Individual item 01"); }}
-								onKeyPress={(e) => { setToast("Individual item 01"); }}
+								onClick={(e) => {
+									setToast('Individual item 01');
+								}}
+								onKeyPress={(e) => {
+									setToast('Individual item 01');
+								}}
 							/>
 							<SplitItem
 								size="large"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subItemPosition="rightTop" />
+								subItemPosition="rightTop"
+							/>
 							<SubListItem
 								size="large"
 								label="Individual item 03"
-								onClick={() => { setToast("Individual item 03") }}
-								onKeyPress={() => { setToast("Individual item 03") }}
+								onClick={() => {
+									setToast('Individual item 03');
+								}}
+								onKeyPress={() => {
+									setToast('Individual item 03');
+								}}
 								subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
-								subListItemPosition="rightTop" />
+								subListItemPosition="rightTop"
+							/>
 						</div>
 					</ContextMenuItem>
 				</FocusManager>
 			</ContextMenu>
 		</div>
 	);
-}
-
+};

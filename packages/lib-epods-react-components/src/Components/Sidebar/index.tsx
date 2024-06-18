@@ -1,14 +1,12 @@
-import React from 'react';
 import { ISmartProps } from './types';
 
-import { SidebarItemProps as _SidebarItemProps } from './types';
-import { SidebarGroupProps as _SidebarGroupProps } from './types';
+import { SidebarGroupProps as _SidebarGroupProps, SidebarItemProps as _SidebarItemProps } from './types';
 import { CustomSidebar } from './view';
 
-import { SidebarItem as _SidebarItem } from './viewSidebarItem';
-import { SidebarMenuItem as _SidebarMenuItem } from './viewSidebarMenuItem';
 import { SidebarMultiItem as _SidebarMultiItem } from './viewSidebarConnectedItems';
 import { SidebarGroup as _SidebarGroup } from './viewSidebarGroup';
+import { SidebarItem as _SidebarItem } from './viewSidebarItem';
+import { SidebarMenuItem as _SidebarMenuItem } from './viewSidebarMenuItem';
 
 import {
 	SidebarSplitItem as _SidebarSplitItem,

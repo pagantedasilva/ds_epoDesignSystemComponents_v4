@@ -13,7 +13,7 @@ export const SidebarMultiItem = (props?: any) => {
 					content: '" "',
 					background: props.active
 						? 'var(--epods--color-bg-overlays)'
-						: 'var(--epods--color-bg-secondary-active)', //: 'var(--epods--color-bg-inactive-boxes-disabled)',
+						: 'var(--epods--color-bg-secondary-active)',
 					height: '100%',
 					width: '4px',
 					top: '0',

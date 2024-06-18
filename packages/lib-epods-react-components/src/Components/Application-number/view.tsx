@@ -61,7 +61,7 @@ function ViewLocal(props: IDummyProps) {
 	} = languageProps;
 
 	const ref = React.useRef<HTMLDivElement | null>(null);
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 
 	const APPLICATION_NUMBER_TAG = 'applicationNumber';
 	const DOSSIER_NUMBER_TAG = 'dossierNumber';
