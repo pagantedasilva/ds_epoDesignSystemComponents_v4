@@ -2,6 +2,7 @@ import React from 'react';
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 import { Button } from '../../../Button';
 import { rootStyles } from './styles';
+import { MIcon } from '@epo/epods-react-components-neutral/src/Components/Icon';
 
 interface CorporateHeaderHamburgerButtonProps {
 	ariaLabel: string;
@@ -19,9 +20,13 @@ const CorporateHeaderHamburgerButton: React.FC<CorporateHeaderHamburgerButtonPro
 	return (
 		<div className={`${opened ? 'is-active' : ''} ${css({ ...rootStyles })}`}>
 			{opened ? (
-				<Button theme="minimal" aria-label={ariaLabel} onlyIcon iconBefore="close" onClick={onToggle} />
+				<Button size="large" theme="minimal" aria-label={ariaLabel} onClick={onToggle}>
+					<MIcon icon="close" size="35px"></MIcon>
+				</Button>
 			) : (
-				<Button theme="minimal" aria-label={ariaLabel} onlyIcon iconBefore="menu" onClick={onToggle} />
+				<Button size="large" theme="minimal" aria-label={ariaLabel} onClick={onToggle}>
+					<MIcon icon="menu" size="35px"></MIcon>
+				</Button>
 			)}
 		</div>
 	);

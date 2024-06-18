@@ -3,8 +3,8 @@ import { StyleObject } from 'src/Themes';
 import { CorporateHeaderXLBreakpoint, CorporateHeaderMDBreakpoint, CorporateHeaderLGBreakpoint } from '../../styles';
 
 export const rootStyles: StyleObject = {
-	width: '52px',
-	marginLeft: 'var(--epods--space-inset-negative-s3)',
+	width: '84px',
+	height: '84px',
 	display: 'flex',
 	justifyContent: 'center',
 	alignItems: 'center',

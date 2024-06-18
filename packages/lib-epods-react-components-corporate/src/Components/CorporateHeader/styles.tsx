@@ -30,7 +30,6 @@ export const rootWrapperStyles: StyleObject = {
 
 export const rootInnerStyles: StyleObject = {
 	width: '100%',
-	maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
 	display: 'flex',
 	justifyContent: 'space-between',
 	...paddingSize(
@@ -39,4 +38,7 @@ export const rootInnerStyles: StyleObject = {
 		'var(--epods--corporateheader-root-y-padding)',
 		'var(--epods--corporateheader-root-x-padding)',
 	),
+	[CorporateHeaderXLBreakpoint]: {
+		maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+	},
 };
