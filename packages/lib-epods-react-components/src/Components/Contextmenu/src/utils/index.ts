@@ -1,4 +1,4 @@
-import {AnchorPoint} from '../types';
+import {AnchorPoint} from '../../types';
 
 export const positionContextMenu = <T extends HTMLElement>(
     node: T,

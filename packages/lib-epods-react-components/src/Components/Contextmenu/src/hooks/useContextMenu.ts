@@ -1,6 +1,6 @@
 import {MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {positionContextMenu} from '../utils';
-import {AnchorPoint, ContextMenuState, DF, ContextMenuReturn, useContextMenuProps} from '../types';
+import {AnchorPoint, ContextMenuState, DF, ContextMenuReturn, useContextMenuProps} from '../../types';
 import {usePrevious} from './usePrevious';
 
 export const useContextMenu = ({onShow = DF, onHide = DF}: useContextMenuProps = {}): ContextMenuReturn => {
