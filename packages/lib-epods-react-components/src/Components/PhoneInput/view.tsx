@@ -52,7 +52,7 @@ export const View = React.forwardRef((props: any, ref: any) => {
 		HTMLAttrs.rest,
 		InputOverrides,
 		withFlag ? flagOverrides : null,
-	) as any;
+	);
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
@@ -64,7 +64,7 @@ export const View = React.forwardRef((props: any, ref: any) => {
 					props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize} /> : props.startEnhancer
 				}
 				endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as any) : localOverrides}
+				overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				{...rest}
 			/>
 			<span ref={mountNodeRef}></span>
