@@ -1,4 +1,3 @@
-import { StyledDropdown } from 'baseui/select';
 import React from 'react';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
