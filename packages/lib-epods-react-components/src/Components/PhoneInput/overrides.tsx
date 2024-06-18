@@ -51,9 +51,9 @@ export const overrides = (
 			style: ({ children }) => {
 				return {
 					...optionContentStyle(
-						props.size,
 						children?.props?.children?.props?.$selected,
 						children?.props?.children?.props?.$isHighlighted,
+						props.size,
 					),
 					':hover': {
 						...borderColor('var(--epods--color-border-active)'),
@@ -70,7 +70,7 @@ export const overrides = (
 	};
 };
 
-const optionContentStyle = (size = 'default', selected: boolean, highlighted: boolean) => {
+const optionContentStyle = (selected: boolean, highlighted: boolean, size = 'default') => {
 	return {
 		height: 'auto',
 		minHeight: `var(--epods--list-item-${size}-height)`,
