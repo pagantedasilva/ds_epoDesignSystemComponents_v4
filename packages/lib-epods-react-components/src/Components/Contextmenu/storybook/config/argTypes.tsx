@@ -12,7 +12,11 @@ export const argTypes = {
     },
     closeOnClick: {
         description: 'Closes overlay when clicking within',
-        table: { category: 'Control' }
+        table: { category: 'Control' },
+        control: {
+            type: 'boolean',
+        },
+        defaultValue: true
     },
     onContextMenu: {
         description: 'Defines the interaction area',
