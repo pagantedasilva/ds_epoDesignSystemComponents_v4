@@ -4,7 +4,7 @@ import { StyleObject } from 'src/Themes';
 import { withTooltip } from './../../Utilities/hoc/withTooltip';
 import meta from '../../meta-data.json';
 import { withLayerTooltip } from '../Layer';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu-next';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu';
 import { Tooltip } from '../Tooltip';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
 

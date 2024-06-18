@@ -5,7 +5,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Calendar-base',
 	'/src/Components/Column',
 	'/src/Components/Column-group',
-	'/src/Components/Contextmenu-next',
 	'/src/Components/Data-tree',
 	'/src/Components/Dossier-input',
 	'/src/Components/Dossier-number',

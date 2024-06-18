@@ -27,9 +27,8 @@ export default {
 				type: 'select',
 				options: ['mini', 'compact', 'default', 'large'],
 			},
-			defaultValue: 'default'
+			defaultValue: 'default',
 		},
-
 	},
 	parameters: {
 		docs: {
@@ -43,13 +42,16 @@ export default {
 	},
 };
 
-
 export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 	const [show, setshow] = useState<any>(false);
 	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
 	const props = { ...menuProps, size };
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	function onShow() {
+		console.log('Show');
+	}
+	function onHide() {
+		console.log('Hide');
+	}
 
 	return (
 		<div style={{ height: '200px' }}>
@@ -57,11 +59,15 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 			<ContextMenu {...props} closeOnClick>
 				<ReactFocusLock>
 					<ContextMenuItem>
-						<p className="p-m m-0" style={{ minWidth: '200px' }}>Some information...</p>
+						<p className="p-m m-0" style={{ minWidth: '200px' }}>
+							Some information...
+						</p>
 					</ContextMenuItem>
-					{show && <ContextMenuItem>
-						<PlaceholderComponent className="m-m w-auto" />
-					</ContextMenuItem>}
+					{show && (
+						<ContextMenuItem>
+							<PlaceholderComponent className="m-m w-auto" />
+						</ContextMenuItem>
+					)}
 					<ContextMenuItem>
 						<ContextFooter>
 							<div></div>
@@ -69,13 +75,14 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 								<Button
 									theme="tertiary-phantom"
 									className="mr-s"
-									onClick={(e) => { e.stopPropagation(); setshow(!show) }}>
-									{show ? "Hide info" : "Show info"}
+									onClick={(e) => {
+										e.stopPropagation();
+										setshow(!show);
+									}}
+								>
+									{show ? 'Hide info' : 'Show info'}
 								</Button>
-								<Button
-									onClick={() => setshow(false)}>
-									Close
-								</Button>
+								<Button onClick={() => setshow(false)}>Close</Button>
 							</div>
 						</ContextFooter>
 					</ContextMenuItem>
@@ -83,4 +90,4 @@ export const ContextFooterComponent = ({ size, ...args }: ContextMenuProps) => {
 			</ContextMenu>
 		</div>
 	);
-}
+};

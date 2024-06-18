@@ -16,7 +16,7 @@ export const barrel = {
 		'src/Components/Column/index.tsx',
 		'src/Components/Column-group/index.tsx',
 		'src/Components/Row/index.tsx',
-		'src/Components/Contextmenu-next/index.tsx',
+		'src/Components/Contextmenu/index.tsx',
 		'src/Components/Data-table/index.tsx',
 		'src/Components/Data-tree/index.tsx',
 		'src/Components/Datepicker/index.tsx',
