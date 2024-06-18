@@ -177,46 +177,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 							}
 						}}
 					/>
-
-					{/* <DropdownButton
-						tabIndex={0}
-						disabled={false}
-						icon="more_vert"
-						aria-label="tab options"
-						iconChevron={false}
-						theme="minimal"
-						styleListContainer={{
-							textAlign: 'left',
-							width: '300px',
-							maxHeight: '780px',
-							overflowY: 'auto',
-							scrollbarWidth: undefined,
-							scrollbarColor: undefined,
-						}}
-						size="compact"
-						ignoreBoundary={true}
-						popoverProps={{ returnFocus: false }}
-						onItemSelect={(selectedItem: any) => {
-							if (selectedItem?.item?.actionId === 'rename') {
-								setTabEditing(true);
-							} else {
-								onDropdownAction(selectedItem, id);
-							}
-						}}
-						items={dropdownOptions}
-						popoverMountNode={popoverRef}
-						buttonClassName={css({
-							aspectRatio: '1 / 1 !important',
-							minWidth: 'unset !important',
-							overflow: 'hidden',
-							width: '18px !important',
-							':focus': focusRingInset,
-						})}
-						callToClose={callToClose}
-						onOpenCallback={() => {
-							closeContextMenu();
-						}}
-					/> */}
 				</div>
 			)}
 		</SessionTab>
