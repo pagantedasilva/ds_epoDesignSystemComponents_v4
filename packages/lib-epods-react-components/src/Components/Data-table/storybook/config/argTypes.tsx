@@ -92,19 +92,6 @@ export const argTypes = {
 		},
 		type: 'boolean',
 	},
-	/* verticalCellAlignment: {
-		description: 'Has vertical cell alignment',
-		table: {
-			category: 'Experimental (non-validated)',
-			type: {
-				summary: 'boolean',
-			},
-		},
-		defaultValue: false,
-		control: {
-			type: 'boolean',
-		},
-	}, */
 	loading: {
 		description: 'Displays a loading graphic to indicate data load is in progress',
 		table: {
@@ -184,21 +171,6 @@ export const argTypes = {
 			type: 'object',
 		},
 	},
-
-/* 	autoLayout: {
-		description: 'Defines whether the cell widths scale according to their content or not',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'boolean',
-			},
-		},
-		defaultValue: false,
-		control: {
-			type: 'boolean',
-		},
-	}, */
-
 	value: {
 		description: 'Array of objects to display',
 		table: {
@@ -333,15 +305,6 @@ export const argTypes = {
 			type: 'boolean',
 		},
 	},
-
-	/* paginatorTemplate: {
-        description: 'Template of the paginator',
-        table: { category: 'Pagination', },
-        type: {
-            summary: 'string'
-        }
-    }, */
-
 	paginatorLeft: {
 		description: 'Content for the left side of the paginator',
 		table: {
@@ -706,19 +669,6 @@ export const argTypes = {
 			type: 'text',
 		},
 	},
-	/* responsive: {
-		description: 'Defines whether the columns should be stacked in smaller screens',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'boolean',
-			},
-		},
-		defaultValue: false,
-		control: {
-			type: 'boolean',
-		},
-	}, */
 	resizableColumns: {
 		description: 'When enabled, columns can be resized using drag and drop',
 		table: {
@@ -759,19 +709,6 @@ export const argTypes = {
 			type: 'boolean',
 		},
 	},
-/* 	groupField: {
-		description: 'Used for row grouping',
-		table: {
-			category: 'Theme and layout',
-			type: {
-				summary: 'string',
-			},
-		},
-		defaultValue: '',
-		control: {
-			type: 'text',
-		},
-	}, */
 	rowHover: {
 		description: 'When enabled, the background of rows change on hover',
 		table: {
@@ -945,19 +882,6 @@ export const argTypes = {
 			type: 'text',
 		},
 	},
-/* 	virtualScroll: {
-		description: 'Whether the data should be loaded on demand during scroll',
-		table: {
-			category: 'Control',
-			type: {
-				summary: 'boolean',
-			},
-		},
-		defaultValue: false,
-		control: {
-			type: 'boolean',
-		},
-	}, */
 	virtualScrollDelay: {
 		description: 'Delay in virtual scroll before doing a call to lazy load',
 		table: {
@@ -1311,8 +1235,6 @@ export const argTypes = {
 	justifyCenterHeader: { table: { disable: true } },
 	forwardedRef: { table: { disable: true } },
 	rootClassName: { table: { category: 'HTML attributes' } },
-	//paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
-	//alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 	paginatorTemplate: {
 		table: { category: 'Pagination' },
 		control: {
