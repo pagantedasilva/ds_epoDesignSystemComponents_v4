@@ -7,11 +7,10 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
-		defaultValue: false,
-		type: 'boolean',
 	},
 	footer: {
 		type: 'boolean',
@@ -22,6 +21,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -34,10 +34,10 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
-		type: 'boolean',
 	},
 	sortable: {
 		description: 'Allow sort',
@@ -47,10 +47,10 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
-		type: 'boolean',
 	},
 	reordenable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 	selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
@@ -72,6 +72,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -85,6 +86,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -98,6 +100,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -110,6 +113,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -123,6 +127,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -204,6 +209,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -230,6 +236,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -243,6 +250,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -307,6 +315,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -335,6 +344,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -356,6 +366,7 @@ export const argTypes = {
 				summary: 'Element',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -369,6 +380,7 @@ export const argTypes = {
 				summary: 'Element',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -409,6 +421,7 @@ export const argTypes = {
 				summary: 'String',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -461,6 +474,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -474,6 +488,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -487,6 +502,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -500,6 +516,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -513,6 +530,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -526,6 +544,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -539,6 +558,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -552,6 +572,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -565,6 +586,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -578,6 +600,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -591,6 +614,7 @@ export const argTypes = {
 				summary: '((event: any) => any)',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -604,6 +628,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -617,6 +642,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -630,6 +656,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -643,6 +670,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -656,6 +684,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -683,6 +712,7 @@ export const argTypes = {
 				summary: '() => void',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -696,6 +726,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -708,6 +739,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -720,6 +752,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -733,6 +766,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -745,6 +779,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -757,6 +792,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -769,6 +805,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -781,6 +818,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -819,6 +857,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -831,6 +870,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -844,6 +884,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -855,9 +896,6 @@ export const argTypes = {
 			type: {
 				summary: 'JSX.Element | undefined',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	expandedRows: {
@@ -892,9 +930,6 @@ export const argTypes = {
 				summary: 'any',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	filterLocale: {
 		description: "Locale to use in filtering. The default locale is the host environment's current locale.",
@@ -904,6 +939,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -916,6 +952,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -928,6 +965,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -940,6 +978,7 @@ export const argTypes = {
 				summary: 'boolean',
 			},
 		},
+		defaultValue: false,
 		control: {
 			type: 'boolean',
 		},
@@ -976,6 +1015,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1000,6 +1040,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1012,6 +1053,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1024,6 +1066,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1036,9 +1079,6 @@ export const argTypes = {
 				summary: 'React.ReactNode | undefined',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	rowGroupFooterTemplate: {
 		description: 'Function to provide the content of the row group footer',
@@ -1047,9 +1087,6 @@ export const argTypes = {
 			type: {
 				summary: 'React.ReactNode | undefined',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	stateKey: {
@@ -1060,6 +1097,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1073,6 +1111,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1085,6 +1124,7 @@ export const argTypes = {
 				summary: 'string',
 			},
 		},
+		defaultValue: '',
 		control: {
 			type: 'text',
 		},
@@ -1098,9 +1138,6 @@ export const argTypes = {
 			type: {
 				summary: 'any',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	expandableRowGroups: {
@@ -1124,9 +1161,6 @@ export const argTypes = {
 				summary: '(e: { data: any }): boolean',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	showReorderElement: {
 		description:
@@ -1137,9 +1171,6 @@ export const argTypes = {
 				summary: '(e: { data: any }): boolean',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowToggle: {
 		description: 'Callback to invoke when a row is toggled or collapsed',
@@ -1148,9 +1179,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { data: any[] }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	onVirtualScroll: {
@@ -1161,9 +1189,6 @@ export const argTypes = {
 				summary: '(e: { first: number; rows: number }): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowDoubleClick: {
 		description: 'Callback to invoke when a row is double clicked',
@@ -1172,9 +1197,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { originalEvent: Event; data: any; index: number }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	onRowSelect: {
@@ -1185,9 +1207,6 @@ export const argTypes = {
 				summary: '(e: { originalEvent: Event; data: any; type: string }): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowUnselect: {
 		description: 'Callback to invoke when a row is unselected',
@@ -1196,9 +1215,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { originalEvent: Event; data: any; type: string }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	onRowExpand: {
@@ -1209,9 +1225,6 @@ export const argTypes = {
 				summary: '(e: { originalEvent: Event; data: any; type: string }): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowCollapse: {
 		description: 'Callback to invoke when a row is collapsed',
@@ -1220,9 +1233,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { originalEvent: Event; data: any; type: string }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	onRowReorder: {
@@ -1233,9 +1243,6 @@ export const argTypes = {
 				summary: '(e: { originalEvent: Event; value: any; dragIndex: number; dropIndex: number }): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onValueChange: {
 		description: 'Callback to invoke after filtering and sorting to pass the rendered value',
@@ -1244,9 +1251,6 @@ export const argTypes = {
 			type: {
 				summary: '(value: any[]): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	rowEditorValidator: {
@@ -1258,9 +1262,6 @@ export const argTypes = {
 				summary: '(rowData: any): boolean',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowEditInit: {
 		description: 'Callback to invoke when the editing icon is clicked on row editing mode',
@@ -1269,9 +1270,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { originalEvent: Event; data: any; type: string }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	onRowEditSave: {
@@ -1282,9 +1280,6 @@ export const argTypes = {
 				summary: '(e: { originalEvent: Event; data: any }): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onRowEditCancel: {
 		description: 'Callback to invoke when the cancel icon is clicked on row editing mode',
@@ -1293,9 +1288,6 @@ export const argTypes = {
 			type: {
 				summary: '(e: { originalEvent: Event; data: any; index: number }): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	customSaveState: {
@@ -1307,9 +1299,6 @@ export const argTypes = {
 				summary: '(state: any): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	customRestoreState: {
 		description:
@@ -1320,9 +1309,6 @@ export const argTypes = {
 				summary: 'any',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onStateSave: {
 		description: 'Callback to invoke when the table state is saved',
@@ -1332,9 +1318,6 @@ export const argTypes = {
 				summary: '(state: any): void',
 			},
 		},
-		control: {
-			type: 'any',
-		},
 	},
 	onStateRestore: {
 		description: 'Callback to invoke when the table state is restored',
@@ -1343,9 +1326,6 @@ export const argTypes = {
 			type: {
 				summary: '(state: any): void',
 			},
-		},
-		control: {
-			type: 'any',
 		},
 	},
 	//-----------------------------------
