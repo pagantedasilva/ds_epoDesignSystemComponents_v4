@@ -8,6 +8,8 @@ import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
+import { getPaginatorTemplate } from '../Paginator/templates';
+import { ExtendedPaginatorTemplate } from '../Paginator/types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { size = 'default', className = '', emptyMessage, ...rest } = props;
@@ -27,6 +29,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			<Feedback closeable={false} displayBlock={true} theme="warning" text={emptyMessage} children />
 		</div>
 	);
+
+	const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
 	const customSortIcon = (options) =>
 		options.sorted ? (
@@ -51,6 +55,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				{...rest}
 				ref={ref}
 				sortIcon={customSortIcon}
+				paginatorTemplate={paginatorTemplate}
 				collapsedRowIcon={<ChevronRight size={ICON_SIZE} />}
 				expandedRowIcon={<KeyboardArrowDown size={ICON_SIZE} />}
 				className={`${_size} ${className}`}

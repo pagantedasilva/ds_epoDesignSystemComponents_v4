@@ -2,17 +2,17 @@ import React, { forwardRef } from 'react';
 
 import { TreeNode } from 'primereact/treenode';
 import { TreeTable, TreeTableTogglerTemplateOptions } from 'primereact/treetable';
-import { useStyletron } from 'styletron-react';
 import ArrowDropDown from '../../Icons/ArrowDropDown';
 import ArrowDropUp from '../../Icons/ArrowDropUp';
 import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
 import { Button } from '../Button';
+import { getPaginatorTemplate } from '../Paginator/templates';
+import { ExtendedPaginatorTemplate } from '../Paginator/types';
 import { ISmartProps } from './types';
 
 export const View = forwardRef((props: ISmartProps, ref: any) => {
 	const { size = 'default', className = '', ...rest } = props;
-	const [css] = useStyletron();
 
 	const ICON_SIZE = 'small';
 	const SORT_ICON_CLASS_NAME = 'p-sortable-column-icon ml-s mb-n-xs';
@@ -23,6 +23,8 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 		large: 'p-treetable-lg ',
 	};
 	const _size = _sizesMap[size];
+
+	const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
 	const customSortIcon = (options) =>
 		options.sorted ? (
@@ -60,6 +62,7 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 				ref={ref}
 				{...rest}
 				rowHover
+				paginatorTemplate={paginatorTemplate}
 				sortIcon={customSortIcon}
 				className={`${_size} ${className}`}
 				togglerTemplate={togglerTemplate}

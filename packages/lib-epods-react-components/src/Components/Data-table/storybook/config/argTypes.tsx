@@ -172,13 +172,31 @@ export const argTypes = {
 		},
 	},
 
-	/* paginatorTemplate: {
-        description: 'Template of the paginator',
-        table: { category: 'Pagination', },
-        type: {
-            summary: 'string'
-        }
-    }, */
+	paginatorTemplate: {
+		description: 'Template of the paginator',
+		table: { category: 'Pagination' },
+		control: {
+			type: 'select',
+			options: [
+				'Label',
+				'LabelBorder',
+				'GoTo',
+				'GoToBorder',
+				'GoToLabel',
+				'GoToLabelBorder',
+				'ButtonsItemsGoToCorporate',
+				'ButtonsItemsGoTo',
+				'ButtonsItemsGoToBorder',
+				'ItemsLabel',
+				'ItemsLabelBorder',
+				'Toolbar',
+			],
+			defaultValue: 'bottom',
+		},
+		type: {
+			summary: 'string',
+		},
+	},
 
 	paginatorLeft: {
 		description: 'Content for the left side of the paginator',
@@ -791,12 +809,4 @@ export const argTypes = {
 	//paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 	//alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 	rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
-	paginatorTemplate: {
-		table: { category: 'Pagination' },
-		control: {
-			type: 'select',
-			options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'],
-			defaultValue: 'Label',
-		},
-	},
 };

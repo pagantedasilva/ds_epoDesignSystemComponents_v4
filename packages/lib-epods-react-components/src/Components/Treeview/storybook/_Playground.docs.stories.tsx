@@ -1,4 +1,4 @@
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
 import { flattenTree, LabelArrow, LabelCheckBox, LabelIcon, TreeItem } from '..';
 import { useStyletron } from '../../../Themes';
@@ -168,7 +168,7 @@ export default {
 							</Card>
 						</div>
 					</div>
-				);`
+				);`,
 			},
 		},
 	},
@@ -278,10 +278,16 @@ export const PlaygroundLite = (args: any) => {
 								onFocus={() => setText(element.name)}
 							>
 								<LabelContainer>
-									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} indentation={args.indentation} />}
+									{args.showChevrons && (
+										<LabelArrow
+											isOpen={isExpanded}
+											isBranch={isBranch}
+											indentation={args.indentation}
+										/>
+									)}
 									{args.showCheckboxes && (
 										<LabelCheckBox
-											onClick={e => {
+											onClick={(e) => {
 												handleSelect(e);
 												e.stopPropagation();
 											}}
