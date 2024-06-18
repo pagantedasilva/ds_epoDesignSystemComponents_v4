@@ -57,7 +57,7 @@ export const Native = () => {
 
 	return (
 		<div>
-			<DataTable value={dataCars} paginator rowsPerPage={10} emptyMessage="No records found" autoLayout>
+			<DataTable value={dataCars} paginator emptyMessage="No records found">
 				<Column
 					field="vin"
 					header="Vin"

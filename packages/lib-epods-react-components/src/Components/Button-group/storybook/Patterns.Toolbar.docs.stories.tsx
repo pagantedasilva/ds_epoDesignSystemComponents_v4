@@ -7,7 +7,7 @@ import { StyleObject, useStyletron } from '../../../Themes';
 import { focusRingInset } from '../../../Themes/base/focusRing';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button, ButtonProps, TButton } from '../../Button';
-import { ContextMenuItem } from '../../Contextmenu-next';
+import { ContextMenuItem } from '../../Contextmenu';
 import { DropdownButton } from '../../Dropdown-button';
 import { BasicItem } from '../../List';
 

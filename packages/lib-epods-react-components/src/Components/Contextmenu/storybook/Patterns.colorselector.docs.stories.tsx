@@ -34,37 +34,36 @@ export default {
 	},
 };
 
-
 const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 	const [css] = useStyletron();
 
 	const initialTags = [
-		{ name: 'Tag 1', color: 'tomato', },
-		{ name: 'Tag 2', color: 'brown', },
-		{ name: 'Tag 3', color: 'teal', },
-		{ name: 'Tag 4', color: 'violet', },
-		{ name: 'Tag 5', color: 'red', },
-		{ name: 'Tag 6', color: 'gray', },
-		{ name: 'Tag 7', color: 'cornflowerblue', },
-		{ name: 'Tag 8', color: 'orange', },
-		{ name: 'Tag 9', color: 'purple', },
-		{ name: 'Tag 10', color: 'cadetblue', },
+		{ name: 'Tag 1', color: 'tomato' },
+		{ name: 'Tag 2', color: 'brown' },
+		{ name: 'Tag 3', color: 'teal' },
+		{ name: 'Tag 4', color: 'violet' },
+		{ name: 'Tag 5', color: 'red' },
+		{ name: 'Tag 6', color: 'gray' },
+		{ name: 'Tag 7', color: 'cornflowerblue' },
+		{ name: 'Tag 8', color: 'orange' },
+		{ name: 'Tag 9', color: 'purple' },
+		{ name: 'Tag 10', color: 'cadetblue' },
 	];
 
 	const [tags, setTags] = useState(initialTags);
-	const [val, setVal] = useState<any>("Color Selector");
-	const [valCode, setValCode] = useState<any>("Color Code");
+	const [val, setVal] = useState<any>('Color Selector');
+	const [valCode, setValCode] = useState<any>('Color Code');
 
 	const handleClick = (e: any, data: any) => {
-		onSave && onSave(data.color)
-		setVal(data.name)
-		setValCode(data.color)
+		onSave && onSave(data.color);
+		setVal(data.name);
+		setValCode(data.color);
 	};
 	const handleCreateTag = (tagName: string, tagColor: string) => {
 		setTags([...tags, { name: tagName, color: tagColor }]);
-		onSave && onSave(tagColor)
-		setVal(tagName)
-		setValCode(tagColor)
+		onSave && onSave(tagColor);
+		setVal(tagName);
+		setValCode(tagColor);
 	};
 
 	return (
@@ -83,10 +82,10 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 									borderRadius: '9px',
 									marginRight: 'var(--epods--space-inset-s)',
 									backgroundColor: valCode || 'transparent',
-								})}></div>}
-						subItemContent={
-							<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />
+								})}
+							></div>
 						}
+						subItemContent={<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />}
 						subItemPosition="rightTop"
 					/>
 				</ContextMenuItem>
@@ -96,17 +95,23 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 });
 
 export const ColourSelector = () => {
-	const { menuProps, onContextMenu, visibleOnPosition } = useContextMenu({ onShow, onHide });
-	function onShow() { console.log('Show'); }
-	function onHide() { console.log('Hide'); }
+	const { menuProps, onContextMenu } = useContextMenu({ onShow, onHide });
+	function onShow() {
+		console.log('Show');
+	}
+	function onHide() {
+		console.log('Hide');
+	}
 
-	const [toast, setToast] = useState<any>("");
+	const [toast, setToast] = useState<any>('');
 
 	return (
 		<div style={{ height: '550px' }}>
-			<h4 style={{ color: toast }} onContextMenu={onContextMenu}>Right-click to see the menu</h4>
+			<h4 style={{ color: toast }} onContextMenu={onContextMenu}>
+				Right-click to see the menu
+			</h4>
 
 			<ColorSelectorOption onHide={onHide} menuProps={menuProps} onSave={(data: any) => setToast(data)} />
 		</div>
 	);
-}
+};
