@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import React, { MouseEvent } from 'react';
-import { ContextMenuItemProps, DF } from '../types';
+import { ContextMenuItemProps, DF } from '../../types';
 
 export const ContextMenuItem = ({
 	disabled = false,

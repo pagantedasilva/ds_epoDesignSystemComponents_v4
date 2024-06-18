@@ -3,7 +3,7 @@ import meta from '../../../../meta-data.json';
 import { useStyletron } from '../../../../Themes';
 import { borderColor, borderRadius, borderWidth } from '../../../../Utilities/utils/Theming';
 import { ContextMenuFontSize } from '../../styles';
-import { ContextMenuProps } from '../types';
+import { ContextMenuProps } from '../../types';
 
 const getMenuClassNames = (css, className) =>
 	'contextmenu ' +

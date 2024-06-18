@@ -2,7 +2,7 @@ import React from 'react';
 import { CirclePicker, SketchPicker } from 'react-color';
 import { useStyletron } from 'styletron-react';
 import { Button } from '../../../Button';
-import { ColorCircleProps, ColorPickerWrapperProps, ColorSelectorProps } from '../types';
+import { ColorCircleProps, ColorPickerWrapperProps, ColorSelectorProps } from '../../types';
 
 // Must be HEX colors because of the react-color lib
 const colorPickerColors = [

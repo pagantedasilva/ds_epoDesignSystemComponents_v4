@@ -1,5 +1,24 @@
 import { HTMLAttributes, MouseEvent, ReactNode, RefObject } from 'react';
 
+export interface LabelViewProps {
+	children?: React.ReactNode;
+	icon?: string;
+	tagColor?: string;
+	submenu?: boolean;
+}
+
+interface Tag {
+	color: string;
+	name: string;
+	[key: string]: string;
+}
+
+export interface TagSubMenuProps {
+	tags?: Tag[];
+	onClick?: (e: any, tag: Tag) => void;
+	onCreateTag?: (name: string, color: string) => void;
+}
+
 export type SIZE = 'mini' | 'compact' | 'large' | 'default';
 
 export type TTextDisplayMode = 'truncated' | 'wrapped';
@@ -22,7 +41,7 @@ export interface ContextMenuProps extends HTMLAttributes<HTMLElement> {
 	onShow?: () => void;
 	onHide?: () => void;
 	closeOnClick?: boolean;
-	size?: SIZE; 
+	size?: SIZE;
 	textDisplayMode?: TTextDisplayMode;
 }
 

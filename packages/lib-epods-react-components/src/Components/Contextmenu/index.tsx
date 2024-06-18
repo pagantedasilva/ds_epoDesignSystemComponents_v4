@@ -5,10 +5,11 @@ import { Input } from '../Input';
 import { BasicItem } from '../List';
 import { ColorSelector } from './src/components/ColorSelector';
 import { labelContentStyles, labelIconStyles, labelSubmenuIconStyles } from './styles';
+import { LabelViewProps, TagSubMenuProps } from './types';
 export * from './src/components/ContextMenu';
 export * from './src/components/ContextMenuItem';
 export * from './src/hooks/useContextMenu';
-export * from './src/types';
+export * from './types';
 
 export const ContextFooter = styled('div', () => ({
 	display: 'flex',
@@ -18,13 +19,6 @@ export const ContextFooter = styled('div', () => ({
 	padding: 'var(--epods--space-inset-s)',
 	width: '100%',
 }));
-
-interface LabelViewProps {
-	children?: React.ReactNode;
-	icon?: string;
-	tagColor?: string;
-	submenu?: boolean;
-}
 
 export const LabelView: FC<LabelViewProps> = ({ children, icon, tagColor, submenu }) => {
 	const [css] = useStyletron();
@@ -42,18 +36,6 @@ export const LabelView: FC<LabelViewProps> = ({ children, icon, tagColor, submen
 		</div>
 	);
 };
-
-interface Tag {
-	color: string;
-	name: string;
-	[key: string]: string;
-}
-
-interface TagSubMenuProps {
-	tags?: Tag[];
-	onClick?: (e: any, tag: Tag) => void;
-	onCreateTag?: (name: string, color: string) => void;
-}
 
 export const TagSubMenu: FC<TagSubMenuProps> = ({ tags = [], onClick, onCreateTag }) => {
 	const [searchValue, setSearchValue] = useState('');
