@@ -38,8 +38,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Settings-panel',
 	'/src/Components/Shell',
 	'/src/Components/SideCanvas',
-	'/src/Components/Sidebar',
-	'/src/Components/SidebarLegacy',
 	'/src/Components/Step',
 	'/src/Components/Stepper',
 	'/src/Components/Time-picker',

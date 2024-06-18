@@ -1,4 +1,6 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
+import { PLACEMENT } from 'baseui/popover';
+import { SidebarItem } from '.';
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | undefined;
 
@@ -54,15 +56,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -85,3 +87,11 @@ interface IDummyOwnProps {
 export interface IHandlers {
 	onIsCollapsedChange?: (isCollansed: boolean) => void;
 }
+
+export type SidebarMenuItemProps = {
+	id: string;
+	isCollapsible: boolean;
+	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+	callToClose?: any;
+	popoverPlacement?: typeof PLACEMENT[keyof typeof PLACEMENT];
+} & React.ComponentProps<typeof SidebarItem>;
