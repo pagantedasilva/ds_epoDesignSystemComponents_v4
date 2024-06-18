@@ -125,7 +125,7 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return <>
-		<MatomoProvider value={instance}>
+		{/*  <MatomoProvider value={instance}> */}
 			<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
 				<div data-header="product" className='d-flex align-items-center'>
 					{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
@@ -218,6 +218,6 @@ export const View = (props: IDummyProps) => {
 					)}
 				</div>
 			</SideCanvas>
-		</MatomoProvider>
+		{/* </MatomoProvider> */}
 	</>
 };
