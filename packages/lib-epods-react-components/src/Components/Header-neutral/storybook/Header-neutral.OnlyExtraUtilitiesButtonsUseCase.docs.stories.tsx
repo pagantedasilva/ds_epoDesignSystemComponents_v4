@@ -69,7 +69,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -77,6 +78,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 		</Button>
 		<Button
 			theme="toggle"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
 			onClick={() => {
@@ -123,7 +127,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -131,6 +136,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			</Button>
 			<Button
 				theme="toggle"
+				style={{
+					textWrap: 'nowrap'
+				}}	
 				isSelected={isFamilyCCDOpen}
 				onClick={() => {
 					console.log('Family CCD panel open');

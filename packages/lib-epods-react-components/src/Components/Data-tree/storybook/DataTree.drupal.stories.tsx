@@ -1,6 +1,7 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { DataTree, Row } from '..';
 import { Dropdown } from '../..';
+import ChevronRight from '../../../Icons/ChevronRight';
 import { Email } from '../../../Icons/Email';
 import { KeyboardArrowDown } from '../../../Icons/KeyboardArrowDown';
 import { Badge } from '../../Badge';
@@ -21,8 +22,6 @@ import {
 	dataBMCD,
 	folderStructureData,
 } from './exampleData';
-import { Toolbar } from '../../Paginator/templates';
-import ChevronRight from '../../../Icons/ChevronRight';
 
 export default {
 	title: 'Information/DataTree',
@@ -53,34 +52,7 @@ export const ReorderableColumns = () => {
 	);
 };
 
-export const Responsive = (props: any) => {
-	const nameTemplate = (node: any) => {
-		return (
-			<>
-				<span>{node.data.name}</span>
-				<span className="sm-visible"> {node.data.size}</span>
-				<span className="sm-visible"> {node.data.type}</span>
-			</>
-		);
-	};
-
-	const header = (
-		<div className="p-treetable-title p-treetable-divider">
-			<h3>Responsive TreeTable</h3>
-		</div>
-	);
-	return (
-		<div className="treetable-responsive-demo">
-			<DataTree value={folderStructureData} header={header}>
-				<Column field="name" header="Name" body={nameTemplate} expander></Column>
-				<Column field="size" header="Size" headerClassName="sm-invisible" bodyClassName="sm-invisible"></Column>
-				<Column field="type" header="Type" headerClassName="sm-invisible" bodyClassName="sm-invisible"></Column>
-			</DataTree>
-		</div>
-	);
-};
-
-export const Templating = (props: any) => {
+export const Templating = () => {
 	const actionTemplate = () => {
 		return (
 			<div>
@@ -394,7 +366,7 @@ export const Sort = () => {
 	);
 };
 
-export const Filter = (props: any) => {
+export const Filter = () => {
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 	const [selectedBrand, setSelectedBrand] = useState<any>([]);
 	const [selectedColors, setSelectedColors] = useState<any>([]);
@@ -403,9 +375,7 @@ export const Filter = (props: any) => {
 
 	const onBrandChange = (event: any) => {
 		if (event.value.length == 0) {
-			// dt.current.filter([], 'brand', 'equals');
 		} else {
-			// dt.current.filter(event.value[0].id, 'brand', 'equals');
 			setSelectedBrand([event.value[0]]);
 		}
 	};
@@ -414,18 +384,20 @@ export const Filter = (props: any) => {
 		console.log(event);
 		if (event.value.length == 0) {
 			console.log('if', dt);
-			// dt.current.filter([], 'color', 'equals');
 		} else {
 			console.log('else', dt);
-			// dt.current.filter(event.value[0].id, 'color', 'equals');
 			setSelectedColors([event.value[0]]);
 		}
 	};
 
 	const header = (
 		<div style={{ textAlign: 'left' }}>
-			<i className="pi pi-search" style={{ margin: '4px 4px 0 0' }}></i>
-			<Input placeholder="Global Search" type="search" onChange={(e: any) => setGlobalFilter(e.target.value)} />
+			<Input
+				iconBefore="search"
+				placeholder="Global Search"
+				type="search"
+				onChange={(e: any) => setGlobalFilter(e.target.value)}
+			/>
 		</div>
 	);
 
@@ -452,7 +424,7 @@ export const Filter = (props: any) => {
 	);
 };
 
-export const Selection = (props: any) => {
+export const Selection = () => {
 	const [selectedNodeKey1, setSelectedNodeKey1] = useState<any>(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 	const [selectedNodeKeys2, setSelectedNodeKeys2] = useState<any>(null);
@@ -502,7 +474,7 @@ export const Selection = (props: any) => {
 	);
 };
 
-export const ColumnGroup = (props: any) => {
+export const ColumnGroup = () => {
 	const headerGroup = (
 		<ColumnGroup>
 			<Row>
@@ -669,10 +641,7 @@ const EditDemo = (props: any) => {
 	const typeEditor = (props: any) => {
 		return inputTextEditor(props, 'type');
 	};
-	// const requiredValidator = (props: any) => {
-	// 	const value = props.node.data[props.field];
-	// 	return value && value.length > 0;
-	// };
+
 	return (
 		<DataTree value={data}>
 			<Column field="name" header="Name" expander style={{ height: '3.5em' }}></Column>
@@ -680,7 +649,6 @@ const EditDemo = (props: any) => {
 				field="size"
 				header="Size"
 				editor={sizeEditor}
-				// editorValidator={requiredValidator}
 				style={{ height: '3.5em' }}
 			></Column>
 			<Column field="type" header="Type" editor={typeEditor} style={{ height: '3.5em' }}></Column>

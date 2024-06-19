@@ -81,7 +81,6 @@ export type ISmartCustomProps = ISharedProps;
 // Sonar cube recommends us to remove interfaces with empty members
 // export interface ISmartOwnProps { }
 
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 // Sonar cube recommends us to remove interfaces with empty members

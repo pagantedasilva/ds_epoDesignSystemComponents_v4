@@ -38,7 +38,7 @@ export const examplesJson = [
                 storyId: "epo-filenumberinput-variants--file-number-input-with-context-menu",
                 cols: "col-md-12 col-lg-6",
                 tags: [
-                    { label: "Full code", theme: "info" },
+                    { label: "Pattern", theme: "info" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
@@ -47,7 +47,7 @@ export const examplesJson = [
                 storyId: "epo-filenumberinput-variants--file-number-input-with-default-value",
                 cols: "col-md-12 col-lg-6",
                 tags: [
-                    { label: "Full code", theme: "info" },
+                    { label: "Pattern", theme: "info" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
@@ -56,16 +56,25 @@ export const examplesJson = [
                 storyId: "epo-filenumberinput-variants--file-number-input-error-state-based-on-backend",
                 cols: "col-md-12 col-lg-6",
                 tags: [
-                    { label: "Full code", theme: "info" },
+                    { label: "Pattern", theme: "info" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },
             {
                 title: "FileNumberInput is loaded later. Initially the list was empty",
-                storyId: "epo-filenumberinput-variants--file-number-input-dossier",
+                storyId: "epo-filenumberinput-variants--file-number-input-dossiers",
                 cols: "col-md-12 col-lg-6",
                 tags: [
-                    { label: "Full code", theme: "info" },
+                    { label: "Pattern", theme: "info" },
+                    { label: "v3.0", theme: "positive" }
+                ]
+            },
+            {
+                title: "FileNumberInput error state",
+                storyId: "epo-filenumberinput-variants--file-number-input-error-state",
+                cols: "col-md-12 col-lg-6",
+                tags: [
+                    { label: "Pattern", theme: "info" },
                     { label: "v3.0", theme: "positive" }
                 ]
             },

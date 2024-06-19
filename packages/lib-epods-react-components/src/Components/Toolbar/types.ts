@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { StandardEngine } from 'styletron-react';
+import { StandardEngine } from 'styletron-standard';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -29,10 +29,10 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -51,4 +51,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {}
+export interface IHandlers { }

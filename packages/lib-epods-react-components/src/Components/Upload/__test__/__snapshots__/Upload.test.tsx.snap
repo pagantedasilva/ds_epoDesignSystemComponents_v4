@@ -9,73 +9,105 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
 >
   <div
     class="p-fileupload p-fileupload-advanced p-component"
+    data-pc-name="fileupload"
+    data-pc-section="root"
   >
     <div
-      class="p-fileupload-buttonbar"
+      class="p-fileupload-buttonbar p-fileupload-headerTemplate"
+      style="background-color: transparent; display: flex; align-items: center;"
     >
       <span
-        class="p-button p-fileupload-choose p-component"
+        class="p-fileupload-button p-fileupload-choose-button p-button p-fileupload-choose p-component"
+        data-p-disabled="false"
+        data-p-focus="false"
+        data-pc-section="choosebutton"
+        style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
         tabindex="0"
       >
         <input
           accept="image/*"
+          data-pc-section="input"
+          multiple=""
           type="file"
         />
-        <span
-          class="p-button-icon p-button-icon-left p-clickable pi pi-fw pi-plus"
+        <i
+          aria-hidden="false"
+          class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-add"
         />
         <span
           class="p-button-label p-clickable"
+          data-pc-section="choosebuttonlabel"
         >
           Select files
         </span>
       </span>
-      <button
-        class="p-button p-component pi-upload-button p-disabled"
-        disabled=""
-        type="button"
+      <div
+        class="flex align-items-center ml-auto"
       >
-        <i
-          aria-hidden="false"
-          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-add"
-        />
-        <span
-          class="p-button-label p-c"
+        <button
+          aria-hidden="true"
+          aria-label="cancel"
+          class="p-fileupload-button p-fileupload-cancel-button p-button p-component p-disabled"
+          data-pc-name="button"
+          data-pc-section="root"
+          disabled=""
+          style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
+          type="button"
         >
-          Upload
-        </span>
-      </button>
-      <button
-        class="p-button p-component pi-delete-button epo_ae p-disabled"
-        disabled=""
-        type="button"
-      >
-        <i
-          aria-hidden="false"
-          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_ap epo_ao epo-icons icon-delete_sweep"
-        />
-        <span
-          class="p-button-label p-c"
+          <i
+            aria-hidden="false"
+            class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-delete_sweep"
+          />
+          <span
+            class="p-button-label p-c"
+            data-pc-section="label"
+          >
+            cancel
+          </span>
+        </button>
+        <button
+          aria-hidden="true"
+          aria-label="upload"
+          class="p-fileupload-button p-fileupload-upload-button p-button p-component p-disabled"
+          data-pc-name="button"
+          data-pc-section="root"
+          disabled=""
+          style="border-top-width: 1px; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-right-style: solid; border-left-style: solid;"
+          type="button"
         >
-          Delete all
-        </span>
-      </button>
+          <i
+            aria-hidden="false"
+            class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-file_upload"
+          />
+          <span
+            class="p-button-label p-c"
+            data-pc-section="label"
+          >
+            upload
+          </span>
+        </button>
+      </div>
     </div>
     <div
-      class="p-fileupload-content"
+      class="p-fileupload-container p-fileupload-content"
+      data-p-highlight="false"
+      data-pc-section="content"
     >
-      <div>
+      <div
+        data-pc-name="messages"
+        data-pc-section="root"
+      >
         <div />
       </div>
       <div
-        class="p-m-0 epo_aq epo_ar"
+        class="p-m-0 p-fileupload-containerTemplate"
       >
         <i
           aria-hidden="false"
-          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_at epo_ao epo-icons icon-add"
+          class="p-fileupload-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_ao epo_an epo-icons icon-file_upload"
         />
         <span
-          class="epo_as"
+          class="p-fileupload-dragDropLabel"
         >
           Drag and drop files
         </span>

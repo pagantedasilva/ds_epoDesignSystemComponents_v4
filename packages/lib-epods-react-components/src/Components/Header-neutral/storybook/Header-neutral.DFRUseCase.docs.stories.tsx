@@ -59,7 +59,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -69,6 +70,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			theme="toggle"
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			onClick={() => {
 				console.log('Equalise viewers')
 			}}
@@ -91,7 +95,7 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				styleListContainer={{
 					width: '300px',
 				}}
-				onItemSelect={({item}:any) => {
+				onItemSelect={({ item }: any) => {
 					console.log(item);
 					if (item.callback) {
 						item.callback();
@@ -113,7 +117,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -122,6 +127,9 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			<Button
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
+				style={{
+					textWrap: 'nowrap'
+				}}
 				onClick={() => {
 					console.log('Family CCD panel open');
 					setIsFamilyCCDOpen(!isFamilyCCDOpen)
@@ -148,6 +156,8 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 	return <>
 		<HeaderNeutral
 			{...args}
+			tooltipProductLogo={"Digital File Repository"}
+			showProductLogoTooltipWhenViewportWidthHas={900}
 			productLogo
 			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
@@ -159,7 +169,31 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			settingsTitle='Settings'
 			appSwitcherTitle='Apps and services'
 			onClickEnableSettings={(event) => console.log('Settings was clicked')}
-			settingsContainer={<div className='pl-m'>Container of the settings</div>}
+			settingsContainer={({ close }) => {
+				return <div>
+					<div className="h-100">
+						Content of settings
+					</div>
+					<div>
+						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+						<div className="px-m d-flex justify-content-end">
+							<div>
+								<Button onClick={() => close()}>Apply</Button>
+							</div>
+						</div>
+					</div>
+				</div>
+			}}
+			helpContainer={({ close }) => {
+				return <div>
+					<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+					<div className="px-m d-flex justify-content-end">
+						<div>
+							<Button onClick={() => close()}>Close</Button>
+						</div>
+					</div>
+				</div>
+			}}
 			leftLayout={<div className='d-flex align-items-center'>
 				{isLeftLayoutDisplayed ? leftLayout : null}
 			</div>}
@@ -168,70 +202,70 @@ export const DFRUseCase = ({ ...args }: HeaderNeutralProps) => {
 			</div>}
 		/>
 		<div>
-				<p className='text-bold'>Status</p>
-				<p>
-					Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}
-				</p>
-				<p>
-					OCR panel is {isOCROpen ? 'open' : 'closed'}
-				</p>
-				<p className='text-bold'>Change the state show/hide Header elements</p>
-				<div>
-					<Button
-						theme="toggle"
-						isSelected={isLeftLayoutDisplayed}
-						onClick={() => {
-							setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
-						}}
-						iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
-						style={{
-							marginRight: 'var(--epods--space-inset-m)',
-						}}
-					>
-						{isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
-					</Button>
-					<Button
-						theme="toggle"
-						isSelected={isRightLayoutDisplayed}
-						onClick={() => {
-							setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
-						}}
-						iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-						style={{
-							marginRight: 'var(--epods--space-inset-m)',
-						}}
-					>
-						{isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
-					</Button>
-				</div>
-				<hr></hr>
-				<div>
-					<Button
-						theme="toggle"
-						isSelected={isSettingsEnabled}
-						onClick={() => {
-							setIsSettingsEnabled(!isSettingsEnabled);
-						}}
-						iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
-						style={{
-							marginRight: 'var(--epods--space-inset-m)',
-						}}>
-						{isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
-					</Button>
-					<Button
-						theme="toggle"
-						isSelected={isAppSwitcherEnabled}
-						onClick={() => {
-							setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
-						}}
-						iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
-						style={{
-							marginRight: 'var(--epods--space-inset-m)',
-						}}
-					>
-						{isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
-					</Button>
-				</div>
+			<p className='text-bold'>Status</p>
+			<p>
+				Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}
+			</p>
+			<p>
+				OCR panel is {isOCROpen ? 'open' : 'closed'}
+			</p>
+			<p className='text-bold'>Change the state show/hide Header elements</p>
+			<div>
+				<Button
+					theme="toggle"
+					isSelected={isLeftLayoutDisplayed}
+					onClick={() => {
+						setIsLeftLayoutDisplayed(!isLeftLayoutDisplayed);
+					}}
+					iconBefore={isLeftLayoutDisplayed ? 'visibility_off' : 'visibility'}
+					style={{
+						marginRight: 'var(--epods--space-inset-m)',
+					}}
+				>
+					{isLeftLayoutDisplayed ? 'Hide Left Layout' : 'Show Left Layout'}
+				</Button>
+				<Button
+					theme="toggle"
+					isSelected={isRightLayoutDisplayed}
+					onClick={() => {
+						setIsRightLayoutDisplayed(!isRightLayoutDisplayed);
+					}}
+					iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+					style={{
+						marginRight: 'var(--epods--space-inset-m)',
+					}}
+				>
+					{isRightLayoutDisplayed ? 'Hide Right Layout' : 'Show Right Layout'}
+				</Button>
 			</div>
+			<hr></hr>
+			<div>
+				<Button
+					theme="toggle"
+					isSelected={isSettingsEnabled}
+					onClick={() => {
+						setIsSettingsEnabled(!isSettingsEnabled);
+					}}
+					iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
+					style={{
+						marginRight: 'var(--epods--space-inset-m)',
+					}}>
+					{isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
+				</Button>
+				<Button
+					theme="toggle"
+					isSelected={isAppSwitcherEnabled}
+					onClick={() => {
+						setIsAppSwitcherEnabled(!isAppSwitcherEnabled);
+					}}
+					iconBefore={isAppSwitcherEnabled ? 'visibility_off' : 'visibility'}
+					style={{
+						marginRight: 'var(--epods--space-inset-m)',
+					}}
+				>
+					{isAppSwitcherEnabled ? 'Hide App switcher button' : 'Show App switcher button'}
+				</Button>
+			</div>
+		</div>
 	</>
 };

@@ -13,8 +13,11 @@ import {
 
 import { Theme as _Theme } from './themeProvider/ThemeProvider';
 
+import ReactFocusLock from 'react-focus-lock';
+
 //TODO: review // do
 import { Theme as _ITheme } from 'baseui/theme';
+
 export const ColorPalette = _ColorPalette;
 export const ThemeColors = _ThemeColors;
 
@@ -43,3 +46,6 @@ export type ITheme = _ITheme & { // TODO: update the type
 	card: object;
 	list: object;
 };
+
+const _ReactFocusLock = ReactFocusLock;
+export { _ReactFocusLock as ReactFocusLock };

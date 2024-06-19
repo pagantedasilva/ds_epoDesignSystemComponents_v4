@@ -55,8 +55,8 @@ export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, error, ...a
 			<form onSubmit={onSubmit}>
 				<FormControl
 					label="Dossier input"
-					error={inputError}
-					caption={inputError ? 'ERROR following the pattern' : undefined}
+					error={error}
+					caption={error ? 'ERROR following the pattern' : undefined}
 				>
 					<DossierInput
 						{...args}

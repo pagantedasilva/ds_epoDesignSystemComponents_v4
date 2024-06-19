@@ -34,6 +34,7 @@ export const PlaygroundLite = ({
 	alwaysShowPaginator,
 	paginator,
 	rows,
+	...args
 }: any) => {
 	const [items, setItems] = useState(data);
 
@@ -162,6 +163,7 @@ export const PlaygroundLite = ({
 	return (
 		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
+				{...args}
 				paginatorTemplate={paginatorTemplate}
 				rows={rows}
 				alwaysShowPaginator={alwaysShowPaginator}
@@ -169,8 +171,6 @@ export const PlaygroundLite = ({
 				paginatorPosition={paginatorPosition}
 				header={header && headerBar}
 				footer={footer && footerBar}
-				showGridlines={bordered}
-				stripedRows={stripped}
 				size={size}
 				ref={dt}
 				value={items}

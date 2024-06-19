@@ -28,16 +28,25 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		</div>
 	);
 
-	const customSortIcon = (options) =>
-		options.sorted ? (
-			options.sortOrder < 0 ? (
-				<ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-			) : (
-				<ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-			)
-		) : (
-			<SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-		);
+	const getSortIcon = (sortOrder) => {
+		if (sortOrder < 0) {
+			return <ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+		} else {
+			return <ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+		}
+	};
+
+	const customSortIcon = (options) => {
+		let icon;
+		
+		if (options.sorted) {
+			icon = getSortIcon(options.sortOrder);
+		} else {
+			icon = <SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+		}
+		
+		return icon;
+	};
 
 	return (
 		<div

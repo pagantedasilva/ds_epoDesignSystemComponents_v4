@@ -4,74 +4,68 @@ export const argTypes = {
     readOnly: {
         description: 'Renders component in readOnly state',
         table: {
-            category: 'Options',
+            category: 'Theme and layout',
             type: {
                 summary: 'Boolean',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: false,
-                //detail: 'Something'
             }
         },
-        defaultValue: false
+        defaultValue: false,
+        control: { type: 'boolean' }
     },
     error: {
         description: 'Renders component in error state',
         table: {
-            category: 'Options',
+            category: 'Theme and layout',
             type: {
                 summary: 'Boolean',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: false,
-                //detail: 'Something'
             }
         },
-        defaultValue: false
+        defaultValue: false,
+        control: { type: 'boolean' }
     },
     disabled: {
         description: 'Renders the list in a disabled mode',
         table: {
-            category: 'Control',
+            category: 'Theme and layout',
             type: {
                 summary: 'Boolean',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: false,
-                //detail: 'Something'
             }
         },
-        defaultValue: false
+        defaultValue: false,
+        control: { type: 'boolean' }
     },
     positive: {
         description: 'Renders component in positive state',
         table: {
-            category: 'Options',
+            category: 'Theme and layout',
             type: {
                 summary: 'Boolean',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: false,
-                //detail: 'Something'
             }
         },
-        defaultValue: false
+        defaultValue: false,
+        control: { type: 'boolean' }
     },
     firstUsage: {
         description: 'Renders component as a first user',
         table: {
-            category: 'Options',
+            category: 'Theme and layout',
             type: {
                 summary: 'Boolean',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: false,
-                //detail: 'Something'
             }
         },
         control: { type: 'boolean' },
@@ -118,14 +112,12 @@ export const argTypes = {
     size: {
         description: 'Defines the size of the component based on a list of presets',
         table: {
-            category: 'Layout and content',
+            category: 'Theme and layout',
             type: {
                 summary: '"mini" | "compact" | "default"',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'default',
-                //detail: 'Something'
             }
         },
         control: {
@@ -137,14 +129,12 @@ export const argTypes = {
     searchResult: {
         description: 'A list of dossiers returned from the search',
         table: {
-            category: 'Layout and content',
+            category: 'Theme and layout',
             type: {
                 summary: 'DossierOption[]',
-                //detail: 'something really really long',
             },
             defaultValue: {
-                summary: 'undefined',
-                //detail: 'Something'
+                summary: 'String[]',
             }
         },
         defaultValue: [
@@ -163,14 +153,12 @@ export const argTypes = {
     recentOpenedDossiers: {
         description: 'Returns a list of recently opened dossiers. If unspecified, it will be handled internally.',
         table: {
-            category: 'Layout and content',
+            category: 'Theme and layout',
             type: {
                 summary: 'DossierOption[]',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'undefined',
-                //detail: 'Something'
             }
         },
         defaultValue: [{ label: 'EX1231321', id: 'r1' }]
@@ -181,11 +169,9 @@ export const argTypes = {
             category: 'Events',
             type: {
                 summary: '(item: any) => void',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'undefined',
-                //detail: 'Something'
             }
         },
     },
@@ -195,25 +181,21 @@ export const argTypes = {
             category: 'Events',
             type: {
                 summary: '(item: any) => void',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'undefined',
-                //detail: 'Something'
             }
         },
     },
     initialValue: {
         description: 'Defines the default value of the input',
         table: {
-            category: 'Control',
+            category: 'Theme and layout',
             type: {
                 summary: 'String',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'undefined',
-                //detail: 'Something'
             }
         },
         defaultValue: ''
@@ -221,14 +203,13 @@ export const argTypes = {
     'input-props': {
         description: 'TBD',
         table: {
+            disable: true,
             category: 'Control',
             type: {
                 summary: 'Object',
-                //detail: 'something really really long',
             },
             defaultValue: {
                 summary: 'undefined',
-                //detail: 'Something'
             }
         },
         defaultValue: {}
