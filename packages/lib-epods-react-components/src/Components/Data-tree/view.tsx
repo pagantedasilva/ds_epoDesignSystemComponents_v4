@@ -24,18 +24,21 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 	};
 	const _size = _sizesMap[size];
 
-	const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
+const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
-	const customSortIcon = (options) =>
-		options.sorted ? (
-			options.sortOrder < 0 ? (
+	const getSortIcon = (options) => {
+		if (options.sorted) {
+			return options.sortOrder < 0 ? (
 				<ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 			) : (
 				<ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-			)
-		) : (
-			<SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
-		);
+			);
+		} else {
+			return <SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+		}
+	};
+
+	const customSortIcon = (options) => getSortIcon(options);
 
 	const togglerTemplate = (node: TreeNode, options: TreeTableTogglerTemplateOptions) => {
 		return (
