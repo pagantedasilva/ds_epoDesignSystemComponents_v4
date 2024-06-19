@@ -18,100 +18,90 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 
+const ICON_PROPS = {
+	info: { icon: 'info', color: 'var(--epods--color-signal-info-icon)' },
+	positive: { icon: 'check_circle', color: 'var(--epods--color-signal-success-icon)' },
+	warning: { icon: 'warning', color: 'var(--epods--color-signal-warning-icon)' },
+	negative: { icon: 'feedback_error', color: 'var(--epods--color-signal-error-icon)' },
+};
+
+const AUTOMATIC_TITLES = {
+	info: 'Information',
+	positive: 'Success',
+	warning: 'Warning',
+	negative: 'Error',
+};
+
+const getIconProps = (kind: string) => ICON_PROPS[kind] || ICON_PROPS.info;
+
+const truncateText = (text: string, title: string, linkText: string, multiline: boolean | undefined, noEllipsis: boolean | undefined) => {
+	const limit = 150 - title.length - linkText.length;
+	const isMultiline = multiline || false;
+	const hasNoEllipsis = noEllipsis || false;
+	return text.length + title.length + linkText.length > 150 && (!isMultiline || (isMultiline && !hasNoEllipsis))
+		? text.substring(0, limit) + '...'
+		: text;
+};
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', theme, phantom = false, displayTitleOnTooltip, overrides, ...rest } = props;
+	const {
+		kind = 'info',
+		theme,
+		phantom = false,
+		displayTitleOnTooltip,
+		overrides,
+		hideIcon,
+		displayBlock: propDisplayBlock,
+		className,
+		multiline,
+		noEllipsis,
+		text,
+		title: propTitle,
+		link,
+		...rest
+	} = props;
 
-	let _kind = theme || kind;
-	let displayBlock = props.displayBlock;
+	const _kind = theme || kind;
+	const displayBlock = phantom ? true : propDisplayBlock;
 	const [css] = useStyletron();
-	let kindIcon = 'info';
-	let colorIcon = 'var(--epods--color-signal-info-icon)';
-	let hideIcon = props.hideIcon;
-
-	if (_kind === 'positive') {
-		kindIcon = 'check_circle';
-		colorIcon = 'var(--epods--color-signal-success-icon)';
-	}
-
-	if (_kind === 'warning') {
-		kindIcon = 'warning';
-		colorIcon = 'var(--epods--color-signal-warning-icon)';
-	}
-
-	if (_kind === 'negative') {
-		kindIcon = 'feedback_error';
-		colorIcon = 'var(--epods--color-signal-error-icon)';
-	}
-
-	if (phantom) {
-		displayBlock = true;
-	}
-
-	const automaticTitles: any = {
-		info: 'Information',
-		positive: 'Success',
-		warning: 'Warning',
-		negative: 'Error',
-	};
-
-	const title = !props.displayTitleOnTooltip ? props.title || automaticTitles[kind] + ':' : '';
-
-	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
-	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
-	let textToShow = props.text;
-
-	if (contentLength > 150 && (!props.multiline || (props.multiline && !props.noEllipsis))) {
-		textToShow = props.text.substring(0, limit) + '...';
-	}
-
-	const _overrides = overrides
-		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides as any)
+	const { icon: kindIcon, color: colorIcon } = getIconProps(_kind);
+	const title = displayTitleOnTooltip ? '' : propTitle || AUTOMATIC_TITLES[kind] + ':';
+	const linkText = link?.text || '';
+	const truncatedText = truncateText(text, title, linkText, multiline, noEllipsis);
+	const mergedOverrides = overrides
+		? mergeOverrides(customOverrides({ ...props, displayBlock, kind: _kind, phantom }), overrides)
 		: customOverrides({ ...props, displayBlock, kind: _kind, phantom });
 
 	return (
-		<span className={css(props.displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>
-			<div className={props.className}>
-				<Toast ref={ref} {...rest} overrides={_overrides}>
+		<span className={css(displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>
+			<div className={className}>
+				<Toast ref={ref} {...rest} overrides={mergedOverrides}>
 					<div className={css(snackbarBodyStyle)}>
 						{!hideIcon && (
-							<div
-								className={css(
-									props.noEllipsis
-										? { ...snackbarIconStyle, alignSelf: 'baseline' }
-										: snackbarIconStyle,
-								)}
-							>
-								{props.displayTitleOnTooltip || typeof props.text !== 'string' ? (
-									<StatefulTooltip
-										placement={'bottom'}
-										ignoreBoundary
-										content={props.title || automaticTitles[kind]}
-									>
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+							<div className={css(noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle)}>
+								{displayTitleOnTooltip || typeof text !== 'string' ? (
+									<StatefulTooltip placement="bottom" ignoreBoundary content={propTitle || AUTOMATIC_TITLES[kind]}>
+										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size="24px" />
 									</StatefulTooltip>
 								) : (
-									<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+									<MIcon icon={kindIcon} color={colorIcon} size="24px" aria-hidden="true" />
 								)}
 							</div>
 						)}
 						<div className={css(fluidBodyContentStyle)}>
-							{typeof props.text == 'string' ? (
-								<div className={css(props.multiline ? {} : fluidBodyStyle)}>
-									{!props.displayTitleOnTooltip && (
-										<span className={css(snackbarTitleStyle)}>{title}</span>
-									)}
-									{textToShow}
+							{typeof text === 'string' ? (
+								<div className={css(multiline ? {} : fluidBodyStyle)}>
+									{!displayTitleOnTooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
+									{truncatedText}
 								</div>
 							) : (
-								<div>{props.text}</div>
+								<div>{text}</div>
 							)}
 						</div>
 						<div className={css(staticBodyContentStyle)}>
 							<div className={css(snackbarLinkStyle)}>
-								{props.link && props.link.url && <Link href={props.link.url}>{props.link.text}</Link>}
-								{props.link && props.link.action && (
-									<Link onClick={props.link.action}>{props.link.text}</Link>
-								)}
+								{link?.url && <Link href={link.url}>{link.text}</Link>}
+								{link?.action && <Link onClick={link.action}>{link.text}</Link>}
 							</div>
 						</div>
 						{props.children}
