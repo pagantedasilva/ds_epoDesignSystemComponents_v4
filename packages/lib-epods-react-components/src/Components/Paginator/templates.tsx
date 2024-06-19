@@ -4,8 +4,9 @@ import {
 	PaginatorJumpToPageInputOptions,
 	PaginatorLastPageLinkOptions,
 	PaginatorNextPageLinkOptions,
+	PaginatorPageLinksOptions,
 	PaginatorPrevPageLinkOptions,
-	PaginatorTemplate,
+	PaginatorRowsPerPageDropdownOptions,
 	PaginatorTemplateOptions,
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
@@ -13,12 +14,14 @@ import React from 'react';
 import { marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { Option } from '../Dropdown/types';
 import { Input } from '../Input';
-import { IDummyProps } from './types';
+import { ExtendedPaginatorTemplate } from './types';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
+const layoutSimpleWithInput = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
 const layoutWithPageLinks =
-	'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport';
+	'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown JumpToPageInput';
 const layoutWithPageLinksCorporate = 'RowsPerPageDropdown PrevPageLink PageLinks NextPageLink ';
 const layout = 'RowsPerPageDropdown CurrentPageReport PrevPageLink NextPageLink';
 const layoutToolbar = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
@@ -30,7 +33,7 @@ const dropdownOptions = [
 	{ label: 50, value: 50 },
 ];
 
-const FirstPageLink = (options: any) => {
+const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="First Page"
@@ -43,7 +46,7 @@ const FirstPageLink = (options: any) => {
 	);
 };
 
-const PrevPageLink = (options: any) => {
+const PrevPageLink = (options: PaginatorPrevPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Prev"
@@ -56,7 +59,7 @@ const PrevPageLink = (options: any) => {
 	);
 };
 
-const NextPageLink = (options: any) => {
+const NextPageLink = (options: PaginatorNextPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Next"
@@ -69,7 +72,7 @@ const NextPageLink = (options: any) => {
 	);
 };
 
-const LastPageLink = (options: any) => {
+const LastPageLink = (options: PaginatorLastPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Last Page"
@@ -82,7 +85,7 @@ const LastPageLink = (options: any) => {
 	);
 };
 
-const FirstPageLinkWithBorder = (options: any) => {
+const FirstPageLinkWithBorder = (options: PaginatorFirstPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="First Page"
@@ -95,7 +98,7 @@ const FirstPageLinkWithBorder = (options: any) => {
 	);
 };
 
-const PrevPageLinkWithBorder = (options: any) => {
+const PrevPageLinkWithBorder = (options: PaginatorPrevPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Prev"
@@ -108,7 +111,7 @@ const PrevPageLinkWithBorder = (options: any) => {
 	);
 };
 
-const NextPageLinkWithBorder = (options: any) => {
+const NextPageLinkWithBorder = (options: PaginatorNextPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Next"
@@ -121,7 +124,7 @@ const NextPageLinkWithBorder = (options: any) => {
 	);
 };
 
-const LastPageLinkWithBorder = (options: any) => {
+const LastPageLinkWithBorder = (options: PaginatorLastPageLinkOptions) => {
 	return (
 		<Button
 			aria-label="Last Page"
@@ -134,7 +137,7 @@ const LastPageLinkWithBorder = (options: any) => {
 	);
 };
 
-const RowsPerPageDropdownDropdownTemplate = (options: any) => {
+const RowsPerPageDropdownDropdownTemplate = (options: PaginatorRowsPerPageDropdownOptions) => {
 	return (
 		<span>
 			<Dropdown
@@ -147,7 +150,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 	);
 };
 
-const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
+const RowsPerPageDropdownDropdownTemplateWithLabel = (options: PaginatorRowsPerPageDropdownOptions) => {
 	return (
 		<>
 			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
@@ -163,8 +166,8 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 	);
 };
 
-const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: any) => {
-	const pagesTemaplate = (option, props) => {
+const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: PaginatorRowsPerPageDropdownOptions) => {
+	const pagesTemplate = (option, props) => {
 		if (option) {
 			return (
 				<div className="flex align-items-center">
@@ -183,36 +186,50 @@ const RowsPerPageDropdownDropdownTemplateWithLabelCorporate = (options: any) => 
 					options={dropdownOptions}
 					onChange={options.onChange}
 					appendTo={document.body}
-					valueTemplate={pagesTemaplate}
+					valueTemplate={pagesTemplate}
 				/>
 			</span>
 		</>
 	);
 };
 
-const CurrentPageReportWithSimpleInput = (props: any) => {
+const CurrentPageReportWithSimpleInput = (options: PaginatorJumpToPageInputOptions) => {
+	const [value, setValue] = React.useState(options.value);
+	React.useEffect(() => {
+		setValue(options.value);
+	}, [options.value]);
 	return (
 		<span>
 			<Input
 				style={{ width: '60px', height: '30px' }}
-				value={props.page}
-				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event) => onPageInputChange(event, props)}
+				value={value}
+				onChange={(event) => {
+					// @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
+					options.onChange({ value: event.target.value });
+					setValue(event.target.value);
+				}}
 			/>
 		</span>
 	);
 };
 
-const CurrentPageReportWithInputAndLabel = (props: IDummyProps) => {
-	const totalPages = Math.ceil(props.totalRecords / props.rows);
-
+const CurrentPageReportWithInputAndLabel = (options: PaginatorJumpToPageInputOptions) => {
+	// @ts-ignore (PrimeReact type seems wrong, totalPages is inside props)
+	const totalPages = options.props.totalPages!;
+	const [value, setValue] = React.useState(options.value);
+	React.useEffect(() => {
+		setValue(options.value);
+	}, [options.value]);
 	return (
 		<div style={{ display: 'flex' }}>
 			<Input
 				style={{ width: '60px', height: '30px' }}
-				value={props.page}
-				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event) => onPageInputChange(event, props)}
+				value={value}
+				onChange={(event) => {
+					// @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
+					options.onChange({ value: event.target.value });
+					setValue(event.target.value);
+				}}
 			/>
 			<span
 				style={{
@@ -229,7 +246,11 @@ const CurrentPageReportWithInputAndLabel = (props: IDummyProps) => {
 	);
 };
 
-const CurrentPageReportWithInputAndGoToLabel = (props: IDummyProps) => {
+const CurrentPageReportWithInputAndGoToLabel = (options: PaginatorJumpToPageInputOptions) => {
+	const [value, setValue] = React.useState(options.value);
+	React.useEffect(() => {
+		setValue(options.value);
+	}, [options.value]);
 	return (
 		<div style={{ display: 'flex' }}>
 			<span
@@ -245,24 +266,26 @@ const CurrentPageReportWithInputAndGoToLabel = (props: IDummyProps) => {
 			</span>
 			<Input
 				style={{ width: '60px', height: '30px' }}
-				value={props.page}
-				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
-				onChange={(event) => onPageInputChange(event, props)}
+				value={value}
+				onChange={(event) => {
+					// @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
+					options.onChange({ value: event.target.value });
+					setValue(event.target.value);
+				}}
 			/>
 		</div>
 	);
 };
 
-type TItem = {
-	label: number;
-	id: number;
-};
-
 const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) => {
-	let items: TItem[] = [];
-	const rows = options.props.rows!;
+	let items: Option[] = [];
 	// @ts-ignore (PrimeReact type seems wrong, totalPages is inside props)
 	const totalPages = options.props.totalPages!;
+	const [currentPage, setCurrentPage] = React.useState<string>(options.value.toString());
+
+	React.useEffect(() => {
+		setCurrentPage(options.value.toString());
+	}, [options.value]);
 
 	for (let i = 1; i < totalPages + 1; i++) {
 		items.push({
@@ -270,11 +293,10 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 			id: i,
 		});
 	}
-	const [currentPage, setCurrentPage] = React.useState<string>('1');
-
 	const onPageInputKeyDown = (event, options: PaginatorJumpToPageInputOptions) => {
 		const page = parseInt(event.option.id);
-		options.onChange(1, rows);
+		// @ts-ignore (PrimeReact type seems wrong, onChange expects an 'onChange' event {value: X})
+		options.onChange({ value: page });
 		setCurrentPage(page.toString());
 	};
 
@@ -308,18 +330,6 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 	);
 };
 
-const onPageInputKeyDown = (event: any, props: IDummyProps) => {
-	if (event.key === 'Enter') {
-		const page = props.page;
-		const first = page ? props.rows * (page - 1) : 0;
-		props.setCustomFirst(first);
-	}
-};
-
-const onPageInputChange = (event: any, props: { setCurrentPage: (arg0: any) => void }) => {
-	props.setCurrentPage(event.target.value);
-};
-
 export const Label: PaginatorTemplateOptions = {
 	layout: layoutSimple,
 	FirstPageLink: FirstPageLink,
@@ -337,35 +347,39 @@ export const LabelBorders: PaginatorTemplateOptions = {
 };
 
 export const GoTo: PaginatorTemplateOptions = {
-	layout: layoutSimple,
+	layout: layoutSimpleWithInput,
 	FirstPageLink: FirstPageLink,
 	PrevPageLink: PrevPageLink,
 	NextPageLink: NextPageLink,
 	LastPageLink: LastPageLink,
+	JumpToPageInput: CurrentPageReportWithSimpleInput,
 };
 
 export const GoToBorder: PaginatorTemplateOptions = {
-	layout: layoutSimple,
+	layout: layoutSimpleWithInput,
 	FirstPageLink: FirstPageLinkWithBorder,
 	PrevPageLink: PrevPageLinkWithBorder,
 	NextPageLink: NextPageLinkWithBorder,
 	LastPageLink: LastPageLinkWithBorder,
+	JumpToPageInput: CurrentPageReportWithSimpleInput,
 };
 
 export const GoToLabel: PaginatorTemplateOptions = {
-	layout: layoutSimple,
+	layout: layoutSimpleWithInput,
 	FirstPageLink: FirstPageLink,
 	PrevPageLink: PrevPageLink,
 	NextPageLink: NextPageLink,
 	LastPageLink: LastPageLink,
+	JumpToPageInput: CurrentPageReportWithInputAndLabel,
 };
 
 export const GoToLabelBorder: PaginatorTemplateOptions = {
-	layout: layoutSimple,
+	layout: layoutSimpleWithInput,
 	FirstPageLink: FirstPageLinkWithBorder,
 	PrevPageLink: PrevPageLinkWithBorder,
 	NextPageLink: NextPageLinkWithBorder,
 	LastPageLink: LastPageLinkWithBorder,
+	JumpToPageInput: CurrentPageReportWithInputAndLabel,
 };
 
 export const ItemsLabel: PaginatorTemplateOptions = {
@@ -430,12 +444,13 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 	NextPageLink: NextPageLink,
 	LastPageLink: LastPageLink,
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplate,
+	JumpToPageInput: CurrentPageReportWithInputAndGoToLabel,
 };
 
 export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
 	layout: layoutWithPageLinksCorporate,
 	PrevPageLink: PrevPageLink,
-	PageLinks: (options: any) => {
+	PageLinks: (options: PaginatorPageLinksOptions) => {
 		const highlightClass = options.currentPage === options.page ? 'p-highlight' : '';
 
 		return (
@@ -452,12 +467,13 @@ export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
 	},
 	NextPageLink: NextPageLink,
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabelCorporate,
+	JumpToPageInput: CurrentPageReportWithInputAndGoToLabel,
 };
 
 export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 	layout: layoutWithPageLinks,
 	FirstPageLink: FirstPageLinkWithBorder,
-	PrevPageLink: (options: any) => {
+	PrevPageLink: (options: PaginatorPrevPageLinkOptions) => {
 		return (
 			<Button
 				aria-label="Prev"
@@ -469,7 +485,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 			></Button>
 		);
 	},
-	PageLinks: (options: any) => {
+	PageLinks: (options: PaginatorPageLinksOptions) => {
 		const highlightClass = options.currentPage === options.page ? 'p-highlight' : '';
 
 		return (
@@ -484,7 +500,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 			</Button>
 		);
 	},
-	NextPageLink: (options: any) => {
+	NextPageLink: (options: PaginatorNextPageLinkOptions) => {
 		return (
 			<Button
 				aria-label="Next"
@@ -555,10 +571,10 @@ export const Toolbar: PaginatorTemplateOptions = {
 	},
 };
 
-export const getPaginatorTemplate = (props: IDummyProps) => {
-	let paginatorStyle: PaginatorTemplate;
+export const getPaginatorTemplate = (template?: ExtendedPaginatorTemplate) => {
+	let paginatorStyle: ExtendedPaginatorTemplate | undefined;
 
-	switch (props.template) {
+	switch (template) {
 		case 'Label':
 			paginatorStyle = Label;
 			break;
@@ -568,22 +584,18 @@ export const getPaginatorTemplate = (props: IDummyProps) => {
 			break;
 
 		case 'GoTo':
-			GoTo.CurrentPageReport = CurrentPageReportWithSimpleInput(props);
 			paginatorStyle = GoTo;
 			break;
 
 		case 'GoToBorder':
-			GoToBorder.CurrentPageReport = CurrentPageReportWithSimpleInput(props);
 			paginatorStyle = GoToBorder;
 			break;
 
 		case 'GoToLabel':
-			GoToLabel.CurrentPageReport = CurrentPageReportWithInputAndLabel(props);
 			paginatorStyle = GoToLabel;
 			break;
 
 		case 'GoToLabelBorder':
-			GoToLabelBorder.CurrentPageReport = CurrentPageReportWithInputAndLabel(props);
 			paginatorStyle = GoToLabelBorder;
 			break;
 
@@ -592,12 +604,10 @@ export const getPaginatorTemplate = (props: IDummyProps) => {
 			break;
 
 		case 'ButtonsItemsGoTo':
-			ButtonsItemsGoTo.CurrentPageReport = CurrentPageReportWithInputAndGoToLabel(props);
 			paginatorStyle = ButtonsItemsGoTo;
 			break;
 
 		case 'ButtonsItemsGoToBorder':
-			ButtonsItemsGoToBorder.CurrentPageReport = CurrentPageReportWithInputAndGoToLabel(props);
 			paginatorStyle = ButtonsItemsGoToBorder;
 			break;
 
@@ -609,14 +619,12 @@ export const getPaginatorTemplate = (props: IDummyProps) => {
 			paginatorStyle = ItemsLabelBorder;
 			break;
 
-		// DO NOT REMOVE, TO BE REVIEWED W/PAGINATOR
-		// case 'Toolbar':
-		// 	// Toolbar.CurrentPageReport = CurrentPageReportWithSearch(props);
-		// 	paginatorStyle = Toolbar;
-		// 	break;
+		case 'Toolbar':
+			paginatorStyle = Toolbar;
+			break;
 
 		default:
-			paginatorStyle = {};
+			paginatorStyle = template;
 			break;
 	}
 

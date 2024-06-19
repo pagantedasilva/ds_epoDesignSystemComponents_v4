@@ -4,7 +4,7 @@ export const data = [
 		data: {
 			title: 'Application',
 			text: 'Text',
-			tags: 'Tag 1',
+			tag: 'Tag 1',
 			description: 'Lorem ipsum dolor sit a',
 			link: 'Link 1',
 			badge: 'Badge 1',
