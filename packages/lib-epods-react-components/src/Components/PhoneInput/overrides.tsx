@@ -2,23 +2,23 @@ import { mergeOverrides } from 'baseui';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { overrides as dropdownOverrides } from './overridesDropdown';
 import { overridesInput } from './overridesInput';
-import { IDummyProps } from './types';
+import { IOvveridesProps } from './types';
 
-export const overrides = (
-	props: IDummyProps,
+export const overrides = ({
+	props,
 	css,
 	mountNodeRef,
 	combinedRef,
-	dataProps: any,
-	dataAria: any,
-	noDataAriaProps: any,
-	IOverrides: any,
-	flagOverrides: any,
-) => {
+	dataProps,
+	dataAria,
+	noDataAriaProps,
+	IOverrides,
+	flagOverrides,
+}: IOvveridesProps) => {
 	const InputOverrides = IOverrides
 		? mergeOverrides(
-				overridesInput(props as any, dataProps, dataAria, noDataAriaProps) as any,
-				IOverrides?.props?.overrides as any,
+				overridesInput(props as any, dataProps, dataAria, noDataAriaProps),
+				IOverrides?.props?.overrides,
 		  )
 		: overridesInput(props as any, dataProps, dataAria, noDataAriaProps);
 
@@ -51,9 +51,9 @@ export const overrides = (
 			style: ({ children }) => {
 				return {
 					...optionContentStyle(
-						props.size,
 						children?.props?.children?.props?.$selected,
 						children?.props?.children?.props?.$isHighlighted,
+						props.size,
 					),
 					':hover': {
 						...borderColor('var(--epods--color-border-active)'),
@@ -70,7 +70,7 @@ export const overrides = (
 	};
 };
 
-const optionContentStyle = (size = 'default', selected: boolean, highlighted: boolean) => {
+const optionContentStyle = (selected: boolean, highlighted: boolean, size = 'default') => {
 	return {
 		height: 'auto',
 		minHeight: `var(--epods--list-item-${size}-height)`,
