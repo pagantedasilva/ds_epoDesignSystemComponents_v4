@@ -12,7 +12,22 @@ export const rootStyles: StyleObject = {
 	padding: 0,
 	backgroundColor: 'var(--epods--corporateheader-root-background-color)',
 	zIndex: 2,
+	transition: '0.5s',
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'none',
 	},
+};
+
+export const scrolledRootStyles: StyleObject = {
+	width: '56px',
+	maxHeight: '56px',
+	[CorporateHeaderMDBreakpoint]: {
+		width: '84px',
+		maxHeight: '84px',
+	},
+};
+
+export const notScrolledRootStyles: StyleObject = {
+	maxWidth: '84px',
+	maxHeight: '84px',
 };

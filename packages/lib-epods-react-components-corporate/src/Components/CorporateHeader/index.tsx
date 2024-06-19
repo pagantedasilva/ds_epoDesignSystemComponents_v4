@@ -92,6 +92,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 					<CorporateHeaderHamburgerButton
 						ariaLabel={'Open menu button'}
 						opened={isOpened}
+						scrolled={isScrolled}
 						onToggle={() => setIsOpened(lastState => !lastState)}
 					/>
 				</div>

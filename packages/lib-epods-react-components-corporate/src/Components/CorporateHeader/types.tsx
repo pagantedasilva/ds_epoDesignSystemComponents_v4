@@ -1,3 +1,5 @@
+import { ReactElement } from 'react';
+
 export type CorporateHeaderStandardProps = {
 	children?: React.ReactNode;
 	overrides?: {
@@ -32,3 +34,22 @@ export type CorporateHeaderNavigationItemViewProps = {
 export type CorporateHeaderNavigationItemTabProps = {
 	originalProps?: CorporateHeaderNavigationItemProps;
 } & React.ComponentProps<'div'>;
+
+export type CorporateHeaderSearchProps = {
+	placeholder?: string;
+	onInputChange?: (query) => void;
+	onSearchEnter?: (query) => void;
+} & React.ComponentPropsWithRef<any>;
+
+export type CorporateHeaderSearchDropdownProps = {
+	children:
+		| ReactElement<CorporateHeaderSearchDropdownOptionProps>
+		| ReactElement<CorporateHeaderSearchDropdownOptionProps>[];
+	onSelect?: (value) => void;
+} & React.ComponentProps<'div'>;
+
+export type CorporateHeaderSearchDropdownOptionProps = {
+	children: React.ReactNode;
+	value?: string;
+	key?: string;
+} & React.ComponentProps<'option'>;

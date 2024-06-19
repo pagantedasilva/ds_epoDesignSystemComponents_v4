@@ -14,7 +14,7 @@ import CorporateHeaderHideInMenuButtons from '../sections/Button/HideInMenu';
 import { CorporateHeaderLogoSection } from '../sections/Logo';
 import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
-import { CorporateHeaderSearch } from '../subcomponents/CorporateHeaderSearch';
+import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
 
 export default {
@@ -77,15 +77,12 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>
 						<CorporateHeaderLanguage />
-						<CorporateHeaderLanguage />
-						<CorporateHeaderLanguage />
-						<CorporateHeaderLanguage />
-						<CorporateHeaderLanguage />
-						<CorporateHeaderLanguage />
 					</CorporateHeaderHideInMenuButtons>
-					<CorporateHeaderSearch />
-					<CorporateHeaderSearch />
-					<CorporateHeaderSearch />
+					<CorporateHeaderSearch
+						placeholder="Search here"
+						onSearchEnter={query => console.log('onSearch: ' + query)}
+						onInputChange={query => console.log('onInputChange: ' + query)}
+					/>
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 
