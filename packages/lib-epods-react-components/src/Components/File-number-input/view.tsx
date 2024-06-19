@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -6,18 +6,19 @@ const Highlighter = require('react-highlight-words');
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
-import { Popover } from '../Popover';
 import { Button } from '../Button';
-import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 import { Input } from '../Input';
+import { Popover } from '../Popover';
+import { Tooltip } from '../Tooltip';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
 
-import { focusRingOutline, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 import {
 	containerStyleBySize,
 	cssStyleBySize,
@@ -25,7 +26,6 @@ import {
 	itemFileNumberInputStyling,
 	popoverStylesBySize,
 } from './styles';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -490,7 +490,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									 * There is no match in the list
 									 */
 									if (inputValue) {
-										setInputValue(inputValue);
 										setPreviousValue(inputValue);
 										onInputEnterKeyDownEvent();
 									}

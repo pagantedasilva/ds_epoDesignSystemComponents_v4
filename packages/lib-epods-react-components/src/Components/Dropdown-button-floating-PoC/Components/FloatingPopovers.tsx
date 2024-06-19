@@ -160,7 +160,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 
 		return (
 			<FloatingNode id={nodeId}>
-				<li
+				<div
 					ref={useMergeRefs<HTMLElement>([refs.setReference, item.ref, forwardedRef])}
 					tabIndex={!isNested ? undefined : parent.activeIndex === item.index ? 0 : -1}
 					role={isNested ? 'menuitem' : undefined}
@@ -181,7 +181,7 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 					aria-label={label}
 				>
 					{isNested ? React.cloneElement(<PopoverListItem />, { label, icon, isNested }) : label}
-				</li>
+				</div>
 				<MenuContext.Provider
 					value={{
 						activeIndex,
@@ -251,7 +251,7 @@ export const MenuItem = React.forwardRef<
 	const isActive = listItem.index === menu.activeIndex;
 
 	return (
-		<li
+		<div
 			ref={useMergeRefs<HTMLElement>([listItem.ref, forwardedRef])}
 			role="menuitem"
 			tabIndex={isActive ? 0 : -1}
@@ -270,7 +270,7 @@ export const MenuItem = React.forwardRef<
 			className={css(liCss)}
 		>
 			{React.cloneElement(<PopoverListItem />, { label, icon, disabled: item.disabled })}
-		</li>
+		</div>
 	);
 });
 

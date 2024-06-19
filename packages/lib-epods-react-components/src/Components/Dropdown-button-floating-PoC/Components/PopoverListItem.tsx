@@ -19,8 +19,7 @@ export const PopoverListItem = (props: any) => {
 			className={css({
 				display: 'flex',
 				alignItems: 'center',
-				// borderRadius: 'var(--epods--list-item-border-radius)',
-				// margin: 'var(--epods--space-inset-xs)',
+				borderRadius: 'var(--epods--list-item-border-radius)',
 
 				paddingTop: 'var(--epods--space-inset-xs)',
 				paddingRight: 'var(--epods--space-inset-s)',
