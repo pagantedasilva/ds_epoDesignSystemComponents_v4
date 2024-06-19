@@ -188,7 +188,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputValue((event?.target as HTMLInputElement)?.value);
 					onSearchTrigger && onSearchTrigger(event?.target?.value);
 				}}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+				overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				error={error}
 				disabled={disabled}
 				positive={positive}
