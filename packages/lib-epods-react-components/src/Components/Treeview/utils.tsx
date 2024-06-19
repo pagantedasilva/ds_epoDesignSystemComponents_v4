@@ -20,7 +20,7 @@ export const difference = (a: Set<string | undefined>, b: Set<string | undefined
 };
 
 export const symmetricDifference = (a: Set<string | undefined>, b: Set<string | undefined>) => {
-	return new Set([...difference(a, b), ...difference(b, a)]);
+	return new Set([...difference(a, b), ...difference(a, b)]);
 };
 
 export const usePrevious = (x: Set<string | undefined>) => {
