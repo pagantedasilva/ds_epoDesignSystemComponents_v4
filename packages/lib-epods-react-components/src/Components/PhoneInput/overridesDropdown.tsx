@@ -1,4 +1,3 @@
-import { StyledDropdown } from 'baseui/select';
 import React from 'react';
 import meta from '../../meta-data.json';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
@@ -86,8 +85,8 @@ export const overrides = (
 		ValueContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					...(valueContainerInputBadge(props) as any),
-					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					...valueContainerInputBadge(props),
+					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
 				};
 			},

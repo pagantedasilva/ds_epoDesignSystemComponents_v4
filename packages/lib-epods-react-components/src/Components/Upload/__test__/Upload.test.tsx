@@ -1,10 +1,10 @@
-import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import React from 'react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
+import { FileUpload } from '../../Upload';
 import { View } from '../view';
 
 const UploadComponent = (props: any) => {
@@ -13,12 +13,13 @@ const UploadComponent = (props: any) => {
 	const onUpload = () => {
 		setIsUploadSuccessFull(true);
 	};
-	const myRef: any = React.createRef();
+
+	const myRefBasic: any = React.createRef();
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<FileUpload
-				ref={myRef}
+				ref={myRefBasic}
 				testId={props.testId}
 				name="defaultUpload"
 				onUpload={onUpload}
@@ -32,7 +33,9 @@ const UploadComponent = (props: any) => {
 					</Feedback>
 				)}
 			</div>
-			<button data-testid="delete-all" onClick={() => myRef.current.clear()}>Delete all</button>
+			<button data-testid="delete-all" onClick={() => myRefBasic.current.clear()}>
+				Delete all
+			</button>
 		</div>
 	);
 };
@@ -57,22 +60,24 @@ describe('Upload component', () => {
 	});
 
 	test('test chooselabel', () => {
-		render(<FileUpload chooseLabel='custom-label' name="defaultUpload" accept="image/*" url="./upload.php" />);
+		render(<FileUpload chooseLabel="custom-label" name="defaultUpload" accept="image/*" url="./upload.php" />);
 		expect(screen.getByText('custom-label')).toBeInTheDocument();
-	})
+	});
 
 	test('mode basic', () => {
-		const { getByTestId } = render(<FileUpload
-			name="defaultUpload"
-			accept="image/*"
-			url="./upload.php"
-			multiple={false}
-			date-testid="epo-upload"
-			mode="basic" />);
+		const { getByTestId } = render(
+			<FileUpload
+				name="defaultUpload"
+				accept="image/*"
+				url="./upload.php"
+				multiple={false}
+				date-testid="epo-upload"
+				mode="basic"
+			/>,
+		);
 
 		expect(getByTestId('epo-upload')).toHaveAttribute('mode', 'basic');
-
-	})
+	});
 
 	test('upload list Delete All button is pressed', () => {
 		const onTemplateClear = jest.fn();
@@ -90,16 +95,30 @@ describe('Upload component', () => {
 });
 
 describe('View (Upload) component', () => {
-
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('with properties defined', () => {
 		const ViewDefault = wrappedWithTheme(
-			<View testId="id-test" chooseLabel='Choose Here' mode='basic'
-				uploadOptions={{ label: "uploadOptionsLabel", icon: "Warning", iconOnly: false, className: "uploadOptionsClass", style: undefined }}
-				cancelOptions={{ label: "cancelOptionsLabel", icon: "Warning", iconOnly: false, className: "cancelOptionsClass", style: undefined }}
-			></View>
+			<View
+				testId="id-test"
+				chooseLabel="Choose Here"
+				mode="basic"
+				uploadOptions={{
+					label: 'uploadOptionsLabel',
+					icon: 'Warning',
+					iconOnly: false,
+					className: 'uploadOptionsClass',
+					style: undefined,
+				}}
+				cancelOptions={{
+					label: 'cancelOptionsLabel',
+					icon: 'Warning',
+					iconOnly: false,
+					className: 'cancelOptionsClass',
+					style: undefined,
+				}}
+			></View>,
 		);
 
 		const { container } = render(<ViewDefault />);
@@ -107,9 +126,7 @@ describe('View (Upload) component', () => {
 	});
 
 	test('with properties as undefined', () => {
-		const ViewDefault = wrappedWithTheme(
-			<View></View>
-		);
+		const ViewDefault = wrappedWithTheme(<View></View>);
 		const { container } = render(<ViewDefault />);
 		expect(container.querySelector("div[data-testid='epo-upload']")).toBeInTheDocument();
 	});

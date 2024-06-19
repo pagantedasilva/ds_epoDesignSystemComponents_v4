@@ -1,53 +1,49 @@
-import React from 'react';
-import { MIcon } from '../Icon';
-import { useStyletron } from 'baseui';
-import { languageProvider } from './i18n';
-import { FileUpload } from 'primereact/fileupload';
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { IDummyProps } from './types';
+import {
+	FileUpload,
+	FileUploadErrorEvent,
+	FileUploadHeaderTemplateOptions,
+	FileUploadUploadEvent,
+	ItemTemplateOptions,
+} from 'primereact/fileupload';
+import React, { useState } from 'react';
+import { FileUploadProps } from '.';
 import meta from '../../meta-data.json';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { cancelOptions, chooseOptions, uploadOptions } from './styles';
+import { emptyTemplate, getHeaderTemplate, getItemTemplate } from './templates';
+import { IDummyProps } from './types';
 
-const EmptyTemplate = ({ dragDropLabel, auto }: any) => {
-	const [useCss] = useStyletron();
-	return (
-		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<MIcon
-				icon={auto ? 'file_upload' : 'add'}
-				color="var(--epods--color-text-secondary)"
-				size="var(--epods--icon-small)"
-			/>
-			<span className={useCss({ textOverflow: 'ellipsis' })}>{dragDropLabel}</span>
-		</div>
-	);
-};
-
-export const View = (props: IDummyProps) => {
-	const { rootref, testId = 'epo-upload', ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { testId = 'epo-upload', onError, onUpload, ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
-	const [useCss] = useStyletron();
+	const [update, setUpdate] = useState(false);
 
-	const uploadOptions = {
-		label: props.uploadLabel || languageProvider.en.uploadLabel,
-		icon: <MIcon icon={props.auto ? 'file_upload' : 'add'} size="small" />,
-		className: 'pi-upload-button',
-	};
+	const myRef: any = React.createRef();
 
-	const cancelOptions = {
-		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
-		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
-	};
-
-	const getChooseLabel = () => {
-		if (props.chooseLabel) {
-			return props.chooseLabel;
+	const getRef = () => {
+		if (!ref) {
+			return myRef;
 		}
+		return ref;
+	};
 
-		return props.mode === 'basic'
-			? languageProvider.en.chooseLabel
-			: props.auto
-			  ? languageProvider.en.chooseManyLabelAuto
-			  : languageProvider.en.chooseManyLabel;
+	const handleClear = () => {
+		getRef().current.clear();
+		setUpdate((prev) => !prev); // Force re-render
+	};
+
+	const handleOnUpload = (e: FileUploadUploadEvent) => {
+		handleClear();
+		if (onUpload) {
+			onUpload(e); // Call the provided onUpload method via props.
+		}
+	};
+
+	const handleOnError = (e: FileUploadErrorEvent) => {
+		handleClear();
+		if (onError) {
+			onError(e); // Call the provided onError method via props.
+		}
 	};
 
 	return (
@@ -55,32 +51,26 @@ export const View = (props: IDummyProps) => {
 			data-testid={testId}
 			data-epo={cssVersion}
 			{...{ part: cssVersion, mode: props.mode }}
-			className={cssVersion + ' ' + props.mode}
+			className={cssVersion + ' ' + props.mode + ' p-fileUpload '}
 		>
 			<FileUpload
-				ref={rootref}
+				key={update} // Use key to force a new mount of the component
+				ref={getRef()}
 				{...rest}
-				chooseLabel={getChooseLabel()}
-				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
-				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
-				emptyTemplate={() => (
-					<EmptyTemplate
-						dragDropLabel={
-							props.dragDropLabel
-								? props.dragDropLabel
-								: props.auto
-								  ? languageProvider.en.dragdropAreaAuto
-								  : languageProvider.en.dragdropArea
-						}
-						auto={props.auto}
-					/>
-				)}
-				//multiple={props.multiple || true}
+				itemTemplate={(file: object, options: ItemTemplateOptions) => getItemTemplate(file, options)}
+				emptyTemplate={(props: FileUploadProps) => emptyTemplate(props)}
+				headerTemplate={(options: FileUploadHeaderTemplateOptions) => getHeaderTemplate(options)}
+				chooseOptions={chooseOptions(props.mode, props.auto, props.chooseLabel, props.chooseOptions)}
+				uploadOptions={uploadOptions(props.uploadOptions)}
+				cancelOptions={cancelOptions(props.cancelOptions)}
+				onUpload={handleOnUpload}
+				onError={handleOnError}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
-				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
+				multiple={props.multiple || true}
+				contentClassName="p-fileupload-container"
 				{...getBaseCustomProps(props)}
 			/>
 		</div>
 	);
-};
+});

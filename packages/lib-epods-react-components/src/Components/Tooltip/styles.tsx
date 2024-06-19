@@ -1,6 +1,7 @@
 import { StyleObject } from 'styletron-react';
 import { TooltipProps } from '.';
 import { paddingSize } from '../../Utilities/utils/Theming';
+import { ISharedOwnProps } from './types';
 
 const PopoverFontSize: { [key: string]: string } = {
 	large: 'var(--epods--popover-large-font-size)',
@@ -32,10 +33,10 @@ export const tooltipBaseStyle = (props: TooltipProps): StyleObject => {
 		color: 'var(--epods--color-text-inverted)',
 		border: 'none',
 		...paddingSize(
-			'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
-			'var(--epods--space-inset-s)', //$theme.tooltip.tooltipPaddingLeftRight,
-			'var(--epods--space-inset-xs)', //$theme.tooltip.tooltipPaddingTopBottom,
-			'var(--epods--space-inset-s)', //$theme.tooltip.tooltipPaddingLeftRight,
+			'var(--epods--space-inset-xs)',
+			'var(--epods--space-inset-s)',
+			'var(--epods--space-inset-xs)',
+			'var(--epods--space-inset-s)',
 		),
 		fontSize: fontSize,
 		lineHeight: lineHeight,
@@ -58,6 +59,7 @@ export const tooltipBody = (): StyleObject => {
 		'@media print': {
 			visibility: 'hidden',
 		},
-		borderRadius: '0px'
+		borderRadius: '0px',
+		zIndex: 'var(--epods--zindex-tooltip)',
 	};
 };

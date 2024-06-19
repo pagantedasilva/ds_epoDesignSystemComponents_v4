@@ -72,6 +72,7 @@ export const Comment: StyletronComponent<any, any> = styled('span', () => ({
 	msFlexDirection: 'column',
 	fontSize: '16px',
 	marginTop: '6px',
+	whiteSpace: 'pre-wrap'
 }));
 
 export const EventDate: StyletronComponent<any, any> = styled('span', {

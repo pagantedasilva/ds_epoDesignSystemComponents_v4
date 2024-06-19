@@ -1,5 +1,5 @@
 import { SelectProps } from 'baseui/select';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 export interface SelectHTMLAttributes {
@@ -151,6 +151,7 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	badge?: boolean;
+	children?: React.ReactNode;
 }
 
 /**
