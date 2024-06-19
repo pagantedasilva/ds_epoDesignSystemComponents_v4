@@ -1,5 +1,5 @@
 import { useStyletron } from 'baseui';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { StyletronComponent } from 'styletron-react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
@@ -127,11 +127,16 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
 	const iconType = isContentPushed || isContentPushedAsOverlay ? 'collapsed_area' : 'expand_area';
 
+	const contextValue = useMemo(
+		() => ({
+			isCollapsed,
+		}),
+		[isCollapsed]
+	);
+
 	return (
 		<SidebarContext.Provider
-			value={{
-				isCollapsed,
-			}}
+			value={contextValue}
 		>
 			<FocusManager
 				direction={ArrowDirection.UpDown}
