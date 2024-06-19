@@ -92,7 +92,7 @@ describe.skip('History with sort descending', () => {
 	test('should render with base elements', () => {
 		const { container } = render(<HistoryWithEvents />);
 		expect(screen.getByText('Previous activities', { selector: 'h4' })).toBeInTheDocument();
-		expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument();
+		expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toBeInTheDocument();
 
 		expect(container.querySelector('h4[data-qa="history-label"]')).toBeInTheDocument();
 		expect(container.querySelector('span[data-qa="history-date"]')).toBeInTheDocument();

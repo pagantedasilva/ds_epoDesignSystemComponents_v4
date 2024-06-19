@@ -142,7 +142,7 @@ export const overrides = (
 					if (props.preset === 'multi') {
 						e.preventDefault();
 						e.stopPropagation();
-						e.target.closest(`[part="epo-dropdown${meta.version}"]`).click();
+						e.target.closest(`[part="epo-dropdown-${meta.version}"]`).click();
 						return false;
 					}
 				},
