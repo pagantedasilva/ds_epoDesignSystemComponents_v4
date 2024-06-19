@@ -2,36 +2,17 @@ import React from 'react';
 import { Aside, AsideProps } from '..';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-//import { Example } from '../../Data-table/storybook/DataTable.columns.resizedetector.drupal.stories';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Drupal/Navigation/Aside',
 	component: Aside,
-	argTypes: {
-		defaultIsOpen: { table: { category: 'Theme and layout' }, defaultValue: true },
-		pinable: { table: { category: 'Theme and layout' }, defaultValue: true },
-		pinMode: { table: { category: 'Theme and layout' }, defaultValue: false },
-		closeable: { table: { category: 'Theme and layout' }, defaultValue: false },
-		headerStyle: { table: { disable: true } },
-		bodyStyle: { table: { disable: true } },
-	},
+	argTypes: argTypes,
 	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			/* source: {
-				type: 'code',
-				code: ``,
-			}, */
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 	},
 };
 
@@ -47,7 +28,7 @@ export const PlaygroundLite = ({ defaultIsExpanded = false, ...args }: AsideProp
 					setIsOpen(!isOpen);
 				}}
 			>
-				Show TOC
+				Open slidding container
 			</Button>
 			<div
 				className={css({

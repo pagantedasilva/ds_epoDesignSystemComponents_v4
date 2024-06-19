@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
@@ -14,8 +13,6 @@ import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
 import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
 
 export const View = (props: IDummyProps) => {
 	const {
