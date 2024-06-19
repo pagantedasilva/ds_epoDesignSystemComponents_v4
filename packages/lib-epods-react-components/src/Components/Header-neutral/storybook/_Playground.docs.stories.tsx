@@ -1,8 +1,8 @@
 import React from 'react';
 
 import { HeaderNeutral, HeaderNeutralProps, HeaderDivider } from '..';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { argTypes } from './config/argTypes'
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { argTypes } from './config/argTypes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
@@ -17,14 +17,14 @@ export default {
 	component: HeaderNeutral,
 	argTypes: argTypes,
 	args: {
-		story: "prod"
+		story: 'prod',
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes),
 		design: {
-			type: "figma",
-			url: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0" // <-- paste here!
-		}
+			type: 'figma',
+			url: 'https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=5668-11578&mode=design&t=6gf4OP4Q5tpEieDX-0', // <-- paste here!
+		},
 	},
 };
 
@@ -47,27 +47,34 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 
 	const onClickEdit = (event) => {
 		console.log('Click on search active');
-	}
+	};
 
 	const onClickEditFile = (event) => {
 		console.log('Click on file edit');
-	}
+	};
 
-	const extraButtons = [{
-		label: 'Edit', icon: 'mode_edit', onClickCallback: onClickEdit, type: 'external'
-	}, {
-		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
-	}
+	const extraButtons = [
+		{
+			label: 'Edit',
+			icon: 'mode_edit',
+			onClickCallback: onClickEdit,
+			type: 'external',
+		},
+		{
+			label: 'Edit outline file',
+			icon: 'file_document_edit_outline',
+			onClickCallback: onClickEditFile,
+			type: 'external',
+		},
 	];
 
-	const leftLayout = <>
-		<ApplicationNumber 
-			number="EP20177698" 
-			procedureType="EP" 
-			contextMenu={<Button
-				className="ml-s h-auto p-xs"
-				theme="toggle"
-				iconBefore='more_vert'/>}/>
+	const leftLayout = (
+		<>
+			<ApplicationNumber
+				number="EP20177698"
+				procedureType="EP"
+				contextMenu={<Button className="ml-s h-auto p-xs" theme="toggle" iconBefore="more_vert" />}
+			/>
 			<HeaderDivider />
 			<Button
 				theme="toggle"
@@ -77,7 +84,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				style={{
 					marginRight: 'var(--epods--space-inset-s2)',
-					textWrap: 'nowrap'
+					textWrap: 'nowrap',
 				}}
 				size={args.size}
 			>
@@ -91,14 +98,16 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 					marginRight: 'var(--epods--space-inset-s2)',
 				}}
 				onClick={() => {
-					console.log('Equalise viewers')
+					console.log('Equalise viewers');
 				}}
 				size={args.size}
 			/>
-		</>;
+		</>
+	);
 
-		const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
-		const rightLayout = <>
+	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
+	const rightLayout = (
+		<>
 			<Button
 				theme="toggle"
 				isSelected={isOCROpen}
@@ -108,7 +117,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				iconBefore="reports_statistics"
 				style={{
 					marginRight: 'var(--epods--space-inset-s2)',
-					textWrap: 'nowrap'
+					textWrap: 'nowrap',
 				}}
 				size={args.size}
 			>
@@ -118,11 +127,11 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
 				style={{
-					textWrap: 'nowrap'
+					textWrap: 'nowrap',
 				}}
 				onClick={() => {
 					console.log('Family CCD panel open');
-					setIsFamilyCCDOpen(!isFamilyCCDOpen)
+					setIsFamilyCCDOpen(!isFamilyCCDOpen);
 				}}
 				size={args.size}
 			>
@@ -131,7 +140,7 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 			<HeaderDivider />
 			<FileNumberInput
 				dossiers={dossiers}
-				inputPlaceholder='Enter file number'
+				inputPlaceholder="Enter file number"
 				actionButtonTooltip="Open"
 				onItemSelect={(item) => console.log('item selected', item)}
 				onInputSelect={(value) => console.log('input selected', value)}
@@ -139,62 +148,57 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				size={args.size}
 			/>
 			<HeaderDivider />
-		</>;
+		</>
+	);
 
-		return <>
+	return (
+		<>
 			<HeaderNeutral
 				{...args}
-				tooltipProductLogo={"Digital File Repository"}
+				tooltipProductLogo={'Digital File Repository'}
 				toggleSidebar={isSidebarToggleButton}
 				onClickSidebarToggle={() => {
 					setIsSidebarOpen(!isSidebarOpen);
 					console.log('toggle on');
 				}}
 				productLogo
-				productLogoContainer={<MIcon
-					icon="toolbar_position_top"
-					size="var(--epods--icon-medium)"
-				/>}
-				productName='Digital file repository'
+				productLogoContainer={<MIcon icon="toolbar_position_top" size="var(--epods--icon-medium)" />}
+				productName="Digital file repository"
 				enableAppSwitcher={isAppSwitcherEnabled}
 				enableHelp={isHelpEnabled}
-				settingsTitle='Settings'
-				appSwitcherTitle='Apps and services'
+				settingsTitle="Settings"
+				appSwitcherTitle="Apps and services"
 				enableSettings={isSettingsEnabled}
 				onClickEnableSettings={(event) => console.log('Settings was clicked')}
 				enable2ndWindow={is2ndWindowEnabled}
 				extraUtilityActions={hasMoreUtilityButtons ? extraButtons : []}
-				helpTitle='Help'
+				helpTitle="Help"
 				helpContainer={({ close }) => {
-					return <div>
-						<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
-						<div className="px-m d-flex justify-content-end">
-							<div>
-								<Button onClick={() => close()}>Close</Button>						
+					return (
+						<div>
+							<hr className="p-0 mx-0 my-m bg-transparent border-0 border-top border-light flex-shrink-0" />
+							<div className="px-m d-flex justify-content-end">
+								<div>
+									<Button onClick={() => close()}>Close</Button>
+								</div>
 							</div>
 						</div>
-					</div>
+					);
 				}}
-				settingsContainer={<div className='pl-m'>Container of the settings</div>}
-				leftLayout={<div className='d-flex align-items-center'>
-					{isLeftLayoutDisplayed ? leftLayout : null}
-				</div>}
-				rightLayout={<div className='d-flex align-items-center'>
-					{isRightLayoutDisplayed ? rightLayout : null}
-				</div>}
+				settingsContainer={<div className="pl-m">Container of the settings</div>}
+				leftLayout={
+					<div className="d-flex align-items-center">{isLeftLayoutDisplayed ? leftLayout : null}</div>
+				}
+				rightLayout={
+					<div className="d-flex align-items-center">{isRightLayoutDisplayed ? rightLayout : null}</div>
+				}
 			/>
 			<div>
-				<p className='text-bold'>Status</p>
-				<p>
-					Sidebar is {isSidebarOpen ? 'open' : 'closed'}
-				</p>
-				<p>
-					Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}
-				</p>
-				<p>
-					OCR panel is {isOCROpen ? 'open' : 'closed'}
-				</p>
-				<p className='text-bold'>Change the state show/hide Header elements</p>
+				<p className="text-bold">Status</p>
+				<p>Sidebar is {isSidebarOpen ? 'open' : 'closed'}</p>
+				<p>Family CCD is {isFamilyCCDOpen ? 'open' : 'closed'}</p>
+				<p>OCR panel is {isOCROpen ? 'open' : 'closed'}</p>
+				<p className="text-bold">Change the state show/hide Header elements</p>
 				<div>
 					<Button
 						theme="toggle"
@@ -247,7 +251,8 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 						iconBefore={isSettingsEnabled ? 'visibility_off' : 'visibility'}
 						style={{
 							marginRight: 'var(--epods--space-inset-m)',
-						}}>
+						}}
+					>
 						{isSettingsEnabled ? 'Hide Settings button' : 'Show Settings button'}
 					</Button>
 					<Button
@@ -306,4 +311,5 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 				</div>
 			</div>
 		</>
+	);
 };

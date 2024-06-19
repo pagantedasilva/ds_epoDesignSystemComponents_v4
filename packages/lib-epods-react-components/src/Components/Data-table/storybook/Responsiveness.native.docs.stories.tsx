@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React from 'react';
 import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -22,39 +22,38 @@ export default {
 };
 
 export const Native = () => {
-
 	const vimTemplate = (rowData) => {
-        return (
-            <React.Fragment>
-                <span className="p-column-title">Vin</span>
-                {rowData.vin}
-            </React.Fragment>
-        );
-	}
+		return (
+			<React.Fragment>
+				<span className="p-column-title">Vin</span>
+				{rowData.vin}
+			</React.Fragment>
+		);
+	};
 	const yearTemplate = (rowData) => {
-        return (
-            <React.Fragment>
-                <span className="p-column-title">Year</span>
-                {rowData.year}
-            </React.Fragment>
-        );
-	}
+		return (
+			<React.Fragment>
+				<span className="p-column-title">Year</span>
+				{rowData.year}
+			</React.Fragment>
+		);
+	};
 	const brandTemplate = (rowData) => {
-        return (
-            <React.Fragment>
-                <span className="p-column-title">Brand</span>
-                {rowData.brand}
-            </React.Fragment>
-        );
-	}
+		return (
+			<React.Fragment>
+				<span className="p-column-title">Brand</span>
+				{rowData.brand}
+			</React.Fragment>
+		);
+	};
 	const colorTemplate = (rowData) => {
-        return (
-            <React.Fragment>
-                <span className="p-column-title">Color</span>
-                {rowData.color}
-            </React.Fragment>
-        );
-	}
+		return (
+			<React.Fragment>
+				<span className="p-column-title">Color</span>
+				{rowData.color}
+			</React.Fragment>
+		);
+	};
 
 	return (
 		<div>
@@ -94,4 +93,4 @@ export const Native = () => {
 			</DataTable>
 		</div>
 	);
-}
+};
