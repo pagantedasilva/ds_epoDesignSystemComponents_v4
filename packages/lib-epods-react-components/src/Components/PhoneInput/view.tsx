@@ -42,17 +42,17 @@ export const View = React.forwardRef((props: any, ref: any) => {
 		},
 	};
 
-	const localOverrides = customOverrides(
-		rest,
+	const localOverrides = customOverrides({
+		props: rest,
 		css,
 		mountNodeRef,
 		combinedRef,
-		HTMLAttrs.dataProps,
-		HTMLAttrs.ariaProps,
-		HTMLAttrs.rest,
-		InputOverrides,
-		withFlag ? flagOverrides : null,
-	);
+		dataProps: HTMLAttrs.dataProps,
+		dataAria: HTMLAttrs.ariaProps,
+		noDataAriaProps: HTMLAttrs.rest,
+		IOverrides: InputOverrides,
+		flagOverrides: withFlag ? flagOverrides : null,
+	});
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
