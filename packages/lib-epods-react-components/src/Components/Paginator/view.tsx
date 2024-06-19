@@ -1,18 +1,13 @@
-import { Paginator, PaginatorTemplateOptions } from 'primereact/paginator';
+import { Paginator } from 'primereact/paginator';
 import React from 'react';
 import meta from '../../meta-data.json';
 import { getPaginatorTemplate } from './templates';
-import { IDummyProps } from './types';
+import { ExtendedPaginatorTemplate, IDummyProps } from './types';
 
-export const View = (props: IDummyProps) => {
-	const { onPageChange, rootRef, page, template, setCurrentPage, setCustomFirst, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { onPageChange, template, ...rest } = props;
 
-	const paginatorStyle: PaginatorTemplateOptions = getPaginatorTemplate({
-		...props,
-		page,
-		setCurrentPage,
-		setCustomFirst,
-	});
+	const paginatorStyle: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(template);
 
 	return (
 		<div
@@ -24,9 +19,9 @@ export const View = (props: IDummyProps) => {
 				template={paginatorStyle}
 				onPageChange={onPageChange}
 				currentPageReportTemplate={'{currentPage} of {totalPages}'}
-				ref={rootRef}
+				ref={ref}
 				{...rest}
 			></Paginator>
 		</div>
 	);
-};
+});

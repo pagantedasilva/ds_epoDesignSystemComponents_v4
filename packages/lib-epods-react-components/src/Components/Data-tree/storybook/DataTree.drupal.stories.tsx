@@ -12,8 +12,8 @@ import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { Tooltip } from '../../Tooltip';
 import {
-	asyncDataBMCD,
 	BMCDParent,
+	asyncDataBMCD,
 	brands,
 	carBrands,
 	carColors,
@@ -52,11 +52,11 @@ export const ReorderableColumns = () => {
 	);
 };
 
-export const Templating = () => {
+export const Template = () => {
 	const actionTemplate = () => {
 		return (
 			<div>
-				<Button iconBefore="edit"></Button>
+				<Button aria-label="edit" iconBefore="edit"></Button>
 			</div>
 		);
 	};
@@ -68,7 +68,7 @@ export const Templating = () => {
 
 	const footer = (
 		<div style={{ textAlign: 'left' }}>
-			<Button iconBefore="menu" />
+			<Button aria-label="menu" iconBefore="menu" />
 		</div>
 	);
 	return (
@@ -212,7 +212,7 @@ export const Paginator = () => {
 		</DataTree>
 	);
 };
-/* DO NOT REMOVE TO BE REVIEWED W/PAGINATOR
+
 export const ToolbarPaginator = () => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
@@ -275,7 +275,7 @@ export const ToolbarPaginator = () => {
 			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			paginatorTemplate={Toolbar}
+			paginatorTemplate={'Toolbar'}
 			paginator
 			rows={3}
 		>
@@ -345,7 +345,7 @@ export const ToolbarPaginator = () => {
 		</DataTree>
 	);
 };
-*/
+
 export const Sort = () => {
 	return (
 		<>
@@ -645,12 +645,7 @@ const EditDemo = (props: any) => {
 	return (
 		<DataTree value={data}>
 			<Column field="name" header="Name" expander style={{ height: '3.5em' }}></Column>
-			<Column
-				field="size"
-				header="Size"
-				editor={sizeEditor}
-				style={{ height: '3.5em' }}
-			></Column>
+			<Column field="size" header="Size" editor={sizeEditor} style={{ height: '3.5em' }}></Column>
 			<Column field="type" header="Type" editor={typeEditor} style={{ height: '3.5em' }}></Column>
 		</DataTree>
 	);

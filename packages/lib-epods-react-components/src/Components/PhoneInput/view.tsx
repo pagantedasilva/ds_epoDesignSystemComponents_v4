@@ -3,7 +3,6 @@ import { PhoneInput, StyledFlag } from 'baseui/phone-input';
 import React from 'react';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides as customOverrides } from './overrides';
-import { IDummyProps } from './types';
 import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
 import { MIcon } from '../Icon';
@@ -43,17 +42,17 @@ export const View = React.forwardRef((props: any, ref: any) => {
 		},
 	};
 
-	const localOverrides = customOverrides(
-		rest,
+	const localOverrides = customOverrides({
+		props: rest,
 		css,
 		mountNodeRef,
 		combinedRef,
-		HTMLAttrs.dataProps,
-		HTMLAttrs.ariaProps,
-		HTMLAttrs.rest,
-		InputOverrides,
-		withFlag ? flagOverrides : null,
-	) as any;
+		dataProps: HTMLAttrs.dataProps,
+		dataAria: HTMLAttrs.ariaProps,
+		noDataAriaProps: HTMLAttrs.rest,
+		IOverrides: InputOverrides,
+		flagOverrides: withFlag ? flagOverrides : null,
+	});
 	const _iconSize =
 		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
@@ -65,7 +64,7 @@ export const View = React.forwardRef((props: any, ref: any) => {
 					props.iconBefore ? <MIcon icon={props.iconBefore} size={_iconSize} /> : props.startEnhancer
 				}
 				endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as any) : localOverrides}
+				overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				{...rest}
 			/>
 			<span ref={mountNodeRef}></span>
