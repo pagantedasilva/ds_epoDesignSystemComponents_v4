@@ -20,13 +20,6 @@
 	}
 }
 
-.epods-switch-item:hover .epods-switcher-handle {
-	display: block;
-}
-.epods-switch-item .epods-switcher-handle {
-	display: none;
-}
-
 .epods-switch-item .epods-switcher-indicator {
 	display: none;
 }
@@ -62,7 +55,7 @@
 				display: grid;
 			}
 			.epods-switcher-indicator {
-				display: none !important;
+				display: none;
 			}
 			> a {
 				background-color: var(--epods--color-bg-hover);
@@ -103,11 +96,31 @@
 	}
 }
 
-.epods-switch-drag-overlay .epods-switcher-indicator {
+.epods-switch-item:hover .epods-switcher-handle {
 	display: block;
-	position: absolute;
-	color: var(--epods--color-text-primary) !important;
-	top: 5px;
-	left: 4px;
-	rotate: 45deg;
+}
+
+.epods-switch-item .epods-switcher-handle {
+	display: none;
+}
+
+.epods-switch-drag-overlay {
+	.epods-switcher-wrapper:hover {
+		> a {
+			cursor: grabbing;
+			background-color: var(--epods--color-bg);
+			box-shadow: 0 0 0px 2.01px var(--epods--color-bg-primary) inset !important;
+		}
+	}
+	.epods-switcher-handle {
+		display: none !important;
+	}
+	.epods-switcher-indicator {
+		display: block !important;
+		position: absolute;
+		color: var(--epods--color-text-primary) !important;
+		top: 5px;
+		left: 4px;
+		rotate: 45deg;
+	}
 }

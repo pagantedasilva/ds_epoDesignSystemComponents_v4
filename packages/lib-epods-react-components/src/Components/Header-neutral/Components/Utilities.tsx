@@ -65,6 +65,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.SECOND_WINDOW,
 					icon: 'window_expand',
 					onClickCallback: onClickEnable2ndWindow,
+					matomoId: 'ds-header-second-window-button',
 				},
 			];
 		}
@@ -72,7 +73,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 		if (enableHelp) {
 			utilities = [
 				...utilities,
-				{ label: 'Help', type: ActiveSideCanvas.HELP, icon: 'help', onClickCallback: onClickEnableHelp },
+				{
+					label: 'Help',
+					type: ActiveSideCanvas.HELP,
+					icon: 'help',
+					onClickCallback: onClickEnableHelp,
+					matomoId: 'ds-header-help-button',
+				},
 			];
 		}
 
@@ -84,6 +91,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.SETTINGS,
 					icon: 'settings',
 					onClickCallback: onClickEnableSettings,
+					matomoId: 'ds-header-settings-button',
 				},
 			];
 		}
@@ -96,6 +104,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.APP_SWITCHER,
 					icon: 'apps',
 					onClickCallback: onClickEnableAppSwitcher,
+					matomoId: 'ds-header-app-switcher-button',
 				},
 			];
 		}
@@ -146,7 +155,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 				<MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
 			</DropdownButton>
 			<div className={classname}>
-				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive }, index) => {
+				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
 					return (
 						<Button
 							className={iconContainerClassname}
@@ -154,6 +163,8 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 							onClick={(event) => {
 								onClickCallback && onClickCallback(event);
 							}}
+							id={matomoId}
+							data-matomo={icon}
 							key={'' + type + index}
 							tabIndex={0}
 							theme="tertiary-phantom"

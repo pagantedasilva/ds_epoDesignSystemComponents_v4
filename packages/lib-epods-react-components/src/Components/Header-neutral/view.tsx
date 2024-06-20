@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 
+import { MatomoProvider, createInstance, useMatomo } from '@datapunt/matomo-tracker-react';
+
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
+import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
+import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
+import { AppSwitcher } from '../AppSwitcher';
+import { SideCanvas } from '../SideCanvas';
 import HeaderContainer from './Components/HeaderContainer';
-import { headerRootStyles, sideCanvasTitleStyle } from './styles';
+import HeaderDivider from './Components/HeaderDivider';
 import ProductLogo from './Components/ProductLogo';
 import SidebarToggle from './Components/SidebarToggle';
 import Utilities from './Components/Utilities';
-import { SideCanvas } from '../SideCanvas';
-import useOnClickOutside from '../../Utilities/hooks/useOnClickOutside';
-import { AppSwitcher } from '../AppSwitcher';
-import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
-import HeaderDivider from './Components/HeaderDivider';
-
-import { useResizeDetector } from '../../Lib/ResizeDetector';
+import { headerRootStyles, sideCanvasTitleStyle } from './styles';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -54,6 +54,13 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
+	const instance = createInstance({
+		urlBase: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/',
+		siteId: 83,
+	});
+
+	const { trackEvent } = useMatomo();
+
 	const [css]: any = useStyletron();
 
 	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
@@ -81,6 +88,8 @@ export const View = (props: IDummyProps) => {
 			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS);
 		});
 		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
+		trackEvent({ category: 'header-neutral-settings-button', action: 'click-event' });
+		trackEvent({ category: 'ds-header-settings-button', action: 'click-event' });
 	};
 
 	const handleHelpClick = () => {
@@ -117,13 +126,13 @@ export const View = (props: IDummyProps) => {
 
 	return (
 		<>
+			{/*  <MatomoProvider value={instance}> */}
 			<HeaderContainer
-				data-testid="epo-header-neutral"
 				backgroundColor={backgroundColor}
 				className={'pl-s ' + css({ ...headerContainerStyle })}
 				{...rest}
 			>
-				<div data-header="product" className="d-flex align-items-center" data-testid="epo-header-product-name">
+				<div data-header="product" className="d-flex align-items-center">
 					{toggleSidebar && (
 						<SidebarToggle
 							sidebarToggleClassName={sidebarToggleClassName}
@@ -157,7 +166,7 @@ export const View = (props: IDummyProps) => {
 					{leftLayout}
 					{rightLayout}
 				</div>
-				<div className="d-flex" data-epo="header-right-container" data-testid="epo-header-utility-area">
+				<div className="d-flex" data-epo="header-right-container">
 					<Utilities
 						size={size}
 						extraUtilityActions={extraUtilityActions}
@@ -183,7 +192,6 @@ export const View = (props: IDummyProps) => {
 				</div>
 			</HeaderContainer>
 			<SideCanvas
-				data-testid="epo-header-sidecanvas"
 				ref={ref}
 				className={css({ zIndex: '1 !important', padding: '200px' })}
 				offset={size === 'compact' ? '42px' : '60px'}
@@ -225,6 +233,7 @@ export const View = (props: IDummyProps) => {
 					)}
 				</div>
 			</SideCanvas>
+			{/* </MatomoProvider> */}
 		</>
 	);
 };

@@ -19,16 +19,24 @@ const RecursiveSubMenu = (props: any) => {
 		<>
 			{items.map((item, index) => {
 				if (item.separator) {
-					return <PopoverSeparator />;
+					return <PopoverSeparator key={`separator-${index}`} />;
 				}
 				if (item.subList) {
 					return (
-						<Menu label={item.label} icon={item.icon}>
+						<Menu key={`submenu-${index}`} label={item.label} icon={item.icon}>
 							<RecursiveSubMenu items={item.subList} onClick={onClick} />
 						</Menu>
 					);
 				} else {
-					return <MenuItem label={item.label} icon={item.icon} onClick={onClick} item={item} />;
+					return (
+						<MenuItem 
+							key={`item-${index}`} 
+							label={item.label} 
+							icon={item.icon} 
+							onClick={onClick} 
+							item={item} 
+						/>
+					);
 				}
 			})}
 		</>
