@@ -16,9 +16,9 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ defaultIsExpanded = false, ...args }: AsideProps) => {
+export const PlaygroundLite = ({ ...args }: AsideProps) => {
 	const [css] = useStyletron();
-	const [isOpen, setIsOpen] = React.useState(defaultIsExpanded);
+	const [isOpen, setIsOpen] = React.useState(true);
 
 	return (
 		<>
@@ -45,6 +45,7 @@ export const PlaygroundLite = ({ defaultIsExpanded = false, ...args }: AsideProp
 					})}
 				>
 					<Aside
+						{...args}
 						defaultIsExpanded={!isOpen}
 						onClose={() => setIsOpen(!isOpen)}
 						pinMode={{ default: false }}
