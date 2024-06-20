@@ -75,7 +75,6 @@ export { Tabs } from './Tabs';
 export { Tag } from './Tag';
 export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
-export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
 export { Paginator } from './Paginator';
 export { SplitButton } from './Split-button';

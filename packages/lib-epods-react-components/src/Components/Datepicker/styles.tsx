@@ -1,10 +1,6 @@
-import { styled, StyleObject, StyletronComponent } from 'styletron-react';
+import { StyleObject } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
-
-export const MonthYearSelectIconContainer: StyletronComponent<any, any> = styled('div', {
-	height: '20px',
-});
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme): StyleObject => {
 	return {
