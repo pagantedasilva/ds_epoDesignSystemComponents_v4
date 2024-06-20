@@ -124,13 +124,12 @@ export const overrides = (
 					...valueContainerInputBadge(props),
 					...valueContainerPaddingStyles(props), // left paddings
 					color: 'var(--epods--color-text-primary)',
-					fontSize:
-						{
-							compact: 'var(--epods--dropdown-compact-font-size)',
-							large: 'var(--epods--dropdown-large-font-size)',
-							mini: 'var(--epods--dropdown-mini-font-size)',
-							default: 'var(--epods--dropdown-default-font-size)'
-						}[props.size || 'default'],
+					fontSize: {
+						compact: 'var(--epods--dropdown-compact-font-size)',
+						large: 'var(--epods--dropdown-large-font-size)',
+						mini: 'var(--epods--dropdown-mini-font-size)',
+						default: 'var(--epods--dropdown-default-font-size)',
+					}[props.size || 'default'],
 				};
 			},
 			props: {
@@ -327,9 +326,11 @@ export const overrides = (
 			...multiSumaryDropdown(props, css),
 			props: {
 				role: 'listbox',
-				...((props.preset === undefined || props.preset !== 'multi') && {
-					'aria-label': `Selected ${props.value ? (props.value[0] ? props.value[0].label : '') : ''}.`,
-				}),
+				...(!props.preset || props.preset !== 'multi'
+					? {
+							'aria-label': `Selected ${props.value?.[0]?.label ?? ''}.`,
+					  }
+					: {}),
 			},
 		},
 	};
