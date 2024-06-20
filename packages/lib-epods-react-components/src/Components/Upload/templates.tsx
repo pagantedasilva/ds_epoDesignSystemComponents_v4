@@ -20,15 +20,15 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 };
 
 export const emptyTemplate = (props: FileUploadProps) => {
+	const dragDropLabel = props.dragDropLabel 
+		? props.dragDropLabel 
+		: props.auto 
+			? languageProvider.en.dragDropAreaAuto 
+			: languageProvider.en.dragDropArea;
+
 	return (
 		<EmptyTemplate
-			dragDropLabel={
-				props.dragDropLabel
-					? props.dragDropLabel
-					: props.auto
-					  ? languageProvider.en.dragDropAreaAuto
-					  : languageProvider.en.dragDropArea
-			}
+			dragDropLabel={dragDropLabel}
 			auto={props.auto}
 		/>
 	);
