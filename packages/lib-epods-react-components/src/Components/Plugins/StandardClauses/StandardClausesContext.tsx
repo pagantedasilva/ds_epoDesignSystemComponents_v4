@@ -24,7 +24,7 @@ export const StandardClausesContent = ({
 	const [css] = useStyletron();
 
 	const handleSaveText = () => {
-		handleSave(selected?.description || '');
+		handleSave(selected?.description || '', selected);
 	};
 
 	const handleChangeSearchInput = (input: React.ChangeEvent<HTMLInputElement>) => {

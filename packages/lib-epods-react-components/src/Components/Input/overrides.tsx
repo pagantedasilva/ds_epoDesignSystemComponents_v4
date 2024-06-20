@@ -37,6 +37,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		startEnhancer,
 		warning,
 		disableClearTooltip,
+		onClearClick,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];
@@ -121,7 +122,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$adjoined,
 				...args
 			}: any) => (
-				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} />
+				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} 
+				onClick={(e) => {
+					args.onClick(e)
+					onClearClick && onClearClick(e)
+				}} />
 			),
 		},
 		MaskToggleButton: {

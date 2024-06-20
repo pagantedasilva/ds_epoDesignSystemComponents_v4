@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-ckeditor-component",
-	"version": "0.0.36",
+	"version": "0.0.37",
 	"description": "",
 	"private": false,
 	"main": "lib/index.js",
@@ -12,7 +12,8 @@
 	},
 	"types": "lib/index.d.ts",
 	"scripts": {
-		"build-prod": "npm run export-editor && rollup --config rollup.config.js",
+		"build-prod": "npm run import-css && npm run export-editor && rollup --config rollup.config.js",
+		"import-css": "node scripts/import-css.js",
 		"export-editor": "node scripts/export-editor.js",
 		"prepublishOnly": "npm run build-prod"
 	},

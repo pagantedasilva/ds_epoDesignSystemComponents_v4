@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.1.64",
+	"version": "3.1.103",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,9 +11,11 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
+		"@datapunt/matomo-tracker-react": "^0.5.1",
 		"@dnd-kit/core": "6.1.0",
 		"@dnd-kit/modifiers": "7.0.0",
 		"@dnd-kit/sortable": "8.0.0",
+		"@floating-ui/react": "^0.26.16",
 		"@fontsource/open-sans": "4.5.0",
 		"@fontsource/source-sans-pro": "4.5.0",
 		"@react-aria/focus": "3.3.0",
@@ -48,7 +50,7 @@
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --coverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Header-next --verbose --env=jsdom --passWithNoTests --updateSnapshot",
+		"test:single": "jest File-input --verbose --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -127,7 +129,6 @@
 		"rollup": "2.34.2",
 		"rollup-plugin-clear": "2.0.7",
 		"rollup-plugin-commonjs": "10.1.0",
-		"rollup-plugin-copy": "3.3.0",
 		"rollup-plugin-delete": "1.1.0",
 		"rollup-plugin-generate-package-json": "3.2.0",
 		"rollup-plugin-node-globals": "1.4.0",

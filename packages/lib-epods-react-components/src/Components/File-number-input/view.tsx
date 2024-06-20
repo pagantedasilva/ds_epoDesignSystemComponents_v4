@@ -16,8 +16,8 @@ import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
 
-import { focusRingOutline } from '../../Themes/base/focusRing';
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { focusRingOutline, focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
+import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
 import { containerStyleBySize, cssStyleBySize, iconSize, itemFileNumberInputStyling, popoverStylesBySize } from './styles';
 import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
@@ -44,7 +44,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		dossiers,
 		size = 'default',
 		inputPlaceholder = 'Enter number',
-		actionIcon,
 		onListOpen,
 		onListClose,
 		onItemSelect,
@@ -57,7 +56,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		buttonClassName,
 		popoverProps,
 		buttonProps,
-		popoverOverrides,
 		type = 'button',
 		arialLabel = 'Enter number',
 		actionButtonTooltip = 'Open',
@@ -69,6 +67,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		autofocus,
 		defaultValue,
 		isErrorRightAligned = false,
+		isErrorDisplayedAsOverlay = true,
 		...rest
 	} = props;
 	const [css]: any = useStyletron();
@@ -112,6 +111,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
 
 	const [isFilteringOn, setIsFilteringOn] = useState(false);
+	/**
+	 * Used to enable the border of the input or button. Button hover must enable input hover and vice-versa
+	 */
+	const [isHoverActive, setIsHoverActive] = useState(false);
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -174,7 +177,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		} : {};
 
 	const rightCaptionAlignment = isErrorRightAligned ? {
-		right: '0px'
+		right: '0px', 
 	} : {};
 
 	const filterData = (byBalue) => {
@@ -221,6 +224,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	const onInputEnterKeyDownEvent = () => {
+		setPreviousErrorMessage('');
 		if (inputValue && onInputSelect) {
 			onInputSelect(inputValue);
 			inputRef.current?.blur();
@@ -231,9 +235,31 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}
 
+	/**
+	 * This method must be moved in utils later
+	 */
+	const isKeyPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>, lookFor: string) => {
+		if (event.code) {
+			return event.code.toLowerCase() === lookFor.toLowerCase();
+		}
+
+		if (event.key) {
+			return event.key.toLowerCase() === lookFor.toLowerCase();
+		}
+	}, []);
+
+	const isEnterPressed = React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'Enter') || isKeyPressed(event, 'NumpadEnter');
+	}, []);
+
+
+	const isArrowUpDownPressed =  React.useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+		return isKeyPressed(event, 'ArrowUp') || isKeyPressed(event, 'ArrowDown');
+	}, []);
+
 	return <FormControl
 		className={css({ margin: '0px' })}
-		isCaptionOverlay
+		isCaptionOverlay={isErrorDisplayedAsOverlay}
 		caption={isError ? errorMessage : null}
 		error={isError}
 		size={size}
@@ -249,7 +275,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			},
 			Caption: {
 				style: () => ({
-					...rightCaptionAlignment
+					...rightCaptionAlignment,
+					maxWidth: '400px'
 				})
 			}
 		}}
@@ -292,6 +319,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}
@@ -301,13 +329,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setInputFocused(false);
 					setInputValue(previousValue);
 					setFilteredDossiers(initialDossiers);
+					setTypedString('');
 					if (onListClose) {
 						onListClose();
 					}
 				}}
 				inverted
 				content={() =>
-					<ul ref={listRef} className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
+					<ul ref={listRef} data-testid='epo-fileinput-recent-list' className={'m-0 p-0 ' + css({ listStyleType: 'none' })} onClick={(event) => {
 						const target = event.target as HTMLLIElement;
 
 						if (target.getAttribute('data-header')) {
@@ -411,7 +440,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div
 					ref={ref}
 					onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-						if (['Enter', 'NumpadEnter'].includes(event.code)) {
+						if (isEnterPressed(event)) {
 							if (isListOpen) {
 								setInputValue(filteredDossiers[highlightedIndex]);
 								setPreviousValue(filteredDossiers[highlightedIndex]);
@@ -432,20 +461,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							return;
 						}
 
-						if (isError && !isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
+						if (isError && !isListOpen && isArrowUpDownPressed(event)) {
 							setIsError(false);
 							openListAndHighlightTheItem();
 						}
 
-						if (isListOpen && ["ArrowDown", "ArrowUp"].includes(event.code)) {
-							if (event.code === "ArrowUp") {
+						if (isListOpen && isArrowUpDownPressed(event)) {
+							if (isKeyPressed(event, "ArrowUp")) {
 								event.preventDefault();
 							}
 
 							setIsError(false);
 							setHighlightedIndex(0);
 
-							let newIndex = highlightedIndex + (event.code === "ArrowDown" ? 1 : -1)
+							let newIndex = highlightedIndex + (isKeyPressed(event, "ArrowDown") ? 1 : -1)
 							if (newIndex < 0) {
 								newIndex = filteredDossiers.length - 1;
 							}
@@ -482,15 +511,35 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						placeholder={inputPlaceholder}
 						aria-label={arialLabel}
 						disableFocusRing
+						onMouseEnter={() => { 
+							setIsHoverActive(true)
+						}}
+						onMouseLeave={() => { 
+							setIsHoverActive(false)
+						}}
 						overrides={
 							{
 								Root: {
 									style: () => {
 										return {
-											border: 'none'
+											borderTopRightRadius: '0px',
+											borderBottomRightRadius: '0px',
+											borderRight: 'none',
+											borderTopColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+											borderTopStyle: 'solid',
+											borderTopWidth: '1px',
+											borderLeftColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+											borderLeftStyle: 'solid',
+											borderLeftWidth: '1px',
+											borderBottomColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+											borderBottpmStyle: 'solid',
+											borderBottomWidth: '1px',
+											':hover': {
+												...borderColor('var(--epods--color-border-active)'),
+											},
 										}
-									}
-								}
+									},
+								},
 							}}
 						inputRef={inputRef}
 						onFocus={(event) => {
@@ -562,9 +611,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								BaseButton: {
 									style: () => {
 										return {
-											borderRight: 'none',
-											borderTop: 'none',
-											borderBottom: 'none',
+											borderColor: isHoverActive ? 'var(--epods--color-border-active)' : 'var(--epods--color-border)',
+										}
+									},
+									props: {
+										onMouseEnter: () => { 
+											setIsHoverActive(true) 
+										},
+										onMouseLeave: () => { 
+											setIsHoverActive(false) 
 										}
 									}
 								}
@@ -572,6 +627,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							onClick={() => {
 								if (inputValue && onButtonClick) {
 									onButtonClick(inputValue);
+									setPreviousErrorMessage('');
 									setIsListOpen(false);
 									setInputFocused(false);
 									inputRef.current?.blur();

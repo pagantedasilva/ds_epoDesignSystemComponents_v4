@@ -20,9 +20,17 @@ interface ISharedOwnProps {
 	 */
 	onSortOrder: (sortOrder: SortOrder) => void;
 	/**
+	 * Function to execute when expanding
+	 */
+	onExpandCollapseState?: (expand: ExpandCollapseState) => void;
+	/**
 	 * Initial sort direction
 	 */
 	sortOrderDirection: SortOrder;
+	/**
+	 * Initial expand state
+	 */
+	expandCollapseState?: ExpandCollapseState;
 	/**
 	 * Initial expansion mode
 	 */
@@ -97,10 +105,10 @@ export interface HistoryEvent {
 	id: string;
 	type: string;
 	author: any;
-	creationTime: Date | string;
+	creationTime: Date | string | number;
 	comment: string;
 	dissenting?: boolean | null | undefined;
-	isGeneratedBySystem: boolean;
+	isGeneratedBySystem?: boolean | null | undefined;
 	action?: string | null | undefined;
 	taskKey?: string | null | undefined;
 	sort?: SortOrder;
@@ -113,7 +121,7 @@ export interface HistoryEvent {
 	enhancedHistoryBodyProps?: any;
 }
 
-export interface HistoryProps extends HistorySort {
+export interface HistoryProps extends HistorySort, HistoryExpand {
 	historyEvents: HistoryEvents[];
 	expanded: boolean;
 	onToggle: () => void;
@@ -128,7 +136,7 @@ export interface HistoryProps extends HistorySort {
 export interface HistoryEvents {
 	phase: string | null;
 	totalCount: number;
-	currentAction: HistoryAction | null;
+	currentAction?: HistoryAction | null;
 	pastActions: HistoryAction[];
 }
 
@@ -136,11 +144,11 @@ export interface HistoryAction {
 	id: string;
 	processName: string;
 	phase: string | null;
-	entryDate: string;
+	entryDate: string | number;
 	entryList: HistoryEvent[];
 }
 
-export interface HistoryHeaderActions extends HistorySort {
+export interface HistoryHeaderActions extends HistorySort, HistoryExpand {
 	className?: string;
 	onToggle: () => void;
 	isHistoryExpanded: boolean;
@@ -150,10 +158,16 @@ export interface HistoryHeaderActions extends HistorySort {
 }
 
 export type SortOrder = 'asc' | 'desc';
+export type ExpandCollapseState = 'expand' | 'collapse' | undefined;
 
 export interface HistorySort {
 	onSortOrder: (sortDirection: SortOrder) => void;
 	sortOrderDirection: SortOrder;
+}
+
+export interface HistoryExpand {
+	onExpandCollapseState?: (expand: ExpandCollapseState) => void;
+	expandCollapseState?: ExpandCollapseState;
 }
 
 export interface CustomActionComponents {
