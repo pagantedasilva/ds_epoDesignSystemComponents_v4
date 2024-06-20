@@ -111,14 +111,6 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 						onKeyDown={handleInput}
 						id={`${testId}-input-${id}`}
 						clearTooltipPlacement={tabIndex === 'last' ? 'left' : 'right'}
-						overrides={{
-							ClearIcon: {
-								style: {
-									display: 'flex',
-									cursor: 'pointer',
-								},
-							},
-						}}
 						className={css({ maxWidth: '150px' })}
 					/>
 				) : (
