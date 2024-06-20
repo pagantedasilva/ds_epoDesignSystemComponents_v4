@@ -3,6 +3,8 @@ import { SessionTab } from '../SessionTab/SessionTab';
 import { Input, DropdownButton } from '../../../../../Components';
 import { useStyletron } from 'baseui';
 import { focusRingInset } from '../../../../../Themes/base/focusRing';
+import { FloatingDropdownMenu } from '../../../../Dropdown-button-floating-PoC/Components/FloatingDropdownMenu';
+import { Button } from '../../../../Button';
 
 export interface TabMenuButtonProps {
 	name: string;
@@ -150,43 +152,29 @@ const TabMenuButton: React.FC<TabMenuButtonProps> = ({
 					})}
 					onClick={e => e.stopPropagation()}
 				>
-					<DropdownButton
-						tabIndex={0}
-						disabled={false}
-						icon="more_vert"
-						aria-label="tab options"
-						iconChevron={false}
-						theme="minimal"
-						styleListContainer={{
-							textAlign: 'left',
-							width: '300px',
-							maxHeight: '780px',
-							overflowY: 'auto',
-							scrollbarWidth: undefined,
-							scrollbarColor: undefined,
-						}}
-						size="compact"
-						ignoreBoundary={true}
-						popoverProps={{ returnFocus: false }}
-						onItemSelect={(selectedItem: any) => {
-							if (selectedItem?.item?.actionId === 'rename') {
+					<FloatingDropdownMenu
+						items={dropdownOptions}
+						buttonComponent={
+							<Button
+								iconBefore="more_vert"
+								size="compact"
+								aria-label="Tab options"
+								theme="tertiary-phantom"
+								className={css({
+									aspectRatio: '1 / 1 !important',
+									minWidth: 'unset !important',
+									overflow: 'hidden',
+									width: '18px !important',
+									':focus': focusRingInset,
+								})}
+							/>
+						}
+						onClick={(selectedItem: any) => {
+							if (selectedItem?.item.actionId === 'rename') {
 								setTabEditing(true);
 							} else {
 								onDropdownAction(selectedItem, id);
 							}
-						}}
-						items={dropdownOptions}
-						popoverMountNode={popoverRef}
-						buttonClassName={css({
-							aspectRatio: '1 / 1 !important',
-							minWidth: 'unset !important',
-							overflow: 'hidden',
-							width: '18px !important',
-							':focus': focusRingInset,
-						})}
-						callToClose={callToClose}
-						onOpenCallback={() => {
-							closeContextMenu();
 						}}
 					/>
 				</div>

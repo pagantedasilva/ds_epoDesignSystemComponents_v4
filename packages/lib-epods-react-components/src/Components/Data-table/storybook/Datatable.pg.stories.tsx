@@ -33,14 +33,10 @@ export const PlaygroundLite = ({
 	bordered,
 	stripped,
 	filter,
-	selectable,
 	size,
-	verticalHeaderAlignment,
-	verticalCellAlignment,
 	paginatorTemplate,
 	paginatorPosition,
-	fixedPaginator,
-	rowsPerPage,
+	rows,
 	alwaysShowPaginator,
 	paginator,
 }: any) => {
@@ -174,7 +170,7 @@ export const PlaygroundLite = ({
 		<div style={{ minHeight: '350px', height: '800px' }}>
 			<DataTable
 				paginatorTemplate={paginatorTemplate}
-				rows={rowsPerPage}
+				rows={rows}
 				alwaysShowPaginator={alwaysShowPaginator}
 				paginator={paginator}
 				paginatorPosition={paginatorPosition}

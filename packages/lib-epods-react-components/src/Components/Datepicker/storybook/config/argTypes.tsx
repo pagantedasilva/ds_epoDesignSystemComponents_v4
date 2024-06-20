@@ -39,6 +39,9 @@ export const argTypes = {
 			defaultValue: {
 				summary: false,
 			},
+			control: {
+				type: 'boolean',
+			},
 		},
 		type: 'boolean',
 	},
@@ -51,6 +54,9 @@ export const argTypes = {
 			},
 			defaultValue: {
 				summary: false,
+			},
+			control: {
+				type: 'boolean',
 			},
 		},
 		type: 'boolean',
@@ -65,6 +71,9 @@ export const argTypes = {
 			defaultValue: {
 				summary: false,
 			},
+			control: {
+				type: 'boolean',
+			},
 		},
 		type: 'boolean',
 	},
@@ -77,6 +86,9 @@ export const argTypes = {
 			},
 			defaultValue: {
 				summary: false,
+			},
+			control: {
+				type: 'boolean',
 			},
 		},
 		type: 'boolean',
@@ -235,88 +247,25 @@ export const argTypes = {
 		type: 'number',
 	},
 	onChange: {
-		description: 'Calls an onChange event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date | Date[]; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onDayClick: {
-		description: 'Calls an onDayClick event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date; event: Event; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onDayMouseLeave: {
-		description: 'Calls an onDayMouseLeave event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date; event: Event; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onDayMouseOver: {
-		description: 'Calls an onDayMouseOver event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date; event: Event; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onMonthChange: {
-		description: 'Calls an onMonthChange event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onYearChange: {
-		description: 'Calls an onYearChange event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '((args: { date: Date; }) => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	onClose: {
-		description: 'Calls an onClose event',
-		table: {
-			category: 'Events',
-			type: {
-				summary: '(() => any)',
-			},
-			defaultValue: {
-				summary: 'undefined',
-			},
-		},
+		table: { disable: true }
 	},
 	peekNextMonth: {
 		description: 'Defines if dates outside of the range of the current month are displayed',
@@ -329,6 +278,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	quickSelect: {
 		description: 'Display select for quickly choosing date ranges. range must be true as well',
@@ -341,6 +295,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	quickSelectOptions: {
 		description:
@@ -366,6 +325,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	timeSelectStart: {
 		description: 'Determines if TimePicker component will be enabled for start time',
@@ -378,6 +342,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	trapTabbing: {
 		description: 'Defines if tabbing inside the calendar is circled within it',
@@ -390,6 +359,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	value: {
 		description: 'Selected date',
@@ -414,6 +388,11 @@ export const argTypes = {
 				summary: false,
 			},
 		},
+		control: {
+			type: 'boolean',
+		},
+
+		defaultValue: false,
 	},
 	//*/
 	// -----------------------------------

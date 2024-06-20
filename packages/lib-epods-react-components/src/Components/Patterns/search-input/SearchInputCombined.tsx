@@ -29,7 +29,7 @@ const SearchInputCombined = () => {
 					/>
 				</div>
 				<div>
-					<Button iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+					<Button iconBefore="search" onClick={() => setIsOpenDialog(true)} aria-label='Search Button'/>
 				</div>
 			</div>
 			<Dialog

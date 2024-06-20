@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useImperativeHandle } from 'react';
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 import { PLACEMENT } from 'baseui/popover';
 const Highlighter = require('react-highlight-words');
@@ -6,18 +6,19 @@ const Highlighter = require('react-highlight-words');
 import * as meta from '../../meta-data.json';
 
 import { useStyletron } from '../../Themes';
-import { Popover } from '../Popover';
 import { Button } from '../Button';
-import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 import { Input } from '../Input';
+import { Popover } from '../Popover';
+import { Tooltip } from '../Tooltip';
 
 import { ArrowForward } from '../../Icons/ArrowForward';
 
 import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius } from '../../Utilities/utils/Theming';
+import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 import {
 	containerStyleBySize,
 	cssStyleBySize,
@@ -25,7 +26,6 @@ import {
 	itemFileNumberInputStyling,
 	popoverStylesBySize,
 } from './styles';
-import FileNumberInputContextMenu from './Components/FileNumberInputContextMenu';
 
 /**
  * Behaviour:
@@ -117,6 +117,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [previousDefaultValue, setPreviousDefaultValue] = useState(defaultValue);
 
 	const [isFilteringOn, setIsFilteringOn] = useState(false);
+	/**
+	 * Used to enable the border of the input or button. Button hover must enable input hover and vice-versa
+	 */
+	const [isHoverActive, setIsHoverActive] = useState(false);
 
 	const spanRef = useRef<any>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -486,7 +490,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									 * There is no match in the list
 									 */
 									if (inputValue) {
-										setInputValue(inputValue);
 										setPreviousValue(inputValue);
 										onInputEnterKeyDownEvent();
 									}
@@ -548,11 +551,37 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							placeholder={inputPlaceholder}
 							aria-label={arialLabel}
 							disableFocusRing
+							onMouseEnter={() => {
+								setIsHoverActive(true);
+							}}
+							onMouseLeave={() => {
+								setIsHoverActive(false);
+							}}
 							overrides={{
 								Root: {
 									style: () => {
 										return {
-											border: 'none',
+											borderTopRightRadius: '0px',
+											borderBottomRightRadius: '0px',
+											borderRight: 'none',
+											borderTopColor: isHoverActive
+												? 'var(--epods--color-border-active)'
+												: 'var(--epods--color-border)',
+											borderTopStyle: 'solid',
+											borderTopWidth: '1px',
+											borderLeftColor: isHoverActive
+												? 'var(--epods--color-border-active)'
+												: 'var(--epods--color-border)',
+											borderLeftStyle: 'solid',
+											borderLeftWidth: '1px',
+											borderBottomColor: isHoverActive
+												? 'var(--epods--color-border-active)'
+												: 'var(--epods--color-border)',
+											borderBottpmStyle: 'solid',
+											borderBottomWidth: '1px',
+											':hover': {
+												...borderColor('var(--epods--color-border-active)'),
+											},
 										};
 									},
 								},
@@ -629,10 +658,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									BaseButton: {
 										style: () => {
 											return {
-												borderRight: 'none',
-												borderTop: 'none',
-												borderBottom: 'none',
+												borderColor: isHoverActive
+													? 'var(--epods--color-border-active)'
+													: 'var(--epods--color-border)',
 											};
+										},
+										props: {
+											onMouseEnter: () => {
+												setIsHoverActive(true);
+											},
+											onMouseLeave: () => {
+												setIsHoverActive(false);
+											},
 										},
 									},
 								}}

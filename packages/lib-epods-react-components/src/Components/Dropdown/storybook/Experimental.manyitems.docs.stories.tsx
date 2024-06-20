@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React, { LegacyRef } from 'react';
 import { Dropdown } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

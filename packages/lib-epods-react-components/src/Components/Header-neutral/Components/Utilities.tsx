@@ -2,11 +2,11 @@ import React from 'react';
 
 import { useStyletron } from '../../../Themes';
 
+import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
+import { iconWrapperStyle } from '../styles';
+import { MIcon } from '../../Icon';
 import { Button } from '../../Button';
 import { DropdownButton } from '../../Dropdown-button';
-import { MIcon } from '../../Icon';
-import { iconWrapperStyle } from '../styles';
-import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from '../types';
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 	size,
@@ -65,6 +65,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.SECOND_WINDOW,
 					icon: 'window_expand',
 					onClickCallback: onClickEnable2ndWindow,
+					matomoId: 'ds-header-second-window-button',
 				},
 			];
 		}
@@ -72,7 +73,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 		if (enableHelp) {
 			utilities = [
 				...utilities,
-				{ label: 'Help', type: ActiveSideCanvas.HELP, icon: 'help', onClickCallback: onClickEnableHelp },
+				{
+					label: 'Help',
+					type: ActiveSideCanvas.HELP,
+					icon: 'help',
+					onClickCallback: onClickEnableHelp,
+					matomoId: 'ds-header-help-button',
+				},
 			];
 		}
 
@@ -84,6 +91,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.SETTINGS,
 					icon: 'settings',
 					onClickCallback: onClickEnableSettings,
+					matomoId: 'ds-header-settings-button',
 				},
 			];
 		}
@@ -96,6 +104,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					type: ActiveSideCanvas.APP_SWITCHER,
 					icon: 'apps',
 					onClickCallback: onClickEnableAppSwitcher,
+					matomoId: 'ds-header-app-switcher-button',
 				},
 			];
 		}
@@ -117,6 +126,13 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 					...iconWrapperStyle(size),
 					alignItems: 'center',
 				})}
+				buttonOverrides={{
+					BaseButton: {
+						style: () => ({
+							...iconWrapperStyle(size),
+						}),
+					},
+				}}
 				size={size}
 				iconChevron=""
 				theme="tertiary-phantom"
@@ -139,7 +155,7 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 				<MIcon icon="more_horiz" size="var(--epods--icon-medium)" />
 			</DropdownButton>
 			<div className={classname}>
-				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive }, index) => {
+				{utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
 					return (
 						<Button
 							className={iconContainerClassname}
@@ -147,9 +163,22 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 							onClick={(event) => {
 								onClickCallback && onClickCallback(event);
 							}}
+							id={matomoId}
+							data-matomo={icon}
+							key={'' + type + index}
 							tabIndex={0}
 							theme="tertiary-phantom"
 							aria-label={`${icon} label`}
+							/**
+							 * Used only for header buttons. All the header buttons different width & height
+							 */
+							overrides={{
+								BaseButton: {
+									style: () => ({
+										...iconWrapperStyle(size),
+									}),
+								},
+							}}
 							endEnhancer={() => (
 								<MIcon icon={icon} size="var(--epods--icon-medium)" title={`menu ${icon} icon`} />
 							)}

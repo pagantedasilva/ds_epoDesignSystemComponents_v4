@@ -20,15 +20,15 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 };
 
 export const emptyTemplate = (props: FileUploadProps) => {
+	const dragDropLabel = props.dragDropLabel 
+		? props.dragDropLabel 
+		: props.auto 
+			? languageProvider.en.dragDropAreaAuto 
+			: languageProvider.en.dragDropArea;
+
 	return (
 		<EmptyTemplate
-			dragDropLabel={
-				props.dragDropLabel
-					? props.dragDropLabel
-					: props.auto
-					  ? languageProvider.en.dragDropAreaAuto
-					  : languageProvider.en.dragDropArea
-			}
+			dragDropLabel={dragDropLabel}
 			auto={props.auto}
 		/>
 	);
@@ -43,7 +43,7 @@ export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
 			style={{ backgroundColor: 'transparent', display: 'flex', alignItems: 'center' }}
 		>
 			{chooseButton}
-			<div className="flex align-items-center gap-3 ml-auto">
+			<div className="flex align-items-center ml-auto">
 				{cancelButton}
 				{uploadButton}
 			</div>
@@ -54,19 +54,23 @@ export const getHeaderTemplate = (options: FileUploadHeaderTemplateOptions) => {
 export const getItemTemplate = (file: any, options: ItemTemplateOptions) => {
 	const removeButton = (
 		<Button
-			aria-label="delete-item"
+			aria-label={`Delete file ${file.name}`}
 			theme="minimal"
+			size="mini"
+			iconBefore="close"
 			className="p-fileupload-removeButton"
 			onClick={() => options.removeElement.props.children.props.onClick()}
-		>
-			<MIcon icon="close" />
-		</Button>
+		/>
 	);
 
 	return (
 		<div className="p-m-0 p-fileupload-containerTemplate">
 			<div className="p-fileupload-nameStyle">{file.name}</div>
-			<div className="p-fileupload-sizeStyle">{file.size / 1000}KB</div>
+			<div className="p-fileupload-sizeStyle">
+				{file.size >= 1000000
+					? (file.size / 1000000).toFixed(3) + ' MB'
+					: (file.size / 1000).toFixed(3) + ' KB'}
+			</div>
 			<div className="p-fileupload-removeElementStyle">{removeButton}</div>
 		</div>
 	);

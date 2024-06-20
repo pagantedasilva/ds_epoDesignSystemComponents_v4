@@ -17,16 +17,18 @@ import { Toggle } from '../../Components/Toggle';
 import { Checkbox } from '../../Components/Checkbox';
 import { Undo } from '../../Icons/Undo';
 import { ButtonGroup } from '../../Components/Button-group';
-/* import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
+import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
 import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
-import { PlagroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
 import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
 import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/Stepper.pg.stories';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
+import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
 import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
-//import { PlaygroundLite as IconExample } from '../../Components/Icon/storybook/Icon.pg.stories';
-import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; */
+import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
+import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; /*  */
 
 import { FormControl } from '../../Components/Form-control';
 import Fuse from 'fuse.js';
@@ -72,10 +74,9 @@ const FixedSizeListItem = ({
 	style: React.CSSProperties;
 }) => {
 	const { item, overrides, ...restChildProps } = data[index].props;
-
+	console.log('designer item: ', item);
 	return (
 		<ListItem
-			overrides={{}}
 			key={item.id}
 			style={{
 				boxSizing: 'border-box',
@@ -85,13 +86,13 @@ const FixedSizeListItem = ({
 			}}
 			{...restChildProps}
 		>
-			{item.id}
+			{item.before} - {item.label}
 		</ListItem>
 	);
 };
 
-const VirtualDropdown = React.forwardRef((props: any, ref) => {
-	const children = React.Children.toArray(props.children);
+const VirtualDropdown = React.forwardRef((props: any, ref: any) => {
+	const children: any = React.Children.toArray(props.children);
 	if (!children[0] || !children[0].props.item) {
 		return (
 			<StyledList $style={{ height: EMPTY_LIST_HEIGHT + 'px' }} ref={ref}>
@@ -117,14 +118,6 @@ const VirtualDropdown = React.forwardRef((props: any, ref) => {
 		</StyledList>
 	);
 });
-
-/* const options: { id: number; label: number }[] = [];
-for (let i = 0; i < 10000; i += 1) {
-	options.push({
-		id: i,
-		label: i,
-	});
-} */
 
 export const Example = () => {
 	const [css] = useStyletron();
@@ -228,21 +221,21 @@ export const Example = () => {
 						</Button>
 					</div>
 					<div className="bg my-m p-m border border-light">
-						<ButtonGroup className="mb-m">
+						<ButtonGroup mode="radio" initialState={{ selected: 0 }} className="mb-m">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 						</ButtonGroup>
-						<ButtonGroup theme="secondary" className="mb-m">
+						<ButtonGroup mode="radio" initialState={{ selected: 0 }} theme="secondary" className="mb-m">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
 						</ButtonGroup>
-						<ButtonGroup theme="tertiary">
+						<ButtonGroup mode="radio" initialState={{ selected: 0 }} theme="tertiary">
 							<Button>Button</Button>
 							<Button>Button</Button>
 							<Button>Button</Button>
@@ -264,14 +257,14 @@ export const Example = () => {
 					</div>
 					<div className="row mb-m">
 						<div className="col">
-							<div className="bg p-m border border-light">{/* <CardExample /> */}</div>
+							<div className="bg p-m border border-light">{<CardExample />}</div>
 						</div>
 						<div className="col">
-							<div className="bg p-m border border-light">{/* <PanelExample /> */}</div>
+							<div className="bg p-m border border-light">{<PanelExample />}</div>
 						</div>
 					</div>
 					<div className="bg my-m p-m border border-light">
-						{/* <TableExample rowsPerPage={3} paginator /> */}
+						<TableExample rowsPerPage={3} paginator />
 					</div>
 					<div className="row mb-m">
 						<div className="col">
@@ -365,13 +358,13 @@ export const Example = () => {
 							</div>
 						</div>
 						<div className="col">
-							<div className="bg p-m border border-light">{/* <RadioExample /> */}</div>
+							<div className="bg p-m border border-light">{<RadioExample />}</div>
 						</div>
 					</div>
 					<div className="row mb-m">
 						<div className="col">
 							<div className="bg p-m border border-light">
-								{/* <StepperExample
+								<StepperExample
 									readOnly={false}
 									model={[
 										{ label: 'Personal' },
@@ -379,21 +372,25 @@ export const Example = () => {
 										{ label: 'Payment' },
 										{ label: 'Confirmation' },
 									]}
-								/> */}
+								/>
 							</div>
 						</div>
 						<div className="col">
 							<div className="bg p-m mb-m border border-light">
-								{/* <SliderExample range={false} value={[5]} /> */}
+								<SliderExample range={false} value={[5]} />
 							</div>
-							<div className="bg p-m border border-light">{/* <ProgressBarExample showLabel /> */}</div>
+							<div className="bg p-m border border-light">
+								<ProgressBarExample showLabel value={0} />
+							</div>
 						</div>
 					</div>
-					<div className="bg my-m p-m border border-light">{/* <InputExample /> */}</div>
+					<div className="bg my-m p-m border border-light">
+						<InputExample />
+					</div>
 					<div className="row mb-m">
 						<div className="col">
 							<div className="bg p-m border border-light">
-								<Avatar name="Manuel Calvo" />
+								<Avatar name="Manuel Calvo" aria-label="Manuel Calvo" />
 								<span className=" pl-s text-semibold">Manuel Calvo</span>
 							</div>
 						</div>
@@ -409,22 +406,27 @@ export const Example = () => {
 							</div>
 						</div>
 						<div className="col">
-							<div className="bg p-m mb-m border border-light">{/* <IconExample /> */}</div>
+							<div className="bg p-m mb-m border border-light">
+								<IconExample />
+							</div>
 						</div>
 					</div>
 					<div className="row mb-m">
 						<div className="col">
-							<div className="bg p-m border border-light">{/* <TagExample /> */}</div>
-						</div>
-						<div className="col">
-							<div className="bg p-m mb-m border border-light">
-								{/* <div className="mb-m"><SpinnerExample /></div>
-                                <div className="mb-m"><SpinnerExample2 /></div> */}
+							<div className="bg p-m border border-light">
+								<TagExample />
 							</div>
 						</div>
 						<div className="col">
 							<div className="bg p-m mb-m border border-light">
-								{/* <SkeletonExample height={'80px'} width={'150px'} animation /> */}
+								<div className="mb-m">
+									<TabsExample />
+								</div>
+							</div>
+						</div>
+						<div className="col">
+							<div className="bg p-m mb-m border border-light">
+								<SkeletonExample height={'80px'} width={'150px'} animation />
 							</div>
 						</div>
 					</div>
@@ -493,6 +495,7 @@ export const Example = () => {
 												theme="secondary"
 												className=""
 												startEnhancer={<Undo size="small" />}
+												aria-label="undo"
 												onClick={() => {
 													handleVariables(_variablesDropdown[_val], _val);
 												}}
