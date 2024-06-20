@@ -10,7 +10,6 @@ export const barrel = {
 		'src/Components/Breadcrumbs/index.tsx',
 		'src/Components/Button/index.tsx',
 		'src/Components/Button-group/index.tsx',
-		'src/Components/Calendar-base/index.tsx',
 		'src/Components/Card/index.tsx',
 		'src/Components/Checkbox/index.tsx',
 		'src/Components/Column/index.tsx',
@@ -80,9 +79,7 @@ export const barrel = {
 		'src/Components/Settings-panel/index.tsx',
 		// 'src/Components/Editor/index.tsx',
 		'src/Components/Plugins/StandardClauses/index.ts',
-
 		// OTHERS
-		'src/Components/SidebarLegacy/index.tsx',
 		'src/Lib/KeyboardShortcuts/index.ts',
 		'src/Lib/Container/index.tsx',
 		'src/Lib/ResizeDetector/index.tsx',
