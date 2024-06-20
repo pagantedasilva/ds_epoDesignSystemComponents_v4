@@ -22,7 +22,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 		const leftLogoSize = () => {
 			if (isScrolled && !isOpened) {
 				return {
-					transition: '0.5s',
+					transition: 'var(--epods-corporateheader-transition-time)',
 					width: '52px',
 					height: '52px',
 					[CorporateHeaderMDBreakpoint]: {
@@ -32,7 +32,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 				};
 			} else {
 				return {
-					transition: '0.5s',
+					transition: 'var(--epods-corporateheader-transition-time)',
 					width: '74px',
 					height: '74px',
 				};
@@ -44,7 +44,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 				return {
 					width: '0',
 					height: '0',
-					transition: '0.5s',
+					transition: 'var(--epods-corporateheader-transition-time)',
 					[CorporateHeaderMDBreakpoint]: {
 						display: 'block',
 						width: '74px',
@@ -53,7 +53,7 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 				};
 			} else {
 				return {
-					transition: '0.5s',
+					transition: 'var(--epods-corporateheader-transition-time)',
 					width: '74px',
 					height: '74px',
 				};

@@ -13,7 +13,7 @@ export const rootStyles: StyleObject = {
 	position: 'absolute',
 	backgroundColor: 'var(--epods--corporateheader-menu-background-color)',
 	width: '100%',
-	transition: 'transform 0.5s',
+	transition: 'transform var(--epods-corporateheader-transition-time)',
 	top: 'calc(100% - var(--epods--corporateheader-root-border-bottom-bar-height))',
 	right: '0',
 	zIndex: '2',

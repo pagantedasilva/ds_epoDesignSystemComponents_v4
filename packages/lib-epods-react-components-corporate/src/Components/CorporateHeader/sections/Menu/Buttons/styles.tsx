@@ -10,7 +10,7 @@ export const rootStyles: StyleObject = {
 	backgroundColor: 'var(--epods--color-corporate-cool-grey-97)',
 	position: 'absolute',
 	width: '100%',
-	transition: 'transform 0.5s',
+	transition: 'transform var(--epods-corporateheader-transition-time)',
 	top: '0',
 	right: '0',
 	zIndex: '1',

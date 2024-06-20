@@ -5,6 +5,20 @@ export const CorporateHeaderMDBreakpoint = '@media screen and (min-width: 768px)
 export const CorporateHeaderLGBreakpoint = '@media screen and (min-width: 1024px)';
 export const CorporateHeaderXLBreakpoint = '@media screen and (min-width: 1700px)';
 
+export const focusElementStyles: StyleObject = {
+	':focus': {
+		outline: 'none',
+		boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
+	},
+};
+
+export const insetFocusElementStyles: StyleObject = {
+	':focus-within': {
+		outline: 'none',
+		boxShadow: 'inset 0 0 0 2px #00D3FF66, inset #00D3FF66 0 0 0 4px',
+	},
+};
+
 export const rootStyles: StyleObject = {
 	position: 'sticky',
 	top: '0',

@@ -12,7 +12,7 @@ export const rootStyles: StyleObject = {
 	padding: 0,
 	backgroundColor: 'var(--epods--corporateheader-root-background-color)',
 	zIndex: 2,
-	transition: '0.5s',
+	transition: 'var(--epods-corporateheader-transition-time)',
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'none',
 	},

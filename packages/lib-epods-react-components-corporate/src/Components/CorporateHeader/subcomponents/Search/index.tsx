@@ -56,20 +56,25 @@ export const CorporateHeaderSearch = React.forwardRef(
 		useImperativeHandle(ref, () => containerRef.current as HTMLElement);
 
 		return (
-			<div
-				className={`${className} ${css({ ...rootStyles, ...(isActive ? activeStyles : inactiveStyles) })}`}
-				{...rest}
-				ref={containerRef}
-			>
+			<div className={`${className} ${css({ ...rootStyles })}`} {...rest} ref={containerRef}>
 				<div className={css({ ...buttonStyles })}>
 					<Button theme="minimal" onlyIcon iconBefore="search" onClick={searchButtonFunction} />
 				</div>
 
 				<div className={css({ ...inputWrapperStyles, ...(isActive ? activeStyles : inactiveStyles) })}>
 					<CorporateHeaderSearchDropdown>
-						<CorporateHeaderSearchDropdownOption>test</CorporateHeaderSearchDropdownOption>
-						<CorporateHeaderSearchDropdownOption>test 2</CorporateHeaderSearchDropdownOption>
+						<CorporateHeaderSearchDropdownOption>Website</CorporateHeaderSearchDropdownOption>
+						<CorporateHeaderSearchDropdownOption value="Menu Item 1 value">
+							Menu Item 1
+						</CorporateHeaderSearchDropdownOption>
+						<CorporateHeaderSearchDropdownOption value="Menu Item 2 value">
+							Menu Item 2
+						</CorporateHeaderSearchDropdownOption>
+						<CorporateHeaderSearchDropdownOption value="Menu Item 3 value">
+							Menu Item 3
+						</CorporateHeaderSearchDropdownOption>
 					</CorporateHeaderSearchDropdown>
+
 					<input
 						ref={inputRef}
 						className={`${css({ ...inputStyles })}`}
