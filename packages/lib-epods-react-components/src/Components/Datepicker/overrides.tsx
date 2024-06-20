@@ -88,7 +88,6 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 				clearOnEscape: true,
 				overrides: { ...InputOver },
 				...IOverrides?.props,
-				// readOnly: props.readOnly ? 'readonly' : false,
 				disable: !!props.disable,
 				password: !!props.password
 			},

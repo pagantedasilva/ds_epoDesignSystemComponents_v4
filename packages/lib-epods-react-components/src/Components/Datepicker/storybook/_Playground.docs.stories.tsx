@@ -40,7 +40,7 @@ export const PlaygroundLite = ({ required, placeholder, error, positive, size, f
 				caption="Optional help text"
 				error={error}
 				positive={positive}
-				disabled={readOnly ? true : disabled}
+				disabled={disabled}
 				warning={warning}
 				size={size}
 				label={
@@ -55,14 +55,14 @@ export const PlaygroundLite = ({ required, placeholder, error, positive, size, f
 					size={size}
 					formatString={formatString}
 					warning={warning}
-					disabled={disabled}
 					password={password}
 					trapTabbing
 					maxDate={maxDate}
 					value={value}
+					readOnly={readOnly
+					}
 					onChange={({ date }) => {
 						setValue(Array.isArray(date) ? date : [date]);
-						console.log('changed');
 					}}
 					mountNode={ref.current}
 					orientation={orientation}

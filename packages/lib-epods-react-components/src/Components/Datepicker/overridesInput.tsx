@@ -29,6 +29,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 					...InputBaseFontStyle($theme, props),
 					...InputBaseStyle($theme, props, $isFocused),
 					...InputEpoCustoms($theme, $isFocused, $error, $positive, !!props.warning, props),
+					backgroundColor: props.readOnly ? 'var(--epods--color-bg-input-readonly)' : 'transparent',
 				};
 			},
 			props: {
@@ -54,7 +55,11 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 					height: `var(--epods--input-${props.size}-height)`,
+					cursor: 'normal'
 				};
+			},
+			props: {
+				readOnly: props.readOnly,
 			},
 		},
 		ClearIcon: {
