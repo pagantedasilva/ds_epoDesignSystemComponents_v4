@@ -14,7 +14,7 @@ const displaySelection = (data: any) => {
 			<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
 				<div>No Selection</div>
 				<div>
-					<Button theme="secondary" iconBefore="settings"></Button>
+					<Button theme="secondary" iconBefore="settings" aria-label='Settings Button'/>
 				</div>
 			</div>
 		);
@@ -25,7 +25,7 @@ const displaySelection = (data: any) => {
 					Selected {data.length} of {dataTable.length} task
 				</div>
 				<div>
-					<Button theme="secondary" iconBefore="settings"></Button>
+					<Button theme="secondary" iconBefore="settings" aria-label='Settings Button'/>
 				</div>
 			</div>
 		);
@@ -57,7 +57,8 @@ const SearchNavigation = () => {
 						theme="secondary"
 						iconBefore="filter_list"
 						onClick={() => setExpanded(!isExpanded)}
-					></Button>
+						aria-label='Filter List Button'
+					/>
 					<Badge theme="green">{filters.length}</Badge>
 				</div>
 			</div>

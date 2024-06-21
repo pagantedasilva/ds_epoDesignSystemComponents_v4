@@ -1,7 +1,3 @@
-
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
 import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
 import React from 'react';
 
@@ -10,19 +6,19 @@ import React from 'react';
 export const infoDescription = {
     name: "File-number-input",
     description: "File-number-input",
-    version: "v3.0.64",
+    version: "v4.0.0",
     category: "Basics",
     type: "Internal component",
     based: "BaseWeb",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/epo/fileinput/",
-    figma: "https://www.figma.com/file/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?type=design&node-id=4064-347458&mode=design&t=SrhOYTckQ1Ao4x0W-0",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/epo-fileInput--playground-lite",
-    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
+    drupal: "https://designsystem.internal.epo.org/neutral-components/file-number-input",
+    figma: "https://www.figma.com/design/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?node-id=331-571215&t=N75QnGNW5LAzlD0A-0",
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/epo-filenumberinput--playground-lite",
+    repository: "https://git.epo.org/web/ds_epoDesignSystemComponents.git",
     original: "/",
     usedby: [],
     uses: ["Input", "Popover", "Tooltip", "Button", "Form-control" ],
     changelog: [
-        { type: "RELEASE", version: "3.1.64", description: "New major version released." },
+        { type: "RELEASE", version: "4.0.0", description: "New major version released." },
     ],
     overridesID: ""
 }

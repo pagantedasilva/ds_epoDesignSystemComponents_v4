@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import { StatefulPanel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -22,33 +22,29 @@ export default {
 
 export const Animation = () => {
 	return (
-		<div
-			className="p-m my-0"
-			style={{ height: '250px', width: '500px' }}
-		>
+		<div className="p-m my-0" style={{ height: '250px', width: '500px' }}>
 			<StatefulPanel
 				title="Panel header"
 				renderAll
 				overrides={{
 					ContentAnimationContainer: {
 						style: {
-							transition: "none !important",
-						}
+							transition: 'none !important',
+						},
 					},
 					Content: {
 						style: {
-							transitionBehavior: "normal !important",
-							transitionDuration: "1s !important",
-							transitionTimingFunction: "ease !important",
-							transitionDelay: "0s !important",
-							transitionProperty: "opacity !important",
-						}
-					}
-				}}>
+							transitionBehavior: 'normal !important',
+							transitionDuration: '1s !important',
+							transitionTimingFunction: 'ease !important',
+							transitionDelay: '0s !important',
+							transitionProperty: 'opacity !important',
+						},
+					},
+				}}
+			>
 				<PlaceholderComponent className="mt-0 mb-0" />
 			</StatefulPanel>
 		</div>
 	);
 };
-
-

@@ -5,7 +5,7 @@ import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
 import { Value } from '../types';
 
-import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
@@ -24,7 +24,7 @@ export default {
 
 export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const options = [
 		{ label: 'AntiqueWhite', id: '#FAEBD7' },
 		{ separator: true, disabled: true },
