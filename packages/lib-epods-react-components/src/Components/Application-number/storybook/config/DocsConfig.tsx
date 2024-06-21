@@ -1,20 +1,16 @@
 
 import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
-import { AvatarOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {
     name: "Application number",
-    version: "v3.0.25",
+    version: "v4.0.0",
     category: "EPO custom",
     type: "Atomic component",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/information/avatar",
-    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Button",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/button--playground-lite",
-    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
+    drupal: "https://designsystem.internal.epo.org/neutral-components/application-number",
+    figma: "https://www.figma.com/design/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?node-id=385-21580&t=N75QnGNW5LAzlD0A-0",
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/epo-applicationnumber--playground-lite",
+    repository: "https://git.epo.org/web/ds_epoDesignSystemComponents.git",
     changelog: [
         { type: "RELEASE", version: "4.0.0", description: "New major version released." },
     ],

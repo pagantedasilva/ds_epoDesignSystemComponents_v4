@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 
-import { MatomoProvider, createInstance, useMatomo } from '@datapunt/matomo-tracker-react';
-
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
@@ -14,6 +12,7 @@ import HeaderDivider from './Components/HeaderDivider';
 import ProductLogo from './Components/ProductLogo';
 import SidebarToggle from './Components/SidebarToggle';
 import Utilities from './Components/Utilities';
+
 import { headerRootStyles, sideCanvasTitleStyle } from './styles';
 
 export const View = (props: IDummyProps) => {
@@ -54,13 +53,6 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
-	const instance = createInstance({
-		urlBase: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/',
-		siteId: 83,
-	});
-
-	const { trackEvent } = useMatomo();
-
 	const [css]: any = useStyletron();
 
 	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
@@ -88,8 +80,6 @@ export const View = (props: IDummyProps) => {
 			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS);
 		});
 		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
-		trackEvent({ category: 'header-neutral-settings-button', action: 'click-event' });
-		trackEvent({ category: 'ds-header-settings-button', action: 'click-event' });
 	};
 
 	const handleHelpClick = () => {
