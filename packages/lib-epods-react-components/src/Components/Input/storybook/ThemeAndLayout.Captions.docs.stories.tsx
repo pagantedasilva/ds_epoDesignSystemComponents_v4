@@ -10,13 +10,10 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 			},
 			description: {
 				component: '',
@@ -28,7 +25,7 @@ export default {
 export const Captions = (args: InputProps) => {
 	const [css] = useStyletron();
 	return (
-		<div className="">
+		<div>
 			<div className="p-m resizable border border-dashed rounded m-m mb-l">
 				<FormControl label={'Default'} caption="Caption Caption Caption Caption Caption">
 					<Input size={args.size} placeholder="Placeholder" aria-label="Real label" className="w-auto" />
@@ -53,7 +50,7 @@ export const Captions = (args: InputProps) => {
 			<br />
 			<div className="p-m resizable border border-dashed rounded m-m mb-l">
 				<FormControl
-					label={'Disabled'}
+					label="Disabled"
 					label-props={{ className: 'd-inline-block m-0 ml-s2 w-auto' }}
 					caption="Caption Caption Caption Caption Caption"
 					caption-props={{ className: 'd-inline ml-s2 text-ellipsis-2' }}
