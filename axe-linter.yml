@@ -20,7 +20,9 @@ global-components:
   Accordion: div
   AppNavBar: nav
   AspectRatioBox: div
-  Avatar: img
+  Avatar: img 
+    attributes:
+    - name: alt #BaseWeb automatically sets "name" to img "alt"
   Badge: span
   Banner: div
   Block: div
