@@ -20,14 +20,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ phase, number, language, dossierNumber, procedureType, publicationNumber }: IDummyProps) => (
+export const PlaygroundLite = ({ ...args }: IDummyProps) => (
 	<div className="p-m">
-		<ApplicationNumber
-			procedureType={procedureType}
-			number={number}
-			phase={phase}
-			language={language}
-			dossierNumber={dossierNumber}
-			publicationNumber={publicationNumber} />
+		<ApplicationNumber {...args} />
 	</div>
 );
