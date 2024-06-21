@@ -120,6 +120,7 @@ export default {
 export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...args }: InputProps) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef<HTMLInputElement>();
+	
 	return (
 		<div
 			className="p-xs my-0"

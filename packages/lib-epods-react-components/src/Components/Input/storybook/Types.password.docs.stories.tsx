@@ -9,13 +9,10 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 			},
 			description: {
 				component: '',
@@ -26,10 +23,11 @@ export default {
 
 export const Password = (args: InputProps) => {
 	const [value, setValue] = React.useState('1234');
+
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Default'} caption={() => 'Input password'}>
+				<FormControl label="Default" caption={() => 'Input password'}>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
@@ -43,7 +41,7 @@ export const Password = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Disabled'} caption={() => 'Input password'} disabled>
+				<FormControl label="Disabled" caption={() => 'Input password'} disabled>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
@@ -55,7 +53,7 @@ export const Password = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'ReadOnly'} caption={() => 'Input password'}>
+				<FormControl label="ReadOnly" caption={() => 'Input password'}>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
@@ -68,7 +66,7 @@ export const Password = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} caption={() => 'Input password'} error>
+				<FormControl label="Error" caption={() => 'Input password'} error>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
@@ -80,7 +78,7 @@ export const Password = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Positive'} caption={() => 'Input password'} positive>
+				<FormControl label="Positive" caption={() => 'Input password'} positive>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
@@ -92,7 +90,7 @@ export const Password = (args: InputProps) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} warning caption={() => 'Input password'}>
+				<FormControl label="Warning" warning caption={() => 'Input password'}>
 					<Input
 						size={args.size}
 						// we need an unique id for password input for FormControl to
