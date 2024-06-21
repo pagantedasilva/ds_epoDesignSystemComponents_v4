@@ -99,6 +99,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 					className="  "
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
+					collapseButtonPlacement='bottom'
 					middleGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarMenuItem
