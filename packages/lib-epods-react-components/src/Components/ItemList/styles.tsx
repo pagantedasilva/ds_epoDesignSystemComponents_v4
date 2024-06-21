@@ -144,12 +144,12 @@ export const customLayoutStyle = (item) => {
 	} as StyleObject
 }
 
-export const basicItemOptionStyle = (selected, isSplitOpen) => ({
+export const basicItemOptionStyle = (selected, isSplitOpen, size = "default") => ({
 	display: 'flex',
 	alignItems: 'center',
 	overflow: 'hidden',
 	width: '100%',
-	minHeight: '26px',
+	minHeight: size == "compact" ? '20px' : '26px',
 	backgroundColor: selected
 		? 'var(--epods--color-bg-active)'
 		: isSplitOpen

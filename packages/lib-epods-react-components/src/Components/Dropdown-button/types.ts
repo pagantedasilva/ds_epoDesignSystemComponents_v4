@@ -172,6 +172,8 @@ export interface ISharedOwnProps {
 	isPopoverOpen?: boolean;
 
 	onOpenCallback?: () => void
+
+	focusInset?: boolean
 }
 
 // External libraries props shared between smart and dummy
