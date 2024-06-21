@@ -12,68 +12,8 @@ export default {
 	title: 'Experimental/PanelResizer__PoC',
 	component: PanelResizerContainer,
 	argTypes: {
-		activeItemId: { description: 'Item identifier of active tab.' },
-		dropdownOptions: { description: 'JSON to configure the actions of each tab.' },
-		contextMenuOptions: { description: 'JSON to configure the actions of each tab.' },
-		allowCreate: { description: 'Flag to show or hide the create new tab button.' },
-		allowEdit: { description: 'Flag to allow tab name changes.' },
-		allowDnd: { description: 'Flag to allow tab order changes.' },
-		items: { description: 'JSON to configure the tabs.' },
-		createTab: {
-			description:
-				"This method is called when 'New Tab' button is pressed. It should update 'items' property with the new tab.",
-		},
-		activateTab: {
-			description:
-				"This method is called when user activates a different tab. It should update the 'activeItemId'.",
-		},
-		swapTabs: {
-			description:
-				"This method is called when user changes the tabs order. It should update 'items' property with the new order.",
-		},
-		onDropdownAction: {
-			description:
-				'This method is called when user performs an action in a tab. It receives as argument the action itself and the tab identifier.',
-		},
-		size: {
-			description: 'Defines the size of the component based on a list of presets',
-			table: {
-				category: 'Theme and layout',
-				type: {
-					summary: '"mini" | "compact" | "default"',
-				},
-				defaultValue: {
-					summary: 'default',
-				},
-			},
-			control: {
-				type: 'select',
-				options: ['mini', 'compact', 'default'],
-			},
-		},
-		phantomTabs: { description: 'Allows to select between the default solid tabs or phantom styled tabs' },
-		contextMenuOnlyOnActive: { description: 'Disables the right click context menu on non active tabs.' },
-		truncateText: { description: 'Limits the text size to 150px and truncates it on overflow.' },
-		showOptions: {
-			description: 'Set the display property of the handle dropdown button.',
-		},
 	},
 	args: {
-		activeItemId: '1',
-		allowCreate: true,
-		allowEdit: true,
-		allowDnd: true,
-		items: [
-			{
-				id: '0',
-				name: 'D',
-			},
-			{
-				id: '1',
-				name: 'Drawer name',
-			},
-		],
-		size: 'default',
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, {}),
@@ -124,14 +64,7 @@ export const PlaygroundLite = (args: any) => {
 			<div className={css({ maxWidth: '500px', justifyContent: 'center' })}>
 				{/*Notes */}
 				<h2>Known bugs and improvements</h2>
-				<del>
-					<h3>01 Bug: Not changing breakpoint when increasing the available space </h3>
-					<p>
-						Sometimes when increasing the height of the panel, there is available space for a wider
-						breakpoint, however, it is not detecting it.
-					</p>
-				</del>
-				<h3>02 Improvement: Text resizing algorithm on each breakpoint</h3>
+				<h3>Improvement: Text resizing algorithm on each breakpoint</h3>
 				<p>
 					The <b>text resizing algorithm</b> is only triggering on breakpoint 1 {`(01 text resizing)`}{' '}
 					however, it will be nice to trigger it on each breakpoint so there are no empty rows between
@@ -147,8 +80,9 @@ export const PlaygroundLite = (args: any) => {
 						className={css({ width: '200px' })}
 						theme="primary"
 						onClick={() => setNumberOfItems((prevValue) => [prevValue[0] - 1])}
+						iconBefore="remove"
 					>
-						- Drawer
+						Drawer
 					</Button>
 					<Slider
 						{...args}
@@ -162,9 +96,10 @@ export const PlaygroundLite = (args: any) => {
 					<Button
 						className={css({ width: '300px' })}
 						theme="primary"
+						iconBefore="add"
 						onClick={() => setNumberOfItems((prevValue) => [prevValue[0] + 1])}
 					>
-						+ Drawer
+						Drawer
 					</Button>
 				</div>
 			</div>
