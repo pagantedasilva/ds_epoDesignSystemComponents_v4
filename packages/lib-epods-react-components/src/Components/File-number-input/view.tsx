@@ -453,7 +453,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								 * There is no match in the list
 								 */
 								if (inputValue) {
-									setInputValue(inputValue);
 									setPreviousValue(inputValue);
 									onInputEnterKeyDownEvent();
 								}
