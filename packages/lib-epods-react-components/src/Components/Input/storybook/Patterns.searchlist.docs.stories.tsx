@@ -19,9 +19,7 @@ import items from './testData.json';
 import { useHighlighterFilter } from '../../../Lib/HighlighterFilter';
 import { popoverOverrides } from '../../../Components/Dropdown-button/overrides';
 import { mergeOverrides } from 'baseui';
-import { ItemWrapper, MainButtonOption } from '../../../Components/ItemList/DeclarativeView';
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
-
 
 export default {
 	title: 'Forms/Input/Patterns/Search List (Experimental)',
@@ -70,10 +68,13 @@ export const SearchList = () => {
 				width: '250px',
 			}}
 		>
-			<Popover inverted showArrow={false}
-				onClickOutside={() => { setOpen(false); setQuery("") }}
-				onEsc={() => { setOpen(false); setQuery("") }}
-				placement='bottomLeft'
+			<Popover 
+				inverted 
+				showArrow={false}
+				onClickOutside={() => { setOpen(false); setQuery('') }}
+				onEsc={() => { setOpen(false); setQuery('') }}
+				placement="bottomLeft"
+				// Because of mergeOverrides the popover is not showing correctly
 				overrides={mergeOverrides(popoverOverrides as any, {
 					Body: {
 						props: { className: css({ minWidth: !inputRef || !inputRef.current ? '300px' : inputRef.current.offsetWidth + 'px' }) }

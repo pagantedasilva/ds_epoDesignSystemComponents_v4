@@ -8,13 +8,10 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 			},
 			description: {
 				component: '',
@@ -25,6 +22,7 @@ export default {
 
 export const DefineValue = (args: InputProps) => {
 	const [value, setValue] = useState('Default');
+	
 	return (
 		<div className="p-m">
 			<Input size={args.size}
