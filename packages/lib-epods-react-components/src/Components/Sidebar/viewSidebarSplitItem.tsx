@@ -192,6 +192,7 @@ const Item = ({
               height: '100%',
               ':focus': focusRingInset,
               ':hover': {
+                color: disabled ? "var(--epods--color-text-button-tertiary-disabled)": undefined,
                 backgroundColor: 'var(--epods--color-bg-toggle-hover)',
               },
             },
@@ -238,6 +239,7 @@ const Item = ({
                   height: '100%',
                   ':focus': focusRingInset,
                   ':hover': {
+                    color: disabled ? "var(--epods--color-text-button-tertiary-disabled)": undefined,
                     backgroundColor: 'var(--epods--color-bg-toggle-hover)',
                   },
                 },
