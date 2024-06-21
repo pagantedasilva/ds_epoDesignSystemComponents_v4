@@ -32,7 +32,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/Role-indicator',
 	'/src/Components/SessionTabs',
 	'/src/Components/Settings-panel',
-	'/src/Components/Shell',
 	'/src/Components/SideCanvas',
 	'/src/Components/Stepper',
 	'/src/Components/Time-picker',
@@ -94,13 +93,9 @@ const config = {
 		'/src/Components/Drag-and-drop-v3',
 		'/src/Components/DrupalWrapper',
 		'/src/Components/Editor',
-		'/src/Components/Flexlayout',
 		'/src/Components/Implode',
 		'/src/Components/Item',
 		'/src/Components/ItemList',
-		'/src/Components/Shell',
-		// Legacy components (unmaintained)
-		'/src/Components/Step',
 		// Definition changeing
 		'/src/Components/History',
 		'/src/Components/History-v2',
