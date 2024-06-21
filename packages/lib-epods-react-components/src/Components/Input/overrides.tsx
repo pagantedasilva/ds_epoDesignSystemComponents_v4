@@ -133,19 +133,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return (
 					<Tooltip content="Show password">
 						<span>
-							<Button {...args} theme="tertiary-phantom" aria-label="Show password" />
+							<Button {...args} focusInset theme="tertiary-phantom" aria-label="Show password" />
 						</span>
 					</Tooltip>
 				);
-			},
-			style: () => {
-				return {
-					// Todo: not working :(
-					paddingLeft: '9px',
-					paddingRight: '9px',
-					':focus': focusRing,
-				};
-			},
+			}
 		},
 		MaskToggleShowIcon: {
 			component: (props: any) => (
@@ -154,7 +146,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		},
 		MaskToggleHideIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility_off" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		ClearIconContainer: {

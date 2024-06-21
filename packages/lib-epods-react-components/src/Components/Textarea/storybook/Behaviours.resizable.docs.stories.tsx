@@ -8,13 +8,10 @@ export default {
 	component: Textarea,
 	argTypes: {},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 				code: `export const Resizable = (args: IPropTypes) => (
 	<FormControl
 		label={
