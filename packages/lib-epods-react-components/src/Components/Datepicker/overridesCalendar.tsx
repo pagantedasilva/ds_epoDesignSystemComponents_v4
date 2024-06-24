@@ -1,33 +1,19 @@
-import React from 'react';
-import { MIcon } from '../Icon';
-import { StatefulPopover } from '../Popover';
 import {
-	WeekdayHeaderStyles,
-	DayStyles,
-	DatepickerSpacingGlobal,
-	DatepickerSpacingWeek,
 	DatepickerMonthSelectorOption,
+	DatepickerSpacingGlobal,
 	DatepickerSpacingMonthSelector,
+	DatepickerSpacingWeek,
+	DayStyles,
+	WeekdayHeaderStyles,
 } from './styles';
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { useStyletron } from '../../Themes';
-import { Button } from '../Button';
-import { borderRadius } from '../../Utilities/utils/Theming';
-import meta from '../../meta-data.json';
 import { DatepickerOverrides } from 'baseui/datepicker';
-
-const datepickerLiterals = {
-	prevMonth: 'Previous month',
-	nextMonth: 'Next month',
-};
-
-const MonthButtons = ({ icon, tooltip, children, ...rest }) => {
-	return (
-		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
-			<Button theme="tertiary-phantom" size="compact" iconBefore={icon} {...rest} />
-		</StatefulPopover>
-	);
-};
+import { borderRadius } from '../../Utilities/utils/Theming';
+import { datepickerLiterals } from './i18n';
+import { StatefulPopover } from '../Popover';
+import { Button } from '../Button';
+import React from 'react';
+import { useStyletron } from '../../Themes';
+import { MIcon } from '../Icon';
 
 const YearButton = (): React.JSX.Element => {
 	const [css] = useStyletron();
@@ -41,7 +27,15 @@ const YearButton = (): React.JSX.Element => {
 	);
 };
 
-export const overridesShared = (): DatepickerOverrides => {
+const MonthButtons = ({ icon, tooltip, children, ...rest }) => {
+	return (
+		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
+			<Button theme="tertiary-phantom" size="compact" iconBefore={icon} {...rest} />
+		</StatefulPopover>
+	);
+};
+
+export const calendarOverrides = (): DatepickerOverrides => {
 	return {
 		CalendarHeader: {
 			style: ({ $theme }) => DatepickerSpacingMonthSelector($theme),
@@ -100,38 +94,5 @@ export const overridesShared = (): DatepickerOverrides => {
 		Day: {
 			style: (props) => DayStyles(props),
 		},
-	};
-};
-
-export const overrides = (props, dataProps, dataAria): DatepickerOverrides => {
-	return {
-		Root: {
-			props: {
-				...{
-					className: props.className,
-					'data-epo': `epo-datepicker-${meta.version}`,
-					part: `epo-datepicker-${meta.version}`,
-					...getBaseCustomProps(props),
-					...dataProps,
-					...dataAria,
-				},
-				style: {
-					borderRadius: '4px',
-					borderTopWidth: '1px',
-					borderRightWidth: '1px',
-					borderBottomWidth: '1px',
-					borderLeftWidth: '1px',
-					borderTopStyle: 'solid',
-					borderRightStyle: 'solid',
-					borderBottomStyle: 'solid',
-					borderLeftStyle: 'solid',
-					borderTopColor: 'var(--epods--color-border)',
-					borderRightColor: 'var(--epods--color-border)',
-					borderBottomColor: 'var(--epods--color-border)',
-					borderLeftColor: 'var(--epods--color-border)',
-				},
-			},
-		},
-		...overridesShared,
 	};
 };

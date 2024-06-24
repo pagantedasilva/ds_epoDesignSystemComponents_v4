@@ -54,9 +54,6 @@ export default {
 				type: {
 					summary: '"mini" | "compact" | "default"',
 				},
-				defaultValue: {
-					summary: 'default',
-				},
 			},
 			control: {
 				type: 'select',

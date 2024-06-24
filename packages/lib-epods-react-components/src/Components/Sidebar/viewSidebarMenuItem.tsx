@@ -17,7 +17,6 @@ export const SidebarMenuItem = (props: SidebarMenuItemProps) => {
 	}, [callToClose]);
 
 	const mountRef = React.useRef<any>(null);
-	const itemRef = React.useRef<any>(null);
 
 	const { ref } = useOnClickOutside(() => {
 		setIsOpened(false);

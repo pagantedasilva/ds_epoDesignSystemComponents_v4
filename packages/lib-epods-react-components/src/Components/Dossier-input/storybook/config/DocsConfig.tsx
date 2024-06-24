@@ -8,20 +8,18 @@ import React from 'react';
 
 export const infoDescription = {
     name: "Dossier input",
-    version: "v3.0.25",
+    version: "v4.0.0",
     category: "Basics",
     type: "Molecule component",
     based: "BaseWeb",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/form/dropdown",
-    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Dropdown",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/dropdown--playground-lite",
-    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
-    original: "https://v9.baseweb.design/components/dropdown/",
+    drupal: "https://designsystem.internal.epo.org/neutral-components/dossier-input",
+    figma: "", // No figma file
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/epo-dossierinput--playground-lite",
+    repository: "https://git.epo.org/web/ds_epoDesignSystemComponents.git",
     usedby: [],
     uses: ["Dropdown"],
     changelog: [
-        { type: "RELEASE", version: "3.0.0", description: "New major version released." },
-        { type: "Feature", version: "3.0.2", description: "New sizes available." },
+        { type: "RELEASE", version: "4.0.0", description: "New major version released." },
     ],
     overridesID: <ButtonOverrides />
 }

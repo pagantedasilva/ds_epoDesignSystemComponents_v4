@@ -1,6 +1,4 @@
-import { ISmartProps } from './types';
-
-import { SidebarGroupProps as _SidebarGroupProps, SidebarItemProps as _SidebarItemProps } from './types';
+import { ISmartProps, SidebarGroupProps as _SidebarGroupProps, SidebarItemProps as _SidebarItemProps } from './types';
 import { CustomSidebar } from './view';
 
 import { SidebarMultiItem as _SidebarMultiItem } from './viewSidebarConnectedItems';
