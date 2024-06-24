@@ -22,7 +22,6 @@ import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.
 import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
 import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
 import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
-import { PlaygroundLite as StepperExample } from '../../Components/Stepper/storybook/Stepper.pg.stories';
 import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
 import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
 import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
@@ -78,12 +77,12 @@ const FixedSizeListItem = ({
 	return (
 		<ListItem
 			key={item.id}
-			style={{
+			/* style={{
 				boxSizing: 'border-box',
 				...style,
 				width: '98%',
 				...optionContentStyle(false, !!data[index].props.$isHighlighted, data[index].props),
-			}}
+			}} */
 			{...restChildProps}
 		>
 			{item.before} - {item.label}
@@ -364,7 +363,7 @@ export const Example = () => {
 					<div className="row mb-m">
 						<div className="col">
 							<div className="bg p-m border border-light">
-								<StepperExample
+								{/* <StepperExample
 									readOnly={false}
 									model={[
 										{ label: 'Personal' },
@@ -372,7 +371,7 @@ export const Example = () => {
 										{ label: 'Payment' },
 										{ label: 'Confirmation' },
 									]}
-								/>
+								/> */}
 							</div>
 						</div>
 						<div className="col">
