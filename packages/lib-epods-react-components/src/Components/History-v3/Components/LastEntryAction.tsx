@@ -26,27 +26,37 @@ const LastEntryAction: React.FC<Props> = ({ entries, actionStatusDetails, custom
 
 	return (
 		<>
-			<H5
-				className={`${css({
-					margin: 'auto !important',
-					fontWeight: '600 !important',
-					color: 'var(--epods--color-bluegrey-500)',
-				})}`}
-			>
-				Last activity: &nbsp;
-			</H5>
-			<PreviousAction
-				action={latestEntry.action}
-				taskKey={latestEntry.taskKey}
-				dissenting={latestEntry.dissenting}
-				actionStatusDetails={actionStatusDetails}
-				customActionComponents={customActionComponents}
-				actionData={latestEntry.actionData}
-			/>
+			<div className={css({ display: 'flex', flexWrap: 'no-wrap', alignItems: 'center' })}>
+				<H5
+					className={`${css({
+						marginLeft: '0 !important',
+						marginTop: '0 !important',
+						marginBottom: '0 !important',
+						marginRight: 'var(--epods--space-inset-s2) !important',
+						fontWeight: '600 !important',
+						color: 'var(--epods--color-bluegrey-500)',
+						whiteSpace: 'nowrap',
+					})}`}
+				>
+					Last activity:
+				</H5>
+				<PreviousAction
+					action={latestEntry.action}
+					taskKey={latestEntry.taskKey}
+					dissenting={latestEntry.dissenting}
+					actionStatusDetails={actionStatusDetails}
+					customActionComponents={customActionComponents}
+					actionData={latestEntry.actionData}
+				/>
+			</div>
 			<EventDate
 				data-qa="last-entry-history-date"
 				className={`${css({
-					margin: 'auto auto auto var(--epods--space-inset-s)',
+					marginBottom: '0 !important',
+					marginLeft: 'var(--epods--space-inset-s) !important',
+					marginTop: '0 !important',
+					marginRight: '0 !important',
+					alignSelf: 'center'
 				})}`}
 			>
 				{eventDate}

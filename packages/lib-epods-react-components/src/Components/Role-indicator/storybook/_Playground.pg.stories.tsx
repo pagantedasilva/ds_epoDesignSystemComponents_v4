@@ -1,14 +1,9 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { RoleIndicator, RoleIndicatorProps } from '..';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
-import { argTypes } from './config/argTypes'
-import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { Button } from '../../Button';
 import { useStyletron } from 'styletron-react';
-import { Container } from '../../../Lib/Container';
+import { RoleIndicator, RoleIndicatorProps } from '..';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'EPO/RoleIndicator',
@@ -18,47 +13,21 @@ export default {
 		story: "prod"
 	},
 	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, argTypes),
 	},
 };
 
-export const PlaygroundLite = ({ name, ...args }: any) => {
-	const [signal, setSignal] = React.useState(false);
-	const [onlyAvatar, setonlyAvatar] = React.useState(name);
+export const PlaygroundLite = ({ ...args }: RoleIndicatorProps) => {
+	const [onlyAvatar, setonlyAvatar] = React.useState(args.name);
 	const [css] = useStyletron()
 	return (
-		<>
-			<Container
-				skipOnMount={true}
-				refreshRate={args.refreshInterval}
-				onChange={(data: any, width: any) => {
-					/* if (width < 160) {
-						setonlyAvatar(undefined)
-						setonlyAvatar(true)
-					} else if (width < 500) {
-						setonlyAvatar(false)
-						setSignal(width)
-					} else {
-						setonlyAvatar(false)
-					} */
-					//setResizeSignal(data)
-				}}
-				className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
-
-				<RoleIndicator {...args} name={name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} name={name} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
-			</Container>
-			<Button className="ml-s" theme="secondary" onClick={(e) => { setSignal(e) }} >Send signal</Button>
-		</>
+		<div className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
+			<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+			<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+			<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+		</div>
 	);
 };
+
+
+

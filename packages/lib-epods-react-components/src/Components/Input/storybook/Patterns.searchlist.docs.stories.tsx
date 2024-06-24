@@ -84,6 +84,7 @@ export const SearchList = () => {
 					setQuery('');
 				}}
 				placement="bottomLeft"
+				// Because of mergeOverrides the popover is not showing correctly
 				overrides={mergeOverrides(
 					popoverOverrides as any,
 					{
