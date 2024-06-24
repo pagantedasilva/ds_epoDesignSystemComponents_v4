@@ -39,7 +39,7 @@ describe('Tooltip component', () => {
 		render(<TooltipWithThemeDefault />);
 		
 		fireEvent.focusIn(screen.getByText('Tooltip stateful example in links'));
-		await new Promise((r) => setTimeout(r, 900));
+		await new Promise((r) => setTimeout(r, 600));
 		expect(screen.getByText('Tooltips display short messages')).toBeInTheDocument();
 	});
 
