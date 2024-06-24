@@ -26,21 +26,4 @@ export const infoDescription = {
 }
 
 // GROUPS: responsive (DevicesOther)
-export const examplesJson = [
-    {
-        group: "Patterns",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-        examples: [
-            {
-                title: "Custom icons (css)",
-                storyId: "navigation-stepper-patterns-custom-icons--custom-icons",
-                cols: "col-12",
-                tags: [
-                    { label: "Pattern", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            }
-        ]
-    }
-]
+export const examplesJson = []
