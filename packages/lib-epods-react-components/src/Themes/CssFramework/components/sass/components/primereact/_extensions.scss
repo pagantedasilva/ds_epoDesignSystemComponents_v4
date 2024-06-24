@@ -106,6 +106,7 @@
 
 		.p-inputtext {
 			width: 100%;
+			height: var(--epods--height-input);
 		}
 
 		.p-treetable-tbody>tr>td:first-child {
@@ -114,10 +115,6 @@
 
 		.p-treetable-tbody>tr>td {
 			padding: var(--epods--space-inset-s2) var(--epods--space-inset-s) var(--epods--space-inset-s2) var(--epods--space-inset-s);
-		}
-
-		#text {
-			vertical-align: middle;
 		}
 
 		&.p-treetable-sm .p-treetable-tbody>tr>td {
