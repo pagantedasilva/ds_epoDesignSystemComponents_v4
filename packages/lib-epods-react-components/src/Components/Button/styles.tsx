@@ -97,6 +97,7 @@ export const buttonKinds = (
 ) => {
 	const _theme = parentTheme || props.theme;
 
+
 	if (navigationStyle) {
 		return buttonThemeNavigation(props, isSelected)
 	}
@@ -176,15 +177,6 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		},
 	};
 };
-
-const buttonThemeInput = (props: any, isSelected: boolean) => {
-	let theme = buttonThemeGeneric(props, isSelected, 'tertiary');
-	theme.backgroundColor = 'var(--epods--color-bg-tertiary)';
-	theme[':hover'].backgroundColor = 'var(--epods--color-bg-tertiary)';
-	theme[':active'].backgroundColor = 'var(--epods--color-bg-tertiary)';
-	theme[':disabled'].backgroundColor = 'var(--epods--color-bg-tertiary)';
-	return theme;
-}
 
 const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 	let theme = buttonThemeGeneric(props, isSelected, 'tertiary');
@@ -309,6 +301,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	};
 };
 
+
 const buttonThemeGeneric = (props: any, isSelected: boolean, variant) => {
 	return {
 		backgroundColor:
@@ -360,3 +353,13 @@ const buttonThemeGeneric = (props: any, isSelected: boolean, variant) => {
 		},
 	};
 };
+
+const buttonThemeInput = (props: any, isSelected: boolean) => {
+	let theme = buttonThemeGeneric(props, isSelected, 'tertiary');
+	theme.backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':hover'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':active'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	theme[':disabled'].backgroundColor = 'var(--epods--color-bg-tertiary)';
+	return theme;
+}
+

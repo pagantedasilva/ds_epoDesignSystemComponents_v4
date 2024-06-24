@@ -1,35 +1,10 @@
 import React, { ReactNode } from 'react';
 
 import { ButtonProps } from 'baseui/button';
-import { ButtonOverrides } from 'baseui/button';
-import { StyleObject } from '../../Themes';
-import { PopoverOverrides } from 'baseui/popover';
-import { PLACEMENT } from 'baseui/popover';
+import { ProjectData } from '../AppSwitcher/types';
+import { TETHER_PLACEMENT } from '../Tooltip/types';
 
 export type TIconSource = 'SVG' | 'ICON' | 'BASE64';
-
-export interface ProjectData {
-	/**
-	 * Unique identifier for the project
-	 */
-	id: string | number;
-	/**
-	 * Name of the project (Label to be displayed)
-	 */
-	label: string;
-	/**
-	 * Icon name or BASE64 string associated with the project
-	 */
-	icon: string;
-	/**
-	 * Type of the icon source ('SVG' | 'ICON' | 'BASE64')
-	 */
-	iconSource: TIconSource;
-	/**
-	 * URL associated with the project
-	 */
-	url?: string;
-}
 
 export type TSize = 'default' | 'compact';
 
@@ -83,17 +58,28 @@ export interface IProductLogo {
 	 */
 	productLogo?: boolean;
 	/**
+	 * Enable product logo section
+	 */
+	tooltipProductLogo?: string;
+	/**
 	 * Product logo classname
 	 */
 	productLogoClassname?: string;
 	/**
-	 * Product logo source
+	 * Render logo as ReactNode
 	 */
-	productLogoSource?: string;
+	productLogoContainer?: React.ReactNode;
 	/**
-	 * Render logo as svg 
+	 * Render logo as ReactNode
 	 */
-	productLogoAsSVG?: React.ReactNode;
+	tooltipPlacement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Shows product name as a tooltip when th eviewport is less then value.
+	 * The prop is corelated with the product name
+	 * See DFR usecase storybook
+	 * Default value: 1280px
+	 */
+	showProductLogoTooltipWhenViewportWidthHas?: number;
 }
 
 export interface IUtilityButtonType {
@@ -120,6 +106,10 @@ export interface IUtilityButtonType {
 	 * Button is active when a drawer is clicked or it can be return false
 	 */
 	isActive?: () => boolean;
+	/**
+	 * Matomo tracking id
+	 */
+	matomoId?: string;
 }
 
 export interface IUtilities {
@@ -170,7 +160,7 @@ export interface IUtilities {
 }
 
 // Dummy and Smart shared props
-interface IHeaderProps {
+interface IHeaderNeutralProps {
 	/**
 	 * Defines the background color of the header
 	 */
@@ -184,13 +174,21 @@ interface IHeaderProps {
 	 */
 	productName?: string;
 	/**
-	 * Defines left available layout. Left side of Utilities button;
+	 * Defines left available layout
 	 */
 	leftLayout?: ReactNode;
 	/**
 	 * Defines right available layout. Left side of Utilities button;
 	 */
 	rightLayout?: ReactNode;
+	/**
+	 * Defines classname of left available layout
+	 */
+	leftLayoutClassname?: string;
+	/**
+	 * Defines classname of right available layout. Left side of Utilities button;
+	 */
+	rightLayoutClassname?: string;
 	/**
 	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
@@ -216,7 +214,7 @@ interface IHeaderProps {
 	 */
 	helpTitle?: string;
 	/**
-	 * Settings container - ReactNode
+	 * Help container - ReactNode
 	 */
 	helpContainer?: ReactNode;
 	/**
@@ -225,7 +223,7 @@ interface IHeaderProps {
 	appSwitcherTitle?: string;
 }
 
-export type ISharedOwnProps = IHeaderProps & IProductLogo & ISidebarToggle & IUtilities;
+export type ISharedOwnProps = IHeaderNeutralProps & IProductLogo & ISidebarToggle & IUtilities;
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 

@@ -135,6 +135,7 @@
 		"webpack-bundle-analyzer": "4.1.0"
 	},
 	"dependencies": {
+		"@datapunt/matomo-tracker-react": "^0.5.1",
 		"@types/lodash": "4.14.172",
 		"axios": "1.6.0",
 		"axios-mock-adapter": "1.21.2",

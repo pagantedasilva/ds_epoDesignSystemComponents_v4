@@ -5,10 +5,11 @@ import { focusRingInset } from '../../Themes/base/focusRing';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
-import { Popover } from '../Popover';
+import { Popover, StatefulPopover } from '../Popover';
+import { TRIGGER_TYPE, PLACEMENT } from 'baseui/popover';
 import { Tooltip } from '../Tooltip';
 import { STYLES, SidebarSizes, SplitItemSizes, getSize } from './styles';
-import { SidebarContext } from './view';
+import { SidebarContext } from './utils';
 
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
@@ -19,13 +20,12 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 	isactive,
 	children,
 	size = 'default',
-	isContentPushed,
-	asOverlay,
 	hasSubitems = false,
 	subItems,
 	disabled,
 	className,
 	onClick,
+	triggerType,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -87,6 +87,65 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 		return `${(SplitItemSizes[size].leftWidth - 16) / 2 - 1}px`;
 	}, [size, isSplitted, isCollapsed]);
 
+	const PopoverWrapper = props => {
+		if (triggerType === TRIGGER_TYPE.click) {
+			return (
+				<Popover
+					isOpen={isPopoverOpen}
+					inverted
+					ignoreBoundary
+					autoFocus={true}
+					focusLock={true}
+					content={subItems}
+					placement="rightTop"
+					accessibilityType={'menu'}
+					triggerType={TRIGGER_TYPE.click}
+					showArrow={false}
+					onClick={e => {
+						setIsPopoverOpen(prev => {
+							return !prev;
+						});
+					}}
+					onClickOutside={e => {
+						setIsPopoverOpen(false);
+					}}
+					onEsc={() => {
+						setIsPopoverOpen(false);
+					}}
+				>
+					{props.children}
+				</Popover>
+			);
+		} else if (triggerType === TRIGGER_TYPE.hover) {
+			return (
+				<StatefulPopover
+					accessibilityType={'menu'}
+					triggerType={TRIGGER_TYPE.hover}
+					content={subItems}
+					placement={PLACEMENT.rightTop}
+					ignoreBoundary
+					// TODO: Make content accesible
+					// focusLock={true}
+					// returnFocus={true}
+					// showArrow={false}
+					showArrow={false}
+					overrides={{
+						Inner: {
+							style: () => ({
+								backgroundColor: 'var(--epods--color-bg)', // Override Inner background color
+								border: 'var(--epods--border-width) solid var(--epods--color-border-light)',
+							}),
+						},
+					}}
+				>
+					{props.children}
+				</StatefulPopover>
+			);
+		} else {
+			return <>{props.children}</>;
+		}
+	};
+
 	const Item: React.FC = props => (
 		<div
 			className={css({
@@ -108,7 +167,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			<ConditionalTooltip>
 				<Button
 					ref={itemRef}
-					data-epo="epo-sidebar-item"
 					theme="toggle-phantom"
 					isSelected={isactive == 'true' ? true : false}
 					shape="square"
@@ -190,7 +248,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{/*Right button */}
 			{isSplitted && (
 				<div
-					data-epo="epo-sidebar-item"
 					className={css({
 						width: rightButtonWidth,
 						display: 'flex',
@@ -198,27 +255,9 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 						justifyContent: 'center',
 					})}
 				>
-					<Popover
-						isOpen={isPopoverOpen}
-						onClick={() => {
-							setIsPopoverOpen(current => !current);
-						}}
-						onClickOutside={() => {
-							setIsPopoverOpen(false);
-						}}
-						onEsc={() => {
-							setIsPopoverOpen(false);
-						}}
-						inverted
-						ignoreBoundary
-						autoFocus={true}
-						focusLock={true}
-						content={subItems}
-						placement="rightTop"
-						accessibilityType={'none'}
-						triggerType={'click'}
-					>
+					<PopoverWrapper>
 						<Button
+						data-epo='epo-sidebar-item'
 							theme="toggle-phantom"
 							isSelected={isPopoverOpen}
 							shape="square"
@@ -242,7 +281,7 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
 								},
 							}}
 						/>
-					</Popover>
+					</PopoverWrapper>
 				</div>
 			)}
 		</div>

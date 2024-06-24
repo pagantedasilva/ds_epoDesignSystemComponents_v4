@@ -69,7 +69,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -77,6 +78,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 		</Button>
 		<Button
 			theme="toggle"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
 			onClick={() => {
@@ -84,7 +88,6 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -124,7 +127,8 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -132,6 +136,9 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 			</Button>
 			<Button
 				theme="toggle"
+				style={{
+					textWrap: 'nowrap'
+				}}	
 				isSelected={isFamilyCCDOpen}
 				onClick={() => {
 					console.log('Family CCD panel open');
@@ -160,12 +167,12 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 		<HeaderNeutral
 			{...args}
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
+			appSwitcherTitle='Apps and services'
+			settingsTitle='Settings'
 			productName='Digital file repository'
 			leftLayout={<div className='d-flex align-items-center'>
 				{leftLayout}

@@ -1,7 +1,9 @@
 import React from 'react';
 
 import { DropdownButton } from '..';
-
+import { Tooltip } from '../../Tooltip';
+import { Paragraph } from '../../Typography';
+import { LayerTooltip } from '../../Layer';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Panel, StatefulPanel } from '../../Panel';
 import { IDummyProps } from '../types';
@@ -10,6 +12,8 @@ import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+
+
 
 export default {
 	title: 'Basics/DropdownButton',
@@ -120,28 +124,39 @@ export const PlaygroundLite = (props: IDummyProps & { exampleItems: string }) =>
 
 	const myRef = React.useRef(null);
 
-	return (
-		<div style={{ height: '420px', padding: '10px' }} className="resizable" ref={myRef}>
-			<DropdownButton
-				/* {...args} */
-				popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
-				showArrow={showArrow}
-				icon={icon}
-				size={size}
-				isLoading={isLoading}
-				popoverPlacement={popoverPlacement}
-				ignoreBoundary={ignoreBoundary}
-				disabled={disabled}
-				isPopoverOpen={isPopoverOpen}
-				closeOnScroll={closeOnScroll}
-				theme={theme}
-				multiselect={multiselect}
-				styleListContainer={styleListContainer}
-				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
-				items={items}
-				popoverOverrides={args.popoverOverrides}
-			/>
-		</div>
+	return (<>
+		<LayerTooltip triggerType="hover" mouseTooltipLifetime={5000} mouseTooltipDelay={0}
+			content={
+				<Paragraph size={size as any} className="m-0 text-inverted">
+					Download invoice
+				</Paragraph>
+			}
+		>
+			<span >
+				<DropdownButton
+					/* {...args} */
+					popoverListOverrides={{ List: { props: { 'data-testid': 'test id list' } } }}
+					showArrow={showArrow}
+					icon={icon}
+					size={size}
+					isLoading={isLoading}
+					popoverPlacement={popoverPlacement}
+					ignoreBoundary={ignoreBoundary}
+					disabled={disabled}
+					isPopoverOpen={isPopoverOpen}
+					closeOnScroll={closeOnScroll}
+					theme={theme}
+					multiselect={multiselect}
+					styleListContainer={styleListContainer}
+					onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+					items={items}
+					popoverOverrides={args.popoverOverrides}
+					popoverMountNode={myRef.current}
+				/>
+			</span>
+		</LayerTooltip>
+		<small ref={myRef}></small>
+	</>
 	);
 };
 

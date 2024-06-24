@@ -19,6 +19,15 @@ export default {
 			},
 			default: 'default',
 		},
+		triggerType: {
+			description: 'Defines the size of the component based on a list of presets',
+			table: { category: 'Theme and layout' },
+			control: {
+				type: 'select',
+				options: ['click', 'hover'],
+			},
+			default: 'hover',
+		},
 	},
 	args: {
 		story: 'prod',
@@ -33,50 +42,11 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const SpecialOptions = () => {
-	const [css] = useStyletron();
-
-	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
-		return <span data-to={to} {...rest} />;
-	}
-
-	return (
-		<div className={'bg-light d-flex ' + css({ height: '600px', overflow: 'hidden' })}>
-			<div
-				className={css({
-					backgroundColor: 'var(--epods--color-bg)',
-					height: '100%',
-				})}
-			>
-				<Sidebar>
-					<SidebarGroup aria-label="Primary">
-						<SidebarItem icon="mode_edit" as="button">
-							Button item
-						</SidebarItem>
-						<SidebarItem icon="mode_edit" as={FakeLink} to="#">
-							Router link item
-						</SidebarItem>
-					</SidebarGroup>
-				</Sidebar>
-			</div>
-			<div className={'p-m d-flex flex-grow-1'}>
-				<p>
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-					culpa qui officia deserunt mollit anim id est laborum.
-				</p>
-			</div>
-		</div>
-	);
-};`,
+				code: ``,
 			},
 		},
 	},
 };
-
-
 
 type SidebarMenuItemProps = {
 	id: string;
@@ -96,9 +66,10 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
 			aria-expanded={isOpened}
 			aria-controls={menuId}
 			icon={props.icon}
-			customTooltip={props.customTooltip}	
+			customTooltip={props.customTooltip}
 			onClick={props.onClick}
 			className="test-classname"
+			triggerType={'hover'}
 		>
 			{props.children}
 		</SidebarSplitItem>

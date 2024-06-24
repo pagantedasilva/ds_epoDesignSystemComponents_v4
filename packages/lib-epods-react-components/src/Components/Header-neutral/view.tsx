@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { MatomoProvider, createInstance, useMatomo } from '@datapunt/matomo-tracker-react';
 
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
@@ -15,6 +16,8 @@ import { AppSwitcher } from '../AppSwitcher';
 import { CloseButtonComponent } from '../../Utilities/utils/CloseButtonComponent';
 import HeaderDivider from './Components/HeaderDivider';
 
+import { useResizeDetector } from '../../Lib/ResizeDetector';
+
 export const View = (props: IDummyProps) => {
 	const {
 		backgroundColor = 'var(--epods--color-bg)',
@@ -24,8 +27,7 @@ export const View = (props: IDummyProps) => {
 		onClickSidebarToggle,
 		productLogo,
 		productLogoClassname,
-		productLogoSource,
-		productLogoAsSVG,
+		productLogoContainer,
 		productName,
 		zIndex,
 		enableAppSwitcher,
@@ -47,12 +49,26 @@ export const View = (props: IDummyProps) => {
 		appSwitcherTitle = "App switcher",
 		leftLayout,
 		rightLayout,
+		leftLayoutClassname,
+		rightLayoutClassname,
+		tooltipProductLogo,
+		showProductLogoTooltipWhenViewportWidthHas,
 		...rest
 	} = props;
 
-	const [css]: any = useStyletron();
+	const instance = createInstance({
+		urlBase: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/',
+		siteId: 83,
+	})
 
-	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(ActiveSideCanvas.NONE);
+	const { trackPageView, trackEvent } = useMatomo()
+
+	const [css]: any = useStyletron();
+	const { width, height, ref: headerRef } = useResizeDetector<HTMLElement>({});
+
+	const [activeSideCanvas, setActiveSideCanvas] = useState<ActiveSideCanvas>(() => {
+		return ActiveSideCanvas.NONE;
+	});
 	const [isHeaderSideCanvasOpen, setIsHeaderSideCanvasOpen] = useState<boolean>(false);
 
 	const clearSideCanvas = () => {
@@ -64,7 +80,7 @@ export const View = (props: IDummyProps) => {
 		clearSideCanvas();
 	}
 
-	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-header-epo", epoDataAttributeValue: "header-right-container" });
+	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-epo", epoDataAttributeValue: "header-right-container" });
 	const headerContainerStyle = headerRootStyles({ size, backgroundColor, zIndex });
 
 	const handleSettingsClick = () => {
@@ -72,6 +88,8 @@ export const View = (props: IDummyProps) => {
 			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS)
 		});
 		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
+		trackEvent({ category: 'header-neutral-settings-button', action: 'click-event' })
+		trackEvent({ category: 'ds-header-settings-button', action: 'click-event' })
 	};
 
 	const handleHelpClick = () => {
@@ -88,96 +106,118 @@ export const View = (props: IDummyProps) => {
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
 
+	const renderSettingsContent = () => {
+		const { settingsContainer } = props;
+
+		if (typeof settingsContainer === 'function') {
+			return settingsContainer({ close: clearSideCanvas });
+		}
+		return settingsContainer;
+	};
+
+	const renderHelpContent = () => {
+		const { helpContainer } = props;
+
+		if (typeof helpContainer === 'function') {
+			return helpContainer({ close: clearSideCanvas });
+		}
+		return helpContainer;
+	};
+
 	return <>
-		<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
-			<div data-header="product" className='d-flex align-items-center'>
-				{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
-				{productLogo && <ProductLogo size={size} productLogoClassname={productLogoClassname} productLogoSource={productLogoSource} productLogoAsSVG={productLogoAsSVG} />}
-				{productName && <div className={css({
-					display: 'var(--epods--header-product-name-display)',
-					paddingRight: 'var(--epods--space-inset-s2)',
-				})}>{productName}</div>}
-				<HeaderDivider hasLeftSpacing={false} />
-			</div>
-			<div className='d-flex flex-grow-1 justify-content-between'>
-				<div>
-					{leftLayout}
+		{/*  <MatomoProvider value={instance}> */}
+			<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
+				<div data-header="product" className='d-flex align-items-center'>
+					{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
+					{productLogo && <ProductLogo
+						tooltipProductLogo={tooltipProductLogo}
+						size={size}
+						productLogoClassname={productLogoClassname}
+						productLogoContainer={productLogoContainer}
+						tooltipPlacement={toggleSidebar ? 'bottom' : 'bottomLeft'}
+						showProductLogoTooltipWhenViewportWidthHas={showProductLogoTooltipWhenViewportWidthHas} />}
+					{productName && <div className={css({
+						display: 'var(--epods--header-product-name-display)',
+						paddingRight: 'var(--epods--space-inset-s2)',
+					})}>{productName}</div>}
+					<HeaderDivider hasLeftSpacing={false} />
 				</div>
-				<div>
+				<div className='d-flex flex-grow-1 justify-content-between'>
+					{leftLayout}
 					{rightLayout}
 				</div>
-			</div>
-			<div data-header="utility-area" className='d-flex'>
-				<Utilities
-					size={size}
-					extraUtilityActions={extraUtilityActions}
-					enableAppSwitcher={enableAppSwitcher}
-					enableSettings={enableSettings}
-					enableHelp={enableHelp}
-					enable2ndWindow={enable2ndWindow}
-					onClickEnableAppSwitcher={() => {
-						handleGlobalNavigationClick();
-						return onClickEnableAppSwitcher;
-					}}
-					onClickEnableSettings={() => {
-						handleSettingsClick();
-						return onClickEnableSettings;
-					}}
-					onClickEnableHelp={() => {
-						handleHelpClick();
-						return onClickEnableHelp;
-					}}
-					onClickEnable2ndWindow={onClickEnable2ndWindow}
-					activeSideCanvas={activeSideCanvas}
-				/>
-			</div>
-		</HeaderContainer>
-		<SideCanvas
-			ref={ref}
-			className={css({ zIndex: '1 !important', padding: '200px' })}
-			offset={size === 'compact' ? "52px" : "70px"}
-			closeOnClickOutside
-			isOpen={isHeaderSideCanvasOpen}
-			onClose={() => setIsHeaderSideCanvasOpen(false)}
-			backdrop={true}
-			anchorPosition='right'>
-			<div>
-				{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
-					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 className={css({ ...sideCanvasTitleStyle })}>
-								{settingsTitle}
-							</h2>
-							<CloseButtonComponent onClick={() => clearSideCanvas()} />
-						</div>
-						{settingsContainer}
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.HELP && (
-					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 className={css({ ...sideCanvasTitleStyle })}>
-								{helpTitle}
-							</h2>
-							<CloseButtonComponent onClick={() => clearSideCanvas()} />
-						</div>
-						{helpContainer}
-					</div>
-				)}
-				{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
-					<div>
-						<div className='d-flex align-items-center justify-content-between p-m'>
-							<h2 className={css({ ...sideCanvasTitleStyle })}>
-								{appSwitcherTitle}
-							</h2>
-							<CloseButtonComponent onClick={() => clearSideCanvas()} />
-						</div>
+				<div className='d-flex' data-epo="header-right-container">
+					<Utilities
+						size={size}
+						extraUtilityActions={extraUtilityActions}
+						enableAppSwitcher={enableAppSwitcher}
+						enableSettings={enableSettings}
+						enableHelp={enableHelp}
+						enable2ndWindow={enable2ndWindow}
+						onClickEnableAppSwitcher={() => {
+							handleGlobalNavigationClick();
+							return onClickEnableAppSwitcher;
+						}}
+						onClickEnableSettings={() => {
+							handleSettingsClick();
+							return onClickEnableSettings;
+						}}
+						onClickEnableHelp={() => {
+							handleHelpClick();
+							return onClickEnableHelp;
+						}}
+						onClickEnable2ndWindow={onClickEnable2ndWindow}
+						activeSideCanvas={activeSideCanvas}
+					/>
+				</div>
+			</HeaderContainer>
+			<SideCanvas
+				ref={ref}
+				className={css({ zIndex: '1 !important', padding: '200px' })}
+				offset={size === 'compact' ? "42px" : "60px"}
+				closeOnClickOutside
+				isOpen={isHeaderSideCanvasOpen}
+				onClose={() => setIsHeaderSideCanvasOpen(false)}
+				backdrop={true}
+				anchorPosition='right'>
+				<div>
+					{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
 						<div>
-							<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
+								<h2 className={css({ ...sideCanvasTitleStyle })}>
+									{settingsTitle}
+								</h2>
+								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							</div>
+							{renderSettingsContent()}
 						</div>
-					</div>
-				)}
-			</div>
-		</SideCanvas>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.HELP && (
+						<div>
+							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
+								<h2 className={css({ ...sideCanvasTitleStyle })}>
+									{helpTitle}
+								</h2>
+								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							</div>
+							{renderHelpContent()}
+						</div>
+					)}
+					{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
+						<div>
+							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
+								<h2 className={css({ ...sideCanvasTitleStyle })}>
+									{appSwitcherTitle}
+								</h2>
+								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							</div>
+							<div>
+								<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
+							</div>
+						</div>
+					)}
+				</div>
+			</SideCanvas>
+		{/* </MatomoProvider> */}
 	</>
-}
+};

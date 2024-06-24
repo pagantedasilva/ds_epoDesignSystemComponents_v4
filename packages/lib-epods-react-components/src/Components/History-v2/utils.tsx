@@ -35,7 +35,9 @@ export function getUserRole(variable: string) {
 		case 'OCFD_DIRECTOR':
 			return 'OD';
 		case 'OCFD_FO':
-			return 'FO'
+			return 'FO';
+		case 'DIRECTOR':
+			return 'DI';
 		default:
 			return 'NA';
 	}

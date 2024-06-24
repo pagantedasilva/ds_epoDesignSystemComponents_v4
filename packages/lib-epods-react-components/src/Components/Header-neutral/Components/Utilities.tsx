@@ -6,9 +6,6 @@ import { ActiveSideCanvas, IActiveCanvas, IUtilities, IUtilityButtonType } from 
 import { iconWrapperStyle } from "../styles";
 import { MIcon } from "../../Icon";
 import { Button } from "../../Button";
-import { PriorityContainer } from "../../Priority-container";
-import ToggleDropdownButton from '../../Priority-container/Components/ToggleDropdownButton';
-import { ButtonGroup } from "../../Button-group";
 import { DropdownButton } from "../../Dropdown-button";
 
 const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
@@ -32,10 +29,11 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         ':hover': {
             cursor: 'pointer'
         },
-        ...iconWrapperStyle(size)
+        ...iconWrapperStyle(size),
+        marginRight: 'var(--epods--space-inset-xs2)',
     });
 
-    const utilitiesButtons = React.useMemo(() => {
+    const utilitiesButtons = () => {
         let utilities: IUtilityButtonType[] = [];
 
         /**
@@ -50,27 +48,51 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
                 label: extraIcon.label,
             }));
 
-            utilities =  [...extraUtilitiesIcons];
+            utilities = [...extraUtilitiesIcons];
         }
 
         if (enable2ndWindow) {
-            utilities = [...utilities, { label: '2nd window', type: ActiveSideCanvas.SECOND_WINDOW, icon: 'window_expand', onClickCallback: onClickEnable2ndWindow }]
+            utilities = [...utilities, { 
+                label: '2nd window', 
+                type: ActiveSideCanvas.SECOND_WINDOW, 
+                icon: 'window_expand', 
+                onClickCallback: onClickEnable2ndWindow,
+                matomoId: 'ds-header-second-window-button'
+            }]
         }
 
         if (enableHelp) {
-            utilities = [...utilities, { label: 'Help', type: ActiveSideCanvas.HELP, icon: 'help', onClickCallback: onClickEnableHelp }]
+            utilities = [...utilities, { 
+                label: 'Help', 
+                type: ActiveSideCanvas.HELP, 
+                icon: 'help', 
+                onClickCallback: onClickEnableHelp,
+                matomoId: 'ds-header-help-button'
+            }]
         }
 
         if (enableSettings) {
-            utilities = [...utilities, { label: 'Settings', type: ActiveSideCanvas.SETTINGS, icon: 'settings', onClickCallback: onClickEnableSettings }]
+            utilities = [...utilities, { 
+                label: 'Settings', 
+                type: ActiveSideCanvas.SETTINGS, 
+                icon: 'settings', 
+                onClickCallback: onClickEnableSettings,
+                matomoId: 'ds-header-settings-button'
+            }]
         }
 
         if (enableAppSwitcher) {
-            utilities = [...utilities, { label: 'App switcher', type: ActiveSideCanvas.APP_SWITCHER, icon: 'apps', onClickCallback: onClickEnableAppSwitcher }]
+            utilities = [...utilities, { 
+                label: 'App switcher', 
+                type: ActiveSideCanvas.APP_SWITCHER, 
+                icon: 'apps', 
+                onClickCallback: onClickEnableAppSwitcher,
+                matomoId: 'ds-header-app-switcher-button'
+            }]
         }
 
         return utilities;
-    }, [enableAppSwitcher, enableSettings, enableHelp, enable2ndWindow, extraUtilityActions]);
+    };
 
     const isSelectedInternalButton = (type) => {
         if (Object.values(ActiveSideCanvas).includes(activeSideCanvas)) {
@@ -80,43 +102,67 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
 
     return <>
         <DropdownButton
-            className={css({ display: 'var(--epods--header-utility-dropdown-button-display) !important' })}
-            icon={''}
-            iconChevron='more_horiz'
+            className={css({
+                display: 'var(--epods--header-utility-dropdown-button-display) !important',
+                ...iconWrapperStyle(size),
+                alignItems: 'center',
+            })}
+            buttonOverrides={{
+                BaseButton: {
+                    style: () => ({
+                        ...iconWrapperStyle(size),
+                    })
+                }
+            }}
+            size={size}
+            iconChevron=''
             theme="tertiary-phantom"
             aria-label="open utility buttons list"
             styleListContainer={{
                 width: '220px',
             }}
             onItemSelect={selectedItem => {
-                const { item: { onClickCallback }} = selectedItem;
+                const { item: { onClickCallback } } = selectedItem;
                 if (onClickCallback) {
                     onClickCallback();
                 }
             }}
-            items={utilitiesButtons.map(({ label, icon, onClickCallback, type, isActive }) => {
+            items={utilitiesButtons().map(({ label, icon, onClickCallback, type, isActive }) => {
                 return { label, icon, type, onClickCallback, isActive }
             })}
-        />
+        >
+            <MIcon
+                icon="more_horiz"
+                size="var(--epods--icon-medium)"
+            />
+        </DropdownButton>
         <div className={classname}>
-            {utilitiesButtons.map(({ type, icon, onClickCallback, isActive }, index) => {
+            {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId }, index) => {
                 return <Button className={iconContainerClassname}
-                    style={{
-                        order: `${utilitiesButtons.length} - ${index}`
-                    }}
                     isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                     onClick={(event) => {
                         onClickCallback && onClickCallback(event);
                     }}
+                    id={matomoId}
+                    data-matomo={icon}
+                    key={""+type+index}
                     tabIndex={0}
                     theme="tertiary-phantom"
                     arial-label={`${icon} label`}
+                    /**
+                     * Used only for header buttons. All the header buttons different width & height
+                     */
+                    overrides={{
+                        BaseButton: {
+                            style: () => ({
+                                ...iconWrapperStyle(size),
+                            })
+                        }
+                    }}
                     endEnhancer={() => <MIcon
                         icon={icon}
                         size="var(--epods--icon-medium)"
-                        color="var(--epods--color-text-primary)"
-                        title="menu icon"
-                        className={classname}
+                        title={`menu ${icon} icon`}
                     />}
                 />
             })}

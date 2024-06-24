@@ -63,6 +63,15 @@ export const ToogleActionButton = ({
 	</div>;
 };
 
+export const ThemeSecondary = ({
+	label,
+	items = _items,
+}) => {
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton theme="secondary" label={label} items={items} labeledBy='icon' />
+	</div>;
+};
+
 export const ThemeTertiary = ({
 	label,
 	items = _items,

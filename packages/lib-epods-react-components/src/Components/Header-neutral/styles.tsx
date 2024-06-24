@@ -1,5 +1,3 @@
-import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
-
 export const headerRootStyles = ({ zIndex, size, backgroundColor }) => {
 	return {
 		height: size == 'compact'
@@ -18,6 +16,7 @@ export const headerRootStyles = ({ zIndex, size, backgroundColor }) => {
 		backgroundColor,
 		color: 'var(--epods--color-text-primary)',
 		zIndex: zIndex || 1051, //  it should be more than --epods--zindex-off-canvas: 1050;
+		minWidth: '768px', 
 	};
 };
 

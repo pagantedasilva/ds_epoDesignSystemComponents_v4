@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { paddingSize } from '../../Utilities/utils/Theming';
-
+import { ISharedOwnProps } from './types';
 
 const PopoverFontSize: { [key: string]: string } = {
 	large: 'var(--epods--popover-large-font-size)',
@@ -38,7 +38,6 @@ export const tooltipBaseStyle = ($theme: any, props: any) => {
 		),
 		fontSize: fontSize,
 		lineHeight: lineHeight,
-		zIndex: 'var(--epods--zindex-tooltip)' as any,
 		':hover': {
 			cursor: 'pointer',
 		},
@@ -51,11 +50,12 @@ export const tooltipArrow = ($theme: any) => {
 	};
 };
 
-export const tooltipBody = ($theme: any) => {
+export const tooltipBody = ($theme: any, props: ISharedOwnProps) => {
 	return {
 		boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
 		'@media print': {
 			visibility: 'hidden',
 		},
+		zIndex: 'var(--epods--zindex-tooltip)',
 	} as StyleObject;
 };

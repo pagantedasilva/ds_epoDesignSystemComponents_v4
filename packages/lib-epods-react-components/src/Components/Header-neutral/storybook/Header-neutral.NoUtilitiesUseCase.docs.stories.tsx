@@ -54,7 +54,8 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 				setIsTOCOpen(!isTOCOpen);
 			}}
 			style={{
-				marginRight: 'var(--epods--space-inset-m)',
+				marginRight: 'var(--epods--space-inset-s2)',
+				textWrap: 'nowrap'
 			}}
 			size={args.size}
 		>
@@ -64,12 +65,14 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			theme="toggle"
 			endEnhancer={<EqualizeViewers size="small" />}
 			aria-label="equalise_viewers"
+			style={{
+				marginRight: 'var(--epods--space-inset-s2)',
+			}}
 			onClick={() => {
 				console.log('Equalise viewers')
 			}}
 			size={args.size}
 		/>
-		<HeaderDivider />
 	</div>;
 
 	const dossiers = ['EP15168899', 'EP06804383', 'EP20177698', '133166451', 'EP16188638', '15168899'];
@@ -109,7 +112,8 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 				}}
 				iconBefore="reports_statistics"
 				style={{
-					marginRight: 'var(--epods--space-inset-m)',
+					marginRight: 'var(--epods--space-inset-s2)',
+					textWrap: 'nowrap'
 				}}
 				size={args.size}
 			>
@@ -118,6 +122,9 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 			<Button
 				theme="toggle"
 				isSelected={isFamilyCCDOpen}
+				style={{
+					textWrap: 'nowrap'
+				}}	
 				onClick={() => {
 					console.log('Family CCD panel open');
 					setIsFamilyCCDOpen(!isFamilyCCDOpen)
@@ -129,7 +136,6 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 		</div>
 		<HeaderDivider />
 		<FileNumberInput
-			autofocus
 			dossiers={dossiers}
 			inputPlaceholder='Enter file number'
 			actionButtonTooltip="Open"
@@ -144,13 +150,13 @@ export const NoUtilitiesUseCase = ({ ...args }: HeaderNeutralProps) => {
 		<HeaderNeutral
 			{...args}
 			productLogo
-			productLogoAsSVG={<MIcon
+			productLogoContainer={<MIcon
 				icon="toolbar_position_top"
-				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-text-primary)"
-				title="menu icon"
+				size="var(--epods--icon-medium)"
 			/>}
 			productName='Digital file repository'
+			settingsTitle='Settings'
+			appSwitcherTitle='Apps and services'
 			leftLayout={<div className='d-flex align-items-center'>
 				{leftLayout}
 			</div>}
