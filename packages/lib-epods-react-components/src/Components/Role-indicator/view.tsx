@@ -19,7 +19,7 @@ export const View = (
 		className,
 		clampLine,
 		letterBreak,
-		asBadge = false,
+		asBadge = true,
 		onlyAvatar,
 		nameTooltipPlacement = 'auto',
 		tooltipPlacement = 'auto',

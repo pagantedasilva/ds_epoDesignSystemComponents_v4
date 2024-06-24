@@ -39,6 +39,7 @@ export const Name = ({
 							size,
 							asBadge,
 						) as StyleObject,
+						maxWidth: 'max-content'
 					})}`}
 				>
 				<Truncated

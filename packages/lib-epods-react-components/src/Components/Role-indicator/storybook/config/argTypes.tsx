@@ -72,7 +72,7 @@ export const argTypes = {
             },
         },
         control: { type: 'boolean' },
-        defaultValue: false
+        defaultValue: true
     },    
     size: {
         description: 'Defines the size of the component.',

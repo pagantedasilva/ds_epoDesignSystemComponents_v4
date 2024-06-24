@@ -15,6 +15,7 @@ import TransferProposeClass from '../PreviousActions/Components/TransferProposeC
 import Transfer from '../PreviousActions/Components/Transfer';
 import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
 import { useStyletron } from '../../../Themes';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export default {
 	title: 'EPO/History-v2',
@@ -23,16 +24,7 @@ export default {
 		story: 'prod',
 	},
 	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
 	},
 };
 

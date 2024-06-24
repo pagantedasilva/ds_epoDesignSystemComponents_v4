@@ -5,7 +5,6 @@ export const rootStyles = {
 	display: 'inline-flex',
 	alignItems: 'center',
 	maxWidth: '100%',
-	width: '100%',
 };
 
 export const avatarStyles = (size: string = 'default', background: boolean = false) => {
@@ -44,6 +43,8 @@ export const nameStyles = (size: any, asBadge: boolean) => {
 	} : {
 		fontSize: "var(--epods--font-size-c5)",
 		lineHeight: "var(--epods--line-height-c6)",
+		paddingLeft: '0',
+		paddingRight: '0',
 	}
 	return {
 		fontWeight: '100',
