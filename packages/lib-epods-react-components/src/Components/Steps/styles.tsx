@@ -32,7 +32,6 @@ export const StepBullet = styled('div', (props: StepBulletProps) => ({
 			: props.$readOnly
 				? 'var(--epods--color-bg-primary)'
 				: 'white',
-	paddingTop: props.$shape.includes('icon') ? '9px' : '2px',
 	border: props.$position === 'previous' && !props.$readOnly
 		? '2px var(--epods--color-bg-primary) solid'
 		: 'none',
@@ -40,6 +39,9 @@ export const StepBullet = styled('div', (props: StepBulletProps) => ({
 	textAlign: 'center',
 	width: props.$shape.includes('icon') ? '42px' : '26px',
 	height: props.$shape.includes('icon') ? '42px' : '26px',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
 	color: props.$position === 'next' || (props.$position === 'previous' && !props.$readOnly)
 		? 'var(--epods--color-bluegrey-900)'
 		: 'var(--epods--color-white)',
