@@ -67,6 +67,7 @@ export const UtilityComponent = () => {
 				theme="toggle"
 				iconBefore="mode_edit"
 				className="h-100 px-l border-0 rounded-0"
+				aria-label="edit"
 				isSelected={activeKeyDrawer['create']}
 				onClick={() => {
 					setActiveKey('create');
@@ -78,6 +79,7 @@ export const UtilityComponent = () => {
 				iconBefore="notifications"
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['notifications']}
+				aria-label="notifications"
 				onClick={() => {
 					setActiveKey('notifications');
 					setActiveKeyDrawer({ ...defaultConfig, notifications: true });
@@ -121,7 +123,7 @@ export const LogoDrawerBrandNameHeader = ({ ...args }: HeaderProps) => {
 				appName="This is a title"
 				globalMenu
 				onClickGlobalMenu={() => {
-					setDisplaySidebar(displaySidebar => !displaySidebar);
+					setDisplaySidebar((displaySidebar) => !displaySidebar);
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
@@ -159,7 +161,7 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 				appName="This is a title"
 				globalMenu
 				onClickGlobalMenu={() => {
-					setDisplaySidebar(displaySidebar => !displaySidebar);
+					setDisplaySidebar((displaySidebar) => !displaySidebar);
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
@@ -196,7 +198,7 @@ export const OnlyDrawerMenuInHeader = () => {
 			<Header
 				globalMenu
 				onClickGlobalMenu={() => {
-					setDisplaySidebar(displaySidebar => !displaySidebar);
+					setDisplaySidebar((displaySidebar) => !displaySidebar);
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
@@ -234,7 +236,7 @@ export const SampleHeaderWithoutFlexLayout = () => {
 			<Header
 				globalMenu
 				onClickGlobalMenu={() => {
-					setDisplaySidebar(displaySidebar => !displaySidebar);
+					setDisplaySidebar((displaySidebar) => !displaySidebar);
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
