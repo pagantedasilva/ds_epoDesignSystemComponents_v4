@@ -55,26 +55,33 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		size = 'default',
 		overrides,
 		getOptionLabel,
+		value,
+		startOpen,
+		onOpen,
+		onClose,
+		disabled,
+		readOnly,
+		multi,
 	} = props;
-	const [css] = useStyletron();
-	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
 
-	const containsNode = (parent: HTMLElement, child: HTMLElement) => {
-		return child && parent && parent.contains(child);
-	};
-	const innerRef = ref?.current;
-	const combinedRef = useCombinedRefs(ref, innerRef);
+	const [css] = useStyletron();
+	const [isExpanded, setIsExpanded] = useState<boolean>(!!startOpen);
+	const combinedRef = useCombinedRefs(ref, ref?.current);
 	const mountNodeRef = React.useRef<HTMLSpanElement>(null);
+
+	const containsNode = React.useCallback((parent: HTMLElement, child: HTMLElement) => {
+		return child && parent && parent.contains(child);
+	}, []);
 
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
 		if (localRef) {
-			localRef.handleTouchOutside = (event: TouchEvent) => {
-				const target = event.composedPath()[0];
+			const handleTouchOutside = (event: TouchEvent) => {
+				const target = event.composedPath()[0] as HTMLElement;
 
-				if (containsNode(localRef.dropdown.current, target as HTMLElement)) return;
+				if (containsNode(localRef.dropdown.current, target)) return;
 
-				if (!containsNode(localRef.anchor.current, target as HTMLElement)) {
+				if (!containsNode(localRef.anchor.current, target)) {
 					/**
 					 * There is no need to reset the input value
 					 * https://github.com/uber/baseweb/blob/8d2f903d34c52200603699b2d3c8132e53a990b4/src/select/select-component.js#L187
@@ -83,64 +90,79 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 			};
 
-			localRef.handleClickOutside = function (event: MouseEvent) {
-				const target = event.composedPath()[0];
+			const handleClickOutside = (event: MouseEvent) => {
+				const target = event.composedPath()[0] as HTMLElement;
+
 				if (localRef.justSelected) {
 					localRef.justSelected = false;
 					return;
 				}
-				if (containsNode(localRef.dropdown.current, target as HTMLElement)) {
-					return;
-				}
+
+				if (containsNode(localRef.dropdown.current, target)) return;
 
 				const isFocused = localRef.state.isFocused || localRef.state.isPseudoFocused;
-				if (isFocused && !containsNode(localRef.anchor.current, target as HTMLElement)) {
+				if (isFocused && !containsNode(localRef.anchor.current, target)) {
 					localRef.handleBlur(event);
 				}
 			};
-		}
-	}, [combinedRef]);
 
-	const getLabel = ({ option }: Option) => {
-		const itemBefore =
-			props.value && props.value.find((element: Option) => element.id == option.id) ? (
+			localRef.handleTouchOutside = handleTouchOutside;
+			localRef.handleClickOutside = handleClickOutside;
+		}
+	}, [combinedRef, containsNode]);
+
+	const getLabel = React.useCallback(
+		({ option }: Option) => {
+			const itemBefore = value?.find((element: Option) => element.id == option.id) ? (
 				<span>{elementBefore(props, option, 'selected')}</span>
 			) : (
 				<span>{elementBefore(props, option, 'default')}</span>
 			);
 
-		return (
-			<React.Fragment>
-				{option.separator ? (
-					<div
-						className={css({
-							height: '1px',
-							background: 'var(--epods--color-border-light)',
-							width: '100%',
-							marginTop: '0',
-							marginBottom: '0',
-						})}
-					></div>
-				) : (
-					<div
-						style={{
-							display: 'flex',
-							alignItems: 'center',
-							width: '100%',
-							height: 'var(--epods--list-item-' + size + '-height)',
-						}}
-					>
-						<span>{itemBefore}</span>
-						<span>{option.before}</span>
-						{/* Note: we need font-family inherit as the selected one
+			return (
+				<>
+					{option.separator ? (
+						<div
+							className={css({
+								height: '1px',
+								background: 'var(--epods--color-border-light)',
+								width: '100%',
+								marginTop: '0',
+								marginBottom: '0',
+							})}
+						/>
+					) : (
+						<div
+							style={{
+								display: 'flex',
+								alignItems: 'center',
+								width: '100%',
+								height: `var(--epods--list-item-${size}-height)`,
+							}}
+						>
+							<span>{itemBefore}</span>
+							<span>{option.before}</span>
+							{/* Note: we need font-family inherit as the selected one
 					is bold and the global styles for the span override this :( */}
-						<OptionLabel>{option.label}</OptionLabel>
-						<span>{option.after}</span>
-					</div>
-				)}
-			</React.Fragment>
-		);
-	};
+							<OptionLabel>{option.label}</OptionLabel>
+							<span>{option.after}</span>
+						</div>
+					)}
+				</>
+			);
+		},
+		[css, value, props, size],
+	);
+
+	const handleOpen = React.useCallback(() => {
+		setIsExpanded(true);
+		onOpen && onOpen();
+	}, [onOpen]);
+
+	const handleClose = React.useCallback(() => {
+		setIsExpanded(false);
+		onClose && onClose();
+	}, [onClose]);
 
 	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef);
 
@@ -150,22 +172,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<SelectComponent
 					{...props}
 					ref={combinedRef}
-					valueComponent={props.multi ? MultiValue : SingleValue}
+					valueComponent={multi ? MultiValue : SingleValue}
 					error={error}
 					onBlurResetsInput={false}
 					backspaceRemoves={backspaceRemoves}
 					getOptionLabel={getOptionLabel || getLabel}
 					labelKey={labelKey}
 					valueKey={valueKey}
-					disabled={props.disabled || props.readOnly}
-					onOpen={() => {
-						setIsExpanded(true);
-						props.onOpen && props.onOpen();
-					}}
-					onClose={() => {
-						setIsExpanded(false);
-						props.onClose && props.onClose();
-					}}
+					disabled={disabled || readOnly}
+					onOpen={handleOpen}
+					onClose={handleClose}
 					overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				/>
 				<span ref={mountNodeRef}></span>

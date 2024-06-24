@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useState } from 'react';
 import { mergeOverrides } from 'baseui';
-import { Overrides } from 'baseui/overrides';
 import { useStyletron } from '../../Themes';
 import { overrides as customOverrides } from './overrides';
 import { Dropdown } from '../Dropdown';
@@ -97,6 +96,72 @@ const FirstUsageModalContent = ({
 	);
 };
 
+const useRecentDossiers = (recentOpenedDossiers, updateRecentDossiers) => {
+	const localStorageDossiersString = localStorage.getItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY);
+	const localStorageDossiers =
+		localStorageDossiersString && (JSON.parse(localStorageDossiersString) as DossierOption[]);
+
+	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(
+		recentOpenedDossiers || localStorageDossiers || [],
+	);
+
+	const addRecentDossier = (selectedDossier) => {
+		if (selectedDossier) {
+			if (recentDossiers?.find(dossier => dossier?.id === selectedDossier?.id)) return;
+
+			const newDossiers =
+				recentDossiers?.length === 3
+					? [...recentDossiers?.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
+					: [...recentDossiers, selectedDossier];
+
+			setRecentDossiers(newDossiers);
+
+			localStorage.setItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY, JSON.stringify(newDossiers));
+		}
+	};
+
+	const handleSelectDossier = (selectedDossier) => {
+		if (!recentOpenedDossiers) {
+			addRecentDossier(selectedDossier);
+		}
+		updateRecentDossiers(selectedDossier);
+	};
+
+	return { recentDossiers, handleSelectDossier };
+};
+
+const DropdownContent = ({
+	firstUsage,
+	inputValue,
+	noResultMsg,
+	learnMoreLink,
+	learnMoreLinkLabel,
+	displayCheckboxValue,
+	onChangeDisplayCheckbox,
+	externalLink,
+	externalLinkLabel,
+}) => {
+	if (noResultMsg) return noResultMsg;
+	return firstUsage ? (
+		<FirstUsageModalContent
+			learnMoreLink={learnMoreLink}
+			learnMoreLinkLabel={learnMoreLinkLabel}
+			displayCheckboxValue={displayCheckboxValue}
+			onChangeDisplayCheckbox={onChangeDisplayCheckbox}
+		/>
+	) : (
+		<NoResultsModalContent value={inputValue} externalLinkLabel={externalLinkLabel} externalLink={externalLink} />
+	);
+};
+
+const handleInputChange = (event, setInputValue, onSearchTrigger) => {
+	const value = event?.target?.value;
+	setInputValue(value);
+	if (onSearchTrigger) {
+		onSearchTrigger(value);
+	}
+};
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		searchResult = [],
@@ -124,38 +189,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const [isExpanded, setIsExpanded] = useState<boolean>(false);
 	const [css] = useStyletron();
-	const localStorageDossiersString = localStorage.getItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY);
-	const localStorageDossiers =
-		localStorageDossiersString && (JSON.parse(localStorageDossiersString) as DossierOption[]);
-
 	const [inputValue, setInputValue] = useState<any>();
 	const [value, setValue] = useState<any>(initialValue ? [initialValue] : []);
-	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(
-		recentOpenedDossiers || localStorageDossiers || [],
-	);
 
-	const updateRecentDossiers = (selectedDossier: DossierOption) => {
-		// selectedDossier is null onClear
-		if (selectedDossier) {
-			if (recentDossiers?.find(dossier => dossier?.id === selectedDossier?.id)) return;
-
-			const newDossiers =
-				recentDossiers?.length === 3
-					? [...recentDossiers?.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
-					: [...recentDossiers, selectedDossier];
-
-			setRecentDossiers(newDossiers);
-
-			localStorage.setItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY, JSON.stringify(newDossiers));
-		}
-	};
-
-	const handleSelectDossier = (selectedDossier: DossierOption) => {
-		!recentOpenedDossiers && updateRecentDossiers(selectedDossier);
-		onSelectDossier && onSelectDossier(selectedDossier);
-	};
-
-	const getLabel = ({ option }: DossierOption) => option.label;
+	const { recentDossiers, handleSelectDossier } = useRecentDossiers(recentOpenedDossiers, onSelectDossier);
 
 	const options = firstUsage
 		? []
@@ -175,7 +212,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				value={value}
 				options={options as any}
 				placeholder="EP12345678"
-				getOptionLabel={getLabel}
+				getOptionLabel={({ option }) => option.label}
 				onChange={
 					((param: any) => {
 						setValue(param.value);
@@ -184,31 +221,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 				onOpen={() => setIsExpanded(true)}
 				onClose={() => setIsExpanded(false)}
-				onInputChange={(event: any) => {
-					setInputValue((event?.target as HTMLInputElement)?.value);
-					onSearchTrigger && onSearchTrigger(event?.target?.value);
-				}}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+				onInputChange={(event: any) => handleInputChange(event, setInputValue, onSearchTrigger)}
+				overrides={overrides ? mergeOverrides(localOverrides, overrides) : localOverrides}
 				error={error}
 				disabled={disabled}
 				positive={positive}
 				readOnly={readOnly}
 				noResultsMsg={
-					noResultMsg ||
-					(firstUsage ? (
-						<FirstUsageModalContent
-							learnMoreLink={learnMoreLink}
-							learnMoreLinkLabel={learnMoreLinkLabel}
-							displayCheckboxValue={displayCheckboxValue}
-							onChangeDisplayCheckbox={onChangeDisplayCheckbox}
-						/>
-					) : (
-						<NoResultsModalContent
-							value={inputValue}
-							externalLinkLabel={externalLinkLabel}
-							externalLink={externalLink}
-						/>
-					))
+					<DropdownContent
+						firstUsage={firstUsage}
+						inputValue={inputValue}
+						noResultMsg={noResultMsg}
+						learnMoreLink={learnMoreLink}
+						learnMoreLinkLabel={learnMoreLinkLabel}
+						displayCheckboxValue={displayCheckboxValue}
+						onChangeDisplayCheckbox={onChangeDisplayCheckbox}
+						externalLink={externalLink}
+						externalLinkLabel={externalLinkLabel}
+					/>
 				}
 				disableClearTooltip={disableClearTooltip}
 				{...rest}

@@ -9,13 +9,10 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 			},
 			description: {
 				component: '',

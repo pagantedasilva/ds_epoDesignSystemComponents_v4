@@ -1,11 +1,10 @@
-import { flattenTree, propagateSelectChange } from './utils';
+import { flattenTree, onComponentBlur, propagateSelectChange } from './utils';
 
 import React, { useRef } from 'react';
 import meta from '../../meta-data.json';
 import { handleKeyDown } from './keyEvents';
 import { useTree } from './reducer';
 import { baseClassNames, clickActions, treeTypes, TreeviewProps } from './types';
-import { onComponentBlur } from './utils';
 import { Node } from './viewNode';
 
 export const TreeView = React.forwardRef(function TreeView(
@@ -109,12 +108,17 @@ export const TreeView = React.forwardRef(function TreeView(
 			))}
 		</ul>
 	);
-})
+});
 
 export {
-	Label, LabelActions, LabelArrow,
-	LabelCheckBox, LabelContainer, LabelIcon, LinkLabel, TreeItem,
-	TreeItemElement
+	Label,
+	LabelActions,
+	LabelArrow,
+	LabelCheckBox,
+	LabelContainer,
+	LabelIcon,
+	LinkLabel,
+	TreeItem,
+	TreeItemElement,
 } from './viewTreeItem';
 export { flattenTree, propagateSelectChange };
-

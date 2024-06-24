@@ -1,11 +1,7 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
-import { FormControl, FormControlFieldset } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Checkbox } from '..';
-import { Tooltip } from '../../Tooltip';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Forms/Checkbox/Variants/List Item',
@@ -18,7 +14,6 @@ export default {
 					<Primary />
 				</div>
 			),
-
 		},
 	},
 };
@@ -36,7 +31,7 @@ export const ListItem = () => {
 					setCheckA(e.target.checked);
 				}}
 				isListItem
-				size='deafult'
+				size="deafult"
 			>
 				Checkbox label
 			</Checkbox>

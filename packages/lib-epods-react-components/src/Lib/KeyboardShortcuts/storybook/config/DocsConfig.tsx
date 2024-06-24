@@ -1,7 +1,3 @@
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
 import React from 'react';
 
 export const infoDescription = {
@@ -13,7 +9,7 @@ export const infoDescription = {
 	drupal: '',
 	figma: '',
 	storybook: '',
-	repository: 'ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git',
+	repository: 'https://git.epo.org/web/ds_epoDesignSystemComponents.git',
 	original: '',
 	usedby: ['Header'],
 	uses: [],
