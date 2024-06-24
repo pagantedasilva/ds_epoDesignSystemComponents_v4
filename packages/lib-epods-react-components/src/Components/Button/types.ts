@@ -11,6 +11,7 @@ export declare const THEME: {
 	readonly outline: 'outline';
 	readonly 'tertiary-phantom': 'tertiary-phantom';
 	readonly 'toggle-phantom': 'toggle-phantom';
+	readonly input: 'input';
 };
 export declare const SHAPE: {
 	readonly default: 'default';

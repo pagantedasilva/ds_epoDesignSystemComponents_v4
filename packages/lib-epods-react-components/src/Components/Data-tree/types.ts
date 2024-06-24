@@ -1,4 +1,5 @@
 import { TreeTableProps } from 'primereact/treetable';
+import { ExtendedPaginatorTemplate } from '../Paginator/types';
 
 export declare const Size: {
 	readonly mini: 'mini';
@@ -16,9 +17,14 @@ export interface ISharedOwnProps {
 	 * @defaultValue default
 	 */
 	size?: keyof typeof Size;
+	/**
+	 * Template of the paginator. For details, refer to the template section of the paginator documentation for further options.
+	 * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
+	 */
+	paginatorTemplate?: ExtendedPaginatorTemplate;
 }
 
-export type ISharedExternalProps = Omit<TreeTableProps, 'size'>;
+export type ISharedExternalProps = Omit<TreeTableProps, 'size' | 'paginatorTemplate'>;
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 

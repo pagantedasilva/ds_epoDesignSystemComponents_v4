@@ -1,17 +1,18 @@
 import React from 'react';
-import { IDummyProps } from './types';
-import { ToolbarWrapper, toolbarChildStyle } from './styles';
-import meta from '../../meta-data.json';
 import { useStyletron } from 'styletron-react';
+import meta from '../../meta-data.json';
+import { ToolbarWrapper, toolbarChildStyle } from './styles';
+import { IDummyProps } from './types';
 
 const ToolbarContainer = ({ className, children, size = 'default', ...rest }: IDummyProps) => {
-	const [css]: any = useStyletron();
+	const [css] = useStyletron();
 	const _size: any = {
 		mini: '35px',
 		compact: '45px',
 		default: '55px',
 		large: '65px',
 	};
+
 	return (
 		<ToolbarWrapper
 			data-epo={`epo-toolbar-${meta.version}`}
@@ -28,7 +29,7 @@ const ToolbarContainer = ({ className, children, size = 'default', ...rest }: ID
 				return React.cloneElement(
 					// @ts-ignore
 					child,
-					{ size: size, style: toolbarChildStyle() },
+					{ size: size, style: toolbarChildStyle(_size) },
 				);
 			})}
 		</ToolbarWrapper>

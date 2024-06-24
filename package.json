@@ -54,6 +54,8 @@
 		"@babel/preset-flow": "^7.23.3",
 		"@babel/preset-react": "^7.23.3",
 		"@babel/preset-typescript": "^7.23.3",
+		"@ckeditor/ckeditor5-react": "5.1.0",
+		"@datapunt/matomo-tracker-react": "^0.5.1",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-image": "^3.0.3",
 		"@rollup/plugin-json": "4.1.0",

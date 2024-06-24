@@ -19,7 +19,7 @@ import {
 } from '@dnd-kit/sortable';
 import { restrictToHorizontalAxis } from '@dnd-kit/modifiers';
 import { CSS } from '@dnd-kit/utilities';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu-next';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../../Contextmenu';
 import { List } from '../../../../List';
 import ReactFocusLock from 'react-focus-lock';
 

@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "3.1.82",
+	"version": "3.1.105",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -15,7 +15,7 @@
 		"build-prod": "rollup --config config-files/rollup.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --collectCoverage",
 		"test-u": "npm test -- -u",
-		"test:single": "jest Tab --verbose --env=jsdom --passWithNoTests",
+		"test:single": "jest Accordion --verbose --env=jsdom --passWithNoTests",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --no-watchman --maxWorkers=5 --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -45,6 +45,7 @@
 		"@dnd-kit/core": "6.1.0",
 		"@dnd-kit/modifiers": "7.0.0",
 		"@dnd-kit/sortable": "8.0.0",
+		"@floating-ui/react": "^0.26.16",
 		"@fontsource/open-sans": "5.0.17",
 		"@fontsource/source-sans-pro": "5.0.8",
 		"@react-aria/focus": "3.15.0",

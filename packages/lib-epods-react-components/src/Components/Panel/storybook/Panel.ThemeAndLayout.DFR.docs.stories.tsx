@@ -3,7 +3,7 @@ import React from 'react';
 import { Panel } from '..';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../Contextmenu-next';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../Contextmenu';
 import { Paragraph } from '../../Typography';
 
 export default {

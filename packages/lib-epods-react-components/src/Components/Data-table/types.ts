@@ -1,4 +1,5 @@
 import { DataTableProps, DataTableValueArray } from 'primereact/datatable';
+import { ExtendedPaginatorTemplate } from '../Paginator/types';
 
 export interface ISmartState {}
 
@@ -16,10 +17,15 @@ export interface ISharedOwnProps {
 	 * @defaultValue default
 	 */
 	size?: keyof typeof Size;
+	/**
+	 * Template of the paginator. For details, refer to the template section of the paginator documentation for further options.
+	 * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
+	 */
+	paginatorTemplate?: ExtendedPaginatorTemplate;
 }
 
 // We want our own size definition
-export type ISharedExternalProps = Omit<DataTableProps<DataTableValueArray>, 'size'>;
+export type ISharedExternalProps = Omit<DataTableProps<DataTableValueArray>, 'size' | 'paginatorTemplate'>;
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 

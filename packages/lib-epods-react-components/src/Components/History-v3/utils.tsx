@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { ApplicationNumber } from '../../Themes/themeProvider/components/applicationNumber';
+import { ApplicationNumberThemes } from '../Application-number/themes';
 
 export function injectData(node: ReactNode, props: any) {
 	return React.Children.map(node, child => {
@@ -15,37 +15,37 @@ export function getPhaseDetails(phase: string) {
 		S: {
 			code: 'S',
 			label: 'Search',
-			backgroundColor: ApplicationNumber.phaseSearchBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phaseSearchBackgroundColor
 		},
 		E: {
 			code: 'E',
 			label: 'Examination',
-			backgroundColor: ApplicationNumber.phaseExaminationBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phaseExaminationBackgroundColor
 		},
 		O: {
 			code: 'O',
 			label: 'Opposition',
-			backgroundColor: ApplicationNumber.phaseOppositionBackgroundColor,
+			backgroundColor: ApplicationNumberThemes.phaseOppositionBackgroundColor,
 		},
 		A: {
 			code: 'A',
 			label: 'Appeal',
-			backgroundColor: ApplicationNumber.phaseAppealBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phaseAppealBackgroundColor
 		},
 		P: {
 			code: 'P',
 			label: 'Post grand',
-			backgroundColor: ApplicationNumber.phasePostGrandBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phasePostGrandBackgroundColor
 		},
 		I: {
 			code: 'I',
 			label: 'Intake',
-			backgroundColor: ApplicationNumber.phaseIntakeBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phaseIntakeBackgroundColor
 		},
 		R: {
 			code: 'R',
 			label: 'Receiving Section Office',
-			backgroundColor: ApplicationNumber.phaseReceivingSectionOfficeBackgroundColor
+			backgroundColor: ApplicationNumberThemes.phaseReceivingSectionOfficeBackgroundColor
 		}
 	};
 
@@ -78,7 +78,9 @@ export function getUserRole(variable: string) {
 		case 'OCFD_DIRECTOR':
 			return 'OD';
 		case 'OCFD_FO':
-			return 'FO'
+			return 'FO';
+		case 'DIRECTOR':
+			return 'DI';
 		default:
 			return 'NA';
 	}

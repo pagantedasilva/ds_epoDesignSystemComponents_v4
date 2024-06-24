@@ -91,6 +91,14 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+	/**
+	 * Callback called when firstUsage is true
+	 */
+	onChangeDisplayCheckbox?: (event) => void;
+	/**
+	 * Callback called when input is changed
+	 */
+	onInputChange?: (event) => void;
 }
 
 // External libraries props shared between smart and dummy

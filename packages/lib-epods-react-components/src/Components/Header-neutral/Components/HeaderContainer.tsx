@@ -6,7 +6,8 @@ import { useStyletron } from '../../../Themes';
 import { headerRootStyles } from '../styles';
 import { IDummyProps } from '../types';
 
-const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 'default', ...rest }: IDummyProps) => {
+const HeaderContainer = (props: IDummyProps) => {
+	const { className, children, backgroundColor, zIndex, size = 'default', ...rest } = props;
 	const [css]: any = useStyletron();
 
 	let cssClass = css(headerRootStyles({ backgroundColor, zIndex, size }));
@@ -15,7 +16,7 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, size = 
 	}
 
 	return (
-		<header data-epo={`epo-header-neutral-${meta.version}`} data-header-epo="header-right-container" className={cssClass} {...rest}>
+		<header data-epo={`epo-header-neutral-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);

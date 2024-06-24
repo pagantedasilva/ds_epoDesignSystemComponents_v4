@@ -293,7 +293,7 @@ export const argTypes = {
 		control: { type: 'number' },
 	},
 	asTitle: {
-		description: 'Render the input as an editable title',
+		description: ' Render as a title (only when used with phantom input kind)',
 		table: {
 			category: 'Theme and layout',
 			type: {

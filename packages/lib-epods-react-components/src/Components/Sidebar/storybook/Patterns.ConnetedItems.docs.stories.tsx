@@ -5,14 +5,42 @@ import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 import { StatefulPopover } from '../../Popover';
+import { argTypes } from './config/argTypes';
+
 export default {
 	title: 'Navigation/Sidebar/Patterns/Connected Items',
 	component: Sidebar,
 	argTypes: {
-		widthExpanded: { table: { category: 'Theme and layout' }, defaultValue: '300px' },
-		defaultIsCollapsed: { table: { category: 'Theme and layout' }, defaultValue: false },
+		...argTypes,
+		widthExpanded: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'string',
+				},
+			},
+			control: { type: 'text' },
+			defaultValue: '300px',
+		},
+		defaultIsCollapsed: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'boolean',
+				},
+			},
+			control: { type: 'boolean' },
+			defaultValue: false,
+		},
 		collapseButtonPlacement: {
-			table: { category: 'Theme and layout' },
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: ['top', 'bottom'],
+				},
+			},
+			control: { type: 'select' },
+			description: 'Defines the placement of the collapse/expand button on the sidebar',
 			options: ['top', 'bottom'],
 			defaultValue: 'top',
 		},
@@ -20,30 +48,61 @@ export default {
 		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
 		onIsCollapsedChange: { table: { disable: true } },
-		hideCollapseButton: { table: { category: 'Theme and layout' }, defaultValue: false },
-		asOverlay: { table: { category: 'Theme and layout' }, defaultValue: false },
-		fixable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
-		resizable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' }, defaultValue: false },
+		hideCollapseButton: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'boolean',
+				},
+			},
+			control: { type: 'boolean' },
+			description: 'Hides the collapse/expand button from the component',
+			defaultValue: false,
+		},
+		asOverlay: {
+			description: 'Shows the sidebar as an overlay',
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'boolean',
+				},
+			},
+			control: { type: 'boolean' },
+			defaultValue: false,
+		},
+		fixable: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'boolean',
+				},
+			},
+			control: { type: 'boolean' },
+			defaultValue: false,
+		},
+		resizable: {
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: 'boolean',
+				},
+			},
+			control: { type: 'boolean' },
+			defaultValue: false,
+		},
 		size: {
-			table: { category: 'Theme and layout' },
+			table: {
+				category: 'Theme and layout',
+				type: {
+					summary: ['mini', 'compact', 'default', 'large'],
+				},
+			},
 			control: {
 				type: 'select',
 				options: ['mini', 'compact', 'default', 'large'],
 			},
 			default: 'default',
 		},
-		// -----------------------------------
-		/* id: { table: { disable: true } },
-		key: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		name: { table: { disable: true } },
-		tabIndex: { table: { disable: true } },
-		'input-props': { table: { disable: true } }, */
 	},
 	parameters: {
 		docs: {
@@ -70,6 +129,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 		subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 	} & React.ComponentProps<typeof SidebarItem>;
 
+	// TODO: replace with common SidebarMenuItem component
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
 		const menuId = useId();
 
