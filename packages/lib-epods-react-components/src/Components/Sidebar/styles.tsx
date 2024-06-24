@@ -56,6 +56,10 @@ export const SidebarSizes: {
 	},
 };
 
+// Split Option
+export const ACTIVE_BAR_WIDTH = 3;
+export const EXPANDED_RIGHT_WIDTH = 35;
+
 export const SplitItemSizes = {
 	default: { leftWidth: 27, rightWidth: 19 },
 	compact: { leftWidth: 27, rightWidth: 17 },

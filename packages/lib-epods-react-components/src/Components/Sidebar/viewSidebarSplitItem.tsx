@@ -8,7 +8,7 @@ import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
 import { Tooltip } from '../Tooltip';
-import { STYLES, SidebarSizes, SplitItemSizes, getSize } from './styles';
+import { STYLES, SidebarSizes, SplitItemSizes, getSize, ACTIVE_BAR_WIDTH, EXPANDED_RIGHT_WIDTH } from './styles';
 import { SidebarContext } from './utils';
 
 const ConditionalTooltip = ({ children, hasTooltip, isCollapsed, customTooltip, tooltipContent }) => {
@@ -152,12 +152,9 @@ const Item = ({
   <div
     className={css({
       display: 'flex',
-      alignItems: 'stretch',
-      justifyContent: 'flex-start',
-      overflow: 'hidden',
+      justifyContent: 'space-between',
       borderBottom: '1px solid var(--epods--color-border-light)',
-      className,
-      position: 'relative',
+      ...className,
       /* Right blue border */
       borderRightWidth: isactive === 'true' ? `${ACTIVE_BAR_WIDTH}px` : undefined,
       borderRightColor: 'var(--epods--color-bg-primary)',
@@ -277,9 +274,6 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
   const itemRef = useRef<any>();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
-  const ACTIVE_BAR_WIDTH = 3;
-  const EXPANDED_RIGHT_WIDTH = 35;
-
   useEffect(() => {
     // @ts-ignore
     if (isactive == 'true') {
@@ -292,8 +286,15 @@ export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
   }, [subItems, hasSubitems]);
 
   const leftButtonWidth = useMemo(() => {
-    if (!isSplitted || !isCollapsed) return `100%`;
-    return `${SplitItemSizes[size].leftWidth}px`;
+    if (isCollapsed || !isSplitted) {
+      return "100%"
+    } else {
+      if (isactive) {
+        return `calc(100% - ${EXPANDED_RIGHT_WIDTH - ACTIVE_BAR_WIDTH}px)`;
+      } else {
+        return `calc(100% - ${EXPANDED_RIGHT_WIDTH}px)`;
+      }
+    }
   }, [size, isCollapsed, isSplitted]);
 
   /**
