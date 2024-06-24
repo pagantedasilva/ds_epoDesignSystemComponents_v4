@@ -34,7 +34,6 @@ module.exports = {
 		'../src/Components/Dropdown/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/DrupalWrapper/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Editor/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Examiner/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/External-panel/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/File-number-input/**/*.stories.@(tsx|mdx)',
