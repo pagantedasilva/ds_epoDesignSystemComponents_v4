@@ -13,7 +13,7 @@ import { useSimpleFocusManager } from '../index';
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Multi Select 2',
+	title: 'Utils/Menus/Multi Select 2',
 	component: Input,
 	argTypes: {},
 	args: {

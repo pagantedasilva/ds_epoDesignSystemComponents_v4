@@ -14,7 +14,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Nested Select',
+	title: 'Utils/Menus/Nested Select',
 	component: Input,
 	argTypes: {},
 	args: {

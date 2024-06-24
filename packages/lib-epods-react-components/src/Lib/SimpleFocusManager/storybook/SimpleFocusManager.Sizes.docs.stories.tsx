@@ -10,7 +10,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Size Compact',
+	title: 'Utils/Menus/Size Compact',
 	component: Input,
 	argTypes: {},
 	args: {

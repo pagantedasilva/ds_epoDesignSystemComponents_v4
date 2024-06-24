@@ -17,7 +17,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/ComboBox',
+	title: 'Utils/Menus/ComboBox',
 	component: Input,
 	argTypes: {},
 	args: {

@@ -10,7 +10,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Signals',
+	title: 'Utils/Menus/Signals',
 	component: Input,
 	argTypes: {},
 	args: {

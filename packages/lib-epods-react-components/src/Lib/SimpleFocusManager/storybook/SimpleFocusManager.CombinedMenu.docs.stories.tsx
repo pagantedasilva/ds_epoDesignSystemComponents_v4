@@ -9,7 +9,7 @@ import { DropdownButton } from '../../../Components/Dropdown-button';
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Combined Menu',
+	title: 'Utils/Menus/Combined Menu',
 	component: Input,
 	argTypes: {},
 	args: {

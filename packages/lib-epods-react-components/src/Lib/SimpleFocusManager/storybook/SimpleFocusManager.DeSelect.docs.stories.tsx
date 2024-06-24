@@ -10,7 +10,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Deselect',
+	title: 'Utils/Menus/Deselect',
 	component: Input,
 	argTypes: {},
 	args: {

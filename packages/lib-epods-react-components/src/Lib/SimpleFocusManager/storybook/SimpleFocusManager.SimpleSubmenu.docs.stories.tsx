@@ -11,7 +11,7 @@ import { useSelectHandler } from '../../../Components/ItemList/components/Utils'
 
 
 export default {
-	title: 'Utils/SimpleFocusManager (experimental)/Menus/Submenu',
+	title: 'Utils/Menus/Submenu',
 	component: Input,
 	argTypes: {},
 	args: {
