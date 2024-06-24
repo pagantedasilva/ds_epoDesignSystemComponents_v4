@@ -72,6 +72,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<>
 			<Steps
+				data-testid={testId}
 				activeIndex={2}
 				ref={ref}
 				model={newItems}

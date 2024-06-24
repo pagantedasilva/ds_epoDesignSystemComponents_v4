@@ -33,7 +33,6 @@ const NON_MIGRATED_COMPONENTS = [
 	'/src/Components/SessionTabs',
 	'/src/Components/Settings-panel',
 	'/src/Components/SideCanvas',
-	'/src/Components/Stepper',
 	'/src/Components/Time-picker',
 	'/src/Components/Toaster',
 	'/src/Components/Toggle',
