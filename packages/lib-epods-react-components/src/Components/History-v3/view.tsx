@@ -13,6 +13,7 @@ import LastEntryAction from './Components/LastEntryAction';
 import { getPhaseDetails } from './utils';
 import moment from 'moment';
 import { Spinner } from '../Spinner';
+import { useResizeDetector } from 'react-resize-detector';
 
 export const View = memo((props: HistoryProps) => {
     const {
@@ -32,6 +33,16 @@ export const View = memo((props: HistoryProps) => {
     } = props;
     const [expandedMainPanel, setExpandedMainPanel] = useState(true);
     const [resetExpandCollapse, setResetExpandCollapse] = useState(false);
+	const { width, height, ref: containerRef } = useResizeDetector<HTMLDivElement>({});
+	const [hideName, setHideName] = React.useState("")
+    
+	React.useEffect(() => {
+		if (width && width < 650) {
+			setHideName("hide-role-names");
+		} else {
+			setHideName("");
+		}
+	}, [width]);
 
     const lastAction: HistoryAction | null = useMemo(() => {
         let lastActionEvent: HistoryAction | null = null;
@@ -171,6 +182,12 @@ export const View = memo((props: HistoryProps) => {
     const noPreviousActions = historyEvents.length <= 0;
 
     return (
+        <div ref={containerRef} className={hideName}>
+            <style>
+                {`.hide-role-names [data-epo="epo-roleindicator"] {
+                max-width: 30px !important;
+                }`}
+            </style>
         <HistoryContainer expanded={expanded ? 1 : 0}>
             <Panel
                 size="mini"
@@ -214,7 +231,7 @@ export const View = memo((props: HistoryProps) => {
                                     {lastAction?.phase && <Badge
                                         id="last-activity-phase-header-badge"
                                         backgroundColor={getPhaseDetails(lastAction.phase)?.backgroundColor}
-                                        className={`last-activity-phase-header-badge ml-s mr-m my-auto ${css({
+                                        className={`last-activity-phase-header-badge mr-m my-auto ${css({
                                             minWidth: 'max-content !important',
                                             color: 'var(--epods--color-text-inverted)'
                                         })}`}
@@ -297,13 +314,13 @@ export const View = memo((props: HistoryProps) => {
                                                         color: 'var(--epods--color-bluegrey-600) !important',
                                                     })}`}
                                                 >
-                                                    {`${history.currentAction?.processName} (Selected)`}
-                                                </H5>
+                                                   <span className="mr-s">{`${history.currentAction?.processName} (Selected)`}</span> 
+                                                   </H5>
                                                 {history.currentAction?.entryList && (
                                                     <Badge
                                                         id="history-current-action-badge"
                                                         size="compact"
-                                                        className={`history-current-action-badge ml-s mr-m ${css({
+                                                        className={`history-current-action-badge mr-m ${css({
                                                             minWidth: 'max-content !important',
                                                             marginTop: 'auto',
                                                             marginBottom: 'auto',
@@ -379,12 +396,12 @@ export const View = memo((props: HistoryProps) => {
                                                             color: 'var(--epods--color-bluegrey-600) !important',
                                                         })}`}
                                                     >
-                                                        {pastAction.processName}
-                                                    </H5>
+                                                        <span className="mr-s">{pastAction.processName}</span>
+                                                        </H5>
                                                     {pastAction.entryList && (
                                                         <Badge
                                                             size="compact"
-                                                            className={`ml-s mr-m ${css({
+                                                            className={` mr-m ${css({
                                                                 minWidth: 'max-content !important',
                                                                 marginTop: 'auto',
                                                                 marginBottom: 'auto',
@@ -431,18 +448,19 @@ export const View = memo((props: HistoryProps) => {
                     <div className="d-flex m-m">
                         <H4
                             id="history-header"
-                            className={`history-header ${css({
+                            className={`history-header mr-m ${css({
                                 marginBottom: 'auto !important',
                                 fontWeight: '600 !important',
                                 color: 'var(--epods--color-bluegrey-800) !important',
                             })}`}
                         >
-                            {historyTitle}
-                        </H4>
-                        <Badge className="ml-s history-badge">0</Badge>
+                            <span className="mr-s">{historyTitle}</span>
+                            </H4>
+                            <Badge className="history-badge">0</Badge>
                     </div>
                 )}
             </Panel>
         </HistoryContainer>
+        </div>
     );
 });

@@ -30,15 +30,7 @@ export const avatarStyles = (size: string = 'default', background: boolean = fal
 };
 
 
-export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLine: number, asBadge: boolean) => {
-	const _cssTruncation = jsTruncation ? {} : {
-		display: '-webkit-inline-box !important',
-		'-webkit-line-clamp': clampLine,
-		'-webkit-box-orient': 'vertical',
-		overflow: 'hidden !important',
-		whiteSpace: 'normal !important',
-	}
-	const _letterBreak = letterBreak ? { lineBreak: 'anywhere' } : {}
+export const nameStyles = (size: any, asBadge: boolean) => {
 	const _badgeBorder = asBadge ? {
 		...borderWidth('1px'),
 		borderStyle: 'solid',
@@ -66,7 +58,5 @@ export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLin
 		':focus': {
 			...focusRingInset
 		},
-		..._cssTruncation,
-		..._letterBreak
 	}
 }

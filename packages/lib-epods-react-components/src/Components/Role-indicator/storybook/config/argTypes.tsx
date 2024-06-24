@@ -62,7 +62,7 @@ export const argTypes = {
         },
         control: { type: 'text' },
         defaultValue: 'Exa',
-    },
+    },    
     asBadge: {
         description: 'Displays the content as a badge.',
         table: {
@@ -73,7 +73,7 @@ export const argTypes = {
         },
         control: { type: 'boolean' },
         defaultValue: false
-    },
+    },    
     size: {
         description: 'Defines the size of the component.',
         table: {
@@ -87,7 +87,7 @@ export const argTypes = {
             options: ['mini', 'compact', 'default', 'large'],
         },
         defaultValue: 'mini'
-    },
+    },    
     outlined: {
         description: 'Determines if the component has an outline.',
         table: {
@@ -98,7 +98,7 @@ export const argTypes = {
         },
         control: { type: 'boolean' },
         defaultValue: false
-    },
+    },    
     onlyAvatar: {
         description: 'Displays only the avatar.',
         table: {
@@ -130,39 +130,6 @@ export const argTypes = {
         },
         control: { type: 'object' },
     },
-    truncateOnResize: {
-        description: 'Truncates the text on resize.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: false
-    },
-    truncateOnSignal: {
-        description: 'Truncates the text based on a signal.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: true
-    },
-    truncateOnIntervals: {
-        description: 'Truncates the text at intervals.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'Boolean',
-            },
-        },
-        control: { type: 'boolean' },
-        defaultValue: false
-    },
     letterBreak: {
         description: 'Enables breaking at letters.',
         table: {
@@ -172,18 +139,7 @@ export const argTypes = {
             },
         },
         control: { type: 'boolean' },
-        defaultValue: false
-    },
-    clampHeight: {
-        description: 'Sets the clamp height.',
-        table: {
-            disable: true,
-            type: {
-                summary: 'height',
-            },
-        },
-        control: { type: 'number' },
-        defaultValue: 40
+        defaultValue: true
     },
     clampLine: {
         description: 'Sets the number of lines for clamping.',
@@ -206,28 +162,6 @@ export const argTypes = {
         },
         control: { type: 'number' },
         defaultValue: 3
-    },
-    tooltipDelay: {
-        description: 'Delay before showing the tooltip, in milliseconds.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'miliseconds',
-            },
-        },
-        control: { type: 'number' },
-        defaultValue: 1000
-    },
-    refreshInterval: {
-        description: 'Interval for refreshing the tooltip, in milliseconds.',
-        table: {
-            category: 'Content',
-            type: {
-                summary: 'miliseconds',
-            },
-        },
-        control: { type: 'number' },
-        defaultValue: 2000
     },
     tooltipText: {
         description: 'Text to display in the tooltip.',

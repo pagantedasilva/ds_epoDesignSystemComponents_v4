@@ -88,22 +88,16 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: RoleIndicatorProps) => {
-	const [signal, setSignal] = React.useState(false);
 	const [onlyAvatar, setonlyAvatar] = React.useState(args.name);
 	const [css] = useStyletron()
 	return (
-		<>
-			<Container
-				skipOnMount={true}
-				refreshRate={args.refreshInterval}
-				className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
+			<div className="m-s mb-l p-m d-flex align-items-center resizable-x border border-info border-dashed rounded overflow-hidden">
 
-				<RoleIndicator {...args} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
-				<RoleIndicator {...args} truncateOnSignal={signal} className={css({ minWidth: onlyAvatar ? '38px' : '60px', maxWidth: '180px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
-			</Container>
-			<Button className="ml-s" theme="secondary" onClick={(e) => { setSignal(e) }} >Send signal</Button>
-		</>
+				<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+				<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator>
+				<RoleIndicator {...args} name={args.name} className={css({ minWidth: onlyAvatar ? '38px' : '60px', height: '30px' }) + " pr-s2 "} ></RoleIndicator >
+
+		</div>
 	);
 };
 
