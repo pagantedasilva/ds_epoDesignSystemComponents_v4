@@ -106,6 +106,7 @@
 
 		.p-inputtext {
 			width: 100%;
+			height: var(--epods--height-input);
 		}
 
 		.p-treetable-tbody>tr>td:first-child {
@@ -117,16 +118,26 @@
 		}
 
 		&.p-treetable-sm .p-treetable-tbody>tr>td {
-			padding: var(--epods--space-inset-s)
+			padding: var(--epods--space-inset-s);
 		}
 
-		.p-treetable-toggle {
+		.p-treetable-toggle,
+		.p-checkbox {
 			padding: 0 !important;
-			margin-right: 6px !important;
+			margin-bottom: 2px !important;
 			min-width: 0 !important;
 			width: var(--epods--icon-small) !important;
 			height: var(--epods--icon-small) !important;
 		}
+
+		.p-treetable-toggle {
+			margin-right: 6px !important;
+		}
+
+		.p-checkbox {
+			margin-right: 8px !important;
+		}
+
 
 		.p-treetable-search {
 			max-width: 300px;
