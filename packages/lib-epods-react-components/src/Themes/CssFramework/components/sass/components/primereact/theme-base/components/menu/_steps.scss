@@ -13,6 +13,8 @@
             border-radius: $borderRadius;
             background: $stepsItemBg;
             width: 100%;
+            cursor: pointer;
+            text-decoration: none !important;
 
             .p-steps-number {
                 color: $stepsItemNumberColor;
@@ -24,20 +26,12 @@
                 font-size: $stepsItemNumberFontSize;
                 z-index: 1;
                 border-radius: $stepsItemNumberBorderRadius;
-
-                &:hover {
-                    text-decoration: none;
-                }
             }
 
             .p-steps-title {
                 margin-top: $inlineSpacing;
                 color: $stepsItemTextColor;
                 white-space: break-spaces;
-
-                &:hover {
-                    text-decoration: none;
-                }
             }
 
             &:not(.p-disabled):focus-visible {

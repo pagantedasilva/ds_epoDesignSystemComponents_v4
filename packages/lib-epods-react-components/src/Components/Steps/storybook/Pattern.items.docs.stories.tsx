@@ -43,7 +43,7 @@ export const Icons = ({
 				<a className="p-menuitem-link" data-pc-section="action"
 					onClick={() => { if (readOnly === false) { setActiveIndex(itemIndex) } }}>
 					<span className="p-steps-number" data-pc-section="step">
-						<MIcon icon={item.icon} size="24px"></MIcon>
+						<MIcon icon={item.icon} size={size == "large" ? "24px" : "18px"}></MIcon>
 					</span>
 					<span className="p-steps-title" data-pc-section="label">
 						{item.label}
