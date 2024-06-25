@@ -48,7 +48,7 @@ export const BottomContainer: StyletronComponent<any, any> = styled('div', {
 
 export const TopLeft: StyletronComponent<any, any> = styled('div', {
 	display: 'flex',
-	minWidth: '30px',
+	minWidth: '150px',
 	'.text-bold': {
 		fontWeight: '600',
 	},
@@ -72,6 +72,7 @@ export const Comment: StyletronComponent<any, any> = styled('span', () => ({
 	msFlexDirection: 'column',
 	fontSize: '16px',
 	marginTop: '6px',
+	whiteSpace: 'pre-wrap'
 }));
 
 export const EventDate: StyletronComponent<any, any> = styled('span', {

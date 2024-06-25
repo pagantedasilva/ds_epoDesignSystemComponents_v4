@@ -99,13 +99,9 @@ export type ISmartCustomProps = ISharedProps;
  */
 export type IDummyProps = ISharedProps & ISharedExternalProps;
 
-// export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ----------------------------------
  */
-// export interface IHandlers {
-// 	// onChangeHandler: SelectProps['onChange'];
-// }

@@ -4,7 +4,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Toolbar, ToolbarProps } from '..';
 import { Button } from '../../Button';
 import { ButtonGroup } from '../../Button-group';
-import { ToolbarMoreButton } from '../Dropdown-button/view';
+import { ToolbarMoreButton } from './Dropdown-button/view';
 
 export default {
     title: 'Experimental/Toolbar Example',
@@ -50,9 +50,9 @@ export const ToolbarExample = (args: ToolbarProps) => {
                 </ButtonGroup>
                 <ButtonGroup mode={'checkbox'} selected={[1]}
                     theme="toggle">
-                    <Button iconBefore="mode_edit"></Button>
-                    <Button iconBefore="search"></Button>
-                    <Button iconBefore="chat"></Button>
+                    <Button iconBefore="mode_edit">{''}</Button>
+                    <Button iconBefore="search">{''}</Button>
+                    <Button iconBefore="chat">{''}</Button>
                 </ButtonGroup>
                 <ToolbarMoreButton />
             </Toolbar>

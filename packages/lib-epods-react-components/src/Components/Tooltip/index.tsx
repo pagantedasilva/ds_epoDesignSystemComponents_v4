@@ -1,8 +1,8 @@
+import { ACCESSIBILITY_TYPE, TRIGGER_TYPE } from 'baseui/popover';
 import React from 'react';
 import { Popover, PopoverProps, StatefulPopover, StatefulPopoverProps } from '../Popover';
 import { ISmartProps } from './types';
 import { StatefulTooltip as StatefulView } from './viewStateful';
-import { ACCESSIBILITY_TYPE, TRIGGER_TYPE } from 'baseui/popover';
 
 export type TooltipProps = Omit<ISmartProps, 'css'>;
 

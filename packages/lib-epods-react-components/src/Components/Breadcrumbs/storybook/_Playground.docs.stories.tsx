@@ -4,6 +4,7 @@ import { Breadcrumbs, BreadcrumbsProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
+import { IItems } from '../types';
 
 export default {
 	title: 'Navigation/Breadcrumbs',
@@ -29,10 +30,18 @@ export const PlaygroundLite = ({
 	...args
 }: BreadcrumbsProps & { displayHomeIcon?: boolean }) => {
 	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
-
+	const values: IItems[] = [
+		{ home: true, href: '#parent' },
+		{ label: 'Link 1', href: '#parent' },
+		{ label: 'Link 2', href: '#parent' },
+		{ icon: 'search', label: 'Link 3', href: '#parent' },
+		{ label: 'Link 4', href: '#parent' },
+		{ label: 'Link 5', href: '#parent' },
+		{ label: 'Link 6', href: '#parent' },
+	];
 	return (
 		<div className="p-s">
-			<Breadcrumbs {...args} items={newItems}></Breadcrumbs>
+			<Breadcrumbs items={values} collapsePopover={true} collapse />
 		</div>
 	);
 };

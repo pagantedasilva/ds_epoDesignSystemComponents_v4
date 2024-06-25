@@ -22,7 +22,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ successValue = 100, size = 'large', showLabel = true, ...args }: IPropTypes) => {
+export const PlaygroundLite = (props: IPropTypes) => {
+	const { successValue = 100, size = 'large', showLabel = true, ...args } = props;
 	const [value, setValue] = React.useState<number>(0);
 	setTimeout(() => {
 		setValue(value >= successValue ? 0 : value + 5);

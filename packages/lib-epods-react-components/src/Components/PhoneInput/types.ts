@@ -1,5 +1,6 @@
 import { PhoneInputProps } from 'baseui/phone-input';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React from 'react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -75,6 +76,16 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+export interface IHandlers {}
+
+export interface IOvveridesProps {
+	props: IDummyProps,
+	css: any,
+	mountNodeRef: React.RefObject<any>,
+	combinedRef: React.RefObject<any>,
+	dataProps: any,
+	dataAria: any,
+	noDataAriaProps: any,
+	IOverrides: any,
+	flagOverrides: any,
 }

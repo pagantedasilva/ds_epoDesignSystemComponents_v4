@@ -4,7 +4,7 @@ import React from 'react';
 import { LayerTooltip } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
-import { Paragraph } from '../../Typography';
+import { Paragraph, TParagraph } from '../../Typography';
 
 // LayerTooltip tests:
 //
@@ -167,10 +167,10 @@ describe('LayerTooltip component with defined props and child components (Button
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -276,10 +276,10 @@ describe('LayerTooltip component with defined props and child components (P)', (
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<p className="hoverParagraph">Hover me</p>
@@ -356,10 +356,10 @@ describe('LayerTooltip component with defined props and child components (IMG)',
 			mouseTooltipLifetime={5000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<img src="https://picsum.photos/130" alt="test image" />
@@ -438,10 +438,10 @@ describe('LayerTooltip component (size variations) - large', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -507,10 +507,10 @@ describe('LayerTooltip component (size variations) - compact', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -576,10 +576,10 @@ describe('LayerTooltip component (size variations) - mini', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -647,10 +647,10 @@ describe('LayerTooltip component (placement variations) - left', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -716,10 +716,10 @@ describe('LayerTooltip component (placement variations) - right', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -785,10 +785,10 @@ describe('LayerTooltip component (placement variations) - top', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -854,10 +854,10 @@ describe('LayerTooltip component (placement variations) - auto', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -923,10 +923,10 @@ describe('LayerTooltip component (placement variations) - bottomRight', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -992,10 +992,10 @@ describe('LayerTooltip component (placement variations) - rightBottom', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1061,10 +1061,10 @@ describe('LayerTooltip component (placement variations) - topLeft', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1130,10 +1130,10 @@ describe('LayerTooltip component (placement variations) - topRight', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1199,10 +1199,10 @@ describe('LayerTooltip component (placement variations) - rightTop', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1268,10 +1268,10 @@ describe('LayerTooltip component (placement variations) - bottomLeft', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1337,10 +1337,10 @@ describe('LayerTooltip component (placement variations) - leftBottom', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1406,10 +1406,10 @@ describe('LayerTooltip component (placement variations) - leftTop', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="hover"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1481,10 +1481,10 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 			mouseTooltipLifetime={1000}
 			triggerType="click"
 			content={
-				<Paragraph className="m-0 text-inverted">
+				<TParagraph className="m-0 text-inverted">
 					Tether component provides a behavior where its content positioned relatively to a provided anchor
 					element.
-				</Paragraph>
+				</TParagraph>
 			}
 		>
 			<Button ellipsis onClick={() => null}>
@@ -1560,7 +1560,7 @@ describe('LayerTooltip component (triggerType variations) - Click', () => {
 describe('Component with tooltip prop', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<div style={{ margin: '125px auto 125px 500px' }}>
-			<Paragraph
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1571,7 +1571,7 @@ describe('Component with tooltip prop', () => {
 				}}
 			>
 				Hover Me
-			</Paragraph>
+			</TParagraph>
 		</div>,
 	);
 
@@ -1659,7 +1659,7 @@ describe('Component with tooltip prop', () => {
 describe('Component with tooltip prop', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<div style={{ margin: '125px auto 125px 500px' }}>
-			<Paragraph
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1671,8 +1671,8 @@ describe('Component with tooltip prop', () => {
 				}}
 			>
 				Hover Me
-			</Paragraph>
-			<Paragraph
+			</TParagraph>
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1684,8 +1684,8 @@ describe('Component with tooltip prop', () => {
 				}}
 			>
 				Hover Me
-			</Paragraph>
-			<Paragraph
+			</TParagraph>
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1697,8 +1697,8 @@ describe('Component with tooltip prop', () => {
 				}}
 			>
 				Hover Me
-			</Paragraph>
-			<Paragraph
+			</TParagraph>
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1710,7 +1710,7 @@ describe('Component with tooltip prop', () => {
 				}}
 			>
 				Hover Me
-			</Paragraph>
+			</TParagraph>
 		</div>,
 	);
 
@@ -1736,7 +1736,7 @@ describe('Component with tooltip prop', () => {
 describe('Component with tooltip prop - offset as undefined', () => {
 	const DPComponentDefault = wrappedWithTheme(
 		<div style={{ margin: '125px auto 125px 500px' }}>
-			<Paragraph
+			<TParagraph
 				className="m-0"
 				tooltip={{
 					triggerType: 'hover',
@@ -1749,7 +1749,7 @@ describe('Component with tooltip prop - offset as undefined', () => {
 				offset={{ top: undefined, left: undefined }}
 			>
 				Hover Me
-			</Paragraph>
+			</TParagraph>
 		</div>,
 	);
 

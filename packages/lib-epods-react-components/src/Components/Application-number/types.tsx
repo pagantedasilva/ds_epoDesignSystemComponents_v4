@@ -109,15 +109,15 @@ export interface ISharedOwnProps {
 	 */
 	procedureType: TProcedureTypes;
 	/**
-	 * Callback called when application number is called
+	 * Callback called when application number copy is called
 	 */
 	applicationNumberCopyCallback?: (data: string | unknown) => void;
 	/**
-	 * Callback called when dossier number is called
+	 * Callback called when dossier number copy is called
 	 */
 	dossierNumberCopyCallback?: (data: string | unknown) => void;
 	/**
-	 * Callback called when publication number is called
+	 * Callback called when publication number copy is called
 	 */
 	publicationNumberCopyCallback?: (data: string | unknown) => void;
 	/**

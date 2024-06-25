@@ -1,11 +1,9 @@
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
-import { FormControl } from '../../Form-control';
 import { Dropdown } from '..';
-import { useStyletron } from '../../../Themes';
-import { ISmartProps, Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { MIcon } from '../../Icon';
+import { FormControl } from '../../Form-control';
+import { ISmartProps, Value } from '../types';
 
 export default {
 	title: 'Forms/Dropdown/Patterns/Popover Enhancer',
@@ -18,7 +16,7 @@ export default {
 					<Primary />
 				</div>
 			),
-		}
+		},
 	},
 };
 
@@ -36,12 +34,12 @@ export const PopoverEnhancer = (args: ISmartProps) => {
 			>
 				<Dropdown
 					labelKey="label"
-					id='dynamicId-201'
+					id="dynamicId-201"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
 					value={value}
-					onChange={params => setValue(params.value)}
+					onChange={(params) => setValue(params.value)}
 					options={[
 						{ label: 'Aqua', id: '#00FFFF' },
 						{ label: 'Aquamarine', id: '#7FFFD4' },

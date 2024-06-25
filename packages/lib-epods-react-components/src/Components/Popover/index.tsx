@@ -2,9 +2,9 @@ import React from 'react';
 
 import { ISmartProps as ISmartPropsSttFull } from './typesStateful';
 import { StatefulPopover as StatefulView } from './viewStateful';
-import { ISmartProps } from './typesStateless';
 import { StatelessPopover as StatelessView } from './viewStateless';
 import {
+	ISmartProps,
 	TriggerType as _TRIGGER_TYPE,
 	AccessibilityType as _ACCESSIBILITY_TYPE,
 	TetherPlacement as _TETHER_PLACEMENT,

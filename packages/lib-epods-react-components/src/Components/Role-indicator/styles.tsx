@@ -1,19 +1,16 @@
-import { focusRing, focusRingInset } from "../../Themes/base/focusRing";
+import { focusRingInset } from "../../Themes/base/focusRing";
 import { borderColor, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
 
 export const rootStyles = {
 	display: 'inline-flex',
 	alignItems: 'center',
 	maxWidth: '100%',
-	width: '100%',
 };
 
-export const avatarStyles = (size: any = 'default', background: boolean = false) => {
+export const avatarStyles = (size: string = 'default', background: boolean = false) => {
 	return {
 		backgroundColor: background ? 'var(--epods--color-bg-avatar)' : 'var(--epods--color-bg)',
-		//width: size == 'mini' ? '26px' : '30px',
 		minWidth: size == 'mini' ? '26px' : '30px',
-		//maxWidth: size == 'mini' ? '26px' : '30px',
 		height: size == 'mini' ? '26px' : '30px',
 		minHeight: size == 'mini' ? '26px' : '30px',
 		maxHeight: size == 'mini' ? '26px' : '30px',
@@ -32,15 +29,7 @@ export const avatarStyles = (size: any = 'default', background: boolean = false)
 };
 
 
-export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLine: number, size: any, asBadge: boolean) => {
-	const _cssTruncation = jsTruncation ? {} : {
-		display: '-webkit-inline-box !important',
-		'-webkit-line-clamp': clampLine,
-		'-webkit-box-orient': 'vertical',
-		overflow: 'hidden !important',
-		whiteSpace: 'normal !important',
-	}
-	const _letterBreak = letterBreak ? { lineBreak: 'anywhere' } : {}
+export const nameStyles = (size: any, asBadge: boolean) => {
 	const _badgeBorder = asBadge ? {
 		...borderWidth('1px'),
 		borderStyle: 'solid',
@@ -54,13 +43,13 @@ export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLin
 	} : {
 		fontSize: "var(--epods--font-size-c5)",
 		lineHeight: "var(--epods--line-height-c6)",
+		paddingLeft: '0',
+		paddingRight: '0',
 	}
-	const _badgesize = asBadge ? {} : {}
 	return {
 		fontWeight: '100',
 		marginTop: '0',
 		marginBottom: '0',
-		//marginLeft: '0',
 		marginLeft: 'var(--epods--space-inset-xs2)',
 		fontFamily: "var(--epods--font-base)",
 		color: "var(--epods--color-text-primary)",
@@ -70,7 +59,5 @@ export const nameStyles = (jsTruncation: boolean, letterBreak: boolean, clampLin
 		':focus': {
 			...focusRingInset
 		},
-		..._cssTruncation,
-		..._letterBreak
 	}
 }

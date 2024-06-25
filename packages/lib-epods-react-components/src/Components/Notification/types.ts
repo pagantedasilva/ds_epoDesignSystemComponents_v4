@@ -2,7 +2,7 @@ import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import React from 'react';
 
-export declare const KIND : {
+export declare const KIND: {
 	readonly info: 'info';
 	readonly positive: 'positive';
 	readonly warning: 'warning';
@@ -51,12 +51,18 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
-
-	children?: React.ReactNode,
+	/**
+	 * Children of the notification
+	 */
+	children?: React.ReactNode;
+	/**
+	 * Hides notification icon
+	 */
+	showIcon?: boolean;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = Omit<ToastProps, "children">;
+type ISharedExternalProps = Omit<ToastProps, 'children'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

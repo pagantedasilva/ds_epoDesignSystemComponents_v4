@@ -5,8 +5,9 @@ import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import meta from '../../meta-data.json';
 import { overridesInput } from './overridesInput';
-import { overridesShared as calendarOverrides } from '../Calendar-base/overrides';
 import { Input, MaskedInput } from 'baseui/input';
+import { calendarOverrides } from './overridesCalendar';
+
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css] = useStyletron();

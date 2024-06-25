@@ -1,4 +1,4 @@
-import { Primary } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { Dropdown } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -23,10 +23,13 @@ export default {
 
 const FIRST_CHILD = [
 	{
-		id: '0', label: 'Go back',
-		before: <span className="bg-canvas borer border-light rounded d-flex align-items-center mr-s">
-			<MIcon icon="keyboard_arrow_left" />
-		</span>
+		id: '0',
+		label: 'Go back',
+		before: (
+			<span className="bg-canvas borer border-light rounded d-flex align-items-center mr-s">
+				<MIcon icon="keyboard_arrow_left" />
+			</span>
+		),
 	},
 	{ divider: true },
 	{ id: '11', label: 'You have to update the style' },
@@ -36,7 +39,9 @@ const FIRST_CHILD = [
 
 const _items = [
 	{
-		id: '1', label: 'Parent item One', subList: FIRST_CHILD,
+		id: '1',
+		label: 'Parent item One',
+		subList: FIRST_CHILD,
 		after: (
 			<span className="d-flex align-items-center">
 				<MIcon icon="keyboard_arrow_right" />
@@ -54,17 +59,15 @@ export const NestedItems = (args: any) => {
 	const [isFlagOpen, setFlagOpen] = useState<boolean>(false);
 
 	const selectHandler = (params) => {
-
 		if (params.value[0].id == '1') {
-			setItems(FIRST_CHILD)
+			setItems(FIRST_CHILD);
 		} else if (params.value[0].id == '0') {
-			setItems(_items)
+			setItems(_items);
 		} else {
 			setValue(params.value);
-			setFlagOpen(false)
+			setFlagOpen(false);
 		}
-	}
-
+	};
 
 	return (
 		<div style={{ width: '400px', height: '260px' }}>
@@ -79,7 +82,7 @@ export const NestedItems = (args: any) => {
 				<Dropdown
 					options={items}
 					labelKey="label"
-					id='dynamicId-101'
+					id="dynamicId-101"
 					valueKey="id"
 					searchable={false}
 					clearable={false}
@@ -90,11 +93,10 @@ export const NestedItems = (args: any) => {
 					overrides={{
 						Popover: {
 							props: {
-								isOpen: isFlagOpen
-							}
-						}
+								isOpen: isFlagOpen,
+							},
+						},
 					}}
-
 				/>
 			</FormControl>
 		</div>

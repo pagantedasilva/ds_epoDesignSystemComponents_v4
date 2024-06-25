@@ -1,22 +1,18 @@
 
 import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
-import { AvatarOverrides } from './DocsOverrides'
 import React from 'react';
 
 export const infoDescription = {
     name: "Application number",
-    version: "v3.0.25",
+    version: "v4.0.0",
     category: "EPO custom",
     type: "Atomic component",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/information/avatar",
-    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Button",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/button--playground-lite",
-    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
+    drupal: "https://designsystem.internal.epo.org/neutral-components/application-number",
+    figma: "https://www.figma.com/design/y4uuRPB9gh8v8qxIVKr8Mt/branch/GHxUERk9wdzzukVJtyddH4/UI-kit-3.1---Next-(BETA)?node-id=385-21580&t=N75QnGNW5LAzlD0A-0",
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/epo-applicationnumber--playground-lite",
+    repository: "https://git.epo.org/web/ds_epoDesignSystemComponents.git",
     changelog: [
-        { type: "RELEASE", version: "3.0.0", description: "New major version released." },
+        { type: "RELEASE", version: "4.0.0", description: "New major version released." },
     ],
 }
 
@@ -27,45 +23,66 @@ export const examplesJson = [
         icon: ({ size, color }: any) => <Style size={size} color={color} />,
         examples: [
             {
-                title: "Multiple names",
-                storyId: "avatar-themeandlayout-multiple--multiple",
-                cols: "col-md-12 col-lg-6",
+                title: "Basic usage",
+                storyId: "epo-applicationnumber-patterns-menu--basic",
+                cols: "col-md-4 col-lg-4",
                 tags: [
                     { label: "Basic", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
-                ]
-            }
-        ]
-    },
-    {
-        group: "Interactions",
-        icon: ({ size, color }: any) => <Transform size={size} color={color} />,
-        examples: [
-            {
-                title: "Button as a link",
-                storyId: "avatar-status-focusable--focusable",
-                cols: "col-md-12 col-lg-6",
-                tags: [
-                    { label: "Full code", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v4.0", theme: "positive" },
                 ]
             },
-        ]
-    },
-    {
-        group: "Responsive",
-        icon: ({ size, color }: any) => <DevicesOther size={size} color={color} />,
-        examples: [
             {
-                title: "Responsive label up to two lines",
-                storyId: "avatar-responsive-truncate--truncate",
-                cols: "col-md-12 col-lg-6",
+                title: "Application number without phase",
+                storyId: "epo-applicationnumber-patterns-menu--application-number-without-phase",
+                cols: "col-md-4 col-lg-4",
                 tags: [
-                    { label: "Pattern", theme: "info" },
-                    { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
+                ]
+            },
+            {
+                title: "Application number with dossier number",
+                storyId: "epo-applicationnumber-patterns-menu--display-dossier-number",
+                cols: "col-md-4 col-lg-4",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
+                ]
+            },
+            {
+                title: "Application number with context menu",
+                storyId: "epo-applicationnumber-patterns-menu--menu",
+                cols: "col-md-4 col-lg-4",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
+                ]
+            },
+            {
+                title: "Application number with custom format before copy",
+                storyId: "epo-applicationnumber-patterns-menu--apply-custom-format-value-before-copy",
+                cols: "col-md-4 col-lg-4",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
+                ]
+            },
+            {
+                title: "Application number with dossier and publication number",
+                storyId: "epo-applicationnumber-patterns-menu--display-dossier-number-and-publication-number",
+                cols: "col-md-4 col-lg-4",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
+                ]
+            },
+            {
+                title: "Application number with publication number",
+                storyId: "epo-applicationnumber-patterns-menu--display-only-publication-number",
+                cols: "col-md-4 col-lg-4",
+                tags: [
+                    { label: "Full code", theme: "info" },
+                    { label: "v4.0", theme: "positive" },
                 ]
             }
         ]
