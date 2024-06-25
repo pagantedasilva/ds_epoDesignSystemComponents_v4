@@ -67,6 +67,7 @@ export const overrides = (props: ISmartProps, onDetach: () => void, detached: bo
 				const _show = props.showBackdrop === false ? { display: 'none' } : {};
 				return {
 					..._show,
+					zIndex: 'var(--epods--zindex-modal-backdrop)',
 				};
 			},
 		},
