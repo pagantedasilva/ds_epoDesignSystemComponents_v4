@@ -1,12 +1,11 @@
 import { useStyletron } from 'baseui';
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleObject } from 'src/Themes';
-import { withTooltip } from './../../Utilities/hoc/withTooltip';
 import meta from '../../meta-data.json';
 import { withLayerTooltip } from '../Layer';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../Contextmenu';
 import { Tooltip } from '../Tooltip';
 import { TETHER_PLACEMENT } from '../Tooltip/types';
+import { SizeType } from './types';
 
 const _type = {
 	SPAN: {
@@ -276,7 +275,7 @@ export const C6 = (props: IParagraph) => {
 
 export const Paragraph = (
 	props: {
-		size?: 'mini' | 'compact' | 'default' | 'large';
+		size?: SizeType;
 		truncate?: boolean | number;
 		columnWidth?: number;
 		columnCount?: number;
@@ -352,7 +351,7 @@ export const TParagraph = withLayerTooltip(Paragraph);
 
 export const Label = (
 	props: {
-		size?: 'mini' | 'compact' | 'default' | 'large';
+		size?: SizeType;
 		$as?: string;
 	} & TruncatedProps & IParagraph &
 		React.ComponentProps<'a'>,
@@ -368,7 +367,7 @@ export const Label = (
 		setTitleHasEllipsis(isTextClamped(e) || isTextTruncate(e));
 	}
 
-	const sizes = (_s?: 'mini' | 'compact' | 'default' | 'large') => {
+	const sizes = (_s?: SizeType) => {
 		if (_s == 'mini') {
 			return {
 				..._type['C6'],
@@ -435,7 +434,7 @@ export const Label = (
 
 export const Caption = (
 	props: {
-		size?: 'mini' | 'compact' | 'default' | 'large';
+		size?: SizeType;
 	} & TruncatedProps & IParagraph,
 ) => {
 	const { className, limitWidth = false, truncate, tooltipIgnoreBoundary = true, tooltipPlacement = 'auto', ...rest } = props;
