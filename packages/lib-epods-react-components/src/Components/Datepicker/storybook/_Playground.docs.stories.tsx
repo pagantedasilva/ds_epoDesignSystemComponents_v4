@@ -58,7 +58,7 @@ export const PlaygroundLite = ({
 				size={size}
 				label={
 					<>
-						Input example <span className="regular">(optional)</span>
+						Datepicker: <span className="regular">(optional)</span>
 					</>
 				}
 			>

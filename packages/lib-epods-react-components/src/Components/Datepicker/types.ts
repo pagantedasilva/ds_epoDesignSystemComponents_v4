@@ -1,4 +1,4 @@
-import { DatepickerProps } from 'baseui/datepicker';
+import { DatepickerProps, ORIENTATION } from 'baseui/datepicker';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -24,10 +24,10 @@ export interface ISharedOwnProps {
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
-	/**
- * Renders multiple calendars horizontally or vertically
- */
-	orientation?: boolean;
+	/*
+	* Sets the orientation of the calendar when multiple months are displayed 
+	*/
+	orientation?: (typeof ORIENTATION)[keyof typeof ORIENTATION];
 }
 
 // External libraries props shared between smart and dummy

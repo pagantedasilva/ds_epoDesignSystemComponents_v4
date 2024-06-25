@@ -1,16 +1,16 @@
-import { DatepickerOverrides } from 'baseui/datepicker';
+import { DatepickerOverrides as DatePickerOverrides } from 'baseui/datepicker';
 import React from 'react';
 import { useStyletron } from '../../Themes';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { StatefulPopover } from '../Popover';
-import { datepickerLiterals } from './i18n';
+import { datePickerLiterals } from './i18n';
 import {
-	DatepickerMonthSelectorOption,
-	DatepickerSpacingGlobal,
-	DatepickerSpacingMonthSelector,
-	DatepickerSpacingWeek,
+	DatePickerMonthSelectorOption,
+	DatePickerSpacingGlobal,
+	DatePickerSpacingMonthSelector,
+	DatePickerSpacingWeek,
 	DayStyles,
 	MonthContainerStyles,
 	WeekdayHeaderStyles,
@@ -36,13 +36,13 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }) => {
 	);
 };
 
-export const calendarOverrides = (): DatepickerOverrides => {
+export const calendarOverrides = (): DatePickerOverrides => {
 	return {
 		CalendarHeader: {
-			style: ({ $theme }) => DatepickerSpacingMonthSelector($theme),
+			style: ({ $theme }) => DatePickerSpacingMonthSelector($theme),
 		},
 		CalendarContainer: {
-			style: ({ $theme }) => DatepickerSpacingGlobal($theme),
+			style: ({ $theme }) => DatePickerSpacingGlobal($theme),
 		},
 		MonthContainer: {
 			style: (props) => MonthContainerStyles(props),
@@ -73,7 +73,7 @@ export const calendarOverrides = (): DatepickerOverrides => {
 					},
 					Option: {
 						style: (data) => {
-							return DatepickerMonthSelectorOption(data);
+							return DatePickerMonthSelectorOption(data);
 						},
 					},
 				},
@@ -81,19 +81,19 @@ export const calendarOverrides = (): DatepickerOverrides => {
 		},
 		NextButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
+				return <MonthButtons icon="navigate_next" tooltip={datePickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
+				return <MonthButtons icon="navigate_before" tooltip={datePickerLiterals.prevMonth} {...args} />;
 			},
 		},
 		WeekdayHeader: {
 			style: ({ $theme }) => WeekdayHeaderStyles($theme),
 		},
 		Week: {
-			style: () => DatepickerSpacingWeek(),
+			style: () => DatePickerSpacingWeek(),
 		},
 		Day: {
 			style: (props) => DayStyles(props),

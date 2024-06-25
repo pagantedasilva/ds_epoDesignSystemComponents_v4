@@ -45,6 +45,7 @@ export const Range = () => {
 					onChange={myOnChange}
 					value={value}
 					mountNode={ref.current}
+					orientation='horizontal'
 					overrides={{
 						Input: {
 							props: {

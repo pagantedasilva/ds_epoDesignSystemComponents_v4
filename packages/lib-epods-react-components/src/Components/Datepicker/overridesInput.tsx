@@ -56,6 +56,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 					color: 'var(--epods--color-text-primary)',
 					height: `var(--epods--input-${props.size}-height)`,
 					cursor: 'normal',
+					paddingLeft: '12px'
 				};
 			},
 			props: {

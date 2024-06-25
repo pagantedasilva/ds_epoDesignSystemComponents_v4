@@ -43,7 +43,6 @@ export const DayStyles = ({
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
 	const isToday = $date.toISOString() === today;
 
-	// Note: highlighted === isHovered
 	const bgColor = $selected
 		? {
 				backgroundColor: 'var(--epods--color-bg-ds)',
@@ -90,7 +89,6 @@ export const DayStyles = ({
 		':before': {
 			height: $theme.calendar.dayHeight,
 			top: 0,
-			// left: undefined,
 			...rangeBackgroundColor,
 		},
 		':after': {
@@ -123,18 +121,18 @@ export const DayStyles = ({
 	};
 };
 
-export const DatepickerSpacingGlobal = (theme: typeof Theme): StyleObject => {
+export const DatePickerSpacingGlobal = (theme: typeof Theme): StyleObject => {
 	return {
 		paddingLeft: theme.calendar.containerPaddingHorizontal,
 		paddingRight: theme.calendar.containerPaddingHorizontal,
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
 		margin: '0px',
-		padding: '0px',
+		padding: '12px 7px',
 	};
 };
 
-export const DatepickerSpacingMonthSelector = (theme: typeof Theme): StyleObject => {
+export const DatePickerSpacingMonthSelector = (theme: typeof Theme): StyleObject => {
 	return {
 		paddingLeft: 'var(--epods--space-inset-m)',
 		paddingRight: 'var(--epods--space-inset-m)',
@@ -145,7 +143,7 @@ export const DatepickerSpacingMonthSelector = (theme: typeof Theme): StyleObject
 	};
 };
 
-export const DatepickerSpacingWeek = (): StyleObject => {
+export const DatePickerSpacingWeek = (): StyleObject => {
 	return {
 		paddingBottom: '0',
 		marginTop: '0',
@@ -154,7 +152,7 @@ export const DatepickerSpacingWeek = (): StyleObject => {
 	};
 };
 
-export const DatepickerMonthSelectorOption = ({ $isHighlighted }): StyleObject => {
+export const DatePickerMonthSelectorOption = ({ $isHighlighted }): StyleObject => {
 	const valueBorderColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'transparent';
 
 	return {

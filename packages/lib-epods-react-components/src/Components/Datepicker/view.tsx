@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { mergeOverrides } from 'baseui';
-import { Datepicker, ORIENTATION } from 'baseui/datepicker';
+import { Datepicker as DatePicker, ORIENTATION } from 'baseui/datepicker';
 import { enGB } from 'date-fns/locale';
 import React from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc';
@@ -44,7 +44,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
 	return (
 		<>
-			<Datepicker
+			<DatePicker
 				{...rest}
 				ref={ref}
 				formatString={getFormatString(formatString, props.timeSelectStart)}
@@ -53,7 +53,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				value={value}
 				clearable={!!(clearable && value)}
 				disabled={readOnly ? true : disabled}
-				orientation={orientation === 'horizontal' ? ORIENTATION.horizontal : ORIENTATION.vertical}
 			/>
 			{formatString}
 		</>

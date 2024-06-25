@@ -7,6 +7,7 @@ import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/Sh
 import { MIcon } from '../Icon';
 import { calendarOverrides } from './overridesCalendar';
 import { overridesInput } from './overridesInput';
+import { DatepickerOverrides } from 'baseui/datepicker';
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css] = useStyletron();
@@ -28,8 +29,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	);
 };
 
-export const overrides = (props, dataProps, dataAria, IOverrides) => {
-	console.log({ props });
+export const overrides = (props, dataProps, dataAria, IOverrides): DatepickerOverrides => {
 	const InputOver = IOverrides
 		? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
 		: overridesInput(props, dataProps);
@@ -91,6 +91,7 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 				disable: !!props.disable,
 				password: !!props.password,
 			},
+			// @ts-ignore
 			component: ({ value, ...props }) => {
 				return props.password ? (
 					<MaskedInput {...props} value={formatDateAsPassword(value)}></MaskedInput>
