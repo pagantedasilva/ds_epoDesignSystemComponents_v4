@@ -3,6 +3,8 @@
 .p-steps {
 
     .p-steps-item {
+        justify-content: left;
+        flex-basis: 0;
         .p-menuitem-link {
             background: transparent;
             transition: $listItemTransition;
@@ -29,6 +31,10 @@
             &:not(.p-disabled):focus-visible {
                 @include focused();
             }
+        } 
+
+        &.p-disabled {
+            opacity: 1;
         }
 
         &.p-highlight {
@@ -45,7 +51,7 @@
 
         &:before {
             content:' ';
-            border-top: $divider;
+            border-top:none;
             width: 100%;
             top: 50%;
             left: 0;

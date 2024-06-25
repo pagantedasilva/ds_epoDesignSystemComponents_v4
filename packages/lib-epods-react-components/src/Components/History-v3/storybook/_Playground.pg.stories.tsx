@@ -1,19 +1,19 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
-import { SortOrder } from '../types';
 import historyEvents from '../MockData/historyData.json';
+import { History, ProposeAllocation, RejectAllocation, ValidateAllocation } from '../index';
+import { SortOrder } from '../types';
 
 import TaskKeys from './../MockData/ActionStatusLabels';
 
-import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
+import { useStyletron } from '../../../Themes';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
 import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
+import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
 import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
 import Transfer from '../PreviousActions/Components/Transfer';
-import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
-import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'EPO/History-v3',
@@ -22,16 +22,7 @@ export default {
 		story: 'prod',
 	},
 	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
 	},
 };
 
