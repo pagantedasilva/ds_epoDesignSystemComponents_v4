@@ -166,13 +166,13 @@ describe('Steps Component', () => {
 					activeIndex={activeIndex}
 					onSelect={e => setActiveIndex(e.index)}
 					readOnly={false}
-					variant="square-icon"
+					variant="square-number"
 				/>
 			</div>
 		);
 	};
 	const StepsWithSquareIcon = wrappedWithTheme(<StepsSquareIconVariant data-testid={testId} />);
-	test('is rendered with square-icon variant', () => {
+	test('is rendered with square-number variant', () => {
 		render(<StepsWithSquareIcon />);
 		expect(screen.getByTestId('epo-step')).toMatchSnapshot();
 	});
@@ -206,13 +206,13 @@ describe('Steps Component', () => {
 					activeIndex={activeIndex}
 					onSelect={e => setActiveIndex(e.index)}
 					readOnly={false}
-					variant="square-icon"
+					variant="square-number"
 				/>
 			</div>
 		);
 	};
 	const StepsSquareIconCenter = wrappedWithTheme(<StepsSquareIconCenterVariant data-testid={testId} />);
-	test('is rendered with square-icon variant', () => {
+	test('is rendered with square-number variant', () => {
 		render(<StepsSquareIconCenter />);
 		expect(screen.getByTestId('epo-step')).toMatchSnapshot();
 	});

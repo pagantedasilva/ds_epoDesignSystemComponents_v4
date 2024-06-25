@@ -9,20 +9,15 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	variant?: 'circle-number' | 'square-number' | 'square-icon';
+	variant?: 'circle' | 'square' | 'circle-number' | 'square-number';
 	/**
-	 * Defines the customizable icon
+	 * Defines the placement of the component steps
 	 */
-	defaultIcon?: string;
-	defaultLabels?: string;
+	placement?: 'left' | 'center';
 	/**
-	 * Defines the icons and labels of the steps
+	 * Defines the size of the component steps
 	 */
-	customLabels?: string;
-	customIcons?: string;
-	itemsIcons?: string[];
-	itemsLabels?: string[];
-	setActiveIndex?: any
+	size?: 'default' | 'large';
 }
 
 export type ISharedProps = StepsProps & ISharedOwnProps;
