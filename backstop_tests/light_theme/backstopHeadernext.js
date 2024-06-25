@@ -58,7 +58,7 @@ module.exports = {
 			url: baseUrl + 'iframe.html?id=epo-headernext--header-v-2-all&args=&viewMode=story',
 			clickSelector: ['button[aria-label="switch language"]'],
 			hoverSelector: [
-				'section[aria-label="utilities - global controls"] div[data-epo="epo-dropdownpanel-30x"] span div #bui3 div div button:nth-child(2)',
+				'section[aria-label="utilities - global controls"] div[data-epo=`epo-dropdownpanel-${meta.version}`] span div #bui3 div div button:nth-child(2)',
 			],
 			postInteractionWait: 2000,
 			selectorExpansion: true,

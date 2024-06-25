@@ -7,8 +7,9 @@ import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { data } from '../storybook/exampleData';
-
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+
+import meta from '../../../meta-data.json';
 
 const DataTreeComponent = (props: any) => {
 	const onChange = jest.fn((event: any) => event.value);
@@ -240,7 +241,7 @@ describe('DataTree component', () => {
 			/>,
 		);
 		const { container } = render(<DataTreeWithTheme />);
-		expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+		expect(container.getElementsByClassName(`epo-paginator-${meta.version}`)[0]).toBeInTheDocument();
 		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
 	});
 

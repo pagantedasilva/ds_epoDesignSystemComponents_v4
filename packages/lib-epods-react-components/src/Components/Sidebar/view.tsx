@@ -1,6 +1,5 @@
 import { useStyletron } from 'baseui';
 import React, { useEffect, useMemo } from 'react';
-import { StyletronComponent } from 'styletron-react';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 import { borderColor, borderWidth } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';

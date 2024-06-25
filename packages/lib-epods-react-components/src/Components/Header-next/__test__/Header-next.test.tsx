@@ -8,6 +8,8 @@ import { Header } from '../index';
 import { KeyboardShortcutsProvider } from '../../../Lib/KeyboardShortcuts';
 import { headerShortcuts } from '../shortcuts/headerShortcuts';
 
+import meta from '../../../meta-data.json';
+
 describe('Header-next component', () => {
 	// https://github.com/maslianok/react-resize-detector#testing-with-enzyme-and-jest
 	const { ResizeObserver } = window;
@@ -358,7 +360,7 @@ describe('Header-next component', () => {
 		expect(settings).toBeDefined();
 		userEvent.click(settings);
 		expect(screen.getByText('Settings content')).toBeInTheDocument();
-		expect(container.querySelector("[data-epo='side-canvas-30x']")).toBeInTheDocument();
+		expect(container.querySelector(`[data-epo='side-canvas-${meta.version}']`)).toBeInTheDocument();
 		const closeButton: HTMLElement = screen.getByText('Close');
 		expect(closeButton).toBeDefined();
 		userEvent.click(closeButton);
