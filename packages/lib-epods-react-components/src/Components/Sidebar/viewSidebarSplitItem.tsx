@@ -11,10 +11,11 @@ import { Tooltip } from '../Tooltip';
 import { STYLES, SidebarSizes, SplitItemSizes, getSize, ACTIVE_BAR_WIDTH, EXPANDED_RIGHT_WIDTH } from './styles';
 import { SidebarContext } from './utils';
 
-const ConditionalTooltip = ({ children, hasTooltip, isCollapsed, customTooltip, tooltipContent }) => {
+const ConditionalTooltip = (props) => {
+  const { children, hasTooltip, isCollapsed, tooltipContent } = props
   if (hasTooltip && isCollapsed) {
     return (
-      <Tooltip content={customTooltip ? customTooltip : tooltipContent} placement="right">
+      <Tooltip content={tooltipContent} placement="right">
         {children}
       </Tooltip>
     );
@@ -164,8 +165,7 @@ const Item = ({
     {/*Left button */}
     <ConditionalTooltip
       hasTooltip
-      isCollapsed
-      customTooltip
+      isCollapsed={isCollapsed}
       tooltipContent={children}
     >
       <Button
