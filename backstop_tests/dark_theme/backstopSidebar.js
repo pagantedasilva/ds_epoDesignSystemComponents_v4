@@ -92,7 +92,7 @@ module.exports = {
 				baseUrl +
 				'iframe.html?id=navigation-sidebar-theme-and-layout-overlay-mode--overlay-mode&args=&viewMode=story',
 			selectors: ['#root'],
-			hoverSelector: ['div[data-epo="epo-sidebar-30x"]'],
+			hoverSelector: [`div[data-epo="epo-sidebar-${meta.version}"]`],
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0.1,

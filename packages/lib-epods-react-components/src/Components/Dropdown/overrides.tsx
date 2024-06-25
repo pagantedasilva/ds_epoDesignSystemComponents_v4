@@ -1,5 +1,6 @@
 import { SelectOverrides, StyledDropdown } from 'baseui/select';
 import React from 'react';
+import { StyleObject } from 'styletron-standard';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { CloseIconComponent, CloseIconComponentProps, marginSize, paddingSize } from '../../Utilities/utils/Theming';
@@ -18,7 +19,6 @@ import {
 	valueContainerPaddingStyles,
 } from './styles';
 import { IDummyProps } from './types';
-import { StyleObject } from 'styletron-standard';
 
 const getOverrideDropdownElement = (props: IDummyProps) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -142,7 +142,8 @@ export const overrides = (
 					if (props.preset === 'multi') {
 						e.preventDefault();
 						e.stopPropagation();
-						e.target.closest('[part="epo-dropdown-30x"]').click();
+						e.target.closest(`[part="epo-dropdown-${meta.version}"]`).click();
+						return false;
 					}
 				},
 			},

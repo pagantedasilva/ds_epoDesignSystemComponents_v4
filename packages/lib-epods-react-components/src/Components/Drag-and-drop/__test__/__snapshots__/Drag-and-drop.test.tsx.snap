@@ -6,7 +6,7 @@ exports[`DragAndDrop Horizontal list is rendered 1`] = `
     class=""
   >
     <div
-      data-epo="epo-dragAndDrop-30x"
+      data-epo=`epo-dragAndDrop-${meta.version}`
     >
       <div
         class="epo_ae epo_bo epo_ai epo_bp epo_bq"
@@ -269,7 +269,7 @@ exports[`DragAndDrop MultipleVertical list is rendered 1`] = `
     class=""
   >
     <div
-      data-epo="epo-dragAndDrop-30x"
+      data-epo=`epo-dragAndDrop-${meta.version}`
     >
       <div
         style="display: inline-grid; grid-auto-flow: column;"
@@ -533,7 +533,7 @@ exports[`DragAndDrop Vertical list is rendered 1`] = `
     class=""
   >
     <div
-      data-epo="epo-dragAndDrop-30x"
+      data-epo=`epo-dragAndDrop-${meta.version}`
     >
       <div
         class="epo_ae epo_bo epo_ai epo_bp epo_bq"
@@ -786,7 +786,7 @@ exports[`DragAndDrop grid list is rendered 1`] = `
     class=""
   >
     <div
-      data-epo="epo-dragAndDrop-30x"
+      data-epo=`epo-dragAndDrop-${meta.version}`
     >
       <div
         style="display: inline-grid; grid-auto-flow: row;"

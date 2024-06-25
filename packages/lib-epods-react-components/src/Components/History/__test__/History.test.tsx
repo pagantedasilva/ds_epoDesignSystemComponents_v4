@@ -9,6 +9,8 @@ import { ArrowForward } from '../../../Icons/ArrowForward';
 import { RoleIndicator } from '../../Role-indicator';
 import TaskKeys from '../MockData/ActionStatusLabels';
 
+import meta from '../../../meta-data.json';
+
 describe('History with no events', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -121,7 +123,7 @@ describe('History with no events', () => {
         const { container } = render(<HistoryNoEvent />);
         expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
         const events = container.querySelectorAll('div[tabindex="0"]');
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent('' + events.length); //badge must contain the number of events
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent('' + events.length); //badge must contain the number of events
         expect(screen.getByLabelText('Display list', { selector: 'button' })).toBeInTheDocument(); //#bui1__anchor
         expect(screen.getByLabelText('Display grid', { selector: 'button' })).toBeInTheDocument(); //#bui2__anchor
         expect(screen.getByLabelText('Sort Ascending', { selector: 'button' })).toBeInTheDocument(); //#bui3__anchor
@@ -212,7 +214,7 @@ describe('History with list layout and sort descending', () => {
     test('should render with base elements', () => { 
         const { container } = render(<HistoryListDefault />);
         expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument(); //badge with number of events
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toBeInTheDocument(); //badge with number of events
 
         expect(container.querySelector('h4[data-qa="history-label"]')).toBeInTheDocument(); //Event author
         expect(container.querySelector('span[data-qa="history-date"]')).toBeInTheDocument(); //Event date
@@ -235,7 +237,7 @@ describe('History with list layout and sort descending', () => {
 
         const events = container.querySelectorAll('div[tabindex="0"]'); // fetch all events
         //badge must contain the total number of events
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent('' + events.length);
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent('' + events.length);
         //number of lines with author names must be the same has the number os events 
         expect(container.querySelectorAll('h4[data-qa="history-label"]').length).toBe(events.length);
         //number of lines with dates must be the same has the number os events 
@@ -437,7 +439,7 @@ describe('History with grid layout and sort ascending', () => {
     test('should render with base elements', () => { 
         const { container } = render(<HistoryGridDefault />);
         expect(screen.getByText('Previous actions', { selector: 'h3' })).toBeInTheDocument();
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument(); //badge with number of events
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toBeInTheDocument(); //badge with number of events
 
         expect(container.querySelector('h4[data-qa="history-label"]')).toBeInTheDocument(); //Event author
         expect(container.querySelector('span[data-qa="history-date"]')).toBeInTheDocument(); //Event date
@@ -458,9 +460,9 @@ describe('History with grid layout and sort ascending', () => {
     test('should show an author and date for each event', () => {
         const { container } = render(<HistoryGridDefault />);
 
-        const events = container.querySelectorAll('section[data-epo="epo-card-30x"]'); // fetch all events
+        const events = container.querySelectorAll(`section[data-epo="epo-card-${meta.version}"]`); // fetch all events
         //badge must contain the total number of events
-        expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent('' + events.length);
+        expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent('' + events.length);
         //number of lines with author names must be the same has the number os events 
         expect(container.querySelectorAll('h4[data-qa="history-label"]').length).toBe(events.length);
         //number of lines with dates must be the same has the number os events 
@@ -509,7 +511,7 @@ describe('History with grid layout and sort ascending', () => {
         // expect(screen.getByRole('button', { name: /Show more/i })).toBeInTheDocument();
         // expect(screen.getByLabelText('Show more', { selector: 'button' })).toBeInTheDocument();
         // expect(container.querySelector('[data-qa="show-more"]')).toBeInTheDocument();        
-        // expect(container.querySelector('section[data-epo="epo-card-30x"] div div div button[data-qa="show-more"]')).toBeInTheDocument();
+        // expect(container.querySelector(`section[data-epo="epo-card-${meta.version}"] div div div button[data-qa="show-more"]`)).toBeInTheDocument();
     })
 
     xtest('when Show More button is clicked, should change overflow style on comment and change button to Show less', () => {
