@@ -235,7 +235,7 @@ export const ConnectedItems = ({ widthExpanded = '300px', defaultIsCollapsed = t
 							</SidebarItem>
 							<SidebarMenuItem
 								icon="list"
-								hasTooltip={true}
+								hasTooltip={false}
 								id="sidebar-item-1-item-trigger"
 								isactive={(
 									selected == 5 ||
