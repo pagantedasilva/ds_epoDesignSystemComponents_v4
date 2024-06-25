@@ -175,6 +175,7 @@ const Item = ({
         shape="square"
         disabled={disabled}
         onClick={onClick}
+        aria-label={children}
         overrides={{
           BaseButton: {
             style: {
@@ -219,6 +220,7 @@ const Item = ({
         >
           <Button
             data-epo="epo-sidebar-item"
+            aria-label={`Open submenu options`}
             theme="toggle-phantom"
             isSelected={isPopoverOpen}
             shape="square"
