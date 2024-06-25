@@ -327,9 +327,11 @@ export const overrides = (
 			...multiSumaryDropdown(props, css),
 			props: {
 				role: 'listbox',
-				...((props.preset === undefined || props.preset !== 'multi') && {
-					'aria-label': `Selected ${props.value ? (props.value[0] ? props.value[0].label : '') : ''}.`,
-				}),
+				...(!props.preset || props.preset !== 'multi'
+					? {
+							'aria-label': `Selected ${props.value?.[0]?.label ?? ''}.`,
+					  }
+					: {}),
 			},
 		},
 	};

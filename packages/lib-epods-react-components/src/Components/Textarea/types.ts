@@ -81,6 +81,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

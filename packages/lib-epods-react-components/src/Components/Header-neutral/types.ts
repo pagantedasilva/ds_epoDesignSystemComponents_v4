@@ -106,6 +106,10 @@ export interface IUtilityButtonType {
 	 * Button is active when a drawer is clicked or it can be return false
 	 */
 	isActive?: () => boolean;
+	/**
+	 * Matomo tracking id
+	 */
+	matomoId?: string;
 }
 
 export interface IUtilities {

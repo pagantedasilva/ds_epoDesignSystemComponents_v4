@@ -232,9 +232,10 @@ const PanelResizerContainer = props => {
 				>
 					<Button
 						theme="primary"
+						iconBefore="add"
 						onClick={() => alert('This button is not currently working, use the button above')}
 					>
-						+ Drawer
+						Drawer
 					</Button>
 					{currentBreakpoint === 5 && (
 						<DropdownButton

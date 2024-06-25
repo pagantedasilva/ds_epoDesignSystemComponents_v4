@@ -15,7 +15,7 @@ const SearchInput = () => {
 					className="mr-xs"
 					clearable
 				/>
-				<Button iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+				<Button iconBefore="search" onClick={() => setIsOpenDialog(true)} aria-label='Search Button' />
 			</div>
 			<Dialog onClose={() => setIsOpenDialog(false)} isOpen={isOpenDialog} header="Searching...">
 				<div className="epo-grid epo-flex-flow-column">
