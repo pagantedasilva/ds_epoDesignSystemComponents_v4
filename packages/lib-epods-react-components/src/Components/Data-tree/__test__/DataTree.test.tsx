@@ -63,17 +63,15 @@ const DataTreeComponent = (props: any) => {
 
 	return (
 		<DataTree
-			rootProps={props.rootProps}
 			paginator={props.paginator}
 			alwaysShowPaginator={props.alwaysShowPaginator}
-			rowsPerPage={props.rowsPerPage}
 			paginatorTemplate="Label"
 			value={data}
-			testId={props.testId}
+			rows={props.rows}
+			stripedRows={true}
 			data-epo="epo-data-tree"
 			header={header}
 			footer={footerBar}
-			stripped={true}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
@@ -234,7 +232,7 @@ describe('DataTree component', () => {
 				alwaysShowPaginator
 				paginator
 				paginatorTemplate="Label"
-				rowsPerPage={5}
+				rows={5}
 				rootProps={{
 					testId: testId + '-paginator',
 				}}
@@ -247,7 +245,7 @@ describe('DataTree component', () => {
 
 	test('should show only number of rows defined', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />,
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rows={5} />,
 		);
 		const { container } = render(<DataTreeWithTheme />);
 		var numberOfRows = container.querySelectorAll('tr').length - 2; // subtract header and placeholder rows
@@ -259,7 +257,7 @@ describe('DataTree component', () => {
 			<DataTreeComponent
 				paginator
 				paginatorTemplate="Label"
-				rowsPerPage={2}
+				rows={2}
 				rootProps={{
 					testId: testId + '-paginator',
 				}}
