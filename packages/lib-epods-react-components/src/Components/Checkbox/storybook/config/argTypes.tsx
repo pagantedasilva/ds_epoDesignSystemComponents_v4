@@ -85,7 +85,7 @@ export const argTypes = {
         defaultValue: false
     },
     size: {
-        description: "Defines the size of the component based on a list of presets",
+        description: "Defines the size of the checkbox label based on a list of presets",
         table: {
             category: 'Theme and layout',
             disable: false,
@@ -138,7 +138,7 @@ export const argTypes = {
         defaultValue: 'truncated'
     },
     labelClassName: {
-        description: "TBD",
+        description: "Injects CSS classes to the label HTML item",
         table: {
             category: 'Theme and layout',
             disable: false,
@@ -155,13 +155,13 @@ export const argTypes = {
         defaultValue: '',
     },
     checkmarkIcon: {
-        description: "TBD",
+        description: "Defines custom icon to replace the check box",
         table: {
             disable: true
         }
     },
     checkmarkIconActive: {
-        description: "TBD",
+        description: "Defines the custom icon colour to replace the check box when checked",
         table: {
             disable: true
         }
@@ -172,7 +172,7 @@ export const argTypes = {
             category: 'Theme and layout',
             disable: false,
             type: {
-                summary: ['left', 'right'],
+                summary: ['left', 'right', 'bottom', 'top'],
             },
             defaultValue: {
                 summary: 'right',
@@ -180,7 +180,7 @@ export const argTypes = {
         },
         control: {
             type: 'select',
-            options: ['left', 'right'],
+            options: ['left', 'right', 'bottom', 'top'],
         },
         defaultValue: 'right'
     },
@@ -192,12 +192,12 @@ export const argTypes = {
         defaultValue: 'Checkbox label'
     },
     description: {
-        description: "TBD",
+        description: "Renders a description below the label",
         table: {
             category: 'Theme and layout',
             disable: false,
             type: {
-                summary: 'string',
+                summary: 'ReactNode',
             },
             defaultValue: {
                 summary: '',

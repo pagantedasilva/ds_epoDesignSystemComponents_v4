@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FormControlFieldset } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Checkbox } from '..';
+import { Checkbox, CheckboxProps } from '..';
 
 export default {
 	title: 'Drupal/Forms/Checkbox/VerticalLayout',
@@ -149,7 +149,7 @@ export default {
 	},
 };
 
-export const Example = (args) => {
+export const Example = (args: CheckboxProps) => {
 	const [valueFirst, setValueFirst] = useState(false);
 	const [valueSecond, setValueSecond] = useState(true);
 	const [valueThird, setValueThird] = useState(false);

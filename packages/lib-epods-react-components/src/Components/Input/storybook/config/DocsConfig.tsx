@@ -4,22 +4,19 @@ import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { Transform } from '../../../../Icons/Transform'; // Variants
 import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
 import React from 'react';
-import { ButtonGroupOverrides } from './DocsOverrides';
-import { dialogSignalsBase64 } from './img/signals';
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
 
 // GROUPS: responsive (DevicesOther)
 
-
 export const infoDescription = {
     name: "Input",
-    version: "v3.0.25",
+    version: "v4.0.0",
     category: "Basics",
     type: "Atomic component",
     based: "BaseWeb",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/overlays/feedback",
-    figma: "https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Feedback",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/feedback--playground-lite",
+    drupal: "https://designsystem.internal.epo.org/neutral-components/input-field",
+    figma: "https://www.figma.com/design/y4uuRPB9gh8v8qxIVKr8Mt/UI-kit-3.1---Next-(BETA)?node-id=183-18869&t=4DWDtRa2Tv5MvSWr-0",
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/drupal-forms-input--playground-lite",
     repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
     original: "",
     usedby: ["Upload", "Table"],
@@ -27,6 +24,7 @@ export const infoDescription = {
     changelog: [
         { type: "RELEASE", version: "3.0.0", description: "New major version released." },
         { type: "Feature", version: "3.0.2", description: "New sizes available." },
+        { type: "RELEASE", version: "4.0.0", description: "New major version released." }
     ],
     overridesID: <ButtonOverrides />
 }
@@ -43,7 +41,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
             {
@@ -53,7 +52,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
             {
@@ -63,7 +63,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "danger" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
         ]
@@ -79,7 +80,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
             {
@@ -89,7 +91,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
             {
@@ -99,7 +102,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
         ]
@@ -115,7 +119,8 @@ export const examplesJson = [
                 tags: [
                     { label: "Pattern", theme: "info" },
                     { label: "v2.0", theme: "positive" },
-                    { label: "v3.0", theme: "positive" }
+                    { label: "v3.0", theme: "positive" },
+                    { label: "v4.0", theme: "positive" }
                 ]
             },
         ]

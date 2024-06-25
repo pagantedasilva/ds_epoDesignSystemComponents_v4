@@ -17,7 +17,7 @@ export declare const Size: {
 };
 
 /**
- * It can be a generic string, since as a requeriment we must be able to set the font size (e.g. 20px)
+ * It can be a generic string, since as a requirement we must be able to set the font size (e.g. 20px)
  */
 export type TSize = keyof typeof Size | string;
 
