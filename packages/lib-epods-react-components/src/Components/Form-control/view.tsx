@@ -1,15 +1,15 @@
 import { mergeOverrides } from 'baseui';
 import { FormControl } from 'baseui/form-control';
 import React, { ReactNode } from 'react';
-import { FeedbackError } from '../../Icons/FeedbackError';
 import { CheckCircle } from '../../Icons/CheckCircle';
+import { FeedbackError } from '../../Icons/FeedbackError';
 import { Warning } from '../../Icons/Warning';
+import { useStyletron } from '../../Themes';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides } from './overrides';
 import { LabelRequiredDot, LabelRequiredDotError, getCaptionStyleBySize } from './styles';
 import { IDummyProps } from './types';
-import { useStyletron } from '../../Themes';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, label, caption, overrides: passedOverrides, ...rest } = props;

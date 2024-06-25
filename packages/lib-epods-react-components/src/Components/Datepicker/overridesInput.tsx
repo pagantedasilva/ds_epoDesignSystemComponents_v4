@@ -1,21 +1,21 @@
 import React from 'react';
 import { focusRing } from '../../Themes/base/focusRing';
 import {
-	InputEpoCustoms,
-	InputBaseFontStyle,
-	InputBaseStyle,
-	IconBeforeInputStyles,
-	InputDisabledStyle,
 	ForceRemoveBorders,
 	IconAfterInputStyles,
-	InputSpacing,
+	IconBeforeInputStyles,
+	InputBaseFontStyle,
+	InputBaseStyle,
 	InputColorStyle,
+	InputDisabledStyle,
+	InputEpoCustoms,
+	InputSpacing,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
+import type { InputOverrides } from 'baseui/input';
 import meta from '../../meta-data.json';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
-import type { InputOverrides } from 'baseui/input';
 
 export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverrides => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -55,7 +55,7 @@ export const overridesInput = (props: IDummyProps, noDataAriaProps): InputOverri
 					backgroundColor: 'transparent',
 					color: 'var(--epods--color-text-primary)',
 					height: `var(--epods--input-${props.size}-height)`,
-					cursor: 'normal'
+					cursor: 'normal',
 				};
 			},
 			props: {

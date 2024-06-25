@@ -1,13 +1,12 @@
-import React from 'react';
-import { MIcon } from '../Icon';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import meta from '../../meta-data.json';
-import { overridesInput } from './overridesInput';
 import { Input, MaskedInput } from 'baseui/input';
+import React from 'react';
+import meta from '../../meta-data.json';
+import { useStyletron } from '../../Themes';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { MIcon } from '../Icon';
 import { calendarOverrides } from './overridesCalendar';
-
+import { overridesInput } from './overridesInput';
 
 const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css] = useStyletron();
@@ -30,27 +29,27 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 };
 
 export const overrides = (props, dataProps, dataAria, IOverrides) => {
-	console.log({props});
+	console.log({ props });
 	const InputOver = IOverrides
-	? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
-	: overridesInput(props, dataProps);
-	
+		? mergeOverrides(overridesInput(props, dataProps), IOverrides?.props?.overrides)
+		: overridesInput(props, dataProps);
+
 	const getPlaceholder = (placeholder) => {
 		if (placeholder === '') {
 			if (props.range) {
 				return props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy';
 			} else {
-					return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
+				return props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy';
 			}
 		} else {
 			return placeholder;
 		}
 	};
-	
+
 	const formatDateAsPassword = (date) => {
 		if (!date) return '';
 		return '\u2022'.repeat(date.length);
-	}
+	};
 
 	return {
 		Root: {
@@ -90,15 +89,15 @@ export const overrides = (props, dataProps, dataAria, IOverrides) => {
 				overrides: { ...InputOver },
 				...IOverrides?.props,
 				disable: !!props.disable,
-				password: !!props.password
+				password: !!props.password,
 			},
-			component: ({value, ...props})=> {
-				return (
-				props.password 
-				? <MaskedInput {...props} value={formatDateAsPassword(value)}></MaskedInput>
-				: <Input {...props} value={value}></Input>
-				)
-			}
+			component: ({ value, ...props }) => {
+				return props.password ? (
+					<MaskedInput {...props} value={formatDateAsPassword(value)}></MaskedInput>
+				) : (
+					<Input {...props} value={value}></Input>
+				);
+			},
 		},
 		...calendarOverrides(),
 	};

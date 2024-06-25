@@ -446,7 +446,6 @@ export const argTypes = {
 			},
 		},
 	},
-	//*/
 	// -----------------------------------
 	id: { table: { disable: true } },
 	ref: { table: { disable: true } },

@@ -1,8 +1,8 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { FormControl } from '../../Form-control';
 import { Datepicker, DatepickerProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { FormControl } from '../../Form-control';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
@@ -18,7 +18,20 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ required, placeholder, error, positive, size, formatString, warning, readOnly, disabled, password, orientation, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({
+	required,
+	placeholder,
+	error,
+	positive,
+	size,
+	formatString,
+	warning,
+	readOnly,
+	disabled,
+	password,
+	orientation,
+	...args
+}: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -59,8 +72,7 @@ export const PlaygroundLite = ({ required, placeholder, error, positive, size, f
 					trapTabbing
 					maxDate={maxDate}
 					value={value}
-					readOnly={readOnly
-					}
+					readOnly={readOnly}
 					onChange={({ date }) => {
 						setValue(Array.isArray(date) ? date : [date]);
 					}}
