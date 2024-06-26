@@ -73,7 +73,9 @@
 		"styletron-engine-atomic": "1.6.2",
 		"styletron-react": "6.1.1"
 	},
-	"devDependencies": {},
+	"devDependencies": {
+		"@epo/epods-svg-icons": "*"
+	},
 	"overrides": {
 		"webpack": "5.89.0"
 	}
