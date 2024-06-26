@@ -8,7 +8,7 @@ import { Slider } from '../../Slider';
 import { Theme, useStyletron } from '../../../Themes';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { Button } from '../../Button';
-import { FilterList } from '../../../Icons/FilterList'
+import { FilterList } from '@epo/epods-svg-icons/lib/Icons/FilterList'
 export default {
 	title: 'Drupal/Navigation/ListItem/ItemComponent',
 	component: BasicItem,

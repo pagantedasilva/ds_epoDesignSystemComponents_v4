@@ -3,7 +3,7 @@ import React from 'react';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
 import { Card } from '..';
-import { Contributions } from '../../../Icons/Contributions';
+import { Contributions } from '@epo/epods-svg-icons/lib/Icons/Contributions';
 
 export default {
 	title: 'Drupal/Information/Card/HeaderIcon',

@@ -1,8 +1,8 @@
 import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { Coordinates } from '@dnd-kit/utilities';
 import React, { useState } from 'react';
-import { DragIndicator } from '../../../Icons/DragIndicator';
-import { Work } from '../../../Icons/Work';
+import { DragIndicator } from '@epo/epods-svg-icons/lib/Icons/DragIndicator';
+import { Work } from '@epo/epods-svg-icons/lib/Icons/Work';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Draggable, DraggableItem } from '../components/Draggable/Draggable';
 

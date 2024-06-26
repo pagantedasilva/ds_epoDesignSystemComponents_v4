@@ -1,9 +1,7 @@
 import React from "react";
-import { WbIncandescent } from '../../Icons/WbIncandescent';
-import { WbSunny } from '../../Icons/WbSunny';
-import { Brush } from '../../Icons/Brush'; // ALL
-import { Button, ButtonProps } from '../../Components/Button';
-import { BaseProvider, Theme, useStyletron } from '../../Themes/';
+import { Button } from '../../Components/Button';
+import { MIcon } from '../../Components/Icon';
+import { useStyletron } from '../../Themes/';
 
 
 
@@ -60,8 +58,8 @@ export const ThemeSwitcher = ({ ...props }: any) => {
                 /* value == "inherit"
                     ? <Brush size="small" color="inherit" />
                     : */ value == "light"
-                        ? <WbSunny size="small" color="inherit" />
-                        : <WbIncandescent size="small" color="inherit" />
+                        ? <MIcon icon="wb_sunny" size="small" color="inherit" />
+                        : <MIcon icon="wb_incandescent" size="small" color="inherit" />
             }
 
             onClick={(e) => {

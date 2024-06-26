@@ -1,6 +1,6 @@
 import React from 'react';
 import { ButtonGroup } from '..';
-import { MoreHoriz } from '../../../Icons/MoreHoriz';
+import { MoreHoriz } from '@epo/epods-svg-icons/lib/Icons/MoreHoriz';
 import { Container } from '../../../Lib/Container';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { StyleObject, useStyletron } from '../../../Themes';
@@ -13,9 +13,9 @@ import { BasicItem } from '../../List';
 
 import { DropdownButtonProps } from '../../Dropdown-button';
 
-import { Chat } from '../../../Icons/Chat';
-import { ModeEdit } from '../../../Icons/ModeEdit';
-import { Search } from '../../../Icons/Search';
+import { Chat } from '@epo/epods-svg-icons/lib/Icons/Chat';
+import { ModeEdit } from '@epo/epods-svg-icons/lib/Icons/ModeEdit';
+import { Search } from '@epo/epods-svg-icons/lib/Icons/Search';
 
 import { styled, StyletronComponent } from 'styletron-react';
 import { borderColor, borderRadius, marginSize, paddingSize } from '../../../Utilities/utils/Theming';

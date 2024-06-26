@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { isConstructorDeclaration } from 'typescript';
 import { Button } from '../src/Components/Button';
+import { MIcon } from '../src/Components/Icon';
 import { useStyletron } from '../src/Themes';
-import { WbIncandescent } from '../src/Icons/WbIncandescent';
-import { WbSunny } from '../src/Icons/WbSunny';
 
 export const ThemeSwitcher = ({ children, story }: any) => {
 	const [value, setValue] = useState(false);
@@ -53,7 +51,7 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 						aria-label="theme switcher"
 						theme="tertiary"
 						//shape="pill"
-						startEnhancer={value ? <WbIncandescent size="small" /> : <WbSunny size="small" />}
+						startEnhancer={value ? <MIcon icon="wb_incandescent" size="small" /> : <MIcon icon="wb_sunny" size="small" />}
 						onClick={(e) => {
 							handleChange(!value, e);
 						}}

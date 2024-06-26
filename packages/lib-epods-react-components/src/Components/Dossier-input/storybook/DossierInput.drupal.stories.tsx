@@ -8,7 +8,7 @@ import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Tooltip } from '../../Tooltip';
 import { MIcon } from '../../Icon';
-import { Help } from '../../../Icons/Help';
+import { Help } from '@epo/epods-svg-icons/lib/Icons/Help';
 
 export default {
 	title: 'Drupal/Forms/DossierInput',

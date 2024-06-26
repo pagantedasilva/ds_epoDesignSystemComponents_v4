@@ -1,7 +1,7 @@
 import { styled, StyletronComponent, useStyletron } from 'styletron-react';
 import React from 'react';
 
-import { ArrowBack } from '../../../../Icons/ArrowBack';
+import { MIcon } from '../../../Icon';
 import { RoleIndicator } from '../../../Role-indicator';
 
 const RejectAllocation = ({
@@ -19,7 +19,7 @@ const RejectAllocation = ({
 
 	return (
 		<RejectAllocationWrapper>
-			<ArrowBack size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-red-900)' })} />
+			<MIcon icon="arrow_back"  size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-red-900)' })} />
 			{firstExaminer && (
 				<RoleIndicator
 					className={css({

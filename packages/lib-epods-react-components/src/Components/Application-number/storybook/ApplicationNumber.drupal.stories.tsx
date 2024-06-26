@@ -10,7 +10,7 @@ import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
 import { StatefulPopover } from '../../Popover';
 import { List } from '../../List';
-import { MoreVert } from '../../../Icons/MoreVert';
+import { MoreVert } from '@epo/epods-svg-icons/lib/Icons/MoreVert';
 
 export default {
 	title: 'Information/ApplicationNumber',

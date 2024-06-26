@@ -3,7 +3,6 @@ import { lazy, Suspense } from 'react';
 import { sizes, colors } from './styles';
 import { IIcon } from './types';
 import { useStyletron } from '../../Themes';
-import { Warning } from '../../Icons/Warning';
 
 export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => {
 	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
@@ -84,7 +83,7 @@ class ErrorBoundary extends React.Component<{ children: ReactNode }, { hasError:
 
 	render() {
 		if (this.state.hasError) {
-			return <Warning />;
+			return <MIcon icon="warning" />;
 		}
 
 		return this.props.children;
