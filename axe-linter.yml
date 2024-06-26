@@ -24,6 +24,7 @@ global-components:
       element: img
       attributes:
       - name: alt # BaseUI automatically puts the name as alt attribute for img
+      - username: alt # We map username to name
   Badge: span
   Banner: div
   Block: div

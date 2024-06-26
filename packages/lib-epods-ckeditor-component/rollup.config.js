@@ -9,11 +9,13 @@ import typescript from 'rollup-plugin-typescript2';
 const external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 
+const distFolder = 'lib';
+
 export default {
 	input: ['src/Components/Editor/index.tsx'],
 	output: [
 		{
-			dir: 'lib',
+			dir: distFolder,
 			format: 'cjs',
 			sourcemap: true,
 			name: 'react-lib',
@@ -39,6 +41,10 @@ export default {
 		del({
 			targets: '../node_modules',
 			hook: 'buildEnd',
+		}),
+		clear({
+			targets: [distFolder], // required, point out which directories should be cleared.
+			watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
 		}),
 		json(),
 	],

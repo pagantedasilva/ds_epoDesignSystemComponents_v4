@@ -5,7 +5,6 @@ import { TETHER_PLACEMENT } from '../Tooltip/types';
 import { Truncated } from '../Typography';
 import { nameStyles } from './styles';
 
-
 type NameProps = {
 	nameProps?: any;
 	clampLine?: number;
@@ -32,25 +31,17 @@ export const Name = ({
 	return (
 		<div ref={myRef} className={css({ flex: '1 1 0%', overflow: 'hidden', display: 'flex', alignItems: 'center' })}>
 			<p
-					data-testid='epo-role-name'
-					{...restNameProps}
-					className={`${className} ${css({
-						...nameStyles(
-							size,
-							asBadge,
-						) as StyleObject,
-						maxWidth: 'max-content'
-					})}`}
-				>
-				<Truncated
-					{...nameProps}
-					truncate={clampLine}
-					letterBreak={letterBreak}
-					styles={'SPAN'}
-				>
-					{children} 
-					</Truncated>
-				</p>
+				data-testid="epo-role-name"
+				{...restNameProps}
+				className={`${className} ${css({
+					...nameStyles(asBadge),
+					maxWidth: 'max-content',
+				})}`}
+			>
+				<Truncated {...nameProps} truncate={clampLine} letterBreak={letterBreak} styles={'SPAN'}>
+					{children}
+				</Truncated>
+			</p>
 		</div>
 	);
 };
