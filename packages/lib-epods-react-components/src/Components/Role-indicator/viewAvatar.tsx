@@ -1,14 +1,8 @@
 import React from 'react';
-import { StyleObject } from 'styletron-react';
-import { RoleIndicatorProps } from '.';
-import { Container } from '../../Lib/Container';
 import { useStyletron } from '../../Themes';
-import { LayerTooltip } from '../Layer';
-import { TETHER_PLACEMENT } from '../Tooltip/types';
-import { Paragraph } from '../Typography';
-import { avatarStyles, nameStyles, rootStyles } from './styles';
+import { avatarStyles } from './styles';
 
-export const Avatar = ({
+export const RoleIndicatorAvatar = ({
 	code,
 	avatarProps = { className: '' },
 	size,
@@ -21,7 +15,11 @@ export const Avatar = ({
 	const [css] = useStyletron();
 
 	return (
-		<div {...restAvatarProps} className={`${className} ${css(avatarStyles(size, !outlined) as StyleObject)}`} data-testid='epo-role-code'>
+		<div
+			{...restAvatarProps}
+			className={`${className} ${css(avatarStyles(size, !outlined))}`}
+			data-testid="epo-role-code"
+		>
 			{code?.toUpperCase()}
 		</div>
 	);

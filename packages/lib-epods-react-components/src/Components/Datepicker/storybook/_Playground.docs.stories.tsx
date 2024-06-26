@@ -1,8 +1,8 @@
+import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { FormControl } from '../../Form-control';
 import { Datepicker, DatepickerProps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
+import { FormControl } from '../../Form-control';
 import { examplesJson, infoDescription } from './config/DocsConfig';
 import { argTypes } from './config/argTypes';
 
@@ -18,7 +18,20 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ size, formatString, readOnly, ...args }: DatepickerProps) => {
+export const PlaygroundLite = ({
+	required,
+	placeholder,
+	error,
+	positive,
+	size,
+	formatString,
+	warning,
+	readOnly,
+	disabled,
+	password,
+	orientation,
+	...args
+}: DatepickerProps) => {
 	const [value, setValue] = React.useState<Date[]>([]);
 	const ref = React.useRef();
 
@@ -36,28 +49,36 @@ export const PlaygroundLite = ({ size, formatString, readOnly, ...args }: Datepi
 			}}
 		>
 			<FormControl
+				required={required}
+				caption="Optional help text"
+				error={error}
+				positive={positive}
+				disabled={disabled}
+				warning={warning}
+				size={size}
 				label={
 					<>
 						Datepicker: <span className="regular">(optional)</span>
 					</>
 				}
-				caption={() => 'caption'}
-				size={size}
 			>
 				<Datepicker
 					id="dtp-001"
-					{...args}
+					placeholder={placeholder}
 					size={size}
 					formatString={formatString}
-					readOnly={readOnly}
+					warning={warning}
+					password={password}
 					trapTabbing
 					maxDate={maxDate}
 					value={value}
+					readOnly={readOnly}
 					onChange={({ date }) => {
 						setValue(Array.isArray(date) ? date : [date]);
-						console.log('changed');
 					}}
 					mountNode={ref.current}
+					orientation={orientation}
+					{...args}
 				/>
 			</FormControl>
 		</div>

@@ -14,6 +14,8 @@ import {
 import TaskKeys from '../MockData/ActionStatusLabels';
 import historyEvents from '../MockData/historyData.json';
 
+import meta from '../../../meta-data.json';
+
 describe('History with no Previous activities', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
@@ -40,7 +42,7 @@ describe('History with no Previous activities', () => {
 		const { container } = render(<HistoryNoEvent />);
 		expect(screen.getByText('Previous activities', { selector: 'h4' })).toBeInTheDocument();
 		const events = container.querySelectorAll('div[tabindex="0"]');
-		expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toHaveTextContent(events.length.toString());
+		expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toHaveTextContent(events.length.toString());
 		expect(screen.queryByText('Sort Ascending', { selector: 'button' })).not.toBeInTheDocument();
 		expect(screen.queryByText('Sort Descending', { selector: 'button' })).not.toBeInTheDocument();
 		expect(screen.queryByText('Toggle Previous activities', { selector: 'button' })).not.toBeInTheDocument();
@@ -88,7 +90,7 @@ describe('History with sort descending', () => {
 	test('should render with base elements', () => {
 		const { container } = render(<HistoryWithEvents />);
 		expect(screen.getByText('Previous activities', { selector: 'h4' })).toBeInTheDocument();
-		expect(container.querySelector('span[data-epo="epo-badge-30x"]')).toBeInTheDocument();
+		expect(container.querySelector(`span[data-epo="epo-badge-${meta.version}"]`)).toBeInTheDocument();
 
 		expect(container.querySelector('h4[data-qa="history-label"]')).toBeInTheDocument();
 		expect(container.querySelector('span[data-qa="history-date"]')).toBeInTheDocument();

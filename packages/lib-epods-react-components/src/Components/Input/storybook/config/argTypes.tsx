@@ -1,6 +1,3 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
 	disabled: {
 		description: 'Renders the input in a disabled mode',
@@ -28,17 +25,11 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	iconBefore: {
 		description: 'An icon rendered at the start of the input',
 		defaultValue: undefined,
-		/* name: <>
-            <h5 className="m-0 mb-xs">iconBefore</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Theme and layout',
 			disable: false,
@@ -57,13 +48,6 @@ export const argTypes = {
 	iconAfter: {
 		description: 'An icon rendered at the end of the input',
 		defaultValue: undefined,
-		/* name: <>
-            <h5 className="m-0 mb-xs">iconAfter</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Theme and layout',
 			disable: false,
@@ -293,7 +277,7 @@ export const argTypes = {
 		control: { type: 'number' },
 	},
 	asTitle: {
-		description: ' Render as a title (only when used with phantom input kind)',
+		description: 'Render as a title (only when used with phantom input kind)',
 		table: {
 			category: 'Theme and layout',
 			type: {
@@ -310,13 +294,6 @@ export const argTypes = {
 	},
 	onFocus: {
 		description: 'Calls an onFocus event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onFocus</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -335,13 +312,6 @@ export const argTypes = {
 	},
 	onBlur: {
 		description: 'Calls an onBlur event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onBlur</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -360,13 +330,6 @@ export const argTypes = {
 	},
 	onChange: {
 		description: 'Calls an onChange event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onChange</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -385,13 +348,6 @@ export const argTypes = {
 	},
 	onKeyDown: {
 		description: 'Calls an onKeyDown event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyDown</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -410,13 +366,6 @@ export const argTypes = {
 	},
 	onKeyPress: {
 		description: 'Calls an onKeyPress event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyPress</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {
@@ -435,13 +384,6 @@ export const argTypes = {
 	},
 	onKeyUp: {
 		description: 'Calls an onKeyUp event',
-		/* name: <>
-            <h5 className="m-0 mb-xs">onKeyUp</h5>
-            <div>
-                <span className="table-tag">v2.0</span>
-                <span className="table-tag">v3.0</span>
-            </div>
-        </>, */
 		table: {
 			category: 'Events',
 			type: {

@@ -12,14 +12,14 @@ function SearchBar({
 	const searchInputRef = React.useRef<HTMLInputElement | null>(null);
 	const [value, setValue] = React.useState('');
 
-	if (keyboardShortcut) {
-		useKeyboardShortcut({
-			id: 'HEADER_SEARCH',
-			handler: () => {
+	useKeyboardShortcut({
+		id: 'HEADER_SEARCH',
+		handler: () => {
+			if (keyboardShortcut) {
 				searchInputRef.current?.focus();
-			},
-		});
-	}
+			}
+		},
+	});
 
 	const onKeyDown = (event) => {
 		if (onSearchType) {

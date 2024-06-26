@@ -50,11 +50,18 @@
 
 
 		--epods--input-large-height: 38px;
-
-
 	}
 }
 
 [data-baseweb='phone-input'] {
 	height: inherit;
+}
+
+//Don't remove this as this is needed to hide the default password visibility icon
+input[type="password"]::-ms-reveal,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-eye,
+input[type="password"]::-webkit-inner-spin-button {
+	display: none !important;
 }

@@ -11,7 +11,6 @@ export const drawerCloseStyles = (props: ISmartProps): StyleObject => {
 	return {
 		cursor: 'pointer',
 		position: 'relative',
-		/* right: 'var(--epods--drawer-close-spacing-right)', */
 		top: closeOffset,
 		fill: 'var(--epods--color-text-primary) !important',
 		':focus': focusRing,

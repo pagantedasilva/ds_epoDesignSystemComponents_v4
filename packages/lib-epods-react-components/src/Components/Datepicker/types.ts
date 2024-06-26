@@ -1,4 +1,4 @@
-import { DatepickerProps } from 'baseui/datepicker';
+import { DatepickerProps, ORIENTATION } from 'baseui/datepicker';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -9,13 +9,25 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 export interface ISharedOwnProps {
 	required?: boolean;
 	/**
+	 * Renders component in warning state
+	 */
+	warning?: boolean;
+	/**
 	 * Renders component in readonly state
 	 */
 	readOnly?: boolean;
 	/**
+	 * Renders selected dates as a hidden password
+	 */
+	password?: boolean;
+	/**
 	 * Disable tooltip of clear input
 	 */
 	disableClearTooltip?: boolean;
+	/*
+	* Sets the orientation of the calendar when multiple months are displayed 
+	*/
+	orientation?: (typeof ORIENTATION)[keyof typeof ORIENTATION];
 }
 
 // External libraries props shared between smart and dummy
@@ -32,15 +44,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+export interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-export interface ISmartOwnState {}
+export interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps { }
 
 /**
  * ---------------------------------
@@ -58,4 +70,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {}
+export interface IHandlers { }

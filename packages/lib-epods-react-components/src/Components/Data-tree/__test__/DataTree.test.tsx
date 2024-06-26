@@ -7,8 +7,9 @@ import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
 import { data } from '../storybook/exampleData';
-
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+
+import meta from '../../../meta-data.json';
 
 const DataTreeComponent = (props: any) => {
 	const onChange = jest.fn((event: any) => event.value);
@@ -62,17 +63,15 @@ const DataTreeComponent = (props: any) => {
 
 	return (
 		<DataTree
-			rootProps={props.rootProps}
 			paginator={props.paginator}
 			alwaysShowPaginator={props.alwaysShowPaginator}
-			rowsPerPage={props.rowsPerPage}
 			paginatorTemplate="Label"
 			value={data}
-			testId={props.testId}
+			rows={props.rows}
+			stripedRows={true}
 			data-epo="epo-data-tree"
 			header={header}
 			footer={footerBar}
-			stripped={true}
 			emptyMessage="No records found."
 			selectionMode="checkbox"
 			onSelectionChange={onSelectionChange}
@@ -233,20 +232,20 @@ describe('DataTree component', () => {
 				alwaysShowPaginator
 				paginator
 				paginatorTemplate="Label"
-				rowsPerPage={5}
+				rows={5}
 				rootProps={{
 					testId: testId + '-paginator',
 				}}
 			/>,
 		);
 		const { container } = render(<DataTreeWithTheme />);
-		expect(container.getElementsByClassName('epo-paginator-30x')[0]).toBeInTheDocument();
+		expect(container.getElementsByClassName(`epo-paginator-${meta.version}`)[0]).toBeInTheDocument();
 		expect(container.getElementsByClassName('p-paginator-current')[0]).toBeInTheDocument();
 	});
 
 	test('should show only number of rows defined', () => {
 		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rowsPerPage={5} />,
+			<DataTreeComponent paginator alwaysShowPaginator paginatorTemplate="Label" rows={5} />,
 		);
 		const { container } = render(<DataTreeWithTheme />);
 		var numberOfRows = container.querySelectorAll('tr').length - 2; // subtract header and placeholder rows
@@ -258,7 +257,7 @@ describe('DataTree component', () => {
 			<DataTreeComponent
 				paginator
 				paginatorTemplate="Label"
-				rowsPerPage={2}
+				rows={2}
 				rootProps={{
 					testId: testId + '-paginator',
 				}}

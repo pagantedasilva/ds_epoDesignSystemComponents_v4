@@ -1,4 +1,4 @@
-export const datepickerLiterals = {
+export const datePickerLiterals = {
     prevMonth: "Previous month",
     nextMonth: "Next month",
 }
