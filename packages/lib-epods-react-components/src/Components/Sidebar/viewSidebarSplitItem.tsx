@@ -170,7 +170,7 @@ const Item = ({
     >
       <Button
         ref={itemRef}
-        theme="toggle-phantom"
+        theme={disabled ? 'primary' : 'toggle-phantom'} // TODO: Simplify when bug with button is fixed
         isSelected={isactive === 'true'}
         shape="square"
         disabled={disabled}
@@ -190,9 +190,11 @@ const Item = ({
               height: '100%',
               ':focus': focusRingInset,
               ':hover': {
-                color: disabled ? "var(--epods--color-text-button-tertiary-disabled)": undefined,
-                backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+                color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
+                // backgroundColor: 'var(--epods--color-bg-toggle-hover)', // TODO uncomment when bug with button is fixed
               },
+              color: disabled ? 'var(--epods--color-text-button-tertiary-disabled) !important' : undefined, // TODO: Simplify when bug with button is fixed
+              backgroundColor: 'var(--epods--color-bg-toggle-disabled) !important', // TODO: Simplify when bug with button is fixed
             },
           },
         }}
@@ -238,7 +240,7 @@ const Item = ({
                   height: '100%',
                   ':focus': focusRingInset,
                   ':hover': {
-                    color: disabled ? "var(--epods--color-text-button-tertiary-disabled)": undefined,
+                    color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
                     backgroundColor: 'var(--epods--color-bg-toggle-hover)',
                   },
                 },
