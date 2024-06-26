@@ -35,35 +35,33 @@ export const ChildItem = ({ item, id, label, disabled, actions, customActions, s
     const { onKeyDown, ...restMainButtonProps } = mainButtonProps
 
     let manageFocusIn = showActionsOnFocus
-    ? {
-        onFocus: () => {setIsHighlighted(true)},
-        onBlur: () => {setIsHighlighted(false); setIsHovered(false)}
-    }
-    : {}
+        ? {
+            onFocus: () => { setIsHighlighted(true) },
+            onBlur: () => { setIsHighlighted(false); setIsHovered(false) }
+        }
+        : {}
 
     let manageHoverIn = showActionsOnHover
-    ? {
-        onMouseEnter: () => {setIsHovered(true)},
-        onMouseLeave: isHighlited ? () => {} : () => {setIsHovered(false)}
-    }
-    : {}
+        ? {
+            onMouseEnter: () => { setIsHovered(true) },
+            onMouseLeave: isHighlited ? () => { } : () => { setIsHovered(false) }
+        }
+        : {}
 
     const showCondition = (haveItems) => {
         if (haveItems) {
-            if (showActionsOnSelect && rest.selected) {
-                return true
-            } else if (showActionsOnSelect && !rest.selected) {
-                if (showActionsOnFocus || showActionsOnHover) {
-                    return isHighlited || isHovered
-                } else {
-                    return false
+            if (showActionsOnSelect) {
+                if (rest.selected) {
+                    return true;
                 }
+
+                return showActionsOnFocus || showActionsOnHover
+                    ? isHighlited || isHovered
+                    : false;
             } else {
-                if (showActionsOnFocus || showActionsOnHover) {
-                    return isHighlited || isHovered
-                } else {
-                    return true
-                }
+                return (showActionsOnFocus || showActionsOnHover)
+                    ? isHighlited || isHovered
+                    : true;
             }
         }
     }
@@ -82,25 +80,25 @@ export const ChildItem = ({ item, id, label, disabled, actions, customActions, s
                     data-hightlighted={isHighlited.toString}
                 >
                     {customItem
-                    ? customItem
-                    : <MainButtonOption
-                        disabled={disabled}
-                        /* childItems={item.subitems} */
-                        icon={icon}
-                        signal={signal}
-                        size={size}
-                        iconSize={iconSize}
-                        /* selectedPath={selectedPath} */
-                        {...mainButtonProps}
-                        showCheckbox={showCheckbox}
-                        isSelected={rest.selected}
-                        {...restMainButtonProps}
-                        onKeyDown={(e) => {
-                            onKeyDown(e)
-                        }}
-                    >
-                        {label}
-                    </MainButtonOption>}
+                        ? customItem
+                        : <MainButtonOption
+                            disabled={disabled}
+                            /* childItems={item.subitems} */
+                            icon={icon}
+                            signal={signal}
+                            size={size}
+                            iconSize={iconSize}
+                            /* selectedPath={selectedPath} */
+                            {...mainButtonProps}
+                            showCheckbox={showCheckbox}
+                            isSelected={rest.selected}
+                            {...restMainButtonProps}
+                            onKeyDown={(e) => {
+                                onKeyDown(e)
+                            }}
+                        >
+                            {label}
+                        </MainButtonOption>}
                     <SecondaryActions>
                         {showCondition(customActions) && customActions}
                         {showCondition(actions) && actions.map((action, index) => {
