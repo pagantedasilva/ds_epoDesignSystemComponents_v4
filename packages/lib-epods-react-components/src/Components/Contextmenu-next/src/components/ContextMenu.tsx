@@ -14,7 +14,7 @@ export const ContextMenu = forwardRef(({
     closeOnClick = false,
     size = "default",
     style,
-    textDisplayMode = 'truncated',
+    textDisplayMode = 'wrapped',
     ...rest
 }: ContextMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
     const [css] = useStyletron();

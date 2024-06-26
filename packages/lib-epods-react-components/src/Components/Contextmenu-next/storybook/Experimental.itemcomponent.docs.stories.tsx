@@ -1,15 +1,10 @@
-import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, Stories } from '@storybook/addon-docs/blocks';
-import React, { MouseEvent, useState } from 'react';
-import { ContextFooter, ContextMenu, ContextMenuItem, ContextMenuProps, TagSubMenu, useContextMenu } from '..';
-import { List, BasicItem, SplitItem, SubListItem } from '../../List';
-import { RadioGroup } from '../../Radio-group';
-import { Radio } from '../../Radio';
-import { Slider } from '../../Slider';
-import { Theme, useStyletron } from '../../../Themes';
+import { Primary } from '@storybook/addon-docs/blocks';
+import React, { useState } from 'react';
+import { ContextMenu, ContextMenuItem, ContextMenuProps, useContextMenu } from '..';
+import { FilterList } from '../../../Icons/FilterList';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { Button } from '../../Button';
-import { FilterList } from '../../../Icons/FilterList'
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { BasicItem, SplitItem, SubListItem } from '../../List';
 export default {
 	title: 'Overlays/ContextMenu/Experimental/Item Component',
 	component: ContextMenu,
