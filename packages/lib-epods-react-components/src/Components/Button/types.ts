@@ -75,6 +75,7 @@ export interface ISharedOwnProps {
 	 * Text within the button
 	 */
 	text?: ReactNode;
+	navigationStyle?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape' | 'kind'>; // External libraries props shared between smart and dummy
