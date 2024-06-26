@@ -13,7 +13,7 @@ export const LabelRequiredDot = styled('span', () => {
 	return {
 		width: '1em',
 		textAlign: 'center',
-		color: 'var(--epods--color-text-primary)',
+		color: 'var(--epods--color-text-primary-action)',
 		display: 'inline-block',
 	};
 });

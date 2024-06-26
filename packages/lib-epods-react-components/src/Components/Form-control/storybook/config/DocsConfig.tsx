@@ -2,18 +2,16 @@ import React from 'react';
 import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
 
-// GROUPS: responsive (DevicesOther)
-
 export const infoDescription = {
 	name: 'Input',
 	version: 'v3.0.25',
 	category: 'Basics',
 	type: 'Atomic component',
 	based: 'BaseWeb',
-	drupal: 'https://batavia.internal.epo.org/designsystemmaster/assets/overlays/feedback',
-	figma: 'https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Feedback',
+	drupal: 'https://designsystem.internal.epo.org/neutral-components/form-control',
+	figma: '',
 	storybook:
-		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/feedback--playground-lite',
+		'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/docs/forms-formcontrol--playground-lite',
 	repository: 'ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git',
 	original: '',
 	usedby: ['Upload', 'Table'],
@@ -21,6 +19,7 @@ export const infoDescription = {
 	changelog: [
 		{ type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
 		{ type: 'Feature', version: '3.0.2', description: 'New sizes available.' },
+		{ type: 'Feature', version: '4.0.0', description: 'New major version released.' },
 	],
 	overridesID: <ButtonOverrides />,
 };
@@ -38,6 +37,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'danger' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 			{
@@ -48,6 +48,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'danger' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 			{
@@ -58,6 +59,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'danger' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 		],
@@ -74,6 +76,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'positive' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 			{
@@ -84,6 +87,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'positive' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 			{
@@ -94,6 +98,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'positive' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 		],
@@ -110,6 +115,7 @@ export const examplesJson = [
 					{ label: 'Pattern', theme: 'info' },
 					{ label: 'v2.0', theme: 'positive' },
 					{ label: 'v3.0', theme: 'positive' },
+					{ label: 'v4.0', theme: 'positive' },
 				],
 			},
 		],

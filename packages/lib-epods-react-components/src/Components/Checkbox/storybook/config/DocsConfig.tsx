@@ -5,14 +5,14 @@ import { ButtonOverrides } from './DocsOverrides';
 
 export const infoDescription = {
 	name: 'Checkbox',
-	version: 'v3.0.25',
+	version: 'v4.0.0',
 	category: 'Basics',
 	type: 'Atomic component',
 	based: 'BaseWeb',
-	drupal: 'https://batavia.internal.epo.org/designsystemmaster/assets/form/checkbox',
+	drupal: 'https://designsystem.internal.epo.org/neutral-components/checkbox',
 	figma: 'https://www.figma.com/file/Nk3Qxy3Gwx0p167KLAL6gd/3.0-Checkbox',
 	storybook:
-		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/checkbox--playground-lite',
+		'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/story/forms-checkbox--playground',
 	repository: 'ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git',
 	original: 'https://v9.baseweb.design/components/checkbox/',
 	usedby: ['Table', 'Filters'],
@@ -20,6 +20,7 @@ export const infoDescription = {
 	changelog: [
 		{ type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
 		{ type: 'Feature', version: '3.0.2', description: 'New sizes available.' },
+		{ type: 'RELEASE', version: '4.0.0', description: 'New major version released.' },
 	],
 	overridesID: <ButtonOverrides />,
 };
