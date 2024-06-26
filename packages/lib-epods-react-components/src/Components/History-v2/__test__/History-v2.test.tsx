@@ -153,14 +153,14 @@ describe('History with sort descending', () => {
 
 	const inactiveButton = {
 		backgroundColor: 'var(--epods--color-bg-toggle-active)',
-		fill: 'var(--epods--color-text-button-tertiary)',
+		fill: 'var(--epods--color-text-button-toggle)',
 		color: 'var(--epods--color-text-button-toggle-active)',
 	};
 
 	const activeButton = {
-		backgroundColor: 'var(--epods--color-bg-tertiary)',
+		backgroundColor: 'var(--epods--color-bg-toggle)',
 		fill: 'var(--epods--color-text-button-toggle-active)',
-		color: 'var(--epods--color-text-button-tertiary)',
+		color: 'var(--epods--color-text-button-toggle)',
 	};
 
 	test('when button Sort Descending is clicked, it should change to active state and function to change sort order should be called', () => {

@@ -47,11 +47,11 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
     Primary
@@ -76,11 +76,11 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     Primary
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
   </button>
@@ -102,11 +102,11 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
      
@@ -239,11 +239,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Disabled
@@ -268,11 +268,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     Disabled
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -294,11 +294,11 @@ exports[`Button-group component is rendered with disabled state 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
      
@@ -430,11 +430,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Radio
@@ -459,11 +459,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     Radio
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -485,11 +485,11 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
      
@@ -625,7 +625,7 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -654,7 +654,7 @@ exports[`Button-group styles and layouts is rendered with compact size 1`] = `
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -711,7 +711,7 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -740,7 +740,7 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -762,11 +762,11 @@ exports[`Button-group styles and layouts is rendered with mini size 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
      
@@ -822,11 +822,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
     Primary
@@ -851,11 +851,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     Primary
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
   </button>
@@ -877,11 +877,11 @@ exports[`Button-group styles and layouts is rendered with pill shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
      
@@ -980,11 +980,11 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
     theme="primary"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -1011,11 +1011,11 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
     Button
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -1039,11 +1039,11 @@ exports[`Button-group styles and layouts is rendered with primary theme 1`] = `
     theme="primary"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
      
@@ -1099,11 +1099,11 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="-1"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
     Primary
@@ -1128,11 +1128,11 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     Primary
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
   </button>
@@ -1154,11 +1154,11 @@ exports[`Button-group styles and layouts is rendered with radio mode 1`] = `
     tabindex="-1"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
      
@@ -1254,11 +1254,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
     Primary
@@ -1283,11 +1283,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     Primary
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
   </button>
@@ -1309,11 +1309,11 @@ exports[`Button-group styles and layouts is rendered with round shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
      
@@ -1412,11 +1412,11 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
     theme="secondary"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -1443,11 +1443,11 @@ exports[`Button-group styles and layouts is rendered with secondary theme 1`] = 
     Button
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -1502,11 +1502,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
     Primary
@@ -1531,11 +1531,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     Primary
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
   </button>
@@ -1557,11 +1557,11 @@ exports[`Button-group styles and layouts is rendered with square shape 1`] = `
     tabindex="0"
   >
     <div
-      class="epo_aj epo_cx epo_cj"
+      class="epo_aj epo_cz epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-edit"
       />
     </div>
      
@@ -1660,11 +1660,11 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
     theme="tertiary"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -1691,11 +1691,11 @@ exports[`Button-group styles and layouts is rendered with tertiary theme 1`] = `
     Button
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
@@ -1753,11 +1753,11 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
     theme="toggle"
   >
     <div
-      class="epo_aj epo_ci epo_cj"
+      class="epo_aj epo_ck epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
     Button
@@ -1784,11 +1784,11 @@ exports[`Button-group styles and layouts is rendered with toggle theme 1`] = `
     Button
      
     <div
-      class="epo_aj epo_ct epo_cj"
+      class="epo_aj epo_cv epo_cl"
     >
       <i
         aria-hidden="false"
-        class="undefined epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cj epo_cs epo-icons icon-mode_edit"
+        class="undefined epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cl epo_cu epo-icons icon-mode_edit"
       />
     </div>
   </button>
