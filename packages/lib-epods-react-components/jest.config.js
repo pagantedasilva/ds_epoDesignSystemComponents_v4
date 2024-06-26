@@ -1,41 +1,21 @@
 const { defaults } = require('jest-config');
 
-const NON_MIGRATED_COMPONENTS = [
+const TEST_COMPONENTS_REVIEW = [
 	'/src/Components/Aside',
-	'/src/Components/Column',
-	'/src/Components/Column-group',
 	'/src/Components/Data-tree',
 	'/src/Components/Dossier-input',
-	'/src/Components/Dossier-number',
 	'/src/Components/Drag-and-drop',
 	'/src/Components/Drag-and-drop-v2',
 	'/src/Components/Drag-and-drop-v3',
-	'/src/Components/DrupalWrapper',
-	'/src/Components/Editor',
 	'/src/Components/File-number-input',
-	'/src/Components/Filter',
-	'/src/Components/Grid',
 	'/src/Components/Header',
-	'/src/Components/Icon',
-	'/src/Components/Implode',
-	'/src/Components/Item',
-	'/src/Components/ItemList',
-	'/src/Components/Link',
 	'/src/Components/List',
-	'/src/Components/List-nested',
-	'/src/Components/Paginator',
-	'/src/Components/PanelResizer__PoC',
-	'/src/Components/Patterns',
 	'/src/Components/PhoneInput',
-	'/src/Components/Plugins',
-	'/src/Components/Slider',
 	'/src/Components/Role-indicator',
 	'/src/Components/SessionTabs',
-	'/src/Components/Settings-panel',
 	'/src/Components/SideCanvas',
+	'/src/Components/Slider',
 	'/src/Components/Time-picker',
-	'/src/Components/Toaster',
-	'/src/Components/Toggle',
 	'/src/Components/Typography',
 ];
 
@@ -46,17 +26,18 @@ const config = {
 	transform: {
 		'^.+\\.(js?)$': 'babel-jest',
 	},
-	testPathIgnorePatterns: ['/node_modules/', '/lib/', 'test-utils.tsx', ...NON_MIGRATED_COMPONENTS],
+	testPathIgnorePatterns: ['/node_modules/', '/lib/', 'test-utils.tsx', ...TEST_COMPONENTS_REVIEW],
 	testRegex: '(/test/.*|\\.(test|spec))\\.(ts|tsx|js)$',
 	moduleFileExtensions: [...defaults.moduleFileExtensions, 'ts', 'tsx'],
 	moduleNameMapper: {
-		'^.+\\.(css|less|scss)$': ['ts-jest', 'identity-obj-proxy'],
-		'\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
+		'^.+\\.(css|less|scss)$': 'ts-jest',
+		'\\.(jpg|jpeg|png|gif|eot|otf|webp|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__mocks__/fileMock.ts',
+		'^.+\\.svg$': '<rootDir>/svgTransform.js',
+		'^.+\\.(css|less|scss)$': 'identity-obj-proxy',
 	},
 	setupFilesAfterEnv: ['./setup-jest.js'],
 	coveragePathIgnorePatterns: [
-		...NON_MIGRATED_COMPONENTS,
 		// Config / Mock / Storybook / Misc
 		'/*.json/',
 		'/*.d.ts',
@@ -95,7 +76,7 @@ const config = {
 		'/src/Components/Implode',
 		'/src/Components/Item',
 		'/src/Components/ItemList',
-		// Definition changeing
+		// Definition changing
 		'/src/Components/History',
 		'/src/Components/History-v2',
 		'/src/Components/History-v3',

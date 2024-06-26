@@ -5,7 +5,7 @@ import { useStyletron } from '../../Themes';
 import { Tooltip } from '../Tooltip';
 import { Paragraph } from '../Typography';
 import { rootStyles } from './styles';
-import { Avatar } from './viewAvatar';
+import { RoleIndicatorAvatar } from './viewAvatar';
 import { Name } from './viewName';
 
 export const View = (
@@ -43,7 +43,7 @@ export const View = (
 				ignoreBoundary
 			>
 				<div>
-					<Avatar avatarProps={avatarProps} code={code} size={size} outlined={outlined} />
+					<RoleIndicatorAvatar avatarProps={avatarProps} code={code} size={size} outlined={outlined} />
 				</div>
 			</Tooltip>
 			{!onlyAvatar && (

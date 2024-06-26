@@ -1,5 +1,6 @@
-import { focusRingInset } from "../../Themes/base/focusRing";
-import { borderColor, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { StyleObject } from 'styletron-react';
+import { focusRingInset } from '../../Themes/base/focusRing';
+import { borderColor, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 
 export const rootStyles = {
 	display: 'inline-flex',
@@ -7,7 +8,7 @@ export const rootStyles = {
 	maxWidth: '100%',
 };
 
-export const avatarStyles = (size: string = 'default', background: boolean = false) => {
+export const avatarStyles = (size: string = 'default', background: boolean = false): StyleObject => {
 	return {
 		backgroundColor: background ? 'var(--epods--color-bg-avatar)' : 'var(--epods--color-bg)',
 		minWidth: size == 'mini' ? '26px' : '30px',
@@ -24,40 +25,41 @@ export const avatarStyles = (size: string = 'default', background: boolean = fal
 		lineHeight: size == 'mini' ? '22px' : '26px',
 		borderRadius: '15px',
 		letterSpacing: '-0.8px',
-		textAlign: 'center'
-	}
+		textAlign: 'center',
+	};
 };
 
-
-export const nameStyles = (size: any, asBadge: boolean) => {
-	const _badgeBorder = asBadge ? {
-		...borderWidth('1px'),
-		borderStyle: 'solid',
-		...borderColor('var(--epods--color-border-light)'),
-		borderRadius: '4px',
-		backgroundColor: 'var(--epods--color-bg)',
-		fontSize: '14px',
-		lineHeight: '22px',
-		paddingLeft: 'var(--epods--space-inset-xs2)',
-		paddingRight: 'var(--epods--space-inset-xs2)',
-	} : {
-		fontSize: "var(--epods--font-size-c5)",
-		lineHeight: "var(--epods--line-height-c6)",
-		paddingLeft: '0',
-		paddingRight: '0',
-	}
+export const nameStyles = (asBadge: boolean): StyleObject => {
+	const _badgeBorder = asBadge
+		? {
+				...borderWidth('1px'),
+				borderStyle: 'solid',
+				...borderColor('var(--epods--color-border-light)'),
+				borderRadius: '4px',
+				backgroundColor: 'var(--epods--color-bg)',
+				fontSize: '14px',
+				lineHeight: '22px',
+				paddingLeft: 'var(--epods--space-inset-xs2)',
+				paddingRight: 'var(--epods--space-inset-xs2)',
+		  }
+		: {
+				fontSize: 'var(--epods--font-size-c5)',
+				lineHeight: 'var(--epods--line-height-c6)',
+				paddingLeft: '0',
+				paddingRight: '0',
+		  };
 	return {
 		fontWeight: '100',
 		marginTop: '0',
 		marginBottom: '0',
 		marginLeft: 'var(--epods--space-inset-xs2)',
-		fontFamily: "var(--epods--font-base)",
-		color: "var(--epods--color-text-primary)",
+		fontFamily: 'var(--epods--font-base)',
+		color: 'var(--epods--color-text-primary)',
 		maxWidth: 'calc(100% - (2 * var(--epods--space-inset-xs2)))',
 		overflow: 'hidden',
 		..._badgeBorder,
 		':focus': {
-			...focusRingInset
+			...focusRingInset,
 		},
-	}
-}
+	};
+};
