@@ -40,16 +40,3 @@ export type CorporateHeaderSearchProps = {
 	onInputChange?: (query) => void;
 	onSearchEnter?: (query) => void;
 } & React.ComponentPropsWithRef<any>;
-
-export type CorporateHeaderSearchDropdownProps = {
-	children:
-		| ReactElement<CorporateHeaderSearchDropdownOptionProps>
-		| ReactElement<CorporateHeaderSearchDropdownOptionProps>[];
-	onSelect?: (value) => void;
-} & React.ComponentProps<'div'>;
-
-export type CorporateHeaderSearchDropdownOptionProps = {
-	children: React.ReactNode;
-	value?: string;
-	key?: string;
-} & React.ComponentProps<'option'>;

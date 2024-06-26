@@ -3,7 +3,7 @@ import React, { ForwardedRef, useState, useEffect, useRef, useImperativeHandle }
 import { Button } from '../../../Button';
 import { CorporateHeaderSearchProps } from '../../types';
 import { rootStyles, buttonStyles, activeStyles, inactiveStyles, inputStyles, inputWrapperStyles } from './style';
-import { CorporateHeaderSearchDropdown, CorporateHeaderSearchDropdownOption } from './Dropdown';
+import { DropdownSelector, DropdownSelectorOption } from '../../../DropdownSelector';
 
 export const CorporateHeaderSearch = React.forwardRef(
 	(props: CorporateHeaderSearchProps, ref: ForwardedRef<HTMLElement>) => {
@@ -58,22 +58,18 @@ export const CorporateHeaderSearch = React.forwardRef(
 		return (
 			<div className={`${className} ${css({ ...rootStyles })}`} {...rest} ref={containerRef}>
 				<div className={css({ ...buttonStyles })}>
-					<Button theme="minimal" onlyIcon iconBefore="search" onClick={searchButtonFunction} />
+					<Button theme="minimal" iconBefore="search" onClick={searchButtonFunction} />
 				</div>
 
 				<div className={css({ ...inputWrapperStyles, ...(isActive ? activeStyles : inactiveStyles) })}>
-					<CorporateHeaderSearchDropdown>
-						<CorporateHeaderSearchDropdownOption>Website</CorporateHeaderSearchDropdownOption>
-						<CorporateHeaderSearchDropdownOption value="Menu Item 1 value">
+					<DropdownSelector>
+						<DropdownSelectorOption>Website</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
 							Menu Item 1
-						</CorporateHeaderSearchDropdownOption>
-						<CorporateHeaderSearchDropdownOption value="Menu Item 2 value">
-							Menu Item 2
-						</CorporateHeaderSearchDropdownOption>
-						<CorporateHeaderSearchDropdownOption value="Menu Item 3 value">
-							Menu Item 3
-						</CorporateHeaderSearchDropdownOption>
-					</CorporateHeaderSearchDropdown>
+						</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
+					</DropdownSelector>
 
 					<input
 						ref={inputRef}

@@ -21,7 +21,7 @@ export const CorporateHeaderLanguage = React.forwardRef(
 				{...rest}
 				ref={ref}
 			>
-				<Button theme="minimal" onlyIcon iconBefore="language" />
+				<Button theme="minimal" iconBefore="language" />
 			</div>
 		);
 	},

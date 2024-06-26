@@ -209,7 +209,6 @@ const CloseButtonXL: React.FC<CorporateHeaderStandardProps> = () => {
 			<Button
 				theme="minimal"
 				aria-label="Close button"
-				onlyIcon
 				iconBefore="close"
 				onClick={() => functionalContext.setIsOpened(lastState => !lastState)}
 			/>
