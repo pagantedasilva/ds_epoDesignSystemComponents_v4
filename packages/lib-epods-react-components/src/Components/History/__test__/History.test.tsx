@@ -3,13 +3,11 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { History } from '../index';
-import { Check } from '../../../Icons/Check';
-import { Close } from '../../../Icons/Close';
-import { ArrowForward } from '../../../Icons/ArrowForward';
 import { RoleIndicator } from '../../Role-indicator';
 import TaskKeys from '../MockData/ActionStatusLabels';
 
 import meta from '../../../meta-data.json';
+import { MIcon } from '../../Icon';
 
 describe('History with no events', () => {
 	afterEach(cleanup);
@@ -76,11 +74,11 @@ describe('History with no events', () => {
                         </>,
                     CONFIRM_LEAD_CLASS:
                         <>
-                            <Check className="icon-medium text-success" size="24px"/>
+                            <MIcon icon="check" className="icon-medium text-success" size="24px"/>
                         </>,
                     REMOVE_LEAD_CLASS_CONFIRMATION:
                     <>
-                        <Close className="text-danger" size="24px" />
+                        <MIcon icon="close" className="text-danger" size="24px" />
                     </>,
                     TRANSFER: <>
                         <RoleIndicator
@@ -111,8 +109,8 @@ describe('History with no events', () => {
                         />
                     </>,
                     REASSIGN_LEAD_CLASS:<>
-                        <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-                        <Check size="24px" className="text-success" />
+                        <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+                        <MIcon icon="check" size="24px" className="text-success" />
                     </>,
                 }}
 			/>

@@ -1,8 +1,7 @@
 import { styled, StyletronComponent, useStyletron } from 'styletron-react';
 import React from 'react';
-
-import { Check } from '../../../../Icons/Check';
 import { RoleIndicator } from '../../../Role-indicator';
+import { MIcon } from '../../../Icon';
 
 const ValidateAllocation = ({
 	firstExaminer,
@@ -19,7 +18,7 @@ const ValidateAllocation = ({
 
 	return (
 		<ValidateAllocationWrapper>
-			<Check size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-green-800)' })} />
+			<MIcon icon="check" size="var(--epods--icon-medium)" className={css({ color: 'var(--epods--color-green-800)' })} />
 			<RoleIndicator
 				className={css({
 					width: 'auto !important',

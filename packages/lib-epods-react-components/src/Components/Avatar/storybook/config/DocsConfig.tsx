@@ -1,7 +1,7 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
+import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
+import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
+import { DevicesOther } from '@epo/epods-svg-icons/lib/Icons/DevicesOther'; // STATUS
 import { AvatarOverrides } from './DocsOverrides'
 import React from 'react';
 

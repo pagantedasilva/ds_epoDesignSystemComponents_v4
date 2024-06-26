@@ -3,10 +3,10 @@ import { useStyletron } from '../../../../Themes';
 import { PanelResizerHandle } from './PanelResizerHandle';
 
 import DrawerItem from '../DrawerItem/DrawerItem';
-import { Settings } from '../../../../Icons/Settings';
 import { DropdownButton } from '../../..';
 import { useResizeDetector } from 'react-resize-detector';
 import { Button } from '../../../Button';
+import { MIcon } from '../../../Icon';
 
 const COLLAPSED_PANEL_HEIGHT = 72;
 const EXPANDED_PANEL_HEIGHT = 900;
@@ -207,7 +207,7 @@ const PanelResizerContainer = props => {
 					})}
 					ref={itemsContainerRef}
 				>
-					<Settings size="32px" />
+					<MIcon icon="settings" size="32px" />
 					{items?.map((item, index) => {
 						return (
 							<DrawerItem

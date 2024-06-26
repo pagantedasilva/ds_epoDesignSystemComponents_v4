@@ -1,5 +1,5 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
+import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
 import React from 'react';
 
 // TODO: to have one only place for all assets

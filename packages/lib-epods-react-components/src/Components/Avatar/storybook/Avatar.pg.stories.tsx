@@ -2,7 +2,7 @@ import React from 'react';
 import { Avatar, AvatarProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { ExaminerA } from '../../../Icons/ExaminerA';
+import { ExaminerA } from '@epo/epods-svg-icons/lib/Icons/ExaminerA';
 
 export default {
 	title: 'Drupal/Information/Avatar',

@@ -84,7 +84,6 @@ module.exports = {
 		'../src/Components/Treeview/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Typography/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Icons/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/HighlighterFilter/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',

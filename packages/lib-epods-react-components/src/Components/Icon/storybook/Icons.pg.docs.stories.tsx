@@ -1,12 +1,12 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Column } from '../../Column';
 import { DataTable } from '../../Data-table';
 
+import { Verified } from '@epo/epods-svg-icons/lib/Icons/Verified';
 import { Primary } from '@storybook/addon-docs';
-import { Verified } from '@epo/epods-svg-icons/lib/Icons/Verified'
-import { data } from './Data';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Input } from '../../Input';
+import { data } from './Data';
 export default {
 	title: 'Basics/Iconography/Icons',
 	component: Verified,
@@ -82,7 +82,7 @@ export const Example = () => {
 			value={items}
 			header={header}
 			globalFilter={globalFilter}
-			rowsPerPage={25}
+			rows={25}
 			emptyMessage="No records found."
 			onSelectionChange={(e: any) => setSelectedRows(e.value)}
 			reorderableColumns
