@@ -1,6 +1,3 @@
-import React from 'react';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../../Utilities/types/SharedProps';
-
 export const argTypes = {
 	disabled: {
 		description: 'Renders the input in a disabled mode',
@@ -28,6 +25,7 @@ export const argTypes = {
 			},
 		},
 		defaultValue: false,
+		control: { type: 'boolean' },
 	},
 	iconBefore: {
 		description: 'An icon rendered at the start of the input',

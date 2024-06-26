@@ -29,6 +29,41 @@ export const argTypes = {
 			disable: true,
 		},
 	},
+	required: {
+		description: 'Renders component in required state',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		defaultValue: false,
+		control: { type: 'boolean' },
+	},
+	placeholder: {
+		description: 'Placeholder for the input',
+		table: {
+			category: 'Theme and layout',
+		},
+		defaultValue: '',
+		control: { type: 'text' },
+	},
+	warning: {
+		description: 'Renders component in error state',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
+			},
+		},
+		type: 'boolean',
+	},
 	error: {
 		description: 'Renders component in error state',
 		table: {
@@ -89,6 +124,19 @@ export const argTypes = {
 			},
 			control: {
 				type: 'boolean',
+			},
+		},
+		type: 'boolean',
+	},
+	password: {
+		description: 'Renders selected dates in hidden password mode',
+		table: {
+			category: 'Theme and layout',
+			type: {
+				summary: 'Boolean',
+			},
+			defaultValue: {
+				summary: false,
 			},
 		},
 		type: 'boolean',
@@ -246,6 +294,27 @@ export const argTypes = {
 		},
 		type: 'number',
 	},
+	orientation: {
+		description: 'Sets the orientation of the calendar when multiple months are displayed',
+		defaultValue: 'horizontal',
+		table: {
+			category: 'Theme and layout',
+			disable: false,
+			type: {
+				summary: 'String',
+			},
+			defaultValue: {
+				summary: 'horizontal',
+			},
+		},
+		type: {
+			required: false,
+		},
+		control: {
+			type: 'select',
+			options: ['horizontal', 'vertical'],
+		},
+	},
 	onChange: {
 		table: { disable: true }
 	},
@@ -377,24 +446,6 @@ export const argTypes = {
 			},
 		},
 	},
-	required: {
-		description: 'Renders component in a required state',
-		table: {
-			category: 'Options',
-			type: {
-				summary: 'Boolean',
-			},
-			defaultValue: {
-				summary: false,
-			},
-		},
-		control: {
-			type: 'boolean',
-		},
-
-		defaultValue: false,
-	},
-	//*/
 	// -----------------------------------
 	id: { table: { disable: true } },
 	ref: { table: { disable: true } },

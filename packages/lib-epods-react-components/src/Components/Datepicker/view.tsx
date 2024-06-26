@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { Datepicker } from 'baseui/datepicker';
-import { withPermissionsProps } from '../../Utilities/hoc';
-import { IDummyProps } from './types';
-import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
+import { Datepicker as DatePicker, ORIENTATION } from 'baseui/datepicker';
 import { enGB } from 'date-fns/locale';
+import React from 'react';
+import { withPermissionsProps } from '../../Utilities/hoc';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { overrides as customOverrides } from './overrides';
+import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
@@ -17,8 +17,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		locale = enGB,
 		clearable,
 		value,
+		warning,
 		readOnly,
 		disabled,
+		password,
+		placeholder,
+		orientation,
 		...rest
 	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -40,7 +44,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
 	return (
 		<>
-			<Datepicker
+			<DatePicker
 				{...rest}
 				ref={ref}
 				formatString={getFormatString(formatString, props.timeSelectStart)}
