@@ -83,6 +83,9 @@ export const shapes = (props: ButtonProps) => {
 
 export const buttonKinds = (props: ButtonProps, isSelected: boolean) => {
 	const theme = props.theme || 'primary';
+	if (props.navigationStyle) {
+		return buttonThemeNavigation(props, isSelected);
+	}
 	const themesMap = {
 		primary: buttonThemePrimary(props, isSelected),
 		secondary: buttonThemeGeneric(props, isSelected, 'secondary'),
@@ -273,6 +276,42 @@ const buttonThemeGeneric = (props: ButtonProps, isSelected: boolean, variant: st
 					? 'var(--epods--color-text-button-' + variant + '-active)'
 					: 'var(--epods--color-text-button-' + variant + ')',
 		},
+	};
+};
+
+const buttonThemeNavigation = (props: ButtonProps, isSelected: boolean) => {
+	return {
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-header-navigation-focus)' : 'transparent',
+		color:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
+		fill:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
+		flexGrow: '0',
+		flexShrink: '0',
+		flexBasis: 'var(--epods-button-theme-navigation-width)',
+		width: 'var(--epods-button-theme-navigation-width)',
+		height: 'var(--epods-button-theme-navigation-height)',
+		':hover': {
+			backgroundColor: 'var(--epods--color-header-navigation-focus)',
+		},
+		':active': {
+			backgroundColor: 'var(--epods--color-header-navigation-focus)',
+			color: 'var(--epods--tab-color-active)',
+			fill: 'var(--epods--tab-color-active)',
+		},
+		':disabled': {
+			backgroundColor: 'transparent',
+			cursor: 'default',
+			color: 'var(--epods--tab-color-disabled)',
+			fill: 'var(--epods--tab-color-disabled)',
+		},
+		':focus': props.focusInset
+			? focusRingInset
+			: {
+					outlineColor: 'var(--epods--color-header-navigation-focus)',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+			  },
 	};
 };
 
