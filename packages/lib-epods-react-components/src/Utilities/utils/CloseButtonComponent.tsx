@@ -14,8 +14,6 @@ const CloseIconButton = ({ onClick, color, matomoId }: any) => {
 		}
 	};
 
-	console.log('matomoId', matomoId);
-
 	return <Button
 		onKeyPress={onKeyPress}
 		onClick={onClick}
