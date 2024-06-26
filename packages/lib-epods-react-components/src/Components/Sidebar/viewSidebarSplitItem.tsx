@@ -149,111 +149,126 @@ const Item = ({
   css,
   itemRef,
   ACTIVE_BAR_WIDTH
-}) => (
-  <div
-    className={css({
-      display: 'flex',
-      justifyContent: 'space-between',
-      borderBottom: '1px solid var(--epods--color-border-light)',
-      ...className,
-      /* Right blue border */
-      borderRightWidth: isactive === 'true' ? `${ACTIVE_BAR_WIDTH}px` : undefined,
-      borderRightColor: 'var(--epods--color-bg-primary)',
-      borderRightStyle: isactive === 'true' ? 'solid' : 'none',
-    })}
-  >
-    {/*Left button */}
-    <ConditionalTooltip
-      hasTooltip
-      isCollapsed={isCollapsed}
-      tooltipContent={children}
+}) => {
+
+  const getBackgroundColor = () => {
+    if (disabled) {
+      return 'var(--epods--color-bg-toggle-disabled) !important'
+    } else if (isactive) {
+      return 'var(--epods--color-bg-toggle-active)'
+    } else {
+      return 'var(--epods--color-bg-tertiary)'
+    }
+  }
+
+  return (
+    <div
+      className={css({
+        display: 'flex',
+        justifyContent: 'space-between',
+        borderBottom: '1px solid var(--epods--color-border-light)',
+        ...className,
+        /* Right blue border */
+        borderRightWidth: isactive === 'true' ? `${ACTIVE_BAR_WIDTH}px` : undefined,
+        borderRightColor: 'var(--epods--color-bg-primary)',
+        borderRightStyle: isactive === 'true' ? 'solid' : 'none',
+      })}
     >
-      <Button
-        ref={itemRef}
-        theme={disabled ? 'primary' : 'toggle-phantom'} // TODO: Simplify when bug with button is fixed
-        isSelected={isactive === 'true'}
-        shape="square"
-        disabled={disabled}
-        onClick={onClick}
-        aria-label={children}
-        overrides={{
-          BaseButton: {
-            style: {
-              ...getSize(size),
-              textAlign: 'left',
-              paddingRight: '0',
-              paddingLeft: singleItemLeftPadding,
-              justifyContent: !isSplitted ? 'flex-start' : 'center',
-              width: leftButtonWidth,
-              display: 'flex',
-              alignItems: 'stretch',
-              height: '100%',
-              ':focus': focusRingInset,
-              ':hover': {
-                color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
-                // backgroundColor: 'var(--epods--color-bg-toggle-hover)', // TODO uncomment when bug with button is fixed
+      {/*Left button */}
+      <ConditionalTooltip
+        hasTooltip
+        isCollapsed={isCollapsed}
+        tooltipContent={children}
+      >
+        <Button
+          ref={itemRef}
+          theme={disabled ? 'primary' : 'toggle-phantom'} // TODO: Simplify when bug with button is fixed
+          isSelected={isactive === 'true'}
+          shape="square"
+          disabled={disabled}
+          onClick={onClick}
+          aria-label={children}
+          overrides={{
+            BaseButton: {
+              style: {
+                ...getSize(size),
+                textAlign: 'left',
+                paddingRight: '0',
+                paddingLeft: singleItemLeftPadding,
+                justifyContent: !isSplitted ? 'flex-start' : 'center',
+                width: leftButtonWidth,
+                display: 'flex',
+                alignItems: 'stretch',
+                height: '100%',
+                ':focus': focusRingInset,
+                ':hover': {
+                  color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
+                  backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+                },
+                color: disabled ? 'var(--epods--color-text-button-tertiary-disabled) !important' : undefined, // TODO: Simplify when bug with button is fixed
+                backgroundColor: getBackgroundColor(), // TODO: Simplify when bug with button is fixed
               },
-              color: disabled ? 'var(--epods--color-text-button-tertiary-disabled) !important' : undefined, // TODO: Simplify when bug with button is fixed
-              backgroundColor: 'var(--epods--color-bg-toggle-disabled) !important', // TODO: Simplify when bug with button is fixed
             },
-          },
-        }}
-      >
-        <ButtonContent icon={icon} size={size} isCollapsed={isCollapsed} css={css}>
-          {children}
-        </ButtonContent>
-      </Button>
-    </ConditionalTooltip>
-    {/*Right button */}
-    {isSplitted && (
-      <div
-        className={css({
-          width: rightButtonWidth,
-          display: 'flex',
-          alignItems: 'stretch',
-          justifyContent: 'center',
-        })}
-      >
-        <PopoverWrapper
-          triggerType={triggerType}
-          isPopoverOpen={isPopoverOpen}
-          setIsPopoverOpen={setIsPopoverOpen}
-          subItems={subItems}
+          }}
         >
-          <Button
-            data-epo="epo-sidebar-item"
-            aria-label={`Open submenu options`}
-            theme="toggle-phantom"
-            isSelected={isPopoverOpen}
-            shape="square"
-            disabled={disabled}
-            iconBefore="navigate_next"
-            size={'mini'}
-            overrides={{
-              BaseButton: {
-                style: {
-                  ...getSize(size),
-                  paddingLeft: '0',
-                  paddingRight: '0',
-                  width: '100%',
-                  minWidth: 'unset',
-                  height: '100%',
-                  ':focus': focusRingInset,
-                  ':hover': {
-                    color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
-                    backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+          <ButtonContent icon={icon} size={size} isCollapsed={isCollapsed} css={css}>
+            {children}
+          </ButtonContent>
+        </Button>
+      </ConditionalTooltip>
+      {/*Right button */}
+      {isSplitted && (
+        <div
+          className={css({
+            width: rightButtonWidth,
+            display: 'flex',
+            alignItems: 'stretch',
+            justifyContent: 'center',
+          })}
+        >
+          <PopoverWrapper
+            triggerType={triggerType}
+            isPopoverOpen={isPopoverOpen}
+            setIsPopoverOpen={setIsPopoverOpen}
+            subItems={subItems}
+          >
+            <Button
+              data-epo="epo-sidebar-item"
+              aria-label={`Open submenu options`}
+              theme="toggle-phantom"
+              isSelected={isPopoverOpen}
+              shape="square"
+              disabled={disabled}
+              iconBefore="navigate_next"
+              size={'mini'}
+              overrides={{
+                BaseButton: {
+                  style: {
+                    ...getSize(size),
+                    paddingLeft: '0',
+                    paddingRight: '0',
+                    width: '100%',
+                    minWidth: 'unset',
+                    height: '100%',
+                    ':focus': focusRingInset,
+                    ':hover': {
+                      color: disabled ? 'var(--epods--color-text-button-tertiary-disabled)' : undefined,
+                      backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+                    },
+                    color: disabled ? 'var(--epods--color-text-button-tertiary-disabled) !important' : undefined, // TODO: Simplify when bug with button is fixed
+                    backgroundColor: getBackgroundColor(), // TODO: Simplify when bug with button is fixed
                   },
                 },
-              },
-            }}
-          >
-            {''}
-          </Button>
-        </PopoverWrapper>
-      </div>
-    )}
-  </div>
-);
+              }}
+            >
+              {''}
+            </Button>
+          </PopoverWrapper>
+        </div>
+      )}
+    </div>
+  )
+};
 
 export const SidebarSplitItem: ComponentWithAs<any, SidebarItemProps> = ({
   as = 'a',
