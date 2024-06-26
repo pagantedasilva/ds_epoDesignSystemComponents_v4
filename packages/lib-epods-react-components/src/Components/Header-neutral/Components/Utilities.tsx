@@ -33,8 +33,6 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         marginRight: 'var(--epods--space-inset-xs2)',
     });
 
-    console.log('extraUtilityActions', extraUtilityActions);
-
     const utilitiesButtons = () => {
         let utilities: IUtilityButtonType[] = [];
 
@@ -99,8 +97,6 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
             }]
         }
 
-        console.log('utilities', utilities);
-
         return utilities;
     };
 
@@ -148,9 +144,6 @@ const Utilities: React.FunctionComponent<IUtilities & IActiveCanvas> = ({
         </DropdownButton>
         <div className={classname}>
             {utilitiesButtons().map(({ type, icon, onClickCallback, isActive, matomoId, dataMatomoId = '' }, index) => {
-                console.log('matomoId', matomoId);
-                console.log('dataMatomoId', dataMatomoId);
-
                 return <Button className={iconContainerClassname}
                     isSelected={isActive ? isActive() : isSelectedInternalButton(type)}
                     onClick={(event) => {
