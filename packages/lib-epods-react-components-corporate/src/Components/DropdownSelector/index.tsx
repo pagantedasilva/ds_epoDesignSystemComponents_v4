@@ -6,7 +6,7 @@ import { DropdownSelectorProps, DropdownSelectorOptionProps, OptionValueProps } 
 import { OptionValue } from './value';
 
 export const DropdownSelectorOption: React.FC<DropdownSelectorOptionProps> = props => {
-	return <></>;
+	return <div></div>;
 };
 
 type OptionObject = { label: string; id: string };
@@ -19,19 +19,18 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 	useEffect(() => {
 		const dropdownOptions = getDropdownOptions();
 		setOptions(dropdownOptions);
-		if (dropdownOptions.length > 0) {
+		const selectedOption = dropdownOptions.find(option => option.defaultSelected);
+		if (selectedOption) {
+			setSelectedValue([selectedOption]);
+		} else if (dropdownOptions.length > 0) {
 			setSelectedValue([dropdownOptions[0]]);
 		}
 	}, [children]);
 
-	useEffect(() => {
-		onSelect?.(selectedValue);
-	}, [selectedValue]);
-
 	const getOptionsObject = (
 		child: React.ReactElement<DropdownSelectorOptionProps>,
-	): { label: string; id: string; closedDisplayValue?: string } => {
-		const { value, children, closedDisplayValue } = child.props;
+	): { label: string; id: string; closedDisplayValue?: string; defaultSelected?: boolean } => {
+		const { value, children, closedDisplayValue, defaultSelected } = child.props;
 
 		const childValue = children != null ? children.toString() : '';
 
@@ -39,13 +38,15 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 			label: childValue,
 			id: value || childValue,
 			closedDisplayValue: closedDisplayValue || childValue,
+			defaultSelected: defaultSelected,
 		};
 	};
 
 	const getDropdownOptions = () => {
-		const dropdownOptions: { label: string; id: string }[] = [];
+		const dropdownOptions: { label: string; id: string; defaultSelected?: boolean }[] = [];
 		React.Children.forEach(children, child => {
 			if (React.isValidElement<DropdownSelectorOptionProps>(child) && child.type === DropdownSelectorOption) {
+				console.log();
 				const optionObject = getOptionsObject(child);
 				if (optionObject.id) {
 					dropdownOptions.push(optionObject);
@@ -70,6 +71,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 			value={selectedValue}
 			onChange={({ value }) => {
 				setSelectedValue(value);
+				onSelect?.(selectedValue);
 			}}
 			clearable={false}
 			searchable={false}

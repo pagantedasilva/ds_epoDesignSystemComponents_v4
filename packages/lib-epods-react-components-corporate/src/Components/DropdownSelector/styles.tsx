@@ -16,8 +16,7 @@ export const insetFocusElementStyles: StyleObject = {
 
 export const rootStyles: StyleObject = {
 	height: '100%',
-	width: 'auto',
-	maxWidth: '33%',
+	width: 'var(--epods--corporateDropdown-root-width)',
 };
 
 export const containerStyles: StyleObject = {
@@ -46,13 +45,20 @@ export const selectedContainerStyles: StyleObject = {
 
 export const popoverBodyStyles: StyleObject = {
 	marginTop: '4px',
-	borderRadius: '6px',
+	borderBottomLeftRadius: '6px',
+	borderBottomRightRadius: '6px',
+	borderTopRightRadius: '6px',
+	borderTopLeftRadius: '6px',
 };
 export const popoverInnerStyles: StyleObject = {
-	borderRadius: '6px',
+	borderBottomLeftRadius: '6px',
+	borderBottomRightRadius: '6px',
+	borderTopRightRadius: '6px',
+	borderTopLeftRadius: '6px',
 };
 
 export const dropdownContainerStyles: StyleObject = {
+	width: 'var(--epods--corporateDropdown-dropdown-width)',
 	paddingTop: '5px',
 	paddingBottom: '5px',
 	paddingRight: '5px',
@@ -62,7 +68,6 @@ export const dropdownContainerStyles: StyleObject = {
 	gap: '3px',
 	display: 'flex',
 	flexFlow: 'column',
-	width: '240px',
 };
 
 export const dropdownListItemStyles: StyleObject = {
@@ -94,6 +99,7 @@ export const labelStyles = (isSelected?: boolean, isHighlighted?: boolean): Styl
 };
 
 export const optionValueStyles: StyleObject = {
+	alignContent: 'center',
 	overflowWrap: 'normal',
 	marginLeft: '2px',
 	whiteSpace: 'nowrap',

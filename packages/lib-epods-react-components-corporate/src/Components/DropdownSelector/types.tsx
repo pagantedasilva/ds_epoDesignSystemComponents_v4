@@ -10,7 +10,8 @@ export type DropdownSelectorOptionProps = {
 	value?: string;
 	closedDisplayValue?: string;
 	key?: string;
-} & React.ComponentProps<'option'>;
+	defaultSelected?: boolean;
+} & React.ComponentProps<'div'>;
 
 export type OptionValueProps = {
 	closedDisplayValue: string;
