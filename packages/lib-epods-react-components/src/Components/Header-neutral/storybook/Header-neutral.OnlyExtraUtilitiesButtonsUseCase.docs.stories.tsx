@@ -47,11 +47,20 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 	}
 
 	const extraButtons = [{
-		label: 'Search', icon: 'search', onClickCallback: onClickSearch, type: 'external'
+		label: 'Edit', 
+		icon: 'mode_edit', 
+		onClickCallback: onClickSearch, 
+		type: 'external', 
+		dataMatomoId: 'search', 
+		matomoId: "ds-header-extra-utilities-button-1"
 	}, {
-		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
-	}
-	];
+		label: 'Edit outline file', 
+		icon: 'file_document_edit_outline', 
+		onClickCallback: onClickEditFile, 
+		type: 'external', 
+		dataMatomoId: 'file document edit outline',
+		matomoId: "ds-header-extra-utilities-button-2"
+	}];
 
 	const leftLayout = <div className='d-flex align-items-center'>
 		<ApplicationNumber

@@ -54,11 +54,20 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 	}
 
 	const extraButtons = [{
-		label: 'Edit', icon: 'mode_edit', onClickCallback: onClickEdit, type: 'external'
+		label: 'Edit', 
+		icon: 'mode_edit', 
+		onClickCallback: onClickEdit, 
+		type: 'external', 
+		dataMatomoId: 'search', 
+		matomoId: "ds-header-extra-utilities-button-1"
 	}, {
-		label: 'Edit outline file', icon: 'file_document_edit_outline', onClickCallback: onClickEditFile, type: 'external'
-	}
-	];
+		label: 'Edit outline file', 
+		icon: 'file_document_edit_outline', 
+		onClickCallback: onClickEditFile, 
+		type: 'external', 
+		dataMatomoId: 'file document edit outline',
+		matomoId: "ds-header-extra-utilities-button-2"
+	}];
 
 	const leftLayout = <>
 		<ApplicationNumber 
