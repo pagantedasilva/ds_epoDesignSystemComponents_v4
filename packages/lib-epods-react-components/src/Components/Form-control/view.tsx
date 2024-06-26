@@ -1,14 +1,15 @@
 import { mergeOverrides } from 'baseui';
 import { FormControl } from 'baseui/form-control';
 import React, { ReactNode } from 'react';
+import { CheckCircle } from '../../Icons/CheckCircle';
 import { FeedbackError } from '../../Icons/FeedbackError';
 import { Warning } from '../../Icons/Warning';
+import { useStyletron } from '../../Themes';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { overrides } from './overrides';
 import { LabelRequiredDot, LabelRequiredDotError, getCaptionStyleBySize } from './styles';
 import { IDummyProps } from './types';
-import { useStyletron } from '../../Themes';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, label, caption, overrides: passedOverrides, ...rest } = props;
@@ -36,13 +37,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}
 
-	// Add icon to caption if form status is error or warning
-	if (caption && (props.error || props.warning)) {
-		const icon: ReactNode = props.error ? (
-			<FeedbackError className="mr-xs" size={'18px'} />
-		) : (
-			<Warning className="mr-xs" size={'18px'} />
-		);
+	// Add icon to caption if form status is positive, error or warning
+	if (caption && (props.positive || props.error || props.warning)) {
+		const icon: ReactNode = props.positive ? (
+			<CheckCircle className="mr-xs" size={'18px'} />
+		) :
+			props.error ? (
+				<FeedbackError className="mr-xs" size={'18px'} />
+			) : (
+				<Warning className="mr-xs" size={'18px'} />
+			);
 		// Check if caption is a function or ReactNode to prevent regression issues
 		if (typeof caption === 'function') {
 			finalCaption = (
