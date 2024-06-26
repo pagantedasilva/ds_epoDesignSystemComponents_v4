@@ -137,121 +137,6 @@ const buttonThemePrimary = (props: ButtonProps, isSelected: boolean) => {
 	};
 };
 
-const buttonThemeSecondary = (props: any, isSelected: boolean) => {
-	return {
-		backgroundColor:
-			props.isSelected || isSelected
-				? 'var(--epods--color-bg-secondary-active)'
-				: 'var(--epods--color-bg-secondary)',
-		color:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary)',
-		fill:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary)',
-
-		...borderColor('var(--epods--color-border)'),
-		...borderWidth('1px'),
-		...borderStyle('solid'),
-
-		':hover': {
-			backgroundColor: props.disabled
-				? 'var(--epods--color-bg-secondary-disabled)'
-				: 'var(--epods--color-bg-secondary-hover)',
-			// Note: we need to override the styles on the css framework
-			textDecoration: 'none !important',
-		},
-		':active': {
-			backgroundColor: 'var(--epods--color-bg-secondary-active)',
-			color: props.disabled
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary-active)',
-			fill: props.disabled
-				? 'var(--epods--color-text-button-secondary-active)'
-				: 'var(--epods--color-text-button-secondary-active)',
-		},
-		':disabled': {
-			...borderColor('var(--epods--color-border-light)'),
-			backgroundColor: 'var(--epods--color-bg-secondary-disabled)',
-			color: 'var(--epods--color-text-button-secondary-disabled)',
-			fill: 'var(--epods--color-text-button-secondary-disabled)',
-			cursor: 'default',
-		},
-		':focus': props.focusInset ? focusRingInset : focusRing,
-		':visited': {
-			color:
-				props.isSelected || isSelected
-					? 'var(--epods--color-text-button-secondary-active)'
-					: 'var(--epods--color-text-button-secondary)',
-		},
-	};
-};
-
-const buttonThemeTertiary = (props: any, isSelected: boolean) => {
-	return {
-		...borderColor('var(--epods--color-border)'),
-		...borderWidth('1px'),
-		...borderStyle('solid'),
-		backgroundColor:
-			props.isSelected || isSelected
-				? 'var(--epods--color-bg-tertiary-active)'
-				: 'var(--epods--color-bg-tertiary)',
-		color:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-tertiary-active)'
-				: 'var(--epods--color-text-button-tertiary)',
-		fill:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-tertiary-active)'
-				: 'var(--epods--color-text-button-tertiary)',
-
-		'button:first-child': {
-			borderLeft: '1px',
-		},
-		':hover': {
-			color: props.disabled
-				? 'var(--epods--color-text-button-tertiary-disabled)'
-				: 'var(--epods--color-text-button-tertiary-hover)',
-			fill: props.disabled
-				? 'var(--epods--color-text-button-tertiary-disabled)'
-				: 'var(--epods--color-text-button-tertiary-hover)',
-			backgroundColor: props.disabled
-				? 'var(--epods--color-bg-tertiary-disabled)'
-				: props.isSelected
-				  ? 'var(--epods--color-bg-tertiary-active)'
-				  : 'var(--epods--color-bg-tertiary-hover)',
-			// Note: we need to override the styles on the css framework
-			textDecoration: 'none !important',
-		},
-		':active': {
-			color: 'var(--epods--color-text-button-tertiary-active)',
-			fill: 'var(--epods--color-text-button-tertiary-active)',
-			backgroundColor: 'var(--epods--color-bg-tertiary-active)',
-		},
-		':disabled': {
-			...borderColor('var(--epods--color-border-light)'),
-			backgroundColor: 'var(--epods--color-bg-tertiary-disabled)',
-			color: 'var(--epods--color-text-button-tertiary-disabled)',
-			fill: 'var(--epods--color-text-button-tertiary-disabled)',
-			cursor: 'default',
-		},
-		':focus': props.focusInset
-			? focusRingInset
-			: {
-					...focusRingNoGap,
-					...borderColor('transparent !important'),
-			  },
-		':visited': {
-			color:
-				props.isSelected || isSelected
-					? 'var(--epods--color-text-button-tertiary-active)'
-					: 'var(--epods--color-text-button-tertiary)',
-		},
-	};
-};
-
 const buttonThemePhantomTertiary = (props: ButtonProps, isSelected: boolean) => {
 	let theme = buttonThemeGeneric(props, isSelected, 'tertiary');
 	theme.borderTopColor = 'transparent';
@@ -391,7 +276,7 @@ const buttonThemeGeneric = (props: ButtonProps, isSelected: boolean, variant: st
 	};
 };
 
-const buttonThemeInput = (props: any, isSelected: boolean) => {
+const buttonThemeInput = (props: ButtonProps, isSelected: boolean) => {
 	let theme = buttonThemeGeneric(props, isSelected, 'tertiary');
 	theme.backgroundColor = 'var(--epods--color-bg-tertiary)';
 	theme[':hover'].backgroundColor = 'var(--epods--color-bg-tertiary)';
