@@ -1,20 +1,21 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import { Steps } from '..';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { examplesJson, infoDescription } from './config/DocsConfig'
-import { argTypes } from './config/argTypes'
 import { ISmartProps } from '../types';
+import { examplesJson, infoDescription } from './config/DocsConfig';
+import { argTypes } from './config/argTypes';
 
 export default {
 	title: 'Navigation/Steps',
 	component: Steps,
 	argTypes: {
-		defaultIcon: argTypes.defaultIcon,
 		model: argTypes.model,
 		readOnly: argTypes.readOnly,
 		variant: argTypes.variant,
+		placement: argTypes.placement,
+		size: argTypes.size,
 	},
 	parameters: {
 		...Decorator(Primary, ArgsTable, PRIMARY_STORY, examplesJson, infoDescription, argTypes)
@@ -22,10 +23,12 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	defaultIcon,
+	//defaultIcon,
 	model,
 	readOnly,
 	variant,
+	placement,
+	size,
 	...args
 }: ISmartProps) => {
 
@@ -38,12 +41,10 @@ export const PlaygroundLite = ({
 				model={model}
 				readOnly={readOnly}
 				variant={variant}
+				placement={placement}
+				size={size}
 				activeIndex={activeIndex}
-				setActiveIndex={setActiveIndex}
-				customIcons=''
-				customLabels=''
-				defaultIcon={defaultIcon}
-				// onSelect={(e) => setActiveIndex(e.index)}
+				onSelect={(e) => setActiveIndex(e.index)}
 			/>
 		</div>
 	);

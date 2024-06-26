@@ -5,7 +5,10 @@ exports[`Steps Component is rendered with circle-number variant 1`] = `
   class="p-steps p-component"
   data-pc-name="steps"
   data-pc-section="root"
+  data-placement="left"
+  data-size="default"
   data-testid="epo-step"
+  data-variant="circle-number"
 >
   <ol
     data-pc-section="menu"
@@ -16,100 +19,100 @@ exports[`Steps Component is rendered with circle-number variant 1`] = `
       data-pc-section="menuitem"
       id="pr_id_2_0"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            1
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Personal
-          </p>
+          1
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Personal
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_2_1"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            2
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Seat
-          </p>
+          2
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Seat
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item p-highlight p-steps-current"
       data-pc-section="menuitem"
       id="pr_id_2_2"
     >
-      <div>
-        <p
-          class="epo_ay epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_az"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b0 epo_b1 epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_b2 epo_at epo_au "
-          >
-            3
-          </div>
-          <p
-            class="epo_b3 epo_b4"
-          >
-            Payment
-          </p>
+          3
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Payment
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_2_3"
     >
-      <div>
-        <p
-          class="epo_b1 epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b5 epo_b1 epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            4
-          </div>
-          <p
-            class="epo_b6 epo_ax"
-          >
-            Confirmation
-          </p>
+          4
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Confirmation
+        </span>
+      </a>
     </li>
   </ol>
 </nav>
@@ -120,7 +123,10 @@ exports[`Steps Component is rendered with dot variant 1`] = `
   class="p-steps p-component"
   data-pc-name="steps"
   data-pc-section="root"
+  data-placement="left"
+  data-size="default"
   data-testid="epo-step"
+  data-variant="circle-number"
 >
   <ol
     data-pc-section="menu"
@@ -131,330 +137,100 @@ exports[`Steps Component is rendered with dot variant 1`] = `
       data-pc-section="menuitem"
       id="pr_id_1_0"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            1
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Personal
-          </p>
+          1
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Personal
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_1_1"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            2
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Seat
-          </p>
+          2
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Seat
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item p-highlight p-steps-current"
       data-pc-section="menuitem"
       id="pr_id_1_2"
     >
-      <div>
-        <p
-          class="epo_ay epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_az"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b0 epo_b1 epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_b2 epo_at epo_au "
-          >
-            3
-          </div>
-          <p
-            class="epo_b3 epo_b4"
-          >
-            Payment
-          </p>
+          3
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Payment
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_1_3"
     >
-      <div>
-        <p
-          class="epo_b1 epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b5 epo_b1 epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            4
-          </div>
-          <p
-            class="epo_b6 epo_ax"
-          >
-            Confirmation
-          </p>
+          4
         </span>
-      </div>
-    </li>
-  </ol>
-</nav>
-`;
-
-exports[`Steps Component is rendered with square-icon variant 1`] = `
-<nav
-  class="p-steps p-component"
-  data-pc-name="steps"
-  data-pc-section="root"
-  data-testid="epo-step"
->
-  <ol
-    data-pc-section="menu"
-    tabindex="0"
-  >
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_4_0"
-    >
-      <div>
-        <p
-          class="epo_ae epo_af epo_b8 epo_ah"
-        />
         <span
-          class="epo_ai"
+          class="p-steps-title"
+          data-pc-section="label"
         >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            1
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Personal
-          </p>
+          Confirmation
         </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_4_1"
-    >
-      <div>
-        <p
-          class="epo_ae epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_ai"
-        >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            2
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Seat
-          </p>
-        </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item p-highlight p-steps-current"
-      data-pc-section="menuitem"
-      id="pr_id_4_2"
-    >
-      <div>
-        <p
-          class="epo_ay epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_az"
-        >
-          <div
-            class="epo_b0 epo_b1 epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_b2 epo_at epo_au "
-          >
-            3
-          </div>
-          <p
-            class="epo_b3 epo_b4"
-          >
-            Payment
-          </p>
-        </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_4_3"
-    >
-      <div>
-        <p
-          class="epo_b1 epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_ai"
-        >
-          <div
-            class="epo_b5 epo_b1 epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            4
-          </div>
-          <p
-            class="epo_b6 epo_ax"
-          >
-            Confirmation
-          </p>
-        </span>
-      </div>
-    </li>
-  </ol>
-</nav>
-`;
-
-exports[`Steps Component is rendered with square-icon variant 2`] = `
-<nav
-  class="p-steps p-component"
-  data-pc-name="steps"
-  data-pc-section="root"
-  data-testid="epo-step"
->
-  <ol
-    data-pc-section="menu"
-    tabindex="0"
-  >
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_5_0"
-    >
-      <div>
-        <p
-          class="epo_ae epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_ai"
-        >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            1
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Personal
-          </p>
-        </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_5_1"
-    >
-      <div>
-        <p
-          class="epo_ae epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_ai"
-        >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            2
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Seat
-          </p>
-        </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item p-highlight p-steps-current"
-      data-pc-section="menuitem"
-      id="pr_id_5_2"
-    >
-      <div>
-        <p
-          class="epo_ay epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_az"
-        >
-          <div
-            class="epo_b0 epo_b1 epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_b2 epo_at epo_au "
-          >
-            3
-          </div>
-          <p
-            class="epo_b3 epo_b4"
-          >
-            Payment
-          </p>
-        </span>
-      </div>
-    </li>
-    <li
-      class="p-steps-item"
-      data-pc-section="menuitem"
-      id="pr_id_5_3"
-    >
-      <div>
-        <p
-          class="epo_b1 epo_af epo_b8 epo_ah"
-        />
-        <span
-          class="epo_ai"
-        >
-          <div
-            class="epo_b5 epo_b1 epo_b7 epo_am epo_b9 epo_ba epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            4
-          </div>
-          <p
-            class="epo_b6 epo_ax"
-          >
-            Confirmation
-          </p>
-        </span>
-      </div>
+      </a>
     </li>
   </ol>
 </nav>
@@ -465,7 +241,10 @@ exports[`Steps Component is rendered with square-number variant 1`] = `
   class="p-steps p-component"
   data-pc-name="steps"
   data-pc-section="root"
+  data-placement="left"
+  data-size="default"
   data-testid="epo-step"
+  data-variant="square-number"
 >
   <ol
     data-pc-section="menu"
@@ -476,100 +255,336 @@ exports[`Steps Component is rendered with square-number variant 1`] = `
       data-pc-section="menuitem"
       id="pr_id_3_0"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            1
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Personal
-          </p>
+          1
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Personal
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_3_1"
     >
-      <div>
-        <p
-          class="epo_ae epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_aj epo_ak epo_b7 epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            2
-          </div>
-          <p
-            class="epo_aw epo_ax"
-          >
-            Seat
-          </p>
+          2
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Seat
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item p-highlight p-steps-current"
       data-pc-section="menuitem"
       id="pr_id_3_2"
     >
-      <div>
-        <p
-          class="epo_ay epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_az"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b0 epo_b1 epo_b7 epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_b2 epo_at epo_au "
-          >
-            3
-          </div>
-          <p
-            class="epo_b3 epo_b4"
-          >
-            Payment
-          </p>
+          3
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Payment
+        </span>
+      </a>
     </li>
     <li
       class="p-steps-item"
       data-pc-section="menuitem"
       id="pr_id_3_3"
     >
-      <div>
-        <p
-          class="epo_b1 epo_af epo_ag epo_ah"
-        />
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
         <span
-          class="epo_ai"
+          class="p-steps-number"
+          data-pc-section="step"
         >
-          <div
-            class="epo_b5 epo_b1 epo_b7 epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
-          >
-            4
-          </div>
-          <p
-            class="epo_b6 epo_ax"
-          >
-            Confirmation
-          </p>
+          4
         </span>
-      </div>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Confirmation
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav>
+`;
+
+exports[`Steps Component is rendered with square-number variant 2`] = `
+<nav
+  class="p-steps p-component"
+  data-pc-name="steps"
+  data-pc-section="root"
+  data-placement="left"
+  data-size="default"
+  data-testid="epo-step"
+  data-variant="square-number"
+>
+  <ol
+    data-pc-section="menu"
+    tabindex="0"
+  >
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_4_0"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          1
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Personal
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_4_1"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          2
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Seat
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item p-highlight p-steps-current"
+      data-pc-section="menuitem"
+      id="pr_id_4_2"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          3
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Payment
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_4_3"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          4
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Confirmation
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav>
+`;
+
+exports[`Steps Component is rendered with square-number variant 3`] = `
+<nav
+  class="p-steps p-component"
+  data-pc-name="steps"
+  data-pc-section="root"
+  data-placement="left"
+  data-size="default"
+  data-testid="epo-step"
+  data-variant="square-number"
+>
+  <ol
+    data-pc-section="menu"
+    tabindex="0"
+  >
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_5_0"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          1
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Personal
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_5_1"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          2
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Seat
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item p-highlight p-steps-current"
+      data-pc-section="menuitem"
+      id="pr_id_5_2"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          3
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Payment
+        </span>
+      </a>
+    </li>
+    <li
+      class="p-steps-item"
+      data-pc-section="menuitem"
+      id="pr_id_5_3"
+    >
+      <a
+        class="p-menuitem-link"
+        data-pc-section="action"
+        href="#"
+        tabindex="-1"
+      >
+        <span
+          class="p-steps-number"
+          data-pc-section="step"
+        >
+          4
+        </span>
+        <span
+          class="p-steps-title"
+          data-pc-section="label"
+        >
+          Confirmation
+        </span>
+      </a>
     </li>
   </ol>
 </nav>

@@ -5,11 +5,16 @@
     .p-steps-item {
         justify-content: left;
         flex-basis: 0;
+        padding-right: var(--epods--space-inset-m);
+
         .p-menuitem-link {
             background: transparent;
             transition: $listItemTransition;
             border-radius: $borderRadius;
             background: $stepsItemBg;
+            width: 100%;
+            cursor: pointer;
+            text-decoration: none !important;
 
             .p-steps-number {
                 color: $stepsItemNumberColor;
@@ -26,12 +31,13 @@
             .p-steps-title {
                 margin-top: $inlineSpacing;
                 color: $stepsItemTextColor;
+                white-space: break-spaces;
             }
 
             &:not(.p-disabled):focus-visible {
                 @include focused();
             }
-        } 
+        }
 
         &.p-disabled {
             opacity: 1;
@@ -39,25 +45,61 @@
 
         &.p-highlight {
             .p-steps-number {
-                background: $highlightBg;
-                color: $highlightTextColor;
+                background: var(--epods--color-bg-primary);
+                color: var(--epods--color-text-inverted);
             }
 
             .p-steps-title {
-                font-weight: $stepsItemActiveFontWeight;
-                color: $textColor;
+                font-weight: 600;
+                color: var(--epods--color-link-text);
+            }
+
+            &:after {
+                border-color: var(--epods--color-bluegrey-100);
+            }
+
+            ~.p-steps-item:after {
+                border-color: var(--epods--color-bluegrey-100);
+            }
+
+            &:before {
+                border-color: var(--epods--color-bluegrey-100);
+            }
+
+            ~.p-steps-item:before {
+                border-color: var(--epods--color-bluegrey-100);
             }
         }
 
+        &:last-child:after {
+            border-width: 0;
+        }
+
+        &:last-child:before {
+            border-width: 0;
+        }
+
+        &:after {
+            content: ' ';
+            border-top: 3px solid var(--epods--color-bg-primary);
+            width: 50%;
+            top: 12px;
+            right: 0;
+            display: block;
+            position: absolute;
+            z-index: 1;
+        }
+
         &:before {
-            content:' ';
-            border-top:none;
-            width: 100%;
-            top: 50%;
+            content: ' ';
+            border-top: 3px solid var(--epods--color-bg-primary);
+            width: 50%;
+            top: 12px;
             left: 0;
             display: block;
             position: absolute;
-            margin-top: math.div(-1 * $stepsItemNumberHeight, 2);
+            z-index: 1;
         }
     }
 }
+
