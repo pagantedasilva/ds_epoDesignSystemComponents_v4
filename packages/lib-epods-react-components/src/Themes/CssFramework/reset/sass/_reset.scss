@@ -29,3 +29,7 @@ html body {
 [hidden] {
 	display: none !important;
 }
+
+:focus-visible {
+    outline: var(--epods--color-bg-primary) auto 1px;
+}

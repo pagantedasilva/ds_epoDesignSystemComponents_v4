@@ -1,8 +1,5 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import React from 'react';
 
 // TODO: to have one only place for all assets
