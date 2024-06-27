@@ -491,6 +491,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 	},
 	LastPageLink: LastPageLinkWithBorder,
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplate,
+	JumpToPageInput: CurrentPageReportWithInputAndGoToLabel,
 };
 
 export const Toolbar: PaginatorTemplateOptions = {

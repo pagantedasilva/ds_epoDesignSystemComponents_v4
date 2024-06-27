@@ -194,6 +194,7 @@
 		align-items: center;
 		justify-content: center;
 		flex-wrap: wrap;
+		color: var(--epods--color-text-primary);
 
 		.p-paginator-left-content {
 			margin-right: auto;
@@ -224,29 +225,31 @@
 			position: relative;
 		}
 
-		.p-paginator-current {
-			color: var(--epods--color-text-primary);
+		.p-paginator-current,
+		.page-link-icon {
+			color: var(--epods--color-text-primary) !important;
 		}
 
-		.p-paginator-pages {
-			button.p-highlight {
-				border: 1px solid var(--epods--color-border) !important;
-				background-color: var(--epods--color-bg-paginator-toggle) !important;
-				margin-right: 4px !important;
-				box-sizing: border-box !important;
-				border-radius: 4px !important;
-			}
 
-			button.p-highlight:hover {
-				background-color: var(--epods--color-bg-toggle-hover) !important;
-			}
-
-			button.p-page-btn {
-				max-width: var(--epods--paginator--page-btn-max-width) !important;
-				height: var(--epods--paginator--page-btn-height) !important;
-				width: var(--epods--paginator--page-btn-width) !important;
-			}
+		button.p-highlight {
+			border: 1px solid var(--epods--color-border) !important;
+			background-color: var(--epods--color-bg-paginator-toggle) !important;
+			margin-right: 4px !important;
+			box-sizing: border-box !important;
+			border-radius: 4px !important;
 		}
+
+		button.p-highlight:hover,
+		button:active {
+			background-color: var(--epods--color-bg-secondary-hover) !important;
+		}
+
+		button.p-page-btn {
+			max-width: var(--epods--paginator--page-btn-max-width) !important;
+			height: var(--epods--paginator--page-btn-height) !important;
+			width: var(--epods--paginator--page-btn-width) !important;
+		}
+
 
 		[data-epo='epo-dropdown'] {
 			border-radius: 0;
