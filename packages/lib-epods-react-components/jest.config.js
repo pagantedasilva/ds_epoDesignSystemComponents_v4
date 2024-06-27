@@ -10,11 +10,7 @@ const TEST_COMPONENTS_REVIEW = [
 	'/src/Components/File-number-input',
 	'/src/Components/Header',
 	'/src/Components/List',
-	'/src/Components/PhoneInput',
-	'/src/Components/Role-indicator',
 	'/src/Components/SessionTabs',
-	'/src/Components/SideCanvas',
-	'/src/Components/Slider',
 	'/src/Components/Time-picker',
 	'/src/Components/Typography',
 ];
