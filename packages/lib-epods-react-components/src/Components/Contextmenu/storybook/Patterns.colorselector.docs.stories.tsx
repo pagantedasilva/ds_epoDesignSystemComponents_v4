@@ -4,7 +4,6 @@ import { ContextMenu, ContextMenuItem, TagSubMenu, useContextMenu } from '..';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { useStyletron } from '../../../Themes';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { SplitItem } from '../../List';
 import { Item } from '../../ItemList/components/Item';
 import { DropdownButton } from '../../Dropdown-button';
 import { MIcon } from '../../Icon';
