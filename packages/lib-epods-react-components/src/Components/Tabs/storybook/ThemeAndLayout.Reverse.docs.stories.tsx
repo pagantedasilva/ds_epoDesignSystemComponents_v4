@@ -1,7 +1,7 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
 import { Tabs } from '..';
-import { OpenInNew } from '../../../Icons/OpenInNew';
+import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Paragraph } from '../../Typography';
 

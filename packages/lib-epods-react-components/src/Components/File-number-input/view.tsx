@@ -12,8 +12,6 @@ import { Input } from '../Input';
 import { Popover } from '../Popover';
 import { Tooltip } from '../Tooltip';
 
-import { ArrowForward } from '../../Icons/ArrowForward';
-
 import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
@@ -26,6 +24,7 @@ import {
 	itemFileNumberInputStyling,
 	popoverStylesBySize,
 } from './styles';
+import { MIcon } from '../Icon';
 
 /**
  * Behaviour:
@@ -691,7 +690,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								theme="tertiary"
 								shape="last"
 								{...buttonProps}
-								startEnhancer={<ArrowForward size={iconSize(size)} />}
+								startEnhancer={<MIcon icon="arrow_forward" size={iconSize(size)} />}
 							/>
 						</Tooltip>
 					</div>

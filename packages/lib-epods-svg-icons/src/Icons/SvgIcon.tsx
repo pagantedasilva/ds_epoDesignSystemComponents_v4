@@ -1,5 +1,5 @@
 import React from 'react';
-import { styled, useStyletron } from '../Themes';
+import { useStyletron } from '../Themes';
 
 const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
     const [css]: any = useStyletron();
@@ -30,7 +30,8 @@ const SvgIconRoot = ({ size = "small", color, className, ...props }: any) => {
     })}`} />)
 }
 
-export const SvgIcon = React.forwardRef((props: Omit<SvgIconProps, 'css'>, ref) => {
+
+export const SvgIcon = React.forwardRef((props: any, ref) => {
     const {
         children,
         className,

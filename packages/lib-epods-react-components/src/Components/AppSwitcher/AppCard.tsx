@@ -1,7 +1,5 @@
 import React, { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '..';
-import DragIndicator from '../../Icons/DragIndicator';
-import ZoomOutMap from '../../Icons/ZoomOutMap';
 import { useStyletron } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { ProjectData } from '../Header-next/types';
@@ -14,6 +12,7 @@ import SuccesFactorsLogo from './logos/SuccesFactors.svg';
 import EPyQUE from './logos/EPyQUE.svg';
 import Temporary from './logos/Temporary.svg';
 import Intranet from './logos/Intranet.svg';
+import { MIcon } from '../Icon';
 
 const iconMap = {
 	CKTLogo: CKTLogo,
@@ -53,8 +52,8 @@ export const AppCard = (props: { project: ProjectData }) => {
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				<DragIndicator className="epods-switcher-handle" />
-				<ZoomOutMap className="epods-switcher-indicator" size="15px" />
+				<MIcon icon="drag_indicator" className="epods-switcher-handle"/>
+				<MIcon icon="zoom_out_map" className="epods-switcher-indicator" size="15px"/>
 				<div className="epods-switcher-logo">
 					{icon ? (
 						SetupIcon(project)

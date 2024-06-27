@@ -1,13 +1,8 @@
 import * as React from 'react';
 
-import { StatefulMenu } from 'baseui/menu';
-import { List } from '../../List';
-import { ISmartProps, TItem } from '../types';
-import { MIcon } from '../../Icon';
-import { Feedback } from '../../Feedback';
+import { Primary } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { useStyletron } from '../../../Themes';
+import { List } from '../../List';
 
 
 export default {

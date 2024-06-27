@@ -4,10 +4,10 @@ import { Button, ButtonProps } from '../../../Button';
 
 import { DropdownButton, DropdownButtonProps } from '../../../Dropdown-button';
 
-import { Chat } from '../../../../Icons/Chat';
-import { ModeEdit } from '../../../../Icons/ModeEdit';
-import { MoreHoriz } from '../../../../Icons/MoreHoriz';
-import { Search } from '../../../../Icons/Search';
+import { Chat } from '@epo/epods-svg-icons/lib/Icons/Chat';
+import { ModeEdit } from '@epo/epods-svg-icons/lib/Icons/ModeEdit';
+import { MoreHoriz } from '@epo/epods-svg-icons/lib/Icons/MoreHoriz';
+import { Search } from '@epo/epods-svg-icons/lib/Icons/Search';
 
 import { focusRingInset } from '../../../../Themes/base/focusRing';
 import { Badge } from '../../../Badge';

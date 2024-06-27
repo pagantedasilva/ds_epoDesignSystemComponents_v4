@@ -50,7 +50,6 @@ export default [
 		input: [
 			// comented for UMD
 			...barrel.input,
-			...iconsBarrel.input,
 		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [

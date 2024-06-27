@@ -3,8 +3,6 @@ import { MIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';
-import { Tooltip } from '../../Tooltip';
-import { Search } from '../../../Icons/Search';
 
 export default {
 	title: 'Basics/Iconography/Accessibility/Alternative Text',

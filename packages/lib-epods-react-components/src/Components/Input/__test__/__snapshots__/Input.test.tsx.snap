@@ -45,6 +45,7 @@ exports[`Input component is rendered as number 1`] = `
     <i
       aria-hidden="true"
       class="undefined epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_ba epo_cn epo-icons icon-search"
+      data-testid="search-icon"
       focusable="false"
     />
   </div>
