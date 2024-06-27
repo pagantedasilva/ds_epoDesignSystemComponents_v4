@@ -1,7 +1,7 @@
 import { Primary } from '@storybook/addon-docs';
 import React, { useState } from 'react';
 import { ContextMenu, ContextMenuItem, ContextMenuProps, useContextMenu } from '..';
-import { FilterList } from '../../../Icons/FilterList';
+import { FilterList } from '@epo/epods-svg-icons/lib/Icons/FilterList';
 import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { BasicItem, SplitItem, SubListItem } from '../../List';

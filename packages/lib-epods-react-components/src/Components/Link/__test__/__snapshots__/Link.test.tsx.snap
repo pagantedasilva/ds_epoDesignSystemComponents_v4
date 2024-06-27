@@ -22,6 +22,7 @@ exports[`Link component is rendered with icon after 1`] = `
   <i
     aria-hidden="true"
     class="epo_be epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    data-testid="edit-icon"
     focusable="false"
   />
 </a>
@@ -37,6 +38,7 @@ exports[`Link component is rendered with icon before 1`] = `
   <i
     aria-hidden="true"
     class="epo_bd epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    data-testid="edit-icon"
     focusable="false"
   />
   Icon Before link

@@ -312,11 +312,11 @@ describe('File Input styles', () => {
 
 	test('should hide error message when typing input', () => {
 		const { container } = render(<FileNumberInputWithError />);
-		expect(screen.getByTestId('FeedbackErrorIcon')).toBeInTheDocument();
+		expect(screen.getByTestId('feedback_error-icon')).toBeInTheDocument();
 		const searchFile: HTMLElement = screen.getByLabelText('Enter number');
 		expect(searchFile).toBeDefined();
 		userEvent.type(searchFile, 'testquery{enter}');
-		expect(container.querySelector('[data-testId="FeedbackErrorIcon"]')).not.toBeInTheDocument();
+		expect(container.querySelector('[data-testId="feedback_error-icon"]')).not.toBeInTheDocument();
 	});
 
 	const FileInputMini = wrappedWithTheme(<FileNumbInputListPlacement dossiers={dossiers} size="mini" />);

@@ -1,4 +1,4 @@
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import React from 'react';
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
 

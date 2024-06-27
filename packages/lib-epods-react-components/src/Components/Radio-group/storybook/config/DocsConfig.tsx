@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import { ButtonGroupOverrides } from './DocsOverrides';
 
 export const infoDescription = {

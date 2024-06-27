@@ -2,14 +2,12 @@ import React, { forwardRef } from 'react';
 
 import { TreeNode } from 'primereact/treenode';
 import { TreeTable, TreeTableTogglerTemplateOptions } from 'primereact/treetable';
-import ArrowDropDown from '../../Icons/ArrowDropDown';
-import ArrowDropUp from '../../Icons/ArrowDropUp';
-import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
 import { Button } from '../Button';
 import { getPaginatorTemplate } from '../Paginator/templates';
 import { ExtendedPaginatorTemplate } from '../Paginator/types';
 import { ISmartProps } from './types';
+import { MIcon } from '../Icon';
 
 export const View = forwardRef((props: ISmartProps, ref: any) => {
 	const { size = 'default', className = '', ...rest } = props;
@@ -29,12 +27,12 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 	const getSortIcon = (options) => {
 		if (options.sorted) {
 			return options.sortOrder < 0 ? (
-				<ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
+				<MIcon icon="arrow_drop_down" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 			) : (
-				<ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
+				<MIcon icon="arrow_drop_up" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 			);
 		} else {
-			return <SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+			return <MIcon icon="sorting_none" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
 		}
 	};
 

@@ -1,4 +1,4 @@
-import { Sitemap } from '../../../../Icons/Sitemap'; // STATUS
+import { Sitemap } from '@epo/epods-svg-icons/lib/Icons/Sitemap'; // STATUS
 import React from 'react';
 
 // TODO: to have one only place for all assets

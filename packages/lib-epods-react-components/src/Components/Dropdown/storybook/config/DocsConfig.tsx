@@ -1,6 +1,6 @@
 import React from 'react';
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
 
 // GROUPS: responsive (DevicesOther)

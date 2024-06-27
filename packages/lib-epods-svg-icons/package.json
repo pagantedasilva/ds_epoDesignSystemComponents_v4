@@ -1,0 +1,43 @@
+{
+	"name": "@epo/epods-svg-icons",
+	"version": "3.1.68",
+	"private": false,
+	"main": "lib/index.js",
+	"files": [
+		"lib"
+	],
+	"browser": {
+		"index.js": "lib/index.js"
+	},
+	"types": "lib/index.d.ts",
+	"scripts": {
+		"build-prod": "rollup --config config-files/rollup.config.js",
+		"prepublishOnly": "npm run build-prod",
+		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
+		"tsc": "tsc"
+	},
+	"eslintConfig": {
+		"extends": "react-app"
+	},
+	"browserslist": {
+		"production": [
+			">0.2%",
+			"not dead",
+			"not op_mini all"
+		],
+		"development": [
+			"last 1 chrome version",
+			"last 1 firefox version",
+			"last 1 safari version"
+		]
+	},
+	"dependencies": {
+		"baseui": "13.0.0"
+	},
+	"peerDependencies": {
+		"react": ">= 16.8.0 < 19",
+		"react-dom": ">= 16.8.0 < 19",
+		"styletron-engine-atomic": "1.6.2",
+		"styletron-react": "6.1.1"
+	}
+}

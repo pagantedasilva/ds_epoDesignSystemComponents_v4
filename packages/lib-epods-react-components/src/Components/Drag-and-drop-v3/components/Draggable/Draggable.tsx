@@ -1,9 +1,9 @@
 import { DraggableSyntheticListeners, useDraggable } from '@dnd-kit/core';
 import { Transform } from '@dnd-kit/utilities';
 import React, { forwardRef, ReactNode } from 'react';
-import { DragIndicator } from '../../../../Icons/DragIndicator';
 
 import './Draggable.module.scss';
+import { MIcon } from '../../../Icon';
 
 export enum Axis {
 	All,
@@ -61,7 +61,7 @@ export const Draggable = forwardRef<HTMLButtonElement, Props>(function Draggable
 				ref={ref}
 				style={buttonStyle}
 			>
-				{handle ? <DragIndicator {...(handle ? listeners : {})}></DragIndicator> : null}
+				{handle ? <MIcon icon="drag_indicator" {...(handle ? listeners : {})} /> : null}
 				{children}
 			</button>
 		</div>

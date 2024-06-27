@@ -8,9 +8,7 @@ import { styled } from 'styletron-react';
 
 import { Button } from '../../../Button';
 import { Checkbox } from '../../../Checkbox';
-import { DragIndicator } from '../../../../Icons/DragIndicator';
-import { ContentCopy } from '../../../../Icons/ContentCopy';
-import { Close } from '../../../../Icons/Close';
+import { MIcon } from '../../../Icon';
 
 export interface Props {
 	dragOverlay?: boolean;
@@ -209,7 +207,7 @@ export const Item = React.memo(
 								alignItems: 'center',
 							})}
 						>
-							<DragIndicator />
+							<MIcon icon="drag_indicator" />
 							{selectable && (
 								<Checkbox checked={isSelected} onChange={event => handleSelection(event, value)} />
 							)}
@@ -233,14 +231,14 @@ export const Item = React.memo(
 								<Button
 									onClick={event => handleCopy(event, value)}
 									theme="minimal"
-									startEnhancer={<ContentCopy size="small" />}
+									startEnhancer={<MIcon icon="content_copy" size="small" />}
 								></Button>
 							)}
 							{isDeletable && (
 								<Button
 									onClick={event => handleDelete(event, value)}
 									theme="minimal"
-									startEnhancer={<Close size="small" />}
+									startEnhancer={<MIcon icon="close" size="small" />}
 								></Button>
 							)}
 						</div>

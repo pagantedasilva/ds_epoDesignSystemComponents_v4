@@ -7,7 +7,7 @@ import { Primary } from '@storybook/addon-docs';
 import { Card, CardProps } from '..';
 import { Link } from '../../Link';
 import { MIcon } from '../../Icon';
-import { Contributions } from '../../../Icons/Contributions';
+import { Contributions } from '@epo/epods-svg-icons/lib/Icons/Contributions';
 
 export default {
 	title: 'Information/Card/ThemeAndLayout/Icon',

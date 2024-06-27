@@ -9,7 +9,7 @@ import { Column } from '../../../Components/Column';
 
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
-import { Settings } from '../../../Icons/Settings';
+import { Settings } from '@epo/epods-svg-icons/lib/Icons/Settings';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';

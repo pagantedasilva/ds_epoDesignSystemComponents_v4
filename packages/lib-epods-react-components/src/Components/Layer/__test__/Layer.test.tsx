@@ -27,7 +27,7 @@ describe('LayerTooltip component with undefined props and no childen components'
 
 describe('LayerTooltip component with undefined props and child components (Button)', () => {
 	const DPComponentDefault = wrappedWithTheme(
-		<LayerTooltip>
+		<LayerTooltip content="Content of tooltip" mouseTooltipDelay={0} mouseTooltipLifetime={10000} triggerType='hover'>
 			<Button ellipsis onClick={() => null}>
 				Hover me
 			</Button>
