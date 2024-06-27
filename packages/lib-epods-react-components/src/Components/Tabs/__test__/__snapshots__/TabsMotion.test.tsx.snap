@@ -123,6 +123,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
           <i
             aria-hidden="false"
             class="undefined epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo-icons icon-open_in_new"
+            data-testid="open_in_new-icon"
           />
         </div>
         First
@@ -144,6 +145,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
           <i
             aria-hidden="false"
             class="undefined epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo-icons icon-open_in_new"
+            data-testid="open_in_new-icon"
           />
         </div>
         Second
@@ -165,6 +167,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
           <i
             aria-hidden="false"
             class="undefined epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo-icons icon-open_in_new"
+            data-testid="open_in_new-icon"
           />
         </div>
         Third
