@@ -25,7 +25,7 @@ describe('SideCanvas component', () => {
 		</SideCanvas>
 	);
 
-	xtest('has no a11y violations', async () => {
+	test('has no a11y violations', async () => {
 		const { container } = renderSideCanvas();
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -55,7 +55,7 @@ describe('SideCanvas component', () => {
 
 		<div style={{ height: '400px', zIndex: 2 }}>
 			<SideCanvas isOpen={false} onClose={onClose}>
-				<p>{{content}}</p>
+				<p>{content}</p>
 			</SideCanvas>
 	  	</div>
 
