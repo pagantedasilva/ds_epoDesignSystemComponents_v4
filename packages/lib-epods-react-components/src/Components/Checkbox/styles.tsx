@@ -138,39 +138,35 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 	},
 );
 
-export const CheckboxRoot = (props: any, isFocused: boolean) => {
-	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
+	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+	const itemList = props.isListItem ? {
+		borderWidth: '1px',
+		borderStyle: 'solid',
+		borderRadius: '4px',
+		borderColor: isfocused ? 'var(--epods--color-border-active) !important' : 'transparent',
+		backgroundColor: 'transparent',
+		outline: 'none',
+		paddingLeft: 'var(--epods--space-inset-s)',
+		paddingRight: 'var(--epods--space-inset-s)',
+		paddingTop: 'var(--epods--space-inset-xs)',
+		paddingBottom: 'var(--epods--space-inset-xs)',
 
-	const itemList = props.isListItem
-		? {
-				borderWidth: '1px',
-				borderStyle: 'solid',
-				borderRadius: '4px',
-				borderColor: isFocused ? 'var(--epods--color-border-active)' : 'transparent',
-				backgroundColor: isFocused ? 'var(--epods--color-bg-tertiary-active)' : 'transparent',
-				outline: 'none',
-				paddingLeft: 'var(--epods--space-inset-s)',
-				paddingRight: 'var(--epods--space-inset-s)',
-				paddingTop: 'var(--epods--space-inset-xs)',
-				paddingBottom: 'var(--epods--space-inset-xs)',
-		  }
-		: {};
-	const itemListHover = props.isListItem
-		? {
-				':hover': {
-					borderWidth: '1px',
-					borderStyle: 'solid',
-					borderRadius: '4px',
-					borderColor: 'var(--epods--color-border-active)',
-					backgroundColor: 'var(--epods--color-bg-tertiary-active)',
-					outline: 'none',
-					paddingLeft: 'var(--epods--space-inset-s)',
-					paddingRight: 'var(--epods--space-inset-s)',
-					paddingTop: 'var(--epods--space-inset-xs)',
-					paddingBottom: 'var(--epods--space-inset-xs)',
-				},
-		  }
-		: {};
+	} : {}
+	const itemListHover = props.isListItem ? {
+		':hover': {
+			borderWidth: '1px',
+			borderStyle: 'solid',
+			borderRadius: '4px',
+			borderColor: 'transparent',
+			backgroundColor: 'var(--epods--color-bg-visited)',
+			outline: 'none',
+			paddingLeft: 'var(--epods--space-inset-s)',
+			paddingRight: 'var(--epods--space-inset-s)',
+			paddingTop: 'var(--epods--space-inset-xs)',
+			paddingBottom: 'var(--epods--space-inset-xs)',
+		}
+	} : {}
 	return {
 		alignItems: 'center',
 		...marginSize('var(--epods--space-inset-xs)', '0', '0', '0'),

@@ -209,6 +209,8 @@ export interface ISharedOwnProps {
 	 * Event triggered when an item is selected
 	 */
 	onItemSelect?: (item: TItem) => void;
+
+	focusInset?: boolean;
 }
 
 // External libraries props shared between smart and dummy

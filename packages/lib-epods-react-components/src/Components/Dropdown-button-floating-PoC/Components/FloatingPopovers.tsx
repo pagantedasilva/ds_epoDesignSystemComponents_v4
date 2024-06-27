@@ -31,20 +31,18 @@ import { PopoverListItem } from './PopoverListItem';
 
 const hoverFocusLiCss = {
 	border: 'var(--epods--list-item-hover-border)',
-	borderRadius: 'var(--epods--list-item-border-radius)',	
-}
+	borderRadius: 'var(--epods--list-item-border-radius)',
+};
 
 const liCss = {
 	backgroundColor: 'transparent',
-	outline: "none",
+	outline: 'none',
 	padding: '0',
-	listStyleType: "none",
-	border: "var(--epods--list-item-transparent-border)",
+	listStyleType: 'none',
+	border: 'var(--epods--list-item-transparent-border)',
 	':focus': hoverFocusLiCss,
 	':focus-visible': hoverFocusLiCss,
-}
-
-
+};
 
 const MenuContext = React.createContext<{
 	getItemProps: (userProps?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
@@ -85,11 +83,11 @@ export const MenuComponent = React.forwardRef<HTMLButtonElement, MenuProps & Rea
 		const item = useListItem();
 
 		const isNested = parentId != null;
-
 		const { floatingStyles, refs, context } = useFloating<HTMLButtonElement>({
 			nodeId,
 			open: isOpen,
 			onOpenChange: setIsOpen,
+			// @ts-ignore // TODO: REVIEW TYPING ISSUE
 			placement: isNested ? 'right-start' : 'bottom-start',
 			middleware: [offset({ mainAxis: isNested ? 0 : 4, alignmentAxis: isNested ? -4 : 0 }), flip(), shift()],
 			whileElementsMounted: autoUpdate,
