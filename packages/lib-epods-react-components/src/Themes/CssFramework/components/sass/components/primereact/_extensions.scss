@@ -240,7 +240,7 @@
 		}
 
 		button.p-highlight:hover,
-		button:active {
+		button:not([disabled]):active {
 			background-color: var(--epods--color-bg-secondary-hover) !important;
 		}
 
