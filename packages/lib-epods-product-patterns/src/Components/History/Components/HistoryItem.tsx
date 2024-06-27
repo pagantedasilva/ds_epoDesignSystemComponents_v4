@@ -1,11 +1,11 @@
 import moment from 'moment/moment';
 import React from 'react';
 import { useStyletron } from 'styletron-react';
-import { focusRingNoGap } from '../../../Themes/base/focusRing';
-import { Card } from '../../Card';
-import { Link } from '../../Link';
-import { RoleIndicator } from '../../Role-indicator';
-import { H4 } from '../../Typography';
+import { focusRingNoGap } from '@epo/epods-react-components/lib/Themes/base/focusRing';
+import { Card } from '@epo/epods-react-components/lib/Components/Card';
+import { Link } from '@epo/epods-react-components/lib/Components/Link';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
+import { H4 } from '@epo/epods-react-components/lib/Components/Typography';
 import PreviousAction from '../PreviousActions';
 import { HistoryEvent } from '../types';
 import { injectData } from '../utils';

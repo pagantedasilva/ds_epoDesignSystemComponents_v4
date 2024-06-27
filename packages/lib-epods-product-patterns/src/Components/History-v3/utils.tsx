@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { ApplicationNumberThemes } from '../Application-number/themes';
+import { ApplicationNumberThemes } from '@epo/epods-react-components/lib/Components/Application-number/themes';
 
 export function injectData(node: ReactNode, props: any) {
 	return React.Children.map(node, child => {

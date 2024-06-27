@@ -1,4 +1,4 @@
-import { focusRingNoGap } from '../../../Themes/base/focusRing';
+import { focusRingNoGap } from '@epo/epods-react-components/lib/Themes/base/focusRing';
 import { StyletronComponent, styled } from 'styletron-react';
 
 export const HistoryItemWrapper: StyletronComponent<any, any> = styled('div', {

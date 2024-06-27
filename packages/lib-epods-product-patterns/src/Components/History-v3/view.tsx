@@ -1,8 +1,8 @@
 import React, { useState, useCallback, useMemo, memo, useEffect } from 'react';
-import { useStyletron } from '../../Themes';
-import { Badge } from '../../Components/Badge';
-import { H4, H5 } from '../Typography';
-import { Panel } from '../../Components/Panel';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
+import { H4, H5 } from '@epo/epods-react-components/lib/Components/Typography';
+import { Panel } from '@epo/epods-react-components/lib/Components/Panel';
 import HistoryHeaderActions from './Components/HistoryActions';
 import HistoryContainer from './Components/HistoryContainer';
 import HistoryHeader from './Components/HistoryHeader';
@@ -12,7 +12,7 @@ import { TopContainer, TopLeft, TopRight, VerticalLineContainer } from './Compon
 import LastEntryAction from './Components/LastEntryAction';
 import { getPhaseDetails } from './utils';
 import moment from 'moment';
-import { Spinner } from '../Spinner';
+import { Spinner } from '@epo/epods-react-components/lib/Components/Spinner';
 import { useResizeDetector } from 'react-resize-detector';
 
 export const View = memo((props: HistoryProps) => {

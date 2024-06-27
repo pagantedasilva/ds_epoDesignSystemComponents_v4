@@ -1,11 +1,6 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { useStyletron } from '../../../../Themes';
-import { Button } from '../../..';
-
-import { MoreVert } from '../../../../Icons/MoreVert';
-import { OpenPanel } from '../../../../Icons/OpenPanel';
-import { TButton } from '../../../Button';
-import { Add } from '../../../../Icons/Add';
+import React from 'react';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 const DrawerItem = props => {
 	const { title, currentBreakpoint, id, hidden, textLenght } = props;
@@ -75,7 +70,7 @@ const DrawerItem = props => {
 						alignItems: 'center',
 					})}`}
 				>
-					<Add size="small" />
+					<MIcon icon="add" size="small" />
 				</div>
 			)}
 			{currentBreakpoint < 3 && (
@@ -88,7 +83,7 @@ const DrawerItem = props => {
 						alignItems: 'center',
 					})}`}
 				>
-					<OpenPanel size="small" />
+					<MIcon icon="open_panel" size="small" />
 				</div>
 			)}
 			<div
@@ -100,7 +95,7 @@ const DrawerItem = props => {
 					alignItems: 'center',
 				})}`}
 			>
-				<MoreVert size="small" />
+				<MIcon icon="more_vert" size="small" />
 			</div>
 		</article>
 	);

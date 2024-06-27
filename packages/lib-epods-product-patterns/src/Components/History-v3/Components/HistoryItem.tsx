@@ -1,7 +1,7 @@
 import moment from 'moment/moment';
 import React, {  } from 'react';
-import { RoleIndicator } from '../../Role-indicator';
-import { H4 } from '../../Typography';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
+import { H4 } from '@epo/epods-react-components/lib/Components/Typography';
 import PreviousAction from '../PreviousActions';
 import { HistoryEvent } from '../types';
 import { getUserRole, injectData } from '../utils';
@@ -15,7 +15,7 @@ import {
 	TopRight,
 } from './HistoryItemWrapper';
 import { LinkifyText } from './LinkifyText';
-import { MIcon } from '../../../Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export default function HistoryItem({
 	creationTime,

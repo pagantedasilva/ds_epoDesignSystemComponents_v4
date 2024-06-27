@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from '../../Link';
-import { useStyletron } from '../../../Themes';
+import { Link } from '@epo/epods-react-components/lib/Components/Link';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 
 interface LinkifyTextProps {
   text: string;

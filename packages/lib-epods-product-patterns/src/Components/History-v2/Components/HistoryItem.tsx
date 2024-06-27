@@ -1,8 +1,8 @@
 import moment from 'moment/moment';
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from '../../Link';
-import { RoleIndicator } from '../../Role-indicator';
-import { H4 } from '../../Typography';
+import { Link } from '@epo/epods-react-components/lib/Components/Link';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
+import { H4 } from '@epo/epods-react-components/lib/Components/Typography';
 import PreviousAction from '../PreviousActions';
 import { ExtendedHistoryEvent } from '../types';
 import { getUserRole, injectData } from '../utils';

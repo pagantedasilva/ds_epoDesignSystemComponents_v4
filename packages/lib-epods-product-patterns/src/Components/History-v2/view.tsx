@@ -1,8 +1,8 @@
 import React, { useState, useCallback, useMemo, memo } from 'react';
-import { useStyletron } from '../../Themes';
-import { Badge } from '../../Components/Badge';
-import { H4, H5 } from '../Typography';
-import { Panel } from '../../Components/Panel';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
+import { H4, H5 } from '@epo/epods-react-components/lib/Components/Typography';
+import { Panel } from '@epo/epods-react-components/lib/Components/Panel';
 import HistoryHeaderActions from './Components/HistoryActions';
 import HistoryContainer from './Components/HistoryContainer';
 import HistoryHeader from './Components/HistoryHeader';

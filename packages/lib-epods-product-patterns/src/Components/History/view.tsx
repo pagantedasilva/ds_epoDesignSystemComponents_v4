@@ -1,8 +1,8 @@
 import * as React from 'react';
-import { useStyletron } from '../../Themes';
-import { Badge } from '../../Components/Badge';
-import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
-import { H3 } from '../Typography';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
+import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
+import { ArrowDirection, FocusManager } from '@epo/epods-react-components/lib/Lib/FocusManager';
+import { H3 } from '@epo/epods-react-components/lib/Components/Typography'
 import HistoryActions from './Components/HistoryActions';
 import HistoryContainer from './Components/HistoryContainer';
 import HistoryHeader from './Components/HistoryHeader';
@@ -50,6 +50,7 @@ export const View = (props: HistoryProps) => {
 				/>
 			</HistoryHeader>
 			<FocusManager
+				includeHidden
 				whitelistSelector={displayMode === 'list' ? 'div' : 'section'}
 				direction={displayMode === 'list' ? ArrowDirection.UpDown : ArrowDirection.LeftRight}
 			>

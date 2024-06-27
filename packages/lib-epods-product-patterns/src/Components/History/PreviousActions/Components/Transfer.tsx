@@ -2,7 +2,7 @@ import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
-import { ArrowForward } from '@epo/epods-react-components/Icons/ArrowForward';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export interface TransferProps {
 	proposer?: any;
@@ -55,7 +55,7 @@ const Transfer = ({
 		<TransferWrapper>
 			{proposer && (renderRoleIndicatorSource(proposer))}
 			{teamManager && (renderRoleIndicatorSource(teamManager))}
-			<ArrowForward size="24px"
+			<MIcon icon="arrow_forward" size="24px"
 				style={{
 					color: 'var(--epods--color-bluegrey-600)',
 					margin: 'auto 0'

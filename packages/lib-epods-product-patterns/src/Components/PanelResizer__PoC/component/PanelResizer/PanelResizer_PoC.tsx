@@ -1,12 +1,12 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { useStyletron } from '../../../../Themes';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 import { PanelResizerHandle } from './PanelResizerHandle';
 
 import DrawerItem from '../DrawerItem/DrawerItem';
-import { Settings } from '../../../../Icons/Settings';
-import { DropdownButton } from '../../..';
+import { DropdownButton } from '@epo/epods-react-components/lib/Components//Dropdown-button';
 import { useResizeDetector } from 'react-resize-detector';
-import { Button } from '../../../Button';
+import { Button } from '@epo/epods-react-components/lib/Components/Button';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 const COLLAPSED_PANEL_HEIGHT = 72;
 const EXPANDED_PANEL_HEIGHT = 900;
@@ -207,7 +207,7 @@ const PanelResizerContainer = props => {
 					})}
 					ref={itemsContainerRef}
 				>
-					<Settings size="32px" />
+					<MIcon icon="settings" size="32px" />
 					{items?.map((item, index) => {
 						return (
 							<DrawerItem

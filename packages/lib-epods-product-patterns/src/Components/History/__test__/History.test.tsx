@@ -3,13 +3,11 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { History } from '../index';
-import { Check } from '@epo/epods-react-components/lib/Icons/Check';
-import { Close } from '@epo/epods-react-components/lib/Icons/Close';
-import { ArrowForward } from '@epo/epods-react-components/lib/Icons/ArrowForward';
-import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
+import { RoleIndicator } from '../../Role-indicator';
 import TaskKeys from '../MockData/ActionStatusLabels';
 
 import meta from '../../../meta-data.json';
+import { MIcon } from '../../Icon';
 
 describe('History with no events', () => {
 	afterEach(cleanup);
@@ -76,11 +74,11 @@ describe('History with no events', () => {
                         </>,
                     CONFIRM_LEAD_CLASS:
                         <>
-                            <Check className="icon-medium text-success" size="24px"/>
+                            <MIcon icon="check" className="icon-medium text-success" size="24px"/>
                         </>,
                     REMOVE_LEAD_CLASS_CONFIRMATION:
                     <>
-                        <Close className="text-danger" size="24px" />
+                        <MIcon icon="close" className="text-danger" size="24px" />
                     </>,
                     TRANSFER: <>
                         <RoleIndicator
@@ -111,8 +109,8 @@ describe('History with no events', () => {
                         />
                     </>,
                     REASSIGN_LEAD_CLASS:<>
-                        <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
-                        <Check size="24px" className="text-success" />
+                        <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+                        <MIcon icon="check" size="24px" className="text-success" />
                     </>,
                 }}
 			/>
@@ -229,7 +227,7 @@ describe('History with list layout and sort descending', () => {
         expect(screen.getByLabelText('Sort Descending', { selector: 'button' })).toBeInTheDocument();
         expect(container.querySelector('button[aria-label="Sort Descending"] div i.icon-sort_down')).toBeInTheDocument();
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
     });
 
     test('should show an author and date for each event', () => {
@@ -347,14 +345,14 @@ describe('History with list layout and sort descending', () => {
     xtest('when button Toggle Screen is clicked, it should change the icon and function to Toggle Screen should be called', async () => {
         render(<HistoryListDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
-        expect(screen.queryByTestId('CollapsedIcon')).toBeNull();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
+        expect(screen.queryByTestId('collapsed-icon')).toBeNull();
         
         fireEvent.click(screen.getByLabelText('Toggle previous actions', { selector: 'button' }));
         expect(onToggleHistory).toHaveBeenCalled();
         await new Promise((r) => setTimeout(r, 1000));
-        await waitFor(()=> expect(screen.queryByTestId('ExpandIcon')).toBeNull());
-        await waitFor(()=> expect(screen.getByTestId('CollapsedIcon')).toBeInTheDocument());
+        await waitFor(()=> expect(screen.queryByTestId('expand-icon')).toBeNull());
+        await waitFor(()=> expect(screen.getByTestId('collapsed-icon')).toBeInTheDocument());
     })
 });
 
@@ -454,7 +452,7 @@ describe('History with grid layout and sort ascending', () => {
         expect(screen.getByLabelText('Sort Descending', { selector: 'button' })).toBeInTheDocument();
         expect(container.querySelector('button[aria-label="Sort Descending"] div i.icon-sort_down')).toBeInTheDocument();
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
     });
 
     test('should show an author and date for each event', () => {
@@ -598,14 +596,14 @@ describe('History with grid layout and sort ascending', () => {
     xtest('when button Toggle Screen is clicked, it should change the icon and function onToggleHistory should be called', async () => {
         render(<HistoryGridDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
-        expect(screen.queryByTestId('CollapsedIcon')).toBeNull();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
+        expect(screen.queryByTestId('collapsed-icon')).toBeNull();
         
         fireEvent.click(screen.getByLabelText('Toggle previous actions', { selector: 'button' }));
 
         expect(onToggleHistory).toHaveBeenCalled();
         await new Promise((r) => setTimeout(r, 1000));
-        await waitFor(()=> expect(screen.findByTestId('ExpandIcon')).toBeNull());
-        await waitFor(()=> expect(screen.findByTestId('CollapsedIcon')).toBeInTheDocument());
+        await waitFor(()=> expect(screen.findByTestId('expand-icon')).toBeNull());
+        await waitFor(()=> expect(screen.findByTestId('collapsed-icon')).toBeInTheDocument());
     })
 });

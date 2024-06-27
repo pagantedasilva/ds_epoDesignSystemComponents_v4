@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { styled, StyletronComponent } from 'styletron-react';
-import { MIcon } from '@epo/epods-react-components/../Components/Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 const ActionStatus = ({
 	action,

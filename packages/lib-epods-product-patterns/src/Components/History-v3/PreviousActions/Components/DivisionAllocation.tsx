@@ -1,7 +1,7 @@
 import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
-import { RoleIndicator } from '../../../../Components/Role-indicator';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
 
 const DivisionAllocation = ({
 	firstExaminer,

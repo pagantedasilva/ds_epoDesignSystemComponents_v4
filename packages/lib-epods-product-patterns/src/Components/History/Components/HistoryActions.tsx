@@ -1,10 +1,9 @@
 import React from 'react';
 import { styled } from 'styletron-react';
-import { Collapsed } from '@epo/epods-react-components/lib/Icons/Collapsed';
-import { Expand } from '@epo/epods-react-components/lib/Icons/Expand';
 import { TButton } from '@epo/epods-react-components/lib/Components/Button';
 import { ButtonGroup } from '@epo/epods-react-components/lib/Components/Button-group';
 import { HistoryActions } from '../types';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 const LIST = 'list';
 const GRID = 'grid';
@@ -112,7 +111,7 @@ function ActionBar({
 					ignoreBoundary: true,
 				}}
 				isSelected={isHistoryExpanded}
-				startEnhancer={isHistoryExpanded ? <Collapsed /> : <Expand />}
+				startEnhancer={isHistoryExpanded ? <MIcon icon="collapsed" /> : <MIcon icon="expand" />}
 			/>
 		</div>
 	);

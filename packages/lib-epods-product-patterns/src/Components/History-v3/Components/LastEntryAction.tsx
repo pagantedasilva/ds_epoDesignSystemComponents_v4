@@ -3,8 +3,8 @@ import { HistoryEvent } from '../types';
 import PreviousAction from '../PreviousActions';
 import moment from 'moment';
 import { EventDate } from './HistoryItemWrapper';
-import { H5 } from '../../../Components/Typography';
-import { useStyletron } from '../../../Themes';
+import { H5 } from '@epo/epods-react-components/lib/Components/Typography';
+import { useStyletron } from '@epo/epods-react-components/lib/Themes';
 
 interface Props {
 	entries: HistoryEvent[];

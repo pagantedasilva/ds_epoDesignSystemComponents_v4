@@ -1,10 +1,10 @@
 import { styled } from 'styletron-react';
 import React from 'react';
 
-import { RoleIndicator } from '../../../../Components/Role-indicator';
-import { Badge } from '../../../../Components/Badge';
-import { ArrowForward } from '../../../../Icons/ArrowForward';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
+import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
 import { getUserRole } from '../../utils';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 export interface TransferProps {
 	proposer?: Person;
@@ -51,7 +51,7 @@ const Transfer = ({ proposer, newProposer, teamManager, newTeamManager, leadClas
 		<TransferWrapper>
 			{proposer && renderRoleIndicator(proposer)}
 			{teamManager && renderRoleIndicator(teamManager)}
-			<ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)', margin: 'auto 0' }} />
+			<MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)', margin: 'auto 0' }} />
 			{newProposer && renderRoleIndicator(newProposer, true)}
 			{newTeamManager && renderRoleIndicator(newTeamManager, true)}
 
@@ -60,7 +60,7 @@ const Transfer = ({ proposer, newProposer, teamManager, newTeamManager, leadClas
 					<VerticalSeparator />
 					<ChangeLeadClass>
 						{leadClass && <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">{leadClass}</Badge>}
-						{newLeadClass && <ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />}
+						{newLeadClass && <MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />}
 						{newLeadClass && <Badge style={badgeStyle} backgroundColor="var(--epods--color-white)">{newLeadClass}</Badge>}
 					</ChangeLeadClass>
 				</>

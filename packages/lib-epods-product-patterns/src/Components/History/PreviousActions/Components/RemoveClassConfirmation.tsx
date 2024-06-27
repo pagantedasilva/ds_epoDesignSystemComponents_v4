@@ -2,12 +2,12 @@ import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '@epo/epods-react-components/lib/Components/Badge';
-import { Close } from '@epo/epods-react-components/Icons/Close';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 const RemoveClassConfirmation = ({ leadClass }: { leadClass?: any }) => {
 	return (
 		<RemoveClassWrapper>
-			<Close className="text-danger" size="24px" />
+			<MIcon icon="close" className="text-danger" size="24px" />
 			<Badge className="my-auto ml-xs" backgroundColor="var(--epods--color-white)">
 				{leadClass}
 			</Badge>
