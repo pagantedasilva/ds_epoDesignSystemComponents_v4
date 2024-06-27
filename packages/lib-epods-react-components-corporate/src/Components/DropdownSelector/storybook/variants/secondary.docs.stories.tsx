@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DropdownSelector, DropdownSelectorOption } from '../..';
-import { DropdownSelectorProps } from '../../types';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { DropdownSelectorOptionObject, DropdownSelectorProps } from '../../types';
 
 export default {
 	title: 'Forms/Dropdown/Variants/Secondary',
@@ -36,10 +35,15 @@ export default {
 };
 
 export const _Secondary = ({ ...args }: DropdownSelectorProps) => {
-	const [css] = useStyletron();
+	const [value, setValue] = useState<DropdownSelectorOptionObject[]>([]);
+
+	const onSelectHandler = value => {
+		setValue(value);
+	};
+
 	return (
 		<div>
-			<DropdownSelector {...args}>
+			<DropdownSelector {...args} value={value} onSelect={onSelectHandler}>
 				<DropdownSelectorOption value="1">Option 1</DropdownSelectorOption>
 				<DropdownSelectorOption closedDisplayValue="Opt 1">Option 2</DropdownSelectorOption>
 				<DropdownSelectorOption>Option 3</DropdownSelectorOption>

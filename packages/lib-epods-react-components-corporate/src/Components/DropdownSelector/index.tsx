@@ -1,35 +1,39 @@
-import { Select, Value } from 'baseui/select';
+import { Select } from 'baseui/select';
 import React, { useEffect } from 'react';
-import { OptionLabel } from './sub/label';
 import { overrides } from './overrides';
-import { DropdownSelectorProps, DropdownSelectorOptionProps, OptionValueProps } from './types';
+import { OptionLabel } from './sub/label';
 import { OptionValue } from './sub/value';
+import { DropdownSelectorOptionProps, DropdownSelectorProps, DropdownSelectorOptionObject } from './types';
 
 export const DropdownSelectorOption: React.FC<DropdownSelectorOptionProps> = props => {
 	return <div></div>;
 };
 
-type OptionObject = { label: string; id: string };
-
 export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
-	const { onSelect, children, variant = 'main', insetFocus = false } = props;
-	const [selectedValue, setSelectedValue] = React.useState<Value>();
-	const [options, setOptions] = React.useState<OptionObject[]>([]);
+	const {
+		onSelect,
+		children,
+		variant = 'main',
+		insetFocus = false,
+		value = [] as DropdownSelectorOptionObject[],
+		placeholder,
+	} = props;
+	const [options, setOptions] = React.useState<DropdownSelectorOptionObject[]>([]);
 
 	useEffect(() => {
 		const dropdownOptions = getDropdownOptions();
 		setOptions(dropdownOptions);
-		const selectedOption = dropdownOptions.find(option => option.defaultSelected);
-		if (selectedOption) {
-			setSelectedValue([selectedOption]);
-		} else if (dropdownOptions.length > 0) {
-			setSelectedValue([dropdownOptions[0]]);
+		if (dropdownOptions.length > 0 && value.length === 0) {
+			const selectedOption = dropdownOptions.find(option => option.defaultSelected);
+			selectedOption && onSelect?.([selectedOption]);
 		}
 	}, [children]);
 
-	const getOptionsObject = (
-		child: React.ReactElement<DropdownSelectorOptionProps>,
-	): { label: string; id: string; closedDisplayValue?: string; defaultSelected?: boolean } => {
+	const onChangeHandler = (value: DropdownSelectorOptionObject[]) => {
+		onSelect?.(value);
+	};
+
+	const getOptionsObject = (child: React.ReactElement<DropdownSelectorOptionProps>): DropdownSelectorOptionObject => {
 		const { value, children, closedDisplayValue, defaultSelected } = child.props;
 
 		const childValue = children != null ? children.toString() : '';
@@ -43,12 +47,12 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 	};
 
 	const getDropdownOptions = () => {
-		const dropdownOptions: { label: string; id: string; defaultSelected?: boolean }[] = [];
+		const dropdownOptions: DropdownSelectorOptionObject[] = [];
 		React.Children.forEach(children, child => {
 			if (React.isValidElement<DropdownSelectorOptionProps>(child) && child.type === DropdownSelectorOption) {
-				const optionObject = getOptionsObject(child);
-				if (optionObject.id) {
-					dropdownOptions.push(optionObject);
+				const DropdownSelectorOptionObject = getOptionsObject(child);
+				if (DropdownSelectorOptionObject.id) {
+					dropdownOptions.push(DropdownSelectorOptionObject);
 				}
 			}
 		});
@@ -67,16 +71,16 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 	return (
 		<Select
 			options={options}
-			value={selectedValue}
+			value={value}
 			onChange={({ value }) => {
-				setSelectedValue(value);
-				onSelect?.(value);
+				onChangeHandler(value as DropdownSelectorOptionObject[]);
 			}}
 			clearable={false}
 			searchable={false}
 			getOptionLabel={getOptionLabel}
 			getValueLabel={getValueLabel}
 			overrides={overrides(variant, insetFocus)}
+			placeholder={placeholder}
 		/>
 	);
 };

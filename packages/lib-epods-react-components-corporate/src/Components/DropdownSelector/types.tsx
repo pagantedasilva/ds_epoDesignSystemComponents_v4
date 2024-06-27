@@ -5,6 +5,8 @@ export type DropdownSelectorProps = {
 	variant?: 'main' | 'secondary';
 	insetFocus?: boolean;
 	onSelect?: (value) => void;
+	value?: DropdownSelectorOptionObject[];
+	placeholder?: string;
 } & React.ComponentProps<'div'>;
 
 export type DropdownSelectorOptionProps = {
@@ -18,3 +20,10 @@ export type DropdownSelectorOptionProps = {
 export type OptionValueProps = {
 	closedDisplayValue: string;
 } & React.ComponentProps<'div'>;
+
+export type DropdownSelectorOptionObject = {
+	label: string;
+	id: string;
+	closedDisplayValue?: string;
+	defaultSelected?: boolean;
+};

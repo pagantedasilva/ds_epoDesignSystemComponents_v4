@@ -5,6 +5,8 @@ import { CorporateHeaderSearchProps } from '../../types';
 import { rootStyles, buttonStyles, activeStyles, inactiveStyles, inputStyles, inputWrapperStyles } from './style';
 import { DropdownSelector, DropdownSelectorOption } from '../../../DropdownSelector';
 
+type DropdownSelectorOptionObject = { label: string; id: string };
+
 export const CorporateHeaderSearch = React.forwardRef(
 	(props: CorporateHeaderSearchProps, ref: ForwardedRef<HTMLElement>) => {
 		const { placeholder, onSearchEnter, onInputChange, children, className = '', ...rest } = props;
@@ -14,12 +16,20 @@ export const CorporateHeaderSearch = React.forwardRef(
 
 		const [isActive, setIsActive] = useState(true);
 		const [inputValue, setInputValue] = useState('');
+		const [selectorValue, setSelectorValue] = useState<DropdownSelectorOptionObject[]>([]);
+
+		const getSearchResult = () => {
+			return {
+				inputValue: inputValue,
+				selectorValue: selectorValue?.[0],
+			};
+		};
 
 		const searchButtonFunction = () => {
 			if (!isActive) {
 				setIsActive(true);
 			} else {
-				onSearchEnter?.(inputValue);
+				onSearchEnter?.(getSearchResult());
 			}
 		};
 
@@ -31,13 +41,18 @@ export const CorporateHeaderSearch = React.forwardRef(
 
 		const handleKeyDown = (event: React.KeyboardEvent) => {
 			if (event.key === 'Enter') {
-				onSearchEnter?.((event.target as HTMLInputElement).value);
+				const searchValue = getSearchResult();
+				onSearchEnter?.(searchValue);
 			}
 		};
 
 		const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 			setInputValue(event.target.value);
 			onInputChange?.(event.target.value);
+		};
+
+		const handleSelectorChange = (value: DropdownSelectorOptionObject[]) => {
+			setSelectorValue(value);
 		};
 
 		useEffect(() => {
@@ -55,6 +70,13 @@ export const CorporateHeaderSearch = React.forwardRef(
 
 		useImperativeHandle(ref, () => containerRef.current as HTMLElement);
 
+		const DropdownSelectorOptions = React.Children.map(children, child => {
+			if (child.type === DropdownSelectorOption) {
+				return child;
+			}
+			return null;
+		});
+
 		return (
 			<div className={`${className} ${css({ ...rootStyles })}`} {...rest} ref={containerRef}>
 				<div className={css({ ...buttonStyles })}>
@@ -62,14 +84,16 @@ export const CorporateHeaderSearch = React.forwardRef(
 				</div>
 
 				<div className={css({ ...inputWrapperStyles, ...(isActive ? activeStyles : inactiveStyles) })}>
-					<DropdownSelector>
-						<DropdownSelectorOption>Website</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
-							Menu Item 1
-						</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
-						<DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
-					</DropdownSelector>
+					<div className={css({ width: '50%' })}>
+						<DropdownSelector
+							variant="secondary"
+							insetFocus
+							value={selectorValue}
+							onSelect={value => handleSelectorChange(value)}
+						>
+							{DropdownSelectorOptions}
+						</DropdownSelector>
+					</div>
 
 					<input
 						ref={inputRef}

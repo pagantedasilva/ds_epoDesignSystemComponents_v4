@@ -16,6 +16,7 @@ import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
+import { DropdownSelectorOption } from '../../DropdownSelector';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -80,9 +81,16 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch
 						placeholder="Search here"
-						onSearchEnter={query => console.log('onSearch: ' + query)}
-						onInputChange={query => console.log('onInputChange: ' + query)}
-					/>
+						onSearchEnter={query => console.log(query)}
+						onInputChange={query => console.log(query)}
+					>
+						<DropdownSelectorOption>Website</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
+							Menu Item 1
+						</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 2 value">Menu Item 2</DropdownSelectorOption>
+						<DropdownSelectorOption value="Menu Item 3 value">Menu Item 3</DropdownSelectorOption>
+					</CorporateHeaderSearch>
 				</CorporateHeaderButtonSection>
 			</CorporateHeader>
 

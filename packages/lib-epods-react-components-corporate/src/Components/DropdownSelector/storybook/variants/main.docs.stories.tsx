@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DropdownSelector, DropdownSelectorOption } from '../..';
-import { DropdownSelectorProps } from '../../types';
-import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
+import { DropdownSelectorOptionObject, DropdownSelectorProps } from '../../types';
 
 export default {
 	title: 'Forms/Dropdown/Variants/Main', // Títol per a la variant 'main'
@@ -36,10 +35,15 @@ export default {
 };
 
 export const _Main = ({ ...args }: DropdownSelectorProps) => {
-	const [css] = useStyletron();
+	const [value, setValue] = useState<DropdownSelectorOptionObject[]>([]);
+
+	const onSelectHandler = value => {
+		setValue(value);
+	};
+
 	return (
 		<div>
-			<DropdownSelector {...args}>
+			<DropdownSelector {...args} value={value} onSelect={onSelectHandler}>
 				<DropdownSelectorOption value="en_EN" closedDisplayValue="EN">
 					English
 				</DropdownSelectorOption>
