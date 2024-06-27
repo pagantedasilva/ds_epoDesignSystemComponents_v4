@@ -22,15 +22,4 @@ export const infoDescription = {
     overridesID: <></>
 }
 
-export const examplesJson = [
-    {
-        group: "Theme and layout",
-        icon: ({ size, color }: any) => <Style size={size} color={color} />,
-        examples: []
-    },
-    {
-        group: "Patterns",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-        examples: []
-    },
-]
+export const examplesJson = []
