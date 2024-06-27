@@ -233,7 +233,7 @@ export const Paginator = () => {
 				></Column>
 			</DataTree>
 			<Dropdown
-				className={`${useCss({ width: '200px', marginTop: '10px' })}`}
+				className={`${useCss({ width: '300px', marginTop: '10px' })}`}
 				placeholder="Select a Paginator Type"
 				options={paginatorOptions}
 				onChange={(params: OnChangeParams) => setPaginatorType(params.option)}
