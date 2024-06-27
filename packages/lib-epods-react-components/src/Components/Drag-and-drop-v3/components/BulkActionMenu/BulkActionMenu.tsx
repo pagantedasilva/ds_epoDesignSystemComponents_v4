@@ -2,8 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { useStyletron } from 'styletron-react';
 import { Checkbox } from '../../../Checkbox';
 import { Button } from '../../../Button';
-import { MoreVert } from '../../../../Icons/MoreVert';
 import { DropdownButton } from '../../../Dropdown-button';
+import { MIcon } from '../../../Icon';
 
 export function BulkActionMenu({ items, setItems }: any) {
 	const [css] = useStyletron();
@@ -96,7 +96,7 @@ export function BulkActionMenu({ items, setItems }: any) {
 				</DropdownButton>
 				<Button theme="secondary">Send to Class alloc</Button>
 				<Button theme="secondary">Clear</Button>
-				<Button theme="secondary" startEnhancer={<MoreVert size="small" />}></Button>
+				<Button theme="secondary" startEnhancer={<MIcon icon="more_vert" size="small" />}></Button>
 			</div>
 		</div>
 	);

@@ -1,10 +1,7 @@
 import React from 'react';
 import { MIcon } from '..';
-
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';
-import { Tooltip } from '../../Tooltip';
-import { Search } from '../../../Icons/Search';
 
 export default {
 	title: 'Basics/Iconography/Theme/Sizes',
@@ -37,8 +34,8 @@ export const Sizes = ({ ...args }: IIcon) => {
 			<MIcon {...args} icon="search" size="x-small" />
 			<MIcon {...args} icon="search" size="small" />
 			<MIcon {...args} icon="search" size="medium" />
-			<Search {...args} size="large" />
-			<Search {...args} size="x-large" />
+			<MIcon {...args} icon="search" size="large" />
+			<MIcon {...args} icon="search" size="x-large" />
 		</>
 	);
 };

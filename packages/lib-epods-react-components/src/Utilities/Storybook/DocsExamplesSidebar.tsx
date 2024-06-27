@@ -1,10 +1,10 @@
 
 import React from 'react';
-import { DecoratorProvider, useDecorator } from './decoratorContext'
+import { MIcon } from '../../Components/Icon';
+import { Sidebar, SidebarGroup, SidebarItem } from '../../Components/Sidebar';
 import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from './Images/logos';
-import { SelectAll } from '../../Icons/SelectAll';
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps, SideBarProps } from '../../Components/Sidebar';
 import { breakpoint1 } from './_helpers';
+import { useDecorator } from './decoratorContext';
 
 
 export const SidebarMenu = ({ examplesJson, infoDescription, size, ...args }: any) => {
@@ -42,7 +42,7 @@ export const SidebarMenu = ({ examplesJson, infoDescription, size, ...args }: an
             }
         >
             <SidebarGroup aria-label="Primary" className={`${"border-top"} border-bottom border-light`}>
-                <SidebarItem icon={<SelectAll />} as="button" onClick={() => dispatch({ type: "all" })} isactive={state.section == 'all' ? 'true' : 'false'}>
+                <SidebarItem icon={<MIcon icon="select_all" />} as="button" onClick={() => dispatch({ type: "all" })} isactive={state.section == 'all' ? 'true' : 'false'}>
                     All examples
                 </SidebarItem>
                 {examplesJson && examplesJson.map((examplesProps: any, i: number) => {

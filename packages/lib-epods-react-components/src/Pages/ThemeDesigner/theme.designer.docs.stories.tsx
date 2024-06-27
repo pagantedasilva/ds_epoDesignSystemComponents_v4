@@ -1,44 +1,42 @@
 //import { DocAvatar as Avatar } from './AvatarDoc';
 import React, { useEffect, useState } from 'react';
 import { Avatar } from '../../Components/Avatar';
+import { Badge } from '../../Components/Badge';
+import { Button } from '../../Components/Button';
+import { ButtonGroup } from '../../Components/Button-group';
+import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
+import { Checkbox } from '../../Components/Checkbox';
+import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
+import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
+import { Input } from '../../Components/Input';
+import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
+import { Notification } from '../../Components/Notification';
+import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
+import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; /*  */
+import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
+import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
+import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
+import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
+import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
+import { Toggle } from '../../Components/Toggle';
 import { useStyletron } from '../../Themes';
 import {
 	_colorOptions,
-	_colorOptionsCtrl,
 	_variables,
 	_variablesDropdown,
-	_variablesState,
+	_variablesState
 } from './theme.designer.utils';
-import { Button } from '../../Components/Button';
-import { Badge } from '../../Components/Badge';
-import { Input } from '../../Components/Input';
-import { Notification } from '../../Components/Notification';
-import { Toggle } from '../../Components/Toggle';
-import { Checkbox } from '../../Components/Checkbox';
-import { Undo } from '../../Icons/Undo';
-import { ButtonGroup } from '../../Components/Button-group';
-import { Example as CardExample } from '../../Components/Card/storybook/Card.cardfooter.drupal.stories';
-import { Example as PanelExample } from '../../Components/Panel/storybook/Panel.panelfooter.drupal.stories';
-import { PlaygroundLite as TableExample } from '../../Components/Data-table/storybook/Datatable.pg.stories';
-import { PlaygroundLite as InputExample } from '../../Components/Input/storybook/_Playground.docs.stories';
-import { PlaygroundLite as RadioExample } from '../../Components/Radio-group/storybook/Radio.pg.stories';
-import { PlaygroundLite as SliderExample } from '../../Components/Slider/storybook/Slider.pg.stories';
-import { PlaygroundLite as SkeletonExample } from '../../Components/Skeleton/storybook/Skeleton.pg.stories';
-import { PlaygroundLite as TabsExample } from '../../Components/Tabs/storybook/_Playground.docs.stories';
-import { Themes as TagExample } from '../../Components/Tag/storybook/Tag.stories';
-import { Playground as IconExample } from '../../Components/Icon/storybook/_Playground.docs.stories';
-import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-bar/storybook/ProgressBar.pg.stories'; /*  */
 
-import { FormControl } from '../../Components/Form-control';
 import Fuse from 'fuse.js';
 import { Dropdown } from '../../Components/Dropdown';
+import { FormControl } from '../../Components/Form-control';
 
-import { StyledList, StyledEmptyState, OptionListProps } from 'baseui/menu';
+import { OptionListProps, StyledEmptyState, StyledList } from 'baseui/menu';
 
 import { withStyle } from 'baseui';
 import { StyledDropdownListItem } from 'baseui/select';
 import { FixedSizeList } from 'react-window';
-import { optionContentStyle } from '../../Components/Dropdown/styles';
+import { MIcon } from '../../Components/Icon';
 
 export default {
 	title: 'ThemeDesigner',
@@ -493,7 +491,7 @@ export const Example = () => {
 											<Button
 												theme="secondary"
 												className=""
-												startEnhancer={<Undo size="small" />}
+												startEnhancer={<MIcon icon="undo" size="small" />}
 												aria-label="undo"
 												onClick={() => {
 													handleVariables(_variablesDropdown[_val], _val);

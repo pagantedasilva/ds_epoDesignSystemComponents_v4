@@ -2,9 +2,9 @@ import React from 'react';
 
 import { Primary } from '@storybook/addon-docs';
 import { Button, TButton } from '..';
-import { FileDownload } from '../../../Icons/FileDownload';
-import { Fullscreen } from '../../../Icons/Fullscreen';
-import { Send } from '../../../Icons/Send';
+import { FileDownload } from '@epo/epods-svg-icons/lib/Icons/FileDownload';
+import { Fullscreen } from '@epo/epods-svg-icons/lib/Icons/Fullscreen';
+import { Send } from '@epo/epods-svg-icons/lib/Icons/Send';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {

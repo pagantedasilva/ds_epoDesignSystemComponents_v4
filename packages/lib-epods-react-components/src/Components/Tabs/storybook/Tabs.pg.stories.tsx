@@ -1,7 +1,7 @@
 import React from 'react';
 import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { Tab } from '../../Tab';
-import { OpenInNew } from '../../../Icons/OpenInNew';
+import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';

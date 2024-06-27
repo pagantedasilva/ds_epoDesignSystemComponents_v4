@@ -3,7 +3,7 @@ import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
 import { RoleIndicator } from '../../../../Components/Role-indicator';
-import { ArrowForward } from '../../../../Icons/ArrowForward';
+import { MIcon } from '../../../Icon';
 
 const TransferProposeClass = ({
 	teamManager,
@@ -34,7 +34,7 @@ const TransferProposeClass = ({
 						nameTooltipPlacement="right"
 						tooltipPlacement="right"
 					/>
-					<ArrowForward
+					<MIcon icon="arrow_forward"
 						size="24px"
 						className="m-auto"
 						style={{ color: 'var(--epods--color-bluegrey-600)' }}
@@ -59,7 +59,7 @@ const TransferProposeClass = ({
 				<Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">
 					{leadClass}
 				</Badge>
-				<ArrowForward size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
+				<MIcon icon="arrow_forward" size="24px" style={{ color: 'var(--epods--color-bluegrey-600)' }} />
 				<Badge className="my-auto mx-xs" backgroundColor="var(--epods--color-white)">
 					{newLeadClass}
 				</Badge>

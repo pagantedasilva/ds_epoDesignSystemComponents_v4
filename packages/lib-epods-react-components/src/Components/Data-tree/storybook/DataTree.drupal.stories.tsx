@@ -1,9 +1,9 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { DataTree, Row } from '..';
 import { Dropdown } from '../..';
-import ChevronRight from '../../../Icons/ChevronRight';
-import { Email } from '../../../Icons/Email';
-import { KeyboardArrowDown } from '../../../Icons/KeyboardArrowDown';
+import ChevronRight from '@epo/epods-svg-icons/lib/Icons/ChevronRight';
+import { Email } from '@epo/epods-svg-icons/lib/Icons/Email';
+import { KeyboardArrowDown } from '@epo/epods-svg-icons/lib/Icons/KeyboardArrowDown';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 import { Column } from '../../Column';
