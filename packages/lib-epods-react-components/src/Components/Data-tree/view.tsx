@@ -24,7 +24,7 @@ export const View = forwardRef((props: ISmartProps, ref: any) => {
 	};
 	const _size = _sizesMap[size];
 
-const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
+	const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTemplate(props.paginatorTemplate);
 
 	const getSortIcon = (options) => {
 		if (options.sorted) {
@@ -69,7 +69,7 @@ const paginatorTemplate: ExtendedPaginatorTemplate | undefined = getPaginatorTem
 				sortIcon={customSortIcon}
 				className={`${_size} ${className}`}
 				togglerTemplate={togglerTemplate}
-			></TreeTable>
+			/>
 		</div>
 	);
 });

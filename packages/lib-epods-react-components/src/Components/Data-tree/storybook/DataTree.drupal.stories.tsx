@@ -22,6 +22,9 @@ import {
 	dataBMCD,
 	folderStructureData,
 } from './exampleData';
+import { ExtendedPaginatorTemplate } from '../../Paginator/types';
+import { OnChangeParams, Option } from '../../Dropdown/types';
+import { useStyletron } from 'styletron-react';
 
 export default {
 	title: 'Information/DataTree',
@@ -82,8 +85,25 @@ export const Template = () => {
 };
 
 export const Paginator = () => {
+	const paginatorOptions: Option[] = [
+		{ id: 'Label', label: 'Label' },
+		{ id: 'LabelBorder', label: 'LabelBorder' },
+		{ id: 'GoTo', label: 'GoTo' },
+		{ id: 'GoToBorder', label: 'GoToBorder' },
+		{ id: 'GoToLabel', label: 'GoToLabel' },
+		{ id: 'GoToLabelBorder', label: 'GoToLabelBorder' },
+		{ id: 'ButtonsItemsGoToCorporate', label: 'ButtonsItemsGoToCorporate' },
+		{ id: 'ButtonsItemsGoTo', label: 'ButtonsItemsGoTo' },
+		{ id: 'ButtonsItemsGoToBorder', label: 'ButtonsItemsGoToBorder' },
+		{ id: 'ItemsLabel', label: 'ItemsLabel' },
+		{ id: 'ItemsLabelBorder', label: 'ItemsLabelBorder' },
+		{ id: 'Toolbar', label: 'Toolbar' },
+	];
+
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
+	const [paginatorType, setPaginatorType] = useState<Option>(paginatorOptions[5]);
+	const [useCss] = useStyletron();
 
 	const treeTableFuncMap = {
 		globalFilter1: setGlobalFilter1,
@@ -135,214 +155,90 @@ export const Paginator = () => {
 	};
 
 	return (
-		<DataTree
-			value={data}
-			data-epo="epo-data-tree"
-			selectionKeys={selectedNodeKeys1}
-			globalFilter={globalFilter1}
-			header={header1}
-			selectionMode="checkbox"
-			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			paginator
-			rows={3}
-		>
-			<Column
-				field="title"
-				header="title"
-				expander
-				filterPlaceholder={placeholder}
-				filter
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="text"
-				header="Subtitle"
-				body={textBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="tag"
-				header="Subtitle"
-				body={tagBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="description"
-				header="Subtitle"
-				body={descriptionBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="link"
-				header="Subtitle"
-				body={linkBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				filterMatchMode="contains"
-				field="badge"
-				header="Subtitle"
-				body={badgeBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				sortable
-			></Column>
-			<Column
-				filterMatchMode="contains"
-				field="button"
-				header="Subtitle"
-				body={buttonBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				sortable
-			></Column>
-		</DataTree>
-	);
-};
-
-export const ToolbarPaginator = () => {
-	const [globalFilter1, setGlobalFilter1] = useState(null);
-	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
-
-	const treeTableFuncMap = {
-		globalFilter1: setGlobalFilter1,
-	};
-
-	const getHeader = (globalFilterKey) => {
-		return (
-			<>
-				<div className="p-treetable-title p-treetable-divider">
-					<h3>Table title</h3>
-					<div className="p-treetable-search">
-						<Input
-							type="search"
-							onChange={(e) => treeTableFuncMap[`${globalFilterKey}`](e.target.value)}
-							placeholder="Global Search"
-							aria-label="Real label"
-							iconBefore="search"
-						/>
-					</div>
-				</div>
-			</>
-		);
-	};
-
-	let header1 = getHeader('globalFilter1');
-	const placeholder = 'Placeholder';
-
-	const textBodyTemplate = (value) => {
-		return <p>{value.data.text}</p>;
-	};
-
-	const tagBodyTemplate = (value) => {
-		return <Tag closeable={false}>{value.data.tag}</Tag>;
-	};
-
-	const linkBodyTemplate = (value) => {
-		return <Link>{value.data.link}</Link>;
-	};
-	const descriptionBodyTemplate = (value) => {
-		return <p>{value.data.description}</p>;
-	};
-
-	const badgeBodyTemplate = (value) => {
-		return <Badge theme="grey">{value.data.badge}</Badge>;
-	};
-
-	const buttonBodyTemplate = (value) => {
-		return <Button theme="tertiary">{value.data.button}</Button>;
-	};
-
-	return (
-		<DataTree
-			value={data}
-			data-epo="epo-data-tree"
-			selectionKeys={selectedNodeKeys1}
-			globalFilter={globalFilter1}
-			header={header1}
-			selectionMode="checkbox"
-			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			paginatorTemplate={'Toolbar'}
-			paginator
-			rows={3}
-		>
-			<Column
-				field="title"
-				header="title"
-				expander
-				filterPlaceholder={placeholder}
-				filter
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="text"
-				header="Subtitle"
-				body={textBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="tag"
-				header="Subtitle"
-				body={tagBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="description"
-				header="Subtitle"
-				body={descriptionBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				field="link"
-				header="Subtitle"
-				body={linkBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				filterMatchMode="contains"
-				sortable
-			></Column>
-			<Column
-				filterMatchMode="contains"
-				field="badge"
-				header="Subtitle"
-				body={badgeBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				sortable
-			></Column>
-			<Column
-				filterMatchMode="contains"
-				field="button"
-				header="Subtitle"
-				body={buttonBodyTemplate}
-				filter
-				filterPlaceholder={placeholder}
-				sortable
-			></Column>
-		</DataTree>
+		<>
+			<DataTree
+				value={data}
+				data-epo="epo-data-tree"
+				selectionKeys={selectedNodeKeys1}
+				globalFilter={globalFilter1}
+				header={header1}
+				selectionMode="checkbox"
+				onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
+				paginatorTemplate={paginatorType.id.toString() || 'GoToLabelBorder'}
+				paginator
+				rows={3}
+			>
+				<Column
+					field="title"
+					header="title"
+					expander
+					filterPlaceholder={placeholder}
+					filter
+					filterMatchMode="contains"
+					sortable
+				></Column>
+				<Column
+					field="text"
+					header="Subtitle"
+					body={textBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					filterMatchMode="contains"
+					sortable
+				></Column>
+				<Column
+					field="tag"
+					header="Subtitle"
+					body={tagBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					filterMatchMode="contains"
+					sortable
+				></Column>
+				<Column
+					field="description"
+					header="Subtitle"
+					body={descriptionBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					filterMatchMode="contains"
+					sortable
+				></Column>
+				<Column
+					field="link"
+					header="Subtitle"
+					body={linkBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					filterMatchMode="contains"
+					sortable
+				></Column>
+				<Column
+					filterMatchMode="contains"
+					field="badge"
+					header="Subtitle"
+					body={badgeBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					sortable
+				></Column>
+				<Column
+					filterMatchMode="contains"
+					field="button"
+					header="Subtitle"
+					body={buttonBodyTemplate}
+					filter
+					filterPlaceholder={placeholder}
+					sortable
+				></Column>
+			</DataTree>
+			<Dropdown
+				className={`${useCss({ width: '200px', marginTop: '10px' })}`}
+				placeholder="Select a Paginator Type"
+				options={paginatorOptions}
+				onChange={(params: OnChangeParams) => setPaginatorType(params.option)}
+			/>
+		</>
 	);
 };
 
