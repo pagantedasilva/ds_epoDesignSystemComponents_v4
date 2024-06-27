@@ -1,5 +1,9 @@
 [data-epo='epo-paginator-#{$version}'],
+[data-epo='epo-data-tree-#{$version}'],
+[data-epo='epo-data-table-#{$version}'],	
 :root ::part(epo-paginator-#{$version}),
+:root ::part(epo-data-tree-#{$version}),
+:root ::part(epo-data-table-#{$version}),
 .p-dropdown-panel {
 	--epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 	--epods--paginator--page-link-width: 30px;
