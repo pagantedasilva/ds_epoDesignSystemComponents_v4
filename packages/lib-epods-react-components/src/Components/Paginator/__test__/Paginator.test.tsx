@@ -55,15 +55,15 @@ describe('Paginator with Label template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link');
 		expect(firstPageLink).toHaveAttribute('theme', 'minimal');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link');
 		expect(prvPageLink).toHaveAttribute('theme', 'minimal');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.getElementsByClassName('p-paginator-current')).toBeDefined();
@@ -72,15 +72,15 @@ describe('Paginator with Label template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link');
 		expect(nxtPageLink).toHaveAttribute('theme', 'minimal');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link');
 		expect(lastPageLink).toHaveAttribute('theme', 'minimal');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	test('should go to first page when First Page button is clicked', () => {
@@ -223,15 +223,15 @@ describe('Paginator with LabelBorder template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link-border');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link-border');
 		expect(firstPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link-border');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link-border');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.getElementsByClassName('p-paginator-current')).toBeDefined();
@@ -240,15 +240,15 @@ describe('Paginator with LabelBorder template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link-border');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link-border');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link-border');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link-border');
 		expect(lastPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	// QA test? should have different border color on First and Previous Page buttons when on First Page
@@ -291,15 +291,15 @@ describe('Paginator with GoTo template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link');
 		expect(firstPageLink).toHaveAttribute('theme', 'minimal');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link');
 		expect(prvPageLink).toHaveAttribute('theme', 'minimal');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -308,15 +308,15 @@ describe('Paginator with GoTo template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link');
 		expect(nxtPageLink).toHaveAttribute('theme', 'minimal');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link');
 		expect(lastPageLink).toHaveAttribute('theme', 'minimal');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	test('should call onPageChange when Next Page button is clicked', () => {
@@ -382,15 +382,15 @@ describe('Paginator with GoToBorder template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link-border');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link-border');
 		expect(firstPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link-border');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link-border');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -399,15 +399,15 @@ describe('Paginator with GoToBorder template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link-border');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link-border');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link-border');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link-border');
 		expect(lastPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 });
 
@@ -447,17 +447,17 @@ describe('Paginator with GoToLabel template', () => {
 
 		// first page button
 		const firstPageLink = screen.getAllByRole('button')[0];
-		expect(firstPageLink).toHaveClass('first-page-link');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link');
 		expect(firstPageLink).toHaveAttribute('aria-label', 'First Page');
 		expect(firstPageLink).toHaveAttribute('theme', 'minimal');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getAllByRole('button')[1];
-		expect(prvPageLink).toHaveClass('prev-page-link');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link');
 		expect(prvPageLink).toHaveAttribute('aria-label', 'Prev');
 		expect(prvPageLink).toHaveAttribute('theme', 'minimal');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -466,17 +466,17 @@ describe('Paginator with GoToLabel template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getAllByRole('button')[2];
-		expect(nxtPageLink).toHaveClass('next-page-link');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link');
 		expect(nxtPageLink).toHaveAttribute('aria-label', 'Next');
 		expect(nxtPageLink).toHaveAttribute('theme', 'minimal');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getAllByRole('button')[3];
-		expect(lastPageLink).toHaveClass('last-page-link');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link');
 		expect(lastPageLink).toHaveAttribute('aria-label', 'Last Page');
 		expect(lastPageLink).toHaveAttribute('theme', 'minimal');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	test('should call onPageChange when Next Page button is clicked', () => {
@@ -525,18 +525,18 @@ describe('Paginator with GoToLabelBorder template', () => {
 
 		// first page button
 		const firstPageLink = screen.getAllByRole('button')[0];
-		expect(firstPageLink).toHaveClass('first-page-link-border');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link-border');
 		expect(firstPageLink).toHaveAttribute('aria-label', 'First Page');
 		expect(firstPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 		expect(firstPageLink).toBeDisabled();
 
 		// previous page button
 		const prvPageLink = screen.getAllByRole('button')[1];
-		expect(prvPageLink).toHaveClass('prev-page-link-border');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link-border');
 		expect(prvPageLink).toHaveAttribute('aria-label', 'Prev');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 		expect(prvPageLink).toBeDisabled();
 
 		//current page indicator
@@ -546,17 +546,17 @@ describe('Paginator with GoToLabelBorder template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getAllByRole('button')[2];
-		expect(nxtPageLink).toHaveClass('next-page-link-border');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link-border');
 		expect(nxtPageLink).toHaveAttribute('aria-label', 'Next');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getAllByRole('button')[3];
-		expect(lastPageLink).toHaveClass('last-page-link-border');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link-border');
 		expect(lastPageLink).toHaveAttribute('aria-label', 'Last Page');
 		expect(lastPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 });
 
@@ -600,16 +600,16 @@ describe('Paginator with ItemsLabel template', () => {
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link');
 		expect(prvPageLink).toHaveAttribute('theme', 'minimal');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 		expect(prvPageLink).toBeDisabled();
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link');
 		expect(nxtPageLink).toHaveAttribute('theme', 'minimal');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	xtest('should show items per page list when clicked on dropdown', () => {
@@ -679,9 +679,9 @@ describe('Paginator with ItemsLabelBorder template', () => {
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link-border');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link-border');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 		expect(prvPageLink).toBeDisabled();
 
 		//current page indicator
@@ -692,9 +692,9 @@ describe('Paginator with ItemsLabelBorder template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link-border');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link-border');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 });
 
@@ -733,15 +733,15 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link');
 		expect(firstPageLink).toHaveAttribute('theme', 'minimal');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
-		expect(prvPageLink).toHaveClass('prev-page-link');
+		expect(prvPageLink.parentElement).toHaveClass('prev-page-link');
 		expect(prvPageLink).toHaveAttribute('theme', 'minimal');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -751,15 +751,15 @@ describe('Paginator with ButtonsItemsGoTo template', () => {
 
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
-		expect(nxtPageLink).toHaveClass('next-page-link');
+		expect(nxtPageLink.parentElement).toHaveClass('next-page-link');
 		expect(nxtPageLink).toHaveAttribute('theme', 'minimal');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link');
 		expect(lastPageLink).toHaveAttribute('theme', 'minimal');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 		expect(container.querySelector('.p-dropdown')).toBeInTheDocument();
 		expect(container.querySelector('div[data-baseweb="base-input"] input')).toBeInTheDocument();
 	});
@@ -812,14 +812,14 @@ describe('Paginator with ButtonsItemsGoToBorder template', () => {
 
 		// first page button
 		const firstPageLink = screen.getByLabelText('First Page');
-		expect(firstPageLink).toHaveClass('first-page-link-border');
+		expect(firstPageLink.parentElement).toHaveClass('first-page-link-border');
 		expect(firstPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -831,13 +831,13 @@ describe('Paginator with ButtonsItemsGoToBorder template', () => {
 		// next page button
 		const nxtPageLink = screen.getByLabelText('Next');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last Page');
-		expect(lastPageLink).toHaveClass('last-page-link-border');
+		expect(lastPageLink.parentElement).toHaveClass('last-page-link-border');
 		expect(lastPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 });
 
@@ -886,13 +886,13 @@ describe('Paginator with Toolbar template', () => {
 		const firstPageLink = screen.getByLabelText('First page');
 		expect(firstPageLink).toHaveClass('first-page-toolbar');
 		expect(firstPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(firstPageLink.getElementsByClassName('icon-first_page')).toBeDefined();
+		expect(firstPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// previous page button
 		const prvPageLink = screen.getByLabelText('Prev');
 		expect(prvPageLink).toHaveClass('prev-page-toolbar');
 		expect(prvPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(prvPageLink.getElementsByClassName('icon-navigate_before')).toBeDefined();
+		expect(prvPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		//current page indicator
 		expect(container.querySelector('.p-paginator-current')).not.toBeInTheDocument();
@@ -905,13 +905,13 @@ describe('Paginator with Toolbar template', () => {
 		const nxtPageLink = screen.getByLabelText('Next');
 		expect(nxtPageLink).toHaveClass('next-page-toolbar');
 		expect(nxtPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(nxtPageLink.getElementsByClassName('icon-navigate_next')).toBeDefined();
+		expect(nxtPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 
 		// last page button
 		const lastPageLink = screen.getByLabelText('Last page');
 		expect(lastPageLink).toHaveClass('last-page-toolbar');
 		expect(lastPageLink).toHaveAttribute('theme', 'tertiary');
-		expect(lastPageLink.getElementsByClassName('icon-last_page')).toBeDefined();
+		expect(lastPageLink.getElementsByClassName('page-link-icon')).toBeDefined();
 	});
 
 	test('First Page button should not work when we are on page one', () => {
