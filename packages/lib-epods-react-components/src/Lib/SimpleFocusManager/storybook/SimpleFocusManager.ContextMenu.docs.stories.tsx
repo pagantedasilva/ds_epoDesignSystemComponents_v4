@@ -6,7 +6,7 @@ import { useStyletron } from '../../../Themes/index';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 import ReactFocusLock from 'react-focus-lock';
-import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../Components/Contextmenu-next';
+import { ContextMenu, ContextMenuItem, useContextMenu } from '../../../Components/Contextmenu';
 import { SubList } from '../../../Components/ItemList/components/SubItems';
 import { useSimpleFocusManager } from '../index';
 import { Item } from '../../../Components/ItemList/components/Item';

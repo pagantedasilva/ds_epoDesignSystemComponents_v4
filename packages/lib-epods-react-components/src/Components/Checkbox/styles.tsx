@@ -138,8 +138,8 @@ export const CheckboxCustomIcon = styled<'i', ICheckboxCustomIcon>(
 	},
 );
 
-export const CheckboxRoot = ($theme: any, props: any, checked: boolean, isfocused: boolean) => {
-	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
+export const CheckboxRoot = (props: any, isfocused: boolean) => {
+	const alignment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	const itemList = props.isListItem ? {
 		borderWidth: '1px',
 		borderStyle: 'solid',
