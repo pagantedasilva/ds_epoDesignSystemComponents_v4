@@ -11,8 +11,6 @@ import { Tooltip } from '../Tooltip';
 import { FormControl } from '../Form-control';
 import { Input } from '../Input';
 
-import { ArrowForward } from '../../Icons/ArrowForward';
-
 import { IDummyProps } from './types';
 
 import { focusRingOutline } from '../../Themes/base/focusRing';
@@ -25,6 +23,7 @@ import {
 	popoverStylesBySize,
 } from './styles';
 import DossierNumberContextMenu from './Components/DossierNumberContextMenu';
+import { MIcon } from '../Icon';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
@@ -396,7 +395,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								theme="tertiary"
 								shape="last"
 								{...buttonProps}
-								startEnhancer={<ArrowForward size={iconSize(size)} />}
+								startEnhancer={<MIcon icon="arrow_forward" size={iconSize(size)} />}
 							/>
 						</Tooltip>
 					</div>

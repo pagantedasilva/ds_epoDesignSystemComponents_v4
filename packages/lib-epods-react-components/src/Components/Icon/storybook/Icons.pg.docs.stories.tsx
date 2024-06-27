@@ -1,12 +1,12 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Column } from '../Components/Column';
-import { Input } from '../Components/Input';
-import { DataTable } from '../Components/Data-table';
+import React, { useEffect, useRef, useState } from 'react';
+import { Column } from '../../Column';
+import { DataTable } from '../../Data-table';
 
+import { Verified } from '@epo/epods-svg-icons/lib/Icons/Verified';
 import { Primary } from '@storybook/addon-docs';
-import { Verified } from './Verified'
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Input } from '../../Input';
 import { data } from './Data';
-import { playgroundStyles } from '../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Basics/Iconography/Icons',
 	component: Verified,
@@ -23,7 +23,7 @@ export default {
 };
 
 export const Example = () => {
-	const [items, setItems] = useState([]);
+	const [items, setItems] = useState<any>([]);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
@@ -82,7 +82,7 @@ export const Example = () => {
 			value={items}
 			header={header}
 			globalFilter={globalFilter}
-			rowsPerPage={25}
+			rows={25}
 			emptyMessage="No records found."
 			onSelectionChange={(e: any) => setSelectedRows(e.value)}
 			reorderableColumns

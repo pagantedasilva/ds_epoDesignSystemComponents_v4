@@ -2,6 +2,7 @@
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
 import { StyleObject, Theme, useStyletron } from '../../Themes';
+import BorderTop from 'src/Icons/BorderTop';
 
 export const containerStyle = {
 	display: 'flex',
@@ -13,7 +14,11 @@ export const splitButtonStyle = {
 	aspectRatio: '1 / 1 !important',
 	minWidth: 'unset !important',
 	overflow: 'hidden',
-	width: 'auto !important'
+	width: 'auto !important',
+	borderTop: '0',
+	borderBottom: '0',
+	borderRight: '0',
+	borderLeft: '0',
 }
 
 export const ListItemStyle = ({
@@ -144,12 +149,12 @@ export const customLayoutStyle = (item) => {
 	} as StyleObject
 }
 
-export const basicItemOptionStyle = (selected, isSplitOpen) => ({
+export const basicItemOptionStyle = (selected, isSplitOpen, size = "default") => ({
 	display: 'flex',
 	alignItems: 'center',
 	overflow: 'hidden',
 	width: '100%',
-	minHeight: '26px',
+	minHeight: size == "compact" ? '20px' : '26px',
 	backgroundColor: selected
 		? 'var(--epods--color-bg-active)'
 		: isSplitOpen

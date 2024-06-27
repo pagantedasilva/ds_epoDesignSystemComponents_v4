@@ -33,6 +33,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         <i
           aria-hidden="false"
           class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-add"
+          data-testid="add-icon"
         />
         <span
           class="p-button-label p-clickable"
@@ -57,6 +58,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
           <i
             aria-hidden="false"
             class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-delete_sweep"
+            data-testid="delete_sweep-icon"
           />
           <span
             class="p-button-label p-c"
@@ -78,6 +80,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
           <i
             aria-hidden="false"
             class="p-fileupload-button-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo-icons icon-file_upload"
+            data-testid="file_upload-icon"
           />
           <span
             class="p-button-label p-c"
@@ -105,6 +108,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         <i
           aria-hidden="false"
           class="p-fileupload-icon epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_ao epo_an epo-icons icon-file_upload"
+          data-testid="file_upload-icon"
         />
         <span
           class="p-fileupload-dragDropLabel"

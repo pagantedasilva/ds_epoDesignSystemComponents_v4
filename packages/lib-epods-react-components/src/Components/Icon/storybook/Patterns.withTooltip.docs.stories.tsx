@@ -2,9 +2,8 @@ import React from 'react';
 import { MIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { IIcon } from '../types';
 import { Tooltip } from '../../Tooltip';
-import { Search } from '../../../Icons/Search';
+import { IIcon } from '../types';
 
 export default {
 	title: 'Basics/Iconography/Patterns/With Tooltip',

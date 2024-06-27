@@ -8,6 +8,7 @@ import { Value } from '../../Dropdown/types';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 import { CarsData, dataCars, leads, statuses } from './mockData/exampleData';
+import { carBrands } from '../../Data-tree/storybook/exampleData';
 
 export default {
 	title: 'Information/DataTable',
@@ -166,6 +167,27 @@ export const Default = () => {
 };
 
 export const Filter = () => {
+	const [selectedBrand, setSelectedBrand] = useState<any>([]);
+	const onBrandChange = (event: any, options) => {
+		if (event.value.length == 0) {		
+			setSelectedBrand([]);
+			options.filterApplyCallback([])
+		} else {
+			setSelectedBrand([event.value[0]]);
+			options.filterApplyCallback([event.value[0].label])
+		}
+	};
+	const brandFilter = (options) => {
+		return (
+			<Dropdown
+				placeholder="Select a Brand"
+				value={selectedBrand}
+				options={carBrands}
+				onChange={(e) => onBrandChange(e, options)}
+				clearable
+			/>
+		)
+	};
 	return (
 		<>
 			<DataTable value={dataCars} emptyMessage="No records found" filterDisplay="row">
@@ -177,15 +199,18 @@ export const Filter = () => {
 					showClearButton={false}
 					filterMatchMode="contains"
 					filterPlaceholder="Year contains"
+					style={{width: '33%'}}
 				/>
 				<Column
 					field="brand"
 					filter
+					filterElement={(options) => brandFilter(options)}
 					header="Brand"
 					showFilterMenu={false}
 					showClearButton={false}
 					filterMatchMode="contains"
 					filterPlaceholder="Brand contains"
+					style={{width: '33%'}}
 				/>
 				<Column
 					field="color"
@@ -195,6 +220,7 @@ export const Filter = () => {
 					showClearButton={false}
 					filterMatchMode="contains"
 					filterPlaceholder="Color contains"
+					style={{width: '33%'}}
 				/>
 			</DataTable>
 		</>

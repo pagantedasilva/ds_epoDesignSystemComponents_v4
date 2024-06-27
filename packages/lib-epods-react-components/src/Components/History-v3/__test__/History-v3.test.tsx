@@ -104,7 +104,7 @@ describe.skip('History with sort descending', () => {
 			container.querySelector('button[aria-label="Sort Descending"] div i.icon-sort_down'),
 		).toBeInTheDocument();
 		expect(screen.getByLabelText('Toggle previous activities', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
+		expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
 	});
 
 	test('should show an author and date for each event', () => {
@@ -208,7 +208,7 @@ describe.skip('History with sort descending', () => {
 		render(<HistoryWithExpandedTrue />);
 		expect(screen.getByLabelText('Toggle previous activities', { selector: 'button' })).toBeInTheDocument();
 
-		expect(screen.queryByTestId('ExpandIcon')).toBeNull();
-		expect(screen.getByTestId('CollapsedIcon')).toBeInTheDocument();
+		expect(screen.queryByTestId('expand-icon')).toBeNull();
+		expect(screen.getByTestId('collapsed-icon')).toBeInTheDocument();
 	});
 });

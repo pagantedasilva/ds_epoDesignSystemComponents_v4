@@ -1,8 +1,8 @@
 
-import { Style } from '../../../../Icons/Style'; // theme
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
-import { Transform } from '../../../../Icons/Transform'; // Variants
-import { DevicesOther } from '../../../../Icons/DevicesOther'; // STATUS
+import { Style } from '@epo/epods-svg-icons/lib/Icons/Style'; // theme
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
+import { Transform } from '@epo/epods-svg-icons/lib/Icons/Transform'; // Variants
+import { DevicesOther } from '@epo/epods-svg-icons/lib/Icons/DevicesOther'; // STATUS
 import { ExaminerOverrides } from './DocsOverrides'
 import React from 'react';
 

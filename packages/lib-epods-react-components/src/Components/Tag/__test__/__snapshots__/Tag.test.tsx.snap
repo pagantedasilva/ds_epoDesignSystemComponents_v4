@@ -36,6 +36,7 @@ exports[`Tag component is rendered 1`] = `
       <i
         aria-hidden="true"
         class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-close"
+        data-testid="close-icon"
         style="cursor: pointer;"
       />
        
@@ -80,6 +81,7 @@ exports[`Tag component is rendered compact size 1`] = `
       <i
         aria-hidden="true"
         class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-close"
+        data-testid="close-icon"
         style="cursor: pointer;"
       />
        
@@ -126,6 +128,7 @@ exports[`Tag component is rendered in disabled mode 1`] = `
       <i
         aria-hidden="true"
         class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-close"
+        data-testid="close-icon"
         style="cursor: not-allowed;"
       />
        
@@ -175,6 +178,7 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
         <i
           aria-hidden="true"
           class="undefined epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo-icons icon-close"
+          data-testid="close-icon"
           style="cursor: pointer;"
         />
          

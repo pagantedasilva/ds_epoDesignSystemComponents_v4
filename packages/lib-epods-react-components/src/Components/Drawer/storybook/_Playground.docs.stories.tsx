@@ -3,10 +3,10 @@ import { Drawer, DrawerProps } from '..';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 import { Button } from '../../Button';
 
-import { ArrowBack } from '../../../Icons/ArrowBack';
-import { ArrowDownward } from '../../../Icons/ArrowDownward';
-import { ArrowForward } from '../../../Icons/ArrowForward';
-import { ArrowUpward } from '../../../Icons/ArrowUpward';
+import { ArrowBack } from '@epo/epods-svg-icons/lib/Icons/ArrowBack';
+import { ArrowDownward } from '@epo/epods-svg-icons/lib/Icons/ArrowDownward';
+import { ArrowForward } from '@epo/epods-svg-icons/lib/Icons/ArrowForward';
+import { ArrowUpward } from '@epo/epods-svg-icons/lib/Icons/ArrowUpward';
 
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';

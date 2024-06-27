@@ -68,7 +68,6 @@ export const MainButtonOption = React.forwardRef(
 					case 'ArrowUp':
 						e.preventDefault();
 						newPosition = _dataKey == 0 ? minItems : +_dataKey - 1;
-						console.log('newPosition', newPosition, _dataKey, minItems);
 						focussableElements = '[data-keybutton="' + newPosition + '"]';
 						_buttongroupTarget.querySelector(focussableElements).focus();
 						break;
@@ -190,7 +189,7 @@ export const BasicItem = React.memo((props: any) => {
 								autoFocus
 								inverted
 								placement="right"
-								mountNode={subitemsRef.current}
+								mountNode={subitemsRef.current || undefined}
 								content={
 									<div
 										className="w-100"
@@ -231,7 +230,7 @@ export const BasicItem = React.memo((props: any) => {
 						autoFocus
 						inverted
 						placement="right"
-						mountNode={splitSubitemsRef.current}
+						mountNode={splitSubitemsRef.current || undefined}
 						content={
 							<>
 								{splitContent}

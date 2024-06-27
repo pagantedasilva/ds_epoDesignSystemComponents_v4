@@ -2,12 +2,12 @@ import { styled, StyletronComponent } from 'styletron-react';
 import React from 'react';
 
 import { Badge } from '../../../../Components/Badge';
-import { Check } from '../../../../Icons/Check';
+import { MIcon } from '../../../Icon';
 
 const ConfirmClass = ({ leadClass }: { leadClass?: any }) => {
 	return (
 		<ConfirmClassWrapper>
-			<Check className="icon-medium text-success" size="24px" />
+			<MIcon icon="check" className="icon-medium text-success" size="24px" />
 			<Badge className="my-auto ml-xs" backgroundColor="var(--epods--color-white)">
 				{leadClass}
 			</Badge>

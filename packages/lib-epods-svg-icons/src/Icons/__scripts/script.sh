@@ -20,9 +20,9 @@ while read line; do
 		cp -r ./_Component ./$name
 		sed -i "s/PLACEHOLDERICON/$name/g" ./$name/index.tsx || echo error: $name
 		sed -i "s/PLACEHOLDERSVG/$svg/g" ./$name/index.tsx || echo error: $name
-		echo "import { $name } from './$name'" >> Data.tsx
+		echo "import { $name } from '@epo/epods-svg-icons/lib/Icons/$name'" >> Data.tsx
 
-		echo "{ data: { title: '$name', text: '$name', tag: <$name />, ligature: '$ligature', description: 'import { $name } from \"@epo/epods-react-components/lib/Icons/$name\"', }, }," >> Data.tmp
+		echo "{ data: { title: '$name', text: '$name', tag: <$name />, ligature: '$ligature', description: 'import { $name } from \"@epo/epods-svg-icons/lib/Icons/$name\"', }, }," >> Data.tmp
 		echo "'src/Icons/$name/index.tsx'," >> rollup.barrel.icons.ts
 	fi
 

@@ -1,6 +1,6 @@
 import { ArgsTable, Primary, PRIMARY_STORY } from '@storybook/addon-docs';
 import React from 'react';
-import { OpenInNew } from '../../../Icons/OpenInNew';
+import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { Tab } from '../../Tab';
 import { Paragraph } from '../../Typography';

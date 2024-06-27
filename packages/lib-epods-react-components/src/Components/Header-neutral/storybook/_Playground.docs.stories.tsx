@@ -8,7 +8,7 @@ import { examplesJson, infoDescription } from './config/DocsConfig';
 import { MIcon } from '../../Icon';
 import { FileNumberInput } from '../../File-number-input';
 import { Button } from '../../Button';
-import { EqualizeViewers } from '../../../Icons/EqualizeViewers';
+import { EqualizeViewers } from '@epo/epods-svg-icons/lib/Icons/EqualizeViewers';
 import { ApplicationNumber } from '../../Application-number';
 import { useStyletron } from '../../../Themes';
 

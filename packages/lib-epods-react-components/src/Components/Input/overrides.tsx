@@ -1,4 +1,5 @@
 import React from 'react';
+import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import meta from '../../meta-data.json';
@@ -137,10 +138,15 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return (
 					<Tooltip content="Show password">
 						<span>
-							<Button {...args} focusInset theme="tertiary-phantom" aria-label="Show password" />
+							<Button {...args} theme="tertiary-phantom" aria-label="Show password" focusInset />
 						</span>
 					</Tooltip>
 				);
+			},
+			style: () => {
+				return {
+					':focus': focusRingInset,
+				};
 			},
 		},
 		MaskToggleShowIcon: {
