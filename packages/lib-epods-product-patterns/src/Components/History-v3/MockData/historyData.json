@@ -1,0 +1,755 @@
+[
+  {
+    "phase": "All Phases",
+    "totalCount": 8,
+    "pastActions": [
+      {
+        "id": "661943ec1da8b01c9f338ac9",
+        "processName": "Search",
+        "phase": "S",
+        "entryDate": "1713170582170",
+        "entryList": [
+          {
+            "id": "83ef9b86-954e-4dd6-bb6e-dd010ff65f13",
+            "type": "comment",
+            "author": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "role": "MANAGER"
+            },
+            "creationTime": "2024-05-22T12:47:22.913+00:00",
+            "comment": "Here is a new!",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "TRANSFER",
+            "taskKey": "default",
+            "actionData": {
+                "teamManager": {
+                    "id": "SB95294",
+                    "firstName": "Stavroula",
+                    "lastName": "Boutsidi",
+                    "directorate": "1208",
+                    "team": null,
+                    "role": "MANAGER"
+                },
+                "director": null,
+                "firstExaminer": null,
+                "secondExaminer": null,
+                "chairperson": null,
+                "proposer": {
+                    "id": "SB95294",
+                    "firstName": "Stavroula",
+                    "lastName": "Boutsidi",
+                    "directorate": "1208",
+                    "team": null,
+                    "role": "MANAGER"
+                },
+                "newProposer": {
+                    "id": "RS96824",
+                    "firstName": "Rodopi",
+                    "lastName": "Stenou",
+                    "directorate": "1203",
+                    "team": null,
+                    "role": "DIRECTOR"
+                }
+            }
+        },
+          {
+            "id": "9c8ea5ac-6d7c-4a73-83c2-923ff53e2aab",
+            "type": "comment",
+            "author": {
+              "id": "PWB21",
+              "firstName": "PWB21",
+              "lastName": null,
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1713170582170,
+            "comment": "FO completes the task",
+            "action": "SEND",
+            "taskKey": "search-formalities-officers",
+            "sendCaseY": null
+          },
+          {
+            "id": "91b9322c-f88a-40a5-bedd-21f71042a7b3",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1713170385798,
+            "comment": "2nd fo send to pending",
+            "action": "HOLD",
+            "taskKey": "search-formalities-officers",
+            "sendCaseY": null
+          },
+          {
+            "id": "770fd525-ef57-4b53-8c09-6412b8d6a0e9",
+            "type": "comment",
+            "author": {
+              "id": "PWB21",
+              "firstName": "PWB21",
+              "lastName": null,
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1713170285984,
+            "comment": "FO set to pending",
+            "action": "HOLD",
+            "taskKey": "search-formalities-officers",
+            "sendCaseY": null
+          },
+          {
+            "id": "e6049e7d-8e3f-4d75-9945-f0c46618e3ea",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "QA"
+            },
+            "creationTime": 1713169912337,
+            "comment": "2nd QA comment",
+            "action": "SEND",
+            "taskKey": "SearchQualityAuditor",
+            "sendCaseY": null
+          },
+          {
+            "id": "edb611dc-5e41-420a-adb1-e142bc258385",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "QA"
+            },
+            "creationTime": 1713169751842,
+            "comment": "QA comment",
+            "action": "SEND",
+            "taskKey": "SelectSearchDossierQualityAuditor",
+            "sendCaseY": null
+          },
+          {
+            "id": "91fa9661-20db-4b58-9442-aa107d2e9b95",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "MANAGER"
+            },
+            "creationTime": 1713169559084,
+            "comment": "8 comment",
+            "action": "SEND",
+            "taskKey": "search-approval-line-manager",
+            "sendCaseY": null
+          },
+          {
+            "id": "9b4f8696-22c2-4f2b-a0b9-ba53e5b32104",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "CHAIRPERSON"
+            },
+            "creationTime": 1713169538783,
+            "comment": "7th comment",
+            "action": "SEND",
+            "taskKey": "positive-opinion-chairperson",
+            "sendCaseY": null
+          },
+          {
+            "id": "d5976fcc-31ab-47c7-bd98-847f62a1882d",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "SECOND_EXAMINER"
+            },
+            "creationTime": 1713168928305,
+            "comment": "6th comment ",
+            "action": "SEND",
+            "taskKey": "search-second-examiner",
+            "sendCaseY": null
+          },
+          {
+            "id": "ab5f4312-3571-4888-a255-c4b189aeb47c",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "FIRST_EXAMINER"
+            },
+            "creationTime": 1713168568119,
+            "comment": "5th comment 1e recirculate",
+            "action": "SEND",
+            "taskKey": "search-first-examiner",
+            "sendCaseY": null
+          },
+          {
+            "id": "23123c71-7421-4bee-9bf9-c91a9c3df5d3",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "CHAIRPERSON"
+            },
+            "creationTime": 1713168426627,
+            "comment": "4th comment",
+            "action": "BACK",
+            "taskKey": "positive-opinion-chairperson",
+            "sendCaseY": null
+          },
+          {
+            "id": "f2d28509-8c70-464f-8a08-b3632f911767",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "MANAGER"
+            },
+            "creationTime": 1713168323858,
+            "comment": "3rd comment",
+            "action": "BACK",
+            "taskKey": "search-approval-line-manager",
+            "sendCaseY": null
+          },
+          {
+            "id": "8664cfd3-afa6-4f67-9e06-d65e6e83370c",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "CHAIRPERSON"
+            },
+            "creationTime": 1713168257836,
+            "comment": "2nd commnet from search task",
+            "action": "SEND",
+            "taskKey": "positive-opinion-chairperson",
+            "sendCaseY": null
+          },
+          {
+            "id": "6f860c0d-18bd-417f-8c79-cdae7ef01e2e",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "SECOND_EXAMINER"
+            },
+            "creationTime": 1713167991065,
+            "comment": "1st comment from search task",
+            "action": "SEND",
+            "taskKey": "search-second-examiner",
+            "sendCaseY": null
+          }
+        ]
+      },
+      {
+        "id": "661939ea1da8b01c9f338ac8",
+        "processName": "Finance",
+        "phase": "S",
+        "entryDate": "1712929977073",
+        "entryList": [
+          {
+            "id": "e9875dc7-6cee-4e3e-bfdb-3cd0189c3b07",
+            "type": "comment",
+            "author": {
+              "id": "PWB21",
+              "firstName": "PWB21",
+              "lastName": null,
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1712929977073,
+            "comment": "1st comment - 2nd fin task",
+            "action": "SEND",
+            "taskKey": "finance-depa-remove-formalities-officers",
+            "sendCaseY": null
+          },
+          {
+            "id": "0819cf09-e670-478d-852b-fc1a517636e2",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1712929666853,
+            "comment": "2nd comment - 1st FIN TASK",
+            "action": "SEND",
+            "taskKey": "finance-depa-correct-formalities-officers",
+            "sendCaseY": null
+          },
+          {
+            "id": "22ca675c-7581-4176-8c12-6fc1136cb63d",
+            "type": "comment",
+            "author": {
+              "id": "PWB21",
+              "firstName": "PWB21",
+              "lastName": null,
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1712929536941,
+            "comment": "1st comment for 1st fin task",
+            "action": "HOLD",
+            "taskKey": "finance-depa-correct-formalities-officers",
+            "sendCaseY": null
+          }
+        ]
+      },
+      {
+        "id": "661918931da8b01c9f338ac5",
+        "processName": "Pre-Search Communication",
+        "phase": "S",
+        "entryDate": "1712928965691",
+        "entryList": [
+          {
+            "id": "f99cdc6e-0acd-4b56-8a7d-fc5e00dad256",
+            "type": "comment",
+            "author": {
+              "id": "PWB21",
+              "firstName": "PWB21",
+              "lastName": null,
+              "role": "FORMALITIES_OFFICER"
+            },
+            "creationTime": 1712928965691,
+            "comment": "fo complletes task",
+            "action": "SEND",
+            "taskKey": "pre-search-communication-formalities-officers-clar",
+            "sendCaseY": null
+          },
+          {
+            "id": "e459224b-01af-4cea-8051-70c973dc831a",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "MANAGER"
+            },
+            "creationTime": 1712921337866,
+            "comment": "1ST COMM CLAR TASK ",
+            "action": "SEND",
+            "taskKey": "pre-search-communication-manager-clar",
+            "sendCaseY": null
+          }
+        ]
+      },
+      {
+        "id": "6619169d3672497fc50f9467",
+        "processName": "Search File Allocation",
+        "phase": "S",
+        "entryDate": "2024-04-12T13:12:53.969",
+        "entryList": [
+          {
+            "id": "110fa552-5de3-4656-93a3-63332433bdc8",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "MANAGER"
+            },
+            "creationTime": "2024-04-12T11:12:53.969+00:00",
+            "comment": "SECOND dfa task",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "ALLOCATE",
+            "taskKey": "default",
+            "actionData": {
+              "leadClass": null,
+              "newLeadClass": null,
+              "teamManager": null,
+              "newTeamManager": null,
+              "firstExaminer": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": null,
+                "team": null
+              },
+              "secondExaminer": {
+                "id": "MC94239",
+                "firstName": "Miguel",
+                "lastName": "Castro Delgado",
+                "directorate": null,
+                "team": null
+              },
+              "chairperson": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "directorate": null,
+                "team": null
+              },
+              "directorate": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "6617bb989cdf2203be639559",
+        "processName": "Search File Allocation",
+        "phase": "S",
+        "entryDate": "2024-04-11T13:17:14.977",
+        "entryList": [
+          {
+            "id": "0453a56b-20f4-418d-8dc3-e24c764dd07f",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "MANAGER"
+            },
+            "creationTime": "2024-04-11T11:17:14.977+00:00",
+            "comment": "Ramona comment DFA task",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "ALLOCATE",
+            "taskKey": "default",
+            "actionData": {
+              "leadClass": null,
+              "newLeadClass": null,
+              "teamManager": null,
+              "newTeamManager": null,
+              "firstExaminer": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": null,
+                "team": null
+              },
+              "secondExaminer": {
+                "id": "MC94239",
+                "firstName": "Miguel",
+                "lastName": "Castro Delgado",
+                "directorate": null,
+                "team": null
+              },
+              "chairperson": {
+                "id": "SB95294",
+                "firstName": "Stavroula",
+                "lastName": "Boutsidi",
+                "directorate": null,
+                "team": null
+              },
+              "directorate": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "661941e06242fc442d058495",
+        "processName": "Intention to Grant",
+        "phase": "E",
+        "entryDate": "2024-04-16T08:22:24.998",
+        "entryList": [
+          {
+            "id": "93373bbb-f21a-4903-bba3-8149b3d22dc3",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "QUALITY_AUDITOR"
+            },
+            "creationTime": "2024-04-16T06:22:24.998+00:00",
+            "comment": "2nd QA comment",
+            "dissenting": null,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "IntentionToGrantQualityAuditor"
+          },
+          {
+            "id": "1d4b272a-eb10-4f5f-b4b9-45658106ebdf",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "QUALITY_AUDITOR"
+            },
+            "creationTime": "2024-04-16T06:20:54.775+00:00",
+            "comment": "QA comment should not be visible",
+            "dissenting": null,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "SelectDossierQualityAuditor"
+          },
+          {
+            "id": "4cc5a6af-246f-4571-96e6-4f5311e6115c",
+            "type": "comment",
+            "author": {
+              "id": "SR88087",
+              "firstName": "Sergio",
+              "lastName": "Richardson (External)",
+              "role": "MANAGER"
+            },
+            "creationTime": "2024-04-15T16:06:37.475+00:00",
+            "comment": "CASL",
+            "dissenting": null,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "EnhancedQualityCheckOfIntentionToGrantByLineManagerTask"
+          },
+          {
+            "id": "4f7f1292-5ddd-49ba-97c8-3c4ac6a797fc",
+            "type": "comment",
+            "author": {
+              "id": "SR88087",
+              "firstName": "Sergio",
+              "lastName": "Richardson (External)",
+              "role": "CHAIRPERSON"
+            },
+            "creationTime": "2024-04-15T16:04:51.011+00:00",
+            "comment": "CASC",
+            "dissenting": false,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "EnhancedIntentionToGrantApprovalByChairpersonTask"
+          },
+          {
+            "id": "f81c4091-d137-4ee3-96e4-0b3530fed61e",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne (External)",
+              "role": "SECOND_EXAMINER"
+            },
+            "creationTime": "2024-04-15T14:10:29.573+00:00",
+            "comment": "1st comment igra task",
+            "dissenting": false,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "EnhancedIntentionToGrantApprovalBySecondExaminerTask"
+          }
+        ]
+      },
+      {
+        "id": "661e28d31dbb0c03714f2021",
+        "processName": "",
+        "phase": "E",
+        "entryDate": "2024-04-16T09:44:19.531",
+        "entryList": [
+          {
+            "id": "cc75fd25-118c-47b7-b9e5-63ba46c8a4c3",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "MANAGER"
+            },
+            "creationTime": "2024-04-16T07:44:19.531+00:00",
+            "comment": "Ramona changed division ",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "ALLOCATE",
+            "taskKey": "default",
+            "actionData": {
+              "teamManager": null,
+              "newTeamManager": null,
+              "firstExaminer": {
+                "id": "SB51775",
+                "firstName": "Sébastian",
+                "lastName": "Bareyt",
+                "directorate": "1112",
+                "team": null
+              },
+              "secondExaminer": {
+                "id": "MA23282",
+                "firstName": "Maria",
+                "lastName": "Ansaldo",
+                "directorate": "1112",
+                "team": null
+              },
+              "chairperson": {
+                "id": "SR88087",
+                "firstName": "Sergio",
+                "lastName": "Richardson",
+                "directorate": "1112",
+                "team": null
+              }
+            }
+          },
+          {
+            "id": "6c9748b1-b55e-4bcf-af44-37eb726d52e8",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": null
+            },
+            "creationTime": "2024-04-16T07:29:23.739+00:00",
+            "comment": "addd sergio",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "TRANSFER",
+            "taskKey": "default",
+            "actionData": {
+              "teamManager": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": null,
+                "team": null
+              },
+              "newTeamManager": {
+                "id": "SR88087",
+                "firstName": "Sergio",
+                "lastName": "Richardson",
+                "directorate": null,
+                "team": null
+              },
+              "firstExaminer": null,
+              "secondExaminer": null,
+              "chairperson": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "661e783f4689c72b3550c62b",
+        "processName": "Opposition File Allocation",
+        "phase": "O",
+        "entryDate": "2024-04-16T15:29:48.314",
+        "entryList": [
+          {
+            "id": "7ad9949f-4c89-4f96-a65e-95db89ee5449",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "CHAIRPERSON"
+            },
+            "creationTime": "2024-04-16T13:29:48.314+00:00",
+            "comment": "ramona accepts division",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "APPROVE",
+            "taskKey": "default",
+            "actionData": {
+              "teamManager": null,
+              "director": null,
+              "firstExaminer": null,
+              "secondExaminer": null,
+              "chairperson": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": "1208",
+                "team": null
+              },
+              "proposer": null,
+              "newProposer": null
+            }
+          },
+          {
+            "id": "46793268-0d55-4a13-b799-8eae268e3199",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "DIRECTOR"
+            },
+            "creationTime": "2024-04-16T13:16:12.728+00:00",
+            "comment": "Ramona changes oppo division members",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "PROPOSE",
+            "taskKey": "default",
+            "actionData": {
+              "teamManager": null,
+              "director": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": "1208",
+                "team": null
+              },
+              "firstExaminer": {
+                "id": "AL96712",
+                "firstName": "Dipali",
+                "lastName": "Johanne",
+                "directorate": "1208",
+                "team": null
+              },
+              "secondExaminer": {
+                "id": "PB52318",
+                "firstName": "Pierre-Jacques",
+                "lastName": "Berthelé",
+                "directorate": "1208",
+                "team": null
+              },
+              "chairperson": {
+                "id": "MC94239",
+                "firstName": "Miguel",
+                "lastName": "Castro Delgado",
+                "directorate": "1208",
+                "team": null
+              },
+              "proposer": null,
+              "newProposer": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "661e28d31dbb0c03714f2021",
+        "processName": "",
+        "phase": "E",
+        "entryDate": "2024-04-16T09:44:19.531",
+        "entryList": [
+          {
+            "id": "cc75fd25-118c-47b7-b9e5-63ba46c8a4c3",
+            "type": "comment",
+            "author": {
+              "id": "AL96712",
+              "firstName": "Dipali",
+              "lastName": "Johanne",
+              "role": "MANAGER"
+            },
+            "creationTime": "2024-04-16T07:44:19.531+00:00",
+            "comment": "Ramona changed division ",
+            "dissenting": null,
+            "isGeneratedBySystem": null,
+            "action": "ALLOCATE",
+            "taskKey": "default",
+            "actionData": {
+              "teamManager": {
+                  "id": "AL96712",
+                  "firstName": "Dipali",
+                  "lastName": "Johanne",
+                  "directorate": null,
+                  "team": null
+              },
+              "newTeamManager": {
+                  "id": "SR88087",
+                  "firstName": "Sergio",
+                  "lastName": "Richardson",
+                  "directorate": null,
+                  "team": null
+              },
+              "firstExaminer": null,
+              "secondExaminer": null,
+              "chairperson": null
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
