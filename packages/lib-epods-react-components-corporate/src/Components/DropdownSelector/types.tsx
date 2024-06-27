@@ -2,6 +2,8 @@ import { ReactElement } from 'react';
 
 export type DropdownSelectorProps = {
 	children: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
+	variant?: 'main' | 'secondary';
+	insetFocus?: boolean;
 	onSelect?: (value) => void;
 } & React.ComponentProps<'div'>;
 

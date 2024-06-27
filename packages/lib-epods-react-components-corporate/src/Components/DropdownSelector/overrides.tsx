@@ -9,57 +9,75 @@ import {
 	rootStyles,
 	selectedContainerStyles,
 	selectedTextStyles,
+	secondaryStyles,
+	mainStyles,
 } from './styles';
 
-export const overrides = {
-	Root: {
-		style: {
-			...rootStyles,
+export const overrides = (variant, insetFocus) => {
+	const selectedVariantStyles = variant === 'secondary' ? secondaryStyles : mainStyles;
+
+	return {
+		Root: {
+			style: {
+				...rootStyles,
+				...selectedVariantStyles.root,
+			},
 		},
-	},
-	ControlContainer: {
-		style: {
-			...containerStyles,
+		ControlContainer: {
+			style: {
+				...containerStyles(insetFocus),
+				...selectedVariantStyles.container,
+			},
 		},
-	},
-	SingleValue: {
-		style: {
-			...selectedTextStyles,
+		SingleValue: {
+			style: {
+				...selectedTextStyles,
+				...selectedVariantStyles.selectedText,
+			},
 		},
-	},
-	ValueContainer: {
-		style: {
-			...selectedContainerStyles,
+		ValueContainer: {
+			style: {
+				...selectedContainerStyles,
+				...selectedVariantStyles.selectedContainer,
+			},
 		},
-	},
-	IconsContainer: {
-		style: {
-			paddingRight: '8px',
+		IconsContainer: {
+			style: {
+				paddingRight: '8px',
+			},
 		},
-	},
-	SelectArrow: {
-		component: () => <MIcon icon="keyboard_arrow_down" size="24px" />,
-	},
-	Popover: {
-		props: {
-			overrides: {
-				Body: {
-					style: {
-						...popoverBodyStyles,
+		SelectArrow: {
+			component: () => <MIcon icon="keyboard_arrow_down" size="24px" />,
+		},
+		Popover: {
+			props: {
+				overrides: {
+					Body: {
+						style: {
+							...popoverBodyStyles,
+							...selectedVariantStyles.popoverBody,
+						},
 					},
-				},
-				Inner: {
-					style: {
-						...popoverInnerStyles,
+					Inner: {
+						style: {
+							...popoverInnerStyles,
+							...selectedVariantStyles.popoverInner,
+						},
 					},
 				},
 			},
 		},
-	},
-	Dropdown: {
-		style: { ...dropdownContainerStyles },
-	},
-	DropdownListItem: {
-		style: { ...dropdownListItemStyles },
-	},
+		Dropdown: {
+			style: {
+				...dropdownContainerStyles,
+				...selectedVariantStyles.dropdownContainer,
+			},
+		},
+		DropdownListItem: {
+			style: {
+				...dropdownListItemStyles,
+				...selectedVariantStyles.dropdownListItem,
+			},
+		},
+	};
 };

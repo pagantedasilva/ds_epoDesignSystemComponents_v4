@@ -1,6 +1,7 @@
 import React from 'react';
 import { DropdownSelector, DropdownSelectorOption } from '..';
 import { DropdownSelectorProps } from '../types';
+import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
 
 export default {
 	title: 'Forms/Dropdown',
@@ -20,15 +21,27 @@ export default {
 			},
 			control: { type: 'none' },
 		},
+		variant: {
+			description: 'Variant of the dropdown selector',
+			defaultValue: 'main',
+			control: {
+				type: 'select',
+				options: ['main', 'secondary'],
+			},
+			table: {
+				defaultValue: { summary: 'main' },
+			},
+		},
 	},
 };
 
 export const _Dropdown = ({ ...args }: DropdownSelectorProps) => {
+	const [css] = useStyletron();
 	return (
 		<div>
 			<DropdownSelector {...args}>
-				<DropdownSelectorOption>Option 1</DropdownSelectorOption>
-				<DropdownSelectorOption>Option 2</DropdownSelectorOption>
+				<DropdownSelectorOption value="1">Option 1</DropdownSelectorOption>
+				<DropdownSelectorOption closedDisplayValue="Opt 1">Option 2</DropdownSelectorOption>
 				<DropdownSelectorOption>Option 3</DropdownSelectorOption>
 				<DropdownSelectorOption defaultSelected>Option 4</DropdownSelectorOption>
 			</DropdownSelector>

@@ -1,9 +1,9 @@
 import { Select, Value } from 'baseui/select';
 import React, { useEffect } from 'react';
-import { OptionLabel } from './label';
+import { OptionLabel } from './sub/label';
 import { overrides } from './overrides';
 import { DropdownSelectorProps, DropdownSelectorOptionProps, OptionValueProps } from './types';
-import { OptionValue } from './value';
+import { OptionValue } from './sub/value';
 
 export const DropdownSelectorOption: React.FC<DropdownSelectorOptionProps> = props => {
 	return <div></div>;
@@ -12,7 +12,7 @@ export const DropdownSelectorOption: React.FC<DropdownSelectorOptionProps> = pro
 type OptionObject = { label: string; id: string };
 
 export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
-	const { onSelect, children } = props;
+	const { onSelect, children, variant = 'main', insetFocus = false } = props;
 	const [selectedValue, setSelectedValue] = React.useState<Value>();
 	const [options, setOptions] = React.useState<OptionObject[]>([]);
 
@@ -46,7 +46,6 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 		const dropdownOptions: { label: string; id: string; defaultSelected?: boolean }[] = [];
 		React.Children.forEach(children, child => {
 			if (React.isValidElement<DropdownSelectorOptionProps>(child) && child.type === DropdownSelectorOption) {
-				console.log();
 				const optionObject = getOptionsObject(child);
 				if (optionObject.id) {
 					dropdownOptions.push(optionObject);
@@ -71,13 +70,13 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 			value={selectedValue}
 			onChange={({ value }) => {
 				setSelectedValue(value);
-				onSelect?.(selectedValue);
+				onSelect?.(value);
 			}}
 			clearable={false}
 			searchable={false}
 			getOptionLabel={getOptionLabel}
 			getValueLabel={getValueLabel}
-			overrides={overrides}
+			overrides={overrides(variant, insetFocus)}
 		/>
 	);
 };

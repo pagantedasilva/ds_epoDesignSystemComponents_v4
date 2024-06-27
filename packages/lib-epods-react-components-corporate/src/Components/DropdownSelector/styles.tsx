@@ -1,7 +1,7 @@
 import { StyleObject } from 'src/Themes';
 
 export const focusElementStyles: StyleObject = {
-	':focus': {
+	':focus-within': {
 		outline: 'none',
 		boxShadow: '0 0 0 4px #00D3FF66, #00D3FF66 0 0 0 2px',
 	},
@@ -16,17 +16,17 @@ export const insetFocusElementStyles: StyleObject = {
 
 export const rootStyles: StyleObject = {
 	height: '100%',
-	width: 'var(--epods--corporateDropdown-root-width)',
 };
 
-export const containerStyles: StyleObject = {
-	borderTopWidth: '0',
-	borderRightWidth: '0',
-	borderBottomWidth: '0',
-	borderLeftWidth: '0',
-	backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
-	height: '100%',
-	...insetFocusElementStyles,
+export const containerStyles = (insetFocus: boolean): StyleObject => {
+	return {
+		borderTopWidth: '0',
+		borderRightWidth: '0',
+		borderBottomWidth: '0',
+		borderLeftWidth: '0',
+		height: '100%',
+		...(insetFocus ? insetFocusElementStyles : focusElementStyles),
+	};
 };
 
 export const selectedTextStyles: StyleObject = {
@@ -49,6 +49,7 @@ export const popoverBodyStyles: StyleObject = {
 	borderBottomRightRadius: '6px',
 	borderTopRightRadius: '6px',
 	borderTopLeftRadius: '6px',
+	minWidth: 'fit-content',
 };
 export const popoverInnerStyles: StyleObject = {
 	borderBottomLeftRadius: '6px',
@@ -58,7 +59,7 @@ export const popoverInnerStyles: StyleObject = {
 };
 
 export const dropdownContainerStyles: StyleObject = {
-	width: 'var(--epods--corporateDropdown-dropdown-width)',
+	minWidth: 'fit-content',
 	paddingTop: '5px',
 	paddingBottom: '5px',
 	paddingRight: '5px',
@@ -75,9 +76,7 @@ export const dropdownListItemStyles: StyleObject = {
 	paddingRight: '16px',
 	paddingBottom: '13px',
 	paddingLeft: '10px',
-	':hover': {
-		color: 'black',
-	},
+	color: 'var(--epods--color-corporate-cool-grey-15)',
 };
 
 export const labelWrapperStyles: StyleObject = {
@@ -109,4 +108,33 @@ export const optionValueStyles: StyleObject = {
 	overflow: 'hidden',
 	maxWidth: '100%',
 	height: '100%',
+};
+
+export const mainStyles = {
+	root: {},
+	container: {
+		backgroundColor: 'none',
+		':hover': {
+			backgroundColor: 'var(--epods--color-corporate-cool-grey-94)',
+		},
+	},
+	selectedText: {},
+	selectedContainer: {},
+	popoverBody: {},
+	popoverInner: {},
+	dropdownContainer: {},
+	dropdownListItem: {},
+};
+
+export const secondaryStyles = {
+	root: {},
+	container: {
+		backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
+	},
+	selectedText: {},
+	selectedContainer: {},
+	popoverBody: {},
+	popoverInner: {},
+	dropdownContainer: {},
+	dropdownListItem: {},
 };
