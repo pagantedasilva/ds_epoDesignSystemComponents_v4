@@ -17,6 +17,7 @@ import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
 import { Input } from '../Input';
 import { ExtendedPaginatorTemplate } from './types';
+import { Icon } from '..';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutSimpleWithInput = 'FirstPageLink PrevPageLink JumpToPageInput NextPageLink LastPageLink';
@@ -35,105 +36,81 @@ const dropdownOptions = [
 
 const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="First Page"
-			iconAfter="first_page"
-			className="first-page-link"
-			theme="minimal"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="first-page-link">
+			<Button aria-label="First Page" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="first_page" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const PrevPageLink = (options: PaginatorPrevPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Prev"
-			iconAfter="navigate_before"
-			theme="minimal"
-			className="prev-page-link"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="prev-page-link page-link-margin">
+			<Button aria-label="Prev" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="navigate_before" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const NextPageLink = (options: PaginatorNextPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Next"
-			iconAfter="navigate_next"
-			theme="minimal"
-			className="next-page-link"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="next-page-link page-link-margin">
+			<Button aria-label="Next" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="navigate_next" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const LastPageLink = (options: PaginatorLastPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Last Page"
-			iconAfter="last_page"
-			theme="minimal"
-			className="last-page-link"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="last-page-link">
+			<Button aria-label="Last Page" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="last_page" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const FirstPageLinkWithBorder = (options: PaginatorFirstPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="First Page"
-			iconAfter="first_page"
-			theme="tertiary"
-			className="first-page-link-border"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="first-page-link-border">
+			<Button aria-label="First Page" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="first_page" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const PrevPageLinkWithBorder = (options: PaginatorPrevPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Prev"
-			iconAfter="navigate_before"
-			theme="tertiary"
-			className="prev-page-link-border"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="prev-page-link-border page-link-margin">
+			<Button aria-label="Prev" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="navigate_before" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const NextPageLinkWithBorder = (options: PaginatorNextPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Next"
-			iconAfter="navigate_next"
-			theme="tertiary"
-			className="next-page-link-border"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="next-page-link-border page-link-margin">
+			<Button aria-label="Next" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="navigate_next" size='default' />
+			</Button>
+		</div>
 	);
 };
 
 const LastPageLinkWithBorder = (options: PaginatorLastPageLinkOptions) => {
 	return (
-		<Button
-			aria-label="Last Page"
-			iconAfter="last_page"
-			theme="tertiary"
-			className="last-page-link-border"
-			onClick={options.onClick}
-			disabled={options.disabled}
-		></Button>
+		<div className="last-page-link-border">
+			<Button aria-label="Last Page" theme="tertiary"  onClick={options.onClick} disabled={options.disabled}>
+				<Icon className="page-link-icon" icon="last_page" size='default' />
+			</Button>
+		</div>
 	);
 };
 
