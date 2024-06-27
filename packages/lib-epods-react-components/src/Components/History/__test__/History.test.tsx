@@ -227,7 +227,7 @@ describe('History with list layout and sort descending', () => {
         expect(screen.getByLabelText('Sort Descending', { selector: 'button' })).toBeInTheDocument();
         expect(container.querySelector('button[aria-label="Sort Descending"] div i.icon-sort_down')).toBeInTheDocument();
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
     });
 
     test('should show an author and date for each event', () => {
@@ -345,14 +345,14 @@ describe('History with list layout and sort descending', () => {
     xtest('when button Toggle Screen is clicked, it should change the icon and function to Toggle Screen should be called', async () => {
         render(<HistoryListDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
-        expect(screen.queryByTestId('CollapsedIcon')).toBeNull();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
+        expect(screen.queryByTestId('collapsed-icon')).toBeNull();
         
         fireEvent.click(screen.getByLabelText('Toggle previous actions', { selector: 'button' }));
         expect(onToggleHistory).toHaveBeenCalled();
         await new Promise((r) => setTimeout(r, 1000));
-        await waitFor(()=> expect(screen.queryByTestId('ExpandIcon')).toBeNull());
-        await waitFor(()=> expect(screen.getByTestId('CollapsedIcon')).toBeInTheDocument());
+        await waitFor(()=> expect(screen.queryByTestId('expand-icon')).toBeNull());
+        await waitFor(()=> expect(screen.getByTestId('collapsed-icon')).toBeInTheDocument());
     })
 });
 
@@ -452,7 +452,7 @@ describe('History with grid layout and sort ascending', () => {
         expect(screen.getByLabelText('Sort Descending', { selector: 'button' })).toBeInTheDocument();
         expect(container.querySelector('button[aria-label="Sort Descending"] div i.icon-sort_down')).toBeInTheDocument();
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
     });
 
     test('should show an author and date for each event', () => {
@@ -596,14 +596,14 @@ describe('History with grid layout and sort ascending', () => {
     xtest('when button Toggle Screen is clicked, it should change the icon and function onToggleHistory should be called', async () => {
         render(<HistoryGridDefault />);
         expect(screen.getByLabelText('Toggle previous actions', { selector: 'button' })).toBeInTheDocument();
-        expect(screen.getByTestId('ExpandIcon')).toBeInTheDocument();
-        expect(screen.queryByTestId('CollapsedIcon')).toBeNull();
+        expect(screen.getByTestId('expand-icon')).toBeInTheDocument();
+        expect(screen.queryByTestId('collapsed-icon')).toBeNull();
         
         fireEvent.click(screen.getByLabelText('Toggle previous actions', { selector: 'button' }));
 
         expect(onToggleHistory).toHaveBeenCalled();
         await new Promise((r) => setTimeout(r, 1000));
-        await waitFor(()=> expect(screen.findByTestId('ExpandIcon')).toBeNull());
-        await waitFor(()=> expect(screen.findByTestId('CollapsedIcon')).toBeInTheDocument());
+        await waitFor(()=> expect(screen.findByTestId('expand-icon')).toBeNull());
+        await waitFor(()=> expect(screen.findByTestId('collapsed-icon')).toBeInTheDocument());
     })
 });

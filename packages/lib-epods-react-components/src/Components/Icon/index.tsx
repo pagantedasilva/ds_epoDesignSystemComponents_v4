@@ -18,6 +18,7 @@ export const _MIcon = React.forwardRef((props: Omit<IIcon, 'css'>, ref: any) => 
 		<i
 			ref={ref}
 			aria-hidden="false"
+			data-testid={`${icon}-icon`}
 			className={`${className} ${css({
 				fontSize: sizeDefinition,
 				width: sizeDefinition,
