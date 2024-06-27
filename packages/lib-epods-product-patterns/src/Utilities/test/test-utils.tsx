@@ -3,8 +3,7 @@ import * as React from 'react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { Input } from "../../Components";
+import { Theme } from '@epo/epods-react-components/lib/Themes';
 
 // const engine = new Styletron();
 const engine = new Styletron({ prefix: "epo_" });

@@ -3,11 +3,11 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { History } from '../index';
-import { RoleIndicator } from '../../Role-indicator';
+import { RoleIndicator } from '@epo/epods-react-components/lib/Components/Role-indicator';
 import TaskKeys from '../MockData/ActionStatusLabels';
 
 import meta from '../../../meta-data.json';
-import { MIcon } from '../../Icon';
+import { MIcon } from '@epo/epods-react-components/lib/Components/Icon';
 
 describe('History with no events', () => {
 	afterEach(cleanup);
