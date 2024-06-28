@@ -1,6 +1,6 @@
 build:
     dir: .
-    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run test-all && npm run build-prod
+    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all-ci && npm run build-prod && npm run test-all 
 
 # https://git.epo.org/platform/javascript-ref-app/blob/master/.github/project.yaml#L23-L24
 staticAnalysis:
