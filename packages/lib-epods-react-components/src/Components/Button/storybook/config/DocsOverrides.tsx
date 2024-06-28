@@ -6,8 +6,8 @@ import { Checkbox } from "../../../Checkbox";
 import { Input } from "../../../Input";
 import { Toggle } from "../../../Toggle";
 import { Link } from "../../../Link";
-import { FileDownload } from "../../../../Icons/FileDownload";
-import { Send } from "../../../../Icons/Send";
+import { FileDownload } from "@epo/epods-svg-icons/lib/Icons/FileDownload";
+import { Send } from "@epo/epods-svg-icons/lib/Icons/Send";
 
 export const ButtonOverrides = () => {
     const [showCode, setShowCode] = React.useState(true);

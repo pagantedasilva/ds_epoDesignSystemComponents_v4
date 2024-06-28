@@ -1,19 +1,10 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Style } from '../../../Icons/Style';
-import { Keyboard } from '../../../Icons/Keyboard';
-import { Language } from '../../../Icons/Language';
-import { Search } from '../../../Icons/Search';
-import { Accessibility } from '../../../Icons/Accessibility';
-import { Navigation } from '../../../Icons/Navigation';
-import { Warning } from '../../../Icons/Warning';
-import { VerifiedUser } from '../../../Icons/VerifiedUser';
-import { DevicesOther } from '../../../Icons/DevicesOther';
-import { useKeyboardShortcut } from '../../KeyboardShortcuts/hooks/useKeyboardShortcut';
-import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
-import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
-import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
-import { Input } from '../../../Components/Input';
 import Fuse from 'fuse.js';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { MIcon } from '../../../Components/Icon';
+import { Input } from '../../../Components/Input';
+import { ArrowDirection, FocusManager } from '../../../Lib/FocusManager';
+import { useKeyboardShortcut } from '../../KeyboardShortcuts/hooks/useKeyboardShortcut';
+import { ShortcutsPanel } from '../../KeyboardShortcuts/ui/ShortcutsPanel';
 
 const SuperCard: React.FC<any> = ({ title, subTitle, icon }) => {
 	return (
@@ -25,7 +16,7 @@ const SuperCard: React.FC<any> = ({ title, subTitle, icon }) => {
 					<span className="content-subTitle">{subTitle && subTitle}</span>
 				</div>
 			</div>
-			<KeyboardArrowRight />
+			<MIcon icon="keyboard_arrow_right" />
 		</div>
 	);
 };
@@ -45,7 +36,7 @@ const SettingsMenuDefaultList: React.FC<any> = ({ menuList, setMenuState }) => {
 								<SuperCard
 									title={val.title}
 									subTitle={val.description}
-									icon={val.icon ? val.icon : <Warning />}
+									icon={val.icon ? val.icon : <MIcon icon="warning" />}
 								/>
 							</button>
 						</li>
@@ -72,55 +63,55 @@ const useSettingsMenu = () => {
 			{
 				title: 'Styling',
 				description: 'Edit your theme-colours and interface styling',
-				icon: <Style />,
+				icon: <MIcon icon="style" />,
 				panel: <span>Styling</span>,
 			},
 			{
 				title: 'Keyboard shortcuts',
 				description: 'Manage and customize your shortcuts',
-				icon: <Keyboard />,
+				icon: <MIcon icon="keyboard" />,
 				panel: <ShortcutsPanel />,
 			},
 			{
 				title: 'Localisation and language',
 				description: 'Language and localisation settings',
-				icon: <Language />,
+				icon: <MIcon icon="language" />,
 				panel: <span>Localisation</span>,
 			},
 			{
 				title: 'Customisation',
 				description: 'App specific user settings',
-				icon: <VerifiedUser />,
+				icon: <MIcon icon="verified_user" />,
 				panel: <span>Customisation</span>,
 			},
 			{
 				title: 'Search',
 				description: 'Modify your search settings',
-				icon: <Search />,
+				icon: <MIcon icon="search" />,
 				panel: <span>Search</span>,
 			},
 			{
 				title: 'Accessibility',
 				description: 'Enable advanced accessibility features',
-				icon: <Accessibility />,
+				icon: <MIcon icon="accessibility" />,
 				panel: <span>Accessibility</span>,
 			},
 			{
 				title: 'Navigation',
 				description: 'Enhance your navigation settings',
-				icon: <Navigation />,
+				icon: <MIcon icon="navigation" />,
 				panel: <span>Navigation</span>,
 			},
 			{
 				title: 'Product specific',
 				description: 'Product specific options',
-				icon: <DevicesOther />,
+				icon: <MIcon icon="devices_other" />,
 				panel: <span>Product</span>,
 			},
 			{
 				title: 'Privacy and safety',
 				description: 'Privacy and security settings',
-				icon: <VerifiedUser />,
+				icon: <MIcon icon="verified_user" />,
 				panel: <span>Privacy</span>,
 			},
 		],

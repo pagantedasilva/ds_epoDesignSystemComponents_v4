@@ -28,7 +28,7 @@ describe('FormControl component', () => {
 			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const errorIcon = screen.getByTestId('FeedbackErrorIcon');
+		const errorIcon = screen.getByTestId('feedback_error-icon');
 		expect(errorIcon).toBeInTheDocument();
 	});
 
@@ -39,7 +39,7 @@ describe('FormControl component', () => {
 			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const warningIcon = screen.getByTestId('WarningIcon');
+		const warningIcon = screen.getByTestId('warning-icon');
 		expect(warningIcon).toBeInTheDocument();
 	});
 
@@ -50,8 +50,8 @@ describe('FormControl component', () => {
 			</FormControl>,
 		);
 		render(<FromControlWithTheme />);
-		const errorIcon = screen.queryByTestId('FeedbackErrorIcon');
-		const warningIcon = screen.queryByTestId('WarningIcon');
+		const errorIcon = screen.queryByTestId('feedback_error-icon');
+		const warningIcon = screen.queryByTestId('warning-icon');
 		expect(errorIcon).not.toBeInTheDocument();
 		expect(warningIcon).not.toBeInTheDocument();
 	});

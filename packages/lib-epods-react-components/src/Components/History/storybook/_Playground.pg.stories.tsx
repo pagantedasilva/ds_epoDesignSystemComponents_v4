@@ -5,25 +5,25 @@ import { Panel, PanelFooter } from '../../Panel';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { H3, H5 } from '../../Typography';
-import { PdfDoc } from '../../../Icons/PdfDoc';
+import { PdfDoc } from '@epo/epods-svg-icons/lib/Icons/PdfDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { argTypes } from './config/argTypes';
-import { History } from '../index';
-import { SortOrder, HistoryMode, HistoryEvent } from '../types';
-import orderEvents from '../MockData/historyData.json';
+import { History } from '../../../../../lib-epods-product-patterns/src/Components/History/index';
+import { SortOrder, HistoryMode, HistoryEvent } from '../../../../../lib-epods-product-patterns/src/Components/History/types';
+import orderEvents from '../../../../../lib-epods-product-patterns/src/Components/History/MockData/historyData.json';
 
-import TaskKeys from './../MockData/ActionStatusLabels';
+import TaskKeys from './../../../../../lib-epods-product-patterns/src/Components/History/MockData/ActionStatusLabels';
 
-import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
-import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
-import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
-import TransferProposeClass from '../PreviousActions/Components/TransferProposeClass';
-import Transfer from '../PreviousActions/Components/Transfer';
-import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
+import DivisionAllocation from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/DivisionAllocation';
+import ConfirmClass from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/ConfirmClass';
+import RemoveClassConfirmation from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/RemoveClassConfirmation';
+import TransferProposeClass from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/TransferProposeClass';
+import Transfer from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/Transfer';
+import ChangeLeadClass from '../../../../../lib-epods-product-patterns/src/Components/History/PreviousActions/Components/ChangeLeadClass';
 import { useStyletron } from '../../../Themes';
 
 export default {
-	title: 'EPO/History',
+	title: 'Product patterns/PWB/History',
 	component: RoleIndicator,
 	argTypes: argTypes,
 	args: {

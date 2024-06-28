@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FormControlFieldset } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs';
-import { Checkbox } from '..';
+import { Checkbox, CheckboxProps } from '..';
 
 export default {
 	title: 'Forms/Checkbox/Patterns/Vertical Layout',
@@ -17,7 +17,7 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const VerticalLayout = (args: any) => {
+				code: `export const VerticalLayout = (args: CheckboxProps) => {
 	const [valueFirst, setValueFirst] = useState(false);
 	const [valueSecond, setValueSecond] = useState(true);
 	const [valueThird, setValueThird] = useState(false);
@@ -148,7 +148,7 @@ export default {
 	},
 };
 
-export const VerticalLayout = (args) => {
+export const VerticalLayout = (args: CheckboxProps) => {
 	const [valueFirst, setValueFirst] = useState(false);
 	const [valueSecond, setValueSecond] = useState(true);
 	const [valueThird, setValueThird] = useState(false);

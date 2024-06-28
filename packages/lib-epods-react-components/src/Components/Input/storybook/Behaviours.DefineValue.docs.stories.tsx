@@ -8,23 +8,39 @@ export default {
 	component: Input,
 	argTypes: argTypes,
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			description: {
-				component: '',
-			},
+				type: 'code',
+				code: `export const DefineValue = (args: InputProps) => {
+						const [value, setValue] = useState('Default');
+						
+						return (
+							<div className="p-m">
+								<Input size={args.size}
+									placeholder="Placeholder"
+									clearable
+									value={value}
+									aria-label="Real label"
+									onChange={(e: any) => setValue(e.target.value)}
+									iconBefore="search"
+									className="w-8-24"
+								/>
+								<p>
+									<b>Value: </b> {value}
+								</p>
+								<Button onClick={() => setValue('Value changed!')}>Change value from external event</Button>
+							</div>
+						);
+					};`
+			}
 		},
 	},
 };
 
 export const DefineValue = (args: InputProps) => {
 	const [value, setValue] = useState('Default');
+	
 	return (
 		<div className="p-m">
 			<Input size={args.size}

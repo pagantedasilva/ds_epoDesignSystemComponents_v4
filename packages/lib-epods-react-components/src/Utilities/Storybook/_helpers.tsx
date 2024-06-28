@@ -1,9 +1,8 @@
 import { Source, Story } from '@storybook/addon-docs';
 import React from 'react';
 import { Button } from '../../Components/Button';
+import { MIcon } from '../../Components/Icon';
 import { LayerTooltip } from '../../Components/Layer';
-import { Code } from '../../Icons/Code';
-import { OpenInNew } from '../../Icons/OpenInNew';
 import { ThemeSwitcher } from './DocsThemeSwitcher';
 import { DrupalImg, FigmaImg, GitHubImg, OpenSourceImg, StorybookImg } from './Images/logos';
 
@@ -53,13 +52,13 @@ export const ExampleItem = ({
 								className='force-square-height-based'
 								onClick={() => setShowCode(!showCode)}
 								isSelected={showCode}
-								startEnhancer={<Code size='small' color='inherit' />}
+								startEnhancer={<MIcon icon="code" size='small' color='inherit' />}
 							/>
 							<Button
 								//$as="a"
 								// href={"/?path=/story/" + storyId}
 								data-link={'/?nav=0&path=/story/' + storyId}
-								target='_black'
+								//target='_black'
 								theme='toggle-phantom'
 								size='compact'
 								className='force-square-height-based ml-xs'
@@ -70,7 +69,7 @@ export const ExampleItem = ({
 									)
 								}
 								isSelected={showCode}
-								startEnhancer={<OpenInNew size='small' color='inherit' />}
+								startEnhancer={<MIcon icon="open_in_new" size='small' color='inherit' />}
 							/>
 							<ThemeSwitcher
 								theme='toggle-phantom'

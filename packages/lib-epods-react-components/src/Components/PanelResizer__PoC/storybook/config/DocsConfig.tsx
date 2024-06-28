@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewCompact } from '../../../../Icons/ViewCompact';
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact';
 
 export const infoDescription = {};
 export const examplesJson = [

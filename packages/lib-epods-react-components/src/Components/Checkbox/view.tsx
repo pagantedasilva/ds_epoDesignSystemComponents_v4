@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { Checkbox } from 'baseui/checkbox';
 import { ISmartProps } from './types';
 import { CheckboxDescription } from './styles';

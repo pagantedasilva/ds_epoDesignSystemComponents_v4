@@ -39,7 +39,7 @@ export interface ISharedOwnProps {
 	 */
 	tabIndex?: number;
 	/**
-	 * Sets the theme as warning
+	 * Sets the theme as warning (the rest: positive and error are comming from baseWeb props)
 	 */
 	warning?: boolean;
 	/**
@@ -51,19 +51,19 @@ export interface ISharedOwnProps {
 	 */
 	phantom?: boolean;
 	/**
-	 * Render as title
+	 * Render as a title (only when used with phantom input kind)
 	 */
 	asTitle?: keyof typeof AS_TITLE;
 	/**
-	 * Clear tooltip placement
+	 * Tooltip placement for the clear button
 	 */
 	clearTooltipPlacement?:  TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	/**
-	 * 
+	 * Callback function that will be executed when a "clear" action occurs
 	 */
 	onClearClick?: (e: any) => void;
 	/**
-	 * Disable focusRing - Necessary when input focus is use in complex components
+	 * Disable focusRing - Necessary when input focus is used in complex components
 	 */
 	disableFocusRing?: boolean;
 	/**
@@ -113,6 +113,4 @@ export interface IDummyOwnProps {}
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

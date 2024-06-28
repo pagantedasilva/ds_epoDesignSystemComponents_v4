@@ -50,7 +50,6 @@ export default [
 		input: [
 			// comented for UMD
 			...barrel.input,
-			...iconsBarrel.input,
 		],
 		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
@@ -85,7 +84,7 @@ export default [
 			}),
 			clear({
 				targets: [distFolder], // required, point out which directories should be cleared.
-				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+				watch: true, // optional, whether clear the directories when rollup recompile on --watch mode. Default: false
 			}),
 			json(),
 		],

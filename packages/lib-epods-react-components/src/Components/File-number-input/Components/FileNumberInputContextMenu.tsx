@@ -7,7 +7,6 @@ import { useStyletron } from '../../../Themes';
 import { Button } from '../../Button';
 import { Popover } from '../../Popover';
 import { MIcon } from '../../Icon';
-import { MoreVert } from '../../../Icons/MoreVert';
 
 import { borderRadius } from '../../../Utilities/utils/Theming';
 
@@ -172,7 +171,7 @@ const FileNumberInputContextMenu = (props) => {
 						size={size}
 						className="force-square-height-based ml-xs"
 						theme="tertiary-phantom"
-						endEnhancer={() => <MoreVert size="small" title="Open menu" />}
+						endEnhancer={() => <MIcon icon="more_vert" size="small" title="Open menu" />}
 						onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
 							if (isContextMenuOpen && ['Enter', 'NumpadEnter'].includes(event.code)) {
 								if (items[highlightedIndex].onItemSelect) {

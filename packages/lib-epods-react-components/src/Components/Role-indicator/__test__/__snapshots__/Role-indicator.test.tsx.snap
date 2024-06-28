@@ -2,25 +2,34 @@
 
 exports[`Role-Indicator component is rendered with outline as default 1`] = `
 <div
-  class="undefined epo_ae epo_af epo_ag epo_ah"
+  class="undefined epo_ae epo_af epo_ag"
+  data-epo="epo-roleindicator"
   data-testid="epo-roleindicator"
 >
-  <div>
+  <div
+    id="bui1__anchor"
+  >
     <div
-      class=" epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+      class=" epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6"
       data-testid="epo-role-code"
     >
       JD
     </div>
   </div>
   <div
-    class="epo_b8 epo_b9 epo_ba epo_af"
+    class="epo_b7 epo_b8 epo_b9 epo_af"
   >
     <p
-      class=" epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+      class=" epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_b8 epo_bh epo_bi epo_bj epo_bk epo_av epo_bl epo_bm epo_bn epo_bo epo_bp epo_ai epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx"
       data-testid="epo-role-name"
     >
-      Jane Doe
+      <span
+        class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
+        data-epo="epo-span-40x"
+        id="bui2__anchor"
+      >
+        Jane Doe
+      </span>
     </p>
   </div>
 </div>
@@ -28,23 +37,32 @@ exports[`Role-Indicator component is rendered with outline as default 1`] = `
 
 exports[`Role-Indicator component is rendered with outline as false 1`] = `
 <div
-  class="undefined epo_ae epo_af epo_ag epo_ah"
+  class="undefined epo_ae epo_af epo_ag"
+  data-epo="epo-roleindicator"
   data-testid="epo-roleindicator"
 >
-  <div>
+  <div
+    id="bui1__anchor"
+  >
     <div
-      class=" epo_bs epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_bt epo_b4 epo_b5 epo_b6 epo_b7"
+      class=" epo_c3 epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_c4 epo_b3 epo_b4 epo_b5 epo_b6"
       data-testid="epo-role-code"
     />
   </div>
   <div
-    class="epo_b8 epo_b9 epo_ba epo_af"
+    class="epo_b7 epo_b8 epo_b9 epo_af"
   >
     <p
-      class=" epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+      class=" epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_b8 epo_c5 epo_c6 epo_c7 epo_c8 epo_bu epo_bv epo_bw epo_bx"
       data-testid="epo-role-name"
     >
-      Jane Doe
+      <span
+        class=" epo_bb epo_bc epo_by epo_bz epo_c0 epo_b8 epo_c1 epo_c2"
+        data-epo="epo-span-40x"
+        id="bui2__anchor"
+      >
+        Jane Doe
+      </span>
     </p>
   </div>
 </div>
@@ -52,12 +70,15 @@ exports[`Role-Indicator component is rendered with outline as false 1`] = `
 
 exports[`Role-Indicator component is rendered with outline as prop 1`] = `
 <div
-  class="undefined epo_ae epo_af epo_ag epo_ah"
+  class="undefined epo_ae epo_af epo_ag"
+  data-epo="epo-roleindicator"
   data-testid="epo-roleindicator"
 >
-  <div>
+  <div
+    id="bui1__anchor"
+  >
     <div
-      class=" epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+      class=" epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6"
       data-testid="epo-role-code"
     >
       JD

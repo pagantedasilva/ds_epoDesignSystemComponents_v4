@@ -1,10 +1,10 @@
 import React from 'react';
-import { ViewCompact } from '../../../../Icons/ViewCompact'; // patterns
+import { ViewCompact } from '@epo/epods-svg-icons/lib/Icons/ViewCompact'; // patterns
 import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides';
 
 export const infoDescription = {
 	name: 'Input',
-	version: 'v3.0.25',
+	version: 'v4.0.0',
 	category: 'Basics',
 	type: 'Atomic component',
 	based: 'BaseWeb',
@@ -19,6 +19,7 @@ export const infoDescription = {
 	changelog: [
 		{ type: 'RELEASE', version: '3.0.0', description: 'New major version released.' },
 		{ type: 'Feature', version: '3.0.2', description: 'New sizes available.' },
+		{ type: 'RELEASE', version: '4.0.0', description: 'New major version released.' },
 	],
 	overridesID: <ButtonOverrides />,
 };

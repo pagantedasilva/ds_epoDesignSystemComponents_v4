@@ -1,37 +1,28 @@
+import { ArgsTable, PRIMARY_STORY, Primary } from '@storybook/addon-docs';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
-import { SortOrder } from '../types';
-import historyEvents from '../MockData/historyData.json';
+import historyEvents from '../../../../../lib-epods-product-patterns/src/Components/History-v3/MockData/historyData.json';
+import { History, ProposeAllocation, RejectAllocation, ValidateAllocation } from '../../../../../lib-epods-product-patterns/src/Components/History-v3/index';
+import { SortOrder } from '../../../../../lib-epods-product-patterns/src/Components/History-v3/types';
 
-import TaskKeys from './../MockData/ActionStatusLabels';
+import TaskKeys from '../../../../../lib-epods-product-patterns/src/Components/History-v3/MockData/ActionStatusLabels';
 
-import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
-import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
-import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
-import Transfer from '../PreviousActions/Components/Transfer';
-import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
 import { useStyletron } from '../../../Themes';
+import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
+import ChangeLeadClass from '../../../../../lib-epods-product-patterns/src/Components/History-v3/PreviousActions/Components/ChangeLeadClass';
+import ConfirmClass from '../../../../../lib-epods-product-patterns/src/Components/History-v3/PreviousActions/Components/ConfirmClass';
+import DivisionAllocation from '../../../../../lib-epods-product-patterns/src/Components/History-v3/PreviousActions/Components/DivisionAllocation';
+import RemoveClassConfirmation from '../../../../../lib-epods-product-patterns/src/Components/History-v3/PreviousActions/Components/RemoveClassConfirmation';
+import Transfer from '../../../../../lib-epods-product-patterns/src/Components/History-v3/PreviousActions/Components/Transfer';
 
 export default {
-	title: 'EPO/History-v3',
+	title: 'Product patterns/PWB/History-v3',
 	component: History,
 	args: {
 		story: 'prod',
 	},
 	parameters: {
-		epo: 'drupal-playground',
-		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
+		...Decorator(Primary, ArgsTable, PRIMARY_STORY, [], {}, {}),
 	},
 };
 

@@ -1,15 +1,11 @@
 import { DataTable } from 'primereact/datatable';
 import React from 'react';
-import ArrowDropDown from '../../Icons/ArrowDropDown';
-import ArrowDropUp from '../../Icons/ArrowDropUp';
-import ChevronRight from '../../Icons/ChevronRight';
-import KeyboardArrowDown from '../../Icons/KeyboardArrowDown';
-import SortingNone from '../../Icons/SortingNone';
 import meta from '../../meta-data.json';
 import { Feedback } from '../Feedback';
 import { IDummyProps } from './types';
 import { getPaginatorTemplate } from '../Paginator/templates';
 import { ExtendedPaginatorTemplate } from '../Paginator/types';
+import { MIcon } from '../Icon';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { size = 'default', className = '', emptyMessage, ...rest } = props;
@@ -34,9 +30,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const getSortIcon = (sortOrder) => {
 		if (sortOrder < 0) {
-			return <ArrowDropDown className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+			return <MIcon icon="arrow_drop_down" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 		} else {
-			return <ArrowDropUp className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+			return <MIcon icon="arrow_drop_up" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 		}
 	};
 
@@ -46,7 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		if (options.sorted) {
 			icon = getSortIcon(options.sortOrder);
 		} else {
-			icon = <SortingNone className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />;
+			icon = <MIcon icon="sorting_none" className={SORT_ICON_CLASS_NAME} size={ICON_SIZE} />
 		}
 		
 		return icon;
@@ -65,8 +61,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				ref={ref}
 				sortIcon={customSortIcon}
 				paginatorTemplate={paginatorTemplate}
-				collapsedRowIcon={<ChevronRight size={ICON_SIZE} />}
-				expandedRowIcon={<KeyboardArrowDown size={ICON_SIZE} />}
+				collapsedRowIcon={<MIcon icon="navigate_next" size={ICON_SIZE} />}
+				expandedRowIcon={<MIcon icon="keyboard_arrow_down" size={ICON_SIZE} />}
 				className={`${_size} ${className}`}
 				emptyMessage={typeof emptyMessage === 'string' ? feedbackEmptyMessage : emptyMessage}
 			></DataTable>

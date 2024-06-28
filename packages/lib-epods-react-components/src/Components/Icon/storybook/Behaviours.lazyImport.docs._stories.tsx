@@ -1,10 +1,8 @@
-import React from 'react';
-import { MIcon, DIcon } from '..';
+/* import React from 'react';
+import { DIcon, MIcon } from '..';
 
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { IIcon } from '../types';
-import { Tooltip } from '../../Tooltip';
-import { Search } from '../../../Icons/Search';
 
 export default {
 	title: 'Basics/Iconography/Behaviour/Lazy Import',
@@ -41,4 +39,4 @@ export const LazyImport = ({ ...args }: IIcon) => {
 			<DIcon {...args} icon="search" size="x-large" path="../../../Icons/" />
 		</>
 	);
-};
+}; */

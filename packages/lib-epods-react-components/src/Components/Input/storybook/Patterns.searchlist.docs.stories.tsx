@@ -19,7 +19,6 @@ import items from './testData.json';
 import { useHighlighterFilter } from '../../../Lib/HighlighterFilter';
 import { popoverOverrides } from '../../../Components/Dropdown-button/overrides';
 import { mergeOverrides } from 'baseui';
-import { ItemWrapper, MainButtonOption } from '../../../Components/ItemList/DeclarativeView';
 import { focusRingNoGap } from '../../../Themes/base/focusRing';
 
 export default {
@@ -85,6 +84,7 @@ export const SearchList = () => {
 					setQuery('');
 				}}
 				placement="bottomLeft"
+				// Because of mergeOverrides the popover is not showing correctly
 				overrides={mergeOverrides(
 					popoverOverrides as any,
 					{

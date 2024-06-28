@@ -1,23 +1,23 @@
 import React from 'react';
-import { focusRing } from '../../Themes/base/focusRing';
+import { focusRing, focusRingInset } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
+import meta from '../../meta-data.json';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
 import { Tooltip } from '../Tooltip';
 import {
-	InputEpoCustoms,
-	InputBaseFontStyle,
-	InputBaseStyle,
-	IconBeforeInputStyles,
-	InputDisabledStyle,
 	ForceRemoveBorders,
 	IconAfterInputStyles,
-	InputSpacing,
+	IconBeforeInputStyles,
+	InputBaseFontStyle,
+	InputBaseStyle,
 	InputColorStyle,
+	InputDisabledStyle,
+	InputEpoCustoms,
+	InputSpacing,
 } from './styles';
 import { IDummyProps } from './types';
-import { CloseIconComponent } from '../../Utilities/utils/Theming';
-import meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -28,6 +28,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		onBlur,
 		inputRef,
 		className,
+		warning,
 		error,
 		positive,
 		iconBefore,
@@ -35,9 +36,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		clearable,
 		endEnhancer,
 		startEnhancer,
-		warning,
 		disableClearTooltip,
 		onClearClick,
+		clearTooltipPlacement,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];
@@ -45,7 +46,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
 	return {
 		Root: {
-			style: ({ $theme, $isFocused, $error, $positive }: any) => {
+			style: ({ $theme, $isFocused, $error, $warning, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme, rest),
 					...InputBaseStyle($theme, props, $isFocused),
@@ -120,11 +121,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$adjoined,
 				...args
 			}: any) => (
-				<CloseIconComponent disableClearTooltip={disableClearTooltip} tooltipContent="Clear" placement={rest.clearTooltipPlacement || 'auto'} {...args} 
-				onClick={(e) => {
-					args.onClick(e)
-					onClearClick && onClearClick(e)
-				}} />
+				<CloseIconComponent
+					disableClearTooltip={disableClearTooltip}
+					tooltipContent="Clear"
+					placement={clearTooltipPlacement || 'auto'}
+					{...args}
+					onClick={(e) => {
+						args.onClick(e);
+						onClearClick && onClearClick(e);
+					}}
+				/>
 			),
 		},
 		MaskToggleButton: {
@@ -132,17 +138,14 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return (
 					<Tooltip content="Show password">
 						<span>
-							<Button {...args} theme="tertiary-phantom" aria-label="Show password" />
+							<Button {...args} theme="tertiary-phantom" aria-label="Show password" focusInset />
 						</span>
 					</Tooltip>
 				);
 			},
 			style: () => {
 				return {
-					// Todo: not working :(
-					paddingLeft: '9px',
-					paddingRight: '9px',
-					':focus': focusRing,
+					':focus': focusRingInset,
 				};
 			},
 		},
@@ -153,7 +156,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		},
 		MaskToggleHideIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility_off" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		ClearIconContainer: {

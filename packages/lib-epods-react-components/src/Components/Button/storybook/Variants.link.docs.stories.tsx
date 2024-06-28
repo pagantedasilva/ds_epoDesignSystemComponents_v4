@@ -4,7 +4,7 @@ import { Button, ButtonProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
-import { OpenInNew } from '../../../Icons/OpenInNew';
+import { OpenInNew } from '@epo/epods-svg-icons/lib/Icons/OpenInNew';
 
 export default {
 	title: 'Basics/Button/Variants/Link',
