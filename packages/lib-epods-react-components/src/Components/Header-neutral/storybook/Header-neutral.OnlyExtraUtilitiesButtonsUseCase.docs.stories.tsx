@@ -195,8 +195,10 @@ export const OnlyExtraUtilitiesButtonUseCase = ({ ...args }: HeaderNeutralProps)
 				appSwitcherTitle="Apps and services"
 				settingsTitle="Settings"
 				productName="Digital file repository"
-				leftLayout={<div className="d-flex align-items-center">{leftLayout}</div>}
-				rightLayout={<div className="d-flex align-items-center">{rightLayout}</div>}
+				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
+				leftLayout={leftLayout}
+				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayout={rightLayout}
 				extraUtilityActions={extraButtons}
 			/>
 		</>
