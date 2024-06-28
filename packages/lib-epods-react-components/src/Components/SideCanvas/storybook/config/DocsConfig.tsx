@@ -9,10 +9,10 @@ export const infoDescription = {
     category: "Overlays",
     type: "Atomic component",
     based: "Custom",
-    drupal: "https://batavia.internal.epo.org/designsystemmaster/assets/overlays/sideCanvas",
+    drupal: "",
     figma: "",
-    storybook: "https://batavia.internal.epo.org/designsystemmaster/sites/storybook-docs/?path=/docs/drawer--playground-lite",
-    repository: "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git",
+    storybook: "https://pages.git.epo.org/web/ds_epoDesignSystemComponents/?path=/docs/overlays-sidecanvas--playground-lite",
+    repository: "https://git.epo.org/web/ds_epoDesignSystemComponents.git",
     original: "",
     usedby: [],
     uses: [],
@@ -22,15 +22,4 @@ export const infoDescription = {
     overridesID: <></>
 }
 
-export const examplesJson = [
-    {
-        group: "Theme and layout",
-        icon: ({ size, color }: any) => <Style size={size} color={color} />,
-        examples: []
-    },
-    {
-        group: "Patterns",
-        icon: ({ size, color }: any) => <ViewCompact size={size} color={color} />,
-        examples: []
-    },
-]
+export const examplesJson = []
