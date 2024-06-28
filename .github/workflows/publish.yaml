@@ -1,93 +1,100 @@
 name: Publish package to Nexus
 
 env:
-  NODE_VERSION: "20"
+    NODE_VERSION: '20'
 
 on:
-  workflow_dispatch:
-    inputs:
-      node_version:
-        description: "Node version"
-        required: true
-        default: "20"
-      publish_components:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish components in Nexus repository"
-      publish_editor:
-        required: true
-        default: "false"
-        type: boolean
-        description: "Publish editor in Nexus repository"
+    workflow_dispatch:
+        inputs:
+            node_version:
+                description: 'Node version'
+                required: true
+                default: '20'
+            publish:
+                required: true
+                default: false
+                type: boolean
+                description: 'Publish packages to Nexus repository'
+            # publish_components:
+            #   required: true
+            #   default: false
+            #   type: boolean
+            #   description: "Publish components in Nexus repository"
+            # publish_editor:
+            #   required: true
+            #   default: false
+            #   type: boolean
+            #   description: "Publish editor in Nexus repository"
 
 jobs:
-  build:
-    # The type of runner that the job will run on. Should always be self-hosted
-    runs-on: design-system-default
-    env:
-      buildTool: npm
-    steps:
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ inputs.node_version || env.NODE_VERSION }}
+    build:
+        # The type of runner that the job will run on. Should always be self-hosted
+        runs-on: design-system-default
+        env:
+            buildTool: npm
+        steps:
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ inputs.node_version || env.NODE_VERSION }}
 
-      - uses: actions/checkout@v4
-        with:
-          # fetch the entire repo. Otherwise, "git info" fails
-          fetch-depth: 0
+            - uses: actions/checkout@v4
+              with:
+                  # fetch the entire repo. Otherwise, "git info" fails
+                  fetch-depth: 0
 
-      # Makes sure that this only triggers on "develop" branch
-      - name: Check branch
-        run: |
-          if [ "${{ github.event.inputs.branch }}" != "develop" ]; then
-            echo "Workflow can only be triggered for the develop branch."
-            exit 1
-          fi
+            # Makes sure that this only triggers on "develop" branch
+            - name: Check branch
+              run: |
+                  if [ "${{ github.event.inputs.branch }}" != "develop" ]; then
+                    echo "Workflow can only be triggered for the develop branch."
+                    exit 1
+                  fi
 
-      # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
-      - name: Private EPO actions checkout
-        uses: actions/checkout@v4
-        with:
-          repository: platform/gh-actions
-          ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
-          path: ./.github/epo
+            # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
+            - name: Private EPO actions checkout
+              uses: actions/checkout@v4
+              with:
+                  repository: platform/gh-actions
+                  ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+                  path: ./.github/epo
 
-      - name: Cleanup gh-actions files
-        shell: bash
-        run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
+            - name: Cleanup gh-actions files
+              shell: bash
+              run: find ./.github/epo -mindepth 1 -maxdepth 1 ! -name dist ! -name actions ! -name composite ! -name configs -exec rm -rf {} + #prevent unnecessary gh-actions sources from interfering with target repo sources
 
-      - name: Prepare environment variables
-        uses: ./.github/epo/actions/prepare-env-vars
-        id: setup
-        with:
-          build-tool: ${{env.buildTool}}
-          strict-sem-ver: false
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+            - name: Prepare environment variables
+              uses: ./.github/epo/actions/prepare-env-vars
+              id: setup
+              with:
+                  build-tool: ${{env.buildTool}}
+                  strict-sem-ver: false
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Bump up DS version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_components }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
+            # VERSION BUMP WILL BE MOVED TO MANUAL FOR THE BETA RELEASE UNTIL WORKARROUND FOR BRANCH PROTECTION IS FOUND FOR AUTOMATIC BUMPING
+            #
+            # - name: Bump up DS version
+            #   uses: ./.github/epo/composite/build
+            #   if: ${{ inputs.publish_components }}
+            #   with:
+            #     build-config: |
+            #       dir: "."
+            #       buildCmds: "cd packages/lib-epods-react-components && npm version patch && git add . && git commit -m 'Bump react components version' && git push origin ${{ github.ref_name }}"
+            #     build-tool: ${{env.buildTool}}
 
-      - name: Bump up Editor version
-        uses: ./.github/epo/composite/build
-        if: ${{ inputs.publish_editor }}
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version' && git push origin ${{ github.ref_name }}"
-          build-tool: ${{env.buildTool}}
+            # - name: Bump up Editor version
+            #   uses: ./.github/epo/composite/build
+            #   if: ${{ inputs.publish_editor }}
+            #   with:
+            #     build-config: |
+            #       dir: "."
+            #       buildCmds: "cd packages/lib-epods-ckeditor-component && npm version patch && git add . && git commit -m 'Bump editor version' && git push origin ${{ github.ref_name }}"
+            #     build-tool: ${{env.buildTool}}
 
-      - name: Build, Test and Publish Components
-        uses: ./.github/epo/composite/build
-        with:
-          build-config: |
-            dir: "."
-            buildCmds: "npm i npx && git stash && npm run bootstrap && npm run lib-react-ui:test && npm run lib-svg-icons:build-prod && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && lib-patterns-ui:build-prod && npm run lerna-publish"
-          build-tool: ${{env.buildTool}}
+            - name: Build, Test and Publish Components
+              uses: ./.github/epo/composite/build
+              with:
+                  build-config: |
+                      dir: "."
+                      buildCmds: "npm i npx && git stash && npm run lib-react-ui:test && npm run build-prod && npm run lerna-publish"
+                  build-tool: ${{env.buildTool}}

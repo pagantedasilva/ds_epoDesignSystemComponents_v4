@@ -48,7 +48,6 @@ module.exports = {
 		'../src/Components/Icon/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Implode/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
-		'../src/Components/Item/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/ItemList/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Layer/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.@(pg|docs|drupal).stories.@(tsx|mdx)',

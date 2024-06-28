@@ -120,13 +120,13 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const colorScheme = () => {
 		switch (color) {
 			case 'error':
-				return 'var(--epods--color-red-400)';
+				return 'var(--epods--color-signal-error-text)';
 			case 'warning':
-				return 'var(--epods--color-yellow-400)';
+				return 'var(--epods--color-signal-warning-text)';
 			case 'success':
-				return 'var(--epods--color-green-400)';
+				return 'var(--epods--color-signal-success-text)';
 			case 'info':
-				return 'var(--epods--color-blue-400)';
+				return 'var(--epods--color-signal-info-text)';
 			default:
 				return 'inherit';
 		}

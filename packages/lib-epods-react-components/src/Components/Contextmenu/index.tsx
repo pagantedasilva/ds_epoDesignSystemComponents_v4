@@ -2,10 +2,10 @@ import React, { FC, useEffect, useState } from 'react';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
 import { Input } from '../Input';
-import { BasicItem } from '../List';
 import { ColorSelector } from './src/components/ColorSelector';
 import { labelContentStyles, labelIconStyles, labelSubmenuIconStyles } from './styles';
 import { LabelViewProps, TagSubMenuProps } from './types';
+import { Item } from '../ItemList';
 export * from './src/components/ContextMenu';
 export * from './src/components/ContextMenuItem';
 export * from './src/hooks/useContextMenu';
@@ -94,14 +94,19 @@ export const TagSubMenu: FC<TagSubMenuProps> = ({ tags = [], onClick, onCreateTa
 				{filteredTags.length > 0 ? (
 					<div className="tagsContainer">
 						{filteredTags.map((tag, index) => (
-							<BasicItem
+							<Item
 								key={index}
+								id={tag.name}
 								label={
 									<LabelView icon="tag" tagColor={tag.color}>
 										{tag.name}
 									</LabelView>
-								}
-								onClick={(e) => (onClick ? onClick(e, tag) : null)}
+								}								
+								mainButtonProps={{
+									onClick: (e) => {
+										onClick && onClick(e, tag)
+									}
+								}}
 							/>
 						))}
 					</div>

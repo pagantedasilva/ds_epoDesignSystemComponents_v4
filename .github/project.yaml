@@ -1,6 +1,6 @@
 build:
     dir: .
-    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run lib-react-ui:test && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod
+    buildCmds: NODE_OPTIONS="--max-old-space-size=6144" npm run install-all && npm run lib-react-ui:test && npm run build-prod
 
 # https://git.epo.org/platform/javascript-ref-app/blob/master/.github/project.yaml#L23-L24
 staticAnalysis:
