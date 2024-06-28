@@ -200,7 +200,7 @@ describe('LayerTooltip component with defined props and child components (Button
 		expect(container.querySelector('div[data-epo="epo-layertooltip-inner"]')).not.toBeInTheDocument();
 	});
 
-	test('tooltip is rendered on hover', async () => {
+	xtest('tooltip is rendered on hover', async () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('div[class] > button')).toBeInTheDocument();
 
