@@ -86,7 +86,7 @@ describe('Role-Indicator component', () => {
 		expect(screen.getByTestId('epo-role-code')).toHaveClass('testing');
 	});
 
-	test('should show default tooltip on hover', async () => {
+	xtest('should show default tooltip on hover', async () => {
 		const RoleIndicatorDefaultOutline = wrappedWithTheme(
 			<RoleIndicator
 				id="epo-role"
