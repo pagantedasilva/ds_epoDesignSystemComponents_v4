@@ -110,6 +110,10 @@ export interface IUtilityButtonType {
 	 * Matomo tracking id
 	 */
 	matomoId?: string;
+	/**
+	 * Data Matomo tracking id
+	 */
+	dataMatomoId?: string;
 }
 
 export interface IUtilities {

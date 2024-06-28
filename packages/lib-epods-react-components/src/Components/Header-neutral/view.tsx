@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 
-import { MatomoProvider, createInstance, useMatomo } from '@datapunt/matomo-tracker-react';
-
 import { useStyletron } from '../../Themes';
 import { ActiveSideCanvas, IDummyProps } from './types';
 
@@ -46,7 +44,7 @@ export const View = (props: IDummyProps) => {
 		settingsContainer,
 		helpTitle = 'Help',
 		helpContainer,
-		appSwitcherTitle = "App switcher",
+		appSwitcherTitle = 'App switcher',
 		leftLayout,
 		rightLayout,
 		leftLayoutClassname,
@@ -55,13 +53,6 @@ export const View = (props: IDummyProps) => {
 		showProductLogoTooltipWhenViewportWidthHas,
 		...rest
 	} = props;
-
-	const instance = createInstance({
-		urlBase: 'https://pages.git.epo.org/web/ds_epoDesignSystemComponents/',
-		siteId: 83,
-	})
-
-	const { trackPageView, trackEvent } = useMatomo()
 
 	const [css]: any = useStyletron();
 	const { width, height, ref: headerRef } = useResizeDetector<HTMLElement>({});
@@ -74,34 +65,35 @@ export const View = (props: IDummyProps) => {
 	const clearSideCanvas = () => {
 		setIsHeaderSideCanvasOpen(false);
 		setActiveSideCanvas(ActiveSideCanvas.NONE);
-	}
+	};
 
 	const onClickOutsideInternalHandler = () => {
 		clearSideCanvas();
-	}
+	};
 
-	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, { epoDataAttribute: "data-epo", epoDataAttributeValue: "header-right-container" });
+	const { ref } = useOnClickOutside(onClickOutsideInternalHandler, {
+		epoDataAttribute: 'data-epo',
+		epoDataAttributeValue: 'header-right-container',
+	});
 	const headerContainerStyle = headerRootStyles({ size, backgroundColor, zIndex });
 
 	const handleSettingsClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS)
+		setIsHeaderSideCanvasOpen(isOpen => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.SETTINGS);
 		});
 		setActiveSideCanvas(ActiveSideCanvas.SETTINGS);
-		trackEvent({ category: 'header-neutral-settings-button', action: 'click-event' })
-		trackEvent({ category: 'ds-header-settings-button', action: 'click-event' })
 	};
 
 	const handleHelpClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP)
+		setIsHeaderSideCanvasOpen(isOpen => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.HELP);
 		});
 		setActiveSideCanvas(ActiveSideCanvas.HELP);
 	};
 
 	const handleGlobalNavigationClick = () => {
-		setIsHeaderSideCanvasOpen((isOpen) => {
-			return !(isOpen && activeSideCanvas === ActiveSideCanvas.APP_SWITCHER)
+		setIsHeaderSideCanvasOpen(isOpen => {
+			return !(isOpen && activeSideCanvas === ActiveSideCanvas.APP_SWITCHER);
 		});
 		setActiveSideCanvas(ActiveSideCanvas.APP_SWITCHER);
 	};
@@ -124,29 +116,49 @@ export const View = (props: IDummyProps) => {
 		return helpContainer;
 	};
 
-	return <>
-		{/*  <MatomoProvider value={instance}> */}
-			<HeaderContainer backgroundColor={backgroundColor} className={'pl-s ' + css({ ...headerContainerStyle })} {...rest}>
-				<div data-header="product" className='d-flex align-items-center'>
-					{toggleSidebar && <SidebarToggle sidebarToggleClassName={sidebarToggleClassName} size={size} onClickSidebarToggle={onClickSidebarToggle} />}
-					{productLogo && <ProductLogo
-						tooltipProductLogo={tooltipProductLogo}
-						size={size}
-						productLogoClassname={productLogoClassname}
-						productLogoContainer={productLogoContainer}
-						tooltipPlacement={toggleSidebar ? 'bottom' : 'bottomLeft'}
-						showProductLogoTooltipWhenViewportWidthHas={showProductLogoTooltipWhenViewportWidthHas} />}
-					{productName && <div className={css({
-						display: 'var(--epods--header-product-name-display)',
-						paddingRight: 'var(--epods--space-inset-s2)',
-					})}>{productName}</div>}
+	return (
+		<>
+			<HeaderContainer
+				backgroundColor={backgroundColor}
+				className={'pl-s ' + css({ ...headerContainerStyle })}
+				{...rest}
+			>
+				<div data-header="product" className="d-flex align-items-center">
+					{toggleSidebar && (
+						<SidebarToggle
+							sidebarToggleClassName={sidebarToggleClassName}
+							size={size}
+							onClickSidebarToggle={onClickSidebarToggle}
+						/>
+					)}
+					{productLogo && (
+						<ProductLogo
+							tooltipProductLogo={tooltipProductLogo}
+							size={size}
+							productLogoClassname={productLogoClassname}
+							productLogoContainer={productLogoContainer}
+							tooltipPlacement={toggleSidebar ? 'bottom' : 'bottomLeft'}
+							showProductLogoTooltipWhenViewportWidthHas={showProductLogoTooltipWhenViewportWidthHas}
+						/>
+					)}
+					{productName && (
+						<div
+							className={css({
+								display: 'var(--epods--header-product-name-display)',
+								paddingRight: 'var(--epods--space-inset-s2)',
+								width: 'max-content'
+							})}
+						>
+							{productName}
+						</div>
+					)}
 					<HeaderDivider hasLeftSpacing={false} />
 				</div>
-				<div className='d-flex flex-grow-1 justify-content-between'>
-					{leftLayout}
-					{rightLayout}
+				<div className="d-flex w-100">
+					<div className={leftLayoutClassname}>{leftLayout}</div>
+					<div className={rightLayoutClassname}>{rightLayout}</div>
 				</div>
-				<div className='d-flex' data-epo="header-right-container">
+				<div className="d-flex" data-epo="header-right-container">
 					<Utilities
 						size={size}
 						extraUtilityActions={extraUtilityActions}
@@ -174,42 +186,46 @@ export const View = (props: IDummyProps) => {
 			<SideCanvas
 				ref={ref}
 				className={css({ zIndex: '1 !important', padding: '200px' })}
-				offset={size === 'compact' ? "42px" : "60px"}
+				offset={size === 'compact' ? '42px' : '60px'}
 				closeOnClickOutside
 				isOpen={isHeaderSideCanvasOpen}
 				onClose={() => setIsHeaderSideCanvasOpen(false)}
 				backdrop={true}
-				anchorPosition='right'>
+				anchorPosition="right"
+			>
 				<div>
 					{activeSideCanvas === ActiveSideCanvas.SETTINGS && (
 						<div>
-							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
-								<h2 className={css({ ...sideCanvasTitleStyle })}>
-									{settingsTitle}
-								</h2>
-								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							<div className="d-flex align-items-center justify-content-between p-m border-bottom">
+								<h2 className={css({ ...sideCanvasTitleStyle })}>{settingsTitle}</h2>
+								<CloseButtonComponent
+									onClick={() => clearSideCanvas()}
+									matomoId="ds-header-settings-button-close"
+								/>
 							</div>
 							{renderSettingsContent()}
 						</div>
 					)}
 					{activeSideCanvas === ActiveSideCanvas.HELP && (
 						<div>
-							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
-								<h2 className={css({ ...sideCanvasTitleStyle })}>
-									{helpTitle}
-								</h2>
-								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							<div className="d-flex align-items-center justify-content-between p-m border-bottom">
+								<h2 className={css({ ...sideCanvasTitleStyle })}>{helpTitle}</h2>
+								<CloseButtonComponent
+									onClick={() => clearSideCanvas()}
+									matomoId="ds-header-help-button-close"
+								/>
 							</div>
 							{renderHelpContent()}
 						</div>
 					)}
 					{activeSideCanvas === ActiveSideCanvas.APP_SWITCHER && (
 						<div>
-							<div className='d-flex align-items-center justify-content-between p-m border-bottom'>
-								<h2 className={css({ ...sideCanvasTitleStyle })}>
-									{appSwitcherTitle}
-								</h2>
-								<CloseButtonComponent onClick={() => clearSideCanvas()} />
+							<div className="d-flex align-items-center justify-content-between p-m border-bottom">
+								<h2 className={css({ ...sideCanvasTitleStyle })}>{appSwitcherTitle}</h2>
+								<CloseButtonComponent
+									onClick={() => clearSideCanvas()}
+									matomoId="ds-header-app-switcher-button-close"
+								/>
 							</div>
 							<div>
 								<AppSwitcher isDraggable={isAppSwitcherDraggable} onStateChange={onUserStateChange} />
@@ -218,6 +234,6 @@ export const View = (props: IDummyProps) => {
 					)}
 				</div>
 			</SideCanvas>
-		{/* </MatomoProvider> */}
-	</>
+		</>
+	);
 };
