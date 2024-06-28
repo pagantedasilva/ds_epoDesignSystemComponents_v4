@@ -229,6 +229,9 @@
 			color: var(--epods--color-text-primary) !important;
 		}
 
+		.dropdown-square>div {
+			border-radius: 0 !important;
+		}
 
 		button.p-highlight {
 			border: 1px solid var(--epods--color-border) !important;

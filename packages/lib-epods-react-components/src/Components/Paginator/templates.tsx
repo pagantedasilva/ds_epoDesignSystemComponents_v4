@@ -11,7 +11,7 @@ import {
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
-import { marginSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
@@ -302,7 +302,7 @@ const CurrentPageReportWithInputAndGoToLabel = (options: PaginatorJumpToPageInpu
 	);
 };
 
-const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) => {
+const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, square: boolean) => {
 	let items: Option[] = [];
 	// @ts-ignore (PrimeReact type seems wrong, totalPages is inside props)
 	const totalPages = options.props.totalPages!;
@@ -333,7 +333,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 				value={[{ label: currentPage, id: currentPage }]}
 				onChange={(e) => onPageInputKeyDown(e, options)}
 				options={items}
-				className="paginator-combo-select"
+				className={"paginator-combo-select" + (square ? ' dropdown-square' : '')}
 				maxDropdownHeight="200px"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
@@ -346,6 +346,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 							return {
 								...isFocused,
 								position: 'relative',
+								borderRadius: '0px !important'
 							};
 						},
 					},
@@ -549,6 +550,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="First page"
 				iconAfter="first_page"
+				shape="square"
 				theme="tertiary"
 				className="first-page-toolbar"
 				onClick={options.onClick}
@@ -561,6 +563,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Prev"
 				iconAfter="navigate_before"
+				shape="square"
 				theme="tertiary"
 				onClick={options.onClick}
 				disabled={options.disabled}
@@ -573,6 +576,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Next"
 				iconAfter="navigate_next"
+				shape="square"
 				theme="tertiary"
 				onClick={options.onClick}
 				disabled={options.disabled}
@@ -585,6 +589,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Last page"
 				iconAfter="last_page"
+				shape="square"
 				theme="tertiary"
 				onClick={options.onClick}
 				disabled={options.disabled}
@@ -593,7 +598,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 		);
 	},
 	JumpToPageInput: (options: PaginatorJumpToPageInputOptions) => {
-		return CurrentPageReportWithSearch(options);
+		return CurrentPageReportWithSearch(options, true);
 	},
 };
 
