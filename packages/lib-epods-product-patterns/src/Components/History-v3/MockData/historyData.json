@@ -274,6 +274,22 @@
             "sendCaseY": null
           },
           {
+            "id": "61c4e803-6112-63d3-8ac7-fc8d2f85abeb52",
+            "type": "comment",
+            "author": {
+              "id": "JB50247",
+              "firstName": "Jean-François",
+              "lastName": "Bourhis",
+              "role": "SECOND_EXAMINER"
+            },
+            "creationTime": 1712929666853,
+            "comment": "Enhanced body",
+            "dissenting": false,
+            "isGeneratedBySystem": false,
+            "action": "SEND",
+            "taskKey": "finance-depa-remove-formalities-officers"
+          },
+          {
             "id": "0819cf09-e670-478d-852b-fc1a517636e2",
             "type": "comment",
             "author": {
@@ -443,6 +459,10 @@
                 "team": null
               },
               "directorate": null
+            },
+            "enhancedHistoryBodyProps": {
+              "requestedDocumentUrl": "https://batavia.internal.epo.org/designsystemmaster/",
+              "extraComment": "Requested document DG5"
             }
           }
         ]

@@ -41,7 +41,10 @@ export interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = PhoneInputProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps & BaseCustomFormProps; //ISharedExternalProps
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	BaseCustomFormProps &
+	Omit<React.ComponentProps<'input'>, 'size' | 'inputMode' | 'error' | 'positive' | 'ref' | 'enterkeyHint'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
