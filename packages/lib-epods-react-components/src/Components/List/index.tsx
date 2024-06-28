@@ -8,5 +8,3 @@ export const List = React.forwardRef((props: ListProps, ref: any) => {
 	return <View {...props} ref={ref}/>;
 });
 
-
-export { BasicItem, SplitItem, SubListItem } from '../Item'

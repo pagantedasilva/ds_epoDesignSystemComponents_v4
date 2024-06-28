@@ -92,14 +92,14 @@ export const SignalOptions = () => {
 						<SidebarItem icon="mode_edit" color="error">
 							Error
 						</SidebarItem>
-						<SidebarItem icon="mode_edit" color="warning">
-							Error
+						<SidebarItem icon="mode_edit" as="button" color="warning">
+							Warning
 						</SidebarItem>
-						<SidebarItem icon="mode_edit" color="success">
-							Error
+						<SidebarItem icon="mode_edit" as="button" color="success">
+							Success
 						</SidebarItem>
-						<SidebarItem icon="mode_edit" color="info">
-							Error
+						<SidebarItem icon="mode_edit" as="button" color="info">
+							Info
 						</SidebarItem>
 						<SidebarMenuItem
 							icon="menu"

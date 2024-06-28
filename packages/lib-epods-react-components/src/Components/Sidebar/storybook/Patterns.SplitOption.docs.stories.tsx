@@ -76,7 +76,7 @@ function SidebarMenuItem(props: SidebarMenuItemProps) {
 	);
 }
 
-export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...args }: SideBarProps) => {
+export const SplitOption = ({ defaultIsCollapsed, ...args }: SideBarProps) => {
 	const [css] = useStyletron();
 	const boxShadow = '3px 0px 3px -3px gray';
 	const sideBarContainerStyle = {
@@ -85,6 +85,7 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 		display: 'flex',
 		color: 'var(--epods--color-grey-950)',
 	};
+
 	return (
 		<div className={css(sideBarContainerStyle)}>
 			<div
@@ -97,8 +98,9 @@ export const SplitOption = ({ widthExpanded = '180px', defaultIsCollapsed, ...ar
 				<Sidebar
 					{...args}
 					className="  "
-					widthExpanded={widthExpanded}
+					widthExpanded={'180px'}
 					defaultIsCollapsed={defaultIsCollapsed}
+					collapseButtonPlacement='bottom'
 					middleGroup={
 						<SidebarGroup aria-label="Actions" className={`border-top border-light`}>
 							<SidebarMenuItem

@@ -1,8 +1,7 @@
 
+import { StyleObject } from '../../Themes';
 import { focusRingInset } from '../../Themes/base/focusRing';
 import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
-import { StyleObject, Theme, useStyletron } from '../../Themes';
-import BorderTop from 'src/Icons/BorderTop';
 
 export const containerStyle = {
 	display: 'flex',
