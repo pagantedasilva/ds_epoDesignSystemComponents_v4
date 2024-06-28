@@ -1,6 +1,6 @@
 {
 	"name": "epo_ds-ui_libs",
-	"version": "4.0.0-beta.0",
+	"version": "3.0.43",
 	"description": "UI Libs for EPO Design Systems",
 	"author": "Manuel Calvo Catalán <manuel.calvo.catalan@everis.com>",
 	"main": "index.js",
@@ -17,7 +17,7 @@
 		"test:coverage": "react-scripts test --watchAll=false --coverage",
 		"lint": "lerna run lint --stream",
 		"fix": "stylelint ./**/*.scss --fix",
-		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
+		"lerna-publish": "lerna publish --canary --preid beta --no-verify-access --yes",
 		"server": "http-server ./packages/lib-epods-react-components/.out",
 		"lib-ckeditor-build:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-build --stream",
 		"lib-ckeditor-component:build-prod": "lerna run build-prod --scope=@epo/epods-ckeditor-component --stream",
