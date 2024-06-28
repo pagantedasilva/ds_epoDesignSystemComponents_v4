@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { ChangeLeadClass, ConfirmClass, DivisionAllocation, History, ProposeAllocation, RejectAllocation, RemoveClassConfirmation, Transfer, ValidateAllocation } from '..';
+import { ChangeLeadClass, ConfirmClass, DivisionAllocation, History, ProposeAllocation, RejectAllocation, RemoveClassConfirmation, Transfer, ValidateAllocation } from '../../../../../lib-epods-product-patterns/src/Components/History-v3/';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 import { examplesJson, infoDescription } from './config/DocsConfig';
@@ -12,13 +12,13 @@ import { Panel } from 'baseui/accordion';
 import { PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 import { PanelFooter } from '../../Panel';
 import { H5, H3 } from '../../Typography';
-import TaskKeys from '../MockData/ActionStatusLabels';
-import { SortOrder } from '../types';
-import { PdfDoc } from '../../../Icons/PdfDoc';
-import historyEvents from '../MockData/historyData.json';
+import TaskKeys from '../../../../../lib-epods-product-patterns/src/Components/History-v3/MockData/ActionStatusLabels';
+import { SortOrder } from '../../../../../lib-epods-product-patterns/src/Components/History-v3/types';
+import historyEvents from '../../../../../lib-epods-product-patterns/src/Components/History-v3/MockData/historyData.json';
+import { MIcon } from '../../Icon';
 
 export default {
-	title: 'EPO/History-v3/Variants',
+	title: 'Product patterns/PWB/History-v3/Variants',
 	component: History,
 	argTypes: {},
 	args: {
@@ -73,8 +73,8 @@ const ChangeRequest = (props: any) => {
 
 	return (
 		<div>
-			<div className="d-flex mt-xs">
-				<PdfDoc style={{ marginLeft: '-1px', height: '24px', width: '24px' }} />
+			<div className="d-flex mt-xs">				
+				<MIcon icon="pdf_doc" style={{ marginLeft: '-1px', height: '24px', width: '24px' }} />
 				<Link href={props.requestedDocumentUrl} className="ml-xs">
 					Official request document
 				</Link>

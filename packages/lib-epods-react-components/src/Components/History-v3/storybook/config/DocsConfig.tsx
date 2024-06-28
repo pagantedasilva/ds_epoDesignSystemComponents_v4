@@ -1,4 +1,4 @@
-import { Sitemap } from '../../../../Icons/Sitemap';
+import { MIcon } from '../../../Icon';
 import React from 'react';
 
 export const infoDescription = {
@@ -24,7 +24,7 @@ export const infoDescription = {
 export const examplesJson = [
     {
         group: "Variants",
-        icon: ({ size, color }: any) => <Sitemap size={size} color={color} />,
+        icon: ({ size, color }: any) => <MIcon icon="sitemap" size={size} color={color} />,
         examples: [
             {
                 title: "History component with enhanced body",
