@@ -6,7 +6,7 @@
 	"main": "index.js",
 	"private": true,
 	"scripts": {
-		"install-all-ci": "npm ci && npm run lerna-ci",
+		"install-all-ci": "npm ci && npm run && lerna bootstrap --hoist",
 		"postBootstrap-ci": "lerna run postBootstrap-ci --stream",
 		"install-all": "npm install && lerna bootstrap --hoist",
 		"bootstrap": "lerna bootstrap --hoist",

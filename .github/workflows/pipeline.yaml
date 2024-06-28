@@ -49,5 +49,5 @@ jobs:
               with:
                   build-config: |
                       dir: "."
-                      buildCmds: npm run install-all && npm run test-all && npm run build-prod
+                      buildCmds: npm run install-all-ci && npm run test-all && npm run build-prod
                   build-tool: ${{env.buildTool}}
