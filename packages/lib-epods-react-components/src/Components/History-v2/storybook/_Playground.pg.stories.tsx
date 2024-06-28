@@ -2,23 +2,23 @@ import React, { useCallback, useState } from 'react';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { H3 } from '../../Typography';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../index';
-import { SortOrder } from '../types';
-import historyEvents from '../MockData/historyData.json';
+import { History, RejectAllocation, ValidateAllocation, ProposeAllocation } from '../../../../../lib-epods-product-patterns/src/Components/History-v2/index';
+import { SortOrder } from '../../../../../lib-epods-product-patterns/src/Components/History-v2/types';
+import historyEvents from '../../../../../lib-epods-product-patterns/src/Components/History-v2/MockData/historyData.json';
 
-import TaskKeys from './../MockData/ActionStatusLabels';
+import TaskKeys from '../../../../../lib-epods-product-patterns/src/Components/History-v2/MockData/ActionStatusLabels';
 
-import DivisionAllocation from '../PreviousActions/Components/DivisionAllocation';
-import ConfirmClass from '../PreviousActions/Components/ConfirmClass';
-import RemoveClassConfirmation from '../PreviousActions/Components/RemoveClassConfirmation';
-import TransferProposeClass from '../PreviousActions/Components/TransferProposeClass';
-import Transfer from '../PreviousActions/Components/Transfer';
-import ChangeLeadClass from '../PreviousActions/Components/ChangeLeadClass';
+import DivisionAllocation from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/DivisionAllocation';
+import ConfirmClass from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/ConfirmClass';
+import RemoveClassConfirmation from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/RemoveClassConfirmation';
+import TransferProposeClass from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/TransferProposeClass';
+import Transfer from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/Transfer';
+import ChangeLeadClass from '../../../../../lib-epods-product-patterns/src/Components/History-v2/PreviousActions/Components/ChangeLeadClass';
 import { useStyletron } from '../../../Themes';
 import { Decorator } from '../../../Utilities/Storybook/DocsDecorator';
 
 export default {
-	title: 'EPO/History-v2',
+	title: 'Product patterns/PWB/History-v2',
 	component: History,
 	args: {
 		story: 'prod',
