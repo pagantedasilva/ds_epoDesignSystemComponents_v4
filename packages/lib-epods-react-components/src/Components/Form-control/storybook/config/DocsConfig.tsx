@@ -4,7 +4,7 @@ import { ButtonOverrides } from '../../../Button/storybook/config/DocsOverrides'
 
 export const infoDescription = {
 	name: 'Input',
-	version: 'v3.0.25',
+	version: 'v4.0.0',
 	category: 'Basics',
 	type: 'Atomic component',
 	based: 'BaseWeb',
