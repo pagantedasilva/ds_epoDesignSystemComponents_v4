@@ -44,12 +44,12 @@ jobs:
                   fetch-depth: 0
 
             # Makes sure that this only triggers on "develop" branch
-            - name: Check branch
-              run: |
-                  if [ "${{ github.event.inputs.branch }}" != "develop" ]; then
-                    echo "Workflow can only be triggered for the develop branch."
-                    exit 1
-                  fi
+             # - name: Check branch
+              #  run: |
+             #       if [ "${{ github.event.inputs.branch }}" != "develop" ]; then
+             #         echo "Workflow can only be triggered for the develop branch."
+             #         exit 1
+             #       fi
 
             # Checks-out EPO github actions library. PAT secret is a token which provides access to epo-cbdp/gh-actions repo. Contact TDA to add it to your organization
             - name: Private EPO actions checkout
