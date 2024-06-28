@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CorporateHeader } from '..';
 import { useStyletron } from '../../../Themes';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
@@ -16,7 +16,8 @@ import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
-import { DropdownSelectorOption } from '../../DropdownSelector';
+import { DropdownSelectorOption, DropdownSelector } from '../../DropdownSelector';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -68,6 +69,31 @@ const tabSection = (
 	</CorporateHeaderTabSection>
 );
 
+const LanguageSelector = () => {
+	const [css] = useStyletron();
+	const [value, setValue] = useState<DropdownSelectorOptionObject[]>([]);
+
+	const onSelectHandler = value => {
+		setValue(value);
+	};
+
+	return (
+		<div className={css({ width: 'fit-content' })}>
+			<DropdownSelector value={value} onSelect={onSelectHandler}>
+				<DropdownSelectorOption value="en_EN" closedDisplayValue="EN" defaultSelected>
+					English
+				</DropdownSelectorOption>
+				<DropdownSelectorOption value="fr_FR" closedDisplayValue="FR">
+					French
+				</DropdownSelectorOption>
+				<DropdownSelectorOption value="de_DE" closedDisplayValue="DE">
+					German
+				</DropdownSelectorOption>
+			</DropdownSelector>
+		</div>
+	);
+};
+
 export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	const [css] = useStyletron();
 	return (
@@ -77,7 +103,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>
-						<CorporateHeaderLanguage />
+						<LanguageSelector />
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch
 						placeholder="Search here"

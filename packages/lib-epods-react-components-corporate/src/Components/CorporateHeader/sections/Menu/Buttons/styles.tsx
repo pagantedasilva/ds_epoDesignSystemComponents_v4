@@ -15,6 +15,7 @@ export const rootStyles: StyleObject = {
 	right: '0',
 	zIndex: '1',
 	display: 'flex',
+	alignItems: 'center',
 	gap: 'var(--epods--space-inset-m2)',
 	[CorporateHeaderXLBreakpoint]: {
 		display: 'none',
