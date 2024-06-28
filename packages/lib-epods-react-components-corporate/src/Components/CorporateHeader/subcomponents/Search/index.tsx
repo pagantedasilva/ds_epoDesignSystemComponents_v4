@@ -84,17 +84,18 @@ export const CorporateHeaderSearch = React.forwardRef(
 				</div>
 
 				<div className={css({ ...inputWrapperStyles, ...(isActive ? activeStyles : inactiveStyles) })}>
-					<div className={css({ width: '50%' })}>
-						<DropdownSelector
-							variant="secondary"
-							insetFocus
-							value={selectorValue}
-							onSelect={value => handleSelectorChange(value)}
-						>
-							{DropdownSelectorOptions}
-						</DropdownSelector>
-					</div>
-
+					{DropdownSelectorOptions && (
+						<div className={css({ width: '50%' })}>
+							<DropdownSelector
+								variant="secondary"
+								insetFocus
+								value={selectorValue}
+								onSelect={value => handleSelectorChange(value)}
+							>
+								{DropdownSelectorOptions}
+							</DropdownSelector>
+						</div>
+					)}
 					<input
 						ref={inputRef}
 						className={`${css({ ...inputStyles })}`}

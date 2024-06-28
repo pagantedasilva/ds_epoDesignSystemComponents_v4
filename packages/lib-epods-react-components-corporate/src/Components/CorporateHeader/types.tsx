@@ -1,4 +1,5 @@
 import { ReactElement } from 'react';
+import { DropdownSelectorOptionProps } from '../DropdownSelector/types';
 
 export type CorporateHeaderStandardProps = {
 	children?: React.ReactNode;
@@ -36,6 +37,7 @@ export type CorporateHeaderNavigationItemTabProps = {
 } & React.ComponentProps<'div'>;
 
 export type CorporateHeaderSearchProps = {
+	children?: ReactElement<DropdownSelectorOptionProps> | ReactElement<DropdownSelectorOptionProps>[];
 	placeholder?: string;
 	onInputChange?: (query) => void;
 	onSearchEnter?: (query) => void;

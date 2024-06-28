@@ -84,7 +84,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 						onSearchEnter={query => console.log(query)}
 						onInputChange={query => console.log(query)}
 					>
-						<DropdownSelectorOption>Website</DropdownSelectorOption>
+						<DropdownSelectorOption defaultSelected>Website</DropdownSelectorOption>
 						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
 							Menu Item 1
 						</DropdownSelectorOption>
