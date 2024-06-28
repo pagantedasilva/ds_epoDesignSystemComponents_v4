@@ -96,5 +96,5 @@ jobs:
               with:
                   build-config: |
                       dir: "."
-                      buildCmds: "npm i npx && git stash && npm run lib-react-ui:test && npm run build-prod && npm run lerna-publish"
+                      buildCmds: "npm i npx && git stash && npm run install-all && npm run test-all && npm run build-prod && npm run lerna-publish"
                   build-tool: ${{env.buildTool}}
