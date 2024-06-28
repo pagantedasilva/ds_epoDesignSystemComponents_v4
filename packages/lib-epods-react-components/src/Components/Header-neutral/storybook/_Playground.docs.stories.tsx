@@ -185,12 +185,10 @@ export const PlaygroundLite = ({ ...args }: HeaderNeutralProps) => {
 					</div>
 				}}
 				settingsContainer={<div className='pl-m'>Container of the settings</div>}
-				leftLayout={<div className='d-flex align-items-center'>
-					{isLeftLayoutDisplayed ? leftLayout : null}
-				</div>}
-				rightLayout={<div className='d-flex align-items-center'>
-					{isRightLayoutDisplayed ? rightLayout : null}
-				</div>}
+				leftLayoutClassname={css({ width: '50%', display: 'flex' })}
+				leftLayout={isLeftLayoutDisplayed ? leftLayout : null}
+				rightLayoutClassname={css({ width: '50%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' })}
+				rightLayout={isRightLayoutDisplayed ? rightLayout : null}	
 			/>
 			<div>
 				<p className='text-bold'>Status</p>

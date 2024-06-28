@@ -146,6 +146,7 @@ export const View = (props: IDummyProps) => {
 							className={css({
 								display: 'var(--epods--header-product-name-display)',
 								paddingRight: 'var(--epods--space-inset-s2)',
+								width: 'max-content'
 							})}
 						>
 							{productName}
@@ -153,9 +154,9 @@ export const View = (props: IDummyProps) => {
 					)}
 					<HeaderDivider hasLeftSpacing={false} />
 				</div>
-				<div className="d-flex flex-grow-1 justify-content-between">
-					{leftLayout}
-					{rightLayout}
+				<div className="d-flex w-100">
+					<div className={leftLayoutClassname}>{leftLayout}</div>
+					<div className={rightLayoutClassname}>{rightLayout}</div>
 				</div>
 				<div className="d-flex" data-epo="header-right-container">
 					<Utilities
