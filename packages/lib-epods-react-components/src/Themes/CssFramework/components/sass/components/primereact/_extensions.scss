@@ -194,7 +194,6 @@
 		align-items: center;
 		justify-content: center;
 		flex-wrap: wrap;
-		color: var(--epods--color-text-primary);
 
 		.p-paginator-left-content {
 			margin-right: auto;
@@ -271,7 +270,6 @@
 			.p-dropdown-label {
 				line-height: 24px;
 				position: relative;
-				//bottom: 3px;
 				font-size: var(--epods--font-size-p);
 				text-align: center;
 				font-family: var(--epods--font-secondary);
@@ -303,6 +301,17 @@
 		.page-link-margin {
 			margin-left: var(--epods--paginator--page-link-margin);
 			margin-right: var(--epods--paginator--page-link-margin);
+		}
+
+		.nav-button {
+			height: 30px !important;
+			width: 30px !important;
+
+			&[disabled] {
+				.page-link-icon {
+					color: var(--epods--color-bluegrey-100) !important;
+				}
+			}
 		}
 
 		.first-page-toolbar {
