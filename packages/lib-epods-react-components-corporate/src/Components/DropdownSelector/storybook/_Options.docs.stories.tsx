@@ -17,7 +17,7 @@ export default {
 			description: 'Closed display value of the option',
 			control: { type: 'text' },
 		},
-		defaultSelected: {
+		selected: {
 			description: 'Whether the option should be selected by default',
 			control: { type: 'boolean' },
 		},

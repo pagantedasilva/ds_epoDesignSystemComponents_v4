@@ -80,7 +80,7 @@ const LanguageSelector = () => {
 	return (
 		<div className={css({ width: 'fit-content' })}>
 			<DropdownSelector value={value} onSelect={onSelectHandler}>
-				<DropdownSelectorOption value="en_EN" closedDisplayValue="EN" defaultSelected>
+				<DropdownSelectorOption value="en_EN" closedDisplayValue="EN" selected>
 					English
 				</DropdownSelectorOption>
 				<DropdownSelectorOption value="fr_FR" closedDisplayValue="FR">
@@ -110,7 +110,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 						onSearchEnter={query => console.log(query)}
 						onInputChange={query => console.log(query)}
 					>
-						<DropdownSelectorOption defaultSelected>Website</DropdownSelectorOption>
+						<DropdownSelectorOption selected>Website</DropdownSelectorOption>
 						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
 							Menu Item 1
 						</DropdownSelectorOption>

@@ -47,7 +47,7 @@ export const _Dropdown = ({ ...args }: DropdownSelectorProps) => {
 				<DropdownSelectorOption value="1">Option 1</DropdownSelectorOption>
 				<DropdownSelectorOption closedDisplayValue="Opt 2">Option 2</DropdownSelectorOption>
 				<DropdownSelectorOption>Option 3</DropdownSelectorOption>
-				<DropdownSelectorOption defaultSelected>Option 4</DropdownSelectorOption>
+				<DropdownSelectorOption selected>Option 4</DropdownSelectorOption>
 			</DropdownSelector>
 		</div>
 	);

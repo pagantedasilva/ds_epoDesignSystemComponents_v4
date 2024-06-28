@@ -17,6 +17,7 @@ export const activeStyles: StyleObject = {
 };
 
 export const inactiveStyles: StyleObject = {
+	visibility: 'hidden',
 	maxWidth: '0',
 	borderColor: 'transparent',
 	right: '0',

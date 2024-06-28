@@ -24,7 +24,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 		const dropdownOptions = getDropdownOptions();
 		setOptions(dropdownOptions);
 		if (dropdownOptions.length > 0 && value.length === 0) {
-			const selectedOption = dropdownOptions.find(option => option.defaultSelected);
+			const selectedOption = dropdownOptions.find(option => option.selected);
 			selectedOption && onSelect?.([selectedOption]);
 		}
 	}, [children]);
@@ -34,7 +34,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 	};
 
 	const getOptionsObject = (child: React.ReactElement<DropdownSelectorOptionProps>): DropdownSelectorOptionObject => {
-		const { value, children, closedDisplayValue, defaultSelected } = child.props;
+		const { value, children, closedDisplayValue, selected } = child.props;
 
 		const childValue = children != null ? children.toString() : '';
 
@@ -42,7 +42,7 @@ export const DropdownSelector: React.FC<DropdownSelectorProps> = props => {
 			label: childValue,
 			id: value || childValue,
 			closedDisplayValue: closedDisplayValue || childValue,
-			defaultSelected: defaultSelected,
+			selected: selected,
 		};
 	};
 

@@ -14,7 +14,7 @@ export type DropdownSelectorOptionProps = {
 	value?: string;
 	closedDisplayValue?: string;
 	key?: string;
-	defaultSelected?: boolean;
+	selected?: boolean;
 } & React.ComponentProps<'div'>;
 
 export type OptionValueProps = {
@@ -25,5 +25,5 @@ export type DropdownSelectorOptionObject = {
 	label: string;
 	id: string;
 	closedDisplayValue?: string;
-	defaultSelected?: boolean;
+	selected?: boolean;
 };
