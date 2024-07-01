@@ -1,4 +1,4 @@
-import { Children, ComponentRenderProp, ToastProps } from 'baseui/toast';
+import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import React from 'react';
 
@@ -18,7 +18,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Feedback notification content.
 	 */
-	text: any;
+	text: string;
 	/**
 	 * Feedback notification title (bold text).
 	 */
