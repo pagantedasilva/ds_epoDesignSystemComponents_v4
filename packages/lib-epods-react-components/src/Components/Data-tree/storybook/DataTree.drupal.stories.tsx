@@ -92,7 +92,6 @@ export const Paginator = () => {
 		{ id: 'GoToBorder', label: 'GoToBorder' },
 		{ id: 'GoToLabel', label: 'GoToLabel' },
 		{ id: 'GoToLabelBorder', label: 'GoToLabelBorder' },
-		{ id: 'ButtonsItemsGoToCorporate', label: 'ButtonsItemsGoToCorporate' },
 		{ id: 'ButtonsItemsGoTo', label: 'ButtonsItemsGoTo' },
 		{ id: 'ButtonsItemsGoToBorder', label: 'ButtonsItemsGoToBorder' },
 		{ id: 'ItemsLabel', label: 'ItemsLabel' },
@@ -166,7 +165,7 @@ export const Paginator = () => {
 				onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 				paginatorTemplate={paginatorType.id.toString() || 'GoToLabelBorder'}
 				paginator
-				rows={3}
+				rows={5}
 			>
 				<Column
 					field="title"
