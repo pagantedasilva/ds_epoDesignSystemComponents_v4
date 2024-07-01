@@ -101,7 +101,7 @@ export const Paginator = () => {
 
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
-	const [paginatorType, setPaginatorType] = useState<Option>(paginatorOptions[5]);
+	const [paginatorType, setPaginatorType] = useState<any>(paginatorOptions[5]);
 	const [useCss] = useStyletron();
 
 	const treeTableFuncMap = {
@@ -153,6 +153,15 @@ export const Paginator = () => {
 		return <Button theme="tertiary">{value.data.button}</Button>;
 	};
 
+	const footerGroup = (
+		<ColumnGroup>
+			<Row>
+				<Column footer="Totals:" colSpan={6} />
+				<Column footer="Button 5" />
+			</Row>
+		</ColumnGroup>
+	);
+
 	return (
 		<>
 			<DataTree
@@ -165,6 +174,7 @@ export const Paginator = () => {
 				onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 				paginatorTemplate={paginatorType.id.toString() || 'GoToLabelBorder'}
 				paginator
+				footerColumnGroup={footerGroup}
 				rows={5}
 			>
 				<Column
@@ -232,8 +242,8 @@ export const Paginator = () => {
 				></Column>
 			</DataTree>
 			<Dropdown
+				value={paginatorType}
 				className={`${useCss({ width: '300px', marginTop: '10px' })}`}
-				placeholder="Select a Paginator Type"
 				options={paginatorOptions}
 				onChange={(params: OnChangeParams) => setPaginatorType(params.option)}
 			/>
