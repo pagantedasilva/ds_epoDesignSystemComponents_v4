@@ -14,7 +14,7 @@ export const CorporateHeaderSearch = React.forwardRef(
 		const containerRef = useRef<HTMLDivElement>(null);
 		const inputRef = useRef<HTMLInputElement>(null);
 
-		const [isActive, setIsActive] = useState(true);
+		const [isActive, setIsActive] = useState(false);
 		const [inputValue, setInputValue] = useState('');
 		const [selectorValue, setSelectorValue] = useState<DropdownSelectorOptionObject[]>([]);
 

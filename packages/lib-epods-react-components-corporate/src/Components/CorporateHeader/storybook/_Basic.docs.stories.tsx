@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CorporateHeader } from '..';
 import { useStyletron } from '../../../Themes';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
 import { CardTitleSubcomponent } from '../../CardSubcomponents/Title';
 import { ContentCard, ContentCardContent } from '../../ContentCard';
+import { DropdownSelector, DropdownSelectorOption } from '../../DropdownSelector';
+import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 import CorporateHeaderNavigationItemLvl1 from '../logics/NavigationItemLvl1';
 import CorporateHeaderNavigationItemLvl2 from '../logics/NavigationItemLvl2';
 import CorporateHeaderNavigationItemLvl2Left from '../logics/NavigationItemLvl2Left';
@@ -13,11 +15,8 @@ import { CorporateHeaderButtonSection } from '../sections/Button';
 import CorporateHeaderHideInMenuButtons from '../sections/Button/HideInMenu';
 import { CorporateHeaderLogoSection } from '../sections/Logo';
 import { CorporateHeaderTabSection } from '../sections/Tabs';
-import { CorporateHeaderLanguage } from '../subcomponents/CorporateHeaderLanguage';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
-import { DropdownSelectorOption, DropdownSelector } from '../../DropdownSelector';
-import { DropdownSelectorOptionObject } from '../../DropdownSelector/types';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -69,26 +68,61 @@ const tabSection = (
 	</CorporateHeaderTabSection>
 );
 
-const LanguageSelector = () => {
+const LanguageSelector = ({ languageValue, onLanguageSelect }) => {
 	const [css] = useStyletron();
-	const [value, setValue] = useState<DropdownSelectorOptionObject[]>([]);
+	const [selectedValue, setSelectedValue] = useState<DropdownSelectorOptionObject[]>([]);
+
+	//TODO not working properly because of the hidden button functionality. Maybe with context.
+	useEffect(() => {
+		if (selectedValue?.[0]?.id !== languageValue) {
+			const selectedLanguage: DropdownSelectorOptionObject[] = [];
+			const languageObject = languages.find(language => language.id === languageValue);
+			if (languageObject) {
+				selectedLanguage.push({
+					id: languageObject?.id,
+					label: languageObject?.label,
+					closedDisplayValue: languageObject?.shortLabel,
+				});
+			}
+		}
+	}, [languageValue]);
+
+	const languages = [
+		{
+			shortLabel: 'EN',
+			id: 'en_EN',
+			label: 'English',
+		},
+		{
+			shortLabel: 'FR',
+			id: 'fr_FR',
+			label: 'French',
+		},
+		{
+			shortLabel: 'DE',
+			id: 'de_DE',
+			label: 'German',
+		},
+	];
 
 	const onSelectHandler = value => {
-		setValue(value);
+		setSelectedValue(value);
+		onLanguageSelect(value[0].id);
 	};
 
 	return (
 		<div className={css({ width: 'fit-content' })}>
-			<DropdownSelector value={value} onSelect={onSelectHandler}>
-				<DropdownSelectorOption value="en_EN" closedDisplayValue="EN" selected>
-					English
-				</DropdownSelectorOption>
-				<DropdownSelectorOption value="fr_FR" closedDisplayValue="FR">
-					French
-				</DropdownSelectorOption>
-				<DropdownSelectorOption value="de_DE" closedDisplayValue="DE">
-					German
-				</DropdownSelectorOption>
+			<DropdownSelector value={selectedValue} onSelect={onSelectHandler}>
+				{languages.map(language => (
+					<DropdownSelectorOption
+						selected={languageValue === language.id}
+						key={language.id}
+						value={language.id}
+						closedDisplayValue={language.shortLabel}
+					>
+						{language.label}
+					</DropdownSelectorOption>
+				))}
 			</DropdownSelector>
 		</div>
 	);
@@ -96,6 +130,8 @@ const LanguageSelector = () => {
 
 export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	const [css] = useStyletron();
+	const [language, setLanguage] = useState('fr_FR');
+
 	return (
 		<>
 			<CorporateHeader {...args}>
@@ -103,7 +139,10 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>
-						<LanguageSelector />
+						<LanguageSelector
+							languageValue={language}
+							onLanguageSelect={languageValue => setLanguage(languageValue)}
+						/>
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch
 						placeholder="Search here"
