@@ -1,5 +1,5 @@
 import { StyleObject } from 'src/Themes';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { CorporateHeaderMDBreakpoint, CorporateHeaderXLBreakpoint } from '../../styles';
 
 export const rootWrapperStyles: StyleObject = {
 	height: 'var(--epods--corporateheader-root-border-bottom-bar-height)',
@@ -10,7 +10,9 @@ export const rootWrapperStyles: StyleObject = {
 export const rootStyles: StyleObject = {
 	display: 'flex',
 	width: '100%',
-	maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+	[CorporateHeaderXLBreakpoint]: {
+		maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+	},
 };
 
 export const leftFillerStyles: StyleObject = {
