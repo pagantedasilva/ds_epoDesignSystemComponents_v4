@@ -11,7 +11,7 @@ import {
 } from 'primereact/paginator';
 import { Ripple } from 'primereact/ripple';
 import React from 'react';
-import { marginSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { Option } from '../Dropdown/types';
@@ -37,8 +37,14 @@ const dropdownOptions = [
 const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
 	return (
 		<div className="first-page-link">
-			<Button aria-label="First Page" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="first_page" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="First Page"
+				theme="tertiary-phantom"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="first_page" size="default" />
 			</Button>
 		</div>
 	);
@@ -47,8 +53,14 @@ const FirstPageLink = (options: PaginatorFirstPageLinkOptions) => {
 const PrevPageLink = (options: PaginatorPrevPageLinkOptions) => {
 	return (
 		<div className="prev-page-link page-link-margin">
-			<Button aria-label="Prev" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="navigate_before" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Prev"
+				theme="tertiary-phantom"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="navigate_before" size="default" />
 			</Button>
 		</div>
 	);
@@ -57,8 +69,14 @@ const PrevPageLink = (options: PaginatorPrevPageLinkOptions) => {
 const NextPageLink = (options: PaginatorNextPageLinkOptions) => {
 	return (
 		<div className="next-page-link page-link-margin">
-			<Button aria-label="Next" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="navigate_next" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Next"
+				theme="tertiary-phantom"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="navigate_next" size="default" />
 			</Button>
 		</div>
 	);
@@ -67,8 +85,14 @@ const NextPageLink = (options: PaginatorNextPageLinkOptions) => {
 const LastPageLink = (options: PaginatorLastPageLinkOptions) => {
 	return (
 		<div className="last-page-link">
-			<Button aria-label="Last Page" theme="minimal" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="last_page" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Last Page"
+				theme="tertiary-phantom"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="last_page" size="default" />
 			</Button>
 		</div>
 	);
@@ -77,8 +101,14 @@ const LastPageLink = (options: PaginatorLastPageLinkOptions) => {
 const FirstPageLinkWithBorder = (options: PaginatorFirstPageLinkOptions) => {
 	return (
 		<div className="first-page-link-border">
-			<Button aria-label="First Page" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="first_page" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="First Page"
+				theme="tertiary"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="first_page" size="default" />
 			</Button>
 		</div>
 	);
@@ -87,8 +117,14 @@ const FirstPageLinkWithBorder = (options: PaginatorFirstPageLinkOptions) => {
 const PrevPageLinkWithBorder = (options: PaginatorPrevPageLinkOptions) => {
 	return (
 		<div className="prev-page-link-border page-link-margin">
-			<Button aria-label="Prev" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="navigate_before" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Prev"
+				theme="tertiary"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="navigate_before" size="default" />
 			</Button>
 		</div>
 	);
@@ -97,8 +133,14 @@ const PrevPageLinkWithBorder = (options: PaginatorPrevPageLinkOptions) => {
 const NextPageLinkWithBorder = (options: PaginatorNextPageLinkOptions) => {
 	return (
 		<div className="next-page-link-border page-link-margin">
-			<Button aria-label="Next" theme="tertiary" onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="navigate_next" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Next"
+				theme="tertiary"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="navigate_next" size="default" />
 			</Button>
 		</div>
 	);
@@ -107,8 +149,14 @@ const NextPageLinkWithBorder = (options: PaginatorNextPageLinkOptions) => {
 const LastPageLinkWithBorder = (options: PaginatorLastPageLinkOptions) => {
 	return (
 		<div className="last-page-link-border">
-			<Button aria-label="Last Page" theme="tertiary"  onClick={options.onClick} disabled={options.disabled}>
-				<Icon className="page-link-icon" icon="last_page" size='default' />
+			<Button
+				className="nav-button"
+				aria-label="Last Page"
+				theme="tertiary"
+				onClick={options.onClick}
+				disabled={options.disabled}
+			>
+				<Icon className="page-link-icon" icon="last_page" size="default" />
 			</Button>
 		</div>
 	);
@@ -254,7 +302,7 @@ const CurrentPageReportWithInputAndGoToLabel = (options: PaginatorJumpToPageInpu
 	);
 };
 
-const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) => {
+const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions, square: boolean) => {
 	let items: Option[] = [];
 	// @ts-ignore (PrimeReact type seems wrong, totalPages is inside props)
 	const totalPages = options.props.totalPages!;
@@ -285,7 +333,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 				value={[{ label: currentPage, id: currentPage }]}
 				onChange={(e) => onPageInputKeyDown(e, options)}
 				options={items}
-				className="paginator-combo-select"
+				className={"paginator-combo-select" + (square ? ' dropdown-square' : '')}
 				maxDropdownHeight="200px"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
@@ -298,6 +346,7 @@ const CurrentPageReportWithSearch = (options: PaginatorJumpToPageInputOptions) =
 							return {
 								...isFocused,
 								position: 'relative',
+								borderRadius: '0px !important'
 							};
 						},
 					},
@@ -410,7 +459,7 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 			<Button
 				style={{ marginRight: '4px' }}
 				className={`${highlightClass} p-page-btn`}
-				theme="minimal"
+				theme="tertiary-phantom"
 				onClick={options.onClick}
 			>
 				{options.page + 1}
@@ -434,7 +483,7 @@ export const ButtonsItemsGoToCorporate: PaginatorTemplateOptions = {
 			<Button
 				style={{ marginRight: '4px' }}
 				className={`${highlightClass} p-page-btn`}
-				theme="minimal"
+				theme="tertiary-phantom"
 				onClick={options.onClick}
 			>
 				{options.page + 1}
@@ -501,7 +550,8 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="First page"
 				iconAfter="first_page"
-				theme="tertiary"
+				shape="square"
+				theme="tertiary-phantom"
 				className="first-page-toolbar"
 				onClick={options.onClick}
 				disabled={options.disabled}
@@ -513,7 +563,8 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Prev"
 				iconAfter="navigate_before"
-				theme="tertiary"
+				shape="square"
+				theme="tertiary-phantom"
 				onClick={options.onClick}
 				disabled={options.disabled}
 				className="prev-page-toolbar"
@@ -525,7 +576,8 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Next"
 				iconAfter="navigate_next"
-				theme="tertiary"
+				shape="square"
+				theme="tertiary-phantom"
 				onClick={options.onClick}
 				disabled={options.disabled}
 				className="next-page-toolbar"
@@ -537,7 +589,8 @@ export const Toolbar: PaginatorTemplateOptions = {
 			<Button
 				aria-label="Last page"
 				iconAfter="last_page"
-				theme="tertiary"
+				shape="square"
+				theme="tertiary-phantom"
 				onClick={options.onClick}
 				disabled={options.disabled}
 				className="last-page-toolbar"
@@ -545,7 +598,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 		);
 	},
 	JumpToPageInput: (options: PaginatorJumpToPageInputOptions) => {
-		return CurrentPageReportWithSearch(options);
+		return CurrentPageReportWithSearch(options, true);
 	},
 };
 
