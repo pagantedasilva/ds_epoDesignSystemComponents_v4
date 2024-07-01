@@ -1,8 +1,4 @@
 export const argTypes = {
-	displayHomeIcon: {
-		control: { type: 'boolean' },
-		table: { category: 'Non-properties' },
-	},
 	collapse: {
 		table: { category: 'Options' },
 		defaultValue: true,
@@ -33,31 +29,15 @@ export const argTypes = {
 			},
 		},
 		defaultValue: [
-			{
-				href: 'javascript:void(0)',
-				label: 'Home',
-			},
-			{
-				href: 'javascript:void(0)',
-				label: 'Services',
-			},
-			{
-				href: 'javascript:void(0)',
-				label: 'Technologies',
-			},
-			{
-				href: 'javascript:void(0)',
-				label: 'Prices',
-			},
-			{
-				href: 'javascript:void(0)',
-				label: 'Offers',
-			},
-			{
-				label: 'Current',
-			},
+			{ home: true, href: '#parent' },
+			{ label: 'Link 1', href: '#parent' },
+			{ label: 'Link 2', href: '#parent' },
+			{ icon: 'search', label: 'Link 3', href: '#parent' },
+			{ label: 'Link 4', href: '#parent' },
+			{ label: 'Link 5', href: '#parent' },
+			{ label: 'Link 6', href: '#parent' },
 		],
-		control: { disable: true },
+        control: {type: 'object'},
 	},
 	children: {
 		table: { category: 'Content', disable: true },

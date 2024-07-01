@@ -7,37 +7,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Navigation/Breadcrumbs/Variants/Breadcrumbs Responsive',
-	component: Breadcrumbs,
-	argTypes: {
-		collapse: { table: { category: 'Options', disable: true }, defaultValue: true },
-		uncollapsedItems: { table: { category: 'Options', disable: true }, defaultValue: 2 },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		displayHomeIcon: {
-			control: { type: 'boolean' },
-			table: { category: 'Non-properties' },
-		},
-		...getStorybookBaseTableConfig,
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-	},
-	parameters: {
-		docs: {
-			source: {
-				type: 'code', // It shows all code of story not only the button definition
-				code: ``,
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-				</div>
-			),
-		},
-	},
+	argTypes: {},
 };
 
 export const BreadcrumbsResponsive = ({ displayHomeIcon }: { displayHomeIcon?: boolean }) => {

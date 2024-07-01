@@ -1,27 +1,13 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { Breadcrumbs, Breadcrumbs as DSBreadcrumbs } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Breadcrumbs as DSBreadcrumbs } from '..';
 import { MIcon } from '../../Icon';
 import { Link } from '../../Link';
 
 export default {
 	title: 'Navigation/Breadcrumbs/Variants/ELIS',
-	component: Breadcrumbs,
-	argTypes: {
-		collapse: { table: { category: 'Options' }, defaultValue: true },
-		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
-		items: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' } },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		displayHomeIcon: {
-			control: { type: 'boolean' },
-			table: { category: 'Non-properties' },
-		},
-		...getStorybookBaseTableConfig,
-	},
+	argTypes: {},
 };
 
 export const ELIS = () => {

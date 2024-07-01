@@ -59,7 +59,17 @@ export const examplesJson = [
 		examples: [
 			{
 				title: 'Collapsable',
-				storyId: 'navigation-breadcrumbs-behaviours-collapsable--collapsable',
+				storyId: 'navigation-breadcrumbs-behaviours-collapsible--collapsible',
+				cols: 'col-md-12 col-lg-6',
+				tags: [
+					{ label: 'Pattern', theme: 'info' },
+					{ label: 'v2.0', theme: 'warning' },
+					{ label: 'v3.0', theme: 'positive' },
+				],
+			},
+			{
+				title: 'Collapsable',
+				storyId: 'navigation-breadcrumbs-behaviours-collapsible-with-popover--collapsible-with-popover',
 				cols: 'col-md-12 col-lg-6',
 				tags: [
 					{ label: 'Pattern', theme: 'info' },

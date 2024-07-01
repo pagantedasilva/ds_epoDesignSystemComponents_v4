@@ -2,25 +2,11 @@
 import React from 'react';
 
 import { Breadcrumbs } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link } from '../../Link';
 
 export default {
 	title: 'Navigation/Breadcrumbs/ThemeAndLayout/Links',
-	component: Breadcrumbs,
-	argTypes: {
-		collapse: { table: { category: 'Options' }, defaultValue: true },
-		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
-		items: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' } },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		displayHomeIcon: {
-			control: { type: 'boolean' },
-			table: { category: 'Non-properties' },
-		},
-		...getStorybookBaseTableConfig,
-	},
+	argTypes: {},
 };
 
 export const Links = () => {

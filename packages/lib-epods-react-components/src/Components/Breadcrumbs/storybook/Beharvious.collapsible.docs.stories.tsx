@@ -1,40 +1,38 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 import { Breadcrumbs } from '..';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { IItems } from '../types';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary, Source } from '@storybook/addon-docs';
 
 export default {
-	title: 'Navigation/Breadcrumbs/Behaviours/Collapsable',
+	title: 'Navigation/Breadcrumbs/Behaviours/Collapsible',
 	component: Breadcrumbs,
-	argTypes: {
-		collapse: { table: { category: 'Options' }, defaultValue: true },
-		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
-		items: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' } },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		displayHomeIcon: {
-			control: { type: 'boolean' },
-			table: { category: 'Non-properties' },
+	argTypes: {},
+	parameters: {
+		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+				</div>
+			),
 		},
-		...getStorybookBaseTableConfig,
 	},
 };
 
-const values: IItems[] = [
-	{ home: true, href: 'javascript:void(0)' },
-	{ label: 'Link 1', href: 'javascript:void(0)' },
-	{ label: 'Link 2', href: 'javascript:void(0)' },
-	{ label: 'Link 3', href: 'javascript:void(0)' },
-	{ label: 'Link 4', href: 'javascript:void(0)' },
-	{ label: 'Link 5', href: 'javascript:void(0)' },
-	{ label: 'Link 6', href: 'javascript:void(0)' },
-	{ label: 'Link 7', href: 'javascript:void(0)' },
-	{ label: 'Link 8', href: 'javascript:void(0)' },
-];
-
 export const Collapsible = () => {
+	const values: IItems[] = [
+		{ home: true, href: '#' },
+		{ label: 'Link 1', href: '#' },
+		{ label: 'Link 2', href: '#' },
+		{ label: 'Link 3', href: '#' },
+		{ label: 'Link 4', href: '#' },
+		{ label: 'Link 5', href: '#' },
+		{ label: 'Link 6', href: '#' },
+		{ label: 'Link 7', href: '#' },
+		{ label: 'Link 8', href: '#' },
+	];
 	return (
 		<div className="p-s">
 			<Breadcrumbs items={values} collapse={true} />

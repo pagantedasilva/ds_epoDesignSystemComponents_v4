@@ -90,9 +90,9 @@ export const HeaderElement = ({ onGlobalMenu, componentName, mode, infoDescripti
         <SubHeaderContainer
             zIndex={9999}
             size="compact"
-            className={"justify-content-between px-m " + css({backgroundColor: '#f8f9fa !important'})}
+            className={"justify-content-between align-items-end px-m " + css({backgroundColor: '#f8f9fa !important'})}
         >
-            <div className="h-100">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
+            <div className="">{mode != 'page' && <HeaderMenu examplesJson={examplesJson} />}</div>
         </SubHeaderContainer>
     )
 };
