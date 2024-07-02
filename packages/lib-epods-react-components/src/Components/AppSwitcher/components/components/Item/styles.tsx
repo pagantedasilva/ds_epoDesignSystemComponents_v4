@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 
-export const wrapper = () => {
+export const wrapper = (): StyleObject => {
 	return {
 		display: 'flex',
 		boxSizing: 'border-box',
@@ -8,16 +8,16 @@ export const wrapper = () => {
 			'translate3d(var(--translate-x, 0), var(--translate-y, 0), 0) scaleX(var(--scale-x, 1)) scaleY(var(--scale-y, 1))',
 		transformOrigin: '0 0',
 		touchAction: 'manipulation',
-		':hover': {
-			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
-		},
 		':has(.epods-switcher-wrapper > a:focus)': {
 			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
 		},
-	} as StyleObject;
+		':has(.epods-switcher-wrapper > a:hover)': {
+			zIndex: 'var(--epods--zindex-switcher-card-expanded)',
+		},
+	};
 };
 
-export const itemStyle = (dragOverlay: boolean) => {
+export const itemStyle = (dragOverlay: boolean): StyleObject => {
 	return {
 		'-webkit-tap-highlight-color': 'transparent',
 		alignItems: 'center',
@@ -39,7 +39,7 @@ export const itemStyle = (dragOverlay: boolean) => {
 		transformOrigin: '50% 50%',
 		transition: 'box-shadow 200ms cubic-bezier(0.18, 0.67, 0.6, 1.22)',
 		whiteSpace: 'nowrap',
-		zIndex: 1,
+		zIndex: dragOverlay ? 'var(--epods--zindex-switcher-card-dragging)' : 1,
 	};
 };
 
