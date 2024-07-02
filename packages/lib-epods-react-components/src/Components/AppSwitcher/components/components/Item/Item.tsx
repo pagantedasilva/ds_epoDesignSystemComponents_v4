@@ -66,7 +66,6 @@ export const Item = React.memo(
 			ref,
 		) => {
 			const [css]: any = useStyletron();
-			console.log(transform);
 			return renderItem ? (
 				renderItem({
 					dragOverlay: Boolean(dragOverlay),

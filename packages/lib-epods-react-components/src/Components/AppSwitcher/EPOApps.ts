@@ -25,7 +25,7 @@ export const EPO_APPS: ProjectData[] = [
 
 	{
 		id: `Added_matter_check`,
-		label: 'Added matter check Added matter check Added matter check',
+		label: 'Added matter check',
 		icon: 'added_matter_check',
 		url: 'https://batavia.internal.epo.org/123check/123check-ui-master/',
 		iconSource: 'ICON',
