@@ -18,6 +18,7 @@ import { CorporateHeaderLogoSection } from '../sections/Logo';
 import { CorporateHeaderTabSection } from '../sections/Tabs';
 import { CorporateHeaderSearch } from '../subcomponents/Search';
 import { CorporateHeaderStandardProps } from '../types';
+import { XLTabLeftSection, XLTabRightSection } from './parts/XLTabSection';
 
 export default {
 	title: 'Navigation/Corporate Header',
@@ -44,8 +45,12 @@ const renderContentCards = () =>
 const tabSection = (
 	<CorporateHeaderTabSection>
 		<CorporateHeaderNavigationItemLvl1 value="Searching for patents">
-			<CorporateHeaderNavigationItemLvl2Left>Test content</CorporateHeaderNavigationItemLvl2Left>
-			<CorporateHeaderNavigationItemLvl2Right>More test content</CorporateHeaderNavigationItemLvl2Right>
+			<CorporateHeaderNavigationItemLvl2Left>
+				<XLTabLeftSection />
+			</CorporateHeaderNavigationItemLvl2Left>
+			<CorporateHeaderNavigationItemLvl2Right>
+				<XLTabRightSection />
+			</CorporateHeaderNavigationItemLvl2Right>
 			<CorporateHeaderNavigationItemLvl2 value="1-1 item">
 				<CorporateHeaderNavigationItemLvl3 value="1-1-1 item" />
 				<CorporateHeaderNavigationItemLvl3 value="1-1-2 item" />

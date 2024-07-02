@@ -42,7 +42,7 @@ export const contentWrapperStyles: StyleObject = {
 	width: '100%',
 	height: '100%',
 	[CorporateHeaderXLBreakpoint]: {
-		maxWidth: 'var(--epods--corporateheader-root-maxwidth)',
+		maxWidth: 'var(--epods--corporateheader-menu-content-maxwidth)',
 		marginRight: 'auto',
 		marginLeft: 'auto',
 	},
