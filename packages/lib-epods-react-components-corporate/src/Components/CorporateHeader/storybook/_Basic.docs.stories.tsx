@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { action } from '@storybook/addon-actions';
 import { CorporateHeader } from '..';
 import { useStyletron } from '../../../Themes';
 import { StorybookImageMock } from '../../CardSubcomponents/StorybookImageMock';
@@ -142,12 +143,12 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 						<LanguageSelector
 							languageValue={language}
 							onLanguageSelect={languageValue => setLanguage(languageValue)}
+							key="header-language-selector"
 						/>
 					</CorporateHeaderHideInMenuButtons>
 					<CorporateHeaderSearch
 						placeholder="Search here"
-						onSearchEnter={query => console.log(query)}
-						onInputChange={query => console.log(query)}
+						onSearchEnter={query => action('searchInput')(query)}
 					>
 						<DropdownSelectorOption selected>Website</DropdownSelectorOption>
 						<DropdownSelectorOption value="Menu Item 1 value" closedDisplayValue="MI 1">
