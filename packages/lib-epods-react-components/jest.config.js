@@ -12,7 +12,6 @@ const TEST_COMPONENTS_REVIEW = [
 	'/src/Components/List',
 	'/src/Components/SessionTabs',
 	'/src/Components/Time-picker',
-	'/src/Components/Typography',
 ];
 
 /** @type {import('jest').Config} */
