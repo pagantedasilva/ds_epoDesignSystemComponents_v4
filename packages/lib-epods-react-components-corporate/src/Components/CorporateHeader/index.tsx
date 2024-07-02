@@ -1,5 +1,5 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { createContext, ForwardedRef, useContext, useEffect } from 'react';
+import React, { createContext, ForwardedRef, useContext, useEffect, useRef, useImperativeHandle } from 'react';
 import { CorporateHeaderContextProvider } from './contexts/ContextProvider';
 import { CorporateHeaderMenuContext } from './contexts/Menu';
 import { CorporateHeaderFunctionalContext } from './contexts/Functional';
@@ -41,6 +41,8 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
 		const { children, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
+		const internalRef = useRef<HTMLElement>(null);
+		useImperativeHandle(ref, () => internalRef.current!, []);
 
 		const functionalContext = useContext(CorporateHeaderFunctionalContext);
 		const menuContext = useContext(CorporateHeaderMenuContext);
@@ -70,6 +72,25 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 			}
 		}, [isOpened]);
 
+		const handleClickOutside = (event: MouseEvent) => {
+			console.log('click', internalRef);
+			if (
+				internalRef &&
+				'current' in internalRef &&
+				internalRef.current &&
+				!internalRef.current.contains(event.target as Node)
+			) {
+				setIsOpened(false);
+			}
+		};
+
+		useEffect(() => {
+			document.addEventListener('mousedown', handleClickOutside);
+			return () => {
+				document.removeEventListener('mousedown', handleClickOutside);
+			};
+		}, []);
+
 		return (
 			<div
 				className={`${className} ${css({
@@ -77,7 +98,7 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 					...overrides?.style,
 				})}`}
 				{...rest}
-				ref={ref}
+				ref={internalRef}
 			>
 				<div className={css({ ...rootWrapperStyles })}></div>
 				<div className={css({ display: 'flex', width: '100%', justifyContent: 'center' })}>
