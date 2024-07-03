@@ -1,0 +1,37 @@
+# .github/workflows/preview.yml
+name: Deploy PR previews
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+concurrency: preview-${{ github.ref }}
+
+jobs:
+  deploy-preview:
+    runs-on: design-system-default
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Setup Pages
+        uses: ./.github/epo/composite/build
+        if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
+          with:
+            build-config: |
+              dir: "."
+              buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
+            build-tool: ${{env.buildTool}}
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./packages/lib-epods-react-components/.out
+          custom-url: pages.git.epo.org/web/ds_epoDesignSystemComponents
