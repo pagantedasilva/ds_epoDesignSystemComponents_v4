@@ -141,7 +141,7 @@ export const _CorporateHeader = ({ ...args }: CorporateHeaderStandardProps) => {
 	return (
 		<>
 			<CorporateHeader {...args}>
-				<CorporateHeaderLogoSection value="EPO Service Name"></CorporateHeaderLogoSection>
+				<CorporateHeaderLogoSection title="EPO Service Name" onClick={event => action('logoClick')(event)} />
 				{tabSection}
 				<CorporateHeaderButtonSection>
 					<CorporateHeaderHideInMenuButtons>

@@ -1,15 +1,27 @@
 import { useStyletron } from '@epo/epods-react-components-neutral/src/Themes';
-import React, { ForwardedRef, useContext } from 'react';
+import React, { ForwardedRef, useContext, MouseEventHandler, ReactNode } from 'react';
 import { CorporateHeaderFunctionalContext } from '../../contexts/Functional';
-import { CorporateHeaderMDBreakpoint } from '../../styles';
+import { CorporateHeaderMDBreakpoint, focusElementStyles } from '../../styles';
 import { CorporateHeaderStandardProps } from '../../types';
 import { EpoLogo } from './assets/EpoLogo';
 import { EpoLogoText } from './assets/EpoLogoText';
 import { rootStyles, titleStyles } from './styles';
 
+const WrapWithButton: React.FC<{ onClick?: MouseEventHandler; children: ReactNode }> = ({ onClick, children }) => {
+	const [css] = useStyletron();
+	if (onClick) {
+		return (
+			<button className={css({ all: 'unset', cursor: 'pointer', ...focusElementStyles })} onClick={onClick}>
+				{children}
+			</button>
+		);
+	}
+	return <>{children}</>;
+};
+
 export const CorporateHeaderLogoSection = React.forwardRef(
 	(props: CorporateHeaderStandardProps, ref: ForwardedRef<HTMLElement>) => {
-		const { children, value, className = '', overrides, ...rest } = props;
+		const { children, title, onClick, className = '', overrides, ...rest } = props;
 		const [css] = useStyletron();
 		const context = useContext(CorporateHeaderFunctionalContext);
 
@@ -61,15 +73,21 @@ export const CorporateHeaderLogoSection = React.forwardRef(
 		};
 
 		return (
-			<div className={`${className} ${css({ ...rootStyles, ...overrides?.style })}`} {...rest} ref={ref}>
-				{!children && (
+			<div
+				className={`${className} ${css({
+					...rootStyles,
+					...overrides?.style,
+				})}`}
+				{...rest}
+				ref={ref}
+			>
+				<WrapWithButton onClick={onClick}>
 					<div className={css({ display: 'flex' })}>
 						<EpoLogo className={css({ ...leftLogoSize() })} />
 						<EpoLogoText className={css({ ...rightLogoSize() })} />
 					</div>
-				)}
-				{children && children}
-				<div className={css({ ...titleStyles })}>{value}</div>
+				</WrapWithButton>
+				<div className={css({ ...titleStyles })}>{title}</div>
 			</div>
 		);
 	},
