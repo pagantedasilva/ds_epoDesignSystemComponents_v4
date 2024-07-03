@@ -86,6 +86,7 @@ export const nextIconStyles: StyleObject = {
 export const textPreviousFalseStyles: StyleObject = {
 	fontSize: 'var(--epods--font-size-c5s)',
 	lineHeight: '32px',
+	fontFamily: 'var(--epods--font-base-regular)',
 	color: 'var(--epods--color-corporate-cool-grey-15)',
 	[CorporateHeaderXLBreakpoint]: {
 		color: 'var(--epods--color-corporate-cool-grey-29)',
