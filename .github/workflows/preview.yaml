@@ -13,7 +13,7 @@ concurrency: preview-${{ github.ref }}
 
 jobs:
   deploy-preview:
-    runs-on: design-system-default
+    runs-on: web-default
     steps:
       - name: Checkout
         uses: actions/checkout@v4
