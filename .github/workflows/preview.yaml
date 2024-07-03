@@ -19,10 +19,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/checkout@v4
+      - name: Private EPO actions checkout
+        uses: actions/checkout@v4
         with:
-          # fetch the entire repo. Otherwise, "git info" fails
-          fetch-depth: 0
+          repository: platform/gh-actions
+          ref: master # or consider using the latest stable release tag https://git.epo.org/platform/gh-actions/releases
+          path: ./.github/epo
       - name: Setup Pages
         uses: ./.github/epo/composite/build
         if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
@@ -30,7 +32,6 @@ jobs:
           build-config: |
               dir: "."
               buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
-              build-tool: ${{env.buildTool}}
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:
