@@ -32,6 +32,7 @@ jobs:
           build-config: |
               dir: "."
               buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
+              build-tool: ${{env.buildTool}}
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:
