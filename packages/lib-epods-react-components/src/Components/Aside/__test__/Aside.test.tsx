@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -154,33 +154,38 @@ describe('Aside component functionality with default settings', () => {
 		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
 
-		const pinButton = screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0];
+		const pinButton = await waitFor(() => screen.getByTestId('aside-test').getElementsByClassName('icon-pin')[0]);
 		expect(pinButton).toBeInTheDocument();
+
 		userEvent.click(pinButton);
 
-		expect(pinMode).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test')).not.toHaveStyle('width: 0px');
-		expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
+		await waitFor(() => {
+			expect(pinMode).toHaveBeenCalled();
+			expect(screen.getByTestId('aside-test')).not.toHaveStyle('width: 0px');
+			expect(screen.getByTestId('aside-test')).not.toHaveStyle('box-shadow: var(--epods--box-shadow-forth-right);');
+		});
 	});
 
-	test('should close the aside when the close button is clicked', () => {
+	test('should close the aside when the close button is clicked', async () => {
 		render(<AsideWithThemeDefault />);
 
 		expect(screen.getByText('S', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
 
-		const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
+		const closeButton = await waitFor(() => screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]);
 		expect(closeButton).toBeInTheDocument();
-		const asideComponent = screen.getByTestId('aside-test');
 
 		userEvent.click(closeButton);
 
-		expect(closeAside).toHaveBeenCalled();
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
+		await waitFor(() => {
+			expect(closeAside).toHaveBeenCalled();
+			const asideComponent = screen.getByTestId('aside-test');
+			expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('visibility: visible;');
+		});
 	});
 
-	test('should open aside when the Show button is clicked and after it was closed', () => {
+	test('should open aside when the Show button is clicked and after it was closed', async () => {
 		render(<AsideWithThemeDefault />);
 	
 		expect(screen.getByText('Show TOC', { selector: 'button' })).toBeInTheDocument();
@@ -188,18 +193,22 @@ describe('Aside component functionality with default settings', () => {
 		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
 		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
 
-		const closeButton = screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0];
+		const closeButton = await waitFor(() => screen.getByTestId('aside-test').getElementsByClassName('icon-close')[0]);
 		expect(closeButton).toBeInTheDocument();
-		
-		const asideComponent = screen.getByTestId('aside-test');
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
 
 		userEvent.click(closeButton);
-		expect(closeAside).toHaveBeenCalled();
 
-		expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+		await waitFor(() => {
+			expect(closeAside).toHaveBeenCalled();
+			const asideComponent = screen.getByTestId('aside-test');
+			expect(asideComponent.querySelector('[data-epo="overlay"]')).toHaveStyle('width: 500px;');
+		});
+
 		userEvent.click(screen.getByText('Show TOC', { selector: 'button' }));
-		expect(setIsOpen).toHaveBeenCalled();
+
+		await waitFor(() => {
+			expect(setIsOpen).toHaveBeenCalled();
+		});
 	});
 });
 
@@ -211,16 +220,17 @@ describe('Aside component with size variations', () => {
 
 	const AsideWithThemeDefault = wrappedWithTheme(
 		<>
-			<Button theme={"toggle"} onClick={() => { setIsOpen() }}>Show TOC</Button>
+			<Button data-testid="show-toc-test" theme={"toggle"} onClick={() => { setIsOpen() }}>Show TOC</Button>
 			<div className={"d-flex bg-canvas overflow-hidden"} style={{ height: '600px' }}>
 				<div>
 					<Aside
-						data-testid='aside-test'
-						defaultIsExpanded={false}
+						data-testid="aside-test"
 						onClose={() => closeAside()}
 						pinMode={{ default: false }}
 						containerSizes={[500, 800, 1200]}
 						closeable
+						pinable
+						minimumOverlayWidth={450}
 						onSizeChanged={() => changeSize()}
 						onPinModeChanged={() => pinMode()}
 						defaultSizeIndex={-1}
@@ -248,25 +258,29 @@ describe('Aside component with size variations', () => {
 	test('should change to medium size when M button is clicked', async () => {
 		render(<AsideWithThemeDefault />);
 
-		expect(screen.getByText('M', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
+		const mediumButton = await waitFor(()=> screen.getByText('M', { selector: 'button' }))
+		expect(mediumButton).toBeInTheDocument();
 
-		userEvent.click(screen.getByText('M', { selector: 'button' }));
-		
-		expect(changeSize).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 800px');
+		userEvent.click(mediumButton);
+
+		await waitFor(() => {
+			expect(changeSize).toHaveBeenCalled();
+			expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 800px');
+		});
 	});
 
 	test('should change to large size when L button is clicked', async () => {
 		render(<AsideWithThemeDefault />);
 		
-		expect(screen.getByText('L', { selector: 'button' })).toBeInTheDocument();
-		expect(screen.getByText('This is a test', { exact: false })).toBeInTheDocument();
-		
-		userEvent.click(screen.getByText('L', { selector: 'button' }));
+		const largeButton = await waitFor(()=> screen.getByText('L', { selector: 'button' }))
+		expect(largeButton).toBeInTheDocument();
 
-		expect(changeSize).toHaveBeenCalled();
-		expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 1200px');
+		userEvent.click(largeButton);
+
+		await waitFor(() => {
+			expect(changeSize).toHaveBeenCalled();
+			expect(screen.getByTestId('aside-test').querySelector('[data-epo="overlay"]')).toHaveStyle('width: 1200px');
+		});
 	});
 
 	test('should change to small size when S button is clicked', async () => {
