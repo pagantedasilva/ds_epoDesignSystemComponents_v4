@@ -18,9 +18,15 @@ const CorporateHeaderNavigationItemLvl2 = React.forwardRef(
 		}, [context?.selectedItemProps, context?.selectedLevel2Props, props]);
 
 		const itemClick = () => {
-			children && context?.setSelectedLevel2Props(props);
-			!children && context?.setSelectedLevel2Props([]);
-			context?.setSelectedItemProps(props);
+			if (isSelected) {
+				setIsSelected(false);
+				context?.setSelectedLevel2Props([]);
+				context?.setSelectedItemProps([]);
+			} else {
+				children && context?.setSelectedLevel2Props(props);
+				!children && context?.setSelectedLevel2Props([]);
+				context?.setSelectedItemProps(props);
+			}
 		};
 
 		return (

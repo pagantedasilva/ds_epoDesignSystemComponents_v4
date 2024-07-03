@@ -13,7 +13,10 @@ import {
 	rootStyles,
 	rootPreviousStyles,
 	textPreviousStyles,
-	textPreviousFalseStyles,
+	textDefaultStyles,
+	selectedBarStyles,
+	textSelectedStyles,
+	nextSelectedIconStyles,
 } from './styles';
 import { StyleObject } from 'src/Themes';
 
@@ -37,6 +40,16 @@ const CorporateHeaderNavigationItemView: React.FC<CorporateHeaderNavigationItemV
 		}
 	};
 
+	const textStyles: () => StyleObject = () => {
+		if (isPrevious) {
+			return textPreviousStyles;
+		} else if (isSelected) {
+			return textSelectedStyles;
+		} else {
+			return textDefaultStyles;
+		}
+	};
+
 	return (
 		<button
 			onClick={onClick}
@@ -46,21 +59,32 @@ const CorporateHeaderNavigationItemView: React.FC<CorporateHeaderNavigationItemV
 			})}
 		>
 			<div className={css(leftStyles)}>
+				{isSelected && !isPrevious && <div className={css({ ...selectedBarStyles })}></div>}
 				{isPrevious && (
 					<div className={css({ ...navigationIconStyles, ...prevIconStyles })}>
 						<MIcon icon="navigate_before" size="20px" color="var(--epods--color-corporate-cool-grey-47)" />
 					</div>
 				)}
-				{value && (
-					<div className={css({ ...(isPrevious ? textPreviousStyles : textPreviousFalseStyles) })}>
-						{value}
-					</div>
-				)}
+				{value && <div className={css({ ...textStyles() })}>{value}</div>}
 				{notification && <div className={css(notificationStyles)}>{notification}</div>}
 			</div>
 			{hasChildren && (
-				<div className={css({ ...navigationIconStyles, ...nextIconStyles })}>
-					<MIcon icon="navigate_next" size="20px" color="var(--epods--color-corporate-cool-grey-29)" />
+				<div
+					className={css({
+						...navigationIconStyles,
+						...nextIconStyles,
+						...(isSelected ? nextSelectedIconStyles : nextIconStyles),
+					})}
+				>
+					<MIcon
+						icon="navigate_next"
+						size="20px"
+						color={`var(${
+							isSelected
+								? '--epods--corporateheader-navigation-item-selected-chevron-color'
+								: '--epods--color-corporate-cool-grey-29'
+						})`}
+					/>
 				</div>
 			)}
 		</button>

@@ -14,7 +14,11 @@ const CorporateHeaderNavigationItemLvl3 = React.forwardRef(
 		}, [context?.selectedItemProps, props]);
 
 		const itemClick = () => {
-			context?.setSelectedItemProps(props);
+			if (isSelected) {
+				context?.setSelectedItemProps([]);
+			} else {
+				context?.setSelectedItemProps(props);
+			}
 		};
 
 		return (

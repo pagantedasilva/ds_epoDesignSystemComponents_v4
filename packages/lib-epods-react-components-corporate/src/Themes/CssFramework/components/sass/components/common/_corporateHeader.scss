@@ -18,6 +18,7 @@
 	--epods--corporateheader-menu-content-maxwidth: 1200px;
 	--epods--corporateheader-menu-background-color: var(--epods--color-corporate-neutral-white);
 	--epods--corporateheader-menu-background-color-xl: var(--epods--color-corporate-cool-grey-94);
+	--epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-error);
 
 	@media screen and (min-width: $smartphone-plus-xs) {
 	}
@@ -28,6 +29,7 @@
 	@media screen and (min-width: $tablet-landscape-lg) {
 	}
 
-	@media screen and (min-width: $epo-laptop-small-xl) {
+	@media screen and (min-width: 1700px) {
+		--epods--corporateheader-navigation-item-selected-chevron-color: var(--epods--color-corporate-cool-grey-29);
 	}
 }

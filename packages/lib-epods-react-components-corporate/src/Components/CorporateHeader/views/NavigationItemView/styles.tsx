@@ -10,6 +10,7 @@ const rootXLStyles: StyleObject = {
 };
 
 export const rootStyles: StyleObject = {
+	position: 'relative',
 	display: 'flex',
 	justifyContent: 'space-between',
 	alignItems: 'center',
@@ -41,6 +42,7 @@ export const rootPreviousStyles: StyleObject = {
 };
 
 export const rootSelectedStyles: StyleObject = {
+	backgroundColor: 'unset',
 	[CorporateHeaderXLBreakpoint]: {
 		backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
 		...rootXLStyles,
@@ -76,6 +78,13 @@ export const prevIconStyles: StyleObject = {
 	},
 };
 
+export const nextSelectedIconStyles: StyleObject = {
+	backgroundColor: 'var(--epods--color-corporate-error-bg)',
+	[CorporateHeaderXLBreakpoint]: {
+		backgroundColor: 'unset',
+	},
+};
+
 export const nextIconStyles: StyleObject = {
 	backgroundColor: 'var(--epods--color-corporate-cool-grey-87)',
 	[CorporateHeaderXLBreakpoint]: {
@@ -83,7 +92,7 @@ export const nextIconStyles: StyleObject = {
 	},
 };
 
-export const textPreviousFalseStyles: StyleObject = {
+export const textDefaultStyles: StyleObject = {
 	fontSize: 'var(--epods--font-size-c5s)',
 	lineHeight: '32px',
 	fontFamily: 'var(--epods--font-base-regular)',
@@ -102,6 +111,29 @@ export const textPreviousStyles: StyleObject = {
 	[CorporateHeaderXLBreakpoint]: {
 		color: 'var(--epods--color-corporate-cool-grey-29)',
 		fontFamily: 'var(--epods--font-base-regular)',
+	},
+};
+
+export const textSelectedStyles: StyleObject = {
+	fontSize: 'var(--epods--font-size-c5s)',
+	lineHeight: '32px',
+	fontFamily: 'var(--epods--font-base-semibold)',
+	color: 'var(--epods--color-corporate-red)',
+	[CorporateHeaderXLBreakpoint]: {
+		color: 'var(--epods--color-corporate-cool-grey-29)',
+		fontFamily: 'var(--epods--font-base-regular)',
+	},
+};
+
+export const selectedBarStyles: StyleObject = {
+	position: 'absolute',
+	left: '0',
+	height: '100%',
+	width: '4px',
+	backgroundColor: 'var(--epods--color-corporate-red)',
+	top: '0',
+	[CorporateHeaderXLBreakpoint]: {
+		display: 'none',
 	},
 };
 

@@ -73,7 +73,6 @@ export const CorporateHeaderWithProvider = React.forwardRef(
 		}, [isOpened]);
 
 		const handleClickOutside = (event: MouseEvent) => {
-			console.log('click', internalRef);
 			if (
 				internalRef &&
 				'current' in internalRef &&

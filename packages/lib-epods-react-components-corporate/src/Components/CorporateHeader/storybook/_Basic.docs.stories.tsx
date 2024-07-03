@@ -69,6 +69,7 @@ const tabSection = (
 				<CorporateHeaderNavigationItemLvl3 value="2-1-3 item" />
 				<CorporateHeaderNavigationItemLvl3 value="2-1-4 item" />
 			</CorporateHeaderNavigationItemLvl2>
+			<CorporateHeaderNavigationItemLvl2 value="2-2 item"></CorporateHeaderNavigationItemLvl2>
 		</CorporateHeaderNavigationItemLvl1>
 		<CorporateHeaderNavigationItemLvl1 value="Law & practice"></CorporateHeaderNavigationItemLvl1>
 	</CorporateHeaderTabSection>
