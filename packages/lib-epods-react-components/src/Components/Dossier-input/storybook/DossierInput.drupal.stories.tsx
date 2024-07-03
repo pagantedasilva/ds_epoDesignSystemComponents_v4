@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
-import { StyleObject } from 'styletron-standard';
 
 import { DossierInput, DossierInputProps } from '..';
-import { Button } from '../../Button';
 import { FormControl } from '../../Form-control';
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Tooltip } from '../../Tooltip';
 import { MIcon } from '../../Icon';
-import { Help } from '@epo/epods-svg-icons/lib/Icons/Help';
 
 export default {
 	title: 'Drupal/Forms/DossierInput',
