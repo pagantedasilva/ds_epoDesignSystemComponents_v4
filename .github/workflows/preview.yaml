@@ -27,11 +27,11 @@ jobs:
           path: ./.github/epo
       - name: Setup Pages
         uses: ./.github/epo/composite/build
-        if: github.event.action != 'closed' # You might want to skip the build if the PR has been closed
         with:
           build-config: |
-              dir: "."
-              buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
+            dir: "."
+            buildCmds: NODE_OPTIONS="--max-old-space-size=8192" npm run install-all && npm run lib-react-ui:build-prod && npm run lib-ckeditor-build:build-prod && npm run lib-ckeditor-component:build-prod && npm run lib-react-ui:build-storybook
+          build-tool: npm
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
         with:
